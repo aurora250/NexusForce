@@ -10,8 +10,8 @@
  * 用于快照测试、录制回放与离屏渲染。
  */
 
-#include "NeForce/core/async/io_context.hpp"
-#include "NeForce/core/async/strand.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
+#include "NeForce/core/async/execution/serial_executor.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/tui/component/component.hpp"
 #include "NeForce/tui/input_parser.hpp"
@@ -145,16 +145,16 @@ public:
 
     /**
      * @brief 获取事件循环上下文
-     * @return io_context 引用
+     * @return reactor 引用
      * @note 需要与界面共用同一个事件循环的组件必须使用这里的上下文，否则调度定时器与 fd 回调不会被驱动。
      */
-    NEFORCE_NODISCARD io_context& context() noexcept { return ctx_; }
+    NEFORCE_NODISCARD reactor& context() noexcept { return ctx_; }
 
     /**
      * @brief 获取串行执行器
      * @return strand 引用
      */
-    NEFORCE_NODISCARD strand& executor() noexcept { return strand_; }
+    NEFORCE_NODISCARD serial_executor& executor() noexcept { return strand_; }
 
     /**
      * @brief 获取终端宽度
@@ -169,8 +169,8 @@ public:
     NEFORCE_NODISCARD int height() const noexcept { return height_; }
 
 private:
-    io_context ctx_;
-    strand strand_{ctx_};
+    reactor ctx_;
+    serial_executor strand_{ctx_};
     unique_ptr<reconciler> reconciler_;
     input_parser parser_;
     string ansi_;

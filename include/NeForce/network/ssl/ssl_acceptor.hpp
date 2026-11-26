@@ -133,7 +133,7 @@ public:
      * 异步接受 TCP 连接并完成 SSL/TLS 握手，返回已建立 TLS 连接的 ssl_socket。
      * 需要先设置有效的 SSL 上下文。
      */
-    void async_accept(io_context& ctx, function<void(error_code, ssl_socket)> handler);
+    void async_accept(reactor& ctx, function<void(error_code, ssl_socket)> handler);
 
     /**
      * @brief 带取消槽的异步接受 TLS 客户端连接
@@ -141,7 +141,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, ssl_socket)
      */
-    void async_accept(io_context& ctx, cancellation_slot& slot, function<void(error_code, ssl_socket)> handler);
+    void async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, ssl_socket)> handler);
 
     /**
      * @brief 异步接受任意可调用对象
@@ -150,7 +150,7 @@ public:
      * @param token 完成令牌
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, ssl_socket)>>, int> = 0>
-    void async_accept(io_context& ctx, Token&& token) {
+    void async_accept(reactor& ctx, Token&& token) {
         async_accept(ctx, function<void(error_code, ssl_socket)>(forward<Token>(token)));
     }
 
@@ -159,7 +159,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @return 已建立 TLS 连接的 socket
      */
-    future<ssl_socket> async_accept(io_context& ctx, use_future_t /*unused*/) {
+    future<ssl_socket> async_accept(reactor& ctx, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code, ssl_socket)> result(use_future);
         async_accept(ctx, function<void(error_code, ssl_socket)>(result.get_handler()));
         return result.get();
@@ -169,7 +169,7 @@ public:
      * @brief detached 异步接受
      * @param ctx 异步 I/O 执行上下文
      */
-    void async_accept(io_context& ctx, detached_t /*unused*/) override {
+    void async_accept(reactor& ctx, detached_t /*unused*/) override {
         async_accept(ctx, function<void(error_code, ssl_socket)>([](error_code, ssl_socket) {}));
     }
 
@@ -179,7 +179,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @return 可协程等待的结果
      */
-    awaitable<error_code, ssl_socket> async_accept(io_context& ctx, use_awaitable_t /*unused*/) {
+    awaitable<error_code, ssl_socket> async_accept(reactor& ctx, use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code, ssl_socket)> result(use_awaitable);
         async_accept(ctx, function<void(error_code, ssl_socket)>(result.get_handler()));
         return result.get();

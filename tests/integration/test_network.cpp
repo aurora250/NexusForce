@@ -1,4 +1,4 @@
-#include <NeForce/core/async/io_context.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/http/http_server.hpp>
@@ -16,8 +16,8 @@ class HttpClientLocalTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context server_ctx_;
-    io_context client_ctx_;
+    reactor server_ctx_;
+    reactor client_ctx_;
 };
 
 TEST_F(HttpClientLocalTest, LocalHttpServerSyncAndAsyncRequests) {

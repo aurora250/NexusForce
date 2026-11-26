@@ -73,7 +73,7 @@ namespace {
 
 reconciler* reconciler::active_instance_ = nullptr;
 
-reconciler::reconciler(sys_console& console, strand& s, io_context& ctx) :
+reconciler::reconciler(sys_console& console, serial_executor& s, reactor& ctx) :
 console_(console),
 strand_(s),
 ctx_(ctx),

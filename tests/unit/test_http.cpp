@@ -27,7 +27,7 @@
 #include <NeForce/core/memory/byte_cursor.hpp>
 #include <NeForce/network/http/async_filter.hpp>
 #include <NeForce/network/http/http_client.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
@@ -3121,7 +3121,7 @@ TEST_F(GrpcTest, GrpcStatusToHttpStatus) {
 TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
     int fds[2];
     ASSERT_EQ(socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
-    io_context ctx;
+    reactor ctx;
     auto connection = make_unique<http2_connection>(make_unique<tcp_socket>(fds[0]), ctx);
     grpc_stream_writer writer(*connection, 1);
     grpc_message message;
@@ -3380,7 +3380,7 @@ class ReverseProxyFilterTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(ReverseProxyFilterTest, ShouldProxyWithPrefix) {
@@ -4533,7 +4533,7 @@ class HttpServerAlpnTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(HttpServerAlpnTest, HttpsConstructorSetsAlpnProtocols) {
@@ -4558,7 +4558,7 @@ TEST_F(HttpServerAlpnTest, HttpsConstructorSetsAlpnProtocols) {
         tmp.close();
     }
 
-    io_context ioc;
+    reactor ioc;
     http_server server(test_port, ioc, move(ctx), 1);
     if (!server.start()) {
         GTEST_SKIP() << "http_server failed to bind local port";
@@ -4604,7 +4604,7 @@ class HttpClientConfigUnit : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(HttpClientConfigUnit, TimeoutSetterUpdatesAllTimeouts) {
@@ -4731,12 +4731,12 @@ namespace {
 
 class HttpClientStreamIoTest : public ::testing::Test {
 protected:
-    io_context ctx_;
+    reactor ctx_;
 };
 
 class HttpClientRetryIoTest : public ::testing::Test {
 protected:
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(HttpClientStreamIoTest, DefaultConfigEnablesKeepAliveAndRetryPolicy) {

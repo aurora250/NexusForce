@@ -1,7 +1,7 @@
-#include <NeForce/core/async/atomic.hpp>
-#include <NeForce/core/async/mutex.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/container/array.hpp>
 #include <NeForce/core/exception/terminate.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <cstdio> // ::fflush
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <errhandlingapi.h>

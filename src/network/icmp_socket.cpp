@@ -313,7 +313,7 @@ vector<icmp_socket::traceroute_hop> icmp_socket::traceroute(const ip_address& de
 
 namespace {
     struct ping_op : enable_shared_from_this<ping_op> {
-        io_context* ctx;
+        reactor* ctx;
         icmp_socket* sock;
         ip_address dest;
         milliseconds timeout;
@@ -384,9 +384,9 @@ namespace {
 
         // Polls the socket on a short re-armed timer instead of registering an fd watch.
         // Raw ICMP sockets do not reliably support WSAEventSelect-style readiness
-        // notifications on Windows, and repeated add_fd/remove_fd races the io_context
+        // notifications on Windows, and repeated add_fd/remove_fd races the reactor
         // monitor thread. A bounded timer poll keeps completion deterministic on both
-        // platforms and reuses the io_context timer path exercised by dns_client.
+        // platforms and reuses the reactor timer path exercised by dns_client.
         void poll_step() {
             if (finished) {
                 return;
@@ -463,9 +463,8 @@ namespace {
     };
 } // namespace
 
-void icmp_socket::async_ping(io_context& ctx, const ip_address& dest, const milliseconds timeout,
-                             const uint16_t sequence, const void* data, const size_t data_len,
-                             function<void(error_code, ping_result)> handler) {
+void icmp_socket::async_ping(reactor& ctx, const ip_address& dest, const milliseconds timeout, const uint16_t sequence,
+                             const void* data, const size_t data_len, function<void(error_code, ping_result)> handler) {
     if (!dest.is_valid() || !dest.is_ipv4()) {
         ping_result r{};
         r.destination = dest;
@@ -499,8 +498,8 @@ void icmp_socket::async_ping(io_context& ctx, const ip_address& dest, const mill
     op->start();
 }
 
-void icmp_socket::async_ping(io_context& ctx, const ip_address& dest, const milliseconds timeout,
-                             const uint16_t sequence, const void* data, const size_t data_len, cancellation_slot& slot,
+void icmp_socket::async_ping(reactor& ctx, const ip_address& dest, const milliseconds timeout, const uint16_t sequence,
+                             const void* data, const size_t data_len, cancellation_slot& slot,
                              function<void(error_code, ping_result)> handler) {
     if (!dest.is_valid() || !dest.is_ipv4()) {
         ping_result r{};

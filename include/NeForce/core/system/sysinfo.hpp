@@ -9,7 +9,7 @@
  * 支持跨平台获取CPU、内存、操作系统版本等信息。
  */
 
-#include "NeForce/core/async/atomic.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/string/string.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

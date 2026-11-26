@@ -1,6 +1,6 @@
-#include <NeForce/core/async/future.hpp>
-#include <NeForce/core/async/packaged_task.hpp>
-#include <NeForce/core/async/virtual_thread.hpp>
+#include <NeForce/core/async/future/future.hpp>
+#include <NeForce/core/async/future/packaged_task.hpp>
+#include <NeForce/core/async/coroutine/virtual_thread.hpp>
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/core/exception/terminate.hpp>
 #include <NeForce/core/functional/function.hpp>

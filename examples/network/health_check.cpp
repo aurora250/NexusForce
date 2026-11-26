@@ -42,7 +42,7 @@ bool check_disk_space() {
 }
 
 int main() {
-    io_context context;
+    reactor context;
 
     http_server server(ports(8080u), context);
     auto& router = server.router();

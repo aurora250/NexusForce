@@ -8,7 +8,7 @@
 // in front of a loopback back-end.
 //
 // Run: NexusForceHttpServerBenchmark --benchmark_min_time=1s
-#include <NeForce/core/async/io_context.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/system/environment.hpp>
 #include <NeForce/network/http/http_server.hpp>
@@ -21,10 +21,10 @@ using namespace neforce;
 using namespace neforce::http;
 
 namespace {
-    using client_factory = function<unique_ptr<tcp_client_base>(io_context&)>;
+    using client_factory = function<unique_ptr<tcp_client_base>(reactor&)>;
 
     NEFORCE_NODISCARD client_factory make_plain_client_factory() {
-        return [](io_context& ctx) -> unique_ptr<tcp_client_base> { return make_unique<tcp_client>(ctx); };
+        return [](reactor& ctx) -> unique_ptr<tcp_client_base> { return make_unique<tcp_client>(ctx); };
     }
 
     NEFORCE_NODISCARD client_factory make_tls_client_factory(const bool tls12 = false,
@@ -38,7 +38,7 @@ namespace {
         if (tls12) {
             shared_ssl->enable_tls12_short_connection_acceleration();
         }
-        return [session_cache, shared_ssl](io_context& ctx) -> unique_ptr<tcp_client_base> {
+        return [session_cache, shared_ssl](reactor& ctx) -> unique_ptr<tcp_client_base> {
             auto client = make_unique<ssl_client>(ctx, shared_ssl->share());
             client->set_verify_peer(false);
             client->set_session_cache(session_cache);
@@ -156,7 +156,7 @@ namespace {
 
     void run_keep_alive_worker(const ports port, const client_factory& factory, const string& base_request,
                                const int64_t request_count, const size_t expected_body_size, worker_result& result) {
-        io_context ctx;
+        reactor ctx;
         result.latency_us.reserve(static_cast<size_t>(request_count));
 
         int64_t completed = 0;
@@ -218,7 +218,7 @@ namespace {
 
     void run_pipeline_worker(const ports port, const client_factory& factory, const string& request,
                              const int64_t request_count, const size_t expected_body_size, worker_result& result) {
-        io_context ctx;
+        reactor ctx;
         auto client = factory(ctx);
         if (!client->connect("127.0.0.1", port)) {
             result.failures = request_count;
@@ -260,7 +260,7 @@ namespace {
     void run_new_connection_worker(const ports port, const client_factory& factory, const string& request,
                                    const int64_t request_count, const size_t expected_body_size,
                                    worker_result& result) {
-        io_context ctx;
+        reactor ctx;
         result.latency_us.reserve(static_cast<size_t>(request_count));
 
         for (int64_t i = 0; i < request_count; ++i) {
@@ -471,7 +471,7 @@ namespace {
 
     void run_h2_worker(const ports port, const int64_t request_count, const size_t expected_body_size,
                        const int64_t concurrent_streams, worker_result& result) {
-        io_context ctx;
+        reactor ctx;
         ssl_context ssl(ssl_method::tls_client);
         ssl.set_alpn_protos({"h2"});
         ssl_client client(ctx, _NEFORCE move(ssl));
@@ -602,7 +602,7 @@ namespace {
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
         const auto body = make_shared<string>(static_cast<size_t>(max<int64_t>(0, payload_size)), 'x');
 
-        io_context server_ctx;
+        reactor server_ctx;
         unique_ptr<http_server> server;
         if (tls) {
             ssl_context ssl(ssl_method::tls_server);
@@ -726,7 +726,7 @@ namespace {
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
         const auto body = make_shared<string>(static_cast<size_t>(max<int64_t>(0, payload_size)), 'x');
 
-        io_context proxy_ctx;
+        reactor proxy_ctx;
         http_server proxy(ports(0), proxy_ctx, workers);
         proxy.max_keep_alive_requests = 1000000;
         auto proxy_filter = make_unique<reverse_proxy_filter>(proxy_ctx);
@@ -810,7 +810,7 @@ namespace {
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
         const auto body = make_shared<string>(static_cast<size_t>(max<int64_t>(0, payload_size)), 'x');
 
-        io_context backend_ctx;
+        reactor backend_ctx;
         unique_ptr<http_server> backend;
         if (backend_tls) {
             ssl_context ssl(ssl_method::tls_server);
@@ -836,7 +836,7 @@ namespace {
             return;
         }
 
-        io_context proxy_ctx;
+        reactor proxy_ctx;
         unique_ptr<http_server> proxy;
         if (frontend_tls) {
             ssl_context ssl(ssl_method::tls_server);
@@ -968,7 +968,7 @@ namespace {
                                 "NEXUSFORCE_BENCH_KEY");
             return;
         }
-        io_context server_ctx;
+        reactor server_ctx;
         http_server server(ports(0), server_ctx, _NEFORCE move(ssl), workers);
         server.h2_max_concurrent_streams = static_cast<uint32_t>(max<int64_t>(1, concurrent_streams));
         server.router().get("/bench", [body](http_request&, http_response& response) {

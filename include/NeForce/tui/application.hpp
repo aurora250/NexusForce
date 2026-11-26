@@ -8,9 +8,9 @@
  * 驱动主事件循环。
  */
 
-#include "NeForce/core/async/strand.hpp"
-#include "NeForce/core/system/console.hpp"
+#include "NeForce/core/async/execution/serial_executor.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/system/console.hpp"
 #include "NeForce/tui/dom/style.hpp"
 #include "NeForce/tui/keymap.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -188,8 +188,8 @@ public:
     NEFORCE_NODISCARD keymap* shortcuts() noexcept;
 
 private:
-    io_context ctx_;
-    strand render_strand_{ctx_};
+    reactor ctx_;
+    serial_executor render_strand_{ctx_};
     sys_console& console_{sys_console::instance()};
     unique_ptr<reconciler> reconiler_;
     unique_ptr<input_driver> input_;

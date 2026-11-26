@@ -150,7 +150,7 @@ public:
      * @param handler 完成回调 void(error_code)
      * @note 需要先完成 SSL 准备
      */
-    void async_handshake(io_context& ctx, function<void(error_code)> handler);
+    void async_handshake(reactor& ctx, function<void(error_code)> handler);
 
     /**
      * @brief 带取消槽的异步执行 SSL/TLS 握手
@@ -159,7 +159,7 @@ public:
      * @param handler 完成回调 void(error_code)
      * @note 需要先完成 SSL 准备
      */
-    void async_handshake(io_context& ctx, cancellation_slot& slot, function<void(error_code)> handler);
+    void async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler);
 
     /**
      * @brief 可调用对象的异步握手
@@ -168,7 +168,7 @@ public:
      * @param token 完成令牌
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_handshake(io_context& ctx, Token&& token) {
+    void async_handshake(reactor& ctx, Token&& token) {
         async_handshake(ctx, function<void(error_code)>(forward<Token>(token)));
     }
 
@@ -177,7 +177,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @return 异步操作结果
      */
-    future<void> async_handshake(io_context& ctx, use_future_t /*unused*/) {
+    future<void> async_handshake(reactor& ctx, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code)> result(use_future);
         async_handshake(ctx, function<void(error_code)>(result.get_handler()));
         return result.get();
@@ -187,7 +187,7 @@ public:
      * @brief detached 异步握手
      * @param ctx 异步 I/O 执行上下文
      */
-    void async_handshake(io_context& ctx, detached_t /*unused*/) {
+    void async_handshake(reactor& ctx, detached_t /*unused*/) {
         async_handshake(ctx, function<void(error_code)>([](error_code) {}));
     }
 
@@ -197,7 +197,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @return 可协程等待的结果
      */
-    awaitable<error_code> async_handshake(io_context& ctx, use_awaitable_t /*unused*/) {
+    awaitable<error_code> async_handshake(reactor& ctx, use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code)> result(use_awaitable);
         async_handshake(ctx, function<void(error_code)>(result.get_handler()));
         return result.get();
@@ -240,7 +240,7 @@ public:
      * @param buffer 接收缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) override;
+    void async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) override;
 
     /**
      * @brief 带取消槽的异步读取解密数据
@@ -249,7 +249,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+    void async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                     function<void(error_code, size_t)> handler) override;
 
     /**
@@ -258,8 +258,7 @@ public:
      * @param buffer 发送缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer,
-                     function<void(error_code, size_t)> handler) override;
+    void async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) override;
 
     /**
      * @brief 带取消槽的异步写入加密数据
@@ -268,7 +267,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+    void async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                      function<void(error_code, size_t)> handler) override;
 
     /**

@@ -1,10 +1,10 @@
-#include <NeForce/core/async/atomic.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/temp_file.hpp>
 #include <NeForce/core/numeric/random.hpp>
 #include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/process.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/time/clocks.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 

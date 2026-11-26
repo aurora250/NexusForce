@@ -9,7 +9,7 @@
  * - 客户端证书验证
  */
 
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>

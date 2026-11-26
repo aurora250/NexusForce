@@ -449,7 +449,7 @@ class HttpServerIntegrationTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(HttpServerIntegrationTest, ServerPortConfiguration) {
@@ -949,7 +949,7 @@ class HttpUpgradeIntegrationTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(HttpUpgradeIntegrationTest, RegisterCustomUpgradeHandler) {
@@ -1316,7 +1316,7 @@ class ReverseProxyIntegrationTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(ReverseProxyIntegrationTest, PathPrefixMatching) {
@@ -1334,7 +1334,7 @@ TEST_F(ReverseProxyIntegrationTest, PathPrefixMatching) {
 }
 
 TEST_F(ReverseProxyIntegrationTest, ReusesBackendConnectionForMultipleRequests) {
-    io_context backend_ctx;
+    reactor backend_ctx;
     http_server backend(ports(0), backend_ctx, 1);
     backend.max_keep_alive_requests = 0;
     backend.router().get("/bench", [](http_request&, http_response& res) {
@@ -1343,14 +1343,14 @@ TEST_F(ReverseProxyIntegrationTest, ReusesBackendConnectionForMultipleRequests) 
     });
     ASSERT_TRUE(backend.start());
 
-    io_context proxy_ctx;
+    reactor proxy_ctx;
     http_server proxy(ports(0), proxy_ctx, 1);
     auto proxy_filter = make_unique<reverse_proxy_filter>(proxy_ctx, "127.0.0.1", backend.port());
     auto* proxy_filter_ptr = proxy_filter.get();
     proxy.router().use(move(proxy_filter));
     ASSERT_TRUE(proxy.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     http_client client(client_ctx);
     const string url = "http://127.0.0.1:" + to_string(proxy.port().value()) + "/bench";
     for (int i = 0; i < 4; ++i) {
@@ -1366,7 +1366,7 @@ TEST_F(ReverseProxyIntegrationTest, ReusesBackendConnectionForMultipleRequests) 
 }
 
 TEST_F(ReverseProxyIntegrationTest, RawResponsePassthroughPreservesBodyAndConnection) {
-    io_context backend_ctx;
+    reactor backend_ctx;
     http_server backend(ports(0), backend_ctx, 1);
     backend.max_keep_alive_requests = 0;
     backend.router().get("/raw", [](http_request&, http_response& res) {
@@ -1377,7 +1377,7 @@ TEST_F(ReverseProxyIntegrationTest, RawResponsePassthroughPreservesBodyAndConnec
     });
     ASSERT_TRUE(backend.start());
 
-    io_context proxy_ctx;
+    reactor proxy_ctx;
     http_server proxy(ports(0), proxy_ctx, 1);
     auto proxy_filter = make_unique<reverse_proxy_filter>(proxy_ctx, "127.0.0.1", backend.port());
     auto* proxy_filter_ptr = proxy_filter.get();
@@ -1386,7 +1386,7 @@ TEST_F(ReverseProxyIntegrationTest, RawResponsePassthroughPreservesBodyAndConnec
     proxy.router().use(move(proxy_filter));
     ASSERT_TRUE(proxy.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     http_client client(client_ctx);
     const string url = "http://127.0.0.1:" + to_string(proxy.port().value()) + "/raw";
     for (int i = 0; i < 4; ++i) {
@@ -1405,7 +1405,7 @@ TEST_F(ReverseProxyIntegrationTest, RawResponsePassthroughPreservesBodyAndConnec
 
 
 TEST_F(ReverseProxyIntegrationTest, AsyncBackendConcurrentDirect) {
-    io_context backend_ctx;
+    reactor backend_ctx;
     http_server backend(ports(0), backend_ctx, 4);
     backend.enable_async_http1 = true;
     backend.max_keep_alive_requests = 0;
@@ -1420,7 +1420,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncBackendConcurrentDirect) {
     atomic<int> failures{0};
     for (int i = 0; i < 8; ++i) {
         clients.emplace_back([url, &failures] {
-            io_context client_ctx;
+            reactor client_ctx;
             http_client client(client_ctx);
             for (int j = 0; j < 200; ++j) {
                 auto response = client.get(url);
@@ -1439,7 +1439,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncBackendConcurrentDirect) {
 }
 
 TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsKeepAlive) {
-    io_context backend_ctx;
+    reactor backend_ctx;
     http_server backend(ports(0), backend_ctx, 1);
     backend.max_keep_alive_requests = 0;
     backend.router().get("/async", [](http_request&, http_response& res) {
@@ -1450,7 +1450,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsKeepAlive) {
     });
     ASSERT_TRUE(backend.start());
 
-    io_context proxy_ctx;
+    reactor proxy_ctx;
     http_server proxy(ports(0), proxy_ctx, 1);
     proxy.enable_async_http1 = true;
     auto proxy_filter = make_unique<reverse_proxy_filter>(proxy_ctx, "127.0.0.1", backend.port());
@@ -1459,7 +1459,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsKeepAlive) {
     proxy.router().use(move(proxy_filter));
     ASSERT_TRUE(proxy.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     http_client client(client_ctx);
     const string url = "http://127.0.0.1:" + to_string(proxy.port().value()) + "/async";
     for (int i = 0; i < 4; ++i) {
@@ -1484,7 +1484,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsKeepAlive) {
 
 
 TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyConcurrentClients) {
-    io_context backend_ctx;
+    reactor backend_ctx;
     http_server backend(ports(0), backend_ctx, 4);
     backend.enable_async_http1 = true;
     backend.max_keep_alive_requests = 0;
@@ -1495,7 +1495,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyConcurrentClients) {
     });
     ASSERT_TRUE(backend.start());
 
-    io_context proxy_ctx;
+    reactor proxy_ctx;
     http_server proxy(ports(0), proxy_ctx, 4);
     proxy.enable_async_http1 = true;
     proxy.max_keep_alive_requests = 0;
@@ -1511,7 +1511,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyConcurrentClients) {
     atomic<int> failures{0};
     for (int i = 0; i < 8; ++i) {
         clients.emplace_back([url, &failures] {
-            io_context client_ctx;
+            reactor client_ctx;
             http_client client(client_ctx);
             for (int j = 0; j < 200; ++j) {
                 auto response = client.get(url);
@@ -1532,7 +1532,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyConcurrentClients) {
 }
 
 TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsPostBodyAndRawResponse) {
-    io_context backend_ctx;
+    reactor backend_ctx;
     http_server backend(ports(0), backend_ctx, 1);
     backend.max_keep_alive_requests = 0;
     backend.router().post("/echo", [](http_request& req, http_response& res) {
@@ -1542,7 +1542,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsPostBodyAndRawRespon
     });
     ASSERT_TRUE(backend.start());
 
-    io_context proxy_ctx;
+    reactor proxy_ctx;
     http_server proxy(ports(0), proxy_ctx, 1);
     proxy.enable_async_http1 = true;
     auto proxy_filter = make_unique<reverse_proxy_filter>(proxy_ctx, "127.0.0.1", backend.port());
@@ -1551,7 +1551,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsPostBodyAndRawRespon
     proxy.router().use(move(proxy_filter));
     ASSERT_TRUE(proxy.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     http_client client(client_ctx);
     const string url = "http://127.0.0.1:" + to_string(proxy.port().value()) + "/echo";
     for (int i = 0; i < 3; ++i) {
@@ -1569,7 +1569,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsPostBodyAndRawRespon
 }
 
 TEST_F(ReverseProxyIntegrationTest, DirectBackendBypassesNetwork) {
-    io_context proxy_ctx;
+    reactor proxy_ctx;
     http_server proxy(ports(0), proxy_ctx, 1);
     auto proxy_filter = make_unique<reverse_proxy_filter>(proxy_ctx);
     proxy_filter->direct_backend = [](http_request&, http_response& response) {
@@ -1581,7 +1581,7 @@ TEST_F(ReverseProxyIntegrationTest, DirectBackendBypassesNetwork) {
     proxy.router().use(move(proxy_filter));
     ASSERT_TRUE(proxy.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     http_client client(client_ctx);
     const string url = "http://127.0.0.1:" + to_string(proxy.port().value()) + "/direct";
     auto response = client.get(url);
@@ -1953,7 +1953,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(H2TlsIntegrationTest, H2AlpnNegotiationServerClient) {
@@ -1973,10 +1973,10 @@ TEST_F(H2TlsIntegrationTest, H2AlpnNegotiationServerClient) {
     ssl_context client_ctx(ssl_method::tls_client);
     client_ctx.set_alpn_protos({"h2"});
 
-    // The client gets its own io_context: the server occupies ctx_'s first worker thread
+    // The client gets its own reactor: the server occupies ctx_'s first worker thread
     // with its accept loop, and sharing one context between the two ends made the client's
     // TLS connect fail every time.
-    io_context client_ioc;
+    reactor client_ioc;
     ssl_client client(client_ioc, move(client_ctx));
     client.set_verify_peer(false);
     // connect() performs the TLS handshake as well, so a failure here is a real defect
@@ -2011,7 +2011,7 @@ TEST_F(H2TlsIntegrationTest, Http11AlpnFallback) {
     client_ctx.set_alpn_protos({"http/1.1"});
 
     // Own context for the client, for the same reason as above.
-    io_context client_ioc;
+    reactor client_ioc;
     ssl_client client(client_ioc, move(client_ctx));
     client.set_verify_peer(false);
     // ip_address::to_string() renders "address:port" (see ip_address.hpp), so it must not be fed
@@ -2047,8 +2047,8 @@ class HttpClientLocalServerIntegration : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context server_ctx_;
-    io_context client_ctx_;
+    reactor server_ctx_;
+    reactor client_ctx_;
 };
 
 TEST_F(HttpClientLocalServerIntegration, SyncRequestRoundtrip) {
@@ -2145,7 +2145,7 @@ protected:
         return string(data.begin(), data.end());
     }
 
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(HttpServerStatusIntegration, UnsupportedHttpVersionReturns505) {
@@ -2154,7 +2154,7 @@ TEST_F(HttpServerStatusIntegration, UnsupportedHttpVersionReturns505) {
     server.router().get("/", [](http_request&, http_response& res) { res.status = http_status::ok; });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("GET / HTTP/9.9\r\nHost: test\r\nConnection: close\r\n\r\n"));
@@ -2171,7 +2171,7 @@ TEST_F(HttpServerStatusIntegration, TooManyHeadersReturns431) {
     server.router().get("/", [](http_request&, http_response& res) { res.status = http_status::ok; });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("GET / HTTP/1.1\r\nHost: test\r\nX-A: 1\r\nX-B: 2\r\nConnection: close\r\n\r\n"));
@@ -2188,7 +2188,7 @@ TEST_F(HttpServerStatusIntegration, OversizedHeadersReturns431) {
     server.router().get("/", [](http_request&, http_response& res) { res.status = http_status::ok; });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("GET / HTTP/1.1\r\nHost: test\r\nX-Pad: "
@@ -2205,7 +2205,7 @@ TEST_F(HttpServerStatusIntegration, UnsupportedExpectReturns417) {
     server.router().post("/", [](http_request&, http_response& res) { res.status = http_status::ok; });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("POST / HTTP/1.1\r\nHost: test\r\nExpect: something\r\nContent-Length: 0\r\n"
@@ -2223,7 +2223,7 @@ TEST_F(HttpServerStatusIntegration, OversizedBodyReturns413) {
     server.router().post("/", [](http_request&, http_response& res) { res.status = http_status::ok; });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("POST / HTTP/1.1\r\nHost: test\r\nContent-Length: 10\r\n"
@@ -2243,7 +2243,7 @@ TEST_F(HttpServerStatusIntegration, ExpectContinueSendsInterimResponse) {
     });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("POST /echo HTTP/1.1\r\nHost: test\r\nExpect: 100-continue\r\n"
@@ -2273,7 +2273,7 @@ TEST_F(HttpServerStatusIntegration, NoContentResponseHasNoBody) {
     });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("GET /empty HTTP/1.1\r\nHost: test\r\nConnection: close\r\n\r\n"));
@@ -2300,7 +2300,7 @@ TEST_F(HttpServerStatusIntegration, LazySessionIsCreatedOnlyWhenAccessed) {
     });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     http_client client(client_ctx);
     const string base_url = "http://127.0.0.1:" + to_string(port.value());
 
@@ -2327,7 +2327,7 @@ TEST_F(HttpServerStatusIntegration, SequentialNewConnectionsAreAcceptedPromptly)
 
     const auto begin = steady_clock::now();
     for (int i = 0; i < 8; ++i) {
-        io_context client_ctx;
+        reactor client_ctx;
         http_client client(client_ctx);
         auto response = client.get("http://127.0.0.1:" + to_string(port.value()) + "/ping");
         ASSERT_TRUE(response.is_success());
@@ -2348,7 +2348,7 @@ TEST_F(HttpServerStatusIntegration, PipelinedRequestsAreAnsweredInOneConnection)
     });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     const string request = "GET /ping HTTP/1.1\r\nHost: test\r\nConnection: keep-alive\r\n\r\n";
@@ -2378,7 +2378,7 @@ TEST_F(HttpServerStatusIntegration, HeadResponseHasNoBody) {
     });
     ASSERT_TRUE(server.start());
 
-    io_context client_ctx;
+    reactor client_ctx;
     tcp_client client(client_ctx);
     ASSERT_TRUE(client.connect("127.0.0.1", port));
     ASSERT_TRUE(client.send_all("HEAD /head HTTP/1.1\r\nHost: test\r\nConnection: close\r\n\r\n"));

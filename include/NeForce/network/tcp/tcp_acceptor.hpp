@@ -118,11 +118,9 @@ public:
      * @brief 异步接受客户端连接
      * @param ctx 异步 I/O 执行上下文
      * @param handler 完成回调 void(error_code, tcp_socket)
-     *
-     * 异步等待新连接。新连接到达时 handler 在 io_context::run() 线程中执行。
-     * acceptor 必须是已打开且处于监听状态。
+     * @note acceptor 必须已打开且处于监听状态
      */
-    void async_accept(io_context& ctx, function<void(error_code, tcp_socket)> handler);
+    void async_accept(reactor& ctx, function<void(error_code, tcp_socket)> handler);
 
     /**
      * @brief 带取消槽的异步接受连接
@@ -130,7 +128,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, tcp_socket)
      */
-    void async_accept(io_context& ctx, cancellation_slot& slot, function<void(error_code, tcp_socket)> handler);
+    void async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, tcp_socket)> handler);
 
     /**
      * @brief 异步接受任意可调用对象
@@ -139,7 +137,7 @@ public:
      * @param token 完成令牌
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, tcp_socket)>>, int> = 0>
-    void async_accept(io_context& ctx, Token&& token) {
+    void async_accept(reactor& ctx, Token&& token) {
         async_accept(ctx, function<void(error_code, tcp_socket)>(forward<Token>(token)));
     }
 
@@ -148,7 +146,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @return 已连接的 socket
      */
-    future<tcp_socket> async_accept(io_context& ctx, use_future_t /*unused*/) {
+    future<tcp_socket> async_accept(reactor& ctx, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code, tcp_socket)> result(use_future);
         async_accept(ctx, function<void(error_code, tcp_socket)>(result.get_handler()));
         return result.get();
@@ -158,7 +156,7 @@ public:
      * @brief detached 异步接受
      * @param ctx 异步 I/O 执行上下文
      */
-    virtual void async_accept(io_context& ctx, detached_t /*unused*/) {
+    virtual void async_accept(reactor& ctx, detached_t /*unused*/) {
         async_accept(ctx, function<void(error_code, tcp_socket)>([](error_code, tcp_socket) {}));
     }
 
@@ -168,7 +166,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @return 协程等待结果
      */
-    awaitable<error_code, tcp_socket> async_accept(io_context& ctx, use_awaitable_t /*unused*/) {
+    awaitable<error_code, tcp_socket> async_accept(reactor& ctx, use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code, tcp_socket)> result(use_awaitable);
         async_accept(ctx, function<void(error_code, tcp_socket)>(result.get_handler()));
         return result.get();

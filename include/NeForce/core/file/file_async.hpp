@@ -5,11 +5,11 @@
  * @file file_async.hpp
  * @brief 异步文件I/O操作类
  *
- * 提供通过 io_context 驱动的异步文件读写操作。
+ * 提供通过 reactor 驱动的异步文件读写操作。
  */
 
-#include "NeForce/core/async/cancellation_slot.hpp"
-#include "NeForce/core/async/io_context.hpp"
+#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/exception/error_code.hpp"
 #include "NeForce/core/file/file_constants.hpp"
 #include "NeForce/core/string/string.hpp"
@@ -25,7 +25,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * @class file_async
  * @brief 文件异步I/O管理类
  *
- * 提供对文件句柄的异步读写操作，由 io_context 事件循环驱动。
+ * 提供对文件句柄的异步读写操作，由 reactor 事件循环驱动。
  *
  * @note 不持有文件句柄所有权，句柄生命周期由调用方保证。
  * @note Windows 上只有以 file_attri::overlapped 打开的句柄才会真正异步
@@ -40,17 +40,17 @@ private:
     struct state;
 
     native_handle_type handle_;
-    io_context* ctx_{nullptr};
+    reactor* ctx_{nullptr};
     unique_ptr<state> state_; ///< IO 异步状态
 
-    void ensure_state(io_context& ctx);
+    void ensure_state(reactor& ctx);
     void release_binding() noexcept;
     bool complete_state(state& state, void* ov, error_code ec, size_type bytes);
 
-    void do_async_read(io_context& ctx, string& buffer, size_type size, difference_type offset, cancellation_slot* slot,
+    void do_async_read(reactor& ctx, string& buffer, size_type size, difference_type offset, cancellation_slot* slot,
                        function<void(error_code, size_type)> handler);
 
-    void do_async_write(io_context& ctx, string data, size_type size, difference_type offset, cancellation_slot* slot,
+    void do_async_write(reactor& ctx, string data, size_type size, difference_type offset, cancellation_slot* slot,
                         function<void(error_code, size_type)> handler);
 
 public:
@@ -88,7 +88,7 @@ public:
      * @param size 要读取的字节数
      * @param handler 完成回调 void(error_code, size_type bytes_read)
      */
-    void async_read(io_context& ctx, string& buffer, size_type size, function<void(error_code, size_type)> handler) {
+    void async_read(reactor& ctx, string& buffer, size_type size, function<void(error_code, size_type)> handler) {
         do_async_read(ctx, buffer, size, -1, nullptr, move(handler));
     }
 
@@ -100,7 +100,7 @@ public:
      * @param offset 文件偏移量，-1 使用当前位置
      * @param handler 完成回调 void(error_code, size_type bytes_read)
      */
-    void async_read(io_context& ctx, string& buffer, size_type size, difference_type offset,
+    void async_read(reactor& ctx, string& buffer, size_type size, difference_type offset,
                     function<void(error_code, size_type)> handler) {
         do_async_read(ctx, buffer, size, offset, nullptr, move(handler));
     }
@@ -113,7 +113,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_type bytes_read)
      */
-    void async_read(io_context& ctx, string& buffer, size_type size, cancellation_slot& slot,
+    void async_read(reactor& ctx, string& buffer, size_type size, cancellation_slot& slot,
                     function<void(error_code, size_type)> handler) {
         do_async_read(ctx, buffer, size, -1, &slot, move(handler));
     }
@@ -127,7 +127,7 @@ public:
      *
      * 数据被内部拷贝，调用者可以立即释放。
      */
-    void async_write(io_context& ctx, string data, size_type size, function<void(error_code, size_type)> handler) {
+    void async_write(reactor& ctx, string data, size_type size, function<void(error_code, size_type)> handler) {
         do_async_write(ctx, move(data), size, -1, nullptr, move(handler));
     }
 
@@ -139,7 +139,7 @@ public:
      * @param offset 文件偏移量，-1 使用当前位置
      * @param handler 完成回调 void(error_code, size_type bytes_written)
      */
-    void async_write(io_context& ctx, string data, size_type size, difference_type offset,
+    void async_write(reactor& ctx, string data, size_type size, difference_type offset,
                      function<void(error_code, size_type)> handler) {
         do_async_write(ctx, move(data), size, offset, nullptr, move(handler));
     }
@@ -152,7 +152,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_type bytes_written)
      */
-    void async_write(io_context& ctx, string data, size_type size, cancellation_slot& slot,
+    void async_write(reactor& ctx, string data, size_type size, cancellation_slot& slot,
                      function<void(error_code, size_type)> handler) {
         do_async_write(ctx, move(data), size, -1, &slot, move(handler));
     }

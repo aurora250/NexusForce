@@ -19,9 +19,9 @@
  * - 认证授权
  */
 
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/time/duration.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/core/utility/optional.hpp"

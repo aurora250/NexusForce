@@ -99,7 +99,7 @@ int application::run() {
     }
 
     {
-        io_context::work guard{ctx_};
+        reactor::work guard{ctx_};
         ctx_.run();
     }
 

@@ -6,7 +6,7 @@
  * @brief HTTP 响应缓存与缓存过滤器
  */
 
-#include "NeForce/core/async/shared_mutex.hpp"
+#include "NeForce/core/sync/shared_mutex.hpp"
 #include "NeForce/network/http/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__

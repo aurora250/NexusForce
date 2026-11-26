@@ -9,8 +9,8 @@
  * 生命周期管理和查询功能。
  */
 
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/system/dynamic_library.hpp"
 #include "NeForce/plugin/plugin_entry.hpp"
 NEFORCE_BEGIN_NAMESPACE__

@@ -6,7 +6,7 @@
  * @brief 异步 I/O 缓冲区抽象
  *
  * 提供 scatter-gather 缓冲区序列和自适应扩容的动态缓冲区。
- * 与 io_context 驱动的异步 I/O 操作配合使用。
+ * 与 reactor 驱动的异步 I/O 操作配合使用。
  */
 
 #include "NeForce/core/container/vector.hpp"

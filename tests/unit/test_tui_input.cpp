@@ -1,6 +1,6 @@
-#include <NeForce/core/async/io_context.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/system/console.hpp>
-#include <NeForce/core/async/strand.hpp>
+#include <NeForce/core/async/execution/serial_executor.hpp>
 #include <NeForce/tui/component/text_input.hpp>
 #include <NeForce/tui/dom/element.hpp>
 #include <NeForce/tui/dom/layout.hpp>
@@ -505,12 +505,12 @@ TEST(TuiFocusManagerTest, ValidateFocusClearsRemovedComponent) {
 
 
 TEST(TuiTextInputPasteTest, PasteInsertsWholeTextAtCursor) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     struct owner : component<> {
         element render() override { return element::empty(); }
-        void bind(strand& st, io_context& c) {
+        void bind(serial_executor& st, reactor& c) {
             strand_ = &st;
             ctx_ = &c;
         }
@@ -537,12 +537,12 @@ TEST(TuiTextInputPasteTest, PasteInsertsWholeTextAtCursor) {
 
 
 TEST(TuiTextInputCursorTest, CaretFollowsWrappedLine) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     struct owner : component<> {
         element render() override { return element::empty(); }
-        void bind(strand& st, io_context& c) {
+        void bind(serial_executor& st, reactor& c) {
             strand_ = &st;
             ctx_ = &c;
         }

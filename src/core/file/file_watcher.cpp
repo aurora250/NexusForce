@@ -1,6 +1,4 @@
-#include <NeForce/core/async/atomic.hpp>
-#include <NeForce/core/async/mutex.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/container/flat_unordered_map.hpp>
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/exception/system_exception.hpp>
@@ -8,6 +6,8 @@
 #include <NeForce/core/file/file_watcher.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/config/windef.hpp>
 #    include <WinBase.h>

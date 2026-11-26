@@ -1,11 +1,11 @@
 #include <NeForce/core/exception/crash_dump.hpp>
-#include <NeForce/core/async/atomic.hpp>
-#include <NeForce/core/async/mutex.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/exception/exception_ptr.hpp>
 #include <NeForce/core/exception/terminate.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <exception>
 #include "crash_dump_native.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS

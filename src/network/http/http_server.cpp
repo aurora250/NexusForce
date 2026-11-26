@@ -539,7 +539,7 @@ namespace {
 
 class async_http1_session final : public enable_shared_from_this<async_http1_session> {
 public:
-    async_http1_session(http_server& server, unique_ptr<tcp_socket> socket, io_context& ctx) :
+    async_http1_session(http_server& server, unique_ptr<tcp_socket> socket, reactor& ctx) :
     server_(server),
     socket_(move(socket)),
     ctx_(&ctx) {
@@ -781,7 +781,7 @@ private:
 
     http_server& server_;
     unique_ptr<tcp_socket> socket_;
-    io_context* ctx_;
+    reactor* ctx_;
     vector<char> read_buffer_;
     string pending_;
     string write_data_;
@@ -1169,7 +1169,7 @@ http_response http_server::handle_request_with_forward(http_request& request) {
     return error_response;
 }
 
-http_server::http_server(ports port, io_context& ioc, size_t worker_count) :
+http_server::http_server(ports port, reactor& ioc, size_t worker_count) :
 ctx_(&ioc),
 server_(make_unique<tcp_server>(port, ioc, worker_count)) {
     server_->set_client_handler([this](unique_ptr<tcp_socket> sock) { this->handle_client(move(sock)); });
@@ -1217,7 +1217,7 @@ server_(make_unique<tcp_server>(port, ioc, worker_count)) {
         }
         conn->send_response(1, resp_headers, h2_resp.body_view(), true);
 
-        // Keep connection alive to prevent premature destruction of I/O callbacks on io_context pool threads
+        // Keep connection alive to prevent premature destruction of I/O callbacks on reactor pool threads
         {
             lock<mutex> lk(h2c_mutex_);
             h2_connections_.push_back(move(conn));
@@ -1227,7 +1227,7 @@ server_(make_unique<tcp_server>(port, ioc, worker_count)) {
     });
 }
 
-http_server::http_server(ports port, io_context& ioc, ssl_context ctx, size_t worker_count) :
+http_server::http_server(ports port, reactor& ioc, ssl_context ctx, size_t worker_count) :
 ctx_(&ioc),
 server_(make_unique<ssl_server>(port, ioc, worker_count)) {
     auto* ssl_srv = dynamic_cast<ssl_server*>(server_.get());

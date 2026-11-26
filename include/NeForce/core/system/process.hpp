@@ -8,13 +8,13 @@
  * 此文件提供了进程创建、管理和监控功能。
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/thread.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/container/map.hpp"
 #include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/file/path.hpp"
 #include "NeForce/core/string/string_view.hpp"
 #include "NeForce/core/system/pipe.hpp"
+#include "NeForce/core/thread/thread.hpp"
 #include "NeForce/core/utility/optional.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

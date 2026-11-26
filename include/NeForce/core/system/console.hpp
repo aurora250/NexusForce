@@ -6,9 +6,9 @@
  * @brief 控制台输入输出工具
  */
 
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/exception/system_exception.hpp"
 #include "NeForce/core/string/string_builder.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/time/duration.hpp"
 #include "NeForce/core/utility/color.hpp"
 NEFORCE_BEGIN_NAMESPACE__

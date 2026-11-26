@@ -1,14 +1,14 @@
 #include <NeForce/core/algorithm/remove.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
+#include <NeForce/core/container/flat_unordered_map.hpp>
 #include <NeForce/core/exception/terminate.hpp>
+#include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/sync/condition_variable.hpp>
+#include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/sync/waitable_event.hpp>
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/core/system/signal.hpp>
-#include <NeForce/core/async/atomic.hpp>
-#include <NeForce/core/async/condition_variable.hpp>
-#include <NeForce/core/async/mutex.hpp>
-#include <NeForce/core/async/thread.hpp>
-#include <NeForce/core/container/flat_unordered_map.hpp>
-#include <NeForce/core/time/clocks.hpp>
-#include <NeForce/core/async/waitable_event.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <windef.h>
 #    include <WinBase.h>
@@ -579,7 +579,7 @@ void system_signal::process_notification(const notification& value, void* contex
             printcln(color::red(), "Force exit triggered.");
             impl_->force_exit_ = true;
             terminate();
-            break;
+            unreachable();
     }
 }
 
@@ -1003,7 +1003,7 @@ bool system_signal::block_signals(const vector<signal>& signals_to_block) {
 #ifdef NEFORCE_PLATFORM_LINUX
     ::sigset_t mask;
     sigemptyset(&mask);
-    for (auto ev: signals_to_block) {
+    for (const auto ev: signals_to_block) {
         const int sig = signal_number(ev);
         if (sig > 0 && sig < NSIG) {
             sigaddset(&mask, sig);
@@ -1020,7 +1020,7 @@ bool system_signal::unblock_signals(const vector<signal>& signals_to_unblock) {
 #ifdef NEFORCE_PLATFORM_LINUX
     ::sigset_t mask;
     sigemptyset(&mask);
-    for (auto ev: signals_to_unblock) {
+    for (const auto ev: signals_to_unblock) {
         const int sig = signal_number(ev);
         if (sig > 0 && sig < NSIG) {
             sigaddset(&mask, sig);

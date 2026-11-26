@@ -282,8 +282,8 @@ private:
     tls_mode tls_mode_ = tls_mode::none; ///< TLS模式
     bool tls_active_ = false;            ///< TLS是否已激活
 
-    ssl_stream ssl_;           ///< SSL流对象
-    io_context* ctx_{nullptr}; ///< 异步 I/O 执行上下文
+    ssl_stream ssl_;        ///< SSL流对象
+    reactor* ctx_{nullptr}; ///< 异步 I/O 执行上下文
 
     ssize_t raw_send(const char* data, size_t len);
     ssize_t raw_recv(char* buf, size_t len);
@@ -412,7 +412,7 @@ public:
      * @param sni_hostname SNI主机名
      * @param handler 完成回调 void(error_code)
      */
-    void async_connect(io_context& ioc, const ip_address& addr, const string& domain, tls_mode mode,
+    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
                        const ssl_context* ssl_ctx, const string& sni_hostname, function<void(error_code)> handler);
 
     /**
@@ -426,7 +426,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code)
      */
-    void async_connect(io_context& ioc, const ip_address& addr, const string& domain, tls_mode mode,
+    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
                        const ssl_context* ssl_ctx, const string& sni_hostname, cancellation_slot& slot,
                        function<void(error_code)> handler);
 
@@ -442,7 +442,7 @@ public:
      * @tparam Token 可调用对象类型，需满足 void(error_code) 签名
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_connect(io_context& ioc, const ip_address& addr, const string& domain, tls_mode mode,
+    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
                        const ssl_context* ssl_ctx, const string& sni_hostname, Token&& token) {
         async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname,
                       function<void(error_code)>(forward<Token>(token)));
@@ -458,7 +458,7 @@ public:
      * @param sni_hostname SNI主机名
      * @return 异步操作结果
      */
-    future<void> async_connect(io_context& ioc, const ip_address& addr, const string& domain, tls_mode mode,
+    future<void> async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
                                const ssl_context* ssl_ctx, const string& sni_hostname, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code)> result(use_future);
         async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname, function<void(error_code)>(result.get_handler()));
@@ -474,7 +474,7 @@ public:
      * @param ssl_ctx SSL上下文（mode != none时必须提供）
      * @param sni_hostname SNI主机名
      */
-    void async_connect(io_context& ioc, const ip_address& addr, const string& domain, tls_mode mode,
+    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
                        const ssl_context* ssl_ctx, const string& sni_hostname, detached_t /*unused*/) {
         async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname, function<void(error_code)>([](error_code) {}));
     }
@@ -490,7 +490,7 @@ public:
      * @param sni_hostname SNI主机名
      * @return 可协程等待的结果
      */
-    awaitable<error_code> async_connect(io_context& ioc, const ip_address& addr, const string& domain, tls_mode mode,
+    awaitable<error_code> async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
                                         const ssl_context* ssl_ctx, const string& sni_hostname,
                                         use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code)> result(use_awaitable);

@@ -6,25 +6,26 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/zlib_compress.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/zstd_compress.cpp
 
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/async_compose.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/async_stream.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/condition_variable.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/futex.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/heap_timer.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io_context.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/lazy_thread.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/mutex.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/named_mutex.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/notification.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/process_watcher.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/semaphore.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/this_thread.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/thread.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/thread_exit_notifier.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/thread_exit_register.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/thread_pool.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/timer_scheduler.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/virtual_thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/compose.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/stream.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/condition_variable.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/futex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/heap_timer.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/runtime.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/reactor.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/lazy_thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/mutex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/named_mutex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/notification.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/system/process_watcher.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/semaphore.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/this_thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_notifier.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_register.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/thread_pool.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/timer_scheduler.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/virtual_thread.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base32.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/percent.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base64.cpp
@@ -112,7 +113,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/signal.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/stacktrace.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/sysinfo.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/waitable_event.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/waitable_event.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/time/clocks.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/time/datetime.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/typeinfo/check_type.cpp

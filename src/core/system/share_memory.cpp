@@ -13,7 +13,7 @@
 #    endif
 #endif
 #ifdef NEFORCE_PLATFORM_POSIX
-#    include <NeForce/core/async/atomic_base.hpp>
+#    include <NeForce/core/atomic/atomic_base.hpp>
 #    include <NeForce/core/exception/error_code.hpp>
 #    include <cstddef>
 #    include <fcntl.h>

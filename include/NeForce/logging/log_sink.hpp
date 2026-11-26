@@ -10,8 +10,8 @@
  * - syslog_sink: 系统日志输出
  */
 
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/time/datetime.hpp"
 #include "NeForce/core/utility/color.hpp"
 #include "NeForce/logging/log_event.hpp"

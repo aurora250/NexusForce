@@ -9,7 +9,7 @@
  */
 
 #include <typeinfo>
-#include "NeForce/core/async/atomic.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/exception/exception.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -119,7 +119,10 @@ public:
      * @brief 重新抛出异常
      * @note 通过虚函数按原始动态类型抛出
      */
-    NEFORCE_NORETURN void rethrow() const override { exception_->rethrow(); }
+    NEFORCE_NORETURN void rethrow() const override {
+        exception_->rethrow();
+        unreachable();
+    }
 
     /**
      * @brief 获取异常类型信息

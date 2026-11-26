@@ -6,7 +6,7 @@
 // gRPC frames over HTTP/1.1 through http_client.
 //
 // Run: NexusForceHttpProtocolBenchmark --benchmark_min_time=1s
-#include <NeForce/core/async/io_context.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/grpc.hpp>
 #include <NeForce/network/http/http2_connection.hpp>
@@ -246,7 +246,7 @@ namespace {
                                  const int64_t server_threads, const int64_t pipeline_depth) {
         const auto clients = static_cast<size_t>(max<int64_t>(1, client_count));
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
-        io_context server_ctx;
+        reactor server_ctx;
         http_server server(ports(0), server_ctx, workers);
         server.max_keep_alive_requests = 0;
         auto& ws = server.websocket();
@@ -322,7 +322,7 @@ namespace {
 
     void run_http_client_worker(const ports port, const size_t payload_size, const uint32_t count,
                                 worker_result& result) {
-        io_context client_ctx;
+        reactor client_ctx;
         http_client client(client_ctx);
         const string url = "http://127.0.0.1:" + to_string(port.value()) + "/bench";
         for (uint32_t i = 0; i < count; ++i) {
@@ -344,7 +344,7 @@ namespace {
         const auto clients = static_cast<size_t>(max<int64_t>(1, client_count));
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
         const auto body = make_shared<string>(static_cast<size_t>(max<int64_t>(0, payload_size)), 'h');
-        io_context server_ctx;
+        reactor server_ctx;
         http_server server(ports(0), server_ctx, workers);
         server.max_keep_alive_requests = 0;
         server.router().get("/bench", [body](http_request&, http_response& response) {
@@ -548,7 +548,7 @@ namespace {
 
     void run_grpc_h2_stream_worker(const ports port, const int64_t rpc_count, const int64_t messages_per_stream,
                                    const size_t payload_size, worker_result& result) {
-        io_context ctx;
+        reactor ctx;
         tcp_client client(ctx);
         if (!client.connect("127.0.0.1", port)) {
             result.failures = rpc_count;
@@ -592,7 +592,7 @@ namespace {
                                       const int64_t payload_size) {
         const auto clients = static_cast<size_t>(max<int64_t>(1, client_count));
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
-        io_context server_ctx;
+        reactor server_ctx;
         tcp_server server(ports(0), server_ctx, workers);
         vector<shared_ptr<http2_connection>> connections;
         mutex connections_mutex;
@@ -687,7 +687,7 @@ namespace {
     // ---- gRPC ----
 
     void run_grpc_worker(const ports port, const size_t payload_size, const uint32_t count, worker_result& result) {
-        io_context client_ctx;
+        reactor client_ctx;
         http_client client(client_ctx);
         const string url = "http://127.0.0.1:" + to_string(port.value()) + "/grpc.test.Echo/Echo";
         grpc_message message;
@@ -712,7 +712,7 @@ namespace {
                             const int64_t server_threads) {
         const auto clients = static_cast<size_t>(max<int64_t>(1, client_count));
         const auto workers = static_cast<size_t>(max<int64_t>(1, server_threads));
-        io_context server_ctx;
+        reactor server_ctx;
         http_server server(ports(0), server_ctx, workers);
         server.max_keep_alive_requests = 0;
         server.router().post("/grpc.test.Echo/Echo", [](http_request& request, http_response& response) {

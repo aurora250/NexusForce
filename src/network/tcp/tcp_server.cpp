@@ -1,4 +1,4 @@
-#include <NeForce/core/async/mutex.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/network/tcp/tcp_server.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <WinSock2.h>
@@ -82,7 +82,7 @@ void tcp_server_base::accept_loop() {
     }
 }
 
-tcp_server_base::tcp_server_base(const ports port, io_context& ctx, const size_t worker_count) :
+tcp_server_base::tcp_server_base(const ports port, reactor& ctx, const size_t worker_count) :
 ctx_(ctx),
 port_(port),
 worker_count_(worker_count == 0 ? processors : worker_count) {
@@ -144,7 +144,7 @@ bool tcp_server_base::start(const int backlog) noexcept {
             }
         });
 
-        ctx_work_ = make_unique<io_context::work>(ctx_);
+        ctx_work_ = make_unique<reactor::work>(ctx_);
         ctx_.run_pool(worker_count_);
         return true;
     } catch (...) {
@@ -204,7 +204,7 @@ optional<unique_ptr<tcp_socket>> tcp_server::accept_one() {
     return make_unique<tcp_socket>(move(*client));
 }
 
-ssl_server::ssl_server(const ports port, io_context& ctx, const size_t worker_count) :
+ssl_server::ssl_server(const ports port, reactor& ctx, const size_t worker_count) :
 tcp_server_base(port, ctx, worker_count),
 ssl_ctx_(ssl_method::tls_server) {}
 

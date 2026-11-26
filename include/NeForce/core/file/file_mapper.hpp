@@ -9,8 +9,8 @@
  * 从而可以像访问内存一样高效地读写文件。
  */
 
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/file/file_constants.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**

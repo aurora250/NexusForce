@@ -19,9 +19,9 @@
  * - 大请求处理
  */
 
-#include "NeForce/core/async/condition_variable.hpp"
-#include "NeForce/core/async/io_context.hpp"
-#include "NeForce/core/async/shared_mutex.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
+#include "NeForce/core/sync/condition_variable.hpp"
+#include "NeForce/core/sync/shared_mutex.hpp"
 #include "NeForce/network/http/http_constants.hpp"
 #include "NeForce/network/http/http_router.hpp"
 #include "NeForce/network/http/session_store.hpp"
@@ -115,7 +115,7 @@ public:
     };
 
 private:
-    io_context* ctx_{nullptr};                            ///< 异步 I/O 执行上下文
+    reactor* ctx_{nullptr};                               ///< 异步 I/O 执行上下文
     unique_ptr<tcp_server_base> server_;                  ///< TCP/SSL服务器
     vector<shared_ptr<http2_connection>> h2_connections_; ///< 活跃的HTTP/2连接
     mutable mutex h2c_mutex_;                             ///< 保护h2c列表
@@ -182,7 +182,7 @@ public:
      * @param ioc 异步 I/O 执行上下文
      * @param worker_count 工作线程数（0=CPU线程数）
      */
-    explicit http_server(ports port, io_context& ioc, size_t worker_count = 0);
+    explicit http_server(ports port, reactor& ioc, size_t worker_count = 0);
 
     /**
      * @brief 构造HTTPS服务器
@@ -191,7 +191,7 @@ public:
      * @param ctx SSL上下文（必须已加载证书）
      * @param worker_count 工作线程数（0=CPU线程数）
      */
-    http_server(ports port, io_context& ioc, ssl_context ctx, size_t worker_count = 0);
+    http_server(ports port, reactor& ioc, ssl_context ctx, size_t worker_count = 0);
 
     ~http_server();
 

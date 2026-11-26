@@ -61,7 +61,7 @@ void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname,
     }
 }
 
-void ssl_socket::async_handshake(io_context& ctx, function<void(error_code)> handler) {
+void ssl_socket::async_handshake(reactor& ctx, function<void(error_code)> handler) {
     if (!ssl_ || !ssl_->is_valid()) {
         handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
         return;
@@ -69,7 +69,7 @@ void ssl_socket::async_handshake(io_context& ctx, function<void(error_code)> han
     ssl_->async_handshake(ctx, move(handler));
 }
 
-void ssl_socket::async_handshake(io_context& ctx, cancellation_slot& slot, function<void(error_code)> handler) {
+void ssl_socket::async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler) {
     if (!ssl_ || !ssl_->is_valid()) {
         handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
         return;
@@ -140,7 +140,7 @@ ssize_t ssl_socket::receive(memory_view<char> buffer, const int flags) {
     return tcp_socket::receive(buffer, flags);
 }
 
-void ssl_socket::async_read(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
+void ssl_socket::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
     if (ssl_ && ssl_->is_valid()) {
         ssl_->async_read(ctx, buffer, move(handler));
         return;
@@ -148,7 +148,7 @@ void ssl_socket::async_read(io_context& ctx, memory_view<char> buffer, function<
     tcp_socket::async_read(ctx, buffer, move(handler));
 }
 
-void ssl_socket::async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+void ssl_socket::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                             function<void(error_code, size_t)> handler) {
     if (ssl_ && ssl_->is_valid()) {
         ssl_->async_read(ctx, buffer, slot, move(handler));
@@ -157,8 +157,7 @@ void ssl_socket::async_read(io_context& ctx, memory_view<char> buffer, cancellat
     tcp_socket::async_read(ctx, buffer, slot, move(handler));
 }
 
-void ssl_socket::async_write(io_context& ctx, memory_view<const char> buffer,
-                             function<void(error_code, size_t)> handler) {
+void ssl_socket::async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
     if (ssl_ && ssl_->is_valid()) {
         ssl_->async_write(ctx, buffer, move(handler));
         return;
@@ -166,7 +165,7 @@ void ssl_socket::async_write(io_context& ctx, memory_view<const char> buffer,
     tcp_socket::async_write(ctx, buffer, move(handler));
 }
 
-void ssl_socket::async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+void ssl_socket::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                              function<void(error_code, size_t)> handler) {
     if (ssl_ && ssl_->is_valid()) {
         ssl_->async_write(ctx, buffer, slot, move(handler));

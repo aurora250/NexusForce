@@ -1,4 +1,4 @@
-#include <NeForce/core/async/io_context.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/icmp_socket.hpp>
@@ -387,7 +387,7 @@ TEST_F(AsyncIcmpIntegration, AsyncPingLoopbackSucceeds) {
         GTEST_SKIP() << "Root privileges required for raw ICMP socket";
     }
 
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     ASSERT_NO_THROW(sock.open());
 
@@ -415,7 +415,7 @@ TEST_F(AsyncIcmpIntegration, AsyncPingTimeout) {
         GTEST_SKIP() << "Root privileges required for raw ICMP socket";
     }
 
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     ASSERT_NO_THROW(sock.open());
 
@@ -498,7 +498,7 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectCompletesFullHandshake) {
 
     thread server_thread([&]() { run_fake_smtp_server(acceptor); });
 
-    io_context ioc;
+    reactor ioc;
     smtp_socket smtp;
     bool done = false;
     error_code ec;
@@ -539,7 +539,7 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectStarttlsModeRequiresContext) {
     auto bound = acceptor.local_endpoint();
     ASSERT_TRUE(bound.has_value());
 
-    io_context ioc;
+    reactor ioc;
     smtp_socket smtp;
     bool done = false;
     error_code ec;

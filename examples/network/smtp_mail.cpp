@@ -37,7 +37,7 @@ int main() {
 
     try {
         smtp_socket smtp;
-        io_context ctx;
+        reactor ctx;
         dns_client resolver{dns_client::config{}, ctx, true};
 
         // 连接到SMTP服务器（使用STARTTLS）

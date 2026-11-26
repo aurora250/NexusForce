@@ -9,14 +9,14 @@
  * 支持UDP和TCP协议，提供同步和异步查询接口。
  */
 
-#include "NeForce/core/async/cancellation_slot.hpp"
-#include "NeForce/core/async/future.hpp"
-#include "NeForce/core/async/io_context.hpp"
-#include "NeForce/core/async/promise.hpp"
-#include "NeForce/core/async/shared_mutex.hpp"
-#include "NeForce/core/async/use_awaitable.hpp"
+#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
+#include "NeForce/core/async/future/future.hpp"
+#include "NeForce/core/async/future/promise.hpp"
+#include "NeForce/core/async/future/use_awaitable.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/memory/weak_ptr.hpp"
+#include "NeForce/core/sync/shared_mutex.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/utility/optional.hpp"
 #include "NeForce/network/dns/dns_message.hpp"
@@ -143,7 +143,7 @@ private:
     flat_unordered_map<uint16_t, pending_entry> pending_queries_; ///< 待处理查询（ID索引）
     mutable mutex pending_mutex_;                                 ///< 待处理查询互斥锁
     mutable mutex send_mutex_;                                    ///< 发送互斥锁
-    io_context* ctx_{nullptr};                                    ///< 异步 I/O 执行上下文
+    reactor* ctx_{nullptr};                                       ///< 异步 I/O 执行上下文
     atomic<bool> io_running_{false};                              ///< I/O循环运行标志
 
     uint8_t max_udp_retries_{edns::MAX_UDP_RETRIES};  ///< UDP最大重试次数
@@ -183,7 +183,7 @@ public:
      * @param use_tcp 是否强制使用TCP
      * @throws dns_exception 配置无效时抛出
      */
-    explicit dns_client(config cfg, io_context& ctx, bool use_tcp = false);
+    explicit dns_client(config cfg, reactor& ctx, bool use_tcp = false);
 
     ~dns_client();
 

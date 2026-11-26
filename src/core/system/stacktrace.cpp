@@ -4,9 +4,9 @@
 #include <NeForce/core/container/flat_unordered_map.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/utility/packages.hpp>
-#include <NeForce/core/async/mutex.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
-#    include <NeForce/core/async/call_once.hpp>
+#    include <NeForce/core/sync/call_once.hpp>
 #    include <windef.h>
 #    include <WinBase.h>
 #    ifdef NEFORCE_COMPILER_MSVC

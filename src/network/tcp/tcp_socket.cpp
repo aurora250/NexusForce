@@ -266,7 +266,7 @@ vector<char> tcp_socket::receive_all(const size_t expected_size) {
 namespace {
     template <typename Handler>
     struct connect_op : enable_shared_from_this<connect_op<Handler>> {
-        io_context* ctx;
+        reactor* ctx;
         tcp_socket* sock;
         ip_address endpoint;
         Handler handler;
@@ -357,7 +357,7 @@ namespace {
     };
 } // namespace
 
-void tcp_socket::async_connect(io_context& ctx, const ip_address& endpoint, function<void(error_code)> handler) {
+void tcp_socket::async_connect(reactor& ctx, const ip_address& endpoint, function<void(error_code)> handler) {
     const auto op = make_shared<connect_op<function<void(error_code)>>>();
     op->ctx = &ctx;
     op->sock = this;
@@ -366,7 +366,7 @@ void tcp_socket::async_connect(io_context& ctx, const ip_address& endpoint, func
     op->start();
 }
 
-void tcp_socket::async_connect(io_context& ctx, const ip_address& endpoint, cancellation_slot& slot,
+void tcp_socket::async_connect(reactor& ctx, const ip_address& endpoint, cancellation_slot& slot,
                                function<void(error_code)> handler) {
     const auto op = make_shared<connect_op<function<void(error_code)>>>();
     op->ctx = &ctx;
@@ -380,7 +380,7 @@ void tcp_socket::async_connect(io_context& ctx, const ip_address& endpoint, canc
 namespace {
     template <typename Handler>
     struct read_op : enable_shared_from_this<read_op<Handler>> {
-        io_context* ctx;
+        reactor* ctx;
         tcp_socket* sock;
         memory_view<char> buffer;
         Handler handler;
@@ -489,7 +489,7 @@ namespace {
     };
 } // namespace
 
-void tcp_socket::async_read(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
+void tcp_socket::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
     const auto op = make_shared<read_op<function<void(error_code, size_t)>>>();
     op->ctx = &ctx;
     op->sock = this;
@@ -498,7 +498,7 @@ void tcp_socket::async_read(io_context& ctx, memory_view<char> buffer, function<
     op->start();
 }
 
-void tcp_socket::async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+void tcp_socket::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                             function<void(error_code, size_t)> handler) {
     const auto op = make_shared<read_op<function<void(error_code, size_t)>>>();
     op->ctx = &ctx;
@@ -512,7 +512,7 @@ void tcp_socket::async_read(io_context& ctx, memory_view<char> buffer, cancellat
 namespace {
     template <typename Handler>
     struct write_op : enable_shared_from_this<write_op<Handler>> {
-        io_context* ctx;
+        reactor* ctx;
         tcp_socket* sock;
         memory_view<const char> buffer;
         Handler handler;
@@ -627,8 +627,7 @@ namespace {
 } // namespace
 
 
-void tcp_socket::async_write(io_context& ctx, memory_view<const char> buffer,
-                             function<void(error_code, size_t)> handler) {
+void tcp_socket::async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
     const auto op = make_shared<write_op<function<void(error_code, size_t)>>>();
     op->ctx = &ctx;
     op->sock = this;
@@ -637,7 +636,7 @@ void tcp_socket::async_write(io_context& ctx, memory_view<const char> buffer,
     op->start();
 }
 
-void tcp_socket::async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+void tcp_socket::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                              function<void(error_code, size_t)> handler) {
     const auto op = make_shared<write_op<function<void(error_code, size_t)>>>();
     op->ctx = &ctx;

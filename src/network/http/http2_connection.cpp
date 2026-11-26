@@ -27,7 +27,7 @@ namespace {
 } // namespace
 
 
-http2_connection::http2_connection(unique_ptr<tcp_socket> socket, io_context& ctx) :
+http2_connection::http2_connection(unique_ptr<tcp_socket> socket, reactor& ctx) :
 socket_(move(socket)),
 ctx_(&ctx),
 encoder_(local_settings_.header_table_size()),

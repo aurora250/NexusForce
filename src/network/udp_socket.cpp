@@ -133,7 +133,7 @@ ssize_t udp_socket::receive(memory_view<char> buffer, const int flags) {
 
 namespace {
     struct udp_recv_op : enable_shared_from_this<udp_recv_op> {
-        io_context* ctx;
+        reactor* ctx;
         udp_socket* sock;
         memory_view<char> buffer;
         function<void(error_code, size_t, ip_address)> handler;
@@ -207,7 +207,7 @@ namespace {
     };
 } // namespace
 
-void udp_socket::async_receive_from(io_context& ctx, memory_view<char> buffer,
+void udp_socket::async_receive_from(reactor& ctx, memory_view<char> buffer,
                                     function<void(error_code, size_t, ip_address)> handler) {
     auto op = make_shared<udp_recv_op>();
     op->ctx = &ctx;
@@ -217,7 +217,7 @@ void udp_socket::async_receive_from(io_context& ctx, memory_view<char> buffer,
     op->start();
 }
 
-void udp_socket::async_receive_from(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+void udp_socket::async_receive_from(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                                     function<void(error_code, size_t, ip_address)> handler) {
     auto op = make_shared<udp_recv_op>();
     op->ctx = &ctx;
@@ -228,7 +228,7 @@ void udp_socket::async_receive_from(io_context& ctx, memory_view<char> buffer, c
     op->start();
 }
 
-void udp_socket::async_send_to(io_context& ctx, memory_view<const char> data, const ip_address& endpoint,
+void udp_socket::async_send_to(reactor& ctx, memory_view<const char> data, const ip_address& endpoint,
                                function<void(error_code, size_t)> handler) {
     const ssize_t result =
             ::sendto(native_handle(), data.data(), static_cast<int>(data.size()), 0, endpoint.data(), endpoint.size());
@@ -284,7 +284,7 @@ void udp_socket::async_send_to(io_context& ctx, memory_view<const char> data, co
     }
 }
 
-void udp_socket::async_send_to(io_context& ctx, memory_view<const char> data, const ip_address& endpoint,
+void udp_socket::async_send_to(reactor& ctx, memory_view<const char> data, const ip_address& endpoint,
                                cancellation_slot& slot, function<void(error_code, size_t)> handler) {
     if (slot.is_cancelled()) {
         handler(make_operation_aborted(), 0);

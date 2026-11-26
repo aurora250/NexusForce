@@ -12,7 +12,7 @@
  * - LRU淘汰过期桶
  */
 
-#include "NeForce/core/async/atomic.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/network/http/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__

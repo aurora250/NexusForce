@@ -9,10 +9,10 @@
  * 包括日志级别枚举、源码位置、溢出策略、MDC和日志事件结构体。
  */
 
-#include "NeForce/core/async/thread.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/exception/source_location.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
+#include "NeForce/core/thread/thread.hpp"
 #include "NeForce/core/time/datetime.hpp"
 #ifdef ERROR
 #    undef ERROR

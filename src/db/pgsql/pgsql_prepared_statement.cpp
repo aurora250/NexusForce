@@ -1,7 +1,7 @@
 #include <NeForce/db/pgsql/pgsql_prepared_statement.hpp>
 #ifdef NEFORCE_SUPPORT_POSTGRESQL
 #    include <libpq-fe.h>
-#    include <NeForce/core/async/atomic.hpp>
+#    include <NeForce/core/atomic/atomic.hpp>
 #    include <NeForce/core/utility/packages.hpp>
 #    include <NeForce/db/pgsql/pgsql_result.hpp>
 NEFORCE_BEGIN_NAMESPACE__

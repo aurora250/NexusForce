@@ -922,7 +922,7 @@ TEST(DnsClientConfig, DefaultConfiguration) {
 }
 
 TEST(DnsClient, ConstructWithValidConfig) {
-    io_context ctx;
+    reactor ctx;
     dns_client::config cfg;
     cfg.server = "1.1.1.1";
     cfg.timeout = milliseconds(3000);
@@ -930,21 +930,21 @@ TEST(DnsClient, ConstructWithValidConfig) {
 }
 
 TEST(DnsClient, ConstructWithEmptyServerThrows) {
-    io_context ctx;
+    reactor ctx;
     dns_client::config cfg;
     cfg.server = "";
     EXPECT_THROW({ dns_client client(cfg, ctx); }, dns_exception);
 }
 
 TEST(DnsClient, ConstructWithZeroTimeoutThrows) {
-    io_context ctx;
+    reactor ctx;
     dns_client::config cfg;
     cfg.timeout = milliseconds(0);
     EXPECT_THROW({ dns_client client(cfg, ctx); }, dns_exception);
 }
 
 TEST(DnsClient, ConstructWithNegativeTimeoutThrows) {
-    io_context ctx;
+    reactor ctx;
     dns_client::config cfg;
     cfg.timeout = milliseconds(-1);
     EXPECT_THROW({ dns_client client(cfg, ctx); }, dns_exception);
@@ -955,7 +955,7 @@ TEST(DnsClient, DefaultConstructorDoesNotThrow) {
 }
 
 TEST(DnsClient, ConstructWithTCPFlag) {
-    io_context ctx;
+    reactor ctx;
     dns_client::config cfg;
     EXPECT_NO_THROW({ dns_client client(cfg, ctx, true); });
     EXPECT_NO_THROW({ dns_client client(cfg, ctx, false); });

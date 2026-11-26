@@ -10,7 +10,7 @@
  */
 
 #include "NeForce/core/algorithm/compare.hpp"
-#include "NeForce/core/async/atomic.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/exception/exception.hpp"
 #include "NeForce/core/memory/allocator_traits.hpp"
 #include "NeForce/core/memory/new.hpp"

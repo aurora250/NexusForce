@@ -491,7 +491,7 @@ bool ssl_client::post_connect() {
     }
 }
 
-ssl_client::ssl_client(io_context& ioc, ssl_context ctx) :
+ssl_client::ssl_client(reactor& ioc, ssl_context ctx) :
 tcp_client_base(ioc),
 ssl_ctx_(move(ctx)) {
     if (ssl_ctx_ && ssl_ctx_->is_valid()) {
@@ -585,7 +585,7 @@ const ssl_socket& ssl_client::ssl_socket_ref() const {
 
 struct tcp_client_base::async_connect_op : enable_shared_from_this<async_connect_op> {
     tcp_client_base* client{nullptr};
-    io_context* ctx{nullptr};
+    reactor* ctx{nullptr};
     ip_address endpoint;
     function<void(error_code)> handler;
     cancellation_slot* cancel_slot{nullptr};
@@ -645,7 +645,7 @@ struct tcp_client_base::async_connect_op : enable_shared_from_this<async_connect
     }
 };
 
-void tcp_client_base::async_connect(io_context& ctx, const ip_address& endpoint, function<void(error_code)> handler) {
+void tcp_client_base::async_connect(reactor& ctx, const ip_address& endpoint, function<void(error_code)> handler) {
     const auto op = make_shared<async_connect_op>();
     op->client = this;
     op->ctx = &ctx;
@@ -654,7 +654,7 @@ void tcp_client_base::async_connect(io_context& ctx, const ip_address& endpoint,
     op->start();
 }
 
-void tcp_client_base::async_connect(io_context& ctx, const ip_address& endpoint, cancellation_slot& slot,
+void tcp_client_base::async_connect(reactor& ctx, const ip_address& endpoint, cancellation_slot& slot,
                                     function<void(error_code)> handler) {
     const auto op = make_shared<async_connect_op>();
     op->client = this;
@@ -665,8 +665,7 @@ void tcp_client_base::async_connect(io_context& ctx, const ip_address& endpoint,
     op->start();
 }
 
-void tcp_client_base::async_read(io_context& ctx, memory_view<char> buffer,
-                                 function<void(error_code, size_t)> handler) {
+void tcp_client_base::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
     if (!socket_) {
         handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
         return;
@@ -674,7 +673,7 @@ void tcp_client_base::async_read(io_context& ctx, memory_view<char> buffer,
     socket_->async_read(ctx, buffer, move(handler));
 }
 
-void tcp_client_base::async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+void tcp_client_base::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                                  function<void(error_code, size_t)> handler) {
     if (!socket_) {
         handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
@@ -683,7 +682,7 @@ void tcp_client_base::async_read(io_context& ctx, memory_view<char> buffer, canc
     socket_->async_read(ctx, buffer, slot, move(handler));
 }
 
-void tcp_client_base::async_write(io_context& ctx, memory_view<const char> buffer,
+void tcp_client_base::async_write(reactor& ctx, memory_view<const char> buffer,
                                   function<void(error_code, size_t)> handler) {
     if (!socket_) {
         handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
@@ -692,7 +691,7 @@ void tcp_client_base::async_write(io_context& ctx, memory_view<const char> buffe
     socket_->async_write(ctx, buffer, move(handler));
 }
 
-void tcp_client_base::async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+void tcp_client_base::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                                   function<void(error_code, size_t)> handler) {
     if (!socket_) {
         handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
@@ -723,7 +722,7 @@ void ssl_client::cache_session() {
     }
 }
 
-void ssl_client::begin_async_post_connect(tcp_socket* sock, io_context& ctx, function<void(error_code)> handler) {
+void ssl_client::begin_async_post_connect(tcp_socket* sock, reactor& ctx, function<void(error_code)> handler) {
     if (!ssl_ctx_) {
         handler(error_code{});
         return;

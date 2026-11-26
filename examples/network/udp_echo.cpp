@@ -10,7 +10,7 @@
  * - 简单的Echo协议实现
  */
 
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>

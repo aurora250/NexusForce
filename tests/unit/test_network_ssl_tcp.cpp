@@ -762,7 +762,7 @@ class TcpClientTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(TcpClientTest, DefaultConstructor) {
@@ -901,7 +901,7 @@ class SslClientTest : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(SslClientTest, DefaultConstructor) {
@@ -1118,7 +1118,7 @@ TEST_F(SslSocketTest, PrepareClientSslWithHostnameMarksSsl) {
 }
 
 TEST_F(SslSocketTest, AsyncHandshakeBeforePrepareDeliversError) {
-    io_context ioc;
+    reactor ioc;
     ssl_socket sock;
     bool called = false;
     error_code ec;
@@ -1131,7 +1131,7 @@ TEST_F(SslSocketTest, AsyncHandshakeBeforePrepareDeliversError) {
 }
 
 TEST_F(SslSocketTest, AsyncReadWithoutTlsRoutesToTcpSocket) {
-    io_context ioc;
+    reactor ioc;
     ssl_socket sock;
     sock.open(ip_family::inet4);
     char buf[16];
@@ -1147,7 +1147,7 @@ TEST_F(SslSocketTest, AsyncReadWithoutTlsRoutesToTcpSocket) {
 }
 
 TEST_F(SslSocketTest, AsyncWriteWithoutTlsRoutesToTcpSocket) {
-    io_context ioc;
+    reactor ioc;
     ssl_socket sock;
     sock.open(ip_family::inet4);
     bool called = false;
@@ -1162,7 +1162,7 @@ TEST_F(SslSocketTest, AsyncWriteWithoutTlsRoutesToTcpSocket) {
 }
 
 TEST_F(SslAcceptorTest, AsyncAcceptWithoutOpenDeliversError) {
-    io_context ioc;
+    reactor ioc;
     ssl_acceptor acceptor;
     bool called = false;
     error_code ec;

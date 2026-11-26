@@ -41,7 +41,7 @@ NEFORCE_ERROR_BUILD_SYSTEM_CLASS(pty_exception, "Pseudo Terminal Operation Faile
  * pty session;
  * session.open(pty::console_size{120, 40});  // 终端尺寸
  * session.start("/bin/bash", {"-lc", "ls --color=auto"});
- * const string output = session.read_available();  // 或接入 io_context
+ * const string output = session.read_available();  // 或接入 reactor
  * const int code = session.wait(5000);
  * @endcode
  */

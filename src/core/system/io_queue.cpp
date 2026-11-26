@@ -1,9 +1,9 @@
 #include <NeForce/core/system/io_queue.hpp>
 #ifdef NEFORCE_PLATFORM_LINUX
-#    include <NeForce/core/async/atomic.hpp>
-#    include <NeForce/core/async/mutex.hpp>
+#    include <NeForce/core/atomic/atomic.hpp>
 #    include <NeForce/core/container/flat_unordered_map.hpp>
 #    include <NeForce/core/exception/errc.hpp>
+#    include <NeForce/core/sync/mutex.hpp>
 #    include <sys/mman.h>
 #    include <sys/syscall.h>
 #    include <unistd.h>

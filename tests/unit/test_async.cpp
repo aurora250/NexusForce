@@ -1,29 +1,32 @@
-#include <NeForce/core/async/async.hpp>
-#include <NeForce/core/async/async_compose.hpp>
-#include <NeForce/core/async/async_result.hpp>
-#include <NeForce/core/async/async_stream.hpp>
+#include <NeForce/core/async/future/async.hpp>
+#include <NeForce/core/async/io/compose.hpp>
+#include <NeForce/core/async/future/async_result.hpp>
+#include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
-#include <NeForce/core/async/barrier.hpp>
-#include <NeForce/core/async/cancellation_slot.hpp>
-#include <NeForce/core/async/channel.hpp>
-#include <NeForce/core/async/co_spawn.hpp>
-#include <NeForce/core/async/executor.hpp>
-#include <NeForce/core/async/generator.hpp>
-#include <NeForce/core/async/hazard_ptr.hpp>
-#include <NeForce/core/async/heap_timer.hpp>
-#include <NeForce/core/async/io_context.hpp>
-#include <NeForce/core/async/latch.hpp>
-#include <NeForce/core/async/lock_free_queue.hpp>
-#include <NeForce/core/async/notification.hpp>
-#include <NeForce/core/async/scope_thread.hpp>
+#include <NeForce/core/sync/barrier.hpp>
+#include <NeForce/core/async/coroutine/cancellation_slot.hpp>
+#include <NeForce/core/async/coroutine/channel.hpp>
+#include <NeForce/core/async/coroutine/co_spawn.hpp>
+#include <NeForce/core/async/execution/executor.hpp>
+#include <NeForce/core/async/coroutine/generator.hpp>
+#include <NeForce/core/memory/hazard_ptr.hpp>
+#include <NeForce/core/async/execution/heap_timer.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/sync/latch.hpp>
+#include <NeForce/core/container/lock_free_queue.hpp>
+#include <NeForce/core/sync/notification.hpp>
+#include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/core/async/signals.hpp>
-#include <NeForce/core/async/stop_token.hpp>
-#include <NeForce/core/async/strand.hpp>
-#include <NeForce/core/async/thread_pool.hpp>
-#include <NeForce/core/async/thread_tracker.hpp>
-#include <NeForce/core/async/use_awaitable.hpp>
-#include <NeForce/core/async/virtual_thread.hpp>
+#include <NeForce/core/thread/stop_token.hpp>
+#include <NeForce/core/async/execution/serial_executor.hpp>
+#include <NeForce/core/async/execution/any_executor.hpp>
+#include <NeForce/core/async/execution/runtime.hpp>
+#include <NeForce/core/thread/this_thread.hpp>
+#include <NeForce/core/async/execution/thread_pool.hpp>
+#include <NeForce/core/thread/thread_tracker.hpp>
+#include <NeForce/core/async/future/use_awaitable.hpp>
+#include <NeForce/core/async/coroutine/virtual_thread.hpp>
 #include <NeForce/core/iterator/move_iterator.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/tuple.hpp>
@@ -3808,7 +3811,7 @@ TEST(Retry, Exhaustion) {
 #endif
 
 TEST(IoContextTest, DefaultConstruct) {
-    io_context ctx;
+    reactor ctx;
     EXPECT_FALSE(ctx.stopped());
 }
 
@@ -3822,7 +3825,7 @@ TEST(IoContextTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
     int fds[2] = {-1, -1};
     ASSERT_EQ(::pipe(fds), 0);
 
-    io_context ctx;
+    reactor ctx;
     int write_ready_calls = 0;
     int read_ready_calls = 0;
 
@@ -3847,7 +3850,7 @@ TEST(IoContextTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
 #endif
 
 TEST(IoContextTest, RunOneReturnsImmediatelyWhenIdle) {
-    io_context ctx;
+    reactor ctx;
 
     const auto start = steady_clock::now();
     EXPECT_EQ(ctx.run_one(300), 0u);
@@ -3858,7 +3861,7 @@ TEST(IoContextTest, RunOneReturnsImmediatelyWhenIdle) {
 }
 
 TEST(IoContextTest, RunOneBlocksWhileWorkIsOutstanding) {
-    io_context ctx;
+    reactor ctx;
     ctx.work_started();
 
     const auto start = steady_clock::now();
@@ -3876,7 +3879,7 @@ TEST(IoContextTest, RunOneBlocksWhileWorkIsOutstanding) {
 }
 
 TEST(IoContextTest, RunOneDrainsWorkPostedWhileWaiting) {
-    io_context ctx;
+    reactor ctx;
     ctx.work_started();
 
     atomic<bool> ran{false};
@@ -3897,7 +3900,7 @@ TEST(IoContextTest, RunOneDrainsWorkPostedWhileWaiting) {
 }
 
 TEST(IoContextTest, PostAndRun) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     ctx.post([&] { ++count; });
     ctx.post([&] { ++count; });
@@ -3906,15 +3909,15 @@ TEST(IoContextTest, PostAndRun) {
 }
 
 TEST(IoContextTest, Dispatch) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     ctx.dispatch([&] { ++count; });
     EXPECT_EQ(count, 1);
 }
 
 TEST(IoContextTest, Stop) {
-    io_context ctx;
-    io_context::work w(ctx);
+    reactor ctx;
+    reactor::work w(ctx);
     atomic<bool> ran{false};
     thread t([&] {
         ctx.run();
@@ -3927,8 +3930,8 @@ TEST(IoContextTest, Stop) {
 }
 
 TEST(IoContextTest, WorkPreventsExit) {
-    io_context ctx;
-    io_context::work w(ctx);
+    reactor ctx;
+    reactor::work w(ctx);
     atomic<bool> started{false};
     thread t([&] {
         started = true;
@@ -3948,7 +3951,7 @@ TEST(IoContextTest, WorkPreventsExit) {
 }
 
 TEST(IoContextTest, ScheduleTimer) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     ctx.schedule_timer(1, [&] { ++count; });
     ctx.run();
@@ -3956,20 +3959,20 @@ TEST(IoContextTest, ScheduleTimer) {
 }
 
 TEST(IoContextTest, CancelTimer) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     auto id = ctx.schedule_timer(10000, [&] { ++count; });
     bool ok = ctx.cancel_timer(id);
     EXPECT_TRUE(ok);
 
-    io_context::work w(ctx);
+    reactor::work w(ctx);
     ctx.post([] {});
     ctx.run_one(1);
     EXPECT_EQ(count, 0);
 }
 
 TEST(IoContextTest, Poll) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     ctx.post([&] { ++count; });
     ctx.post([&] { ++count; });
@@ -3979,7 +3982,7 @@ TEST(IoContextTest, Poll) {
 }
 
 TEST(IoContextTest, PollOne) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     ctx.post([&] { ++count; });
     ctx.post([&] { ++count; });
@@ -3990,7 +3993,7 @@ TEST(IoContextTest, PollOne) {
 }
 
 TEST(IoContextTest, Restart) {
-    io_context ctx;
+    reactor ctx;
     ctx.stop();
     EXPECT_TRUE(ctx.stopped());
     ctx.restart();
@@ -3998,7 +4001,7 @@ TEST(IoContextTest, Restart) {
 }
 
 TEST(ExecutorTest, FromIoContext) {
-    io_context ctx;
+    reactor ctx;
     auto exec = ctx.get_executor();
     int count = 0;
     exec.execute([&] { ++count; });
@@ -4007,14 +4010,14 @@ TEST(ExecutorTest, FromIoContext) {
 }
 
 TEST(ExecutorTest, Equality) {
-    io_context ctx;
+    reactor ctx;
     auto e1 = ctx.get_executor();
     auto e2 = ctx.get_executor();
     EXPECT_TRUE(e1 == e2);
 }
 
 TEST(ExecutorTest, PolymorphicWrapper) {
-    io_context ctx;
+    reactor ctx;
     executor exec = ctx.get_executor();
     int count = 0;
     exec.post([&] { ++count; });
@@ -4029,8 +4032,8 @@ TEST(ExecutorTest, DefaultIsEmpty) {
 }
 
 TEST(StrandTest, Post) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
     int count = 0;
     str.post([&] { ++count; });
     ctx.run_one(1);
@@ -4038,16 +4041,16 @@ TEST(StrandTest, Post) {
 }
 
 TEST(StrandTest, Dispatch) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
     int count = 0;
     str.dispatch([&] { ++count; });
     EXPECT_EQ(count, 1);
 }
 
 TEST(StrandTest, DispatchRethrowsHandlerFailureToTheCaller) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
 
     EXPECT_THROW(str.dispatch([] { NEFORCE_THROW_EXCEPTION(value_exception("handler failed")); }), value_exception);
 
@@ -4057,8 +4060,8 @@ TEST(StrandTest, DispatchRethrowsHandlerFailureToTheCaller) {
 }
 
 TEST(StrandTest, DispatchRethrowsForeignExceptionAsValueException) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
 
     EXPECT_THROW(str.dispatch([] { throw 42; }), value_exception);
 
@@ -4068,8 +4071,8 @@ TEST(StrandTest, DispatchRethrowsForeignExceptionAsValueException) {
 }
 
 TEST(StrandTest, DispatchKeepsQueuedHandlersRunnableAfterFailure) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
 
     EXPECT_THROW(str.dispatch([] { NEFORCE_THROW_EXCEPTION(value_exception("handler failed")); }), value_exception);
 
@@ -4080,8 +4083,8 @@ TEST(StrandTest, DispatchKeepsQueuedHandlersRunnableAfterFailure) {
 }
 
 TEST(StrandTest, ForeignExceptionInQueuedHandlerDoesNotLockTheStrand) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
 
     str.post([] { throw 7; });
     ctx.run();
@@ -4093,9 +4096,9 @@ TEST(StrandTest, ForeignExceptionInQueuedHandlerDoesNotLockTheStrand) {
 }
 
 TEST(StrandTest, ConcurrentPostsAreNotLost) {
-    io_context ctx;
-    strand str(ctx);
-    io_context::work guard(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
+    reactor::work guard(ctx);
 
     constexpr int producer_count = 4;
     constexpr int per_producer = 5000;
@@ -4124,8 +4127,8 @@ TEST(StrandTest, ConcurrentPostsAreNotLost) {
 }
 
 TEST(StrandTest, Serialization) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
     atomic<int> running{0};
     atomic<int> max_concurrent{0};
 
@@ -4272,14 +4275,14 @@ namespace {
         vector<char> data_;
         size_t read_pos_{0};
 
-        void async_read(io_context&, memory_view<char> buffer, function<void(error_code, size_t)> handler) override {
+        void async_read(reactor&, memory_view<char> buffer, function<void(error_code, size_t)> handler) override {
             size_t n = min(buffer.size(), data_.size() - read_pos_);
             memory_copy(buffer.data(), data_.data() + read_pos_, n);
             read_pos_ += n;
             handler(error_code{}, n);
         }
 
-        void async_read(io_context&, memory_view<char> buffer, cancellation_slot&,
+        void async_read(reactor&, memory_view<char> buffer, cancellation_slot&,
                         function<void(error_code, size_t)> handler) override {
             size_t n = min(buffer.size(), data_.size() - read_pos_);
             memory_copy(buffer.data(), data_.data() + read_pos_, n);
@@ -4287,13 +4290,13 @@ namespace {
             handler(error_code{}, n);
         }
 
-        void async_write(io_context&, memory_view<const char> buffer,
+        void async_write(reactor&, memory_view<const char> buffer,
                          function<void(error_code, size_t)> handler) override {
             data_.insert(data_.end(), buffer.data(), buffer.data() + buffer.size());
             handler(error_code{}, buffer.size());
         }
 
-        void async_write(io_context&, memory_view<const char> buffer, cancellation_slot&,
+        void async_write(reactor&, memory_view<const char> buffer, cancellation_slot&,
                          function<void(error_code, size_t)> handler) override {
             data_.insert(data_.end(), buffer.data(), buffer.data() + buffer.size());
             handler(error_code{}, buffer.size());
@@ -4488,7 +4491,7 @@ TEST(BufferTest, ScatterGatherRead) {
     const char* data = "abcdefghijklmnop";
     stream.data_.assign(data, data + 16);
 
-    io_context ctx;
+    reactor ctx;
     char buf1[4] = {}, buf2[4] = {}, buf3[8] = {};
     mutable_buffers bufs;
     bufs.push_back(memory_view<char>(buf1, 4));
@@ -4512,7 +4515,7 @@ TEST(BufferTest, ScatterGatherRead) {
 
 TEST(BufferTest, ScatterGatherWrite) {
     mock_stream stream;
-    io_context ctx;
+    reactor ctx;
     string_view d1("hello"), d2(" "), d3("world");
     const_buffers bufs;
     bufs.push_back(memory_view<const char>(d1.data(), d1.size()));
@@ -4537,7 +4540,7 @@ TEST(BufferTest, DynamicBufferRead) {
     const char* data = "dynamic_buffer_test";
     stream.data_.assign(data, data + 18);
 
-    io_context ctx;
+    reactor ctx;
     dynamic_buffer buf;
 
     size_t total = 0;
@@ -4551,7 +4554,7 @@ TEST(BufferTest, DynamicBufferRead) {
 
 TEST(BufferTest, EmptyScatterGather) {
     mock_stream stream;
-    io_context ctx;
+    reactor ctx;
     mutable_buffers bufs;
 
     size_t total = 99;
@@ -4563,14 +4566,14 @@ TEST(BufferTest, EmptyScatterGather) {
 #ifdef NEFORCE_STANDARD_20
 
 TEST(CoSpawnTest, CompileTimeInstantiation) {
-    io_context ctx;
+    reactor ctx;
     co_spawn(ctx.get_executor(), []() -> awaitable<void> { co_return; });
     ctx.run_one(0);
     SUCCEED();
 }
 
 TEST(CoSpawnTest, FactoryExecutedInRun) {
-    io_context ctx;
+    reactor ctx;
     atomic<int> value{0};
 
     co_spawn(ctx.get_executor(), [&value]() -> awaitable<void> {
@@ -4584,8 +4587,8 @@ TEST(CoSpawnTest, FactoryExecutedInRun) {
 }
 
 TEST(CoSpawnTest, WithStrand) {
-    io_context ctx;
-    strand str(ctx);
+    reactor ctx;
+    serial_executor str(ctx);
     atomic<int> value{0};
 
     co_spawn(str.get_executor(), [&value]() -> awaitable<void> {
@@ -4599,7 +4602,7 @@ TEST(CoSpawnTest, WithStrand) {
 }
 
 TEST(CoSpawnTest, MultipleCoSpawns) {
-    io_context ctx;
+    reactor ctx;
     atomic<int> count{0};
 
     co_spawn(ctx.get_executor(), [&count]() -> awaitable<void> {
@@ -4637,7 +4640,7 @@ TEST(CoSpawnTest, TcpEchoWithCoAwait) {
         }
     });
 
-    io_context ctx;
+    reactor ctx;
     tcp_socket sock;
     sock.open();
 
@@ -5557,7 +5560,7 @@ TEST(ThreadPool, WaitForAllAssistsWhileWaitingForChildren) {
     pool.stop();
 }
 TEST(IoContextTest, DrainRunsQueuedHandlersIncludingNewlyPosted) {
-    io_context ctx;
+    reactor ctx;
     int count = 0;
     ctx.post([&] { ++count; });
     ctx.post([&] {
@@ -5572,7 +5575,7 @@ TEST(IoContextTest, DrainRunsQueuedHandlersIncludingNewlyPosted) {
 }
 
 TEST(IoContextTest, DrainRunsExpiredTimers) {
-    io_context ctx;
+    reactor ctx;
     int fired = 0;
     ctx.schedule_timer(0, [&] { ++fired; });
     this_thread::sleep_for(milliseconds(5));
@@ -5582,7 +5585,7 @@ TEST(IoContextTest, DrainRunsExpiredTimers) {
 }
 
 TEST(IoContextTest, DrainLeavesFutureTimersUntouched) {
-    io_context ctx;
+    reactor ctx;
     bool fired = false;
     ctx.schedule_timer(10000, [&] { fired = true; });
 
@@ -5591,8 +5594,8 @@ TEST(IoContextTest, DrainLeavesFutureTimersUntouched) {
 }
 
 TEST(IoContextTest, DrainStopsLoopEvenWithOutstandingWork) {
-    io_context ctx;
-    io_context::work work(ctx);
+    reactor ctx;
+    reactor::work work(ctx);
 
     EXPECT_EQ(ctx.drain(), 0u);
     EXPECT_TRUE(ctx.stopped());
@@ -5621,20 +5624,20 @@ namespace {
         explicit timeout_probe_stream(const bool completes_immediately) :
         completes_immediately_(completes_immediately) {}
 
-        void async_read(io_context&, memory_view<char>, function<void(error_code, size_t)> handler) override {
+        void async_read(reactor&, memory_view<char>, function<void(error_code, size_t)> handler) override {
             handler(error_code{}, 0);
         }
 
-        void async_read(io_context&, memory_view<char>, cancellation_slot& slot,
+        void async_read(reactor&, memory_view<char>, cancellation_slot& slot,
                         function<void(error_code, size_t)> handler) override {
             bind(slot, move(handler));
         }
 
-        void async_write(io_context&, memory_view<const char>, function<void(error_code, size_t)> handler) override {
+        void async_write(reactor&, memory_view<const char>, function<void(error_code, size_t)> handler) override {
             handler(error_code{}, 0);
         }
 
-        void async_write(io_context&, memory_view<const char>, cancellation_slot& slot,
+        void async_write(reactor&, memory_view<const char>, cancellation_slot& slot,
                          function<void(error_code, size_t)> handler) override {
             bind(slot, move(handler));
         }
@@ -5660,7 +5663,7 @@ namespace {
 } // namespace
 
 TEST(AsyncTimeoutTest, CompletesBeforeTimeoutRunsHandlerOnce) {
-    io_context ctx;
+    reactor ctx;
     timeout_probe_stream stream(true);
     int calls = 0;
     int result = -1;
@@ -5685,7 +5688,7 @@ TEST(AsyncTimeoutTest, CompletesBeforeTimeoutRunsHandlerOnce) {
 }
 
 TEST(AsyncTimeoutTest, TimesOutAndReportsTimedOut) {
-    io_context ctx;
+    reactor ctx;
     timeout_probe_stream stream(false);
     int calls = 0;
     int result = 0;
@@ -5715,4 +5718,92 @@ TEST(CancellationSlotTest, ClearReleasesRegisteredCallback) {
     slot.clear();
     EXPECT_TRUE(src.request_stop());
     EXPECT_EQ(count, 0);
+}
+
+
+TEST(AnyExecutorTest, InlineRunsImmediately) {
+    int calls = 0;
+    any_executor ex(get_inline_executor());
+    EXPECT_TRUE(ex.execute([&] { ++calls; }));
+    EXPECT_EQ(calls, 1);
+    EXPECT_TRUE(ex.running_in_this_thread());
+    EXPECT_EQ(ex.context(), nullptr);
+}
+
+TEST(AnyExecutorTest, ReactorExecutor) {
+    reactor ctx;
+    any_executor ex(ctx.get_executor());
+    int calls = 0;
+    EXPECT_TRUE(ex.execute([&] { ++calls; }));
+    EXPECT_EQ(ctx.poll(), 1u);
+    EXPECT_EQ(calls, 1);
+    EXPECT_EQ(ex.context(), &ctx);
+    EXPECT_TRUE(ex == any_executor(ctx.get_executor()));
+}
+
+TEST(AnyExecutorTest, InlineDoesNotSupportScheduleAt) {
+    any_executor ex(get_inline_executor());
+    EXPECT_FALSE(ex.schedule_at(steady_clock::now() + milliseconds(1), [] {}));
+}
+
+TEST(SerialExecutorTest, ExecutesInFifoOrder) {
+    reactor ctx;
+    serial_executor serial(ctx);
+    vector<int> order;
+    serial.execute([&] { order.push_back(1); });
+    serial.execute([&] { order.push_back(2); });
+    serial.execute([&] { order.push_back(3); });
+    static_cast<void>(ctx.run_one(0));
+    ASSERT_EQ(order.size(), 3u);
+    EXPECT_EQ(order[0], 1);
+    EXPECT_EQ(order[1], 2);
+    EXPECT_EQ(order[2], 3);
+}
+
+TEST(SerialExecutorTest, HandlersNeverRunConcurrently) {
+    thread_pool pool;
+    ASSERT_TRUE(pool.start(4));
+    serial_executor serial(any_executor(pool.get_executor()));
+    atomic<int> running{0};
+    atomic<int> max_running{0};
+    atomic<int> done{0};
+    for (int i = 0; i < 64; ++i) {
+        serial.execute([&] {
+            const int current = running.fetch_add(1) + 1;
+            int previous = max_running.load();
+            while (current > previous && !max_running.compare_exchange_weak(previous, current)) {
+            }
+            running.fetch_sub(1);
+            done.fetch_add(1);
+        });
+    }
+    const auto deadline = steady_clock::now() + seconds(5);
+    while (done.load() < 64 && steady_clock::now() < deadline) {
+        this_thread::sleep_for(milliseconds(1));
+    }
+    static_cast<void>(pool.stop());
+    EXPECT_EQ(done.load(), 64);
+    EXPECT_EQ(max_running.load(), 1);
+}
+
+TEST(RuntimeTest, ExecutesOnWorker) {
+    runtime rt;
+    atomic<int> calls{0};
+    auto ex = rt.get_executor();
+    EXPECT_TRUE(ex.execute([&] { calls.fetch_add(1); }));
+    const auto deadline = steady_clock::now() + seconds(5);
+    while (calls.load() == 0 && steady_clock::now() < deadline) {
+        this_thread::sleep_for(milliseconds(1));
+    }
+    rt.stop();
+    EXPECT_EQ(calls.load(), 1);
+}
+
+TEST(RuntimeTest, ScheduleAtRunsOnWorker) {
+    runtime rt;
+    atomic<bool> fired{false};
+    auto ex = rt.get_executor();
+    EXPECT_TRUE(ex.schedule_at(steady_clock::now() + milliseconds(20), [&] { fired.store(true); }));
+    rt.run_for(milliseconds(300));
+    EXPECT_TRUE(fired.load());
 }

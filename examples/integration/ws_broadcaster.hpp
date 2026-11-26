@@ -7,7 +7,7 @@
 
 #include "task.hpp"
 
-#include <NeForce/core/async/mutex.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/network/http/websocket.hpp>
 

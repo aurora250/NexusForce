@@ -9,9 +9,9 @@
  * 输出流式汇入可折叠输出区，状态与耗时自动更新，可被 Esc / 中断按钮打断。
  */
 
-#include "NeForce/core/async/io_context.hpp"
-#include "NeForce/core/async/process_watcher.hpp"
-#include "NeForce/core/async/strand.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
+#include "NeForce/core/async/execution/serial_executor.hpp"
+#include "NeForce/core/system/process_watcher.hpp"
 #include "NeForce/tui/component/component.hpp"
 #include "NeForce/tui/component/tool_card.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -59,7 +59,7 @@ public:
      * @param strand 串行执行器
      * @param opt 配置
      */
-    tool_runner(io_context& ctx, strand& strand, tool_runner_option opt);
+    tool_runner(reactor& ctx, serial_executor& strand, tool_runner_option opt);
 
     /**
      * @brief 通过 shell 启动命令
@@ -129,8 +129,8 @@ public:
     NEFORCE_NODISCARD bool focusable() const override { return true; }
 
 private:
-    io_context& ctx_;
-    strand& strand_;
+    reactor& ctx_;
+    serial_executor& strand_;
     tool_runner_option opt_;
     tool_card* card_ = nullptr;
     unique_ptr<process_watcher> watcher_;
@@ -151,7 +151,8 @@ private:
  * @param opt 配置
  * @return 组件指针
  */
-unique_ptr<component_base> NEFORCE_API tool_runner_component(io_context& ctx, strand& strand, tool_runner_option opt);
+unique_ptr<component_base> NEFORCE_API tool_runner_component(reactor& ctx, serial_executor& strand,
+                                                             tool_runner_option opt);
 
 /** @} */ // Components
 

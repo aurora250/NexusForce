@@ -447,7 +447,7 @@ void smtp_socket::noop() { expect_code(250, "NOOP"); }
 
 struct smtp_socket::async_connect_op : enable_shared_from_this<async_connect_op> {
     smtp_socket* sock{nullptr};
-    io_context* ctx{nullptr};
+    reactor* ctx{nullptr};
     ip_address endpoint;
     string domain;
     smtp_socket::tls_mode mode{smtp_socket::tls_mode::none};
@@ -844,7 +844,7 @@ struct smtp_socket::async_connect_op : enable_shared_from_this<async_connect_op>
     }
 };
 
-void smtp_socket::async_connect(io_context& ioc, const ip_address& addr, const string& domain, const tls_mode mode,
+void smtp_socket::async_connect(reactor& ioc, const ip_address& addr, const string& domain, const tls_mode mode,
                                 const ssl_context* ssl_ctx, const string& sni_hostname,
                                 function<void(error_code)> handler) {
     auto op = make_shared<async_connect_op>();
@@ -859,7 +859,7 @@ void smtp_socket::async_connect(io_context& ioc, const ip_address& addr, const s
     op->start();
 }
 
-void smtp_socket::async_connect(io_context& ioc, const ip_address& addr, const string& domain, const tls_mode mode,
+void smtp_socket::async_connect(reactor& ioc, const ip_address& addr, const string& domain, const tls_mode mode,
                                 const ssl_context* ssl_ctx, const string& sni_hostname, cancellation_slot& slot,
                                 function<void(error_code)> handler) {
     auto op = make_shared<async_connect_op>();

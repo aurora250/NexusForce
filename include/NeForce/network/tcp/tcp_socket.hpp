@@ -8,10 +8,10 @@
  * 此文件提供了TCP Socket的实现。
  */
 
-#include "NeForce/core/async/async_stream.hpp"
-#include "NeForce/core/async/cancellation_slot.hpp"
-#include "NeForce/core/async/io_context.hpp"
-#include "NeForce/core/async/use_awaitable.hpp"
+#include "NeForce/core/async/io/stream.hpp"
+#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
+#include "NeForce/core/async/future/use_awaitable.hpp"
 #include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/network/ip_socket.hpp"
@@ -190,9 +190,9 @@ public:
      * @param handler 完成回调 void(error_code)
      *
      * 发起异步TCP连接。socket 会被设为非阻塞模式。
-     * handler 在 io_context::run() 线程中执行。
+     * handler 在 reactor::run() 线程中执行。
      */
-    void async_connect(io_context& ctx, const ip_address& endpoint, function<void(error_code)> handler);
+    void async_connect(reactor& ctx, const ip_address& endpoint, function<void(error_code)> handler);
 
     /**
      * @brief 异步连接（带取消槽）
@@ -201,7 +201,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code)
      */
-    void async_connect(io_context& ctx, const ip_address& endpoint, cancellation_slot& slot,
+    void async_connect(reactor& ctx, const ip_address& endpoint, cancellation_slot& slot,
                        function<void(error_code)> handler);
 
     /**
@@ -210,7 +210,7 @@ public:
      * @param buffer 接收缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) override;
+    void async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) override;
 
     /**
      * @brief 异步读取（带取消槽）
@@ -219,7 +219,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+    void async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                     function<void(error_code, size_t)> handler) override;
 
     /**
@@ -228,8 +228,7 @@ public:
      * @param buffer 发送缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer,
-                     function<void(error_code, size_t)> handler) override;
+    void async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) override;
 
     /**
      * @brief 异步写入（带取消槽）
@@ -238,7 +237,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+    void async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                      function<void(error_code, size_t)> handler) override;
 
     /**
@@ -247,7 +246,7 @@ public:
      * @param buffer 接收缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_receive(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
+    void async_receive(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
         async_read(ctx, buffer, move(handler));
     }
 
@@ -258,7 +257,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_receive(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+    void async_receive(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                        function<void(error_code, size_t)> handler) {
         async_read(ctx, buffer, slot, move(handler));
     }
@@ -269,7 +268,7 @@ public:
      * @param buffer 发送缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_send(io_context& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
+    void async_send(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
         async_write(ctx, buffer, move(handler));
     }
 
@@ -280,7 +279,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_send(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+    void async_send(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                     function<void(error_code, size_t)> handler) {
         async_write(ctx, buffer, slot, move(handler));
     }
@@ -293,7 +292,7 @@ public:
      * @param token 完成令牌
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, size_t)>>, int> = 0>
-    decltype(auto) async_receive(io_context& ctx, memory_view<char> buffer, Token&& token) {
+    decltype(auto) async_receive(reactor& ctx, memory_view<char> buffer, Token&& token) {
         return async_stream::async_read(ctx, buffer, _NEFORCE forward<Token>(token));
     }
 
@@ -305,7 +304,7 @@ public:
      * @param token 完成令牌
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, size_t)>>, int> = 0>
-    decltype(auto) async_send(io_context& ctx, memory_view<const char> buffer, Token&& token) {
+    decltype(auto) async_send(reactor& ctx, memory_view<const char> buffer, Token&& token) {
         return async_stream::async_write(ctx, buffer, _NEFORCE forward<Token>(token));
     }
 
@@ -319,7 +318,7 @@ public:
      * handler 可以是任意满足 void(error_code) 的可调用对象。
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_connect(io_context& ctx, const ip_address& endpoint, Token&& token) {
+    void async_connect(reactor& ctx, const ip_address& endpoint, Token&& token) {
         async_connect(ctx, endpoint, function<void(error_code)>(_NEFORCE forward<Token>(token)));
     }
 
@@ -329,7 +328,7 @@ public:
      * @param endpoint 远程端点地址
      * @return future<void> 异步操作结果
      */
-    auto async_connect(io_context& ctx, const ip_address& endpoint, use_future_t /*unused*/) {
+    auto async_connect(reactor& ctx, const ip_address& endpoint, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code)> result(use_future);
         async_connect(ctx, endpoint, function<void(error_code)>(result.get_handler()));
         return result.get();
@@ -340,7 +339,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @param endpoint 远程端点地址
      */
-    void async_connect(io_context& ctx, const ip_address& endpoint, detached_t /*unused*/) {
+    void async_connect(reactor& ctx, const ip_address& endpoint, detached_t /*unused*/) {
         async_connect(ctx, endpoint, function<void(error_code)>([](error_code) {}));
     }
 
@@ -351,7 +350,7 @@ public:
      * @param endpoint 远程端点地址
      * @return awaitable<void> 可协程等待的结果
      */
-    auto async_connect(io_context& ctx, const ip_address& endpoint, use_awaitable_t /*unused*/) {
+    auto async_connect(reactor& ctx, const ip_address& endpoint, use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code)> result(use_awaitable);
         async_connect(ctx, endpoint, function<void(error_code)>(result.get_handler()));
         return result.get();

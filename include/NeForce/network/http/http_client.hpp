@@ -9,9 +9,9 @@
  * Cookie管理、代理、文件下载等功能。
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/mutex.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/file/path.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/network/http/http_client_message.hpp"
 #include "NeForce/network/tcp/tcp_client.hpp"
@@ -195,7 +195,7 @@ public:
 
 private:
     client_type client_;                                    ///< TCP/SSL客户端
-    io_context* ctx_{nullptr};                              ///< 异步 I/O 执行上下文
+    reactor* ctx_{nullptr};                                 ///< 异步 I/O 执行上下文
     config config_;                                         ///< 客户端配置
     flat_unordered_map<string, http_cookie> cookie_jar_;    ///< Cookie存储
     flat_unordered_map<string, string> persistent_headers_; ///< 持久化请求头
@@ -236,7 +236,7 @@ private:
     bool ensure_connected(const string& host, ports port, bool use_ssl = false);
 
 public:
-    explicit http_client(io_context& ioc) :
+    explicit http_client(reactor& ioc) :
     http_client(ioc, config()) {}
 
     /**
@@ -244,9 +244,9 @@ public:
      * @param ioc 异步 I/O 执行上下文
      * @param cfg 客户端配置
      */
-    explicit http_client(io_context& ioc, config cfg);
+    explicit http_client(reactor& ioc, config cfg);
 
-    explicit http_client(io_context& ioc, ssl_context ctx) :
+    explicit http_client(reactor& ioc, ssl_context ctx) :
     http_client(ioc, move(ctx), config()) {}
 
     /**
@@ -255,7 +255,7 @@ public:
      * @param ctx SSL上下文
      * @param cfg 客户端配置
      */
-    explicit http_client(io_context& ioc, ssl_context ctx, config cfg);
+    explicit http_client(reactor& ioc, ssl_context ctx, config cfg);
 
     ~http_client() = default;
 

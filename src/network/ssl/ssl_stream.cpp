@@ -455,7 +455,7 @@ void* ssl_stream::release() noexcept {
 
 namespace {
     struct ssl_handshake_op : enable_shared_from_this<ssl_handshake_op> {
-        io_context* ctx;
+        reactor* ctx;
         ssl_stream* stream;
         function<void(error_code)> handler;
         cancellation_slot* cancel_slot{nullptr};
@@ -532,7 +532,7 @@ namespace {
     };
 } // namespace
 
-void ssl_stream::async_handshake(io_context& ctx, function<void(error_code)> handler) {
+void ssl_stream::async_handshake(reactor& ctx, function<void(error_code)> handler) {
     const auto op = make_shared<ssl_handshake_op>();
     op->ctx = &ctx;
     op->stream = this;
@@ -540,7 +540,7 @@ void ssl_stream::async_handshake(io_context& ctx, function<void(error_code)> han
     op->start();
 }
 
-void ssl_stream::async_handshake(io_context& ctx, cancellation_slot& slot, function<void(error_code)> handler) {
+void ssl_stream::async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler) {
     const auto op = make_shared<ssl_handshake_op>();
     op->ctx = &ctx;
     op->stream = this;
@@ -551,7 +551,7 @@ void ssl_stream::async_handshake(io_context& ctx, cancellation_slot& slot, funct
 
 namespace {
     struct ssl_read_op : enable_shared_from_this<ssl_read_op> {
-        io_context* ctx;
+        reactor* ctx;
         ::SSL* ssl;
         int fd{-1};
         memory_view<char> buffer;
@@ -611,7 +611,7 @@ namespace {
     };
 } // namespace
 
-void ssl_stream::async_read(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
+void ssl_stream::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
     const auto op = make_shared<ssl_read_op>();
     op->ctx = &ctx;
     op->ssl = static_cast<::SSL*>(ssl_);
@@ -620,7 +620,7 @@ void ssl_stream::async_read(io_context& ctx, memory_view<char> buffer, function<
     op->start();
 }
 
-void ssl_stream::async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+void ssl_stream::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                             function<void(error_code, size_t)> handler) {
     const auto op = make_shared<ssl_read_op>();
     op->ctx = &ctx;
@@ -633,7 +633,7 @@ void ssl_stream::async_read(io_context& ctx, memory_view<char> buffer, cancellat
 
 namespace {
     struct ssl_write_op : enable_shared_from_this<ssl_write_op> {
-        io_context* ctx;
+        reactor* ctx;
         ::SSL* ssl;
         int fd{-1};
         memory_view<const char> buffer;
@@ -691,8 +691,7 @@ namespace {
     };
 } // namespace
 
-void ssl_stream::async_write(io_context& ctx, memory_view<const char> buffer,
-                             function<void(error_code, size_t)> handler) {
+void ssl_stream::async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
     const auto op = make_shared<ssl_write_op>();
     op->ctx = &ctx;
     op->ssl = static_cast<::SSL*>(ssl_);
@@ -701,7 +700,7 @@ void ssl_stream::async_write(io_context& ctx, memory_view<const char> buffer,
     op->start();
 }
 
-void ssl_stream::async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+void ssl_stream::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                              function<void(error_code, size_t)> handler) {
     const auto op = make_shared<ssl_write_op>();
     op->ctx = &ctx;

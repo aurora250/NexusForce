@@ -5,10 +5,10 @@
  * @brief HTTP 反向代理过滤器
  */
 
-#include "NeForce/core/async/condition_variable.hpp"
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/sync/condition_variable.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/network/http/async_filter.hpp"
 #include "NeForce/network/http/http_client.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -96,14 +96,14 @@ public:
      * @brief 构造函数
      * @param ctx 异步 I/O 执行上下文
      */
-    explicit reverse_proxy_filter(io_context& ctx) :
+    explicit reverse_proxy_filter(reactor& ctx) :
     ctx_(&ctx) {}
 
     /**
      * @brief 构造函数（单后端）
      * @param ctx 异步 I/O 执行上下文
      */
-    reverse_proxy_filter(io_context& ctx, string host, ports port, string scheme = "http") :
+    reverse_proxy_filter(reactor& ctx, string host, ports port, string scheme = "http") :
     ctx_(&ctx) {
         add_backend({move(host), port, move(scheme)});
     }
@@ -180,7 +180,7 @@ public:
     NEFORCE_NODISCARD string name() const override { return "reverse_proxy_filter"; }
 
 private:
-    io_context* ctx_{nullptr};
+    reactor* ctx_{nullptr};
     vector<proxy_backend> backends_;
     string path_prefix_;
     backend_selector_cb selector_;

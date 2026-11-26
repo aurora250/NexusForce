@@ -17,7 +17,7 @@ using namespace neforce;
 
 int main() {
     // 创建TCP服务器，监听端口8080，使用4个工作线程
-    io_context context;
+    reactor context;
 
     tcp_server server(ports(8080u), context, 4);
 

@@ -1,10 +1,10 @@
-#include <NeForce/core/async/mutex.hpp>
+#include <NeForce/core/system/sysinfo.hpp>
 #include <NeForce/core/container/flat_unordered_map.hpp>
 #include <NeForce/core/container/map.hpp>
 #include <NeForce/core/utility/tuple.hpp>
 #include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/string/to_string.hpp>
-#include <NeForce/core/system/sysinfo.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/core/numeric/math.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS

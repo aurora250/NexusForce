@@ -285,7 +285,7 @@ namespace {
             milliseconds receive_timeout{30000};
         };
 
-        async_backend_connection(io_context& ctx, proxy_backend backend) :
+        async_backend_connection(reactor& ctx, proxy_backend backend) :
         ctx_(&ctx),
         backend_(move(backend)) {
             read_buffer_.resize(async_backend_buffer_size);
@@ -607,7 +607,7 @@ namespace {
             finish(error_code{}, move(result));
         }
 
-        io_context* ctx_;
+        reactor* ctx_;
         proxy_backend backend_;
         unique_ptr<tcp_client_base> client_;
         options opts_;
@@ -644,7 +644,7 @@ namespace {
 
 struct reverse_proxy_filter::reverse_proxy_async_state
 : enable_shared_from_this<reverse_proxy_filter::reverse_proxy_async_state> {
-    explicit reverse_proxy_async_state(io_context& ctx) :
+    explicit reverse_proxy_async_state(reactor& ctx) :
     ctx_(&ctx) {}
 
     ~reverse_proxy_async_state() noexcept {
@@ -899,7 +899,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
         callback(nullptr, ec);
     }
 
-    io_context* ctx_;
+    reactor* ctx_;
     mutex mutex_;
     flat_unordered_map<string, async_pool_bucket> buckets_;
     flat_unordered_map<string, ip_address> resolved_;

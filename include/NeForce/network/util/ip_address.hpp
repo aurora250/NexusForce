@@ -8,7 +8,7 @@
  * 此文件提供了IP地址的封装类，支持IPv4和IPv6地址。
  */
 
-#include "NeForce/core/async/async_result.hpp"
+#include "NeForce/core/async/future/async_result.hpp"
 #include "NeForce/core/interface/istringify.hpp"
 #include "NeForce/core/utility/optional.hpp"
 #include "NeForce/core/utility/variant.hpp"

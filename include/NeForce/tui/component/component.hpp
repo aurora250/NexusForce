@@ -10,8 +10,8 @@
  * 通过 render() 返回声明式元素树。
  */
 
-#include "NeForce/core/async/io_context.hpp"
-#include "NeForce/core/async/strand.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
+#include "NeForce/core/async/execution/serial_executor.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/tui/dom/element.hpp"
@@ -447,8 +447,8 @@ protected:
     bool has_focus_ = false;                      ///< reconciler 焦点状态
     bool pass_through_ = false;                   ///< 事件穿透标志
     bool structure_dirty_ = false;                ///< 组件树结构变化标记
-    strand* strand_ = nullptr;                    ///< 串行执行器
-    io_context* ctx_ = nullptr;                   ///< 事件循环上下文
+    serial_executor* strand_ = nullptr;           ///< 串行执行器
+    reactor* ctx_ = nullptr;                      ///< 事件循环上下文
     vector<unique_ptr<component_base>> children_; ///< 子组件列表
 
     virtual void collect_focusable(vector<component_base*>& out) {

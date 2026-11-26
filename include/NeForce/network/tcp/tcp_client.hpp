@@ -43,7 +43,7 @@ public:
 
 protected:
     mutable unique_ptr<dns_client> dns_; ///< DNS解析客户端
-    io_context* dns_ctx_{nullptr};       ///< DNS 客户端使用的执行上下文
+    reactor* dns_ctx_{nullptr};          ///< DNS 客户端使用的执行上下文
     dns_client::config dns_config_;      ///< 自定义 DNS 配置
     bool dns_use_tcp_{false};            ///< DNS 是否使用 TCP
     unique_ptr<tcp_socket> socket_;      ///< TCP socket
@@ -89,7 +89,7 @@ protected:
      * @param ctx 异步 I/O 执行上下文
      * @param handler 完成回调 void(error_code)
      */
-    virtual void begin_async_post_connect(tcp_socket* sock, io_context& ctx, function<void(error_code)> handler) {
+    virtual void begin_async_post_connect(tcp_socket* sock, reactor& ctx, function<void(error_code)> handler) {
         (void) sock;
         (void) ctx;
         handler(error_code{});
@@ -136,7 +136,7 @@ public:
      * @brief 构造函数
      * @param ctx 异步 I/O 执行上下文
      */
-    explicit tcp_client_base(io_context& ctx) :
+    explicit tcp_client_base(reactor& ctx) :
     dns_ctx_(&ctx) {}
 
     /**
@@ -145,7 +145,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @param use_tcp DNS是否使用TCP
      */
-    explicit tcp_client_base(dns_client::config cfg, io_context& ctx, bool use_tcp = false) :
+    explicit tcp_client_base(dns_client::config cfg, reactor& ctx, bool use_tcp = false) :
     dns_ctx_(&ctx),
     dns_config_(_NEFORCE move(cfg)),
     dns_use_tcp_(use_tcp) {}
@@ -425,7 +425,7 @@ public:
      * @param endpoint 远程端点地址
      * @param handler 完成回调 void(error_code)
      */
-    virtual void async_connect(io_context& ctx, const ip_address& endpoint, function<void(error_code)> handler);
+    virtual void async_connect(reactor& ctx, const ip_address& endpoint, function<void(error_code)> handler);
 
     /**
      * @brief 带取消槽的异步连接
@@ -434,7 +434,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code)
      */
-    void async_connect(io_context& ctx, const ip_address& endpoint, cancellation_slot& slot,
+    void async_connect(reactor& ctx, const ip_address& endpoint, cancellation_slot& slot,
                        function<void(error_code)> handler);
 
     /**
@@ -444,7 +444,7 @@ public:
      * @tparam Token 可调用对象类型，需满足 void(error_code) 签名
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_connect(io_context& ctx, const ip_address& endpoint, Token&& token) {
+    void async_connect(reactor& ctx, const ip_address& endpoint, Token&& token) {
         async_connect(ctx, endpoint, function<void(error_code)>(forward<Token>(token)));
     }
 
@@ -454,7 +454,7 @@ public:
      * @param endpoint 远程端点地址
      * @return 异步操作结果
      */
-    future<void> async_connect(io_context& ctx, const ip_address& endpoint, use_future_t /*unused*/) {
+    future<void> async_connect(reactor& ctx, const ip_address& endpoint, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code)> result(use_future);
         async_connect(ctx, endpoint, function<void(error_code)>(result.get_handler()));
         return result.get();
@@ -465,7 +465,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @param endpoint 远程端点地址
      */
-    void async_connect(io_context& ctx, const ip_address& endpoint, detached_t /*unused*/) {
+    void async_connect(reactor& ctx, const ip_address& endpoint, detached_t /*unused*/) {
         async_connect(ctx, endpoint, function<void(error_code)>([](error_code) {}));
     }
 
@@ -476,7 +476,7 @@ public:
      * @param endpoint 远程端点地址
      * @return 可协程等待的结果
      */
-    awaitable<error_code> async_connect(io_context& ctx, const ip_address& endpoint, use_awaitable_t /*unused*/) {
+    awaitable<error_code> async_connect(reactor& ctx, const ip_address& endpoint, use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code)> result(use_awaitable);
         async_connect(ctx, endpoint, function<void(error_code)>(result.get_handler()));
         return result.get();
@@ -489,7 +489,7 @@ public:
      * @param buffer 接收缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler);
+    void async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler);
 
     /**
      * @brief 带取消槽的异步读取数据
@@ -498,7 +498,7 @@ public:
      * @param slot 取消槽
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, cancellation_slot& slot,
+    void async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
                     function<void(error_code, size_t)> handler);
 
     /**
@@ -508,7 +508,7 @@ public:
      * @tparam Token 可调用对象类型，需满足 void(error_code, size_t) 签名
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, size_t)>>, int> = 0>
-    void async_read(io_context& ctx, memory_view<char> buffer, Token&& token) {
+    void async_read(reactor& ctx, memory_view<char> buffer, Token&& token) {
         async_read(ctx, buffer, function<void(error_code, size_t)>(forward<Token>(token)));
     }
 
@@ -518,7 +518,7 @@ public:
      * @param buffer 接收缓冲区
      * @return 读取字节数
      */
-    future<size_t> async_read(io_context& ctx, memory_view<char> buffer, use_future_t /*unused*/) {
+    future<size_t> async_read(reactor& ctx, memory_view<char> buffer, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code, size_t)> result(use_future);
         async_read(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
         return result.get();
@@ -529,7 +529,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @param buffer 接收缓冲区
      */
-    void async_read(io_context& ctx, memory_view<char> buffer, detached_t /*unused*/) {
+    void async_read(reactor& ctx, memory_view<char> buffer, detached_t /*unused*/) {
         async_read(ctx, buffer, function<void(error_code, size_t)>([](error_code, size_t) {}));
     }
 
@@ -540,7 +540,7 @@ public:
      * @param buffer 接收缓冲区
      * @return 可协程等待的结果
      */
-    awaitable<error_code, size_t> async_read(io_context& ctx, memory_view<char> buffer, use_awaitable_t /*unused*/) {
+    awaitable<error_code, size_t> async_read(reactor& ctx, memory_view<char> buffer, use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code, size_t)> result(use_awaitable);
         async_read(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
         return result.get();
@@ -553,7 +553,7 @@ public:
      * @param buffer 发送缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler);
+    void async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler);
 
     /**
      * @brief 带取消槽的异步写入数据
@@ -561,7 +561,7 @@ public:
      * @param buffer 发送缓冲区
      * @param handler 完成回调 void(error_code, size_t bytes_transferred)
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer, cancellation_slot& slot,
+    void async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
                      function<void(error_code, size_t)> handler);
 
     /**
@@ -571,7 +571,7 @@ public:
      * @tparam Token 可调用对象类型，需满足 void(error_code, size_t) 签名
      */
     template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, size_t)>>, int> = 0>
-    void async_write(io_context& ctx, memory_view<const char> buffer, Token&& token) {
+    void async_write(reactor& ctx, memory_view<const char> buffer, Token&& token) {
         async_write(ctx, buffer, function<void(error_code, size_t)>(forward<Token>(token)));
     }
 
@@ -581,7 +581,7 @@ public:
      * @param buffer 发送缓冲区
      * @return 写入字节数
      */
-    future<size_t> async_write(io_context& ctx, memory_view<const char> buffer, use_future_t /*unused*/) {
+    future<size_t> async_write(reactor& ctx, memory_view<const char> buffer, use_future_t /*unused*/) {
         async_result<use_future_t, void(error_code, size_t)> result(use_future);
         async_write(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
         return result.get();
@@ -592,7 +592,7 @@ public:
      * @param ctx 异步 I/O 执行上下文
      * @param buffer 发送缓冲区
      */
-    void async_write(io_context& ctx, memory_view<const char> buffer, detached_t /*unused*/) {
+    void async_write(reactor& ctx, memory_view<const char> buffer, detached_t /*unused*/) {
         async_write(ctx, buffer, function<void(error_code, size_t)>([](error_code, size_t) {}));
     }
 
@@ -603,7 +603,7 @@ public:
      * @param buffer 发送缓冲区
      * @return 可协程等待的结果
      */
-    awaitable<error_code, size_t> async_write(io_context& ctx, memory_view<const char> buffer,
+    awaitable<error_code, size_t> async_write(reactor& ctx, memory_view<const char> buffer,
                                               use_awaitable_t /*unused*/) {
         async_result<use_awaitable_t, void(error_code, size_t)> result(use_awaitable);
         async_write(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
@@ -678,14 +678,14 @@ protected:
     bool post_connect() override;
     void pre_disconnect() override;
     void cache_session();
-    void begin_async_post_connect(tcp_socket* sock, io_context& ctx, function<void(error_code)> handler) override;
+    void begin_async_post_connect(tcp_socket* sock, reactor& ctx, function<void(error_code)> handler) override;
 
 public:
     /**
      * @brief 构造函数
      * @param ioc 异步 I/O 执行上下文
      */
-    explicit ssl_client(io_context& ioc) :
+    explicit ssl_client(reactor& ioc) :
     tcp_client_base(ioc) {}
 
     /**
@@ -693,7 +693,7 @@ public:
      * @param ioc 异步 I/O 执行上下文
      * @param ctx SSL上下文
      */
-    explicit ssl_client(io_context& ioc, ssl_context ctx);
+    explicit ssl_client(reactor& ioc, ssl_context ctx);
 
     ~ssl_client() override { cache_session(); }
 

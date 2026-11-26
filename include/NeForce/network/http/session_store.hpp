@@ -6,7 +6,7 @@
  * @brief 可插拔会话存储抽象层
  */
 
-#include "NeForce/core/async/shared_mutex.hpp"
+#include "NeForce/core/sync/shared_mutex.hpp"
 #include "NeForce/core/utility/optional.hpp"
 #include "NeForce/network/http/http_session.hpp"
 NEFORCE_BEGIN_NAMESPACE__

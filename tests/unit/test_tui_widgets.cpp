@@ -1,5 +1,5 @@
-#include <NeForce/core/async/io_context.hpp>
-#include <NeForce/core/async/strand.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/async/execution/serial_executor.hpp>
 #include <NeForce/tui/application.hpp>
 #include <NeForce/tui/component/approve_prompt.hpp>
 #include <NeForce/tui/component/motion.hpp>
@@ -11,7 +11,7 @@
 #include <NeForce/tui/component/tool_card.hpp>
 #include <NeForce/tui/keymap.hpp>
 #include <NeForce/tui/recorder.hpp>
-#include <NeForce/core/async/process_watcher.hpp>
+#include <NeForce/core/system/process_watcher.hpp>
 #include <NeForce/tui/component/tool_runner.hpp>
 #include <NeForce/tui/component/streaming_text.hpp>
 #include <NeForce/tui/component/text_area.hpp>
@@ -58,7 +58,7 @@ namespace {
             return this->create_state<T>(_NEFORCE move(initial));
         }
 
-        void bind(strand& s, io_context& c) {
+        void bind(serial_executor& s, reactor& c) {
             strand_ = &s;
             ctx_ = &c;
         }
@@ -205,8 +205,8 @@ TEST(TuiPanelTest, PanelOccupiesItsOwnRectAndInsetsChild) {
 
 
 TEST(TuiVirtualListComponentTest, AppendingFollowsBottom) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -235,8 +235,8 @@ TEST(TuiVirtualListComponentTest, AppendingFollowsBottom) {
 }
 
 TEST(TuiVirtualListComponentTest, ManualScrollStopsFollowing) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -268,8 +268,8 @@ TEST(TuiVirtualListComponentTest, ManualScrollStopsFollowing) {
 }
 
 TEST(TuiVirtualListComponentTest, KeyboardScrollsByPage) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -298,8 +298,8 @@ TEST(TuiVirtualListComponentTest, KeyboardScrollsByPage) {
 
 
 TEST(TuiTextAreaTest, TypingInsertsAndEnterAddsNewline) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -321,8 +321,8 @@ TEST(TuiTextAreaTest, TypingInsertsAndEnterAddsNewline) {
 }
 
 TEST(TuiTextAreaTest, BackspaceAndDeleteEditAroundCursor) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -345,8 +345,8 @@ TEST(TuiTextAreaTest, BackspaceAndDeleteEditAroundCursor) {
 }
 
 TEST(TuiTextAreaTest, ShiftSelectionIsReplacedByTyping) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -371,8 +371,8 @@ TEST(TuiTextAreaTest, ShiftSelectionIsReplacedByTyping) {
 }
 
 TEST(TuiTextAreaTest, SelectAllThenTypeReplacesDocument) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -394,8 +394,8 @@ TEST(TuiTextAreaTest, SelectAllThenTypeReplacesDocument) {
 }
 
 TEST(TuiTextAreaTest, UndoAndRedoRestoreSnapshots) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -420,8 +420,8 @@ TEST(TuiTextAreaTest, UndoAndRedoRestoreSnapshots) {
 }
 
 TEST(TuiTextAreaTest, HistoryNavigationWithCtrlPAndCtrlN) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -449,8 +449,8 @@ TEST(TuiTextAreaTest, HistoryNavigationWithCtrlPAndCtrlN) {
 }
 
 TEST(TuiTextAreaTest, SubmitOnEnterInvokesCallback) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -514,8 +514,8 @@ TEST(TuiTextAreaTest, CtrlVRequestsTheClipboardInsteadOfInsertingV) {
 }
 
 TEST(TuiTextAreaTest, PasteInsertsWholeText) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -536,8 +536,8 @@ TEST(TuiTextAreaTest, PasteInsertsWholeText) {
 }
 
 TEST(TuiTextAreaTest, CaretMovesByVisualLineOnWrappedText) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -562,8 +562,8 @@ TEST(TuiTextAreaTest, CaretMovesByVisualLineOnWrappedText) {
 }
 
 TEST(TuiTextAreaTest, RenderShowsTextAndScrollsToCaret) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -647,8 +647,8 @@ TEST(TuiSelectListTest, EscapeClearsFilterBeforeCancelling) {
 }
 
 TEST(TuiSelectListTest, RendersSelectedRow) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -669,8 +669,8 @@ TEST(TuiSelectListTest, RendersSelectedRow) {
 }
 
 TEST(TuiSelectListTest, SelectionStaysVisibleWhenMovingBeyondViewport) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -698,8 +698,8 @@ TEST(TuiSelectListTest, SelectionStaysVisibleWhenMovingBeyondViewport) {
 }
 
 TEST(TuiSelectListTest, EmptyMatchShowsPlaceholder) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -751,8 +751,8 @@ TEST(TuiApprovePromptTest, DigitKeysDecideDirectly) {
 }
 
 TEST(TuiApprovePromptTest, EscapeRejectsAndResultStateUpdates) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
     auto& result = holder.make_state<approve_result>(approve_result::pending);
@@ -768,8 +768,8 @@ TEST(TuiApprovePromptTest, EscapeRejectsAndResultStateUpdates) {
 }
 
 TEST(TuiApprovePromptTest, RendersPanelWithChoices) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -838,8 +838,8 @@ TEST(TuiStatusIndicatorTest, RendersLabelAndElapsedTime) {
 
 
 TEST(TuiStreamingTextTest, AppendIsCoalescedUntilCommit) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -858,8 +858,8 @@ TEST(TuiStreamingTextTest, AppendIsCoalescedUntilCommit) {
 }
 
 TEST(TuiStreamingTextTest, AnimationCommitsPendingChunks) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -876,8 +876,8 @@ TEST(TuiStreamingTextTest, AnimationCommitsPendingChunks) {
 }
 
 TEST(TuiStreamingTextTest, RenderShowsCommittedText) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1089,8 +1089,8 @@ TEST(TuiLinkTest, SpanLinkBecomesOscHyperlink) {
 
 
 TEST(TuiVariableVirtualListTest, MeasuredHeightsDriveOffsets) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1127,8 +1127,8 @@ TEST(TuiVariableVirtualListTest, MeasuredHeightsDriveOffsets) {
 }
 
 TEST(TuiVariableVirtualListTest, WidthChangeInvalidatesMeasurements) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1188,8 +1188,8 @@ TEST(TuiLogViewTest, StreamingChunksAreCoalescedUntilCommit) {
 }
 
 TEST(TuiLogViewTest, AutoFollowKeepsNewMessagesVisible) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1220,8 +1220,8 @@ TEST(TuiLogViewTest, AutoFollowKeepsNewMessagesVisible) {
 }
 
 TEST(TuiLogViewTest, ScrolledUpCountsPendingMessages) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1257,8 +1257,8 @@ TEST(TuiLogViewTest, ScrolledUpCountsPendingMessages) {
 }
 
 TEST(TuiLogViewTest, FinishedMessagesUseRenderCache) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1323,8 +1323,8 @@ TEST(TuiComposerTest, RoundedBorderRendersSingleBoxAroundMultilineInput) {
 }
 
 TEST(TuiComposerTest, EnterSubmitsAndClearsInput) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1381,8 +1381,8 @@ TEST(TuiComposerTest, HistoryLimitCanBeChangedAtRuntime) {
 }
 
 TEST(TuiComposerTest, ShiftEnterInsertsNewline) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1404,8 +1404,8 @@ TEST(TuiComposerTest, ShiftEnterInsertsNewline) {
 }
 
 TEST(TuiComposerTest, SlashTriggerOpensAndAcceptsCompletion) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1440,8 +1440,8 @@ TEST(TuiComposerTest, SlashTriggerOpensAndAcceptsCompletion) {
 }
 
 TEST(TuiComposerTest, EscapeClosesPopupBeforeBubbling) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1468,8 +1468,8 @@ TEST(TuiComposerTest, EscapeClosesPopupBeforeBubbling) {
 }
 
 TEST(TuiComposerTest, RunningPhaseEscInterrupts) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1488,8 +1488,8 @@ TEST(TuiComposerTest, RunningPhaseEscInterrupts) {
 }
 
 TEST(TuiComposerTest, NonTriggerCharacterKeepsPopupClosed) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -1796,8 +1796,8 @@ TEST(TuiProcessWatcherTest, StreamsOutputAndReportsExit) {
 #ifdef NEFORCE_PLATFORM_MACOS
     GTEST_SKIP() << "process watcher exit notification is unavailable in this macOS environment";
 #endif
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     process_watcher watcher(ctx, s);
     string output;
@@ -1811,7 +1811,7 @@ TEST(TuiProcessWatcherTest, StreamsOutputAndReportsExit) {
     ASSERT_TRUE(watcher.start_shell(shell_two_echoes_exit_command()));
     EXPECT_TRUE(watcher.running());
 
-    io_context::work guard{ctx};
+    reactor::work guard{ctx};
     ctx.run();
 
     EXPECT_EQ(compact_output(output.view()), "alphabeta");
@@ -1824,8 +1824,8 @@ TEST(TuiProcessWatcherTest, PtyModeFallsBackWhenUnavailable) {
 #ifdef NEFORCE_PLATFORM_MACOS
     GTEST_SKIP() << "process watcher exit notification is unavailable in this macOS environment";
 #endif
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     process_watcher watcher(ctx, s);
     string output;
@@ -1839,7 +1839,7 @@ TEST(TuiProcessWatcherTest, PtyModeFallsBackWhenUnavailable) {
 #else
     ASSERT_TRUE(watcher.start("/bin/sh", {"-c", "printf fallback"}, opt));
 #endif
-    io_context::work guard{ctx};
+    reactor::work guard{ctx};
     ctx.run();
 
     EXPECT_EQ(watcher.uses_pty(), process_watcher::supports_pty());
@@ -1852,8 +1852,8 @@ TEST(TuiProcessWatcherTest, FailingCommandReportsNonZeroExit) {
 #ifdef NEFORCE_PLATFORM_MACOS
     GTEST_SKIP() << "process watcher exit notification is unavailable in this macOS environment";
 #endif
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     process_watcher watcher(ctx, s);
     int code = 0;
@@ -1862,7 +1862,7 @@ TEST(TuiProcessWatcherTest, FailingCommandReportsNonZeroExit) {
         ctx.stop();
     });
     ASSERT_TRUE(watcher.start_shell("exit 3"));
-    io_context::work guard{ctx};
+    reactor::work guard{ctx};
     ctx.run();
 
     EXPECT_EQ(code, 3);
@@ -1873,8 +1873,8 @@ TEST(TuiProcessWatcherTest, RepeatedStartsDoNotAccumulateTimerCallbacks) {
     GTEST_SKIP() << "process watcher exit notification is unavailable in this macOS environment";
 #endif
     for (int i = 0; i < 4; ++i) {
-        io_context ctx;
-        strand s{ctx};
+        reactor ctx;
+        serial_executor s{ctx};
         process_watcher watcher(ctx, s);
         int code = -99;
         watcher.set_on_exit([&ctx, &code](const int value) {
@@ -1883,7 +1883,7 @@ TEST(TuiProcessWatcherTest, RepeatedStartsDoNotAccumulateTimerCallbacks) {
         });
 
         ASSERT_TRUE(watcher.start_shell("exit 0"));
-        io_context::work guard{ctx};
+        reactor::work guard{ctx};
         ctx.run();
 
         EXPECT_FALSE(watcher.running());
@@ -1990,8 +1990,8 @@ TEST(TuiToolRunnerTest, OutputRingDropsOldestLines) {
 }
 
 TEST(TuiTextAreaMouseTest, ClickPositionsCaretAndDragSelects) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2027,8 +2027,8 @@ TEST(TuiTextAreaMouseTest, ClickPositionsCaretAndDragSelects) {
 }
 
 TEST(TuiTextAreaMouseTest, CopySelectionWithoutSelectionFails) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2048,8 +2048,8 @@ TEST(TuiTextAreaMouseTest, CopySelectionWithoutSelectionFails) {
 
 
 TEST(TuiLogViewMouseTest, ClickSelectsMessageUnderCursor) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2094,8 +2094,8 @@ TEST(TuiLogViewMouseTest, CopyMessageWritesClipboardPath) {
 
 
 TEST(TuiRecorderTest, RoundTripsSessionThroughJson) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2146,8 +2146,8 @@ TEST(TuiRecorderTest, RoundTripsSessionThroughJson) {
 }
 
 TEST(TuiRecorderTest, DetectsFrameMismatch) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
     auto& text = holder.make_state<string>(string("x"));
@@ -2168,8 +2168,8 @@ TEST(TuiRecorderTest, DetectsFrameMismatch) {
 }
 
 TEST(TuiRecorderTest, RejectsMalformedJson) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root holder;
     holder.content = element::text("x");
 
@@ -2285,8 +2285,8 @@ TEST(TuiSelectionTest, PaintMarksOnlyTheSelectedCells) {
 }
 
 TEST(TuiSelectionTest, DragAcrossLinesCopiesThroughTheReconciler) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::vbox({element::text("hello"), element::text("world")});
 
@@ -2321,8 +2321,8 @@ TEST(TuiSelectionTest, DragAcrossLinesCopiesThroughTheReconciler) {
 }
 
 TEST(TuiSelectionTest, ClickWithoutDragDoesNotStartSelection) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::text("hello");
 
@@ -2347,8 +2347,8 @@ TEST(TuiSelectionTest, ClickWithoutDragDoesNotStartSelection) {
 }
 
 TEST(TuiSelectionTest, ScrollbarDragIsNotTreatedAsSelection) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::text("hello");
 
@@ -2376,8 +2376,8 @@ TEST(TuiSelectionTest, ScrollbarDragIsNotTreatedAsSelection) {
 }
 
 TEST(TuiSelectionTest, CopyShortcutTakesPrecedenceAndClearsTheSelection) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::text("hello");
 
@@ -2409,8 +2409,8 @@ TEST(TuiSelectionTest, CopyShortcutTakesPrecedenceAndClearsTheSelection) {
 }
 
 TEST(TuiSelectionTest, OtherKeysDropTheSelection) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::text("hello");
 
@@ -2439,8 +2439,8 @@ TEST(TuiSelectionTest, OtherKeysDropTheSelection) {
 }
 
 TEST(TuiComposerTest, SubmitRecordsHistoryAndArrowKeysBrowseIt) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2479,8 +2479,8 @@ TEST(TuiComposerTest, SubmitRecordsHistoryAndArrowKeysBrowseIt) {
 }
 
 TEST(TuiComposerTest, DownWithoutHistoryDoesNotEraseTheDraft) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2498,8 +2498,8 @@ TEST(TuiComposerTest, DownWithoutHistoryDoesNotEraseTheDraft) {
 }
 
 TEST(TuiComposerTest, MultiLineDraftKeepsArrowKeysForTheCaret) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2530,8 +2530,8 @@ TEST(TuiComposerTest, MultiLineDraftKeepsArrowKeysForTheCaret) {
 }
 
 TEST(TuiComposerTest, HistoryLimitZeroDisablesRecording) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 
@@ -2550,8 +2550,8 @@ TEST(TuiComposerTest, HistoryLimitZeroDisablesRecording) {
 
 
 TEST(TuiSelectionTest, CopyOnSelectWritesOnReleaseAndKeepsHighlight) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::vbox({element::text("hello"), element::text("world")});
 
@@ -2598,8 +2598,8 @@ TEST(TuiSelectionTest, ScrollSelectionFollowsContent) {
 }
 
 TEST(TuiSelectionTest, ScrollSelectionThroughReconcilerKeepsTextAligned) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::vbox({element::text("row0"), element::text("row1"), element::text("row2")});
     headless app(&root, 12, 4);
@@ -2624,8 +2624,8 @@ TEST(TuiSelectionTest, ScrollSelectionThroughReconcilerKeepsTextAligned) {
 }
 
 TEST(TuiFocusDispatchTest, FocusChangeReachesComponentsAndPausesClock) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     fixed_root root;
     root.content = element::text("hello");
     headless app(&root, 10, 2);
@@ -2660,8 +2660,8 @@ namespace {
 } // namespace
 
 TEST(TuiPreviewKeyTest, RootSeesKeysBeforeTheFocusedChild) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     preview_root root;
     headless app(&root, 20, 3);
     app.render();
@@ -2680,8 +2680,8 @@ TEST(TuiPreviewKeyTest, RootSeesKeysBeforeTheFocusedChild) {
 }
 
 TEST(TuiTextAreaTest, WordUndoGroupsConsecutiveTyping) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     host_root holder;
     holder.bind(s, ctx);
 

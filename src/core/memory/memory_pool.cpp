@@ -1,7 +1,7 @@
 #include <NeForce/core/memory/memory_pool.hpp>
 #include <NeForce/core/algorithm/compare.hpp>
-#include <NeForce/core/async/futex.hpp>
-#include <NeForce/core/async/this_thread.hpp>
+#include <NeForce/core/sync/futex.hpp>
+#include <NeForce/core/thread/this_thread.hpp>
 #include <new>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/config/windef.hpp>

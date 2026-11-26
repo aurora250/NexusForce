@@ -41,7 +41,7 @@ public:
      * @param s 串行执行器
      * @param ctx 事件循环上下文
      */
-    reconciler(sys_console& console, strand& s, io_context& ctx);
+    reconciler(sys_console& console, serial_executor& s, reactor& ctx);
 
     ~reconciler();
 
@@ -277,8 +277,8 @@ public:
 
 private:
     sys_console& console_;
-    strand& strand_;
-    io_context& ctx_;
+    serial_executor& strand_;
+    reactor& ctx_;
     component_base* root_ = nullptr;
 
     int term_w_ = 80;

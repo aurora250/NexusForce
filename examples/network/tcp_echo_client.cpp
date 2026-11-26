@@ -14,7 +14,7 @@
 using namespace neforce;
 
 int main() {
-    io_context context;
+    reactor context;
 
     tcp_client client(context);
 

@@ -1,4 +1,4 @@
-#include <NeForce/core/async/io_context.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/icmp_socket.hpp>
 #include <NeForce/network/ip_socket.hpp>
@@ -664,7 +664,7 @@ TEST_F(IcmpSocketTest, PingLocalhost) {
 }
 
 TEST_F(IcmpSocketTest, AsyncPingInvalidIpDeliversError) {
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     ip_address invalid;
     bool called = false;
@@ -679,7 +679,7 @@ TEST_F(IcmpSocketTest, AsyncPingInvalidIpDeliversError) {
 }
 
 TEST_F(IcmpSocketTest, AsyncPingIpv6DeliversError) {
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     auto ip = ip_address::parse("::1", ports::undef);
     ASSERT_TRUE(ip.has_value());
@@ -695,7 +695,7 @@ TEST_F(IcmpSocketTest, AsyncPingIpv6DeliversError) {
 }
 
 TEST_F(IcmpSocketTest, AsyncPingUnopenedSocketDeliversError) {
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
     bool called = false;
@@ -713,7 +713,7 @@ TEST_F(IcmpSocketTest, AsyncPingLoopbackSucceeds) {
     if (!has_root()) {
         GTEST_SKIP() << "Root privileges required for raw ICMP socket";
     }
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     sock.open();
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
@@ -740,7 +740,7 @@ TEST_F(IcmpSocketTest, AsyncPingTimeoutReportsUnsuccessful) {
     if (!has_root()) {
         GTEST_SKIP() << "Root privileges required for raw ICMP socket";
     }
-    io_context ioc;
+    reactor ioc;
     icmp_socket sock;
     sock.open();
     auto dest = ip_address::parse("192.0.2.1", ports::undef);
@@ -843,7 +843,7 @@ TEST_F(SmtpSocketTest, VerifyPeerOnUnconnectedReturnsFalse) {
 }
 
 TEST_F(SmtpSocketTest, AsyncConnectInvalidAddressDeliversError) {
-    io_context ioc;
+    reactor ioc;
     smtp_socket smtp;
     ip_address invalid;
     bool called = false;
@@ -885,7 +885,7 @@ TEST_F(SmtpSocketTest, AsyncConnectRefusedPortDeliversError) {
         GTEST_SKIP() << "Probe port is accepting connections; cannot test refusal";
     }
 
-    io_context ioc;
+    reactor ioc;
     smtp_socket smtp;
     bool called = false;
     error_code ec;
@@ -906,7 +906,7 @@ TEST_F(SmtpSocketTest, AsyncConnectRefusedPortDeliversError) {
 }
 
 TEST_F(SmtpSocketTest, AsyncConnectUseFutureTokenCompiles) {
-    io_context ioc;
+    reactor ioc;
     smtp_socket smtp;
     auto addr = ip_address::loopback(ports(9u), ip_family::inet4);
     auto fut = smtp.async_connect(ioc, addr, "localhost", smtp_socket::tls_mode::none, nullptr, "", use_future);

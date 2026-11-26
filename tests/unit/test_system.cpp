@@ -1,4 +1,4 @@
-#include <NeForce/core/async/named_mutex.hpp>
+#include <NeForce/core/sync/named_mutex.hpp>
 #include <NeForce/core/system/cmdline.hpp>
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/core/system/daemon.hpp>
@@ -14,7 +14,7 @@
 #include <NeForce/core/system/signal.hpp>
 #include <NeForce/core/system/stacktrace.hpp>
 #include <NeForce/core/system/sysinfo.hpp>
-#include <NeForce/core/async/waitable_event.hpp>
+#include <NeForce/core/sync/waitable_event.hpp>
 #include <NeForce/network/socket_base.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/system/registry_key.hpp>

@@ -6,10 +6,10 @@
  * @brief HTTP 负载均衡管理器
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/mutex.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/utility/packages.hpp"
 #include "NeForce/network/util/ports.hpp"

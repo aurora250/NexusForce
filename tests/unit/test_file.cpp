@@ -1,9 +1,9 @@
-#include <NeForce/core/async/atomic.hpp>
-#include <NeForce/core/async/cancellation_slot.hpp>
-#include <NeForce/core/async/condition_variable.hpp>
-#include <NeForce/core/async/io_context.hpp>
-#include <NeForce/core/async/latch.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
+#include <NeForce/core/async/coroutine/cancellation_slot.hpp>
+#include <NeForce/core/sync/condition_variable.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/sync/latch.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/exception/system_exception.hpp>
 #include <NeForce/core/file/file.hpp>
@@ -5076,7 +5076,7 @@ protected:
     path get_path(const string& name) const { return test_dir_ / path(name); }
 
     path test_dir_;
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(FileAsyncTest, Constructor) {

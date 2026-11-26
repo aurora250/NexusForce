@@ -13,7 +13,7 @@
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/logging/file_sink.hpp>
 #include <NeForce/logging/logger.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
 
 using namespace neforce;
 

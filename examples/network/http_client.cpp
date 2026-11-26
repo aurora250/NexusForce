@@ -19,7 +19,7 @@ using namespace neforce;
 using namespace neforce::http;
 
 int main() {
-    io_context context;
+    reactor context;
     http_client client(context);
 
     // 配置DNS服务器（中国大陆需使用国内DNS）

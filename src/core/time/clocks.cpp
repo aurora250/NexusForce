@@ -1,5 +1,5 @@
 #include <NeForce/core/time/clocks.hpp>
-#include <NeForce/core/async/futex.hpp>
+#include <NeForce/core/sync/futex.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/config/windef.hpp>
 #    include <handleapi.h>

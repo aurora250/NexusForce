@@ -62,7 +62,7 @@ optional<tcp_socket> tcp_acceptor::accept_nonblock() {
 
 namespace {
     struct accept_op : enable_shared_from_this<accept_op> {
-        io_context* ctx;
+        reactor* ctx;
         tcp_acceptor* acceptor;
         function<void(error_code, tcp_socket)> handler;
         cancellation_slot* cancel_slot{nullptr};
@@ -138,7 +138,7 @@ namespace {
     };
 } // namespace
 
-void tcp_acceptor::async_accept(io_context& ctx, function<void(error_code, tcp_socket)> handler) {
+void tcp_acceptor::async_accept(reactor& ctx, function<void(error_code, tcp_socket)> handler) {
     auto op = make_shared<accept_op>();
     op->ctx = &ctx;
     op->acceptor = this;
@@ -146,8 +146,7 @@ void tcp_acceptor::async_accept(io_context& ctx, function<void(error_code, tcp_s
     op->start();
 }
 
-void tcp_acceptor::async_accept(io_context& ctx, cancellation_slot& slot,
-                                function<void(error_code, tcp_socket)> handler) {
+void tcp_acceptor::async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, tcp_socket)> handler) {
     auto op = make_shared<accept_op>();
     op->ctx = &ctx;
     op->acceptor = this;

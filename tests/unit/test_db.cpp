@@ -1,4 +1,4 @@
-#include <NeForce/core/async/call_once.hpp>
+#include <NeForce/core/sync/call_once.hpp>
 #include <NeForce/core/reflect/reflect.hpp>
 #include <NeForce/db/db_config.hpp>
 #include <NeForce/db/db_interface.hpp>

@@ -1,5 +1,5 @@
-#include <NeForce/core/async/io_context.hpp>
-#include <NeForce/core/async/strand.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/async/execution/serial_executor.hpp>
 #include <NeForce/tui/component/collapsible.hpp>
 #include <NeForce/tui/component/component.hpp>
 #include <NeForce/tui/component/hoverable.hpp>
@@ -42,7 +42,7 @@ namespace {
 
         NEFORCE_NODISCARD bool focusable() const override { return leaf_focusable; }
 
-        void bind(strand& s, io_context& c) {
+        void bind(serial_executor& s, reactor& c) {
             strand_ = &s;
             ctx_ = &c;
         }
@@ -602,8 +602,8 @@ TEST(TuiResizableSplitTest, IsFocusable) {
 
 
 TEST(TuiTextInputTest, RendersConfiguredText) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("hello");
@@ -617,8 +617,8 @@ TEST(TuiTextInputTest, RendersConfiguredText) {
 }
 
 TEST(TuiTextInputTest, IsFocusable) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("");
@@ -629,8 +629,8 @@ TEST(TuiTextInputTest, IsFocusable) {
 }
 
 TEST(TuiTextInputTest, IgnoresKeysWithoutFocus) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("ab");
@@ -644,8 +644,8 @@ TEST(TuiTextInputTest, IgnoresKeysWithoutFocus) {
 }
 
 TEST(TuiTextInputTest, InsertsPrintableCharacterAtCursor) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("ab");
@@ -661,8 +661,8 @@ TEST(TuiTextInputTest, InsertsPrintableCharacterAtCursor) {
 }
 
 TEST(TuiTextInputTest, BackspaceDeletesPreviousCharacter) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -678,8 +678,8 @@ TEST(TuiTextInputTest, BackspaceDeletesPreviousCharacter) {
 }
 
 TEST(TuiTextInputTest, BackspaceOnEmptyTextIsNotConsumed) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("");
@@ -694,8 +694,8 @@ TEST(TuiTextInputTest, BackspaceOnEmptyTextIsNotConsumed) {
 }
 
 TEST(TuiTextInputTest, DeleteRemovesCharacterAtCursor) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -711,8 +711,8 @@ TEST(TuiTextInputTest, DeleteRemovesCharacterAtCursor) {
 }
 
 TEST(TuiTextInputTest, HomeAndEndMoveInsertionPoint) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -733,8 +733,8 @@ TEST(TuiTextInputTest, HomeAndEndMoveInsertionPoint) {
 }
 
 TEST(TuiTextInputTest, LeftAndRightMoveCursor) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -759,8 +759,8 @@ TEST(TuiTextInputTest, LeftAndRightMoveCursor) {
 }
 
 TEST(TuiTextInputTest, EnterInvokesCallback) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -777,8 +777,8 @@ TEST(TuiTextInputTest, EnterInvokesCallback) {
 }
 
 TEST(TuiTextInputTest, CursorBlinkTogglesAfterAccumulatedDelay) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -796,8 +796,8 @@ TEST(TuiTextInputTest, CursorBlinkTogglesAfterAccumulatedDelay) {
 }
 
 TEST(TuiTextInputTest, UnrelatedKeysAreNotConsumed) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& text = owner.make_state<string>("abc");
@@ -813,8 +813,8 @@ TEST(TuiTextInputTest, UnrelatedKeysAreNotConsumed) {
 
 
 TEST(TuiScrollViewTest, RendersContentElement) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     scroll_view_option opt;
@@ -836,8 +836,8 @@ TEST(TuiScrollViewTest, IsNotFocusable) {
 }
 
 TEST(TuiScrollViewTest, SharesExternalScrollState) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     leaf_component owner;
     owner.bind(s, ctx);
     auto& scroll_y = owner.make_state<int>(3);

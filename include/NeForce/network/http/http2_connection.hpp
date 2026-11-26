@@ -7,11 +7,11 @@
  *
  * 管理单个 HTTP/2 连接的生命周期，包括帧 I/O、HPACK 编解码、
  * 流状态管理、流量控制以及与 http_router 的集成。
- * 使用 io_context 驱动异步 I/O。
+ * 使用 reactor 驱动异步 I/O。
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/io_context.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/memory/weak_ptr.hpp"
 #include "NeForce/network/http/http2_protocol.hpp"
 #include "NeForce/network/http/http_router.hpp"
@@ -40,7 +40,7 @@ NEFORCE_BEGIN_HTTP__
  * - Flow Control
  * - 与 http_router 集成
  *
- * 使用 io_context 驱动异步 I/O。
+ * 使用 reactor 驱动异步 I/O。
  * 继承 enable_shared_from_this 以支持异步回调生命周期安全。
  */
 class NEFORCE_API http2_connection : public enable_shared_from_this<http2_connection> {
@@ -51,7 +51,7 @@ public:
 
 private:
     unique_ptr<tcp_socket> socket_;
-    io_context* ctx_{nullptr};
+    reactor* ctx_{nullptr};
 
     http2_framer framer_;
     http2_settings local_settings_;
@@ -118,7 +118,7 @@ private:
     void close_connection(http2_error error = http2_error::no_error);
 
 public:
-    http2_connection(unique_ptr<tcp_socket> socket, io_context& ctx);
+    http2_connection(unique_ptr<tcp_socket> socket, reactor& ctx);
     ~http2_connection();
 
     http2_connection(const http2_connection&) = delete;

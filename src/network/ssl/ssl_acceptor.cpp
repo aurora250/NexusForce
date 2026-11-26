@@ -59,7 +59,7 @@ optional<ssl_socket> ssl_acceptor::accept_ssl_nonblock() {
 
 namespace {
     struct ssl_accept_op : enable_shared_from_this<ssl_accept_op> {
-        io_context* ctx;
+        reactor* ctx;
         ssl_acceptor* acceptor;
         function<void(error_code, ssl_socket)> handler;
         cancellation_slot* cancel_slot{nullptr};
@@ -90,7 +90,7 @@ namespace {
 
             pending = make_unique<ssl_socket>(move(sock));
             // The accepted socket must stay non-blocking so the async handshake and
-            // subsequent async I/O are event driven and never block the io_context thread.
+            // subsequent async I/O are event driven and never block the reactor thread.
             pending->set_nonblocking(true);
             try {
                 pending->prepare_server_ssl(acceptor->context());
@@ -120,7 +120,7 @@ namespace {
     };
 } // namespace
 
-void ssl_acceptor::async_accept(io_context& ctx, function<void(error_code, ssl_socket)> handler) {
+void ssl_acceptor::async_accept(reactor& ctx, function<void(error_code, ssl_socket)> handler) {
     const auto op = make_shared<ssl_accept_op>();
     op->ctx = &ctx;
     op->acceptor = this;
@@ -128,8 +128,7 @@ void ssl_acceptor::async_accept(io_context& ctx, function<void(error_code, ssl_s
     op->start();
 }
 
-void ssl_acceptor::async_accept(io_context& ctx, cancellation_slot& slot,
-                                function<void(error_code, ssl_socket)> handler) {
+void ssl_acceptor::async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, ssl_socket)> handler) {
     const auto op = make_shared<ssl_accept_op>();
     op->ctx = &ctx;
     op->acceptor = this;

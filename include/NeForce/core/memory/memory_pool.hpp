@@ -12,7 +12,7 @@
  * 线程本地缓存承担绝大部分分配与释放，仅当缓存耗尽或溢出时才以批次为单位访问中央堆。
  */
 
-#include "NeForce/core/async/atomic.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/exception/exception.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

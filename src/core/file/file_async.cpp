@@ -4,7 +4,7 @@
 #    include <NeForce/core/system/io_queue.hpp>
 #endif
 #ifdef NEFORCE_PLATFORM_POSIX
-#    include <NeForce/core/async/thread.hpp>
+#    include <NeForce/core/thread/thread.hpp>
 #    include <unistd.h>
 #endif
 NEFORCE_BEGIN_NAMESPACE__
@@ -31,7 +31,7 @@ namespace {
 
 #ifdef NEFORCE_PLATFORM_POSIX
     struct sync_io_op {
-        io_context* ctx = nullptr;
+        reactor* ctx = nullptr;
         file_async::native_handle_type fd = -1;
         ::off_t offset = 0;
         size_t size = 0;
@@ -91,7 +91,7 @@ struct file_async::state {
     mutex ops_mutex;
     flat_unordered_map<::OVERLAPPED*, shared_ptr<win_io_op>> ops;
     bool overlapped_capable = false;
-    io_context* ctx = nullptr;
+    reactor* ctx = nullptr;
 #elif defined(NEFORCE_PLATFORM_LINUX)
     unique_ptr<io_queue> queue;
 #endif
@@ -184,7 +184,7 @@ void file_async::release_binding() noexcept {
     ctx_ = nullptr;
 }
 
-void file_async::ensure_state(io_context& ctx) {
+void file_async::ensure_state(reactor& ctx) {
     if (ctx_ == &ctx) {
         return;
     }
@@ -228,7 +228,7 @@ void file_async::ensure_state(io_context& ctx) {
 #endif
 }
 
-void file_async::do_async_read(io_context& ctx, string& buffer, const size_type size, const difference_type offset,
+void file_async::do_async_read(reactor& ctx, string& buffer, const size_type size, const difference_type offset,
                                cancellation_slot* slot, function<void(error_code, size_type)> handler) {
     ensure_state(ctx);
 
@@ -373,7 +373,7 @@ void file_async::do_async_read(io_context& ctx, string& buffer, const size_type 
 #endif
 }
 
-void file_async::do_async_write(io_context& ctx, string data, size_type size, const difference_type offset,
+void file_async::do_async_write(reactor& ctx, string data, size_type size, const difference_type offset,
                                 cancellation_slot* slot, function<void(error_code, size_type)> handler) {
     ensure_state(ctx);
 

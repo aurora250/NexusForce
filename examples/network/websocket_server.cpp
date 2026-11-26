@@ -28,7 +28,7 @@ using namespace neforce;
 using namespace neforce::http;
 
 int main() {
-    io_context ctx;
+    reactor ctx;
     http_server server(ports(8080u), ctx);
 
     // =========================================================================

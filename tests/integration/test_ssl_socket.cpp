@@ -1,5 +1,5 @@
-#include <NeForce/core/async/async_stream.hpp>
-#include <NeForce/core/async/latch.hpp>
+#include <NeForce/core/async/io/stream.hpp>
+#include <NeForce/core/sync/latch.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/core/system/process.hpp>
@@ -21,7 +21,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    io_context ctx_;
+    reactor ctx_;
 
     void run_ssl_echo_server(tcp_acceptor& acceptor, const ssl_context& ctx, latch* ready = nullptr) {
         try {
@@ -212,7 +212,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(SslAcceptorIntegration, AcceptSslCompletesHandshake) {
@@ -332,7 +332,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(SslClientIntegration, ConnectWithSslContext) {
@@ -494,7 +494,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(SslServerIntegration, StartWithCertificate) {
@@ -642,7 +642,7 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
     latch server_done(1);
 
     thread server_thread([&]() {
-        io_context sctx;
+        reactor sctx;
         auto raw = acceptor.accept();
         ssl_socket srv(move(raw));
         srv.set_nonblocking(true);

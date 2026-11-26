@@ -16,7 +16,7 @@ namespace {
 } // namespace
 
 
-tool_runner::tool_runner(io_context& ctx, strand& strand, tool_runner_option opt) :
+tool_runner::tool_runner(reactor& ctx, serial_executor& strand, tool_runner_option opt) :
 ctx_(ctx),
 strand_(strand),
 opt_(move(opt)) {}
@@ -178,7 +178,7 @@ void tool_runner::cleanup() noexcept {
     watcher_.reset();
 }
 
-unique_ptr<component_base> tool_runner_component(io_context& ctx, strand& strand, tool_runner_option opt) {
+unique_ptr<component_base> tool_runner_component(reactor& ctx, serial_executor& strand, tool_runner_option opt) {
     return make_unique<tool_runner>(ctx, strand, move(opt));
 }
 

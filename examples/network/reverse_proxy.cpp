@@ -23,7 +23,7 @@ using namespace neforce::http;
 // ---- 后端服务器 ----
 
 namespace {
-    io_context ctx;
+    reactor ctx;
 }
 
 

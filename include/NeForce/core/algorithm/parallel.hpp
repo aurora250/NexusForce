@@ -9,7 +9,7 @@
  */
 
 #include "NeForce/core/algorithm/iterator.hpp"
-#include "NeForce/core/async/thread.hpp"
+#include "NeForce/core/thread/thread.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**

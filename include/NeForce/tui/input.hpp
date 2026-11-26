@@ -8,7 +8,7 @@
  * 解析 ANSI 转义序列和 UTF-8 多字节序列，将输入事件分发到 Reconciler。
  */
 
-#include "NeForce/core/async/strand.hpp"
+#include "NeForce/core/async/execution/serial_executor.hpp"
 #include "NeForce/core/system/console.hpp"
 #include "NeForce/tui/events.hpp"
 #include "NeForce/tui/input_parser.hpp"
@@ -40,7 +40,7 @@ public:
      * @param r reconciler 引用
      * @param s 串行执行器
      */
-    input_driver(io_context& ctx, reconciler& r, strand& s);
+    input_driver(reactor& ctx, reconciler& r, serial_executor& s);
     ~input_driver();
 
     input_driver(const input_driver&) = delete;
@@ -79,9 +79,9 @@ private:
     void dispatch_paste(const paste_event& e);
     void dispatch_focus(const parsed_input& input);
 
-    io_context& ctx_;
+    reactor& ctx_;
     reconciler& reconiler_;
-    strand& strand_;
+    serial_executor& strand_;
     sys_console& console_;
 
     input_parser parser_;    ///< 输入序列解析器

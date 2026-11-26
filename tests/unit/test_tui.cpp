@@ -36,7 +36,7 @@ namespace {
         }
 
         template <typename T>
-        state<T>& createPublicState(strand& s, io_context& c, T initial) {
+        state<T>& createPublicState(serial_executor& s, reactor& c, T initial) {
             strand_ = &s;
             ctx_ = &c;
             return this->create_state<T>(_NEFORCE move(initial));
@@ -474,8 +474,8 @@ TEST(TuiComponentBoundaryTest, LibraryComponentsStayOffTheComponentTemplate) {
 }
 
 TEST(TuiStateTest, InitialValue) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     TestComponent comp;
     auto& state = comp.createPublicState<int>(s, ctx, 7);
     EXPECT_EQ(state.value(), 7);
@@ -483,8 +483,8 @@ TEST(TuiStateTest, InitialValue) {
 }
 
 TEST(TuiStateTest, OperatorEqualsChangesValue) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     TestComponent comp;
     auto& state = comp.createPublicState<int>(s, ctx, 1);
 
@@ -493,8 +493,8 @@ TEST(TuiStateTest, OperatorEqualsChangesValue) {
 }
 
 TEST(TuiStateTest, ModifyChangesValue) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     TestComponent comp;
     auto& state = comp.createPublicState<_NEFORCE string>(s, ctx, "hello");
 
@@ -503,8 +503,8 @@ TEST(TuiStateTest, ModifyChangesValue) {
 }
 
 TEST(TuiStateTest, SetQuietAndNotify) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     TestComponent comp;
     auto& state = comp.createPublicState<int>(s, ctx, 0);
 
@@ -513,8 +513,8 @@ TEST(TuiStateTest, SetQuietAndNotify) {
 }
 
 TEST(TuiStateTest, OnChangeSignal) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     TestComponent comp;
     auto& state = comp.createPublicState<int>(s, ctx, 0);
 
@@ -526,8 +526,8 @@ TEST(TuiStateTest, OnChangeSignal) {
 }
 
 TEST(TuiStateTest, BoolState) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     TestComponent comp;
     auto& checked = comp.createPublicState<bool>(s, ctx, false);
 
@@ -941,8 +941,8 @@ TEST(TuiMenuTest, NavigateDown) {
     int sel = 0;
     opt.selected = &sel;
 
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     auto menu = components::menu(opt);
 
     key_event down;

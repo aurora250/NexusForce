@@ -1,5 +1,5 @@
-#include <NeForce/core/async/async_result.hpp>
-#include <NeForce/core/async/async_stream.hpp>
+#include <NeForce/core/async/future/async_result.hpp>
+#include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
@@ -211,7 +211,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    io_context ctx_;
+    reactor ctx_;
 
     void run_echo_server(tcp_acceptor& acceptor) {
         auto client = acceptor.accept();
@@ -237,7 +237,7 @@ TEST_F(TcpClientIntegration, ConnectDisconnectLifecycle) {
 
     thread server_thread([&]() { run_echo_server(acceptor); });
 
-    io_context ctx;
+    reactor ctx;
     tcp_client client(ctx);
     EXPECT_FALSE(client.is_connected());
 
@@ -340,7 +340,7 @@ class TcpServerIntegration : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(TcpServerIntegration, StartStopLifecycle) {
@@ -512,7 +512,7 @@ class AsyncSocketIntegration : public ::testing::Test {
 protected:
     void SetUp() override {}
     void TearDown() override {}
-    io_context ctx_;
+    reactor ctx_;
 };
 
 TEST_F(AsyncSocketIntegration, ConnectWriteReadUseFuture) {

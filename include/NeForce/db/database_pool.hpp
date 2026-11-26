@@ -9,11 +9,11 @@
  * 支持连接池大小动态调整、空闲连接回收、连接健康检查等功能。
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/condition_variable.hpp"
-#include "NeForce/core/async/thread.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/container/queue.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
+#include "NeForce/core/sync/condition_variable.hpp"
+#include "NeForce/core/thread/thread.hpp"
 #include "NeForce/db/db_interface.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

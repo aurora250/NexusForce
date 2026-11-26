@@ -1,5 +1,5 @@
-#include <NeForce/core/async/io_context.hpp>
-#include <NeForce/core/async/strand.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/async/execution/serial_executor.hpp>
 #include <NeForce/tui/component/text_input.hpp>
 #include <NeForce/tui/component/approve_prompt.hpp>
 #include <NeForce/tui/component/composer.hpp>
@@ -34,7 +34,7 @@ namespace {
             return this->create_state<T>(_NEFORCE move(initial));
         }
 
-        void bind(strand& s, io_context& c) {
+        void bind(serial_executor& s, reactor& c) {
             strand_ = &s;
             ctx_ = &c;
         }
@@ -235,8 +235,8 @@ TEST(TuiHeadlessTest, ResizeRepaintsWholeScreen) {
 }
 
 TEST(TuiHeadlessTest, InjectedKeysDriveTheComponentTree) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     fixed_root holder;
     holder.bind(s, ctx);
@@ -259,8 +259,8 @@ TEST(TuiHeadlessTest, InjectedKeysDriveTheComponentTree) {
 }
 
 TEST(TuiHeadlessTest, PasteIsDeliveredAsOneEvent) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     fixed_root holder;
     holder.bind(s, ctx);
@@ -463,8 +463,8 @@ TEST(TuiDiffTest, ParsesLineNumbersAndKinds) {
 }
 
 TEST(TuiEditorSnapshotTest, RendersMultilineBufferWithSelection) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
     component_host holder;
     auto& text = holder.make_state<string>(string("first line\nsecond line\nthird line"));
 
@@ -542,8 +542,8 @@ TEST(TuiStatusIndicatorSnapshotTest, RendersSpinnerLabelAndTimer) {
 
 
 TEST(TuiChatSnapshotTest, RendersTranscriptWithToolCardAndPendingHint) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     component_host host;
     log_view_option opt;
@@ -574,8 +574,8 @@ TEST(TuiChatSnapshotTest, RendersTranscriptWithToolCardAndPendingHint) {
 }
 
 TEST(TuiComposerSnapshotTest, ShowsCompletionPopupAndHintLine) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     component_host host;
     composer_option opt;
@@ -613,8 +613,8 @@ TEST(TuiComposerSnapshotTest, ShowsCompletionPopupAndHintLine) {
 }
 
 TEST(TuiToolCardSnapshotTest, RendersRunningAndFinishedCards) {
-    io_context ctx;
-    strand s{ctx};
+    reactor ctx;
+    serial_executor s{ctx};
 
     struct stack : component<> {
         vector<component_base*> cards;

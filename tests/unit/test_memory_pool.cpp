@@ -1,5 +1,5 @@
 #include <NeForce/core/memory/memory_pool.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/container/map.hpp>
 #include <NeForce/core/container/set.hpp>

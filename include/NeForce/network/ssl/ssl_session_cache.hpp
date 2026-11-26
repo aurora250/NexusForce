@@ -6,10 +6,10 @@
  * @brief TLS 会话票据缓存
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/mutex.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/container/vector.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

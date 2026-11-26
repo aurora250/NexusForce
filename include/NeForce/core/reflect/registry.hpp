@@ -9,8 +9,8 @@
  * 用于存储和管理所有已注册的反射类型。
  */
 
-#include "NeForce/core/async/mutex.hpp"
 #include "NeForce/core/reflect/type.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 class signal_base;

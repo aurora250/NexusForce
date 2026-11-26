@@ -37,7 +37,7 @@ int main() {
 
     // ---- 1. h2c (cleartext) ----
     println("\n[1/2] Starting h2c server on port 8080...");
-    io_context context;
+    reactor context;
     http_server h2c_server(ports(8080u), context, 2);
     auto& r1 = h2c_server.router();
 

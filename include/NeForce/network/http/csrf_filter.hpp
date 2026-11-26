@@ -6,7 +6,7 @@
  * @brief CSRF防护过滤器（Double-Submit Cookie模式）
  */
 
-#include "NeForce/core/async/mutex.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/network/http/http_filter.hpp"
 #include "NeForce/network/http/http_session.hpp"
 NEFORCE_BEGIN_NAMESPACE__

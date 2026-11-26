@@ -10,12 +10,12 @@
  */
 
 #include "NeForce/core/algorithm/remove.hpp"
-#include "NeForce/core/async/executor.hpp"
-#include "NeForce/core/async/mutex.hpp"
+#include "NeForce/core/async/execution/executor.hpp"
 #include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/functional/apply.hpp"
 #include "NeForce/core/memory/weak_ptr.hpp"
 #include "NeForce/core/reflect/any.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/utility/optional.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

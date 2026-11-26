@@ -836,7 +836,7 @@ void dns_client::start_io() {
 
     io_running_ = true;
     if (ctx_ == nullptr) {
-        NEFORCE_THROW_EXCEPTION(dns_exception("dns_client: io_context is required for async I/O"));
+        NEFORCE_THROW_EXCEPTION(dns_exception("dns_client: reactor is required for async I/O"));
     }
     register_shared_receive();
     socket_created_at_ = steady_clock::now();
@@ -1004,7 +1004,7 @@ void dns_client::rotate_socket() {
     query_count_ = 0;
 }
 
-dns_client::dns_client(config cfg, io_context& ctx, const bool use_tcp) :
+dns_client::dns_client(config cfg, reactor& ctx, const bool use_tcp) :
 config_(move(cfg)),
 use_tcp_(use_tcp),
 ctx_(&ctx) {

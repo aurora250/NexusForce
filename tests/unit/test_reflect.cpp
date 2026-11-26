@@ -1,4 +1,4 @@
-#include <NeForce/core/async/call_once.hpp>
+#include <NeForce/core/sync/call_once.hpp>
 #include <NeForce/core/reflect/reflect.hpp>
 #include <gtest/gtest.h>
 

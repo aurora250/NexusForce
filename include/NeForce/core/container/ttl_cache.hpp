@@ -10,11 +10,11 @@
  * 适用于需要自动过期功能的缓存场景。
  */
 
-#include "NeForce/core/async/atomic.hpp"
-#include "NeForce/core/async/condition_variable.hpp"
-#include "NeForce/core/async/thread.hpp"
+#include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/container/lru_cache.hpp"
+#include "NeForce/core/sync/condition_variable.hpp"
 #include "NeForce/core/time/clocks.hpp"
+#include "NeForce/core/thread/thread.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**

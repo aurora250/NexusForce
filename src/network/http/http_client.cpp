@@ -1,5 +1,4 @@
-#include <NeForce/core/async/future.hpp>
-#include <NeForce/core/async/this_thread.hpp>
+#include <NeForce/core/async/future/future.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/http/http_client.hpp>
@@ -1286,7 +1285,7 @@ void http_client::set_cookie(const http_cookie& c, const string& domain, const s
     cookie_jar_[key] = c;
 }
 
-http_client::http_client(io_context& ioc, config cfg) :
+http_client::http_client(reactor& ioc, config cfg) :
 client_(ioc),
 ctx_(&ioc),
 config_(move(cfg)) {
@@ -1298,7 +1297,7 @@ config_(move(cfg)) {
     client_.set_recv_timeout(config_.receive_timeout);
 }
 
-http_client::http_client(io_context& ioc, ssl_context ctx, config cfg) :
+http_client::http_client(reactor& ioc, ssl_context ctx, config cfg) :
 client_(ioc, move(ctx)),
 ctx_(&ioc),
 config_(move(cfg)) {

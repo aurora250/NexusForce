@@ -1,5 +1,5 @@
-#include <NeForce/core/async/co_spawn.hpp>
-#include <NeForce/core/async/stop_token.hpp>
+#include <NeForce/core/async/coroutine/co_spawn.hpp>
+#include <NeForce/core/thread/stop_token.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/memory/memory_view.hpp>
 #include <NeForce/core/time/clocks.hpp>
@@ -248,7 +248,7 @@ TEST(DnsClientIntegration, QueryARecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("example.com", dns_record::A);
@@ -279,7 +279,7 @@ TEST(DnsClientIntegration, QueryAAAARecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("google.com", dns_record::AAAA);
@@ -308,7 +308,7 @@ TEST(DnsClientIntegration, QueryMXRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("gmail.com", dns_record::MX);
@@ -333,7 +333,7 @@ TEST(DnsClientIntegration, QueryTXTRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("google.com", dns_record::TXT);
@@ -358,7 +358,7 @@ TEST(DnsClientIntegration, QueryNSRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("com", dns_record::NS);
@@ -388,7 +388,7 @@ TEST(DnsClientIntegration, QuerySOARecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("com", dns_record::SOA);
@@ -417,7 +417,7 @@ TEST(DnsClientIntegration, QuerySRVRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("_xmpp-server._tcp.gmail.com", dns_record::SRV);
@@ -437,7 +437,7 @@ TEST(DnsClientIntegration, QueryCNAMERecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("www.github.com", dns_record::CNAME);
@@ -456,7 +456,7 @@ TEST(DnsClientIntegration, ResolveARecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto ips = client.resolve_a("example.com");
         EXPECT_FALSE(ips.empty());
@@ -479,7 +479,7 @@ TEST(DnsClientIntegration, ResolveAAAARecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto ips = client.resolve_aaaa("google.com");
         EXPECT_FALSE(ips.empty());
@@ -502,7 +502,7 @@ TEST(DnsClientIntegration, ResolveMXRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto mx = client.resolve_mx("gmail.com");
         EXPECT_FALSE(mx.empty());
@@ -524,7 +524,7 @@ TEST(DnsClientIntegration, ResolveTXTRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto txt = client.resolve_txt("google.com");
         EXPECT_FALSE(txt.empty());
@@ -542,7 +542,7 @@ TEST(DnsClientIntegration, ResolveCNAMERecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto cnames = client.resolve_cname("www.github.com");
         EXPECT_FALSE(cnames.empty());
@@ -560,7 +560,7 @@ TEST(DnsClientIntegration, ResolveSOARecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto soa = client.resolve_soa("com");
         ASSERT_TRUE(soa.has_value());
@@ -583,7 +583,7 @@ TEST(DnsClientIntegration, ResolveSRVRecord) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto srv = client.resolve_srv("_xmpp-server._tcp.gmail.com");
         for (const auto& record: srv) {
@@ -604,7 +604,7 @@ TEST(DnsClientIntegration, ReverseQueryIPv4) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto domain = client.reverse_query("8.8.8.8");
@@ -630,7 +630,7 @@ TEST(DnsClientIntegration, BatchQuery) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         vector<string> domains = {"example.com", "google.com", "cloudflare.com"};
         client.batch_query(domains, dns_record::A);
@@ -643,7 +643,7 @@ TEST(DnsClientIntegration, BatchQueryEmptyList) {
     dns_client::config cfg;
     cfg.server = "8.8.8.8";
     cfg.timeout = milliseconds(5000);
-    io_context ioc;
+    reactor ioc;
     dns_client client(cfg, ioc);
     vector<string> domains;
     auto results = client.batch_query(domains);
@@ -659,7 +659,7 @@ TEST(DnsClientIntegration, CacheHitReturnsSameResult) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         client.set_cache_ttl(seconds(300));
 
@@ -687,7 +687,7 @@ TEST(DnsClientIntegration, CacheCanBeCleared) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result1 = client.query("example.org", dns_record::A);
@@ -709,7 +709,7 @@ TEST(DnsClientIntegration, TCPMode) {
     dns_client::config cfg;
     cfg.server = "8.8.8.8";
     cfg.timeout = milliseconds(5000);
-    io_context ioc;
+    reactor ioc;
     dns_client client(cfg, ioc);
 
     auto result = client.query("example.com", dns_record::A);
@@ -727,7 +727,7 @@ TEST(DnsClientIntegration, QueryWithDifferentServer) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("example.com", dns_record::A);
@@ -747,7 +747,7 @@ TEST(DnsClientIntegration, ServerSwitchBetweenQueries) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result1 = client.query("example.com", dns_record::A);
@@ -773,7 +773,7 @@ TEST(DnsClientIntegration, QueryWithRecursionDesiredOff) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         client.set_recursion_desired(false);
         client.query("example.com", dns_record::A);
@@ -790,7 +790,7 @@ TEST(DnsClientIntegration, QueryWithEDNSCustomPayload) {
     dns_client::config cfg;
     cfg.server = "8.8.8.8";
     cfg.timeout = milliseconds(5000);
-    io_context ioc;
+    reactor ioc;
     dns_client client(cfg, ioc);
     client.set_edns_udp_payload(4096);
 
@@ -808,7 +808,7 @@ TEST(DnsClientIntegration, QueryAsync) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         client.set_max_udp_retries(0);
@@ -844,7 +844,7 @@ TEST(DnsClientIntegration, QueryNXDOMAIN) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("this-domain-definitely-does-not-exist-12345.com", dns_record::A);
@@ -860,7 +860,7 @@ TEST(DnsClientIntegration, QueryTimeout) {
     dns_client::config cfg;
     cfg.server = "192.0.2.1";
     cfg.timeout = milliseconds(500);
-    io_context ioc;
+    reactor ioc;
     dns_client client(cfg, ioc);
     client.set_max_udp_retries(0);
 
@@ -884,7 +884,7 @@ TEST(DnsClientIntegration, DefaultConfigUsesGoogleDNS) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto result = client.query("example.com", dns_record::A);
         EXPECT_TRUE(result.is_success());
@@ -903,7 +903,7 @@ TEST(DnsClientIntegration, QuerySetsRecursiveAvailable) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("example.com", dns_record::A);
@@ -922,7 +922,7 @@ TEST(DnsClientIntegration, ResolveACNAMEChain) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         auto ips = client.resolve_a("www.github.com");
         EXPECT_FALSE(ips.empty());
@@ -944,7 +944,7 @@ TEST(DnsClientIntegration, QueryCHClass) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         client.query("version.bind", dns_record::TXT, dns_class::chaos);
     } catch (const exception& e) {
@@ -961,7 +961,7 @@ TEST(DnsClientIntegration, MultipleQueriesSameClient) {
         dns_client::config cfg;
         cfg.server = "8.8.8.8";
         cfg.timeout = milliseconds(5000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto r1 = client.query("example.com", dns_record::A);
@@ -988,7 +988,7 @@ TEST(DnsClientIntegration, UDPRetrySucceedsAfterDrop) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(300);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("retry.example", dns_record::A);
@@ -1016,7 +1016,7 @@ TEST(DnsClientIntegration, TCPFallbackOnTruncatedUDP) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto result = client.query("trunc.example", dns_record::A);
@@ -1044,7 +1044,7 @@ TEST(DnsClientIntegration, ForcedTCPMode) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc, true);
 
         dns_query_result result = client.query("tcp-only.example", dns_record::A);
@@ -1057,7 +1057,7 @@ TEST(DnsClientIntegration, ForcedTCPMode) {
             cfg2.server = "127.0.0.1";
             cfg2.port = ports(port);
             cfg2.timeout = milliseconds(2000);
-            io_context ioc2;
+            reactor ioc2;
             dns_client client2(cfg2, ioc2, true);
             auto result2 = client2.query("tcp-only.example", dns_record::A);
             EXPECT_TRUE(result2.is_success());
@@ -1082,7 +1082,7 @@ TEST(DnsClientIntegration, ZeroX20MismatchRejected) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(300);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         client.set_max_udp_retries(0);
 
@@ -1105,7 +1105,7 @@ TEST(DnsClientIntegration, AsyncQueryCallbackSucceeds) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         bool called = false;
@@ -1147,7 +1147,7 @@ TEST(DnsClientIntegration, AsyncQueryCancellationAborts) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         stop_source source;
@@ -1180,7 +1180,7 @@ TEST(DnsClientIntegration, AsyncQueryPreCancelledSlot) {
     dns_client::config cfg;
     cfg.server = "127.0.0.1";
     cfg.timeout = milliseconds(500);
-    io_context ioc;
+    reactor ioc;
     dns_client client(cfg, ioc);
 
     stop_source source;
@@ -1207,7 +1207,7 @@ TEST(DnsClientIntegration, AsyncQueryDetachedCompletes) {
     cfg.server = "127.0.0.1";
     cfg.port = ports(port);
     cfg.timeout = milliseconds(2000);
-    io_context ioc;
+    reactor ioc;
     dns_client client(cfg, ioc);
 
     client.async_query("detached.example", dns_record::A, dns_class::internet, detached);
@@ -1230,7 +1230,7 @@ TEST(DnsClientIntegration, CacheHitDefersCallback) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         auto r1 = client.query("defer.example", dns_record::A);
@@ -1268,7 +1268,7 @@ TEST(DnsClientIntegration, CacheTTLExpiryRefetches) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         client.set_cache_ttl(seconds(1));
 
@@ -1311,7 +1311,7 @@ TEST(DnsClientIntegration, RandomizeCaseDisabledAcceptsMismatch) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
         client.set_randomize_case(false);
         client.set_max_udp_retries(0);
@@ -1343,7 +1343,7 @@ TEST(DnsClientIntegration, AsyncQueryUseAwaitable) {
         cfg.server = "127.0.0.1";
         cfg.port = ports(port);
         cfg.timeout = milliseconds(2000);
-        io_context ioc;
+        reactor ioc;
         dns_client client(cfg, ioc);
 
         bool done = false;

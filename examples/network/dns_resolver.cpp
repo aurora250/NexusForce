@@ -17,7 +17,7 @@
 using namespace neforce;
 
 int main() {
-    io_context io_ctx;
+    reactor io_ctx;
 
     dns_client client(
             dns_client::config{.server = "114.114.114.114", .port = ports::dns, .timeout = milliseconds(5000)}, io_ctx);

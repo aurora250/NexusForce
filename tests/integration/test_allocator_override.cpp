@@ -1,6 +1,6 @@
 #include <NeForce/core/memory/memory_pool.hpp>
 #include <NeForce/core/memory/new.hpp>
-#include <NeForce/core/async/thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>

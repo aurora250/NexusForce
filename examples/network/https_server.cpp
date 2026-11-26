@@ -60,7 +60,7 @@ int main() {
     //       支持 HTTP/2 over TLS（h2）自动协商。
     //       不需要额外配置即可同时服务 HTTP/1.1 和 HTTP/2 客户端。
     // =========================================================================
-    io_context ioc;
+    reactor ioc;
     http_server server(ports(8443u), ioc, move(ctx), 2);
 
     auto& router = server.router();

@@ -29,11 +29,11 @@ namespace {
     }
 #endif
 
-    void deliver_guarded(strand& s, function<void()> handler) {
+    void deliver_guarded(serial_executor& s, function<void()> handler) {
         auto holder = make_shared<function<void()>>(move(handler));
         // Must use post, cannot dispatch: if called from the input thread,
         // dispatch will execute inline on the current thread,
-        // which would run concurrently with flush() on the io_context thread (replacing prev_tree_/prev_layout_).
+        // which would run concurrently with flush() on the reactor thread (replacing prev_tree_/prev_layout_).
         s.post([holder] {
             try {
                 (*holder)();
@@ -56,7 +56,7 @@ bool input_driver::check_resize_flag() {
     return false;
 }
 
-input_driver::input_driver(io_context& ctx, reconciler& r, strand& s) :
+input_driver::input_driver(reactor& ctx, reconciler& r, serial_executor& s) :
 ctx_(ctx),
 reconiler_(r),
 strand_(s),
