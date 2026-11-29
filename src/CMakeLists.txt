@@ -88,7 +88,6 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/string.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/to_numerics.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/to_string.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/string/vsprintf.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/width.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/condition_variable.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/futex.cpp

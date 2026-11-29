@@ -105,8 +105,8 @@ struct one_shot_event {
 struct when_all_state {
     mutex m_;
     bool has_error_{false};
-    error_code error_{};
-    exception_ptr exception_{};
+    error_code error_;
+    exception_ptr exception_;
     cancellation_source* source_{nullptr};
 
     void record_error(const error_code ec) {
@@ -190,6 +190,7 @@ template <typename T>
 task<void> when_any_runner(task<T> child, shared_ptr<when_any_state> state, int index) {
     try {
         co_await _NEFORCE move(child);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
     }
     state->arrive(index);
@@ -203,7 +204,7 @@ struct timeout_state {
     bool done_{false};
     bool timed_out_{false};
     optional<result<T>> value_{};
-    exception_ptr exception_{};
+    exception_ptr exception_;
 
     void complete(optional<result<T>> value) {
         {

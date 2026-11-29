@@ -436,7 +436,7 @@ struct io_queue::impl {
         return submit_raw(opcode, fd, buffer, size, offset, buffer_index, _NEFORCE move(handler));
     }
 
-    bool register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) noexcept {
+    bool register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) {
         if (!is_open() || buffers == nullptr || sizes == nullptr || count == 0) {
             return false;
         }
@@ -597,7 +597,7 @@ io_queue::token io_queue::submit_write_fixed(const native_handle_type fd, const 
                             : 0;
 }
 
-bool io_queue::register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) noexcept {
+bool io_queue::register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) {
     return impl_ != nullptr && impl_->register_buffers(buffers, sizes, count);
 }
 

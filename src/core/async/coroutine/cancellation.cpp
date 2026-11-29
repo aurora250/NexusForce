@@ -7,7 +7,7 @@ struct cancellation_slot::cancellation_node {
     atomic<size_t> slot_refs_{1};
     bool armed_{false};
     bool running_{false};
-    thread::id runner_{};
+    thread::id runner_;
     condition_variable done_;
 
     void add_slot() noexcept { slot_refs_.fetch_add(1, memory_order_relaxed); }
@@ -35,6 +35,7 @@ struct cancellation_slot::cancellation_node {
             handler();
         } catch (const exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
         }
 
@@ -60,7 +61,7 @@ struct cancellation_slot::cancellation_core {
     mutex m_;
     vector<weak_ptr<cancellation_node>> nodes_;
     atomic<bool> cancelled_{false};
-    error_code reason_{};
+    error_code reason_;
 
     NEFORCE_NODISCARD bool is_cancelled() const noexcept { return cancelled_.load(memory_order_acquire); }
 

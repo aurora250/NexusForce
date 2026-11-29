@@ -261,7 +261,7 @@ public:
     private:
         channel* owner_{nullptr};
         optional<T> value_;
-        error_code error_{};
+        error_code error_;
         coroutine_handle<> handle_{nullptr};
         atomic<int> state_{0}; ///< 0 等待，1 已投递，2 已取消
         cancellation_slot slot_;
@@ -371,7 +371,7 @@ public:
     private:
         channel* owner_{nullptr};
         optional<T> value_;
-        error_code error_{};
+        error_code error_;
         coroutine_handle<> handle_{nullptr};
         atomic<int> state_{0};
         cancellation_slot slot_;

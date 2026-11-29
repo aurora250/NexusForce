@@ -335,7 +335,7 @@ void reactor::unregister_file_completion(uintptr_t key) noexcept {
 struct reactor::completion_state {
     coroutine_handle<> continuation;
     atomic<int> phase{0}; ///< 0 等待，1 已挂起，2 已完成，3 已放弃
-    error_code error{};
+    error_code error;
     size_t value{0};
     io_queue* queue{nullptr};
     io_queue::token token{0};
@@ -371,8 +371,8 @@ struct reactor::completion_state {
 
 struct reactor::completion_awaiter {
     reactor* ctx{nullptr};
-    io_request request{};
-    cancellation_slot slot{};
+    io_request request;
+    cancellation_slot slot;
     shared_ptr<completion_state> state;
 
     NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
@@ -1065,7 +1065,7 @@ size_t reactor::run_one(int timeout_ms) {
         if (count > 0) {
             return count;
         }
-        // Spurious wakeup (e.g. the wake fd signalled by post() before the handler became visible):
+        // Spurious wakeup (e.g. the wake fd signaled by post() before the handler became visible):
         // retry until work is dispatched or the deadline expires.
     }
 }
@@ -1219,9 +1219,9 @@ namespace {
 
         reactor* ctx{nullptr};
         reactor::native_handle_type handle{0};
-        coroutine_handle<> continuation{};
+        coroutine_handle<> continuation;
         atomic<int> phase{phase_pending};
-        error_code error{};
+        error_code error;
         uint32_t events{0};
 
         void complete(const error_code ec, const uint32_t ev) noexcept {
@@ -1259,8 +1259,8 @@ namespace {
         reactor* ctx{nullptr};
         reactor::native_handle_type handle{0};
         io_event interest{io_event::readable};
-        cancellation_slot slot{};
-        shared_ptr<reactor_wait_state> state{};
+        cancellation_slot slot;
+        shared_ptr<reactor_wait_state> state;
 
         NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
 
@@ -1305,16 +1305,14 @@ namespace {
             }
 
             int expected = reactor_wait_state::phase_pending;
-            if (!state->phase.compare_exchange_strong(expected, reactor_wait_state::phase_suspended,
-                                                      memory_order_acq_rel)) {
-                return false;
-            }
-            return true;
+            return state->phase.compare_exchange_strong(expected, reactor_wait_state::phase_suspended,
+                                                        memory_order_acq_rel);
         }
 
         result<io_event> await_resume() {
             try {
                 ctx->remove_fd(handle);
+                // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (const exception&) {
             }
             static_cast<void>(state->phase.load(memory_order_acquire));

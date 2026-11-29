@@ -6,9 +6,9 @@ struct async_scope::scope_state {
     condition_variable cv_;
     size_t active_{0};
     bool has_error_{false};
-    error_code error_{};
-    exception_ptr exception_{};
-    coroutine_handle<> waiter_{};
+    error_code error_;
+    exception_ptr exception_;
+    coroutine_handle<> waiter_;
 
     void start_one() {
         unique_lock<mutex> guard(m_);

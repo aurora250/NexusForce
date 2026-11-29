@@ -81,7 +81,7 @@ public:
  * @brief 获取进程级内联执行器
  * @return 内联执行器引用
  */
-inline_executor& make_inline_executor() noexcept;
+NEFORCE_API inline_executor& make_inline_executor() noexcept;
 
 
 /// @cond

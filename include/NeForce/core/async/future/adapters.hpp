@@ -124,6 +124,29 @@ any_executor adapter_executor(const task<T>& child) {
     return executor;
 }
 
+
+struct void_callback_task_runner {
+    task<void> child_;
+    function<void(error_code)> callback_;
+
+    void_callback_task_runner(task<void> child, function<void(error_code)> callback) :
+    child_(move(child)),
+    callback_(move(callback)) {}
+
+    task<void> operator()() {
+        try {
+            co_await move(child_);
+            callback_(error_code{});
+        } catch (const system_exception& e) {
+            callback_(e.code());
+        } catch (const exception&) {
+            callback_(make_error_code(errc::io_error));
+        } catch (...) {
+            callback_(make_error_code(errc::io_error));
+        }
+    }
+};
+
 NEFORCE_END_INNER__
 /// @endcond
 
@@ -195,19 +218,8 @@ task<T> from_future(future<T> source) {
  */
 inline void as_callback(task<void> child, function<void(error_code)> callback) {
     auto executor = inner::adapter_executor(child);
-    auto runner = make_task([child = _NEFORCE move(child), callback = _NEFORCE move(callback)]() mutable -> task<void> {
-        try {
-            co_await _NEFORCE move(child);
-            callback(error_code{});
-        } catch (const system_exception& e) {
-            callback(e.code());
-        } catch (const exception&) {
-            callback(make_error_code(errc::io_error));
-        } catch (...) {
-            callback(make_error_code(errc::io_error));
-        }
-    });
-    detach(spawn(_NEFORCE move(executor), _NEFORCE move(runner)));
+    auto runner = make_task(inner::void_callback_task_runner(move(child), _NEFORCE move(callback)));
+    detach(spawn(move(executor), move(runner)));
 }
 
 /**
@@ -219,7 +231,8 @@ inline void as_callback(task<void> child, function<void(error_code)> callback) {
 template <typename T, enable_if_t<!is_void_v<T> && !inner::is_result_v<T>, int> = 0>
 void as_callback(task<T> child, function<void(error_code, T)> callback) {
     auto executor = inner::adapter_executor(child);
-    detach(spawn(_NEFORCE move(executor), inner::callback_runner<T>(_NEFORCE move(child), _NEFORCE move(callback))));
+    _NEFORCE detach(_NEFORCE spawn(_NEFORCE move(executor),
+                                   inner::callback_runner<T>(_NEFORCE move(child), _NEFORCE move(callback))));
 }
 
 /**
@@ -231,8 +244,8 @@ void as_callback(task<T> child, function<void(error_code, T)> callback) {
 template <typename T, enable_if_t<!is_void_v<T>, int> = 0>
 void as_callback(task<result<T>> child, function<void(error_code, T)> callback) {
     auto executor = inner::adapter_executor(child);
-    detach(spawn(_NEFORCE move(executor),
-                 inner::callback_result_runner<T>(_NEFORCE move(child), _NEFORCE move(callback))));
+    _NEFORCE detach(_NEFORCE spawn(_NEFORCE move(executor),
+                                   inner::callback_result_runner<T>(_NEFORCE move(child), _NEFORCE move(callback))));
 }
 
 /**
@@ -242,8 +255,7 @@ void as_callback(task<result<T>> child, function<void(error_code, T)> callback) 
  */
 inline void as_callback(task<result<void>> child, function<void(error_code)> callback) {
     auto executor = inner::adapter_executor(child);
-    detach(spawn(_NEFORCE move(executor),
-                 inner::callback_result_void_runner(_NEFORCE move(child), _NEFORCE move(callback))));
+    detach(spawn(move(executor), inner::callback_result_void_runner(move(child), move(callback))));
 }
 
 /** @} */ // FutureAdapters

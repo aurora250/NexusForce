@@ -163,7 +163,7 @@ public:
      * @param count 缓冲区数量
      * @return 注册成功返回 true
      */
-    bool register_buffers(const void* const* buffers, const size_t* sizes, size_t count) noexcept;
+    bool register_buffers(const void* const* buffers, const size_t* sizes, size_t count);
 
     /**
      * @brief 查询完成队列中待回收项的数量

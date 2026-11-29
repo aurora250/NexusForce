@@ -30,7 +30,7 @@ template <typename T>
 struct completion_state {
     atomic<int> phase{static_cast<int>(completion_phase::pending)};
     coroutine_handle<> handle;
-    error_code error{};
+    error_code error;
     optional<T> value{};
 
     void complete(error_code ec, T result) {
@@ -67,8 +67,8 @@ struct completion_state {
 template <>
 struct completion_state<void> {
     atomic<int> phase{static_cast<int>(completion_phase::pending)};
-    coroutine_handle<> handle{};
-    error_code error{};
+    coroutine_handle<> handle;
+    error_code error;
 
     void complete(error_code ec) {
         int expected = static_cast<int>(completion_phase::pending);

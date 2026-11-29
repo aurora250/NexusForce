@@ -255,7 +255,7 @@ template <typename Promise>
 struct task_final_awaiter {
     bool await_ready() noexcept { return false; }
 
-    coroutine_handle<> await_suspend(coroutine_handle<Promise> handle) noexcept {
+    coroutine_handle<> await_suspend(coroutine_handle<Promise> handle) {
         auto& state = handle.promise().state_;
         state.work_.reset();
         coroutine_handle<> continuation{nullptr};
@@ -310,7 +310,7 @@ public:
 
         auto final_suspend() noexcept { return inner::task_final_awaiter<promise_type>{}; }
 
-        void return_value(T value) { result_ = _NEFORCE move(value); }
+        void return_value(T value) { result_.emplace(_NEFORCE move(value)); }
 
         void unhandled_exception() noexcept { state_.exception_ = current_exception(); }
 

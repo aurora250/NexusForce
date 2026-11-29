@@ -93,7 +93,7 @@ private:
             disjunction<is_assignable<T&, const optional<U>&>, is_assignable<T&, optional<U>&>,
                         is_assignable<T&, const optional<U>&&>, is_assignable<T&, optional<U>&&>>;
 
-    bool have_value_ = false;
+    bool have_value_{false};
     aligned_storage_t<sizeof(T), alignof(T)> storage_;
 
     constexpr T* get_ptr() noexcept { return reinterpret_cast<T*>(&storage_); }
@@ -106,7 +106,10 @@ public:
      *
      * 构造一个空的可选值。
      */
-    constexpr optional(none_t n = none) noexcept {}
+    constexpr optional(none_t n = none) noexcept :
+    have_value_(false) {
+        static_cast<void>(n);
+    }
 
     /**
      * @brief 空值赋值运算符
@@ -466,6 +469,7 @@ public:
      * @brief 重置可选值为空
      */
     NEFORCE_CONSTEXPR20 void reset() noexcept {
+        // NOLINTNEXTLINE(clang-analyzer-core.uninitialized.Branch)
         if (have_value_) {
             _NEFORCE destroy(get_ptr());
             have_value_ = false;

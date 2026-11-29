@@ -154,7 +154,7 @@ struct select_registration<sleep_awaiter, false> final {
     select_control* control_{nullptr};     ///< 仲裁控制
     size_t index_{0};                      ///< 下标
     optional<unit>* slot_{nullptr};        ///< 结果槽
-    time_point<steady_clock> when_{};      ///< 到期时间
+    time_point<steady_clock> when_;        ///< 到期时间
     shared_ptr<timer_select_state> state_; ///< 定时器状态
 
     void start() {
@@ -339,17 +339,17 @@ private:
     }
 
     template <size_t... Is>
-    void init_registrations(index_sequence<Is...>) {
+    void init_registrations(index_sequence<Is...> /*unused*/) {
         (init_registration<Is>(), ...);
     }
 
     template <size_t... Is>
-    void start_all(index_sequence<Is...>) {
+    void start_all(index_sequence<Is...> /*unused*/) {
         (_NEFORCE get<Is>(registrations_).start(), ...);
     }
 
     template <size_t... Is>
-    void unregister_all(index_sequence<Is...>) {
+    void unregister_all(index_sequence<Is...> /*unused*/) {
         (_NEFORCE get<Is>(registrations_).unregister(), ...);
     }
 

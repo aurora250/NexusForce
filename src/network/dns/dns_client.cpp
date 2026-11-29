@@ -536,7 +536,7 @@ namespace {
     }
 
     struct current_cancellation_slot {
-        cancellation_slot slot_{};
+        cancellation_slot slot_;
 
         NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
 
