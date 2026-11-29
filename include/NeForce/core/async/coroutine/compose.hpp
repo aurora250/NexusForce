@@ -167,6 +167,7 @@ task<void> when_all_seq(Tuple& started, when_all_state& state, Results& results)
         }
         co_await when_all_seq<I + 1, N>(started, state, results);
     }
+    co_return;
 }
 
 

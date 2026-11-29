@@ -87,6 +87,13 @@ struct io_request {
         connect ///< 发起连接
     };
 
+    using native_handle_type =
+#ifdef NEFORCE_PLATFORM_WINDOWS
+            uintptr_t; ///< 平台原生句柄类型
+#else
+            int; ///< 平台原生句柄类型
+#endif
+
     kind type{kind::read};                     ///< 请求类型
     native_handle_type handle{invalid_handle}; ///< 目标句柄
     void* data{nullptr};                       ///< 数据缓冲区

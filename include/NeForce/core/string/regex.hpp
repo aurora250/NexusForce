@@ -66,37 +66,86 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  * - 字符类 `[...]`：区间、取反、`]` 作为首字符、`\\d \\D \\w \\W \\s \\S`
  * - 捕获组 `(...)`、非捕获组 `(?:...)`、命名组 `(?<name>...)`
  * - 前瞻 `(?=...)` `(?!...)`、后顾 `(?<=...)` `(?<!...)`
- * - 量词 `* + ? {n} {n,} {n,m}` 及其惰性形式（尾部 `?`）
+ * - 量词 `* + ? {n} {n,} {n,m} {,n}` 及其惰性形式（尾部 `?`）
  * - 反向引用 `\\1`..`\\9`、`\\k<name>`
- * - 属性转义 `\\p{Lu}` `\\P{L}`（Unicode 通用类别与少量脚本）
- * - 转义 `\\n \\r \\t \\f \\v \\0nn \\xHH \\uHHHH \\cX`
+ * - 属性转义 `\\p{L}` `\\P{L}`、`\\p{Script=Greek}`、`\\p{Alphabetic}` 等
+ * - 转义 `\\n \\r \\t \\f \\v \\0nn \\xHH \\x{...} \\uHHHH \\u{...} \\cX \\N{U+XXXX}`
+ * - `[^]` 与 `[]`（`ecmascript` 或 `allow_empty_class` 下合法）
  *
  * **POSIX ERE（ISO/IEC 9945 §9.4）**
  * - 括号表达式与区间、`[:alpha:]` `[:digit:]` 等字符类、`^ $` 锚点、`|` 分支
- * - 差异：启用 `utf` 后 `.` 与字符类按码位而不是字节匹配
+ * - 排序元素 `[[.a.]]`、等价类 `[[=a=]]`（含 `[[.a-c.]]` 区间写法）
+ * - `posix_extended` 选项开启严格 ERE 语义
  *
  * **Unicode（UTS #18 Level 1 / UAX #29）**
- * - `\\p{L}` 等 30 个通用类别；`\\p{Han}` `\\p{Hiragana}` `\\p{Katakana}` `\\p{Hangul}`
+ * - `\\p{L}` 等 30 个通用类别与二级类别（`\\p{Lu}` `\\p{Nd}` …）
+ * - 脚本名：Han、Hiragana、Katakana、Hangul、Latin、Greek、Cyrillic、Arabic、Thai、Devanagari、
+ *   Armenian、Hebrew、Common、Inherited，接受 `\\p{Greek}`、`\\p{Script=Greek}`、`\\p{sc=Greek}`、
+ *   `\\p{Script_Extensions=Greek}`、`\\p{gc=Lu}`、`\\p{General_Category=Lu}` 等写法
+ * - 二进制属性 `\\p{Alphabetic}` `\\p{White_Space}` `\\p{Xps}` `\\p{Xuc}` `\\p{Emoji}`
  * - 属性别名 `\\p{Any}` `\\p{ASCII}` `\\p{Alnum}` `\\p{Word}` `\\p{Space}` 等
- * - `\\X` 扩展字素簇：组合符、ZWJ 序列、CRLF、Hangul 音节
+ * - `\\X` 扩展字素簇：组合符、ZWJ 序列、CRLF、Hangul 音节、区域指示符对（国旗）
  * - 字符数据版本 Unicode 13.0.0，由 `scripts/generate_regex_ucd.py` 生成
  *
  * **Perl 扩展（不属于标准）**
  * - `(?|...)` 分支重置、`(?>...)` 原子组、`(?R)` / `(?N)` 递归、`(?&name)` 子程序
- * - 占有量词 `*+ ++ ?+ {n,m}+`、`\\Q...\\E` 字面量引用
+ * - 占有量词 `*+ ++ ?+ {n,m}+`、`\\Q...\\E` 字面量引用（含计数量词内）
  * - 内联选项 `(?imsxU)`、`(?i:...)`、`(?-i)`
  * - `\\A \\z \\Z` 锚点、`\\G`（搜索起点锚点）、`\\K`（重置匹配起点）
  * - `\\R` 通用换行：CRLF 作为一个整体，或 LF / VT / FF / CR / NEL / LS / PS
- * - 条件组 `(?(1)yes|no)`、`(?(name)yes|no)`、`(?(DEFINE)...)` 子程序定义块
+ * - `\\h \\H \\v \\V` 水平 / 垂直空白类，`\\C` 单个码元
+ * - `\\g{-1}` `\\g{-2}` 相对反向引用
+ * - 条件组 `(?(1)yes|no)`、`(?(name)yes|no)`、`(?(?=...)yes|no)`、`(?(DEFINE)...)`
+ * - 回溯控制动词 `(*ACCEPT)`、`(*FAIL)` / `(*F)`、`(*SKIP)`、`(*PRUNE)`
+ *
+ * @section differences 与各标准的差异
+ *
+ * 引擎默认采用 **PCRE2（Perl）语义**，需要 ECMAScript 或 POSIX ERE 语义时通过选项显式切换，
+ * 未开启对应选项时不保证与这些标准逐条一致。匹配一律为最左最先（leftmost-first）回溯语义，
+ * **不提供 POSIX 的最左最长（leftmost-longest）语义**。
+ *
+ * **通用差异**
+ * - 位置与长度以 UTF-8 字节为单位，不是码位索引
+ * - `$` 默认匹配串尾或串尾换行符之前，严格串尾用 `regex_option::dollar_endonly`
+ * - 未开启 `utf` 时 `.`、字符类与 `\\X` 都按字节而不是码位工作
+ *
+ * **ECMAScript（ECMA-262 §22.2）**
+ * - 默认（未开 `regex_option::ecmascript`）时 `.` 只排除 LF，而 ES 排除 CR、LF、U+2028、U+2029，
+ *   `\\s` 默认是 POSIX 空白集，ES 还含 U+00A0、U+FEFF 与 LS/PS，`\\d` `\\w` `\\b` 在 `ucp` 下变为
+ *   Unicode 语义，而 ES 即使带 `u` 标志也保持 ASCII
+ * - `[^]`（任意字符）与 `[]`（空类）默认非法，需 `ecmascript` 或 `allow_empty_class`
+ * - `\\uHHHH` 与 `\\u{...}` 默认非法，需 `ecmascript` 或 `alt_bsux`
+ * - 即使开启 `ecmascript`，仍有以下差异：`m` 标志的行终止符只识别 LF（ES 含 CR、U+2028、U+2029），
+ *   v 标志的集合运算 `[a&&b]`、`[a--b]`、`[\\q{...}]` 不支持，Annex B 的宽松解析（无对应组时 `\\1` 按
+ *   八进制、`[\\d-a]` 等）未逐项对齐，`\\p{...}` 之外的 `u` 模式大小写折叠未按 ES 的特殊映射表处理
+ * - `{,n}` 量词在本引擎中总是等价 `{0,n}`（ES 与 PCRE2 10.43+ 一致）
+ *
+ * **POSIX ERE（ISO/IEC 9945 §9.4）**
+ * - 默认（未开 `regex_option::posix_extended`）时反斜杠转义按 PCRE 语义解释（`\\d` 是数字类而非字面 `d`）、
+ *   `.` 不匹配 LF、`$` 会匹配串尾换行之前，这三点都与严格 ERE 不同
+ * - 开启 `posix_extended` 后：反斜杠加普通字符按字面量、`.` 匹配任意字符、`$` 仅匹配串尾、`^` / `$` 不在首尾时按字面量处理。
+ *   但**仍不提供最左最长语义**，`[[=a=]]` 只包含该字符自身（不按 locale 排序规则扩展），
+ *   多字符排序元素 `[[.ch.]]` 在编译期报错
+ * - **BRE 未实现**：`\\(` `\\)` `\\{m,n\\}` 这套语法没有独立的解析入口，传入对应选项会抛出 `regex_exception`
+ *
+ * **Perl 5 / PCRE2**
+ * - 未实现：`(*THEN)`、`(*COMMIT)`、callout `(?C...)`、`(?[...])` 扩展字符类、`(??{ })` 运行时代码块、
+ *   `\\b{wb}` 等词界变体、Unicode 块名 `\\p{InGreek}` / `\\p{blk=...}`（PCRE2 亦不支持块名）
+ * - 已有 `\\p{Xps}` `\\p{Xuc}` `\\p{Xan}` `\\p{Xwd}` `\\p{Xsp}` `\\p{Any}` `\\p{ASCII}` 等 PCRE2 别名。
+ *   `\\p{Script_Extensions=...}` 按脚本主集近似（未区分逐字符扩展集），`\\p{Assigned}` `\\p{Grapheme_Base}`
+ *   一类二进制属性未提供
+ * - `Common` / `Emoji` 属性为手工整理的近似区间，不是完整 UCD 数据
+ * - `\\K` 在后顾 / 前瞻断言内按 PCRE2 默认行为在编译期报错（PCRE2 需额外选项才允许）
+ * - 独占资源上限：单次尝试 1,000,000 步、整次调用 20,000,000 步、递归 1000 层、后顾窗口 32767 字节
  *
  * @section unsupported 未实现的构造
  *
  * 下列语法在编译期抛出 `regex_exception`，不会静默降级为其他语义：
  *
- * - 回溯控制动词 `(*SKIP)`、`(*PRUNE)`、`(*THEN)`、`(*COMMIT)`
- * - `\\C`（单字节）、`\\N{U+XXXX}`（按码位字面量）
+ * - 回溯控制动词 `(*THEN)`、`(*COMMIT)`
  * - callout `(?C...)`
- * - 断言作为条件的条件组 `(?(?=...)yes|no)`
+ * - `(?[...])` 扩展字符类、`(??{ })` 运行时代码块、`\\b{wb}` 等词界变体
+ * - Unicode 块名 `\\p{InGreek}` / `\\p{blk=...}`、多字符排序元素 `[[.ch.]]`
  * - 长度无界的后顾断言
  *
  * @section limits 运行期约束
@@ -420,6 +469,9 @@ enum class regex_option : uint32_t {
     utf = 0x00080000U,                 ///< 启用 UTF-8 模式，按码位匹配
     alt_circumflex = 0x00200000U,      ///< 多行模式下 ^ 仅匹配字符串开头
     literal = 0x02000000U,             ///< 将整个模式视为字面量字符串
+    ecmascript =
+            0x04000000U, ///< ECMAScript 语义：`.` 排除 CR/LF/LS/PS，`\\s` 用 ES 空白集，`\\d` `\\w` 保持 ASCII，`\\v` 为单个 VT，`[^]` / `[]` 与 `\\u{...}` 合法
+    posix_extended = 0x08000000U, ///< POSIX ERE 语义：反斜杠加普通字符按字面量处理，`.` 匹配任意字符，`$` 仅匹配串尾
 };
 
 NEFORCE_NODISCARD constexpr regex_option operator|(regex_option lhs, regex_option rhs) noexcept {

@@ -16,6 +16,8 @@ public:
     extended_((options & opt_extended) != 0),
     ungreedy_((options & opt_ungreedy) != 0),
     ucp_((options & opt_ucp) != 0),
+    ecmascript_((options & opt_ecmascript) != 0),
+    posix_extended_((options & opt_posix_extended) != 0),
     utf_((options & opt_utf) != 0) {
         nodes.reserve(16);
         classes.reserve(4);
@@ -313,9 +315,50 @@ private:
         return add_node(entry);
     }
 
+    // Perl permits \Q...\E (and a bare \E) inside a counted quantifier;
+    // the quotes are zero-width there, so the enclosed text is read as part of the quantifier.
+    void skip_quantifier_quotes() noexcept {
+        for (;;) {
+            if (eof(1) || peek() != '\\' || (peek(1) != 'Q' && peek(1) != 'E')) {
+                return;
+            }
+            advance(2);
+        }
+    }
+
     bool parse_braces(int32_t& minimum, int32_t& maximum) {
         const size_t start = pos_;
         advance();
+        skip_quantifier_quotes();
+
+        if (!eof() && peek() == ',') {
+            advance();
+            if (eof() || !is_digit(peek())) {
+                pos_ = start;
+                return false;
+            }
+            int32_t upper = 0;
+
+            while (!eof() && is_digit(peek())) {
+                upper = upper * 10 + (peek() - '0');
+                if (upper > 65535) {
+                    fail(err_quantifier_too_big, pos_);
+                }
+                advance();
+            }
+
+            skip_quantifier_quotes();
+
+            if (eof() || peek() != '}') {
+                pos_ = start;
+                return false;
+            }
+
+            advance();
+            minimum = 0;
+            maximum = upper;
+            return true;
+        }
 
         if (eof() || !is_digit(peek())) {
             pos_ = start;
@@ -333,9 +376,11 @@ private:
 
         minimum = value;
         maximum = value;
+        skip_quantifier_quotes();
 
         if (!eof() && peek() == ',') {
             advance();
+            skip_quantifier_quotes();
 
             if (!eof() && is_digit(peek())) {
                 int32_t upper = 0;
@@ -351,6 +396,8 @@ private:
                 maximum = -1;
             }
         }
+
+        skip_quantifier_quotes();
 
         if (eof() || peek() != '}') {
             pos_ = start;
@@ -376,23 +423,62 @@ private:
                 return parse_class();
             case '.': {
                 advance();
+
+                // ECMAScript excludes every line terminator from ".", POSIX lets "." match anything.
+                if (ecmascript_ && !dotall_) {
+                    char_class entry_class;
+                    char_class excluded;
+                    excluded.add(0x0A, 0x0A);
+                    excluded.add(0x0D, 0x0D);
+                    excluded.add(0x2028, 0x2029);
+                    excluded.normalize();
+                    add_complement(entry_class, excluded);
+                    entry_class.normalize();
+                    classes.push_back(move(entry_class));
+
+                    node entry;
+                    entry.type = node::kind::char_class;
+                    entry.class_index = static_cast<int32_t>(classes.size() - 1);
+                    return add_node(entry);
+                }
+
                 node entry;
                 entry.type = node::kind::any;
-                entry.dotall = dotall_;
+                entry.dotall = dotall_ || posix_extended_;
                 return add_node(entry);
             }
             case '^': {
+                const size_t caret = pos_;
                 advance();
                 node entry;
+
+                // POSIX makes "^" an anchor only at the very start of the RE, a literal elsewhere.
+                if (posix_extended_ && !multiline_ && caret != 0) {
+                    entry.type = node::kind::literal;
+                    entry.code_point = static_cast<uint32_t>('^');
+                    return add_node(entry);
+                }
+
                 entry.type = node::kind::begin_line;
                 entry.multiline = multiline_;
                 return add_node(entry);
             }
             case '$': {
+                const size_t dollar = pos_;
                 advance();
+
+                // POSIX makes "$" an anchor only at the very end of the RE, a literal elsewhere.
+                if (posix_extended_ && !multiline_ && dollar + 1 < length_) {
+                    node entry;
+                    entry.type = node::kind::literal;
+                    entry.code_point = static_cast<uint32_t>('$');
+                    return add_node(entry);
+                }
+
                 node entry;
                 entry.type = node::kind::end_line;
                 entry.multiline = multiline_;
+                entry.posix = posix_extended_;
                 return add_node(entry);
             }
             case '\\': {
@@ -441,10 +527,86 @@ private:
             normalized += value;
         }
 
+        // PCRE2 also accepts the "script=name" / "sc=name" / "scx=name" / "gc=name" spellings;
+        // only the part after the separator is significant here.
+        const size_t separator = normalized.find('=');
+
+        if (separator != string::npos && separator > 0 && separator + 1 < normalized.length()) {
+            const string_view prefix = normalized.view(0, separator);
+
+            if (prefix == "sc" || prefix == "script" || prefix == "scx" || prefix == "scriptextensions" ||
+                prefix == "gc" || prefix == "generalcategory") {
+                return string(normalized.view(separator + 1));
+            }
+        }
+
         return normalized;
     }
 
     void add_escaped_class(char_class& target, const char base) {
+        // ECMAScript keeps \d and \w in ASCII even with the unicode flag,
+        // its \s set is wider than the POSIX one,
+        // and its \v is the single vertical tab character.
+        if (ecmascript_) {
+            if (base == 'v') {
+                target.add(0x0B, 0x0B);
+                return;
+            }
+
+            if (base == 'd') {
+                target.add('0', '9');
+                return;
+            }
+
+            if (base == 'w') {
+                target.add('0', '9');
+                target.add('A', 'Z');
+                target.add('a', 'z');
+                target.add('_', '_');
+
+                if (utf_) {
+                    target.add(0x17F, 0x17F);
+                    target.add(0x212A, 0x212A);
+                }
+
+                return;
+            }
+
+            if (base == 's') {
+                target.add(0x09, 0x0D);
+                target.add(' ', ' ');
+                target.add(0xA0, 0xA0);
+                target.add(0x1680, 0x1680);
+                target.add(0x2000, 0x200A);
+                target.add(0x2028, 0x2029);
+                target.add(0x202F, 0x202F);
+                target.add(0x205F, 0x205F);
+                target.add(0x3000, 0x3000);
+                target.add(0xFEFF, 0xFEFF);
+                return;
+            }
+        }
+
+        // \h / \v are the Perl horizontal / vertical whitespace classes; they are independent of UCP.
+        if (base == 'h') {
+            target.add('\t', '\t');
+            target.add(' ', ' ');
+            target.add(0xA0, 0xA0);
+            target.add(0x1680, 0x1680);
+            target.add(0x2000, 0x200A);
+            target.add(0x202F, 0x202F);
+            target.add(0x205F, 0x205F);
+            target.add(0x3000, 0x3000);
+            return;
+        }
+
+        if (base == 'v') {
+            target.add(0x0A, 0x0D);
+            target.add(0x85, 0x85);
+            target.add(0x2028, 0x2029);
+            return;
+        }
+
         if (!ucp_) {
             target.add_ascii_class(base);
             return;
@@ -569,13 +731,24 @@ private:
 
         const char kind = peek();
 
+        // POSIX ERE gives the backslash no special meaning before an ordinary character: \d is the literal d.
+        if (posix_extended_ &&
+            ((kind >= 'A' && kind <= 'Z') || (kind >= 'a' && kind <= 'z') || (kind >= '0' && kind <= '9'))) {
+            advance();
+            return escape_value(static_cast<uint32_t>(static_cast<unsigned char>(kind)), in_class);
+        }
+
         switch (kind) {
             case 'd':
             case 'D':
             case 'w':
             case 'W':
             case 's':
-            case 'S': {
+            case 'S':
+            case 'h':
+            case 'H':
+            case 'v':
+            case 'V': {
                 advance();
                 if (in_class) {
                     add_class_escape(*target, kind);
@@ -658,6 +831,11 @@ private:
 
             case 'b':
                 advance();
+
+                if (!eof() && peek() == '{') {
+                    fail(err_unsupported_feature, start);
+                }
+
                 if (in_class) {
                     return escape_value(0x08, in_class);
                 }
@@ -706,6 +884,19 @@ private:
             }
             case 'N': {
                 advance();
+
+                if (!eof() && peek() == '{') {
+                    advance();
+
+                    if (eof() || peek() != 'U') {
+                        fail(err_bad_hex_escape, start);
+                    }
+
+                    advance();
+                    expect('+', err_bad_hex_escape);
+                    return escape_value(parse_hex_value(6, true), in_class);
+                }
+
                 node entry;
                 entry.type = node::kind::any;
                 entry.dotall = false;
@@ -759,7 +950,24 @@ private:
                     const auto name = string_view(pattern_ + begin, pos_ - begin - 1);
                     int number = 0;
 
-                    if (!name.empty() && is_digit(name[0])) {
+                    // \g{-1} is a relative reference to the most recently opened group.
+                    if (!name.empty() && name[0] == '-') {
+                        int relative = 0;
+
+                        for (size_t index = 1; index < name.length(); ++index) {
+                            if (!is_digit(name[index])) {
+                                fail(err_bad_backref, start);
+                            }
+
+                            relative = relative * 10 + (name[index] - '0');
+                        }
+
+                        number = capture_count - relative + 1;
+
+                        if (relative < 1 || number < 1) {
+                            fail(err_unknown_group_reference, start);
+                        }
+                    } else if (!name.empty() && is_digit(name[0])) {
                         number = 0;
                         for (size_t index = 0; index < name.length(); ++index) {
                             if (!is_digit(name[index])) {
@@ -833,7 +1041,7 @@ private:
             case 'u': {
                 advance();
 
-                if ((options_ & opt_alt_bsux) == 0) {
+                if ((options_ & opt_alt_bsux) == 0 && !ecmascript_) {
                     fail(err_bad_escape, start);
                 }
 
@@ -893,9 +1101,6 @@ private:
             case 't':
                 advance();
                 return escape_value(0x09, in_class);
-            case 'v':
-                advance();
-                return escape_value(0x0B, in_class);
             case 'G': {
                 if (in_class) {
                     fail(err_bad_escape, start);
@@ -958,8 +1163,16 @@ private:
                 wrapped.children = make_children(wrapped_item, 1);
                 return add_node(wrapped);
             }
-            case 'C':
-                fail(err_unsupported_feature, start);
+            case 'C': {
+                if (in_class) {
+                    fail(err_bad_escape, start);
+                }
+
+                advance();
+                node entry;
+                entry.type = node::kind::code_unit;
+                return add_node(entry);
+            }
             default:
                 break;
         }
@@ -1104,6 +1317,65 @@ private:
         }
     }
 
+    // POSIX [.x.] collating elements and [=x=] equivalence classes both denote a single character in this engine;
+    // multi-character collating elements are not supported and are rejected.
+    void parse_bracket_element(char_class& target, const size_t start) {
+        const char terminator = peek(1);
+        advance(2);
+
+        uint32_t low = 0;
+
+        if (!eof() && peek() == '\\') {
+            const int32_t escaped = parse_escape(true, &target);
+
+            if (escaped < 0) {
+                fail(err_bad_escape, start);
+            }
+
+            low = static_cast<uint32_t>(escaped);
+        } else {
+            low = decode_literal();
+        }
+
+        if (!eof() && peek() == '-' && peek(1) != terminator) {
+            advance();
+
+            uint32_t high = 0;
+
+            if (!eof() && peek() == '\\') {
+                const int32_t escaped = parse_escape(true, &target);
+
+                if (escaped < 0) {
+                    fail(err_bad_escape, start);
+                }
+
+                high = static_cast<uint32_t>(escaped);
+            } else {
+                high = decode_literal();
+            }
+
+            if (high < low) {
+                fail(err_class_range_order, start);
+            }
+
+            target.add(low, high);
+        } else {
+            target.add(low, low);
+        }
+
+        if (eof() || peek() != terminator) {
+            fail(err_missing_class_bracket, start);
+        }
+
+        advance();
+
+        if (eof() || peek() != ']') {
+            fail(err_missing_class_bracket, start);
+        }
+
+        advance();
+    }
+
     int32_t parse_class() {
         const size_t start = pos_;
         advance();
@@ -1121,10 +1393,17 @@ private:
         bool closed = false;
 
         while (!eof()) {
-            if (peek() == ']' && first && pos_ + 1 >= length_) {
+            if (peek() == ']' && first) {
+                if ((options_ & opt_allow_empty_class) != 0 || ecmascript_ || pos_ + 1 >= length_) {
+                    advance();
+                    closed = true;
+                    break;
+                }
+
                 advance();
-                closed = true;
-                break;
+                entry.add(']', ']');
+                first = false;
+                continue;
             }
 
             if (peek() == ']' && !first) {
@@ -1133,15 +1412,14 @@ private:
                 break;
             }
 
-            if (peek() == ']' && first) {
-                advance();
-                entry.add(']', ']');
+            if (peek() == '[' && peek(1) == ':') {
+                parse_posix_class(entry, start);
                 first = false;
                 continue;
             }
 
-            if (peek() == '[' && peek(1) == ':') {
-                parse_posix_class(entry, start);
+            if (peek() == '[' && (peek(1) == '.' || peek(1) == '=')) {
+                parse_bracket_element(entry, start);
                 first = false;
                 continue;
             }
@@ -1196,7 +1474,7 @@ private:
             fail(err_missing_class_bracket, start);
         }
 
-        if (entry.ranges.empty() && (options_ & opt_allow_empty_class) == 0) {
+        if (entry.ranges.empty() && (options_ & opt_allow_empty_class) == 0 && !ecmascript_) {
             fail(err_missing_class_bracket, start);
         }
 
@@ -1224,9 +1502,75 @@ private:
     int32_t parse_conditional(const size_t start) {
         advance(2);
 
+        // (?(?=X)Y|Z) is rewritten as ((?=X)Y|(?!X)Z): the assertion is evaluated again for the else branch,
+        // which keeps the VM free of a conditional opcode.
+        if (!eof() && peek() == '?') {
+            advance();
+
+            bool negative = false;
+
+            if (!eof() && peek() == '=') {
+                advance();
+            } else if (!eof() && peek() == '!') {
+                negative = true;
+                advance();
+            } else {
+                fail(err_unrecognized_group, start);
+            }
+
+            const int32_t body = parse_alternation();
+            expect(')', err_missing_parenthesis);
+
+            const int32_t yes_branch = parse_concat();
+            int32_t no_branch = -1;
+
+            if (!eof() && peek() == '|') {
+                advance();
+                no_branch = parse_concat();
+            }
+
+            expect(')', err_missing_parenthesis);
+
+            if (no_branch < 0) {
+                no_branch = add_node(node{});
+            }
+
+            node when_true;
+            when_true.type = node::kind::look;
+            when_true.look_kind = negative ? 2 : 1;
+            when_true.offset = start;
+            const int32_t true_items[2] = {body};
+            when_true.children = make_children(true_items, 1);
+            const int32_t when_true_index = add_node(when_true);
+
+            node when_false;
+            when_false.type = node::kind::look;
+            when_false.look_kind = negative ? 1 : 2;
+            when_false.offset = start;
+            when_false.children = make_children(true_items, 1);
+            const int32_t when_false_index = add_node(when_false);
+
+            node true_branch;
+            true_branch.type = node::kind::concat;
+            const int32_t true_branch_items[2] = {when_true_index, yes_branch};
+            true_branch.children = make_children(true_branch_items, 2);
+            const int32_t true_branch_index = add_node(true_branch);
+
+            node false_branch;
+            false_branch.type = node::kind::concat;
+            const int32_t false_branch_items[2] = {when_false_index, no_branch};
+            false_branch.children = make_children(false_branch_items, 2);
+            const int32_t false_branch_index = add_node(false_branch);
+
+            node result;
+            result.type = node::kind::alternate;
+            const int32_t result_items[2] = {true_branch_index, false_branch_index};
+            result.children = make_children(result_items, 2);
+            return add_node(result);
+        }
+
         bool define_block = false;
         int32_t number = -1;
-
         if (!eof() && is_digit(peek())) {
             number = 0;
 
@@ -1315,6 +1659,36 @@ private:
             extended_ = saved_extended;
             ungreedy_ = saved_ungreedy;
         };
+
+        if (!eof() && peek() == '*') {
+            advance();
+
+            const size_t verb_begin = pos_;
+
+            while (!eof() && is_word(peek())) {
+                advance();
+            }
+
+            const string verb(pattern_ + verb_begin, pos_ - verb_begin);
+            expect(')', err_unsupported_verb);
+
+            node entry;
+            entry.offset = start;
+
+            if (verb == "ACCEPT") {
+                entry.type = node::kind::accept;
+            } else if (verb == "FAIL" || verb == "F") {
+                entry.type = node::kind::fail_verb;
+            } else if (verb == "PRUNE") {
+                entry.type = node::kind::prune;
+            } else if (verb == "SKIP") {
+                entry.type = node::kind::skip_verb;
+            } else {
+                fail(err_unsupported_verb, start);
+            }
+
+            return add_node(entry);
+        }
 
         if (eof() || peek() != '?') {
             int capture = -1;
@@ -1555,8 +1929,35 @@ private:
                 entry.offset = start;
                 return add_node(entry);
             }
-            case '*':
-                fail(err_unsupported_verb, start);
+            case '*': {
+                advance();
+
+                const size_t verb_begin = pos_;
+
+                while (!eof() && is_word(peek())) {
+                    advance();
+                }
+
+                const string verb(pattern_ + verb_begin, pos_ - verb_begin);
+                expect(')', err_unsupported_verb);
+
+                node entry;
+                entry.offset = start;
+
+                if (verb == "ACCEPT") {
+                    entry.type = node::kind::accept;
+                } else if (verb == "FAIL" || verb == "F") {
+                    entry.type = node::kind::fail_verb;
+                } else if (verb == "PRUNE") {
+                    entry.type = node::kind::prune;
+                } else if (verb == "SKIP") {
+                    entry.type = node::kind::skip_verb;
+                } else {
+                    fail(err_unsupported_verb, start);
+                }
+
+                return add_node(entry);
+            }
             default:
                 break;
         }
@@ -1653,6 +2054,8 @@ private:
     bool extended_;
     bool ungreedy_;
     bool ucp_;
+    bool ecmascript_;
+    bool posix_extended_;
     bool utf_;
 };
 

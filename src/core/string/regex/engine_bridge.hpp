@@ -357,6 +357,8 @@ inline int regex_exec(const regex_program* program, const char* subject, const s
     ssize_t steps = 0;
     state.steps = 0;
     state.error = 0;
+    state.pruned = false;
+    state.skip_to = invalid_offset;
 
     const bool anchored = (options & match_anchored) != 0;
     const bool end_anchored = (options & match_end_anchored) != 0;
@@ -419,7 +421,7 @@ inline int regex_exec(const regex_program* program, const char* subject, const s
             const size_t mark = state.undo_index.size();
             size_t end = 0;
 
-            if (run(state, 0, start, end, steps)) {
+            if (run(state, 0, start, end, steps, invalid_offset)) {
                 if (!end_anchored || end == length) {
                     data->ovector.assign(capture_slots, invalid_offset);
 
@@ -439,6 +441,20 @@ inline int regex_exec(const regex_program* program, const char* subject, const s
                 rollback(state, mark);
             } else if (state.error != 0) {
                 return state.error;
+            }
+
+            if (state.pruned) {
+                const size_t target = state.skip_to;
+                state.pruned = false;
+                state.skip_to = invalid_offset;
+
+                if (target == invalid_offset || target <= start) {
+                    break;
+                }
+
+                // (*SKIP) restarts the scan at the recorded position without an extra character step.
+                start = target;
+                continue;
             }
         }
 

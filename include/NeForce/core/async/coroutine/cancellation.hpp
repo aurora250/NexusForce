@@ -318,7 +318,7 @@ public:
  * 持有父任务的取消槽与本任务自己的取消源，
  * 父槽取消时向子源转发，由本任务等待的子任务通过 signal() 获得槽并继承取消。
  */
-class cancellation_state {
+class NEFORCE_API cancellation_state {
 private:
     cancellation_slot parent_;   ///< 父任务取消槽
     cancellation_source source_; ///< 本任务取消源
@@ -334,7 +334,7 @@ public:
      * @param slot 父任务的取消槽
      * @note 绑定后父槽取消会转发到本状态的源，已取消的父槽会立即转发
      */
-    void NEFORCE_API bind(cancellation_slot slot);
+    void bind(cancellation_slot slot);
 
     /**
      * @brief 获取父取消槽

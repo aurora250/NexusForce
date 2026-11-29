@@ -15,7 +15,7 @@ TEST(Adapters, AsFutureMapsValue) {
 }
 
 TEST(Adapters, AsFutureMapsResultErrorToException) {
-    auto operation = make_task([]() -> task<result<int>> { co_return unexpected(errc::invalid_argument); });
+    auto operation = make_task([]() -> task<result<int>> { co_return neforce::unexpected(errc::invalid_argument); });
     auto result = as_future(_NEFORCE move(operation));
     EXPECT_THROW(static_cast<void>(result.get()), system_exception);
 }
@@ -55,7 +55,7 @@ TEST(Adapters, AsCallbackDeliversValue) {
 
 TEST(Adapters, AsCallbackDeliversResultError) {
     error_code error{};
-    auto operation = make_task([]() -> task<result<int>> { co_return unexpected(errc::timed_out); });
+    auto operation = make_task([]() -> task<result<int>> { co_return neforce::unexpected(errc::timed_out); });
     as_callback(_NEFORCE move(operation),
                 function<void(error_code, int)>{[&](error_code ec, int /*unused*/) { error = ec; }});
     EXPECT_EQ(error, errc::timed_out);

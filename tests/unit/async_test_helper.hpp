@@ -20,9 +20,9 @@ namespace neforce_test {
         try {
             state->outcome = co_await _NEFORCE move(body);
         } catch (const system_exception& e) {
-            state->outcome = unexpected(e.code());
+            state->outcome = neforce::unexpected(e.code());
         } catch (...) {
-            state->outcome = unexpected(make_error_code(errc::io_error));
+            state->outcome = neforce::unexpected(make_error_code(errc::io_error));
         }
         state->done = true;
         co_return;
@@ -38,7 +38,7 @@ namespace neforce_test {
             ctx.run_one(50);
         }
         if (!state->done) {
-            return unexpected(make_error_code(errc::timed_out));
+            return neforce::unexpected(make_error_code(errc::timed_out));
         }
         return _NEFORCE move(*state->outcome);
     }

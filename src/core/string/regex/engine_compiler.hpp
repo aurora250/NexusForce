@@ -50,6 +50,7 @@ public:
 
     vector<instruction> code;
     int loop_count = 0;
+    int lookaround_depth_ = 0;
 
 private:
     struct call_fixup {
@@ -258,10 +259,16 @@ private:
             return;
         }
 
+        vector<int32_t> guards;
+        guards.reserve(static_cast<size_t>(entry.maximum - entry.minimum));
+
         for (int32_t count = entry.minimum; count < entry.maximum; ++count) {
             const int32_t split = emit(op::split);
             const auto body = static_cast<int32_t>(code.size());
+            const auto slot = loop_count++;
+            emit(op::loop_enter, slot);
             compile_node(child);
+            guards.push_back(emit(op::loop_check, slot));
             const auto after = static_cast<int32_t>(code.size());
 
             if (lazy) {
@@ -271,6 +278,12 @@ private:
                 code[static_cast<size_t>(split)].a = body;
                 code[static_cast<size_t>(split)].b = after;
             }
+        }
+
+        const auto after_all = static_cast<int32_t>(code.size());
+
+        for (const int32_t guard: guards) {
+            code[static_cast<size_t>(guard)].b = after_all;
         }
     }
 
@@ -293,7 +306,17 @@ private:
         const int32_t wrapper = emit(kind, 0, look_kind, static_cast<int32_t>(minimum), static_cast<int32_t>(maximum));
         emit(op::jump);
         const auto body = static_cast<int32_t>(code.size());
+
+        if (kind == op::look) {
+            ++lookaround_depth_;
+        }
+
         compile_node(entry.children[0]);
+
+        if (kind == op::look) {
+            --lookaround_depth_;
+        }
+
         emit(op::accept);
         const auto after = static_cast<int32_t>(code.size());
 
@@ -389,7 +412,7 @@ private:
                 emit(op::begin_line, entry.multiline ? 1 : 0, multiline_circumflex_ ? 1 : 0);
                 break;
             case node::kind::end_line:
-                emit(op::end_line, entry.multiline ? 1 : 0, 0, dollar_endonly_ ? 1 : 0);
+                emit(op::end_line, entry.multiline ? 1 : 0, 0, dollar_endonly_ || entry.posix ? 1 : 0);
                 break;
             case node::kind::begin_subject:
                 emit(op::begin_subject);
@@ -410,7 +433,30 @@ private:
                 emit(op::cluster);
                 break;
             case node::kind::keep:
+                if (lookaround_depth_ > 0) {
+                    throw compile_failure{err_keep_in_lookaround, entry.offset};
+                }
+
                 emit(op::keep);
+                break;
+            case node::kind::code_unit:
+                emit(op::code_unit);
+                break;
+            case node::kind::accept:
+                if (lookaround_depth_ == 0) {
+                    emit(op::save, 1);
+                }
+
+                emit(op::accept);
+                break;
+            case node::kind::fail_verb:
+                emit(op::fail);
+                break;
+            case node::kind::prune:
+                emit(op::prune);
+                break;
+            case node::kind::skip_verb:
+                emit(op::skip);
                 break;
             case node::kind::begin_search:
                 emit(op::begin_search);
@@ -587,8 +633,15 @@ private:
             case node::kind::concat:
                 for (const int32_t child: entry.children) {
                     collect_required(child, out);
+
+                    // (*ACCEPT) can end the match here, so nothing after it can be a required byte.
+                    if (nodes_[static_cast<size_t>(child)].type == node::kind::accept) {
+                        break;
+                    }
                 }
                 break;
+            case node::kind::accept:
+                return;
             case node::kind::alternate: {
                 if (entry.children.empty()) {
                     return;
@@ -1087,7 +1140,7 @@ private:
                 const uint32_t upper = utf_ ? 0x7FU : 0xFFU;
 
                 for (uint32_t value = 0; value <= upper; ++value) {
-                    if (value != '\n') {
+                    if (entry.dotall || value != '\n') {
                         set.set(value);
                     }
                 }

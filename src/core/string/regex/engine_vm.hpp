@@ -36,6 +36,8 @@ struct match_state {
     ssize_t steps = 0;
     ssize_t attempt_limit = attempt_steps;
     int error = 0;
+    bool pruned = false;
+    size_t skip_to = invalid_offset;
 };
 
 NEFORCE_NODISCARD inline size_t decode_at(const match_state& state, const size_t pos, uint32_t& code_point) noexcept {
@@ -133,6 +135,10 @@ NEFORCE_NODISCARD inline bool is_grapheme_extend(const uint32_t code_point) noex
     return category >= 6 && category <= 8;
 }
 
+NEFORCE_NODISCARD inline bool is_regional_indicator(const uint32_t code_point) noexcept {
+    return code_point >= 0x1F1E6U && code_point <= 0x1F1FFU;
+}
+
 NEFORCE_NODISCARD inline size_t cluster_length(const match_state& state, const size_t pos) noexcept {
     uint32_t code_point = 0;
     const size_t used = decode_at(state, pos, code_point);
@@ -152,6 +158,16 @@ NEFORCE_NODISCARD inline size_t cluster_length(const match_state& state, const s
         const size_t next_used = decode_at(state, end, next);
 
         if (next_used != 0 && next >= 0x1160U && next <= 0x11A7U) {
+            end += next_used;
+        }
+    }
+
+    // GB12/GB13: regional indicators pair up, so a flag is a single cluster while a third indicator starts the next one.
+    if (is_regional_indicator(code_point)) {
+        uint32_t next = 0;
+        const size_t next_used = decode_at(state, end, next);
+
+        if (next_used != 0 && is_regional_indicator(next)) {
             end += next_used;
         }
     }
@@ -187,7 +203,10 @@ NEFORCE_NODISCARD inline size_t cluster_length(const match_state& state, const s
     return end - pos;
 }
 
-bool run(match_state& state, int32_t entry_ip, size_t start_pos, size_t& end_pos, ssize_t& steps);
+// required_end, when not invalid_offset, forces the attempt to end exactly there;
+// lookbehind uses it so that a greedy body is retried with a shorter extent instead of only being tested once.
+inline bool run(match_state& state, int32_t entry_ip, size_t start_pos, size_t& end_pos, ssize_t& steps,
+                size_t required_end);
 
 inline bool lookbehind_check(match_state& state, const size_t pos, const int32_t kind, const int32_t sub,
                              const size_t minimum, const size_t maximum, ssize_t& steps) {
@@ -203,7 +222,7 @@ inline bool lookbehind_check(match_state& state, const size_t pos, const int32_t
             const size_t mark = state.undo_index.size();
             size_t end = 0;
 
-            if (run(state, sub, start, end, steps) && end == pos) {
+            if (run(state, sub, start, end, steps, pos)) {
                 if (kind == 4) {
                     rollback(state, mark);
                     return false;
@@ -222,7 +241,8 @@ inline bool lookbehind_check(match_state& state, const size_t pos, const int32_t
     return kind == 4;
 }
 
-inline bool run(match_state& state, const int32_t entry_ip, const size_t start_pos, size_t& end_pos, ssize_t& steps) {
+inline bool run(match_state& state, const int32_t entry_ip, const size_t start_pos, size_t& end_pos, ssize_t& steps,
+                const size_t required_end) {
     // Hoisted out of the dispatch loop: the bytecode array never moves while an attempt is running.
     const instruction* const code = state.code->data();
     const ssize_t limit = state.attempt_limit;
@@ -254,12 +274,37 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                     assign_slot(state, 1, frame.saved_end);
                     state.loops = move(frame.saved_loops);
                 } else {
+                    if (required_end != invalid_offset && pos != required_end) {
+                        goto backtrack;
+                    }
+
                     end_pos = pos;
                     state.frames.resize(base);
                     return true;
                 }
                 break;
+            case op::code_unit:
+                if (pos >= state.length) {
+                    goto backtrack;
+                }
+
+                ++pos;
+                ++ip;
+                break;
+            case op::prune:
+                state.pruned = true;
+                state.frames.resize(base);
+                goto backtrack;
+            case op::skip:
+                state.pruned = true;
+                state.skip_to = pos;
+                state.frames.resize(base);
+                goto backtrack;
             case op::accept:
+                if (required_end != invalid_offset && pos != required_end) {
+                    goto backtrack;
+                }
+
                 end_pos = pos;
                 unwind_calls(state, entry_calls);
                 state.frames.resize(base);
@@ -542,7 +587,7 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                 if (kind == 1 || kind == 2) {
                     const size_t mark = state.undo_index.size();
                     size_t end = 0;
-                    const bool matched = run(state, current.a, pos, end, steps);
+                    const bool matched = run(state, current.a, pos, end, steps, invalid_offset);
 
                     if (kind == 1) {
                         if (!matched) {
@@ -563,7 +608,7 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
             case op::atomic: {
                 size_t end = 0;
 
-                if (!run(state, current.a, pos, end, steps)) {
+                if (!run(state, current.a, pos, end, steps, invalid_offset)) {
                     goto backtrack;
                 }
 

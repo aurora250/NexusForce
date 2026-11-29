@@ -5494,7 +5494,7 @@ TEST_F(FileAsyncTest, CancelInFlightOverlappedReadCompletesExactlyOnce) {
     atomic<int> calls{0};
     error_code ec;
     inner::spawn_callback(ctx_.get_executor(), async.async_read(buffer, read_size, -1, slot),
-                          [&](result<size_t> outcome) {
+                          [&](result<file_async::size_type> outcome) {
                               ec = outcome ? error_code{} : outcome.error();
                               calls.fetch_add(1);
                           });
@@ -5526,7 +5526,7 @@ TEST_F(FileAsyncTest, ConcurrentMixedReadsAndWritesOnSameHandle) {
     for (int i = 0; i < 4; ++i) {
         inner::spawn_callback(ctx_.get_executor(),
                               async.async_read(bufs[i], 256, static_cast<file_async::difference_type>(i * 256)),
-                              [&, i](result<size_t> outcome) {
+                              [&, i](result<file_async::size_type> outcome) {
                                   ecs[i] = outcome ? error_code{} : outcome.error();
                                   pending.fetch_sub(1);
                               });
@@ -5535,7 +5535,7 @@ TEST_F(FileAsyncTest, ConcurrentMixedReadsAndWritesOnSameHandle) {
         inner::spawn_callback(ctx_.get_executor(),
                               async.async_write(string(64, static_cast<char>('A' + i)), 64,
                                                 static_cast<file_async::difference_type>(1024 + i * 64)),
-                              [&, i](result<size_t> outcome) {
+                              [&, i](result<file_async::size_type> outcome) {
                                   ecs[4 + i] = outcome ? error_code{} : outcome.error();
                                   pending.fetch_sub(1);
                               });
@@ -5588,7 +5588,7 @@ TEST_F(FileAsyncTest, RunOneDoesNotIdleAfterCompletion) {
     string buffer;
     atomic<bool> done{false};
     inner::spawn_callback(ctx_.get_executor(), async.async_read(buffer, 5),
-                          [&](result<size_t>) { done.store(true, memory_order_release); });
+                          [&](result<file_async::size_type>) { done.store(true, memory_order_release); });
 
     const auto start = steady_clock::now();
     while (!done.load(memory_order_acquire) && steady_clock::now() - start < seconds(2)) {

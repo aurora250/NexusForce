@@ -41,12 +41,14 @@ enum : uint32_t {
     opt_use_offset_limit = 0x00800000U,
     opt_extended_more = 0x01000000U,
     opt_literal = 0x02000000U,
+    opt_ecmascript = 0x04000000U,
+    opt_posix_extended = 0x08000000U,
 };
 
-constexpr uint32_t accepted_options = opt_allow_empty_class | opt_alt_bsux | opt_caseless | opt_dollar_endonly |
-                                      opt_dotall | opt_dupnames | opt_extended | opt_firstline |
-                                      opt_match_unset_backref | opt_multiline | opt_no_auto_capture | opt_ucp |
-                                      opt_ungreedy | opt_utf | opt_alt_circumflex | opt_literal;
+constexpr uint32_t accepted_options =
+        opt_allow_empty_class | opt_alt_bsux | opt_caseless | opt_dollar_endonly | opt_dotall | opt_dupnames |
+        opt_extended | opt_firstline | opt_match_unset_backref | opt_multiline | opt_no_auto_capture | opt_ucp |
+        opt_ungreedy | opt_utf | opt_alt_circumflex | opt_literal | opt_ecmascript | opt_posix_extended;
 
 enum : int {
     err_none = 0,
@@ -73,6 +75,7 @@ enum : int {
     err_nested_quantifier = 21,
     err_unsupported_verb = 22,
     err_octal_too_big = 23,
+    err_keep_in_lookaround = 24,
 };
 
 NEFORCE_NODISCARD inline const char* error_message(const int code) noexcept {
@@ -121,6 +124,8 @@ NEFORCE_NODISCARD inline const char* error_message(const int code) noexcept {
             return "nested quantifier";
         case err_unsupported_verb:
             return "unsupported backtracking verb";
+        case err_keep_in_lookaround:
+            return "\\K is not allowed in lookaround assertions";
         case err_octal_too_big:
             return "octal value is greater than \\377";
         default:

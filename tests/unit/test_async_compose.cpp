@@ -260,7 +260,7 @@ TEST(AsyncScope, JoinReturnsFirstError) {
     thread_pool pool;
     pool.start(1);
     async_scope scope(pool.get_executor());
-    scope.spawn(make_task([]() -> task<result<int>> { co_return unexpected(errc::invalid_argument); }));
+    scope.spawn(make_task([]() -> task<result<int>> { co_return neforce::unexpected(errc::invalid_argument); }));
     auto joined = sync_wait(scope.join());
     ASSERT_FALSE(joined.has_value());
     EXPECT_EQ(joined.error(), errc::invalid_argument);

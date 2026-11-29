@@ -172,24 +172,21 @@ struct task_state {
     atomic<bool> completed_{false};
     atomic<bool> has_waiter_{false};
     atomic<bool> detached_{false};
-    bool finishing_{false}; ///< 已进入最终挂起，受 m_ 保护
+    bool finishing_{false};
     any_executor executor_;
     work_handle work_;
     mutex m_;
     condition_variable cv_;
     exception_ptr exception_;
     coroutine_handle<> continuation_;
+    task_state* next_completion_{nullptr};
+    coroutine_handle<> frame_{nullptr};
+    bool destroy_on_completion_{false};
 };
 
-struct completion_record {
-    task_state* state;
-    coroutine_handle<> frame;
-    bool destroy;
-};
-
-inline vector<completion_record>& completion_records() noexcept {
-    thread_local vector<completion_record> records;
-    return records;
+inline task_state*& completion_queue() noexcept {
+    thread_local task_state* head = nullptr;
+    return head;
 }
 
 struct completion_sink {
@@ -212,21 +209,25 @@ struct completion_sink {
 
 inline completion_sink run_completion_sink() {
     for (;;) {
-        auto& records = completion_records();
-        while (!records.empty()) {
-            const auto record = records.back();
-            records.pop_back();
+        auto& head = completion_queue();
+        while (head != nullptr) {
+            task_state* const state = head;
+            head = state->next_completion_;
+            state->next_completion_ = nullptr;
+
+            const coroutine_handle<> frame = state->frame_;
+            const bool destroy = state->destroy_on_completion_;
             {
                 // Publish after the finished frame is suspended; the owner may destroy it
                 // as soon as the lock is released, so nothing below may touch it again.
-                unique_lock<mutex> guard(record.state->m_);
-                record.state->completed_.store(true, memory_order_seq_cst);
-                if (record.state->has_waiter_.load(memory_order_seq_cst)) {
-                    record.state->cv_.notify_all();
+                unique_lock<mutex> guard(state->m_);
+                state->completed_.store(true, memory_order_seq_cst);
+                if (state->has_waiter_.load(memory_order_seq_cst)) {
+                    state->cv_.notify_all();
                 }
             }
-            if (record.destroy) {
-                record.frame.destroy();
+            if (destroy) {
+                frame.destroy();
             }
         }
         co_await suspend_always{};
@@ -255,7 +256,7 @@ template <typename Promise>
 struct task_final_awaiter {
     bool await_ready() noexcept { return false; }
 
-    coroutine_handle<> await_suspend(coroutine_handle<Promise> handle) {
+    coroutine_handle<> await_suspend(coroutine_handle<Promise> handle) noexcept {
         auto& state = handle.promise().state_;
         state.work_.reset();
         coroutine_handle<> continuation{nullptr};
@@ -271,8 +272,10 @@ struct task_final_awaiter {
                 state.continuation_ = nullptr;
             } else {
                 state.finishing_ = true;
-                completion_records().push_back(
-                        completion_record{&state, handle, state.detached_.load(memory_order_seq_cst)});
+                state.frame_ = handle;
+                state.destroy_on_completion_ = state.detached_.load(memory_order_seq_cst);
+                state.next_completion_ = completion_queue();
+                completion_queue() = &state;
                 deferred = true;
             }
         }

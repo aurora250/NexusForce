@@ -5076,7 +5076,7 @@ TEST(TaskT, SyncWaitRejectsExecutorThread) {
 }
 
 TEST(TaskT, CoTryPropagatesError) {
-    auto failing = []() -> task<result<int>> { co_return unexpected(errc::invalid_argument); };
+    auto failing = []() -> task<result<int>> { co_return neforce::unexpected(errc::invalid_argument); };
     auto chained = [&]() -> task<result<int>> {
         NEFORCE_CO_TRY(auto value, co_await failing());
         co_return value;

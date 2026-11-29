@@ -100,6 +100,36 @@ NEFORCE_NODISCARD inline int property_script(const string& name) noexcept {
     if (name == "hangul") {
         return 4;
     }
+    if (name == "latin") {
+        return 5;
+    }
+    if (name == "greek") {
+        return 6;
+    }
+    if (name == "cyrillic") {
+        return 7;
+    }
+    if (name == "arabic") {
+        return 8;
+    }
+    if (name == "thai") {
+        return 9;
+    }
+    if (name == "devanagari") {
+        return 10;
+    }
+    if (name == "armenian") {
+        return 11;
+    }
+    if (name == "hebrew") {
+        return 12;
+    }
+    if (name == "common" || name == "zyyy") {
+        return 13;
+    }
+    if (name == "inherited" || name == "zinh") {
+        return 14;
+    }
     return 0;
 }
 
@@ -181,6 +211,94 @@ inline void apply_property(char_class& target, const string& name) {
         target.add('0', '9');
         target.add('a', 'f');
         target.add('A', 'F');
+        return;
+    }
+    if (name == "alphabetic") {
+        target.add_categories(cat_letters | cat_nl);
+        return;
+    }
+    if (name == "whitespace") {
+        target.add(0x09, 0x0D);
+        target.add(' ', ' ');
+        target.add(0x85, 0x85);
+        target.add(0xA0, 0xA0);
+        target.add(0x1680, 0x1680);
+        target.add(0x2000, 0x200A);
+        target.add(0x2028, 0x2029);
+        target.add(0x202F, 0x202F);
+        target.add(0x205F, 0x205F);
+        target.add(0x3000, 0x3000);
+        return;
+    }
+    if (name == "xps") {
+        target.add_ascii_class('s');
+        return;
+    }
+    if (name == "xuc") {
+        target.add(0, 0xD7FF);
+        target.add(0xE000, 0x10FFFF);
+        return;
+    }
+    if (name == "emoji") {
+        target.add(0x23, 0x23);
+        target.add(0x2A, 0x2A);
+        target.add(0x30, 0x39);
+        target.add(0xA9, 0xA9);
+        target.add(0xAE, 0xAE);
+        target.add(0x203C, 0x203C);
+        target.add(0x2049, 0x2049);
+        target.add(0x2122, 0x2122);
+        target.add(0x2139, 0x2139);
+        target.add(0x2194, 0x2199);
+        target.add(0x21A9, 0x21AA);
+        target.add(0x231A, 0x231B);
+        target.add(0x2328, 0x2328);
+        target.add(0x23CF, 0x23CF);
+        target.add(0x23E9, 0x23F3);
+        target.add(0x23F8, 0x23FA);
+        target.add(0x24C2, 0x24C2);
+        target.add(0x25AA, 0x25AB);
+        target.add(0x25B6, 0x25B6);
+        target.add(0x25C0, 0x25C0);
+        target.add(0x25FB, 0x25FE);
+        target.add(0x2600, 0x27BF);
+        target.add(0x2934, 0x2935);
+        target.add(0x2B05, 0x2B07);
+        target.add(0x2B1B, 0x2B1C);
+        target.add(0x2B50, 0x2B50);
+        target.add(0x2B55, 0x2B55);
+        target.add(0x3030, 0x3030);
+        target.add(0x303D, 0x303D);
+        target.add(0x3297, 0x3297);
+        target.add(0x3299, 0x3299);
+        target.add(0x1F000, 0x1F0FF);
+        target.add(0x1F10D, 0x1F10F);
+        target.add(0x1F12F, 0x1F12F);
+        target.add(0x1F16C, 0x1F171);
+        target.add(0x1F17E, 0x1F17F);
+        target.add(0x1F18E, 0x1F18E);
+        target.add(0x1F191, 0x1F19A);
+        target.add(0x1F1AD, 0x1F1E5);
+        target.add(0x1F201, 0x1F20F);
+        target.add(0x1F21A, 0x1F21A);
+        target.add(0x1F22F, 0x1F22F);
+        target.add(0x1F232, 0x1F23A);
+        target.add(0x1F23C, 0x1F23F);
+        target.add(0x1F249, 0x1F3FA);
+        target.add(0x1F400, 0x1F53D);
+        target.add(0x1F546, 0x1F64F);
+        target.add(0x1F680, 0x1F6FF);
+        target.add(0x1F774, 0x1F77F);
+        target.add(0x1F7D5, 0x1F7FF);
+        target.add(0x1F80C, 0x1F80F);
+        target.add(0x1F848, 0x1F84F);
+        target.add(0x1F85A, 0x1F85F);
+        target.add(0x1F888, 0x1F88F);
+        target.add(0x1F8AE, 0x1F8FF);
+        target.add(0x1F90C, 0x1F93A);
+        target.add(0x1F93C, 0x1F945);
+        target.add(0x1F947, 0x1FAFF);
+        target.add(0x1FC00, 0x1FFFD);
         return;
     }
 
