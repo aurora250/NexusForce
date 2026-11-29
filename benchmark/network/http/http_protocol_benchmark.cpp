@@ -250,7 +250,7 @@ namespace {
         http_server server(ports(0), server_ctx, workers);
         server.max_keep_alive_requests = 0;
         auto& ws = server.websocket();
-        ws.set_io_context(server_ctx);
+        ws.set_reactor(server_ctx);
         ws.route("/ws", [](websocket_server::session_ptr session) {
             const weak_ptr<websocket_session> weak_session = session;
             session->set_message_handler([weak_session](const string& message, websocket_opcode opcode) {

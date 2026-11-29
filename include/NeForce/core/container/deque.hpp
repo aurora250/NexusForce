@@ -59,7 +59,7 @@ public:
      */
     static constexpr size_t deque_buf_size(const size_t n, const size_t sz) noexcept {
         constexpr size_t buffer_threshhold = 256;
-        constexpr size_t buffer_max_size = MEMORY_BIG_ALLOC_THRESHHOLD;
+        constexpr size_t buffer_max_size = memory_big_alloc_threshhold;
         return n != 0 ? n : sz < buffer_threshhold ? buffer_max_size / sz : 16;
     }
 

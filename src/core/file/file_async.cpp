@@ -1,4 +1,5 @@
 #include <NeForce/core/file/file_async.hpp>
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/core/container/flat_unordered_map.hpp>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <NeForce/core/system/io_queue.hpp>
@@ -83,6 +84,20 @@ namespace {
         }
     }
 #endif
+
+    struct current_cancellation_slot {
+        cancellation_slot slot_{};
+
+        NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
+
+        template <typename Promise>
+        bool await_suspend(coroutine_handle<Promise> handle) {
+            slot_ = handle.promise().make_cancellation_slot();
+            return false;
+        }
+
+        NEFORCE_NODISCARD cancellation_slot await_resume() { return move(slot_); }
+    };
 } // namespace
 
 
@@ -510,5 +525,37 @@ void file_async::do_async_write(reactor& ctx, string data, size_type size, const
     }
 #endif
 }
+
+#ifdef NEFORCE_STANDARD_20
+task<result<file_async::size_type>> file_async::async_read(string& buffer, const size_type size,
+                                                           const difference_type offset, cancellation_slot slot) {
+    reactor* ctx = co_await inner::current_reactor{};
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+    if (!slot.has_slot()) {
+        slot = co_await current_cancellation_slot{};
+    }
+
+    inner::callback_awaiter<size_type> wait;
+    do_async_read(*ctx, buffer, size, offset, &slot, wait.handler());
+    co_return co_await wait;
+}
+
+task<result<file_async::size_type>> file_async::async_write(string data, const size_type size,
+                                                            const difference_type offset, cancellation_slot slot) {
+    reactor* ctx = co_await inner::current_reactor{};
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+    if (!slot.has_slot()) {
+        slot = co_await current_cancellation_slot{};
+    }
+
+    inner::callback_awaiter<size_type> wait;
+    do_async_write(*ctx, move(data), size, offset, &slot, wait.handler());
+    co_return co_await wait;
+}
+#endif
 
 NEFORCE_END_NAMESPACE__

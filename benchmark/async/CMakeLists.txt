@@ -1,2 +1,2 @@
 add_subdirectory(thread_pool)
-add_subdirectory(virtual_thread)
+add_subdirectory(coroutine)

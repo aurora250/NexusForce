@@ -1,5 +1,5 @@
 #include "nexusrsvp_test_data/test_classes.hpp"
-#include <NeForce/core/async/signals.hpp>
+#include <NeForce/core/functional/signals.hpp>
 #include <NeForce/core/reflect/reflect.hpp>
 #include <gtest/gtest.h>
 

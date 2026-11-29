@@ -3,6 +3,9 @@ add_executable(NexusForceUnitTests
         test_algorithm.cpp
         test_associative_container.cpp
         test_async.cpp
+        test_async_compose.cpp
+        test_async_completion.cpp
+        test_async_adapters.cpp
         test_complex_config.cpp
         test_compress.cpp
         test_crash_dump.cpp

@@ -188,7 +188,7 @@ vector<string> cmdline::get_os_argv() {
         NEFORCE_THROW_EXCEPTION(cmdline_exception("Failed to open /proc/self/cmdline"));
     }
 
-    string buffer(MEMORY_BIG_ALLOC_THRESHHOLD, '\0');
+    string buffer(memory_big_alloc_threshhold, '\0');
     const size_t bytes_read = cmdline_file.read_binary(buffer, buffer.size());
     if (bytes_read == 0) {
         NEFORCE_THROW_EXCEPTION(cmdline_exception("No data read from /proc/self/cmdline"));

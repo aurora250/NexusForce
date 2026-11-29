@@ -16,6 +16,7 @@
  *  - executor 抽象 + work 守卫
  */
 
+#include "NeForce/core/async/coroutine/task.hpp"
 #include "NeForce/core/async/execution/heap_timer.hpp"
 #include "NeForce/core/async/execution/work_guard.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
@@ -28,6 +29,10 @@
 #include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/time/clocks.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+
+class io_queue;
+class registered_buffer;
+
 
 /**
  * @defgroup AsyncComponents 异步组件
@@ -57,6 +62,49 @@ constexpr epoll_event operator&(epoll_event a, epoll_event b) noexcept {
     return static_cast<epoll_event>(static_cast<uint32_t>(a) & static_cast<uint32_t>(b));
 }
 
+/**
+ * @enum io_event
+ * @brief 协程 I/O 等待事件
+ */
+enum class io_event : uint32_t {
+    readable = 1 << 0, ///< 可读
+    writable = 1 << 2, ///< 可写
+};
+
+/**
+ * @struct io_request
+ * @brief 完成模型的 I/O 请求
+ */
+struct io_request {
+    /**
+     * @enum kind
+     * @brief 请求类型
+     */
+    enum class kind {
+        read,   ///< 读取
+        write,  ///< 写入
+        accept, ///< 接受连接
+        connect ///< 发起连接
+    };
+
+    kind type{kind::read};                     ///< 请求类型
+    native_handle_type handle{invalid_handle}; ///< 目标句柄
+    void* data{nullptr};                       ///< 数据缓冲区
+    size_t size{0};                            ///< 数据长度
+    const void* address{nullptr};              ///< 远端地址
+    int32_t address_length{0};                 ///< 地址长度
+    uint32_t buffer_index{0};                  ///< 注册缓冲槽索引
+    bool fixed_buffer{false};                  ///< 是否使用注册缓冲槽
+
+    /// @brief 无效句柄常量
+    static constexpr native_handle_type invalid_handle =
+#ifdef NEFORCE_PLATFORM_WINDOWS
+            static_cast<native_handle_type>(~0ULL);
+#else
+            -1;
+#endif
+};
+
 
 /**
  * @class reactor
@@ -73,8 +121,7 @@ constexpr epoll_event operator&(epoll_event a, epoll_event b) noexcept {
  * ctx.run(); // 驱动事件循环
  * @endcode
  *
- * @note 单线程 run() 时所有 handler 串行执行，无需加锁。多线程 run_pool() 时需 strand。
- * @warning 跨线程 post() 是线程安全的；add_fd/remove_fd 必须在 run() 所在线程调用。
+ * @note 单线程 run() 时所有 handler 串行执行，无需加锁。多线程 run_pool() 时需串行。
  */
 class NEFORCE_API reactor {
 public:
@@ -115,9 +162,21 @@ public:
     };
 
     /**
+     * @brief 注册缓冲槽的单块大小
+     */
+    static constexpr size_t buffer_block_size = static_cast<size_t>(64UL) * 1024UL;
+
+public:
+    /**
      * @brief 构造 reactor
      */
     reactor();
+
+    /**
+     * @brief 按配置构造 reactor
+     * @param opts 配置
+     */
+    explicit reactor(const options& opts);
 
     /**
      * @brief 析构
@@ -141,10 +200,28 @@ public:
     NEFORCE_NODISCARD backend kind() const noexcept { return kind_; }
 
     /**
-     * @brief 设置后端类型
-     * @param kind 后端类型
+     * @brief 单轮最多处理的事件数
+     * @return 批量上限
      */
-    void set_backend(backend kind) noexcept { kind_ = kind; }
+    NEFORCE_NODISCARD size_t batch() const noexcept { return batch_; }
+
+    /**
+     * @brief 注册缓冲槽数量
+     * @return 缓冲槽数量
+     */
+    NEFORCE_NODISCARD size_t buffer_pool_size() const noexcept { return buffer_pool_size_; }
+
+    /**
+     * @brief 查询 completion 后端尚未收割的操作数
+     * @return 未完成操作数，readiness 后端恒为 0
+     */
+    NEFORCE_NODISCARD size_t completion_pending() const noexcept;
+
+    /**
+     * @brief 检查注册缓冲是否已提交到内核
+     * @return 已注册返回 true
+     */
+    NEFORCE_NODISCARD bool has_registered_buffers() const noexcept;
 
     /**
      * @brief 检查当前线程是否在该事件循环中
@@ -181,7 +258,8 @@ public:
      * @return 执行的 handler 数量
      *
      * 循环直到 stop() 被调用且无待处理工作。
-     * 若需防止提前退出，使用 reactor::work。
+     *
+     * @note 若需防止提前退出，使用 reactor::work
      */
     size_t run();
 
@@ -277,7 +355,30 @@ public:
      */
     void remove_fd(native_handle_type fd);
 
+#ifdef NEFORCE_STANDARD_20
+    /**
+     * @brief 等待句柄就绪
+     * @param handle 句柄
+     * @param interest 关注的事件
+     * @param slot 取消槽
+     * @return 就绪的事件
+     *
+     * 完成或取消后自动注销 fd。
+     */
+    task<result<io_event>> async_wait(native_handle_type handle, io_event interest, cancellation_slot slot);
+
+    /**
+     * @brief 以完成语义提交一次 I/O
+     * @param request 请求
+     * @param slot 取消槽
+     * @return 完成的字节数；accept 返回新句柄
+     */
+    task<result<size_t>> async_submit(io_request request, cancellation_slot slot);
+#endif
+
 private:
+    // TODO: using pimpl for reactor
+
     friend class file_async;
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -285,6 +386,10 @@ private:
     NEFORCE_NODISCARD void* iocp_handle() const noexcept;
     void register_file_completion(uintptr_t key, file_completion_callback callback);
     void unregister_file_completion(uintptr_t key) noexcept;
+#endif
+#ifdef NEFORCE_PLATFORM_LINUX
+    struct completion_awaiter;
+    struct completion_state;
 #endif
 
     /**
@@ -299,6 +404,8 @@ private:
     atomic<int> running_{0};             ///< 正在运行的线程数
     atomic<bool> stopped_{false};        ///< 停止标志
     backend kind_{backend::readiness};   ///< 后端类型
+    size_t batch_{64};                   ///< 单轮事件上限
+    size_t buffer_pool_size_{0};         ///< 注册缓冲槽数量
     atomic<size_t> outstanding_work_{0}; ///< 待处理工作数
     atomic<size_t> registered_fds_{0};   ///<  add_fd() 注册的 fd 数量
 
@@ -313,6 +420,24 @@ private:
 
     struct monitor;
     unique_ptr<monitor> monitor_; ///< 事件监控
+
+    struct buffer_pool_state;
+    unique_ptr<buffer_pool_state> buffer_pool_; ///< 注册缓冲槽池
+
+#ifdef NEFORCE_PLATFORM_LINUX
+    unique_ptr<io_queue> completion_queue_; ///< completion 后端的 io_uring 队列
+    bool registered_buffers_{false};        ///< 缓冲是否已注册到内核
+
+    void start_completion_backend();
+    void drain_completions();
+    bool submit_completion(const io_request& request, const shared_ptr<completion_state>& state);
+
+    friend struct completion_awaiter;
+#endif
+    NEFORCE_NODISCARD bool acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept;
+    void release_buffer(uint32_t index);
+
+    friend class registered_buffer;
 
     vector<thread> pool_threads_; ///< 工作线程列表
     mutex pool_mutex_;            ///< 保护线程管理的互斥锁
@@ -333,7 +458,7 @@ private:
  * @brief reactor 的执行器句柄
  *
  * 轻量级可拷贝句柄，引用关联的 reactor。
- * 满足 Executor 概念，可被 strand 和 co_spawn 使用。
+ * 满足 Executor 概念，可被 serial_executor 与 spawn 使用。
  */
 class reactor::executor {
 public:
@@ -414,8 +539,7 @@ private:
  * 构造时增加工作计数，析构时减少。
  * 只要有 work 对象存活或未完成的操作，run() 就不会返回。
  *
- * @note 典型用法：在启动 run() 之前创建 work 对象，
- *       在想要停止时销毁 work 对象并调用 stop()。
+ * @note 在启动 run() 之前创建 work 对象，在想要停止时销毁 work 对象并调用 stop()。
  */
 class reactor::work {
 private:
@@ -423,7 +547,7 @@ private:
 
 public:
     /**
-     * @brief 构造函数 — 增加 reactor 的工作计数
+     * @brief 增加 reactor 的工作计数
      */
     explicit work(reactor& ctx) :
     ctx_(&ctx) {
@@ -431,13 +555,37 @@ public:
     }
 
     /**
-     * @brief 析构函数 — 减少工作计数
+     * @brief 减少工作计数
      */
     ~work() { ctx_->outstanding_work_.fetch_sub(1, memory_order_relaxed); }
 
     work(const work&) = delete;
     work& operator=(const work&) = delete;
 };
+
+
+#ifdef NEFORCE_STANDARD_20
+NEFORCE_BEGIN_INNER__
+
+struct current_reactor {
+    reactor* ctx_{nullptr};
+
+    NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
+
+    template <typename Promise>
+    bool await_suspend(coroutine_handle<Promise> handle) noexcept {
+        const auto executor = handle.promise().get_executor();
+        if (executor) {
+            ctx_ = executor.context();
+        }
+        return false;
+    }
+
+    NEFORCE_NODISCARD reactor* await_resume() const noexcept { return ctx_; }
+};
+
+NEFORCE_END_INNER__
+#endif
 
 /** @} */ // IOContext
 

@@ -213,20 +213,20 @@ The core components of NexusForce strictly adhere to relevant international stan
 
 ### 🔄 Concurrency & Async
 - **`thread_pool`** - NUMA-aware work stealing thread pool with multi-strategy customization; for detailed performance testing, see [thread_pool performance test records](benchmark/async/thread_pool/PERFORMANCE.md)
-- **`io_context`** - Async I/O execution context, unified event loop, timer and cancellation model
-- **`cancellation_slot`** - Supports `async_connect` / `async_read` / `async_write` interruptible async I/O
+- **`reactor`** - Async I/O execution context with readiness and completion backends, unified event loop, timer and cancellation model
+- **`cancellation_slot`** - Interruptible coroutine I/O: every `task<result<T>>` operation observes the awaiting task's cancellation slot
 - **`heap_timer`** - min-heap timer
-- **`async_stream`** - Async stream abstraction interface, unified read/write protocol
-- **`async_read()` / `async_write()`** - Free function combinators, automatic partial read/write retry via `shared_from_this`
+- **`stream`** - Completion-contract interface: one completion per `async_read_some` / `async_write_some`, with `read_into` for registered buffers
+- **io_uring completion backend** - `READ` / `WRITE` / `ACCEPT` / `CONNECT`, registered buffers and two-phase cancellation
+- **`async_read()` / `async_write()`** - Coroutine combinators that retry partial reads/writes until the buffer is filled or fully sent, including scatter-gather and `dynamic_buffer` overloads
 - **`thread_pool_executor`** - Adapts `thread_pool::submit_task()` to standard executor interface
 - **`generator` / `task`** - Coroutine primitives and task generator
-- **`virtual_thread`** - C#-style lightweight coroutines; for detailed performance testing, see [virtual thread performance test records](benchmark/async/virtual_thread/PERFORMANCE.md)
 - **`connection` / `signal` / `signal_base`** - Observer pattern signal-slot, `signal_base` provides type-erased base for reflection-driven dynamic connections
 - **`call_once`** - Multi-threaded single-call implementation based on FUTEX
-- **Stop Token** - Cancellable asynchronous operations `stop_token` / `stop_source` / `stop_callback`
+- **Cancellation** - `cancellation_source` / `cancellation_signal` / `cancellation_slot` / `cancellation_state`, with cancellation inherited along the task chain
 - **Synchronization Primitives** - Mutex `mutex`, shared mutex `shared_mutex`, semaphore `semaphore` / `atomic_semaphore`, thread barrier `barrier` and latch `latch`
 - **Atomic Operations** - Atomic types `atomic`, atomic FUTEX `atomic_futex`, global atomic operation function system
-- **Multi-strategy Threads** - General thread `thread`, scoped thread with stop token `scope_thread`, manually started lazy thread `lazy_thread`
+- **Multi-strategy Threads** - General thread `thread`, scoped thread with cancellation slot `scope_thread`, manually started lazy thread `lazy_thread`
 - **Basic Async Model** - `async` and its supporting `future` / `promise` / `packaged_task` structures
 - **Hazard Pointer** - Memory management for lock-free data structures `hazard_ptr` / `hazard_pointer_domain`
 
@@ -264,7 +264,7 @@ The core components of NexusForce strictly adhere to relevant international stan
 
 ### 📁 File System
 - **Path/File Operations** - Path and file system operations `path` / `path_tree` / `file` / `file_async` / `file_diff` / `file_locker` / `file_mapper`
-- **`file_async`** - `io_context`-driven async file I/O backed by the self-contained Linux I/O queue
+- **`file_async`** - `reactor`-driven coroutine async file I/O backed by the self-contained Linux I/O queue
 - **`file_watcher`** - Real-time file system change monitoring
 - **Config File Parsing** - JSON/TOML/YAML/INI/ENV value system, format parsing and streaming builder
 - **`temp_file`** - Secure temporary file management
@@ -288,10 +288,10 @@ See [HTTP/HTTPS performance test records](benchmark/network/http/PERFORMANCE.md)
 - **WebSocket** - RFC 6455/7692 full-duplex `websocket_session` / `websocket_server`, event-driven zero-thread mode
 - **WebSocket Compression** - permessage-deflate (RFC 7692), window bit negotiation and context takeover control
 - **HTTP Client** - `http_client` scheme-aware mode (auto SSL for https), request/response handling, connection reuse + retry backoff
-- **TCP/UDP Socket** - High-performance `tcp_socket` / `udp_socket`, with `async_connect()` / `async_read()` / `async_write()` async operations
+- **TCP/UDP Socket** - High-performance `tcp_socket` / `udp_socket` with context-free coroutine operations (`async_connect` / `async_read_some` / `async_write_some` / `async_receive_from` / `async_send_to`)
 - **SSL/TLS** - Encrypted transport `ssl_context` / `ssl_stream`, SNI multi-certificate management `sni_manager`, ALPN protocol negotiation
 - **`dns_client`** - Domain name resolution, per-operation async state object architecture, completion-token async API (callback/cancellation slot/future/awaitable)
-- **`io_context`** - Unified event loop (Linux epoll edge-triggered + min-heap timer), async I/O callback-driven, cancellation model
+- **`reactor`** - Unified event loop (Linux epoll readiness + io_uring completion + min-heap timer), coroutine I/O and cancellation model
 - **`async_filter`** - Async pre/post filter chain framework
 - **`byte_cursor`** - Zero-copy byte-level protocol parsing cursor, with bounds checking and bit-level buffering
 - **`load_balancer`** - Connection pool + round-robin load balancing

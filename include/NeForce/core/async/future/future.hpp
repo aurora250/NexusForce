@@ -8,10 +8,7 @@
  * 此文件提供了future的实现作为异步结果的消费者。
  */
 
-#include "NeForce/core/config/c++config.hpp"
-#ifdef NEFORCE_STANDARD_20
-#    include "NeForce/core/async/coroutine/coroutine.hpp"
-#endif
+#include "NeForce/core/async/coroutine/coroutine.hpp"
 #include "NeForce/core/atomic/atomic_futex.hpp"
 #include "NeForce/core/exception/exception_ptr.hpp"
 #include "NeForce/core/functional/function.hpp"
@@ -330,6 +327,7 @@ struct __future_base {
         once_flag flag;                           ///< 一次性标志，用于确保只设置一次结果
 #ifdef NEFORCE_STANDARD_20
         atomic<void*> continuation_{nullptr}; ///< 等待中的协程恢复入口
+        atomic<int> waiter_phase_{0};         ///< 0 未挂起，1 已挂起，2 已恢复，3 已放弃
 #endif
 
         /**
@@ -339,7 +337,10 @@ struct __future_base {
             status.store_notify_all(status::ready, memory_order_release);
 #ifdef NEFORCE_STANDARD_20
             if (void* handle = take_continuation()) {
-                coroutine_handle<>::from_address(handle).resume();
+                int expected = 1;
+                if (waiter_phase_.compare_exchange_strong(expected, 2, memory_order_acq_rel)) {
+                    coroutine_handle<>::from_address(handle).resume();
+                }
             }
 #endif
         }
@@ -381,7 +382,7 @@ struct __future_base {
          * @param handle 协程句柄地址
          * @return 撤销成功返回 true；false 表示完成侧已经取走入口
          */
-        NEFORCE_NODISCARD bool clear_continuation(void* handle) noexcept {
+        bool clear_continuation(void* handle) noexcept {
             void* expected = handle;
             return continuation_.compare_exchange_strong(expected, nullptr, memory_order_seq_cst);
         }
@@ -392,10 +393,30 @@ struct __future_base {
         NEFORCE_NODISCARD void* take_continuation() noexcept {
             return continuation_.exchange(nullptr, memory_order_seq_cst);
         }
+
+        /**
+         * @brief 标记等待方进入已挂起阶段
+         * @return 首个等待方返回 true
+         */
+        NEFORCE_NODISCARD bool try_begin_wait() noexcept {
+            int expected = 0;
+            return waiter_phase_.compare_exchange_strong(expected, 1, memory_order_acq_rel);
+        }
+
+        /**
+         * @brief 在完成侧取走入口前撤销挂起
+         * @return 撤销成功返回 true，false 表示完成侧已取得恢复权
+         */
+        NEFORCE_NODISCARD bool try_cancel_wait() noexcept {
+            int expected = 1;
+            return waiter_phase_.compare_exchange_strong(expected, 3, memory_order_acq_rel);
+        }
 #else
         NEFORCE_NODISCARD bool try_set_continuation(void* /*handle*/) noexcept { return false; }
         NEFORCE_NODISCARD bool clear_continuation(void* /*handle*/) noexcept { return false; }
         NEFORCE_NODISCARD void* take_continuation() noexcept { return nullptr; }
+        NEFORCE_NODISCARD bool try_begin_wait() noexcept { return false; }
+        NEFORCE_NODISCARD bool try_cancel_wait() noexcept { return false; }
 #endif
 
         /**
@@ -856,20 +877,27 @@ protected:
          * @return 需要挂起返回 true
          */
         bool await_suspend(coroutine_handle<> handle) {
-            if (!state_) {
+            const auto state = state_;
+            if (!state) {
                 return false;
             }
-            if (state_->deferred()) {
-                state_->wait();
+            if (state->deferred()) {
+                state->wait();
                 return false;
             }
-            if (!state_->try_set_continuation(handle.address())) {
+            if (state->is_ready()) {
                 return false;
             }
-            if (state_->is_ready()) {
-                if (state_->clear_continuation(handle.address())) {
-                    return false;
-                }
+            if (!state->try_set_continuation(handle.address())) {
+                return false;
+            }
+            if (!state->try_begin_wait()) {
+                state->clear_continuation(handle.address());
+                return false;
+            }
+            if (state->is_ready() && state->try_cancel_wait()) {
+                state->clear_continuation(handle.address());
+                return false;
             }
             return true;
         }

@@ -21,20 +21,18 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
- * @def MEMORY_ALIGN_THRESHHOLD
  * @brief 对齐阈值（16字节）
  *
  * 小于等于此阈值的对齐要求使用普通分配，大于此值的使用对齐分配。
  */
-NEFORCE_INLINE17 constexpr size_t MEMORY_ALIGN_THRESHHOLD = 16;
+NEFORCE_INLINE17 constexpr size_t memory_align_threshold = 16;
 
 /**
- * @def MEMORY_BIG_ALLOC_THRESHHOLD
  * @brief 大内存分配阈值（4KB）
  *
  * 超过此大小的内存分配被视为大内存分配，使用特殊处理策略。
  */
-NEFORCE_INLINE17 constexpr size_t MEMORY_BIG_ALLOC_THRESHHOLD = 4096;
+NEFORCE_INLINE17 constexpr size_t memory_big_alloc_threshhold = 4096;
 
 /// @cond
 NEFORCE_BEGIN_INNER__
@@ -102,7 +100,7 @@ NEFORCE_INLINE17 constexpr size_t MEMORY_BIG_ALLOC_SENTINEL =
 template <size_t Align>
 NEFORCE_CONSTEXPR20 void* __allocate_aux(const alloc_size_t bytes) {
 #ifdef NEFORCE_COMPILER_MSVC
-    if (bytes >= MEMORY_BIG_ALLOC_THRESHHOLD) {
+    if (bytes >= memory_big_alloc_threshhold) {
         const size_t block_size = MEMORY_NO_USER_SIZE + bytes;
         if (block_size <= bytes) {
             NEFORCE_THROW_EXCEPTION(memory_exception("invalid block size."));
@@ -130,11 +128,11 @@ NEFORCE_CONSTEXPR20 void* __allocate_aux(const alloc_size_t bytes) {
  *
  * 使用对齐分配操作符，支持大于阈值的高对齐要求。
  */
-template <size_t Align, enable_if_t<(Align > MEMORY_ALIGN_THRESHHOLD), int> = 0>
+template <size_t Align, enable_if_t<(Align > memory_align_threshold), int> = 0>
 NEFORCE_CONSTEXPR20 void* __allocate_dispatch(const alloc_size_t bytes) {
     size_t align = Align;
 #    ifdef NEFORCE_COMPILER_MSVC
-    if (bytes >= MEMORY_BIG_ALLOC_THRESHHOLD) {
+    if (bytes >= memory_big_alloc_threshhold) {
         align = Align > MEMORY_BIG_ALLOC_ALIGN ? Align : MEMORY_BIG_ALLOC_ALIGN;
     }
 #    endif
@@ -154,7 +152,7 @@ NEFORCE_CONSTEXPR20 void* __allocate_dispatch(const alloc_size_t bytes) {
  *
  * 使用基础分配函数处理低对齐要求的分配。
  */
-template <size_t Align, enable_if_t<Align <= MEMORY_ALIGN_THRESHHOLD, int> = 0>
+template <size_t Align, enable_if_t<Align <= memory_align_threshold, int> = 0>
 NEFORCE_CONSTEXPR20 void* __allocate_dispatch(const alloc_size_t bytes) {
     return inner::__allocate_aux<Align>(bytes);
 }
@@ -205,7 +203,7 @@ NEFORCE_BEGIN_INNER__
 template <size_t Align>
 void __deallocate_aux(void*& ptr, inner::alloc_size_t& bytes) noexcept {
 #ifdef NEFORCE_COMPILER_MSVC
-    if (bytes >= MEMORY_BIG_ALLOC_THRESHHOLD) {
+    if (bytes >= memory_big_alloc_threshhold) {
         bytes += MEMORY_NO_USER_SIZE;
         const uintptr_t* const user_ptr = static_cast<uintptr_t*>(ptr);
         const uintptr_t holder = user_ptr[-1];
@@ -237,11 +235,11 @@ void __deallocate_aux(void*& ptr, inner::alloc_size_t& bytes) noexcept {
  *
  * 使用对齐释放操作符，支持大于阈值的高对齐要求。
  */
-template <size_t Align, enable_if_t<(Align > MEMORY_ALIGN_THRESHHOLD), int> = 0>
+template <size_t Align, enable_if_t<(Align > memory_align_threshold), int> = 0>
 NEFORCE_CONSTEXPR20 void __deallocate_dispatch(void*& ptr, inner::alloc_size_t& bytes) noexcept {
     size_t align = Align;
 #    ifdef NEFORCE_COMPILER_MSVC
-    if (bytes > MEMORY_BIG_ALLOC_THRESHHOLD) {
+    if (bytes > memory_big_alloc_threshhold) {
         align = Align > MEMORY_BIG_ALLOC_ALIGN ? Align : MEMORY_BIG_ALLOC_ALIGN;
     }
 #    endif
@@ -258,7 +256,7 @@ NEFORCE_CONSTEXPR20 void __deallocate_dispatch(void*& ptr, inner::alloc_size_t& 
  * @param[in,out] ptr 要释放的内存指针引用
  * @param[in,out] bytes 要释放的字节数引用
  */
-template <size_t Align, enable_if_t<Align <= MEMORY_ALIGN_THRESHHOLD, int> = 0>
+template <size_t Align, enable_if_t<Align <= memory_align_threshold, int> = 0>
 NEFORCE_CONSTEXPR20 void __deallocate_dispatch(void*& ptr, inner::alloc_size_t& bytes) noexcept {
     inner::__deallocate_aux<Align>(ptr, bytes);
 }
@@ -350,7 +348,7 @@ public:
         }
         const size_type alloc_size = sizeof(value_type) * n;
         constexpr inner::alloc_size_t align_size =
-                alignof(T) > MEMORY_ALIGN_THRESHHOLD ? alignof(T) : MEMORY_ALIGN_THRESHHOLD;
+                alignof(T) > memory_align_threshold ? alignof(T) : memory_align_threshold;
         try {
             return static_cast<T*>(_NEFORCE allocate<align_size>(alloc_size));
         } catch (...) {
@@ -377,7 +375,7 @@ public:
         NEFORCE_DEBUG_VERIFY(p != nullptr || n == 0, "null pointer cannot point to a block of non-zero size");
         NEFORCE_DEBUG_VERIFY(n <= max_size(), "invalid deallocation size");
         constexpr inner::alloc_size_t align_size =
-                alignof(T) > MEMORY_ALIGN_THRESHHOLD ? alignof(T) : MEMORY_ALIGN_THRESHHOLD;
+                alignof(T) > memory_align_threshold ? alignof(T) : memory_align_threshold;
         _NEFORCE deallocate<align_size>(p, n * sizeof(value_type));
     }
 

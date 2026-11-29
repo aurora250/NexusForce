@@ -583,122 +583,55 @@ const ssl_socket& ssl_client::ssl_socket_ref() const {
     return *static_cast<const ssl_socket*>(socket_.get());
 }
 
-struct tcp_client_base::async_connect_op : enable_shared_from_this<async_connect_op> {
-    tcp_client_base* client{nullptr};
-    reactor* ctx{nullptr};
-    ip_address endpoint;
-    function<void(error_code)> handler;
-    cancellation_slot* cancel_slot{nullptr};
+#ifdef NEFORCE_STANDARD_20
+task<result<void>> tcp_client_base::async_connect(ip_address endpoint, cancellation_slot slot) {
+    if (!endpoint.is_valid()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+
     unique_ptr<tcp_socket> sock;
-
-    void start() {
-        if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-            handler(make_operation_aborted());
-            return;
+    try {
+        sock = create_socket();
+        sock->open(endpoint.address_family());
+        if (!sock->set_send_timeout(send_timeout_) || !sock->set_receive_timeout(recv_timeout_)) {
+            co_return unexpected(make_error_code(errc::invalid_argument));
         }
-
-        try {
-            sock = client->create_socket();
-            sock->open(endpoint.address_family());
-            if (!sock->set_send_timeout(client->send_timeout_) || !sock->set_receive_timeout(client->recv_timeout_)) {
-                handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
-                return;
-            }
-        } catch (const system_exception& e) {
-            handler(e.code());
-            return;
-        } catch (const exception&) {
-            handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
-            return;
-        }
-
-        auto self = shared_from_this();
-        if (cancel_slot != nullptr) {
-            sock->async_connect(*ctx, endpoint, *cancel_slot,
-                                [self](error_code ec) mutable { self->on_connected(ec); });
-        } else {
-            sock->async_connect(*ctx, endpoint, [self](error_code ec) mutable { self->on_connected(ec); });
-        }
+    } catch (const system_exception& e) {
+        co_return unexpected(e.code());
+    } catch (const exception&) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
-    void on_connected(error_code ec) {
-        if (ec) {
-            handler(ec);
-            return;
-        }
-
-        auto self = shared_from_this();
-        client->begin_async_post_connect(sock.get(), *ctx,
-                                         [self](error_code e) mutable { self->on_post_connected(e); });
+    const auto connected = co_await sock->async_connect(endpoint, slot);
+    if (!connected) {
+        co_return unexpected(connected.error());
     }
 
-    void on_post_connected(error_code ec) {
-        if (ec) {
-            handler(ec);
-            return;
-        }
-
-        client->socket_ = move(sock);
-        client->connected_host_.clear();
-        client->connected_port_ = endpoint.port();
-        handler(error_code{});
+    const auto prepared = co_await async_post_connect(sock.get());
+    if (!prepared) {
+        co_return unexpected(prepared.error());
     }
-};
 
-void tcp_client_base::async_connect(reactor& ctx, const ip_address& endpoint, function<void(error_code)> handler) {
-    const auto op = make_shared<async_connect_op>();
-    op->client = this;
-    op->ctx = &ctx;
-    op->endpoint = endpoint;
-    op->handler = move(handler);
-    op->start();
+    socket_ = move(sock);
+    connected_host_.clear();
+    connected_port_ = endpoint.port();
+    co_return result<void>{};
 }
 
-void tcp_client_base::async_connect(reactor& ctx, const ip_address& endpoint, cancellation_slot& slot,
-                                    function<void(error_code)> handler) {
-    const auto op = make_shared<async_connect_op>();
-    op->client = this;
-    op->ctx = &ctx;
-    op->endpoint = endpoint;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
-}
-
-void tcp_client_base::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
+task<result<size_t>> tcp_client_base::async_read_some(memory_view<char> buffer, cancellation_slot slot) {
     if (!socket_) {
-        handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
-        return;
+        co_return unexpected(make_error_code(errc::not_connected));
     }
-    socket_->async_read(ctx, buffer, move(handler));
+    co_return co_await socket_->async_read_some(buffer, move(slot));
 }
 
-void tcp_client_base::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                                 function<void(error_code, size_t)> handler) {
+task<result<size_t>> tcp_client_base::async_write_some(memory_view<const char> buffer, cancellation_slot slot) {
     if (!socket_) {
-        handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
-        return;
+        co_return unexpected(make_error_code(errc::not_connected));
     }
-    socket_->async_read(ctx, buffer, slot, move(handler));
+    co_return co_await socket_->async_write_some(buffer, move(slot));
 }
-
-void tcp_client_base::async_write(reactor& ctx, memory_view<const char> buffer,
-                                  function<void(error_code, size_t)> handler) {
-    if (!socket_) {
-        handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
-        return;
-    }
-    socket_->async_write(ctx, buffer, move(handler));
-}
-
-void tcp_client_base::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
-                                  function<void(error_code, size_t)> handler) {
-    if (!socket_) {
-        handler(error_code(static_cast<int>(errc::not_connected), error_category::system()), 0);
-        return;
-    }
-    socket_->async_write(ctx, buffer, slot, move(handler));
-}
+#endif
 
 void ssl_client::pre_disconnect() {
     cache_session();
@@ -722,10 +655,10 @@ void ssl_client::cache_session() {
     }
 }
 
-void ssl_client::begin_async_post_connect(tcp_socket* sock, reactor& ctx, function<void(error_code)> handler) {
+#ifdef NEFORCE_STANDARD_20
+task<result<void>> ssl_client::async_post_connect(tcp_socket* sock) {
     if (!ssl_ctx_) {
-        handler(error_code{});
-        return;
+        co_return result<void>{};
     }
 
     ssl_ctx_->set_verify_mode(verify_peer_ ? ssl_verify::peer : ssl_verify::none);
@@ -735,25 +668,21 @@ void ssl_client::begin_async_post_connect(tcp_socket* sock, reactor& ctx, functi
     try {
         ssl_sock->prepare_client_ssl(*ssl_ctx_, sni_hostname_);
     } catch (const system_exception& e) {
-        handler(e.code());
-        return;
+        co_return unexpected(e.code());
     } catch (const exception&) {
-        handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
-        return;
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
-    ssl_sock->async_handshake(ctx, [this, ssl_sock, handler = move(handler)](error_code ec) mutable {
-        if (ec) {
-            handler(ec);
-            return;
-        }
-        if (verify_peer_ && !ssl_sock->ssl().verify_peer()) {
-            handler(error_code(static_cast<int>(errc::permission_denied), error_category::system()));
-            return;
-        }
-        ssl_initialized_ = true;
-        handler(error_code{});
-    });
+    const auto handshake = co_await ssl_sock->async_handshake();
+    if (!handshake) {
+        co_return unexpected(handshake.error());
+    }
+    if (verify_peer_ && !ssl_sock->ssl().verify_peer()) {
+        co_return unexpected(make_error_code(errc::permission_denied));
+    }
+    ssl_initialized_ = true;
+    co_return result<void>{};
 }
+#endif
 
 NEFORCE_END_NAMESPACE__

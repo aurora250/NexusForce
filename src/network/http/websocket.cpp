@@ -94,7 +94,7 @@ bool websocket_server::handle_upgrade(const http_request& request, unique_ptr<tc
 
     const auto session = make_shared<websocket_session>(move(sock), this);
     if (ctx_ != nullptr) {
-        session->set_io_context(*ctx_);
+        session->set_reactor(*ctx_);
     }
 
 #ifdef NEFORCE_SUPPORT_ZLIB

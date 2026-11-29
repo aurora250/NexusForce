@@ -6,6 +6,12 @@ namespace {
         static runtime::options options{};
         return options;
     }
+
+    reactor::options make_reactor_options(const runtime::options& opts) {
+        reactor::options result{};
+        result.kind = opts.backend;
+        return result;
+    }
 } // namespace
 
 
@@ -13,10 +19,14 @@ runtime::runtime() :
 runtime(options{}) {}
 
 runtime::runtime(options opts) :
-opts_(move(opts)) {
-    reactor_.set_backend(opts_.backend);
+opts_(move(opts)),
+reactor_(make_reactor_options(opts_)),
+work_(make_unique<reactor::work>(reactor_)) {
     if (!pool_.start(opts_.worker_threads == 0 ? 4 : opts_.worker_threads)) {
         NEFORCE_THROW_EXCEPTION(value_exception("failed to start runtime worker pool"));
+    }
+    if (opts_.io_threads > 1) {
+        reactor_.run_pool(opts_.io_threads - 1);
     }
 }
 
@@ -32,6 +42,7 @@ void runtime::stop() {
     }
     reactor_.stop();
     pool_.stop();
+    work_.reset();
 }
 
 bool runtime::run_for(milliseconds d) {

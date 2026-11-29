@@ -1,9 +1,13 @@
 #include <NeForce/core/async/execution/reactor.hpp>
+#ifdef NEFORCE_PLATFORM_LINUX
+#    include <NeForce/core/system/io_queue.hpp>
+#endif
 #include <NeForce/core/exception/terminate.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <cerrno>
+#    include <sys/socket.h>
 #    include <unistd.h>
 #endif
 #ifdef NEFORCE_PLATFORM_LINUX
@@ -327,8 +331,127 @@ void reactor::unregister_file_completion(uintptr_t key) noexcept {
 }
 #endif
 
+#ifdef NEFORCE_PLATFORM_LINUX
+struct reactor::completion_state {
+    coroutine_handle<> continuation;
+    atomic<int> phase{0}; ///< 0 等待，1 已挂起，2 已完成，3 已放弃
+    error_code error{};
+    size_t value{0};
+    io_queue* queue{nullptr};
+    io_queue::token token{0};
+
+    void complete(const error_code ec, const size_t result) noexcept {
+        int expected = 0;
+        if (phase.compare_exchange_strong(expected, 2, memory_order_acq_rel)) {
+            error = ec;
+            value = result;
+            return;
+        }
+        expected = 1;
+        if (phase.compare_exchange_strong(expected, 2, memory_order_acq_rel)) {
+            error = ec;
+            value = result;
+            if (continuation) {
+                continuation.resume();
+            }
+        }
+    }
+
+    void cancel() noexcept {
+        if (queue != nullptr && token != 0) {
+            static_cast<void>(queue->cancel(token));
+        }
+    }
+
+    void abandon() noexcept {
+        int expected = 1;
+        phase.compare_exchange_strong(expected, 3);
+    }
+};
+
+struct reactor::completion_awaiter {
+    reactor* ctx{nullptr};
+    io_request request{};
+    cancellation_slot slot{};
+    shared_ptr<completion_state> state;
+
+    NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
+
+    ~completion_awaiter() {
+        if (state) {
+            state->abandon();
+        }
+    }
+
+    template <typename Promise>
+    bool await_suspend(coroutine_handle<Promise> continuation) {
+        state = make_shared<completion_state>();
+        if (slot.has_slot() && slot.is_cancelled()) {
+            state->phase.store(2, memory_order_release);
+            state->error = make_operation_aborted();
+            return false;
+        }
+        state->continuation = continuation;
+        if (!ctx->submit_completion(request, state)) {
+            state->phase.store(2, memory_order_release);
+            state->error = make_error_code(errc::io_error);
+            return false;
+        }
+
+        if (!slot.has_slot()) {
+            slot = continuation.promise().make_cancellation_slot();
+        }
+        if (slot.has_slot()) {
+            if (slot.is_cancelled()) {
+                state->cancel();
+            } else {
+                slot.assign([state = state] { state->cancel(); });
+            }
+        }
+
+        int expected = 0;
+        return state->phase.compare_exchange_strong(expected, 1, memory_order_acq_rel);
+    }
+
+    result<size_t> await_resume() {
+        static_cast<void>(state->phase.load(memory_order_acquire));
+        if (state->error) {
+            return unexpected(state->error);
+        }
+        return state->value;
+    }
+};
+#endif
+
+struct reactor::buffer_pool_state {
+    struct slot {
+        vector<char> storage;
+    };
+
+    mutex lock;
+    vector<slot> slots;
+    vector<uint32_t> free_indices;
+
+    explicit buffer_pool_state(const size_t count) {
+        slots.resize(count);
+        for (size_t i = 0; i < count; ++i) {
+            slots[i].storage.resize(reactor::buffer_block_size);
+        }
+        free_indices.reserve(count);
+        for (size_t i = count; i > 0; --i) {
+            free_indices.push_back(static_cast<uint32_t>(i - 1));
+        }
+    }
+};
+
 reactor::reactor() :
-monitor_(make_unique<monitor>()) {
+reactor(options{}) {}
+
+reactor::reactor(const options& opts) :
+monitor_(make_unique<monitor>()),
+batch_(opts.batch),
+buffer_pool_size_(opts.buffer_pool_size) {
+    kind_ = opts.kind;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     monitor_->owner_ = this;
 #elif defined(NEFORCE_PLATFORM_LINUX)
@@ -347,9 +470,44 @@ monitor_(make_unique<monitor>()) {
     wake_info.events = epoll_event::in;
     fd_map_[wake_info.fd] = move(wake_info);
 #endif
+#ifdef NEFORCE_PLATFORM_LINUX
+    if (kind_ == backend::completion) {
+        start_completion_backend();
+    }
+#else
+    if (kind_ == backend::completion) {
+        kind_ = backend::readiness;
+    }
+#endif
+    if (buffer_pool_size_ > 0) {
+        buffer_pool_ = make_unique<buffer_pool_state>(buffer_pool_size_);
+#ifdef NEFORCE_PLATFORM_LINUX
+        if (completion_queue_ != nullptr && completion_queue_->is_open()) {
+            vector<const void*> bases;
+            vector<size_t> sizes;
+            bases.reserve(buffer_pool_size_);
+            sizes.reserve(buffer_pool_size_);
+            for (const auto& slot: buffer_pool_->slots) {
+                bases.push_back(slot.storage.data());
+                sizes.push_back(slot.storage.size());
+            }
+            registered_buffers_ = completion_queue_->register_buffers(bases.data(), sizes.data(), bases.size());
+        }
+#endif
+    }
 }
 
 reactor::~reactor() {
+#ifdef NEFORCE_PLATFORM_LINUX
+    if (completion_queue_ != nullptr) {
+        try {
+            remove_fd(completion_queue_->native_handle());
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception&) {
+        }
+        completion_queue_.reset();
+    }
+#endif
     try {
         stop();
         // NOLINTNEXTLINE(bugprone-empty-catch)
@@ -357,6 +515,124 @@ reactor::~reactor() {
         NEFORCE_REPORT_EXCEPTION(e);
     }
     // monitor_ stops the Windows monitor thread and closes the platform handles.
+}
+
+#ifdef NEFORCE_PLATFORM_LINUX
+void reactor::start_completion_backend() {
+    if (!io_queue::available()) {
+        kind_ = backend::readiness;
+        return;
+    }
+    const size_t entries = batch_ > 0 ? batch_ * 4 : 256;
+    try {
+        completion_queue_ = make_unique<io_queue>(entries);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception&) {
+        completion_queue_.reset();
+        kind_ = backend::readiness;
+        return;
+    }
+    if (completion_queue_ == nullptr || !completion_queue_->is_open()) {
+        completion_queue_.reset();
+        kind_ = backend::readiness;
+        return;
+    }
+    try {
+        add_fd(
+                completion_queue_->native_handle(), epoll_event::in,
+                [this](int /*fd*/, epoll_event /*events*/, error_code /*ec*/) { drain_completions(); }, false);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception&) {
+        completion_queue_.reset();
+        kind_ = backend::readiness;
+    }
+}
+
+void reactor::drain_completions() {
+    if (completion_queue_ == nullptr) {
+        return;
+    }
+    const size_t processed = completion_queue_->drain(batch_);
+    if (processed >= batch_ && completion_queue_->ready() > 0) {
+        post([this] { drain_completions(); });
+    }
+}
+
+bool reactor::submit_completion(const io_request& request, const shared_ptr<completion_state>& state) {
+    if (completion_queue_ == nullptr || !completion_queue_->is_open()) {
+        return false;
+    }
+    const auto handler = [state](const error_code ec, const size_t value) { state->complete(ec, value); };
+    io_queue::token token = 0;
+    switch (request.type) {
+        case io_request::kind::read:
+            token = request.fixed_buffer
+                            ? completion_queue_->submit_read_fixed(request.handle, request.data, request.size, 0,
+                                                                   static_cast<uint16_t>(request.buffer_index), handler)
+                            : completion_queue_->submit_read(request.handle, request.data, request.size, 0, handler);
+            break;
+        case io_request::kind::write:
+            token = request.fixed_buffer
+                            ? completion_queue_->submit_write_fixed(request.handle, request.data, request.size, 0,
+                                                                    static_cast<uint16_t>(request.buffer_index),
+                                                                    handler)
+                            : completion_queue_->submit_write(request.handle, request.data, request.size, 0, handler);
+            break;
+        case io_request::kind::accept:
+            token = completion_queue_->submit_accept(request.handle, handler);
+            break;
+        case io_request::kind::connect:
+            token = completion_queue_->submit_connect(request.handle, request.address,
+                                                      static_cast<size_t>(request.address_length), handler);
+            break;
+    }
+    if (token == 0) {
+        return false;
+    }
+    state->queue = completion_queue_.get();
+    state->token = token;
+    return true;
+}
+#endif
+
+size_t reactor::completion_pending() const noexcept {
+#ifdef NEFORCE_PLATFORM_LINUX
+    return completion_queue_ != nullptr ? completion_queue_->pending() : 0;
+#else
+    return 0;
+#endif
+}
+
+bool reactor::has_registered_buffers() const noexcept {
+#ifdef NEFORCE_PLATFORM_LINUX
+    return registered_buffers_;
+#else
+    return false;
+#endif
+}
+
+bool reactor::acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept {
+    if (buffer_pool_ == nullptr) {
+        return false;
+    }
+    lock<mutex> guard{buffer_pool_->lock};
+    if (buffer_pool_->free_indices.empty()) {
+        return false;
+    }
+    index = buffer_pool_->free_indices.back();
+    buffer_pool_->free_indices.pop_back();
+    auto& storage = buffer_pool_->slots[index].storage;
+    data = storage.data();
+    size = storage.size();
+    return true;
+}
+
+void reactor::release_buffer(const uint32_t index) {
+    if (buffer_pool_ == nullptr || index >= buffer_pool_->slots.size()) {
+        return;
+    }
+    lock<mutex> guard{buffer_pool_->lock};
+    buffer_pool_->free_indices.push_back(index);
 }
 
 void reactor::add_fd(native_handle_type fd, epoll_event events, fd_callback cb, bool edge_triggered) {
@@ -606,6 +882,12 @@ size_t reactor::run_one(int timeout_ms) {
 #endif
 
     const uint64_t begin_ms = now_ms();
+
+#ifdef NEFORCE_PLATFORM_LINUX
+    if (kind_ == backend::completion && completion_queue_ != nullptr) {
+        drain_completions();
+    }
+#endif
 
     for (;;) {
         {
@@ -859,5 +1141,250 @@ void reactor::stop() {
 
 reactor::executor reactor::get_executor() noexcept { return executor(*this); }
 
+
+#ifdef NEFORCE_STANDARD_20
+namespace {
+    // TODO: using socket_base instead.
+
+    error_code socket_error() noexcept {
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        return error_code(::WSAGetLastError(), system_category());
+#    else
+        return error_code(errno, system_category());
+#    endif
+    }
+
+    long socket_recv(const reactor::native_handle_type handle, void* const data, const size_t size) noexcept {
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        return ::recv(static_cast<SOCKET>(handle), static_cast<char*>(data), static_cast<int>(size), 0);
+#    else
+        return ::recv(handle, data, size, 0);
+#    endif
+    }
+
+    long socket_send(const reactor::native_handle_type handle, const void* const data, const size_t size) noexcept {
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        return ::send(static_cast<SOCKET>(handle), static_cast<const char*>(data), static_cast<int>(size), 0);
+#    elif defined(NEFORCE_PLATFORM_LINUX)
+        return ::send(handle, data, size, MSG_NOSIGNAL);
+#    else
+        return ::send(handle, data, size, 0);
+#    endif
+    }
+
+    reactor::native_handle_type socket_accept(const reactor::native_handle_type handle) noexcept {
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        return static_cast<reactor::native_handle_type>(::accept(static_cast<SOCKET>(handle), nullptr, nullptr));
+#    else
+        return ::accept(handle, nullptr, nullptr);
+#    endif
+    }
+
+    int socket_connect(const reactor::native_handle_type handle, const void* const address,
+                       const int32_t length) noexcept {
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        return ::connect(static_cast<SOCKET>(handle), static_cast<const sockaddr*>(address), length);
+#    else
+        return ::connect(handle, static_cast<const sockaddr*>(address), static_cast<socklen_t>(length));
+#    endif
+    }
+
+    bool connect_in_progress() noexcept {
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        return ::WSAGetLastError() == WSAEWOULDBLOCK;
+#    else
+        return errno == EINPROGRESS;
+#    endif
+    }
+
+    int socket_pending_error(const reactor::native_handle_type handle) noexcept {
+        int error = 0;
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        int length = sizeof(error);
+        ::getsockopt(static_cast<SOCKET>(handle), SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&error), &length);
+#    else
+        socklen_t length = sizeof(error);
+        ::getsockopt(handle, SOL_SOCKET, SO_ERROR, &error, &length);
+#    endif
+        return error;
+    }
+
+    struct reactor_wait_state {
+        enum : int {
+            phase_pending = 0,
+            phase_suspended = 1,
+            phase_completed = 2,
+            phase_abandoned = 3
+        };
+
+        reactor* ctx{nullptr};
+        reactor::native_handle_type handle{0};
+        coroutine_handle<> continuation{};
+        atomic<int> phase{phase_pending};
+        error_code error{};
+        uint32_t events{0};
+
+        void complete(const error_code ec, const uint32_t ev) noexcept {
+            int expected = phase_pending;
+            if (phase.compare_exchange_strong(expected, phase_completed, memory_order_acq_rel)) {
+                error = ec;
+                events = ev;
+                return;
+            }
+            expected = phase_suspended;
+            if (phase.compare_exchange_strong(expected, phase_completed, memory_order_acq_rel)) {
+                error = ec;
+                events = ev;
+                if (continuation) {
+                    continuation.resume();
+                }
+            }
+        }
+
+        void abandon() noexcept {
+            int expected = phase_pending;
+            if (phase.compare_exchange_strong(expected, phase_abandoned, memory_order_acq_rel)) {
+                return;
+            }
+            expected = phase_suspended;
+            phase.compare_exchange_strong(expected, phase_abandoned, memory_order_acq_rel);
+        }
+
+        NEFORCE_NODISCARD bool completed() const noexcept {
+            return phase.load(memory_order_acquire) == phase_completed;
+        }
+    };
+
+    struct reactor_wait_awaiter {
+        reactor* ctx{nullptr};
+        reactor::native_handle_type handle{0};
+        io_event interest{io_event::readable};
+        cancellation_slot slot{};
+        shared_ptr<reactor_wait_state> state{};
+
+        NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
+
+        ~reactor_wait_awaiter() {
+            if (state) {
+                state->abandon();
+            }
+        }
+
+        template <typename Promise>
+        bool await_suspend(coroutine_handle<Promise> continuation) {
+            state = make_shared<reactor_wait_state>();
+            state->ctx = ctx;
+            state->handle = handle;
+            state->continuation = continuation;
+
+            const auto events = interest == io_event::readable ? epoll_event::in : epoll_event::out;
+            try {
+                ctx->add_fd(handle, events, [state = state](int, epoll_event ready, error_code ec) {
+                    state->complete(ec, static_cast<uint32_t>(ready));
+                });
+            } catch (const system_exception& e) {
+                state->phase.store(reactor_wait_state::phase_completed, memory_order_release);
+                state->error = e.code();
+                return false;
+            }
+
+            if (!slot.has_slot()) {
+                slot = continuation.promise().make_cancellation_slot();
+            }
+            if (slot.has_slot()) {
+                if (slot.is_cancelled()) {
+                    ctx->remove_fd(handle);
+                    state->phase.store(reactor_wait_state::phase_completed, memory_order_release);
+                    state->error = make_operation_aborted();
+                    return false;
+                }
+                slot.assign([state = state] {
+                    state->ctx->remove_fd(state->handle);
+                    state->complete(make_operation_aborted(), 0);
+                });
+            }
+
+            int expected = reactor_wait_state::phase_pending;
+            if (!state->phase.compare_exchange_strong(expected, reactor_wait_state::phase_suspended,
+                                                      memory_order_acq_rel)) {
+                return false;
+            }
+            return true;
+        }
+
+        result<io_event> await_resume() {
+            try {
+                ctx->remove_fd(handle);
+            } catch (const exception&) {
+            }
+            static_cast<void>(state->phase.load(memory_order_acquire));
+            if (state->error) {
+                return unexpected(state->error);
+            }
+            return (state->events & static_cast<uint32_t>(epoll_event::in)) != 0 ? io_event::readable
+                                                                                 : io_event::writable;
+        }
+    };
+} // namespace
+
+
+task<result<io_event>> reactor::async_wait(const native_handle_type handle, const io_event interest,
+                                           cancellation_slot slot) {
+    co_return co_await reactor_wait_awaiter{this, handle, interest, _NEFORCE move(slot)};
+}
+
+task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot slot) {
+#    ifdef NEFORCE_PLATFORM_LINUX
+    if (kind_ == backend::completion && completion_queue_ != nullptr) {
+        if ((request.type == io_request::kind::read || request.type == io_request::kind::write) && request.size == 0) {
+            co_return 0;
+        }
+        co_return co_await completion_awaiter{this, request, _NEFORCE move(slot)};
+    }
+#    endif
+    switch (request.type) {
+        case io_request::kind::read: {
+            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::readable, slot));
+            const long read = socket_recv(request.handle, request.data, request.size);
+            if (read < 0) {
+                co_return unexpected(socket_error());
+            }
+            co_return static_cast<size_t>(read);
+        }
+        case io_request::kind::write: {
+            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::writable, slot));
+            const long written = socket_send(request.handle, request.data, request.size);
+            if (written < 0) {
+                co_return unexpected(socket_error());
+            }
+            co_return static_cast<size_t>(written);
+        }
+        case io_request::kind::accept: {
+            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::readable, slot));
+            const auto accepted = socket_accept(request.handle);
+            if (accepted == static_cast<native_handle_type>(-1)) {
+                co_return unexpected(socket_error());
+            }
+            co_return static_cast<size_t>(accepted);
+        }
+        case io_request::kind::connect: {
+            if (request.address != nullptr &&
+                socket_connect(request.handle, request.address, request.address_length) == 0) {
+                co_return 0;
+            }
+            if (!connect_in_progress()) {
+                co_return unexpected(socket_error());
+            }
+            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::writable, slot));
+            const int pending = socket_pending_error(request.handle);
+            if (pending != 0) {
+                co_return unexpected(error_code(pending, system_category()));
+            }
+            co_return 0;
+        }
+    }
+    co_return unexpected(make_error_code(errc::invalid_argument));
+}
+#endif
 
 NEFORCE_END_NAMESPACE__

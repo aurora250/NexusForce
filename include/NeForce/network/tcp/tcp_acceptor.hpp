@@ -114,63 +114,17 @@ public:
      */
     NEFORCE_NODISCARD optional<tcp_socket> accept_nonblock();
 
-    /**
-     * @brief 异步接受客户端连接
-     * @param ctx 异步 I/O 执行上下文
-     * @param handler 完成回调 void(error_code, tcp_socket)
-     * @note acceptor 必须已打开且处于监听状态
-     */
-    void async_accept(reactor& ctx, function<void(error_code, tcp_socket)> handler);
-
-    /**
-     * @brief 带取消槽的异步接受连接
-     * @param ctx 异步 I/O 执行上下文
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, tcp_socket)
-     */
-    void async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, tcp_socket)> handler);
-
-    /**
-     * @brief 异步接受任意可调用对象
-     * @tparam Token 可调用对象类型，需满足 void(error_code, tcp_socket) 签名
-     * @param ctx 异步 I/O 执行上下文
-     * @param token 完成令牌
-     */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, tcp_socket)>>, int> = 0>
-    void async_accept(reactor& ctx, Token&& token) {
-        async_accept(ctx, function<void(error_code, tcp_socket)>(forward<Token>(token)));
-    }
-
-    /**
-     * @brief future 异步接受
-     * @param ctx 异步 I/O 执行上下文
-     * @return 已连接的 socket
-     */
-    future<tcp_socket> async_accept(reactor& ctx, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code, tcp_socket)> result(use_future);
-        async_accept(ctx, function<void(error_code, tcp_socket)>(result.get_handler()));
-        return result.get();
-    }
-
-    /**
-     * @brief detached 异步接受
-     * @param ctx 异步 I/O 执行上下文
-     */
-    virtual void async_accept(reactor& ctx, detached_t /*unused*/) {
-        async_accept(ctx, function<void(error_code, tcp_socket)>([](error_code, tcp_socket) {}));
-    }
-
 #ifdef NEFORCE_STANDARD_20
     /**
-     * @brief awaitable 异步接受
-     * @param ctx 异步 I/O 执行上下文
-     * @return 协程等待结果
+     * @brief 异步接受客户端连接
+     * @param slot 取消槽
+     * @return 已连接的 socket 或错误码
+     *
+     * 接受的新 socket 处于非阻塞模式并绑定到 acceptor 所属 reactor。
+     * 未显式传入取消槽时使用等待方协程自己的取消槽。
+     * @note acceptor 必须已打开且处于监听状态
      */
-    awaitable<error_code, tcp_socket> async_accept(reactor& ctx, use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code, tcp_socket)> result(use_awaitable);
-        async_accept(ctx, function<void(error_code, tcp_socket)>(result.get_handler()));
-        return result.get();
-    }
+    task<result<tcp_socket>> async_accept(cancellation_slot slot = {});
 #endif
 };
 

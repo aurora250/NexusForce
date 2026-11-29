@@ -2923,7 +2923,4 @@ consumer_token::consumer_token(lock_free_queue<T, Traits>& queue) {
 /** @} */ // AsyncComponents
 
 NEFORCE_END_NAMESPACE__
-
-#undef NEFORCE_IF_CONSTEXPR
-
 #endif // NEFORCE_CORE_CONTAINER_LOCK_FREE_QUEUE_HPP__

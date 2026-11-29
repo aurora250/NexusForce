@@ -3,14 +3,12 @@
 
 /**
  * @file stream.hpp
- * @brief 异步流抽象基类
+ * @brief 异步流完成契约
  *
- * 为可异步读写的流类型提供统一多态接口。
+ * 定义按完成语义工作的流接口，每次异步读写产生一次完成。
  */
 
-#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
-#include "NeForce/core/async/execution/reactor.hpp"
-#include "NeForce/core/async/future/use_awaitable.hpp"
+#include "NeForce/core/async/io/registered_buffer.hpp"
 #include "NeForce/core/memory/buffer.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -27,189 +25,164 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
- * @class async_stream
- * @brief 异步流抽象基类
- *
- * 定义异步读写的纯虚接口。派生类实现四个纯虚方法后，
- * 自动获得 use_future、detached、use_awaitable 等完成令牌支持。
+ * @enum io_model
+ * @brief I/O 完成模型
  */
-class NEFORCE_API async_stream {
+enum class io_model {
+    readiness, ///< 就绪模型
+    completion ///< 完成模型
+};
+
+/**
+ * @class stream
+ * @brief 异步流完成契约
+ * @note 未显式传入取消槽时使用等待方协程自己的取消槽
+ */
+class NEFORCE_API stream {
 public:
-    /**
-     * @brief 析构函数
-     */
-    virtual ~async_stream() = default;
-
-    /**
-     * @brief 异步读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    virtual void async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) = 0;
-
-    /**
-     * @brief 带取消槽的异步读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    virtual void async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                            function<void(error_code, size_t)> handler) = 0;
-
-    /**
-     * @brief 异步写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    virtual void async_write(reactor& ctx, memory_view<const char> buffer,
-                             function<void(error_code, size_t)> handler) = 0;
-
-    /**
-     * @brief 带取消槽的异步写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    virtual void async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
-                             function<void(error_code, size_t)> handler) = 0;
-
-    /**
-     * @brief 可调用对象的异步读取
-     * @tparam Token 可调用对象类型，需满足 void(error_code, size_t) 签名
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param token 完成令牌
-     */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, size_t)>>, int> = 0>
-    void async_read(reactor& ctx, memory_view<char> buffer, Token&& token) {
-        async_read(ctx, buffer, function<void(error_code, size_t)>(_NEFORCE forward<Token>(token)));
-    }
-
-    /**
-     * @brief future 异步读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @return 读取字节数
-     */
-    future<size_t> async_read(reactor& ctx, memory_view<char> buffer, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code, size_t)> result(use_future);
-        async_read(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
-        return result.get();
-    }
-
-    /**
-     * @brief detached 异步读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     */
-    void async_read(reactor& ctx, memory_view<char> buffer, detached_t /*unused*/) {
-        async_read(ctx, buffer, function<void(error_code, size_t)>([](error_code, size_t) {}));
-    }
+    virtual ~stream() = default;
 
 #ifdef NEFORCE_STANDARD_20
     /**
-     * @brief awaitable 异步读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @return 可协程等待的结果
+     * @brief 获取完成模型
+     * @return 完成模型
      */
-    awaitable<error_code, size_t> async_read(reactor& ctx, memory_view<char> buffer, use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code, size_t)> result(use_awaitable);
-        async_read(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
-        return result.get();
+    NEFORCE_NODISCARD virtual io_model model() const noexcept { return io_model::readiness; }
+
+    /**
+     * @brief 异步读取一次
+     * @param buffer 接收缓冲区
+     * @param slot 取消槽
+     * @return 读取字节数或错误；返回 0 表示对端已关闭
+     */
+    virtual task<result<size_t>> async_read_some(memory_view<char> buffer, cancellation_slot slot) = 0;
+
+    /**
+     * @brief 异步写入一次
+     * @param buffer 发送缓冲区
+     * @param slot 取消槽
+     * @return 写入字节数或错误
+     */
+    virtual task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot slot) = 0;
+
+    /**
+     * @brief 零拷贝读入注册缓冲
+     * @param buffer 注册缓冲区
+     * @param slot 取消槽
+     * @return 读取字节数或错误
+     */
+    virtual task<result<size_t>> read_into(registered_buffer& buffer, cancellation_slot slot) {
+        co_return co_await async_read_some(buffer.bytes(), move(slot));
     }
 #endif
 
     /**
-     * @brief 可调用对象的异步写入
-     * @tparam Token 可调用对象类型，需满足 void(error_code, size_t) 签名
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param token 完成令牌
+     * @brief 绑定所属 reactor
+     * @param ctx 事件循环
      */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, size_t)>>, int> = 0>
-    void async_write(reactor& ctx, memory_view<const char> buffer, Token&& token) {
-        async_write(ctx, buffer, function<void(error_code, size_t)>(forward<Token>(token)));
-    }
+    void bind_reactor(reactor& ctx) noexcept { reactor_ = &ctx; }
 
     /**
-     * @brief future 异步写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @return 写入字节数
+     * @brief 获取所属 reactor
+     * @return 事件循环指针
      */
-    future<size_t> async_write(reactor& ctx, memory_view<const char> buffer, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code, size_t)> result(use_future);
-        async_write(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
-        return result.get();
-    }
+    NEFORCE_NODISCARD reactor* get_reactor() const noexcept { return reactor_; }
 
-    /**
-     * @brief detached 异步写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     */
-    void async_write(reactor& ctx, memory_view<const char> buffer, detached_t /*unused*/) {
-        async_write(ctx, buffer, function<void(error_code, size_t)>([](error_code, size_t) {}));
-    }
-
-#ifdef NEFORCE_STANDARD_20
-    /**
-     * @brief awaitable 异步写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @return 可协程等待的结果
-     */
-    awaitable<error_code, size_t> async_write(reactor& ctx, memory_view<const char> buffer,
-                                              use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code, size_t)> result(use_awaitable);
-        async_write(ctx, buffer, function<void(error_code, size_t)>(result.get_handler()));
-        return result.get();
-    }
-#endif
-
-    /**
-     * @brief scatter-gather 异步读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param bufs 多个接收缓冲区
-     * @param handler 完成回调 void(error_code, size_t total_read)
-     */
-    void async_read(reactor& ctx, mutable_buffers& bufs, function<void(error_code, size_t)> handler);
-
-    /**
-     * @brief scatter-gather 异步写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param bufs 多个发送缓冲区
-     * @param handler 完成回调 void(error_code, size_t total_written)
-     */
-    void async_write(reactor& ctx, const_buffers& bufs, function<void(error_code, size_t)> handler);
-
-    /**
-     * @brief 异步读取到 dynamic_buffer
-     * @param ctx 异步 I/O 执行上下文
-     * @param buf 动态缓冲区
-     * @param n 最少读取字节数
-     * @param handler 完成回调 void(error_code, size_t bytes_read)
-     */
-    void async_read(reactor& ctx, dynamic_buffer& buf, size_t n, function<void(error_code, size_t)> handler);
+protected:
+    reactor* reactor_{nullptr}; ///< 所属事件循环
 };
 
 
+#ifdef NEFORCE_STANDARD_20
+
 /**
- * @brief 为异步操作组合超时
- * @param ctx 异步 I/O 执行上下文
- * @param timeout_ms 超时毫秒数
- * @param start 启动函数
- * @param handler 完成回调
- * @note 操作必须支持取消槽；忽略取消槽的实现无法被超时中断，其完成回调会在操作真正结束时收到实际结果。
+ * @brief 读取直到填满缓冲区
+ * @param s 异步流
+ * @param buffer 接收缓冲区
+ * @param slot 取消槽
+ * @return 总读取字节数或错误；对端提前关闭时返回短读
  */
-void NEFORCE_API async_with_timeout(reactor& ctx, uint64_t timeout_ms,
-                                    function<void(cancellation_slot&, function<void(error_code, size_t)>)> start,
-                                    function<void(error_code, size_t)> handler);
+NEFORCE_API task<result<size_t>> async_read(stream& s, memory_view<char> buffer, cancellation_slot slot);
+
+/**
+ * @brief 读取直到填满缓冲区
+ * @param s 异步流
+ * @param buffer 接收缓冲区
+ * @return 总读取字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_read(stream& s, memory_view<char> buffer);
+
+/**
+ * @brief 依次读取直到填满全部缓冲区
+ * @param s 异步流
+ * @param bufs 多个接收缓冲区
+ * @param slot 取消槽
+ * @return 总读取字节数或错误；对端提前关闭时返回短读
+ */
+NEFORCE_API task<result<size_t>> async_read(stream& s, mutable_buffers& bufs, cancellation_slot slot);
+
+/**
+ * @brief 依次读取直到填满全部缓冲区
+ * @param s 异步流
+ * @param bufs 多个接收缓冲区
+ * @return 总读取字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_read(stream& s, mutable_buffers& bufs);
+
+/**
+ * @brief 读取到动态缓冲区
+ * @param s 异步流
+ * @param buf 动态缓冲区
+ * @param n 最少读取字节数
+ * @param slot 取消槽
+ * @return 读取字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, size_t n, cancellation_slot slot);
+
+/**
+ * @brief 读取到动态缓冲区
+ * @param s 异步流
+ * @param buf 动态缓冲区
+ * @param n 最少读取字节数
+ * @return 读取字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, size_t n);
+
+/**
+ * @brief 写入直到全部发送
+ * @param s 异步流
+ * @param buffer 发送缓冲区
+ * @param slot 取消槽
+ * @return 总写入字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_write(stream& s, memory_view<const char> buffer, cancellation_slot slot);
+
+/**
+ * @brief 写入直到全部发送
+ * @param s 异步流
+ * @param buffer 发送缓冲区
+ * @return 总写入字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_write(stream& s, memory_view<const char> buffer);
+
+/**
+ * @brief 依次写入全部缓冲区
+ * @param s 异步流
+ * @param bufs 多个发送缓冲区
+ * @param slot 取消槽
+ * @return 总写入字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_write(stream& s, const_buffers& bufs, cancellation_slot slot);
+
+/**
+ * @brief 依次写入全部缓冲区
+ * @param s 异步流
+ * @param bufs 多个发送缓冲区
+ * @return 总写入字节数或错误
+ */
+NEFORCE_API task<result<size_t>> async_write(stream& s, const_buffers& bufs);
+
+#endif
 
 /** @} */ // AsyncStream
 

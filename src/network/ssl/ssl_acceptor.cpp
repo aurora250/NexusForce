@@ -57,84 +57,33 @@ optional<ssl_socket> ssl_acceptor::accept_ssl_nonblock() {
     return ssl_client;
 }
 
-namespace {
-    struct ssl_accept_op : enable_shared_from_this<ssl_accept_op> {
-        reactor* ctx;
-        ssl_acceptor* acceptor;
-        function<void(error_code, ssl_socket)> handler;
-        cancellation_slot* cancel_slot{nullptr};
-        unique_ptr<ssl_socket> pending;
+#ifdef NEFORCE_STANDARD_20
+task<result<ssl_socket>> ssl_acceptor::async_accept(cancellation_slot slot) {
+    if (!ctx_.is_valid()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
 
-        void start() {
-            if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-                handler(make_operation_aborted(), ssl_socket{});
-                return;
-            }
+    auto accepted = co_await tcp_acceptor::async_accept(slot);
+    if (!accepted) {
+        co_return unexpected(accepted.error());
+    }
 
-            auto self = shared_from_this();
-            if (cancel_slot != nullptr) {
-                acceptor->tcp_acceptor::async_accept(
-                        *ctx, *cancel_slot,
-                        [self](error_code ec, tcp_socket sock) mutable { self->on_accepted(ec, move(sock)); });
-            } else {
-                acceptor->tcp_acceptor::async_accept(
-                        *ctx, [self](error_code ec, tcp_socket sock) mutable { self->on_accepted(ec, move(sock)); });
-            }
-        }
+    ssl_socket client(move(*accepted));
+    client.set_nonblocking(true);
+    try {
+        client.prepare_server_ssl(ctx_);
+    } catch (const system_exception& e) {
+        co_return unexpected(e.code());
+    } catch (const exception&) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
 
-        void on_accepted(error_code ec, tcp_socket sock) {
-            if (ec) {
-                handler(ec, ssl_socket{});
-                return;
-            }
-
-            pending = make_unique<ssl_socket>(move(sock));
-            // The accepted socket must stay non-blocking so the async handshake and
-            // subsequent async I/O are event driven and never block the reactor thread.
-            pending->set_nonblocking(true);
-            try {
-                pending->prepare_server_ssl(acceptor->context());
-            } catch (const system_exception& e) {
-                handler(e.code(), ssl_socket{});
-                return;
-            } catch (const exception&) {
-                handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()), ssl_socket{});
-                return;
-            }
-
-            auto self = shared_from_this();
-            if (cancel_slot != nullptr) {
-                pending->async_handshake(*ctx, *cancel_slot, [self](error_code e) mutable { self->on_handshaken(e); });
-            } else {
-                pending->async_handshake(*ctx, [self](error_code e) mutable { self->on_handshaken(e); });
-            }
-        }
-
-        void on_handshaken(error_code ec) {
-            if (ec) {
-                handler(ec, ssl_socket{});
-                return;
-            }
-            handler(error_code{}, move(*pending));
-        }
-    };
-} // namespace
-
-void ssl_acceptor::async_accept(reactor& ctx, function<void(error_code, ssl_socket)> handler) {
-    const auto op = make_shared<ssl_accept_op>();
-    op->ctx = &ctx;
-    op->acceptor = this;
-    op->handler = move(handler);
-    op->start();
+    const auto handshake = co_await client.async_handshake(move(slot));
+    if (!handshake) {
+        co_return unexpected(handshake.error());
+    }
+    co_return client;
 }
-
-void ssl_acceptor::async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, ssl_socket)> handler) {
-    const auto op = make_shared<ssl_accept_op>();
-    op->ctx = &ctx;
-    op->acceptor = this;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
-}
+#endif
 
 NEFORCE_END_NAMESPACE__

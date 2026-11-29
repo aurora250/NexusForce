@@ -6,31 +6,21 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/zlib_compress.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/zstd_compress.cpp
 
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/compose.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/stream.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/condition_variable.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/futex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/async_scope.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/cancellation.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/task.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/executor.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/heap_timer.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/runtime.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/reactor.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/lazy_thread.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/mutex.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/named_mutex.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/notification.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/system/process_watcher.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/semaphore.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/this_thread.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_notifier.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_register.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/runtime.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/serial_executor.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/thread_pool.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/timer_scheduler.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/virtual_thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/registered_buffer.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/stream.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base32.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/percent.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base64.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/kdf/bcrypt.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/kdf/hkdf.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/percent.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/aes256.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/chacha20_poly1305.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/exception/crash_dump.cpp
@@ -64,8 +54,8 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/mermaid/mermaid.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/path.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/path_tree.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/file/temp_file.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/rotating_file.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/file/temp_file.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/toml/toml_builder.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/toml/toml_parser.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/file/toml/toml_value.cpp
@@ -82,6 +72,8 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha512.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/wyhash.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/xxhash.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/kdf/bcrypt.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/kdf/hkdf.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/memory/memory_pool.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/numeric/random/engine.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/numeric/random/lcg.cpp
@@ -98,6 +90,13 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/to_string.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/vsprintf.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/string/width.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/condition_variable.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/futex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/mutex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/named_mutex.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/notification.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/semaphore.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/waitable_event.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/cmdline.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/console.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/daemon.cpp
@@ -107,13 +106,18 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/io_queue.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/pipe.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/process.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/system/process_watcher.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/pty.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/registry_key.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/share_memory.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/signal.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/stacktrace.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/sysinfo.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/sync/waitable_event.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/lazy_thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/this_thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_notifier.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_register.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/time/clocks.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/time/datetime.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/typeinfo/check_type.cpp
@@ -177,8 +181,8 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/sni_manager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_acceptor.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_context.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_session_cache.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_exception.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_session_cache.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_socket.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_stream.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/x509_certificate.cpp

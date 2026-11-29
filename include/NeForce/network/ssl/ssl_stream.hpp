@@ -9,9 +9,7 @@
  * 进行SSL/TLS加密通信。支持服务器端和客户端模式。
  */
 
-#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
 #include "NeForce/core/async/execution/reactor.hpp"
-#include "NeForce/core/async/future/use_awaitable.hpp"
 #include "NeForce/core/async/io/stream.hpp"
 #include "NeForce/network/ssl/ssl_context.hpp"
 #include "NeForce/network/ssl/x509_certificate.hpp"
@@ -37,7 +35,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * - 密码套件和协议版本查询
  * - 非阻塞I/O支持
  */
-class NEFORCE_API ssl_stream final : public async_stream {
+class NEFORCE_API ssl_stream final : public stream {
 public:
     /**
      * @brief 原生文件描述符类型
@@ -306,101 +304,29 @@ public:
      */
     NEFORCE_NODISCARD void* release() noexcept;
 
-    /**
-     * @brief 异步TLS握手
-     * @param ctx 异步 I/O 执行上下文
-     * @param handler 完成回调 void(error_code)
-     */
-    void async_handshake(reactor& ctx, function<void(error_code)> handler);
-
-    /**
-     * @brief 异步TLS握手（带取消槽）
-     * @param ctx 异步 I/O 执行上下文
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code)
-     */
-    void async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler);
-
-    /**
-     * @brief 异步SSL读取
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 异步SSL读取（带取消槽）
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                    function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 异步SSL写入
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     *
-     * 向SSL流异步写入加密数据。
-     * handler 在 reactor::run() 线程中执行。
-     */
-    void async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 异步SSL写入（带取消槽）
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
-                     function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 异步TLS握手—任意可调用对象
-     * @tparam Token 可调用对象类型，需满足 void(error_code) 签名
-     * @param ctx 异步 I/O 执行上下文
-     * @param token 完成令牌
-     */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_handshake(reactor& ctx, Token&& token) {
-        async_handshake(ctx, function<void(error_code)>(forward<Token>(token)));
-    }
-
-    /**
-     * @brief 异步TLS握手—use_future
-     * @param ctx 异步 I/O 执行上下文
-     * @return future<void> 异步操作结果
-     */
-    auto async_handshake(reactor& ctx, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code)> result(use_future);
-        async_handshake(ctx, function<void(error_code)>(result.get_handler()));
-        return result.get();
-    }
-
-    /**
-     * @brief 异步TLS握手—detached（即发即忘）
-     * @param ctx 异步 I/O 执行上下文
-     */
-    void async_handshake(reactor& ctx, detached_t /*unused*/) {
-        async_handshake(ctx, function<void(error_code)>([](error_code) {}));
-    }
-
 #ifdef NEFORCE_STANDARD_20
     /**
-     * @brief 异步TLS握手—use_awaitable
-     * @param ctx 异步 I/O 执行上下文
-     * @return awaitable<void> 可协程等待的结果
+     * @brief 异步TLS握手
+     * @param slot 取消槽
+     * @return 握手成功返回空，失败返回错误码
      */
-    auto async_handshake(reactor& ctx, use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code)> result(use_awaitable);
-        async_handshake(ctx, function<void(error_code)>(result.get_handler()));
-        return result.get();
-    }
+    task<result<void>> async_handshake(cancellation_slot slot = {});
+
+    /**
+     * @brief 异步SSL读取一次
+     * @param buffer 接收缓冲区
+     * @param slot 取消槽
+     * @return 读取字节数或错误码，返回 0 表示对端已关闭
+     */
+    task<result<size_t>> async_read_some(memory_view<char> buffer, cancellation_slot slot = {}) override;
+
+    /**
+     * @brief 异步SSL写入一次
+     * @param buffer 发送缓冲区
+     * @param slot 取消槽
+     * @return 写入字节数或错误码
+     */
+    task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot slot = {}) override;
 #endif
 };
 

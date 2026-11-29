@@ -125,65 +125,14 @@ public:
      */
     NEFORCE_NODISCARD optional<ssl_socket> accept_ssl_nonblock();
 
-    /**
-     * @brief 异步接受 TLS 客户端连接
-     * @param ctx 异步 I/O 执行上下文
-     * @param handler 完成回调 void(error_code, ssl_socket)
-     *
-     * 异步接受 TCP 连接并完成 SSL/TLS 握手，返回已建立 TLS 连接的 ssl_socket。
-     * 需要先设置有效的 SSL 上下文。
-     */
-    void async_accept(reactor& ctx, function<void(error_code, ssl_socket)> handler);
-
-    /**
-     * @brief 带取消槽的异步接受 TLS 客户端连接
-     * @param ctx 异步 I/O 执行上下文
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, ssl_socket)
-     */
-    void async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, ssl_socket)> handler);
-
-    /**
-     * @brief 异步接受任意可调用对象
-     * @tparam Token 可调用对象类型，需满足 void(error_code, ssl_socket) 签名
-     * @param ctx 异步 I/O 执行上下文
-     * @param token 完成令牌
-     */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, ssl_socket)>>, int> = 0>
-    void async_accept(reactor& ctx, Token&& token) {
-        async_accept(ctx, function<void(error_code, ssl_socket)>(forward<Token>(token)));
-    }
-
-    /**
-     * @brief future 异步接受
-     * @param ctx 异步 I/O 执行上下文
-     * @return 已建立 TLS 连接的 socket
-     */
-    future<ssl_socket> async_accept(reactor& ctx, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code, ssl_socket)> result(use_future);
-        async_accept(ctx, function<void(error_code, ssl_socket)>(result.get_handler()));
-        return result.get();
-    }
-
-    /**
-     * @brief detached 异步接受
-     * @param ctx 异步 I/O 执行上下文
-     */
-    void async_accept(reactor& ctx, detached_t /*unused*/) override {
-        async_accept(ctx, function<void(error_code, ssl_socket)>([](error_code, ssl_socket) {}));
-    }
-
 #ifdef NEFORCE_STANDARD_20
     /**
-     * @brief awaitable 异步接受
-     * @param ctx 异步 I/O 执行上下文
-     * @return 可协程等待的结果
+     * @brief 异步接受 TLS 客户端连接
+     * @param slot 取消槽
+     * @return 已完成 TLS 握手的 socket 或错误码
+     * @note 需要先设置有效的 SSL 上下文
      */
-    awaitable<error_code, ssl_socket> async_accept(reactor& ctx, use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code, ssl_socket)> result(use_awaitable);
-        async_accept(ctx, function<void(error_code, ssl_socket)>(result.get_handler()));
-        return result.get();
-    }
+    task<result<ssl_socket>> async_accept(cancellation_slot slot = {});
 #endif
 };
 

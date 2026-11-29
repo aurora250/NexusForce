@@ -636,7 +636,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, T&>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, T&> && !is_void_v<Func>, int> = 0>
     constexpr auto or_else(Func&& func) & {
         using Res = inner::expected_invoke_result<Func, ErrorT&>;
         static_assert(is_expected<Res>, "Func must return an expected type");
@@ -649,7 +649,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, const T&>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, const T&> && !is_void_v<Func>, int> = 0>
     constexpr auto or_else(Func&& func) const& {
         using Res = inner::expected_invoke_result<Func, const ErrorT&>;
         static_assert(is_expected<Res>, "Func must return an expected type");
@@ -662,7 +662,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, T>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, T> && !is_void_v<Func>, int> = 0>
     constexpr auto or_else(Func&& func) && {
         using Res = inner::expected_invoke_result<Func, ErrorT&&>;
         static_assert(is_expected<Res>, "Func must return an expected type");
@@ -675,7 +675,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, const T>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, const T> && !is_void_v<Func>, int> = 0>
     constexpr auto or_else(Func&& func) const&& {
         using Res = inner::expected_invoke_result<Func, const ErrorT&&>;
         static_assert(is_expected<Res>, "Func must return an expected type");
@@ -738,7 +738,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, T&>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, T&> && !is_void_v<Func>, int> = 0>
     constexpr auto transform_error(Func&& func) & {
         using Gr = inner::expected_transform_result<Func, ErrorT&>;
         using Res = expected<T, Gr>;
@@ -750,7 +750,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, const T&>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, const T&> && !is_void_v<Func>, int> = 0>
     constexpr auto transform_error(Func&& func) const& {
         using Gr = inner::expected_transform_result<Func, const ErrorT&>;
         using Res = expected<T, Gr>;
@@ -762,7 +762,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, T>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, T> && !is_void_v<Func>, int> = 0>
     constexpr auto transform_error(Func&& func) && {
         using Gr = inner::expected_transform_result<Func, ErrorT&&>;
         using Res = expected<T, Gr>;
@@ -775,7 +775,7 @@ public:
         }
     }
 
-    template <typename Func, enable_if_t<is_constructible_v<T, const T>, int> = 0>
+    template <typename Func, enable_if_t<is_constructible_v<T, const T> && !is_void_v<Func>, int> = 0>
     constexpr auto transform_error(Func&& func) const&& {
         using Gr = inner::expected_transform_result<Func, const ErrorT&&>;
         using Res = expected<T, Gr>;

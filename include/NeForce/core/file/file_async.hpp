@@ -8,7 +8,7 @@
  * 提供通过 reactor 驱动的异步文件读写操作。
  */
 
-#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
+#include "NeForce/core/async/coroutine/timer.hpp"
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/exception/error_code.hpp"
 #include "NeForce/core/file/file_constants.hpp"
@@ -81,81 +81,29 @@ public:
      */
     file_async& operator=(file_async&& other) noexcept;
 
+#ifdef NEFORCE_STANDARD_20
     /**
      * @brief 异步读取数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 输出缓冲区
-     * @param size 要读取的字节数
-     * @param handler 完成回调 void(error_code, size_type bytes_read)
-     */
-    void async_read(reactor& ctx, string& buffer, size_type size, function<void(error_code, size_type)> handler) {
-        do_async_read(ctx, buffer, size, -1, nullptr, move(handler));
-    }
-
-    /**
-     * @brief 指定偏移量异步读取数据
-     * @param ctx 异步 I/O 执行上下文
      * @param buffer 输出缓冲区
      * @param size 要读取的字节数
      * @param offset 文件偏移量，-1 使用当前位置
-     * @param handler 完成回调 void(error_code, size_type bytes_read)
-     */
-    void async_read(reactor& ctx, string& buffer, size_type size, difference_type offset,
-                    function<void(error_code, size_type)> handler) {
-        do_async_read(ctx, buffer, size, offset, nullptr, move(handler));
-    }
-
-    /**
-     * @brief 带取消槽异步读取数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 输出缓冲区
-     * @param size 要读取的字节数
      * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_type bytes_read)
+     * @return 读取字节数或错误码
      */
-    void async_read(reactor& ctx, string& buffer, size_type size, cancellation_slot& slot,
-                    function<void(error_code, size_type)> handler) {
-        do_async_read(ctx, buffer, size, -1, &slot, move(handler));
-    }
+    task<result<size_type>> async_read(string& buffer, size_type size, difference_type offset = -1,
+                                       cancellation_slot slot = {});
 
     /**
      * @brief 异步写入数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param data 要写入的数据
-     * @param size 要写入的字节数
-     * @param handler 完成回调 void(error_code, size_type bytes_written)
-     *
-     * 数据被内部拷贝，调用者可以立即释放。
-     */
-    void async_write(reactor& ctx, string data, size_type size, function<void(error_code, size_type)> handler) {
-        do_async_write(ctx, move(data), size, -1, nullptr, move(handler));
-    }
-
-    /**
-     * @brief 指定偏移量异步写入数据
-     * @param ctx 异步 I/O 执行上下文
      * @param data 要写入的数据
      * @param size 要写入的字节数
      * @param offset 文件偏移量，-1 使用当前位置
-     * @param handler 完成回调 void(error_code, size_type bytes_written)
-     */
-    void async_write(reactor& ctx, string data, size_type size, difference_type offset,
-                     function<void(error_code, size_type)> handler) {
-        do_async_write(ctx, move(data), size, offset, nullptr, move(handler));
-    }
-
-    /**
-     * @brief 带取消槽异步写入数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param data 要写入的数据
-     * @param size 要写入的字节数
      * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_type bytes_written)
+     * @return 写入字节数或错误码
      */
-    void async_write(reactor& ctx, string data, size_type size, cancellation_slot& slot,
-                     function<void(error_code, size_type)> handler) {
-        do_async_write(ctx, move(data), size, -1, &slot, move(handler));
-    }
+    task<result<size_type>> async_write(string data, size_type size, difference_type offset = -1,
+                                        cancellation_slot slot = {});
+#endif
 
     /**
      * @brief 获取原生文件句柄

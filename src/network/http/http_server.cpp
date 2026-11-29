@@ -6,6 +6,7 @@
 #include <NeForce/core/utility/scope.hpp>
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/network/http/http_server.hpp>
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/network/http/http2_connection.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
@@ -624,17 +625,20 @@ private:
         }
 
         auto self = shared_from_this();
-        socket_->async_read(*ctx_, memory_view<char>(read_buffer_.data(), read_buffer_.size()),
-                            [self](error_code ec, size_t bytes) {
-                                self->post_event([self, ec, bytes] {
-                                    if (ec || bytes == 0) {
-                                        self->close();
-                                        return;
-                                    }
-                                    self->pending_.append(self->read_buffer_.data(), bytes);
-                                    self->schedule_read();
-                                });
-                            });
+        inner::spawn_callback(ctx_->get_executor(),
+                              socket_->async_read_some(memory_view<char>(read_buffer_.data(), read_buffer_.size())),
+                              [self](result<size_t> outcome) {
+                                  const error_code ec = outcome ? error_code{} : outcome.error();
+                                  const size_t bytes = outcome ? *outcome : 0;
+                                  self->post_event([self, ec, bytes] {
+                                      if (ec || bytes == 0) {
+                                          self->close();
+                                          return;
+                                      }
+                                      self->pending_.append(self->read_buffer_.data(), bytes);
+                                      self->schedule_read();
+                                  });
+                              });
     }
 
     void process_next() {
@@ -735,22 +739,25 @@ private:
         }
 
         auto self = shared_from_this();
-        socket_->async_write(
-                *ctx_, memory_view<const char>(write_data_.data() + write_offset_, write_data_.size() - write_offset_),
-                [self](error_code ec, size_t bytes) {
-                    self->post_event([self, ec, bytes] {
-                        if (ec || bytes == 0) {
-                            self->close();
-                            return;
-                        }
-                        self->write_offset_ += bytes;
-                        if (self->write_offset_ < self->write_data_.size()) {
-                            self->write_next();
-                        } else {
-                            self->on_write_complete();
-                        }
-                    });
-                });
+        inner::spawn_callback(ctx_->get_executor(),
+                              socket_->async_write_some(memory_view<const char>(write_data_.data() + write_offset_,
+                                                                                write_data_.size() - write_offset_)),
+                              [self](result<size_t> outcome) {
+                                  const error_code ec = outcome ? error_code{} : outcome.error();
+                                  const size_t bytes = outcome ? *outcome : 0;
+                                  self->post_event([self, ec, bytes] {
+                                      if (ec || bytes == 0) {
+                                          self->close();
+                                          return;
+                                      }
+                                      self->write_offset_ += bytes;
+                                      if (self->write_offset_ < self->write_data_.size()) {
+                                          self->write_next();
+                                      } else {
+                                          self->on_write_complete();
+                                      }
+                                  });
+                              });
     }
 
     void on_write_complete() {

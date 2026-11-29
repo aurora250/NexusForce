@@ -1805,22 +1805,6 @@ future<http_client_response> http_client::request_async(http_client_request req)
     return result;
 }
 
-#ifdef NEFORCE_STANDARD_20
-awaitable<http_client_response> http_client::request_async(http_client_request req, use_awaitable_t /*unused*/) {
-    async_result<use_awaitable_t, void(http_client_response)> result(use_awaitable);
-    auto handler = result.get_handler();
-    auto state = result.awaitable_;
-    ctx_->post([this, req = move(req), handler = move(handler), state = move(state)]() mutable {
-        try {
-            handler(request(move(req)));
-        } catch (...) {
-            state->set_exception(current_exception());
-        }
-    });
-    return result.get();
-}
-#endif
-
 void http_client::close() { client_.disconnect(); }
 
 NEFORCE_END_HTTP__

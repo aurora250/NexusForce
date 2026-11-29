@@ -3,6 +3,8 @@
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/dns/dns_client.hpp>
+#include <NeForce/core/async/coroutine/timer.hpp>
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <arpa/inet.h>
@@ -532,7 +534,22 @@ namespace {
     string create_cache_key(const string_view domain, const dns_record::raw type, const dns_class qclass) {
         return domain + "_"_s + to_string(static_cast<int>(type)) + "_" + to_string(static_cast<int>(qclass));
     }
+
+    struct current_cancellation_slot {
+        cancellation_slot slot_{};
+
+        NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
+
+        template <typename Promise>
+        bool await_suspend(coroutine_handle<Promise> handle) {
+            slot_ = handle.promise().make_cancellation_slot();
+            return false;
+        }
+
+        NEFORCE_NODISCARD cancellation_slot await_resume() { return _NEFORCE move(slot_); }
+    };
 } // namespace
+
 
 void dns_client::dns_query_op::start() {
     if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
@@ -663,8 +680,88 @@ void dns_client::dns_query_op::do_cancel() {
     }
     client->ctx_->cancel_timer(timer_id_);
     client->unregister_query(query_id_);
+    tcp_cancel_.cancel(make_operation_aborted());
     handler(make_operation_aborted(), dns_query_result{});
 }
+
+
+#ifdef NEFORCE_STANDARD_20
+namespace {
+    struct tcp_exchange_state {
+        unique_ptr<tcp_socket> socket;
+        byte_vector request;
+        byte_t len_buf[2]{0, 0};
+        byte_vector response;
+        uint16_t response_len{0};
+        uint16_t query_id{0};
+        string expected_question;
+        ip_address endpoint;
+
+        ~tcp_exchange_state() {
+            if (socket && socket->is_open()) {
+                socket->close();
+            }
+        }
+    };
+
+    task<result<dns_query_result>> tcp_exchange(shared_ptr<tcp_exchange_state> state, cancellation_slot slot) {
+        state->socket = make_unique<tcp_socket>();
+        state->socket->open();
+        if (!state->socket->is_open()) {
+            co_return unexpected(make_error_code(errc::io_error));
+        }
+
+        const auto connected = co_await state->socket->async_connect(state->endpoint, slot);
+        if (!connected) {
+            co_return unexpected(connected.error());
+        }
+
+        const auto written = co_await async_write(
+                *state->socket,
+                memory_view<const char>(reinterpret_cast<const char*>(state->request.data()), state->request.size()),
+                slot);
+        if (!written) {
+            co_return unexpected(written.error());
+        }
+        if (*written != state->request.size()) {
+            co_return unexpected(make_error_code(errc::io_error));
+        }
+
+        const auto len_read = co_await async_read(
+                *state->socket, memory_view<char>(reinterpret_cast<char*>(state->len_buf), sizeof(state->len_buf)),
+                slot);
+        if (!len_read) {
+            co_return unexpected(len_read.error());
+        }
+        if (*len_read != sizeof(state->len_buf)) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+
+        state->response_len = endian::read_be16(state->len_buf);
+        if (state->response_len == 0) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+        state->response.resize(state->response_len);
+
+        const auto body_read = co_await async_read(
+                *state->socket,
+                memory_view<char>(reinterpret_cast<char*>(state->response.data()), state->response.size()), slot);
+        if (!body_read) {
+            co_return unexpected(body_read.error());
+        }
+        if (*body_read != state->response.size()) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+
+        try {
+            co_return dns_client::parse_response(state->response, state->query_id, state->expected_question.view());
+        } catch (const exception&) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+    }
+} // namespace
+#endif
+
 
 void dns_client::dns_query_op::start_tcp_fallback() {
     // Entry points:
@@ -703,102 +800,57 @@ void dns_client::dns_query_op::start_tcp_fallback() {
         return;
     }
 
-    tcp_socket_ = make_unique<tcp_socket>();
-    tcp_socket_->open();
-    if (!tcp_socket_->is_open()) {
-        finish_tcp(make_error_code(errc::io_error), dns_query_result{});
-        return;
-    }
-
+    tcp_cancel_ = cancellation_source{};
     const auto remaining_ms = time_cast<milliseconds>(deadline_ - now).count();
+    const auto budget = milliseconds(max<int64_t>(1, remaining_ms));
+
+#ifdef NEFORCE_STANDARD_20
     auto self = shared_from_this();
-    tcp_timer_id_ = client->ctx_->schedule_timer(static_cast<uint64_t>(max<int64_t>(1, remaining_ms)),
-                                                 [self]() { self->on_tcp_timeout(); });
-    tcp_socket_->async_connect(*client->ctx_, *endpoint, [self](error_code ec) { self->on_tcp_connected(ec); });
+    detach(spawn(any_executor(client->ctx_->get_executor()), self->run_tcp(budget)));
+#else
+    finish_tcp(make_error_code(errc::operation_not_permitted), dns_query_result{});
+#endif
 }
 
-void dns_client::dns_query_op::on_tcp_connected(const error_code ec) {
-    if (ec) {
-        finish_tcp(ec, dns_query_result{});
-        return;
-    }
-
-    tcp_request_buf_.resize(query_data_.size() + 2);
-    const auto len = endian::host_to_network<uint16_t>(static_cast<uint16_t>(query_data_.size()));
-    memory_copy(tcp_request_buf_.data(), &len, 2);
-    memory_copy(tcp_request_buf_.data() + 2, query_data_.data(), query_data_.size());
-
+#ifdef NEFORCE_STANDARD_20
+task<void> dns_client::dns_query_op::run_tcp(const milliseconds budget) {
     auto self = shared_from_this();
-    tcp_socket_->async_write(
-            *client->ctx_,
-            memory_view<const char>{reinterpret_cast<const char*>(tcp_request_buf_.data()), tcp_request_buf_.size()},
-            [self](error_code iec, size_t bytes) { self->on_tcp_written(iec, bytes); });
+
+    const auto endpoint = ip_address::parse(client->config_.server, client->config_.port);
+    if (!endpoint) {
+        finish_tcp(make_error_code(errc::invalid_argument), dns_query_result{});
+        co_return;
+    }
+
+    auto state = make_shared<tcp_exchange_state>();
+    state->endpoint = *endpoint;
+    state->query_id = query_id_;
+    state->expected_question = expected_question_;
+    state->request.resize(query_data_.size() + 2);
+    const auto length = endian::host_to_network<uint16_t>(static_cast<uint16_t>(query_data_.size()));
+    memory_copy(state->request.data(), &length, 2);
+    memory_copy(state->request.data() + 2, query_data_.data(), query_data_.size());
+
+    const auto slot = tcp_cancel_.signal().slot();
+    tcp_timer_id_ = client->ctx_->schedule_timer(static_cast<uint64_t>(budget.count()), [self]() mutable {
+        self->tcp_cancel_.cancel(make_error_code(errc::timed_out));
+    });
+
+    auto outcome = co_await tcp_exchange(move(state), slot);
+
+    if (tcp_timer_id_ != 0) {
+        client->ctx_->cancel_timer(tcp_timer_id_);
+        tcp_timer_id_ = 0;
+    }
+
+    if (!outcome) {
+        const auto reason = tcp_cancel_.is_cancelled() ? tcp_cancel_.reason() : outcome.error();
+        finish_tcp(reason, dns_query_result{});
+        co_return;
+    }
+    finish_tcp(error_code{}, move(*outcome));
 }
-
-void dns_client::dns_query_op::on_tcp_written(const error_code ec, const size_t /*bytes*/) {
-    if (ec) {
-        finish_tcp(ec, dns_query_result{});
-        return;
-    }
-
-    auto self = shared_from_this();
-    tcp_socket_->async_read(*client->ctx_,
-                            memory_view<char>{reinterpret_cast<char*>(tcp_len_buf_), sizeof(tcp_len_buf_)},
-                            [self](error_code iec, size_t bytes) { self->on_tcp_len_read(iec, bytes); });
-}
-
-void dns_client::dns_query_op::on_tcp_len_read(const error_code ec, const size_t bytes) {
-    if (ec) {
-        finish_tcp(ec, dns_query_result{});
-        return;
-    }
-    if (bytes != sizeof(tcp_len_buf_)) {
-        finish_tcp(make_error_code(errc::protocol_error), dns_query_result{});
-        return;
-    }
-
-    const uint16_t len = endian::read_be16(tcp_len_buf_);
-    if (len == 0) {
-        finish_tcp(make_error_code(errc::protocol_error), dns_query_result{});
-        return;
-    }
-    tcp_response_len_ = len;
-    tcp_response_buf_.resize(len);
-    tcp_response_received_ = 0;
-
-    auto self = shared_from_this();
-    tcp_socket_->async_read(
-            *client->ctx_,
-            memory_view<char>{reinterpret_cast<char*>(tcp_response_buf_.data()), tcp_response_buf_.size()},
-            [self](error_code iec, size_t n) { self->on_tcp_body_read(iec, n); });
-}
-
-void dns_client::dns_query_op::on_tcp_body_read(const error_code ec, const size_t bytes) {
-    if (ec) {
-        finish_tcp(ec, dns_query_result{});
-        return;
-    }
-
-    tcp_response_received_ += bytes;
-    if (tcp_response_received_ < tcp_response_buf_.size()) {
-        auto self = shared_from_this();
-        tcp_socket_->async_read(
-                *client->ctx_,
-                memory_view<char>{reinterpret_cast<char*>(tcp_response_buf_.data() + tcp_response_received_),
-                                  tcp_response_buf_.size() - tcp_response_received_},
-                [self](error_code iec, size_t n) { self->on_tcp_body_read(iec, n); });
-        return;
-    }
-
-    try {
-        auto result = parse_response(tcp_response_buf_, query_id_, expected_question_.view());
-        finish_tcp(error_code{}, move(result));
-    } catch (...) {
-        finish_tcp(make_error_code(errc::protocol_error), dns_query_result{});
-    }
-}
-
-void dns_client::dns_query_op::on_tcp_timeout() { finish_tcp(make_error_code(errc::timed_out), dns_query_result{}); }
+#endif
 
 void dns_client::dns_query_op::finish_tcp(const error_code ec, dns_query_result result) {
     if (tcp_finished_) {
@@ -806,11 +858,11 @@ void dns_client::dns_query_op::finish_tcp(const error_code ec, dns_query_result 
     }
     tcp_finished_ = true;
 
-    client->ctx_->cancel_timer(tcp_timer_id_);
-    client->unregister_query(query_id_);
-    if (tcp_socket_ && tcp_socket_->is_open()) {
-        tcp_socket_->close();
+    if (tcp_timer_id_ != 0) {
+        client->ctx_->cancel_timer(tcp_timer_id_);
+        tcp_timer_id_ = 0;
     }
+    client->unregister_query(query_id_);
 
     if (!ec) {
         const auto end_time = steady_clock::now();
@@ -872,7 +924,7 @@ void dns_client::stop_io() {
         pending_mutex_.unlock();
 
         for (auto const& op: tcp_ops) {
-            op->on_tcp_timeout();
+            op->tcp_cancel_.cancel(make_error_code(errc::timed_out));
         }
     }
 
@@ -1031,28 +1083,16 @@ void dns_client::ensure_io_started() {
     }
 }
 
-void dns_client::async_query(const string_view domain, const dns_record::raw type, const dns_class qclass,
-                             function<void(error_code, dns_query_result)> handler) {
-    if (domain.empty()) {
-        NEFORCE_THROW_EXCEPTION(dns_exception("Domain name cannot be empty"));
-    }
-    ensure_io_started();
-
-    const auto cache_key = create_cache_key(domain, type, qclass);
-    auto cached = check_cache(cache_key);
-    if (cached) {
-        auto h = move(handler);
-        auto res = move(*cached);
-        ctx_->post([h = move(h), res = move(res)]() mutable { h(error_code{}, move(res)); });
-        return;
-    }
-
+shared_ptr<dns_client::dns_query_op> dns_client::start_query(const string_view domain, const dns_record::raw type,
+                                                             const dns_class qclass, cancellation_slot* slot,
+                                                             function<void(error_code, dns_query_result)> handler) {
     const auto op = make_shared<dns_query_op>();
     op->client = this;
     op->domain = domain;
     op->type = type;
     op->qclass = qclass;
     op->handler = move(handler);
+    op->cancel_slot = slot;
     op->tcp_only_ = use_tcp_;
 
     if (use_tcp_) {
@@ -1060,64 +1100,37 @@ void dns_client::async_query(const string_view domain, const dns_record::raw typ
     } else {
         op->start();
     }
-}
-
-void dns_client::async_query(const string_view domain, const dns_record::raw type, const dns_class qclass,
-                             cancellation_slot& slot, function<void(error_code, dns_query_result)> handler) {
-    if (domain.empty()) {
-        NEFORCE_THROW_EXCEPTION(dns_exception("Domain name cannot be empty"));
-    }
-    ensure_io_started();
-
-    const auto cache_key = create_cache_key(domain, type, qclass);
-    auto cached = check_cache(cache_key);
-    if (cached) {
-        if (slot.is_cancelled()) {
-            handler(make_operation_aborted(), dns_query_result{});
-            return;
-        }
-        auto h = move(handler);
-        auto res = move(*cached);
-        ctx_->post([h = move(h), res = move(res)]() mutable { h(error_code{}, move(res)); });
-        return;
-    }
-
-    const auto op = make_shared<dns_query_op>();
-    op->client = this;
-    op->domain = domain;
-    op->type = type;
-    op->qclass = qclass;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->tcp_only_ = use_tcp_;
-
-    if (use_tcp_) {
-        op->start_tcp_fallback();
-    } else {
-        op->start();
-    }
-}
-
-future<dns_query_result> dns_client::async_query(const string_view domain, const dns_record::raw type,
-                                                 const dns_class qclass, use_future_t /*unused*/) {
-    async_result<use_future_t, void(error_code, dns_query_result)> result(use_future);
-    async_query(domain, type, qclass, result.get_handler());
-    auto fut = result.get();
-    return fut;
-}
-
-void dns_client::async_query(const string_view domain, const dns_record::raw type, const dns_class qclass,
-                             detached_t /*unused*/) {
-    async_query(domain, type, qclass,
-                function<void(error_code, dns_query_result)>([](error_code, dns_query_result) {}));
+    return op;
 }
 
 #ifdef NEFORCE_STANDARD_20
-awaitable<error_code, dns_query_result> dns_client::async_query(const string_view domain, const dns_record::raw type,
-                                                                const dns_class qclass, use_awaitable_t /*unused*/) {
-    async_result<use_awaitable_t, void(error_code, dns_query_result)> result(use_awaitable);
-    async_query(domain, type, qclass, result.get_handler());
-    return result.get();
+task<result<dns_query_result>> dns_client::async_query(const string domain, const dns_record::raw type,
+                                                       const dns_class qclass, cancellation_slot slot) {
+    if (domain.empty()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    if (ctx_ == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+
+    try {
+        ensure_io_started();
+    } catch (const system_exception& e) {
+        co_return unexpected(e.code());
+    }
+
+    const auto cache_key = create_cache_key(domain.view(), type, qclass);
+    if (auto cached = check_cache(cache_key)) {
+        co_return move(*cached);
+    }
+
+    if (!slot.has_slot()) {
+        slot = co_await current_cancellation_slot{};
+    }
+
+    inner::callback_awaiter<dns_query_result> wait;
+    ignore = start_query(domain.view(), type, qclass, &slot, wait.handler());
+    co_return co_await wait;
 }
 #endif
 
@@ -1125,16 +1138,33 @@ dns_query_result dns_client::query(const string_view domain, const dns_record::r
     if (domain.empty()) {
         NEFORCE_THROW_EXCEPTION(dns_exception("Domain name cannot be empty"));
     }
+    if (ctx_ == nullptr) {
+        NEFORCE_THROW_EXCEPTION(dns_exception("DNS client is not bound to a reactor"));
+    }
     ensure_io_started();
 
-    auto fut = async_query(domain, type, qclass, use_future);
+    const auto cache_key = create_cache_key(domain, type, qclass);
+    if (auto cached = check_cache(cache_key)) {
+        return move(*cached);
+    }
+
+    bool done = false;
+    error_code error{};
+    optional<dns_query_result> result;
+    const auto op = start_query(domain, type, qclass, nullptr,
+                                [&done, &error, &result](error_code ec, dns_query_result value) mutable {
+                                    done = true;
+                                    error = ec;
+                                    result = move(value);
+                                });
 
     const auto total_budget =
             static_cast<uint64_t>(config_.timeout.count()) * (static_cast<uint64_t>(max_udp_retries_) + 2);
     const auto deadline = steady_clock::now() + milliseconds(static_cast<int64_t>(total_budget));
-    while (fut.wait_for(milliseconds(0)) != future_status::ready) {
+    while (!done) {
         const auto now = steady_clock::now();
         if (now >= deadline) {
+            op->do_cancel();
             NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DNS query timed out"));
         }
         const auto remaining = time_cast<milliseconds>(deadline - now);
@@ -1142,7 +1172,13 @@ dns_query_result dns_client::query(const string_view domain, const dns_record::r
         ctx_->run_one(poll_ms);
     }
 
-    return fut.get();
+    if (error) {
+        NEFORCE_THROW_EXCEPTION(system_exception(error));
+    }
+    if (!result) {
+        NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DNS query produced no result"));
+    }
+    return move(*result);
 }
 
 vector<string> dns_client::resolve_a(const string_view domain) {
@@ -1343,41 +1379,63 @@ vector<dns_query_result> dns_client::batch_query(const vector<string>& domains, 
     if (domains.empty()) {
         return {};
     }
-
+    if (ctx_ == nullptr) {
+        NEFORCE_THROW_EXCEPTION(dns_exception("DNS client is not bound to a reactor"));
+    }
     ensure_io_started();
 
-    vector<future<dns_query_result>> futures;
-    futures.reserve(domains.size());
+    struct batch_state {
+        size_t pending{0};
+        vector<error_code> errors;
+        vector<dns_query_result> results;
 
-    for (const auto& domain: domains) {
-        futures.push_back(async_query(domain.view(), type, dns_class::internet, use_future));
+        explicit batch_state(const size_t count) :
+        pending(count),
+        errors(count),
+        results(count) {}
+    };
+
+    const auto state = make_shared<batch_state>(domains.size());
+    vector<shared_ptr<dns_query_op>> ops;
+    ops.reserve(domains.size());
+    for (size_t i = 0; i < domains.size(); ++i) {
+        ops.push_back(start_query(domains[i].view(), type, dns_class::internet, nullptr,
+                                  [state, i](error_code ec, dns_query_result result) mutable {
+                                      state->errors[i] = ec;
+                                      state->results[i] = move(result);
+                                      if (state->pending > 0) {
+                                          --state->pending;
+                                      }
+                                  }));
     }
 
     const auto total_budget =
             static_cast<uint64_t>(config_.timeout.count()) * (static_cast<uint64_t>(max_udp_retries_) + 2);
     const auto deadline = steady_clock::now() + milliseconds(total_budget);
-
-    vector<dns_query_result> results;
-    results.reserve(futures.size());
-
-    for (auto& fut: futures) {
-        while (fut.wait_for(milliseconds(0)) != future_status::ready) {
-            if (steady_clock::now() >= deadline) {
-                break;
+    while (state->pending > 0) {
+        const auto now = steady_clock::now();
+        if (now >= deadline) {
+            for (const auto& op: ops) {
+                op->do_cancel();
             }
-            const auto remaining = time_cast<milliseconds>(deadline - steady_clock::now());
-            const int poll_ms = min(static_cast<int>(remaining.count()), 100);
-            ctx_->run_one(poll_ms);
+            break;
         }
-        try {
-            results.push_back(fut.get());
-        } catch (...) {
-            dns_query_result failed_result;
-            failed_result.response_code = dns_response::server_failure;
-            results.push_back(failed_result);
-        }
+        const auto remaining = time_cast<milliseconds>(deadline - now);
+        const int poll_ms = max(0, min(static_cast<int>(remaining.count()), 100));
+        ctx_->run_one(poll_ms);
     }
 
+    vector<dns_query_result> results;
+    results.reserve(domains.size());
+    for (size_t i = 0; i < domains.size(); ++i) {
+        if (state->errors[i]) {
+            dns_query_result failed_result;
+            failed_result.response_code = dns_response::server_failure;
+            results.push_back(move(failed_result));
+        } else {
+            results.push_back(move(state->results[i]));
+        }
+    }
     return results;
 }
 

@@ -1,5 +1,3 @@
-#include <NeForce/core/async/coroutine/co_spawn.hpp>
-#include <NeForce/core/thread/stop_token.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/memory/memory_view.hpp>
 #include <NeForce/core/time/clocks.hpp>
@@ -9,6 +7,8 @@
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include "utils.hpp"
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
+#include "../unit/async_test_helper.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <ws2tcpip.h>
@@ -813,18 +813,11 @@ TEST(DnsClientIntegration, QueryAsync) {
 
         client.set_max_udp_retries(0);
 
-        auto future = client.async_query("example.com", dns_record::A, dns_class::internet, use_future);
-        const auto deadline = steady_clock::now() + milliseconds(5000);
-        while (future.wait_for(milliseconds(0)) != future_status::ready) {
-            if (steady_clock::now() >= deadline) {
-                break;
-            }
-            ioc.run_one(100);
-        }
-        ASSERT_TRUE(future.wait_for(milliseconds(0)) == future_status::ready) << "QueryAsync timed out";
-        auto result = future.get();
-        EXPECT_TRUE(result.is_success());
-        EXPECT_FALSE(result.answers.empty());
+        const auto outcome = neforce_test::run(
+                ioc, client.async_query("example.com", dns_record::A, dns_class::internet), seconds(5));
+        ASSERT_TRUE(outcome) << "QueryAsync timed out";
+        EXPECT_TRUE(outcome->is_success());
+        EXPECT_FALSE(outcome->answers.empty());
     } catch (const exception& e) {
         GTEST_SKIP() << "DNS may failed because timeout: " << e.what();
     }
@@ -1108,27 +1101,19 @@ TEST(DnsClientIntegration, AsyncQueryCallbackSucceeds) {
         reactor ioc;
         dns_client client(cfg, ioc);
 
-        bool called = false;
-        error_code ec_result;
-        dns_query_result result;
-        client.async_query("cb.example", dns_record::A, dns_class::internet, [&](error_code ec, dns_query_result r) {
-            called = true;
-            ec_result = ec;
-            result = move(r);
-        });
-
-        const auto wait_until = steady_clock::now() + seconds(3);
-        while (!called && steady_clock::now() < wait_until) {
-            ioc.run_one(100);
-        }
-        EXPECT_TRUE(called);
-        EXPECT_FALSE(ec_result);
-        EXPECT_TRUE(result.is_success());
-        if (result.answers.empty()) {
+        const auto outcome = neforce_test::run(
+                ioc, client.async_query("cb.example", dns_record::A, dns_class::internet), seconds(3));
+        EXPECT_TRUE(outcome) << "async_query returned no result";
+        if (!outcome) {
             udp_thread.join();
-            FAIL() << "async_query callback returned no answers";
+            FAIL() << "async_query failed: " << outcome.error().message().data();
         }
-        EXPECT_EQ(result.answers[0].data, "4.4.4.4");
+        EXPECT_TRUE(outcome->is_success());
+        if (outcome->answers.empty()) {
+            udp_thread.join();
+            FAIL() << "async_query returned no answers";
+        }
+        EXPECT_EQ(outcome->answers[0].data, "4.4.4.4");
     } catch (const exception& e) {
         udp_thread.join();
         FAIL() << "async_query callback failed: " << e.what();
@@ -1150,16 +1135,17 @@ TEST(DnsClientIntegration, AsyncQueryCancellationAborts) {
         reactor ioc;
         dns_client client(cfg, ioc);
 
-        stop_source source;
-        cancellation_slot slot(source.get_token());
+        cancellation_source source;
+        cancellation_slot slot(source.signal());
         int calls = 0;
         error_code ec_result;
-        client.async_query("cancel.example", dns_record::A, dns_class::internet, slot,
-                           [&](error_code ec, dns_query_result) {
-                               ++calls;
-                               ec_result = ec;
-                           });
-        source.request_stop();
+        inner::spawn_callback(ioc.get_executor(),
+                              client.async_query("cancel.example", dns_record::A, dns_class::internet, slot),
+                              [&](result<dns_query_result> outcome) {
+                                  ++calls;
+                                  ec_result = outcome ? error_code{} : outcome.error();
+                              });
+        source.cancel();
 
         EXPECT_EQ(calls, 1);
         EXPECT_EQ(ec_result, make_operation_aborted());
@@ -1183,21 +1169,16 @@ TEST(DnsClientIntegration, AsyncQueryPreCancelledSlot) {
     reactor ioc;
     dns_client client(cfg, ioc);
 
-    stop_source source;
-    source.request_stop();
-    cancellation_slot slot(source.get_token());
-    bool called = false;
-    error_code ec_result;
-    client.async_query("precancel.example", dns_record::A, dns_class::internet, slot,
-                       [&](error_code ec, dns_query_result) {
-                           called = true;
-                           ec_result = ec;
-                       });
-    EXPECT_TRUE(called);
-    EXPECT_EQ(ec_result, make_operation_aborted());
+    cancellation_source source;
+    source.cancel();
+    cancellation_slot slot(source.signal());
+    const auto outcome =
+            neforce_test::run(ioc, client.async_query("precancel.example", dns_record::A, dns_class::internet, slot));
+    ASSERT_FALSE(outcome);
+    EXPECT_EQ(outcome.error(), make_operation_aborted());
 }
 
-TEST(DnsClientIntegration, AsyncQueryDetachedCompletes) {
+TEST(DnsClientIntegration, AsyncQueryCompletes) {
     const uint16_t port = next_mock_port();
     const auto deadline = steady_clock::now() + seconds(5);
     udp_socket mock_udp = open_mock_udp(port);
@@ -1210,16 +1191,13 @@ TEST(DnsClientIntegration, AsyncQueryDetachedCompletes) {
     reactor ioc;
     dns_client client(cfg, ioc);
 
-    client.async_query("detached.example", dns_record::A, dns_class::internet, detached);
-
-    const auto wait_until = steady_clock::now() + milliseconds(500);
-    while (steady_clock::now() < wait_until) {
-        ioc.run_one(50);
-    }
+    const auto outcome = neforce_test::run(
+            ioc, client.async_query("detached.example", dns_record::A, dns_class::internet), seconds(3));
+    EXPECT_TRUE(outcome);
     udp_thread.join();
 }
 
-TEST(DnsClientIntegration, CacheHitDefersCallback) {
+TEST(DnsClientIntegration, CacheHitReturnsCachedResult) {
     const uint16_t port = next_mock_port();
     const auto deadline = steady_clock::now() + seconds(5);
     udp_socket mock_udp = open_mock_udp(port);
@@ -1239,16 +1217,10 @@ TEST(DnsClientIntegration, CacheHitDefersCallback) {
             FAIL() << "first query failed";
         }
 
-        bool called = false;
-        client.async_query("defer.example", dns_record::A, dns_class::internet,
-                           [&](error_code, dns_query_result) { called = true; });
-
-        EXPECT_FALSE(called);
-        const auto wait_until = steady_clock::now() + seconds(1);
-        while (!called && steady_clock::now() < wait_until) {
-            ioc.run_one(50);
-        }
-        EXPECT_TRUE(called);
+        const auto cached =
+                neforce_test::run(ioc, client.async_query("defer.example", dns_record::A, dns_class::internet));
+        ASSERT_TRUE(cached);
+        EXPECT_TRUE(cached->is_success());
     } catch (const exception& e) {
         udp_thread.join();
         FAIL() << "cache defer test failed: " << e.what();
@@ -1332,47 +1304,5 @@ TEST(DnsClientIntegration, RandomizeCaseDisabledAcceptsMismatch) {
 
 #ifdef NEFORCE_STANDARD_20
 
-TEST(DnsClientIntegration, AsyncQueryUseAwaitable) {
-    const uint16_t port = next_mock_port();
-    const auto deadline = steady_clock::now() + seconds(5);
-    udp_socket mock_udp = open_mock_udp(port);
-    thread udp_thread(run_mock_udp, ref(mock_udp), false, false, false, deadline);
-
-    try {
-        dns_client::config cfg;
-        cfg.server = "127.0.0.1";
-        cfg.port = ports(port);
-        cfg.timeout = milliseconds(2000);
-        reactor ioc;
-        dns_client client(cfg, ioc);
-
-        bool done = false;
-        error_code ec_result;
-        dns_query_result got;
-        co_spawn(ioc.get_executor(), [&]() -> awaitable<void> {
-            auto [ec, r] = co_await client.async_query("co.example", dns_record::A, dns_class::internet, use_awaitable);
-            ec_result = ec;
-            got = move(r);
-            done = true;
-        });
-
-        const auto wait_until = steady_clock::now() + seconds(3);
-        while (!done && steady_clock::now() < wait_until) {
-            ioc.run_one(100);
-        }
-        EXPECT_TRUE(done);
-        EXPECT_FALSE(ec_result);
-        EXPECT_TRUE(got.is_success());
-        if (got.answers.empty()) {
-            udp_thread.join();
-            FAIL() << "awaitable query returned no answers";
-        }
-        EXPECT_EQ(got.answers[0].data, "4.4.4.4");
-    } catch (const exception& e) {
-        udp_thread.join();
-        FAIL() << "awaitable query failed: " << e.what();
-    }
-    udp_thread.join();
-}
 
 #endif

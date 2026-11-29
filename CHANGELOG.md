@@ -4,6 +4,20 @@
 
 ### 🚀 New Features
 
+- 新增 `sleep_for` / `sleep_until` / `yield` 协程等待器，通过任务执行器的 `schedule_at` 定时，取消时提前恢复且不抛异常
+- 新增 `async_scope`，托管子任务、记录首个错误、`join()` 等待全部退出、`cancel()` 整体取消，析构时取消并阻塞等待
+- 新增并发组合 `when_all` / `when_any` / `timeout`，在当前执行器上并发启动子任务，失败时取消其余并等待退出
+- 新增 `sync_await`，把任意 awaitable 包装为内联任务交给 `sync_wait` 驱动
+- 新增 `channel::async_read()` / `async_write()` 协程接口，与阻塞读写共享队列，支持取消与关闭唤醒
+- 新增 `watch_process`，以任务执行器上的定时轮询等待进程退出
+- 新增 `stream` 完成契约与 `registered_buffer`，网络对象直接以协程实现该契约
+- 新增 `strand()` 工厂、`on_pool()` 线程池协程桥接、`as_future` / `from_future` / `as_callback`
+- 新增 `reactor::async_wait` / `reactor::async_submit` 协程 I/O 原语，并支持按 `reactor::options` 构造
+- 新增 `cancellation_source` / `cancellation_signal` / `cancellation_slot` / `cancellation_state`，取消原因以 `error_code` 传播
+- `task` 的 promise 注入 `await_transform`：`co_await` 子任务时把父任务的取消信号绑定给子任务，取消沿调用链向下传播
+- `task` 新增 `get_cancellation_slot()`、`cancellation_reason()`，并于协程恢复点提供 `is_cancelled()`
+- 新增统一 `task<T>`，惰性、单次、可取消，支持 `spawn`、`detach`、`sync_wait`、`try_sync_wait`、`when_all`、`retry`
+- 新增 `result<T>` 错误通道与 `NEFORCE_CO_TRY` / `NEFORCE_CO_TRYV` / `NEFORCE_CO_TRY_RECORD` / `NEFORCE_CO_TRYV_RECORD` 宏
 - 新增 `any_executor`：按值内联存储的类型擦除执行器，支持 `execute`、`schedule_at`、`running_in_this_thread`、`acquire_work`
 - 新增 `serial_executor`：包装任意执行器的串行域，FIFO、无优先级、不承诺定时精度
 - 新增 `inline_executor`：同步内联执行器，供阻塞边界的内联驱动使用
@@ -194,6 +208,12 @@
 
 ### 🔧 Improvements
 
+- `task::operator co_await()` 同时支持左值/右值任务，完成与挂起注册在同一互斥下握手，消除完成竞态
+- `task` 的冷任务在 `co_await` 时内联启动到首个挂起点，`spawn` 仍保持内联首发语义
+- `co_await` 子任务时继承父任务的执行器，使子任务内的定时/执行器相关等待可用
+- `make_task` 把返回 task 的协程闭包放入包装协程帧，避免临时闭包在子协程结束前销毁
+- `thread_pool` 去除协程依赖，删除 `as_task` / `make_task_from_future` / `submit_result::operator co_await`，执行器适配收敛到 `thread_pool_executor`
+- 任务完成发布改由线程本地完成汇点执行：无等待方时在帧挂起之后发布 `completed_`，并新增 `finishing_` 握手，消除完成与帧销毁的竞态
 - `match_result` 从 120 字节瘦身到 64 字节：捕获组位置与惰性文本合并为单个按需分配的块，无子捕获组的模式零堆分配；配套手写拷贝/移动构造与赋值，新增无捕获组的位置构造函数 `match_result(string_view, size_t, size_t)`
 - 正则引擎 VM 步数计数器寄存器化并按引用在嵌套调用间共享、单次尝试预算在进入时折算为单一比较、字节码基址提到派发循环外；必需字符预筛改为编译期生成的 256 字节「字节 → 必需类」查找表
 - `replace_all` 在替换文本不含 `$` 转义时直接追加常量，跳过每匹配一次的格式化与字符串分配
@@ -205,7 +225,7 @@
 - `match_result` 不再复制原始字符串：`find_all` / 迭代器结果以视图引用输入，捕获组按需构造
 - `replace_all` / `replace_all_callback` / `split` 改为流式匹配
 - 引擎新增起始字节位图与起始锚定分析，匹配状态与 ovector 改为线程局部复用，减少每次匹配的堆分配
-- `io_context` 更名为 `reactor`- `simd` 头文件按后端重构：`simd/<module>.hpp` 成为分发表，实现移入 `arch/<isa>/<module>.hpp` 并各自保留自身的条件编译，未覆盖的架构自动使用 `scalar/` 后端
+- `simd` 头文件按后端重构：`simd/<module>.hpp` 成为分发表，实现移入 `arch/<isa>/<module>.hpp` 并各自保留自身的条件编译，未覆盖的架构自动使用 `scalar/` 后端
 - `scalar` 后端新增 `lane_get` / `lane_set`：按字节拷贝读写任意通道，跨通道类型访问不触发严格别名规则
 - 删除 `NEXUSFORCE_USING_SSO` 选项、`NEFORCE_USING_SSO` 宏与 `basic_string` 的非 SSO 实现：`basic_string` 固定使用 SSO 布局，`sizeof` 与修饰名随之固定，消费端需要重新编译
 - 删除 `NEXUSFORCE_USING_MEMORY_POOL` 选项与 `NEFORCE_USING_MEMORY_POOL` 宏：`standard_allocator` 不再把库容器路由到内存池，默认使用 C 运行时 `operator new` / `delete`；内存池改为仅经 `pool_allocator` 显式使用，或在 `NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE` 覆盖全局 `operator new` / `delete` 时被动进入
@@ -476,6 +496,11 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `co_await task<T>` 在子任务抛出异常时未销毁子协程帧的泄漏，等待器先析构子帧再重抛异常，ASan 下 `when_all` 异常路径不再泄漏子任务、取消节点与异常对象
+- 修复定时器、`from_future` 与 `on_pool` 的挂起/完成握手竞态，完成侧可能在 `await_suspend` 返回前恢复协程并析构等待器，造成数据竞争或丢失唤醒，三者改为 pending/suspended/completed 状态裁决，并先写结果再发布完成
+- 修复 `try_sync_wait` 超时后仅 detach 而不取消任务，超时路径现在发射取消信号，等待中的 channel/定时器任务可正常完成并释放帧
+- 修复 `reactor::async_wait` 的完成/挂起竞态，完成回调可能在 `await_suspend` 判定为“无需挂起”之前恢复协程，造成同一协程双重恢复或永久挂起，等待状态改为 pending/suspended/completed/abandoned 四态 CAS 裁决，完成与挂起只有一个赢家
+- 修复 `dns_client::query()` / `batch_query()` 超时返回后挂起查询仍持有已销毁栈帧回调的问题，超时路径显式取消并注销操作，避免后续响应写入悬垂引用
 - 修复 `store_stream` / `store_stream256` / `store_stream512` / `load_stream` 在 x86 上对非对齐指针触发 `#GP`（直接崩溃）：`movntdq` / `movntdqa` 要求 16/32/64 字节对齐，此前文档只写“建议对齐”；现在对齐时仍走非临时指令，非对齐时退化为 `storeu_*` / `loadu_*`，与标量、ARM 后端语义一致
 - 修复 ARM 后端 `shift_right_bytes<16>` 无法编译：`vextq_u8` 的立即数只允许 0-15，而接口声明允许 `[0, 16]`；新增 `<16>` 特化返回全零向量，与 x86 / 标量后端一致
 - 修复 `scalar` 后端浮点通道访问：`cmpeq_f32/f64`、`cmpgt/ge/lt/le_f32/f64`、`loadu_ps/pd`、`storeu_ps/pd` 原先按字节读写浮点通道导致结果错误，改为按 `float` / `double` 通道访问

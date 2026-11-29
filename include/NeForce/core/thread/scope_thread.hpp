@@ -8,7 +8,8 @@
  * 此文件提供了作用域线程的实现，支持自动停止和清理。
  */
 
-#include "NeForce/core/thread/stop_token.hpp"
+#include "NeForce/core/async/coroutine/cancellation.hpp"
+#include "NeForce/core/thread/thread.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -27,9 +28,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * @class scope_thread
  * @brief 作用域线程类
  *
- * 提供自动停止和清理功能，在析构时会自动请求停止并等待线程结束，避免资源泄漏。
- *
- * @note 支持stop_token参数自动传递
+ * 提供自动取消和清理功能，在析构时会自动请求取消并等待线程结束，避免资源泄漏。
  */
 class scope_thread {
 public:
@@ -38,32 +37,32 @@ public:
 
 private:
     template <typename Callable, typename Object, typename... Args>
-    static constexpr bool pmf_expects_stop_token =
+    static constexpr bool pmf_expects_cancellation_slot =
             conjunction_v<is_member_function_pointer<remove_reference_t<Callable>>,
-                          is_invocable<Callable, Object, stop_token, Args...>>;
+                          is_invocable<Callable, Object, cancellation_slot, Args...>>;
 
-    stop_source stop_source_;
+    cancellation_source cancellation_source_;
     thread thread_;
 
     template <typename Callable, typename Object, typename... Args,
-              enable_if_t<pmf_expects_stop_token<Callable, Object, Args...>, int> = 0>
-    static thread create(stop_source& source, Callable func, Object&& object, Args&&... args) {
-        return thread{func, _NEFORCE forward<Object>(object), source.get_token(), _NEFORCE forward<Args>(args)...};
+              enable_if_t<pmf_expects_cancellation_slot<Callable, Object, Args...>, int> = 0>
+    static thread create(cancellation_source& source, Callable func, Object&& object, Args&&... args) {
+        return thread{func, _NEFORCE forward<Object>(object), source.signal().slot(), _NEFORCE forward<Args>(args)...};
     }
 
     template <typename Callable, typename... Args,
               enable_if_t<!is_member_function_pointer_v<remove_reference_t<Callable>> &&
-                                  is_invocable_v<decay_t<Callable>, stop_token, decay_t<Args>...>,
+                                  is_invocable_v<decay_t<Callable>, cancellation_slot, decay_t<Args>...>,
                           int> = 0>
-    static thread create(stop_source& source, Callable func, Args&&... args) {
-        return thread{_NEFORCE forward<Callable>(func), source.get_token(), _NEFORCE forward<Args>(args)...};
+    static thread create(cancellation_source& source, Callable func, Args&&... args) {
+        return thread{_NEFORCE forward<Callable>(func), source.signal().slot(), _NEFORCE forward<Args>(args)...};
     }
 
     template <typename Callable, typename... Args,
               enable_if_t<!is_member_function_pointer_v<remove_reference_t<Callable>> &&
-                                  !is_invocable_v<decay_t<Callable>, stop_token, decay_t<Args>...>,
+                                  !is_invocable_v<decay_t<Callable>, cancellation_slot, decay_t<Args>...>,
                           int> = 0>
-    static thread create(stop_source& /*unused*/, Callable func, Args&&... args) {
+    static thread create(cancellation_source& /*unused*/, Callable func, Args&&... args) {
         static_assert(is_invocable_v<decay_t<Callable>, decay_t<Args>...>,
                       "jthread arguments must be invocable after conversion to rvalues");
         return thread{_NEFORCE forward<Callable>(func), _NEFORCE forward<Args>(args)...};
@@ -84,12 +83,12 @@ public:
      * @param func 要在线程中执行的函数
      * @param args 传递给函数的参数
      *
-     * 创建新线程并开始执行。如果函数接受stop_token参数，会自动传递。
+     * 创建新线程并开始执行。如果函数接受 cancellation_slot 参数，会自动传递。
      */
     template <typename Callable, typename... Args,
               typename = enable_if_t<!is_same_v<remove_cvref_t<Callable>, scope_thread>>>
     explicit scope_thread(Callable&& func, Args&&... args) :
-    thread_{this->create(stop_source_, _NEFORCE forward<Callable>(func), _NEFORCE forward<Args>(args)...)} {}
+    thread_{this->create(cancellation_source_, _NEFORCE forward<Callable>(func), _NEFORCE forward<Args>(args)...)} {}
 
     scope_thread(const scope_thread&) = delete;            ///< 禁止拷贝构造
     scope_thread& operator=(const scope_thread&) = delete; ///< 禁止拷贝赋值
@@ -113,11 +112,11 @@ public:
     /**
      * @brief 析构函数
      *
-     * 如果线程可被等待结束，自动请求停止并等待线程结束。
+     * 如果线程可被等待结束，自动请求取消并等待线程结束。
      */
     ~scope_thread() {
         if (joinable()) {
-            request_stop();
+            cancel();
             join();
         }
     }
@@ -127,7 +126,7 @@ public:
      * @param other 要交换的scope_thread
      */
     void swap(scope_thread& other) noexcept {
-        _NEFORCE swap(stop_source_, other.stop_source_);
+        _NEFORCE swap(cancellation_source_, other.cancellation_source_);
         _NEFORCE swap(thread_, other.thread_);
     }
 
@@ -165,24 +164,29 @@ public:
     NEFORCE_NODISCARD native_handle_type native_handle() const { return thread_.native_handle(); }
 
     /**
-     * @brief 获取停止源
-     * @return 关联的stop_source
+     * @brief 获取取消源
+     * @return 关联的取消源
      */
-    NEFORCE_NODISCARD stop_source get_stop_source() noexcept { return stop_source_; }
+    NEFORCE_NODISCARD cancellation_source get_cancellation_source() const noexcept { return cancellation_source_; }
 
     /**
-     * @brief 获取停止令牌
-     * @return 关联的stop_token
+     * @brief 创建一个取消槽
+     * @return 关联到本线程取消源的新槽
      */
-    NEFORCE_NODISCARD stop_token get_stop_token() const noexcept { return stop_source_.get_token(); }
+    NEFORCE_NODISCARD cancellation_slot get_cancellation_slot() const { return cancellation_source_.signal().slot(); }
 
     /**
-     * @brief 请求线程停止
-     * @return 是否成功请求停止
+     * @brief 请求线程取消
      *
-     * 设置停止标志，线程可以通过检查stop_token来响应停止请求。
+     * 线程可以通过检查传入的取消槽来响应取消请求。
      */
-    bool request_stop() noexcept { return stop_source_.request_stop(); }
+    void cancel() noexcept { cancellation_source_.cancel(); }
+
+    /**
+     * @brief 检查是否已请求取消
+     * @return 已取消返回 true
+     */
+    NEFORCE_NODISCARD bool is_cancelled() const noexcept { return cancellation_source_.is_cancelled(); }
 };
 
 /** @} */ // Thread

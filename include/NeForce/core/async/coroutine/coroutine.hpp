@@ -9,9 +9,8 @@
  * 包括协程特征、协程句柄、暂停点定义等。
  */
 
-#include "NeForce/core/config/c++config.hpp"
+#include "NeForce/core/hash/hash.hpp"
 #ifdef NEFORCE_STANDARD_20
-#    include "NeForce/core/hash/hash.hpp"
 #    include <coroutine>
 NEFORCE_BEGIN_NAMESPACE__
 

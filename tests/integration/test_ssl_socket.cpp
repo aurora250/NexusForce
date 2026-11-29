@@ -12,6 +12,8 @@
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include "utils.hpp"
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
+#include "../unit/async_test_helper.hpp"
 #include <gtest/gtest.h>
 #include <openssl/ssl.h>
 using namespace neforce;
@@ -607,16 +609,17 @@ TEST_F(SslServerIntegration, CancelAsyncReadWrite) {
     client.set_verify_peer(false);
     ASSERT_TRUE(client.connect("127.0.0.1", server.port()));
 
-    stop_source stop_src;
-    cancellation_slot slot(stop_src.get_token());
+    cancellation_source stop_src;
+    cancellation_slot slot(stop_src.signal());
 
     bool handler_called = false;
 
     auto& ssl_sock = dynamic_cast<ssl_socket&>(client.socket());
     char buf[256];
-    ssl_sock.ssl().async_read(ctx_, {buf, sizeof(buf)}, slot, [&](error_code, size_t) { handler_called = true; });
+    inner::spawn_callback(ctx_.get_executor(), ssl_sock.ssl().async_read_some({buf, sizeof(buf)}, slot),
+                          [&](result<size_t>) { handler_called = true; });
 
-    ignore = stop_src.request_stop();
+    stop_src.cancel();
 
     auto deadline = steady_clock::now() + seconds(3);
     while (!handler_called && steady_clock::now() < deadline) {
@@ -648,39 +651,15 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
         srv.set_nonblocking(true);
         srv.prepare_server_ssl(server_ctx);
 
-        bool hs_done = false;
-        error_code hs_ec;
-        srv.async_handshake(sctx, [&](error_code e) {
-            hs_done = true;
-            hs_ec = e;
-        });
-        auto deadline = steady_clock::now() + seconds(5);
-        while (!hs_done && steady_clock::now() < deadline) {
-            sctx.run_one(100);
-        }
+        const auto handshake = neforce_test::run(sctx, srv.async_handshake(), seconds(5));
         server_ready.count_down();
 
-        if (!hs_ec) {
+        if (handshake) {
             char buf[256] = {};
-            bool rd_done = false;
-            error_code rd_ec;
-            size_t rd_n = 0;
-            srv.async_read(sctx, {buf, sizeof(buf)}, [&](error_code e, size_t n) {
-                rd_done = true;
-                rd_ec = e;
-                rd_n = n;
-            });
-            deadline = steady_clock::now() + seconds(5);
-            while (!rd_done && steady_clock::now() < deadline) {
-                sctx.run_one(100);
-            }
-            if (!rd_ec && rd_n > 0) {
-                bool wr_done = false;
-                srv.async_write(sctx, {buf, rd_n}, [&](error_code, size_t) { wr_done = true; });
-                deadline = steady_clock::now() + seconds(5);
-                while (!wr_done && steady_clock::now() < deadline) {
-                    sctx.run_one(100);
-                }
+            const auto read_n = neforce_test::run(sctx, srv.async_read_some({buf, sizeof(buf)}), seconds(5));
+            if (read_n && *read_n > 0) {
+                const auto written = neforce_test::run(sctx, async_write(srv, {buf, *read_n}), seconds(5));
+                static_cast<void>(written);
             }
         }
         srv.close();
@@ -696,48 +675,19 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
     client.set_nonblocking(true);
     client.prepare_client_ssl(client_ctx, "localhost");
 
-    bool hs_done = false;
-    error_code hs_ec;
-    client.async_handshake(ctx_, [&](error_code e) {
-        hs_done = true;
-        hs_ec = e;
-    });
-    auto deadline = steady_clock::now() + seconds(5);
-    while (!hs_done && steady_clock::now() < deadline) {
-        ctx_.run_one(100);
-    }
-    ASSERT_FALSE(hs_ec) << hs_ec.message().data();
+    const auto handshake = neforce_test::run(ctx_, client.async_handshake(), seconds(5));
+    ASSERT_TRUE(handshake) << handshake.error().message().data();
     server_ready.wait();
 
     const string msg = "async tls roundtrip";
-    bool wr_done = false;
-    error_code wr_ec;
-    client.async_write(ctx_, {msg.data(), msg.size()}, [&](error_code e, size_t) {
-        wr_done = true;
-        wr_ec = e;
-    });
-    deadline = steady_clock::now() + seconds(5);
-    while (!wr_done && steady_clock::now() < deadline) {
-        ctx_.run_one(100);
-    }
-    ASSERT_FALSE(wr_ec) << wr_ec.message().data();
+    const auto written = neforce_test::run(ctx_, async_write(client, {msg.data(), msg.size()}), seconds(5));
+    ASSERT_TRUE(written) << written.error().message().data();
 
     char buf[256] = {};
-    bool rd_done = false;
-    error_code rd_ec;
-    size_t rd_n = 0;
-    client.async_read(ctx_, {buf, sizeof(buf)}, [&](error_code e, size_t n) {
-        rd_done = true;
-        rd_ec = e;
-        rd_n = n;
-    });
-    deadline = steady_clock::now() + seconds(5);
-    while (!rd_done && steady_clock::now() < deadline) {
-        ctx_.run_one(100);
-    }
-    ASSERT_FALSE(rd_ec) << rd_ec.message().data();
-    EXPECT_EQ(rd_n, msg.size());
-    EXPECT_EQ(string_view(buf, rd_n), msg);
+    const auto rd_n = neforce_test::run(ctx_, client.async_read_some({buf, sizeof(buf)}), seconds(5));
+    ASSERT_TRUE(rd_n) << rd_n.error().message().data();
+    EXPECT_EQ(*rd_n, msg.size());
+    EXPECT_EQ(string_view(buf, *rd_n), msg);
 
     client.close();
     server_done.wait();
@@ -756,15 +706,6 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptCompletesHandshakeAndEcho) {
     auto bound = acceptor.local_endpoint();
     ASSERT_TRUE(bound.has_value());
 
-    bool acc_done = false;
-    error_code acc_ec;
-    ssl_socket accepted;
-    acceptor.async_accept(ctx_, [&](error_code e, ssl_socket s) {
-        acc_done = true;
-        acc_ec = e;
-        accepted = move(s);
-    });
-
     thread client_thread([&]() {
         ssl_context client_ctx(ssl_method::tls_client);
         client_ctx.set_verify_mode(ssl_verify::none);
@@ -779,34 +720,18 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptCompletesHandshakeAndEcho) {
         client.close();
     });
 
-    auto deadline = steady_clock::now() + seconds(8);
-    while (!acc_done && steady_clock::now() < deadline) {
-        ctx_.run_one(100);
-    }
-    ASSERT_TRUE(acc_done);
-    ASSERT_FALSE(acc_ec) << acc_ec.message().data();
-    EXPECT_TRUE(accepted.is_open());
-    EXPECT_TRUE(accepted.is_ssl());
+    auto accepted = neforce_test::run(ctx_, acceptor.async_accept(), seconds(8));
+    ASSERT_TRUE(accepted) << accepted.error().message().data();
+    EXPECT_TRUE(accepted->is_open());
+    EXPECT_TRUE(accepted->is_ssl());
 
     char buf[128] = {};
-    bool rd_done = false;
-    error_code rd_ec;
-    size_t rd_n = 0;
-    accepted.async_read(ctx_, {buf, sizeof(buf)}, [&](error_code e, size_t n) {
-        rd_done = true;
-        rd_ec = e;
-        rd_n = n;
-    });
-    deadline = steady_clock::now() + seconds(5);
-    while (!rd_done && steady_clock::now() < deadline) {
-        ctx_.run_one(100);
-    }
-    ASSERT_TRUE(rd_done);
-    ASSERT_FALSE(rd_ec) << rd_ec.message().data();
-    EXPECT_EQ(rd_n, 17u);
+    const auto rd_n = neforce_test::run(ctx_, accepted->async_read_some({buf, sizeof(buf)}), seconds(5));
+    ASSERT_TRUE(rd_n) << rd_n.error().message().data();
+    EXPECT_EQ(*rd_n, 17u);
     EXPECT_EQ(string_view(buf, 16), "async_accept_msg");
 
-    accepted.close();
+    accepted->close();
     client_thread.join();
     acceptor.close();
 }
@@ -819,19 +744,13 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptPreCancelledSlotAborts) {
     acceptor.set_ssl_context(ctx.clone());
     acceptor.open(ip_address::loopback());
 
-    stop_source stop_src;
-    cancellation_slot slot(stop_src.get_token());
-    ignore = stop_src.request_stop();
+    cancellation_source stop_src;
+    cancellation_slot slot(stop_src.signal());
+    stop_src.cancel();
 
-    bool handler_called = false;
-    error_code ec;
-    acceptor.async_accept(ctx_, slot, [&](error_code e, ssl_socket) {
-        handler_called = true;
-        ec = e;
-    });
-
-    EXPECT_TRUE(handler_called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ctx_, acceptor.async_accept(slot));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
     acceptor.close();
 }
 
@@ -871,20 +790,14 @@ TEST_F(SslClientIntegration, AsyncConnectEstablishesTls) {
     auto endpoint = ip_address::parse("127.0.0.1", bound->port());
     ASSERT_TRUE(endpoint.has_value());
 
-    bool done = false;
-    error_code ec;
-    client.async_connect(ctx_, *endpoint, [&](error_code e) {
-        done = true;
-        ec = e;
-    });
-    auto deadline = steady_clock::now() + seconds(8);
-    while (!done && steady_clock::now() < deadline) {
-        ctx_.run_one(100);
-    }
-    ASSERT_TRUE(done);
-    ASSERT_FALSE(ec) << ec.message().data();
+    const auto connected = neforce_test::run(ctx_, client.async_connect(*endpoint), seconds(8));
+    ASSERT_TRUE(connected) << connected.error().message().data();
     EXPECT_TRUE(client.is_connected());
     EXPECT_TRUE(client.is_ssl_initialized());
+
+    // The coroutine handshake leaves the socket non-blocking; the blocking exchange below
+    // needs blocking mode back.
+    client.socket().set_nonblocking(false);
 
     const char* msg = "async ssl_client connect";
     EXPECT_TRUE(client.send_all(msg, 24));

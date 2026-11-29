@@ -6,6 +6,7 @@
 #include <NeForce/network/socket_base.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
+#include "async_test_helper.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <unistd.h>
@@ -667,15 +668,9 @@ TEST_F(IcmpSocketTest, AsyncPingInvalidIpDeliversError) {
     reactor ioc;
     icmp_socket sock;
     ip_address invalid;
-    bool called = false;
-    error_code ec;
-    sock.async_ping(ioc, invalid, milliseconds(100), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        called = true;
-        ec = e;
-        EXPECT_FALSE(r.success);
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(invalid, milliseconds(100)));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(IcmpSocketTest, AsyncPingIpv6DeliversError) {
@@ -683,30 +678,18 @@ TEST_F(IcmpSocketTest, AsyncPingIpv6DeliversError) {
     icmp_socket sock;
     auto ip = ip_address::parse("::1", ports::undef);
     ASSERT_TRUE(ip.has_value());
-    bool called = false;
-    error_code ec;
-    sock.async_ping(ioc, *ip, milliseconds(100), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        called = true;
-        ec = e;
-        EXPECT_FALSE(r.success);
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(*ip, milliseconds(100)));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(IcmpSocketTest, AsyncPingUnopenedSocketDeliversError) {
     reactor ioc;
     icmp_socket sock;
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
-    bool called = false;
-    error_code ec;
-    sock.async_ping(ioc, dest, milliseconds(100), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        called = true;
-        ec = e;
-        EXPECT_FALSE(r.success);
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(dest, milliseconds(100)));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(IcmpSocketTest, AsyncPingLoopbackSucceeds) {
@@ -717,23 +700,10 @@ TEST_F(IcmpSocketTest, AsyncPingLoopbackSucceeds) {
     icmp_socket sock;
     sock.open();
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
-    bool done = false;
-    error_code ec;
-    icmp_socket::ping_result out;
-    sock.async_ping(ioc, dest, milliseconds(1000), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        done = true;
-        ec = e;
-        out = r;
-    });
-    auto deadline = steady_clock::now() + seconds(3);
-    while (!done && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(done);
-    if (done) {
-        EXPECT_TRUE(out.success);
-        EXPECT_GE(out.rtt.count(), 0);
-    }
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
+    ASSERT_TRUE(outcome);
+    EXPECT_TRUE(outcome->success);
+    EXPECT_GE(outcome->rtt.count(), 0);
 }
 
 TEST_F(IcmpSocketTest, AsyncPingTimeoutReportsUnsuccessful) {
@@ -745,18 +715,9 @@ TEST_F(IcmpSocketTest, AsyncPingTimeoutReportsUnsuccessful) {
     sock.open();
     auto dest = ip_address::parse("192.0.2.1", ports::undef);
     ASSERT_TRUE(dest.has_value());
-    bool done = false;
-    icmp_socket::ping_result out;
-    sock.async_ping(ioc, *dest, milliseconds(200), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        done = true;
-        out = r;
-    });
-    auto deadline = steady_clock::now() + seconds(3);
-    while (!done && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(done);
-    EXPECT_FALSE(out.success);
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
+    ASSERT_TRUE(outcome);
+    EXPECT_FALSE(outcome->success);
 }
 
 TEST_F(IcmpSocketTest, ChecksumProducesValidResult) {
@@ -846,14 +807,10 @@ TEST_F(SmtpSocketTest, AsyncConnectInvalidAddressDeliversError) {
     reactor ioc;
     smtp_socket smtp;
     ip_address invalid;
-    bool called = false;
-    error_code ec;
-    smtp.async_connect(ioc, invalid, "localhost", smtp_socket::tls_mode::none, nullptr, "", [&](error_code e) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome =
+            neforce_test::run(ioc, smtp.async_connect(invalid, "localhost", smtp_socket::tls_mode::none, nullptr, ""));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());
 }
 
@@ -887,28 +844,9 @@ TEST_F(SmtpSocketTest, AsyncConnectRefusedPortDeliversError) {
 
     reactor ioc;
     smtp_socket smtp;
-    bool called = false;
-    error_code ec;
-    smtp.async_connect(ioc, addr, "localhost", smtp_socket::tls_mode::none, nullptr, "", [&](error_code e) {
-        called = true;
-        ec = e;
-    });
-    auto deadline = steady_clock::now() + seconds(3);
-    while (!called && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(called);
-    if (!ec) {
-        GTEST_SKIP() << "Port became accepting between probe and async connect";
-    }
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(
+            ioc, smtp.async_connect(addr, "localhost", smtp_socket::tls_mode::none, nullptr, ""), seconds(3));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());
-}
-
-TEST_F(SmtpSocketTest, AsyncConnectUseFutureTokenCompiles) {
-    reactor ioc;
-    smtp_socket smtp;
-    auto addr = ip_address::loopback(ports(9u), ip_family::inet4);
-    auto fut = smtp.async_connect(ioc, addr, "localhost", smtp_socket::tls_mode::none, nullptr, "", use_future);
-    EXPECT_TRUE(fut.valid());
 }

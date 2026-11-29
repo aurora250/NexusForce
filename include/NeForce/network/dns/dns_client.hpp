@@ -9,12 +9,12 @@
  * 支持UDP和TCP协议，提供同步和异步查询接口。
  */
 
-#include "NeForce/core/async/coroutine/cancellation_slot.hpp"
+#include "NeForce/core/async/coroutine/cancellation.hpp"
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/async/future/future.hpp"
 #include "NeForce/core/async/future/promise.hpp"
-#include "NeForce/core/async/future/use_awaitable.hpp"
 #include "NeForce/core/container/flat_unordered_map.hpp"
+#include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/weak_ptr.hpp"
 #include "NeForce/core/sync/shared_mutex.hpp"
 #include "NeForce/core/time/clocks.hpp"
@@ -87,15 +87,10 @@ private:
         milliseconds timeout_{5000};        ///< 单轮查询超时（自客户端配置复制）
         steady_clock::time_point deadline_; ///< 查询总预算截止时间（含UDP重试与TCP回退）
 
-        unique_ptr<tcp_socket> tcp_socket_; ///< TCP回退socket（异步状态机）
-        byte_vector tcp_request_buf_;       ///< 2字节长度前缀+查询报文
-        byte_t tcp_len_buf_[2]{0, 0};       ///< 响应长度缓冲区
-        uint16_t tcp_response_len_{0};      ///< 响应长度（网络序解码后）
-        byte_vector tcp_response_buf_;      ///< 响应缓冲区
-        size_t tcp_response_received_{0};   ///< 已接收的响应字节数
-        size_t tcp_timer_id_{0};            ///< TCP阶段超时定时器ID
-        bool tcp_finished_{false};          ///< TCP回退是否已完成（防定时器竞态重复完成）
-        bool tcp_only_{false};              ///< 强制TCP模式（不处理UDP响应）
+        size_t tcp_timer_id_{0};         ///< TCP阶段超时定时器ID
+        bool tcp_finished_{false};       ///< TCP回退是否已完成
+        bool tcp_only_{false};           ///< 强制TCP模式
+        cancellation_source tcp_cancel_; ///< TCP阶段取消源
 
         void start();
         void retry_udp();
@@ -103,12 +98,10 @@ private:
         void on_timeout();
         void do_cancel();
         void start_tcp_fallback();
-        void on_tcp_connected(error_code ec);
-        void on_tcp_written(error_code ec, size_t bytes);
-        void on_tcp_len_read(error_code ec, size_t bytes);
-        void on_tcp_body_read(error_code ec, size_t bytes);
-        void on_tcp_timeout();
         void finish_tcp(error_code ec, dns_query_result result);
+#ifdef NEFORCE_STANDARD_20
+        task<void> run_tcp(milliseconds budget);
+#endif
     };
 
     struct pending_entry {
@@ -167,6 +160,10 @@ private:
 
     optional<dns_query_result> check_cache(const string& key);
     void update_cache(const string& key, const dns_query_result& result);
+
+    NEFORCE_NODISCARD shared_ptr<dns_query_op> start_query(string_view domain, dns_record::raw type, dns_class qclass,
+                                                           cancellation_slot* slot,
+                                                           function<void(error_code, dns_query_result)> handler);
 
 public:
     /**
@@ -286,68 +283,17 @@ public:
     dns_query_result query(string_view domain, dns_record::raw type = dns_record::A,
                            dns_class qclass = dns_class::internet);
 
+#ifdef NEFORCE_STANDARD_20
     /**
-     * @brief 回调异步DNS查询
-     * @param domain 域名
-     * @param type 记录类型
-     * @param qclass 查询类
-     * @param handler 完成回调 void(error_code, dns_query_result)
-     */
-    void async_query(string_view domain, dns_record::raw type, dns_class qclass,
-                     function<void(error_code, dns_query_result)> handler);
-
-    /**
-     * @brief 取消槽异步DNS查询
+     * @brief 异步DNS查询
      * @param domain 域名
      * @param type 记录类型
      * @param qclass 查询类
      * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, dns_query_result)
+     * @return 查询结果或错误码
      */
-    void async_query(string_view domain, dns_record::raw type, dns_class qclass, cancellation_slot& slot,
-                     function<void(error_code, dns_query_result)> handler);
-
-    /**
-     * @brief 完成令牌异步DNS查询
-     * @tparam Token 完成令牌类型（use_future / detached / use_awaitable / 任意可调用对象）
-     * @param domain 域名
-     * @param type 记录类型
-     * @param qclass 查询类
-     * @param token 完成令牌
-     */
-    template <typename Token,
-              enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code, dns_query_result)>>, int> = 0>
-    void async_query(string_view domain, dns_record::raw type, dns_class qclass, Token&& token) {
-        async_query(domain, type, qclass, function<void(error_code, dns_query_result)>(forward<Token>(token)));
-    }
-
-    /**
-     * @brief future 异步DNS查询
-     * @param domain 域名
-     * @param type 记录类型
-     * @param qclass 查询类
-     * @return future<dns_query_result> 异步查询结果
-     */
-    future<dns_query_result> async_query(string_view domain, dns_record::raw type, dns_class qclass, use_future_t);
-
-    /**
-     * @brief detached 异步DNS查询
-     * @param domain 域名
-     * @param type 记录类型
-     * @param qclass 查询类
-     */
-    void async_query(string_view domain, dns_record::raw type, dns_class qclass, detached_t);
-
-#ifdef NEFORCE_STANDARD_20
-    /**
-     * @brief awaitable 异步DNS查询
-     * @param domain 域名
-     * @param type 记录类型
-     * @param qclass 查询类
-     * @return awaitable<dns_query_result> 可协程等待的结果
-     */
-    awaitable<error_code, dns_query_result> async_query(string_view domain, dns_record::raw type, dns_class qclass,
-                                                        use_awaitable_t);
+    task<result<dns_query_result>> async_query(string domain, dns_record::raw type = dns_record::A,
+                                               dns_class qclass = dns_class::internet, cancellation_slot slot = {});
 #endif
 
     /**
@@ -447,34 +393,6 @@ public:
      */
     static dns_query_result parse_response(const byte_vector& response, uint16_t expected_id = 0,
                                            string_view expected_question = {});
-};
-
-
-NEFORCE_BEGIN_INNER__
-
-template <>
-struct future_handler<error_code, dns_query_result> {
-    shared_ptr<promise<dns_query_result>> promise_;
-
-    void operator()(error_code ec, dns_query_result result) {
-        if (ec) {
-            promise_->set_exception(make_exception_ptr(system_exception(ec)));
-        } else {
-            promise_->set_value(move(result));
-        }
-    }
-};
-
-NEFORCE_END_INNER__
-
-template <>
-struct async_result<use_future_t, void(error_code, dns_query_result)> {
-    using handler_type = inner::future_handler<error_code, dns_query_result>;
-    using return_type = future<dns_query_result>;
-    handler_type handler_;
-    explicit async_result(use_future_t /*unused*/) { handler_.promise_ = make_shared<promise<dns_query_result>>(); }
-    handler_type get_handler() { return handler_; }
-    return_type get() { return handler_.promise_->get_future(); }
 };
 
 /** @} */ // DNS

@@ -40,7 +40,7 @@ namespace {
             case ::MYSQL_TYPE_ENUM:
                 return 512;
             default:
-                return MEMORY_BIG_ALLOC_THRESHHOLD;
+                return memory_big_alloc_threshhold;
         }
     }
 } // namespace

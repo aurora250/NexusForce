@@ -161,7 +161,7 @@ string pipe::read_available() {
     }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    constexpr ::DWORD buffer_size = MEMORY_BIG_ALLOC_THRESHHOLD;
+    constexpr ::DWORD buffer_size = memory_big_alloc_threshhold;
     char buffer[buffer_size];
     ::DWORD bytes_read = 0;
 
@@ -185,7 +185,7 @@ string pipe::read_available() {
     }
 #else
 
-    char buffer[MEMORY_BIG_ALLOC_THRESHHOLD];
+    char buffer[memory_big_alloc_threshhold];
     const int flags = ::fcntl(handles_[0], F_GETFL, 0);
     ::fcntl(handles_[0], F_SETFL, flags | O_NONBLOCK);
 

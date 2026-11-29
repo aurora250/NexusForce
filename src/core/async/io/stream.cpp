@@ -1,157 +1,97 @@
 #include <NeForce/core/async/io/stream.hpp>
 NEFORCE_BEGIN_NAMESPACE__
+#ifdef NEFORCE_STANDARD_20
 
-namespace {
-    struct sg_read_state : enable_shared_from_this<sg_read_state> {
-        async_stream* self;
-        reactor* ctx;
-        mutable_buffers* bufs;
-        size_t index{0};
-        size_t offset{0};
-        size_t total{0};
-        function<void(error_code, size_t)> handler;
-
-        void start() { do_read(); }
-
-        void do_read() {
-            if (index >= bufs->size()) {
-                handler(error_code{}, total);
-                return;
-            }
-            const memory_view<char> view((*bufs)[index].data() + offset, (*bufs)[index].size() - offset);
-            auto keep_alive = shared_from_this();
-            self->async_read(*ctx, view, [keep_alive](error_code ec, size_t n) { keep_alive->on_read(ec, n); });
+task<result<size_t>> async_read(stream& s, memory_view<char> buffer, cancellation_slot slot) {
+    size_t total = 0;
+    while (total < buffer.size()) {
+        const auto read =
+                co_await s.async_read_some(memory_view<char>(buffer.data() + total, buffer.size() - total), slot);
+        if (!read) {
+            co_return unexpected(read.error());
         }
-
-        void on_read(error_code ec, size_t n) {
-            if (ec) {
-                handler(ec, total);
-                return;
-            }
-            total += n;
-            offset += n;
-            if (offset >= (*bufs)[index].size()) {
-                ++index;
-                offset = 0;
-            }
-            if (n == 0 || index >= bufs->size()) {
-                handler(error_code{}, total);
-            } else {
-                do_read();
-            }
+        if (*read == 0) {
+            co_return total;
         }
-    };
-
-    struct sg_write_state : enable_shared_from_this<sg_write_state> {
-        async_stream* self;
-        reactor* ctx;
-        const_buffers* bufs;
-        size_t index{0};
-        size_t offset{0};
-        size_t total{0};
-        function<void(error_code, size_t)> handler;
-
-        void start() { do_write(); }
-
-        void do_write() {
-            if (index >= bufs->size()) {
-                handler(error_code{}, total);
-                return;
-            }
-            const memory_view<const char> view((*bufs)[index].data() + offset, (*bufs)[index].size() - offset);
-            auto keep_alive = shared_from_this();
-            self->async_write(*ctx, view, [keep_alive](error_code ec, size_t n) { keep_alive->on_write(ec, n); });
-        }
-
-        void on_write(error_code ec, size_t n) {
-            if (ec) {
-                handler(ec, total);
-                return;
-            }
-            total += n;
-            offset += n;
-            if (offset >= (*bufs)[index].size()) {
-                ++index;
-                offset = 0;
-            }
-            if (index >= bufs->size()) {
-                handler(error_code{}, total);
-            } else {
-                do_write();
-            }
-        }
-    };
-} // namespace
-
-
-void async_stream::async_read(reactor& ctx, mutable_buffers& bufs, function<void(error_code, size_t)> handler) {
-    const auto state = make_shared<sg_read_state>();
-    state->self = this;
-    state->ctx = &ctx;
-    state->bufs = &bufs;
-    state->handler = move(handler);
-    state->start();
+        total += *read;
+    }
+    co_return total;
 }
 
-void async_stream::async_write(reactor& ctx, const_buffers& bufs, function<void(error_code, size_t)> handler) {
-    const auto state = make_shared<sg_write_state>();
-    state->self = this;
-    state->ctx = &ctx;
-    state->bufs = &bufs;
-    state->handler = move(handler);
-    state->start();
+task<result<size_t>> async_read(stream& s, memory_view<char> buffer) {
+    co_return co_await async_read(s, buffer, cancellation_slot{});
 }
 
-void async_stream::async_read(reactor& ctx, dynamic_buffer& buf, size_t n, function<void(error_code, size_t)> handler) {
+task<result<size_t>> async_read(stream& s, mutable_buffers& bufs, cancellation_slot slot) {
+    size_t total = 0;
+    for (size_t i = 0; i < bufs.size(); ++i) {
+        const auto& buffer = bufs[i];
+        const auto read = co_await async_read(s, memory_view<char>(buffer.data(), buffer.size()), slot);
+        if (!read) {
+            co_return unexpected(read.error());
+        }
+        total += *read;
+        if (*read < buffer.size()) {
+            co_return total;
+        }
+    }
+    co_return total;
+}
+
+task<result<size_t>> async_read(stream& s, mutable_buffers& bufs) {
+    co_return co_await async_read(s, bufs, cancellation_slot{});
+}
+
+task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, const size_t n, cancellation_slot slot) {
     auto region = buf.prepare(n);
-    async_read(ctx, region, [&buf, h = move(handler)](error_code ec, size_t bytes) mutable {
-        if (!ec) {
-            buf.commit(bytes);
-        }
-        h(ec, bytes);
-    });
+    const auto read = co_await async_read(s, region, slot);
+    if (!read) {
+        co_return unexpected(read.error());
+    }
+    buf.commit(*read);
+    co_return *read;
 }
 
-void async_with_timeout(reactor& ctx, const uint64_t timeout_ms,
-                        function<void(cancellation_slot&, function<void(error_code, size_t)>)> start,
-                        function<void(error_code, size_t)> handler) {
-
-    using result_handler = function<void(error_code, size_t)>;
-
-    struct state {
-        reactor* ctx{nullptr};
-        stop_source source;
-        unique_ptr<cancellation_slot> slot;
-        size_t timer_id{0};
-        bool timed_out{false};
-        bool completed{false};
-        result_handler handler;
-    };
-
-    auto shared = make_shared<state>();
-    shared->ctx = &ctx;
-    shared->slot = make_unique<cancellation_slot>(shared->source.get_token());
-    shared->handler = move(handler);
-
-    shared->timer_id = ctx.schedule_timer(timeout_ms, [shared] {
-        shared->timed_out = true;
-        shared->source.request_stop();
-    });
-
-    start(*shared->slot, result_handler([shared](const error_code ec, const size_t bytes) {
-        if (shared->completed) {
-            return;
-        }
-        shared->completed = true;
-        shared->ctx->cancel_timer(shared->timer_id);
-        shared->ctx->schedule_timer(0, [shared] { shared->slot->clear(); });
-
-        error_code result = ec;
-        if (shared->timed_out) {
-            result = error_code(static_cast<int>(errc::timed_out), error_category::system());
-        }
-        shared->handler(result, bytes);
-    }));
+task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, const size_t n) {
+    co_return co_await async_read(s, buf, n, cancellation_slot{});
 }
 
+task<result<size_t>> async_write(stream& s, memory_view<const char> buffer, cancellation_slot slot) {
+    size_t total = 0;
+    while (total < buffer.size()) {
+        const auto written = co_await s.async_write_some(
+                memory_view<const char>(buffer.data() + total, buffer.size() - total), slot);
+        if (!written) {
+            co_return unexpected(written.error());
+        }
+        if (*written == 0) {
+            co_return total;
+        }
+        total += *written;
+    }
+    co_return total;
+}
+
+task<result<size_t>> async_write(stream& s, memory_view<const char> buffer) {
+    co_return co_await async_write(s, buffer, cancellation_slot{});
+}
+
+task<result<size_t>> async_write(stream& s, const_buffers& bufs, cancellation_slot slot) {
+    size_t total = 0;
+    for (size_t i = 0; i < bufs.size(); ++i) {
+        const auto& buffer = bufs[i];
+        const auto written = co_await async_write(s, memory_view<const char>(buffer.data(), buffer.size()), slot);
+        if (!written) {
+            co_return unexpected(written.error());
+        }
+        total += *written;
+    }
+    co_return total;
+}
+
+task<result<size_t>> async_write(stream& s, const_buffers& bufs) {
+    co_return co_await async_write(s, bufs, cancellation_slot{});
+}
+
+#endif
 NEFORCE_END_NAMESPACE__

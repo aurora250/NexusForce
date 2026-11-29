@@ -1103,4 +1103,11 @@
 
 /** @} */ // TypeRangeMacros
 
+
+#ifndef NEFORCE_CONCAT
+#    define NEFORCE_DETAIL_CONCAT_IMPL(a, b) a##b
+#    define NEFORCE_CONCAT(a, b) NEFORCE_DETAIL_CONCAT_IMPL(a, b)
+#endif
+
+
 #endif // NEFORCE_CORE_CONFIG_CPPCONFIG_HPP__

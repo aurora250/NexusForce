@@ -144,64 +144,44 @@ public:
      */
     void prepare_client_ssl(const ssl_context& ctx, const string& hostname = "");
 
-    /**
-     * @brief 异步执行 SSL/TLS 握手
-     * @param ctx 异步 I/O 执行上下文
-     * @param handler 完成回调 void(error_code)
-     * @note 需要先完成 SSL 准备
-     */
-    void async_handshake(reactor& ctx, function<void(error_code)> handler);
-
-    /**
-     * @brief 带取消槽的异步执行 SSL/TLS 握手
-     * @param ctx 异步 I/O 执行上下文
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code)
-     * @note 需要先完成 SSL 准备
-     */
-    void async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler);
-
-    /**
-     * @brief 可调用对象的异步握手
-     * @tparam Token 可调用对象类型，需满足 void(error_code) 签名
-     * @param ctx 异步 I/O 执行上下文
-     * @param token 完成令牌
-     */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_handshake(reactor& ctx, Token&& token) {
-        async_handshake(ctx, function<void(error_code)>(forward<Token>(token)));
-    }
-
-    /**
-     * @brief future 异步握手
-     * @param ctx 异步 I/O 执行上下文
-     * @return 异步操作结果
-     */
-    future<void> async_handshake(reactor& ctx, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code)> result(use_future);
-        async_handshake(ctx, function<void(error_code)>(result.get_handler()));
-        return result.get();
-    }
-
-    /**
-     * @brief detached 异步握手
-     * @param ctx 异步 I/O 执行上下文
-     */
-    void async_handshake(reactor& ctx, detached_t /*unused*/) {
-        async_handshake(ctx, function<void(error_code)>([](error_code) {}));
-    }
-
 #ifdef NEFORCE_STANDARD_20
     /**
-     * @brief awaitable 异步握手
-     * @param ctx 异步 I/O 执行上下文
-     * @return 可协程等待的结果
+     * @brief 异步执行 SSL/TLS 握手
+     * @param slot 取消槽
+     * @return 握手成功返回空，失败返回错误码
+     * @note 需要先完成 SSL 准备
      */
-    awaitable<error_code> async_handshake(reactor& ctx, use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code)> result(use_awaitable);
-        async_handshake(ctx, function<void(error_code)>(result.get_handler()));
-        return result.get();
-    }
+    task<result<void>> async_handshake(cancellation_slot slot = {});
+
+    /**
+     * @brief 异步读取一次
+     * @param buffer 接收缓冲区
+     * @param slot 取消槽
+     * @return 读取字节数或错误码
+     */
+    task<result<size_t>> async_read_some(memory_view<char> buffer, cancellation_slot slot = {}) override;
+
+    /**
+     * @brief 异步写入一次
+     * @param buffer 发送缓冲区
+     * @param slot 取消槽
+     * @return 写入字节数或错误码
+     */
+    task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot slot = {}) override;
+
+    /**
+     * @brief 获取完成模型
+     * @return SSL 数据走就绪模型，始终返回 readiness
+     */
+    NEFORCE_NODISCARD io_model model() const noexcept override;
+
+    /**
+     * @brief 从注册缓冲槽读取解密数据
+     * @param buffer 注册缓冲区
+     * @param slot 取消槽
+     * @return 读取字节数或错误码
+     */
+    task<result<size_t>> read_into(registered_buffer& buffer, cancellation_slot slot = {}) override;
 #endif
 
     /**
@@ -233,42 +213,6 @@ public:
      * @throws ssl_exception 接收失败时抛出
      */
     ssize_t receive(memory_view<char> buffer, int flags = 0) override;
-
-    /**
-     * @brief 异步读取解密数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 带取消槽的异步读取解密数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 接收缓冲区
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                    function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 异步写入加密数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) override;
-
-    /**
-     * @brief 带取消槽的异步写入加密数据
-     * @param ctx 异步 I/O 执行上下文
-     * @param buffer 发送缓冲区
-     * @param slot 取消槽
-     * @param handler 完成回调 void(error_code, size_t bytes_transferred)
-     */
-    void async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
-                     function<void(error_code, size_t)> handler) override;
 
     /**
      * @brief 关闭SSL连接和底层socket
@@ -318,33 +262,6 @@ public:
         }
         return *ssl_;
     }
-};
-
-NEFORCE_BEGIN_INNER__
-
-template <>
-struct future_handler<error_code, ssl_socket> {
-    shared_ptr<promise<ssl_socket>> promise_;
-
-    void operator()(error_code ec, ssl_socket sock) {
-        if (ec) {
-            promise_->set_exception(_NEFORCE make_exception_ptr(system_exception(ec)));
-        } else {
-            promise_->set_value(move(sock));
-        }
-    }
-};
-
-NEFORCE_END_INNER__
-
-template <>
-struct async_result<use_future_t, void(error_code, ssl_socket)> {
-    using handler_type = inner::future_handler<error_code, ssl_socket>;
-    using return_type = future<ssl_socket>;
-    handler_type handler_;
-    explicit async_result(use_future_t /*unused*/) { handler_.promise_ = make_shared<promise<ssl_socket>>(); }
-    handler_type get_handler() { return handler_; }
-    return_type get() { return handler_.promise_->get_future(); }
 };
 
 /** @} */ // SSL/TLS

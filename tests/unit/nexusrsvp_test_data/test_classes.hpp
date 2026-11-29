@@ -1,7 +1,7 @@
 #ifndef NEXUSFORCE_TEST_NEXUSRSVP_CLASSES_HPP__
 #define NEXUSFORCE_TEST_NEXUSRSVP_CLASSES_HPP__
 #include <NeForce/core/string/string.hpp>
-#include <NeForce/core/async/signals.hpp>
+#include <NeForce/core/functional/signals.hpp>
 #include <NeForce/core/reflect/reflect_macros.hpp>
 
 using namespace neforce;

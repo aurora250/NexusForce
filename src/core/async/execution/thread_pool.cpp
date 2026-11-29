@@ -259,9 +259,9 @@ void worker_context::reset() noexcept {
     idle_counted = false;
 }
 
-size_t thread_pool::max_thread_threshhold() noexcept {
-    static size_t max_threshhold = sysinfo::instance().get_system_info().processor_numbers;
-    return max_threshhold;
+size_t thread_pool::max_thread_threshold() noexcept {
+    static size_t max_threshold = sysinfo::instance().get_system_info().processor_numbers;
+    return max_threshold;
 }
 
 string thread_pool::pool_statistics::to_string() const {
@@ -563,7 +563,7 @@ size_t thread_pool::acquire_slot() {
         }
     }
 
-    if (worker_slots_.size() >= thread_threshhold_) {
+    if (worker_slots_.size() >= thread_threshold_) {
         return numeric_traits<size_t>::max();
     }
 
@@ -623,7 +623,7 @@ bool thread_pool::dispatch_task(task_type&& job, const priority_type priority, c
     }
 
     const uint32_t pending_before = pending_tasks_.fetch_add(1, memory_order_acq_rel);
-    if (global_queue_ == nullptr || pending_before >= task_threshhold_ || !global_queue_->enqueue(move(job))) {
+    if (global_queue_ == nullptr || pending_before >= task_threshold_ || !global_queue_->enqueue(move(job))) {
         pending_tasks_.fetch_sub(1, memory_order_acq_rel);
         return false;
     }
@@ -882,11 +882,11 @@ void thread_pool::scaler_function() {
         // with a slack, so the pool does not oscillate around the balance point.
         // A large backlog ramps several workers per tick instead of one, which is
         // what keeps cached mode competitive with a fixed pool under a burst.
-        if (pending > attached && attached < thread_threshhold_) {
+        if (pending > attached && attached < thread_threshold_) {
             uint32_t step = pending / (attached == 0U ? 1U : attached);
             step = step == 0U ? 1U : min(step, static_cast<uint32_t>(4));
             for (uint32_t i = 0; i < step; ++i) {
-                if (attached_workers_.load(memory_order_acquire) >= thread_threshhold_) {
+                if (attached_workers_.load(memory_order_acquire) >= thread_threshold_) {
                     break;
                 }
                 spawn_worker();
@@ -946,9 +946,9 @@ thread_pool::pool_statistics thread_pool::statistics_unsafe() const {
 
 thread_pool::thread_pool() :
 timer_(make_unique<timer_scheduler>()),
-thread_threshhold_{max_thread_threshhold()} {
-    worker_slots_.reserve(thread_threshhold_);
-    reset_worker_index(thread_threshhold_);
+thread_threshold_{max_thread_threshold()} {
+    worker_slots_.reserve(thread_threshold_);
+    reset_worker_index(thread_threshold_);
 }
 
 void thread_pool::reset_worker_index(const size_t capacity) {
@@ -1019,28 +1019,28 @@ bool thread_pool::set_cpu_affinity(const bool enable) noexcept {
     return true;
 }
 
-bool thread_pool::set_task_threshhold(const size_t threshhold) noexcept {
+bool thread_pool::set_task_threshold(const size_t threshold) noexcept {
     if (is_running_.load(memory_order_acquire)) {
         return false;
     }
-    task_threshhold_ = threshhold;
+    task_threshold_ = threshold;
     return true;
 }
 
-bool thread_pool::set_thread_threshhold(const size_t threshhold) {
+bool thread_pool::set_thread_threshold(const size_t threshold) {
     if (is_running_.load(memory_order_acquire) || pool_mode_.load(memory_order_relaxed) == pool_mode::fixed) {
         return false;
     }
 
-    thread_threshhold_ = threshhold > max_thread_threshhold() ? max_thread_threshhold() : threshhold;
-    if (thread_threshhold_ == 0) {
-        thread_threshhold_ = 1;
+    thread_threshold_ = threshold > max_thread_threshold() ? max_thread_threshold() : threshold;
+    if (thread_threshold_ == 0) {
+        thread_threshold_ = 1;
     }
 
     lock<mutex> lk(workers_mtx_);
     worker_slots_.clear();
-    reset_worker_index(thread_threshhold_);
-    worker_slots_.reserve(thread_threshhold_);
+    reset_worker_index(thread_threshold_);
+    worker_slots_.reserve(thread_threshold_);
     return true;
 }
 
@@ -1066,7 +1066,7 @@ bool thread_pool::start(const size_t init_thread_size) {
     {
         lock<mutex> lk(workers_mtx_);
         worker_slots_.clear();
-        reset_worker_index(thread_threshhold_);
+        reset_worker_index(thread_threshold_);
     }
 
     pending_tasks_.store(0, memory_order_relaxed);
@@ -1087,7 +1087,7 @@ bool thread_pool::start(const size_t init_thread_size) {
 
     // The pool must not promise more workers than its configured CPU threshold;
     // otherwise start() waits forever for workers that can never be spawned.
-    init_thread_size_ = min(init_thread_size, thread_threshhold_);
+    init_thread_size_ = min(init_thread_size, thread_threshold_);
     is_running_.store(true, memory_order_release);
 
     size_t spawned = 0;

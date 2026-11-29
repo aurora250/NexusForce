@@ -61,21 +61,14 @@ void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname,
     }
 }
 
-void ssl_socket::async_handshake(reactor& ctx, function<void(error_code)> handler) {
+#ifdef NEFORCE_STANDARD_20
+task<result<void>> ssl_socket::async_handshake(cancellation_slot slot) {
     if (!ssl_ || !ssl_->is_valid()) {
-        handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
-        return;
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
-    ssl_->async_handshake(ctx, move(handler));
+    co_return co_await ssl_->async_handshake(move(slot));
 }
-
-void ssl_socket::async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler) {
-    if (!ssl_ || !ssl_->is_valid()) {
-        handler(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
-        return;
-    }
-    ssl_->async_handshake(ctx, slot, move(handler));
-}
+#endif
 
 string ssl_socket::peer_certificate_info() const {
     if (!ssl_ || !ssl_->is_valid()) {
@@ -140,38 +133,29 @@ ssize_t ssl_socket::receive(memory_view<char> buffer, const int flags) {
     return tcp_socket::receive(buffer, flags);
 }
 
-void ssl_socket::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
+#ifdef NEFORCE_STANDARD_20
+task<result<size_t>> ssl_socket::async_read_some(memory_view<char> buffer, cancellation_slot slot) {
     if (ssl_ && ssl_->is_valid()) {
-        ssl_->async_read(ctx, buffer, move(handler));
-        return;
+        co_return co_await ssl_->async_read_some(buffer, move(slot));
     }
-    tcp_socket::async_read(ctx, buffer, move(handler));
+    co_return co_await tcp_socket::async_read_some(buffer, move(slot));
 }
 
-void ssl_socket::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                            function<void(error_code, size_t)> handler) {
+task<result<size_t>> ssl_socket::async_write_some(memory_view<const char> buffer, cancellation_slot slot) {
     if (ssl_ && ssl_->is_valid()) {
-        ssl_->async_read(ctx, buffer, slot, move(handler));
-        return;
+        co_return co_await ssl_->async_write_some(buffer, move(slot));
     }
-    tcp_socket::async_read(ctx, buffer, slot, move(handler));
+    co_return co_await tcp_socket::async_write_some(buffer, move(slot));
 }
 
-void ssl_socket::async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
-    if (ssl_ && ssl_->is_valid()) {
-        ssl_->async_write(ctx, buffer, move(handler));
-        return;
-    }
-    tcp_socket::async_write(ctx, buffer, move(handler));
-}
+io_model ssl_socket::model() const noexcept { return io_model::readiness; }
 
-void ssl_socket::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
-                             function<void(error_code, size_t)> handler) {
-    if (ssl_ && ssl_->is_valid()) {
-        ssl_->async_write(ctx, buffer, slot, move(handler));
-        return;
+task<result<size_t>> ssl_socket::read_into(registered_buffer& buffer, cancellation_slot slot) {
+    if (buffer.owner() != get_reactor()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
-    tcp_socket::async_write(ctx, buffer, slot, move(handler));
+    co_return co_await async_read_some(buffer.bytes(), move(slot));
 }
+#endif
 
 NEFORCE_END_NAMESPACE__

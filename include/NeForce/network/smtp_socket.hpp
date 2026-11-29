@@ -301,7 +301,13 @@ private:
 
     void open_and_connect(const ip_address& addr);
 
-    struct async_connect_op;
+#ifdef NEFORCE_STANDARD_20
+    task<result<size_t>> async_send_raw(reactor& ctx, memory_view<const char> data, cancellation_slot slot);
+    task<result<size_t>> async_recv_raw(reactor& ctx, memory_view<char> buffer, cancellation_slot slot);
+    task<result<string>> async_read_line(reactor& ctx, cancellation_slot slot);
+    task<result<response>> async_read_response(reactor& ctx, cancellation_slot slot);
+    task<result<void>> async_send_all(reactor& ctx, const string& data, cancellation_slot slot);
+#endif
 
 public:
     /**
@@ -402,101 +408,19 @@ public:
      */
     NEFORCE_NODISCARD string tls_version() const { return ssl_.version(); }
 
+#ifdef NEFORCE_STANDARD_20
     /**
      * @brief 异步连接 SMTP 服务器
-     * @param ioc 异步 I/O 执行上下文
-     * @param addr 服务器IP地址
-     * @param domain 本机EHLO域名
-     * @param mode TLS模式
-     * @param ssl_ctx SSL上下文（mode != none时必须提供）
-     * @param sni_hostname SNI主机名
-     * @param handler 完成回调 void(error_code)
-     */
-    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
-                       const ssl_context* ssl_ctx, const string& sni_hostname, function<void(error_code)> handler);
-
-    /**
-     * @brief 带取消槽的异步连接 SMTP 服务器
-     * @param ioc 异步 I/O 执行上下文
      * @param addr 服务器IP地址
      * @param domain 本机EHLO域名
      * @param mode TLS模式
      * @param ssl_ctx SSL上下文（mode != none时必须提供）
      * @param sni_hostname SNI主机名
      * @param slot 取消槽
-     * @param handler 完成回调 void(error_code)
+     * @return 连接与EHLO协商成功返回空，失败返回错误码
      */
-    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
-                       const ssl_context* ssl_ctx, const string& sni_hostname, cancellation_slot& slot,
-                       function<void(error_code)> handler);
-
-    /**
-     * @brief 可调用对象的异步连接
-     * @param ioc 异步 I/O 执行上下文
-     * @param addr 服务器IP地址
-     * @param domain 本机EHLO域名
-     * @param mode TLS模式
-     * @param ssl_ctx SSL上下文（mode != none时必须提供）
-     * @param sni_hostname SNI主机名
-     * @param token 可调用对象
-     * @tparam Token 可调用对象类型，需满足 void(error_code) 签名
-     */
-    template <typename Token, enable_if_t<!is_same_v<decay_t<Token>, function<void(error_code)>>, int> = 0>
-    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
-                       const ssl_context* ssl_ctx, const string& sni_hostname, Token&& token) {
-        async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname,
-                      function<void(error_code)>(forward<Token>(token)));
-    }
-
-    /**
-     * @brief future 异步连接
-     * @param ioc 异步 I/O 执行上下文
-     * @param addr 服务器IP地址
-     * @param domain 本机EHLO域名
-     * @param mode TLS模式
-     * @param ssl_ctx SSL上下文（mode != none时必须提供）
-     * @param sni_hostname SNI主机名
-     * @return 异步操作结果
-     */
-    future<void> async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
-                               const ssl_context* ssl_ctx, const string& sni_hostname, use_future_t /*unused*/) {
-        async_result<use_future_t, void(error_code)> result(use_future);
-        async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname, function<void(error_code)>(result.get_handler()));
-        return result.get();
-    }
-
-    /**
-     * @brief detached 异步连接
-     * @param ioc 异步 I/O 执行上下文
-     * @param addr 服务器IP地址
-     * @param domain 本机EHLO域名
-     * @param mode TLS模式
-     * @param ssl_ctx SSL上下文（mode != none时必须提供）
-     * @param sni_hostname SNI主机名
-     */
-    void async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
-                       const ssl_context* ssl_ctx, const string& sni_hostname, detached_t /*unused*/) {
-        async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname, function<void(error_code)>([](error_code) {}));
-    }
-
-#ifdef NEFORCE_STANDARD_20
-    /**
-     * @brief awaitable 异步连接
-     * @param ioc 异步 I/O 执行上下文
-     * @param addr 服务器IP地址
-     * @param domain 本机EHLO域名
-     * @param mode TLS模式
-     * @param ssl_ctx SSL上下文（mode != none时必须提供）
-     * @param sni_hostname SNI主机名
-     * @return 可协程等待的结果
-     */
-    awaitable<error_code> async_connect(reactor& ioc, const ip_address& addr, const string& domain, tls_mode mode,
-                                        const ssl_context* ssl_ctx, const string& sni_hostname,
-                                        use_awaitable_t /*unused*/) {
-        async_result<use_awaitable_t, void(error_code)> result(use_awaitable);
-        async_connect(ioc, addr, domain, mode, ssl_ctx, sni_hostname, function<void(error_code)>(result.get_handler()));
-        return result.get();
-    }
+    task<result<void>> async_connect(ip_address addr, string domain, tls_mode mode, const ssl_context* ssl_ctx,
+                                     string sni_hostname, cancellation_slot slot = {});
 #endif
 };
 

@@ -6,6 +6,7 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include "utils.hpp"
+#include "../unit/async_test_helper.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <NeForce/core/system/process.hpp>
@@ -392,22 +393,10 @@ TEST_F(AsyncIcmpIntegration, AsyncPingLoopbackSucceeds) {
     ASSERT_NO_THROW(sock.open());
 
     auto dest = ip_address::loopback();
-    bool done = false;
-    error_code ec;
-    icmp_socket::ping_result out;
-    sock.async_ping(ioc, dest, milliseconds(1000), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        done = true;
-        ec = e;
-        out = r;
-    });
-    auto deadline = steady_clock::now() + seconds(3);
-    while (!done && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(done);
-    ASSERT_FALSE(ec);
-    EXPECT_TRUE(out.success);
-    EXPECT_GE(out.rtt.count(), 0);
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
+    ASSERT_TRUE(outcome);
+    EXPECT_TRUE(outcome->success);
+    EXPECT_GE(outcome->rtt.count(), 0);
 }
 
 TEST_F(AsyncIcmpIntegration, AsyncPingTimeout) {
@@ -421,18 +410,9 @@ TEST_F(AsyncIcmpIntegration, AsyncPingTimeout) {
 
     auto dest = ip_address::parse("192.0.2.1", ports::undef);
     ASSERT_TRUE(dest.has_value());
-    bool done = false;
-    icmp_socket::ping_result out;
-    sock.async_ping(ioc, *dest, milliseconds(200), 0, nullptr, 0, [&](error_code e, icmp_socket::ping_result r) {
-        done = true;
-        out = r;
-    });
-    auto deadline = steady_clock::now() + seconds(3);
-    while (!done && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(done);
-    EXPECT_FALSE(out.success);
+    const auto outcome = neforce_test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
+    ASSERT_TRUE(outcome);
+    EXPECT_FALSE(outcome->success);
 }
 
 class SmtpAsyncConnectIntegration : public ::testing::Test {
@@ -500,18 +480,9 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectCompletesFullHandshake) {
 
     reactor ioc;
     smtp_socket smtp;
-    bool done = false;
-    error_code ec;
-    smtp.async_connect(ioc, *bound, "local.test", smtp_socket::tls_mode::none, nullptr, "", [&](error_code e) {
-        done = true;
-        ec = e;
-    });
-    auto deadline = steady_clock::now() + seconds(5);
-    while (!done && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(done);
-    ASSERT_FALSE(ec) << ec.message().data();
+    const auto outcome = neforce_test::run(
+            ioc, smtp.async_connect(*bound, "local.test", smtp_socket::tls_mode::none, nullptr, ""), seconds(5));
+    ASSERT_TRUE(outcome) << outcome.error().message().data();
     EXPECT_TRUE(smtp.is_connected());
     EXPECT_FALSE(smtp.is_tls_active());
 
@@ -541,19 +512,11 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectStarttlsModeRequiresContext) {
 
     reactor ioc;
     smtp_socket smtp;
-    bool done = false;
-    error_code ec;
-    // ssl_ctx is nullptr for tls_mode::implicit: op must fail fast before any network I/O.
-    smtp.async_connect(ioc, *bound, "local.test", smtp_socket::tls_mode::implicit, nullptr, "", [&](error_code e) {
-        done = true;
-        ec = e;
-    });
-    auto deadline = steady_clock::now() + seconds(3);
-    while (!done && steady_clock::now() < deadline) {
-        ioc.run_one(100);
-    }
-    EXPECT_TRUE(done);
-    EXPECT_TRUE(ec);
+    // ssl_ctx is nullptr for tls_mode::implicit: the operation must fail before any TLS I/O.
+    const auto outcome = neforce_test::run(
+            ioc, smtp.async_connect(*bound, "local.test", smtp_socket::tls_mode::implicit, nullptr, ""), seconds(3));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());
 
     acceptor.close();

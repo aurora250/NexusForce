@@ -9,9 +9,10 @@
  * 延迟任务和周期性任务等功能。线程池支持固定模式和缓存模式两种运行方式。
  */
 
-#include "NeForce/core/async/coroutine/generator.hpp"
+#include "NeForce/core/async/coroutine/cancellation.hpp"
 #include "NeForce/core/async/execution/heap_timer.hpp"
 #include "NeForce/core/async/execution/work_guard.hpp"
+#include "NeForce/core/async/future/future.hpp"
 #include "NeForce/core/async/future/packaged_task.hpp"
 #include "NeForce/core/container/lock_free_queue.hpp"
 #include "NeForce/core/container/priority_queue.hpp"
@@ -339,37 +340,6 @@ struct task_info {
 
 
 /**
- * @struct as_task_t
- * @brief 以 task 返回结果的提交令牌
- */
-struct as_task_t {};
-
-/// @brief as_task 常量
-NEFORCE_INLINE17 constexpr as_task_t as_task{};
-
-#ifdef NEFORCE_STANDARD_20
-/**
- * @brief 把 future 包装为 task
- * @tparam T 结果类型
- * @param fut 任务的 future
- * @return 可被 co_await 的 task
- */
-template <typename T>
-task<T> make_task_from_future(_NEFORCE future<T> fut) {
-    co_return co_await _NEFORCE move(fut);
-}
-
-/**
- * @brief 把 void future 包装为 task
- * @param fut 任务的 future
- * @return 可被 co_await 的 task
- */
-inline task<void> make_task_from_future(_NEFORCE future<void> fut) { co_await _NEFORCE move(fut); }
-
-#endif
-
-
-/**
  * @struct submit_result
  * @brief 任务提交结果
  * @tparam T 任务返回值类型
@@ -386,14 +356,6 @@ struct submit_result {
      * @return 有效返回true
      */
     NEFORCE_NODISCARD explicit operator bool() const noexcept { return future.valid() && task_info; }
-
-#ifdef NEFORCE_STANDARD_20
-    /**
-     * @brief 以协程方式等待任务结果
-     * @return 协程等待器
-     */
-    auto operator co_await() && { return _NEFORCE move(future).operator co_await(); }
-#endif
 };
 
 
@@ -521,6 +483,7 @@ public:
      */
     struct periodic_task_state {
         atomic<bool> cancelled{false}; ///< 是否已取消
+        cancellation_slot slot;        ///< 取消槽，随状态保活
     };
 
     /**
@@ -543,15 +506,15 @@ public:
         NEFORCE_NODISCARD string to_string() const;
     };
 
-    using steal_strategy = local_queue::steal_strategy;     ///< 窃取策略类型别名
-    using id_type = uint32_t;                               ///< 线程ID类型别名
-    using periodic_token = shared_ptr<periodic_task_state>; ///< 周期性任务令牌
-    using priority_type = task_info::priority_type;         ///< 优先级类型别名
+    using steal_strategy = local_queue::steal_strategy; ///< 窃取策略类型别名
+    using id_type = uint32_t;                           ///< 线程ID类型别名
+    using periodic_token = cancellation_signal;         ///< 周期性任务令牌
+    using priority_type = task_info::priority_type;     ///< 优先级类型别名
 
-    static constexpr size_t task_max_threshhold = numeric_traits<int32_t>::max(); ///< 最大任务队列阈值
-    static constexpr size_t max_idle_seconds = 60;                                ///< 最大空闲秒数
+    static constexpr size_t task_max_threshold = numeric_traits<int32_t>::max(); ///< 最大任务队列阈值
+    static constexpr size_t max_idle_seconds = 60;                               ///< 最大空闲秒数
 
-    static size_t max_thread_threshhold() noexcept;
+    static size_t max_thread_threshold() noexcept;
 
 private:
     using task_type = function<void()>; ///< 任务类型
@@ -594,8 +557,8 @@ private:
     unique_ptr<lock_free_queue<task_type>> global_queue_; ///< 全局无锁任务队列
     unique_ptr<lazy_thread> scaler_thread_;               ///< 缓存模式伸缩线程
 
-    size_t thread_threshhold_;                    ///< 线程数阈值
-    size_t task_threshhold_{task_max_threshhold}; ///< 任务队列阈值
+    size_t thread_threshold_;                   ///< 线程数阈值
+    size_t task_threshold_{task_max_threshold}; ///< 任务队列阈值
 
     size_t liveness_completed_{0};       ///< 上一次存活巡检观察到的完成计数
     atomic<bool> liveness_armed_{false}; ///< 存活巡检是否已布防
@@ -753,17 +716,17 @@ public:
 
     /**
      * @brief 设置任务队列阈值
-     * @param threshhold 新阈值
+     * @param threshold 新阈值
      * @return 设置成功返回true（线程池未运行时）
      */
-    bool set_task_threshhold(size_t threshhold) noexcept;
+    bool set_task_threshold(size_t threshold) noexcept;
 
     /**
      * @brief 设置线程数阈值
-     * @param threshhold 新阈值
+     * @param threshold 新阈值
      * @return 设置成功返回true（线程池未运行时且处于缓存模式）
      */
-    bool set_thread_threshhold(size_t threshhold);
+    bool set_thread_threshold(size_t threshold);
 
     /**
      * @brief 检查线程池是否正在运行
@@ -849,27 +812,11 @@ public:
      * @param args 参数
      * @return 包含future和任务信息的结果
      */
-    template <typename Func, typename... Args, enable_if_t<!is_same_v<decay_t<Func>, as_task_t>, int> = 0>
+    template <typename Func, typename... Args>
     submit_result<invoke_result_t<Func, Args...>> submit_task(Func&& func, Args&&... args) {
         return this->submit_task(static_cast<priority_type>(0), _NEFORCE forward<Func>(func),
                                  _NEFORCE forward<Args>(args)...);
     }
-
-    /**
-     * @brief 以 task 形式提交任务
-     * @tparam Func 可调用类型
-     * @tparam Args 参数类型
-     * @param func 要执行的可调用对象
-     * @param args 可调用对象的参数
-     * @return 结果 task，可被 co_await
-     */
-#ifdef NEFORCE_STANDARD_20
-    template <typename Func, typename... Args>
-    task<invoke_result_t<Func, Args...>> submit_task(as_task_t /*token*/, Func&& func, Args&&... args) {
-        return _NEFORCE make_task_from_future(
-                this->submit_task(_NEFORCE forward<Func>(func), _NEFORCE forward<Args>(args)...).future);
-    }
-#endif
 
     /**
      * @brief 提交延迟任务
@@ -908,7 +855,7 @@ public:
      * @param priority 任务优先级
      * @param func 可调用对象
      * @param args 参数
-     * @return 周期性任务令牌，用于取消任务
+     * @return 周期性任务信号，emit() 即取消任务
      */
     template <typename Func, typename... Args>
     periodic_token submit_every(int64_t interval_ms, priority_type priority, Func&& func, Args&&... args);
@@ -920,22 +867,12 @@ public:
      * @param interval_ms 执行间隔（毫秒）
      * @param func 可调用对象
      * @param args 参数
-     * @return 周期性任务令牌，用于取消任务
+     * @return 周期性任务信号，emit() 即取消任务
      */
     template <typename Func, typename... Args>
     periodic_token submit_every(int64_t interval_ms, Func&& func, Args&&... args) {
         return this->submit_every(interval_ms, static_cast<priority_type>(0), _NEFORCE forward<Func>(func),
                                   _NEFORCE forward<Args>(args)...);
-    }
-
-    /**
-     * @brief 取消周期性任务
-     * @param token 周期性任务令牌
-     */
-    static void cancel_periodic_task(const periodic_token& token) {
-        if (token) {
-            token->cancelled.store(true);
-        }
     }
 
     /**
@@ -1193,6 +1130,9 @@ template <typename Func, typename... Args>
 thread_pool::periodic_token thread_pool::submit_every(int64_t interval_ms, const priority_type priority, Func&& func,
                                                       Args&&... args) {
     auto state = make_shared<periodic_task_state>();
+    cancellation_source source;
+    state->slot = source.signal().slot();
+    state->slot.assign([state] { state->cancelled.store(true); });
     auto task = _NEFORCE make_shared<function<void()>>(
             [func = _NEFORCE forward<Func>(func),
              tup = _NEFORCE make_tuple(_NEFORCE forward<Args>(args)...)]() mutable { _NEFORCE apply(func, tup); });
@@ -1216,7 +1156,7 @@ thread_pool::periodic_token thread_pool::submit_every(int64_t interval_ms, const
 
     auto first_time = steady_clock::now() + milliseconds(interval_ms);
     timer_->add_task(first_time, [handler_ptr]() { (*handler_ptr)(); });
-    return state;
+    return source.signal();
 }
 
 /// @endcond

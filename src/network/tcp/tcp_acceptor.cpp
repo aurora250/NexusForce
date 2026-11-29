@@ -60,99 +60,34 @@ optional<tcp_socket> tcp_acceptor::accept_nonblock() {
     return tcp_socket(client_fd);
 }
 
-namespace {
-    struct accept_op : enable_shared_from_this<accept_op> {
-        reactor* ctx;
-        tcp_acceptor* acceptor;
-        function<void(error_code, tcp_socket)> handler;
-        cancellation_slot* cancel_slot{nullptr};
-        atomic<bool> fired_{false};
+#ifdef NEFORCE_STANDARD_20
+task<result<tcp_socket>> tcp_acceptor::async_accept(cancellation_slot slot) {
+    if (!is_open()) {
+        co_return unexpected(make_error_code(errc::bad_file_descriptor));
+    }
 
-        void start() {
-            if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-                handler(make_operation_aborted(), tcp_socket{});
-                return;
-            }
+    reactor* ctx = co_await inner::current_reactor{};
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+    if (!is_nonblocking() && !set_nonblocking(true)) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
 
-            ::sockaddr_storage client_storage{};
-            ::socklen_t addrlen = sizeof(client_storage);
-            const auto client_fd =
-                    ::accept(acceptor->native_handle(), reinterpret_cast<::sockaddr*>(&client_storage), &addrlen);
-            if (client_fd != tcp_acceptor::invalid_handle) {
-                handler(error_code{}, tcp_socket(client_fd));
-                return;
-            }
-            const int err = network_exception::last_error().value();
-            if (!socket_exception::is_would_block(err)) {
-                handler(error_code(err, error_category::system()), tcp_socket{});
-                return;
-            }
+    io_request request{};
+    request.type = io_request::kind::accept;
+    request.handle = native_handle();
 
-            auto self = shared_from_this();
-            const auto fd = acceptor->native_handle();
-            if (cancel_slot != nullptr) {
-                cancel_slot->assign([self]() mutable {
-                    self->ctx->remove_fd(static_cast<int>(self->acceptor->native_handle()));
-                    bool expected = false;
-                    if (self->fired_.compare_exchange_strong(expected, true)) {
-                        self->handler(make_operation_aborted(), tcp_socket{});
-                    }
-                });
-            }
-            ctx->add_fd(fd, epoll_event::in, [self](int, epoll_event, error_code ec) {
-                bool expected = false;
-                if (self->fired_.compare_exchange_strong(expected, true)) {
-                    self->on_ready(ec);
-                }
-            });
+    const auto accepted = co_await ctx->async_submit(request, _NEFORCE move(slot));
+    if (!accepted) {
+        co_return unexpected(accepted.error());
+    }
 
-            ::fd_set rfds;
-            FD_ZERO(&rfds);
-            FD_SET(fd, &rfds);
-            ::timeval tv{};
-            if (::select(static_cast<int>(fd) + 1, &rfds, nullptr, nullptr, &tv) > 0) {
-                bool expected = false;
-                if (fired_.compare_exchange_strong(expected, true)) {
-                    ctx->remove_fd(static_cast<int>(fd));
-                    on_ready(error_code{});
-                }
-            }
-        }
-
-        void on_ready(error_code ec) {
-            if (ec) {
-                handler(ec, tcp_socket{});
-                return;
-            }
-            ::sockaddr_storage client_storage{};
-            ::socklen_t addrlen = sizeof(client_storage);
-            const auto client_fd =
-                    ::accept(acceptor->native_handle(), reinterpret_cast<::sockaddr*>(&client_storage), &addrlen);
-            if (client_fd != tcp_acceptor::invalid_handle) {
-                handler(error_code{}, tcp_socket(client_fd));
-            } else {
-                handler(error_code{static_cast<int>(network_exception::last_error().value()), error_category::system()},
-                        tcp_socket{});
-            }
-        }
-    };
-} // namespace
-
-void tcp_acceptor::async_accept(reactor& ctx, function<void(error_code, tcp_socket)> handler) {
-    auto op = make_shared<accept_op>();
-    op->ctx = &ctx;
-    op->acceptor = this;
-    op->handler = move(handler);
-    op->start();
+    tcp_socket client(static_cast<native_handle_type>(*accepted));
+    client.set_nonblocking(true);
+    client.bind_reactor(*ctx);
+    co_return client;
 }
-
-void tcp_acceptor::async_accept(reactor& ctx, cancellation_slot& slot, function<void(error_code, tcp_socket)> handler) {
-    auto op = make_shared<accept_op>();
-    op->ctx = &ctx;
-    op->acceptor = this;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
-}
+#endif
 
 NEFORCE_END_NAMESPACE__

@@ -1,4 +1,5 @@
 #include <NeForce/network/http/reverse_proxy.hpp>
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
@@ -316,7 +317,7 @@ namespace {
             }
             if (cancel_source_) {
                 const auto source = move(cancel_source_);
-                source->request_stop();
+                source->cancel();
             }
             detach_fd();
             if (client_) {
@@ -346,19 +347,21 @@ namespace {
             }
 
             auto self = shared_from_this();
-            client_->async_connect(*ctx_, endpoint, [self, handler = move(handler)](error_code ec) mutable {
-                if (ec) {
-                    self->close();
-                    handler(ec);
-                    return;
-                }
-                try {
-                    self->client_->socket().set_nonblocking(true);
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception&) {
-                }
-                handler(error_code{});
-            });
+            inner::spawn_callback(ctx_->get_executor(), client_->async_connect(endpoint),
+                                  [self, handler = move(handler)](result<void> outcome) mutable {
+                                      const error_code ec = outcome ? error_code{} : outcome.error();
+                                      if (ec) {
+                                          self->close();
+                                          handler(ec);
+                                          return;
+                                      }
+                                      try {
+                                          self->client_->socket().set_nonblocking(true);
+                                          // NOLINTNEXTLINE(bugprone-empty-catch)
+                                      } catch (const exception&) {
+                                      }
+                                      handler(error_code{});
+                                  });
         }
 
         void start_request(string data, const bool head,
@@ -378,8 +381,8 @@ namespace {
             keep_alive_ = false;
             response_.reset();
             timed_out_ = false;
-            cancel_source_ = make_unique<stop_source>();
-            cancel_slot_ = cancellation_slot(cancel_source_->get_token());
+            cancel_source_ = make_unique<cancellation_source>();
+            cancel_slot_ = cancellation_slot(cancel_source_->signal());
 
             if (!is_connected()) {
                 finish(error_code(static_cast<int>(errc::not_connected), error_category::system()), nullptr);
@@ -403,7 +406,7 @@ namespace {
             timed_out_ = true;
             if (cancel_source_) {
                 const auto source = move(cancel_source_);
-                source->request_stop();
+                source->cancel();
             }
             if (!completed_) {
                 finish(make_error_code(errc::timed_out), nullptr);
@@ -437,29 +440,33 @@ namespace {
                 return;
             }
             auto self = shared_from_this();
-            client_->async_write(
-                    *ctx_, memory_view<const char>(request_.data() + write_offset_, request_.size() - write_offset_),
-                    cancel_slot_, [self](error_code ec, size_t bytes) {
-                        if (self->completed_) {
-                            return;
-                        }
-                        if (ec || bytes == 0) {
-                            if (self->timed_out_) {
-                                self->fail(make_error_code(errc::timed_out));
-                                return;
-                            }
-                            self->fail(ec ? ec
-                                          : error_code(static_cast<int>(errc::connection_reset),
-                                                       error_category::system()));
-                            return;
-                        }
-                        self->write_offset_ += bytes;
-                        if (self->write_offset_ < self->request_.size()) {
-                            self->write_next();
-                        } else {
-                            self->read_next();
-                        }
-                    });
+            inner::spawn_callback(ctx_->get_executor(),
+                                  client_->async_write_some(memory_view<const char>(request_.data() + write_offset_,
+                                                                                    request_.size() - write_offset_),
+                                                            cancel_slot_),
+                                  [self](result<size_t> outcome) {
+                                      const error_code ec = outcome ? error_code{} : outcome.error();
+                                      const size_t bytes = outcome ? *outcome : 0;
+                                      if (self->completed_) {
+                                          return;
+                                      }
+                                      if (ec || bytes == 0) {
+                                          if (self->timed_out_) {
+                                              self->fail(make_error_code(errc::timed_out));
+                                              return;
+                                          }
+                                          self->fail(ec ? ec
+                                                        : error_code(static_cast<int>(errc::connection_reset),
+                                                                     error_category::system()));
+                                          return;
+                                      }
+                                      self->write_offset_ += bytes;
+                                      if (self->write_offset_ < self->request_.size()) {
+                                          self->write_next();
+                                      } else {
+                                          self->read_next();
+                                      }
+                                  });
         }
 
         void read_next() {
@@ -467,9 +474,12 @@ namespace {
                 return;
             }
             auto self = shared_from_this();
-            client_->async_read(
-                    *ctx_, memory_view<char>(read_buffer_.data(), read_buffer_.size()), cancel_slot_,
-                    [self](error_code ec, size_t bytes) {
+            inner::spawn_callback(
+                    ctx_->get_executor(),
+                    client_->async_read_some(memory_view<char>(read_buffer_.data(), read_buffer_.size()), cancel_slot_),
+                    [self](result<size_t> outcome) {
+                        const error_code ec = outcome ? error_code{} : outcome.error();
+                        const size_t bytes = outcome ? *outcome : 0;
                         if (self->completed_) {
                             return;
                         }
@@ -628,7 +638,7 @@ namespace {
         bool keep_alive_{false};
         atomic<bool> completed_{false};
         bool timed_out_{false};
-        unique_ptr<stop_source> cancel_source_;
+        unique_ptr<cancellation_source> cancel_source_;
         cancellation_slot cancel_slot_;
     };
 

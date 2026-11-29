@@ -404,7 +404,7 @@ int main() {
         s->start();
         s->send(R"({"event":"connected","message":"Welcome"})");
     });
-    server.websocket().set_io_context(ioc);
+    server.websocket().set_reactor(ioc);
 
     if (!server.start()) {
         eprintln("服务器启动失败");

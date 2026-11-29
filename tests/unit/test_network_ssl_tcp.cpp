@@ -7,6 +7,7 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <openssl/ssl.h>
+#include "async_test_helper.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -1120,14 +1121,9 @@ TEST_F(SslSocketTest, PrepareClientSslWithHostnameMarksSsl) {
 TEST_F(SslSocketTest, AsyncHandshakeBeforePrepareDeliversError) {
     reactor ioc;
     ssl_socket sock;
-    bool called = false;
-    error_code ec;
-    sock.async_handshake(ioc, [&](error_code e) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, sock.async_handshake());
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(SslSocketTest, AsyncReadWithoutTlsRoutesToTcpSocket) {
@@ -1135,14 +1131,9 @@ TEST_F(SslSocketTest, AsyncReadWithoutTlsRoutesToTcpSocket) {
     ssl_socket sock;
     sock.open(ip_family::inet4);
     char buf[16];
-    bool called = false;
-    error_code ec;
-    sock.async_read(ioc, {buf, sizeof(buf)}, [&](error_code e, size_t) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, sock.async_read_some({buf, sizeof(buf)}));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
     sock.close();
 }
 
@@ -1150,100 +1141,54 @@ TEST_F(SslSocketTest, AsyncWriteWithoutTlsRoutesToTcpSocket) {
     reactor ioc;
     ssl_socket sock;
     sock.open(ip_family::inet4);
-    bool called = false;
-    error_code ec;
-    sock.async_write(ioc, {"x", 1}, [&](error_code e, size_t) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, sock.async_write_some({"x", 1}));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
     sock.close();
 }
 
 TEST_F(SslAcceptorTest, AsyncAcceptWithoutOpenDeliversError) {
     reactor ioc;
     ssl_acceptor acceptor;
-    bool called = false;
-    error_code ec;
-    acceptor.async_accept(ioc, [&](error_code e, ssl_socket) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ioc, acceptor.async_accept());
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(TcpClientTest, AsyncReadBeforeConnectDeliversError) {
     tcp_client client(ctx_);
     char buf[8];
-    bool called = false;
-    error_code ec;
-    client.async_read(ctx_, {buf, sizeof(buf)}, [&](error_code e, size_t) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ctx_, client.async_read_some({buf, sizeof(buf)}));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(TcpClientTest, AsyncWriteBeforeConnectDeliversError) {
     tcp_client client(ctx_);
-    bool called = false;
-    error_code ec;
-    client.async_write(ctx_, {"x", 1}, [&](error_code e, size_t) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
-}
-
-TEST_F(TcpClientTest, AsyncReadUseFutureBeforeConnectThrows) {
-    tcp_client client(ctx_);
-    char buf[8];
-    auto fut = client.async_read(ctx_, {buf, sizeof(buf)}, use_future);
-    EXPECT_THROW(ignore = fut.get(), system_exception);
+    const auto outcome = neforce_test::run(ctx_, client.async_write_some({"x", 1}));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(TcpClientTest, AsyncConnectInvalidEndpointDeliversError) {
     tcp_client client(ctx_);
     ip_address invalid;
-    bool called = false;
-    error_code ec;
-    client.async_connect(ctx_, invalid, [&](error_code e) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
+    const auto outcome = neforce_test::run(ctx_, client.async_connect(invalid));
+    ASSERT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(TcpClientTest, AsyncConnectPreCancelledSlotAborts) {
     tcp_client client(ctx_);
     auto endpoint = ip_address::loopback(ports(9u), ip_family::inet4);
 
-    stop_source stop_src;
-    cancellation_slot slot(stop_src.get_token());
-    ignore = stop_src.request_stop();
+    cancellation_source stop_src;
+    cancellation_slot slot(stop_src.signal());
+    stop_src.cancel();
 
-    bool called = false;
-    error_code ec;
-    client.async_connect(ctx_, endpoint, slot, [&](error_code e) {
-        called = true;
-        ec = e;
-    });
-    EXPECT_TRUE(called);
-    EXPECT_TRUE(ec);
-    EXPECT_EQ(ec.value(), static_cast<int>(errc::operation_canceled));
-}
-
-TEST_F(TcpClientTest, AsyncConnectTokenOverloadsCompile) {
-    tcp_client client(ctx_);
-    auto endpoint = ip_address::loopback(ports(9u), ip_family::inet4);
-    auto fut = client.async_connect(ctx_, endpoint, use_future);
-    EXPECT_TRUE(fut.valid());
-    client.async_connect(ctx_, endpoint, detached);
+    const auto outcome = neforce_test::run(ctx_, client.async_connect(endpoint, slot));
+    ASSERT_FALSE(outcome);
+    EXPECT_EQ(outcome.error().value(), static_cast<int>(errc::operation_canceled));
 }
 
 TEST_F(SslContextTest, MoveIntoByValueSinkDoesNotDoubleFree) {

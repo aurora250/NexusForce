@@ -1,13 +1,12 @@
 #include <NeForce/core/async/future/async.hpp>
-#include <NeForce/core/async/io/compose.hpp>
-#include <NeForce/core/async/future/async_result.hpp>
 #include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #include <NeForce/core/sync/barrier.hpp>
-#include <NeForce/core/async/coroutine/cancellation_slot.hpp>
+#include <NeForce/core/async/coroutine/cancellation.hpp>
 #include <NeForce/core/async/coroutine/channel.hpp>
-#include <NeForce/core/async/coroutine/co_spawn.hpp>
+#include <NeForce/core/async/coroutine/compose.hpp>
+#include <NeForce/core/async/coroutine/timer.hpp>
 #include <NeForce/core/async/execution/executor.hpp>
 #include <NeForce/core/async/coroutine/generator.hpp>
 #include <NeForce/core/memory/hazard_ptr.hpp>
@@ -17,20 +16,18 @@
 #include <NeForce/core/container/lock_free_queue.hpp>
 #include <NeForce/core/sync/notification.hpp>
 #include <NeForce/core/thread/scope_thread.hpp>
-#include <NeForce/core/async/signals.hpp>
-#include <NeForce/core/thread/stop_token.hpp>
+#include <NeForce/core/functional/signals.hpp>
 #include <NeForce/core/async/execution/serial_executor.hpp>
 #include <NeForce/core/async/execution/any_executor.hpp>
 #include <NeForce/core/async/execution/runtime.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/core/async/execution/thread_pool.hpp>
 #include <NeForce/core/thread/thread_tracker.hpp>
-#include <NeForce/core/async/future/use_awaitable.hpp>
-#include <NeForce/core/async/coroutine/virtual_thread.hpp>
 #include <NeForce/core/iterator/move_iterator.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/tuple.hpp>
 #include <NeForce/core/file/file.hpp>
+#include "async_test_helper.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -1266,232 +1263,273 @@ TEST(Latch, ArriveAndWaitWithMultipleArrivals) {
     EXPECT_EQ(passed.load(), 2);
 }
 
-TEST(StopSource, DefaultConstruction) {
-    stop_source ss;
-    EXPECT_TRUE(ss.stop_possible());
-    EXPECT_FALSE(ss.stop_requested());
+TEST(CancellationSource, DefaultConstruction) {
+    cancellation_source src;
+    EXPECT_TRUE(src.stop_possible());
+    EXPECT_FALSE(src.is_cancelled());
+    EXPECT_FALSE(src.reason());
 }
 
-TEST(StopSource, NoneConstruction) {
-    stop_source ss(none);
-    EXPECT_FALSE(ss.stop_possible());
-    EXPECT_FALSE(ss.stop_requested());
+TEST(CancellationSource, NoneConstruction) {
+    cancellation_source src(none);
+    EXPECT_FALSE(src.stop_possible());
+    EXPECT_FALSE(src.is_cancelled());
+    EXPECT_FALSE(static_cast<bool>(src.signal()));
 }
 
-TEST(StopSource, RequestStop) {
-    stop_source ss;
-    EXPECT_TRUE(ss.request_stop());
-    EXPECT_TRUE(ss.stop_requested());
-    EXPECT_FALSE(ss.request_stop());
+TEST(CancellationSource, CancelOnce) {
+    cancellation_source src;
+    EXPECT_TRUE(static_cast<bool>(src.signal()));
+    src.cancel();
+    EXPECT_TRUE(src.is_cancelled());
+    src.cancel(error_code(static_cast<int>(errc::timed_out), generic_category()));
+    EXPECT_EQ(src.reason(), errc::operation_canceled);
 }
 
-TEST(StopSource, CopyConstruction) {
-    stop_source ss1;
-    stop_source ss2(ss1);
-    EXPECT_TRUE(ss2.stop_possible());
-    ignore = ss1.request_stop();
-    EXPECT_TRUE(ss2.stop_requested());
+TEST(CancellationSource, ReasonIsPreserved) {
+    cancellation_source src;
+    src.cancel(error_code(static_cast<int>(errc::timed_out), generic_category()));
+    EXPECT_TRUE(src.is_cancelled());
+    EXPECT_EQ(src.reason(), errc::timed_out);
 }
 
-TEST(StopSource, CopyAssignment) {
-    stop_source ss1;
-    stop_source ss2(none);
-    ss2 = ss1;
-    EXPECT_TRUE(ss2.stop_possible());
-    ignore = ss1.request_stop();
-    EXPECT_TRUE(ss2.stop_requested());
+TEST(CancellationSource, CopySharesState) {
+    cancellation_source src1;
+    cancellation_source src2(src1);
+    EXPECT_TRUE(src1 == src2);
+    src1.cancel();
+    EXPECT_TRUE(src2.is_cancelled());
 }
 
-TEST(StopSource, MoveConstruction) {
-    stop_source ss1;
-    stop_source ss2(move(ss1));
-    EXPECT_TRUE(ss2.stop_possible());
-    ignore = ss2.request_stop();
+TEST(CancellationSource, DifferentSourcesAreIndependent) {
+    cancellation_source src1;
+    cancellation_source src2;
+    EXPECT_TRUE(src1 != src2);
+    src1.cancel();
+    EXPECT_FALSE(src2.is_cancelled());
 }
 
-TEST(StopSource, MoveAssignment) {
-    stop_source ss1;
-    stop_source ss2;
-    ss2 = move(ss1);
-    EXPECT_TRUE(ss2.stop_possible());
+TEST(CancellationSignal, SlotPerCall) {
+    cancellation_source src;
+    auto signal = src.signal();
+    auto slot1 = signal.slot();
+    auto slot2 = signal.slot();
+    EXPECT_TRUE(slot1.has_slot());
+    EXPECT_TRUE(slot2.has_slot());
+    EXPECT_TRUE(slot1 != slot2);
+
+    atomic<int> called{0};
+    slot1.assign([&called] { called.fetch_add(1); });
+    slot2.assign([&called] { called.fetch_add(1); });
+    signal.emit();
+    EXPECT_EQ(called.load(), 2);
+    EXPECT_TRUE(signal.is_cancelled());
 }
 
-TEST(StopSource, GetToken) {
-    stop_source ss;
-    stop_token st = ss.get_token();
-    EXPECT_TRUE(st.stop_possible());
-    EXPECT_FALSE(st.stop_requested());
-    ignore = ss.request_stop();
-    EXPECT_TRUE(st.stop_requested());
+TEST(CancellationSignal, DefaultSignalHasNoSlot) {
+    cancellation_signal signal;
+    EXPECT_FALSE(static_cast<bool>(signal));
+    auto slot = signal.slot();
+    EXPECT_FALSE(slot.has_slot());
+    EXPECT_FALSE(slot.assign([] {}));
+    signal.emit();
+    EXPECT_FALSE(signal.is_cancelled());
 }
 
-TEST(StopToken, DefaultConstruction) {
-    stop_token st;
-    EXPECT_FALSE(st.stop_possible());
-    EXPECT_FALSE(st.stop_requested());
+TEST(CancellationSlot, EmptySlot) {
+    cancellation_slot slot;
+    EXPECT_FALSE(slot.has_slot());
+    EXPECT_FALSE(slot.is_cancelled());
+    EXPECT_FALSE(slot.assign([] {}));
 }
 
-TEST(StopToken, CopyToken) {
-    stop_source ss;
-    stop_token st1 = ss.get_token();
-    stop_token st2(st1);
-    EXPECT_TRUE(st2.stop_possible());
-    ignore = ss.request_stop();
-    EXPECT_TRUE(st2.stop_requested());
-}
-
-TEST(StopToken, MoveToken) {
-    stop_source ss;
-    stop_token st1 = ss.get_token();
-    stop_token st2(move(st1));
-    EXPECT_TRUE(st2.stop_possible());
-    ignore = ss.request_stop();
-    EXPECT_TRUE(st2.stop_requested());
-}
-
-TEST(StopToken, Equality) {
-    stop_source ss1;
-    stop_source ss2;
-    stop_token st1 = ss1.get_token();
-    stop_token st2 = ss1.get_token();
-    stop_token st3 = ss2.get_token();
-    EXPECT_TRUE(st1 == st2);
-    EXPECT_FALSE(st1 == st3);
-}
-
-TEST(StopCallback, CallbackInvoked) {
-    stop_source ss;
+TEST(CancellationSlot, AssignInvokedOnCancel) {
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
     atomic<bool> called{false};
-    {
-        stop_callback cb(ss.get_token(), [&] { called.store(true); });
-        ignore = ss.request_stop();
-    }
+    EXPECT_TRUE(slot.assign([&called] { called.store(true); }));
+    EXPECT_FALSE(called.load());
+    src.cancel();
+    EXPECT_TRUE(called.load());
+    EXPECT_TRUE(slot.is_cancelled());
+    EXPECT_EQ(slot.reason(), errc::operation_canceled);
+}
+
+TEST(CancellationSlot, AssignAfterCancelInvokesImmediately) {
+    cancellation_source src;
+    src.cancel();
+    cancellation_slot slot(src.signal());
+    EXPECT_TRUE(slot.is_cancelled());
+    atomic<bool> called{false};
+    EXPECT_FALSE(slot.assign([&called] { called.store(true); }));
     EXPECT_TRUE(called.load());
 }
 
-TEST(StopCallback, CallbackInvokedOnAlreadyStopped) {
-    stop_source ss;
-    ignore = ss.request_stop();
+TEST(CancellationSlot, ClearPreventsCallback) {
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
     atomic<bool> called{false};
-    {
-        stop_callback cb(ss.get_token(), [&] { called.store(true); });
-        EXPECT_TRUE(called.load());
-    }
-}
-
-TEST(StopCallback, CallbackNotCalledIfDestroyed) {
-    stop_source ss;
-    atomic<bool> called{false};
-    {
-        stop_callback cb(ss.get_token(), [&] { called.store(true); });
-    }
-    ignore = ss.request_stop();
+    slot.assign([&called] { called.store(true); });
+    slot.clear();
+    src.cancel();
     EXPECT_FALSE(called.load());
 }
 
-TEST(StopCallback, MultipleCallbacks) {
-    stop_source ss;
-    atomic<int> count{0};
-    atomic<int> order{0};
-    {
-        stop_callback cb1(ss.get_token(), [&] {
-            count.fetch_add(1);
-            if (count == 3) {
-                order.store(1);
-            }
-        });
-        stop_callback cb2(ss.get_token(), [&] {
-            count.fetch_add(1);
-            if (count == 2) {
-                order.store(2);
-            }
-        });
-        stop_callback cb3(ss.get_token(), [&] {
-            count.fetch_add(1);
-            if (count == 1) {
-                order.store(3);
-            }
-        });
-        ignore = ss.request_stop();
-    }
-    EXPECT_EQ(count.load(), 3);
-    EXPECT_EQ(order.load(), 1);
+TEST(CancellationSlot, AssignReplacesHandler) {
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
+    atomic<int> first{0};
+    atomic<int> second{0};
+    slot.assign([&first] { first.fetch_add(1); });
+    slot.assign([&second] { second.fetch_add(1); });
+    src.cancel();
+    EXPECT_EQ(first.load(), 0);
+    EXPECT_EQ(second.load(), 1);
 }
 
-TEST(StopCallback, ThreadSafety) {
-    stop_source ss;
-    atomic<int> callbacks_invoked{0};
+TEST(CancellationSlot, CopySharesHandler) {
+    cancellation_source src;
+    auto signal = src.signal();
+    auto slot = signal.slot();
+    auto copy = slot;
+    atomic<int> called{0};
+    copy.assign([&called] { called.fetch_add(1); });
+    src.cancel();
+    EXPECT_EQ(called.load(), 1);
+}
+
+TEST(CancellationSlot, DestroyingCopyKeepsHandler) {
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
+    atomic<int> called{0};
+    slot.assign([&called] { called.fetch_add(1); });
+    {
+        auto copy = slot;
+        EXPECT_TRUE(copy == slot);
+    }
+    src.cancel();
+    EXPECT_EQ(called.load(), 1);
+}
+
+TEST(CancellationSlot, DestroyedSlotDoesNotFire) {
+    cancellation_source src;
+    auto signal = src.signal();
+    atomic<bool> called{false};
+    {
+        auto slot = signal.slot();
+        slot.assign([&called] { called.store(true); });
+    }
+    src.cancel();
+    EXPECT_FALSE(called.load());
+}
+
+TEST(CancellationSlot, ConcurrentSlots) {
+    cancellation_source src;
+    auto signal = src.signal();
+    atomic<int> invoked{0};
     constexpr int N = 10;
     barrier ready(N + 1);
     vector<thread> threads;
 
     for (int i = 0; i < N; ++i) {
         threads.emplace_back([&] {
-            stop_callback cb(ss.get_token(), [&] { callbacks_invoked.fetch_add(1); });
+            auto slot = signal.slot();
+            slot.assign([&invoked] { invoked.fetch_add(1); });
             ready.arrive_and_wait();
             ready.arrive_and_wait();
         });
     }
 
     ready.arrive_and_wait();
-    ignore = ss.request_stop();
+    src.cancel();
     ready.arrive_and_wait();
 
     for (auto& t: threads) {
         t.join();
     }
-    EXPECT_EQ(callbacks_invoked.load(), N);
+    EXPECT_EQ(invoked.load(), N);
 }
 
-TEST(StopSource, DtorDoesNotAffectToken) {
-    stop_token st;
-    {
-        stop_source ss;
-        st = ss.get_token();
-        EXPECT_TRUE(st.stop_possible());
-        ignore = ss.request_stop();
-    }
-    EXPECT_TRUE(st.stop_requested());
+TEST(CancellationSlot, CancellationHandlerMayCancelAgain) {
+    cancellation_source src;
+    cancellation_source other;
+    auto slot = src.signal().slot();
+    slot.assign([&other] { other.cancel(); });
+    src.cancel();
+    EXPECT_TRUE(other.is_cancelled());
 }
 
-TEST(StopSource, MultipleSourcesOneToken) {
-    stop_source ss1;
-    stop_source ss2;
-    stop_token st = ss1.get_token();
-    stop_source ss3 = ss1;
-    EXPECT_TRUE(st.stop_possible());
-    ignore = ss3.request_stop();
-    EXPECT_TRUE(st.stop_requested());
-    EXPECT_FALSE(ss2.stop_requested());
+TEST(CancellationState, PropagatesToChildSlot) {
+    cancellation_source src;
+    cancellation_state state;
+    state.bind(src.signal().slot());
+    EXPECT_FALSE(state.is_cancelled());
+
+    auto child = state.signal().slot();
+    atomic<int> called{0};
+    child.assign([&called] { called.fetch_add(1); });
+
+    src.cancel(error_code(static_cast<int>(errc::timed_out), generic_category()));
+    EXPECT_TRUE(state.is_cancelled());
+    EXPECT_TRUE(child.is_cancelled());
+    EXPECT_EQ(called.load(), 1);
+    EXPECT_EQ(child.reason(), errc::timed_out);
 }
 
-TEST(StopCallback, OrderOfCallbackExecution) {
-    stop_source ss;
-    vector<int> order;
-    {
-        stop_callback cb1(ss.get_token(), [&] { order.push_back(1); });
-        stop_callback cb2(ss.get_token(), [&] { order.push_back(2); });
-        stop_callback cb3(ss.get_token(), [&] { order.push_back(3); });
-        ignore = ss.request_stop();
-    }
-    ASSERT_EQ(order.size(), 3u);
-    EXPECT_EQ(order[0], 3);
-    EXPECT_EQ(order[1], 2);
-    EXPECT_EQ(order[2], 1);
-}
+TEST(CancellationState, ChainPropagatesThroughMultipleLevels) {
+    cancellation_source root;
+    cancellation_state level1;
+    level1.bind(root.signal().slot());
+    cancellation_state level2;
+    level2.bind(level1.signal().slot());
 
-TEST(StopCallback, RegisterAfterStopButWithNewSource) {
-    stop_source ss;
-    ignore = ss.request_stop();
-    stop_source ss2;
-    stop_token st = ss2.get_token();
+    auto leaf = level2.signal().slot();
     atomic<bool> called{false};
-    {
-        stop_callback cb(st, [&] { called.store(true); });
-        EXPECT_FALSE(called.load());
-        ignore = ss2.request_stop();
-        EXPECT_TRUE(called.load());
-    }
+    leaf.assign([&called] { called.store(true); });
+
+    root.cancel();
+    EXPECT_TRUE(level1.is_cancelled());
+    EXPECT_TRUE(level2.is_cancelled());
+    EXPECT_TRUE(leaf.is_cancelled());
+    EXPECT_TRUE(called.load());
+}
+
+TEST(CancellationState, BoundToAlreadyCancelledSource) {
+    cancellation_source root;
+    root.cancel();
+    cancellation_state state;
+    state.bind(root.signal().slot());
+    EXPECT_TRUE(state.is_cancelled());
+
+    auto leaf = state.signal().slot();
+    atomic<bool> called{false};
+    EXPECT_FALSE(leaf.assign([&called] { called.store(true); }));
+    EXPECT_TRUE(called.load());
+}
+
+TEST(TaskCancellation, BindSlotAndCancel) {
+    cancellation_source src;
+    auto factory = []() -> task<int> { co_return 7; };
+    auto t = factory();
+    t.set_cancellation_slot(src.signal().slot());
+    EXPECT_FALSE(t.is_cancelled());
+    src.cancel();
+    EXPECT_TRUE(t.is_cancelled());
+    EXPECT_EQ(t.cancellation_reason(), errc::operation_canceled);
+    EXPECT_EQ(sync_wait(move(t)), 7);
+}
+
+TEST(TaskCancellation, AwaitedChildInheritsCancellation) {
+    cancellation_source src;
+    auto parent_body = [&]() -> task<int> {
+        auto child = []() -> task<int> { co_return 3; };
+        co_return co_await child();
+    };
+    auto parent = parent_body();
+    parent.set_cancellation_slot(src.signal().slot());
+    src.cancel();
+    EXPECT_TRUE(parent.is_cancelled());
+    EXPECT_EQ(sync_wait(move(parent)), 3);
 }
 
 TEST(ScopeThread, DefaultConstructor) {
@@ -1519,22 +1557,22 @@ TEST(ScopeThread, DestructorJoinsAutomatically) {
     EXPECT_TRUE(thread_finished.load());
 }
 
-TEST(ScopeThread, StopTokenPassedToCallable) {
-    atomic<bool> stop_requested{false};
+TEST(ScopeThread, CancellationSlotPassedToCallable) {
+    atomic<bool> slot_cancelled{false};
     {
-        scope_thread st([&stop_requested](stop_token token) {
-            while (!token.stop_requested()) {
+        scope_thread st([&slot_cancelled](cancellation_slot slot) {
+            while (!slot.is_cancelled()) {
                 this_thread::sleep_for(milliseconds(1));
             }
-            stop_requested.store(true);
+            slot_cancelled.store(true);
         });
         this_thread::sleep_for(milliseconds(10));
-        st.request_stop();
+        st.cancel();
     }
-    EXPECT_TRUE(stop_requested.load());
+    EXPECT_TRUE(slot_cancelled.load());
 }
 
-TEST(ScopeThread, CallableWithoutStopToken) {
+TEST(ScopeThread, CallableWithoutCancellationSlot) {
     atomic<int> val{0};
     {
         scope_thread st([&val] { val.store(42); });
@@ -1591,20 +1629,20 @@ TEST(ScopeThread, Detach) {
     finished.get();
 }
 
-TEST(ScopeThread, GetStopSource) {
+TEST(ScopeThread, GetCancellationSource) {
     scope_thread st([] {});
-    stop_source src = st.get_stop_source();
+    cancellation_source src = st.get_cancellation_source();
     EXPECT_TRUE(src.stop_possible());
-    st.request_stop();
-    EXPECT_TRUE(src.stop_requested());
+    st.cancel();
+    EXPECT_TRUE(src.is_cancelled());
 }
 
-TEST(ScopeThread, GetStopToken) {
+TEST(ScopeThread, GetCancellationSlot) {
     scope_thread st([] {});
-    stop_token token = st.get_stop_token();
-    EXPECT_TRUE(token.stop_possible());
-    st.request_stop();
-    EXPECT_TRUE(token.stop_requested());
+    cancellation_slot slot = st.get_cancellation_slot();
+    EXPECT_TRUE(slot.has_slot());
+    st.cancel();
+    EXPECT_TRUE(slot.is_cancelled());
 }
 
 TEST(ScopeThread, GetId) {
@@ -1621,25 +1659,25 @@ TEST(ScopeThread, NativeHandle) {
     st.join();
 }
 
-TEST(ScopeThread, RequestStopManually) {
+TEST(ScopeThread, CancelManually) {
     atomic<bool> stop_seen{false};
     {
-        scope_thread st([&stop_seen](stop_token token) {
-            while (!token.stop_requested()) {
+        scope_thread st([&stop_seen](cancellation_slot slot) {
+            while (!slot.is_cancelled()) {
                 this_thread::sleep_for(milliseconds(1));
             }
             stop_seen.store(true);
         });
-        EXPECT_TRUE(st.request_stop());
+        st.cancel();
         st.join();
     }
     EXPECT_TRUE(stop_seen.load());
 }
 
-TEST(ScopeThread, MemberFunctionWithStopToken) {
+TEST(ScopeThread, MemberFunctionWithCancellationSlot) {
     struct worker {
-        void run(stop_token token, atomic<bool>* flag) {
-            while (!token.stop_requested()) {
+        void run(cancellation_slot slot, atomic<bool>* flag) {
+            while (!slot.is_cancelled()) {
                 this_thread::sleep_for(milliseconds(1));
             }
             flag->store(true);
@@ -1649,7 +1687,7 @@ TEST(ScopeThread, MemberFunctionWithStopToken) {
     worker w;
     {
         scope_thread st(&worker::run, &w, &completed);
-        st.request_stop();
+        st.cancel();
     }
     EXPECT_TRUE(completed.load());
 }
@@ -1955,43 +1993,15 @@ TEST(ThreadPool, SubmitTaskWithPriority) {
     pool.stop();
 }
 
-#ifdef NEFORCE_STANDARD_20
-TEST(ThreadPool, SubmitTaskAsTask) {
+TEST(ThreadPool, SubmitTaskReturnsFuture) {
     thread_pool pool;
     pool.start(4);
-    int value = 0;
-    int info_priority = -1;
-    auto body = [&]() -> await_runner {
-        auto submitted = pool.submit_task([] { return 21; });
-        info_priority = static_cast<int>(submitted.task_info->priority);
-        value = co_await _NEFORCE move(submitted);
-    };
-    auto runner = body();
-    auto done = runner.handle.promise().done.get_future();
-    runner.handle.resume();
-    ASSERT_EQ(done.wait_for(1000_ms), future_status::ready);
-    done.get();
+    auto submitted = pool.submit_task([] { return 21; });
+    const int info_priority = static_cast<int>(submitted.task_info->priority);
+    EXPECT_EQ(submitted.future.get(), 21);
     pool.stop();
-    runner.handle.destroy();
-    EXPECT_EQ(value, 21);
     EXPECT_GE(info_priority, 0);
 }
-
-TEST(ThreadPool, SubmitTaskTokenReturnsTask) {
-    thread_pool pool;
-    pool.start(4);
-    int value = 0;
-    auto body = [&]() -> await_runner { value = co_await pool.submit_task(as_task, [] { return 7; }); };
-    auto runner = body();
-    auto done = runner.handle.promise().done.get_future();
-    runner.handle.resume();
-    ASSERT_EQ(done.wait_for(1000_ms), future_status::ready);
-    done.get();
-    pool.stop();
-    runner.handle.destroy();
-    EXPECT_EQ(value, 7);
-}
-#endif
 
 TEST(ThreadPool, SubmitAfter) {
     thread_pool pool;
@@ -2013,7 +2023,7 @@ TEST(ThreadPool, SubmitEvery) {
     for (int attempt = 0; attempt < 100 && count.load() == 0; ++attempt) {
         this_thread::sleep_for(10_ms);
     }
-    pool.cancel_periodic_task(token);
+    token.emit();
     this_thread::sleep_for(40_ms);
     int final_count = count.load();
     EXPECT_GE(final_count, 1);
@@ -2026,7 +2036,7 @@ TEST(ThreadPool, CancelPeriodicTask) {
     pool.start(1);
     atomic<bool> executed{false};
     auto token = pool.submit_every(20, [&executed] { executed.store(true); });
-    pool.cancel_periodic_task(token);
+    token.emit();
     this_thread::sleep_for(60_ms);
     EXPECT_FALSE(executed.load());
     pool.stop();
@@ -2136,7 +2146,7 @@ TEST(ThreadPool, SetStealStrategy) {
 
 TEST(ThreadPool, TaskThresholdRejection) {
     thread_pool pool;
-    pool.set_task_threshhold(1);
+    pool.set_task_threshold(1);
     pool.start(1);
     atomic<bool> started{false};
     auto res1 = pool.submit_task([&] {
@@ -2351,7 +2361,7 @@ TEST(ThreadPool, IdlePoolPicksUpWorkAfterWorkersPark) {
 }
 
 TEST(ThreadPool, HighPriorityRunsBeforeLowPriority) {
-    const size_t thread_count = min<size_t>(4, thread_pool::max_thread_threshhold());
+    const size_t thread_count = min<size_t>(4, thread_pool::max_thread_threshold());
     constexpr int64_t high_count = 100;
     constexpr int64_t low_count = 100;
 
@@ -2406,13 +2416,13 @@ TEST(ThreadPool, HighPriorityRunsBeforeLowPriority) {
 TEST(ThreadPool, CachedModeScalesWithBacklog) {
     thread_pool pool;
     pool.set_mode(thread_pool::pool_mode::cached);
-    if (pool.max_thread_threshhold() <= 2U) {
+    if (pool.max_thread_threshold() <= 2U) {
         GTEST_SKIP() << "requires more than two CPUs";
     }
-    EXPECT_GT(pool.max_thread_threshhold(), 2u);
-    EXPECT_TRUE(pool.set_thread_threshhold(8));
+    EXPECT_GT(pool.max_thread_threshold(), 2u);
+    EXPECT_TRUE(pool.set_thread_threshold(8));
     pool.start(1);
-    EXPECT_FALSE(pool.set_thread_threshhold(16));
+    EXPECT_FALSE(pool.set_thread_threshold(16));
     EXPECT_EQ(pool.mode(), thread_pool::pool_mode::cached);
 
     vector<future<void>> futures;
@@ -2596,617 +2606,6 @@ TEST(ThreadPoolTimerScheduler, SpinWindowConfiguration) {
     EXPECT_GE(elapsed, 4000);
     EXPECT_LE(elapsed, 50000);
 }
-
-#ifdef NEFORCE_STANDARD_20
-
-namespace {
-    template <typename Task>
-    bool task_done_within(Task& task, const int64_t timeout_ms = 5000) {
-        const auto deadline = steady_clock::now() + milliseconds(timeout_ms);
-        while (!task.is_done() && steady_clock::now() < deadline) {
-            this_thread::sleep_for(1_ms);
-        }
-        return task.is_done();
-    }
-} // namespace
-
-class VirtualThreadEnvironment : public ::testing::Environment {
-public:
-    void SetUp() override { virtual_thread::initialize(4); }
-    void TearDown() override { virtual_thread::shutdown(); }
-};
-
-::testing::Environment* const virtual_thread_env = ::testing::AddGlobalTestEnvironment(new VirtualThreadEnvironment);
-
-TEST(VirtualThread, StartBasic) {
-    atomic<bool> ran{false};
-    virtual_thread::start([&] { ran.store(true); });
-    this_thread::sleep_for(50_ms);
-    EXPECT_TRUE(ran.load());
-}
-
-TEST(VirtualThread, Yield) {
-    atomic<int> sequence{0};
-    atomic<int> result{0};
-    auto task_body = [&]() -> virtual_thread_task<void> {
-        sequence.store(sequence.load() + 1);
-        co_await virtual_thread::yield();
-        result.store(sequence.load());
-    };
-    auto task = virtual_thread::start(task_body);
-    ASSERT_TRUE(task_done_within(task));
-    task.get_result();
-    EXPECT_EQ(result.load(), 1);
-}
-
-TEST(VirtualThread, MultipleTasks) {
-    atomic<int> counter{0};
-    constexpr int N = 5;
-    for (int i = 0; i < N; ++i) {
-        virtual_thread::start([&] { counter.fetch_add(1); });
-    }
-    this_thread::sleep_for(100_ms);
-    EXPECT_EQ(counter.load(), N);
-}
-
-TEST(VirtualThread, ExceptionInFireAndForget) {
-    virtual_thread::start([] { throw exception("test"); });
-    this_thread::sleep_for(50_ms);
-    SUCCEED();
-}
-
-TEST(VirtualThread, Sleep) {
-    atomic<bool> done{false};
-    auto task_body = [&]() -> virtual_thread_task<void> {
-        co_await virtual_thread::sleep(10);
-        done.store(true);
-    };
-    auto task = virtual_thread::start(task_body);
-    ASSERT_TRUE(task_done_within(task));
-    task.get_result();
-    EXPECT_TRUE(done.load());
-}
-
-TEST(VirtualThread, ReturnValueSync) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 42; });
-    EXPECT_EQ(task.get_result(), 42);
-}
-
-TEST(VirtualThread, ReturnValueAfterSleep) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(10);
-        co_return 99;
-    });
-    EXPECT_EQ(task.get_result(), 99);
-}
-
-TEST(VirtualThread, ReturnValueAfterYield) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 7;
-    });
-    EXPECT_EQ(task.get_result(), 7);
-}
-
-TEST(VirtualThread, VoidTaskGetResult) {
-    atomic<bool> ran{false};
-    auto task_body = [&]() -> virtual_thread_task<void> {
-        ran.store(true);
-        co_return;
-    };
-    auto task = virtual_thread::start(task_body);
-    task.get_result();
-    EXPECT_TRUE(ran.load());
-}
-
-TEST(VirtualThread, AwaitSyncSubtask) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        auto sub = []() -> virtual_thread_task<int> { co_return 7; };
-        int val = co_await sub();
-        co_return val * 3;
-    });
-    EXPECT_EQ(task.get_result(), 21);
-}
-
-TEST(VirtualThread, AwaitSubtaskWithYield) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        auto sub = []() -> virtual_thread_task<int> {
-            co_await virtual_thread::yield();
-            co_return 10;
-        };
-        int val = co_await sub();
-        co_return val + 5;
-    });
-    EXPECT_EQ(task.get_result(), 15);
-}
-
-TEST(VirtualThread, AwaitVoidSubtask) {
-    atomic<bool> innerRan{false};
-    auto task_body = [&]() -> virtual_thread_task<int> {
-        auto sub = [&]() -> virtual_thread_task<void> {
-            innerRan.store(true);
-            co_return;
-        };
-        co_await sub();
-        co_return 1;
-    };
-    auto task = virtual_thread::start(task_body);
-    EXPECT_EQ(task.get_result(), 1);
-    EXPECT_TRUE(innerRan.load());
-}
-
-TEST(VirtualThread, DeepNesting) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        auto leaf = []() -> virtual_thread_task<int> {
-            co_await virtual_thread::yield();
-            co_return 1;
-        };
-        auto middle = [&]() -> virtual_thread_task<int> {
-            int v = co_await leaf();
-            co_return v + 1;
-        };
-        int v = co_await middle();
-        co_return v + 1;
-    });
-    EXPECT_EQ(task.get_result(), 3);
-}
-
-TEST(VirtualThread, ExceptionPropagation) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        auto sub = []() -> virtual_thread_task<int> {
-            throw value_exception("inner error");
-            co_return 1;
-        };
-        co_await sub();
-        co_return 2;
-    });
-    EXPECT_THROW(task.get_result(), value_exception);
-}
-
-TEST(VirtualThread, ExceptionAfterYield) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        throw value_exception("after yield");
-        co_return 1;
-    });
-    EXPECT_THROW(task.get_result(), value_exception);
-}
-
-TEST(VirtualThreadTask, MoveConstructor) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 42; });
-    EXPECT_TRUE(task1.valid());
-    auto task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    EXPECT_EQ(task2.get_result(), 42);
-}
-
-TEST(VirtualThreadTask, MoveAssignment) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 55; });
-    virtual_thread_task<int> task2;
-    task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    EXPECT_EQ(task2.get_result(), 55);
-}
-
-TEST(VirtualThreadTask, MoveVoidTask) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<void> { co_return; });
-    EXPECT_TRUE(task1.valid());
-    auto task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    task2.get_result();
-}
-
-TEST(VirtualThreadTask, MoveFireAndForget) {
-    atomic<bool> ran{false};
-    auto task1 = virtual_thread::start([&] { ran.store(true); });
-    EXPECT_TRUE(task1.valid());
-    auto task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    this_thread::sleep_for(50_ms);
-    EXPECT_TRUE(ran.load());
-}
-
-TEST(VirtualThread, ConcurrentTasks) {
-    auto t1 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 1;
-    });
-    auto t2 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 2;
-    });
-    ASSERT_TRUE(task_done_within(t1));
-    ASSERT_TRUE(task_done_within(t2));
-    EXPECT_EQ(t1.get_result(), 1);
-    EXPECT_EQ(t2.get_result(), 2);
-}
-
-TEST(VirtualThread, SequentialAwaitConcurrent) {
-    auto t1 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 10;
-    });
-    auto t2 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 20;
-    });
-    auto wrapper_body = [&]() -> virtual_thread_task<int> {
-        int a = co_await t1;
-        int b = co_await t2;
-        co_return a + b;
-    };
-    auto wrapper = virtual_thread::start(wrapper_body);
-    EXPECT_EQ(wrapper.get_result(), 30);
-}
-
-TEST(VirtualThread, SynchronousCompletion) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 100; });
-    EXPECT_TRUE(task.is_done());
-    EXPECT_EQ(task.get_result(), 100);
-}
-
-TEST(VirtualThread, MultipleYields) {
-    atomic<int> counter{0};
-    auto task_body = [&]() -> virtual_thread_task<int> {
-        for (int i = 0; i < 5; ++i) {
-            counter.fetch_add(1);
-            co_await virtual_thread::yield();
-        }
-        co_return counter.load();
-    };
-    auto task = virtual_thread::start(task_body);
-    EXPECT_EQ(task.get_result(), 5);
-}
-
-TEST(VirtualThread, IsDone) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(20);
-        co_return 42;
-    });
-    EXPECT_FALSE(task.is_done());
-    task.get_result();
-    EXPECT_TRUE(task.is_done());
-}
-
-TEST(VirtualThread, DefaultConstructedTask) {
-    virtual_thread_task<int> task;
-    EXPECT_FALSE(task.valid());
-    EXPECT_FALSE(task.is_done());
-}
-
-TEST(VirtualThread, GetResultBlocking) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(50);
-        co_return 88;
-    });
-    auto start = steady_clock::now();
-    EXPECT_EQ(task.get_result(), 88);
-    auto elapsed = steady_clock::now() - start;
-    EXPECT_GE(elapsed, 40_ms);
-}
-
-TEST(VirtualThread, GetResultCrossThreadBlocking) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(30);
-        co_return 77;
-    });
-    atomic<bool> completed{false};
-    atomic<int> result{0};
-    thread t([&]() {
-        result.store(task.get_result());
-        completed.store(true);
-    });
-    while (!completed.load()) {
-        this_thread::sleep_for(1_ms);
-    }
-    EXPECT_EQ(result.load(), 77);
-    t.join();
-}
-
-TEST(VirtualThread, GetResultAfterFrameDestroyed) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 55;
-    });
-    while (!task.is_done()) {
-        this_thread::sleep_for(1_ms);
-    }
-    this_thread::sleep_for(20_ms);
-    EXPECT_EQ(task.get_result(), 55);
-}
-
-TEST(VirtualThread, ExceptionTypePreservation) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        auto sub = []() -> virtual_thread_task<int> {
-            throw value_exception("specific inner error");
-            co_return 1;
-        };
-        co_await sub();
-        co_return 2;
-    });
-    try {
-        task.get_result();
-        FAIL() << "Expected value_exception";
-    } catch (const value_exception& e) {
-        EXPECT_STREQ(e.what(), "specific inner error");
-    } catch (...) {
-        FAIL() << "Exception type not preserved";
-    }
-}
-
-TEST(VirtualThread, ExceptionTypePreservationAfterYield) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        throw value_exception("after yield");
-        co_return 1;
-    });
-    EXPECT_THROW(
-            {
-                try {
-                    task.get_result();
-                } catch (const value_exception& e) {
-                    EXPECT_STREQ(e.what(), "after yield");
-                    throw;
-                }
-            },
-            value_exception);
-}
-
-TEST(VirtualThread, SleepZero) {
-    atomic<bool> done{false};
-    auto task_body = [&]() -> virtual_thread_task<void> {
-        co_await virtual_thread::sleep(0);
-        done.store(true);
-        co_return;
-    };
-    auto task = virtual_thread::start(task_body);
-    task.get_result();
-    EXPECT_TRUE(done.load());
-}
-
-TEST(VirtualThread, MultipleSleeps) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(5);
-        co_await virtual_thread::sleep(5);
-        co_return 3;
-    });
-    EXPECT_EQ(task.get_result(), 3);
-}
-
-TEST(VirtualThread, MixYieldAndSleep) {
-    atomic<int> phase{0};
-    auto task_body = [&]() -> virtual_thread_task<int> {
-        phase.store(1);
-        co_await virtual_thread::yield();
-        phase.store(2);
-        co_await virtual_thread::sleep(10);
-        phase.store(3);
-        co_await virtual_thread::yield();
-        phase.store(4);
-        co_return 42;
-    };
-    auto task = virtual_thread::start(task_body);
-    EXPECT_EQ(task.get_result(), 42);
-    EXPECT_EQ(phase.load(), 4);
-}
-
-TEST(VirtualThreadTask, MoveAssignToNonEmpty) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 42; });
-    auto task2 = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 100; });
-    EXPECT_EQ(task2.get_result(), 100);
-    task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    EXPECT_EQ(task2.get_result(), 42);
-}
-
-TEST(VirtualThreadTask, MoveAssignToNonEmptyWithYield) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 77;
-    });
-    auto task2 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 200;
-    });
-    ASSERT_TRUE(task_done_within(task2));
-    EXPECT_EQ(task2.get_result(), 200);
-    task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    ASSERT_TRUE(task_done_within(task2));
-    EXPECT_EQ(task2.get_result(), 77);
-}
-
-TEST(VirtualThreadTask, DestroyAwaitingTaskWhileSuspendedAsContinuation) {
-    atomic<bool> wrapper_finished{false};
-    atomic<int> wrapper_value{-1};
-
-    auto inner = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(50);
-        co_return 5;
-    });
-    EXPECT_FALSE(inner.is_done());
-    auto wrapper_body = [&]() -> virtual_thread_task<int> {
-        const int value = co_await inner;
-        wrapper_value.store(value, memory_order_release);
-        wrapper_finished.store(true, memory_order_release);
-        co_return value;
-    };
-    {
-        auto wrapper = virtual_thread::start(wrapper_body);
-        EXPECT_FALSE(wrapper.is_done());
-    }
-
-    ASSERT_TRUE(task_done_within(inner));
-    EXPECT_EQ(inner.get_result(), 5);
-
-    const auto deadline = steady_clock::now() + milliseconds(5000);
-    while (!wrapper_finished.load(memory_order_acquire) && steady_clock::now() < deadline) {
-        this_thread::sleep_for(1_ms);
-    }
-    EXPECT_TRUE(wrapper_finished.load(memory_order_acquire));
-    EXPECT_EQ(wrapper_value.load(memory_order_acquire), 5);
-}
-
-TEST(VirtualThreadTask, SelfMoveAssignment) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> { co_return 10; });
-    task = move(task);
-    EXPECT_TRUE(task.valid());
-    EXPECT_EQ(task.get_result(), 10);
-}
-
-TEST(VirtualThreadTask, MoveAfterGetResult) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 42;
-    });
-    EXPECT_EQ(task1.get_result(), 42);
-    EXPECT_TRUE(task1.is_done());
-    auto task2 = move(task1);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_TRUE(task2.valid());
-    EXPECT_TRUE(task2.is_done());
-}
-
-TEST(VirtualThreadTask, AwaitTaskDestroyedWhilePending) {
-    atomic<bool> finished{false};
-    atomic<int> observed{-1};
-
-    auto inner = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(20);
-        co_return 7;
-    });
-    auto wrapper_body = [&]() -> virtual_thread_task<int> {
-        const int value = co_await inner;
-        observed.store(value, memory_order_release);
-        finished.store(true, memory_order_release);
-        co_return value;
-    };
-    {
-        auto wrapper = virtual_thread::start(wrapper_body);
-        EXPECT_FALSE(wrapper.is_done());
-        inner = virtual_thread_task<int>{};
-    }
-
-    const auto deadline = steady_clock::now() + milliseconds(5000);
-    while (!finished.load(memory_order_acquire) && steady_clock::now() < deadline) {
-        this_thread::sleep_for(1_ms);
-    }
-    EXPECT_TRUE(finished.load(memory_order_acquire));
-    EXPECT_EQ(observed.load(memory_order_acquire), 7);
-}
-
-TEST(VirtualThreadTask, AwaitRvalueTask) {
-    atomic<int> observed{-1};
-    auto wrapper_body = [&]() -> virtual_thread_task<int> {
-        const int value = co_await virtual_thread::start([]() -> virtual_thread_task<int> {
-            co_await virtual_thread::yield();
-            co_return 21;
-        });
-        observed.store(value, memory_order_release);
-        co_return value * 2;
-    };
-    auto wrapper = virtual_thread::start(wrapper_body);
-    ASSERT_TRUE(task_done_within(wrapper));
-    EXPECT_EQ(wrapper.get_result(), 42);
-    EXPECT_EQ(observed.load(memory_order_acquire), 21);
-}
-
-TEST(VirtualThreadSleep, ManySleepersDoNotCreateThreads) {
-    const int before = thread_tracker::thread_count();
-
-    vector<virtual_thread_task<int>> tasks;
-    tasks.reserve(64);
-    for (int i = 0; i < 64; ++i) {
-        tasks.emplace_back(virtual_thread::start([]() -> virtual_thread_task<int> {
-            co_await virtual_thread::sleep(60);
-            co_return 10;
-        }));
-    }
-
-    this_thread::sleep_for(milliseconds(10));
-    const int during = thread_tracker::thread_count();
-    EXPECT_LT(during, before + 8) << "sleep is expected to use the scheduler timer heap, not one thread per wait";
-
-    for (auto& task: tasks) {
-        ASSERT_TRUE(task_done_within(task));
-        EXPECT_EQ(task.get_result(), 10);
-    }
-}
-
-TEST(VirtualThreadSleep, TimingIsRoughlyHonored) {
-    const auto begin = steady_clock::now();
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::sleep(60);
-        co_return 1;
-    });
-    ASSERT_TRUE(task_done_within(task));
-    EXPECT_EQ(task.get_result(), 1);
-    const auto elapsed = (steady_clock::now() - begin).count() / 1000000; // ns -> ms
-    EXPECT_GE(elapsed, 50);
-    EXPECT_LT(elapsed, 2000);
-}
-
-TEST(VirtualThreadTask, MoveChain) {
-    auto task1 = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 99;
-    });
-    auto task2 = move(task1);
-    auto task3 = move(task2);
-    EXPECT_FALSE(task1.valid());
-    EXPECT_FALSE(task2.valid());
-    EXPECT_TRUE(task3.valid());
-    EXPECT_EQ(task3.get_result(), 99);
-}
-
-TEST(VirtualThread, DestroyWithoutGetResult) {
-    {
-        auto task = virtual_thread::start([]() -> virtual_thread_task<string> { co_return string("hello world"); });
-    }
-    SUCCEED();
-}
-
-TEST(VirtualThread, DestroyWithoutGetResultAfterYield) {
-    {
-        auto task = virtual_thread::start([]() -> virtual_thread_task<string> {
-            co_await virtual_thread::yield();
-            co_return string("yielded");
-        });
-        this_thread::sleep_for(30_ms);
-    }
-    SUCCEED();
-}
-
-TEST(VirtualThread, ConcurrentGetResult) {
-    auto task = virtual_thread::start([]() -> virtual_thread_task<int> {
-        co_await virtual_thread::yield();
-        co_return 123;
-    });
-    EXPECT_EQ(task.get_result(), 123);
-    EXPECT_TRUE(task.is_done());
-}
-
-TEST(VirtualThread, RestartAfterShutdown) {
-    virtual_thread::shutdown();
-    virtual_thread::initialize(2);
-
-    atomic<bool> resumed{false};
-    auto task_body = [&]() -> virtual_thread_task<void> {
-        co_await virtual_thread::yield();
-        resumed.store(true);
-    };
-    auto task = virtual_thread::start(task_body);
-    EXPECT_TRUE(task_done_within(task));
-    EXPECT_TRUE(resumed.load());
-}
-
-#endif
 
 TEST(SignalTest, BasicEmit) {
     neforce::signal<int> sig;
@@ -3742,12 +3141,12 @@ TEST(TaskException, PropagationThroughCoAwait) {
 }
 
 TEST(TaskCancellation, SlotMarksTaskCancelled) {
-    stop_source source;
-    cancellation_slot slot(source.get_token());
+    cancellation_source source;
+    cancellation_slot slot(source.signal());
     auto t = task_answer();
     t.set_cancellation_slot(slot);
     EXPECT_FALSE(t.is_cancelled());
-    source.request_stop();
+    source.cancel();
     EXPECT_TRUE(t.is_cancelled());
 }
 
@@ -4016,21 +3415,6 @@ TEST(ExecutorTest, Equality) {
     EXPECT_TRUE(e1 == e2);
 }
 
-TEST(ExecutorTest, PolymorphicWrapper) {
-    reactor ctx;
-    executor exec = ctx.get_executor();
-    int count = 0;
-    exec.post([&] { ++count; });
-    ctx.poll();
-    EXPECT_EQ(count, 1);
-    EXPECT_TRUE(static_cast<bool>(exec));
-}
-
-TEST(ExecutorTest, DefaultIsEmpty) {
-    executor exec;
-    EXPECT_FALSE(static_cast<bool>(exec));
-}
-
 TEST(StrandTest, Post) {
     reactor ctx;
     serial_executor str(ctx);
@@ -4147,29 +3531,6 @@ TEST(StrandTest, Serialization) {
     EXPECT_EQ(max_concurrent.load(), 1);
 }
 
-TEST(AsyncResultTest, UseFutureErrorCode) {
-    async_result<use_future_t, void(error_code)> result(use_future);
-    auto f = result.get();
-    auto handler = result.get_handler();
-    handler(error_code{});
-    f.wait();
-}
-
-TEST(AsyncResultTest, UseFutureErrorCodeSize) {
-    async_result<use_future_t, void(error_code, size_t)> result(use_future);
-    auto f = result.get();
-    auto handler = result.get_handler();
-    handler(error_code{}, 42u);
-    EXPECT_EQ(f.get(), 42u);
-}
-
-TEST(AsyncResultTest, Detached) {
-    async_result<detached_t, void(error_code)> result(detached);
-    auto handler = result.get_handler();
-    handler(error_code{});
-    result.get();
-}
-
 TEST(BufferTest, MutableBuffersSingle) {
     char data[16];
     mutable_buffers bufs(mutable_buffer(data, 16));
@@ -4222,29 +3583,29 @@ TEST(CancellationSlotTest, DefaultNotCancelled) {
     EXPECT_FALSE(slot.has_slot());
 }
 
-TEST(CancellationSlotTest, FromStopToken) {
-    stop_source src;
-    cancellation_slot slot(src.get_token());
+TEST(CancellationSlotTest, FromSignal) {
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
     EXPECT_TRUE(slot.has_slot());
     EXPECT_FALSE(slot.is_cancelled());
 }
 
 TEST(CancellationSlotTest, AssignCallback) {
-    stop_source src;
-    cancellation_slot slot(src.get_token());
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
     int count = 0;
     bool ok = slot.assign([&] { ++count; });
     EXPECT_TRUE(ok);
     EXPECT_EQ(count, 0);
-    ignore = src.request_stop();
+    src.cancel();
     EXPECT_EQ(count, 1);
     EXPECT_TRUE(slot.is_cancelled());
 }
 
 TEST(CancellationSlotTest, AssignAfterCancelled) {
-    stop_source src;
-    ignore = src.request_stop();
-    cancellation_slot slot(src.get_token());
+    cancellation_source src;
+    src.cancel();
+    cancellation_slot slot(src.signal());
     int count = 0;
     bool ok = slot.assign([&] { ++count; });
     EXPECT_FALSE(ok);
@@ -4260,46 +3621,28 @@ TEST(CancellationSlotTest, MakeOperationAborted) {
 }
 
 TEST(CancellationSlotTest, CancellationBeforeAsyncOp) {
-    stop_source src;
-    ignore = src.request_stop();
-    cancellation_slot slot(src.get_token());
+    cancellation_source src;
+    src.cancel();
+    cancellation_slot slot(src.signal());
     EXPECT_TRUE(slot.is_cancelled());
 }
 
 namespace {
-    class mock_stream : public async_stream {
+    class mock_stream : public stream {
     public:
-        using async_stream::async_read;
-        using async_stream::async_write;
-
         vector<char> data_;
         size_t read_pos_{0};
 
-        void async_read(reactor&, memory_view<char> buffer, function<void(error_code, size_t)> handler) override {
-            size_t n = min(buffer.size(), data_.size() - read_pos_);
+        task<result<size_t>> async_read_some(memory_view<char> buffer, cancellation_slot /*unused*/) override {
+            const size_t n = min(buffer.size(), data_.size() - read_pos_);
             memory_copy(buffer.data(), data_.data() + read_pos_, n);
             read_pos_ += n;
-            handler(error_code{}, n);
+            co_return n;
         }
 
-        void async_read(reactor&, memory_view<char> buffer, cancellation_slot&,
-                        function<void(error_code, size_t)> handler) override {
-            size_t n = min(buffer.size(), data_.size() - read_pos_);
-            memory_copy(buffer.data(), data_.data() + read_pos_, n);
-            read_pos_ += n;
-            handler(error_code{}, n);
-        }
-
-        void async_write(reactor&, memory_view<const char> buffer,
-                         function<void(error_code, size_t)> handler) override {
+        task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot /*unused*/) override {
             data_.insert(data_.end(), buffer.data(), buffer.data() + buffer.size());
-            handler(error_code{}, buffer.size());
-        }
-
-        void async_write(reactor&, memory_view<const char> buffer, cancellation_slot&,
-                         function<void(error_code, size_t)> handler) override {
-            data_.insert(data_.end(), buffer.data(), buffer.data() + buffer.size());
-            handler(error_code{}, buffer.size());
+            co_return buffer.size();
         }
     };
 } // namespace
@@ -4498,16 +3841,10 @@ TEST(BufferTest, ScatterGatherRead) {
     bufs.push_back(memory_view<char>(buf2, 4));
     bufs.push_back(memory_view<char>(buf3, 8));
 
-    size_t total = 0;
-    error_code ec;
-    stream.async_read(ctx, bufs, [&](error_code e, size_t n) {
-        ec = e;
-        total = n;
-    });
-    ctx.run_one(0);
+    const auto total = neforce_test::run(ctx, async_read(stream, bufs));
 
-    EXPECT_FALSE(ec);
-    EXPECT_EQ(total, 16u);
+    ASSERT_TRUE(total);
+    EXPECT_EQ(*total, 16u);
     EXPECT_EQ(memory_compare(buf1, "abcd", 4), 0);
     EXPECT_EQ(memory_compare(buf2, "efgh", 4), 0);
     EXPECT_EQ(memory_compare(buf3, "ijklmnop", 8), 0);
@@ -4522,16 +3859,10 @@ TEST(BufferTest, ScatterGatherWrite) {
     bufs.push_back(memory_view<const char>(d2.data(), d2.size()));
     bufs.push_back(memory_view<const char>(d3.data(), d3.size()));
 
-    size_t total = 0;
-    error_code ec;
-    stream.async_write(ctx, bufs, [&](error_code e, size_t n) {
-        ec = e;
-        total = n;
-    });
-    ctx.run_one(0);
+    const auto total = neforce_test::run(ctx, async_write(stream, bufs));
 
-    EXPECT_FALSE(ec);
-    EXPECT_EQ(total, 11u);
+    ASSERT_TRUE(total);
+    EXPECT_EQ(*total, 11u);
     EXPECT_EQ(string_view(stream.data_.data(), stream.data_.size()), "hello world");
 }
 
@@ -4543,11 +3874,10 @@ TEST(BufferTest, DynamicBufferRead) {
     reactor ctx;
     dynamic_buffer buf;
 
-    size_t total = 0;
-    stream.async_read(ctx, buf, 18, [&](error_code, size_t n) { total = n; });
-    ctx.run_one(0);
+    const auto total = neforce_test::run(ctx, async_read(stream, buf, 18));
 
-    EXPECT_EQ(total, 18u);
+    ASSERT_TRUE(total);
+    EXPECT_EQ(*total, 18u);
     EXPECT_EQ(buf.size(), 18u);
     EXPECT_EQ(memory_compare(buf.data(), "dynamic_buffer_test", 18), 0);
 }
@@ -4557,126 +3887,10 @@ TEST(BufferTest, EmptyScatterGather) {
     reactor ctx;
     mutable_buffers bufs;
 
-    size_t total = 99;
-    stream.async_read(ctx, bufs, [&](error_code, size_t n) { total = n; });
-    ctx.run_one(0);
-    EXPECT_EQ(total, 0u);
+    const auto total = neforce_test::run(ctx, async_read(stream, bufs));
+    ASSERT_TRUE(total);
+    EXPECT_EQ(*total, 0u);
 }
-
-#ifdef NEFORCE_STANDARD_20
-
-TEST(CoSpawnTest, CompileTimeInstantiation) {
-    reactor ctx;
-    co_spawn(ctx.get_executor(), []() -> awaitable<void> { co_return; });
-    ctx.run_one(0);
-    SUCCEED();
-}
-
-TEST(CoSpawnTest, FactoryExecutedInRun) {
-    reactor ctx;
-    atomic<int> value{0};
-
-    co_spawn(ctx.get_executor(), [&value]() -> awaitable<void> {
-        value.store(1, memory_order_release);
-        co_return;
-    });
-
-    EXPECT_EQ(value.load(memory_order_acquire), 0);
-    ctx.run_one(100);
-    EXPECT_EQ(value.load(memory_order_acquire), 1);
-}
-
-TEST(CoSpawnTest, WithStrand) {
-    reactor ctx;
-    serial_executor str(ctx);
-    atomic<int> value{0};
-
-    co_spawn(str.get_executor(), [&value]() -> awaitable<void> {
-        value.store(7, memory_order_release);
-        co_return;
-    });
-
-    EXPECT_EQ(value.load(memory_order_acquire), 0);
-    ctx.run_one(100);
-    EXPECT_EQ(value.load(memory_order_acquire), 7);
-}
-
-TEST(CoSpawnTest, MultipleCoSpawns) {
-    reactor ctx;
-    atomic<int> count{0};
-
-    co_spawn(ctx.get_executor(), [&count]() -> awaitable<void> {
-        count.fetch_add(1, memory_order_release);
-        co_return;
-    });
-    co_spawn(ctx.get_executor(), [&count]() -> awaitable<void> {
-        count.fetch_add(1, memory_order_release);
-        co_return;
-    });
-
-    EXPECT_EQ(count.load(memory_order_acquire), 0);
-    ctx.run_one(100);
-    ctx.run_one(100);
-    EXPECT_EQ(count.load(memory_order_acquire), 2);
-}
-
-TEST(CoSpawnTest, TcpEchoWithCoAwait) {
-    tcp_acceptor acceptor;
-    acceptor.open(ip_address::loopback());
-    auto bound = acceptor.local_endpoint();
-    ASSERT_TRUE(bound.has_value());
-    acceptor.set_nonblocking(false);
-
-    thread server([&acceptor] {
-        try {
-            auto client = acceptor.accept();
-            char buf[256];
-            ssize_t n = client.receive({buf, sizeof(buf)});
-            if (n > 0) {
-                client.send_all({buf, static_cast<size_t>(n)});
-            }
-            client.close();
-        } catch (...) {
-        }
-    });
-
-    reactor ctx;
-    tcp_socket sock;
-    sock.open();
-
-    string received;
-    size_t read_bytes = 0;
-
-    co_spawn(ctx.get_executor(), [&, bound]() -> awaitable<void> {
-        error_code ec = co_await sock.async_connect(ctx, *bound, use_awaitable);
-        EXPECT_FALSE(ec) << "connect failed: " << ec.message().data();
-
-        const char msg[] = "co_spawn_tcp_echo";
-        auto t = co_await sock.async_send(ctx, {msg, sizeof(msg)}, use_awaitable);
-        error_code& send_ec = get<0>(t);
-        size_t sent = get<1>(t);
-        EXPECT_FALSE(send_ec);
-        EXPECT_EQ(sent, sizeof(msg));
-
-        char buf[256];
-        auto t2 = co_await sock.async_receive(ctx, {buf, sizeof(buf)}, use_awaitable);
-        error_code& recv_ec = get<0>(t2);
-        read_bytes = get<1>(t2);
-        EXPECT_FALSE(recv_ec);
-        received.assign(buf, read_bytes);
-    });
-
-    ctx.run();
-
-    EXPECT_EQ(read_bytes, sizeof("co_spawn_tcp_echo"));
-    EXPECT_EQ(string_compare(received.data(), "co_spawn_tcp_echo"), 0);
-
-    sock.close();
-    server.join();
-    acceptor.close();
-}
-
-#endif
 
 namespace {
     struct lfuq_move_only {
@@ -5603,127 +4817,66 @@ TEST(IoContextTest, DrainStopsLoopEvenWithOutstandingWork) {
 }
 
 namespace {
-    // Mirrors a real operation: the completion lives in an operation object that keeps itself
-    // alive while the handler runs, and the cancellation callback only holds that object.
-    class timeout_probe_stream final : public async_stream {
-        struct operation : enable_shared_from_this<operation> {
-            function<void(error_code, size_t)> handler;
-            bool fired{false};
-
-            void complete(const error_code ec, const size_t bytes) {
-                if (fired) {
-                    return;
-                }
-                fired = true;
-                const auto self = shared_from_this();
-                handler(ec, bytes);
-            }
-        };
-
+    class instant_stream final : public stream {
     public:
-        explicit timeout_probe_stream(const bool completes_immediately) :
-        completes_immediately_(completes_immediately) {}
-
-        void async_read(reactor&, memory_view<char>, function<void(error_code, size_t)> handler) override {
-            handler(error_code{}, 0);
+        task<result<size_t>> async_read_some(memory_view<char>, cancellation_slot /*unused*/ = {}) override {
+            co_return 7;
         }
 
-        void async_read(reactor&, memory_view<char>, cancellation_slot& slot,
-                        function<void(error_code, size_t)> handler) override {
-            bind(slot, move(handler));
+        task<result<size_t>> async_write_some(memory_view<const char>, cancellation_slot /*unused*/ = {}) override {
+            co_return 7;
+        }
+    };
+
+    class stalled_stream final : public stream {
+    public:
+        task<result<size_t>> async_read_some(memory_view<char>, cancellation_slot /*unused*/ = {}) override {
+            co_await sleep_for(seconds(30));
+            co_return 0;
         }
 
-        void async_write(reactor&, memory_view<const char>, function<void(error_code, size_t)> handler) override {
-            handler(error_code{}, 0);
+        task<result<size_t>> async_write_some(memory_view<const char>, cancellation_slot /*unused*/ = {}) override {
+            co_await sleep_for(seconds(30));
+            co_return 0;
         }
-
-        void async_write(reactor&, memory_view<const char>, cancellation_slot& slot,
-                         function<void(error_code, size_t)> handler) override {
-            bind(slot, move(handler));
-        }
-
-    private:
-        void bind(cancellation_slot& slot, function<void(error_code, size_t)> handler) {
-            auto op = make_shared<operation>();
-            op->handler = move(handler);
-
-            if (completes_immediately_) {
-                op->complete(error_code{}, 7);
-                return;
-            }
-            if (slot.is_cancelled()) {
-                op->complete(make_operation_aborted(), 0);
-                return;
-            }
-            slot.assign([op] { op->complete(make_operation_aborted(), 0); });
-        }
-
-        bool completes_immediately_;
     };
 } // namespace
 
 TEST(AsyncTimeoutTest, CompletesBeforeTimeoutRunsHandlerOnce) {
     reactor ctx;
-    timeout_probe_stream stream(true);
-    int calls = 0;
-    int result = -1;
-    size_t bytes = 0;
+    instant_stream stream;
 
-    async_with_timeout(
-            ctx, 50,
-            [&](cancellation_slot& slot, function<void(error_code, size_t)> handler) {
-                stream.async_read(ctx, memory_view<char>{}, slot, move(handler));
-            },
-            [&](const error_code ec, const size_t n) {
-                ++calls;
-                result = ec.value();
-                bytes = n;
-            });
-
-    ctx.run();
-
-    EXPECT_EQ(calls, 1);
-    EXPECT_EQ(result, 0);
-    EXPECT_EQ(bytes, 7u);
+    const auto outcome = neforce_test::run(ctx, timeout(stream.async_read_some(memory_view<char>{}), milliseconds(50)));
+    ASSERT_TRUE(outcome);
+    ASSERT_TRUE(*outcome);
+    EXPECT_EQ(**outcome, 7u);
 }
 
 TEST(AsyncTimeoutTest, TimesOutAndReportsTimedOut) {
     reactor ctx;
-    timeout_probe_stream stream(false);
-    int calls = 0;
-    int result = 0;
+    stalled_stream stream;
 
-    async_with_timeout(
-            ctx, 5,
-            [&](cancellation_slot& slot, function<void(error_code, size_t)> handler) {
-                stream.async_read(ctx, memory_view<char>{}, slot, move(handler));
-            },
-            [&](const error_code ec, const size_t) {
-                ++calls;
-                result = ec.value();
-            });
-
-    ctx.run();
-
-    EXPECT_EQ(calls, 1);
-    EXPECT_EQ(result, static_cast<int>(errc::timed_out));
+    const auto outcome = neforce_test::run(ctx, timeout(stream.async_read_some(memory_view<char>{}), milliseconds(5)));
+    ASSERT_FALSE(outcome);
+    EXPECT_EQ(outcome.error(), errc::timed_out);
 }
 
 TEST(CancellationSlotTest, ClearReleasesRegisteredCallback) {
-    stop_source src;
-    cancellation_slot slot(src.get_token());
+    cancellation_source src;
+    cancellation_slot slot(src.signal());
     int count = 0;
     EXPECT_TRUE(slot.assign([&] { ++count; }));
 
     slot.clear();
-    EXPECT_TRUE(src.request_stop());
+    src.cancel();
+    EXPECT_TRUE(src.is_cancelled());
     EXPECT_EQ(count, 0);
 }
 
 
 TEST(AnyExecutorTest, InlineRunsImmediately) {
     int calls = 0;
-    any_executor ex(get_inline_executor());
+    any_executor ex(make_inline_executor());
     EXPECT_TRUE(ex.execute([&] { ++calls; }));
     EXPECT_EQ(calls, 1);
     EXPECT_TRUE(ex.running_in_this_thread());
@@ -5742,7 +4895,7 @@ TEST(AnyExecutorTest, ReactorExecutor) {
 }
 
 TEST(AnyExecutorTest, InlineDoesNotSupportScheduleAt) {
-    any_executor ex(get_inline_executor());
+    any_executor ex(make_inline_executor());
     EXPECT_FALSE(ex.schedule_at(steady_clock::now() + milliseconds(1), [] {}));
 }
 
@@ -5806,4 +4959,129 @@ TEST(RuntimeTest, ScheduleAtRunsOnWorker) {
     EXPECT_TRUE(ex.schedule_at(steady_clock::now() + milliseconds(20), [&] { fired.store(true); }));
     rt.run_for(milliseconds(300));
     EXPECT_TRUE(fired.load());
+}
+
+TEST(RuntimeTest, SyncWaitWithRuntimeOptions) {
+    auto operation = make_task([]() -> task<int> {
+        co_await sleep_for(milliseconds(10));
+        co_return 33;
+    });
+    runtime::options opts;
+    opts.worker_threads = 2;
+    EXPECT_EQ(sync_wait(_NEFORCE move(operation), opts), 33);
+}
+
+TEST(SerialExecutorTest, StrandFactoryCreatesSerialDomain) {
+    reactor ctx;
+    const auto base = any_executor(ctx.get_executor());
+    const auto serial = strand(base);
+    EXPECT_TRUE(static_cast<bool>(serial.base()));
+    EXPECT_EQ(serial.base(), base);
+}
+
+TEST(TaskT, SyncWaitDrivesColdTask) {
+    auto t = []() -> task<int> {
+        int value = co_await task_answer();
+        co_return value + 1;
+    }();
+    EXPECT_EQ(sync_wait(_NEFORCE move(t)), 43);
+}
+
+TEST(TaskT, SpawnThenSyncWait) {
+    auto spawned = spawn(any_executor(make_inline_executor()), []() -> task<int> { co_return 7; }());
+    EXPECT_EQ(sync_wait(_NEFORCE move(spawned)), 7);
+}
+
+TEST(TaskT, OnBindsExecutorForColdTask) {
+    runtime rt;
+    auto operation = make_task([&]() -> task<int> {
+        co_await sleep_for(milliseconds(10));
+        co_return 7;
+    });
+    auto bound = _NEFORCE move(operation).on(rt.get_executor());
+    EXPECT_FALSE(bound.started());
+
+    thread driver([&rt] { rt.run(); });
+    EXPECT_EQ(sync_wait(_NEFORCE move(bound)), 7);
+    rt.stop();
+    driver.join();
+}
+
+TEST(TaskT, SyncWaitWithExplicitExecutorRunsTimers) {
+    reactor ctx;
+    auto operation = make_task([&]() -> task<int> {
+        co_await sleep_for(milliseconds(10));
+        co_return 9;
+    });
+    auto guard = ctx.get_executor().acquire_work();
+    thread driver([&ctx] { ctx.run(); });
+    EXPECT_EQ(sync_wait(_NEFORCE move(operation), ctx.get_executor()), 9);
+    ctx.stop();
+    driver.join();
+}
+
+TEST(TaskT, DestructorCancelsStartedTask) {
+    reactor ctx;
+    channel<int> gate;
+    atomic<bool> cancelled{false};
+
+    {
+        auto operation = make_task([&]() -> task<void> {
+            const auto value = co_await gate.async_read();
+            cancelled.store(!value, memory_order_release);
+        });
+        auto running = spawn(any_executor(ctx.get_executor()), _NEFORCE move(operation));
+        EXPECT_TRUE(running.started());
+    }
+
+    const auto deadline = steady_clock::now() + seconds(2);
+    while (!cancelled.load(memory_order_acquire) && steady_clock::now() < deadline) {
+        ctx.run_one(20);
+    }
+    EXPECT_TRUE(cancelled.load(memory_order_acquire));
+    ctx.stop();
+}
+
+TEST(TaskT, TrySyncWaitTimesOut) {
+    channel<int> pending(1);
+    auto t = make_task([&]() -> task<void> {
+        co_await pending.async_read();
+        co_return;
+    });
+    auto outcome = try_sync_wait(_NEFORCE move(t), milliseconds(20));
+    ASSERT_FALSE(outcome);
+    EXPECT_EQ(outcome.error(), errc::timed_out);
+}
+
+TEST(TaskT, SyncWaitRejectsExecutorThread) {
+    reactor ctx;
+    channel<int> gate(1);
+    auto hot = spawn(any_executor(ctx.get_executor()), make_task([&gate]() -> task<int> {
+                         co_await gate.async_read();
+                         co_return 3;
+                     }));
+
+    atomic<int> observed{0};
+    ctx.post([&] {
+        try {
+            sync_wait(move(hot));
+            observed.store(1);
+        } catch (const system_exception& e) {
+            observed.store(e.code() == make_error_code(async_error::no_running_executor) ? 2 : -1);
+        }
+        static_cast<void>(gate.try_write(1));
+    });
+    ctx.run();
+    EXPECT_EQ(observed.load(), 2);
+}
+
+TEST(TaskT, CoTryPropagatesError) {
+    auto failing = []() -> task<result<int>> { co_return unexpected(errc::invalid_argument); };
+    auto chained = [&]() -> task<result<int>> {
+        NEFORCE_CO_TRY(auto value, co_await failing());
+        co_return value;
+    };
+    auto outcome = chained().get();
+    ASSERT_FALSE(outcome);
+    EXPECT_EQ(outcome.error(), errc::invalid_argument);
 }

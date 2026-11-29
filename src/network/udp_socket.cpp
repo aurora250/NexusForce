@@ -131,226 +131,96 @@ ssize_t udp_socket::receive(memory_view<char> buffer, const int flags) {
     return result;
 }
 
-namespace {
-    struct udp_recv_op : enable_shared_from_this<udp_recv_op> {
-        reactor* ctx;
-        udp_socket* sock;
-        memory_view<char> buffer;
-        function<void(error_code, size_t, ip_address)> handler;
-        cancellation_slot* cancel_slot{nullptr};
-        atomic<bool> fired_{false};
-
-        void start() {
-            if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-                handler(make_operation_aborted(), 0, ip_address{});
-                return;
-            }
-
-            const auto fd = sock->native_handle();
-            ::sockaddr_storage addr_storage{};
-            ::socklen_t addrlen = sizeof(addr_storage);
-            const ssize_t result = ::recvfrom(fd, buffer.data(), static_cast<int>(buffer.size()), 0,
-                                              reinterpret_cast<struct sockaddr*>(&addr_storage), &addrlen);
-            if (result > 0) {
-                ip_address sender;
-                if (addr_storage.ss_family == AF_INET) {
-                    sender = ip_address(*reinterpret_cast<const sockaddr_in*>(&addr_storage));
-                } else if (addr_storage.ss_family == AF_INET6) {
-                    sender = ip_address(*reinterpret_cast<const sockaddr_in6*>(&addr_storage));
-                }
-                handler(error_code{}, static_cast<size_t>(result), move(sender));
-                return;
-            }
-            const int err = network_exception::last_error().value();
-            if (!socket_exception::is_would_block(err)) {
-                handler(error_code(err, error_category::system()), 0, ip_address{});
-                return;
-            }
-            auto self = shared_from_this();
-            if (cancel_slot != nullptr) {
-                cancel_slot->assign([self]() mutable {
-                    self->ctx->remove_fd(static_cast<int>(self->sock->native_handle()));
-                    bool expected = false;
-                    if (self->fired_.compare_exchange_strong(expected, true)) {
-                        self->handler(make_operation_aborted(), 0, ip_address{});
-                    }
-                });
-            }
-            ctx->add_fd(fd, epoll_event::in, [self](int, epoll_event, error_code ec) {
-                bool expected = false;
-                if (self->fired_.compare_exchange_strong(expected, true)) {
-                    self->on_ready(ec);
-                }
-            });
-
-            ::fd_set rfds;
-            FD_ZERO(&rfds);
-            FD_SET(fd, &rfds);
-            ::timeval tv{};
-            if (::select(static_cast<int>(fd) + 1, &rfds, nullptr, nullptr, &tv) > 0) {
-                bool expected = false;
-                if (fired_.compare_exchange_strong(expected, true)) {
-                    ctx->remove_fd(static_cast<int>(fd));
-                    on_ready(error_code{});
-                }
-            }
-        }
-
-        void on_ready(error_code ec) {
-            if (ec) {
-                handler(ec, 0, ip_address{});
-                return;
-            }
-            fired_.store(false, memory_order_release);
-            start();
-        }
-    };
-} // namespace
-
-void udp_socket::async_receive_from(reactor& ctx, memory_view<char> buffer,
-                                    function<void(error_code, size_t, ip_address)> handler) {
-    auto op = make_shared<udp_recv_op>();
-    op->ctx = &ctx;
-    op->sock = this;
-    op->buffer = buffer;
-    op->handler = move(handler);
-    op->start();
-}
-
-void udp_socket::async_receive_from(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                                    function<void(error_code, size_t, ip_address)> handler) {
-    auto op = make_shared<udp_recv_op>();
-    op->ctx = &ctx;
-    op->sock = this;
-    op->buffer = buffer;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
-}
-
-void udp_socket::async_send_to(reactor& ctx, memory_view<const char> data, const ip_address& endpoint,
-                               function<void(error_code, size_t)> handler) {
-    const ssize_t result =
-            ::sendto(native_handle(), data.data(), static_cast<int>(data.size()), 0, endpoint.data(), endpoint.size());
-    if (result > 0) {
-        handler(error_code{}, static_cast<size_t>(result));
-        return;
+#ifdef NEFORCE_STANDARD_20
+task<result<pair<size_t, ip_address>>> udp_socket::async_receive_from(memory_view<char> buffer,
+                                                                      cancellation_slot slot) {
+    if (!is_open()) {
+        co_return unexpected(make_error_code(errc::bad_file_descriptor));
     }
-    const int err = network_exception::last_error().value();
-    if (!socket_exception::is_would_block(err)) {
-        handler(error_code(err, error_category::system()), 0);
-        return;
+    if (buffer.empty()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
-    auto handler_ptr = make_shared<function<void(error_code, size_t)>>(move(handler));
-    auto data_copy = make_shared<string>(data.data(), data.size());
-    auto ep_copy = make_shared<ip_address>(endpoint);
-    auto fired = make_shared<atomic<bool>>(false);
-    native_handle_type fd = native_handle();
-    ctx.add_fd(fd, epoll_event::out, [handler_ptr, data_copy, ep_copy, fd, fired](int, epoll_event, error_code ec) {
-        bool expected = false;
-        if (!fired->compare_exchange_strong(expected, true)) {
-            return;
-        }
-        if (ec) {
-            (*handler_ptr)(ec, 0);
-            return;
-        }
-        const ssize_t r = ::sendto(fd, data_copy->data(), static_cast<int>(data_copy->size()), 0, ep_copy->data(),
-                                   ep_copy->size());
-        if (r > 0) {
-            (*handler_ptr)(error_code{}, static_cast<size_t>(r));
-        } else {
-            (*handler_ptr)(error_code{network_exception::last_error().value(), error_category::system()}, 0);
-        }
-    });
+    reactor* ctx = co_await inner::current_reactor{};
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+    if (!is_nonblocking() && !set_nonblocking(true)) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
 
-    ::fd_set wfds;
-    FD_ZERO(&wfds);
-    FD_SET(fd, &wfds);
-    ::timeval tv{};
-    if (::select(static_cast<int>(fd) + 1, nullptr, &wfds, nullptr, &tv) > 0) {
-        bool expected = false;
-        if (fired->compare_exchange_strong(expected, true)) {
-            ctx.remove_fd(static_cast<int>(fd));
-            const ssize_t r = ::sendto(fd, data_copy->data(), static_cast<int>(data_copy->size()), 0, ep_copy->data(),
-                                       ep_copy->size());
-            if (r > 0) {
-                (*handler_ptr)(error_code{}, static_cast<size_t>(r));
+    bool waited = false;
+    while (true) {
+        if (waited) {
+            const auto ready = co_await ctx->async_wait(native_handle(), io_event::readable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
+            }
+        }
+
+        ::sockaddr_storage storage{};
+        ::socklen_t length = sizeof(storage);
+        const ssize_t received = ::recvfrom(fd_, buffer.data(), static_cast<int>(buffer.size()), 0,
+                                            reinterpret_cast<::sockaddr*>(&storage), &length);
+        if (received >= 0) {
+            ip_address sender;
+            if (storage.ss_family == AF_INET) {
+                sender = ip_address(*reinterpret_cast<const sockaddr_in*>(&storage));
+            } else if (storage.ss_family == AF_INET6) {
+                sender = ip_address(*reinterpret_cast<const sockaddr_in6*>(&storage));
             } else {
-                (*handler_ptr)(error_code{network_exception::last_error().value(), error_category::system()}, 0);
+                co_return unexpected(make_error_code(errc::address_family_not_supported));
             }
+            co_return make_pair(static_cast<size_t>(received), _NEFORCE move(sender));
         }
+
+        const int error = network_exception::last_error().value();
+        if (!socket_exception::is_would_block(error)) {
+            co_return unexpected(error_code(error, error_category::system()));
+        }
+        waited = true;
     }
 }
 
-void udp_socket::async_send_to(reactor& ctx, memory_view<const char> data, const ip_address& endpoint,
-                               cancellation_slot& slot, function<void(error_code, size_t)> handler) {
-    if (slot.is_cancelled()) {
-        handler(make_operation_aborted(), 0);
-        return;
+task<result<size_t>> udp_socket::async_send_to(memory_view<const char> data, ip_address endpoint,
+                                               cancellation_slot slot) {
+    if (!is_open()) {
+        co_return unexpected(make_error_code(errc::bad_file_descriptor));
+    }
+    if (!endpoint.is_valid()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
-    const ssize_t result =
-            ::sendto(native_handle(), data.data(), static_cast<int>(data.size()), 0, endpoint.data(), endpoint.size());
-    if (result > 0) {
-        handler(error_code{}, static_cast<size_t>(result));
-        return;
+    reactor* ctx = co_await inner::current_reactor{};
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    const int err = network_exception::last_error().value();
-    if (!socket_exception::is_would_block(err)) {
-        handler(error_code(err, error_category::system()), 0);
-        return;
+    if (!is_nonblocking() && !set_nonblocking(true)) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
-    auto handler_ptr = make_shared<function<void(error_code, size_t)>>(move(handler));
-    auto data_copy = make_shared<string>(data.data(), data.size());
-    auto ep_copy = make_shared<ip_address>(endpoint);
-    auto fired = make_shared<atomic<bool>>(false);
-    native_handle_type fd = native_handle();
-
-    slot.assign([handler_ptr, fired]() mutable {
-        bool expected = false;
-        if (fired->compare_exchange_strong(expected, true)) {
-            (*handler_ptr)(make_operation_aborted(), 0);
-        }
-    });
-
-    ctx.add_fd(fd, epoll_event::out, [handler_ptr, data_copy, ep_copy, fd, fired](int, epoll_event, error_code ec) {
-        bool expected = false;
-        if (!fired->compare_exchange_strong(expected, true)) {
-            return;
-        }
-        if (ec) {
-            (*handler_ptr)(ec, 0);
-            return;
-        }
-        const ssize_t r = ::sendto(fd, data_copy->data(), static_cast<int>(data_copy->size()), 0, ep_copy->data(),
-                                   ep_copy->size());
-        if (r > 0) {
-            (*handler_ptr)(error_code{}, static_cast<size_t>(r));
-        } else {
-            (*handler_ptr)(error_code{network_exception::last_error().value(), error_category::system()}, 0);
-        }
-    });
-
-    ::fd_set wfds;
-    FD_ZERO(&wfds);
-    FD_SET(fd, &wfds);
-    ::timeval tv{};
-    if (::select(static_cast<int>(fd) + 1, nullptr, &wfds, nullptr, &tv) > 0) {
-        bool expected = false;
-        if (fired->compare_exchange_strong(expected, true)) {
-            ctx.remove_fd(static_cast<int>(fd));
-            const ssize_t r = ::sendto(fd, data_copy->data(), static_cast<int>(data_copy->size()), 0, ep_copy->data(),
-                                       ep_copy->size());
-            if (r > 0) {
-                (*handler_ptr)(error_code{}, static_cast<size_t>(r));
-            } else {
-                (*handler_ptr)(error_code{network_exception::last_error().value(), error_category::system()}, 0);
+    bool waited = false;
+    while (true) {
+        if (waited) {
+            const auto ready = co_await ctx->async_wait(native_handle(), io_event::writable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
             }
         }
+
+        const ssize_t sent =
+                ::sendto(fd_, data.data(), static_cast<int>(data.size()), 0, endpoint.data(), endpoint.size());
+        if (sent >= 0) {
+            co_return static_cast<size_t>(sent);
+        }
+
+        const int error = network_exception::last_error().value();
+        if (!socket_exception::is_would_block(error)) {
+            co_return unexpected(error_code(error, error_category::system()));
+        }
+        waited = true;
     }
 }
+#endif
 
 NEFORCE_END_NAMESPACE__

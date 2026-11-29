@@ -2,6 +2,7 @@
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <NeForce/core/atomic/atomic.hpp>
 #    include <NeForce/core/container/flat_unordered_map.hpp>
+#    include <NeForce/core/container/vector.hpp>
 #    include <NeForce/core/exception/errc.hpp>
 #    include <NeForce/core/sync/mutex.hpp>
 #    include <sys/mman.h>
@@ -19,6 +20,11 @@ namespace {
     constexpr long nr_io_uring_enter = __NR_io_uring_enter;
 #    else
     constexpr long nr_io_uring_enter = 426;
+#    endif
+#    ifdef __NR_io_uring_register
+    constexpr long nr_io_uring_register = __NR_io_uring_register;
+#    else
+    constexpr long nr_io_uring_register = 427;
 #    endif
 
     constexpr native_handle_type invalid_handle = -1;
@@ -92,9 +98,20 @@ namespace {
 
     constexpr uint32_t feature_single_mmap = 1U << 0;
 
+    constexpr uint8_t op_read_fixed = 4;
+    constexpr uint8_t op_write_fixed = 5;
+    constexpr uint8_t op_accept = 13;
     constexpr uint8_t op_async_cancel = 14;
+    constexpr uint8_t op_connect = 16;
     constexpr uint8_t op_read = 22;
     constexpr uint8_t op_write = 23;
+
+    constexpr uint32_t register_buffers_opcode = 0;
+
+    struct ring_iovec {
+        void* base;
+        size_t length;
+    };
 
     /// Store with release semantics into a kernel-shared ring slot.
     void store_release(uint32_t* slot, const uint32_t value) noexcept {
@@ -323,9 +340,12 @@ struct io_queue::impl {
         store_release(sq_tail, cached_tail);
     }
 
-    token submit(const uint8_t opcode, const native_handle_type fd, const void* const buffer, const size_t size,
-                 const uint64_t offset, completion_handler handler) {
-        if (!is_open() || buffer == nullptr || size == 0) {
+    token submit_raw(const uint8_t opcode, const native_handle_type fd, const void* const buffer, const size_t size,
+                     const uint64_t offset, const uint16_t buffer_index, completion_handler handler) {
+        if (!is_open()) {
+            return 0;
+        }
+        if (opcode != op_accept && opcode != op_connect && (buffer == nullptr || size == 0)) {
             return 0;
         }
 
@@ -357,6 +377,7 @@ struct io_queue::impl {
         sqe->address = reinterpret_cast<uint64_t>(const_cast<void*>(buffer));
         sqe->length = static_cast<uint32_t>(size);
         sqe->offset = offset;
+        sqe->buffer_index = buffer_index;
         sqe->user_data = id;
         publish_locked();
 
@@ -367,6 +388,66 @@ struct io_queue::impl {
             return 0;
         }
         return id;
+    }
+
+    token submit(const uint8_t opcode, const native_handle_type fd, const void* const buffer, const size_t size,
+                 const uint64_t offset, completion_handler handler) {
+        return submit_raw(opcode, fd, buffer, size, offset, 0, _NEFORCE move(handler));
+    }
+
+    token submit_address(const uint8_t opcode, const native_handle_type fd, const void* address,
+                         const size_t address_length, const uint64_t offset, completion_handler handler) {
+        auto state = make_unique<op_state>();
+        state->handler = move(handler);
+        const auto id = reinterpret_cast<token>(state.get());
+        {
+            lock<mutex> guard{ops_mutex};
+            ops[id] = move(state);
+        }
+        pending.fetch_add(1, memory_order_relaxed);
+
+        lock<mutex> guard{submit_mutex};
+        ring_sqe* const sqe = reserve_locked();
+        if (sqe == nullptr) {
+            lock<mutex> ops_guard{ops_mutex};
+            ops.erase(id);
+            pending.fetch_sub(1, memory_order_relaxed);
+            return 0;
+        }
+        *sqe = ring_sqe{};
+        sqe->opcode = opcode;
+        sqe->fd = fd;
+        sqe->address = reinterpret_cast<uint64_t>(address);
+        sqe->offset = offset;
+        sqe->length = static_cast<uint32_t>(address_length);
+        sqe->user_data = id;
+        publish_locked();
+        if (!submit_locked(static_cast<int>(pending_submit))) {
+            lock<mutex> ops_guard{ops_mutex};
+            ops.erase(id);
+            pending.fetch_sub(1, memory_order_relaxed);
+            return 0;
+        }
+        return id;
+    }
+
+    token submit_fixed(const uint8_t opcode, const native_handle_type fd, const void* const buffer, const size_t size,
+                       const uint64_t offset, const uint16_t buffer_index, completion_handler handler) {
+        return submit_raw(opcode, fd, buffer, size, offset, buffer_index, _NEFORCE move(handler));
+    }
+
+    bool register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) noexcept {
+        if (!is_open() || buffers == nullptr || sizes == nullptr || count == 0) {
+            return false;
+        }
+        vector<ring_iovec> iovecs;
+        iovecs.reserve(count);
+        for (size_t i = 0; i < count; ++i) {
+            iovecs.push_back(ring_iovec{const_cast<void*>(buffers[i]), sizes[i]});
+        }
+        const long rc = ::syscall(nr_io_uring_register, ring_fd, register_buffers_opcode,
+                                  static_cast<const void*>(iovecs.data()), static_cast<unsigned>(count));
+        return rc == 0;
     }
 
     bool cancel(const token id) noexcept {
@@ -396,8 +477,8 @@ struct io_queue::impl {
         return submit_locked(static_cast<int>(pending_submit));
     }
 
-    size_t drain() {
-        if (!is_open()) {
+    size_t drain(const size_t max_count = static_cast<size_t>(-1)) {
+        if (!is_open() || max_count == 0) {
             return 0;
         }
 
@@ -415,12 +496,15 @@ struct io_queue::impl {
             if (current_head == current_tail) {
                 return 0;
             }
-            done.reserve(static_cast<size_t>(current_tail - current_head));
-            for (uint32_t index = current_head; index != current_tail; ++index) {
+            const auto available = static_cast<size_t>(current_tail - current_head);
+            const size_t take = available < max_count ? available : max_count;
+            done.reserve(take);
+            const uint32_t end = current_head + static_cast<uint32_t>(take);
+            for (uint32_t index = current_head; index != end; ++index) {
                 const ring_cqe* const cqe = &cqes[index & cq_mask];
                 done.push_back(completion_record{cqe->user_data, cqe->result});
             }
-            store_release(cq_head, current_tail);
+            store_release(cq_head, end);
         }
 
         size_t completed = 0;
@@ -490,9 +574,47 @@ io_queue::token io_queue::submit_write(const native_handle_type fd, const void* 
     return impl_ != nullptr ? impl_->submit(op_write, fd, buffer, size, offset, move(handler)) : 0;
 }
 
+io_queue::token io_queue::submit_accept(const native_handle_type fd, completion_handler handler) {
+    return impl_ != nullptr ? impl_->submit_address(op_accept, fd, nullptr, 0, 0, move(handler)) : 0;
+}
+
+io_queue::token io_queue::submit_connect(const native_handle_type fd, const void* const address,
+                                         const size_t address_length, completion_handler handler) {
+    return impl_ != nullptr ? impl_->submit_address(op_connect, fd, address, 0, address_length, move(handler)) : 0;
+}
+
+io_queue::token io_queue::submit_read_fixed(const native_handle_type fd, void* const buffer, const size_t size,
+                                            const uint64_t offset, const uint16_t buffer_index,
+                                            completion_handler handler) {
+    return impl_ != nullptr ? impl_->submit_fixed(op_read_fixed, fd, buffer, size, offset, buffer_index, move(handler))
+                            : 0;
+}
+
+io_queue::token io_queue::submit_write_fixed(const native_handle_type fd, const void* const buffer, const size_t size,
+                                             const uint64_t offset, const uint16_t buffer_index,
+                                             completion_handler handler) {
+    return impl_ != nullptr ? impl_->submit_fixed(op_write_fixed, fd, buffer, size, offset, buffer_index, move(handler))
+                            : 0;
+}
+
+bool io_queue::register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) noexcept {
+    return impl_ != nullptr && impl_->register_buffers(buffers, sizes, count);
+}
+
 bool io_queue::cancel(const token id) noexcept { return impl_ != nullptr && impl_->cancel(id); }
 
+size_t io_queue::ready() const noexcept {
+    if (impl_ == nullptr || !impl_->is_open()) {
+        return 0;
+    }
+    const uint32_t head = load_acquire(impl_->cq_head);
+    const uint32_t tail = load_acquire(impl_->cq_tail);
+    return tail >= head ? static_cast<size_t>(tail - head) : 0;
+}
+
 size_t io_queue::drain() { return impl_ != nullptr ? impl_->drain() : 0; }
+
+size_t io_queue::drain(const size_t max_count) { return impl_ != nullptr ? impl_->drain(max_count) : 0; }
 
 void io_queue::close() noexcept {
     if (impl_ != nullptr) {

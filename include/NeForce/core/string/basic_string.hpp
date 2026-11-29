@@ -199,7 +199,7 @@ public:
 
 private:
     /// SSO缓冲区字节数
-    static constexpr size_type sso_buffer_bytes = MEMORY_ALIGN_THRESHHOLD;
+    static constexpr size_type sso_buffer_bytes = memory_align_threshold;
     /// SSO缓冲区可容纳的字符数
     static constexpr size_type sso_buffer_size = (sso_buffer_bytes + sizeof(CharT) - 1) / sizeof(CharT);
     /// SSO最大容量

@@ -1120,7 +1120,7 @@ process& process::set_external_stderr(pipe& external_pipe) {
 
 void process::reader_loop() {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    constexpr ::DWORD buf_size = MEMORY_BIG_ALLOC_THRESHHOLD;
+    constexpr ::DWORD buf_size = memory_big_alloc_threshhold;
     char buffer[buf_size];
 
     while (reader_running_) {
@@ -1166,7 +1166,7 @@ void process::reader_loop() {
         }
     }
 #else
-    char buffer[MEMORY_BIG_ALLOC_THRESHHOLD];
+    char buffer[memory_big_alloc_threshhold];
 
     while (reader_running_) {
         fd_set read_fds;

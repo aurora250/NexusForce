@@ -27,12 +27,11 @@ NEFORCE_BEGIN_NAMESPACE__
 /**
  * @class work_handle
  * @brief 类型擦除的存活计数句柄
- *
- * 由执行器的 acquire_work() 返回；移动语义，析构时调用释放函数。
- * 不持有分配，拷贝语义被禁用。
  */
 class work_handle {
 public:
+    using release_handle = void (*)(void*) noexcept;
+
     /**
      * @brief 构造空句柄
      */
@@ -43,7 +42,7 @@ public:
      * @param context 执行上下文指针
      * @param release 释放函数，析构时调用
      */
-    work_handle(void* context, void (*release)(void*) noexcept) noexcept :
+    work_handle(void* context, release_handle release) noexcept :
     context_(context),
     release_(release) {}
 
@@ -100,8 +99,8 @@ public:
     explicit operator bool() const noexcept { return release_ != nullptr; }
 
 private:
-    void* context_{nullptr};                    ///< 执行上下文
-    void (*release_)(void*) noexcept {nullptr}; ///< 释放函数
+    void* context_{nullptr};          ///< 执行上下文
+    release_handle release_{nullptr}; ///< 释放函数
 };
 
 /** @} */ // WorkGuard

@@ -256,7 +256,7 @@ int vsprintf(char* buf, const char* fmt, std::va_list args) noexcept {
     }
 
     char* str = buf;
-    char* end = buf + MEMORY_BIG_ALLOC_THRESHHOLD - 1;
+    char* end = buf + memory_big_alloc_threshhold - 1;
 
     while (*fmt != 0) {
         if (*fmt != '%') {
@@ -431,7 +431,7 @@ int vsnprintf(char* buf, const size_t size, const char* fmt, std::va_list args) 
         return -1;
     }
 
-    char temp[MEMORY_BIG_ALLOC_THRESHHOLD];
+    char temp[memory_big_alloc_threshhold];
     int len = vsprintf(temp, fmt, args);
 
     if (len < 0) {
@@ -439,8 +439,8 @@ int vsnprintf(char* buf, const size_t size, const char* fmt, std::va_list args) 
         return -1;
     }
 
-    if (len >= MEMORY_BIG_ALLOC_THRESHHOLD) {
-        len = MEMORY_BIG_ALLOC_THRESHHOLD - 1;
+    if (len >= memory_big_alloc_threshhold) {
+        len = memory_big_alloc_threshhold - 1;
         temp[len] = '\0';
     }
 
@@ -479,7 +479,7 @@ int scprintf(const char* fmt, ...) noexcept {
     std::va_list args;
 
     va_start(args, fmt);
-    char temp[MEMORY_BIG_ALLOC_THRESHHOLD];
+    char temp[memory_big_alloc_threshhold];
     const int length = vsprintf(temp, fmt, args);
     va_end(args);
 

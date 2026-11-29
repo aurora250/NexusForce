@@ -31,8 +31,6 @@ NEFORCE_BEGIN_NAMESPACE__
 /**
  * @class heap_timer
  * @brief 最小堆定时器
- * @note 到期时间的比较只精确到时钟的 tick；同一 tick 内的多项按插入顺序排队
- * @warning payload 由调用方解释，容器不持有其生命周期；取消或排空后调用方需自行释放资源
  */
 class NEFORCE_API heap_timer {
 public:

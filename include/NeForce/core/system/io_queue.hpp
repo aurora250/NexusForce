@@ -113,6 +113,72 @@ public:
                        completion_handler handler);
 
     /**
+     * @brief 提交一次 accept
+     * @param fd 监听句柄
+     * @param handler 完成回调，成功时携带新句柄
+     * @return 提交令牌，0 表示提交失败
+     */
+    token submit_accept(native_handle_type fd, completion_handler handler);
+
+    /**
+     * @brief 提交一次 connect
+     * @param fd 已创建的 socket 句柄
+     * @param address 目标地址
+     * @param address_length 地址长度
+     * @param handler 完成回调
+     * @return 提交令牌，0 表示提交失败
+     */
+    token submit_connect(native_handle_type fd, const void* address, size_t address_length, completion_handler handler);
+
+    /**
+     * @brief 提交一次使用注册缓冲槽的定长读取
+     * @param fd 文件或 socket 句柄
+     * @param buffer 缓冲区（必须属于已注册的槽）
+     * @param size 读取字节数
+     * @param offset 文件偏移量
+     * @param buffer_index 注册缓冲槽索引
+     * @param handler 完成回调
+     * @return 提交令牌，0 表示提交失败
+     */
+    token submit_read_fixed(native_handle_type fd, void* buffer, size_t size, uint64_t offset, uint16_t buffer_index,
+                            completion_handler handler);
+
+    /**
+     * @brief 提交一次使用注册缓冲槽的定长写入
+     * @param fd 文件或 socket 句柄
+     * @param buffer 缓冲区（必须属于已注册的槽）
+     * @param size 写入字节数
+     * @param offset 文件偏移量
+     * @param buffer_index 注册缓冲槽索引
+     * @param handler 完成回调
+     * @return 提交令牌，0 表示提交失败
+     */
+    token submit_write_fixed(native_handle_type fd, const void* buffer, size_t size, uint64_t offset,
+                             uint16_t buffer_index, completion_handler handler);
+
+    /**
+     * @brief 注册固定缓冲
+     * @param buffers 缓冲区地址数组
+     * @param sizes 缓冲区长度数组
+     * @param count 缓冲区数量
+     * @return 注册成功返回 true
+     */
+    bool register_buffers(const void* const* buffers, const size_t* sizes, size_t count) noexcept;
+
+    /**
+     * @brief 查询完成队列中待回收项的数量
+     * @return 待回收数量
+     */
+    NEFORCE_NODISCARD size_t ready() const noexcept;
+
+    /**
+     * @brief 回收完成队列中的完成项
+     * @param max_count 本次最多回收的完成项数量
+     * @return 本次回收的完成项数量
+     */
+    size_t drain(size_t max_count);
+
+    /**
      * @brief 取消一次尚未完成的提交
      * @param id 提交时返回的令牌
      * @return 令牌有效并且取消请求已提交返回 true

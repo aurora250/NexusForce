@@ -210,20 +210,19 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 
 ### 🔄 并发与异步 (Async)
 - **`thread_pool`** - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 [线程池性能测试记录](benchmark/async/thread_pool/PERFORMANCE.md)
-- **`io_context`** - 异步 I/O 执行上下文，统一事件循环、定时器与取消模型
-- **`cancellation_slot`** - 支持 `async_connect` / `async_read` / `async_write` 可中断异步 I/O
+- **`reactor`** - 异步 I/O 执行上下文，支持 readiness/completion 双后端，统一事件循环、定时器与取消模型
+- **`cancellation_slot`** - 可中断的协程 I/O
 - **`heap_timer`** - 最小堆定时器
-- **`async_stream`** - 异步流抽象接口，统一读写协议
-- **`async_read()` / `async_write()`** - 自由函数组合器，基于 `shared_from_this` 自动处理部分读写重试
+- **`stream`** - 完成契约接口，每次 `async_read_some` / `async_write_some` 恰好一次完成，`read_into` 支持注册缓冲零拷贝读
+- **`async_read()` / `async_write()`** - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 `dynamic_buffer` 重载
 - **`thread_pool_executor`** - 将 `thread_pool::submit_task()` 适配为标准 executor 接口
 - **`generator`/`task`** - 协程原语和任务生成器
-- **`virtual_thread`** - C#风格的轻量级协程，性能测试详见 [虚拟线程性能测试记录](benchmark/async/virtual_thread/PERFORMANCE.md)
 - **`connection`/`signal`/`signal_base`** - 观察者模式的信号槽，`signal_base` 提供类型擦除基类支持反射驱动的动态连接
 - **`call_once`** - 基于FUTEX的多线程单次调用实现
-- **停止令牌** - 可取消的异步操作 `stop_token`/`stop_source`/`stop_callback`
+- **异步取消** - `cancellation_source`/`cancellation_signal`/`cancellation_slot`/`cancellation_state`，取消沿任务链自动继承
 - **同步原语** - 互斥锁 `mutex`、读写锁 `shared_mutex`、信号量 `semaphore`/`atomic_semaphore`、线程屏障 `barrier`与闩锁 `latch`
 - **原子操作** - 原子类型 `atomic`、原子FUTEX `atomic_futex`、全局原子操作函数体系
-- **多策略线程** - 通用线程 `thread`、携带停止令牌的作用域线程 `scope_thread`、手动开启的惰性线程 `lazy_thread`
+- **多策略线程** - 通用线程 `thread`、携带取消槽的作用域线程 `scope_thread`、手动开启的惰性线程 `lazy_thread`
 - **基本异步模型** - `async` 及其配套的 `future`/`promise`/`packaged_task` 结构
 - **危险指针** - 无锁数据结构的内存管理 `hazard_ptr`/`hazard_pointer_domain`
 
@@ -261,7 +260,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 
 ### 📁 文件系统 (File)
 - **路径/文件操作** - 路径/文件系统操作 `path`/`path_tree`/`file`/`file_async`/`file_diff`/`file_locker`/`file_mapper`
-- **`file_async`** - 基于 `io_context` 与 I/O 队列的异步文件 I/O
+- **`file_async`** - 基于 `reactor` 与 I/O 队列的协程异步文件 I/O
 - **`file_watcher`** - 实时文件系统变更监控
 - **配置文件解析** - JSON/TOML/YAML/INI/ENV 值系统、格式解析与流式构建
 - **`temp_file`** - 安全的临时文件管理
@@ -285,10 +284,10 @@ HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](benchm
 - **WebSocket** - RFC 6455/7692 全双工通信 `websocket_session` / `websocket_server`，事件驱动零线程模式
 - **WebSocket 压缩** - permessage-deflate（RFC 7692），窗口比特位协商与上下文接管控制
 - **HTTP 客户端** - `http_client` scheme 感知模式（https 自动 SSL），请求/响应处理，连接复用 + 重试退避
-- **TCP/UDP 套接字** - 高性能网络通信 `tcp_socket` / `udp_socket`，支持 `async_connect()` / `async_read()` / `async_write()` 异步操作
+- **TCP/UDP 套接字** - 高性能网络通信 `tcp_socket` / `udp_socket`，提供无上下文参数的协程操作
 - **SSL/TLS** - 加密网络传输 `ssl_context` / `ssl_stream`，SNI 多证书管理 `sni_manager`，ALPN 协议协商
 - **`dns_client`** - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API（回调/取消槽/future/awaitable）
-- **`io_context`** - 统一事件循环（Linux epoll 边缘触发 + min-heap 定时器），异步 I/O 回调驱动，取消模型
+- **`reactor`** - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型
 - **`async_filter`** - 异步 pre/post 过滤链框架
 - **`byte_cursor`** - 无拷贝字节级协议解析游标，带边界检查与位级缓冲
 - **`load_balancer`** - 连接池 + 轮询负载均衡

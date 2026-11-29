@@ -12,7 +12,7 @@
 #include "NeForce/core/async/execution/any_executor.hpp"
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/async/execution/thread_pool.hpp"
-#include "NeForce/core/time/duration.hpp"
+#include "NeForce/core/thread/thread.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -29,7 +29,7 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @class runtime
- * @brief 组合运行时 reactor + worker + timer
+ * @brief 组合运行时
  */
 class NEFORCE_API runtime {
 public:
@@ -112,9 +112,7 @@ public:
         runtime* owner_; ///< 运行时
     };
 
-    /**
-     * @brief 构造运行时
-     */
+public:
     runtime();
 
     /**
@@ -158,10 +156,11 @@ public:
     bool run_for(milliseconds d);
 
 private:
-    options opts_;                ///< 配置
-    reactor reactor_;             ///< 事件循环
-    thread_pool pool_;            ///< 工作线程池
-    atomic<bool> stopped_{false}; ///< 停止标志
+    options opts_;                   ///< 配置
+    reactor reactor_;                ///< 事件循环
+    thread_pool pool_;               ///< 工作线程池
+    unique_ptr<reactor::work> work_; ///< 保持事件循环运行的存活计数
+    atomic<bool> stopped_{false};    ///< 停止标志
 };
 
 /**
@@ -176,6 +175,50 @@ runtime& default_runtime();
  * @note 必须在首次调用 default_runtime() 之前调用
  */
 void configure_default_runtime(runtime::options opts);
+
+
+#ifdef NEFORCE_STANDARD_20
+
+/**
+ * @brief 在临时运行时上同步等待任务
+ * @tparam T 结果类型
+ * @param t 任务
+ * @param opts 运行时配置
+ * @return 任务结果
+ *
+ * 创建临时运行时并驱动其事件循环，任务完成后停止运行时。
+ */
+template <typename T>
+T sync_wait(task<T> t, runtime::options opts) {
+    runtime rt(_NEFORCE move(opts));
+    thread driver([&rt] {
+        try {
+            rt.run();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception&) {
+        }
+    });
+
+    try {
+        if constexpr (is_void_v<T>) {
+            sync_wait(_NEFORCE move(t), rt.get_executor());
+            rt.stop();
+            driver.join();
+            return;
+        } else {
+            T value = sync_wait(_NEFORCE move(t), rt.get_executor());
+            rt.stop();
+            driver.join();
+            return value;
+        }
+    } catch (...) {
+        rt.stop();
+        driver.join();
+        throw;
+    }
+}
+
+#endif
 
 /** @} */ // Runtime
 

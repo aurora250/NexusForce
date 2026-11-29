@@ -125,7 +125,7 @@ document.getElementById('input').addEventListener('keypress', (e) => {
         session->send(welcome);
     });
 
-    server.websocket().set_io_context(ctx);
+    server.websocket().set_reactor(ctx);
 
     // 启动服务器
     if (server.start()) {

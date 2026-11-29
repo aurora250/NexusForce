@@ -732,7 +732,7 @@ NEFORCE_BEGIN_INNER__
  */
 template <typename Iterator, typename Compare>
 void __intro_sort_dispatch(Iterator first, Iterator last, int depth_limit, Compare comp) {
-    while (last - first > MEMORY_ALIGN_THRESHHOLD) {
+    while (last - first > memory_align_threshold) {
         if (depth_limit == 0) {
             _NEFORCE partial_sort(first, last, last, comp);
             return;
@@ -793,11 +793,11 @@ void sort(Iterator first, Iterator last, Compare comp) {
     }
 
     inner::__intro_sort_dispatch(first, last, inner::__log2_int(last - first) * 2, comp);
-    constexpr size_t threshhold = MEMORY_ALIGN_THRESHHOLD;
+    constexpr size_t threshold = memory_align_threshold;
 
-    if (last - first > threshhold) {
-        _NEFORCE insertion_sort(first, first + threshhold, comp);
-        for (Iterator i = first + threshhold; i != last; ++i) {
+    if (last - first > threshold) {
+        _NEFORCE insertion_sort(first, first + threshold, comp);
+        for (Iterator i = first + threshold; i != last; ++i) {
             inner::__insertion_sort_aux(i, *i, comp);
         }
     } else {

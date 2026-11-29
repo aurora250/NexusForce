@@ -160,7 +160,7 @@ public:
      * 设置后，新创建的 WebSocket 会话将使用 reactor 驱动 I/O
      * 替代默认的线程模式。
      */
-    void set_io_context(reactor& ctx) noexcept { ctx_ = &ctx; }
+    void set_reactor(reactor& ctx) noexcept { ctx_ = &ctx; }
 
     /**
      * @brief 注册WebSocket路由
@@ -393,11 +393,9 @@ public:
     /**
      * @brief 设置 reactor（启用事件驱动模式）
      * @param ctx reactor 引用
-     *
-     * 必须在 start() 之前调用。设置后会话将以事件驱动模式运行，
-     * 使用 reactor::add_fd / schedule_timer 替代 3 个专用线程。
+     * @note 必须在 start() 之前调用
      */
-    void set_io_context(reactor& ctx) noexcept {
+    void set_reactor(reactor& ctx) noexcept {
         ctx_ = &ctx;
         event_driven_ = true;
     }

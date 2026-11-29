@@ -8,7 +8,7 @@
  * 提供响应式状态模板类，写入状态时自动通知所属组件调度重渲染。
  */
 
-#include "NeForce/core/async/signals.hpp"
+#include "NeForce/core/functional/signals.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_TUI__
 

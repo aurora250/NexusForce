@@ -9,9 +9,7 @@
  */
 
 #include "NeForce/core/async/execution/executor.hpp"
-#include "NeForce/core/async/execution/work_guard.hpp"
 #include "NeForce/core/memory/construct.hpp"
-#include "NeForce/core/time/clocks.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 class reactor;
@@ -31,7 +29,6 @@ class reactor;
 /**
  * @class any_executor
  * @brief 类型擦除执行器
- *
  * @note 所引用的执行上下文生命周期必须长于执行器。
  * @note execute 与 schedule_at 返回 false 表示当前不接受该工作，调用方必须处理。
  */
@@ -54,7 +51,7 @@ public:
                                               sizeof(E) <= storage_size && alignof(E) <= alignof(void*),
                                       int> = 0>
     any_executor(E exec) {
-        construct(reinterpret_cast<E*>(storage_.data), _NEFORCE move(exec));
+        _NEFORCE construct(reinterpret_cast<E*>(storage_.data), _NEFORCE move(exec));
         vt_ = table_for<E>();
     }
 

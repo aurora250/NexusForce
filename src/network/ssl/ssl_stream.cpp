@@ -306,9 +306,9 @@ vector<char> ssl_stream::read_all(const size_t max_size) {
     }
 
     vector<char> buffer;
-    buffer.reserve(min(max_size, MEMORY_BIG_ALLOC_THRESHHOLD));
+    buffer.reserve(min(max_size, memory_big_alloc_threshhold));
 
-    char temp[MEMORY_BIG_ALLOC_THRESHHOLD];
+    char temp[memory_big_alloc_threshhold];
 
     while (buffer.size() < max_size) {
         const size_t to_read = min(sizeof(temp), max_size - buffer.size());
@@ -453,262 +453,134 @@ void* ssl_stream::release() noexcept {
     return tmp;
 }
 
-namespace {
-    struct ssl_handshake_op : enable_shared_from_this<ssl_handshake_op> {
-        reactor* ctx;
-        ssl_stream* stream;
-        function<void(error_code)> handler;
-        cancellation_slot* cancel_slot{nullptr};
-        void* ssl_ptr;
-        int fd_{-1};
-        bool registered_{false};
-        atomic<bool> done_{false};
-        mutex mutex_;
+#ifdef NEFORCE_STANDARD_20
+task<result<void>> ssl_stream::async_handshake(cancellation_slot slot) {
+    auto* ssl = static_cast<::SSL*>(ssl_);
+    if (ssl == nullptr) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
 
-        void finish(error_code ec) {
-            if (done_.exchange(true, memory_order_acq_rel)) {
-                return;
-            }
-            if (registered_) {
-                ctx->remove_fd(fd_);
-                registered_ = false;
-            }
-            handler(ec);
+    reactor* ctx = get_reactor();
+    if (ctx == nullptr) {
+        ctx = co_await inner::current_reactor{};
+    }
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+
+    const auto fd = ::SSL_get_fd(ssl);
+    while (true) {
+        const int ret = ::SSL_do_handshake(ssl);
+        if (ret == 1) {
+            co_return result<void>{};
         }
-
-        void start() {
-            if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-                handler(make_operation_aborted());
-                return;
+        const int error = ::SSL_get_error(ssl, ret);
+        if (error == SSL_ERROR_WANT_READ) {
+            const auto ready = co_await ctx->async_wait(fd, io_event::readable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
             }
-            ssl_ptr = stream->native_handle();
-            fd_ = ::SSL_get_fd(static_cast<::SSL*>(ssl_ptr));
-            do_handshake();
+            continue;
         }
-
-        void do_handshake() {
-            if (done_.load(memory_order_acquire)) {
-                return;
+        if (error == SSL_ERROR_WANT_WRITE) {
+            const auto ready = co_await ctx->async_wait(fd, io_event::writable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
             }
-            const int ret = ::SSL_do_handshake(static_cast<::SSL*>(ssl_ptr));
-            if (ret == 1) {
-                finish(error_code{});
-                return;
-            }
-
-            const int err = ::SSL_get_error(static_cast<::SSL*>(ssl_ptr), ret);
-            if (err == SSL_ERROR_WANT_READ) {
-                auto self = shared_from_this();
-                if (cancel_slot != nullptr) {
-                    cancel_slot->assign([self]() mutable { self->finish(make_operation_aborted()); });
-                }
-                ctx->add_fd(fd_, epoll_event::in,
-                            [self](int /*fd*/, epoll_event /*events*/, error_code ec) { self->on_fd_ready(ec); });
-                registered_ = true;
-            } else if (err == SSL_ERROR_WANT_WRITE) {
-                auto self = shared_from_this();
-                if (cancel_slot != nullptr) {
-                    cancel_slot->assign([self]() mutable { self->finish(make_operation_aborted()); });
-                }
-                ctx->add_fd(fd_, epoll_event::out,
-                            [self](int /*fd*/, epoll_event /*events*/, error_code ec) { self->on_fd_ready(ec); });
-                registered_ = true;
-            } else {
-                finish(error_code(err, ssl_category()));
-            }
+            continue;
         }
-
-        void on_fd_ready(error_code ec) {
-            lock<mutex> lk(mutex_);
-            if (done_.load(memory_order_acquire)) {
-                return;
-            }
-            if (ec) {
-                finish(ec);
-                return;
-            }
-            do_handshake();
-        }
-    };
-} // namespace
-
-void ssl_stream::async_handshake(reactor& ctx, function<void(error_code)> handler) {
-    const auto op = make_shared<ssl_handshake_op>();
-    op->ctx = &ctx;
-    op->stream = this;
-    op->handler = move(handler);
-    op->start();
+        co_return unexpected(error_code(error, ssl_category()));
+    }
 }
 
-void ssl_stream::async_handshake(reactor& ctx, cancellation_slot& slot, function<void(error_code)> handler) {
-    const auto op = make_shared<ssl_handshake_op>();
-    op->ctx = &ctx;
-    op->stream = this;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
+task<result<size_t>> ssl_stream::async_read_some(memory_view<char> buffer, cancellation_slot slot) {
+    auto* ssl = static_cast<::SSL*>(ssl_);
+    if (ssl == nullptr) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    if (buffer.empty()) {
+        co_return 0;
+    }
+
+    reactor* ctx = get_reactor();
+    if (ctx == nullptr) {
+        ctx = co_await inner::current_reactor{};
+    }
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+
+    const auto fd = ::SSL_get_fd(ssl);
+    while (true) {
+        const int ret = ::SSL_read(ssl, buffer.data(), static_cast<int>(buffer.size()));
+        if (ret > 0) {
+            co_return static_cast<size_t>(ret);
+        }
+
+        const int error = ::SSL_get_error(ssl, ret);
+        if (error == SSL_ERROR_WANT_READ) {
+            const auto ready = co_await ctx->async_wait(fd, io_event::readable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
+            }
+            continue;
+        }
+        if (error == SSL_ERROR_WANT_WRITE) {
+            const auto ready = co_await ctx->async_wait(fd, io_event::writable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
+            }
+            continue;
+        }
+        if (error == SSL_ERROR_ZERO_RETURN) {
+            co_return unexpected(make_error_code(errc::connection_reset));
+        }
+        co_return unexpected(error_code(error, ssl_category()));
+    }
 }
 
-namespace {
-    struct ssl_read_op : enable_shared_from_this<ssl_read_op> {
-        reactor* ctx;
-        ::SSL* ssl;
-        int fd{-1};
-        memory_view<char> buffer;
-        function<void(error_code, size_t)> handler;
-        cancellation_slot* cancel_slot{nullptr};
+task<result<size_t>> ssl_stream::async_write_some(memory_view<const char> buffer, cancellation_slot slot) {
+    auto* ssl = static_cast<::SSL*>(ssl_);
+    if (ssl == nullptr) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    if (buffer.empty()) {
+        co_return 0;
+    }
 
-        void start() {
-            if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-                handler(make_operation_aborted(), 0);
-                return;
-            }
-            fd = ::SSL_get_fd(ssl);
-            do_read();
+    reactor* ctx = get_reactor();
+    if (ctx == nullptr) {
+        ctx = co_await inner::current_reactor{};
+    }
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+
+    const auto fd = ::SSL_get_fd(ssl);
+    while (true) {
+        const int ret = ::SSL_write(ssl, buffer.data(), static_cast<int>(buffer.size()));
+        if (ret > 0) {
+            co_return static_cast<size_t>(ret);
         }
 
-        void do_read() {
-            const int ret = ::SSL_read(ssl, buffer.data(), static_cast<int>(buffer.size()));
-            if (ret > 0) {
-                handler(error_code{}, static_cast<size_t>(ret));
-                return;
+        const int error = ::SSL_get_error(ssl, ret);
+        if (error == SSL_ERROR_WANT_WRITE) {
+            const auto ready = co_await ctx->async_wait(fd, io_event::writable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
             }
-            const int err = ::SSL_get_error(ssl, ret);
-            if (err == SSL_ERROR_WANT_READ) {
-                auto self = shared_from_this();
-                if (cancel_slot != nullptr) {
-                    cancel_slot->assign([self]() mutable {
-                        self->ctx->remove_fd(self->fd);
-                        self->handler(make_operation_aborted(), 0);
-                    });
-                }
-                ctx->add_fd(fd, epoll_event::in,
-                            [self](int /*fd*/, epoll_event /*events*/, error_code ec) { self->on_ready(ec); });
-            } else if (err == SSL_ERROR_WANT_WRITE) {
-                auto self = shared_from_this();
-                if (cancel_slot != nullptr) {
-                    cancel_slot->assign([self]() mutable {
-                        self->ctx->remove_fd(self->fd);
-                        self->handler(make_operation_aborted(), 0);
-                    });
-                }
-                ctx->add_fd(fd, epoll_event::out,
-                            [self](int /*fd*/, epoll_event /*events*/, error_code ec) { self->on_ready(ec); });
-            } else if (err == SSL_ERROR_ZERO_RETURN) {
-                handler(error_code{make_error_code(errc::connection_reset)}, 0);
-            } else {
-                handler(error_code(err, ssl_category()), 0);
-            }
+            continue;
         }
-
-        void on_ready(error_code ec) {
-            if (ec) {
-                handler(ec, 0);
-                return;
+        if (error == SSL_ERROR_WANT_READ) {
+            const auto ready = co_await ctx->async_wait(fd, io_event::readable, slot);
+            if (!ready) {
+                co_return unexpected(ready.error());
             }
-            do_read();
+            continue;
         }
-    };
-} // namespace
-
-void ssl_stream::async_read(reactor& ctx, memory_view<char> buffer, function<void(error_code, size_t)> handler) {
-    const auto op = make_shared<ssl_read_op>();
-    op->ctx = &ctx;
-    op->ssl = static_cast<::SSL*>(ssl_);
-    op->buffer = buffer;
-    op->handler = move(handler);
-    op->start();
+        co_return unexpected(error_code(error, ssl_category()));
+    }
 }
-
-void ssl_stream::async_read(reactor& ctx, memory_view<char> buffer, cancellation_slot& slot,
-                            function<void(error_code, size_t)> handler) {
-    const auto op = make_shared<ssl_read_op>();
-    op->ctx = &ctx;
-    op->ssl = static_cast<::SSL*>(ssl_);
-    op->buffer = buffer;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
-}
-
-namespace {
-    struct ssl_write_op : enable_shared_from_this<ssl_write_op> {
-        reactor* ctx;
-        ::SSL* ssl;
-        int fd{-1};
-        memory_view<const char> buffer;
-        function<void(error_code, size_t)> handler;
-        cancellation_slot* cancel_slot{nullptr};
-
-        void start() {
-            if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
-                handler(make_operation_aborted(), 0);
-                return;
-            }
-            fd = ::SSL_get_fd(ssl);
-            do_write();
-        }
-
-        void do_write() {
-            const int ret = ::SSL_write(ssl, buffer.data(), static_cast<int>(buffer.size()));
-            if (ret > 0) {
-                handler(error_code{}, static_cast<size_t>(ret));
-                return;
-            }
-            const int err = ::SSL_get_error(ssl, ret);
-            if (err == SSL_ERROR_WANT_WRITE) {
-                auto self = shared_from_this();
-                if (cancel_slot != nullptr) {
-                    cancel_slot->assign([self]() mutable {
-                        self->ctx->remove_fd(self->fd);
-                        self->handler(make_operation_aborted(), 0);
-                    });
-                }
-                ctx->add_fd(fd, epoll_event::out,
-                            [self](int /*fd*/, epoll_event /*events*/, error_code ec) { self->on_ready(ec); });
-            } else if (err == SSL_ERROR_WANT_READ) {
-                auto self = shared_from_this();
-                if (cancel_slot != nullptr) {
-                    cancel_slot->assign([self]() mutable {
-                        self->ctx->remove_fd(self->fd);
-                        self->handler(make_operation_aborted(), 0);
-                    });
-                }
-                ctx->add_fd(fd, epoll_event::in,
-                            [self](int /*fd*/, epoll_event /*events*/, error_code ec) { self->on_ready(ec); });
-            } else {
-                handler(error_code(err, ssl_category()), 0);
-            }
-        }
-
-        void on_ready(error_code ec) {
-            if (ec) {
-                handler(ec, 0);
-                return;
-            }
-            do_write();
-        }
-    };
-} // namespace
-
-void ssl_stream::async_write(reactor& ctx, memory_view<const char> buffer, function<void(error_code, size_t)> handler) {
-    const auto op = make_shared<ssl_write_op>();
-    op->ctx = &ctx;
-    op->ssl = static_cast<::SSL*>(ssl_);
-    op->buffer = buffer;
-    op->handler = move(handler);
-    op->start();
-}
-
-void ssl_stream::async_write(reactor& ctx, memory_view<const char> buffer, cancellation_slot& slot,
-                             function<void(error_code, size_t)> handler) {
-    const auto op = make_shared<ssl_write_op>();
-    op->ctx = &ctx;
-    op->ssl = static_cast<::SSL*>(ssl_);
-    op->buffer = buffer;
-    op->handler = move(handler);
-    op->cancel_slot = &slot;
-    op->start();
-}
+#endif
 
 NEFORCE_END_NAMESPACE__
