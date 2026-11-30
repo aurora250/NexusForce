@@ -53,9 +53,6 @@ namespace {
 } // namespace
 #endif
 
-#ifndef NEFORCE_STANDARD_17
-constexpr socket_base::native_handle_type socket_base::invalid_handle;
-#endif
 
 bool socket_exception::is_would_block(int error) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -76,7 +73,7 @@ socket_base& socket_base::operator=(socket_base&& other) noexcept {
         return *this;
     }
     close();
-    fd_ = exchange(other.fd_, invalid_handle);
+    fd_ = exchange(other.fd_, invalid_socket);
     nonblocking_ = exchange(other.nonblocking_, false);
     return *this;
 }
@@ -106,7 +103,7 @@ bool socket_base::close() noexcept {
     success = (::close(fd_) == 0);
 #endif
 
-    fd_ = invalid_handle;
+    fd_ = invalid_socket;
     nonblocking_ = false;
     return success;
 }
@@ -717,7 +714,7 @@ optional<vector<socket_base::diag_entry>> socket_base::enumerate_sockets(const i
             size == 0) {
             return none;
         }
-        vector<::BYTE> buffer(size);
+        vector<byte_t> buffer(size);
         if (::GetExtendedUdpTable(buffer.data(), &size, FALSE, address_family, table_class, 0) != NO_ERROR) {
             return none;
         }

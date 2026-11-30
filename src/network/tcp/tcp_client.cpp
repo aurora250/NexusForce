@@ -452,6 +452,37 @@ const tcp_socket& tcp_client_base::socket() const {
     return *socket_;
 }
 
+bool tcp_client_base::upgrade_to_ssl(ssl_context ctx, const string& hostname, const bool verify_peer) {
+    if (!socket_ || !socket_->is_open()) {
+        return false;
+    }
+    if (socket_->is_ssl()) {
+        return true;
+    }
+
+    const auto receive_timeout = socket_->get_receive_timeout();
+    const auto send_timeout = socket_->get_send_timeout();
+
+    try {
+        ctx.set_verify_mode(verify_peer ? ssl_verify::peer : ssl_verify::none);
+
+        auto ssl = make_unique<ssl_socket>(_NEFORCE move(*socket_));
+        if (receive_timeout.has_value()) {
+            ssl->set_receive_timeout(receive_timeout.value());
+        }
+        if (send_timeout.has_value()) {
+            ssl->set_send_timeout(send_timeout.value());
+        }
+        ssl->set_tcp_nodelay(true);
+        ssl->init_client_ssl(ctx, hostname);
+        socket_ = _NEFORCE move(ssl);
+        return true;
+    } catch (const exception&) {
+        socket_.reset();
+        return false;
+    }
+}
+
 bool ssl_client::post_connect() {
     if (!ssl_ctx_) {
         return true;
@@ -497,6 +528,14 @@ ssl_ctx_(move(ctx)) {
     if (ssl_ctx_ && ssl_ctx_->is_valid()) {
         ssl_ctx_->set_verify_mode(verify_peer_ ? ssl_verify::peer : ssl_verify::none);
     }
+}
+
+void ssl_client::clear_ssl_context() {
+    if (is_connected()) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("Cannot clear SSL context while connected"));
+    }
+    ssl_ctx_.reset();
+    ssl_initialized_ = false;
 }
 
 void ssl_client::set_ssl_context(ssl_context ctx) {

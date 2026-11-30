@@ -32,7 +32,7 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 class http2_connection;
-class async_http1_session;
+
 
 /**
  * @addtogroup HTTP HTTP
@@ -74,6 +74,8 @@ class async_http1_session;
  * // 启动服务器
  * server.start();
  * @endcode
+ *
+ * @warning `trust_proxy_headers` 默认为 false，仅在受信反向代理之后启用，否则 `X-Forwarded-For` 可被客户端伪造
  */
 class NEFORCE_API http_server {
 public:
@@ -86,14 +88,16 @@ public:
      * 管理所有HTTP会话，包括创建、查找、删除和过期清理。
      */
     struct NEFORCE_API session_manager {
-        unordered_map<string, http_session> sessions_; ///< 会话存储
-        mutable shared_mutex mutex_;                   ///< 会话表锁
-        mutex cleanup_mutex_;                          ///< 清理线程锁
-        condition_variable cv_;                        ///< 条件变量
-        atomic<bool> cleanup_running_;                 ///< 清理线程运行标志
-        thread cleanup_thread_;                        ///< 清理线程
-        seconds cleanup_interval_{300};                ///< 清理间隔
-        size_t max_sessions_{10000};                   ///< 最大会话数
+        using session_ptr = shared_ptr<http_session>;
+
+        unordered_map<string, session_ptr> sessions_; ///< 会话存储
+        mutable shared_mutex mutex_;                  ///< 会话表锁
+        mutex cleanup_mutex_;                         ///< 清理线程锁
+        condition_variable cv_;                       ///< 条件变量
+        atomic<bool> cleanup_running_;                ///< 清理线程运行标志
+        thread cleanup_thread_;                       ///< 清理线程
+        seconds cleanup_interval_{300};               ///< 清理间隔
+        size_t max_sessions_{10000};                  ///< 最大会话数
 
         session_manager();
         ~session_manager();
@@ -104,7 +108,9 @@ public:
         session_manager(session_manager&&) noexcept = delete;
         session_manager& operator=(session_manager&&) noexcept = delete;
 
+        session_ptr acquire_session(const string& session_id, bool create = true);
         http_session* get_session(const string& session_id, bool create = true);
+        string regenerate_session(http_session& session);
         void remove_session(const string& session_id) noexcept;
         void cleanup_expired_sessions();
         bool session_exists(const string& session_id) const noexcept;
@@ -130,23 +136,16 @@ private:
     mutable mutex conn_mutex_;
     unordered_map<string, size_t> conn_per_ip_; ///< 每个IP的连接计数
 
-    static http_request parse_request(tcp_socket* client_socket, session_manager& manager, const http_cookie_name& name,
-                                      byte_size max_header_size, byte_size max_body_size, size_t max_header_count,
-                                      milliseconds body_read_timeout, string& pending);
+    static http_request parse_request(tcp_socket* client_socket, session_manager& manager, http::session_store* store,
+                                      const http_cookie_name& name, byte_size max_header_size, byte_size max_body_size,
+                                      size_t max_header_count, milliseconds body_read_timeout, string& pending);
 
 public:
     byte_size max_server_header_size{16_KB}; ///< 最大请求头大小
     byte_size max_server_body_size{100_MB};  ///< 最大请求体大小
     bool enable_websocket{true};             ///< 是否启用WebSocket
-    bool enable_connect{true};               ///< 是否启用CONNECT隧道
-
-    /**
-     * @brief 是否启用事件驱动 HTTP/1 连接循环
-     * @note 仅对明文 TCP 连接生效；TLS 前端仍走同步循环
-     * @note `max_connections_per_ip > 0` 时回退同步循环
-     * @note 启用后 HTTP/1 CONNECT 与协议升级（WebSocket/h2c）不可用
-     */
-    bool enable_async_http1{false};
+    bool enable_connect{false};              ///< 是否启用CONNECT隧道（仍需 connect_allowlist）
+    vector<string> connect_allowlist;        ///< CONNECT 目标白名单
 
     size_t max_connections_per_ip{0};        ///< 每IP最大连接数（0=不限制）
     size_t max_header_count{100};            ///< 最大请求头数量
@@ -154,6 +153,15 @@ public:
     size_t max_h2c_upgrades{32};             ///< 最大h2c升级连接数
     uint32_t h2_max_concurrent_streams{100}; ///< HTTP/2 单连接最大并发流数
     milliseconds body_read_timeout{30000};   ///< 请求体读取超时（毫秒）
+    bool trust_proxy_headers{false};         ///< 是否信任 X-Forwarded-For / X-Real-IP
+
+    /**
+     * @brief 是否启用事件驱动 HTTP/1 连接循环
+     * @note 仅对明文 TCP 连接生效
+     * @note `max_connections_per_ip > 0` 时回退同步循环
+     * @note 启用后 HTTP/1 CONNECT 与协议升级 WebSocket/h2c 不可用
+     */
+    bool enable_async_http1{false};
 
     // TODO: HTTP/3 (QUIC) protocol support — integrate QUIC transport (RFC 9114) for 0-RTT, reduced head-of-line blocking
     // TODO: Configuration file support — load server settings from YAML/JSON config files (port, SSL, worker_count, limits)
@@ -164,9 +172,8 @@ public:
 private:
     unordered_map<string, function<bool(http_request&, tcp_socket*)>> upgrade_handlers_;
 
-    friend class async_http1_session;
-
     struct async_forward_state;
+    struct async_http1_session;
 
     void handle_client(unique_ptr<tcp_socket> client_socket);
     void handle_client_async(unique_ptr<tcp_socket> client_socket);
@@ -174,6 +181,7 @@ private:
     bool try_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request);
     void handle_connect(const unique_ptr<tcp_socket>& client_socket, http_request& request);
     http_response handle_request_with_forward(http_request& request);
+    void persist_session(http_request& request) noexcept;
 
 public:
     /**
@@ -325,6 +333,13 @@ public:
      * @return 会话指针
      */
     NEFORCE_NODISCARD http_session* get_session(http_request& request, bool create = false);
+
+    /**
+     * @brief 再生当前请求的会话 ID
+     * @param request HTTP 请求
+     * @return 新会话 ID，无可物化会话时返回空字符串
+     */
+    string regenerate_session(http_request& request);
 
     /**
      * @brief 启动服务器

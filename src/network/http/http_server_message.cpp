@@ -27,10 +27,183 @@ namespace {
             start = end + 1;
         }
     }
+
+    bool is_http_version(const string_view version) noexcept {
+        if (version.size() != 8 || !version.starts_with("HTTP/")) {
+            return false;
+        }
+        return version[5] >= '0' && version[5] <= '9' && version[6] == '.' && version[7] >= '0' && version[7] <= '9';
+    }
+
+    // Validate the raw request-target before decoding.
+    // Encoded path separators are rejected rather than turned into routing delimiters
+    // (RFC 3986 §2.2, RFC 9110 §4.2.3 leave this to the server; rejecting is the safe choice).
+    void validate_raw_path(const string_view raw_path) {
+        for (size_t i = 0; i < raw_path.size(); ++i) {
+            if (raw_path[i] != '%') {
+                if (static_cast<unsigned char>(raw_path[i]) < 0x20 || raw_path[i] == 0x7F) {
+                    NEFORCE_THROW_EXCEPTION(http_exception("Invalid control character in request target"));
+                }
+                continue;
+            }
+            if (i + 2 >= raw_path.size()) {
+                NEFORCE_THROW_EXCEPTION(http_exception("Invalid percent-encoding in request target"));
+            }
+            const auto hex_value = [](const char c) -> int {
+                if (c >= '0' && c <= '9') {
+                    return c - '0';
+                }
+                if (c >= 'a' && c <= 'f') {
+                    return c - 'a' + 10;
+                }
+                if (c >= 'A' && c <= 'F') {
+                    return c - 'A' + 10;
+                }
+                return -1;
+            };
+            const int hi = hex_value(raw_path[i + 1]);
+            const int lo = hex_value(raw_path[i + 2]);
+            if (hi < 0 || lo < 0) {
+                NEFORCE_THROW_EXCEPTION(http_exception("Invalid percent-encoding in request target"));
+            }
+            const int decoded = (hi << 4) | lo;
+            if (decoded == '/' || decoded == '\\' || decoded == 0) {
+                NEFORCE_THROW_EXCEPTION(http_exception("Encoded path separator is not allowed"));
+            }
+            i += 2;
+        }
+    }
+
+    void reject_dot_segments(const string_view path) {
+        size_t pos = 0;
+        while (pos <= path.size()) {
+            const size_t slash = path.find('/', pos);
+            const size_t end = slash == string_view::npos ? path.size() : slash;
+            const string_view segment = path.view(pos, end - pos);
+            if (segment == "." || segment == "..") {
+                NEFORCE_THROW_EXCEPTION(http_exception("Dot segments are not allowed in request target"));
+            }
+            if (slash == string_view::npos) {
+                break;
+            }
+            pos = slash + 1;
+        }
+    }
 } // namespace
 
 
-string_view http_request::header_ci(const string_view name) const {
+http_session_handle::http_session_handle(http_session* session) noexcept :
+session_(session) {}
+
+http_session_handle::http_session_handle(shared_ptr<http_session> session) noexcept :
+owner_(move(session)),
+session_(owner_.get()) {}
+
+http_session_handle& http_session_handle::operator=(http_session* session) noexcept {
+    owner_.reset();
+    shared_resolver_ = shared_resolver_t{};
+    session_ = session;
+    created_ = false;
+    return *this;
+}
+
+http_session_handle& http_session_handle::operator=(shared_ptr<http_session> session) noexcept {
+    set_session(move(session));
+    created_ = false;
+    return *this;
+}
+
+http_session_handle& http_session_handle::operator=(nullptr_t) noexcept {
+    reset();
+    return *this;
+}
+
+http_session* http_session_handle::get() {
+    if (session_ == nullptr && shared_resolver_) {
+        owner_ = shared_resolver_();
+        session_ = owner_.get();
+        // A loaded (non-new) session must not trigger a fresh Set-Cookie.
+        created_ = session_ != nullptr && session_->is_new_session();
+    }
+    if (session_ == nullptr && resolver_) {
+        session_ = resolver_();
+        created_ = session_ != nullptr;
+    }
+    return session_;
+}
+
+http_session* http_session_handle::materialized() const noexcept { return session_; }
+
+bool http_session_handle::created() const noexcept { return created_; }
+
+void http_session_handle::mark_created() noexcept { created_ = true; }
+
+void http_session_handle::set_resolver(resolver_t resolver) { resolver_ = move(resolver); }
+
+void http_session_handle::set_shared_resolver(shared_resolver_t resolver) { shared_resolver_ = move(resolver); }
+
+void http_session_handle::set_session(shared_ptr<http_session> session) noexcept {
+    owner_ = move(session);
+    session_ = owner_.get();
+    created_ = session_ != nullptr;
+    shared_resolver_ = shared_resolver_t{};
+    resolver_ = resolver_t{};
+}
+
+void http_session_handle::reset() noexcept {
+    owner_.reset();
+    session_ = nullptr;
+    created_ = false;
+    resolver_ = resolver_t{};
+    shared_resolver_ = shared_resolver_t{};
+}
+
+http_session_handle::operator http_session*() { return get(); }
+
+http_session_handle::operator const http_session*() const noexcept { return session_; }
+
+http_session* http_session_handle::operator->() { return get(); }
+
+const http_session* http_session_handle::operator->() const noexcept { return session_; }
+
+http_session& http_session_handle::operator*() { return *get(); }
+
+const http_session& http_session_handle::operator*() const noexcept { return *session_; }
+
+bool http_session_handle::operator==(nullptr_t) const noexcept { return session_ == nullptr; }
+
+bool http_session_handle::operator!=(nullptr_t) const noexcept { return session_ != nullptr; }
+
+http_session_handle::operator bool() const noexcept { return session_ != nullptr; }
+
+string_view http_server_request::parameter(const string& name) const {
+    const auto it = parameters.find(name);
+    return it != parameters.end() ? it->second.view() : "";
+}
+
+void http_server_request::set_parameter(const string& name, string value) { parameters[name] = move(value); }
+
+bool http_server_request::has_parameter(const string& name) const { return parameters.find(name) != parameters.end(); }
+
+string_view http_server_request::cookie(const string& name) const {
+    const auto it = cookies.find(name);
+    return it != cookies.end() ? it->second.view() : "";
+}
+
+void http_server_request::set_cookie(const string& name, string value) { cookies[name] = move(value); }
+
+bool http_server_request::has_cookie(const string& name) const { return cookies.find(name) != cookies.end(); }
+
+string_view http_server_request::header(const string& name) const {
+    for (const auto& entry: headers) {
+        if (entry.first.compare_ignore_case(name.view()) == 0) {
+            return entry.second.view();
+        }
+    }
+    return "";
+}
+
+string_view http_server_request::header_ci(const string_view name) const {
     for (const auto& header: headers) {
         if (header.first.size() != name.size()) {
             continue;
@@ -52,20 +225,78 @@ string_view http_request::header_ci(const string_view name) const {
     return "";
 }
 
-string_view http_request::client_ip() const {
-    const auto xff = header("X-Forwarded-For");
-    if (!xff.empty()) {
-        const auto comma = xff.find(',');
-        return comma != string::npos ? xff.view(0, comma) : xff;
+void http_server_request::set_header(const string& name, string value) {
+    for (auto& entry: headers) {
+        if (entry.first.compare_ignore_case(name.view()) == 0) {
+            entry.second = move(value);
+            return;
+        }
     }
-    const auto xri = header("X-Real-IP");
-    if (!xri.empty()) {
-        return xri;
-    }
-    return "";
+    headers[name] = move(value);
 }
 
-void http_request::clear() {
+bool http_server_request::has_header(const string& name) const {
+    for (const auto& entry: headers) {
+        if (entry.first.compare_ignore_case(name.view()) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool http_server_request::has_session() const noexcept {
+    const auto* current = session.materialized();
+    return current != nullptr && current->is_valid();
+}
+
+void http_server_request::set_session_resolver(http_session_handle::resolver_t resolver) {
+    session.set_resolver(move(resolver));
+}
+
+void http_server_request::set_shared_session_resolver(http_session_handle::shared_resolver_t resolver) {
+    session.set_shared_resolver(move(resolver));
+}
+
+string_view http_server_request::content_type() const { return header(http_key::Content_Type()); }
+
+bool http_server_request::is_keep_alive() const {
+    // RFC 9112 §9.3: Connection is a comma-separated token list and field
+    // names are case-insensitive, so substring/full-string checks are wrong.
+    const auto conn = header(http_key::Connection());
+    if (http_header_list_contains(conn, "close")) {
+        return false;
+    }
+    // HTTP/1.1+ defaults to persistent; HTTP/1.0 requires explicit keep-alive.
+    if (!version.starts_with("HTTP/1.0")) {
+        return true;
+    }
+    return http_header_list_contains(conn, "keep-alive");
+}
+
+string_view http_server_request::client_ip() const {
+    // The forwarding headers are attacker-controlled unless the deployment
+    // explicitly declares a trusted reverse proxy (RFC 9110 §7.6).
+    if (trust_forwarded_headers) {
+        const auto xff = header("X-Forwarded-For");
+        if (!xff.empty()) {
+            const auto comma = xff.find(',');
+            return comma != string::npos ? xff.view(0, comma) : xff;
+        }
+        const auto xri = header("X-Real-IP");
+        if (!xri.empty()) {
+            return xri;
+        }
+    }
+    return remote_address.view();
+}
+
+string_view http_server_request::user_agent() const { return header("User-Agent"); }
+
+string_view http_server_request::referer() const { return header("Referer"); }
+
+bool http_server_request::is_ajax() const { return header("X-Requested-With") == "XMLHttpRequest"; }
+
+void http_server_request::clear() {
     method = http_method::GET();
     path = "/";
     version = "HTTP/1.1";
@@ -79,63 +310,148 @@ void http_request::clear() {
 
 http_request http_request::parse(const string_view str) {
     http_request request;
-    size_t pos = 0;
-    string_view line;
 
-    if (getline(str, pos, line)) {
-        line = line.trim();
-        const size_t pos1 = line.find(' ');
-        if (pos1 == string::npos) {
-            NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
-        }
-        request.method = line.view(0, pos1);
-
-        const size_t pos2 = line.find(' ', pos1 + 1);
-        if (pos2 == string::npos) {
-            NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
-        }
-        request.path = line.view(pos1 + 1, pos2 - pos1 - 1);
-        request.version = line.view(pos2 + 1);
+    // RFC 9112 §3: request-line = method SP request-target SP HTTP-version CRLF.
+    const size_t line_end = str.find("\r\n");
+    if (line_end == string_view::npos) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
+    }
+    const string_view request_line = str.head(line_end);
+    if (request_line.empty() || request_line.front() == ' ' || request_line.front() == '\t') {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
+    }
+    const size_t pos1 = request_line.find(' ');
+    if (pos1 == string_view::npos || pos1 == 0) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
+    }
+    const size_t pos2 = request_line.find(' ', pos1 + 1);
+    if (pos2 == string_view::npos) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
+    }
+    if (request_line.find(' ', pos2 + 1) != string_view::npos) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
     }
 
-    const size_t query_pos = request.path.find('?');
-    if (query_pos != string::npos) {
-        request.query = request.path.substr(query_pos + 1);
-        request.path = request.path.substr(0, query_pos);
+    const string_view method = request_line.view(0, pos1);
+    const string_view target = request_line.view(pos1 + 1, pos2 - pos1 - 1);
+    const string_view version = request_line.tail(pos2 + 1);
+    if (!http_is_token(method) || target.empty() || !is_http_version(version)) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request line"));
+    }
+    request.method = method;
+    request.version = version;
+
+    // RFC 9112 §3.2: four request-target forms.
+    if (method.compare_ignore_case("CONNECT") == 0) {
+        request.path = target;
+    } else if (target == "*") {
+        request.path = "*";
+    } else if (http_iequals(target.head(min<size_t>(target.size(), 7)), "http://") ||
+               http_iequals(target.head(min<size_t>(target.size(), 8)), "https://")) {
+        try {
+            const url absolute = url::parse(target);
+            request.path = absolute.path.empty() ? "/" : absolute.path;
+            request.query = absolute.query;
+        } catch (...) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid absolute-form request target"));
+        }
+    } else {
+        if (target.front() != '/') {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid origin-form request target"));
+        }
+        const size_t query_pos = target.find('?');
+        if (query_pos != string_view::npos) {
+            request.path = string(target.head(query_pos));
+            request.query = string(target.tail(query_pos + 1));
+        } else {
+            request.path = target;
+        }
     }
 
-    while (getline(str, pos, line)) {
-        line = line.trim();
+    // Header fields: RFC 9112 §5. Reject obs-fold,
+    // whitespace before the colon and invalid field names/values instead of repairing them silently.
+    size_t line_pos = line_end + 2;
+    size_t body_start = str.size();
+    bool header_end_found = false;
+    while (line_pos < str.size()) {
+        const size_t eol = str.find("\r\n", line_pos);
+        if (eol == string_view::npos) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Incomplete request header section"));
+        }
+        const string_view line = str.view(line_pos, eol - line_pos);
+        line_pos = eol + 2;
         if (line.empty()) {
+            body_start = line_pos;
+            header_end_found = true;
             break;
         }
-
+        if (line.front() == ' ' || line.front() == '\t') {
+            NEFORCE_THROW_EXCEPTION(http_exception("Obsolete line folding is not allowed"));
+        }
         const size_t colon_pos = line.find(':');
-        if (colon_pos != string::npos) {
-            string key = line.view(0, colon_pos).trim();
-            string value = line.view(colon_pos + 1).trim();
-            request.set_header(key, move(value));
+        if (colon_pos == string_view::npos || colon_pos == 0) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid header field line"));
+        }
+        const string_view name = line.head(colon_pos);
+        const string_view raw_value = line.tail(colon_pos + 1);
+        if (!http_is_token(name)) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid header field name"));
+        }
+        if (!http_is_valid_field_value(raw_value)) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid header field value"));
+        }
+        const string_view value = http_trim_ows(raw_value);
+
+        if (request.has_header(string(name))) {
+            if (http_iequals(name, http_key::Host().view())) {
+                NEFORCE_THROW_EXCEPTION(http_exception("Multiple Host headers"));
+            }
+            if (http_iequals(name, http_key::Content_Length().view())) {
+                try {
+                    const auto previous = uinteger64::parse(request.header_ci(name)).value();
+                    const auto current = uinteger64::parse(value).value();
+                    if (previous != current) {
+                        NEFORCE_THROW_EXCEPTION(http_exception("Conflicting Content-Length headers"));
+                    }
+                } catch (const http_exception&) {
+                    throw;
+                } catch (...) {
+                    NEFORCE_THROW_EXCEPTION(http_exception("Invalid Content-Length header"));
+                }
+                continue;
+            }
+            const string combined = string(request.header_ci(name)) +
+                                    (http_iequals(name, http_key::Cookie().view()) ? "; " : ", ") + string(value);
+            request.set_header(string(name), combined);
+        } else {
+            request.set_header(string(name), string(value));
         }
     }
-
-    const size_t body_start = str.find("\r\n\r\n");
-    if (body_start != string_view::npos && body_start + 4 < str.size()) {
-        request.body = str.substr(body_start + 4);
+    if (!header_end_found) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Incomplete request header section"));
     }
 
-    const auto cookie_str = request.header("Cookie");
+    request.body = str.substr(body_start);
+
+    if (request.path.size() + request.query.size() > 8192) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Request target too long", http_status::uri_too_long));
+    }
+
+    const auto cookie_str = request.header(http_key::Cookie());
     if (!cookie_str.empty()) {
         parse_cookies(cookie_str, request);
     }
 
-    // Paths for Handling Percent Sign Encoding (RFC 3986)
-    request.path = url::decode_tolerant(request.path.view());
+    if (request.path != "*" && request.method.method() != "CONNECT") {
+        validate_raw_path(request.path.view());
+        // Paths for Handling Percent Sign Encoding (RFC 3986)
+        request.path = url::decode_tolerant(request.path.view());
+        reject_dot_segments(request.path.view());
+    }
 
-    // HTTP/1.1 request Host header（RFC 7230 §5.4）
-    if (request.version.starts_with("HTTP/1.1") || request.version.starts_with("HTTP/2")) {
-        if (request.header("Host").empty()) {
-            NEFORCE_THROW_EXCEPTION(http_exception("Missing Host header"));
-        }
+    // RFC 9112 §3.2: HTTP/1.1 requests MUST include exactly one Host field.
+    if ((request.version.starts_with("HTTP/1.1")) && (request.header(http_key::Host()).empty())) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Missing Host header"));
     }
 
     return request;
@@ -199,11 +515,28 @@ string http_response::build_header_string() const {
         result += header.first + ": " + header.second + "\r\n";
     }
 
-    for (const auto& cookie: cookies) {
-        result += "Set-Cookie: " + cookie.to_string() + "\r\n";
+    // RFC 9110 §6.6.1: an origin server MUST generate Date unless it has no reliable clock.
+    // Forwarded/cached responses keep the upstream value.
+    if (!has_header(http_key::Date())) {
+        result += http_key::Date();
+        result += ": ";
+        result += http::http_format_date(datetime::now());
+        result += "\r\n";
     }
 
-    if (redirect_url.empty() && !suppress_content_length && allows_body() && !has_header(http_key::Content_Length())) {
+    for (const auto& cookie: cookies) {
+        const auto cs = cookie.to_string();
+        result += "Set-Cookie: ";
+        result += cs;
+        result += "\r\n";
+    }
+
+    const bool use_chunked =
+            redirect_url.empty() && chunked_encoding && allows_body() && !has_header(http_key::Transfer_Encoding());
+    if (use_chunked) {
+        result += http_key::Transfer_Encoding() + ": chunked\r\n";
+    } else if (redirect_url.empty() && !suppress_content_length && allows_body() &&
+               !has_header(http_key::Content_Length())) {
         result += http_key::Content_Length() + ": " + _NEFORCE to_string(body_view().size()) + "\r\n";
     }
 
@@ -211,12 +544,79 @@ string http_response::build_header_string() const {
     return result;
 }
 
-string http_response::to_string() const {
+http_server_response::http_server_response() {
+    headers[http_key::Content_Type()] = http_content::PLAIN_TEXT().to_string() + "; charset=utf-8";
+}
+
+string_view http_server_response::header(const string& name) const {
+    for (const auto& entry: headers) {
+        if (entry.first.compare_ignore_case(name.view()) == 0) {
+            return entry.second.view();
+        }
+    }
+    return "";
+}
+
+void http_server_response::set_header(const string& name, string value) {
+    for (auto& entry: headers) {
+        if (entry.first.compare_ignore_case(name.view()) == 0) {
+            entry.second = move(value);
+            return;
+        }
+    }
+    headers[name] = move(value);
+}
+
+bool http_server_response::has_header(const string& name) const {
+    for (const auto& entry: headers) {
+        if (entry.first.compare_ignore_case(name.view()) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool http_server_response::allows_body() const noexcept {
+    const auto code = static_cast<uint16_t>(status);
+    return code >= 200 && code != 204 && code != 205 && code != 304;
+}
+
+void http_server_response::set_content_type(http_content value) {
+    headers[http_key::Content_Type()] = move(value).content();
+}
+
+void http_server_response::set_content_type(string value) { headers[http_key::Content_Type()] = move(value); }
+
+string http_server_response::to_string() const {
     string result = build_header_string();
     if (redirect_url.empty() && allows_body()) {
-        result += body_view();
+        if (chunked_encoding) {
+            const string_view data = body_view();
+            if (!data.empty()) {
+                result += format("{:x}", data.size());
+                result += "\r\n";
+                result += data;
+                result += "\r\n";
+            }
+            result += "0\r\n";
+            for (const auto& trailer: trailers) {
+                result += trailer.first + ": " + trailer.second + "\r\n";
+            }
+            result += "\r\n";
+        } else {
+            result += body_view();
+        }
     }
     return result;
+}
+
+string_view http_server_response::body_view() const {
+    return body_ref.empty() ? string_view(body.data(), body.size()) : string_view(body_ref.data(), body_ref.size());
+}
+
+void http_server_response::set_body_view(string_view view) {
+    body_ref = memory_view<const char>(view.data(), view.size());
+    body.clear();
 }
 
 NEFORCE_END_HTTP__

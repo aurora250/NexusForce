@@ -44,21 +44,24 @@ http_cookie http_cookie::parse(const string_view header, string default_domain, 
                 c.path = string(attr_val);
             } else if (attr_lower == "domain") {
                 c.domain = string(attr_val);
+                c.host_only = c.domain.empty();
             } else if (attr_lower == "samesite") {
                 c.same_site = string(attr_val);
             } else if (attr_lower == "max-age") {
                 try {
-                    c.max_age = seconds{integer32::parse(attr_val).value()};
+                    const int32_t value = integer32::parse(attr_val).value();
+                    // RFC 6265 §5.2.2: a non-positive Max-Age means the cookie
+                    // expires immediately; do not treat it as a session cookie.
+                    c.max_age = value <= 0 ? seconds{0} : seconds{value};
+                    c.max_age_start = datetime::now();
                     // NOLINTNEXTLINE(bugprone-empty-catch)
                 } catch (const exception& e) {
                     NEFORCE_REPORT_EXCEPTION(e);
                 }
             } else if (attr_lower == "expires") {
-                try {
-                    c.expires = datetime::parse_RFC1123(attr_val);
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception& e) {
-                    NEFORCE_REPORT_EXCEPTION(e);
+                datetime parsed;
+                if (http_parse_cookie_date(attr_val, parsed)) {
+                    c.expires = parsed;
                 }
             }
         }
@@ -116,28 +119,16 @@ bool http_cookie::is_valid() const noexcept {
     if (name.cookie_name().empty()) {
         return false;
     }
-
-    if (max_age == 0_s) {
-        return false;
-    }
-
-    if (max_age > 0_s && expires > datetime::epoch() && expires < datetime::now()) {
-        return false;
-    }
-
-    if (max_age <= 0_s && expires > datetime::epoch() && expires < datetime::now()) {
-        return false;
-    }
-
-    return true;
+    return !is_expired();
 }
 
 bool http_cookie::is_expired() const noexcept {
+    // RFC 6265 §5.3: Max-Age takes precedence over Expires.
     if (max_age == 0_s) {
         return true;
     }
-    if (max_age > 0_s && expires > datetime::epoch()) {
-        return expires < datetime::now();
+    if (max_age > 0_s) {
+        return datetime::now() > max_age_start + max_age.count();
     }
     if (expires <= datetime::epoch()) {
         return false;
@@ -148,9 +139,13 @@ bool http_cookie::is_expired() const noexcept {
 void http_cookie::set_expires_from_now(const seconds sec) {
     if (sec <= 0_s) {
         expires = datetime::epoch();
+        max_age = seconds{0};
+        max_age_start = datetime::now();
         return;
     }
     expires = datetime::now() + sec.count();
+    max_age = sec;
+    max_age_start = datetime::now();
 }
 
 string& http_session::operator[](const string& key) {
@@ -298,6 +293,31 @@ string http_session::to_string() const {
     }
 
     return result;
+}
+
+void http_session::touch_locked() noexcept {
+    last_access = datetime::now();
+    is_new = false;
+}
+
+bool http_session::is_valid_locked() const noexcept {
+    if (invalidated) {
+        return false;
+    }
+    if (id.empty()) {
+        return false;
+    }
+    return !expired_locked(0_s);
+}
+
+bool http_session::expired_locked(seconds max_inactive) const noexcept {
+    if (max_inactive <= 0_s) {
+        max_inactive = max_age;
+    }
+    if (max_inactive <= 0_s) {
+        return false;
+    }
+    return seconds{datetime::now() - last_access} > max_inactive;
 }
 
 NEFORCE_END_HTTP__

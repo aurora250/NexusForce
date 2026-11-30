@@ -457,7 +457,7 @@ task<result<size_t>> smtp_socket::async_send_raw(reactor& ctx, const memory_view
 
     while (true) {
 #    ifdef NEFORCE_PLATFORM_WINDOWS
-        const int sent = ::send(static_cast<SOCKET>(fd_), data.data(), static_cast<int>(data.size()), 0);
+        const int sent = ::send(fd_, data.data(), data.size(), 0);
 #    else
         const ssize_t sent = ::send(fd_, data.data(), data.size(),
 #        ifdef NEFORCE_PLATFORM_LINUX
@@ -488,15 +488,11 @@ task<result<size_t>> smtp_socket::async_recv_raw(reactor& ctx, const memory_view
         co_return 0;
     }
     if (tls_active_) {
-        co_return co_await ssl_.async_read_some(buffer, _NEFORCE move(slot));
+        co_return co_await ssl_.async_read_some(buffer, move(slot));
     }
 
     while (true) {
-#    ifdef NEFORCE_PLATFORM_WINDOWS
-        const int received = ::recv(static_cast<SOCKET>(fd_), buffer.data(), static_cast<int>(buffer.size()), 0);
-#    else
         const ssize_t received = ::recv(fd_, buffer.data(), buffer.size(), 0);
-#    endif
         if (received >= 0) {
             co_return static_cast<size_t>(received);
         }
@@ -631,7 +627,7 @@ task<result<void>> smtp_socket::async_connect(ip_address addr, string domain, co
         }
         try {
             ssl_.reset(*ssl_ctx);
-            ssl_.set_fd(static_cast<ssl_stream::native_handle_type>(native_handle()));
+            ssl_.set_fd(native_handle());
             if (!sni_hostname.empty()) {
                 ssl_.set_sni_hostname(sni_hostname);
             }

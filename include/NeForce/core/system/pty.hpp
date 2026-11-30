@@ -29,7 +29,8 @@ NEFORCE_ERROR_BUILD_SYSTEM_CLASS(pty_exception, "Pseudo Terminal Operation Faile
 /** @} */ // Exceptions
 
 /**
- * @addtogroup System 系统平台
+ * @defgroup Pty 伪终端会话
+ * @brief 伪终端会话管理工具
  * @{
  */
 
@@ -200,7 +201,7 @@ private:
     void reap(bool blocking, int timeout_ms);
 };
 
-/** @} */ // System
+/** @} */ // Pty
 
 NEFORCE_END_NAMESPACE__
 #endif // NEFORCE_CORE_SYSTEM_PTY_HPP__

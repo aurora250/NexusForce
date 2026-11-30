@@ -3,7 +3,7 @@
 
 /**
  * @file async_filter.hpp
- * @brief 异步过滤器基类（回调模式）
+ * @brief 异步过滤器基类
  */
 
 #include "NeForce/network/http/http_filter.hpp"
@@ -16,17 +16,15 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @addtogroup HTTPFilter HTTP 过滤器
+ * @{
+ */
+
+/**
  * @class async_filter
- * @brief 异步过滤器基类（回调模式）
+ * @brief 异步过滤器基类
  *
- * 扩展 http_filter，为需要异步 I/O 的中间件提供回调式异步接口。。
- *
- * 使用流程：
- * 1. 框架调用 pre_filter_async(request, response, context, next)
- * 2. 过滤器执行异步操作
- * 3. 完成时调用 next(true) 继续，或 next(false) 中断
- *
- * 无异步过滤器时，http_router 走零开销同步路径。
+ * 扩展 http_filter，为需要异步 I/O 的中间件提供回调式异步接口。
  */
 class async_filter : public http_filter {
 public:
@@ -39,11 +37,9 @@ public:
     /**
      * @brief 异步预过滤
      * @param request HTTP请求
-     * @param response HTTP响应（可预设以中断处理）
-     * @param ctx 请求上下文（跨中间件数据传递）
+     * @param response HTTP响应
+     * @param ctx 请求上下文
      * @param next 完成时调用 next(true) 继续或 next(false) 中断
-     *
-     * 默认实现直接调用 next(true)，等效于同步 pre_filter 返回 true。
      */
     virtual void pre_filter_async(http_request& request, http_response& response, http_context& ctx,
                                   next_callback next) {
@@ -60,8 +56,6 @@ public:
      * @param response HTTP响应
      * @param ctx 请求上下文
      * @param next 完成时调用
-     *
-     * 默认实现直接调用 post_filter 并 next(true)。
      */
     virtual void post_filter_async(http_request& request, http_response& response, http_context& ctx,
                                    next_callback next) {
@@ -69,6 +63,8 @@ public:
         next(true);
     }
 };
+
+/** @} */ // HTTPFilter
 
 /** @} */ // HTTP
 

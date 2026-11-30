@@ -33,71 +33,107 @@ namespace {
         return true;
     }
 
-    string_view select_encoding(const string_view accept_encoding) {
+    struct encoding_choice {
+        string coding;
+        bool acceptable{true};
+    };
+
+    double parse_quality(const string_view params) noexcept {
+        size_t pos = 0;
+        while (pos < params.size()) {
+            size_t semi = params.find(';', pos);
+            if (semi == string_view::npos) {
+                semi = params.size();
+            }
+            const string_view item = http_trim_ows(params.view(pos, semi - pos));
+            pos = semi + 1;
+            if (item.size() > 2 && http_iequals(item.head(2), "q=")) {
+                try {
+                    const double q = float64::parse(item.tail(2)).value();
+                    if (q < 0.0 || q > 1.0) {
+                        return 0.0;
+                    }
+                    return q;
+                } catch (...) {
+                    return 0.0;
+                }
+            }
+            if (semi == params.size()) {
+                break;
+            }
+        }
+        return 1.0;
+    }
+
+    encoding_choice select_encoding(const string_view accept_encoding) {
+        encoding_choice choice;
         if (accept_encoding.empty()) {
-            return {};
+            return choice;
         }
 
-        bool has_gzip = false;
-        bool has_deflate = false;
+        double q_gzip = 0.0;
+        double q_deflate = 0.0;
+        double q_identity = 1.0;
+        double q_star = -1.0;
+        bool gzip_explicit = false;
+        bool deflate_explicit = false;
+        bool identity_explicit = false;
 
         size_t pos = 0;
-        while (pos < accept_encoding.size()) {
+        while (pos <= accept_encoding.size()) {
             size_t comma = accept_encoding.find(',', pos);
             if (comma == string_view::npos) {
                 comma = accept_encoding.size();
             }
-            string_view encoding = accept_encoding.view(pos, comma - pos).trim();
-
-            // Parse quality value q=N (RFC 7231 §5.3.1)
-            double q_value = 1.0;
-            const size_t semi = encoding.find(';');
-            if (semi != string_view::npos) {
-                string_view params = encoding.view(semi + 1);
-                encoding = encoding.head(semi).trim();
-
-                // Find q= parameter
-                const size_t q_pos = params.find("q=");
-                if (q_pos != string_view::npos) {
-                    string_view q_str = params.view(q_pos + 2).trim();
-                    const size_t q_end = q_str.find(';');
-                    if (q_end != string_view::npos) {
-                        q_str = q_str.head(q_end);
-                    }
-                    if (!q_str.empty()) {
-                        try {
-                            q_value = float64::parse(q_str).value();
-                        } catch (...) {
-                            q_value = 0.0;
-                        }
-                    }
+            const string_view item = http_trim_ows(accept_encoding.view(pos, comma - pos));
+            pos = comma + 1;
+            if (!item.empty()) {
+                const size_t semi = item.find(';');
+                const string_view coding = http_trim_ows(semi == string_view::npos ? item : item.head(semi));
+                const double q = semi == string_view::npos ? 1.0 : parse_quality(item.tail(semi + 1));
+                if (http_iequals(coding, "gzip")) {
+                    q_gzip = q;
+                    gzip_explicit = true;
+                } else if (http_iequals(coding, "deflate")) {
+                    q_deflate = q;
+                    deflate_explicit = true;
+                } else if (http_iequals(coding, "identity")) {
+                    q_identity = q;
+                    identity_explicit = true;
+                } else if (coding == "*") {
+                    q_star = q;
                 }
             }
-
-            if (q_value == 0.0) {
-                pos = comma + 1;
-                continue;
+            if (comma == accept_encoding.size()) {
+                break;
             }
+        }
 
-            const string enc_lower = string(encoding).lowercase();
-            if (enc_lower == "gzip") {
-                has_gzip = true;
-            } else if (enc_lower == "deflate") {
-                has_deflate = true;
-            } else if (enc_lower == "*" || enc_lower == "identity") {
-                // * matches everything, but gzip has priority
+        if (q_star >= 0.0) {
+            if (!gzip_explicit) {
+                q_gzip = q_star;
             }
-
-            pos = comma + 1;
+            if (!deflate_explicit) {
+                q_deflate = q_star;
+            }
+            if (!identity_explicit) {
+                q_identity = q_star;
+            }
         }
 
-        if (has_gzip) {
-            return "gzip";
+        // RFC 9110 §12.5.3: pick the most preferred acceptable coding.
+        if (q_gzip > 0.0 && q_gzip >= q_deflate) {
+            choice.coding = "gzip";
+            return choice;
         }
-        if (has_deflate) {
-            return "deflate";
+        if (q_deflate > 0.0) {
+            choice.coding = "deflate";
+            return choice;
         }
-        return {};
+        if (q_identity <= 0.0) {
+            choice.acceptable = false;
+        }
+        return choice;
     }
 } // namespace
 
@@ -111,12 +147,14 @@ void compress_filter::post_filter(http_request& request, http_response& response
         return;
     }
 
-    {
-        using UT = underlying_type_t<http_status>;
-        const int code = static_cast<UT>(response.status);
-        if (code < 200 || code >= 300) {
-            return;
-        }
+    // Only complete 200 responses may be transformed.
+    // 206 carries byte-range semantics that compression would invalidate (RFC 9110 §14.4).
+    if (response.status != http_status::ok) {
+        return;
+    }
+
+    if (!response.header(http_key::Content_Encoding()).empty()) {
+        return;
     }
 
     if (response.body.size() < min_size.bytes()) {
@@ -129,25 +167,51 @@ void compress_filter::post_filter(http_request& request, http_response& response
     }
 
     const auto accept_encoding = request.header("Accept-Encoding");
-    const auto encoding = select_encoding(accept_encoding);
-    if (encoding.empty()) {
+    const encoding_choice encoding = select_encoding(accept_encoding);
+    if (!encoding.acceptable) {
+        // Every available coding, including identity, was refused.
+        response.status = http_status::not_acceptable;
+        response.status_message = "Not Acceptable";
+        response.body.clear();
+        response.set_header(http_key::Vary(), "Accept-Encoding");
+        return;
+    }
+    if (encoding.coding.empty()) {
         return;
     }
 
     try {
-        const auto format = (encoding == "gzip") ? compress_format::gzip : compress_format::deflate;
+        // RFC 9110 §8.4.1.2: the "deflate" coding is zlib-wrapped (RFC 1950).
+        const auto format = (encoding.coding == "gzip") ? compress_format::gzip : compress_format::zlib;
         zlib_compressor::stream_compressor compressor(compress_level::default_level,
                                                       compress_strategy::default_strategy, format);
         const byte_vector compressed = compressor.compress(response.body.view(), true);
         response.body = string(reinterpret_cast<const char*>(compressed.data()), compressed.size());
-        response.set_header("Content-Encoding", string(encoding));
-        response.set_header(http_key::Content_Length(), to_string(response.body.size()));
+        response.set_header(http_key::Content_Encoding(), encoding.coding);
 
-        const auto vary = response.header("Vary");
+        if (response.chunked_encoding) {
+            for (auto it = response.headers.begin(); it != response.headers.end();) {
+                if (http_iequals(it->first.view(), http_key::Content_Length().view())) {
+                    it = response.headers.erase(it);
+                } else {
+                    ++it;
+                }
+            }
+        } else {
+            response.set_header(http_key::Content_Length(), to_string(response.body.size()));
+        }
+
+        // A strong validator must not survive a representation change.
+        const auto etag = response.header(http_key::ETag());
+        if (!etag.empty() && !etag.starts_with("W/")) {
+            response.set_header(http_key::ETag(), "W/" + string(etag));
+        }
+
+        const auto vary = response.header(http_key::Vary());
         if (vary.empty()) {
-            response.set_header("Vary", "Accept-Encoding");
-        } else if (!string(vary).contains("Accept-Encoding")) {
-            response.set_header("Vary", string(vary) + ", Accept-Encoding");
+            response.set_header(http_key::Vary(), "Accept-Encoding");
+        } else if (!http_header_list_contains(vary, "Accept-Encoding")) {
+            response.set_header(http_key::Vary(), string(vary) + ", Accept-Encoding");
         }
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (const exception& e) {

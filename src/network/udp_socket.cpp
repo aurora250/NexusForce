@@ -171,7 +171,7 @@ task<result<pair<size_t, ip_address>>> udp_socket::async_receive_from(memory_vie
             } else {
                 co_return unexpected(make_error_code(errc::address_family_not_supported));
             }
-            co_return make_pair(static_cast<size_t>(received), _NEFORCE move(sender));
+            co_return make_pair(static_cast<size_t>(received), move(sender));
         }
 
         const int error = network_exception::last_error().value();

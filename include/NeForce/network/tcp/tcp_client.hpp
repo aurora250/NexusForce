@@ -367,6 +367,16 @@ public:
     NEFORCE_NODISCARD bool is_connected() const noexcept { return socket_ && socket_->is_open(); }
 
     /**
+     * @brief 将已连接的普通 TCP socket 升级为 TLS
+     * @param ctx 客户端 SSL 上下文
+     * @param hostname 目标主机名
+     * @param verify_peer 是否校验证书
+     * @return 升级并握手成功返回 true
+     * @note 失败时连接已不可用，调用方应断开并重建
+     */
+    bool upgrade_to_ssl(ssl_context ctx, const string& hostname, bool verify_peer = true);
+
+    /**
      * @brief 检查是否正在重连
      * @return 正在重连返回true
      */
@@ -536,6 +546,12 @@ public:
      * @throws ssl_exception 已连接或上下文无效时抛出
      */
     void set_ssl_context(ssl_context ctx);
+
+    /**
+     * @brief 清除 SSL 上下文，使客户端回到明文 TCP 模式
+     * @throws ssl_exception 已连接时抛出
+     */
+    void clear_ssl_context();
 
     /**
      * @brief 设置是否验证对等方证书

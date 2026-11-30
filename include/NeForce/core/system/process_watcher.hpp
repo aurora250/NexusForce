@@ -23,6 +23,12 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
+ * @defgroup ProcessWatcher 进程监视
+ * @brief 进程异步监视器
+ * @{
+ */
+
+/**
  * @class process_watcher
  * @brief 进程异步监视器
  *
@@ -173,9 +179,9 @@ private:
     void release_handles();
 };
 
-/** @} */ // Async
-
 /** @} */ // AsyncComponents
+
+/** @} */ // ProcessWatcher
 
 NEFORCE_END_NAMESPACE__
 #endif // NEFORCE_CORE_SYSTEM_PROCESS_WATCHER_HPP__

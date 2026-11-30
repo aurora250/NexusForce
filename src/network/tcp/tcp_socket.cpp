@@ -6,7 +6,7 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    bool wait_for_write(tcp_socket::native_handle_type fd, const milliseconds timeout) {
+    bool wait_for_write(native_socket_type fd, const milliseconds timeout) {
         ::fd_set write_fds;
         FD_ZERO(&write_fds);
         FD_SET(fd, &write_fds);
@@ -18,7 +18,7 @@ namespace {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         return ::select(0, nullptr, &write_fds, nullptr, &tv) > 0;
 #else
-        return ::select(static_cast<int>(fd + 1), nullptr, &write_fds, nullptr, &tv) > 0;
+        return ::select(fd + 1, nullptr, &write_fds, nullptr, &tv) > 0;
 #endif
     }
 } // namespace
@@ -95,7 +95,7 @@ bool tcp_socket::connect(const ip_address& endpoint, const milliseconds timeout,
 #ifdef NEFORCE_PLATFORM_WINDOWS
     result = ::select(0, nullptr, &write_fds, nullptr, &tv);
 #else
-    result = ::select(static_cast<int>(fd_ + 1), nullptr, &write_fds, nullptr, &tv);
+    result = ::select(fd_ + 1, nullptr, &write_fds, nullptr, &tv);
 #endif
 
     if (result < 0) {
@@ -264,6 +264,7 @@ vector<char> tcp_socket::receive_all(const size_t expected_size) {
 }
 
 #ifdef NEFORCE_STANDARD_20
+
 task<result<void>> tcp_socket::async_connect(ip_address endpoint, cancellation_slot slot) {
     if (!is_open()) {
         co_return unexpected(make_error_code(errc::bad_file_descriptor));
@@ -445,6 +446,7 @@ io_model tcp_socket::model() const noexcept {
     }
     return io_model::readiness;
 }
+
 #endif
 
 NEFORCE_END_NAMESPACE__

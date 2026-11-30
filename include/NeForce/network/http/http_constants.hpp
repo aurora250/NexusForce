@@ -14,6 +14,7 @@
  */
 
 #include "NeForce/core/interface/istringify.hpp"
+#include "NeForce/core/time/datetime.hpp"
 #include "NeForce/network/util/network_exception.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -22,11 +23,10 @@ NEFORCE_BEGIN_HTTP__
  * @defgroup HTTP HTTP
  * @brief HTTP协议及操作
  *
- * 本模块提供了完整的 HTTP/1.1 协议支持，涵盖客户端与服务端消息结构、Cookie与会话管理、
- * 路由分发、中间件过滤器链以及 WebSocket 升级协议。
+ * 本模块提供 HTTP/1.1 客户端与服务端消息结构、Cookie 与会话管理、路由分发、
+ * 中间件过滤器链、HTTP/2 服务端、WebSocket 升级与反向代理。
  *
  * @section standards 遵循的国际标准
- * 本实现严格遵循以下 IETF RFC 与相关标准规范：
  *
  * **HTTP/1.1 核心协议：**
  * - **IETF RFC 9110**：HTTP Semantics（HTTP 语义）
@@ -44,6 +44,14 @@ NEFORCE_BEGIN_HTTP__
  * - **IETF RFC 9110 §8**：内容编码协商（Accept-Encoding / Content-Encoding）
  * - **IETF RFC 9110 §14**：字节范围请求（Range / Content-Range / 206 Partial Content）
  * - **IETF RFC 9110 §9.3.6**：CONNECT 方法（TCP 隧道代理）
+ * - **IETF RFC 9111**：HTTP 缓存（Cache-Control / Vary / Age / 条件请求）
+ *   https://www.rfc-editor.org/rfc/rfc9111.html
+ *
+ * **表单与多部分：**
+ * - **IETF RFC 7578**：multipart/form-data
+ *   https://www.rfc-editor.org/rfc/rfc7578.html
+ * - **IETF RFC 2046 §5.1**：multipart 媒体类型与 boundary 语法
+ *   https://www.rfc-editor.org/rfc/rfc2046.html
  *
  * **HTTP 状态码与头字段注册：**
  * - **IANA HTTP Status Code Registry**：HTTP 状态码注册表
@@ -167,31 +175,26 @@ NEFORCE_BEGIN_HTTP__
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
  * |-------------------|-------------------------------------------|
- * | HTTP 版本         | HTTP/1.1（RFC 9112）与 HTTP/2（RFC 7540） |
+ * | HTTP 版本         | HTTP/1.1 客户端/服务端；HTTP/2 服务端（ALPN/h2c）；客户端 HTTP/2 未实现 |
  * | HTTP/2 帧层       | DATA / HEADERS / SETTINGS / PING / GOAWAY / RST_STREAM / WINDOW_UPDATE / PRIORITY / PUSH_PROMISE |
  * | HPACK 头部压缩    | 静态表 61 项 + 动态表 + Huffman 编码（RFC 7541） |
- * | 头部字段大小写    | 不区分大小写，存储为原始大小写            |
- * | 分块传输编码      | 流式增量 chunked 解析，支持 Trailing Headers |
- * | 内容协商          | Accept-Encoding 解析，gzip/deflate 响应压缩 |
- * | 字节范围请求      | 单范围 206 与多范围 multipart/byteranges 206 |
- * | CONNECT 隧道      | 双工 TCP 隧道中继，用于 HTTPS 代理       |
- * | 路由匹配          | 基于 Segment Radix Tree 的 O(k) 前缀匹配；静态路径、路径参数（:id）、通配符（*）、正则表达式回退 |
+ * | 头部字段大小写    | 名称大小写不敏感，存储为原始大小写        |
+ * | 分块传输编码      | 严格 chunked 状态机，请求侧支持 Trailer   |
+ * | 内容协商          | Accept-Encoding q 值排序，gzip/zlib-deflate 响应压缩 |
+ * | 字节范围请求      | 单范围 206 与多范围 multipart/byteranges 206，区分非法/不可满足 |
+ * | CONNECT 隧道      | 双工 TCP 隧道 + half-close；目标白名单强制；客户端 HTTPS 代理 CONNECT + TLS-in-TLS |
+ * | 路由匹配          | 静态路径、路径参数（:id）、通配符（*）优先；显式正则回退 |
  * | 中间件执行顺序    | 预过滤 → 核心过滤 → 路由处理 → 后过滤     |
- * | 会话存储          | 可插拔 session_store（内存 / Redis 后端） |
- * | Cookie 解析       | 支持 Set-Cookie 和 Cookie 头              |
- * | 会话标识符        | 支持 JESSIONID, SESSIONID, PHPSESSID 等常见名称 |
+ * | 会话存储          | 内置内存表（shared_ptr 生命周期）或可插拔 store（内存/Redis） |
+ * | Cookie 解析       | 支持 Set-Cookie 和 Cookie 头；Max-Age 优先于 Expires |
+ * | 会话标识符        | 默认 JSESSIONID，可配置为 SESSIONID/PHPSESSID 等 |
  * | CSRF 防护         | Double-Submit Cookie 模式，仅验证状态变更方法 |
  * | SNI 多证书        | 基于 TLS SNI 扩展的 hostname → SSL_CTX 映射，支持通配符 |
  * | IO Context        | Linux epoll 边缘触发，min-heap 定时器，单线程异步 I/O |
- * | WebSocket 运行模式 | 线程模式（3线程/会话）和事件驱动模式（零线程）双模 |
+ * | WebSocket 运行模式 | 默认线程模式（3 线程/会话）；事件驱动模式需显式注入 reactor |
  * | WebSocket 心跳    | 周期性发送 Ping 帧，等待 Pong 响应        |
- * | WebSocket 压缩    | permessage-deflate（RFC 7692），支持窗口比特位协商与上下文接管 |
+ * | WebSocket 压缩    | permessage-deflate（RFC 7692），窗口位协商与上下文接管 |
  * | WebSocket 升级    | 通用 Upgrade 分发器，支持自定义协议处理器 |
- *
- * @note 本模块的 HTTP 解析器严格遵循 RFC 9112 语法规则，支持分块传输编码（chunked）
- *       和 Content-Length 两种方式确定消息体长度。WebSocket 实现完整支持 RFC 6455
- *       定义的控制帧（Ping/Pong/Close）和分片消息，并支持 RFC 7692 定义的
- *       permessage-deflate 压缩扩展。HTTP/2 协议层提供同步帧编解码。
  *
  * @warning 生产环境中应始终通过 HTTPS 使用 Secure 属性的 Cookie，
  *          并在敏感路由上启用 CSRF 防护。WebSocket 连接应考虑使用 WSS（WebSocket Secure）。
@@ -238,6 +241,18 @@ enum class http_status : uint16_t {
     switching_protocols = 101,
 
     /**
+     * @brief 102 Processing
+     * WebDAV 请求已收到，正在处理（RFC 2518 §10.1）
+     */
+    processing = 102,
+
+    /**
+     * @brief 103 Early Hints
+     * 在最终响应前提供提示头（RFC 8297 §2）
+     */
+    early_hints = 103,
+
+    /**
      * @brief 200 OK
      * 请求成功
      */
@@ -256,16 +271,50 @@ enum class http_status : uint16_t {
     accepted = 202,
 
     /**
+     * @brief 203 Non-Authoritative Information
+     * 响应头来自第三方副本，而非源服务器
+     *
+     * RFC 9110 §15.3.4。
+     */
+    non_authoritative_information = 203,
+
+    /**
      * @brief 204 No Content
      * 请求成功但无内容返回
      */
     no_content = 204,
 
     /**
+     * @brief 205 Reset Content
+     * 请求成功，客户端应重置文档视图
+     *
+     * RFC 9110 §15.3.6：不得携带响应正文。
+     */
+    reset_content = 205,
+
+    /**
      * @brief 206 Partial Content
      * 部分请求成功（范围请求）
      */
     partial_content = 206,
+
+    /**
+     * @brief 207 Multi-Status
+     * WebDAV 多状态响应（RFC 4918 §11.1）
+     */
+    multi_status = 207,
+
+    /**
+     * @brief 208 Already Reported
+     * WebDAV 绑定成员已在前序响应中报告（RFC 5842 §7.1）
+     */
+    already_reported = 208,
+
+    /**
+     * @brief 300 Multiple Choices
+     * 资源有多个可选择表示
+     */
+    multiple_choices = 300,
 
     /**
      * @brief 301 Moved Permanently
@@ -314,6 +363,12 @@ enum class http_status : uint16_t {
      * 需要身份验证
      */
     unauthorized = 401,
+
+    /**
+     * @brief 402 Payment Required
+     * 保留状态码，供支付/配额场景使用（RFC 9110 §15.5.3）
+     */
+    payment_required = 402,
 
     /**
      * @brief 403 Forbidden
@@ -394,16 +449,46 @@ enum class http_status : uint16_t {
     expectation_failed = 417,
 
     /**
+     * @brief 418 I'm a teapot
+     * 愚人节 RFC 2324 状态码；IANA 注册表保留
+     */
+    im_a_teapot = 418,
+
+    /**
+     * @brief 421 Misdirected Request
+     * 请求被发送到无法处理该请求的服务器（RFC 9110 §15.5.20）
+     */
+    misdirected_request = 421,
+
+    /**
      * @brief 422 Unprocessable Content
      * 请求格式正确但语义有误
      */
     unprocessable_content = 422,
 
     /**
+     * @brief 424 Failed Dependency
+     * 因前序请求失败而无法处理（RFC 4918 §11.4）
+     */
+    failed_dependency = 424,
+
+    /**
+     * @brief 425 Too Early
+     * 服务器不愿处理可能被重放的过早请求（RFC 8470 §5.2）
+     */
+    too_early = 425,
+
+    /**
      * @brief 426 Upgrade Required
      * 需要升级协议
      */
     upgrade_required = 426,
+
+    /**
+     * @brief 428 Precondition Required
+     * 要求请求携带条件头（RFC 6585 §3）
+     */
+    precondition_required = 428,
 
     /**
      * @brief 413 Payload Too Large
@@ -469,12 +554,51 @@ enum class http_status : uint16_t {
      * @brief 505 HTTP Version Not Supported
      * 不支持的HTTP版本
      */
-    http_version_not_supported = 505
+    http_version_not_supported = 505,
+
+    /**
+     * @brief 506 Variant Also Negotiates
+     * 内容协商配置错误（RFC 2295 §8.1）
+     */
+    variant_also_negotiates = 506,
+
+    /**
+     * @brief 507 Insufficient Storage
+     * WebDAV 服务器存储不足（RFC 4918 §11.5）
+     */
+    insufficient_storage = 507,
+
+    /**
+     * @brief 508 Loop Detected
+     * WebDAV 处理请求时检测到循环（RFC 5842 §7.2）
+     */
+    loop_detected = 508,
+
+    /**
+     * @brief 510 Not Extended
+     * 需要扩展才能满足请求（RFC 2774 §7）
+     */
+    not_extended = 510,
+
+    /**
+     * @brief 511 Network Authentication Required
+     * 网络接入认证要求（RFC 6585 §6）
+     */
+    network_authentication_required = 511
 };
 
-NEFORCE_API string http_status_message(http_status status);
 
+NEFORCE_API string http_status_message(http_status status);
 NEFORCE_API http_status http_status_from_code(uint16_t code) noexcept;
+NEFORCE_NODISCARD NEFORCE_API bool http_iequals(string_view lhs, string_view rhs) noexcept;
+NEFORCE_NODISCARD NEFORCE_API bool http_is_token(string_view value) noexcept;
+NEFORCE_NODISCARD NEFORCE_API bool http_is_valid_field_value(string_view value) noexcept;
+NEFORCE_NODISCARD NEFORCE_API bool http_header_list_contains(string_view list, string_view token) noexcept;
+NEFORCE_NODISCARD NEFORCE_API string_view http_trim_ows(string_view value) noexcept;
+NEFORCE_NODISCARD NEFORCE_API string_view http_media_type(string_view content_type) noexcept;
+NEFORCE_NODISCARD NEFORCE_API bool http_content_type_is(string_view content_type, string_view media_type) noexcept;
+NEFORCE_NODISCARD NEFORCE_API string http_format_date(const datetime& value);
+NEFORCE_NODISCARD NEFORCE_API bool http_parse_cookie_date(string_view value, datetime& out) noexcept;
 
 
 /**
@@ -489,45 +613,14 @@ private:
 
 public:
     http_content() = default;
+
     http_content(const http_content&) = default;
     http_content& operator=(const http_content&) = default;
+    http_content(http_content&& other) noexcept;
+    http_content& operator=(http_content&& other) noexcept;
 
-    /**
-     * @brief 移动构造函数
-     * @param other 源对象
-     */
-    http_content(http_content&& other) noexcept :
-    content_(_NEFORCE move(other.content_)) {}
-
-    /**
-     * @brief 移动赋值运算符
-     * @param other 源对象
-     * @return 自身引用
-     */
-    http_content& operator=(http_content&& other) noexcept {
-        if (addressof(other) == this) {
-            return *this;
-        }
-        content_ = _NEFORCE move(other.content_);
-        return *this;
-    }
-
-    /**
-     * @brief 字符串构造函数
-     * @param content 内容类型字符串
-     */
-    explicit http_content(string content) :
-    content_(move(content)) {}
-
-    /**
-     * @brief 字符串赋值运算符
-     * @param content 内容类型字符串
-     * @return 自身引用
-     */
-    http_content& operator=(const string& content) {
-        content_ = content;
-        return *this;
-    }
+    explicit http_content(string content);
+    http_content& operator=(const string& content);
 
     ~http_content() = default;
 
@@ -547,56 +640,35 @@ public:
     // TODO: application/octet-stream — generic binary data MIME type for file downloads
     // TODO: multipart/form-data — MIME type constant for form upload content negotiation
 
-    NEFORCE_NODISCARD bool is_html_text() const { return content_ == HTML_TEXT().content_; }
-    NEFORCE_NODISCARD bool is_xml_text() const { return content_ == XML_TEXT().content_; }
-    NEFORCE_NODISCARD bool is_css_text() const { return content_ == CSS_TEXT().content_; }
-    NEFORCE_NODISCARD bool is_plain_text() const { return content_ == PLAIN_TEXT().content_; }
-    NEFORCE_NODISCARD bool is_json_app() const { return content_ == JSON_APP().content_; }
-    NEFORCE_NODISCARD bool is_form_app() const { return content_ == FORM_APP().content_; }
-    NEFORCE_NODISCARD bool is_jpeg_img() const { return content_ == JPEG_IMG().content_; }
-    NEFORCE_NODISCARD bool is_png_img() const { return content_ == PNG_IMG().content_; }
-    NEFORCE_NODISCARD bool is_bmp_img() const { return content_ == BMP_IMG().content_; }
-    NEFORCE_NODISCARD bool is_webp_img() const { return content_ == WEBP_IMG().content_; }
-    NEFORCE_NODISCARD bool is_html_msg() const { return content_ == HTML_MSG().content_; }
+    NEFORCE_NODISCARD bool is_html_text() const;
+    NEFORCE_NODISCARD bool is_xml_text() const;
+    NEFORCE_NODISCARD bool is_css_text() const;
+    NEFORCE_NODISCARD bool is_plain_text() const;
+    NEFORCE_NODISCARD bool is_json_app() const;
+    NEFORCE_NODISCARD bool is_form_app() const;
+    NEFORCE_NODISCARD bool is_jpeg_img() const;
+    NEFORCE_NODISCARD bool is_png_img() const;
+    NEFORCE_NODISCARD bool is_bmp_img() const;
+    NEFORCE_NODISCARD bool is_webp_img() const;
+    NEFORCE_NODISCARD bool is_html_msg() const;
 
-    NEFORCE_NODISCARD static bool is_html_text(const string_view view) { return view == HTML_TEXT().content_; }
-    NEFORCE_NODISCARD static bool is_xml_text(const string_view view) { return view == XML_TEXT().content_; }
-    NEFORCE_NODISCARD static bool is_css_text(const string_view view) { return view == CSS_TEXT().content_; }
-    NEFORCE_NODISCARD static bool is_plain_text(const string_view view) { return view == PLAIN_TEXT().content_; }
-    NEFORCE_NODISCARD static bool is_json_app(const string_view view) { return view == JSON_APP().content_; }
-    NEFORCE_NODISCARD static bool is_form_app(const string_view view) { return view == FORM_APP().content_; }
-    NEFORCE_NODISCARD static bool is_jpeg_img(const string_view view) { return view == JPEG_IMG().content_; }
-    NEFORCE_NODISCARD static bool is_png_img(const string_view view) { return view == PNG_IMG().content_; }
-    NEFORCE_NODISCARD static bool is_bmp_img(const string_view view) { return view == BMP_IMG().content_; }
-    NEFORCE_NODISCARD static bool is_webp_img(const string_view view) { return view == WEBP_IMG().content_; }
-    NEFORCE_NODISCARD static bool is_html_msg(const string_view view) { return view == HTML_MSG().content_; }
+    NEFORCE_NODISCARD static bool is_html_text(string_view view);
+    NEFORCE_NODISCARD static bool is_xml_text(string_view view);
+    NEFORCE_NODISCARD static bool is_css_text(string_view view);
+    NEFORCE_NODISCARD static bool is_plain_text(string_view view);
+    NEFORCE_NODISCARD static bool is_json_app(string_view view);
+    NEFORCE_NODISCARD static bool is_form_app(string_view view);
+    NEFORCE_NODISCARD static bool is_jpeg_img(string_view view);
+    NEFORCE_NODISCARD static bool is_png_img(string_view view);
+    NEFORCE_NODISCARD static bool is_bmp_img(string_view view);
+    NEFORCE_NODISCARD static bool is_webp_img(string_view view);
+    NEFORCE_NODISCARD static bool is_html_msg(string_view view);
 
-    /**
-     * @brief 获取左值内容
-     * @return 内容类型字符串
-     */
-    NEFORCE_NODISCARD const string& content() const& noexcept { return content_; }
+    NEFORCE_NODISCARD const string& content() const& noexcept;
+    NEFORCE_NODISCARD string content() && noexcept;
 
-    /**
-     * @brief 获取右值内容
-     * @return 内容类型字符串
-     */
-    NEFORCE_NODISCARD string content() && noexcept { return _NEFORCE move(content_); }
-
-    /**
-     * @brief 转换为字符串
-     * @return 内容类型字符串
-     */
-    NEFORCE_NODISCARD string to_string() const { return content_; }
-
-    /**
-     * @brief 创建带 charset 的新 http_content
-     * @param charset 字符编码名称（如 "utf-8"）
-     * @return 附加了 "; charset=xxx" 后缀的新 http_content
-     */
-    NEFORCE_NODISCARD http_content with_charset(string charset) const {
-        return http_content(content_ + "; charset=" + move(charset));
-    }
+    NEFORCE_NODISCARD string to_string() const;
+    NEFORCE_NODISCARD http_content with_charset(string charset) const;
 };
 
 
@@ -616,62 +688,16 @@ private:
 
 public:
     http_method() = default;
+
     http_method(const http_method&) = default;
     http_method& operator=(const http_method&) = default;
+    http_method(http_method&& other) noexcept;
+    http_method& operator=(http_method&& other) noexcept;
 
-    /**
-     * @brief 移动构造函数
-     * @param other 源对象
-     */
-    http_method(http_method&& other) noexcept :
-    method_(_NEFORCE move(other.method_)) {}
-
-    /**
-     * @brief 移动赋值运算符
-     * @param other 源对象
-     * @return 自身引用
-     */
-    http_method& operator=(http_method&& other) noexcept {
-        if (_NEFORCE addressof(other) == this) {
-            return *this;
-        }
-        method_ = _NEFORCE move(other.method_);
-        return *this;
-    }
-
-    /**
-     * @brief 左值字符串构造函数
-     * @param method HTTP方法字符串
-     */
-    explicit http_method(const string& method) :
-    method_(method) {}
-
-    /**
-     * @brief 左值字符串赋值运算符
-     * @param method HTTP方法字符串
-     * @return 自身引用
-     */
-    http_method& operator=(const string& method) {
-        method_ = method;
-        return *this;
-    }
-
-    /**
-     * @brief 右值字符串构造函数
-     * @param method HTTP方法字符串
-     */
-    explicit http_method(string&& method) :
-    method_(_NEFORCE move(method)) {}
-
-    /**
-     * @brief 右值字符串赋值运算符
-     * @param method HTTP方法字符串
-     * @return 自身引用
-     */
-    http_method& operator=(string&& method) {
-        method_ = _NEFORCE move(method);
-        return *this;
-    }
+    explicit http_method(const string& method);
+    http_method& operator=(const string& method);
+    explicit http_method(string&& method);
+    http_method& operator=(string&& method);
 
     ~http_method() = default;
 
@@ -686,56 +712,25 @@ public:
     static const http_method& PATCH();   ///< PATCH方法
     static const http_method& DEFAULT(); ///< 默认方法
 
-    /**
-     * @brief 获取左值方法
-     * @return 方法字符串引用
-     */
-    NEFORCE_NODISCARD const string& method() const& noexcept { return method_; }
+    NEFORCE_NODISCARD const string& method() const& noexcept;
+    NEFORCE_NODISCARD string method() && noexcept;
 
-    /**
-     * @brief 获取右值方法
-     * @return 方法字符串
-     */
-    NEFORCE_NODISCARD string method() && noexcept { return _NEFORCE move(method_); }
+    NEFORCE_NODISCARD http_method operator&(const http_method& rhs) const&;
+    NEFORCE_NODISCARD http_method operator&(http_method&& rhs) const&;
+    NEFORCE_NODISCARD http_method operator&(const http_method& rhs) &&;
+    NEFORCE_NODISCARD http_method operator&(http_method&& rhs) &&;
 
-    /**
-     * @brief 方法组合操作符
-     * @param rhs 右侧方法
-     * @return 组合后的方法（使用逗号分隔）
-     *
-     * 用于表示允许多种方法的场景，如"GET, POST"
-     */
-    NEFORCE_NODISCARD http_method operator&(const http_method& rhs) const& {
-        return http_method(method_ + ", " + rhs.method_);
-    }
+    NEFORCE_NODISCARD bool is_get() const noexcept;
+    NEFORCE_NODISCARD bool is_post() const noexcept;
+    NEFORCE_NODISCARD bool is_head() const noexcept;
+    NEFORCE_NODISCARD bool is_put() const noexcept;
+    NEFORCE_NODISCARD bool is_delete() const noexcept;
+    NEFORCE_NODISCARD bool is_options() const noexcept;
+    NEFORCE_NODISCARD bool is_trace() const noexcept;
+    NEFORCE_NODISCARD bool is_connect() const noexcept;
+    NEFORCE_NODISCARD bool is_patch() const noexcept;
 
-    NEFORCE_NODISCARD http_method operator&(http_method&& rhs) const& {
-        return http_method(method_ + ", " + _NEFORCE move(rhs.method_));
-    }
-
-    NEFORCE_NODISCARD http_method operator&(const http_method& rhs) && {
-        return http_method(_NEFORCE move(method_) + ", " + rhs.method_);
-    }
-
-    NEFORCE_NODISCARD http_method operator&(http_method&& rhs) && {
-        return http_method(_NEFORCE move(method_) + ", " + _NEFORCE move(rhs.method_));
-    }
-
-    NEFORCE_NODISCARD bool is_get() const { return method_ == GET().method_; }
-    NEFORCE_NODISCARD bool is_post() const { return method_ == POST().method_; }
-    NEFORCE_NODISCARD bool is_head() const { return method_ == HEAD().method_; }
-    NEFORCE_NODISCARD bool is_put() const { return method_ == PUT().method_; }
-    NEFORCE_NODISCARD bool is_delete() const { return method_ == DELETE().method_; }
-    NEFORCE_NODISCARD bool is_options() const { return method_ == OPTIONS().method_; }
-    NEFORCE_NODISCARD bool is_trace() const { return method_ == TRACE().method_; }
-    NEFORCE_NODISCARD bool is_connect() const { return method_ == CONNECT().method_; }
-    NEFORCE_NODISCARD bool is_patch() const { return method_ == PATCH().method_; }
-
-    /**
-     * @brief 转换为字符串
-     * @return 方法字符串
-     */
-    NEFORCE_NODISCARD string to_string() const { return method_; }
+    NEFORCE_NODISCARD string to_string() const;
 };
 
 
@@ -751,45 +746,14 @@ private:
 
 public:
     http_cookie_name() = default;
+
     http_cookie_name(const http_cookie_name&) = default;
     http_cookie_name& operator=(const http_cookie_name&) = default;
+    http_cookie_name(http_cookie_name&& other) noexcept;
+    http_cookie_name& operator=(http_cookie_name&& other) noexcept;
 
-    /**
-     * @brief 移动构造函数
-     * @param other 源对象
-     */
-    http_cookie_name(http_cookie_name&& other) noexcept :
-    cookie_(_NEFORCE move(other.cookie_)) {}
-
-    /**
-     * @brief 移动赋值运算符
-     * @param other 源对象
-     * @return 自身引用
-     */
-    http_cookie_name& operator=(http_cookie_name&& other) noexcept {
-        if (_NEFORCE addressof(other) == this) {
-            return *this;
-        }
-        cookie_ = _NEFORCE move(other.cookie_);
-        return *this;
-    }
-
-    /**
-     * @brief 字符串构造函数
-     * @param cookie Cookie名称
-     */
-    explicit http_cookie_name(string cookie) :
-    cookie_(move(cookie)) {}
-
-    /**
-     * @brief 字符串赋值运算符
-     * @param cookie Cookie名称
-     * @return 自身引用
-     */
-    http_cookie_name& operator=(const string& cookie) {
-        cookie_ = cookie;
-        return *this;
-    }
+    explicit http_cookie_name(string cookie);
+    http_cookie_name& operator=(const string& cookie);
 
     ~http_cookie_name() = default;
 
@@ -798,23 +762,10 @@ public:
     static const http_cookie_name& PHPSESSID();    ///< PHP会话ID
     static const http_cookie_name& ASPSESSIONID(); ///< ASP会话ID
 
-    /**
-     * @brief 获取左值Cookie名称
-     * @return Cookie名称引用
-     */
-    NEFORCE_NODISCARD const string& cookie_name() const& noexcept { return cookie_; }
+    NEFORCE_NODISCARD const string& cookie_name() const& noexcept;
+    NEFORCE_NODISCARD string cookie_name() && noexcept;
 
-    /**
-     * @brief 获取右值Cookie名称
-     * @return Cookie名称字符串
-     */
-    NEFORCE_NODISCARD string cookie_name() && noexcept { return _NEFORCE move(cookie_); }
-
-    /**
-     * @brief 转换为字符串
-     * @return Cookie名称字符串
-     */
-    NEFORCE_NODISCARD string to_string() const { return cookie_; }
+    NEFORCE_NODISCARD string to_string() const;
 };
 
 
@@ -823,13 +774,57 @@ struct NEFORCE_API http_key {
     static const string& Access_Control_Allow_Headers();
     static const string& Access_Control_Allow_Methods();
     static const string& Access_Control_Allow_Origin();
+    static const string& Access_Control_Expose_Headers();
     static const string& Access_Control_Max_Age();
+    static const string& Access_Control_Request_Headers();
+    static const string& Access_Control_Request_Method();
+    static const string& Age();
+    static const string& Allow();
+    static const string& Authorization();
+    static const string& Cache_Control();
     static const string& Connection();
+    static const string& Content_Encoding();
     static const string& Content_Length();
+    static const string& Content_Range();
     static const string& Content_Type();
+    static const string& Cookie();
+    static const string& Date();
+    static const string& ETag();
+    static const string& Expect();
+    static const string& Expires();
+    static const string& Forwarded();
+    static const string& Host();
+    static const string& If_Modified_Since();
+    static const string& If_None_Match();
+    static const string& If_Range();
+    static const string& Last_Modified();
     static const string& Lax();
+    static const string& Location();
+    static const string& Origin();
+    static const string& Proxy_Authenticate();
+    static const string& Proxy_Authorization();
+    static const string& Range();
+    static const string& Retry_After();
+    static const string& Sec_WebSocket_Accept();
+    static const string& Sec_WebSocket_Extensions();
+    static const string& Sec_WebSocket_Key();
+    static const string& Sec_WebSocket_Protocol();
+    static const string& Sec_WebSocket_Version();
+    static const string& Server();
+    static const string& Set_Cookie();
     static const string& Strict();
+    static const string& TE();
+    static const string& Trailer();
+    static const string& Transfer_Encoding();
+    static const string& Upgrade();
+    static const string& User_Agent();
+    static const string& Vary();
+    static const string& Via();
+    static const string& WWW_Authenticate();
+    static const string& X_Forwarded_For();
+    static const string& X_Forwarded_Host();
     static const string& X_Forwarded_Proto();
+    static const string& X_Real_IP();
 
     static const string& Strict_Transport_Security();
     static const string& X_Frame_Options();

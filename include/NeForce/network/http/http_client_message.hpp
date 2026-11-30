@@ -33,14 +33,14 @@ NEFORCE_BEGIN_HTTP__
 /**
  * @struct http_client_response
  * @brief HTTP客户端响应结构
- *
- * 表示一个HTTP响应，包含状态码、头部、正文以及性能统计信息。
  */
-struct http_client_response {
+struct NEFORCE_API http_client_response {
 public:
     uint16_t http_version_major = 1;                    ///< HTTP主版本号
     uint16_t http_version_minor = 1;                    ///< HTTP次版本号
     bool chunked = false;                               ///< 是否使用分块传输编码
+    bool has_content_length = false;                    ///< 是否收到 Content-Length
+    bool has_transfer_encoding = false;                 ///< 是否收到 Transfer-Encoding
     uint64_t content_length = 0;                        ///< Content-Length值
     string effective_url;                               ///< 最终请求的URL
     int redirect_count = 0;                             ///< 重定向次数
@@ -59,31 +59,28 @@ public:
      * @param key 头名称
      * @return 头值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view header(const string& key) const {
-        const auto it = headers.find(key);
-        if (it == headers.end() || it->second.empty()) {
-            return "";
-        }
-        return it->second[0].view();
-    }
+    NEFORCE_NODISCARD string_view header(const string& key) const;
 
     /**
      * @brief 获取所有同名响应头值
      * @param key 头名称
      * @return 头值列表，不存在返回空列表
      */
-    NEFORCE_NODISCARD const vector<string>& headers_all(const string& key) const {
-        static const vector<string> empty;
-        const auto it = headers.find(key);
-        return it != headers.end() ? it->second : empty;
-    }
+    NEFORCE_NODISCARD const vector<string>& headers_all(const string& key) const;
 
     /**
      * @brief 检查响应头是否存在
      * @param key 头名称
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_header(const string& key) const { return headers.find(key) != headers.end(); }
+    NEFORCE_NODISCARD bool has_header(const string& key) const;
+
+    /**
+     * @brief 设置响应头
+     * @param key 头名称
+     * @param value 头值
+     */
+    void set_header(const string& key, string value);
 
     /**
      * @brief 检查是否为成功响应（2xx）
@@ -125,15 +122,13 @@ public:
      * @brief 获取Content-Type
      * @return Content-Type值
      */
-    NEFORCE_NODISCARD string_view content_type() const { return header("Content-Type"); }
+    NEFORCE_NODISCARD string_view content_type() const;
 };
 
 
 /**
  * @struct http_client_request
  * @brief HTTP客户端请求结构
- *
- * 表示一个HTTP请求，包含方法、URL、头部、查询参数和正文。
  */
 struct NEFORCE_API http_client_request {
     http_method method{http_method::GET()};          ///< HTTP方法
@@ -151,27 +146,21 @@ struct NEFORCE_API http_client_request {
      * @param key 头名称
      * @return 头值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view header(const string& key) const {
-        const auto it = headers.find(key);
-        if (it == headers.end() || it->second.empty()) {
-            return "";
-        }
-        return it->second.view();
-    }
+    NEFORCE_NODISCARD string_view header(const string& key) const;
 
     /**
      * @brief 设置请求头
      * @param key 头名称
      * @param value 头值
      */
-    void set_header(const string& key, string value) { headers[key] = _NEFORCE move(value); }
+    void set_header(const string& key, string value);
 
     /**
      * @brief 添加查询参数
      * @param key 参数名
      * @param value 参数值
      */
-    void add_query_param(const string& key, string value) { query_params[key] = _NEFORCE move(value); }
+    void add_query_param(const string& key, string value);
 
     /**
      * @brief 构建完整请求路径

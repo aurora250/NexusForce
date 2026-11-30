@@ -21,7 +21,6 @@
 #include <NeForce/network/http/grpc.hpp>
 #include <NeForce/network/http/http2_connection.hpp>
 #include <NeForce/network/http/websocket.hpp>
-#include <NeForce/network/http/chunked_reader.hpp>
 #include <NeForce/network/http/async_filter.hpp>
 #include <NeForce/network/http/http2_protocol.hpp>
 #include <NeForce/core/memory/byte_cursor.hpp>
@@ -103,12 +102,14 @@ TEST_F(HttpStatusTest, FromCodeMapsCorrectly) {
     EXPECT_EQ(http_status_from_code(501), http_status::not_implemented);
 }
 
-TEST_F(HttpStatusTest, UnknownCodeFallsBackToCategory) {
-    EXPECT_EQ(http_status_from_code(199), http_status::continue_);
-    EXPECT_EQ(http_status_from_code(299), http_status::ok);
-    EXPECT_EQ(http_status_from_code(399), http_status::found);
-    EXPECT_EQ(http_status_from_code(499), http_status::bad_request);
-    EXPECT_EQ(http_status_from_code(599), http_status::internal_server_error);
+TEST_F(HttpStatusTest, UnknownCodeKeepsItsNumericValue) {
+    // RFC 9110 §15: an unregistered 1xx–5xx code must not be rewritten to a
+    // different reason phrase.
+    EXPECT_EQ(static_cast<uint16_t>(http_status_from_code(199)), 199u);
+    EXPECT_EQ(static_cast<uint16_t>(http_status_from_code(299)), 299u);
+    EXPECT_EQ(static_cast<uint16_t>(http_status_from_code(399)), 399u);
+    EXPECT_EQ(static_cast<uint16_t>(http_status_from_code(499)), 499u);
+    EXPECT_EQ(static_cast<uint16_t>(http_status_from_code(599)), 599u);
     EXPECT_EQ(http_status_from_code(999), http_status::internal_server_error);
 }
 
@@ -579,9 +580,16 @@ TEST_F(HttpRequestParseTest, HostHeaderPresentAccepted) {
     EXPECT_EQ(req.header("Host"), "example.com");
 }
 
-TEST_F(HttpRequestParseTest, PercentDecodedPath) {
-    auto req = http_request::parse("GET /users%2F123 HTTP/1.1\r\nHost: test\r\n\r\n");
-    EXPECT_EQ(req.path, "/users/123");
+TEST_F(HttpRequestParseTest, EncodedPathSeparatorIsRejected) {
+    // RFC 3986 §2.2: %2F is data inside a segment, never a path delimiter.
+    // Rejecting it prevents routing/authorization bypass.
+    EXPECT_THROW(static_cast<void>(http_request::parse("GET /users%2F123 HTTP/1.1\r\nHost: test\r\n\r\n")),
+                 http_exception);
+}
+
+TEST_F(HttpRequestParseTest, PercentDecodedUnreservedPathIsAccepted) {
+    auto req = http_request::parse("GET /caf%C3%A9 HTTP/1.1\r\nHost: test\r\n\r\n");
+    EXPECT_EQ(req.path, "/café");
 }
 
 TEST_F(HttpRequestParseTest, PercentDecodedQueryString) {
@@ -907,11 +915,23 @@ TEST_F(CorsFilterTest, MatchingOriginSetsCorsHeaders) {
 
 TEST_F(CorsFilterTest, WildcardOriginSetsWildcardHeader) {
     cors_filter filter("*");
+    filter.allow_credentials = false;
     http_request req;
     req.set_header("Origin", "https://any-site.com");
     http_response resp;
     filter.pre_filter(req, resp);
     EXPECT_EQ(resp.header("Access-Control-Allow-Origin"), "*");
+}
+
+TEST_F(CorsFilterTest, WildcardOriginWithCredentialsEchoesOrigin) {
+    cors_filter filter("*");
+    http_request req;
+    req.set_header("Origin", "https://any-site.com");
+    http_response resp;
+    filter.pre_filter(req, resp);
+    // ACAO:* is illegal together with Access-Control-Allow-Credentials:true.
+    EXPECT_EQ(resp.header("Access-Control-Allow-Origin"), "https://any-site.com");
+    EXPECT_EQ(resp.header("Access-Control-Allow-Credentials"), "true");
 }
 
 TEST_F(CorsFilterTest, NonMatchingOriginPassesWithoutCorsHeaders) {
@@ -928,6 +948,7 @@ TEST_F(CorsFilterTest, OptionsRequestReturnsFalseForPreflight) {
     http_request req;
     req.method = http_method::OPTIONS();
     req.set_header("Origin", "https://example.com");
+    req.set_header("Access-Control-Request-Method", "GET");
     http_response resp;
     EXPECT_FALSE(filter.pre_filter(req, resp));
     EXPECT_EQ(static_cast<uint16_t>(resp.status), 204u);
@@ -942,8 +963,9 @@ TEST_F(CorsFilterTest, AddsVaryOriginForNonWildcard) {
     EXPECT_EQ(resp.header("Vary"), "Origin");
 }
 
-TEST_F(CorsFilterTest, NoVaryForWildcardOrigin) {
+TEST_F(CorsFilterTest, NoVaryForWildcardOriginWithoutCredentials) {
     cors_filter filter("*");
+    filter.allow_credentials = false;
     http_request req;
     req.set_header("Origin", "https://example.com");
     http_response resp;
@@ -1101,7 +1123,7 @@ TEST_F(HttpRouterTest, MethodNotAllowedAllowMatchesParameterizedRoute) {
     req.path = "/users/42";
     auto resp = router.handle_request(req);
     ASSERT_EQ(static_cast<uint16_t>(resp.status), 405u);
-    EXPECT_EQ(resp.header("Allow"), "GET");
+    EXPECT_EQ(resp.header("Allow"), "GET, HEAD");
 }
 
 TEST_F(HttpRouterTest, PathParameterExtraction) {
@@ -1292,6 +1314,7 @@ protected:
 TEST_F(SecurityHeadersFilterTest, AllHeadersInjectedByDefault) {
     security_headers_filter filter;
     http_request req;
+    req.secure_transport = true;
     http_response resp;
 
     filter.post_filter(req, resp);
@@ -1328,6 +1351,7 @@ TEST_F(SecurityHeadersFilterTest, HstsPreloadEnabled) {
     filter.hsts_max_age = seconds{63072000};
 
     http_request req;
+    req.secure_transport = true;
     http_response resp;
 
     filter.post_filter(req, resp);
@@ -1363,6 +1387,7 @@ TEST_F(SecurityHeadersFilterTest, HeaderKeysMatchHttpKeyConstants) {
     security_headers_filter filter;
     filter.enable_xss_protection = true;
     http_request req;
+    req.secure_transport = true;
     http_response resp;
 
     filter.post_filter(req, resp);
@@ -1610,14 +1635,16 @@ protected:
 };
 
 TEST_F(HttpRangeTest, ParseSingleRange) {
-    auto ranges = parse_ranges("bytes=0-1023", 4096);
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=0-1023", 4096, ranges), range_parse_result::ok);
     ASSERT_EQ(ranges.size(), 1u);
     EXPECT_EQ(ranges[0].start, 0u);
     EXPECT_EQ(ranges[0].end, 1023u);
 }
 
 TEST_F(HttpRangeTest, ParseMultiRange) {
-    auto ranges = parse_ranges("bytes=0-1023,2048-4095", 8192);
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=0-1023,2048-4095", 8192, ranges), range_parse_result::ok);
     ASSERT_EQ(ranges.size(), 2u);
     EXPECT_EQ(ranges[0].start, 0u);
     EXPECT_EQ(ranges[0].end, 1023u);
@@ -1626,26 +1653,30 @@ TEST_F(HttpRangeTest, ParseMultiRange) {
 }
 
 TEST_F(HttpRangeTest, ParseSuffixRange) {
-    auto ranges = parse_ranges("bytes=-500", 4096);
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=-500", 4096, ranges), range_parse_result::ok);
     ASSERT_EQ(ranges.size(), 1u);
     EXPECT_EQ(ranges[0].start, 3596u);
     EXPECT_EQ(ranges[0].end, 4095u);
 }
 
 TEST_F(HttpRangeTest, ParseOpenEndedRange) {
-    auto ranges = parse_ranges("bytes=1024-", 4096);
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=1024-", 4096, ranges), range_parse_result::ok);
     ASSERT_EQ(ranges.size(), 1u);
     EXPECT_EQ(ranges[0].start, 1024u);
     EXPECT_EQ(ranges[0].end, 4095u);
 }
 
-TEST_F(HttpRangeTest, ParseInvalidRangeReturnsEmpty) {
-    auto ranges = parse_ranges("bytes=invalid", 4096);
+TEST_F(HttpRangeTest, ParseInvalidRangeIsIgnored) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes=invalid", 4096, ranges), range_parse_result::ignore);
     EXPECT_TRUE(ranges.empty());
 }
 
-TEST_F(HttpRangeTest, ParseEmptyHeaderReturnsEmpty) {
-    auto ranges = parse_ranges("", 4096);
+TEST_F(HttpRangeTest, ParseEmptyHeaderIsIgnored) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("", 4096, ranges), range_parse_result::ignore);
     EXPECT_TRUE(ranges.empty());
 }
 
@@ -2051,38 +2082,39 @@ protected:
 };
 
 TEST_F(WebSocketDeflateConfigTest, EmptyExtensionsReturnsInactive) {
-    auto cfg = websocket_deflate_config::negotiate("");
+    auto cfg = websocket_deflate::config::negotiate("");
     EXPECT_FALSE(cfg.active);
 }
 
 TEST_F(WebSocketDeflateConfigTest, NoDeflateExtensionReturnsInactive) {
-    auto cfg = websocket_deflate_config::negotiate("unknown-extension");
+    auto cfg = websocket_deflate::config::negotiate("unknown-extension");
     EXPECT_FALSE(cfg.active);
 }
 
 TEST_F(WebSocketDeflateConfigTest, BasicPermessageDeflateActive) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 15);
     EXPECT_EQ(cfg.server_max_window_bits, 15);
-    EXPECT_TRUE(cfg.client_no_context_takeover);
-    EXPECT_TRUE(cfg.server_no_context_takeover);
+    // RFC 7692 §7.1.1: context takeover is allowed unless explicitly disabled.
+    EXPECT_FALSE(cfg.client_no_context_takeover);
+    EXPECT_FALSE(cfg.server_no_context_takeover);
 }
 
 TEST_F(WebSocketDeflateConfigTest, ParseClientMaxWindowBits) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; client_max_window_bits=12");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; client_max_window_bits=12");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 12);
 }
 
 TEST_F(WebSocketDeflateConfigTest, ParseServerMaxWindowBits) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; server_max_window_bits=10");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; server_max_window_bits=10");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.server_max_window_bits, 10);
 }
 
 TEST_F(WebSocketDeflateConfigTest, ParseBothWindowBits) {
-    auto cfg = websocket_deflate_config::negotiate(
+    auto cfg = websocket_deflate::config::negotiate(
             "permessage-deflate; client_max_window_bits=11; server_max_window_bits=9");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 11);
@@ -2090,19 +2122,19 @@ TEST_F(WebSocketDeflateConfigTest, ParseBothWindowBits) {
 }
 
 TEST_F(WebSocketDeflateConfigTest, ParseClientNoContextTakeover) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; client_no_context_takeover");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; client_no_context_takeover");
     EXPECT_TRUE(cfg.active);
     EXPECT_TRUE(cfg.client_no_context_takeover);
 }
 
 TEST_F(WebSocketDeflateConfigTest, ParseServerNoContextTakeover) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; server_no_context_takeover");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; server_no_context_takeover");
     EXPECT_TRUE(cfg.active);
     EXPECT_TRUE(cfg.server_no_context_takeover);
 }
 
 TEST_F(WebSocketDeflateConfigTest, ParseAllParameters) {
-    auto cfg = websocket_deflate_config::negotiate(
+    auto cfg = websocket_deflate::config::negotiate(
             "permessage-deflate; client_max_window_bits=13; server_max_window_bits=14; "
             "client_no_context_takeover; server_no_context_takeover");
     EXPECT_TRUE(cfg.active);
@@ -2112,14 +2144,14 @@ TEST_F(WebSocketDeflateConfigTest, ParseAllParameters) {
     EXPECT_TRUE(cfg.server_no_context_takeover);
 }
 
-TEST_F(WebSocketDeflateConfigTest, InvalidWindowBitsIgnored) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; client_max_window_bits=20");
-    EXPECT_TRUE(cfg.active);
-    EXPECT_EQ(cfg.client_max_window_bits, 15);
+TEST_F(WebSocketDeflateConfigTest, InvalidWindowBitsRejectsOffer) {
+    // RFC 7692 §7.1.2: out-of-range window bits make the offer unacceptable.
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; client_max_window_bits=20");
+    EXPECT_FALSE(cfg.active);
 }
 
 TEST_F(WebSocketDeflateConfigTest, NegotiateNoValueWindowBits) {
-    auto cfg = websocket_deflate_config::negotiate(
+    auto cfg = websocket_deflate::config::negotiate(
             "permessage-deflate; client_max_window_bits; server_max_window_bits=12");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 15);
@@ -2127,7 +2159,7 @@ TEST_F(WebSocketDeflateConfigTest, NegotiateNoValueWindowBits) {
 }
 
 TEST_F(WebSocketDeflateConfigTest, ToResponseHeaderDefault) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     cfg.active = true;
     auto hdr = cfg.to_response_header();
     EXPECT_TRUE(hdr.starts_with("permessage-deflate"));
@@ -2136,17 +2168,19 @@ TEST_F(WebSocketDeflateConfigTest, ToResponseHeaderDefault) {
 }
 
 TEST_F(WebSocketDeflateConfigTest, ToResponseHeaderCustomBits) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     cfg.active = true;
     cfg.client_max_window_bits = 12;
+    cfg.client_max_window_bits_set = true;
     cfg.server_max_window_bits = 10;
+    cfg.server_max_window_bits_set = true;
     auto hdr = cfg.to_response_header();
     EXPECT_TRUE(hdr.contains("client_max_window_bits=12"));
     EXPECT_TRUE(hdr.contains("server_max_window_bits=10"));
 }
 
 TEST_F(WebSocketDeflateConfigTest, ToResponseHeaderNoContextTakeover) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     cfg.active = true;
     cfg.client_no_context_takeover = true;
     cfg.server_no_context_takeover = true;
@@ -2156,7 +2190,7 @@ TEST_F(WebSocketDeflateConfigTest, ToResponseHeaderNoContextTakeover) {
 }
 
 TEST_F(WebSocketDeflateConfigTest, ToResponseHeaderInactiveReturnsEmpty) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     cfg.active = false;
     auto hdr = cfg.to_response_header();
     EXPECT_TRUE(hdr.empty());
@@ -2343,11 +2377,11 @@ TEST_F(Http2FrameTest, EncodeDecodeDataFrame) {
 
     bool decoded = false;
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t flags, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag flags, uint32_t sid, const byte_t*, size_t len) {
                              if (type == http2_frame_type::data && sid == 1) {
                                  decoded = true;
                                  EXPECT_EQ(len, payload.size());
-                                 EXPECT_TRUE(flags & HTTP2_FLAG_END_STREAM);
+                                 EXPECT_NE(flags & http2_flag::end_stream, http2_flag::none);
                              }
                          });
     EXPECT_TRUE(decoded);
@@ -2365,12 +2399,12 @@ TEST_F(Http2FrameTest, EncodeDecodeHeadersFrame) {
 
     bool decoded = false;
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t flags, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag flags, uint32_t sid, const byte_t*, size_t len) {
                              if (type == http2_frame_type::headers && sid == 1) {
                                  decoded = true;
                                  EXPECT_EQ(len, 1u);
-                                 EXPECT_TRUE(flags & HTTP2_FLAG_END_HEADERS);
-                                 EXPECT_TRUE(flags & HTTP2_FLAG_END_STREAM);
+                                 EXPECT_NE(flags & http2_flag::end_headers, http2_flag::none);
+                                 EXPECT_NE(flags & http2_flag::end_stream, http2_flag::none);
                              }
                          });
     EXPECT_TRUE(decoded);
@@ -2387,7 +2421,7 @@ TEST_F(Http2FrameTest, EncodeDecodeSettingsFrame) {
 
     bool decoded = false;
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t flags, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag flags, uint32_t sid, const byte_t*, size_t len) {
                              if (type == http2_frame_type::settings) {
                                  decoded = true;
                                  EXPECT_EQ(sid, 0u);
@@ -2405,9 +2439,9 @@ TEST_F(Http2FrameTest, SettingsAckHasZeroPayload) {
     EXPECT_EQ(encoded.size(), 9u);
 
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t flags, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag flags, uint32_t sid, const byte_t*, size_t len) {
                              EXPECT_EQ(type, http2_frame_type::settings);
-                             EXPECT_TRUE(flags & HTTP2_FLAG_ACK);
+                             EXPECT_NE(flags & http2_flag::ack, http2_flag::none);
                              EXPECT_EQ(len, 0u);
                          });
 }
@@ -2421,7 +2455,7 @@ TEST_F(Http2FrameTest, EncodeDecodePingFrame) {
 
     bool decoded = false;
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag, uint32_t sid, const byte_t*, size_t len) {
                              if (type == http2_frame_type::ping) {
                                  decoded = true;
                                  EXPECT_EQ(sid, 0u);
@@ -2441,7 +2475,7 @@ TEST_F(Http2FrameTest, EncodeDecodeGoawayFrame) {
 
     bool decoded = false;
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag, uint32_t sid, const byte_t*, size_t len) {
                              if (type == http2_frame_type::goaway) {
                                  decoded = true;
                                  EXPECT_EQ(sid, 0u);
@@ -2460,7 +2494,7 @@ TEST_F(Http2FrameTest, EncodeDecodeRstStreamFrame) {
     EXPECT_EQ(encoded.size(), 9u + 4u);
 
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag, uint32_t sid, const byte_t*, size_t len) {
                              EXPECT_EQ(type, http2_frame_type::rst_stream);
                              EXPECT_EQ(sid, 5u);
                              EXPECT_EQ(len, 4u);
@@ -2476,7 +2510,7 @@ TEST_F(Http2FrameTest, EncodeDecodeWindowUpdateFrame) {
     EXPECT_EQ(encoded.size(), 9u + 4u);
 
     framer.decode_frames(encoded.data(), encoded.size(),
-                         [&](http2_frame_type type, uint8_t, uint32_t sid, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag, uint32_t sid, const byte_t*, size_t len) {
                              EXPECT_EQ(type, http2_frame_type::window_update);
                              EXPECT_EQ(sid, 3u);
                              EXPECT_EQ(len, 4u);
@@ -2834,7 +2868,7 @@ TEST_F(HealthCheckFilterTest, GetHealthzReturnsOk) {
     EXPECT_TRUE(res.body.contains("uptime"));
 }
 
-TEST_F(HealthCheckFilterTest, NonGetMethodBypasses) {
+TEST_F(HealthCheckFilterTest, NonGetMethodReturns405) {
     health_check_filter hc;
     http_request req;
     req.method = http_method::POST();
@@ -2842,7 +2876,9 @@ TEST_F(HealthCheckFilterTest, NonGetMethodBypasses) {
     http_response res;
 
     bool cont = hc.pre_filter(req, res);
-    EXPECT_TRUE(cont);
+    EXPECT_FALSE(cont);
+    EXPECT_EQ(res.status, http_status::method_not_allowed);
+    EXPECT_TRUE(res.header("Allow").contains("GET"));
 }
 
 TEST_F(HealthCheckFilterTest, WrongPathBypasses) {
@@ -2926,6 +2962,16 @@ TEST_F(HealthCheckFilterTest, SimpleModeWithoutDetails) {
     EXPECT_TRUE(res.body.contains("ok"));
 }
 
+namespace {
+    vector<multipart_parser::field> parse_multipart_ok(multipart_parser& parser, string_view body,
+                                                       string_view boundary) {
+        multipart_error error = multipart_error::none;
+        auto fields = parser.parse(body, boundary, error);
+        EXPECT_EQ(error, multipart_error::none);
+        return fields;
+    }
+} // namespace
+
 class MultipartParserTest : public ::testing::Test {
 protected:
     void SetUp() override {}
@@ -2934,19 +2980,26 @@ protected:
 
 TEST_F(MultipartParserTest, ExtractBoundary) {
     string_view ct = "multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxk";
-    auto boundary = multipart_parser::extract_boundary(ct);
+    string boundary;
+    multipart_error error = multipart_error::none;
+    ASSERT_TRUE(multipart_parser::extract_boundary(ct, boundary, error));
+    EXPECT_EQ(error, multipart_error::none);
     EXPECT_EQ(boundary, "----WebKitFormBoundary7MA4YWxk");
 }
 
 TEST_F(MultipartParserTest, ExtractBoundaryWithQuotes) {
     string_view ct = R"(multipart/form-data; boundary="my boundary")";
-    auto boundary = multipart_parser::extract_boundary(ct);
+    string boundary;
+    multipart_error error = multipart_error::none;
+    ASSERT_TRUE(multipart_parser::extract_boundary(ct, boundary, error));
     EXPECT_EQ(boundary, "my boundary");
 }
 
 TEST_F(MultipartParserTest, ExtractBoundaryNotFound) {
-    auto boundary = multipart_parser::extract_boundary("text/plain");
-    EXPECT_TRUE(boundary.empty());
+    string boundary;
+    multipart_error error = multipart_error::none;
+    EXPECT_FALSE(multipart_parser::extract_boundary("text/plain", boundary, error));
+    EXPECT_NE(error, multipart_error::none);
 }
 
 TEST_F(MultipartParserTest, ParseSimpleTextField) {
@@ -2956,7 +3009,7 @@ TEST_F(MultipartParserTest, ParseSimpleTextField) {
                   "john_doe\r\n"
                   "------TestBoundary--\r\n";
     multipart_parser parser;
-    auto fields = parser.parse(body.view(), "----TestBoundary");
+    auto fields = parse_multipart_ok(parser, body.view(), "----TestBoundary");
     ASSERT_EQ(fields.size(), 1u);
     EXPECT_EQ(fields[0].name, "username");
     EXPECT_EQ(string(fields[0].data.begin(), fields[0].data.end()), "john_doe");
@@ -2974,7 +3027,7 @@ TEST_F(MultipartParserTest, ParseMultipleFields) {
                   "value2\r\n"
                   "------Boundary--\r\n";
     multipart_parser parser;
-    auto fields = parser.parse(body.view(), "----Boundary");
+    auto fields = parse_multipart_ok(parser, body.view(), "----Boundary");
     ASSERT_EQ(fields.size(), 2u);
     EXPECT_EQ(fields[0].name, "field1");
     EXPECT_EQ(fields[1].name, "field2");
@@ -2988,7 +3041,7 @@ TEST_F(MultipartParserTest, ParseFileUpload) {
                   "file content here\r\n"
                   "------Boundary--\r\n";
     multipart_parser parser;
-    auto fields = parser.parse(body.view(), "----Boundary");
+    auto fields = parse_multipart_ok(parser, body.view(), "----Boundary");
     ASSERT_EQ(fields.size(), 1u);
     EXPECT_EQ(fields[0].name, "file");
     EXPECT_EQ(fields[0].filename, "test.txt");
@@ -2996,15 +3049,19 @@ TEST_F(MultipartParserTest, ParseFileUpload) {
     EXPECT_TRUE(fields[0].is_file());
 }
 
-TEST_F(MultipartParserTest, EmptyBodyReturnsNoFields) {
+TEST_F(MultipartParserTest, EmptyBodyIsRejected) {
     multipart_parser parser;
-    auto fields = parser.parse("", "boundary");
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse("", "boundary", error);
+    EXPECT_NE(error, multipart_error::none);
     EXPECT_TRUE(fields.empty());
 }
 
-TEST_F(MultipartParserTest, EmptyBoundaryReturnsNoFields) {
+TEST_F(MultipartParserTest, EmptyBoundaryIsRejected) {
     multipart_parser parser;
-    auto fields = parser.parse("some data", "");
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse("some data", "", error);
+    EXPECT_EQ(error, multipart_error::invalid_boundary);
     EXPECT_TRUE(fields.empty());
 }
 
@@ -3019,11 +3076,13 @@ TEST_F(MultipartParserTest, MaxFieldsLimitEnforced) {
                   "------B\r\n"
                   "Content-Disposition: form-data; name=\"f3\"\r\n\r\nv3\r\n"
                   "------B--\r\n";
-    auto fields = parser.parse(body.view(), "----B");
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(body.view(), "----B", error);
+    EXPECT_EQ(error, multipart_error::too_many_parts);
     EXPECT_LE(fields.size(), 2u);
 }
 
-TEST_F(MultipartParserTest, FieldWithoutNameIsSkipped) {
+TEST_F(MultipartParserTest, FieldWithoutNameIsReported) {
     string body = "------Boundary\r\n"
                   "Content-Disposition: form-data\r\n"
                   "\r\n"
@@ -3034,7 +3093,10 @@ TEST_F(MultipartParserTest, FieldWithoutNameIsSkipped) {
                   "named_data\r\n"
                   "------Boundary--\r\n";
     multipart_parser parser;
-    auto fields = parser.parse(body.view(), "----Boundary");
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(body.view(), "----Boundary", error);
+    EXPECT_EQ(error, multipart_error::missing_name);
+    // The strict parser reports the error and may return the parts parsed so far.
     ASSERT_EQ(fields.size(), 1u);
     EXPECT_EQ(fields[0].name, "named");
 }
@@ -3167,7 +3229,7 @@ TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
     byte_vector payload;
     ASSERT_TRUE(read_frame(type, flags, payload));
     EXPECT_EQ(type, static_cast<byte_t>(http2_frame_type::headers));
-    EXPECT_EQ(flags & HTTP2_FLAG_END_STREAM, 0);
+    EXPECT_EQ(flags & http2_flag::end_stream, 0);
 
     ASSERT_TRUE(read_frame(type, flags, payload));
     EXPECT_EQ(type, static_cast<byte_t>(http2_frame_type::data));
@@ -3179,14 +3241,14 @@ TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
 
     ASSERT_TRUE(read_frame(type, flags, payload));
     EXPECT_EQ(type, static_cast<byte_t>(http2_frame_type::headers));
-    EXPECT_NE(flags & HTTP2_FLAG_END_STREAM, 0);
+    EXPECT_NE(flags & http2_flag::end_stream, 0);
 }
 #endif
 
 TEST_F(GrpcTest, SendErrorSetsTrailers) {
     http_response res;
     grpc_handler::send_error(res, grpc_status::not_found, "Resource missing");
-    EXPECT_EQ(res.status, http_status::not_found);
+    EXPECT_EQ(res.status, http_status::ok);
     EXPECT_EQ(res.trailers["grpc-status"], "5");
     EXPECT_EQ(res.trailers["grpc-message"], "Resource missing");
 }
@@ -3225,7 +3287,7 @@ TEST_F(Http2PushPromiseTest, DecodePushPromiseFrame) {
 
     bool received = false;
     framer.decode_frames(frame.data(), frame.size(),
-                         [&](http2_frame_type type, uint8_t, uint32_t sid, const byte_t*, size_t) {
+                         [&](http2_frame_type type, http2_flag, uint32_t sid, const byte_t*, size_t) {
                              if (type == http2_frame_type::push_promise) {
                                  received = true;
                                  EXPECT_EQ(sid, 1u);
@@ -3242,13 +3304,13 @@ protected:
 
 TEST_F(LoadBalancerTest, SelectBackendRoundRobin) {
     load_balancer lb;
-    lb.set_strategy(lb_strategy::round_robin);
+    lb.set_strategy(load_balancer::strategy::round_robin);
     lb.add_backend({"host1", ports(8080)});
     lb.add_backend({"host2", ports(8080)});
 
-    auto* b1 = lb.select_backend();
-    auto* b2 = lb.select_backend();
-    auto* b3 = lb.select_backend();
+    auto b1 = lb.acquire_backend();
+    auto b2 = lb.acquire_backend();
+    auto b3 = lb.acquire_backend();
 
     EXPECT_NE(b1, nullptr);
     EXPECT_NE(b2, nullptr);
@@ -3264,15 +3326,15 @@ TEST_F(LoadBalancerTest, SelectBackendRoundRobin) {
 
 TEST_F(LoadBalancerTest, SelectBackendLeastConnections) {
     load_balancer lb;
-    lb.set_strategy(lb_strategy::least_connections);
+    lb.set_strategy(load_balancer::strategy::least_connections);
     lb.add_backend({"host1", ports(8080)});
     lb.add_backend({"host2", ports(8080)});
     lb.add_backend({"host3", ports(8080)});
 
-    auto* b1 = lb.select_backend();
+    auto b1 = lb.acquire_backend();
     lb.release_backend(b1);
 
-    auto* b2 = lb.select_backend();
+    auto b2 = lb.acquire_backend();
     EXPECT_NE(b2, nullptr);
     lb.release_backend(b2);
 }
@@ -3282,7 +3344,7 @@ TEST_F(LoadBalancerTest, MarkFailureMarksUnhealthy) {
     lb.set_max_failures(2);
     lb.add_backend({"host1", ports(8080)});
 
-    auto* b = lb.select_backend();
+    auto b = lb.acquire_backend();
     lb.mark_failure(b);
     EXPECT_TRUE(b->healthy);
 
@@ -3296,11 +3358,11 @@ TEST_F(LoadBalancerTest, UnhealthyBackendNotSelected) {
     lb.add_backend({"host1", ports(8080)});
     lb.add_backend({"host2", ports(8080)});
 
-    auto* b1 = lb.select_backend();
+    auto b1 = lb.acquire_backend();
     lb.mark_failure(b1);
     lb.release_backend(b1);
 
-    auto* b2 = lb.select_backend();
+    auto b2 = lb.acquire_backend();
     EXPECT_EQ(b2->host, "host2");
     lb.release_backend(b2);
 }
@@ -3310,12 +3372,12 @@ TEST_F(LoadBalancerTest, HealthCheckReenablesBackend) {
     lb.set_max_failures(1);
     lb.add_backend({"host1", ports(8080)});
 
-    auto* b = lb.select_backend();
+    auto b = lb.acquire_backend();
     lb.mark_failure(b);
     lb.release_backend(b);
     EXPECT_FALSE(b->healthy);
 
-    lb.set_health_check([](const lb_backend&) { return true; });
+    lb.set_health_check([](const load_balancer::backend&) { return true; });
     lb.run_health_checks();
     EXPECT_TRUE(b->healthy);
 }
@@ -3328,7 +3390,7 @@ TEST_F(LoadBalancerTest, HealthyCountReflectsState) {
 
     EXPECT_EQ(lb.healthy_count(), 2u);
 
-    auto* b = lb.select_backend();
+    auto b = lb.acquire_backend();
     lb.mark_failure(b);
     lb.release_backend(b);
     EXPECT_EQ(lb.healthy_count(), 1u);
@@ -3336,13 +3398,13 @@ TEST_F(LoadBalancerTest, HealthyCountReflectsState) {
 
 TEST_F(LoadBalancerTest, WeightedStrategySelectsByWeight) {
     load_balancer lb;
-    lb.set_strategy(lb_strategy::weighted);
+    lb.set_strategy(load_balancer::strategy::weighted);
     lb.add_backend({"low", ports(8080), "http", 1});
     lb.add_backend({"high", ports(8080), "http", 100});
 
     size_t high_count = 0;
     for (int i = 0; i < 50; i++) {
-        auto* b = lb.select_backend();
+        auto b = lb.acquire_backend();
         if (b->host == "high") {
             high_count++;
         }
@@ -3353,7 +3415,7 @@ TEST_F(LoadBalancerTest, WeightedStrategySelectsByWeight) {
 
 TEST_F(LoadBalancerTest, EmptyReturnsNull) {
     load_balancer lb;
-    EXPECT_EQ(lb.select_backend(), nullptr);
+    EXPECT_FALSE(lb.acquire_backend());
 }
 
 TEST_F(LoadBalancerTest, RemoveBackend) {
@@ -3756,7 +3818,7 @@ TEST_F(StaticFileFilterFuncTest, GetMimeTypeReturnsNone) {
 }
 
 TEST(MultipartFieldTest, IsFileReturnsCorrectly) {
-    multipart_field field;
+    multipart_parser::field field;
     field.name = "file";
     EXPECT_FALSE(field.is_file());
     field.filename = "test.txt";
@@ -3975,7 +4037,7 @@ TEST_F(Http2FrameEncodeTest, EncodeSettingsAck) {
     http2_settings_frame sf;
     sf.ack = true;
     auto frame = http2_framer::encode_settings_frame(sf);
-    EXPECT_EQ(frame[4] & HTTP2_FLAG_ACK, HTTP2_FLAG_ACK);
+    EXPECT_EQ(static_cast<http2_flag>(frame[4]) & http2_flag::ack, http2_flag::ack);
     http2_frame_header hdr{};
     hdr.length_hi = frame[0];
     hdr.length_mid = frame[1];
@@ -4037,7 +4099,7 @@ TEST_F(Http2FrameEncodeTest, EncodeDataFrame) {
     auto frame = http2_framer::encode_data_frame(df);
     ASSERT_EQ(frame.size(), 14u); // 9 header + 5 data
     EXPECT_EQ(frame[3], 0x00);    // DATA type
-    EXPECT_EQ(frame[4] & HTTP2_FLAG_END_STREAM, HTTP2_FLAG_END_STREAM);
+    EXPECT_EQ(static_cast<http2_flag>(frame[4]) & http2_flag::end_stream, http2_flag::end_stream);
 }
 
 TEST_F(Http2FrameEncodeTest, EncodeHeadersFrame) {
@@ -4049,8 +4111,8 @@ TEST_F(Http2FrameEncodeTest, EncodeHeadersFrame) {
     auto frame = http2_framer::encode_headers_frame(hf);
     ASSERT_GE(frame.size(), 11u);
     EXPECT_EQ(frame[3], 0x01); // HEADERS type
-    EXPECT_EQ(frame[4] & HTTP2_FLAG_END_HEADERS, HTTP2_FLAG_END_HEADERS);
-    EXPECT_EQ(frame[4] & HTTP2_FLAG_END_STREAM, HTTP2_FLAG_END_STREAM);
+    EXPECT_EQ(static_cast<http2_flag>(frame[4]) & http2_flag::end_headers, http2_flag::end_headers);
+    EXPECT_EQ(static_cast<http2_flag>(frame[4]) & http2_flag::end_stream, http2_flag::end_stream);
 }
 
 TEST_F(Http2FrameEncodeTest, EncodeContinuationFrame) {
@@ -4061,7 +4123,7 @@ TEST_F(Http2FrameEncodeTest, EncodeContinuationFrame) {
     auto frame = http2_framer::encode_continuation_frame(cf);
     ASSERT_GE(frame.size(), 12u);
     EXPECT_EQ(frame[3], 0x09); // CONTINUATION type
-    EXPECT_EQ(frame[4] & HTTP2_FLAG_END_HEADERS, HTTP2_FLAG_END_HEADERS);
+    EXPECT_EQ(static_cast<http2_flag>(frame[4]) & http2_flag::end_headers, http2_flag::end_headers);
 }
 
 class Http2FrameDecodeErrorTest : public ::testing::Test {
@@ -4073,7 +4135,8 @@ protected:
 TEST_F(Http2FrameDecodeErrorTest, DecodeEmptyDataNoCallback) {
     http2_framer framer;
     int call_count = 0;
-    framer.decode_frames(nullptr, 0, [&](http2_frame_type, uint8_t, uint32_t, const byte_t*, size_t) { ++call_count; });
+    framer.decode_frames(nullptr, 0,
+                         [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++call_count; });
     EXPECT_EQ(call_count, 0);
 }
 
@@ -4081,7 +4144,7 @@ TEST_F(Http2FrameDecodeErrorTest, DecodeTruncatedFrameHeader) {
     http2_framer framer;
     int call_count = 0;
     uint8_t data[] = {0x00, 0x00, 0x08};
-    framer.decode_frames(data, 3, [&](http2_frame_type, uint8_t, uint32_t, const byte_t*, size_t) { ++call_count; });
+    framer.decode_frames(data, 3, [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++call_count; });
     EXPECT_EQ(call_count, 0);
 }
 
@@ -4096,7 +4159,7 @@ TEST_F(Http2FrameDecodeErrorTest, DecodeTruncatedPayload) {
             0xAA, 0xBB, 0xCC, 0xDD  // only 4 bytes, not 8
     };
     framer.decode_frames(data, sizeof(data),
-                         [&](http2_frame_type, uint8_t, uint32_t, const byte_t*, size_t) { ++call_count; });
+                         [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++call_count; });
     EXPECT_EQ(call_count, 0); // incomplete frame
 }
 
@@ -4112,10 +4175,10 @@ TEST_F(Http2FrameDecodeErrorTest, DecodeMultipleCompleteFrames) {
     combined.insert(combined.end(), f2.begin(), f2.end());
 
     framer.decode_frames(combined.data(), combined.size(),
-                         [&](http2_frame_type type, uint8_t flags, uint32_t stream_id, const byte_t*, size_t len) {
+                         [&](http2_frame_type type, http2_flag flags, uint32_t stream_id, const byte_t*, size_t len) {
                              ++call_count;
                              EXPECT_EQ(type, http2_frame_type::settings);
-                             EXPECT_EQ(flags & HTTP2_FLAG_ACK, HTTP2_FLAG_ACK);
+                             EXPECT_EQ(flags & http2_flag::ack, http2_flag::ack);
                              EXPECT_EQ(stream_id, 0u);
                              EXPECT_EQ(len, 0u);
                          });
@@ -4147,10 +4210,10 @@ TEST_F(Http2FrameDecodeErrorTest, EncodeDecodeRoundtripDataFrame) {
     int call_count = 0;
     framer.decode_frames(
             encoded.data(), encoded.size(),
-            [&](http2_frame_type type, uint8_t flags, uint32_t stream_id, const byte_t* payload, size_t len) {
+            [&](http2_frame_type type, http2_flag flags, uint32_t stream_id, const byte_t* payload, size_t len) {
                 ++call_count;
                 EXPECT_EQ(type, http2_frame_type::data);
-                EXPECT_TRUE(flags & HTTP2_FLAG_END_STREAM);
+                EXPECT_NE(flags & http2_flag::end_stream, http2_flag::none);
                 EXPECT_EQ(stream_id, 3u);
                 EXPECT_EQ(len, 4u);
                 EXPECT_EQ(payload[0], 0x01);
@@ -4251,43 +4314,43 @@ protected:
 };
 
 TEST_F(WebsocketDeflateConfigTest, DefaultConfigNotActive) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     EXPECT_FALSE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 15);
     EXPECT_EQ(cfg.server_max_window_bits, 15);
 }
 
 TEST_F(WebsocketDeflateConfigTest, NegotiateEmptyReturnsInactive) {
-    auto cfg = websocket_deflate_config::negotiate("");
+    auto cfg = websocket_deflate::config::negotiate("");
     EXPECT_FALSE(cfg.active);
 }
 
 TEST_F(WebsocketDeflateConfigTest, NegotiatePermessageDeflate) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 15);
 }
 
 TEST_F(WebsocketDeflateConfigTest, NegotiateWithClientMaxWindowBits) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; client_max_window_bits=12");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; client_max_window_bits=12");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 12);
 }
 
 TEST_F(WebsocketDeflateConfigTest, NegotiateWithServerMaxWindowBits) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; server_max_window_bits=13");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; server_max_window_bits=13");
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.server_max_window_bits, 13);
 }
 
 TEST_F(WebsocketDeflateConfigTest, NegotiateWithNoContextTakeover) {
-    auto cfg = websocket_deflate_config::negotiate("permessage-deflate; server_no_context_takeover");
+    auto cfg = websocket_deflate::config::negotiate("permessage-deflate; server_no_context_takeover");
     EXPECT_TRUE(cfg.active);
     EXPECT_TRUE(cfg.server_no_context_takeover);
 }
 
 TEST_F(WebsocketDeflateConfigTest, ResponseHeaderWhenActive) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     cfg.active = true;
     auto hdr = cfg.to_response_header();
     EXPECT_FALSE(hdr.empty());
@@ -4295,7 +4358,7 @@ TEST_F(WebsocketDeflateConfigTest, ResponseHeaderWhenActive) {
 }
 
 TEST_F(WebsocketDeflateConfigTest, ResponseHeaderWhenInactive) {
-    websocket_deflate_config cfg;
+    websocket_deflate::config cfg;
     EXPECT_TRUE(cfg.to_response_header().empty());
 }
 

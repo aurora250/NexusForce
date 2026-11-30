@@ -84,7 +84,7 @@ public:
      * @brief 从原生句柄构造
      * @param fd 原生socket句柄
      */
-    explicit tcp_socket(native_handle_type fd) :
+    explicit tcp_socket(native_socket_type fd) :
     ip_socket(fd) {}
 
     /**

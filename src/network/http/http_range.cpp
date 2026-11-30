@@ -2,89 +2,114 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
-vector<byte_range> parse_ranges(const string_view range_header, const uint64_t file_size, const size_t max_ranges) {
-    vector<byte_range> result;
+namespace {
+    bool parse_range_number(const string_view text, uint64_t& out) noexcept {
+        if (text.empty()) {
+            return false;
+        }
+        uint64_t value = 0;
+        for (const char c: text) {
+            if (c < '0' || c > '9') {
+                return false;
+            }
+            if (value > (numeric_traits<uint64_t>::max() - 9) / 10) {
+                return false;
+            }
+            value = value * 10 + static_cast<uint64_t>(c - '0');
+        }
+        out = value;
+        return true;
+    }
+} // namespace
 
-    if (file_size == 0 || range_header.empty()) {
-        return result;
+
+range_parse_result parse_ranges_ex(const string_view range_header, const uint64_t file_size, vector<byte_range>& ranges,
+                                   const size_t max_ranges) {
+    ranges.clear();
+
+    string_view remaining = http_trim_ows(range_header);
+    if (remaining.empty()) {
+        return range_parse_result::ignore;
     }
 
-    string_view remaining = range_header;
-
-    if (remaining.starts_with("bytes=")) {
-        remaining = remaining.tail(6);
+    const size_t eq = remaining.find('=');
+    if (eq == string_view::npos) {
+        return range_parse_result::ignore;
     }
+    if (!http_iequals(http_trim_ows(remaining.head(eq)), "bytes")) {
+        // RFC 9110 §14.1: unknown range units are ignored, not 416.
+        return range_parse_result::ignore;
+    }
+    remaining = remaining.tail(eq + 1);
 
-    while (!remaining.empty()) {
-        remaining = remaining.trim();
+    size_t range_count = 0;
+    bool saw_spec = false;
+    while (true) {
+        const size_t comma = remaining.find(',');
+        const string_view spec = http_trim_ows(comma == string_view::npos ? remaining : remaining.head(comma));
+        remaining = comma == string_view::npos ? string_view{} : remaining.tail(comma + 1);
+        if (comma == string_view::npos) {
+            // last item; loop ends below
+        }
+        if (spec.empty()) {
+            if (comma == string_view::npos) {
+                break;
+            }
+            return range_parse_result::ignore;
+        }
+        saw_spec = true;
 
-        const size_t dash = remaining.find('-');
-        if (dash == string_view::npos) {
-            return {};
+        const size_t dash = spec.find('-');
+        if (dash == string_view::npos || spec.find('-', dash + 1) != string_view::npos) {
+            return range_parse_result::ignore;
+        }
+        const string_view start_text = http_trim_ows(spec.head(dash));
+        const string_view end_text = http_trim_ows(spec.tail(dash + 1));
+
+        if (start_text.empty() && end_text.empty()) {
+            return range_parse_result::ignore;
         }
 
-        const string_view start_str = remaining.view(0, dash).trim();
-        const size_t comma = remaining.find(',', dash + 1);
-        const size_t end_pos = (comma != string_view::npos) ? comma : remaining.size();
-        const string_view end_str = remaining.view(dash + 1, end_pos - dash - 1).trim();
-
-        byte_range range{};
-
-        if (start_str.empty()) {
-            if (end_str.empty()) {
-                return {};
+        if (start_text.empty()) {
+            uint64_t suffix_length = 0;
+            if (!parse_range_number(end_text, suffix_length)) {
+                return range_parse_result::ignore;
             }
-            uint64_t suffix_len = 0;
-            try {
-                suffix_len = uinteger64::parse(end_str).value();
-            } catch (...) {
-                return {};
+            if (suffix_length > 0 && file_size > 0) {
+                const uint64_t start = suffix_length > file_size ? 0 : file_size - suffix_length;
+                ranges.push_back(byte_range{start, file_size - 1});
+                ++range_count;
             }
-            if (suffix_len > file_size) {
-                range.start = 0;
-            } else {
-                range.start = file_size - suffix_len;
-            }
-            range.end = file_size - 1;
         } else {
-            try {
-                range.start = uinteger64::parse(start_str).value();
-            } catch (...) {
-                return {};
+            uint64_t start = 0;
+            if (!parse_range_number(start_text, start)) {
+                return range_parse_result::ignore;
             }
-            if (range.start >= file_size) {
-                return {};
-            }
-            if (end_str.empty()) {
-                range.end = file_size - 1;
-            } else {
-                try {
-                    range.end = uinteger64::parse(end_str).value();
-                } catch (...) {
-                    return {};
-                }
-                if (range.end >= file_size) {
-                    range.end = file_size - 1;
+            uint64_t end = file_size == 0 ? 0 : file_size - 1;
+            if (!end_text.empty()) {
+                if (!parse_range_number(end_text, end)) {
+                    return range_parse_result::ignore;
                 }
             }
+            if (file_size > 0 && start < file_size && start <= end) {
+                ranges.push_back(byte_range{start, end >= file_size ? file_size - 1 : end});
+                ++range_count;
+            }
         }
 
-        if (range.start > range.end) {
-            return {};
+        if (range_count > max_ranges) {
+            ranges.clear();
+            return range_parse_result::ignore;
         }
-        if (result.size() >= max_ranges) {
-            return {};
-        }
-
-        result.push_back(range);
-
         if (comma == string_view::npos) {
             break;
         }
-        remaining = remaining.tail(comma + 1);
     }
 
-    return result;
+    if (!saw_spec) {
+        return range_parse_result::ignore;
+    }
+    return ranges.empty() ? range_parse_result::unsatisfiable : range_parse_result::ok;
 }
 
 string build_content_range(const byte_range& range, const uint64_t total_size) {

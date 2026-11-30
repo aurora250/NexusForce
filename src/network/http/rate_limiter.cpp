@@ -5,18 +5,68 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     uint64_t current_time_ms() { return static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
+
+    uint64_t milliseconds_ceil(const double seconds) {
+        if (seconds <= 0.0) {
+            return 0;
+        }
+        const double value = seconds * 1000.0;
+        return static_cast<uint64_t>(value) + (static_cast<double>(static_cast<uint64_t>(value)) < value ? 1U : 0U);
+    }
 } // namespace
 
 
-bool token_bucket::try_consume(const uint64_t now_ms) {
+token_bucket::token_bucket(double rate, double burst) :
+tokens(burst),
+last_refill_ms(static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000)),
+refill_rate(rate),
+capacity(burst) {}
+
+token_bucket::token_bucket(const token_bucket& other) :
+tokens(other.tokens),
+last_refill_ms(other.last_refill_ms),
+refill_rate(other.refill_rate),
+capacity(other.capacity) {}
+
+token_bucket& token_bucket::operator=(const token_bucket& other) {
+    if (this != &other) {
+        tokens = other.tokens;
+        last_refill_ms = other.last_refill_ms;
+        refill_rate = other.refill_rate;
+        capacity = other.capacity;
+    }
+    return *this;
+}
+
+bool token_bucket::try_consume(const uint64_t now_ms, double* remaining, uint64_t* retry_after_ms) {
     lock<mutex> lk(mutex_);
     refill(now_ms);
 
-    if (tokens >= 1.0) {
+    const bool allowed = tokens >= 1.0;
+    if (allowed) {
         tokens = tokens - 1.0;
-        return true;
     }
-    return false;
+
+    if (remaining != nullptr) {
+        *remaining = tokens;
+    }
+    if (retry_after_ms != nullptr) {
+        const double rate = refill_rate > 0.0 ? refill_rate : 1.0;
+        if (allowed) {
+            // Time until the bucket is full again (used as X-RateLimit-Reset).
+            const double until_full = (capacity - tokens) / rate;
+            *retry_after_ms = milliseconds_ceil(until_full);
+        } else {
+            // Time until the next single token becomes available.
+            const double until_next = (1.0 - tokens) / rate;
+            *retry_after_ms = milliseconds_ceil(until_next);
+            if (*retry_after_ms == 0) {
+                *retry_after_ms = 1;
+            }
+        }
+    }
+
+    return allowed;
 }
 
 void token_bucket::refill(const uint64_t now_ms) {
@@ -36,6 +86,7 @@ void token_bucket::refill(const uint64_t now_ms) {
 }
 
 void token_bucket_limiter::set_default_rate(const double rate) { default_rate_ = rate; }
+
 void token_bucket_limiter::set_default_burst(const double burst) { default_burst_ = burst; }
 
 size_t token_bucket_limiter::size() const {
@@ -43,18 +94,15 @@ size_t token_bucket_limiter::size() const {
     return buckets_.size();
 }
 
-bool token_bucket_limiter::allow(const string& key, double rate, double burst) {
+bool token_bucket_limiter::allow(const string& key, double rate, double burst, rate_limit_state* state) {
+    static constexpr size_t max_buckets_count{10000};
+
     const uint64_t now = current_time_ms();
 
-    {
-        lock<mutex> lk(mutex_);
-        const auto it = buckets_.find(key);
-        if (it != buckets_.end()) {
-            it->second.last_access_ms = now;
-            return it->second.bucket.try_consume(now);
-        }
-
-        if (buckets_.size() >= MAX_BUCKETS_COUNT) {
+    lock<mutex> lk(mutex_);
+    auto it = buckets_.find(key);
+    if (it == buckets_.end()) {
+        if (buckets_.size() >= max_buckets_count) {
             auto lru = buckets_.begin();
             for (auto bucket = buckets_.begin(); bucket != buckets_.end(); ++bucket) {
                 if (bucket->second.last_access_ms < lru->second.last_access_ms) {
@@ -69,8 +117,23 @@ bool token_bucket_limiter::allow(const string& key, double rate, double burst) {
         auto& entry = buckets_[key];
         entry.bucket = token_bucket(r, b);
         entry.last_access_ms = now;
-        return entry.bucket.try_consume(now);
+        it = buckets_.find(key);
     }
+
+    it->second.last_access_ms = now;
+
+    double remaining = 0.0;
+    uint64_t retry_ms = 0;
+    const bool allowed = it->second.bucket.try_consume(now, state != nullptr ? &remaining : nullptr,
+                                                       state != nullptr ? &retry_ms : nullptr);
+
+    if (state != nullptr) {
+        state->limit = it->second.bucket.capacity;
+        state->remaining = remaining;
+        state->retry_after_seconds = (retry_ms + 999U) / 1000U;
+    }
+
+    return allowed;
 }
 
 void token_bucket_limiter::cleanup_expired(const seconds max_age) {
@@ -92,23 +155,44 @@ bool token_bucket_filter::pre_filter(http_request& request, http_response& respo
         return true;
     }
 
-    const string client_ip = request.client_ip();
-    if (client_ip.empty()) {
-        return true;
+    string key;
+    if (user_key_resolver) {
+        const string user_key = user_key_resolver(request);
+        if (!user_key.empty()) {
+            key = "user:" + user_key;
+        }
     }
-
-    string key = client_ip;
+    if (key.empty()) {
+        const string client_ip(request.client_ip());
+        // Fail closed: a request without an identified peer shares the "unknown" bucket
+        // instead of bypassing rate limiting entirely.
+        key = client_ip.empty() ? "unknown" : client_ip;
+    }
     if (per_route) {
         key += ":" + request.path;
     }
 
-    if (!limiter_.allow(key, default_rate, default_burst)) {
+    token_bucket_limiter::rate_limit_state state;
+    if (!limiter_.allow(key, default_rate, default_burst, &state)) {
         response.status = http_status::too_many_requests;
         response.status_message = "Too Many Requests";
         response.set_content_type(http_content::PLAIN_TEXT());
         response.body = "Rate limit exceeded. Please try again later.";
-        response.set_header("Retry-After", "1");
+        // RFC 6585 §4: Retry-After reflects when a token becomes available.
+        const uint64_t retry_after = state.retry_after_seconds > 0 ? state.retry_after_seconds : 1;
+        response.set_header(http_key::Retry_After(), to_string(retry_after));
+        if (emit_rate_limit_headers) {
+            response.set_header("X-RateLimit-Limit", to_string(static_cast<uint64_t>(state.limit)));
+            response.set_header("X-RateLimit-Remaining", "0");
+            response.set_header("X-RateLimit-Reset", to_string(retry_after));
+        }
         return false;
+    }
+
+    if (emit_rate_limit_headers) {
+        response.set_header("X-RateLimit-Limit", to_string(static_cast<uint64_t>(state.limit)));
+        response.set_header("X-RateLimit-Remaining", to_string(static_cast<uint64_t>(state.remaining)));
+        response.set_header("X-RateLimit-Reset", to_string(state.retry_after_seconds));
     }
 
     return true;

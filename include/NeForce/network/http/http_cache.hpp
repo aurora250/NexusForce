@@ -17,27 +17,35 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
- * @struct cached_response
- * @brief 缓存的HTTP响应
+ * @addtogroup HTTPFilter HTTP 过滤器
+ * @{
  */
-struct cached_response {
-    http_status status{http_status::ok};
-    string status_message;
-    flat_unordered_map<string, string> headers;
-    string body;
-    string etag;
-    datetime cached_at;
-    seconds max_age{60};
-};
 
 /**
  * @class response_cache
  * @brief HTTP响应缓存
  *
- * 基于URL的响应缓存，支持ETag和Cache-Control。
- * 线程安全，支持LRU淘汰。
+ * 基于 method+URL 的响应缓存，
+ * 支持 ETag、Cache-Control、Vary 变体、If-Modified-Since 与 If-None-Match/304。
  */
 class NEFORCE_API response_cache {
+public:
+    /**
+     * @struct cached_response
+     * @brief 缓存的HTTP响应
+     */
+    struct cached_response {
+        http_status status{http_status::ok};        ///< 状态码
+        string status_message;                      ///< 状态消息
+        flat_unordered_map<string, string> headers; ///< 响应头快照
+        string body;                                ///< 响应正文
+        string etag;                                ///< 自动生成的ETag
+        datetime cached_at;                         ///< 缓存时间
+        seconds max_age{60};                        ///< 有效时间
+        string vary;                                ///< Vary 头
+        bool must_revalidate{false};                ///< 过期后必须回源验证
+    };
+
 public:
     seconds default_max_age{60};   ///< 默认缓存时间
     size_t max_entries{10000};     ///< 最大缓存条目数
@@ -47,7 +55,7 @@ public:
 
     /**
      * @brief 获取缓存的响应
-     * @param key 缓存键（通常为 method+url）
+     * @param key 缓存键
      * @return 缓存的响应，不存在返回none
      */
     optional<cached_response> get(const string& key);
@@ -56,8 +64,28 @@ public:
      * @brief 存入缓存
      * @param key 缓存键
      * @param response 响应对象
+     * @param max_age 有效时间，<=0 使用 default_max_age
      */
     void put(const string& key, const http_response& response, seconds max_age = -1_s);
+
+    /**
+     * @brief 按请求获取缓存
+     * @param key 基础缓存键
+     * @param request 请求对象，用于读取 Vary 指定的请求头
+     * @return 缓存的响应，不存在或已过期返回none
+     */
+    optional<cached_response> get_variant(const string& key, const http_request& request);
+
+    /**
+     * @brief 按响应 Vary 头存入缓存变体
+     * @param base_key 基础缓存键
+     * @param request 请求对象，用于读取 Vary 指定的请求头
+     * @param response 响应对象，其 Vary 头决定变体键
+     * @param max_age 有效时间，<=0 使用 default_max_age
+     * @note 响应含 `Vary: *` 时不缓存
+     */
+    void put_variant(const string& base_key, const http_request& request, const http_response& response,
+                     seconds max_age = -1_s);
 
     /**
      * @brief 删除缓存条目
@@ -99,19 +127,22 @@ private:
     };
     mutable shared_mutex mutex_;
     flat_unordered_map<string, entry> entries_;
+    flat_unordered_map<string, string> vary_specs_;
 
     void evict_lru();
+    void erase_variants_locked(const string& base_key);
+    optional<cached_response> get_locked(const string& key);
+    void put_locked(const string& key, cached_response&& cached);
 
     // TODO: Distributed cache backends — Redis/Memcached as shared cache store for multi-instance deployments
     // TODO: Cache statistics — hit_rate, miss_count, eviction_count, cache_size_bytes for monitoring
-    // TODO: Cache-control directive parsing — honor no-cache, no-store, max-age, s-maxage in addition to If-None-Match
 };
 
 /**
  * @class cache_filter
  * @brief HTTP缓存过滤器
  *
- * 自动缓存GET请求的响应，处理If-None-Match和If-Modified-Since。
+ * 自动缓存 GET 请求的响应，处理If-None-Match和If-Modified-Since。
  */
 class NEFORCE_API cache_filter final : public http_filter {
 public:
@@ -132,6 +163,8 @@ public:
 private:
     response_cache* cache_{nullptr};
 };
+
+/** @} */ // HTTPFilter
 
 /** @} */ // HTTP
 

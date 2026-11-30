@@ -32,7 +32,8 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(yaml_exception, value_exception, "YAML Operation
  */
 
 /**
- * @addtogroup YamlConfig YAML配置
+ * @defgroup YamlConfig YAML配置
+ * @brief YAML配置格式管理
  * @{
  */
 

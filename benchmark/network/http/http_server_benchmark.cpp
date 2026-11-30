@@ -296,7 +296,7 @@ namespace {
 
     struct h2_frame {
         uint8_t type{0};
-        uint8_t flags{0};
+        http2_flag flags{0};
         uint32_t stream_id{0};
         vector<byte_t> payload;
     };
@@ -313,7 +313,7 @@ namespace {
         const uint32_t length = (static_cast<uint32_t>(header[0]) << 16) | (static_cast<uint32_t>(header[1]) << 8) |
                                 static_cast<uint32_t>(header[2]);
         frame.type = header[3];
-        frame.flags = header[4];
+        frame.flags = static_cast<http2_flag>(header[4]);
         frame.stream_id = ((static_cast<uint32_t>(header[5]) & 0x7F) << 24) | (static_cast<uint32_t>(header[6]) << 16) |
                           (static_cast<uint32_t>(header[7]) << 8) | static_cast<uint32_t>(header[8]);
         frame.payload.resize(length);
@@ -353,7 +353,8 @@ namespace {
                 return false;
             }
 
-            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) && (frame.flags & HTTP2_FLAG_ACK) == 0) {
+            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) &&
+                (frame.flags & http2_flag::ack) == http2_flag::none) {
                 http2_settings_frame ack;
                 ack.ack = true;
                 if (!send_h2_frame(client, http2_framer::encode_settings_frame(ack))) {
@@ -374,7 +375,7 @@ namespace {
             if (frame.type == static_cast<uint8_t>(http2_frame_type::data)) {
                 received_body += frame.payload.size();
             }
-            if ((frame.flags & HTTP2_FLAG_END_STREAM) != 0) {
+            if ((frame.flags & http2_flag::end_stream) != http2_flag::none) {
                 return received_body == expected_body_size;
             }
         }
@@ -410,7 +411,8 @@ namespace {
                 return false;
             }
 
-            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) && (frame.flags & HTTP2_FLAG_ACK) == 0) {
+            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) &&
+                (frame.flags & http2_flag::ack) == http2_flag::none) {
                 http2_settings_frame ack;
                 ack.ack = true;
                 if (!send_h2_frame(client, http2_framer::encode_settings_frame(ack))) {
@@ -447,7 +449,7 @@ namespace {
                 received_bodies[stream_index] += frame.payload.size();
                 connection_received += frame.payload.size();
             }
-            if ((frame.flags & HTTP2_FLAG_END_STREAM) != 0) {
+            if ((frame.flags & http2_flag::end_stream) != http2_flag::none) {
                 if (received_bodies[stream_index] != expected_body_size) {
                     return false;
                 }
@@ -474,7 +476,7 @@ namespace {
         reactor ctx;
         ssl_context ssl(ssl_method::tls_client);
         ssl.set_alpn_protos({"h2"});
-        ssl_client client(ctx, _NEFORCE move(ssl));
+        ssl_client client(ctx, move(ssl));
         client.set_verify_peer(false);
         if (!client.connect("127.0.0.1", port)) {
             result.failures = request_count;
@@ -484,7 +486,7 @@ namespace {
         client.socket().set_nonblocking(false);
         client.socket().set_receive_timeout(milliseconds(10000));
 
-        if (!client.send_all(HTTP2_CLIENT_PREFACE)) {
+        if (!client.send_all(http2_client_preface)) {
             result.failures = request_count;
             return;
         }
@@ -785,7 +787,7 @@ namespace {
                 all_latencies.insert(all_latencies.end(), result.latency_us.begin(), result.latency_us.end());
             }
         }
-        const auto stats = proxy_filter_ptr->stats();
+        const auto stats = proxy_filter_ptr->stats_collect();
         proxy.stop();
         sort(all_latencies.begin(), all_latencies.end());
         publish_latency(state, all_latencies);
@@ -917,7 +919,7 @@ namespace {
             }
         }
 
-        const auto proxy_stats = proxy_filter_ptr->stats();
+        const auto proxy_stats = proxy_filter_ptr->stats_collect();
         proxy_filter_ptr->close_idle_connections();
         proxy->stop();
         backend->stop();

@@ -9,7 +9,9 @@ namespace {
         uint8_t bits;
     };
 
-    constexpr huffman_code HUFFMAN_TABLE[256] = {
+    constexpr size_t hpack_static_table_size = 61;
+
+    constexpr huffman_code huffman_table[256] = {
             {0x1ff8, 13},    {0x7fffd8, 23},   {0xfffffe2, 28}, {0xfffffe3, 28}, {0xfffffe4, 28},  {0xfffffe5, 28},
             {0xfffffe6, 28}, {0xfffffe7, 28},  {0xfffffe8, 28}, {0xffffea, 24},  {0x3ffffffc, 30}, {0xfffffe9, 28},
             {0xfffffea, 28}, {0x3ffffffd, 30}, {0xfffffeb, 28}, {0xfffffec, 28}, {0xfffffed, 28},  {0xfffffee, 28},
@@ -55,8 +57,8 @@ namespace {
             {0x7ffffee, 27}, {0x7ffffef, 27},  {0x7fffff0, 27}, {0x3ffffee, 26},
     };
 
-    decltype(auto) HPACK_STATIC_TABLE() {
-        static const hpack_header_field HPACK_STATIC_TABLE[HPACK_STATIC_TABLE_SIZE] = {
+    decltype(auto) hpack_static_table() {
+        static const hpack_header_field hpack_static_table[hpack_static_table_size] = {
                 {":authority", ""},
                 {":method", "GET"},
                 {":method", "POST"},
@@ -119,7 +121,7 @@ namespace {
                 {"via", ""},
                 {"www-authenticate", ""},
         };
-        return (HPACK_STATIC_TABLE);
+        return (hpack_static_table);
     }
 
     void encode_integer(uint32_t value, uint8_t prefix_bits, byte_vector& output) {
@@ -140,7 +142,7 @@ namespace {
     void encode_huffman(const byte_t* data, size_t len, byte_vector& output) {
         size_t total_bits = 0;
         for (size_t i = 0; i < len; ++i) {
-            total_bits += HUFFMAN_TABLE[data[i]].bits;
+            total_bits += huffman_table[data[i]].bits;
         }
 
         const size_t hdr_pos = output.size();
@@ -155,7 +157,7 @@ namespace {
         uint64_t bit_buf = 0;
         size_t bits_in_buf = 0;
         for (size_t i = 0; i < len; ++i) {
-            const auto& hc = HUFFMAN_TABLE[data[i]];
+            const auto& hc = huffman_table[data[i]];
             bit_buf = (bit_buf << hc.bits) | hc.code;
             bits_in_buf += hc.bits;
 
@@ -166,7 +168,7 @@ namespace {
         }
 
         if (bits_in_buf > 0) {
-            const uint8_t padding = (1U << (8 - bits_in_buf)) - 1;
+            const auto padding = static_cast<uint8_t>((1U << (8 - bits_in_buf)) - 1);
             output.push_back(static_cast<byte_t>(((bit_buf << (8 - bits_in_buf)) & 0xFF) | padding));
         }
     }
@@ -175,173 +177,244 @@ namespace {
         encode_huffman(reinterpret_cast<const byte_t*>(str.data()), str.size(), output);
     }
 
-    uint32_t decode_integer(byte_cursor& cur, uint8_t prefix_bits) {
+    // Huffman decoding is done bit by bit against a (code length, code) index.
+    const flat_unordered_map<uint64_t, uint16_t>& huffman_symbols() {
+        static const flat_unordered_map<uint64_t, uint16_t> symbols = [] {
+            flat_unordered_map<uint64_t, uint16_t> table;
+            table.reserve(257);
+            for (size_t c = 0; c < 256; ++c) {
+                const auto& hc = huffman_table[c];
+                table[(static_cast<uint64_t>(hc.bits) << 32) | static_cast<uint64_t>(hc.code)] =
+                        static_cast<uint16_t>(c);
+            }
+            return table;
+        }();
+        return symbols;
+    }
+
+    bool decode_huffman(cbyte_view input, string& output, hpack_error& error) {
+        constexpr uint64_t eos_code = 0x3FFFFFFFULL;
+        const auto& symbols = huffman_symbols();
+
+        output.clear();
+        output.reserve(input.size() * 2);
+
+        uint64_t code = 0;
+        uint32_t bits = 0;
+        for (size_t i = 0; i < input.size(); ++i) {
+            const byte_t byte = input[i];
+            for (int bit = 7; bit >= 0; --bit) {
+                code = (code << 1) | static_cast<uint64_t>((byte >> bit) & 0x01);
+                ++bits;
+                if (bits == 30 && code == eos_code) {
+                    error = hpack_error::huffman_eos;
+                    return false;
+                }
+                if (bits > 30) {
+                    error = hpack_error::huffman_invalid;
+                    return false;
+                }
+                const auto it = symbols.find((static_cast<uint64_t>(bits) << 32) | code);
+                if (it != symbols.end()) {
+                    output.push_back(static_cast<char>(it->second));
+                    code = 0;
+                    bits = 0;
+                }
+            }
+        }
+
+        // Padding must be shorter than one octet and consist solely of EOS prefix bits (all ones).
+        if (bits > 7) {
+            error = hpack_error::huffman_padding;
+            return false;
+        }
+        if (bits > 0) {
+            const uint64_t mask = (1ULL << bits) - 1;
+            if (code != mask) {
+                error = hpack_error::huffman_padding;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool decode_integer(byte_cursor& cur, uint8_t prefix_bits, uint32_t& value, hpack_error& error) {
         auto first_opt = cur.try_read_byte();
         if (!first_opt) {
-            return 0;
+            error = hpack_error::truncated;
+            return false;
         }
-        const uint8_t max_prefix = (1U << prefix_bits) - 1;
-        const uint8_t first = *first_opt & max_prefix;
+        const auto max_prefix = static_cast<uint8_t>((1U << prefix_bits) - 1);
+        uint64_t result = static_cast<uint64_t>(*first_opt) & max_prefix;
+        if (result < max_prefix) {
+            value = static_cast<uint32_t>(result);
+            return true;
+        }
 
-        if (first < max_prefix) {
-            return first;
-        }
-
-        constexpr uint64_t limit = 0xFFFFFFFFULL;
-        uint64_t value = max_prefix;
-        uint32_t m = 0;
-        constexpr int max_octets = 10;
-        for (int i = 0; i < max_octets; ++i) {
-            auto b_opt = cur.try_read_byte();
-            if (!b_opt) {
-                break;
+        uint32_t shift = 0;
+        for (int i = 0; i < 5; ++i) {
+            auto byte_opt = cur.try_read_byte();
+            if (!byte_opt) {
+                error = hpack_error::truncated;
+                return false;
             }
-            const uint8_t b = *b_opt;
-            value += static_cast<uint64_t>(b & 0x7F) << m;
-            m += 7;
-            if (value > limit) {
-                return static_cast<uint32_t>(limit);
+            const uint8_t byte = *byte_opt;
+            result += static_cast<uint64_t>(byte & 0x7F) << shift;
+            shift += 7;
+            if (result > 0xFFFFFFFFULL) {
+                error = hpack_error::integer_overflow;
+                return false;
             }
-            if ((b & 0x80) == 0) {
-                return static_cast<uint32_t>(value);
+            if ((byte & 0x80) == 0) {
+                value = static_cast<uint32_t>(result);
+                return true;
             }
         }
-        return static_cast<uint32_t>(value);
+        error = hpack_error::integer_overflow;
+        return false;
     }
 
-    struct huffman_decode_entry {
-        uint16_t symbol;
-        uint8_t bits;
-    };
-
-    const vector<huffman_decode_entry>& huffman_table_15() {
-        static const vector<huffman_decode_entry> table = [] {
-            constexpr size_t bits_count = 15;
-            constexpr size_t table_size = 1U << bits_count;
-            vector<huffman_decode_entry> result(table_size, huffman_decode_entry{0, 0});
-            for (size_t c = 0; c < 256; ++c) {
-                const auto& hc = HUFFMAN_TABLE[c];
-                if (hc.bits > bits_count) {
-                    continue;
-                }
-                const size_t shift = bits_count - hc.bits;
-                const size_t base = static_cast<size_t>(hc.code) << shift;
-                const size_t count = size_t{1} << shift;
-                for (size_t i = 0; i < count; ++i) {
-                    result[base + i] = {static_cast<uint16_t>(c), hc.bits};
-                }
-            }
-            return result;
-        }();
-        return table;
-    }
-
-    string decode_huffman(cbyte_view input) {
-        static constexpr uint64_t EOS_CODE = 0x3fffffff;
-        static constexpr uint8_t EOS_BITS = 30;
-        static const auto& decode_table = huffman_table_15();
-
-        byte_cursor cur(input);
-        string result;
-        result.reserve(input.size() * 2);
-
-        while (!cur.exhausted() || cur.bits_remaining() >= 5) {
-            while (cur.bits_remaining() < 32 && !cur.exhausted()) {
-                cur.refill_bits();
-            }
-
-            if (cur.bits_remaining() == 0) {
-                break;
-            }
-
-            auto eos = cur.try_peek_bits(EOS_BITS);
-            if (eos && *eos == EOS_CODE) {
-                return {};
-            }
-
-            if (cur.bits_remaining() >= 15) {
-                auto peeked = cur.try_peek_bits(15);
-                if (peeked) {
-                    const auto& entry = decode_table[*peeked];
-                    if (entry.bits != 0 && entry.bits <= cur.bits_remaining()) {
-                        result += static_cast<char>(entry.symbol);
-                        cur.skip_bits(entry.bits);
-                        continue;
-                    }
-                }
-            }
-
-            bool matched = false;
-            for (size_t c = 0; c < 256; ++c) {
-                const auto& hc = HUFFMAN_TABLE[c];
-                if (hc.bits > cur.bits_remaining()) {
-                    continue;
-                }
-                auto peeked = cur.try_peek_bits(hc.bits);
-                if (peeked && *peeked == hc.code) {
-                    result += static_cast<char>(c);
-                    cur.skip_bits(hc.bits);
-                    matched = true;
-                    break;
-                }
-            }
-            if (!matched) {
-                break;
-            }
-        }
-
-        const size_t remaining = cur.bits_remaining();
-        if (remaining > 7) {
-            return {};
-        }
-        if (remaining > 0) {
-            auto padding = cur.try_read_bits(static_cast<uint8_t>(remaining));
-            if (!padding) {
-                return {};
-            }
-            const uint64_t mask = (1ULL << remaining) - 1;
-            if ((*padding & mask) != mask) {
-                return {};
-            }
-        }
-
-        return result;
-    }
-
-    string decode_string(byte_cursor& cur) {
+    bool decode_string(byte_cursor& cur, string& output, hpack_error& error) {
         auto first = cur.peek_byte();
         if (!first) {
-            return {};
+            error = hpack_error::truncated;
+            return false;
         }
         const bool huffman = (*first & 0x80) != 0;
 
-        uint32_t len = decode_integer(cur, 7);
+        uint32_t length = 0;
+        if (!decode_integer(cur, 7, length, error)) {
+            return false;
+        }
 
-        auto bytes = cur.try_read_bytes(len);
+        auto bytes = cur.try_read_bytes(length);
         if (!bytes) {
-            return {};
+            error = hpack_error::truncated;
+            return false;
         }
 
         if (huffman) {
-            return decode_huffman(*bytes);
+            return decode_huffman(*bytes, output, error);
         }
-        const auto* raw = bytes->data();
-        return {reinterpret_cast<const char*>(raw), len};
+        output.assign(reinterpret_cast<const char*>(bytes->data()), bytes->size());
+        return true;
     }
 
+    bool is_lowercase_name(string_view name) {
+        for (const char c: name) {
+            if (c >= 'A' && c <= 'Z') {
+                return false;
+            }
+        }
+        return true;
+    }
 
-    byte_vector build_frame_header(http2_frame_type type, uint8_t flags, uint32_t stream_id, size_t payload_len) {
+    bool is_forbidden_connection_header(string_view name) {
+        return name == "connection" || name == "keep-alive" || name == "proxy-connection" ||
+               name == "transfer-encoding" || name == "upgrade";
+    }
+
+    bool parse_content_length(string_view value, uint64_t& result) {
+        if (value.empty()) {
+            return false;
+        }
+        uint64_t parsed = 0;
+        for (const char c: value) {
+            if (c < '0' || c > '9') {
+                return false;
+            }
+            const auto digit = static_cast<uint64_t>(c - '0');
+            if (parsed > (0xFFFFFFFFFFFFFFFFULL - digit) / 10) {
+                return false;
+            }
+            parsed = parsed * 10 + digit;
+        }
+        result = parsed;
+        return true;
+    }
+
+    byte_vector build_frame_header(http2_frame_type type, http2_flag flags, uint32_t stream_id, size_t payload_len) {
         byte_vector hdr(9);
         hdr[0] = static_cast<byte_t>((payload_len >> 16) & 0xFF);
         hdr[1] = static_cast<byte_t>((payload_len >> 8) & 0xFF);
         hdr[2] = static_cast<byte_t>(payload_len & 0xFF);
         hdr[3] = static_cast<uint8_t>(type);
-        hdr[4] = flags;
+        hdr[4] = static_cast<uint8_t>(flags);
         hdr[5] = static_cast<byte_t>((stream_id >> 24) & 0x7F);
         hdr[6] = static_cast<byte_t>((stream_id >> 16) & 0xFF);
         hdr[7] = static_cast<byte_t>((stream_id >> 8) & 0xFF);
         hdr[8] = static_cast<byte_t>(stream_id & 0xFF);
         return hdr;
+    }
+
+    bool validate_frame_header_fields(uint8_t type, http2_flag flags, uint32_t stream_id, uint32_t length,
+                                      http2_error& error) {
+        switch (static_cast<http2_frame_type>(type)) {
+            case http2_frame_type::data:
+            case http2_frame_type::headers:
+            case http2_frame_type::rst_stream:
+            case http2_frame_type::continuation:
+            case http2_frame_type::push_promise:
+                if (stream_id == 0) {
+                    error = http2_error::protocol_error;
+                    return false;
+                }
+                break;
+            case http2_frame_type::priority:
+                if (stream_id == 0) {
+                    error = http2_error::protocol_error;
+                    return false;
+                }
+                break;
+            case http2_frame_type::settings:
+                if (stream_id != 0) {
+                    error = http2_error::protocol_error;
+                    return false;
+                }
+                if ((flags & http2_flag::ack) != http2_flag::none && length != 0) {
+                    error = http2_error::frame_size_error;
+                    return false;
+                }
+                if (length % 6 != 0) {
+                    error = http2_error::frame_size_error;
+                    return false;
+                }
+                break;
+            case http2_frame_type::ping:
+                if (stream_id != 0) {
+                    error = http2_error::protocol_error;
+                    return false;
+                }
+                if (length != 8) {
+                    error = http2_error::frame_size_error;
+                    return false;
+                }
+                break;
+            case http2_frame_type::goaway:
+                if (stream_id != 0) {
+                    error = http2_error::protocol_error;
+                    return false;
+                }
+                if (length < 8) {
+                    error = http2_error::frame_size_error;
+                    return false;
+                }
+                break;
+            case http2_frame_type::window_update:
+                if (length != 4) {
+                    error = http2_error::frame_size_error;
+                    return false;
+                }
+                break;
+            default:
+                break;
+        }
+
+        if (static_cast<http2_frame_type>(type) == http2_frame_type::rst_stream && length != 4) {
+            error = http2_error::frame_size_error;
+            return false;
+        }
+        return true;
     }
 } // namespace
 
@@ -350,13 +423,17 @@ hpack_encoder::hpack_encoder(uint32_t max_table_size) :
 max_table_size_(max_table_size) {}
 
 void hpack_encoder::set_max_table_size(uint32_t size) {
+    if (size == max_table_size_ && !pending_table_size_update_) {
+        return;
+    }
     max_table_size_ = size;
+    pending_table_size_update_ = true;
     evict_for_size(0);
 }
 
 void hpack_encoder::add_to_dynamic_table(const string& name, const string& value) {
     const size_t entry_size = name.size() + value.size() + 32;
-    evict_for_size(entry_size);
+    evict_for_size(static_cast<uint32_t>(min<size_t>(entry_size, 0xFFFFFFFFUL)));
 
     if (entry_size > max_table_size_) {
         return;
@@ -368,113 +445,40 @@ void hpack_encoder::add_to_dynamic_table(const string& name, const string& value
     entry.name_len = name.size();
     entry.value_len = value.size();
     dynamic_table_.insert(dynamic_table_.begin(), move(entry));
-    current_table_size_ += entry_size;
+    current_table_size_ += static_cast<uint32_t>(entry_size);
 }
 
 void hpack_encoder::evict_for_size(uint32_t needed) {
-    while (current_table_size_ + needed > max_table_size_ && !dynamic_table_.empty()) {
+    while (static_cast<uint64_t>(current_table_size_) + needed > max_table_size_ && !dynamic_table_.empty()) {
         const auto& last = dynamic_table_.back();
-        current_table_size_ -= (last.name_len + last.value_len + 32);
+        current_table_size_ -= static_cast<uint32_t>(last.name_len + last.value_len + 32);
         dynamic_table_.pop_back();
     }
 }
 
 int32_t hpack_encoder::find_in_tables(const string& name, const string& value) const {
-    if (name == ":status") {
-        if (value == "200") {
-            return 8;
-        }
-        if (value == "204") {
-            return 9;
-        }
-        if (value == "206") {
-            return 10;
-        }
-        if (value == "304") {
-            return 11;
-        }
-        if (value == "400") {
-            return 12;
-        }
-        if (value == "404") {
-            return 13;
-        }
-        if (value == "500") {
-            return 14;
-        }
-    } else if (name == ":method") {
-        if (value == "GET") {
-            return 2;
-        }
-        if (value == "POST") {
-            return 3;
-        }
-    } else if (name == ":scheme") {
-        if (value == "http") {
-            return 6;
-        }
-        if (value == "https") {
-            return 7;
-        }
-    } else if (name == ":path") {
-        if (value == "/") {
-            return 4;
-        }
-        if (value == "/index.html") {
-            return 5;
-        }
-    }
-
-    for (size_t i = 0; i < HPACK_STATIC_TABLE_SIZE; ++i) {
-        if (HPACK_STATIC_TABLE()[i].name == name && HPACK_STATIC_TABLE()[i].value == value) {
+    for (size_t i = 0; i < hpack_static_table_size; ++i) {
+        if (hpack_static_table()[i].name == name && hpack_static_table()[i].value == value) {
             return static_cast<int32_t>(i + 1);
         }
     }
     for (size_t i = 0; i < dynamic_table_.size(); ++i) {
         if (dynamic_table_[i].name == name && dynamic_table_[i].value == value) {
-            return static_cast<int32_t>(HPACK_STATIC_TABLE_SIZE + i + 1);
+            return static_cast<int32_t>(hpack_static_table_size + i + 1);
         }
     }
     return -1;
 }
 
 int32_t hpack_encoder::find_name_in_tables(const string& name) const {
-    if (name == ":authority") {
-        return 1;
-    }
-    if (name == ":method") {
-        return 2;
-    }
-    if (name == ":path") {
-        return 4;
-    }
-    if (name == ":scheme") {
-        return 6;
-    }
-    if (name == ":status") {
-        return 8;
-    }
-    if (name == "content-length") {
-        return 28;
-    }
-    if (name == "content-type") {
-        return 31;
-    }
-    if (name == "date") {
-        return 33;
-    }
-    if (name == "server") {
-        return 54;
-    }
-
-    for (size_t i = 0; i < HPACK_STATIC_TABLE_SIZE; ++i) {
-        if (HPACK_STATIC_TABLE()[i].name == name) {
+    for (size_t i = 0; i < hpack_static_table_size; ++i) {
+        if (hpack_static_table()[i].name == name) {
             return static_cast<int32_t>(i + 1);
         }
     }
     for (size_t i = 0; i < dynamic_table_.size(); ++i) {
         if (dynamic_table_[i].name == name) {
-            return static_cast<int32_t>(HPACK_STATIC_TABLE_SIZE + i + 1);
+            return static_cast<int32_t>(hpack_static_table_size + i + 1);
         }
     }
     return -1;
@@ -484,14 +488,21 @@ byte_vector hpack_encoder::encode(const vector<hpack_header_field>& headers) {
     byte_vector output;
     output.reserve(256);
 
+    // RFC 7541 §6.3: a dynamic table size update must appear at the beginning of the block.
+    if (pending_table_size_update_) {
+        output.push_back(0x20);
+        encode_integer(max_table_size_, 5, output);
+        pending_table_size_update_ = false;
+    }
+
     for (const auto& hdr: headers) {
         const int32_t idx = find_in_tables(hdr.name, hdr.value);
-        if (idx >= 1 && compare_less_equal(idx, HPACK_STATIC_TABLE_SIZE)) {
+        if (idx >= 1 && idx <= static_cast<int32_t>(hpack_static_table_size)) {
             output.push_back(0x80);
             encode_integer(static_cast<uint32_t>(idx), 7, output);
             continue;
         }
-        if (idx >= 62) {
+        if (idx > static_cast<int32_t>(hpack_static_table_size)) {
             output.push_back(0x80);
             encode_integer(static_cast<uint32_t>(idx), 7, output);
             continue;
@@ -514,16 +525,30 @@ byte_vector hpack_encoder::encode(const vector<hpack_header_field>& headers) {
 }
 
 hpack_decoder::hpack_decoder(uint32_t max_table_size) :
-max_table_size_(max_table_size) {}
+max_table_size_(max_table_size),
+max_allowed_table_size_(max_table_size) {}
 
 void hpack_decoder::set_max_table_size(uint32_t size) {
+    max_allowed_table_size_ = size;
     max_table_size_ = size;
     evict_for_size(0);
 }
 
+uint32_t hpack_decoder::max_table_size() const noexcept { return max_allowed_table_size_; }
+
+size_t hpack_decoder::table_size() const noexcept { return dynamic_table_.size(); }
+
+uint32_t hpack_decoder::current_table_size() const noexcept { return current_table_size_; }
+
+bool hpack_decoder::has_error() const noexcept { return error_ != hpack_error::none; }
+
+hpack_error hpack_decoder::error() const noexcept { return error_; }
+
+void hpack_decoder::reset_error() noexcept { error_ = hpack_error::none; }
+
 void hpack_decoder::add_to_dynamic_table(const string& name, const string& value) {
     const size_t entry_size = name.size() + value.size() + 32;
-    evict_for_size(entry_size);
+    evict_for_size(static_cast<uint32_t>(min<size_t>(entry_size, 0xFFFFFFFFUL)));
     if (entry_size > max_table_size_) {
         return;
     }
@@ -533,107 +558,165 @@ void hpack_decoder::add_to_dynamic_table(const string& name, const string& value
     entry.name_len = name.size();
     entry.value_len = value.size();
     dynamic_table_.insert(dynamic_table_.begin(), move(entry));
-    current_table_size_ += entry_size;
+    current_table_size_ += static_cast<uint32_t>(entry_size);
 }
 
 void hpack_decoder::evict_for_size(uint32_t needed) {
-    while (current_table_size_ + needed > max_table_size_ && !dynamic_table_.empty()) {
+    while (static_cast<uint64_t>(current_table_size_) + needed > max_table_size_ && !dynamic_table_.empty()) {
         const auto& last = dynamic_table_.back();
-        current_table_size_ -= (last.name_len + last.value_len + 32);
+        current_table_size_ -= static_cast<uint32_t>(last.name_len + last.value_len + 32);
         dynamic_table_.pop_back();
     }
 }
 
-vector<hpack_header_field> hpack_decoder::decode(const byte_t* data, size_t len) {
-    vector<hpack_header_field> result;
-    byte_cursor cur(data, len);
-    decode_incremental(cur, [&result](const string& name, const string& value) { result.push_back({name, value}); });
-    return result;
+bool hpack_decoder::resolve_index(uint32_t index, string& name, string& value) {
+    if (index == 0) {
+        return false;
+    }
+    if (index <= hpack_static_table_size) {
+        name = hpack_static_table()[index - 1].name;
+        value = hpack_static_table()[index - 1].value;
+        return true;
+    }
+    const size_t dynamic_index = index - hpack_static_table_size - 1;
+    if (dynamic_index >= dynamic_table_.size()) {
+        return false;
+    }
+    name = dynamic_table_[dynamic_index].name;
+    value = dynamic_table_[dynamic_index].value;
+    return true;
 }
 
-void hpack_decoder::decode_incremental(byte_cursor& cur, header_callback cb) {
+bool hpack_decoder::decode_impl(byte_cursor& cur, vector<hpack_header_field>* fields, const header_callback* cb) {
+    uint32_t field_count = 0;
+
+    const auto emit = [fields, cb](const string& name, const string& value) {
+        if (fields != nullptr) {
+            fields->push_back({name, value});
+        }
+        if (cb != nullptr) {
+            (*cb)(name, value);
+        }
+    };
+
     while (!cur.exhausted()) {
         auto first_opt = cur.peek_byte();
         if (!first_opt) {
-            break;
+            error_ = hpack_error::truncated;
+            return false;
         }
         const uint8_t first = *first_opt;
 
         if ((first & 0x80) != 0) {
-            const uint32_t idx = decode_integer(cur, 7);
-            if (idx == 0) {
-                continue;
+            uint32_t index = 0;
+            if (!decode_integer(cur, 7, index, error_)) {
+                return false;
             }
-            if (idx <= HPACK_STATIC_TABLE_SIZE) {
-                const auto* e = &HPACK_STATIC_TABLE()[idx - 1];
-                cb(e->name, e->value);
-            } else {
-                const size_t dynamic_idx = idx - HPACK_STATIC_TABLE_SIZE - 1;
-                if (dynamic_idx < dynamic_table_.size()) {
-                    cb(dynamic_table_[dynamic_idx].name, dynamic_table_[dynamic_idx].value);
-                }
+            string name;
+            string value;
+            if (!resolve_index(index, name, value)) {
+                error_ = hpack_error::invalid_index;
+                return false;
             }
+            emit(name, value);
         } else if ((first & 0x40) != 0) {
-            const uint32_t name_idx = decode_integer(cur, 6);
+            uint32_t name_index = 0;
+            if (!decode_integer(cur, 6, name_index, error_)) {
+                return false;
+            }
             string name;
-            if (name_idx == 0) {
-                name = decode_string(cur);
-            } else if (name_idx <= HPACK_STATIC_TABLE_SIZE) {
-                name = HPACK_STATIC_TABLE()[name_idx - 1].name;
+            if (name_index == 0) {
+                if (!decode_string(cur, name, error_)) {
+                    return false;
+                }
             } else {
-                const size_t dynamic_idx = name_idx - HPACK_STATIC_TABLE_SIZE - 1;
-                if (dynamic_idx < dynamic_table_.size()) {
-                    name = dynamic_table_[dynamic_idx].name;
+                string unused_value;
+                if (!resolve_index(name_index, name, unused_value)) {
+                    error_ = hpack_error::invalid_index;
+                    return false;
                 }
             }
-            string value = decode_string(cur);
+            string value;
+            if (!decode_string(cur, value, error_)) {
+                return false;
+            }
             add_to_dynamic_table(name, value);
-            cb(name, value);
+            emit(name, value);
         } else if ((first & 0x20) != 0) {
-            const uint32_t new_size = decode_integer(cur, 5);
-            set_max_table_size(new_size);
-        } else if ((first & 0xF0) == 0x00) {
-            const uint32_t name_idx = decode_integer(cur, 4);
+            uint32_t new_size = 0;
+            if (!decode_integer(cur, 5, new_size, error_)) {
+                return false;
+            }
+            // RFC 7541 §6.3: the update only makes sense before any header field of the block.
+            if (field_count > 0) {
+                error_ = hpack_error::invalid_table_size_update;
+                return false;
+            }
+            if (new_size > max_allowed_table_size_) {
+                error_ = hpack_error::table_size_exceeded;
+                return false;
+            }
+            max_table_size_ = new_size;
+            evict_for_size(0);
+        } else if ((first & 0xF0) == 0x10 || (first & 0xF0) == 0x00) {
+            uint32_t name_index = 0;
+            if (!decode_integer(cur, 4, name_index, error_)) {
+                return false;
+            }
             string name;
-            if (name_idx == 0) {
-                name = decode_string(cur);
-            } else if (name_idx <= HPACK_STATIC_TABLE_SIZE) {
-                name = HPACK_STATIC_TABLE()[name_idx - 1].name;
+            if (name_index == 0) {
+                if (!decode_string(cur, name, error_)) {
+                    return false;
+                }
             } else {
-                const size_t dynamic_idx = name_idx - HPACK_STATIC_TABLE_SIZE - 1;
-                if (dynamic_idx < dynamic_table_.size()) {
-                    name = dynamic_table_[dynamic_idx].name;
+                string unused_value;
+                if (!resolve_index(name_index, name, unused_value)) {
+                    error_ = hpack_error::invalid_index;
+                    return false;
                 }
             }
-            string value = decode_string(cur);
-            cb(name, value);
-        } else if ((first & 0xF0) == 0x10) {
-            const uint32_t name_idx = decode_integer(cur, 4);
-            string name;
-            if (name_idx == 0) {
-                name = decode_string(cur);
-            } else if (name_idx <= HPACK_STATIC_TABLE_SIZE) {
-                name = HPACK_STATIC_TABLE()[name_idx - 1].name;
-            } else {
-                const size_t dynamic_idx = name_idx - HPACK_STATIC_TABLE_SIZE - 1;
-                if (dynamic_idx < dynamic_table_.size()) {
-                    name = dynamic_table_[dynamic_idx].name;
-                }
+            string value;
+            if (!decode_string(cur, value, error_)) {
+                return false;
             }
-            string value = decode_string(cur);
-            cb(name, value);
+            emit(name, value);
+        } else {
+            error_ = hpack_error::invalid_index;
+            return false;
         }
+
+        ++field_count;
     }
+
+    return true;
+}
+
+vector<hpack_header_field> hpack_decoder::decode(const byte_t* data, size_t len) {
+    vector<hpack_header_field> result;
+    auto ignored = hpack_error::none;
+    decode(data, len, result, ignored);
+    return result;
+}
+
+bool hpack_decoder::decode(const byte_t* data, size_t len, vector<hpack_header_field>& out, hpack_error& error) {
+    out.clear();
+    error_ = hpack_error::none;
+
+    byte_cursor cur(data, len);
+    const bool ok = decode_impl(cur, &out, nullptr);
+
+    error = error_;
+    return ok;
 }
 
 byte_vector http2_framer::encode_data_frame(const http2_data_frame& frame) {
     size_t payload_len = frame.data.size();
-    uint8_t flags = 0;
+    auto flags = http2_flag::none;
     if (frame.end_stream) {
-        flags |= HTTP2_FLAG_END_STREAM;
+        flags = flags | http2_flag::end_stream;
     }
     if (frame.pad_length > 0) {
-        flags |= HTTP2_FLAG_PADDED;
+        flags = flags | http2_flag::padded;
         payload_len += 1 + frame.pad_length;
     }
 
@@ -650,19 +733,19 @@ byte_vector http2_framer::encode_data_frame(const http2_data_frame& frame) {
 
 byte_vector http2_framer::encode_headers_frame(const http2_headers_frame& frame) {
     size_t payload_len = frame.header_block.size();
-    uint8_t flags = 0;
+    auto flags = http2_flag::none;
     if (frame.end_stream) {
-        flags |= HTTP2_FLAG_END_STREAM;
+        flags = flags | http2_flag::end_stream;
     }
     if (frame.end_headers) {
-        flags |= HTTP2_FLAG_END_HEADERS;
+        flags = flags | http2_flag::end_headers;
     }
     if (frame.has_priority) {
-        flags |= HTTP2_FLAG_PRIORITY;
+        flags = flags | http2_flag::priority;
         payload_len += 5;
     }
     if (frame.pad_length > 0) {
-        flags |= HTTP2_FLAG_PADDED;
+        flags = flags | http2_flag::padded;
         payload_len += 1 + frame.pad_length;
     }
 
@@ -686,12 +769,12 @@ byte_vector http2_framer::encode_headers_frame(const http2_headers_frame& frame)
 
 byte_vector http2_framer::encode_push_promise_frame(const http2_push_promise_frame& frame) {
     size_t payload_len = 4 + frame.header_block.size(); // Promised Stream ID + header block
-    uint8_t flags = 0;
+    auto flags = http2_flag::none;
     if (frame.end_headers) {
-        flags |= HTTP2_FLAG_END_HEADERS;
+        flags = flags | http2_flag::end_headers;
     }
     if (frame.pad_length > 0) {
-        flags |= HTTP2_FLAG_PADDED;
+        flags = flags | http2_flag::padded;
         payload_len += 1 + frame.pad_length;
     }
 
@@ -714,7 +797,7 @@ byte_vector http2_framer::encode_push_promise_frame(const http2_push_promise_fra
 }
 
 byte_vector http2_framer::encode_rst_stream_frame(const http2_rst_stream_frame& frame) {
-    byte_vector result = build_frame_header(http2_frame_type::rst_stream, 0, frame.stream_id, 4);
+    byte_vector result = build_frame_header(http2_frame_type::rst_stream, http2_flag::none, frame.stream_id, 4);
     const auto code = static_cast<uint32_t>(frame.error_code);
     result.push_back(static_cast<byte_t>((code >> 24) & 0xFF));
     result.push_back(static_cast<byte_t>((code >> 16) & 0xFF));
@@ -724,7 +807,7 @@ byte_vector http2_framer::encode_rst_stream_frame(const http2_rst_stream_frame& 
 }
 
 byte_vector http2_framer::encode_settings_frame(const http2_settings_frame& frame) {
-    const uint8_t flags = frame.ack ? HTTP2_FLAG_ACK : 0;
+    const http2_flag flags{static_cast<uint8_t>(frame.ack)};
     const size_t payload_len = frame.entries.size() * 6;
 
     byte_vector result = build_frame_header(http2_frame_type::settings, flags, 0, payload_len);
@@ -741,7 +824,7 @@ byte_vector http2_framer::encode_settings_frame(const http2_settings_frame& fram
 }
 
 byte_vector http2_framer::encode_ping_frame(const http2_ping_frame& frame) {
-    const uint8_t flags = frame.ack ? HTTP2_FLAG_ACK : 0;
+    const http2_flag flags{static_cast<uint8_t>(frame.ack)};
     byte_vector result = build_frame_header(http2_frame_type::ping, flags, 0, 8);
     const uint64_t data = frame.opaque_data;
     for (int i = 7; i >= 0; --i) {
@@ -752,7 +835,7 @@ byte_vector http2_framer::encode_ping_frame(const http2_ping_frame& frame) {
 
 byte_vector http2_framer::encode_goaway_frame(const http2_goaway_frame& frame) {
     const size_t payload_len = 8 + frame.debug_data.size();
-    byte_vector result = build_frame_header(http2_frame_type::goaway, 0, 0, payload_len);
+    byte_vector result = build_frame_header(http2_frame_type::goaway, http2_flag::none, 0, payload_len);
 
     const uint32_t id = frame.last_stream_id;
     result.push_back(static_cast<byte_t>((id >> 24) & 0x7F));
@@ -771,7 +854,7 @@ byte_vector http2_framer::encode_goaway_frame(const http2_goaway_frame& frame) {
 }
 
 byte_vector http2_framer::encode_window_update_frame(const http2_window_update_frame& frame) {
-    byte_vector result = build_frame_header(http2_frame_type::window_update, 0, frame.stream_id, 4);
+    byte_vector result = build_frame_header(http2_frame_type::window_update, http2_flag::none, frame.stream_id, 4);
     const uint32_t inc = frame.window_size_increment & 0x7FFFFFFF;
     result.push_back(static_cast<byte_t>((inc >> 24) & 0xFF));
     result.push_back(static_cast<byte_t>((inc >> 16) & 0xFF));
@@ -781,181 +864,348 @@ byte_vector http2_framer::encode_window_update_frame(const http2_window_update_f
 }
 
 byte_vector http2_framer::encode_continuation_frame(const http2_continuation_frame& frame) {
-    const uint8_t flags = frame.end_headers ? HTTP2_FLAG_END_HEADERS : 0;
+    const http2_flag flags = frame.end_headers ? http2_flag::end_headers : http2_flag::none;
     byte_vector result =
             build_frame_header(http2_frame_type::continuation, flags, frame.stream_id, frame.header_block.size());
     result.insert(result.end(), frame.header_block.begin(), frame.header_block.end());
     return result;
 }
 
-void http2_framer::decode_frames(const byte_t* data, size_t len, frame_callback cb) {
-    if (!partial_buffer_.empty()) {
-        partial_buffer_.insert(partial_buffer_.end(), data, data + len);
-        data = partial_buffer_.data();
-        len = partial_buffer_.size();
-    }
-
-    byte_cursor cur(data, len);
-
-    while (cur.remaining() >= 9) {
-        const size_t frame_start = cur.consumed_bytes();
-
-        auto length_opt = cur.try_read_be24();
-        auto type_opt = cur.try_read_byte();
-        auto flags_opt = cur.try_read_byte();
-        auto sid_opt = cur.try_read_be32();
-
-        if (!length_opt || !type_opt || !flags_opt || !sid_opt) {
-            partial_buffer_.assign(data + frame_start, data + len);
-            return;
-        }
-
-        const uint32_t length = *length_opt;
-        const uint8_t type = *type_opt;
-        const uint8_t flags = *flags_opt;
-        const uint32_t stream_id = *sid_opt & 0x7FFFFFFF;
-
-        auto payload = cur.try_read_bytes(length);
-        if (!payload) {
-            partial_buffer_.assign(data + frame_start, data + len);
-            return;
-        }
-
-        cb(static_cast<http2_frame_type>(type), flags, stream_id, payload->data(), length);
-    }
-
-    if (!cur.exhausted()) {
-        const size_t consumed = cur.consumed_bytes();
-        partial_buffer_.assign(data + consumed, data + len);
+void http2_framer::set_max_frame_size(uint32_t size) noexcept {
+    if (size < http2_min_max_frame_size) {
+        max_frame_size_ = http2_min_max_frame_size;
+    } else if (size > http2_max_max_frame_size) {
+        max_frame_size_ = http2_max_max_frame_size;
     } else {
-        partial_buffer_.clear();
+        max_frame_size_ = size;
     }
 }
 
-http2_stream::http2_stream(uint32_t stream_id) :
+uint32_t http2_framer::max_frame_size() const noexcept { return max_frame_size_; }
+
+bool http2_framer::has_error() const noexcept { return error_ != http2_error::no_error; }
+
+http2_error http2_framer::error() const noexcept { return error_; }
+
+void http2_framer::reset_error() noexcept { error_ = http2_error::no_error; }
+
+bool http2_framer::parse_headers_payload(http2_flag flags, const byte_t* payload, size_t len,
+                                         http2_headers_payload& out, http2_error& error) {
+    out = http2_headers_payload{};
+    size_t offset = 0;
+
+    if ((flags & http2_flag::padded) != http2_flag::none) {
+        if (len < 1) {
+            error = http2_error::frame_size_error;
+            return false;
+        }
+        out.pad_length = payload[0];
+        if (static_cast<size_t>(out.pad_length) >= len) {
+            error = http2_error::protocol_error;
+            return false;
+        }
+        offset = 1;
+    }
+
+    if ((flags & http2_flag::priority) != http2_flag::none) {
+        if (len - offset < 5) {
+            error = http2_error::frame_size_error;
+            return false;
+        }
+        const uint32_t raw = endian::read_be32(payload + offset);
+        out.priority.exclusive = (payload[offset] & 0x80) != 0;
+        out.priority.stream_dependency = raw & 0x7FFFFFFF;
+        out.priority.weight = payload[offset + 4];
+        out.has_priority = true;
+        offset += 5;
+    }
+
+    if (len - offset < out.pad_length) {
+        error = http2_error::protocol_error;
+        return false;
+    }
+
+    const size_t block_length = len - offset - out.pad_length;
+    out.header_block.assign(payload + offset, payload + offset + block_length);
+    error = http2_error::no_error;
+    return true;
+}
+
+bool http2_framer::parse_data_payload(http2_flag flags, const byte_t* payload, size_t len, byte_vector& data,
+                                      uint8_t& pad_length, http2_error& error) {
+    data.clear();
+    pad_length = 0;
+    size_t offset = 0;
+
+    if ((flags & http2_flag::padded) != http2_flag::none) {
+        if (len < 1) {
+            error = http2_error::protocol_error;
+            return false;
+        }
+        pad_length = payload[0];
+        if (static_cast<size_t>(pad_length) >= len) {
+            error = http2_error::protocol_error;
+            return false;
+        }
+        offset = 1;
+    }
+
+    const size_t data_length = len - offset - pad_length;
+    data.assign(payload + offset, payload + offset + data_length);
+    error = http2_error::no_error;
+    return true;
+}
+
+void http2_framer::decode_frames(const byte_t* data, size_t len, frame_callback cb) {
+    error_ = http2_error::no_error;
+    if (data != nullptr && len > 0) {
+        partial_buffer_.insert(partial_buffer_.end(), data, data + len);
+    }
+
+    size_t consumed = 0;
+    while (partial_buffer_.size() - consumed >= 9) {
+        const byte_t* header = partial_buffer_.data() + consumed;
+        const uint32_t length = (static_cast<uint32_t>(header[0]) << 16) | (static_cast<uint32_t>(header[1]) << 8) |
+                                static_cast<uint32_t>(header[2]);
+        const uint8_t type = header[3];
+        const http2_flag flags{header[4]};
+        const uint32_t stream_id = (static_cast<uint32_t>(header[5] & 0x7F) << 24) |
+                                   (static_cast<uint32_t>(header[6]) << 16) | (static_cast<uint32_t>(header[7]) << 8) |
+                                   static_cast<uint32_t>(header[8]);
+
+        if (length > max_frame_size_) {
+            error_ = http2_error::frame_size_error;
+            partial_buffer_.clear();
+            return;
+        }
+        if (!validate_frame_header_fields(type, flags, stream_id, length, error_)) {
+            partial_buffer_.clear();
+            return;
+        }
+        if (partial_buffer_.size() - consumed - 9 < length) {
+            break;
+        }
+
+        cb(static_cast<http2_frame_type>(type), flags, stream_id, header + 9, length);
+        consumed += 9 + length;
+    }
+
+    if (consumed > 0) {
+        partial_buffer_.erase(partial_buffer_.begin(), partial_buffer_.begin() + static_cast<ptrdiff_t>(consumed));
+    }
+}
+
+http2_stream::http2_stream(uint32_t stream_id) noexcept :
 stream_id_(stream_id) {}
 
-bool http2_stream::can_send_headers() const {
+uint32_t http2_stream::id() const noexcept { return stream_id_; }
+
+http2_stream_state http2_stream::state() const noexcept { return state_; }
+
+bool http2_stream::can_send_headers() const noexcept {
     return state_ == http2_stream_state::idle || state_ == http2_stream_state::reserved_local ||
            state_ == http2_stream_state::open;
 }
 
-bool http2_stream::can_send_data() const { return state_ == http2_stream_state::open; }
+bool http2_stream::can_send_data() const noexcept { return state_ == http2_stream_state::open; }
 
-bool http2_stream::can_receive() const {
-    return state_ == http2_stream_state::open || state_ == http2_stream_state::half_closed_remote;
+bool http2_stream::can_receive() const noexcept {
+    return state_ == http2_stream_state::open || state_ == http2_stream_state::half_closed_local;
 }
 
-void http2_stream::on_send_headers(bool end_stream) {
-    if (state_ == http2_stream_state::idle) {
-        state_ = end_stream ? http2_stream_state::half_closed_local : http2_stream_state::open;
-    } else if (state_ == http2_stream_state::reserved_local) {
-        state_ = end_stream ? http2_stream_state::closed : http2_stream_state::half_closed_remote;
+bool http2_stream::is_closed() const noexcept { return state_ == http2_stream_state::closed; }
+
+void http2_stream::on_send_headers(bool end_stream) noexcept {
+    switch (state_) {
+        case http2_stream_state::idle:
+            state_ = end_stream ? http2_stream_state::half_closed_local : http2_stream_state::open;
+            break;
+        case http2_stream_state::reserved_local:
+            state_ = end_stream ? http2_stream_state::closed : http2_stream_state::half_closed_remote;
+            break;
+        case http2_stream_state::open:
+            if (end_stream) {
+                state_ = http2_stream_state::half_closed_local;
+            }
+            break;
+        case http2_stream_state::half_closed_remote:
+            if (end_stream) {
+                state_ = http2_stream_state::closed;
+            }
+            break;
+        default:
+            break;
     }
 }
 
-void http2_stream::on_send_data(bool end_stream) {
-    if (end_stream) {
-        if (state_ == http2_stream_state::open) {
-            state_ = http2_stream_state::half_closed_local;
-        } else if (state_ == http2_stream_state::half_closed_remote) {
-            state_ = http2_stream_state::closed;
-        }
+void http2_stream::on_send_data(bool end_stream) noexcept {
+    if (!end_stream) {
+        return;
     }
-}
-
-void http2_stream::on_receive_headers(bool end_stream) {
-    if (state_ == http2_stream_state::idle) {
-        state_ = end_stream ? http2_stream_state::half_closed_remote : http2_stream_state::open;
-    } else if (state_ == http2_stream_state::reserved_remote) {
-        state_ = end_stream ? http2_stream_state::closed : http2_stream_state::half_closed_local;
-    } else if (state_ == http2_stream_state::half_closed_local && end_stream) {
+    if (state_ == http2_stream_state::open) {
+        state_ = http2_stream_state::half_closed_local;
+    } else if (state_ == http2_stream_state::half_closed_remote) {
         state_ = http2_stream_state::closed;
     }
 }
 
-void http2_stream::on_receive_data(bool end_stream) {
-    if (end_stream) {
-        if (state_ == http2_stream_state::open) {
-            state_ = http2_stream_state::half_closed_remote;
-        } else if (state_ == http2_stream_state::half_closed_local) {
-            state_ = http2_stream_state::closed;
-        }
+void http2_stream::on_receive_headers(bool end_stream) noexcept {
+    switch (state_) {
+        case http2_stream_state::idle:
+            state_ = end_stream ? http2_stream_state::half_closed_remote : http2_stream_state::open;
+            break;
+        case http2_stream_state::reserved_remote:
+            state_ = end_stream ? http2_stream_state::closed : http2_stream_state::half_closed_local;
+            break;
+        case http2_stream_state::open:
+            if (end_stream) {
+                state_ = http2_stream_state::half_closed_remote;
+            }
+            break;
+        case http2_stream_state::half_closed_local:
+            if (end_stream) {
+                state_ = http2_stream_state::closed;
+            }
+            break;
+        default:
+            break;
     }
 }
 
-void http2_stream::on_send_rst_stream() { state_ = http2_stream_state::closed; }
+void http2_stream::on_receive_data(bool end_stream) noexcept {
+    if (!end_stream) {
+        return;
+    }
+    if (state_ == http2_stream_state::open) {
+        state_ = http2_stream_state::half_closed_remote;
+    } else if (state_ == http2_stream_state::half_closed_local) {
+        state_ = http2_stream_state::closed;
+    }
+}
 
-void http2_stream::on_receive_rst_stream() { state_ = http2_stream_state::closed; }
+void http2_stream::on_send_rst_stream() noexcept { state_ = http2_stream_state::closed; }
 
-void http2_stream::close() { state_ = http2_stream_state::closed; }
+void http2_stream::on_receive_rst_stream() noexcept { state_ = http2_stream_state::closed; }
 
-void http2_stream::consume_local_window(uint32_t amount) {
+void http2_stream::close() noexcept { state_ = http2_stream_state::closed; }
+
+uint32_t http2_stream::local_window() const noexcept { return local_window_; }
+
+uint32_t http2_stream::remote_window() const noexcept { return remote_window_; }
+
+void http2_stream::consume_local_window(uint32_t amount) noexcept {
     if (amount <= local_window_) {
         local_window_ -= amount;
     }
 }
 
-void http2_stream::consume_remote_window(uint32_t amount) {
+void http2_stream::consume_remote_window(uint32_t amount) noexcept {
     if (amount <= remote_window_) {
         remote_window_ -= amount;
     }
 }
 
-void http2_stream::add_local_window(uint32_t amount) { local_window_ += amount; }
+void http2_stream::add_local_window(uint32_t amount) noexcept {
+    if (static_cast<uint64_t>(local_window_) + amount <= http2_max_window_size) {
+        local_window_ += amount;
+    }
+}
 
-void http2_stream::add_remote_window(uint32_t amount) { remote_window_ += amount; }
+void http2_stream::add_remote_window(uint32_t amount) noexcept {
+    if (static_cast<uint64_t>(remote_window_) + amount <= http2_max_window_size) {
+        remote_window_ += amount;
+    }
+}
 
 http2_flow_control::http2_flow_control(uint32_t initial_window) :
 initial_window_(initial_window),
 connection_window_(initial_window) {}
 
-void http2_flow_control::set_initial_window(uint32_t size) { initial_window_ = size; }
+bool http2_flow_control::set_initial_window(uint32_t size) noexcept {
+    if (size == initial_window_) {
+        return true;
+    }
+    const int64_t delta = static_cast<int64_t>(size) - static_cast<int64_t>(initial_window_);
+    for (const auto& entry: stream_windows_) {
+        if (entry.second + delta > static_cast<int64_t>(http2_max_window_size)) {
+            return false;
+        }
+    }
+    for (auto& entry: stream_windows_) {
+        entry.second += delta;
+    }
+    initial_window_ = size;
+    return true;
+}
 
 bool http2_flow_control::can_send(uint32_t stream_id, uint32_t amount) const {
     if (amount > connection_window_) {
         return false;
     }
-    const auto it = stream_windows_.find(stream_id);
-    const uint32_t stream_window = (it != stream_windows_.end()) ? it->second : initial_window_;
-    return amount <= stream_window;
-}
-
-void http2_flow_control::consume(uint32_t stream_id, uint32_t amount) {
-    connection_window_ -= amount;
-    const auto it = stream_windows_.find(stream_id);
-    if (it == stream_windows_.end()) {
-        stream_windows_[stream_id] = initial_window_ - amount;
-    } else {
-        it->second -= amount;
-    }
-}
-
-void http2_flow_control::add_window(uint32_t stream_id, uint32_t amount) {
     if (stream_id == 0) {
-        connection_window_ += amount;
-    } else {
-        const auto it = stream_windows_.find(stream_id);
-        if (it == stream_windows_.end()) {
-            stream_windows_[stream_id] = initial_window_ + amount;
-        } else {
-            it->second += amount;
-        }
+        return true;
     }
+    const auto it = stream_windows_.find(stream_id);
+    const int64_t stream_window = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
+    return stream_window >= static_cast<int64_t>(amount);
+}
+
+bool http2_flow_control::consume(uint32_t stream_id, uint32_t amount) {
+    if (amount > connection_window_) {
+        return false;
+    }
+    if (stream_id == 0) {
+        connection_window_ -= amount;
+        return true;
+    }
+    const auto it = stream_windows_.find(stream_id);
+    const int64_t stream_window = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
+    if (stream_window < static_cast<int64_t>(amount)) {
+        return false;
+    }
+    connection_window_ -= amount;
+    stream_windows_[stream_id] = stream_window - static_cast<int64_t>(amount);
+    return true;
+}
+
+bool http2_flow_control::add_window(uint32_t stream_id, uint32_t amount) {
+    if (amount == 0) {
+        return false;
+    }
+    if (stream_id == 0) {
+        if (static_cast<uint64_t>(connection_window_) + amount > http2_max_window_size) {
+            return false;
+        }
+        connection_window_ += amount;
+        return true;
+    }
+    const auto it = stream_windows_.find(stream_id);
+    const int64_t current = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
+    if (current + static_cast<int64_t>(amount) > static_cast<int64_t>(http2_max_window_size)) {
+        return false;
+    }
+    stream_windows_[stream_id] = current + static_cast<int64_t>(amount);
+    return true;
 }
 
 uint32_t http2_flow_control::window(uint32_t stream_id) const {
     const auto it = stream_windows_.find(stream_id);
-    return (it != stream_windows_.end()) ? it->second : initial_window_;
+    const int64_t current = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
+    return current > 0 ? static_cast<uint32_t>(current) : 0U;
 }
 
+uint32_t http2_flow_control::connection_window() const noexcept { return connection_window_; }
+
 http2_settings::http2_settings() {
-    set(http2_settings_id::header_table_size, HTTP2_DEFAULT_HEADER_TABLE_SIZE);
+    constexpr uint32_t http2_default_max_concurrent_streams = 100;
+    constexpr uint32_t http2_default_max_header_list_size = 0xFFFFFFFF;
+
+    set(http2_settings_id::header_table_size, http2_default_header_table_size);
     set(http2_settings_id::enable_push, 0);
-    set(http2_settings_id::max_concurrent_streams, HTTP2_DEFAULT_MAX_CONCURRENT_STREAMS);
-    set(http2_settings_id::initial_window_size, HTTP2_DEFAULT_INITIAL_WINDOW_SIZE);
-    set(http2_settings_id::max_frame_size, HTTP2_MAX_FRAME_SIZE);
-    set(http2_settings_id::max_header_list_size, HTTP2_DEFAULT_MAX_HEADER_LIST_SIZE);
+    set(http2_settings_id::max_concurrent_streams, http2_default_max_concurrent_streams);
+    set(http2_settings_id::initial_window_size, http2_default_initial_window_size);
+    set(http2_settings_id::max_frame_size, http2_max_frame_size);
+    set(http2_settings_id::max_header_list_size, http2_default_max_header_list_size);
 }
 
 void http2_settings::set(http2_settings_id id, uint32_t value) { params_[static_cast<uint16_t>(id)] = value; }
@@ -977,7 +1227,7 @@ void http2_settings::apply_remote_settings(const http2_settings_frame& frame) {
         const uint32_t value = entry.value;
         switch (entry.id) {
             case http2_settings_id::max_frame_size:
-                if (value < 16384 || value > 16777215) {
+                if (value < http2_min_max_frame_size || value > http2_max_max_frame_size) {
                     continue;
                 }
                 break;
@@ -987,7 +1237,7 @@ void http2_settings::apply_remote_settings(const http2_settings_frame& frame) {
                 }
                 break;
             case http2_settings_id::initial_window_size:
-                if (value > 0x7FFFFFFF) {
+                if (value > http2_max_window_size) {
                     continue;
                 }
                 break;
@@ -996,6 +1246,141 @@ void http2_settings::apply_remote_settings(const http2_settings_frame& frame) {
         }
         params_[static_cast<uint16_t>(entry.id)] = value;
     }
+}
+
+http2_settings http2_settings::defaults() { return http2_settings{}; }
+
+http2_error http2_validate_settings(const vector<http2_settings_entry>& entries) {
+    for (const auto& entry: entries) {
+        switch (entry.id) {
+            case http2_settings_id::header_table_size:
+            case http2_settings_id::max_concurrent_streams:
+            case http2_settings_id::max_header_list_size:
+                break;
+            case http2_settings_id::enable_push:
+                if (entry.value > 1) {
+                    return http2_error::protocol_error;
+                }
+                break;
+            case http2_settings_id::initial_window_size:
+                if (entry.value > http2_max_window_size) {
+                    return http2_error::flow_control_error;
+                }
+                break;
+            case http2_settings_id::max_frame_size:
+                if (entry.value < http2_min_max_frame_size || entry.value > http2_max_max_frame_size) {
+                    return http2_error::protocol_error;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+    return http2_error::no_error;
+}
+
+http2_header_validation http2_validate_request_headers(const vector<hpack_header_field>& headers,
+                                                       http2_request_head_info& info) {
+    info = http2_request_head_info{};
+
+    bool seen_regular = false;
+    bool has_method = false;
+    bool has_scheme = false;
+    bool has_path = false;
+    bool has_authority = false;
+    bool has_content_length = false;
+    string method;
+    string path;
+    uint64_t content_length = 0;
+
+    for (const auto& field: headers) {
+        const string& name = field.name;
+        if (name.empty()) {
+            return http2_header_validation::invalid_pseudo_header;
+        }
+
+        if (name[0] == ':') {
+            if (seen_regular) {
+                return http2_header_validation::pseudo_header_after_regular;
+            }
+            if (!is_lowercase_name(name.view())) {
+                return http2_header_validation::uppercase_header_name;
+            }
+            if (name == ":method") {
+                if (has_method) {
+                    return http2_header_validation::duplicate_pseudo_header;
+                }
+                has_method = true;
+                method = field.value;
+                if (method.empty()) {
+                    return http2_header_validation::missing_method;
+                }
+            } else if (name == ":scheme") {
+                if (has_scheme) {
+                    return http2_header_validation::duplicate_pseudo_header;
+                }
+                has_scheme = true;
+            } else if (name == ":path") {
+                if (has_path) {
+                    return http2_header_validation::duplicate_pseudo_header;
+                }
+                has_path = true;
+                path = field.value;
+            } else if (name == ":authority") {
+                if (has_authority) {
+                    return http2_header_validation::duplicate_pseudo_header;
+                }
+                has_authority = true;
+            } else {
+                return http2_header_validation::invalid_pseudo_header;
+            }
+            continue;
+        }
+
+        seen_regular = true;
+        if (!is_lowercase_name(name.view())) {
+            return http2_header_validation::uppercase_header_name;
+        }
+        if (is_forbidden_connection_header(name.view())) {
+            return http2_header_validation::forbidden_connection_header;
+        }
+        if (name == "content-length") {
+            uint64_t parsed = 0;
+            if (!parse_content_length(field.value.view(), parsed)) {
+                return http2_header_validation::invalid_content_length;
+            }
+            if (has_content_length && content_length != parsed) {
+                return http2_header_validation::invalid_content_length;
+            }
+            has_content_length = true;
+            content_length = parsed;
+        }
+    }
+
+    if (!has_method) {
+        return http2_header_validation::missing_method;
+    }
+
+    if (method == "CONNECT") {
+        if (!has_authority) {
+            return http2_header_validation::missing_authority;
+        }
+        // RFC 7540 §8.3: CONNECT requests omit :scheme and :path.
+        if (has_scheme || has_path) {
+            return http2_header_validation::invalid_pseudo_header;
+        }
+    } else {
+        if (!has_scheme) {
+            return http2_header_validation::missing_scheme;
+        }
+        if (!has_path || path.empty()) {
+            return http2_header_validation::missing_path;
+        }
+    }
+
+    info.has_content_length = has_content_length;
+    info.content_length = content_length;
+    return http2_header_validation::ok;
 }
 
 NEFORCE_END_HTTP__

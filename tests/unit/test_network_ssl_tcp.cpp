@@ -295,7 +295,7 @@ TEST_F(SslStreamTest, SetFdWithoutInitThrows) {
 TEST_F(SslStreamTest, SetFdInvalidHandleThrows) {
     ssl_context ctx(ssl_method::tls_client);
     ssl_stream stream(ctx);
-    EXPECT_THROW(stream.set_fd(socket_base::invalid_handle), value_exception);
+    EXPECT_THROW(stream.set_fd(invalid_socket), value_exception);
 }
 
 TEST_F(SslStreamTest, AcceptWithoutInitThrows) {

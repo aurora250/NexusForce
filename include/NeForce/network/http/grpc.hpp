@@ -12,6 +12,16 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
+/**
+ * @addtogroup HTTP HTTP
+ * @{
+ */
+
+/**
+ * @addtogroup HTTP2 HTTP/2
+ * @{
+ */
+
 class http2_connection;
 struct hpack_header_field;
 
@@ -25,7 +35,7 @@ struct hpack_header_field;
  * - 响应尾部: grpc-status, grpc-message
  *
  * @section standards 遵循的国际标准
- * 本实现严格遵循以下 gRPC 协议规范与相关标准：
+ * 本实现按以下规范实现 gRPC over HTTP/2 的核心子集：
  *
  * **gRPC 协议核心：**
  * - **gRPC over HTTP/2**：gRPC 协议规范（基于 HTTP/2 传输）
@@ -41,6 +51,11 @@ struct hpack_header_field;
  * - **IETF RFC 7541**：HPACK（HTTP/2 头部压缩算法）
  *   https://www.rfc-editor.org/rfc/rfc7541.html
  *
+ * @section grpc_capabilities 能力范围
+ * - 已实现：unary 调用、服务端流式调用、消息前缀编解码、压缩标志校验、
+ *   content-type / TE 校验、grpc-timeout 解析、grpc-message percent-encoding、响应 trailers。
+ * - 未实现：客户端流式与双向流式调用、消息压缩/解压（gzip 等编码）、protobuf 生成、gRPC-Web、拦截器链。
+ *
  * @section grpc_status_codes gRPC 状态码说明
  * 根据 gRPC 协议规范，gRPC 状态码用于表示 RPC 调用的结果：
  *
@@ -50,33 +65,35 @@ struct hpack_header_field;
  * | 客户端 | 1-9 (CANCELLED → NOT_FOUND) | 请求无效或不符合预期 |
  * | 系统   | 10-15 (ABORTED → DATA_LOSS) | 服务端内部处理失败 |
  * | 认证   | 16 (UNAUTHENTICATED)         | 缺少有效认证凭据   |
+ *
+ * @note gRPC 应用层错误应通过 HTTP 200 + grpc-status 表达，HTTP 状态码仅用于传输层或协议层无法建立 RPC 的场景。
  * @{
  */
 
-NEFORCE_INLINE17 constexpr string_view GRPC_CONTENT_TYPE = "application/grpc";
-NEFORCE_INLINE17 constexpr string_view GRPC_CONTENT_TYPE_PROTO = "application/grpc+proto";
+NEFORCE_INLINE17 constexpr string_view grpc_content_type = "application/grpc";
+NEFORCE_INLINE17 constexpr string_view grpc_content_type_proto = "application/grpc+proto";
 
 /**
  * @brief gRPC 状态码
  */
 enum class grpc_status : uint8_t {
-    ok = 0,
-    cancelled = 1,
-    unknown = 2,
-    invalid_argument = 3,
-    deadline_exceeded = 4,
-    not_found = 5,
-    already_exists = 6,
-    permission_denied = 7,
-    resource_exhausted = 8,
-    failed_precondition = 9,
-    aborted = 10,
-    out_of_range = 11,
-    unimplemented = 12,
-    internal = 13,
-    unavailable = 14,
-    data_loss = 15,
-    unauthenticated = 16,
+    ok = 0,                  ///< 调用成功
+    cancelled = 1,           ///< 调用被取消
+    unknown = 2,             ///< 未知错误
+    invalid_argument = 3,    ///< 客户端参数非法
+    deadline_exceeded = 4,   ///< 超过截止时间
+    not_found = 5,           ///< 资源不存在
+    already_exists = 6,      ///< 资源已存在
+    permission_denied = 7,   ///< 权限不足
+    resource_exhausted = 8,  ///< 资源耗尽
+    failed_precondition = 9, ///< 前置条件不满足
+    aborted = 10,            ///< 操作被中止
+    out_of_range = 11,       ///< 结果越界
+    unimplemented = 12,      ///< 未实现的接口或能力
+    internal = 13,           ///< 内部错误
+    unavailable = 14,        ///< 服务不可用
+    data_loss = 15,          ///< 数据损坏或丢失
+    unauthenticated = 16,    ///< 未通过认证
 };
 
 /**
@@ -89,8 +106,8 @@ enum class grpc_status : uint8_t {
  *   [message-length bytes: payload]
  */
 struct grpc_message {
-    bool compressed{false};
-    byte_vector payload;
+    bool compressed{false}; ///< 压缩标志
+    byte_vector payload;    ///< 消息负载
 
     grpc_message() = default;
     grpc_message(byte_vector data, bool comp = false) :
@@ -127,8 +144,7 @@ public:
      * @param len 输入长度
      * @param out 输出消息列表
      * @return 成功解码的消息数量，-1表示帧格式错误
-     *
-     * 一次调用可解码多个连续帧。
+     * @note 长度前缀超过 max_receive_size、帧被截断或尾部存在残余字节时返回 -1，不会静默丢弃
      */
     int decode(const byte_t* data, size_t len, vector<grpc_message>& out);
 };
@@ -139,8 +155,6 @@ public:
  */
 class NEFORCE_API grpc_stream_writer {
 private:
-    static constexpr size_t FLUSH_THRESHOLD = static_cast<size_t>(16UL) * 1024UL; ///< DATA 聚合阈值
-
     http2_connection& connection_; ///< 所属 HTTP/2 连接
     uint32_t stream_id_;           ///< 目标流
     bool started_{false};          ///< 是否已发送响应头
@@ -153,9 +167,7 @@ public:
      * @param connection HTTP/2 连接
      * @param stream_id 目标流 ID
      */
-    grpc_stream_writer(http2_connection& connection, uint32_t stream_id) :
-    connection_(connection),
-    stream_id_(stream_id) {}
+    grpc_stream_writer(http2_connection& connection, uint32_t stream_id);
 
     /**
      * @brief 发送 gRPC 响应头
@@ -170,8 +182,7 @@ public:
     bool write(const grpc_message& message);
 
     /**
-     * @brief 立即发送已缓存的 gRPC 帧
-     * @note 未达到 FLUSH_THRESHOLD 时 write() 会缓存，finish() 会自动 flush
+     * @brief 立即发送缓存帧
      */
     void flush();
 
@@ -214,13 +225,29 @@ public:
     using unary_handler = function<grpc_message(const grpc_message&)>;
     using stream_handler = function<void(const grpc_message&, function<void(grpc_message)>)>;
 
+private:
+    grpc_framer framer_;
+
+public:
+    /**
+     * @brief 是否强制要求 TE: trailers
+     * @note 为 false 时缺失 TE: trailers 仅作为警告，为 true 时按 gRPC HTTP/2 映射拒绝该请求
+     */
+    bool require_te_trailers{false};
+
+public:
     grpc_handler() = default;
     virtual ~grpc_handler() = default;
 
     /**
      * @brief 处理一元(unary) gRPC调用
+     * @param request 请求
+     * @param response 响应
+     * @param handler 业务处理函数
      *
-     * 解码请求帧 -> 调用 handler -> 编码响应帧
+     * 失败时返回 HTTP 200 + 非 0 grpc-status 的 trailers-only 响应。
+     *
+     * @note 请求必须恰好包含一条消息，且 content-type 以 application/grpc 开头
      */
     void process_unary(http_request& request, http_response& response, unary_handler handler);
 
@@ -238,16 +265,58 @@ public:
 
     /**
      * @brief 发送gRPC错误响应
+     * @param response 响应
+     * @param status gRPC 状态
+     * @param message 状态说明
      */
     static void send_error(http_response& response, grpc_status status, const string& message);
 
     /**
-     * @brief 将gRPC状态映射到HTTP状态码
+     * @brief 将 gRPC 状态映射到最接近的 HTTP 状态码
+     * @param status gRPC 状态
+     * @return 对应的 HTTP 状态码
+     * @note 该映射仅用于 HTTP/1.1 等非 gRPC 传输或诊断展示，gRPC over HTTP/2 应使用 HTTP 200 + grpc-status
      */
     static http_status grpc_to_http_status(grpc_status status) noexcept;
 
-private:
-    grpc_framer framer_;
+    /**
+     * @brief 校验 gRPC 请求的 HTTP/2 映射要求
+     * @param request 请求
+     * @param require_te_trailers 是否强制要求 TE: trailers
+     * @param te_warning 未携带 TE: trailers 时置为 true
+     * @return 校验结果，ok 表示可继续处理
+     */
+    static grpc_status validate_request(const http_request& request, bool require_te_trailers, bool& te_warning);
+
+    /**
+     * @brief 校验消息压缩标志与 grpc-encoding 协商是否一致
+     * @param request 请求
+     * @param message 待校验消息
+     * @return 校验结果
+     */
+    static grpc_status validate_message_encoding(const http_request& request, const grpc_message& message);
+
+    /**
+     * @brief 解析 grpc-timeout 头
+     * @param value 头部值，格式为 1-8 位数字加单位（H/M/S/m/u/n）
+     * @param timeout_milliseconds 输出超时毫秒数
+     * @return 解析成功返回 true
+     */
+    static bool parse_timeout(string_view value, uint64_t& timeout_milliseconds);
+
+    /**
+     * @brief 对 grpc-message 做 percent-encoding
+     * @param message 原始消息
+     * @return 编码后的消息
+     */
+    static string encode_message(const string& message);
+
+    /**
+     * @brief 对 grpc-message 做 percent-decoding
+     * @param value 编码后的消息
+     * @return 原始消息，非法转义序列按字面量保留
+     */
+    static string decode_message(string_view value);
 };
 
 // TODO: Client streaming support — implement request-streaming handler with backpressure and flow control
@@ -258,6 +327,10 @@ private:
 // TODO: gRPC interceptor chain — unary/stream interceptor stack for logging, auth, metrics, tracing
 
 /** @} */ // gRPC
+
+/** @} */ // HTTP2
+
+/** @} */ // HTTP
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

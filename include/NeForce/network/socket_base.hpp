@@ -61,8 +61,8 @@ struct socket_exception final : network_exception {
 /** @} */ // Exceptions
 
 /**
- * @defgroup SocketBase socket基类
- * @brief 系统socket基类实现
+ * @defgroup SocketBase Socket
+ * @brief 系统 socket 基础功能实现
  * @{
  */
 
@@ -105,18 +105,6 @@ public:
         delete_tcb = 13,   ///< Windows 特有
         unconnected = 14,  ///< UDP 未连接状态
     };
-
-    using native_handle_type =
-#ifdef NEFORCE_PLATFORM_WINDOWS
-            uintptr_t; ///< 平台原生句柄类型
-#else
-            int; ///< 平台原生句柄类型
-#endif
-
-    /**
-     * @brief 无效句柄
-     */
-    static constexpr native_handle_type invalid_handle = static_cast<native_handle_type>(-1);
 
     /**
      * @brief 最大连接队列数常量
@@ -187,7 +175,7 @@ public:
     };
 
 protected:
-    native_handle_type fd_ = invalid_handle; ///< Socket句柄
+    native_socket_type fd_ = invalid_socket; ///< Socket句柄
     bool nonblocking_{false};                ///< 非阻塞模式状态跟踪
 
 public:
@@ -200,7 +188,7 @@ public:
      * @brief 从原生句柄构造
      * @param fd 原生socket句柄
      */
-    explicit socket_base(const native_handle_type fd) noexcept :
+    explicit socket_base(const native_socket_type fd) noexcept :
     fd_(fd) {}
 
     socket_base(const socket_base&) = delete;
@@ -211,7 +199,7 @@ public:
      * @param other 源对象
      */
     socket_base(socket_base&& other) noexcept :
-    fd_(exchange(other.fd_, invalid_handle)),
+    fd_(exchange(other.fd_, invalid_socket)),
     nonblocking_(exchange(other.nonblocking_, false)) {}
 
     /**
@@ -230,13 +218,13 @@ public:
      * @brief 获取原生句柄
      * @return 原生socket句柄
      */
-    NEFORCE_NODISCARD native_handle_type native_handle() const noexcept { return fd_; }
+    NEFORCE_NODISCARD native_socket_type native_handle() const noexcept { return fd_; }
 
     /**
      * @brief 检查socket是否已打开
      * @return 已打开返回true
      */
-    NEFORCE_NODISCARD bool is_open() const noexcept { return fd_ != invalid_handle; }
+    NEFORCE_NODISCARD bool is_open() const noexcept { return fd_ != invalid_socket; }
 
     /**
      * @brief 布尔转换运算符
@@ -455,10 +443,8 @@ public:
     /**
      * @brief 释放socket所有权
      * @return 原生socket句柄
-     *
-     * 释放后当前对象不再管理该socket，调用者负责关闭。
      */
-    NEFORCE_NODISCARD native_handle_type release() noexcept { return exchange(fd_, invalid_handle); }
+    NEFORCE_NODISCARD native_socket_type release() noexcept { return exchange(fd_, invalid_socket); }
 
     /**
      * @brief 将平台相关的原始状态码归一化为统一枚举

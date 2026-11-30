@@ -19,6 +19,11 @@ add_executable(NexusForceUnitTests
         test_functional.cpp
         test_hash.cpp
         test_http.cpp
+        test_http_core_standards.cpp
+        test_http2_standards.cpp
+        test_websocket_standards.cpp
+        test_http_proxy_standards.cpp
+        test_http_routing_standards.cpp
         test_iterator.cpp
         test_kdf.cpp
         test_logging.cpp

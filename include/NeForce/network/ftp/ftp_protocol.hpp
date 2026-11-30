@@ -44,7 +44,7 @@ public:
         bool data_channel = false;
     };
 
-    static constexpr size_t kBufferSize = 8192;
+    static constexpr size_t buffer_size = 8192;
 
 protected:
     bool tls_active_ = false;
@@ -52,7 +52,7 @@ protected:
     ssl_context* ssl_ctx_ = nullptr;
     bool data_tls_ = false;
 
-    char buffer_[kBufferSize]{};
+    char buffer_[buffer_size]{};
     size_t buffer_pos_ = 0;
     size_t buffer_size_ = 0;
 
@@ -61,7 +61,7 @@ protected:
     ftp_protocol(ftp_protocol&& other) noexcept;
     ftp_protocol& operator=(ftp_protocol&& other) noexcept;
 
-    explicit ftp_protocol(native_handle_type fd) :
+    explicit ftp_protocol(native_socket_type fd) :
     ip_socket(fd) {}
 
 public:

@@ -3,6 +3,8 @@ add_executable(NexusForceIntegrationTest
         test_db.cpp
         test_dns_client.cpp
         test_http.cpp
+        test_http2_grpc_component_integration.cpp
+        test_http_websocket_integration.cpp
         test_network.cpp
         test_network_socket.cpp
         test_ssl_socket.cpp
@@ -20,6 +22,15 @@ target_link_libraries(NexusForceIntegrationTest PRIVATE GTest::gtest)
 enable_testing()
 add_test(NAME NexusForceIntegrationTest COMMAND NexusForceIntegrationTest)
 set_target_properties(NexusForceIntegrationTest PROPERTIES FOLDER "tests")
+
+add_executable(NexusForceHttpInteropTest
+        main.cpp
+        test_http_process.cpp
+)
+target_link_libraries(NexusForceHttpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+nexusforce_compiler_options(NexusForceHttpInteropTest)
+add_test(NAME NexusForceHttpInteropTest COMMAND NexusForceHttpInteropTest)
+set_target_properties(NexusForceHttpInteropTest PROPERTIES FOLDER "tests")
 
 if(NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE)
     set(_nexusforce_override_test_ready ON)

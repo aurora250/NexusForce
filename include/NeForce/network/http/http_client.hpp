@@ -25,21 +25,6 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
- * @struct http_retry_policy
- * @brief 重试策略
- * @warning 客户端无法判断请求是否幂等，非幂等请求开启重试可能产生重复副作用
- */
-struct http_retry_policy {
-    uint16_t max_attempts = 1;            ///< 总尝试次数，1 表示不重试
-    milliseconds initial_backoff{200};    ///< 首次退避时长
-    milliseconds max_backoff{5000};       ///< 单次退避时长上限
-    uint16_t backoff_multiplier = 2;      ///< 退避倍数，每次失败后乘该值
-    bool honor_retry_after = true;        ///< 是否优先采用响应的 `Retry-After` 头（秒）作为退避时长
-    bool retry_on_transport_error = true; ///< 传输层失败时是否重试
-    bool retry_on_status_code = true;     ///< 可重试状态码是否重试
-};
-
-/**
  * @class http_stream_handle
  * @brief 流式请求控制句柄
  * @note 重复使用同一句柄发起下一次流式请求前应先 `reset()`
@@ -69,17 +54,17 @@ public:
      */
     void reset() noexcept {
         aborted_.store(false);
-        handle_.store(socket_base::invalid_handle);
+        handle_.store(invalid_socket);
     }
 
 private:
     friend class http_client;
 
-    void attach(const socket_base::native_handle_type handle) noexcept { handle_.store(handle); }
-    void detach() noexcept { handle_.store(socket_base::invalid_handle); }
+    void attach(const native_socket_type handle) noexcept { handle_.store(handle); }
+    void detach() noexcept { handle_.store(invalid_socket); }
 
-    atomic<bool> aborted_{false};                                                 ///< 是否已请求取消
-    atomic<socket_base::native_handle_type> handle_{socket_base::invalid_handle}; ///< 当前绑定的 socket 句柄
+    atomic<bool> aborted_{false};                       ///< 是否已请求取消
+    atomic<native_socket_type> handle_{invalid_socket}; ///< 当前绑定的 socket 句柄
 };
 
 /**
@@ -89,21 +74,8 @@ private:
 struct http_stream_observer {
     function<void(const http_client_response&)> on_headers; ///< 响应头到达回调
     function<bool(string_view data)> on_data;               ///< 正文片段回调，返回 false 立即中止
-
-    /**
-     * @brief 检查观察者是否具备正文回调
-     * @return 已设置 `on_data` 返回true
-     */
-    NEFORCE_NODISCARD bool valid() const noexcept { return static_cast<bool>(on_data); }
 };
 
-/**
- * @brief 原始后端响应
- */
-struct http_client_raw_response {
-    string data;            ///< 完整响应头 + 正文原始字节
-    bool keep_alive{false}; ///< 后端连接是否仍可复用
-};
 
 /**
  * @class http_client
@@ -163,6 +135,20 @@ struct http_client_raw_response {
 class NEFORCE_API http_client {
 public:
     /**
+     * @struct retry_policy
+     * @brief 重试策略
+     */
+    struct retry_policy {
+        uint16_t max_attempts = 1;            ///< 总尝试次数，1 表示不重试
+        milliseconds initial_backoff{200};    ///< 首次退避时长
+        milliseconds max_backoff{5000};       ///< 单次退避时长上限
+        uint16_t backoff_multiplier = 2;      ///< 退避倍数，每次失败后乘该值
+        bool honor_retry_after = true;        ///< 是否优先采用响应的 `Retry-After` 头作为退避时长
+        bool retry_on_transport_error = true; ///< 传输层失败时是否重试
+        bool retry_on_status_code = true;     ///< 可重试状态码是否重试
+    };
+
+    /**
      * @struct config
      * @brief HTTP客户端配置
      */
@@ -182,7 +168,8 @@ public:
         string user_agent{"NexusForce HTTP Client/1.0"};    ///< User-Agent
         string proxy_host;                                  ///< 代理主机
         ports proxy_port{ports::undef};                     ///< 代理端口
-        http_retry_policy retry;                            ///< 重试策略
+        retry_policy retry;                                 ///< 重试策略
+
         // TODO: Connection pool — max_connections_per_host, idle_timeout, max_idle_connections
         // TODO: Circuit breaker — failure_threshold, recovery_timeout, half_open_max_requests
     };
@@ -190,10 +177,14 @@ public:
     using progress_callback_t = function<void(size_t, size_t)>; ///< 进度回调类型
     using error_callback_t = function<void(const exception&)>;  ///< 错误回调类型
     using time_point = steady_clock::time_point;                ///< 时间点类型
-
-    using client_type = ssl_client; ///< 底层客户端类型
+    using client_type = ssl_client;                             ///< 底层客户端类型
 
 private:
+    struct raw_response {
+        string data;            ///< 完整响应头 + 正文原始字节
+        bool keep_alive{false}; ///< 后端连接是否仍可复用
+    };
+
     client_type client_;                                    ///< TCP/SSL客户端
     reactor* ctx_{nullptr};                                 ///< 异步 I/O 执行上下文
     config config_;                                         ///< 客户端配置
@@ -205,11 +196,16 @@ private:
     error_callback_t error_callback_;       ///< 错误回调
     time_point last_activity_;              ///< 上一次响应结束时刻
 
+    string proxy_tunnel_host_;              ///< 当前 CONNECT 隧道目标主机
+    ports proxy_tunnel_port_{ports::undef}; ///< 当前 CONNECT 隧道目标端口
+    bool proxy_tunnel_active_{false};       ///< 当前连接是否为已建立 TLS 的代理隧道
+
 private:
     string build_request_str(const http_client_request& req, const url& req_url) const;
     NEFORCE_NODISCARD string build_fast_request(const http_client_request& req) const;
-    NEFORCE_NODISCARD http_client_raw_response read_raw_response(bool head);
+    NEFORCE_NODISCARD raw_response read_raw_response(bool head);
     bool prepare_connection(const string& scheme, const string& host, ports port);
+    bool establish_proxy_tunnel(const string& host, ports port);
     bool send_request(string_view request_str, time_point& send_start);
 
     optional<http_client_response> read_response(time_point& receive_start, const string& request_host,
@@ -236,8 +232,7 @@ private:
     bool ensure_connected(const string& host, ports port, bool use_ssl = false);
 
 public:
-    explicit http_client(reactor& ioc) :
-    http_client(ioc, config()) {}
+    explicit http_client(reactor& ioc);
 
     /**
      * @brief 构造函数
@@ -246,8 +241,7 @@ public:
      */
     explicit http_client(reactor& ioc, config cfg);
 
-    explicit http_client(reactor& ioc, ssl_context ctx) :
-    http_client(ioc, move(ctx), config()) {}
+    explicit http_client(reactor& ioc, ssl_context ctx);
 
     /**
      * @brief 构造函数（带SSL上下文）
@@ -265,100 +259,87 @@ public:
     http_client(http_client&&) noexcept = delete;
     http_client& operator=(http_client&&) noexcept = delete;
 
-    // TODO: Declarative HTTP client — interface-based client generation (like @FeignClient / HttpExchange), define API as abstract methods with annotations
+    // TODO: Declarative HTTP client — interface-based client generation (like @FeignClient / HttpExchange),
+    // define API as abstract methods with annotations
 
     /**
      * @brief 设置客户端配置
      * @param cfg 新配置
      */
-    void set_config(config cfg) {
-        lock<mutex> lk(mutex_);
-        config_ = move(cfg);
-    }
+    void set_config(config cfg);
 
     /**
      * @brief 获取客户端配置
      * @return 配置常量引用
      */
-    const config& get_config() const noexcept { return config_; }
+    const config& get_config() const noexcept;
+
+    /**
+     * @brief 获取底层常量客户端
+     * @return 常量客户端引用
+     */
+    const client_type& get_client() const noexcept;
 
     /**
      * @brief 获取底层客户端
      * @return 客户端引用
      */
-    const client_type& get_client() const noexcept { return client_; }
-    client_type& get_client() noexcept { return client_; }
+    client_type& get_client() noexcept;
 
     /**
      * @brief 设置默认请求头
      * @param key 头名称
      * @param value 头值
      */
-    void set_default_header(const string& key, string value) {
-        lock<mutex> lk(mutex_);
-        persistent_headers_[key] = move(value);
-    }
+    void set_default_header(const string& key, string value);
 
     /**
      * @brief 移除默认请求头
      * @param key 头名称
      */
-    void remove_default_header(const string& key) {
-        lock<mutex> lk(mutex_);
-        persistent_headers_.erase(key);
-    }
+    void remove_default_header(const string& key);
 
     /**
      * @brief 设置最大重定向次数
      * @param max 最大次数
      */
-    void set_max_redirects(uint16_t max) { config_.max_redirects = max; }
+    void set_max_redirects(uint16_t max);
 
     /**
      * @brief 设置是否跟随重定向
      * @param follow 是否跟随
      */
-    void set_follow_redirects(bool follow) { config_.follow_redirects = follow; }
+    void set_follow_redirects(bool follow);
 
     /**
      * @brief 设置统一超时时间
      * @param timeout 超时时间
      */
-    void set_timeout(milliseconds timeout) {
-        config_.connect_timeout = timeout;
-        config_.send_timeout = timeout;
-        config_.receive_timeout = timeout;
-    }
+    void set_timeout(milliseconds timeout);
 
     /**
-     * @brief 设置代理
+     * @brief 设置 HTTP 正向代理
      * @param host 代理主机
      * @param port 代理端口
      */
-    void set_proxy(string host, const ports port) {
-        config_.proxy_host = move(host);
-        config_.proxy_port = port;
-    }
+    void set_proxy(string host, ports port);
 
     /**
      * @brief 清除代理设置
      */
-    void clear_proxy() {
-        config_.proxy_host.clear();
-        config_.proxy_port = ports::undef;
-    }
+    void clear_proxy();
 
     /**
      * @brief 设置进度回调
      * @param callback 回调函数
      */
-    void set_progress_callback(progress_callback_t callback) { progress_callback_ = move(callback); }
+    void set_progress_callback(progress_callback_t callback);
 
     /**
      * @brief 设置错误回调
      * @param callback 回调函数
      */
-    void set_error_callback(error_callback_t callback) { error_callback_ = move(callback); }
+    void set_error_callback(error_callback_t callback);
 
     /**
      * @brief 设置SSL上下文
@@ -375,10 +356,7 @@ public:
     /**
      * @brief 清空Cookie存储
      */
-    void clear_cookies() {
-        lock<mutex> lk(mutex_);
-        cookie_jar_.clear();
-    }
+    void clear_cookies();
 
     /**
      * @brief 设置Cookie
@@ -392,20 +370,13 @@ public:
      * @brief 获取所有Cookie
      * @return Cookie映射
      */
-    NEFORCE_NODISCARD flat_unordered_map<string, http_cookie> get_cookies() const {
-        lock<mutex> lk(mutex_);
-        return cookie_jar_;
-    }
+    NEFORCE_NODISCARD flat_unordered_map<string, http_cookie> get_cookies() const;
 
     /**
      * @brief 发送GET请求
      * @param url 请求URL
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP GET请求到指定URL。
-     * 支持HTTP和HTTPS协议。
-     * 自动处理Cookie和重定向。
      */
     http_client_response get(const string& url, const flat_unordered_map<string, string>& headers = {});
 
@@ -416,11 +387,6 @@ public:
      * @param content_type Content-Type头值
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP POST请求到指定URL。
-     * 默认Content-Type为application/x-www-form-urlencoded。
-     * 支持HTTP和HTTPS协议。
-     * 自动处理Cookie和重定向。
      */
     http_client_response post(const string& url, const string& body = "",
                               const string& content_type = "application/x-www-form-urlencoded",
@@ -432,10 +398,6 @@ public:
      * @param json_body JSON格式的请求正文
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送JSON格式的POST请求。
-     * Content-Type自动设置为application/json。
-     * 适用于RESTful API调用。
      */
     http_client_response post_json(const string& url_str, const string& json_body,
                                    const flat_unordered_map<string, string>& headers);
@@ -446,10 +408,6 @@ public:
      * @param form_data 表单数据键值对
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送application/x-www-form-urlencoded格式的POST请求。
-     * 自动将表单数据编码为URL编码格式。
-     * 适用于HTML表单提交场景。
      */
     http_client_response post_form(const string& url_str, const flat_unordered_map<string, string>& form_data,
                                    const flat_unordered_map<string, string>& headers);
@@ -461,10 +419,6 @@ public:
      * @param content_type Content-Type头值
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP PUT请求到指定URL。
-     * 用于更新资源，通常包含完整的资源表示。
-     * 默认Content-Type为application/x-www-form-urlencoded。
      */
     http_client_response put(const string& url, const string& body = "",
                              const string& content_type = "application/x-www-form-urlencoded",
@@ -475,9 +429,6 @@ public:
      * @param url 请求URL
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP DELETE请求到指定URL。
-     * 用于删除指定资源。
      */
     http_client_response del(const string& url, const flat_unordered_map<string, string>& headers = {});
 
@@ -486,10 +437,6 @@ public:
      * @param url 请求URL
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP HEAD请求到指定URL。
-     * 只获取响应头，不获取响应正文。
-     * 适用于检查资源是否存在或获取元信息。
      */
     http_client_response head(const string& url, const flat_unordered_map<string, string>& headers = {});
 
@@ -498,10 +445,6 @@ public:
      * @param url 请求URL
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP OPTIONS请求到指定URL。
-     * 用于获取服务器支持的HTTP方法列表。
-     * 常用于CORS预检请求。
      */
     http_client_response options(const string& url, const flat_unordered_map<string, string>& headers = {});
 
@@ -512,10 +455,6 @@ public:
      * @param content_type Content-Type头值
      * @param headers 自定义请求头
      * @return HTTP响应对象
-     *
-     * 发送HTTP PATCH请求到指定URL。
-     * 用于部分更新资源，只发送需要修改的字段。
-     * 默认Content-Type为application/x-www-form-urlencoded。
      */
     http_client_response patch(const string& url, const string& body = "",
                                const string& content_type = "application/x-www-form-urlencoded",
@@ -532,8 +471,6 @@ public:
      * @brief 连接池内快速请求
      * @param req 请求
      * @return 响应
-     *
-     * 不解析响应头/正文，不处理重定向、重试、Cookie；用于透传。
      */
     http_client_response request_fast(const http_client_request& req);
 
@@ -541,10 +478,8 @@ public:
      * @brief 连接池内原始请求
      * @param req 请求
      * @return 原始响应字节与后端连接可复用状态
-     *
-     * 不解析响应头/正文，不处理重定向、重试、Cookie；用于透传。
      */
-    NEFORCE_NODISCARD http_client_raw_response request_raw(const http_client_request& req);
+    NEFORCE_NODISCARD raw_response request_raw(const http_client_request& req);
 
     /**
      * @brief 发送已序列化的 HTTP/1.1 请求并读取原始响应
@@ -555,8 +490,8 @@ public:
      * @param head 是否为 HEAD 请求
      * @return 原始响应字节与连接可复用状态
      */
-    NEFORCE_NODISCARD http_client_raw_response request_raw(const string& scheme, const string& host, ports port,
-                                                           string_view raw_request, bool head);
+    NEFORCE_NODISCARD raw_response request_raw(const string& scheme, const string& host, ports port,
+                                               string_view raw_request, bool head);
 
     /**
      * @brief 下载文件
@@ -573,7 +508,6 @@ public:
      * @param observer 响应头与正文片段回调
      * @param handle 可选的取消句柄，请求返回前一直绑定底层连接
      * @return 响应元信息，`body` 始终为空
-     * @warning 被取消时返回值仍可能带有已解析的状态码与响应头，需要通过 `http_stream_handle::is_aborted` 区分"对端正常结束"与"本端中止"
      */
     http_client_response request_stream(const http_client_request& req, const http_stream_observer& observer,
                                         http_stream_handle* handle = nullptr);
@@ -584,7 +518,6 @@ public:
      * @param observer 响应头与正文片段回调
      * @param handle 可选的取消句柄
      * @return future响应元信息
-     * @warning `handle` 由调用方管理生命周期，future 完成前不得析构
      */
     future<http_client_response> request_stream_async(http_client_request req, const http_stream_observer& observer,
                                                       http_stream_handle* handle = nullptr);
@@ -605,7 +538,7 @@ public:
      * @brief 检查是否已连接
      * @return 已连接返回true
      */
-    NEFORCE_NODISCARD bool is_connected() const noexcept { return client_.is_connected(); }
+    NEFORCE_NODISCARD bool is_connected() const noexcept;
 };
 
 /** @} */ // HTTP

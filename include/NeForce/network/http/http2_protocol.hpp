@@ -5,12 +5,12 @@
  * @file http2_protocol.hpp
  * @brief HTTP/2 协议帧、HPACK 编解码器与流控制
  *
- * 实现 RFC 7540（HTTP/2）帧格式、RFC 7541（HPACK）头部压缩、
- * 流状态机和连接/流级流量控制。
+ * 实现 RFC 7540（HTTP/2）帧格式、RFC 7541（HPACK）头部压缩、流状态机和连接/流级流量控制。
  */
 
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/memory/byte_cursor.hpp"
 #include "NeForce/core/string/string.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -20,22 +20,47 @@ NEFORCE_BEGIN_HTTP__
  * @{
  */
 
-/// @brief HTTP/2 最大帧负载大小（RFC 7540 §4.1）
-NEFORCE_INLINE17 constexpr uint32_t HTTP2_MAX_FRAME_SIZE = 16384;
-/// @brief HPACK 默认动态表大小
-NEFORCE_INLINE17 constexpr uint32_t HTTP2_DEFAULT_HEADER_TABLE_SIZE = 4096;
-/// @brief 默认最大并发流数
-NEFORCE_INLINE17 constexpr uint32_t HTTP2_DEFAULT_MAX_CONCURRENT_STREAMS = 100;
-/// @brief 默认初始流控窗口
-NEFORCE_INLINE17 constexpr uint32_t HTTP2_DEFAULT_INITIAL_WINDOW_SIZE = 65535;
-/// @brief 默认最大头部列表大小
-NEFORCE_INLINE17 constexpr uint32_t HTTP2_DEFAULT_MAX_HEADER_LIST_SIZE = 0xFFFFFFFF;
-/// @brief HPACK 静态表条目数
-NEFORCE_INLINE17 constexpr size_t HPACK_STATIC_TABLE_SIZE = 61;
-/// @brief HTTP/2 客户端连接前言（RFC 7540 §3.5）
-NEFORCE_INLINE17 constexpr string_view HTTP2_CLIENT_PREFACE = "PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n";
+/**
+ * @defgroup HTTP2 HTTP/2
+ * @brief HTTP/2 组件
+ * @{
+ */
 
-class byte_cursor;
+/**
+ * @brief HTTP/2 最大帧负载大小（RFC 7540 §4.1）
+ */
+NEFORCE_INLINE17 constexpr uint32_t http2_max_frame_size = 16384;
+
+/**
+ * @brief HTTP/2 最小 SETTINGS_MAX_FRAME_SIZE（RFC 7540 §6.5.2）
+ */
+NEFORCE_INLINE17 constexpr uint32_t http2_min_max_frame_size = 16384;
+
+/**
+ * @brief HTTP/2 最大 SETTINGS_MAX_FRAME_SIZE（RFC 7540 §6.5.2）
+ */
+NEFORCE_INLINE17 constexpr uint32_t http2_max_max_frame_size = 16777215;
+
+/**
+ * @brief HPACK 默认动态表大小
+ */
+NEFORCE_INLINE17 constexpr uint32_t http2_default_header_table_size = 4096;
+
+/**
+ * @brief 默认初始流控窗口
+ */
+NEFORCE_INLINE17 constexpr uint32_t http2_default_initial_window_size = 65535;
+
+/**
+ * @brief 流控窗口上限（RFC 7540 §6.9.1）
+ */
+NEFORCE_INLINE17 constexpr uint32_t http2_max_window_size = 0x7FFFFFFF;
+
+/**
+ * @brief HTTP/2 客户端连接前言（RFC 7540 §3.5）
+ */
+NEFORCE_INLINE17 constexpr string_view http2_client_preface = "PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n";
+
 
 /**
  * @brief HTTP/2 帧类型（RFC 7540 §6）
@@ -73,6 +98,7 @@ enum class http2_error : uint32_t {
     http_1_1_required = 0xD    ///< 需要 HTTP/1.1
 };
 
+
 /**
  * @brief HTTP/2 SETTINGS 参数标识符（RFC 7540 §6.5.2）
  */
@@ -85,6 +111,61 @@ enum class http2_settings_id : uint16_t {
     max_header_list_size = 0x6,   ///< 最大头部列表大小
 };
 
+/**
+ * @brief HPACK 解码错误类型（RFC 7541 §5、§6）
+ */
+enum class hpack_error : uint8_t {
+    none = 0,                      ///< 无错误
+    invalid_index = 1,             ///< 非法索引
+    integer_overflow = 2,          ///< 整数编码超出 32 位可表示范围
+    truncated = 3,                 ///< 数据不完整
+    table_size_exceeded = 4,       ///< 动态表大小更新超过本端 SETTINGS_HEADER_TABLE_SIZE
+    invalid_table_size_update = 5, ///< 动态表大小更新未出现在头部块开头
+    huffman_invalid = 6,           ///< Huffman 码字非法或超过 30 位
+    huffman_eos = 7,               ///< 出现 Huffman EOS 符号
+    huffman_padding = 8,           ///< Huffman 填充非法
+};
+
+/**
+ * @brief HTTP/2 请求头部语义校验结果（RFC 7540 §8.1.2）
+ */
+enum class http2_header_validation : uint8_t {
+    ok = 0,                          ///< 校验通过
+    missing_method = 1,              ///< 缺少 :method
+    missing_scheme = 2,              ///< 非 CONNECT 请求缺少 :scheme
+    missing_path = 3,                ///< 非 CONNECT 请求缺少或空缺 :path
+    missing_authority = 4,           ///< CONNECT 请求缺少 :authority
+    invalid_pseudo_header = 5,       ///< 伪头非法
+    pseudo_header_after_regular = 6, ///< 伪头出现在普通头之后
+    duplicate_pseudo_header = 7,     ///< 伪头重复
+    uppercase_header_name = 8,       ///< 头名包含大写字母
+    forbidden_connection_header = 9, ///< 出现 HTTP/2 禁止的连接特定头
+    invalid_content_length = 10,     ///< content-length 取值非法
+};
+
+
+/**
+ * @brief HTTP/2 标志位
+ */
+enum class http2_flag : uint8_t {
+    none = 0x0,
+    end_stream = 0x1,
+    end_headers = 0x4,
+    padded = 0x8,
+    priority = 0x20,
+    ack = 0x1
+};
+
+constexpr http2_flag operator|(const http2_flag lhs, const http2_flag rhs) noexcept {
+    return static_cast<http2_flag>(static_cast<uint8_t>(lhs) | static_cast<uint8_t>(rhs));
+}
+
+constexpr http2_flag operator&(const http2_flag lhs, const http2_flag rhs) noexcept {
+    return static_cast<http2_flag>(static_cast<uint8_t>(lhs) & static_cast<uint8_t>(rhs));
+}
+
+
+#pragma pack(push, 1)
 
 /**
  * @struct http2_frame_header
@@ -95,7 +176,6 @@ enum class http2_settings_id : uint16_t {
  * Byte 4:   Flags
  * Byte 5-8: R(1) + Stream Identifier (31-bit big-endian)
  */
-#pragma pack(push, 1)
 struct http2_frame_header {
     uint8_t length_hi = 0;  ///< Length[23:16]
     uint8_t length_mid = 0; ///< Length[15:8]
@@ -130,14 +210,8 @@ struct http2_frame_header {
         sid_lo0 = static_cast<uint8_t>(id & 0xFF);
     }
 };
+
 #pragma pack(pop)
-
-
-NEFORCE_INLINE17 constexpr uint8_t HTTP2_FLAG_END_STREAM = 0x1;
-NEFORCE_INLINE17 constexpr uint8_t HTTP2_FLAG_END_HEADERS = 0x4;
-NEFORCE_INLINE17 constexpr uint8_t HTTP2_FLAG_PADDED = 0x8;
-NEFORCE_INLINE17 constexpr uint8_t HTTP2_FLAG_PRIORITY = 0x20;
-NEFORCE_INLINE17 constexpr uint8_t HTTP2_FLAG_ACK = 0x1;
 
 /**
  * @brief SETTINGS 帧中的单个参数条目
@@ -152,8 +226,19 @@ struct http2_settings_entry {
  */
 struct http2_priority {
     uint32_t stream_dependency; ///< 依赖的流 ID（0 表示根）
-    uint8_t weight;             ///< 权重（1-256）
+    uint8_t weight;             ///< 权重编码值
     bool exclusive;             ///< 是否为独占依赖
+};
+
+/**
+ * @struct http2_headers_payload
+ * @brief 剥离 PADDED 与 PRIORITY 字段后的 HEADERS 负载
+ */
+struct http2_headers_payload {
+    byte_vector header_block;  ///< 头部块片段
+    uint8_t pad_length = 0;    ///< 填充长度
+    bool has_priority = false; ///< 是否携带优先级字段
+    http2_priority priority;   ///< 解析出的优先级信息
 };
 
 /**
@@ -199,7 +284,7 @@ struct http2_settings_frame {
  * @brief PING 帧（RFC 7540 §6.7）
  */
 struct http2_ping_frame {
-    uint64_t opaque_data; ///< 不透明数据（回显）
+    uint64_t opaque_data; ///< 不透明数据
     bool ack = false;     ///< 是否为确认帧
 };
 
@@ -216,7 +301,7 @@ struct http2_goaway_frame {
  * @brief WINDOW_UPDATE 帧（RFC 7540 §6.9）
  */
 struct http2_window_update_frame {
-    uint32_t stream_id;             ///< 流 ID（0 表示连接级）
+    uint32_t stream_id;             ///< 流 ID
     uint32_t window_size_increment; ///< 窗口增量
 };
 
@@ -224,7 +309,7 @@ struct http2_window_update_frame {
  * @brief PUSH_PROMISE 帧（RFC 7540 §6.6）
  */
 struct http2_push_promise_frame {
-    uint32_t stream_id;          ///< 关联的流 ID（父流）
+    uint32_t stream_id;          ///< 关联的流 ID
     uint32_t promised_stream_id; ///< 服务器承诺的新流 ID（必须为偶数）
     byte_vector header_block;    ///< 请求头部块
     uint8_t pad_length = 0;      ///< 填充长度
@@ -241,20 +326,49 @@ struct http2_continuation_frame {
 };
 
 /**
- * @brief HPACK 头部字段（名值对）
+ * @brief HPACK 头部字段
  */
 struct hpack_header_field {
-    string name;  ///< 头部名称（小写）
+    string name;  ///< 头部名称
     string value; ///< 头部值
 };
+
+/**
+ * @struct http2_request_head_info
+ * @brief 请求头部中与消息体定界相关的信息
+ */
+struct http2_request_head_info {
+    bool has_content_length = false; ///< 是否声明了 content-length
+    uint64_t content_length = 0;     ///< content-length 取值
+};
+
+
+/**
+ * @brief 校验 HTTP/2 请求头部语义（RFC 7540 §8.1.2）
+ * @param headers 解码后的头部字段列表
+ * @param info 输出与 content-length 相关的信息
+ * @return 校验结果，ok 表示合法
+ *
+ * 校验内容包括：
+ *
+ * 伪头必须位于普通头之前、伪头不得重复、头名必须小写、
+ * :method 必须存在、非 CONNECT 请求必须有 :scheme 与 :path、CONNECT 请求必须有 :authority、
+ * 禁止 connection/keep-alive/proxy-connection/transfer-encoding/upgrade 头，并解析 content-length。
+ */
+NEFORCE_API http2_header_validation http2_validate_request_headers(const vector<hpack_header_field>& headers,
+                                                                   http2_request_head_info& info);
+
+/**
+ * @brief 校验 SETTINGS 帧条目的取值（RFC 7540 §6.5.2）
+ * @param entries SETTINGS 条目列表
+ * @return 应发送的错误码，全部合法时返回 http2_error::no_error
+ */
+NEFORCE_API http2_error http2_validate_settings(const vector<http2_settings_entry>& entries);
 
 
 /**
  * @class hpack_encoder
  * @brief HPACK 头部编码器（RFC 7541）
- *
- * 将 HTTP/2 头部字段列表编码为 HPACK 格式的字节块，
- * 支持静态表和动态表的索引优化。
  */
 class NEFORCE_API hpack_encoder {
 private:
@@ -265,12 +379,10 @@ private:
         size_t value_len;
     };
 
-    /// @brief 动态表最大大小（由 SETTINGS 帧协商）
-    uint32_t max_table_size_;
-    /// @brief 当前动态表占用大小
-    uint32_t current_table_size_ = 0;
-    /// @brief 动态表条目列表
-    vector<table_entry> dynamic_table_;
+    uint32_t max_table_size_;                ///< 动态表最大大小
+    uint32_t current_table_size_ = 0;        ///< 当前动态表占用大小
+    vector<table_entry> dynamic_table_;      ///< 动态表条目列表
+    bool pending_table_size_update_ = false; ///< 是否需要在下一个头部块开头发送动态表大小更新
 
     void add_to_dynamic_table(const string& name, const string& value);
     void evict_for_size(uint32_t needed);
@@ -278,25 +390,46 @@ private:
     NEFORCE_NODISCARD int32_t find_name_in_tables(const string& name) const;
 
 public:
-    explicit hpack_encoder(uint32_t max_table_size = HTTP2_DEFAULT_HEADER_TABLE_SIZE);
+    explicit hpack_encoder(uint32_t max_table_size = http2_default_header_table_size);
 
+    /**
+     * @brief 编码一组头部字段
+     * @param headers 头部字段列表
+     * @return HPACK 编码后的头部块
+     */
     byte_vector encode(const vector<hpack_header_field>& headers);
 
+    /**
+     * @brief 设置动态表最大大小，对端 SETTINGS_HEADER_TABLE_SIZE
+     * @param size 新的最大大小
+     */
     void set_max_table_size(uint32_t size);
+
+    /**
+     * @brief 获取当前动态表最大大小
+     */
     NEFORCE_NODISCARD uint32_t max_table_size() const noexcept { return max_table_size_; }
+
+    /**
+     * @brief 获取当前动态表条目数
+     */
     NEFORCE_NODISCARD size_t table_size() const noexcept { return dynamic_table_.size(); }
+
+    /**
+     * @brief 获取当前动态表占用字节数
+     */
+    NEFORCE_NODISCARD uint32_t current_table_size() const noexcept { return current_table_size_; }
 };
 
 /**
  * @class hpack_decoder
  * @brief HPACK 头部解码器（RFC 7541）
- *
- * 将 HPACK 编码的字节块解码为 HTTP/2 头部字段列表。
- * 支持增量解码和回调模式。
  */
 class NEFORCE_API hpack_decoder {
 public:
-    /// @brief 解码回调：void(const string& name, const string& value)
+    /**
+     * @brief 解码回调
+     */
     using header_callback = function<void(const string& name, const string& value)>;
 
 private:
@@ -307,47 +440,89 @@ private:
         size_t value_len;
     };
 
-    /// @brief 动态表最大大小
-    uint32_t max_table_size_;
-    /// @brief 当前动态表占用大小
-    uint32_t current_table_size_ = 0;
-    /// @brief 动态表条目列表
-    vector<table_entry> dynamic_table_;
+    uint32_t max_table_size_;               ///< 动态表当前最大大小
+    uint32_t max_allowed_table_size_;       ///< 本端允许的最大动态表大小
+    uint32_t current_table_size_ = 0;       ///< 当前动态表占用大小
+    vector<table_entry> dynamic_table_;     ///< 动态表条目列表
+    hpack_error error_ = hpack_error::none; ///< 最近一次解码错误
 
     void add_to_dynamic_table(const string& name, const string& value);
     void evict_for_size(uint32_t needed);
+    NEFORCE_NODISCARD bool resolve_index(uint32_t index, string& name, string& value);
+    bool decode_impl(byte_cursor& cur, vector<hpack_header_field>* fields, const header_callback* cb);
 
 public:
-    explicit hpack_decoder(uint32_t max_table_size = HTTP2_DEFAULT_HEADER_TABLE_SIZE);
+    explicit hpack_decoder(uint32_t max_table_size = http2_default_header_table_size);
 
+    /**
+     * @brief 解码一个完整头部块
+     * @param data 头部块字节
+     * @param len 字节数
+     * @return 成功解码的头部字段，失败时返回已解析出的前缀并置错误状态
+     */
     vector<hpack_header_field> decode(const byte_t* data, size_t len);
+
+    /**
+     * @brief 解码一个完整头部块并返回错误码
+     * @param data 头部块字节
+     * @param len 字节数
+     * @param out 输出头部字段
+     * @param error 输出错误码，成功时为 hpack_error::none
+     * @return 解码成功返回 true
+     */
+    bool decode(const byte_t* data, size_t len, vector<hpack_header_field>& out, hpack_error& error);
+
+    /**
+     * @brief 设置本端允许的动态表最大大小
+     * @param size 新的最大大小
+     */
     void set_max_table_size(uint32_t size);
 
-    void decode_incremental(byte_cursor& cur, header_callback cb);
+    /**
+     * @brief 获取本端允许的动态表最大大小
+     */
+    NEFORCE_NODISCARD uint32_t max_table_size() const noexcept;
+
+    /**
+     * @brief 获取动态表条目数
+     */
+    NEFORCE_NODISCARD size_t table_size() const noexcept;
+
+    /**
+     * @brief 获取动态表占用字节数
+     */
+    NEFORCE_NODISCARD uint32_t current_table_size() const noexcept;
+
+    /**
+     * @brief 最近一次解码是否失败
+     */
+    NEFORCE_NODISCARD bool has_error() const noexcept;
+
+    /**
+     * @brief 获取最近一次解码错误
+     */
+    NEFORCE_NODISCARD hpack_error error() const noexcept;
+
+    /**
+     * @brief 清除错误状态
+     */
+    void reset_error() noexcept;
 };
 
 
 /**
  * @class http2_framer
  * @brief HTTP/2 帧编解码器
- *
- * 负责 HTTP/2 帧的编码和字节流解析。
- * 支持不完整帧的缓冲和回调式解码。
  */
 class NEFORCE_API http2_framer {
 public:
-    using frame_callback =
-            function<void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const byte_t* payload, size_t len)>;
+    using frame_callback = function<void(http2_frame_type type, http2_flag flags, uint32_t stream_id,
+                                         const byte_t* payload, size_t len)>;
 
 private:
-    /// @brief 不完整帧的缓冲数据
-    byte_vector partial_buffer_;
-    /// @brief 当前帧期望的负载长度
-    size_t expected_length_ = 0;
-    /// @brief 当前正在解析的帧头
-    http2_frame_header current_header_{};
-    /// @brief 是否正在读取帧头（9 字节）
-    bool reading_header_ = true;
+    byte_vector partial_buffer_;                     ///< 不完整帧的缓冲数据
+    uint32_t max_frame_size_ = http2_max_frame_size; ///< 本端允许的最大帧负载大小
+    http2_error error_ = http2_error::no_error;      ///< 最近一次解析错误
 
 public:
     static byte_vector encode_data_frame(const http2_data_frame& frame);
@@ -360,6 +535,64 @@ public:
     static byte_vector encode_window_update_frame(const http2_window_update_frame& frame);
     static byte_vector encode_continuation_frame(const http2_continuation_frame& frame);
 
+    /**
+     * @brief 解析 HEADERS/PUSH_PROMISE 负载中的 PADDED 与 PRIORITY 字段
+     * @param flags 帧标志
+     * @param payload 帧负载
+     * @param len 负载长度
+     * @param out 输出剥离后的头部块与优先级信息
+     * @param error 失败时输出错误码
+     * @return 解析成功返回 true
+     */
+    static bool parse_headers_payload(http2_flag flags, const byte_t* payload, size_t len, http2_headers_payload& out,
+                                      http2_error& error);
+
+    /**
+     * @brief 解析 DATA 负载并剥离填充
+     * @param flags 帧标志
+     * @param payload 帧负载
+     * @param len 负载长度
+     * @param data 输出剥离填充后的数据
+     * @param pad_length 输出填充长度
+     * @param error 失败时输出错误码
+     * @return 解析成功返回 true
+     * @note 调用方应按整个负载长度记账
+     */
+    static bool parse_data_payload(http2_flag flags, const byte_t* payload, size_t len, byte_vector& data,
+                                   uint8_t& pad_length, http2_error& error);
+
+    /**
+     * @brief 设置本端允许接收的最大帧负载大小
+     * @param size SETTINGS_MAX_FRAME_SIZE，超范围时按 RFC 取值范围截断
+     */
+    void set_max_frame_size(uint32_t size) noexcept;
+
+    /**
+     * @brief 获取本端允许接收的最大帧负载大小
+     */
+    NEFORCE_NODISCARD uint32_t max_frame_size() const noexcept;
+
+    /**
+     * @brief 最近一次解码是否失败
+     */
+    NEFORCE_NODISCARD bool has_error() const noexcept;
+
+    /**
+     * @brief 获取最近一次解码错误码
+     */
+    NEFORCE_NODISCARD http2_error error() const noexcept;
+
+    /**
+     * @brief 清除解码错误状态
+     */
+    void reset_error() noexcept;
+
+    /**
+     * @brief 解码字节流并回调每个完整帧
+     * @param data 新到达的字节
+     * @param len 字节数
+     * @param cb 帧回调
+     */
     void decode_frames(const byte_t* data, size_t len, frame_callback cb);
 };
 
@@ -380,82 +613,103 @@ enum class http2_stream_state {
 /**
  * @class http2_stream
  * @brief HTTP/2 流状态机
- *
- * 追踪单个 HTTP/2 流的生命周期状态和流控窗口。
  */
 class NEFORCE_API http2_stream {
 public:
-    explicit http2_stream(uint32_t stream_id);
+    explicit http2_stream(uint32_t stream_id) noexcept;
 
-    NEFORCE_NODISCARD uint32_t id() const noexcept { return stream_id_; }
-    NEFORCE_NODISCARD http2_stream_state state() const noexcept { return state_; }
+    NEFORCE_NODISCARD uint32_t id() const noexcept;
+    NEFORCE_NODISCARD http2_stream_state state() const noexcept;
 
-    NEFORCE_NODISCARD bool can_send_headers() const;
-    NEFORCE_NODISCARD bool can_send_data() const;
-    NEFORCE_NODISCARD bool can_receive() const;
-    NEFORCE_NODISCARD bool is_closed() const noexcept { return state_ == http2_stream_state::closed; }
+    NEFORCE_NODISCARD bool can_send_headers() const noexcept;
+    NEFORCE_NODISCARD bool can_send_data() const noexcept;
+    NEFORCE_NODISCARD bool can_receive() const noexcept;
+    NEFORCE_NODISCARD bool is_closed() const noexcept;
 
-    void on_send_headers(bool end_stream);
-    void on_send_data(bool end_stream);
-    void on_receive_headers(bool end_stream);
-    void on_receive_data(bool end_stream);
-    void on_send_rst_stream();
-    void on_receive_rst_stream();
-    void close();
+    void on_send_headers(bool end_stream) noexcept;
+    void on_send_data(bool end_stream) noexcept;
+    void on_receive_headers(bool end_stream) noexcept;
+    void on_receive_data(bool end_stream) noexcept;
+    void on_send_rst_stream() noexcept;
+    void on_receive_rst_stream() noexcept;
+    void close() noexcept;
 
-    NEFORCE_NODISCARD uint32_t local_window() const noexcept { return local_window_; }
-    NEFORCE_NODISCARD uint32_t remote_window() const noexcept { return remote_window_; }
-    void consume_local_window(uint32_t amount);
-    void consume_remote_window(uint32_t amount);
-    void add_local_window(uint32_t amount);
-    void add_remote_window(uint32_t amount);
+    NEFORCE_NODISCARD uint32_t local_window() const noexcept;
+    NEFORCE_NODISCARD uint32_t remote_window() const noexcept;
+    void consume_local_window(uint32_t amount) noexcept;
+    void consume_remote_window(uint32_t amount) noexcept;
+    void add_local_window(uint32_t amount) noexcept;
+    void add_remote_window(uint32_t amount) noexcept;
 
 private:
-    /// @brief 流 ID
-    uint32_t stream_id_;
-    /// @brief 当前流状态
-    http2_stream_state state_ = http2_stream_state::idle;
-    /// @brief 本地流控窗口
-    uint32_t local_window_ = HTTP2_DEFAULT_INITIAL_WINDOW_SIZE;
-    /// @brief 远端流控窗口
-    uint32_t remote_window_ = HTTP2_DEFAULT_INITIAL_WINDOW_SIZE;
+    uint32_t stream_id_;                                         ///< 流 ID
+    http2_stream_state state_ = http2_stream_state::idle;        /// < 当前流状态
+    uint32_t local_window_ = http2_default_initial_window_size;  ///< 本地流控窗口
+    uint32_t remote_window_ = http2_default_initial_window_size; ///< 远端流控窗口
 };
 
 /**
  * @class http2_flow_control
  * @brief HTTP/2 流量控制器
- *
- * 管理连接级和流级的发送窗口。
- * WINDOW_UPDATE 帧增加窗口，DATA 发送消费窗口。
+ * @note 连接分别持有发送方向与接收方向的实例，二者不得共用
  */
 class NEFORCE_API http2_flow_control {
 public:
-    explicit http2_flow_control(uint32_t initial_window = HTTP2_DEFAULT_INITIAL_WINDOW_SIZE);
+    explicit http2_flow_control(uint32_t initial_window = http2_default_initial_window_size);
 
-    void set_initial_window(uint32_t size);
+    /**
+     * @brief 设置新流的初始窗口
+     * @param size 新的初始窗口大小
+     * @return 调整成功返回 true，既有流窗口加上差值后超过 2^31-1 时返回 false
+     */
+    bool set_initial_window(uint32_t size) noexcept;
 
+    /**
+     * @brief 检查当前窗口是否允许发送指定字节数
+     * @param stream_id 流 ID
+     * @param amount 字节数
+     * @return 连接级与流级窗口均足够返回 true
+     */
     NEFORCE_NODISCARD bool can_send(uint32_t stream_id, uint32_t amount) const;
-    void consume(uint32_t stream_id, uint32_t amount);
-    void add_window(uint32_t stream_id, uint32_t amount);
+
+    /**
+     * @brief 消费窗口
+     * @param stream_id 流 ID
+     * @param amount 字节数
+     * @return 成功返回 true，窗口不足时返回 false
+     */
+    bool consume(uint32_t stream_id, uint32_t amount);
+
+    /**
+     * @brief 增加窗口 WINDOW_UPDATE
+     * @param stream_id 流 ID
+     * @param amount 增量
+     * @return 成功返回 true，增量为 0 或结果超过 2^31-1 时返回 false
+     */
+    bool add_window(uint32_t stream_id, uint32_t amount);
+
+    /**
+     * @brief 获取流级可用窗口
+     * @param stream_id 流 ID
+     * @return 可发送字节数，窗口为负时返回 0
+     */
     NEFORCE_NODISCARD uint32_t window(uint32_t stream_id) const;
-    NEFORCE_NODISCARD uint32_t connection_window() const noexcept { return connection_window_; }
+
+    /**
+     * @brief 获取连接级流控窗口
+     */
+    NEFORCE_NODISCARD uint32_t connection_window() const noexcept;
 
 private:
-    /// @brief 新流的初始窗口大小
-    uint32_t initial_window_;
-    /// @brief 连接级流控窗口
-    uint32_t connection_window_;
-    /// @brief 流 ID → 流级窗口映射
-    flat_unordered_map<uint32_t, uint32_t> stream_windows_;
+    uint32_t initial_window_;                              ///< 新流的初始窗口大小
+    uint32_t connection_window_;                           ///< 连接级流控窗口
+    flat_unordered_map<uint32_t, int64_t> stream_windows_; ///< 流 ID 到流级窗口映射
 };
 
 
 /**
  * @class http2_settings
  * @brief HTTP/2 连接设置管理器
- *
- * 维护本地和远端 SETTINGS 参数值。
- * 支持默认值和远端参数应用时的范围校验。
  */
 class NEFORCE_API http2_settings {
 public:
@@ -473,12 +727,13 @@ public:
 
     void apply_remote_settings(const http2_settings_frame& frame);
 
-    static http2_settings defaults() { return {}; }
+    static http2_settings defaults();
 
 private:
-    /// @brief SETTINGS 参数映射（id → value）
-    flat_unordered_map<uint16_t, uint32_t> params_;
+    flat_unordered_map<uint16_t, uint32_t> params_; ///< SETTINGS 参数映射
 };
+
+/** @} */ // HTTP2
 
 /** @} */ // HTTP
 

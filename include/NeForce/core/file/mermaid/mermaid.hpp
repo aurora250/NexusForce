@@ -6,7 +6,7 @@
  * @brief Mermaid 源码到字符图的渲染
  *
  * 把 Mermaid 的 flowchart、sequenceDiagram、stateDiagram-v2、classDiagram、erDiagram、gitGraph、pie、
- * mindmap、timeline、gantt、journey、quadrantChart 与 requirementDiagram 子集渲染为终端友好的 Unicode字符图。
+ * mindmap、timeline、gantt、journey、quadrantChart 与 requirementDiagram 子集渲染为终端友好的 Unicode 字符图。
  * 结果同时提供每行的角色分段，便于调用方按 border / text / edge / edge_label / title 着色。
  */
 
@@ -15,7 +15,8 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
- * @addtogroup Core Core
+ * @defgroup Mermaid Mermaid
+ * @brief Mermaid Unicode 渲染
  * @{
  */
 
@@ -62,7 +63,7 @@ struct mermaid_art {
  */
 NEFORCE_API optional<mermaid_art> render_mermaid(string_view source);
 
-/** @} */ // TUI
+/** @} */ // Mermaid
 
 NEFORCE_END_NAMESPACE__
 #endif // NEFORCE_CORE_FILE_MERMAID_HPP__

@@ -213,7 +213,17 @@
 - 新增指令集检测：`NEFORCE_SIMD_SVE` / `SVE2`、`NEFORCE_SIMD_RVV`、`NEFORCE_SIMD_LSX` / `LASX`
 - 新增内置正则引擎：递归下降解析器、字节码编译器与显式栈回溯虚拟机，支持惰性/占有量词、原子组、前向与后向断言、反向引用、递归 `(?R)`/`(?N)`、`(?|)` 分支重置、内联选项、`\p{...}` 与 `\X`；编译错误以 `regex_exception` 报告并按 `match_limit` 语义限制回溯步数
 
+### ⚠️ Breaking Changes
+
+- HTTP：移除已弃用/仅兼容的 API：`http_status::use_proxy`（305，RFC 9110 已废弃）、`parse_ranges()`（改用 `parse_ranges_ex()`）、`multipart_parser::parse(body, boundary)` 与宽容版 `extract_boundary()`（改用带 `multipart_error` 的严格重载）、`load_balancer::select_backend()` 及裸指针 `release_backend()` / `mark_failure()`（改用 `acquire_backend()` 返回的 `shared_ptr`）
+- HTTP：`radix_router.hpp` 与 `chunked_reader.hpp` 从公共 include 下移到 `src/network/http`；`http_router` 不再暴露 `route_trie` 实现，改为前置声明 + `shared_ptr` 私有成员
+
 ### 🔧 Improvements
+
+- HTTP：客户端 HTTPS 代理实现 CONNECT + TLS-in-TLS：向代理发送 CONNECT、校验 2xx，再通过 `tcp_client_base::upgrade_to_ssl()` 在已连接 socket 上完成目标 SNI/证书校验与握手；同一代理隧道按目标 origin 复用
+- HTTP：服务端 CONNECT 增加目标白名单（`connect_allowlist`，空表拒绝）、IPv6 authority-form 解析、双向 half-close 传播与 60s 空闲超时
+- HTTP：新增 `NexusForceHttpInteropTest`，用 `process` 驱动 `curl`/Python 进程验证 HTTP/1.1、CONNECT 隧道与 TLS-in-TLS 的真实进程间通信
+- HTTP/2/WebSocket/gRPC 测试补强：新增 HTTP/2 空 POST 分派、DATA 先于 HEADERS、并发流上限、gRPC timeout/process_unary 单元用例；新增 WebSocket 真实 socket 握手、子协议、分片、Ping/Pong、Close、非法握手与未掩码帧集成用例；新增 HTTP/2 连接 + 路由 + gRPC trailers 的组件集成用例
 
 - `task::operator co_await()` 同时支持左值/右值任务，完成与挂起注册在同一互斥下握手，消除完成竞态
 - `task` 的冷任务在 `co_await` 时内联启动到首个挂起点，`spawn` 仍保持内联首发语义
@@ -503,6 +513,19 @@
 
 ### 🐛 Bug Fixes
 
+- HTTP：multipart 严格解析在空正文时返回 `malformed_body`，不再静默成功
+- HTTP：修正集成测试中把 `sizeof(buffer)` 误传给 `tcp_socket::receive()` 的 `flags` 参数问题
+
+- HTTP：请求头字段名改为大小写不敏感查找/覆盖（RFC 9110 §5.1），并严格校验请求行、token、obs-fold、冒号前空白、重复 Host/Content-Length 与百分号编码路径分隔符
+- HTTP：响应补发 `Date`；修正未知状态码被伪造成同类首码的回退；补全 IANA 常用状态码与 `http_key` 常量
+- HTTP：`Transfer-Encoding` 与 `Content-Length` 并存一律 400；chunked 解析改为严格状态机，支持 Trailer，修复正文含 `0\r\n\r\n` 被截断/带 Trailer 挂起
+- HTTP：客户端跳过 1xx 中间响应、正确处理 `Content-Length: 0`、拒绝 TE+CL、重定向仅跟随 301/302/303/307/308 并跨源剥离凭证、修正 Cookie Domain/Path/Max-Age 与 IP SNI
+- HTTP：会话表改为共享所有权，修复并发清理导致的 use-after-free；未命中客户端会话 ID 时改用服务端新 ID，`regenerate_session()` 原子换键
+- HTTP：会话 Cookie 的 Secure/SameSite 改由传输层 `secure_transport` 判定；XFF 默认不信任，`trust_proxy_headers` 显式开启
+- HTTP：CORS 修正 `*` 与 credentials 非法组合、预检方法/头校验、Vary 追加；HSTS 仅 HTTPS 下发并校验 preload；限流直连不再绕过
+- HTTP：缓存键纳入 query，修正 LRU 并发写、Authorization/Set-Cookie 缓存、Age 与 If-None-Match 弱比较
+- HTTP：Range 区分非法/不可满足，多范围中部分可满足时返回可满足段，multipart 每段带正确总长度；压缩按 q 排序、deflate 使用 zlib 包装、跳过 206/已有编码
+- HTTP：WebSocket/HTTP/2/反向代理与 multipart 的多项协议严格性修复（详见各组件注释）
 - 修复有界重复的空迭代不回退，可选副本原先只检查是否消耗了字符，空迭代会继续走后续副本，导致 `(?:^|.){0,3}` 与 `(?:^|.){0,}` 给出不同匹配。现在每个可选副本带进度守卫，空迭代直接结束整个重复，`(?:^|.){0,3}\B` 对 `aa-` 与无界形式一致地匹配 `aa-`，而 `(?:x|){3}` 对空串仍匹配空串
 - 修复 `\X` 未按 GB12/GB13 合并区域指示符对，国旗等 RI 对原先被拆成两个字形簇
 - 修复 `ALLOW_EMPTY_CLASS` 下 `[]` 不能立即闭合导致 `[]*` 报「缺少 ]」：开启该选项时首字符 `]` 直接结束空字符类，未开启时行为不变

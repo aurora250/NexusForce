@@ -1,3 +1,4 @@
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
@@ -9,6 +10,35 @@
 #include <NeForce/network/util/url.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
+
+namespace {
+    void set_internal_error(http_response& response) {
+        response.status = http_status::internal_server_error;
+        response.status_message = "Internal Server Error";
+        response.set_content_type(http_content::PLAIN_TEXT());
+        response.body = "Internal Server Error";
+    }
+
+    void clear_cors_headers(http_response& response) {
+        for (auto it = response.headers.begin(); it != response.headers.end();) {
+            if (it->first.starts_with("Access-Control-") || it->first.starts_with("access-control-")) {
+                it = response.headers.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
+
+    void append_vary(http_response& response, const string_view token) {
+        const auto vary = response.header(http_key::Vary());
+        if (vary.empty()) {
+            response.set_header(http_key::Vary(), string(token));
+        } else if (!http_header_list_contains(vary, token)) {
+            response.set_header(http_key::Vary(), string(vary) + ", " + string(token));
+        }
+    }
+} // namespace
+
 
 void http_filter_chain::add_filter(unique_ptr<http_filter> filter) {
     if (filter) {
@@ -31,6 +61,31 @@ void http_filter_chain::clear() noexcept {
     filters_.clear();
 }
 
+size_t http_filter_chain::size() const noexcept { return filters_.size(); }
+
+bool http_filter_chain::empty() const noexcept { return filters_.empty(); }
+
+void http_filter_chain::handle_exception(http_request& request, http_response& response, const exception& e) {
+    if (exception_handler_) {
+        exception_handler_(request, response, e);
+        return;
+    }
+    set_internal_error(response);
+}
+
+void http_filter_chain::handle_unknown_exception(http_request& request, http_response& response) {
+    if (exception_handler_) {
+        try {
+            exception_handler_(request, response, value_exception("Filter raised an unknown exception."));
+            return;
+        } catch (...) {
+            set_internal_error(response);
+            return;
+        }
+    }
+    set_internal_error(response);
+}
+
 bool http_filter_chain::execute_pre_filters(http_request& request, http_response& response) {
     for (const auto& entry: filters_) {
         if (!entry.filter) {
@@ -42,10 +97,10 @@ bool http_filter_chain::execute_pre_filters(http_request& request, http_response
                 return false;
             }
         } catch (const exception& e) {
-            println("[ERROR] Pre-filter '", entry.filter->name(), "' failed: ", e.what());
+            handle_exception(request, response, e);
             return false;
         } catch (...) {
-            println("[ERROR] Pre-filter '", entry.filter->name(), "' failed with unknown error");
+            handle_unknown_exception(request, response);
             return false;
         }
     }
@@ -53,7 +108,7 @@ bool http_filter_chain::execute_pre_filters(http_request& request, http_response
 }
 
 void http_filter_chain::execute_post_filters(http_request& request, http_response& response) {
-    // NOLINTNEXTLINE(modernize-loop-convert)
+    // Reverse registration order so the first installed filter observes the final response (security headers, logging, ...).
     for (auto it = filters_.rbegin(); it != filters_.rend(); ++it) {
         if (!it->filter) {
             continue;
@@ -62,12 +117,14 @@ void http_filter_chain::execute_post_filters(http_request& request, http_respons
         try {
             it->filter->post_filter(request, response);
         } catch (const exception& e) {
-            println("[ERROR] Post-filter '", it->filter->name(), "' failed: ", e.what());
+            handle_exception(request, response, e);
         } catch (...) {
-            println("[ERROR] Post-filter '", it->filter->name(), "' failed with unknown error");
+            handle_unknown_exception(request, response);
         }
     }
 }
+
+void http_filter_chain::set_exception_handler(exception_handler_t handler) { exception_handler_ = move(handler); }
 
 void http_filter_chain::execute_filters(http_request& request, http_response& response) {
     for (const auto& entry: filters_) {
@@ -78,9 +135,9 @@ void http_filter_chain::execute_filters(http_request& request, http_response& re
         try {
             entry.filter->do_filter(request, response);
         } catch (const exception& e) {
-            println("[ERROR] Filter '", entry.filter->name(), "' failed: ", e.what());
+            handle_exception(request, response, e);
         } catch (...) {
-            println("[ERROR] Filter '", entry.filter->name(), "' failed with unknown error");
+            handle_unknown_exception(request, response);
         }
     }
 }
@@ -90,6 +147,7 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
     const auto* filters = &filters_;
 
     struct chain_state : enable_shared_from_this<chain_state> {
+        http_filter_chain* owner = nullptr;
         const vector<filter_entry>* filters;
         size_t index = 0;
         http_request* request_raw = nullptr;
@@ -100,7 +158,7 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
         shared_ptr<http_context> ctx_own;
         function<void(bool)> next;
         bool migrated = false;
-        bool finished = false;
+        atomic<bool> finished{false};
 
         http_request& req() { return migrated ? *request_own : *request_raw; }
         http_response& res() { return migrated ? *response_own : *response_raw; }
@@ -117,10 +175,9 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
         }
 
         void finish(const bool ok) {
-            if (finished) {
+            if (finished.exchange(true)) {
                 return;
             }
-            finished = true;
             if (migrated) {
                 *request_raw = move(*request_own);
                 *response_raw = move(*response_own);
@@ -146,8 +203,13 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
             if (af != nullptr) {
                 ensure_ownership();
                 auto self = shared_from_this();
+                // One-shot guard: a filter that invokes next more than once must not advance the chain twice.
+                auto answered = make_shared<atomic<bool>>(false);
                 try {
-                    af->pre_filter_async(req(), res(), c(), [self](bool ok) {
+                    af->pre_filter_async(req(), res(), c(), [self, answered](bool ok) {
+                        if (answered->exchange(true)) {
+                            return;
+                        }
                         if (self->finished) {
                             return;
                         }
@@ -157,7 +219,11 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
                             self->finish(false);
                         }
                     });
+                } catch (const exception& e) {
+                    owner->handle_exception(req(), res(), e);
+                    finish(false);
                 } catch (...) {
+                    owner->handle_unknown_exception(req(), res());
                     finish(false);
                 }
             } else {
@@ -166,7 +232,12 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
                         finish(false);
                         return;
                     }
+                } catch (const exception& e) {
+                    owner->handle_exception(req(), res(), e);
+                    finish(false);
+                    return;
                 } catch (...) {
+                    owner->handle_unknown_exception(req(), res());
                     finish(false);
                     return;
                 }
@@ -176,6 +247,7 @@ void http_filter_chain::execute_pre_filters_async(http_request& request, http_re
     };
 
     const auto state = make_shared<chain_state>();
+    state->owner = this;
     state->filters = filters;
     state->request_raw = &request;
     state->response_raw = &response;
@@ -189,6 +261,7 @@ void http_filter_chain::execute_post_filters_async(http_request& request, http_r
     const auto* filters = &filters_;
 
     struct chain_state : enable_shared_from_this<chain_state> {
+        http_filter_chain* owner = nullptr;
         const vector<filter_entry>* filters;
         size_t index = 0;
         http_request* request_raw = nullptr;
@@ -199,7 +272,7 @@ void http_filter_chain::execute_post_filters_async(http_request& request, http_r
         shared_ptr<http_context> ctx_own;
         function<void()> next;
         bool migrated = false;
-        bool finished = false;
+        atomic<bool> finished{false};
 
         http_request& req() { return migrated ? *request_own : *request_raw; }
         http_response& res() { return migrated ? *response_own : *response_raw; }
@@ -216,10 +289,9 @@ void http_filter_chain::execute_post_filters_async(http_request& request, http_r
         }
 
         void finish() {
-            if (finished) {
+            if (finished.exchange(true)) {
                 return;
             }
-            finished = true;
             if (migrated) {
                 *request_raw = move(*request_own);
                 *response_raw = move(*response_own);
@@ -232,11 +304,12 @@ void http_filter_chain::execute_post_filters_async(http_request& request, http_r
             if (finished) {
                 return;
             }
-            if (index >= filters->size()) {
+            if (index == 0) {
                 finish();
                 return;
             }
-            const auto& entry = (*filters)[index++];
+            // Reverse order, matching the synchronous post filter path.
+            const auto& entry = (*filters)[--index];
             if (!entry.filter) {
                 run_next();
                 return;
@@ -245,21 +318,30 @@ void http_filter_chain::execute_post_filters_async(http_request& request, http_r
             if (af != nullptr) {
                 ensure_ownership();
                 auto self = shared_from_this();
+                auto answered = make_shared<atomic<bool>>(false);
                 try {
-                    af->post_filter_async(req(), res(), c(), [self](bool) {
+                    af->post_filter_async(req(), res(), c(), [self, answered](bool /*ok*/) {
+                        if (answered->exchange(true)) {
+                            return;
+                        }
                         if (!self->finished) {
                             self->run_next();
                         }
                     });
+                } catch (const exception& e) {
+                    owner->handle_exception(req(), res(), e);
+                    run_next();
                 } catch (...) {
+                    owner->handle_unknown_exception(req(), res());
                     run_next();
                 }
             } else {
                 try {
                     entry.filter->post_filter(req(), res());
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
                 } catch (const exception& e) {
-                    NEFORCE_REPORT_EXCEPTION(e);
+                    owner->handle_exception(req(), res(), e);
+                } catch (...) {
+                    owner->handle_unknown_exception(req(), res());
                 }
                 run_next();
             }
@@ -267,7 +349,9 @@ void http_filter_chain::execute_post_filters_async(http_request& request, http_r
     };
 
     const auto state = make_shared<chain_state>();
+    state->owner = this;
     state->filters = filters;
+    state->index = filters->size();
     state->request_raw = &request;
     state->response_raw = &response;
     state->ctx_raw = &ctx;
@@ -280,31 +364,78 @@ bool cors_filter::pre_filter(http_request& request, http_response& response) {
         return true;
     }
 
-    const auto origin = request.header("Origin");
+    const auto origin = request.header(http_key::Origin());
     if (origin.empty()) {
         return true;
     }
 
-    if (allowed_origins != "*" && allowed_origins != origin) {
+    const bool wildcard = allowed_origins == "*";
+    const bool origin_allowed = wildcard || http_header_list_contains(allowed_origins.view(), origin);
+    if (!origin_allowed) {
+        // Not a CORS request we serve: leave the response without CORS headers.
         return true;
     }
 
-    response.headers[http_key::Access_Control_Allow_Origin()] = allowed_origins;
-    // 反射非通配符 origin 时需添加 Vary: Origin（W3C Fetch 规范）
-    if (allowed_origins != "*") {
-        response.headers["Vary"] = "Origin";
+    const string_view requested_method = request.header(http_key::Access_Control_Request_Method());
+    const bool is_preflight = request.method.is_options() && !requested_method.empty();
+
+    if (is_preflight) {
+        const string allowed_method_list = allowed_methods.to_string();
+        if (!http_header_list_contains(allowed_method_list.view(), requested_method)) {
+            clear_cors_headers(response);
+            response.status = http_status::forbidden;
+            response.status_message = "Forbidden";
+            response.body = "CORS preflight rejected";
+            return false;
+        }
+
+        const bool any_header_allowed = allowed_headers == "*";
+        const string_view requested_headers = request.header(http_key::Access_Control_Request_Headers());
+        size_t pos = 0;
+        while (!requested_headers.empty() && pos <= requested_headers.size()) {
+            size_t comma = requested_headers.find(',', pos);
+            if (comma == string_view::npos) {
+                comma = requested_headers.size();
+            }
+            const string_view header_name = http_trim_ows(requested_headers.view(pos, comma - pos));
+            if (!header_name.empty() && !any_header_allowed &&
+                !http_header_list_contains(allowed_headers.view(), header_name)) {
+                clear_cors_headers(response);
+                response.status = http_status::forbidden;
+                response.status_message = "Forbidden";
+                response.body = "CORS preflight rejected";
+                return false;
+            }
+            if (comma == requested_headers.size()) {
+                break;
+            }
+            pos = comma + 1;
+        }
+    }
+
+    // Credentialed requests must echo the exact origin;
+    // ACAO:* is illegal with Access-Control-Allow-Credentials:true (WHATWG Fetch CORS protocol).
+    if (wildcard && !allow_credentials) {
+        response.set_header(http_key::Access_Control_Allow_Origin(), "*");
+    } else {
+        response.set_header(http_key::Access_Control_Allow_Origin(), string(origin));
+        append_vary(response, "Origin");
     }
     if (allow_credentials) {
-        response.headers[http_key::Access_Control_Allow_Credentials()] = "true";
+        response.set_header(http_key::Access_Control_Allow_Credentials(), "true");
     }
-    response.headers[http_key::Access_Control_Allow_Methods()] = allowed_methods.to_string();
-    response.headers[http_key::Access_Control_Allow_Headers()] = allowed_headers;
-    response.headers[http_key::Access_Control_Max_Age()] = to_string(max_age.count());
 
-    if (request.method.is_options()) {
+    if (is_preflight) {
+        response.set_header(http_key::Access_Control_Allow_Methods(), allowed_methods.to_string());
+        response.set_header(http_key::Access_Control_Allow_Headers(), allowed_headers);
+        response.set_header(http_key::Access_Control_Max_Age(), to_string(max_age.count()));
         response.status = http_status::no_content;
         response.status_message = "No Content";
         return false;
+    }
+
+    if (!expose_headers.empty()) {
+        response.set_header(http_key::Access_Control_Expose_Headers(), expose_headers);
     }
 
     return true;
@@ -312,7 +443,7 @@ bool cors_filter::pre_filter(http_request& request, http_response& response) {
 
 bool logging_filter::pre_filter(http_request& request, http_response& /*response*/) {
     string log_msg =
-            "[" + datetime::now().to_string() + "] Request: " + request.method.to_string() + " " + request.path;
+            format("[{}] Request: {} {}", datetime::now().to_string(), request.method.to_string(), request.path);
 
     if (!request.query.empty()) {
         log_msg += "?" + request.query;
@@ -474,21 +605,30 @@ bool static_file_filter::pre_filter(http_request& request, http_response& respon
 
         response.set_content_type(mime_type);
 
+        if (enable_range_) {
+            response.set_header("Accept-Ranges", "bytes");
+        }
+
         if (enable_range_ && !response.body.empty()) {
             const auto range_header = request.header("Range");
-            if (!range_header.empty()) {
+            const bool if_range_mismatch = !request.header("If-Range").empty();
+            if (!range_header.empty() && !if_range_mismatch) {
                 const string full_content = move(response.body);
-                auto ranges = parse_ranges(range_header, full_content.size());
+                vector<byte_range> ranges;
+                const range_parse_result range_result = parse_ranges_ex(range_header, full_content.size(), ranges);
 
-                if (ranges.empty()) {
+                if (range_result == range_parse_result::ignore) {
+                    // RFC 9110 §14.2: malformed/unknown ranges are ignored.
+                    response.body = full_content;
+                    response.status = http_status::ok;
+                    response.status_message = "OK";
+                } else if (range_result == range_parse_result::unsatisfiable) {
                     response.status = http_status::range_not_satisfiable;
                     response.status_message = "Range Not Satisfiable";
                     response.set_header("Content-Range", string("bytes */") + to_string(full_content.size()));
                     response.body.clear();
-                    return true; // response already set, caller should return false
-                }
-
-                if (ranges.size() == 1) {
+                    return true;
+                } else if (ranges.size() == 1) {
                     const auto& r = ranges[0];
                     const uint64_t length = r.end - r.start + 1;
                     response.body = full_content.substr(r.start, static_cast<size_t>(length));
@@ -501,12 +641,13 @@ bool static_file_filter::pre_filter(http_request& request, http_response& respon
                     for (int i = 0; i < 16; ++i) {
                         boundary += format("{:x}", secret::next_int<uint32_t>(16));
                     }
-                    response.body = build_multipart_ranges(ranges, mime_type.to_string().view(), boundary.view(),
-                                                           [&full_content](const byte_range& rng) -> string {
-                                                               const uint64_t length = rng.end - rng.start + 1;
-                                                               return full_content.substr(rng.start,
-                                                                                          static_cast<size_t>(length));
-                                                           });
+                    response.body = build_multipart_ranges(
+                            ranges, mime_type.to_string().view(), boundary.view(),
+                            [&full_content](const byte_range& rng) -> string {
+                                const uint64_t length = rng.end - rng.start + 1;
+                                return full_content.substr(rng.start, static_cast<size_t>(length));
+                            },
+                            full_content.size());
 
                     response.status = http_status::partial_content;
                     response.status_message = "Partial Content";
@@ -591,6 +732,12 @@ void static_file_filter::add_spa_exclude_path(string path_prefix) {
     }
 }
 
+void static_file_filter::set_enable_range(const bool enable) { enable_range_ = enable; }
+
+void static_file_filter::set_enable_cache(const bool enable) { enable_cache_ = enable; }
+
+void static_file_filter::set_max_file_size(byte_size size) { max_file_size_ = size; }
+
 bool authentication_filter::is_path_excluded(const string& path) const {
     for (const auto& excluded: excluded_paths_) {
         if (path == excluded || path.starts_with(excluded)) {
@@ -611,6 +758,21 @@ bool authentication_filter::is_path_protected(const string& path) const {
     }
     return false;
 }
+
+authentication_filter::authentication_filter(function<bool(const http_request&)> validator) :
+auth_validator_(move(validator)) {}
+
+void authentication_filter::set_auth_validator(function<bool(const http_request&)> validator) {
+    auth_validator_ = move(validator);
+}
+
+void authentication_filter::add_excluded_path(string path) { excluded_paths_.push_back(move(path)); }
+
+void authentication_filter::add_included_path(string path) { included_paths_.push_back(move(path)); }
+
+void authentication_filter::clear_excluded_paths() { excluded_paths_.clear(); }
+
+void authentication_filter::clear_included_paths() { included_paths_.clear(); }
 
 bool authentication_filter::pre_filter(http_request& request, http_response& response) {
     if (!is_path_protected(request.path)) {

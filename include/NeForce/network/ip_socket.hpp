@@ -13,7 +13,7 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
- * @addtogroup SocketBase socket基类
+ * @addtogroup SocketBase Socket
  * @{
  */
 
@@ -86,7 +86,7 @@ public:
      * @brief 从原生句柄构造
      * @param fd 原生socket句柄
      */
-    explicit ip_socket(const native_handle_type fd) noexcept :
+    explicit ip_socket(const native_socket_type fd) noexcept :
     socket_base(fd) {}
 
     ip_socket(ip_socket&&) noexcept = default;

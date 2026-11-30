@@ -411,7 +411,7 @@ namespace {
 
     struct h2_raw_frame {
         uint8_t type{0};
-        uint8_t flags{0};
+        http2_flag flags{0};
         uint32_t stream_id{0};
         byte_vector payload;
     };
@@ -433,7 +433,7 @@ namespace {
         const uint32_t length =
                 (static_cast<uint32_t>(header[0]) << 16) | (static_cast<uint32_t>(header[1]) << 8) | header[2];
         frame.type = header[3];
-        frame.flags = header[4];
+        frame.flags = static_cast<http2_flag>(header[4]);
         frame.stream_id = ((static_cast<uint32_t>(header[5]) & 0x7F) << 24) | (static_cast<uint32_t>(header[6]) << 16) |
                           (static_cast<uint32_t>(header[7]) << 8) | header[8];
         frame.payload.resize(length);
@@ -462,7 +462,8 @@ namespace {
             if (!h2_receive_frame(client, frame)) {
                 return false;
             }
-            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) && (frame.flags & HTTP2_FLAG_ACK) == 0) {
+            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) &&
+                (frame.flags & http2_flag::ack) == http2_flag::none) {
                 http2_settings_frame ack;
                 ack.ack = true;
                 if (!h2_send_frame(client, http2_framer::encode_settings_frame(ack))) {
@@ -511,7 +512,8 @@ namespace {
             if (!h2_receive_frame(client, frame)) {
                 return false;
             }
-            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) && (frame.flags & HTTP2_FLAG_ACK) == 0) {
+            if (frame.type == static_cast<uint8_t>(http2_frame_type::settings) &&
+                (frame.flags & http2_flag::ack) == http2_flag::none) {
                 http2_settings_frame ack;
                 ack.ack = true;
                 if (!h2_send_frame(client, http2_framer::encode_settings_frame(ack))) {
@@ -536,7 +538,7 @@ namespace {
                 }
             }
             if (frame.stream_id == stream_id && frame.type == static_cast<uint8_t>(http2_frame_type::headers) &&
-                (frame.flags & HTTP2_FLAG_END_STREAM) != 0) {
+                (frame.flags & http2_flag::end_stream) != http2_flag::none) {
                 grpc_framer framer;
                 vector<grpc_message> decoded;
                 framer.decode(response_data.data(), response_data.size(), decoded);

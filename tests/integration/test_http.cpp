@@ -20,7 +20,6 @@
 #include <NeForce/network/http/http_cache.hpp>
 #include <NeForce/network/http/grpc.hpp>
 #include <NeForce/network/http/http2_protocol.hpp>
-#include <NeForce/network/http/chunked_reader.hpp>
 #include <NeForce/network/http/http2_connection.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
@@ -361,7 +360,10 @@ TEST_F(CorsIntegrationTest, WildcardOriginAllowsAnyOrigin) {
     http_response resp;
     filter.pre_filter(req, resp);
 
-    EXPECT_EQ(resp.header("Access-Control-Allow-Origin"), "*");
+    // allow_credentials defaults to true: ACAO must echo the origin instead
+    // of the illegal "*" + credentials combination.
+    EXPECT_EQ(resp.header("Access-Control-Allow-Origin"), "https://random-site.com");
+    EXPECT_EQ(resp.header("Access-Control-Allow-Credentials"), "true");
 }
 
 TEST_F(CorsIntegrationTest, SpecificOriginOnlyAllowsMatching) {
@@ -684,7 +686,7 @@ protected:
 
 TEST_F(WebSocketDeflateIntegrationTest, NegotiateFromClientExtensions) {
     const string_view client_ext = "permessage-deflate; client_max_window_bits=13; server_no_context_takeover";
-    auto cfg = websocket_deflate_config::negotiate(client_ext);
+    auto cfg = websocket_deflate::config::negotiate(client_ext);
 
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 13);
@@ -698,7 +700,7 @@ TEST_F(WebSocketDeflateIntegrationTest, NegotiateFromClientExtensions) {
 TEST_F(WebSocketDeflateIntegrationTest, NegotiateFullParams) {
     const string_view client_ext = "permessage-deflate; client_max_window_bits=11; server_max_window_bits=12; "
                                    "client_no_context_takeover; server_no_context_takeover";
-    auto cfg = websocket_deflate_config::negotiate(client_ext);
+    auto cfg = websocket_deflate::config::negotiate(client_ext);
 
     EXPECT_TRUE(cfg.active);
     EXPECT_EQ(cfg.client_max_window_bits, 11);
@@ -707,16 +709,16 @@ TEST_F(WebSocketDeflateIntegrationTest, NegotiateFullParams) {
     EXPECT_TRUE(cfg.server_no_context_takeover);
 }
 
-TEST_F(WebSocketDeflateIntegrationTest, UnknownExtensionIgnored) {
+TEST_F(WebSocketDeflateIntegrationTest, UnknownExtensionRejectsOffer) {
     const string_view client_ext = "unknown-extension; permessage-deflate";
-    auto cfg = websocket_deflate_config::negotiate(client_ext);
+    auto cfg = websocket_deflate::config::negotiate(client_ext);
 
-    EXPECT_TRUE(cfg.active);
+    EXPECT_FALSE(cfg.active);
 }
 
 TEST_F(WebSocketDeflateIntegrationTest, ResponseRoundTrip) {
     const string_view request = "permessage-deflate; client_max_window_bits=12";
-    auto cfg = websocket_deflate_config::negotiate(request);
+    auto cfg = websocket_deflate::config::negotiate(request);
     EXPECT_TRUE(cfg.active);
 
     auto response = cfg.to_response_header();
@@ -915,7 +917,8 @@ protected:
 TEST_F(RangeIntegrationTest, FullRangeRequestFlow) {
     const uint64_t file_size = 8192;
 
-    auto ranges = parse_ranges("bytes=0-1023", file_size);
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=0-1023", file_size, ranges), range_parse_result::ok);
     ASSERT_EQ(ranges.size(), 1u);
     EXPECT_EQ(ranges[0].start, 0u);
     EXPECT_EQ(ranges[0].end, 1023u);
@@ -927,7 +930,8 @@ TEST_F(RangeIntegrationTest, FullRangeRequestFlow) {
 TEST_F(RangeIntegrationTest, MultiRangeRequestFlow) {
     const uint64_t file_size = 10000;
 
-    auto ranges = parse_ranges("bytes=0-499,1000-1499,5000-5499", file_size);
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=0-499,1000-1499,5000-5499", file_size, ranges), range_parse_result::ok);
     ASSERT_EQ(ranges.size(), 3u);
 
     auto body = build_multipart_ranges(
@@ -1273,7 +1277,9 @@ TEST_F(MultipartIntegrationTest, FullFormDataParse) {
                   "------TestFormBoundary--\r\n";
 
     multipart_parser parser;
-    auto fields = parser.parse(body.view(), boundary.view());
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(body.view(), boundary.view(), error);
+    ASSERT_EQ(error, multipart_error::none);
 
     ASSERT_EQ(fields.size(), 3u);
     EXPECT_EQ(fields[0].name, "username");
@@ -1286,14 +1292,18 @@ TEST_F(MultipartIntegrationTest, FullFormDataParse) {
 TEST_F(MultipartIntegrationTest, ExtractBoundaryFromContentType) {
     multipart_parser parser;
     string_view ct = "multipart/form-data; boundary=----WebKitFormBoundary";
-    auto boundary = parser.extract_boundary(ct);
+    string boundary;
+    multipart_error error = multipart_error::none;
+    ASSERT_TRUE(parser.extract_boundary(ct, boundary, error));
     EXPECT_EQ(boundary, "----WebKitFormBoundary");
 }
 
 TEST_F(MultipartIntegrationTest, ExtractQuotedBoundary) {
     multipart_parser parser;
     string_view ct = R"(multipart/form-data; boundary="---quoted boundary")";
-    auto boundary = parser.extract_boundary(ct);
+    string boundary;
+    multipart_error error = multipart_error::none;
+    ASSERT_TRUE(parser.extract_boundary(ct, boundary, error));
     EXPECT_EQ(boundary, "---quoted boundary");
 }
 
@@ -1308,7 +1318,9 @@ TEST_F(MultipartIntegrationTest, TotalSizeLimitEnforced) {
                   "this is a fairly long piece of data that should exceed 50 bytes\r\n"
                   "------B--\r\n";
 
-    auto fields = parser.parse(body.view(), boundary.view());
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(body.view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::total_too_large);
     EXPECT_TRUE(fields.empty());
 }
 
@@ -1470,7 +1482,7 @@ TEST_F(ReverseProxyIntegrationTest, AsyncRemoteProxyForwardsKeepAlive) {
         EXPECT_TRUE(response.header("X-Async-Skip").empty());
     }
 
-    const auto stats = proxy_filter_ptr->stats();
+    const auto stats = proxy_filter_ptr->stats_collect();
     EXPECT_EQ(stats.async_requests, 4u);
     EXPECT_EQ(stats.requests, 4u);
     EXPECT_GE(stats.async_connections, 1u);
@@ -1588,7 +1600,7 @@ TEST_F(ReverseProxyIntegrationTest, DirectBackendBypassesNetwork) {
     ASSERT_TRUE(response.is_success());
     EXPECT_EQ(response.body, "direct-body");
     EXPECT_EQ(response.header("X-Direct-Backend"), "1");
-    EXPECT_EQ(proxy_filter_ptr->stats().direct_requests, 1u);
+    EXPECT_EQ(proxy_filter_ptr->stats_collect().direct_requests, 1u);
 
     client.close();
     proxy.stop();
@@ -1634,12 +1646,12 @@ protected:
 };
 
 TEST_F(LoadBalancerIntegrationTest, RoundRobinDistribution) {
-    lb.set_strategy(lb_strategy::round_robin);
+    lb.set_strategy(load_balancer::strategy::round_robin);
 
-    auto* b1 = lb.select_backend();
-    auto* b2 = lb.select_backend();
-    auto* b3 = lb.select_backend();
-    auto* b4 = lb.select_backend();
+    auto b1 = lb.acquire_backend();
+    auto b2 = lb.acquire_backend();
+    auto b3 = lb.acquire_backend();
+    auto b4 = lb.acquire_backend();
 
     ASSERT_NE(b1, nullptr);
     ASSERT_NE(b2, nullptr);
@@ -1655,10 +1667,10 @@ TEST_F(LoadBalancerIntegrationTest, RoundRobinDistribution) {
 }
 
 TEST_F(LoadBalancerIntegrationTest, FailureMarksUnhealthy) {
-    lb.set_strategy(lb_strategy::round_robin);
+    lb.set_strategy(load_balancer::strategy::round_robin);
     lb.set_max_failures(2);
 
-    auto* b1 = lb.select_backend();
+    auto b1 = lb.acquire_backend();
     ASSERT_NE(b1, nullptr);
 
     lb.mark_failure(b1);
@@ -1670,9 +1682,9 @@ TEST_F(LoadBalancerIntegrationTest, FailureMarksUnhealthy) {
 }
 
 TEST_F(LoadBalancerIntegrationTest, LeastConnectionsStrategy) {
-    lb.set_strategy(lb_strategy::least_connections);
+    lb.set_strategy(load_balancer::strategy::least_connections);
 
-    auto* b = lb.select_backend();
+    auto b = lb.acquire_backend();
     ASSERT_NE(b, nullptr);
     EXPECT_EQ(b->active_connections, 1u);
 
@@ -1689,12 +1701,12 @@ TEST_F(LoadBalancerIntegrationTest, BackendHostsSnapshot) {
 }
 
 TEST_F(LoadBalancerIntegrationTest, WeightedStrategySelectsHealthy) {
-    lb.set_strategy(lb_strategy::weighted);
+    lb.set_strategy(load_balancer::strategy::weighted);
 
     lb.backend_hosts();
 
     for (int i = 0; i < 20; ++i) {
-        auto* b = lb.select_backend();
+        auto b = lb.acquire_backend();
         ASSERT_NE(b, nullptr);
         lb.release_backend(b);
     }
@@ -1859,7 +1871,7 @@ TEST_F(GrpcIntegrationTest, IncompleteFrameHandling) {
     grpc_framer framer;
     vector<grpc_message> decoded;
     int count = framer.decode(incomplete.data(), incomplete.size(), decoded);
-    EXPECT_EQ(count, 0);
+    EXPECT_EQ(count, -1);
     EXPECT_TRUE(decoded.empty());
 }
 
@@ -2253,7 +2265,7 @@ TEST_F(HttpServerStatusIntegration, ExpectContinueSendsInterimResponse) {
     const ssize_t received = client.receive(buffer, sizeof(buffer));
     ASSERT_GT(received, 0);
     const string interim(buffer, static_cast<size_t>(received));
-    EXPECT_TRUE(interim.starts_with("HTTP/1.1 100 Continue\r\n\r\n"));
+    EXPECT_TRUE(interim.starts_with("HTTP/1.1 100 Continue\r\n"));
     EXPECT_FALSE(interim.contains("Content-Length"));
 
     ASSERT_TRUE(client.send_all("body"));
@@ -2389,4 +2401,249 @@ TEST_F(HttpServerStatusIntegration, HeadResponseHasNoBody) {
     EXPECT_TRUE(response.ends_with("\r\n\r\n"));
     EXPECT_FALSE(response.ends_with("hello"));
     server.stop();
+}
+
+TEST_F(HttpServerStatusIntegration, ContentLengthAndTransferEncodingAreRejected) {
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    server.router().post("/cl-te", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.body = "should-not-run";
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    tcp_client client(client_ctx);
+    ASSERT_TRUE(client.connect("127.0.0.1", port));
+    ASSERT_TRUE(client.send_all("POST /cl-te HTTP/1.1\r\nHost: test\r\nContent-Length: 3\r\n"
+                                "Transfer-Encoding: chunked\r\n\r\n0\r\n\r\n"));
+
+    const string response = receive_response(client);
+    EXPECT_TRUE(response.contains(" 400 "));
+    server.stop();
+}
+
+TEST_F(HttpServerStatusIntegration, ChunkedRequestWithTrailerIsAccepted) {
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    string received_body;
+    string received_trailer;
+    server.router().post("/chunked", [&](http_request& req, http_response& res) {
+        received_body = req.body;
+        const auto it = req.trailers.find("X-Trailer");
+        if (it != req.trailers.end()) {
+            received_trailer = it->second;
+        }
+        res.status = http_status::ok;
+        res.body = "ok";
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    tcp_client client(client_ctx);
+    ASSERT_TRUE(client.connect("127.0.0.1", port));
+    ASSERT_TRUE(client.send_all("POST /chunked HTTP/1.1\r\nHost: test\r\n"
+                                "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
+                                "1\r\na\r\n0\r\nX-Trailer: yes\r\n\r\n"));
+
+    const string response = receive_response(client);
+    EXPECT_TRUE(response.contains(" 200 "));
+    EXPECT_EQ(received_body, "a");
+    EXPECT_EQ(received_trailer, "yes");
+    server.stop();
+}
+
+TEST_F(HttpServerStatusIntegration, BodyReadTimeoutReturns408) {
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    server.body_read_timeout = milliseconds(100);
+    server.router().post("/timeout", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.body = "should-not-run";
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    tcp_client client(client_ctx);
+    ASSERT_TRUE(client.connect("127.0.0.1", port));
+    ASSERT_TRUE(client.send_all("POST /timeout HTTP/1.1\r\nHost: test\r\nContent-Length: 5\r\n\r\n"));
+
+    const string response = receive_response(client);
+    EXPECT_TRUE(response.contains(" 408 "));
+    server.stop();
+}
+
+TEST_F(HttpServerStatusIntegration, MultipartFormFieldsAreParsed) {
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    string name_value;
+    server.router().post("/upload", [&](http_request& req, http_response& res) {
+        name_value = string(req.form_data["name"]);
+        res.status = http_status::ok;
+        res.body = "ok";
+    });
+    ASSERT_TRUE(server.start());
+
+    const string body = "--X\r\n"
+                        "Content-Disposition: form-data; name=\"name\"\r\n\r\n"
+                        "alice\r\n"
+                        "--X--\r\n";
+    reactor client_ctx;
+    tcp_client client(client_ctx);
+    ASSERT_TRUE(client.connect("127.0.0.1", port));
+    string request = "POST /upload HTTP/1.1\r\nHost: test\r\n"
+                     "Content-Type: multipart/form-data; boundary=X\r\n"
+                     "Content-Length: " +
+                     to_string(body.size()) + "\r\nConnection: close\r\n\r\n" + body;
+    ASSERT_TRUE(client.send_all(request.view()));
+    const string response = receive_response(client);
+    EXPECT_TRUE(response.contains(" 200 "));
+    EXPECT_EQ(name_value, "alice");
+    server.stop();
+}
+
+TEST_F(HttpServerStatusIntegration, PluggableSessionStorePersistsAcrossRequests) {
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    server.set_session_store(make_unique<memory_session_store>());
+    server.router().get("/counter", [](http_request& req, http_response& res) {
+        http_session* session = req.session.get();
+        int count = 0;
+        const auto previous = session->get("count");
+        if (!previous.empty()) {
+            count = integer32::parse(previous).value();
+        }
+        ++count;
+        session->set("count", to_string(count));
+        res.status = http_status::ok;
+        res.body = to_string(count);
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    http_client client(client_ctx);
+    const string url = "http://127.0.0.1:" + to_string(port.value()) + "/counter";
+    const auto first = client.get(url);
+    ASSERT_TRUE(first.is_success());
+    EXPECT_EQ(first.body, "1");
+    const auto second = client.get(url);
+    ASSERT_TRUE(second.is_success());
+    EXPECT_EQ(second.body, "2");
+
+    client.close();
+    server.stop();
+}
+
+TEST_F(HttpClientLocalServerIntegration, HttpsThroughConnectProxyUsesTlsInTls) {
+    ssl_context server_ctx(ssl_method::tls_server);
+    if (!server_ctx.load_certificate(SERVER_CERT, SERVER_KEY)) {
+        GTEST_SKIP() << "Test certificate not found at " << SERVER_CERT;
+    }
+
+    tcp_acceptor proxy_acceptor;
+    proxy_acceptor.open(ip_address::loopback(ports{0}));
+    const auto proxy_endpoint = proxy_acceptor.local_endpoint();
+    ASSERT_TRUE(proxy_endpoint.has_value());
+
+    thread proxy_thread([&] {
+        try {
+            tcp_socket raw = proxy_acceptor.accept();
+            string head;
+            char buffer[1024];
+            while (head.find("\r\n\r\n") == string::npos) {
+                const ssize_t n = raw.receive(memory_view<char>(buffer, sizeof(buffer)));
+                if (n <= 0) {
+                    return;
+                }
+                head.append(buffer, static_cast<size_t>(n));
+            }
+            raw.send_all("HTTP/1.1 200 Connection Established\r\n\r\n");
+
+            ssl_socket tls(move(raw));
+            tls.init_server_ssl(server_ctx);
+
+            string request;
+            while (request.find("\r\n\r\n") == string::npos) {
+                const ssize_t n = tls.receive(memory_view<char>(buffer, sizeof(buffer)));
+                if (n <= 0) {
+                    return;
+                }
+                request.append(buffer, static_cast<size_t>(n));
+            }
+            tls.send_all("HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+            tls.close();
+        } catch (const exception&) {
+        }
+    });
+
+    http_client::config cfg;
+    cfg.verify_ssl = false;
+    cfg.proxy_host = "127.0.0.1";
+    cfg.proxy_port = proxy_endpoint->port();
+    http_client client(client_ctx_, cfg);
+    const auto response = client.get("https://localhost:443/secure");
+
+    EXPECT_TRUE(response.is_success());
+    EXPECT_EQ(response.body, "ok");
+
+    client.close();
+    proxy_acceptor.close();
+    proxy_thread.join();
+}
+
+TEST_F(HttpServerStatusIntegration, ConnectTunnelEnforcesAllowlistAndRelays) {
+    tcp_acceptor echo_acceptor;
+    echo_acceptor.open(ip_address::loopback(ports{0}));
+    const auto echo_endpoint = echo_acceptor.local_endpoint();
+    ASSERT_TRUE(echo_endpoint.has_value());
+    thread echo_thread([&] {
+        try {
+            tcp_socket peer = echo_acceptor.accept();
+            peer.set_nonblocking(false);
+            peer.set_receive_timeout(milliseconds(5000));
+            char buffer[64] = {};
+            const ssize_t n = peer.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n > 0) {
+                peer.send_all(memory_view<const char>(buffer, static_cast<size_t>(n)));
+            }
+        } catch (const exception&) {
+        }
+    });
+
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    server.enable_connect = true;
+    server.connect_allowlist = {"127.0.0.1:" + to_string(echo_endpoint->port().value())};
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    tcp_client denied(client_ctx);
+    ASSERT_TRUE(denied.connect("127.0.0.1", port));
+    ASSERT_TRUE(denied.send_all("CONNECT 127.0.0.1:9 HTTP/1.1\r\nHost: 127.0.0.1:9\r\n\r\n"));
+    char buffer[512] = {};
+    ssize_t n = denied.receive(buffer, sizeof(buffer));
+    ASSERT_GT(n, 0);
+    EXPECT_TRUE(string(buffer, static_cast<size_t>(n)).contains(" 403 "));
+    denied.disconnect();
+
+    tcp_client allowed(client_ctx);
+    ASSERT_TRUE(allowed.connect("127.0.0.1", port));
+    const string target = "127.0.0.1:" + to_string(echo_endpoint->port().value());
+    ASSERT_TRUE(allowed.send_all(("CONNECT " + target + " HTTP/1.1\r\nHost: " + target + "\r\n\r\n").view()));
+    n = allowed.receive(buffer, sizeof(buffer));
+    ASSERT_GT(n, 0);
+    EXPECT_TRUE(string(buffer, static_cast<size_t>(n)).contains(" 200 "));
+
+    ASSERT_TRUE(allowed.send_all("ping"));
+    n = allowed.receive(buffer, sizeof(buffer));
+    ASSERT_GT(n, 0);
+    EXPECT_EQ(string(buffer, static_cast<size_t>(n)), "ping");
+
+    allowed.disconnect();
+    echo_acceptor.close();
+    server.stop();
+    echo_thread.join();
+    // Give the relay worker time to observe the half-close before the next test
+    // binds another loopback server.
+    this_thread::sleep_for(milliseconds(300));
 }

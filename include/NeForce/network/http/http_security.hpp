@@ -20,6 +20,11 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @addtogroup HTTPFilter HTTP 过滤器
+ * @{
+ */
+
+/**
  * @class security_headers_filter
  * @brief HTTP安全头过滤器
  *
@@ -29,34 +34,27 @@ NEFORCE_BEGIN_HTTP__
  */
 class NEFORCE_API security_headers_filter final : public http_filter {
 public:
-    /// HSTS: 强制浏览器使用HTTPS
-    bool enable_hsts = true;
+    bool enable_hsts = true;             ///< 强制浏览器使用HTTPS
     seconds hsts_max_age{31536000};      ///< 默认1年
     bool hsts_include_subdomains = true; ///< 是否包含子域名
     bool hsts_preload = false;           ///< 是否加入HSTS preload列表
 
-    /// X-Frame-Options: 防止Clickjacking
-    bool enable_frame_options = true;
+    bool enable_frame_options = true;  ///< X-Frame-Options 防止 Clickjacking
     string frame_option_value{"DENY"}; ///< DENY | SAMEORIGIN | ALLOW-FROM uri
 
-    /// X-Content-Type-Options: 防止MIME类型嗅探
-    bool enable_content_type_options = true;
+    bool enable_content_type_options = true; ///< X-Content-Type-Options 防止MIME类型嗅探
 
-    /// Content-Security-Policy: 内容安全策略
-    bool enable_csp = true;
-    string csp_value{"default-src 'self'"}; ///< 可配置的CSP策略字符串
+    bool enable_csp = true;                 ///< Content-Security-Policy 字段开关
+    string csp_value{"default-src 'self'"}; ///< Content-Security-Policy 字段
 
-    /// X-XSS-Protection: 浏览器XSS过滤器
-    bool enable_xss_protection = false;
-    string xss_protection_value{"1; mode=block"};
+    bool enable_xss_protection = false;           ///< X-XSS-Protection 字段开关
+    string xss_protection_value{"1; mode=block"}; ///< X-XSS-Protection 字段
 
-    /// Referrer-Policy: 控制Referer头的发送
-    bool enable_referrer_policy = true;
-    string referrer_policy_value{"strict-origin-when-cross-origin"};
+    bool enable_referrer_policy = true;                              ///< Referrer-Policy 字段开关
+    string referrer_policy_value{"strict-origin-when-cross-origin"}; ///< Referrer-Policy 字段
 
-    /// Permissions-Policy: 控制浏览器特性权限
-    bool enable_permissions_policy = true;
-    string permissions_policy_value{"geolocation=(), microphone=(), camera=()"};
+    bool enable_permissions_policy = true;                                       ///< Permissions-Policy 字段开关
+    string permissions_policy_value{"geolocation=(), microphone=(), camera=()"}; ///< Permissions-Policy 字段
 
     bool pre_filter(http_request& request, http_response& response) override { return true; }
     void post_filter(http_request& request, http_response& response) override;
@@ -68,6 +66,8 @@ public:
 // TODO: JWT token filter — parse, validate (exp/nbf/iss/aud), and extract claims from Bearer tokens; support JWKS key rotation
 // TODO: Role-based access control (RBAC) filter — @PreAuthorize-style method/route-level role & permission checking
 // TODO: Password encoding utilities — BCrypt, Argon2id, PBKDF2 hashing with salt generation and constant-time verification
+
+/** @} */ // HTTPFilter
 
 /** @} */ // HTTP
 

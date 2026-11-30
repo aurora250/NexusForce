@@ -24,13 +24,6 @@
 #include "NeForce/core/utility/any.hpp"
 #include "NeForce/network/http/http_session.hpp"
 NEFORCE_BEGIN_NAMESPACE__
-
-/**
- * @typedef http_context
- * @brief 请求上下文，跨过滤器/中间件传递任意数据
- */
-using http_context = flat_unordered_map<string, any>;
-
 NEFORCE_BEGIN_HTTP__
 
 /**
@@ -39,96 +32,98 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @typedef http_context
+ * @brief 请求上下文，跨过滤器/中间件传递任意数据
+ */
+using http_context = flat_unordered_map<string, any>;
+
+
+/**
  * @class http_session_handle
  * @brief 惰性会话句柄
  */
 class NEFORCE_API http_session_handle {
 public:
-    /// @brief 会话创建解析器
     using resolver_t = function<http_session*()>;
+    using shared_resolver_t = function<shared_ptr<http_session>()>;
 
     http_session_handle() = default;
-    explicit http_session_handle(http_session* session) noexcept :
-    session_(session) {}
 
-    http_session_handle& operator=(http_session* session) noexcept {
-        session_ = session;
-        created_ = false;
-        return *this;
-    }
+    explicit http_session_handle(http_session* session) noexcept;
+    explicit http_session_handle(shared_ptr<http_session> session) noexcept;
 
-    http_session_handle& operator=(nullptr_t) noexcept {
-        reset();
-        return *this;
-    }
+    http_session_handle& operator=(http_session* session) noexcept;
+    http_session_handle& operator=(shared_ptr<http_session> session) noexcept;
+    http_session_handle& operator=(nullptr_t) noexcept;
 
     /**
      * @brief 获取会话，必要时按需创建
      * @return 会话指针
      */
-    NEFORCE_NODISCARD http_session* get() {
-        if (session_ == nullptr && resolver_) {
-            session_ = resolver_();
-            created_ = session_ != nullptr;
-        }
-        return session_;
-    }
+    NEFORCE_NODISCARD http_session* get();
 
     /**
      * @brief 获取已创建的会话，不触发按需创建
      * @return 已创建的会话指针，未创建返回nullptr
      */
-    NEFORCE_NODISCARD http_session* materialized() const noexcept { return session_; }
+    NEFORCE_NODISCARD http_session* materialized() const noexcept;
 
     /**
      * @brief 检查会话是否由本请求按需创建
      * @return 本请求创建了会话返回true
      */
-    NEFORCE_NODISCARD bool created() const noexcept { return created_; }
+    NEFORCE_NODISCARD bool created() const noexcept;
 
     /**
      * @brief 标记会话由本请求创建
      */
-    void mark_created() noexcept { created_ = true; }
+    void mark_created() noexcept;
 
     /**
      * @brief 设置按需创建解析器
      * @param resolver 会话解析器
      */
-    void set_resolver(resolver_t resolver) { resolver_ = _NEFORCE move(resolver); }
+    void set_resolver(resolver_t resolver);
+
+    /**
+     * @brief 设置共享所有权解析器
+     * @param resolver 返回 shared_ptr 的解析器
+     */
+    void set_shared_resolver(shared_resolver_t resolver);
+
+    /**
+     * @brief 直接绑定已取得的会话，并持有其所有权
+     * @param session 会话共享指针
+     */
+    void set_session(shared_ptr<http_session> session) noexcept;
 
     /**
      * @brief 清空句柄与解析器
      */
-    void reset() noexcept {
-        session_ = nullptr;
-        created_ = false;
-        resolver_ = resolver_t{};
-    }
+    void reset() noexcept;
 
-    NEFORCE_NODISCARD operator http_session*() { return get(); }
-    NEFORCE_NODISCARD operator const http_session*() const noexcept { return session_; }
-    NEFORCE_NODISCARD http_session* operator->() { return get(); }
-    NEFORCE_NODISCARD const http_session* operator->() const noexcept { return session_; }
-    NEFORCE_NODISCARD http_session& operator*() { return *get(); }
-    NEFORCE_NODISCARD const http_session& operator*() const noexcept { return *session_; }
+    NEFORCE_NODISCARD operator http_session*();
+    NEFORCE_NODISCARD operator const http_session*() const noexcept;
+    NEFORCE_NODISCARD http_session* operator->();
+    NEFORCE_NODISCARD const http_session* operator->() const noexcept;
+    NEFORCE_NODISCARD http_session& operator*();
+    NEFORCE_NODISCARD const http_session& operator*() const noexcept;
 
-    NEFORCE_NODISCARD bool operator==(nullptr_t) const noexcept { return session_ == nullptr; }
-    NEFORCE_NODISCARD bool operator!=(nullptr_t) const noexcept { return session_ != nullptr; }
-    NEFORCE_NODISCARD explicit operator bool() const noexcept { return session_ != nullptr; }
+    NEFORCE_NODISCARD bool operator==(nullptr_t) const noexcept;
+    NEFORCE_NODISCARD bool operator!=(nullptr_t) const noexcept;
+    NEFORCE_NODISCARD explicit operator bool() const noexcept;
 
 private:
-    http_session* session_{nullptr}; ///< 已创建的会话
-    bool created_{false};            ///< 会话是否由本请求创建
-    resolver_t resolver_;            ///< 按需创建解析器
+    shared_ptr<http_session> owner_;    ///< 会话所有权
+    http_session* session_{nullptr};    ///< 已创建的会话
+    bool created_{false};               ///< 会话是否由本请求创建
+    resolver_t resolver_;               ///< 按需创建解析器
+    shared_resolver_t shared_resolver_; ///< 按需创建解析器
 };
 
 /**
  * @struct http_server_request
  * @brief HTTP服务器请求结构
- *
- * 表示一个HTTP请求，包含请求行、头部、正文以及解析后的参数。
- * 支持从字符串解析请求，并提供便捷的访问方法。
  *
  * 使用示例：
  * @code
@@ -169,6 +164,9 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
     string version{"HTTP/1.1"};             ///< HTTP版本
     string query;                           ///< 查询字符串
     string body;                            ///< 请求正文
+    string remote_address;                  ///< 对端 IP 地址
+    bool secure_transport{false};           ///< 是否经 TLS 传输
+    bool trust_forwarded_headers{false};    ///< 是否信任 X-Forwarded-For / X-Real-IP
 
     flat_unordered_map<string, string> headers;    ///< 请求头
     flat_unordered_map<string, string> cookies;    ///< Cookie
@@ -184,58 +182,49 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param name 参数名
      * @return 参数值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view parameter(const string& name) const {
-        const auto it = parameters.find(name);
-        return it != parameters.end() ? it->second.view() : "";
-    }
+    NEFORCE_NODISCARD string_view parameter(const string& name) const;
 
     /**
      * @brief 设置参数
      * @param name 参数名
      * @param value 参数值
      */
-    void set_parameter(const string& name, string value) { parameters[name] = move(value); }
+    void set_parameter(const string& name, string value);
 
     /**
      * @brief 检查参数是否存在
      * @param name 参数名
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_parameter(const string& name) const { return parameters.find(name) != parameters.end(); }
+    NEFORCE_NODISCARD bool has_parameter(const string& name) const;
 
     /**
      * @brief 获取Cookie值
      * @param name Cookie名
      * @return Cookie值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view cookie(const string& name) const {
-        const auto it = cookies.find(name);
-        return it != cookies.end() ? it->second.view() : "";
-    }
+    NEFORCE_NODISCARD string_view cookie(const string& name) const;
 
     /**
      * @brief 设置Cookie值
      * @param name Cookie名
      * @param value Cookie值
      */
-    void set_cookie(const string& name, string value) { cookies[name] = move(value); }
+    void set_cookie(const string& name, string value);
 
     /**
      * @brief 检查Cookie是否存在
      * @param name Cookie名
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_cookie(const string& name) const { return cookies.find(name) != cookies.end(); }
+    NEFORCE_NODISCARD bool has_cookie(const string& name) const;
 
     /**
      * @brief 获取请求头值
      * @param name 头名称
      * @return 头值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view header(const string& name) const {
-        const auto it = headers.find(name);
-        return it != headers.end() ? it->second.view() : "";
-    }
+    NEFORCE_NODISCARD string_view header(const string& name) const;
 
     /**
      * @brief 按名称获取请求头，名称不区分大小写
@@ -249,54 +238,44 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param name 头名称
      * @param value 头值
      */
-    void set_header(const string& name, string value) { headers[name] = move(value); }
+    void set_header(const string& name, string value);
 
     /**
      * @brief 检查请求头是否存在
      * @param name 头名称
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_header(const string& name) const { return headers.find(name) != headers.end(); }
+    NEFORCE_NODISCARD bool has_header(const string& name) const;
 
     /**
      * @brief 检查是否有关联的有效会话
      * @return 存在有效会话返回true
      */
-    NEFORCE_NODISCARD bool has_session() const noexcept {
-        const auto* current = session.materialized();
-        return current != nullptr && current->is_valid();
-    }
+    NEFORCE_NODISCARD bool has_session() const noexcept;
 
     /**
      * @brief 设置按需会话创建解析器
      * @param resolver 会话解析器
      */
-    void set_session_resolver(http_session_handle::resolver_t resolver) {
-        session.set_resolver(_NEFORCE move(resolver));
-    }
+    void set_session_resolver(http_session_handle::resolver_t resolver);
+
+    /**
+     * @brief 设置共享所有权会话解析器（推荐）
+     * @param resolver 返回 shared_ptr 的解析器
+     */
+    void set_shared_session_resolver(http_session_handle::shared_resolver_t resolver);
 
     /**
      * @brief 获取Content-Type
      * @return Content-Type值
      */
-    NEFORCE_NODISCARD string_view content_type() const { return header(http_key::Content_Type()); }
+    NEFORCE_NODISCARD string_view content_type() const;
 
     /**
      * @brief 检查是否为Keep-Alive连接
      * @return 是Keep-Alive返回true
      */
-    NEFORCE_NODISCARD bool is_keep_alive() const {
-        const auto conn = header(http_key::Connection());
-        const string conn_lower = string(conn).lowercase();
-        if (conn_lower == "close") {
-            return false;
-        }
-        // HTTP/1.1+ defaults to keep-alive; HTTP/1.0 requires explicit keep-alive
-        if (!version.starts_with("HTTP/1.0")) {
-            return true;
-        }
-        return conn_lower.starts_with("keep-alive");
-    }
+    NEFORCE_NODISCARD bool is_keep_alive() const;
 
     /**
      * @brief 获取客户端真实IP
@@ -311,21 +290,19 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @brief 获取User-Agent
      * @return User-Agent值
      */
-    NEFORCE_NODISCARD string_view user_agent() const { return header("User-Agent"); }
+    NEFORCE_NODISCARD string_view user_agent() const;
 
     /**
      * @brief 获取Referer
      * @return Referer值
      */
-    NEFORCE_NODISCARD string_view referer() const { return header("Referer"); }
+    NEFORCE_NODISCARD string_view referer() const;
 
     /**
      * @brief 检查是否为AJAX请求
      * @return 是AJAX请求返回true
-     *
-     * 检查X-Requested-With头是否为XMLHttpRequest。
      */
-    NEFORCE_NODISCARD bool is_ajax() const { return header("X-Requested-With") == "XMLHttpRequest"; }
+    NEFORCE_NODISCARD bool is_ajax() const;
 
     /**
      * @brief 清空请求所有数据
@@ -337,9 +314,6 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param str HTTP请求字符串
      * @return 解析后的请求对象
      * @throws http_exception 请求格式无效时抛出
-     *
-     * 解析请求行、头部和正文。
-     * 自动解析Cookie头。
      */
     NEFORCE_NODISCARD static http_server_request parse(string_view str);
 
@@ -354,9 +328,6 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
 /**
  * @struct http_server_response
  * @brief HTTP服务器响应结构
- *
- * 表示一个HTTP响应，包含状态行、头部和正文。
- * 支持重定向、Cookie设置、内容类型设置等。
  *
  * 使用示例：
  * @code
@@ -406,81 +377,63 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
      *
      * 设置默认Content-Type为text/plain，Connection为close。
      */
-    http_server_response() {
-        headers[http_key::Content_Type()] = http_content::PLAIN_TEXT().to_string() + "; charset=utf-8";
-    }
+    http_server_response();
 
     /**
      * @brief 获取响应头值
      * @param name 头名称
      * @return 头值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view header(const string& name) const {
-        const auto it = headers.find(name);
-        return it != headers.end() ? it->second.view() : "";
-    }
+    NEFORCE_NODISCARD string_view header(const string& name) const;
 
     /**
      * @brief 设置响应头
      * @param name 头名称
      * @param value 头值
      */
-    void set_header(const string& name, string value) { headers[name] = move(value); }
+    void set_header(const string& name, string value);
 
     /**
      * @brief 检查响应头是否存在
      * @param name 头名称
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_header(const string& name) const { return headers.find(name) != headers.end(); }
+    NEFORCE_NODISCARD bool has_header(const string& name) const;
 
     /**
      * @brief 检查当前状态码是否允许携带响应正文
      * @return 允许携带正文返回true
-     *
-     * 1xx、204、205 与 304 响应不允许携带正文（RFC 9110 §6.4.1、§15.3.6）。
      */
-    NEFORCE_NODISCARD bool allows_body() const noexcept {
-        const auto code = static_cast<uint16_t>(status);
-        return code >= 200 && code != 204 && code != 205 && code != 304;
-    }
+    NEFORCE_NODISCARD bool allows_body() const noexcept;
 
     /**
      * @brief 设置Content-Type
      * @param value HTTP内容类型对象
      */
-    void set_content_type(http_content value) { headers[http_key::Content_Type()] = move(value).content(); }
+    void set_content_type(http_content value);
 
     /**
      * @brief 设置Content-Type
      * @param value 内容类型字符串
      */
-    void set_content_type(string value) { headers[http_key::Content_Type()] = move(value); }
+    void set_content_type(string value);
 
     /**
      * @brief 序列化为HTTP响应字符串
      * @return HTTP响应字符串
-     *
-     * 支持正常响应和重定向响应。
-     * 自动添加Content-Length头。
      */
     NEFORCE_NODISCARD string to_string() const;
 
     /**
      * @brief 获取实际响应正文视图
      */
-    NEFORCE_NODISCARD string_view body_view() const {
-        return body_ref.empty() ? string_view(body.data(), body.size()) : string_view(body_ref.data(), body_ref.size());
-    }
+    NEFORCE_NODISCARD string_view body_view() const;
 
     /**
      * @brief 直接引用外部正文，避免拷贝
      * @param view 正文视图，生命周期必须覆盖响应发送
      */
-    void set_body_view(string_view view) {
-        body_ref = memory_view<const char>(view.data(), view.size());
-        body.clear();
-    }
+    void set_body_view(string_view view);
 
     /**
      * @brief 构建响应头字符串
@@ -489,6 +442,7 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
 
     // TODO: Problem Details (RFC 9457) — add set_problem_detail(type, title, detail, instance) for standardized error responses
 };
+
 
 /**
  * @typedef http_request

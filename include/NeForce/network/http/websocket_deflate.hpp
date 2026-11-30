@@ -9,11 +9,8 @@
  * 支持窗口比特位协商和上下文接管控制。
  */
 
+#include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/core/string/string.hpp"
-#ifdef NEFORCE_SUPPORT_ZLIB
-#    include "NeForce/core/memory/unique_ptr.hpp"
-#    include "NeForce/compress/zlib_compress.hpp"
-#endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -23,127 +20,119 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
- * @class websocket_deflate_config
- * @brief permessage-deflate 扩展配置
- *
- * RFC 7692 §7 定义的扩展参数。
+ * @addtogroup WebSocket WebSocket
+ * @{
  */
-struct NEFORCE_API websocket_deflate_config {
-    /** @brief 客户端→服务端压缩窗口比特位 (8-15)，默认15 */
-    int client_max_window_bits = 15;
-
-    /** @brief 服务端→客户端压缩窗口比特位 (8-15)，默认15 */
-    int server_max_window_bits = 15;
-
-    /** @brief 客户端是否禁用上下文接管（逐消息重置压缩器） */
-    bool client_no_context_takeover = false;
-
-    /** @brief 服务端是否禁用上下文接管（逐消息重置压缩器） */
-    bool server_no_context_takeover = false;
-
-    /** @brief 是否有有效的协商配置 */
-    bool active = false;
-
-    /**
-     * @brief 从请求的 Sec-WebSocket-Extensions 头部解析并协商
-     * @param request_extensions 客户端请求的扩展参数
-     * @return 协商后的配置
-     */
-    static websocket_deflate_config negotiate(string_view request_extensions);
-
-    /**
-     * @brief 生成服务端响应头部值
-     * @return Sec-WebSocket-Extensions 响应值，未激活返回空
-     */
-    NEFORCE_NODISCARD string to_response_header() const;
-};
-
-#ifdef NEFORCE_SUPPORT_ZLIB
 
 /**
  * @class websocket_deflate
  * @brief per-message deflate 压缩/解压器
- *
- * 每个 WebSocket 会话持有两个实例：
- * - 一个用于发送方向（压缩）
- * - 一个用于接收方向（解压）
- *
- * 支持上下文接管优化（跨消息复用 zlib 流状态）。
  */
 class NEFORCE_API websocket_deflate {
+public:
+    /**
+     * @enum result
+     * @brief permessage-deflate 处理结果
+     */
+    enum class result : uint8_t {
+        ok = 0,              ///< 处理成功
+        invalid_input = 1,   ///< 压缩数据非法或 zlib 流错误
+        output_too_large = 2 ///< 解压输出超过调用方给定的上限
+    };
+
+    /**
+     * @class config
+     * @brief permessage-deflate 扩展配置
+     */
+    struct NEFORCE_API config {
+        int client_max_window_bits = 15;         ///< 客户端到服务端压缩窗口比特位 (8-15)
+        int server_max_window_bits = 15;         ///< 服务端到客户端压缩窗口比特位 (8-15)
+        bool client_no_context_takeover = false; ///< 客户端是否禁用上下文接管
+        bool server_no_context_takeover = false; ///< 服务端是否禁用上下文接管
+        bool active = false;                     ///< 是否有有效的协商配置
+        bool client_max_window_bits_set = false; ///< 客户端 offer 是否包含 client_max_window_bits
+        bool server_max_window_bits_set = false; ///< 客户端 offer 是否包含 server_max_window_bits
+
+        /**
+         * @brief 从请求的 Sec-WebSocket-Extensions 头部解析并协商
+         * @param request_extensions 客户端请求的扩展参数
+         * @return 协商后的配置，没有任何可接受的 permessage-deflate offer 时 active 为 false
+         */
+        static config negotiate(string_view request_extensions);
+
+        /**
+         * @brief 生成服务端响应头部值
+         * @return Sec-WebSocket-Extensions 响应值，未激活返回空
+         */
+        NEFORCE_NODISCARD string to_response_header() const;
+    };
+
 private:
-    /// @brief true=压缩模式，false=解压模式
-    bool compress_mode_;
-    /// @brief LZ77 窗口比特位（8-15）
-    int window_bits_;
-    /// @brief 每条消息后是否重置上下文
-    bool no_context_takeover_;
-    /// @brief 是否已初始化 zlib 流
-    bool initialized_ = false;
-    /// @brief 流是否已完成（final 帧之后）
-    bool stream_finished_ = false;
+    struct impl;
+    unique_ptr<impl> impl_; ///< zlib 流实现
 
-    unique_ptr<zlib_compressor::stream_compressor> compressor_;
-    unique_ptr<zlib_compressor::stream_decompressor> decompressor_;
-
-    void ensure_initialized();
+    bool ensure_initialized();
 
 public:
     /**
      * @brief 构造压缩/解压器
-     * @param compress true=压缩模式, false=解压模式
-     * @param window_bits 窗口比特位 (8-15)
+     * @param compress 压缩/解压模式
+     * @param window_bits 窗口比特位 (8-15)，越界值会被夹取到该区间
      * @param no_context_takeover 每消息结束后是否重置上下文
      */
     websocket_deflate(bool compress, int window_bits, bool no_context_takeover);
 
-    ~websocket_deflate() = default;
+    ~websocket_deflate();
 
     websocket_deflate(const websocket_deflate&) = delete;
     websocket_deflate& operator=(const websocket_deflate&) = delete;
-    websocket_deflate(websocket_deflate&&) noexcept;
-    websocket_deflate& operator=(websocket_deflate&&) noexcept;
+    websocket_deflate(websocket_deflate&& other) noexcept;
+    websocket_deflate& operator=(websocket_deflate&& other) noexcept;
 
     /**
-     * @brief 处理消息（压缩或解压）
+     * @brief 处理消息
      * @param data 输入数据
      * @param is_final 是否最终片段
      * @return 处理后的数据
+     * @throws zlib_exception 当压缩/解压失败或输出超过上限时抛出
      */
     string process(string_view data, bool is_final);
 
     /**
-     * @brief 重置上下文（新消息开始时调用）
+     * @brief 带输出上限的处理入口
+     * @param data 输入数据
+     * @param is_final 是否最终片段
+     * @param max_output_size 解压输出上限，用于防御压缩炸弹
+     * @param out 处理结果
+     * @return 处理结果状态
+     */
+    result process(string_view data, bool is_final, size_t max_output_size, string& out);
+
+    /**
+     * @brief 重置上下文
      */
     void reset_context();
+
+    /**
+     * @brief 获取协商的窗口比特位
+     * @return 窗口比特位（8-15）
+     */
+    NEFORCE_NODISCARD int window_bits() const noexcept;
+
+    /**
+     * @brief 是否为压缩方向
+     * @return 压缩方向返回 true
+     */
+    NEFORCE_NODISCARD bool is_compress() const noexcept;
+
+    /**
+     * @brief 是否禁用上下文接管
+     * @return 每条消息后重置上下文返回 true
+     */
+    NEFORCE_NODISCARD bool no_context_takeover() const noexcept;
 };
 
-#else // !NEFORCE_SUPPORT_ZLIB
-
-/**
- * @class websocket_deflate
- * @brief zlib 不可用时的桩实现
- *
- * 当 NEFORCE_SUPPORT_ZLIB 未定义时，permessage-deflate 无法协商。
- * 此类作为占位符，保证代码可编译，实际不会被使用。
- */
-class websocket_deflate {
-public:
-    websocket_deflate(bool, int, bool) {}
-    ~websocket_deflate() = default;
-    websocket_deflate(const websocket_deflate&) = delete;
-    websocket_deflate& operator=(const websocket_deflate&) = delete;
-    websocket_deflate(websocket_deflate&&) noexcept {}
-    websocket_deflate& operator=(websocket_deflate&&) noexcept { return *this; }
-
-    /// @brief zlib 不可用时原样返回数据
-    string process(string_view data, bool) { return {data}; }
-
-    /// @brief zlib 不可用时无操作
-    void reset_context() {}
-};
-
-#endif // NEFORCE_SUPPORT_ZLIB
+/** @} */ // WebSocket
 
 /** @} */ // HTTP
 

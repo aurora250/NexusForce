@@ -44,18 +44,18 @@ public:
      * @brief 动态库加载模式
      */
     enum class load_mode : int {
-        default_ = 0,      /**< 默认模式（惰性解析，本地符号可见性） */
-        lazy = 1 << 0,     /**< 惰性符号解析 */
-        now = 1 << 1,      /**< 立即符号解析 */
-        global = 1 << 2,   /**< 全局符号可见性 */
-        local = 1 << 3,    /**< 本地符号可见性 */
-        deep_bind = 1 << 4 /**< 深层绑定 */
+        default_ = 0,      ///< 默认模式（惰性解析，本地符号可见性）
+        lazy = 1 << 0,     ///< 惰性符号解析
+        now = 1 << 1,      ///< 立即符号解析
+        global = 1 << 2,   ///< 全局符号可见性
+        local = 1 << 3,    ///< 本地符号可见性
+        deep_bind = 1 << 4 ///< 深层绑定
     };
 
 private:
-    void* handle_{nullptr};                    /**< 动态库句柄 */
-    string path_;                              /**< 库文件路径 */
-    load_mode load_mode_{load_mode::default_}; /**< 加载模式 */
+    void* handle_{nullptr};                    ///< 动态库句柄
+    string path_;                              ///< 库文件路径
+    load_mode load_mode_{load_mode::default_}; ///< 加载模式
 
 private:
     void open();

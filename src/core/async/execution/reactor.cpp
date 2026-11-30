@@ -74,15 +74,14 @@ namespace {
 struct reactor::monitor {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     reactor* owner_ = nullptr;
-    void* iocp_handle_ = nullptr;
-    void* wake_event_ = nullptr;
+    native_handle_type iocp_handle_ = nullptr;
+    native_handle_type wake_event_ = nullptr;
     thread monitor_thread_;
     atomic<bool> monitor_running_{false};
 
-    flat_unordered_map<native_handle_type, void*> fd_events_;
-    vector<void*> pending_close_;
-
-    flat_unordered_map<uintptr_t, file_completion_callback> file_completions_;
+    flat_unordered_map<native_socket_type, native_handle_type> fd_events_;
+    vector<native_handle_type> pending_close_;
+    flat_unordered_map<native_socket_type, file_completion_callback> file_completions_;
 
     monitor() {
         iocp_handle_ = ::CreateIoCompletionPort(INVALID_HANDLE_VALUE, nullptr, 0, 0);
@@ -114,7 +113,7 @@ struct reactor::monitor {
                 ::CloseHandle(pair.second);
             }
         }
-        for (void* handle: pending_close_) {
+        for (const native_handle_type handle: pending_close_) {
             ::CloseHandle(handle);
         }
         pending_close_.clear();
@@ -122,16 +121,18 @@ struct reactor::monitor {
 
     void monitor_loop();
 
-    void register_file_completion(uintptr_t key, file_completion_callback cb) { file_completions_[key] = move(cb); }
+    void register_file_completion(native_socket_type key, file_completion_callback cb) {
+        file_completions_[key] = move(cb);
+    }
 
-    void unregister_file_completion(uintptr_t key) { file_completions_.erase(key); }
+    void unregister_file_completion(native_socket_type key) { file_completions_.erase(key); }
 #elif defined(NEFORCE_PLATFORM_BSD_LIKE)
     pipe wake_pipe_;
 
     monitor() { wake_pipe_ = pipe(false, true); }
 #else
-    int epoll_fd_ = -1;
-    int wake_fd_ = -1;
+    native_socket_type epoll_fd_ = invalid_socket;
+    native_socket_type wake_fd_ = invalid_socket;
 
     monitor() {
         epoll_fd_ = ::epoll_create1(EPOLL_CLOEXEC);
@@ -139,10 +140,10 @@ struct reactor::monitor {
     }
 
     ~monitor() {
-        if (epoll_fd_ >= 0) {
+        if (epoll_fd_ != invalid_socket) {
             ::close(epoll_fd_);
         }
-        if (wake_fd_ >= 0) {
+        if (wake_fd_ != invalid_socket) {
             ::close(wake_fd_);
         }
     }
@@ -157,11 +158,11 @@ void reactor::monitor::monitor_loop() {
         // Close handles retired by remove_fd(). They are swapped out under the lock and
         // closed only after the wait set below has been rebuilt, so a handle is never
         // closed while WSAWaitForMultipleEvents may still be waiting on it.
-        vector<void*> to_close;
+        vector<native_handle_type> to_close;
         to_close.swap(pending_close_);
 
-        vector<::HANDLE> handles;
-        vector<native_handle_type> fds;
+        vector<native_handle_type> handles;
+        vector<native_socket_type> fds;
         handles.push_back(wake_event_);
         fds.push_back(-1);
 
@@ -171,7 +172,7 @@ void reactor::monitor::monitor_loop() {
         }
         lk.unlock_quiet();
 
-        for (void* h: to_close) {
+        for (const native_handle_type h: to_close) {
             ::CloseHandle(h);
         }
 
@@ -185,7 +186,7 @@ void reactor::monitor::monitor_loop() {
             if (idx == 0) {
                 ::ResetEvent(wake_event_);
             } else if (idx < fds.size()) {
-                const native_handle_type fd = fds[idx];
+                const native_socket_type fd = fds[idx];
                 ::WSANETWORKEVENTS net_ev{};
                 if (::WSAEnumNetworkEvents(fd, handles[idx], &net_ev) == 0) {
                     const epoll_event events = from_wsa_events(net_ev.lNetworkEvents);
@@ -320,11 +321,11 @@ bool reactor::has_pending_work() const noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
 void* reactor::iocp_handle() const noexcept { return monitor_ ? monitor_->iocp_handle_ : nullptr; }
 
-void reactor::register_file_completion(uintptr_t key, file_completion_callback callback) {
+void reactor::register_file_completion(native_socket_type key, file_completion_callback callback) {
     monitor_->register_file_completion(key, move(callback));
 }
 
-void reactor::unregister_file_completion(uintptr_t key) noexcept {
+void reactor::unregister_file_completion(native_socket_type key) noexcept {
     if (monitor_) {
         monitor_->unregister_file_completion(key);
     }
@@ -635,7 +636,7 @@ void reactor::release_buffer(const uint32_t index) {
     buffer_pool_->free_indices.push_back(index);
 }
 
-void reactor::add_fd(native_handle_type fd, epoll_event events, fd_callback cb, bool edge_triggered) {
+void reactor::add_fd(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered) {
 #ifdef NEFORCE_PLATFORM_LINUX
     ::epoll_event ev{};
     ev.events = static_cast<uint32_t>(events | (edge_triggered ? epoll_event::et : epoll_event::none));
@@ -676,7 +677,7 @@ void reactor::add_fd(native_handle_type fd, epoll_event events, fd_callback cb, 
     fd_map_[fd] = move(info);
     wake();
 #else
-    ::CreateIoCompletionPort(reinterpret_cast<::HANDLE>(fd), monitor_->iocp_handle_, fd, 0);
+    ::CreateIoCompletionPort(reinterpret_cast<native_handle_type>(fd), monitor_->iocp_handle_, fd, 0);
 
     const ::WSAEVENT wevent = ::WSACreateEvent();
     ::WSAEventSelect(fd, wevent, to_wsa_events(events));
@@ -710,7 +711,7 @@ void reactor::add_fd(native_handle_type fd, epoll_event events, fd_callback cb, 
 #endif
 }
 
-void reactor::mod_fd(native_handle_type fd, epoll_event events, bool edge_triggered) {
+void reactor::mod_fd(native_socket_type fd, epoll_event events, bool edge_triggered) {
     lock<mutex> lk(fd_mutex_);
 
     const auto it = fd_map_.find(fd);
@@ -734,7 +735,7 @@ void reactor::mod_fd(native_handle_type fd, epoll_event events, bool edge_trigge
 #endif
 }
 
-void reactor::remove_fd(native_handle_type fd) {
+void reactor::remove_fd(native_socket_type fd) {
 #ifdef NEFORCE_PLATFORM_LINUX
     lock<mutex> lk(fd_mutex_);
     if (fd_map_.contains(fd)) {
@@ -1154,17 +1155,17 @@ namespace {
 #    endif
     }
 
-    long socket_recv(const reactor::native_handle_type handle, void* const data, const size_t size) noexcept {
+    long socket_recv(const native_socket_type handle, void* const data, const size_t size) noexcept {
 #    ifdef NEFORCE_PLATFORM_WINDOWS
-        return ::recv(static_cast<SOCKET>(handle), static_cast<char*>(data), static_cast<int>(size), 0);
+        return ::recv(handle, static_cast<char*>(data), static_cast<int>(size), 0);
 #    else
         return ::recv(handle, data, size, 0);
 #    endif
     }
 
-    long socket_send(const reactor::native_handle_type handle, const void* const data, const size_t size) noexcept {
+    long socket_send(const native_socket_type handle, const void* const data, const size_t size) noexcept {
 #    ifdef NEFORCE_PLATFORM_WINDOWS
-        return ::send(static_cast<SOCKET>(handle), static_cast<const char*>(data), static_cast<int>(size), 0);
+        return ::send(handle, static_cast<const char*>(data), static_cast<int>(size), 0);
 #    elif defined(NEFORCE_PLATFORM_LINUX)
         return ::send(handle, data, size, MSG_NOSIGNAL);
 #    else
@@ -1172,21 +1173,12 @@ namespace {
 #    endif
     }
 
-    reactor::native_handle_type socket_accept(const reactor::native_handle_type handle) noexcept {
-#    ifdef NEFORCE_PLATFORM_WINDOWS
-        return static_cast<reactor::native_handle_type>(::accept(static_cast<SOCKET>(handle), nullptr, nullptr));
-#    else
+    native_socket_type socket_accept(const native_socket_type handle) noexcept {
         return ::accept(handle, nullptr, nullptr);
-#    endif
     }
 
-    int socket_connect(const reactor::native_handle_type handle, const void* const address,
-                       const int32_t length) noexcept {
-#    ifdef NEFORCE_PLATFORM_WINDOWS
-        return ::connect(static_cast<SOCKET>(handle), static_cast<const sockaddr*>(address), length);
-#    else
-        return ::connect(handle, static_cast<const sockaddr*>(address), static_cast<socklen_t>(length));
-#    endif
+    int socket_connect(const native_socket_type handle, const void* const address, const int32_t length) noexcept {
+        return ::connect(handle, static_cast<const sockaddr*>(address), length);
     }
 
     bool connect_in_progress() noexcept {
@@ -1197,11 +1189,11 @@ namespace {
 #    endif
     }
 
-    int socket_pending_error(const reactor::native_handle_type handle) noexcept {
+    int socket_pending_error(const native_socket_type handle) noexcept {
         int error = 0;
 #    ifdef NEFORCE_PLATFORM_WINDOWS
         int length = sizeof(error);
-        ::getsockopt(static_cast<SOCKET>(handle), SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&error), &length);
+        ::getsockopt(handle, SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&error), &length);
 #    else
         socklen_t length = sizeof(error);
         ::getsockopt(handle, SOL_SOCKET, SO_ERROR, &error, &length);
@@ -1218,7 +1210,7 @@ namespace {
         };
 
         reactor* ctx{nullptr};
-        reactor::native_handle_type handle{0};
+        native_socket_type handle{0};
         coroutine_handle<> continuation;
         atomic<int> phase{phase_pending};
         error_code error;
@@ -1249,15 +1241,11 @@ namespace {
             expected = phase_suspended;
             phase.compare_exchange_strong(expected, phase_abandoned, memory_order_acq_rel);
         }
-
-        NEFORCE_NODISCARD bool completed() const noexcept {
-            return phase.load(memory_order_acquire) == phase_completed;
-        }
     };
 
     struct reactor_wait_awaiter {
         reactor* ctx{nullptr};
-        reactor::native_handle_type handle{0};
+        native_socket_type handle{0};
         io_event interest{io_event::readable};
         cancellation_slot slot;
         shared_ptr<reactor_wait_state> state;
@@ -1326,7 +1314,7 @@ namespace {
 } // namespace
 
 
-task<result<io_event>> reactor::async_wait(const native_handle_type handle, const io_event interest,
+task<result<io_event>> reactor::async_wait(const native_socket_type handle, const io_event interest,
                                            cancellation_slot slot) {
     co_return co_await reactor_wait_awaiter{this, handle, interest, _NEFORCE move(slot)};
 }
@@ -1360,7 +1348,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
         case io_request::kind::accept: {
             NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::readable, slot));
             const auto accepted = socket_accept(request.handle);
-            if (accepted == static_cast<native_handle_type>(-1)) {
+            if (accepted == invalid_socket) {
                 co_return unexpected(socket_error());
             }
             co_return static_cast<size_t>(accepted);

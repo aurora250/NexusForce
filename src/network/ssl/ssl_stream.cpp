@@ -97,12 +97,12 @@ void ssl_stream::reset(const ssl_context& ctx) {
     last_error_.clear();
 }
 
-void ssl_stream::set_fd(const native_handle_type fd) {
+void ssl_stream::set_fd(const native_socket_type fd) {
     if (ssl_ == nullptr) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL object not initialized"));
     }
 
-    if (fd == socket_base::invalid_handle) {
+    if (fd == invalid_socket) {
         NEFORCE_THROW_EXCEPTION(value_exception("Invalid file descriptor"));
     }
 

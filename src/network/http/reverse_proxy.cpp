@@ -1,7 +1,7 @@
 #include <NeForce/network/http/reverse_proxy.hpp>
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
-#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/container/deque.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -14,6 +14,7 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     constexpr size_t async_backend_buffer_size = static_cast<size_t>(16UL) * 1024UL;
+    constexpr size_t max_backend_header_size = static_cast<size_t>(64UL) * 1024UL;
 
     NEFORCE_NODISCARD bool ascii_icontains(const string_view haystack, const string_view needle) noexcept {
         if (needle.size() > haystack.size()) {
@@ -42,6 +43,66 @@ namespace {
         return false;
     }
 
+    NEFORCE_NODISCARD bool ascii_iequals(const string_view lhs, const string_view rhs) noexcept {
+        return lhs.compare_ignore_case(rhs) == 0;
+    }
+
+    NEFORCE_NODISCARD bool ascii_istarts_with(const string_view value, const string_view prefix) noexcept {
+        return value.size() >= prefix.size() && value.head(prefix.size()).compare_ignore_case(prefix) == 0;
+    }
+
+    NEFORCE_NODISCARD bool is_token_char(const char c) noexcept {
+        if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+            return true;
+        }
+        switch (c) {
+            case '!':
+            case '#':
+            case '$':
+            case '%':
+            case '&':
+            case '\'':
+            case '*':
+            case '+':
+            case '-':
+            case '.':
+            case '^':
+            case '_':
+            case '`':
+            case '|':
+            case '~':
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    NEFORCE_NODISCARD bool is_valid_header_name(const string_view name) noexcept {
+        if (name.empty()) {
+            return false;
+        }
+        for (const char c: name) {
+            if (!is_token_char(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Rejects VT, CR, LF, NUL and other controls that would break the header block.
+    NEFORCE_NODISCARD bool contains_unsafe_value(const string_view value) noexcept {
+        for (const char c: value) {
+            const auto byte = static_cast<unsigned char>(c);
+            if (byte == '\t') {
+                continue;
+            }
+            if (byte < 0x20 || byte == 0x7F) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     void remove_header_ci(flat_unordered_map<string, string>& headers, const string_view name) {
         for (auto it = headers.begin(); it != headers.end();) {
             if (it->first.compare_ignore_case(name) == 0) {
@@ -52,66 +113,283 @@ namespace {
         }
     }
 
-    void filter_raw_headers_impl(string& raw, const vector<string>& skipped_headers) {
-        if (skipped_headers.empty()) {
-            return;
+    NEFORCE_NODISCARD bool has_header_ci(const flat_unordered_map<string, string>& headers, const string_view name) {
+        for (const auto& entry: headers) {
+            if (entry.first.compare_ignore_case(name) == 0) {
+                return true;
+            }
         }
-        const size_t header_end = raw.find("\r\n\r\n");
-        if (header_end == string::npos) {
-            return;
-        }
-        size_t pos = raw.find("\r\n");
-        if (pos == string::npos || pos + 2 > header_end) {
-            return;
-        }
-        pos += 2;
+        return false;
+    }
 
-        string filtered;
-        filtered.reserve(raw.size());
-        filtered.append(raw.data(), pos);
-        bool removed = false;
-        while (pos < header_end) {
-            const size_t line_end = raw.find("\r\n", pos);
-            if (line_end == string::npos || line_end > header_end) {
+    NEFORCE_NODISCARD const vector<string>* find_header_ci(const flat_unordered_map<string, vector<string>>& headers,
+                                                           const string_view name) {
+        for (const auto& entry: headers) {
+            if (entry.first.compare_ignore_case(name) == 0) {
+                return &entry.second;
+            }
+        }
+        return nullptr;
+    }
+
+    void add_header_ci(flat_unordered_map<string, vector<string>>& headers, const string_view name,
+                       const string_view value) {
+        for (auto& entry: headers) {
+            if (entry.first.compare_ignore_case(name) == 0) {
+                entry.second.push_back(string(value));
                 return;
             }
-            const string_view line(raw.data() + pos, line_end - pos);
-            const size_t colon = line.find(':');
-            const string_view name = colon == string_view::npos ? line : line.head(colon);
-            bool skip = false;
-            for (const auto& skipped: skipped_headers) {
-                if (name.compare_ignore_case(skipped.view()) == 0) {
-                    skip = true;
-                    removed = true;
+        }
+        headers[string(name)] = vector<string>{string(value)};
+    }
+
+    NEFORCE_NODISCARD string join_values(const vector<string>& values, const string_view separator) {
+        string result;
+        for (const auto& value: values) {
+            if (!result.empty()) {
+                result += separator;
+            }
+            result += value;
+        }
+        return result;
+    }
+
+    NEFORCE_NODISCARD string backend_authority(const proxy_backend& backend) {
+        string host = backend.host;
+        const bool default_port =
+                (backend.scheme == "https" && backend.port == 443) || (backend.scheme == "http" && backend.port == 80);
+        if (!default_port) {
+            host += ":";
+            host += to_string(backend.port.value());
+        }
+        return host;
+    }
+
+    NEFORCE_NODISCARD bool needs_percent_encoding(const char c) noexcept {
+        const auto byte = static_cast<unsigned char>(c);
+        if (byte <= 0x20 || byte >= 0x7F) {
+            return true;
+        }
+        switch (c) {
+            case '"':
+            case '<':
+            case '>':
+            case '\\':
+            case '^':
+            case '`':
+            case '{':
+            case '|':
+            case '}':
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    // Rejects CTLs and encodes octets that may not appear in a request-target.
+    // Percent signs are left untouched so the original percent-encoding survives.
+    NEFORCE_NODISCARD bool encode_request_target(const string_view value, string& out) {
+        static constexpr char hex_digits[] = "0123456789ABCDEF";
+        out.clear();
+        out.reserve(value.size());
+        for (const char c: value) {
+            const auto byte = static_cast<unsigned char>(c);
+            if (byte < 0x20 || byte == 0x7F) {
+                return false;
+            }
+            if (!needs_percent_encoding(c)) {
+                out += c;
+                continue;
+            }
+            out += '%';
+            out += hex_digits[(byte >> 4) & 0x0F];
+            out += hex_digits[byte & 0x0F];
+        }
+        return true;
+    }
+
+    void erase_skipped_headers(http_response& response, const vector<string>& skipped) {
+        if (skipped.empty()) {
+            return;
+        }
+        for (auto it = response.headers.begin(); it != response.headers.end();) {
+            bool drop = false;
+            for (const auto& name: skipped) {
+                if (it->first.compare_ignore_case(name.view()) == 0) {
+                    drop = true;
                     break;
                 }
             }
-            if (!skip) {
-                filtered.append(line.data(), line.size());
-                filtered.append("\r\n");
+            if (drop) {
+                it = response.headers.erase(it);
+            } else {
+                ++it;
             }
-            pos = line_end + 2;
         }
-        if (!removed) {
-            return;
+        for (const auto& name: skipped) {
+            if (name.compare_ignore_case("set-cookie") == 0) {
+                response.cookies.clear();
+                break;
+            }
         }
-        filtered.append("\r\n");
-        filtered.append(raw.data() + header_end + 4, raw.size() - header_end - 4);
-        raw = move(filtered);
     }
 
-    struct async_backend_response {
-        http_response response; ///< parsed response
-        string raw;             ///< raw header + body
+    NEFORCE_NODISCARD proxy_error classify_error_code(const error_code ec, const proxy_error fallback) noexcept {
+        if (ec == make_error_code(errc::timed_out) || ec == make_error_code(errc::stream_timeout)) {
+            return proxy_error::timed_out;
+        }
+        return fallback;
+    }
+
+    struct parsed_head {
+        http_client_response response;
+        size_t head_size{0};
+        uint64_t content_length{numeric_traits<uint64_t>::max()};
+        bool has_content_length{false};
+        bool chunked{false};
         bool keep_alive{false};
     };
+
+    NEFORCE_NODISCARD bool parse_status_line(const string_view status_line, http_client_response& response) {
+        if (!status_line.starts_with("HTTP/")) {
+            return false;
+        }
+        const size_t first_space = status_line.find(' ');
+        if (first_space == string_view::npos) {
+            return false;
+        }
+        const string_view version = status_line.head(first_space);
+        if (version.size() != 8 || version[6] != '.') {
+            return false;
+        }
+        const char major = version[5];
+        const char minor = version[7];
+        if (major < '0' || major > '9' || minor < '0' || minor > '9') {
+            return false;
+        }
+        response.http_version_major = static_cast<uint16_t>(major - '0');
+        response.http_version_minor = static_cast<uint16_t>(minor - '0');
+
+        size_t code_start = first_space + 1;
+        while (code_start < status_line.size() && status_line[code_start] == ' ') {
+            ++code_start;
+        }
+        if (code_start + 3 > status_line.size()) {
+            return false;
+        }
+        const string_view code_text = status_line.view(code_start, 3);
+        for (const char c: code_text) {
+            if (c < '0' || c > '9') {
+                return false;
+            }
+        }
+        uint16_t code = 0;
+        try {
+            code = uinteger16::parse(code_text).value();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            return false;
+        }
+        response.status = http_status_from_code(code);
+
+        const size_t after_code = code_start + 3;
+        if (after_code < status_line.size()) {
+            if (status_line[after_code] != ' ') {
+                return false;
+            }
+            response.status_message = string(status_line.tail(after_code + 1).trim());
+        }
+        return true;
+    }
+
+    NEFORCE_NODISCARD bool parse_response_head(const string_view head_block, parsed_head& parsed) {
+        parsed = parsed_head{};
+        const size_t header_end = head_block.find("\r\n\r\n");
+        if (header_end == string_view::npos) {
+            return false;
+        }
+        const size_t status_end = head_block.find("\r\n");
+        if (status_end == string_view::npos || status_end > header_end) {
+            return false;
+        }
+        if (!parse_status_line(head_block.head(status_end), parsed.response)) {
+            return false;
+        }
+
+        string connection;
+        size_t pos = status_end + 2;
+        while (pos < header_end) {
+            const size_t line_end = head_block.find("\r\n", pos);
+            if (line_end == string_view::npos || line_end > header_end) {
+                return false;
+            }
+            const string_view line = head_block.view(pos, line_end - pos);
+            pos = line_end + 2;
+            if (line.empty()) {
+                continue;
+            }
+            const size_t colon = line.find(':');
+            if (colon == string_view::npos) {
+                return false;
+            }
+            const string_view name = line.head(colon).trim();
+            const string_view value = line.tail(colon + 1).trim();
+            if (!is_valid_header_name(name)) {
+                return false;
+            }
+            if (ascii_iequals(name, "content-length")) {
+                uint64_t length = 0;
+                try {
+                    length = uinteger64::parse(value).value();
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    return false;
+                }
+                if (parsed.has_content_length && parsed.content_length != length) {
+                    return false;
+                }
+                parsed.content_length = length;
+                parsed.has_content_length = true;
+            } else if (ascii_iequals(name, "transfer-encoding")) {
+                parsed.response.has_transfer_encoding = true;
+                if (ascii_icontains(value, "chunked")) {
+                    parsed.chunked = true;
+                }
+            } else if (ascii_iequals(name, "connection")) {
+                if (!connection.empty()) {
+                    connection += ", ";
+                }
+                connection += string(value);
+            }
+            add_header_ci(parsed.response.headers, name, value);
+        }
+
+        // RFC 9112 §6.3: a message with both Transfer-Encoding and Content-Length is ambiguous;
+        // a proxy must not forward it, it has to be treated as an error.
+        if (parsed.chunked && parsed.has_content_length) {
+            return false;
+        }
+
+        parsed.head_size = header_end + 4;
+        parsed.response.chunked = parsed.chunked;
+        parsed.response.has_content_length = parsed.has_content_length;
+        parsed.response.content_length = parsed.has_content_length ? parsed.content_length : 0;
+
+        const string connection_lower = connection.lowercase();
+        if (parsed.response.http_version_major == 1 && parsed.response.http_version_minor == 0) {
+            parsed.keep_alive = connection_lower.contains("keep-alive");
+        } else {
+            parsed.keep_alive = !connection_lower.contains("close");
+        }
+        return true;
+    }
 
     NEFORCE_NODISCARD bool decode_chunked_body(const string_view chunked, string& decoded, size_t& consumed) {
         decoded.clear();
         size_t pos = 0;
         while (pos < chunked.size()) {
             const size_t line_end = chunked.find("\r\n", pos);
-            if (line_end == string::npos) {
+            if (line_end == string_view::npos) {
                 return false;
             }
             string_view size_line = chunked.view(pos, line_end - pos).trim();
@@ -121,7 +399,7 @@ namespace {
             }
             uint64_t chunk_size = 0;
             try {
-                chunk_size = hexadecimal::parse(size_line).value();
+                chunk_size = hexadecimal::parse(size_line.trim()).value();
             } catch (...) {
                 return false;
             }
@@ -133,7 +411,7 @@ namespace {
                     return true;
                 }
                 const size_t trailer_end = chunked.find("\r\n\r\n", pos);
-                if (trailer_end == string::npos) {
+                if (trailer_end == string_view::npos) {
                     return false;
                 }
                 consumed = trailer_end + 4;
@@ -153,92 +431,50 @@ namespace {
         return false;
     }
 
-    NEFORCE_NODISCARD bool parse_upstream_head(const string_view head, http_response& response, size_t& head_size,
-                                               uint64_t& content_length, bool& chunked, bool& keep_alive) {
-        const size_t header_end = head.find("\r\n\r\n");
-        if (header_end == string::npos) {
-            return false;
-        }
-        const size_t status_end = head.find("\r\n");
-        if (status_end == string::npos) {
-            return false;
-        }
-        const string_view status_line = head.head(status_end);
-        const size_t sp1 = status_line.find(' ');
-        if (sp1 == string::npos) {
-            return false;
-        }
-        const size_t sp2 = status_line.find(' ', sp1 + 1);
-        if (sp2 == string::npos) {
-            return false;
-        }
-
-        response.version = string(status_line.head(sp1));
-        uint16_t code = 0;
-        try {
-            code = uinteger16::parse(status_line.view(sp1 + 1, sp2 - sp1 - 1)).value();
-        } catch (...) {
-            return false;
-        }
-        response.status = http_status_from_code(code);
-        response.status_message = string(status_line.tail(sp2 + 1));
-        response.headers.clear();
-
-        content_length = numeric_traits<uint64_t>::max();
-        chunked = false;
-        string connection;
-        size_t pos = status_end + 2;
-        while (pos < header_end) {
-            const size_t line_end = head.find("\r\n", pos);
-            if (line_end == string::npos || line_end > header_end) {
+    NEFORCE_NODISCARD bool parse_forward_response(const string_view data, const bool head_request,
+                                                  http_client_response& response, bool& keep_alive) {
+        size_t offset = 0;
+        for (;;) {
+            if (offset >= data.size()) {
                 return false;
             }
-            const string_view line = head.view(pos, line_end - pos);
-            const size_t colon = line.find(':');
-            if (colon != string_view::npos) {
-                const string key(line.head(colon).trim());
-                const string value(line.tail(colon + 1).trim());
-                if (key.compare_ignore_case("content-length") == 0) {
-                    try {
-                        content_length = uinteger64::parse(value.view()).value();
-                    } catch (...) {
-                        return false;
-                    }
-                } else if (key.compare_ignore_case("transfer-encoding") == 0) {
-                    if (ascii_icontains(value.view(), "chunked")) {
-                        chunked = true;
-                    }
-                } else if (key.compare_ignore_case("connection") == 0) {
-                    connection = value;
-                }
-                auto it = response.headers.find(key);
-                if (it == response.headers.end()) {
-                    response.headers[key] = value;
-                }
+            parsed_head parsed;
+            if (!parse_response_head(data.tail(offset), parsed)) {
+                return false;
             }
-            pos = line_end + 2;
-        }
+            const size_t total_head_size = offset + parsed.head_size;
+            const auto code = static_cast<uint16_t>(parsed.response.status);
+            if (code >= 100 && code < 200 && code != 101) {
+                // Interim response: anything that follows belongs to the final response.
+                offset = total_head_size;
+                continue;
+            }
 
-        const string connection_lower = connection.lowercase();
-        if (response.version.starts_with("HTTP/1.0")) {
-            keep_alive = connection_lower.contains("keep-alive");
-        } else {
-            keep_alive = !connection_lower.contains("close");
+            response = move(parsed.response);
+            keep_alive = parsed.keep_alive;
+            if (head_request || code == 204 || code == 304 || (code >= 100 && code < 200)) {
+                return true;
+            }
+            if (parsed.chunked) {
+                string decoded;
+                size_t consumed = 0;
+                if (!decode_chunked_body(data.tail(total_head_size), decoded, consumed)) {
+                    return false;
+                }
+                response.body = move(decoded);
+                return true;
+            }
+            if (parsed.has_content_length) {
+                if (parsed.content_length > data.size() - total_head_size) {
+                    return false;
+                }
+                response.body.assign(data.data() + total_head_size, static_cast<size_t>(parsed.content_length));
+                return true;
+            }
+            response.body.assign(data.data() + total_head_size, data.size() - total_head_size);
+            keep_alive = false;
+            return true;
         }
-
-        remove_header_ci(response.headers, "connection");
-        remove_header_ci(response.headers, "keep-alive");
-        remove_header_ci(response.headers, "proxy-connection");
-        remove_header_ci(response.headers, "transfer-encoding");
-        remove_header_ci(response.headers, "te");
-        remove_header_ci(response.headers, "trailer");
-        remove_header_ci(response.headers, "upgrade");
-        if (chunked) {
-            remove_header_ci(response.headers, "content-length");
-        }
-
-        head_size = header_end + 4;
-        return true;
     }
 
     NEFORCE_NODISCARD optional<ip_address> resolve_backend_endpoint(const string& host, const ports port) {
@@ -273,6 +509,12 @@ namespace {
         ::freeaddrinfo(result);
         return endpoint ? endpoint : ipv6_endpoint;
     }
+
+    struct async_backend_response {
+        http_client_response response; ///< parsed response
+        string raw;                    ///< raw header + body
+        bool keep_alive{false};
+    };
 
     class async_backend_connection final : public enable_shared_from_this<async_backend_connection> {
     public:
@@ -347,21 +589,21 @@ namespace {
             }
 
             auto self = shared_from_this();
-            inner::spawn_callback(ctx_->get_executor(), client_->async_connect(endpoint),
-                                  [self, handler = move(handler)](result<void> outcome) mutable {
-                                      const error_code ec = outcome ? error_code{} : outcome.error();
-                                      if (ec) {
-                                          self->close();
-                                          handler(ec);
-                                          return;
-                                      }
-                                      try {
-                                          self->client_->socket().set_nonblocking(true);
-                                          // NOLINTNEXTLINE(bugprone-empty-catch)
-                                      } catch (const exception&) {
-                                      }
-                                      handler(error_code{});
-                                  });
+            _NEFORCE inner::spawn_callback(ctx_->get_executor(), client_->async_connect(endpoint),
+                                           [self, handler = move(handler)](result<void> outcome) mutable {
+                                               const error_code ec = outcome ? error_code{} : outcome.error();
+                                               if (ec) {
+                                                   self->close();
+                                                   handler(ec);
+                                                   return;
+                                               }
+                                               try {
+                                                   self->client_->socket().set_nonblocking(true);
+                                                   // NOLINTNEXTLINE(bugprone-empty-catch)
+                                               } catch (const exception&) {
+                                               }
+                                               handler(error_code{});
+                                           });
         }
 
         void start_request(string data, const bool head,
@@ -375,6 +617,7 @@ namespace {
             head_parsed_ = false;
             body_start_ = 0;
             content_length_ = 0;
+            has_content_length_ = false;
             chunked_ = false;
             body_expected_ = true;
             read_until_close_ = false;
@@ -440,33 +683,34 @@ namespace {
                 return;
             }
             auto self = shared_from_this();
-            inner::spawn_callback(ctx_->get_executor(),
-                                  client_->async_write_some(memory_view<const char>(request_.data() + write_offset_,
-                                                                                    request_.size() - write_offset_),
-                                                            cancel_slot_),
-                                  [self](result<size_t> outcome) {
-                                      const error_code ec = outcome ? error_code{} : outcome.error();
-                                      const size_t bytes = outcome ? *outcome : 0;
-                                      if (self->completed_) {
-                                          return;
-                                      }
-                                      if (ec || bytes == 0) {
-                                          if (self->timed_out_) {
-                                              self->fail(make_error_code(errc::timed_out));
-                                              return;
-                                          }
-                                          self->fail(ec ? ec
-                                                        : error_code(static_cast<int>(errc::connection_reset),
-                                                                     error_category::system()));
-                                          return;
-                                      }
-                                      self->write_offset_ += bytes;
-                                      if (self->write_offset_ < self->request_.size()) {
-                                          self->write_next();
-                                      } else {
-                                          self->read_next();
-                                      }
-                                  });
+            _NEFORCE inner::spawn_callback(
+                    ctx_->get_executor(),
+                    client_->async_write_some(
+                            memory_view<const char>(request_.data() + write_offset_, request_.size() - write_offset_),
+                            cancel_slot_),
+                    [self](result<size_t> outcome) {
+                        const error_code ec = outcome ? error_code{} : outcome.error();
+                        const size_t bytes = outcome ? *outcome : 0;
+                        if (self->completed_) {
+                            return;
+                        }
+                        if (ec || bytes == 0) {
+                            if (self->timed_out_) {
+                                self->fail(make_error_code(errc::timed_out));
+                                return;
+                            }
+                            self->fail(ec ? ec
+                                          : error_code(static_cast<int>(errc::connection_reset),
+                                                       error_category::system()));
+                            return;
+                        }
+                        self->write_offset_ += bytes;
+                        if (self->write_offset_ < self->request_.size()) {
+                            self->write_next();
+                        } else {
+                            self->read_next();
+                        }
+                    });
         }
 
         void read_next() {
@@ -474,7 +718,7 @@ namespace {
                 return;
             }
             auto self = shared_from_this();
-            inner::spawn_callback(
+            _NEFORCE inner::spawn_callback(
                     ctx_->get_executor(),
                     client_->async_read_some(memory_view<char>(read_buffer_.data(), read_buffer_.size()), cancel_slot_),
                     [self](result<size_t> outcome) {
@@ -522,7 +766,7 @@ namespace {
                 for (;;) {
                     const size_t header_end = buffer_.find("\r\n\r\n");
                     if (header_end == string::npos) {
-                        if (buffer_.size() > static_cast<size_t>(64UL) * 1024UL) {
+                        if (buffer_.size() > max_backend_header_size) {
                             fail(error_code(static_cast<int>(errc::value_too_large), error_category::system()));
                             return;
                         }
@@ -530,29 +774,25 @@ namespace {
                         return;
                     }
 
-                    uint64_t content_length = 0;
-                    bool chunked = false;
-                    bool keep_alive = false;
-                    auto parsed = make_shared<http_response>();
-                    size_t head_size = 0;
-                    if (!parse_upstream_head(buffer_.view(0, header_end + 4), *parsed, head_size, content_length,
-                                             chunked, keep_alive)) {
+                    parsed_head parsed;
+                    if (!parse_response_head(buffer_.view(0, header_end + 4), parsed)) {
                         fail(error_code(static_cast<int>(errc::invalid_argument), error_category::system()));
                         return;
                     }
 
-                    const auto code = static_cast<uint16_t>(parsed->status);
+                    const auto code = static_cast<uint16_t>(parsed.response.status);
                     if (code >= 100 && code < 200 && code != 101) {
-                        buffer_.erase(0, head_size);
+                        buffer_.erase(0, parsed.head_size);
                         continue;
                     }
 
                     head_parsed_ = true;
-                    body_start_ = head_size;
-                    content_length_ = content_length;
-                    chunked_ = chunked;
-                    keep_alive_ = keep_alive;
-                    response_ = move(parsed);
+                    body_start_ = parsed.head_size;
+                    content_length_ = parsed.content_length;
+                    has_content_length_ = parsed.has_content_length;
+                    chunked_ = parsed.chunked;
+                    keep_alive_ = parsed.keep_alive;
+                    response_ = make_shared<http_client_response>(move(parsed.response));
 
                     if (head_request_ || code == 204 || code == 304 || (code >= 100 && code < 200)) {
                         body_expected_ = false;
@@ -585,7 +825,7 @@ namespace {
                 return;
             }
 
-            if (content_length_ != numeric_traits<uint64_t>::max()) {
+            if (has_content_length_) {
                 const size_t available = buffer_.size() - body_start_;
                 if (available >= content_length_) {
                     response_->body.assign(buffer_.data() + body_start_, static_cast<size_t>(content_length_));
@@ -629,10 +869,11 @@ namespace {
         uint64_t content_length_{0};
         size_t timer_id_{0};
         function<void(error_code, shared_ptr<async_backend_response>)> callback_;
-        shared_ptr<http_response> response_;
+        shared_ptr<http_client_response> response_;
         bool head_request_{false};
         bool head_parsed_{false};
         bool body_expected_{true};
+        bool has_content_length_{false};
         bool chunked_{false};
         bool read_until_close_{false};
         bool keep_alive_{false};
@@ -650,7 +891,667 @@ namespace {
         size_t active{0};
         size_t waiting{0};
     };
+
+    struct thread_local_backend_client {
+        const reverse_proxy_filter* filter{nullptr};
+        string key;
+        unique_ptr<http_client> client;
+    };
+
+    thread_local_backend_client& backend_thread_cache() {
+        thread_local thread_local_backend_client cache;
+        return cache;
+    }
 } // namespace
+
+
+NEFORCE_BEGIN_INNER__
+
+const vector<string>& hop_by_hop_header_names() {
+    static const vector<string> names{"Connection",        "Proxy-Connection",  "Keep-Alive", "TE",
+                                      "Trailer",           "Transfer-Encoding", "Upgrade",    "Proxy-Authorization",
+                                      "Proxy-Authenticate"};
+    return names;
+}
+
+bool is_hop_by_hop_header(const string_view name) {
+    for (const auto& hop: hop_by_hop_header_names()) {
+        if (hop.view().compare_ignore_case(name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+vector<string> connection_option_tokens(const string_view connection_value) {
+    vector<string> tokens;
+    size_t pos = 0;
+    while (pos <= connection_value.size()) {
+        const size_t comma = connection_value.find(',', pos);
+        const size_t end = comma == string_view::npos ? connection_value.size() : comma;
+        const string_view token = connection_value.view(pos, end - pos).trim();
+        if (!token.empty() && is_valid_header_name(token)) {
+            bool duplicate = false;
+            for (const auto& existing: tokens) {
+                if (existing.view().compare_ignore_case(token) == 0) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                tokens.push_back(string(token));
+            }
+        }
+        if (comma == string_view::npos) {
+            break;
+        }
+        pos = comma + 1;
+    }
+    return tokens;
+}
+
+void strip_hop_by_hop_headers(flat_unordered_map<string, string>& headers) {
+    vector<string> listed;
+    for (const auto& entry: headers) {
+        if (entry.first.compare_ignore_case("connection") == 0 ||
+            entry.first.compare_ignore_case("proxy-connection") == 0) {
+            for (auto& token: connection_option_tokens(entry.second.view())) {
+                listed.push_back(move(token));
+            }
+        }
+    }
+    for (const auto& hop: hop_by_hop_header_names()) {
+        remove_header_ci(headers, hop.view());
+    }
+    for (const auto& token: listed) {
+        remove_header_ci(headers, token.view());
+    }
+}
+
+string append_via_value(const string_view existing, const string_view pseudonym, const string_view protocol) {
+    string entry = protocol.empty() ? string("1.1") : string(protocol);
+    entry += " ";
+    entry += pseudonym.empty() ? string("NexusForce") : string(pseudonym);
+
+    const string_view trimmed = existing.trim();
+    if (trimmed.empty()) {
+        return entry;
+    }
+    return string(trimmed) + ", " + entry;
+}
+
+void append_via_header(flat_unordered_map<string, string>& headers, const string_view pseudonym) {
+    for (auto& entry: headers) {
+        if (entry.first.compare_ignore_case("via") == 0) {
+            entry.second = append_via_value(entry.second.view(), pseudonym);
+            return;
+        }
+    }
+    headers[string("Via")] = append_via_value(string_view{}, pseudonym);
+}
+
+http_status proxy_error_status(const proxy_error error) noexcept {
+    switch (error) {
+        case proxy_error::invalid_request:
+            return http_status::bad_request;
+        case proxy_error::connect_failed:
+        case proxy_error::send_failed:
+        case proxy_error::receive_failed:
+            return http_status::bad_gateway;
+        case proxy_error::timed_out:
+            return http_status::gateway_timeout;
+        case proxy_error::rejected:
+            return http_status::service_unavailable;
+        case proxy_error::none:
+            break;
+    }
+    return http_status::internal_server_error;
+}
+
+string proxy_error_body(const proxy_error error) {
+    switch (error) {
+        case proxy_error::invalid_request:
+            return "Invalid proxy request";
+        case proxy_error::connect_failed:
+            return "Upstream connection failed";
+        case proxy_error::send_failed:
+            return "Upstream request failed";
+        case proxy_error::receive_failed:
+            return "Upstream response failed";
+        case proxy_error::timed_out:
+            return "Upstream request timed out";
+        case proxy_error::rejected:
+            return "Upstream concurrency limit reached";
+        case proxy_error::none:
+            break;
+    }
+    return "";
+}
+
+void set_proxy_error_response(http_response& response, const proxy_error error) {
+    if (error == proxy_error::none) {
+        return;
+    }
+    response.status = proxy_error_status(error);
+    response.status_message = http_status_message(response.status);
+    response.body = proxy_error_body(error);
+    response.set_content_type(http_content::PLAIN_TEXT());
+}
+
+optional<string> build_origin_form_target(const string_view path, const string_view query) {
+    string_view path_part = path;
+    string_view query_part = query;
+
+    if (ascii_istarts_with(path_part, "http://") || ascii_istarts_with(path_part, "https://")) {
+        const string_view absolute = path_part;
+        const size_t scheme_end = absolute.find("://");
+        const size_t authority_start = scheme_end + 3;
+        const size_t slash = absolute.find('/', authority_start);
+        const size_t question = absolute.find('?', authority_start);
+        if (slash == string_view::npos && question == string_view::npos) {
+            path_part = "/";
+        } else if (slash == string_view::npos || (question != string_view::npos && question < slash)) {
+            path_part = "/";
+            if (query_part.empty() && question != string_view::npos) {
+                query_part = absolute.tail(question + 1);
+            }
+        } else {
+            path_part = absolute.tail(slash);
+        }
+    }
+
+    const size_t path_fragment = path_part.find('#');
+    if (path_fragment != string_view::npos) {
+        path_part = path_part.head(path_fragment);
+    }
+    const size_t embedded_query = path_part.find('?');
+    if (embedded_query != string_view::npos) {
+        if (query_part.empty()) {
+            query_part = path_part.tail(embedded_query + 1);
+        }
+        path_part = path_part.head(embedded_query);
+    }
+    const size_t query_fragment = query_part.find('#');
+    if (query_fragment != string_view::npos) {
+        query_part = query_part.head(query_fragment);
+    }
+
+    if (path_part == "*") {
+        return string("*");
+    }
+    if (path_part.empty()) {
+        path_part = "/";
+    }
+
+    string encoded_path;
+    if (!encode_request_target(path_part, encoded_path)) {
+        return none;
+    }
+    string target;
+    if (!encoded_path.starts_with("/")) {
+        target = "/";
+        target += encoded_path;
+    } else {
+        target = move(encoded_path);
+    }
+    if (!query_part.empty()) {
+        string encoded_query;
+        if (!encode_request_target(query_part, encoded_query)) {
+            return none;
+        }
+        target += "?";
+        target += encoded_query;
+    }
+    return target;
+}
+
+bool has_ambiguous_request_framing(const http_request& request) noexcept {
+    try {
+        const string_view transfer_encoding = request.header("Transfer-Encoding");
+        const string_view content_length = request.header("Content-Length");
+
+        if (!transfer_encoding.empty() && !content_length.empty()) {
+            return true;
+        }
+        if (!transfer_encoding.empty()) {
+            string_view last_coding = transfer_encoding;
+            const size_t comma = transfer_encoding.rfind(',');
+            if (comma != string_view::npos) {
+                last_coding = transfer_encoding.tail(comma + 1);
+            }
+            last_coding = last_coding.trim();
+            return !ascii_iequals(last_coding, "chunked");
+        }
+        if (!content_length.empty()) {
+            string_view reference;
+            size_t pos = 0;
+            while (pos <= content_length.size()) {
+                const size_t comma = content_length.find(',', pos);
+                const size_t end = comma == string_view::npos ? content_length.size() : comma;
+                const string_view item = content_length.view(pos, end - pos).trim();
+                if (item.empty()) {
+                    return true;
+                }
+                for (const char c: item) {
+                    if (c < '0' || c > '9') {
+                        return true;
+                    }
+                }
+                if (reference.empty()) {
+                    reference = item;
+                } else if (!ascii_iequals(reference, item)) {
+                    return true;
+                }
+                if (comma == string_view::npos) {
+                    break;
+                }
+                pos = comma + 1;
+            }
+        }
+        return false;
+    } catch (...) {
+        return true;
+    }
+}
+
+string build_forward_request(const proxy_backend& backend, const http_request& request,
+                             const proxy_forward_options& options) {
+    const auto target = build_origin_form_target(request.path.view(), request.query.view());
+    const string request_target = target ? *target : string("/");
+
+    flat_unordered_map<string, string> headers;
+    for (const auto& entry: request.headers) {
+        if (!is_valid_header_name(entry.first.view()) || contains_unsafe_value(entry.second.view())) {
+            continue;
+        }
+        headers[entry.first] = entry.second;
+    }
+
+    strip_hop_by_hop_headers(headers);
+    remove_header_ci(headers, "content-length");
+    remove_header_ci(headers, "transfer-encoding");
+    remove_header_ci(headers, "expect");
+    remove_header_ci(headers, "host");
+    remove_header_ci(headers, "x-forwarded-for");
+    remove_header_ci(headers, "x-forwarded-proto");
+    remove_header_ci(headers, "x-forwarded-host");
+
+    string host_header;
+    if (options.passthrough_host_header) {
+        host_header = string(request.header("Host"));
+    }
+    if (host_header.empty()) {
+        host_header = backend_authority(backend);
+    }
+    headers[string("Host")] = move(host_header);
+
+    string forwarded_for;
+    if (options.trust_forwarded_headers) {
+        forwarded_for = string(request.header("X-Forwarded-For").trim());
+    }
+    string_view peer = request.remote_address.view();
+    if (peer.empty()) {
+        peer = request.client_ip();
+    }
+    if (!peer.empty()) {
+        if (!forwarded_for.empty()) {
+            forwarded_for += ", ";
+        }
+        forwarded_for += peer;
+    }
+    if (!forwarded_for.empty()) {
+        headers[string("X-Forwarded-For")] = move(forwarded_for);
+    }
+    headers[string("X-Forwarded-Proto")] = request.secure_transport ? string("https") : string("http");
+
+    const string_view inbound_host = request.header("Host");
+    if (!inbound_host.empty()) {
+        headers[string("X-Forwarded-Host")] = string(inbound_host);
+    }
+
+    if (!has_header_ci(headers, "cookie") && !request.cookies.empty()) {
+        string cookie_header;
+        for (const auto& cookie: request.cookies) {
+            if (!cookie_header.empty()) {
+                cookie_header += "; ";
+            }
+            cookie_header += cookie.first;
+            cookie_header += "=";
+            cookie_header += cookie.second;
+        }
+        if (!cookie_header.empty()) {
+            headers[string("Cookie")] = move(cookie_header);
+        }
+    }
+
+    if (options.header_rewrite) {
+        options.header_rewrite(headers);
+        // Invariants must survive a user rewrite: no hop-by-hop headers and framing is rebuilt here.
+        strip_hop_by_hop_headers(headers);
+        remove_header_ci(headers, "content-length");
+        remove_header_ci(headers, "transfer-encoding");
+        remove_header_ci(headers, "expect");
+    }
+
+    append_via_header(headers, options.via_pseudonym.view());
+
+    string result;
+    result.reserve(512 + request_target.size() + request.body.size());
+    result += request.method.method();
+    result += " ";
+    result += request_target;
+    result += " HTTP/1.1\r\n";
+    for (const auto& header: headers) {
+        if (!is_valid_header_name(header.first.view()) || contains_unsafe_value(header.second.view())) {
+            continue;
+        }
+        result += header.first;
+        result += ": ";
+        result += header.second;
+        result += "\r\n";
+    }
+    if (!request.body.empty()) {
+        result += "Content-Length: ";
+        result += to_string(request.body.size());
+        result += "\r\n";
+    }
+    result += "Connection: keep-alive\r\n\r\n";
+    if (!request.body.empty()) {
+        result += request.body;
+    }
+    return result;
+}
+
+vector<http_cookie> collect_set_cookies(const vector<string>& values) {
+    vector<http_cookie> cookies;
+    for (const auto& value: values) {
+        if (value.empty()) {
+            continue;
+        }
+        const string_view raw = value.view();
+        auto cookie = http_cookie::parse(raw);
+        if (cookie.name.cookie_name().empty()) {
+            continue;
+        }
+        // Do not invent attributes that the upstream did not send:
+        // http_cookie defaults Path to "/" and SameSite to Strict, which would silently change scope.
+        if (!ascii_icontains(raw, "path=")) {
+            cookie.path.clear();
+        }
+        if (!ascii_icontains(raw, "samesite=")) {
+            cookie.same_site.clear();
+        }
+        if (!ascii_icontains(raw, "domain=")) {
+            cookie.domain.clear();
+            cookie.host_only = true;
+        }
+        cookies.push_back(move(cookie));
+    }
+    return cookies;
+}
+
+void build_forward_response(http_client_response&& from, http_response& to, const proxy_forward_options& options) {
+    to.status = from.status;
+    to.status_message = from.status_message.empty() ? http_status_message(from.status) : move(from.status_message);
+    to.version = "HTTP/1.1";
+
+    vector<string> connection_options;
+    if (const auto* connection = find_header_ci(from.headers, "connection")) {
+        for (const auto& value: *connection) {
+            for (auto& token: connection_option_tokens(value.view())) {
+                connection_options.push_back(move(token));
+            }
+        }
+    }
+    if (const auto* connection = find_header_ci(from.headers, "proxy-connection")) {
+        for (const auto& value: *connection) {
+            for (auto& token: connection_option_tokens(value.view())) {
+                connection_options.push_back(move(token));
+            }
+        }
+    }
+
+    vector<http_cookie> cookies;
+    string via_value;
+    bool has_via = false;
+    for (auto& entry: from.headers) {
+        const string_view name = entry.first.view();
+        if (is_hop_by_hop_header(name) || ascii_iequals(name, "content-length") ||
+            ascii_iequals(name, "transfer-encoding") || ascii_iequals(name, "set-cookie")) {
+            continue;
+        }
+        bool listed = false;
+        for (const auto& token: connection_options) {
+            if (token.view().compare_ignore_case(name) == 0) {
+                listed = true;
+                break;
+            }
+        }
+        if (listed) {
+            continue;
+        }
+        if (ascii_iequals(name, "via")) {
+            has_via = true;
+            via_value = join_values(entry.second, ", ");
+            continue;
+        }
+        to.headers[entry.first] = join_values(entry.second, ", ");
+    }
+
+    if (const auto* set_cookie = find_header_ci(from.headers, "set-cookie")) {
+        cookies = collect_set_cookies(*set_cookie);
+    }
+    for (auto& cookie: cookies) {
+        to.cookies.push_back(move(cookie));
+    }
+
+    to.headers[string("Via")] = append_via_value(has_via ? via_value.view() : string_view{},
+                                                 options.via_pseudonym.view(), options.via_protocol.view());
+
+    to.chunked_encoding = false;
+    to.suppress_content_length = false;
+    to.body = move(from.body);
+
+    const auto code = static_cast<uint16_t>(to.status);
+    const bool body_allowed = code >= 200 && code != 204 && code != 205 && code != 304;
+    if (options.head_request) {
+        if (from.has_content_length) {
+            to.headers[string("Content-Length")] = to_string(from.content_length);
+        }
+    } else if (body_allowed) {
+        to.headers[string("Content-Length")] = to_string(to.body.size());
+    }
+}
+
+optional<string> sanitize_raw_response(const string_view raw, const proxy_forward_options& options) {
+    size_t offset = 0;
+    string status_line;
+    vector<string> header_lines;
+    vector<string> connection_options;
+    string via_value;
+    bool has_via = false;
+    bool chunked = false;
+    bool has_content_length = false;
+    uint64_t content_length = 0;
+    size_t body_start = 0;
+    uint16_t code = 0;
+
+    for (;;) {
+        if (offset >= raw.size()) {
+            return none;
+        }
+        const size_t header_end = raw.find("\r\n\r\n", offset);
+        if (header_end == string_view::npos) {
+            return none;
+        }
+        const size_t status_end = raw.find("\r\n", offset);
+        if (status_end == string_view::npos || status_end > header_end) {
+            return none;
+        }
+
+        parsed_head parsed;
+        if (!parse_response_head(raw.view(offset, header_end + 4 - offset), parsed)) {
+            return none;
+        }
+        code = static_cast<uint16_t>(parsed.response.status);
+        chunked = parsed.chunked;
+        has_content_length = parsed.has_content_length;
+        content_length = parsed.content_length;
+
+        status_line = string(raw.view(offset, status_end - offset));
+        header_lines.clear();
+        connection_options.clear();
+        via_value.clear();
+        has_via = false;
+
+        size_t pos = status_end + 2;
+        while (pos < header_end) {
+            const size_t line_end = raw.find("\r\n", pos);
+            if (line_end == string_view::npos || line_end > header_end) {
+                return none;
+            }
+            const string_view line = raw.view(pos, line_end - pos);
+            pos = line_end + 2;
+            if (line.empty()) {
+                continue;
+            }
+            const size_t colon = line.find(':');
+            if (colon == string_view::npos) {
+                return none;
+            }
+            const string_view name = line.head(colon).trim();
+            const string_view value = line.tail(colon + 1).trim();
+            if (!is_valid_header_name(name)) {
+                return none;
+            }
+            bool skip_header = false;
+            for (const auto& skipped: options.skip_response_headers) {
+                if (ascii_iequals(name, skipped.view())) {
+                    skip_header = true;
+                    break;
+                }
+            }
+            if (skip_header) {
+                continue;
+            }
+            if (ascii_iequals(name, "connection") || ascii_iequals(name, "proxy-connection")) {
+                for (auto& token: connection_option_tokens(value)) {
+                    connection_options.push_back(move(token));
+                }
+                continue;
+            }
+            if (ascii_iequals(name, "via")) {
+                if (has_via && !via_value.empty()) {
+                    via_value += ", ";
+                }
+                has_via = true;
+                via_value += string(value);
+                continue;
+            }
+            header_lines.push_back(string(line));
+        }
+
+        body_start = header_end + 4;
+        if (code >= 100 && code < 200 && code != 101) {
+            offset = body_start;
+            continue;
+        }
+        break;
+    }
+
+    vector<string> kept;
+    kept.reserve(header_lines.size());
+    for (const auto& line: header_lines) {
+        const size_t colon = line.find(':');
+        const string_view name = line.view(0, colon).trim();
+        if (is_hop_by_hop_header(name) || ascii_iequals(name, "content-length") ||
+            ascii_iequals(name, "transfer-encoding")) {
+            continue;
+        }
+        bool listed = false;
+        for (const auto& token: connection_options) {
+            if (token.view().compare_ignore_case(name) == 0) {
+                listed = true;
+                break;
+            }
+        }
+        if (listed) {
+            continue;
+        }
+        kept.push_back(line);
+    }
+
+    string body;
+    if (options.head_request) {
+        // A HEAD response carries no body even though it advertises the entity length.
+        body.clear();
+    } else if (chunked) {
+        string decoded;
+        size_t consumed = 0;
+        if (!decode_chunked_body(raw.tail(body_start), decoded, consumed)) {
+            return none;
+        }
+        body = move(decoded);
+    } else if (has_content_length) {
+        if (content_length > raw.size() - body_start) {
+            return none;
+        }
+        body.assign(raw.data() + body_start, static_cast<size_t>(content_length));
+    } else {
+        body.assign(raw.data() + body_start, raw.size() - body_start);
+    }
+
+    const bool body_allowed = code >= 200 && code != 204 && code != 205 && code != 304;
+    const bool write_body = body_allowed && !options.head_request;
+
+    string result;
+    result.reserve(raw.size() + 128);
+    result += status_line;
+    result += "\r\n";
+    for (const auto& line: kept) {
+        result += line;
+        result += "\r\n";
+    }
+    result += "Via: ";
+    result += append_via_value(has_via ? via_value.view() : string_view{}, options.via_pseudonym.view(),
+                               options.via_protocol.view());
+    result += "\r\n";
+    if (options.head_request) {
+        if (has_content_length) {
+            result += "Content-Length: ";
+            result += to_string(content_length);
+            result += "\r\n";
+        }
+    } else if (body_allowed) {
+        result += "Content-Length: ";
+        result += to_string(body.size());
+        result += "\r\n";
+    }
+    result += "Connection: ";
+    result += options.close_after_send ? "close" : "keep-alive";
+    result += "\r\n\r\n";
+    if (write_body) {
+        result += body;
+    }
+    return result;
+}
+
+proxy_error classify_proxy_failure(const milliseconds elapsed, const milliseconds timeout_budget) noexcept {
+    if (timeout_budget.count() > 0 && elapsed.count() >= timeout_budget.count()) {
+        return proxy_error::timed_out;
+    }
+    return proxy_error::receive_failed;
+}
+
+NEFORCE_END_INNER__
+
+
+struct reverse_proxy_filter::sync_backend_result {
+    string raw;                           ///< unsanitised upstream bytes
+    http_client_response parsed;          ///< parsed upstream response
+    bool keep_alive{false};               ///< backend connection reusable
+    proxy_error error{proxy_error::none}; ///< failure class
+};
 
 struct reverse_proxy_filter::reverse_proxy_async_state
 : enable_shared_from_this<reverse_proxy_filter::reverse_proxy_async_state> {
@@ -973,20 +1874,56 @@ http_client::config reverse_proxy_filter::backend_client_config() const {
     return cfg;
 }
 
-
-namespace {
-    struct thread_local_backend_client {
-        const reverse_proxy_filter* filter{nullptr};
-        string key;
-        unique_ptr<http_client> client;
-    };
-
-    thread_local_backend_client& backend_thread_cache() {
-        thread_local thread_local_backend_client cache;
-        return cache;
+proxy_forward_options reverse_proxy_filter::forward_options(const http_request& request) const {
+    proxy_forward_options options;
+    options.via_pseudonym = via_pseudonym;
+    options.trust_forwarded_headers = trust_forwarded_headers || request.trust_forwarded_headers;
+    options.passthrough_host_header = passthrough_host_header;
+    options.head_request = request.method.is_head();
+    {
+        lock<mutex> lk(mutex_);
+        options.header_rewrite = header_rewrite_;
+        options.skip_response_headers = skip_resp_headers_;
     }
-} // namespace
+    return options;
+}
 
+bool reverse_proxy_filter::is_connect_target_allowed(const string_view target) const {
+    if (target.empty()) {
+        return false;
+    }
+    vector<string> allowed;
+    {
+        lock<mutex> lk(mutex_);
+        allowed = connect_targets;
+    }
+    if (allowed.empty()) {
+        return false;
+    }
+
+    string_view host = target;
+    if (host.starts_with("[")) {
+        const size_t closing = host.find(']');
+        if (closing != string_view::npos) {
+            host = host.view(1, closing - 1);
+        }
+    } else {
+        const size_t colon = host.rfind(':');
+        if (colon != string_view::npos) {
+            host = host.head(colon);
+        }
+    }
+
+    for (const auto& entry: allowed) {
+        if (entry.empty()) {
+            continue;
+        }
+        if (target.compare_ignore_case(entry.view()) == 0 || host.compare_ignore_case(entry.view()) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
 
 unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy_backend& backend) {
     const string& key = backend_key(backend);
@@ -1125,175 +2062,111 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
     pool_cv_.notify_one();
 }
 
-http_client_request reverse_proxy_filter::build_backend_request(const proxy_backend& backend,
-                                                                const http_request& request) {
-    http_client_request creq;
-    creq.method = request.method;
-    creq.host = backend.host;
-    creq.port = backend.port;
-    creq.scheme = backend.scheme;
-    creq.path = request.path;
-    if (!request.query.empty()) {
-        creq.path += "?" + request.query;
-    }
+reverse_proxy_filter::sync_backend_result reverse_proxy_filter::forward_sync(const proxy_backend& backend,
+                                                                             const http_request& request) {
+    sync_backend_result result;
 
-    creq.headers = request.headers;
-
-    if (!passthrough_host_header) {
-        creq.headers["Host"] = backend.host;
-    }
-
-    const auto client_ip = request.client_ip();
-    if (!client_ip.empty()) {
-        const auto existing_fwd = creq.headers.find("X-Forwarded-For");
-        if (existing_fwd != creq.headers.end()) {
-            creq.headers["X-Forwarded-For"] = existing_fwd->second + ", " + client_ip;
-        } else {
-            creq.headers["X-Forwarded-For"] = client_ip;
-        }
-    }
-    creq.headers["X-Forwarded-Proto"] = backend.scheme;
-    creq.headers["X-Forwarded-Host"] = request.header("Host");
-
-    if (header_rewrite_) {
-        lock<mutex> lk(mutex_);
-        header_rewrite_(creq.headers);
-    }
-
-    creq.body = request.body;
-    return creq;
-}
-
-http_client_response reverse_proxy_filter::forward(const proxy_backend& backend, const http_request& request) {
     auto client = acquire_backend_client(backend);
     if (!client) {
-        http_client_response overloaded;
-        overloaded.status = http_status::service_unavailable;
-        overloaded.status_message = "Service Unavailable";
-        overloaded.body = "Backend connection limit reached";
-        overloaded.headers[http_key::Content_Type()] = vector<string>{http_content::PLAIN_TEXT().to_string()};
-        return overloaded;
+        result.error = proxy_error::rejected;
+        return result;
     }
 
-    auto response = client->request_fast(build_backend_request(backend, request));
-    release_backend_client(backend, move(client));
-    return response;
-}
-
-http_client_raw_response reverse_proxy_filter::forward_raw(const proxy_backend& backend, const http_request& request) {
-    auto client = acquire_backend_client(backend);
-    if (!client) {
-        return http_client_raw_response{};
-    }
-
-    if (header_rewrite_) {
-        auto response = client->request_raw(build_backend_request(backend, request));
+    string raw_request;
+    try {
+        raw_request = inner::build_forward_request(backend, request, forward_options(request));
+    } catch (const exception&) {
         release_backend_client(backend, move(client));
-        return response;
+        result.error = proxy_error::invalid_request;
+        return result;
     }
 
-    const auto request_host = request.header("Host");
-    thread_local string raw_request;
-    raw_request.clear();
-    raw_request.reserve(512 + request.path.size() + request.body.size());
-
-    raw_request += request.method.method();
-    raw_request += " ";
-    raw_request += request.path;
-    if (!request.query.empty()) {
-        raw_request += "?";
-        raw_request += request.query;
-    }
-    raw_request += " HTTP/1.1\r\nHost: ";
-    if (passthrough_host_header) {
-        raw_request += request_host;
-    } else {
-        raw_request += backend.host;
-        const bool default_port =
-                (backend.scheme == "https" && backend.port == 443) || (backend.scheme == "http" && backend.port == 80);
-        if (!default_port) {
-            raw_request += ":";
-            raw_request += to_string(backend.port.value());
-        }
-    }
-    raw_request += "\r\n";
-
-    for (const auto& h: request.headers) {
-        if (h.first.compare_ignore_case("host") == 0 || h.first.compare_ignore_case("connection") == 0 ||
-            h.first.compare_ignore_case("content-length") == 0 ||
-            h.first.compare_ignore_case("transfer-encoding") == 0 ||
-            h.first.compare_ignore_case("x-forwarded-for") == 0 ||
-            h.first.compare_ignore_case("x-forwarded-proto") == 0 ||
-            h.first.compare_ignore_case("x-forwarded-host") == 0) {
-            continue;
-        }
-        raw_request += h.first;
-        raw_request += ": ";
-        raw_request += h.second;
-        raw_request += "\r\n";
+    int64_t timeout_budget = receive_timeout.count();
+    if (connect_timeout.count() > 0 && (timeout_budget <= 0 || connect_timeout.count() < timeout_budget)) {
+        timeout_budget = connect_timeout.count();
     }
 
-    const auto client_ip = request.client_ip();
-    const auto existing_fwd = request.header("X-Forwarded-For");
-    if (!existing_fwd.empty() || !client_ip.empty()) {
-        raw_request += "X-Forwarded-For: ";
-        raw_request += existing_fwd;
-        if (!existing_fwd.empty() && !client_ip.empty()) {
-            raw_request += ", ";
-        }
-        raw_request += client_ip;
-        raw_request += "\r\n";
-    }
-    raw_request += "X-Forwarded-Proto: ";
-    raw_request += backend.scheme;
-    raw_request += "\r\nX-Forwarded-Host: ";
-    raw_request += request_host;
-    raw_request += "\r\n";
-
-    if (!request.body.empty()) {
-        raw_request += "Content-Length: ";
-        raw_request += to_string(request.body.size());
-        raw_request += "\r\n";
-    }
-    raw_request += "Connection: keep-alive\r\n\r\n";
-    if (!request.body.empty()) {
-        raw_request += request.body;
-    }
-
-    auto response = client->request_raw(backend.scheme, backend.host, backend.port, raw_request.view(),
-                                        request.method.is_head());
+    const auto started = steady_clock::now();
+    auto raw = client->request_raw(backend.scheme, backend.host, backend.port, raw_request.view(),
+                                   request.method.is_head());
+    const auto elapsed = duration<double, milli>(steady_clock::now() - started);
     release_backend_client(backend, move(client));
-    if (!response.data.empty()) {
-        filter_raw_response_headers(response.data);
+
+    if (raw.data.empty()) {
+        const auto elapsed_ms = milliseconds{static_cast<int64_t>(elapsed.count())};
+        result.error = inner::classify_proxy_failure(elapsed_ms, milliseconds{timeout_budget});
+        return result;
     }
-    return response;
-}
 
-void reverse_proxy_filter::filter_raw_response_headers(string& raw) {
-    filter_raw_headers_impl(raw, skip_resp_headers_);
-}
-
-void reverse_proxy_filter::copy_response(http_client_response&& from, http_response& to) {
-    to.status = from.status;
-    to.status_message = move(from.status_message);
-    to.body = move(from.body);
-
-    for (auto& hdr: from.headers) {
-        bool skip = false;
-        for (const auto& s: skip_resp_headers_) {
-            if (hdr.first.compare_ignore_case(s) == 0) {
-                skip = true;
-                break;
-            }
-        }
-        if (!skip && !hdr.second.empty()) {
-            to.headers[move(hdr.first)] = move(hdr.second[0]);
-        }
+    if (!parse_forward_response(raw.data.view(), request.method.is_head(), result.parsed, result.keep_alive)) {
+        result.error = proxy_error::receive_failed;
+        return result;
     }
+    result.raw = move(raw.data);
+    result.error = proxy_error::none;
+    return result;
 }
 
-reverse_proxy_stats reverse_proxy_filter::stats() const {
-    reverse_proxy_stats result;
+void reverse_proxy_filter::copy_response(http_client_response&& from, http_response& to,
+                                         const proxy_forward_options& options) {
+    inner::build_forward_response(move(from), to, options);
+    apply_response_skip_headers(to);
+}
+
+void reverse_proxy_filter::apply_response_skip_headers(http_response& response) const {
+    vector<string> skipped;
+    {
+        lock<mutex> lk(mutex_);
+        skipped = skip_resp_headers_;
+    }
+    erase_skipped_headers(response, skipped);
+}
+
+bool reverse_proxy_filter::reject_invalid_request(const http_request& request, http_response& response) const {
+    if (request.method.is_connect()) {
+        return false;
+    }
+    if (inner::has_ambiguous_request_framing(request)) {
+        inner::set_proxy_error_response(response, proxy_error::invalid_request);
+        return true;
+    }
+    if (!inner::build_origin_form_target(request.path.view(), request.query.view())) {
+        inner::set_proxy_error_response(response, proxy_error::invalid_request);
+        return true;
+    }
+    return false;
+}
+
+bool reverse_proxy_filter::handle_connect(const http_request& request, http_response& response) const {
+    if (!request.method.is_connect()) {
+        return false;
+    }
+    if (!enable_connect_tunnel) {
+        response.status = http_status::not_implemented;
+        response.status_message = "Not Implemented";
+        response.body = "CONNECT tunnelling is disabled";
+        response.set_content_type(http_content::PLAIN_TEXT());
+        return true;
+    }
+    if (!is_connect_target_allowed(request.path.view())) {
+        response.status = http_status::forbidden;
+        response.status_message = "Forbidden";
+        response.body = "CONNECT target is not allowed";
+        response.set_content_type(http_content::PLAIN_TEXT());
+        return true;
+    }
+
+    // CONNECT is a transport-level operation; the filter chain has no raw socket ownership.
+    // The server performs the relay when enable_connect is set and the authority matches connect_allowlist.
+    response.status = http_status::not_implemented;
+    response.status_message = "Not Implemented";
+    response.body = "CONNECT tunnelling is handled by http_server::enable_connect + connect_allowlist";
+    response.set_content_type(http_content::PLAIN_TEXT());
+    return true;
+}
+
+reverse_proxy_filter::stats reverse_proxy_filter::stats_collect() const {
+    stats result;
     result.requests = request_count_.load(memory_order_relaxed);
     result.backend_connections = backend_connection_count_.load(memory_order_relaxed);
     result.pool_waits = pool_wait_count_.load(memory_order_relaxed);
@@ -1348,6 +2221,13 @@ void reverse_proxy_filter::close_idle_connections() {
     }
 }
 
+reverse_proxy_filter::reverse_proxy_filter(reactor& ctx) :
+ctx_(&ctx) {}
+
+reverse_proxy_filter::reverse_proxy_filter(reactor& ctx, string host, ports port, string scheme) :
+ctx_(&ctx) {
+    add_backend({move(host), port, move(scheme)});
+}
 
 reverse_proxy_filter::~reverse_proxy_filter() noexcept {
     try {
@@ -1355,6 +2235,31 @@ reverse_proxy_filter::~reverse_proxy_filter() noexcept {
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
     }
+}
+
+void reverse_proxy_filter::add_backend(proxy_backend backend) {
+    lock<mutex> lk(mutex_);
+    backends_.push_back(move(backend));
+}
+
+void reverse_proxy_filter::set_path_prefix(string prefix) {
+    lock<mutex> lk(mutex_);
+    path_prefix_ = move(prefix);
+}
+
+void reverse_proxy_filter::set_backend_selector(backend_selector_cb selector) {
+    lock<mutex> lk(mutex_);
+    selector_ = move(selector);
+}
+
+void reverse_proxy_filter::set_header_rewrite(header_rewrite_cb cb) {
+    lock<mutex> lk(mutex_);
+    header_rewrite_ = move(cb);
+}
+
+void reverse_proxy_filter::add_skip_response_header(string header) {
+    lock<mutex> lk(mutex_);
+    skip_resp_headers_.push_back(move(header));
 }
 
 shared_ptr<reverse_proxy_filter::reverse_proxy_async_state> reverse_proxy_filter::ensure_async_state() {
@@ -1365,88 +2270,19 @@ shared_ptr<reverse_proxy_filter::reverse_proxy_async_state> reverse_proxy_filter
     return async_state_;
 }
 
-string reverse_proxy_filter::build_async_request(const proxy_backend& backend, const http_request& request) {
-    flat_unordered_map<string, string> headers = request.headers;
-    if (!passthrough_host_header) {
-        string host = backend.host;
-        const bool default_port =
-                (backend.scheme == "https" && backend.port == 443) || (backend.scheme == "http" && backend.port == 80);
-        if (!default_port) {
-            host += ":";
-            host += to_string(backend.port.value());
-        }
-        remove_header_ci(headers, "host");
-        headers["Host"] = move(host);
-    }
-
-    if (header_rewrite_) {
-        lock<mutex> lk(mutex_);
-        header_rewrite_(headers);
-    }
-
-    string result;
-    result.reserve(512 + request.path.size() + request.body.size());
-    result += request.method.method();
-    result += " ";
-    result += request.path.empty() ? "/" : request.path.view();
-    if (!request.query.empty()) {
-        result += "?";
-        result += request.query;
-    }
-    result += " HTTP/1.1\r\n";
-
-    for (const auto& header: headers) {
-        if (header.first.compare_ignore_case("connection") == 0 ||
-            header.first.compare_ignore_case("content-length") == 0 ||
-            header.first.compare_ignore_case("transfer-encoding") == 0 ||
-            header.first.compare_ignore_case("expect") == 0 ||
-            header.first.compare_ignore_case("proxy-connection") == 0 ||
-            header.first.compare_ignore_case("keep-alive") == 0 || header.first.compare_ignore_case("te") == 0 ||
-            header.first.compare_ignore_case("trailer") == 0 || header.first.compare_ignore_case("upgrade") == 0 ||
-            header.first.compare_ignore_case("x-forwarded-for") == 0 ||
-            header.first.compare_ignore_case("x-forwarded-proto") == 0 ||
-            header.first.compare_ignore_case("x-forwarded-host") == 0) {
-            continue;
-        }
-        result += header.first;
-        result += ": ";
-        result += header.second;
-        result += "\r\n";
-    }
-
-    const string_view existing_fwd = request.header_ci("X-Forwarded-For");
-    const string_view client_ip = request.client_ip();
-    if (!existing_fwd.empty() || !client_ip.empty()) {
-        result += "X-Forwarded-For: ";
-        result += existing_fwd;
-        if (!existing_fwd.empty() && !client_ip.empty()) {
-            result += ", ";
-        }
-        result += client_ip;
-        result += "\r\n";
-    }
-    result += "X-Forwarded-Proto: ";
-    result += backend.scheme;
-    result += "\r\nX-Forwarded-Host: ";
-    result += request.header_ci("Host");
-    result += "\r\n";
-
-    if (!request.body.empty()) {
-        result += "Content-Length: ";
-        result += to_string(request.body.size());
-        result += "\r\n";
-    }
-    result += "Connection: keep-alive\r\n\r\n";
-    if (!request.body.empty()) {
-        result += request.body;
-    }
-    return result;
-}
-
 void reverse_proxy_filter::pre_filter_async(http_request& request, http_response& response, http_context& /*ctx*/,
                                             async_filter::next_callback next) {
     if (!should_proxy(request.path)) {
         next(true);
+        return;
+    }
+
+    if (handle_connect(request, response)) {
+        next(false);
+        return;
+    }
+    if (reject_invalid_request(request, response)) {
+        next(false);
         return;
     }
 
@@ -1463,22 +2299,17 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
         return;
     }
     if (backend.host.empty()) {
-        response.status = http_status::bad_gateway;
-        response.status_message = "Bad Gateway";
-        response.body = "No backend available";
-        response.set_content_type(http_content::PLAIN_TEXT());
+        inner::set_proxy_error_response(response, proxy_error::connect_failed);
         next(false);
         return;
     }
 
+    const auto options = forward_options(request);
     string request_data;
     try {
-        request_data = build_async_request(backend, request);
-    } catch (const exception& e) {
-        response.status = http_status::bad_gateway;
-        response.status_message = "Bad Gateway";
-        response.body = string("Proxy request error: ") + e.what();
-        response.set_content_type(http_content::PLAIN_TEXT());
+        request_data = inner::build_forward_request(backend, request, options);
+    } catch (const exception&) {
+        inner::set_proxy_error_response(response, proxy_error::connect_failed);
         next(false);
         return;
     }
@@ -1493,100 +2324,87 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
     const bool head = request.method.is_head();
     const string key = backend.scheme + "://" + backend.host + ":" + to_string(backend.port.value());
 
-    async_backend_connection::options options;
-    options.max_connections = max_connections_per_backend;
-    options.max_queue = max_queue_per_backend;
-    options.max_idle = async_max_idle_connections;
-    options.max_response_size = async_max_response_size;
-    options.verify_ssl = verify_backend_ssl;
-    options.connect_timeout = connect_timeout;
-    options.receive_timeout = receive_timeout;
+    async_backend_connection::options connection_options;
+    connection_options.max_connections = max_connections_per_backend;
+    connection_options.max_queue = max_queue_per_backend;
+    connection_options.max_idle = async_max_idle_connections;
+    connection_options.max_response_size = async_max_response_size;
+    connection_options.verify_ssl = verify_backend_ssl;
+    connection_options.connect_timeout = connect_timeout;
+    connection_options.receive_timeout = receive_timeout;
 
     shared_ptr<reverse_proxy_async_state> state;
     try {
         state = ensure_async_state();
-    } catch (const exception& e) {
-        response.status = http_status::bad_gateway;
-        response.status_message = "Bad Gateway";
-        response.body = string("Async proxy initialization failed: ") + e.what();
-        response.set_content_type(http_content::PLAIN_TEXT());
+    } catch (const exception&) {
+        inner::set_proxy_error_response(response, proxy_error::connect_failed);
         next(false);
         return;
     }
 
     state->requests_.fetch_add(1, memory_order_relaxed);
-    state->acquire(backend, options,
-                   // NOLINTNEXTLINE(bugprone-exception-escape)
-                   [state, key, request_data = move(request_data), raw, head, skipped_headers, &response,
-                    next = move(next)](shared_ptr<async_backend_connection> connection, error_code ec) mutable {
-                       if (ec || !connection) {
-                           state->errors_.fetch_add(1, memory_order_relaxed);
-                           response.status = http_status::bad_gateway;
-                           response.status_message = "Bad Gateway";
-                           response.body = "Backend connection failed";
-                           response.set_content_type(http_content::PLAIN_TEXT());
-                           next(false);
-                           return;
-                       }
+    state->acquire(
+            backend, connection_options,
+            // NOLINTNEXTLINE(bugprone-exception-escape)
+            [state, key, request_data = move(request_data), raw, head, skipped_headers, options, &response,
+             next = move(next)](shared_ptr<async_backend_connection> connection, error_code ec) mutable {
+                if (ec || !connection) {
+                    state->errors_.fetch_add(1, memory_order_relaxed);
+                    inner::set_proxy_error_response(response, classify_error_code(ec, proxy_error::connect_failed));
+                    next(false);
+                    return;
+                }
 
-                       auto connection_holder = connection;
-                       connection->start_request(
-                               move(request_data), head,
-                               // NOLINTNEXTLINE(bugprone-exception-escape)
-                               [state, key, &response, raw, skipped_headers, next = move(next), connection_holder](
-                                       error_code error, shared_ptr<async_backend_response> backend_response) mutable {
-                                   if (error || !backend_response) {
-                                       state->errors_.fetch_add(1, memory_order_relaxed);
-                                       state->release(key, connection_holder, false);
-                                       response.status = http_status::bad_gateway;
-                                       response.status_message = "Bad Gateway";
-                                       response.body = "Backend request failed";
-                                       response.set_content_type(http_content::PLAIN_TEXT());
-                                       next(false);
-                                       return;
-                                   }
+                auto connection_holder = connection;
+                connection->start_request(
+                        move(request_data), head,
+                        // NOLINTNEXTLINE(bugprone-exception-escape)
+                        [state, key, &response, raw, skipped_headers, options, next = move(next), connection_holder](
+                                error_code error, shared_ptr<async_backend_response> backend_response) mutable {
+                            if (error || !backend_response) {
+                                state->errors_.fetch_add(1, memory_order_relaxed);
+                                state->release(key, connection_holder, false);
+                                inner::set_proxy_error_response(
+                                        response, classify_error_code(error, proxy_error::receive_failed));
+                                next(false);
+                                return;
+                            }
 
-                                   if (raw) {
-                                       response.close_after_send = !backend_response->keep_alive;
-                                       response.raw_response = move(backend_response->raw);
-                                       filter_raw_headers_impl(response.raw_response, skipped_headers);
-                                   } else {
-                                       response.status = backend_response->response.status;
-                                       response.status_message = move(backend_response->response.status_message);
-                                       if (response.status_message.empty()) {
-                                           response.status_message = http_status_message(response.status);
-                                       }
-                                       response.version = move(backend_response->response.version);
-                                       response.headers = move(backend_response->response.headers);
-                                       response.body = move(backend_response->response.body);
-                                       response.close_after_send = !backend_response->keep_alive;
+                            if (raw) {
+                                auto raw_options = options;
+                                raw_options.close_after_send = !backend_response->keep_alive;
+                                auto sanitized =
+                                        inner::sanitize_raw_response(backend_response->raw.view(), raw_options);
+                                if (sanitized) {
+                                    response.raw_response = move(*sanitized);
+                                    response.close_after_send = raw_options.close_after_send;
+                                    state->release(key, connection_holder,
+                                                   backend_response->keep_alive && connection_holder->is_connected());
+                                    next(false);
+                                    return;
+                                }
+                            }
 
-                                       for (auto it = response.headers.begin(); it != response.headers.end();) {
-                                           bool skip = false;
-                                           for (const auto& skipped: skipped_headers) {
-                                               if (it->first.compare_ignore_case(skipped.view()) == 0) {
-                                                   skip = true;
-                                                   break;
-                                               }
-                                           }
-                                           if (skip) {
-                                               it = response.headers.erase(it);
-                                           } else {
-                                               ++it;
-                                           }
-                                       }
-                                   }
-
-                                   state->release(key, connection_holder,
-                                                  backend_response->keep_alive && connection_holder->is_connected());
-                                   next(false);
-                               });
-                   });
+                            inner::build_forward_response(move(backend_response->response), response, options);
+                            erase_skipped_headers(response, skipped_headers);
+                            response.close_after_send = !backend_response->keep_alive;
+                            state->release(key, connection_holder,
+                                           backend_response->keep_alive && connection_holder->is_connected());
+                            next(false);
+                        });
+            });
 }
 
 bool reverse_proxy_filter::pre_filter(http_request& request, http_response& response) {
     if (!should_proxy(request.path)) {
         return true;
+    }
+
+    if (handle_connect(request, response)) {
+        return false;
+    }
+    if (reject_invalid_request(request, response)) {
+        return false;
     }
 
     request_count_.fetch_add(1, memory_order_relaxed);
@@ -1595,48 +2413,46 @@ bool reverse_proxy_filter::pre_filter(http_request& request, http_response& resp
         direct_request_count_.fetch_add(1, memory_order_relaxed);
         try {
             direct_backend(request, response);
-        } catch (const exception& e) {
-            response.status = http_status::bad_gateway;
-            response.status_message = "Bad Gateway";
-            response.body = string("Direct backend error: ") + e.what();
-            response.set_content_type(http_content::PLAIN_TEXT());
+        } catch (const exception&) {
+            inner::set_proxy_error_response(response, proxy_error::connect_failed);
         }
         return false;
     }
 
     const auto backend = select_backend(request);
     if (backend.host.empty()) {
-        response.status = http_status::bad_gateway;
-        response.status_message = "Bad Gateway";
-        response.body = "No backend available";
-        response.set_content_type(http_content::PLAIN_TEXT());
+        inner::set_proxy_error_response(response, proxy_error::connect_failed);
         return false;
     }
 
-    try {
-        if (raw_response_passthrough) {
-            auto raw = forward_raw(backend, request);
-            if (raw.data.empty()) {
-                response.status = http_status::bad_gateway;
-                response.status_message = "Bad Gateway";
-                response.body = "Backend returned an empty response";
-                response.set_content_type(http_content::PLAIN_TEXT());
-                return false;
-            }
-            response.close_after_send = !raw.keep_alive;
-            response.raw_response = move(raw.data);
-            return false;
-        }
+    const auto options = forward_options(request);
 
-        auto backend_resp = forward(backend, request);
-        copy_response(move(backend_resp), response);
-    } catch (const exception& e) {
-        response.status = http_status::bad_gateway;
-        response.status_message = "Bad Gateway";
-        response.body = string("Proxy error: ") + e.what();
-        response.set_content_type(http_content::PLAIN_TEXT());
+    sync_backend_result result;
+    try {
+        result = forward_sync(backend, request);
+    } catch (const exception&) {
+        inner::set_proxy_error_response(response, proxy_error::connect_failed);
+        return false;
+    }
+    if (result.error != proxy_error::none) {
+        inner::set_proxy_error_response(response, result.error);
+        return false;
     }
 
+    if (raw_response_passthrough) {
+        auto raw_options = options;
+        raw_options.close_after_send = !result.keep_alive;
+        auto sanitized = inner::sanitize_raw_response(result.raw.view(), raw_options);
+        if (sanitized) {
+            response.close_after_send = raw_options.close_after_send;
+            response.raw_response = move(*sanitized);
+            return false;
+        }
+        // Fall back to the structured path when the raw response cannot be sanitized.
+    }
+
+    copy_response(move(result.parsed), response, options);
+    response.close_after_send = !result.keep_alive;
     return false;
 }
 

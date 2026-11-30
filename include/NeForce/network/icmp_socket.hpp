@@ -254,7 +254,7 @@ public:
      * @brief 从原生句柄构造
      * @param fd 原生socket句柄
      */
-    explicit icmp_socket(native_handle_type fd) noexcept :
+    explicit icmp_socket(native_socket_type fd) noexcept :
     socket_base(fd) {}
 
     /**

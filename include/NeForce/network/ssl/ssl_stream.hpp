@@ -36,17 +36,6 @@ NEFORCE_BEGIN_NAMESPACE__
  * - 非阻塞I/O支持
  */
 class NEFORCE_API ssl_stream final : public stream {
-public:
-    /**
-     * @brief 原生文件描述符类型
-     */
-    using native_handle_type =
-#ifdef NEFORCE_PLATFORM_WINDOWS
-            uintptr_t;
-#else
-            int;
-#endif
-
 private:
     void* ssl_{nullptr}; ///< SSL对象
     string last_error_;  ///< 最后错误信息
@@ -103,7 +92,7 @@ public:
      * 将SSL对象关联到已连接的TCP socket。
      * 必须在握手之前调用。
      */
-    void set_fd(native_handle_type fd);
+    void set_fd(native_socket_type fd);
 
     /**
      * @brief 执行服务器端TLS握手

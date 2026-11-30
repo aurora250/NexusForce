@@ -23,11 +23,14 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @defgroup HTTPSession Session
+ * @brief HTTP 会话管理
+ * @{
+ */
+
+/**
  * @struct http_cookie
  * @brief HTTP Cookie结构
- *
- * 表示一个HTTP Cookie，包含名称、值以及各种属性。
- * 支持解析Set-Cookie头和序列化为Set-Cookie头格式。
  *
  * Cookie属性说明：
  * - Domain: 可访问该Cookie的域名
@@ -62,41 +65,37 @@ NEFORCE_BEGIN_HTTP__
  * @endcode
  */
 struct NEFORCE_API http_cookie : iobject<http_cookie> {
-    http_cookie_name name;                ///< Cookie名称
-    string value;                         ///< Cookie值
-    string domain;                        ///< Domain
-    string path{"/"};                     ///< Path
-    seconds max_age{-1};                  ///< Max-Age（-1表示会话Cookie）
-    bool secure{false};                   ///< Secure（仅HTTPS）
-    bool http_only{false};                ///< HttpOnly（禁止JS）
-    string same_site{http_key::Strict()}; ///< SameSite
-    datetime expires;                     ///< Expires
+    http_cookie_name name;                   ///< Cookie名称
+    string value;                            ///< Cookie值
+    string domain;                           ///< Domain
+    string path{"/"};                        ///< Path
+    seconds max_age{-1};                     ///< Max-Age（-1表示会话Cookie）
+    bool secure{false};                      ///< Secure
+    bool http_only{false};                   ///< HttpOnly
+    bool host_only{true};                    ///< 是否为 host-only Cookie
+    string same_site{http_key::Strict()};    ///< SameSite
+    datetime expires;                        ///< Expires
+    datetime max_age_start{datetime::now()}; ///< Max-Age 起算时间
 
     /**
      * @brief 解析Set-Cookie头
      * @param header Set-Cookie头的值
      * @return 解析出的Cookie对象
-     *
-     * 解析Set-Cookie头字符串，提取Cookie名称、值和属性。
      */
     NEFORCE_NODISCARD static http_cookie parse(string_view header);
 
     /**
-     * @brief 解析Set-Cookie头（带默认值）
+     * @brief 解析Set-Cookie头
      * @param header Set-Cookie头的值
      * @param default_domain 默认Domain值
      * @param default_path 默认Path值
      * @return 解析出的Cookie对象
-     *
-     * 解析Set-Cookie头，如果未指定Domain或Path，使用提供的默认值。
      */
     NEFORCE_NODISCARD static http_cookie parse(string_view header, string default_domain, string default_path);
 
     /**
      * @brief 序列化为Set-Cookie头
      * @return Set-Cookie头字符串
-     *
-     * 将Cookie对象转换为Set-Cookie头的格式。
      */
     NEFORCE_NODISCARD string to_string() const;
 
@@ -109,18 +108,12 @@ struct NEFORCE_API http_cookie : iobject<http_cookie> {
     /**
      * @brief 检查Cookie是否已过期
      * @return 已过期返回true
-     *
-     * 根据Max-Age或Expires判断Cookie是否已过期。
-     * 会话Cookie（max_age = -1）永不过期。
      */
     NEFORCE_NODISCARD bool is_expired() const noexcept;
 
     /**
      * @brief 设置从当前时间开始计算的过期时间
      * @param sec 有效期
-     *
-     * 设置Expires为当前时间 + seconds。
-     * 同时设置max_age = seconds。
      */
     void set_expires_from_now(seconds sec);
 };
@@ -173,9 +166,6 @@ struct NEFORCE_API http_session : istringify<http_session> {
      * @brief 下标操作符
      * @param key 键
      * @return 值的引用
-     *
-     * 如果键不存在，会自动创建空字符串条目。
-     * 访问时会自动更新last_access。
      */
     NEFORCE_NODISCARD string& operator[](const string& key);
 
@@ -214,34 +204,23 @@ struct NEFORCE_API http_session : istringify<http_session> {
 
     /**
      * @brief 无效化会话
-     *
-     * 标记会话为无效，通常用于用户登出。
-     * 不会立即清除数据，但is_valid()会返回false。
      */
     void invalidate() noexcept;
 
     /**
      * @brief 重新生成会话ID
-     *
-     * 生成新的随机ID，保留所有会话数据。
      */
     void regenerate_id();
 
     /**
      * @brief 更新最后访问时间
-     *
-     * 将last_access更新为当前时间，并将is_new设为false。
-     * 在每次请求处理时应调用此方法。
+     * @note 在每次请求处理时应调用此方法
      */
     void touch() noexcept;
 
     /**
      * @brief 检查会话是否有效
      * @return 有效返回true
-     *
-     * 会话无效的条件：
-     * - 已调用invalidate()
-     * - 超过max_age无活动
      */
     NEFORCE_NODISCARD bool is_valid() const noexcept;
 
@@ -309,31 +288,12 @@ struct NEFORCE_API http_session : istringify<http_session> {
 private:
     shared_ptr<mutex> mtx_{make_shared<mutex>()}; ///< 保护会话可变状态的互斥量
 
-    void touch_locked() noexcept {
-        last_access = datetime::now();
-        is_new = false;
-    }
-
-    NEFORCE_NODISCARD bool is_valid_locked() const noexcept {
-        if (invalidated) {
-            return false;
-        }
-        if (id.empty()) {
-            return false;
-        }
-        return !expired_locked(0_s);
-    }
-
-    NEFORCE_NODISCARD bool expired_locked(seconds max_inactive) const noexcept {
-        if (max_inactive <= 0_s) {
-            max_inactive = max_age;
-        }
-        if (max_inactive <= 0_s) {
-            return false;
-        }
-        return seconds{datetime::now() - last_access} > max_inactive;
-    }
+    void touch_locked() noexcept;
+    NEFORCE_NODISCARD bool is_valid_locked() const noexcept;
+    NEFORCE_NODISCARD bool expired_locked(seconds max_inactive) const noexcept;
 };
+
+/** @} */ // HTTPSession
 
 /** @} */ // HTTP
 

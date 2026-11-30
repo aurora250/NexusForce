@@ -9,13 +9,16 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
+    constexpr string_view http_split = "\r\n";
+    constexpr string_view http_split2 = "\r\n\r\n";
+
     bool parse_chunked_body(const string_view chunked, string& decoded) {
         decoded.clear();
         size_t pos = 0;
         const size_t size = chunked.size();
 
         while (pos < size) {
-            const auto line_end = chunked.find("\r\n", pos);
+            const auto line_end = chunked.find(http_split, pos);
             if (line_end == string::npos) {
                 return false;
             }
@@ -50,7 +53,7 @@ namespace {
 
     bool parse_response_head(const string_view resp_str, http_client_response& resp, const string& request_host,
                              const string& request_path, size_t& body_offset) {
-        const size_t line_end = resp_str.find("\r\n");
+        const size_t line_end = resp_str.find(http_split);
         if (line_end == string::npos) {
             return false;
         }
@@ -98,7 +101,10 @@ namespace {
 
         // Parse headers
         const size_t header_start = line_end + 2;
-        const size_t header_end = resp_str.find("\r\n\r\n", header_start);
+        // Search from the start: a status line followed immediately by the
+        // blank line ("HTTP/1.1 204 No Content\r\n\r\n") has no headers, and
+        // searching from header_start would miss the terminating CRLFCRLF.
+        const size_t header_end = resp_str.find(http_split2);
         if (header_end == string::npos) {
             return false;
         }
@@ -107,7 +113,7 @@ namespace {
         size_t hpos = 0;
 
         while (hpos < headers_block.size()) {
-            const auto hline_end = headers_block.find("\r\n", hpos);
+            const auto hline_end = headers_block.find(http_split, hpos);
             string_view line = headers_block.substr(hpos, hline_end == string::npos ? headers_block.size() - hpos
                                                                                     : hline_end - hpos);
             if (line.empty()) {
@@ -125,16 +131,26 @@ namespace {
                 key_lower.lowercase();
 
                 if (key_lower == "set-cookie") {
-                    http_cookie c = http_cookie::parse(value, request_host, request_path);
+                    string default_path = request_path.empty() ? string("/") : request_path;
+                    const size_t last_slash = default_path.find_last_of('/');
+                    default_path = (last_slash == string::npos || last_slash == 0)
+                                           ? string("/")
+                                           : string(default_path.head(last_slash));
+                    http_cookie c = http_cookie::parse(value, request_host, default_path);
                     resp.cookies.emplace_back(move(c));
                 } else if (key_lower == "transfer-encoding") {
-                    resp.chunked = value.contains("chunked");
+                    resp.has_transfer_encoding = true;
+                    resp.chunked = http_header_list_contains(value, "chunked");
                 } else if (key_lower == "content-length") {
                     try {
-                        resp.content_length = uinteger64::parse(value).value();
-                        // NOLINTNEXTLINE(bugprone-empty-catch)
-                    } catch (const exception& e) {
-                        NEFORCE_REPORT_EXCEPTION(e);
+                        const auto parsed_length = uinteger64::parse(value).value();
+                        if (resp.has_content_length && resp.content_length != parsed_length) {
+                            return false;
+                        }
+                        resp.content_length = parsed_length;
+                        resp.has_content_length = true;
+                    } catch (...) {
+                        return false;
                     }
                 }
             }
@@ -184,7 +200,7 @@ namespace {
         bool decode(string& out) {
             while (true) {
                 if (state_ == state::size_line) {
-                    const size_t eol = buffer_.find("\r\n", offset_);
+                    const size_t eol = buffer_.find(http_split, offset_);
                     if (eol == string::npos) {
                         break;
                     }
@@ -229,7 +245,7 @@ namespace {
                     offset_ += 2;
                     state_ = state::size_line;
                 } else {
-                    const size_t eol = buffer_.find("\r\n", offset_);
+                    const size_t eol = buffer_.find(http_split, offset_);
                     if (eol == string::npos) {
                         break;
                     }
@@ -250,10 +266,10 @@ namespace {
 
     private:
         enum class state : uint8_t {
-            size_line, ///< 等待 chunk-size 行
-            data,      ///< 正在读取 chunk 数据
-            data_crlf, ///< 等待 chunk 数据后的 CRLF
-            trailer,   ///< 正在读取 trailer 段
+            size_line,
+            data,
+            data_crlf,
+            trailer,
         };
 
         void compact() {
@@ -288,8 +304,8 @@ namespace {
         }
     }
 
-    // Only the delta-seconds form of Retry-After is honoured; the HTTP-date form is rare for the
-    // rate-limited APIs this targets and would need a full date parser.
+    // Only the delta-seconds form of Retry-After is honoured;
+    // the HTTP-date form is rare for the rate-limited APIs this targets and would need a full date parser.
     milliseconds parse_retry_after(const http_client_response& response) {
         const string_view value = response.header("Retry-After").trim();
         if (value.empty()) {
@@ -303,30 +319,91 @@ namespace {
         }
     }
 
+    bool is_followable_redirect(const http_status status) noexcept {
+        return status == http_status::moved_permanent || status == http_status::found ||
+               status == http_status::see_other || status == http_status::temporary_redirect ||
+               status == http_status::permanent_redirect;
+    }
+
+    string normalize_redirect_path(const string_view raw_path) {
+        vector<string_view> segments;
+        size_t pos = 0;
+        while (pos <= raw_path.size()) {
+            const size_t slash = raw_path.find('/', pos);
+            const size_t end = slash == string_view::npos ? raw_path.size() : slash;
+            const string_view segment = raw_path.view(pos, end - pos);
+            if (segment.empty() || segment == ".") {
+                // Skip empty segments (including the leading slash) and ".".
+            } else if (segment == "..") {
+                if (!segments.empty()) {
+                    segments.pop_back();
+                }
+            } else {
+                segments.push_back(segment);
+            }
+            if (slash == string_view::npos) {
+                break;
+            }
+            pos = slash + 1;
+        }
+        string normalized = "/";
+        for (size_t i = 0; i < segments.size(); ++i) {
+            if (i != 0) {
+                normalized += "/";
+            }
+            normalized += string(segments[i]);
+        }
+        if (!raw_path.empty() && raw_path.back() == '/' && normalized.back() != '/') {
+            normalized += "/";
+        }
+        return normalized;
+    }
+
     // Resolves the Location header of a redirect into a follow-up request.
-    // The scheme has to be carried over:
-    // an http -> https redirect would otherwise be replayed as plain HTTP.
+    // The scheme has to be carried over: an http -> https redirect would otherwise be replayed as plain HTTP.
     optional<http_client_request> build_redirect_request(const http_client_request& request,
                                                          const http_client_response& response, url base_url) {
-        const string_view location = response.header("Location");
+        string_view location = response.header("Location");
+        if (location.empty()) {
+            return none;
+        }
+        // RFC 3986 §4.2: fragments are never sent to the server.
+        if (const size_t hash = location.find('#'); hash != string_view::npos) {
+            location = location.head(hash);
+        }
         if (location.empty()) {
             return none;
         }
 
         url new_url;
-        if (location.starts_with("http://") || location.starts_with("https://")) {
-            new_url = url::parse(location);
-        } else if (location.starts_with("/")) {
-            new_url = move(base_url);
-            new_url.path = location;
-        } else {
-            new_url = move(base_url);
-            const size_t last_slash = new_url.path.find_last_of('/');
-            if (last_slash != string::npos) {
-                new_url.path = new_url.path.head(last_slash + 1) + location;
+        try {
+            if (location.starts_with("http://") || location.starts_with("https://")) {
+                new_url = url::parse(location);
+            } else if (location.starts_with("//")) {
+                const string absolute_location = base_url.scheme + ":" + string(location);
+                new_url = url::parse(absolute_location.view());
+            } else if (location.starts_with("/")) {
+                new_url = move(base_url);
+                const size_t query_pos = location.find('?');
+                new_url.path =
+                        normalize_redirect_path(query_pos == string_view::npos ? location : location.head(query_pos));
+                new_url.query = query_pos == string_view::npos ? string{} : string(location.tail(query_pos + 1));
+            } else if (location.starts_with("?")) {
+                new_url = move(base_url);
+                new_url.query = string(location.tail(1));
             } else {
-                new_url.path = "/"_s + location;
+                new_url = move(base_url);
+                const size_t query_pos = location.find('?');
+                const string_view relative_path = query_pos == string_view::npos ? location : location.head(query_pos);
+                const size_t last_slash = new_url.path.find_last_of('/');
+                const string directory =
+                        last_slash == string::npos ? string("/") : string(new_url.path.head(last_slash + 1));
+                const string merged_path = directory + string(relative_path);
+                new_url.path = normalize_redirect_path(merged_path.view());
+                new_url.query = query_pos == string_view::npos ? string{} : string(location.tail(query_pos + 1));
             }
+        } catch (...) {
+            return none;
         }
 
         http_client_request follow_up;
@@ -334,8 +411,27 @@ namespace {
         follow_up.port = new_url.port;
         follow_up.scheme = new_url.scheme;
         follow_up.path = new_url.path.empty() ? "/" : new_url.path;
+        if (!new_url.query.empty()) {
+            follow_up.path += "?" + new_url.query;
+        }
         follow_up.version = request.version;
         follow_up.headers = request.headers;
+
+        const bool same_origin = http_iequals(base_url.scheme.view(), new_url.scheme.view()) &&
+                                 http_iequals(base_url.host.view(), new_url.host.view()) &&
+                                 base_url.port == new_url.port;
+        if (!same_origin) {
+            // RFC 9110 §10.2.2 / RFC 6750 §5.3: never replay credentials to a different origin.
+            for (auto it = follow_up.headers.begin(); it != follow_up.headers.end();) {
+                if (http_iequals(it->first.view(), http_key::Authorization().view()) ||
+                    http_iequals(it->first.view(), http_key::Proxy_Authorization().view()) ||
+                    http_iequals(it->first.view(), http_key::Cookie().view())) {
+                    it = follow_up.headers.erase(it);
+                } else {
+                    ++it;
+                }
+            }
+        }
 
         const auto status_code = static_cast<uint16_t>(response.status);
         if (status_code == 303) {
@@ -384,14 +480,14 @@ namespace {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ::fd_set read_set;
         FD_ZERO(&read_set);
-        FD_SET(static_cast<::SOCKET>(socket.native_handle()), &read_set);
+        FD_SET(socket.native_handle(), &read_set);
         ::timeval wait_time{};
         wait_time.tv_sec = timeout_ms / 1000;
         wait_time.tv_usec = static_cast<long>((timeout_ms % 1000) * 1000);
         return ::select(0, &read_set, nullptr, nullptr, &wait_time) > 0;
 #else
         ::pollfd descriptor{};
-        descriptor.fd = static_cast<int>(socket.native_handle());
+        descriptor.fd = socket.native_handle();
         descriptor.events = POLLIN;
         return ::poll(&descriptor, 1, timeout_ms) > 0;
 #endif
@@ -441,12 +537,12 @@ namespace {
 void http_stream_handle::abort() noexcept {
     aborted_.store(true);
 
-    const socket_base::native_handle_type handle = handle_.load();
-    if (handle == socket_base::invalid_handle) {
+    const native_socket_type handle = handle_.load();
+    if (handle == invalid_socket) {
         return;
     }
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    ::shutdown(static_cast<::SOCKET>(handle), SD_BOTH);
+    ::shutdown(handle, SD_BOTH);
 #else
     ::shutdown(handle, SHUT_RDWR);
 #endif
@@ -456,63 +552,104 @@ string http_client::build_request_str(const http_client_request& req, const url&
     string req_str;
     req_str.reserve(1024);
 
+    if (!http_is_token(req.method.method().view())) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid HTTP method token"));
+    }
+
     const string full_path = req.build_full_path();
+    if (full_path.empty() || full_path.front() != '/' || full_path.find_first_of(" \r\n\t") != string::npos) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid request target"));
+    }
 
-    req_str += req.method.method() + " " + full_path + " " + req.version + "\r\n";
+    string request_target = full_path;
+    const bool use_http_proxy =
+            !config_.proxy_host.empty() && config_.proxy_port != ports::undef && req_url.scheme == "http";
+    if (use_http_proxy) {
+        // RFC 9110 §7.2: a forward proxy receives absolute-form request-target.
+        request_target = "http://" + req.host;
+        if (req.port != 80) {
+            request_target += ":" + to_string(req.port);
+        }
+        request_target += full_path;
+    }
 
-    req_str += "Host: " + req.host;
+    req_str += req.method.method() + " " + request_target + " " + req.version + http_split;
+
+    string host_header = req.host;
+    if (host_header.contains(':') && !host_header.starts_with("[")) {
+        // RFC 9110 §7.2: IPv6 literals must be bracketed in the Host field.
+        host_header = "[" + host_header + "]";
+    }
+    req_str += "Host: " + host_header;
     if ((req_url.scheme == "http" && req.port != 80) || (req_url.scheme == "https" && req.port != 443)) {
         req_str += ":" + to_string(req.port);
     }
-    req_str += "\r\n";
+    req_str += http_split;
 
-    // Cookie header
-    string cookie_header = build_cookie_header(req_url);
+    const auto has_request_header = [&req](const string_view name) {
+        for (const auto& entry: req.headers) {
+            if (entry.first.compare_ignore_case(name) == 0) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    // Cookie header (jar-managed)
+    const string cookie_header = build_cookie_header(req_url);
     if (!cookie_header.empty()) {
-        req_str += "Cookie: " + move(cookie_header) + "\r\n";
+        req_str += "Cookie: " + cookie_header + http_split;
     }
 
-    // Persistent headers
+    // Persistent headers (never duplicate a user-supplied field).
     for (const auto& kv: persistent_headers_) {
         const string& key = kv.first;
-        const string& value = kv.second;
-        if (!req.headers.contains(key) && key != "Host" && key != "Cookie") {
-            req_str += key + ": " + value + "\r\n";
+        if (http_iequals(key.view(), http_key::Host().view()) || http_iequals(key.view(), http_key::Cookie().view()) ||
+            has_request_header(key.view())) {
+            continue;
         }
+        req_str += key + ": " + kv.second + http_split;
     }
 
-    // Request headers
     bool has_content_type = false;
     for (const auto& kv: req.headers) {
         const string& key = kv.first;
         const string& value = kv.second;
-        string key_lower = key;
-        key_lower.lowercase();
-
-        if (key_lower == "content-type") {
+        if (!http_is_token(key.view())) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid request header name"));
+        }
+        if (!http_is_valid_field_value(value.view())) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid request header value"));
+        }
+        if (http_iequals(key.view(), http_key::Host().view()) || http_iequals(key.view(), http_key::Cookie().view()) ||
+            http_iequals(key.view(), http_key::Connection().view()) ||
+            http_iequals(key.view(), http_key::Content_Length().view()) ||
+            http_iequals(key.view(), http_key::Transfer_Encoding().view())) {
+            continue;
+        }
+        if (http_iequals(key.view(), http_key::Content_Type().view())) {
             has_content_type = true;
         }
-        if (key_lower != "host" && key_lower != "cookie") {
-            req_str += key + ": " + value + "\r\n";
-        }
+        req_str += key + ": " + value + http_split;
     }
 
-    // Body headers
+    // Framing: exactly one length mechanism, recomputed from the actual body.
     if (!req.body.empty()) {
         if (!has_content_type) {
             req_str += "Content-Type: application/x-www-form-urlencoded\r\n";
         }
-        req_str += "Content-Length: " + to_string(req.body.size()) + "\r\n";
+        req_str += "Content-Length: " + to_string(req.body.size()) + http_split;
+    } else if (req.method.is_post() || req.method.is_put() || req.method.is_patch()) {
+        req_str += "Content-Length: 0\r\n";
     }
 
-    // Connection header
     if (!config_.keep_alive) {
         req_str += "Connection: close\r\n";
     } else {
         req_str += "Connection: keep-alive\r\n";
     }
 
-    req_str += "\r\n";
+    req_str += http_split;
 
     if (!req.body.empty()) {
         req_str += req.body;
@@ -543,83 +680,102 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
     vector<char> buffer(config_.buffer_size.bytes());
 
     try {
-        size_t header_end_pos = string::npos;
-        while (header_end_pos == string::npos) {
-            const ssize_t n = client_.receive(buffer.data(), buffer.size());
-            if (n <= 0) {
-                break;
+        http_client_response meta;
+        size_t body_start = 0;
+
+        // RFC 9110 §15.2: 1xx responses (except 101) are interim;
+        // keep reading until the final response arrives instead of returning the first one.
+        for (;;) {
+            size_t header_end_pos = response_data.find(http_split2);
+            while (header_end_pos == string::npos) {
+                const ssize_t n = client_.receive(buffer.data(), buffer.size());
+                if (n <= 0) {
+                    return none;
+                }
+                response_data.append(buffer.data(), n);
+                if (response_data.size() > config_.max_response_size.bytes()) {
+                    return none;
+                }
+                header_end_pos = response_data.find(http_split2);
             }
-            response_data.append(buffer.data(), n);
-            header_end_pos = response_data.find("\r\n\r\n");
+
+            meta = http_client_response{};
+            size_t body_offset = 0;
+            if (!parse_response_head(response_data.view(0, header_end_pos + 4), meta, request_host, request_path,
+                                     body_offset)) {
+                return none;
+            }
+            const auto status_code = static_cast<uint16_t>(meta.status);
+            if (status_code >= 100 && status_code < 200 && status_code != 101) {
+                response_data.erase(0, header_end_pos + 4);
+                if (response_data.size() > config_.max_response_size.bytes()) {
+                    return none;
+                }
+                continue;
+            }
+            body_start = header_end_pos + 4;
+            break;
         }
 
-        if (header_end_pos == string::npos) {
+        const auto status_code = static_cast<uint16_t>(meta.status);
+        if (meta.has_transfer_encoding && meta.has_content_length) {
+            // RFC 9112 §6.3: both framing mechanisms present is a framing error.
             return none;
         }
 
-        http_client_response meta;
-        parse_response(response_data.view(0, header_end_pos + 4), meta, request_host, request_path);
-
-        // Responses to HEAD and 1xx/204/304 carry no body, regardless of what the headers claim.
-        // Reading them would block until the keep-alive connection times out.
-        const auto status_code = static_cast<uint16_t>(meta.status);
-        if (!expect_body || status_code == 204 || status_code == 304 || (status_code >= 100 && status_code < 200)) {
+        // Responses to HEAD, 101 and 204/304 carry no body.
+        if (!expect_body || status_code == 101 || status_code == 204 || status_code == 304) {
             return meta;
         }
 
-        const size_t body_start = header_end_pos + 4;
         size_t body_received = response_data.size() - body_start;
 
-        if (meta.content_length > 0) {
+        if (meta.has_content_length) {
             if (meta.content_length > config_.max_response_size.bytes()) {
                 return none;
             }
-
-            response_data.reserve(body_start + meta.content_length);
-
+            response_data.reserve(body_start + static_cast<size_t>(meta.content_length));
             while (body_received < meta.content_length) {
                 const ssize_t n = client_.receive(buffer.data(), buffer.size());
                 if (n <= 0) {
-                    break;
+                    return none;
                 }
                 response_data.append(buffer.data(), n);
-                body_received += n;
-
+                body_received += static_cast<size_t>(n);
                 if (progress_callback_) {
-                    progress_callback_(move(body_received), move(meta.content_length));
+                    progress_callback_(body_received, static_cast<size_t>(meta.content_length));
                 }
-            }
-
-            if (body_received < meta.content_length) {
-                return none;
             }
             meta.body.assign(response_data.data() + body_start, static_cast<size_t>(meta.content_length));
             return meta;
         }
 
         if (meta.chunked) {
-            while (true) {
-                if (response_data.find("0\r\n\r\n", body_start) != string::npos) {
+            chunk_decoder decoder;
+            if (response_data.size() > body_start) {
+                decoder.push(response_data.view(body_start));
+            }
+            while (!decoder.is_done()) {
+                if (!decoder.decode(meta.body)) {
+                    return none;
+                }
+                if (decoder.is_done()) {
                     break;
                 }
                 if (response_data.size() >= config_.max_response_size.bytes()) {
                     return none;
                 }
-
                 const ssize_t n = client_.receive(buffer.data(), buffer.size());
                 if (n <= 0) {
-                    break;
+                    return none;
                 }
                 response_data.append(buffer.data(), n);
+                decoder.push(string_view(buffer.data(), static_cast<size_t>(n)));
             }
-            string decoded;
-            if (!parse_chunked_body(response_data.view(body_start), decoded)) {
-                return none;
-            }
-            meta.body = move(decoded);
             return meta;
         }
 
+        // No framing: the body runs until the server closes the connection.
         while (response_data.size() < config_.max_response_size.bytes()) {
             const ssize_t n = client_.receive(buffer.data(), buffer.size());
             if (n <= 0) {
@@ -655,7 +811,20 @@ bool http_client::ensure_connected(const string& host, const ports port, const b
 
     try {
         if (use_ssl) {
-            client_.set_sni_hostname(host);
+            // RFC 6066 §3: SNI carries a host name; IP literals are not valid server names and must not be sent.
+            bool ip_literal = host.contains(':');
+            if (!ip_literal) {
+                ip_literal = !host.empty();
+                for (const char c: host) {
+                    if (!((c >= '0' && c <= '9') || c == '.')) {
+                        ip_literal = false;
+                        break;
+                    }
+                }
+            }
+            if (!ip_literal) {
+                client_.set_sni_hostname(host);
+            }
         }
         return client_.connect(host, port);
     } catch (const exception& e) {
@@ -666,7 +835,127 @@ bool http_client::ensure_connected(const string& host, const ports port, const b
     }
 }
 
+bool http_client::establish_proxy_tunnel(const string& host, const ports port) {
+    string authority = host.contains(':') && !host.starts_with("[") ? "[" + host + "]" : host;
+    authority += ":" + to_string(port.value());
+
+    const string connect_request =
+            "CONNECT " + authority + " HTTP/1.1\r\nHost: " + authority + "\r\nProxy-Connection: keep-alive\r\n\r\n";
+    if (!client_.send_all(connect_request.view())) {
+        return false;
+    }
+
+    string response;
+    char buffer[1024];
+    constexpr size_t max_header = 16UL * 1024UL;
+
+    try {
+        while (!response.contains(http_split2)) {
+            if (response.size() > max_header) {
+                return false;
+            }
+            const ssize_t n = client_.receive(buffer, sizeof(buffer));
+            if (n <= 0) {
+                return false;
+            }
+            response.append(buffer, static_cast<size_t>(n));
+        }
+    } catch (const exception&) {
+        return false;
+    }
+
+    const size_t line_end = response.find(http_split);
+    if (line_end == string::npos) {
+        return false;
+    }
+    const string_view status_line = response.view(0, line_end);
+    const size_t sp1 = status_line.find(' ');
+    if (sp1 == string_view::npos) {
+        return false;
+    }
+    const size_t sp2 = status_line.find(' ', sp1 + 1);
+    uint16_t code = 0;
+    try {
+        code = uinteger16::parse(
+                       status_line.view(sp1 + 1, (sp2 == string_view::npos ? status_line.size() : sp2) - sp1 - 1))
+                       .value();
+    } catch (...) {
+        return false;
+    }
+    if (code < 200 || code >= 300) {
+        return false;
+    }
+
+    // RFC 9110 §9.3.6: after a 2xx CONNECT response the tunnel is transparent;
+    // start the TLS handshake with the origin through the tunnel.
+    ssl_context ctx(ssl_method::tls_client);
+    ctx.set_verify_mode(config_.verify_ssl ? ssl_verify::peer : ssl_verify::none);
+    return client_.upgrade_to_ssl(move(ctx), host, config_.verify_ssl);
+}
+
 bool http_client::prepare_connection(const string& scheme, const string& host, const ports port) {
+    if (!config_.proxy_host.empty() && config_.proxy_port != ports::undef) {
+        if (scheme == "https") {
+            // Reuse an existing tunnel only for the same target origin.
+            if (client_.is_connected() && proxy_tunnel_active_ && proxy_tunnel_host_ == host &&
+                proxy_tunnel_port_ == port) {
+                return true;
+            }
+            if (client_.is_connected()) {
+                client_.disconnect();
+            }
+            proxy_tunnel_active_ = false;
+            try {
+                if (client_.has_ssl_context()) {
+                    client_.clear_ssl_context();
+                }
+            } catch (...) {
+                return false;
+            }
+            if (!ensure_connected(config_.proxy_host, config_.proxy_port, false)) {
+                return false;
+            }
+            if (!establish_proxy_tunnel(host, port)) {
+                client_.disconnect();
+                return false;
+            }
+            proxy_tunnel_host_ = host;
+            proxy_tunnel_port_ = port;
+            proxy_tunnel_active_ = true;
+            return true;
+        }
+
+        if (client_.is_connected() && (proxy_tunnel_active_ || client_.connected_host() != config_.proxy_host ||
+                                       client_.connected_port() != config_.proxy_port)) {
+            client_.disconnect();
+            proxy_tunnel_active_ = false;
+        }
+        try {
+            if (client_.has_ssl_context()) {
+                client_.clear_ssl_context();
+            }
+        } catch (...) {
+            return false;
+        }
+        return ensure_connected(config_.proxy_host, config_.proxy_port, false);
+    }
+
+    if (proxy_tunnel_active_) {
+        // Leaving tunnel mode for a direct request.
+        client_.disconnect();
+        proxy_tunnel_active_ = false;
+    }
+    if (scheme != "https" && client_.is_connected() && client_.has_ssl_context()) {
+        client_.disconnect();
+    }
+    try {
+        if (client_.has_ssl_context() && scheme != "https") {
+            client_.clear_ssl_context();
+        }
+    } catch (...) {
+        return false;
+    }
+
     const bool need_ssl = scheme == "https";
     if (need_ssl && !client_.has_ssl_context()) {
         if (client_.is_connected()) {
@@ -680,7 +969,7 @@ bool http_client::prepare_connection(const string& scheme, const string& host, c
 }
 
 milliseconds http_client::retry_backoff(const uint16_t attempt, const http_client_response& response) const {
-    const http_retry_policy& policy = config_.retry;
+    const retry_policy& policy = config_.retry;
 
     if (policy.honor_retry_after) {
         const milliseconds hinted = parse_retry_after(response);
@@ -720,7 +1009,9 @@ http_client_response http_client::do_request(http_client_request request, const 
             return response;
         }
 
-        if (transport_failed && client_.is_connected()) {
+        // A retry must never reuse a connection whose previous response was already consumed/closed;
+        // otherwise the next request can silently attach to a half-closed socket.
+        if (client_.is_connected()) {
             client_.disconnect();
         }
 
@@ -790,8 +1081,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
 
     update_cookies(response.cookies, req_url);
 
-    if (config_.follow_redirects && response.is_redirect() &&
-        static_cast<uint16_t>(redirect_count) < config_.max_redirects) {
+    if (config_.follow_redirects && is_followable_redirect(response.status) && redirect_count < config_.max_redirects) {
         optional<http_client_request> follow_up = build_redirect_request(request, response, move(req_url));
         if (follow_up) {
             return do_request(move(*follow_up), redirect_count + 1);
@@ -951,7 +1241,7 @@ http_client_response http_client::stream_once(const http_client_request& request
         last_data_at = steady_clock::now();
         raw_read += static_cast<uint64_t>(n);
         head.append(buffer.data(), static_cast<size_t>(n));
-        header_end = head.find("\r\n\r\n");
+        header_end = head.find(http_split2);
 
         if (header_end == string::npos && raw_read > max_size) {
             response.status = http_status::internal_server_error;
@@ -1142,8 +1432,8 @@ http_client_response http_client::stream_once(const http_client_request& request
 
     update_cookies(response.cookies, req_url);
 
-    if (!aborted && !transport_failed && raw_read == 0 && config_.follow_redirects && response.is_redirect() &&
-        static_cast<uint16_t>(redirect_count) < config_.max_redirects) {
+    if (!aborted && !transport_failed && raw_read == 0 && config_.follow_redirects &&
+        is_followable_redirect(response.status) && redirect_count < config_.max_redirects) {
         optional<http_client_request> follow_up = build_redirect_request(request, response, move(req_url));
         if (follow_up) {
             return do_request_stream(*follow_up, observer, handle, redirect_count + 1);
@@ -1188,7 +1478,7 @@ http_client_response http_client::do_request_stream(const http_client_request& r
 
 http_client_response http_client::request_stream(const http_client_request& req, const http_stream_observer& observer,
                                                  http_stream_handle* handle) {
-    if (!observer.valid()) {
+    if (!observer.on_data) {
         NEFORCE_THROW_EXCEPTION(value_exception("http_stream_observer::on_data is required"));
     }
     if (handle != nullptr) {
@@ -1215,18 +1505,34 @@ future<http_client_response> http_client::request_stream_async(http_client_reque
 void http_client::update_cookies(const vector<http_cookie>& resp_cookies, const url& request_url) {
     lock<mutex> lk(mutex_);
 
+    // RFC 6265 §5.1.4: default-path is the directory of the request URI,
+    // not the full path (a path such as /a/b would otherwise never match again).
+    string default_path = request_url.path.empty() ? string("/") : string(request_url.path);
+    const size_t last_slash = default_path.find_last_of('/');
+    if (last_slash == string::npos || last_slash == 0) {
+        default_path = "/";
+    } else {
+        default_path = default_path.head(last_slash);
+    }
+
     for (const auto& c: resp_cookies) {
         string domain = c.domain.empty() ? request_url.host : c.domain;
-        string path = c.path;
-        string key = c.name.cookie_name() + "@" + domain + path;
+        string path = c.path.empty() ? default_path : c.path;
+        if (path.empty() || path.front() != '/') {
+            path = "/";
+        }
+        http_cookie stored = c;
+        stored.domain = domain;
+        stored.path = path;
+        if (stored.host_only) {
+            stored.domain = request_url.host;
+        }
+        string key = stored.name.cookie_name() + "@" + domain + path;
 
-        const bool should_delete =
-                (c.max_age == 0_s) || (c.max_age > 0_s && c.is_valid() && c.expires.is_valid() && c.is_expired());
-
-        if (should_delete) {
+        if (stored.is_expired()) {
             cookie_jar_.erase(key);
         } else {
-            cookie_jar_[key] = c;
+            cookie_jar_[key] = move(stored);
         }
     }
 }
@@ -1236,23 +1542,20 @@ string http_client::build_cookie_header(const url& request_url) const {
 
     for (const auto& pair: cookie_jar_) {
         const auto& c = pair.second;
-        if (c.max_age == 0_s) {
-            continue;
-        }
-        if (c.max_age > 0_s && c.is_valid() && c.expires.is_valid() && c.is_expired()) {
+        if (c.is_expired()) {
             continue;
         }
 
+        // RFC 6265 §5.1.3: a leading dot in Domain is ignored;
+        // a non-host-only domain cookie matches the domain itself and all subdomains.
         bool domain_match = false;
-        if (c.domain.empty() || request_url.host == c.domain) {
+        if (request_url.host == c.domain) {
             domain_match = true;
-        } else if (c.domain.starts_with(".")) {
-            const string_view domain_without_dot = c.domain.view(1);
-            if (request_url.host == domain_without_dot) {
+        } else if (!c.host_only && !c.domain.empty()) {
+            const string_view domain_without_dot = c.domain.starts_with(".") ? c.domain.view(1) : c.domain.view();
+            if (request_url.host.size() > domain_without_dot.size() && request_url.host.ends_with(domain_without_dot) &&
+                request_url.host[request_url.host.size() - domain_without_dot.size() - 1] == '.') {
                 domain_match = true;
-            } else if (request_url.host.size() > domain_without_dot.size() &&
-                       request_url.host[request_url.host.size() - domain_without_dot.size() - 1] == '.') {
-                domain_match = request_url.host.ends_with(domain_without_dot);
             }
         }
 
@@ -1285,6 +1588,17 @@ void http_client::set_cookie(const http_cookie& c, const string& domain, const s
     cookie_jar_[key] = c;
 }
 
+flat_unordered_map<string, http_cookie> http_client::get_cookies() const {
+    lock<mutex> lk(mutex_);
+    return cookie_jar_;
+}
+
+http_client::http_client(reactor& ioc) :
+http_client(ioc, config()) {}
+
+http_client::http_client(reactor& ioc, ssl_context ctx) :
+http_client(ioc, move(ctx), config()) {}
+
 http_client::http_client(reactor& ioc, config cfg) :
 client_(ioc),
 ctx_(&ioc),
@@ -1310,9 +1624,67 @@ config_(move(cfg)) {
     client_.set_verify_peer(config_.verify_ssl);
 }
 
+void http_client::set_config(config cfg) {
+    lock<mutex> lk(mutex_);
+    config_ = move(cfg);
+}
+
+const http_client::config& http_client::get_config() const noexcept { return config_; }
+
+const http_client::client_type& http_client::get_client() const noexcept { return client_; }
+
+http_client::client_type& http_client::get_client() noexcept { return client_; }
+
+void http_client::set_default_header(const string& key, string value) {
+    lock<mutex> lk(mutex_);
+    persistent_headers_[key] = move(value);
+}
+
+void http_client::remove_default_header(const string& key) {
+    lock<mutex> lk(mutex_);
+    persistent_headers_.erase(key);
+}
+
+void http_client::set_max_redirects(uint16_t max) { config_.max_redirects = max; }
+
+void http_client::set_follow_redirects(bool follow) { config_.follow_redirects = follow; }
+
+void http_client::set_timeout(milliseconds timeout) {
+    config_.connect_timeout = timeout;
+    config_.send_timeout = timeout;
+    config_.receive_timeout = timeout;
+}
+
+void http_client::set_proxy(string host, const ports port) {
+    if (client_.is_connected()) {
+        client_.disconnect();
+    }
+    proxy_tunnel_active_ = false;
+    config_.proxy_host = move(host);
+    config_.proxy_port = port;
+}
+
+void http_client::clear_proxy() {
+    if (client_.is_connected()) {
+        client_.disconnect();
+    }
+    proxy_tunnel_active_ = false;
+    config_.proxy_host.clear();
+    config_.proxy_port = ports::undef;
+}
+
+void http_client::set_progress_callback(progress_callback_t callback) { progress_callback_ = move(callback); }
+
+void http_client::set_error_callback(error_callback_t callback) { error_callback_ = move(callback); }
+
 void http_client::set_ssl_context(ssl_context ctx) { client_.set_ssl_context(move(ctx)); }
 
 void http_client::set_verify_ssl(const bool verify) { config_.verify_ssl = verify; }
+
+void http_client::clear_cookies() {
+    lock<mutex> lk(mutex_);
+    cookie_jar_.clear();
+}
 
 http_client_response http_client::get(const string& url, const flat_unordered_map<string, string>& headers) {
     _NEFORCE url parsed_url{url::parse(url.view())};
@@ -1519,7 +1891,7 @@ string http_client::build_fast_request(const http_client_request& req) const {
         request_str += ":";
         request_str += to_string(req.port.value());
     }
-    request_str += "\r\n";
+    request_str += http_split;
 
     for (const auto& kv: req.headers) {
         const auto& key = kv.first;
@@ -1530,12 +1902,12 @@ string http_client::build_fast_request(const http_client_request& req) const {
         request_str += key;
         request_str += ": ";
         request_str += kv.second;
-        request_str += "\r\n";
+        request_str += http_split;
     }
     if (!req.body.empty()) {
         request_str += "Content-Length: ";
         request_str += to_string(req.body.size());
-        request_str += "\r\n";
+        request_str += http_split;
     }
     request_str += "Connection: keep-alive\r\n\r\n";
     if (!req.body.empty()) {
@@ -1545,8 +1917,8 @@ string http_client::build_fast_request(const http_client_request& req) const {
     return request_str;
 }
 
-http_client_raw_response http_client::read_raw_response(const bool head) {
-    http_client_raw_response result;
+http_client::raw_response http_client::read_raw_response(const bool head) {
+    raw_response result;
     string data;
     data.reserve(1024);
     thread_local vector<char> buffer;
@@ -1561,7 +1933,7 @@ http_client_raw_response http_client::read_raw_response(const bool head) {
             return result;
         }
         data.append(buffer.data(), static_cast<size_t>(n));
-        header_end = data.find("\r\n\r\n");
+        header_end = data.find(http_split2);
         if (header_end == string::npos && data.size() > config_.max_response_size.bytes()) {
             return result;
         }
@@ -1575,7 +1947,7 @@ http_client_raw_response http_client::read_raw_response(const bool head) {
     int status_code = 0;
 
     const string_view head_block(data.data(), header_end);
-    size_t line_end = head_block.find("\r\n");
+    const size_t line_end = head_block.find(http_split);
     if (line_end == string::npos) {
         return result;
     }
@@ -1596,7 +1968,7 @@ http_client_raw_response http_client::read_raw_response(const bool head) {
 
     size_t pos = line_end + 2;
     while (pos < head_block.size()) {
-        const size_t next = head_block.find("\r\n", pos);
+        const size_t next = head_block.find(http_split, pos);
         const string_view line =
                 head_block.substr(pos, next == string_view::npos ? head_block.size() - pos : next - pos);
         if (line.empty()) {
@@ -1633,13 +2005,13 @@ http_client_raw_response http_client::read_raw_response(const bool head) {
 
     if (chunked) {
         const auto chunked_complete = [&data, body_start]() {
-            size_t pos = body_start;
+            size_t body_pos = body_start;
             for (;;) {
-                const size_t eol = data.find("\r\n", pos);
+                const size_t eol = data.find(http_split, body_pos);
                 if (eol == string::npos) {
                     return false;
                 }
-                string_view line(data.data() + pos, eol - pos);
+                string_view line(data.data() + body_pos, eol - body_pos);
                 const size_t semicolon = line.find(';');
                 if (semicolon != string_view::npos) {
                     line = line.head(semicolon);
@@ -1651,20 +2023,20 @@ http_client_raw_response http_client::read_raw_response(const bool head) {
                 } catch (const exception&) {
                     return false;
                 }
-                pos = eol + 2;
+                body_pos = eol + 2;
                 if (size == 0) {
-                    if (data.size() < pos + 2) {
+                    if (data.size() < body_pos + 2) {
                         return false;
                     }
-                    if (data.compare(pos, 2, "\r\n") == 0) {
+                    if (data.compare(body_pos, 2, http_split) == 0) {
                         return true;
                     }
-                    return data.find("\r\n\r\n", pos) != string::npos;
+                    return data.find(http_split2, body_pos) != string::npos;
                 }
-                if (size > data.size() - pos || data.size() - pos - size < 2) {
+                if (size > data.size() - body_pos || data.size() - body_pos - size < 2) {
                     return false;
                 }
-                pos += size + 2;
+                body_pos += size + 2;
             }
         };
 
@@ -1707,22 +2079,22 @@ http_client_raw_response http_client::read_raw_response(const bool head) {
         data.append(buffer.data(), static_cast<size_t>(n));
     }
     if (data.size() >= config_.max_response_size.bytes()) {
-        return http_client_raw_response{};
+        return raw_response{};
     }
     result.data = move(data);
     return result;
 }
 
-http_client_raw_response http_client::request_raw(const http_client_request& req) {
+http_client::raw_response http_client::request_raw(const http_client_request& req) {
     if (!prepare_connection(req)) {
-        return http_client_raw_response{};
+        return raw_response{};
     }
 
     const string request_str = build_fast_request(req);
     time_point send_start;
     if (!send_request(request_str.view(), send_start)) {
         client_.disconnect();
-        return http_client_raw_response{};
+        return raw_response{};
     }
 
     auto result = read_raw_response(req.method.is_head());
@@ -1733,9 +2105,9 @@ http_client_raw_response http_client::request_raw(const http_client_request& req
     return result;
 }
 
-http_client_raw_response http_client::request_raw(const string& scheme, const string& host, const ports port,
-                                                  const string_view raw_request, const bool head) {
-    http_client_raw_response result;
+http_client::raw_response http_client::request_raw(const string& scheme, const string& host, const ports port,
+                                                   const string_view raw_request, const bool head) {
+    raw_response result;
     if (!prepare_connection(scheme, host, port)) {
         return result;
     }
@@ -1805,7 +2177,14 @@ future<http_client_response> http_client::request_async(http_client_request req)
     return result;
 }
 
-void http_client::close() { client_.disconnect(); }
+void http_client::close() {
+    client_.disconnect();
+    proxy_tunnel_active_ = false;
+    proxy_tunnel_host_.clear();
+    proxy_tunnel_port_ = ports::undef;
+}
+
+bool http_client::is_connected() const noexcept { return client_.is_connected(); }
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

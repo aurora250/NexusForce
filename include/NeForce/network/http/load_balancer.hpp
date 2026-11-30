@@ -9,9 +9,11 @@
 #include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/utility/packages.hpp"
+#include "NeForce/network/http/http_constants.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -20,39 +22,6 @@ NEFORCE_BEGIN_HTTP__
  * @addtogroup HTTP HTTP
  * @{
  */
-
-/**
- * @enum lb_strategy
- * @brief 负载均衡策略
- */
-enum class lb_strategy : uint8_t {
-    round_robin,       ///< 轮询
-    least_connections, ///< 最少连接
-    weighted,          ///< 加权轮询
-    random             ///< 随机
-};
-
-/**
- * @struct lb_backend
- * @brief 负载均衡后端节点
- */
-struct lb_backend {
-    string host;
-    ports port;
-    string scheme{"http"};
-    size_t weight{1};
-    atomic<size_t> active_connections{0};
-    atomic<bool> healthy{true};
-    uint64_t last_health_check_ms{0};
-    size_t consecutive_failures{0};
-
-    lb_backend() = default;
-    lb_backend(string h, ports p, string s = "http", size_t w = 1) :
-    host(move(h)),
-    port(p),
-    scheme(move(s)),
-    weight(w) {}
-};
 
 /**
  * @class load_balancer
@@ -66,9 +35,9 @@ struct lb_backend {
  * load_balancer lb;
  * lb.add_backend({"web1", ports(8080)});
  * lb.add_backend({"web2", ports(8080)});
- * lb.set_strategy(lb_strategy::LEAST_CONNECTIONS);
+ * lb.set_strategy(load_balancer::strategy::least_connections);
  *
- * auto* backend = lb.select_backend();
+ * auto backend = lb.acquire_backend();
  * if (backend) {
  *     // 转发请求到 backend
  *     lb.release_backend(backend);  // 请求完成后调用
@@ -77,102 +46,164 @@ struct lb_backend {
  */
 class NEFORCE_API load_balancer {
 public:
-    using health_check_cb = function<bool(const lb_backend&)>;
+    /**
+     * @enum strategy
+     * @brief 负载均衡策略
+     */
+    enum class strategy : uint8_t {
+        round_robin,       ///< 轮询
+        least_connections, ///< 最少连接
+        weighted,          ///< 加权轮询
+        random             ///< 随机
+    };
+
+    /**
+     * @struct backend
+     * @brief 负载均衡后端节点
+     */
+    struct NEFORCE_API backend {
+        string host;                              ///< 后端主机
+        ports port;                               ///< 后端端口
+        string scheme{"http"};                    ///< 协议方案
+        size_t weight{1};                         ///< 加权轮询权重
+        atomic<size_t> active_connections{0};     ///< 当前活跃连接数
+        atomic<bool> healthy{true};               ///< 是否健康
+        atomic<uint64_t> last_health_check_ms{0}; ///< 上次健康检查时间
+        atomic<size_t> consecutive_failures{0};   ///< 连续失败次数
+
+        backend() = default;
+        backend(string h, ports p, string s = "http", size_t w = 1);
+
+        backend(const backend&) = delete;
+        backend& operator=(const backend&) = delete;
+        backend(backend&&) noexcept = default;
+        backend& operator=(backend&&) noexcept = default;
+    };
+
+public:
+    using health_check_handler = function<bool(const backend&)>;
+    using failover_attempt_handler = function<bool(const shared_ptr<backend>& backend, bool& connection_failed)>;
 
 private:
-    vector<lb_backend> backends_;
-    lb_strategy strategy_{lb_strategy::round_robin};
+    vector<shared_ptr<backend>> backends_; ///< 活跃后端
+    vector<shared_ptr<backend>> retired_;  ///< 延迟回收节点
+    strategy strategy_{strategy::round_robin};
     mutable mutex mutex_;
     atomic<size_t> rr_counter_{0};
 
-    size_t max_failures_{3};                    ///< 连续失败次数阈值（标记不健康）
+    atomic<size_t> max_failures_{3};            ///< 连续失败次数阈值
     milliseconds health_check_interval_{10000}; ///< 健康检查间隔
     milliseconds health_check_timeout_{3000};   ///< 健康检查超时
+    health_check_handler health_checker_;       ///< 自定义健康检查
 
-    health_check_cb health_checker_; ///< 自定义健康检查
+    NEFORCE_NODISCARD shared_ptr<backend> select_round_robin();
+    NEFORCE_NODISCARD shared_ptr<backend> select_least_connections();
+    NEFORCE_NODISCARD shared_ptr<backend> select_weighted();
+    NEFORCE_NODISCARD shared_ptr<backend> select_random();
+    NEFORCE_NODISCARD bool run_health_check(const health_check_handler& checker, const load_balancer::backend& backend,
+                                            milliseconds timeout) const;
 
 public:
-    load_balancer() = default;
-
-    void add_backend(lb_backend backend) {
-        lock<mutex> lk(mutex_);
-        backends_.push_back(move(backend));
-    }
-
-    void remove_backend(const string& host, ports port) {
-        lock<mutex> lk(mutex_);
-        for (auto it = backends_.begin(); it != backends_.end(); ++it) {
-            if (it->host == host && it->port == port) {
-                backends_.erase(it);
-                return;
-            }
-        }
-    }
-
-    void set_strategy(lb_strategy s) {
-        lock<mutex> lk(mutex_);
-        strategy_ = s;
-    }
-
-    void set_health_check(health_check_cb cb) {
-        lock<mutex> lk(mutex_);
-        health_checker_ = move(cb);
-    }
-
-    /// @brief 设置容忍的最大连续失败次数
-    void set_max_failures(size_t max) { max_failures_ = max; }
-    /// @brief 设置健康检查间隔
-    void set_health_check_interval(milliseconds ms) { health_check_interval_ = ms; }
-    /// @brief 设置健康检查超时
-    void set_health_check_timeout(milliseconds ms) { health_check_timeout_ = ms; }
+    load_balancer();
 
     /**
-     * @brief 选择后端节点
-     * @return 选中的后端，无可选用节点返回nullptr
+     * @brief 添加后端节点
+     * @param backend 后端节点
      */
-    lb_backend* select_backend();
+    void add_backend(backend backend);
 
     /**
-     * @brief 释放后端节点（请求完成）
-     * @param backend select_backend返回的节点指针
+     * @brief 移除后端节点
+     * @param host 主机
+     * @param port 端口
      */
-    static void release_backend(lb_backend* backend);
+    void remove_backend(const string& host, ports port);
+
+    /**
+     * @brief 设置负载均衡策略
+     * @param s 负载均衡策略
+     */
+    void set_strategy(strategy s);
+
+    /**
+     * @brief 设置健康检查回调
+     * @param handler 健康检查回调
+     */
+    void set_health_check(health_check_handler handler);
+
+    /**
+     * @brief 设置容忍的最大连续失败次数
+     * @param max 容忍的最大连续失败次数
+     */
+    void set_max_failures(size_t max);
+
+    /**
+     * @brief 设置健康检查间隔
+     * @param ms 健康检查间隔
+     */
+    void set_health_check_interval(milliseconds ms);
+
+    /**
+     * @brief 设置健康检查超时
+     * @param ms 健康检查超时
+     */
+    void set_health_check_timeout(milliseconds ms);
+
+    /**
+     * @brief 获取后端节点
+     * @return 选中节点的共享指针，无可选节点返回空指针
+     */
+    NEFORCE_NODISCARD shared_ptr<backend> acquire_backend();
+
+    /**
+     * @brief 释放后端节点
+     * @param backend 后端节点
+     */
+    static void release_backend(const shared_ptr<backend>& backend) noexcept;
 
     /**
      * @brief 标记后端请求失败
+     * @param backend acquire_backend() 返回的节点
      */
-    void mark_failure(lb_backend* backend);
+    void mark_failure(const shared_ptr<backend>& backend);
 
     /**
-     * @brief 运行健康检查（将所有标记为不健康但已恢复的节点恢复）
+     * @brief 运行健康检查
+     *
+     * 成功探测会恢复节点并清零连续失败计数；失败探测累计连续失败次数，达到阈值后标记为不健康。
      */
     void run_health_checks();
 
     /**
+     * @brief 带故障转移的请求执行辅助
+     * @param method 请求方法
+     * @param max_attempts 最大尝试次数
+     * @param attempt 单次尝试回调
+     * @param retry_non_idempotent 是否允许非幂等方法重试
+     * @return 任意一次尝试成功返回true
+     */
+    bool execute_with_failover(const http_method& method, size_t max_attempts, const failover_attempt_handler& attempt,
+                               bool retry_non_idempotent = false);
+
+    /**
      * @brief 获取后端主机列表快照
      */
-    vector<string> backend_hosts() const {
-        lock<mutex> lk(mutex_);
-        vector<string> hosts;
-        for (const auto& b: backends_) {
-            hosts.push_back(b.host + ":" + to_string(b.port.value()));
-        }
-        return hosts;
-    }
+    vector<string> backend_hosts() const;
 
-    size_t backend_count() const noexcept { return backends_.size(); }
-    lb_strategy strategy() const noexcept { return strategy_; }
+    /**
+     * @brief 获取后端数量
+     */
+    size_t backend_count() const;
+
+    /**
+     * @brief 获取当前策略
+     */
+    strategy lb_strategy() const;
 
     /**
      * @brief 获取健康节点数
      */
     size_t healthy_count() const;
-
-private:
-    lb_backend* select_round_robin();
-    lb_backend* select_least_connections();
-    lb_backend* select_weighted();
-    lb_backend* select_random();
 };
 
 // TODO: Circuit breaker pattern — track failure rate per backend, auto-open circuit on threshold breach, half-open probing

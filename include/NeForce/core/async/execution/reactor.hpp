@@ -87,29 +87,14 @@ struct io_request {
         connect ///< 发起连接
     };
 
-    using native_handle_type =
-#ifdef NEFORCE_PLATFORM_WINDOWS
-            uintptr_t; ///< 平台原生句柄类型
-#else
-            int; ///< 平台原生句柄类型
-#endif
-
     kind type{kind::read};                     ///< 请求类型
-    native_handle_type handle{invalid_handle}; ///< 目标句柄
+    native_socket_type handle{invalid_socket}; ///< 目标句柄
     void* data{nullptr};                       ///< 数据缓冲区
     size_t size{0};                            ///< 数据长度
     const void* address{nullptr};              ///< 远端地址
     int32_t address_length{0};                 ///< 地址长度
     uint32_t buffer_index{0};                  ///< 注册缓冲槽索引
     bool fixed_buffer{false};                  ///< 是否使用注册缓冲槽
-
-    /// @brief 无效句柄常量
-    static constexpr native_handle_type invalid_handle =
-#ifdef NEFORCE_PLATFORM_WINDOWS
-            static_cast<native_handle_type>(~0ULL);
-#else
-            -1;
-#endif
 };
 
 
@@ -138,13 +123,6 @@ public:
     using fd_callback = function<void(int fd, epoll_event events, error_code ec)>;
     /// @brief 定时器到期回调
     using timer_callback = function<void()>;
-
-    using native_handle_type =
-#ifdef NEFORCE_PLATFORM_WINDOWS
-            uintptr_t; ///< 平台原生句柄类型
-#else
-            int; ///< 平台原生句柄类型
-#endif
 
     class executor;
     class work;
@@ -326,9 +304,8 @@ public:
     /**
      * @brief 调度一次性定时器
      * @param delay_ms 延迟毫秒数
-     * @param handler 到期时执行的回调（在 run() 线程中执行）
+     * @param handler 到期时执行的回调
      * @return 定时器 ID，可用于 cancel_timer()
-     * @note 回调会被拷贝、需要重新排期时应安装新闭包
      */
     size_t schedule_timer(uint64_t delay_ms, timer_callback handler);
 
@@ -346,7 +323,7 @@ public:
      * @param cb 事件就绪时的回调
      * @param edge_triggered 是否使用边缘触发模式，默认 true
      */
-    void add_fd(native_handle_type fd, epoll_event events, fd_callback cb, bool edge_triggered = true);
+    void add_fd(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered = true);
 
     /**
      * @brief 修改已注册 fd 的事件掩码
@@ -354,13 +331,13 @@ public:
      * @param events 新的事件掩码
      * @param edge_triggered 是否使用边缘触发模式，默认 true
      */
-    void mod_fd(native_handle_type fd, epoll_event events, bool edge_triggered = true);
+    void mod_fd(native_socket_type fd, epoll_event events, bool edge_triggered = true);
 
     /**
      * @brief 取消 fd 的事件监控
      * @param fd 已注册的文件描述符
      */
-    void remove_fd(native_handle_type fd);
+    void remove_fd(native_socket_type fd);
 
 #ifdef NEFORCE_STANDARD_20
     /**
@@ -372,7 +349,7 @@ public:
      *
      * 完成或取消后自动注销 fd。
      */
-    task<result<io_event>> async_wait(native_handle_type handle, io_event interest, cancellation_slot slot);
+    task<result<io_event>> async_wait(native_socket_type handle, io_event interest, cancellation_slot slot);
 
     /**
      * @brief 以完成语义提交一次 I/O
@@ -403,7 +380,7 @@ private:
      * @brief fd 注册信息
      */
     struct fd_info {
-        native_handle_type fd;
+        native_socket_type fd;
         epoll_event events;
         fd_callback callback;
     };
@@ -416,7 +393,7 @@ private:
     atomic<size_t> outstanding_work_{0}; ///< 待处理工作数
     atomic<size_t> registered_fds_{0};   ///<  add_fd() 注册的 fd 数量
 
-    flat_unordered_map<native_handle_type, fd_info> fd_map_;       ///< fd 到注册信息映射
+    flat_unordered_map<native_socket_type, fd_info> fd_map_;       ///< fd 到注册信息映射
     mutable mutex fd_mutex_;                                       ///< fd_map_ 锁
     heap_timer timers_;                                            ///< 定时器最小堆
     flat_unordered_map<uint64_t, timer_callback> timer_callbacks_; ///< 定时器 ID 到回调

@@ -61,6 +61,22 @@ using native_handle_type =
         int;
 #endif
 
+/**
+ * @typedef native_socket_type
+ * @brief 系统套接字类型
+ */
+using native_socket_type =
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        uintptr_t;
+#else
+        int;
+#endif
+
+/**
+ * @brief 无效套接字
+ */
+static constexpr native_socket_type invalid_socket = static_cast<native_socket_type>(-1);
+
 
 /**
  * @typedef int8_t

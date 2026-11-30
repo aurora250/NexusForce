@@ -31,7 +31,7 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(md_exception, value_exception, "Markdown Operati
 /** @} */ // Exceptions
 
 /**
- * @defgroup Markdown Markdown 文档
+ * @defgroup Markdown Markdown
  * @brief Markdown 文档的解析、文档模型与构建
  * @{
  */

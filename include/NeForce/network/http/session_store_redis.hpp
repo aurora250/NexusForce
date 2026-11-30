@@ -18,6 +18,11 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @addtogroup HTTPSession Session
+ * @{
+ */
+
+/**
  * @class redis_session_store
  * @brief Redis后端会话存储
  *
@@ -45,6 +50,8 @@ private:
     // TODO: Improved serialization — use JSON or MessagePack instead of key=value& pairs to handle special characters
     // TODO: Session count implementation — use SCAN/KEYS with prefix to return accurate session count
 };
+
+/** @} */ // HTTPSession
 
 /** @} */ // HTTP
 

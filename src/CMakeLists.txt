@@ -148,7 +148,6 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_protocol.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_server.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/chunked_reader.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/csrf_filter.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/grpc.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/health_check.cpp
@@ -170,6 +169,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/multipart_parser.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/rate_limiter.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/reverse_proxy.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/session_store.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/session_store_redis.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket_deflate.cpp

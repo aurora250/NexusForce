@@ -1,20 +1,54 @@
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/network/http/http_router.hpp>
+#include "radix_router.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
+    string html_escape(const string_view input) {
+        string escaped;
+        escaped.reserve(input.size());
+        for (const char c: input) {
+            switch (c) {
+                case '&':
+                    escaped += "&amp;";
+                    break;
+                case '<':
+                    escaped += "&lt;";
+                    break;
+                case '>':
+                    escaped += "&gt;";
+                    break;
+                case '"':
+                    escaped += "&quot;";
+                    break;
+                case '\'':
+                    escaped += "&#39;";
+                    break;
+                default:
+                    escaped += c;
+                    break;
+            }
+        }
+        return escaped;
+    }
+
+    // A pattern is an explicit regex only when it uses regex-only syntax.
+    bool is_explicit_regex(const string& pattern) { return pattern.contains('(') || pattern.contains('['); }
+
+    // Only patterns that use regex-only syntax stay on the regex fallback list.
+    // Every other pattern (static, :param, trailing * wildcard) is trie-backed.
+    bool is_trie_compatible(const string& pattern) {
+        return !pattern.empty() && pattern.front() == '/' && !is_explicit_regex(pattern);
+    }
+
     optional<regex> compile_pattern(const string& pattern, vector<string>& param_names) {
-        if (pattern.contains('(') || pattern.contains('[')) {
+        if (is_explicit_regex(pattern)) {
             try {
                 return regex("^" + pattern + "$");
             } catch (...) {
                 return none;
             }
-        }
-
-        if (pattern.contains(':') && pattern.contains('*')) {
-            return none;
         }
 
         string regex_pattern = "^";
@@ -29,14 +63,15 @@ namespace {
                 }
 
                 string param_name = pattern.substr(pos + 1, end - pos - 1);
-                param_names.push_back(param_name);
+                param_names.push_back(move(param_name));
                 regex_pattern += "([^/]+)";
                 pos = end;
             } else if (pattern[pos] == '*') {
                 regex_pattern += "(.*)";
                 ++pos;
             } else if (pattern[pos] == '/' || pattern[pos] == '.' || pattern[pos] == '?' || pattern[pos] == '+' ||
-                       pattern[pos] == '^' || pattern[pos] == '$' || pattern[pos] == '|' || pattern[pos] == '\\') {
+                       pattern[pos] == '^' || pattern[pos] == '$' || pattern[pos] == '|' || pattern[pos] == '\\' ||
+                       pattern[pos] == '(' || pattern[pos] == ')' || pattern[pos] == '{' || pattern[pos] == '}') {
                 regex_pattern += '\\';
                 regex_pattern += pattern[pos];
                 ++pos;
@@ -76,7 +111,12 @@ namespace {
 } // namespace
 
 
-http_router::http_router() { setup_default_handlers(); }
+http_router::http_router() {
+    setup_default_handlers();
+    middleware_chain_.set_exception_handler([this](http_request& request, http_response& response, const exception& e) {
+        handle_exception(request, response, e);
+    });
+}
 
 void http_router::get(const string& path, http_handler_t handler) { route(http_method::GET(), path, move(handler)); }
 
@@ -150,69 +190,97 @@ void http_router::route(const http_method& method, const string& path, const htt
         entry.pattern = path;
         entry.handler = handler;
 
+        if (is_trie_compatible(path)) {
+            entry.is_regex = false;
+            routes_[m].push_back(move(entry));
+            auto& trie = tries_[m];
+            if (!trie) {
+                trie = make_shared<route_trie>();
+            }
+            trie->insert(normalize_path(path), handler);
+            continue;
+        }
+
         auto regex_opt = compile_pattern(path, entry.param_names);
-        if (regex_opt) {
-            entry.regex_pattern = move(*regex_opt);
-            entry.is_regex = true;
+        if (!regex_opt) {
+            continue;
         }
-
+        entry.regex_pattern = move(*regex_opt);
+        entry.is_regex = true;
         routes_[m].push_back(move(entry));
-
-        if (!routes_[m].back().is_regex) {
-            tries_[m].insert(path, handler);
-        }
     }
+}
+
+void http_router::use(unique_ptr<http_filter> middleware) { middleware_chain_.add_filter(move(middleware)); }
+
+http_filter_chain& http_router::middleware_chain() noexcept { return middleware_chain_; }
+
+void http_router::set_not_found_handler(http_handler_t handler) { not_found_handler_ = move(handler); }
+
+void http_router::set_method_not_allowed_handler(http_handler_t handler) {
+    method_not_allowed_handler_ = move(handler);
+}
+
+void http_router::set_exception_handler(exception_handler_t handler) { exception_handler_ = move(handler); }
+
+string http_router::normalize_path(const string& path) const {
+    if (!strict_routing && path.length() > 1 && path.ends_with("/")) {
+        return path.head(path.length() - 1);
+    }
+    return path;
 }
 
 http_router::http_handler_t http_router::find_handler(const http_method& method, const string& path,
                                                       http_request& request) {
-    string search_path = path;
-    if (!strict_routing && search_path.length() > 1 && search_path.ends_with("/")) {
-        search_path = search_path.head(search_path.length() - 1);
-    }
+    // The request parser has already rejected encoded path separators (%2F)
+    // and keeps the path raw for routing; the router must not percent-decode again.
+    const string search_path = normalize_path(path);
 
+    // O(k) path: static, :param and wildcard routes live in the segment trie.
     const auto trie_it = tries_.find(method.method());
     if (trie_it != tries_.end()) {
         vector<pair<string, string>> params;
-        auto handler = trie_it->second.match(search_path, case_sensitive, params);
+        auto handler = trie_it->second->match(search_path, case_sensitive, params);
         if (handler) {
             for (auto& p: params) {
-                request.set_parameter(p.first, p.second);
+                request.set_parameter(p.first, move(p.second));
             }
             return handler;
         }
     }
 
+    // Regex routes are a fallback only, tried in registration order.
     const auto method_it = routes_.find(method.method());
-    if (method_it == routes_.end()) {
-        return {};
-    }
-
-    for (auto& entry: method_it->second) {
-        if (!entry.is_regex) {
-            continue;
-        }
-
-        match_result matches = entry.regex_pattern->search(search_path);
-        if (matches.matched()) {
-            for (size_t i = 0; i < entry.param_names.size() && i + 1 < matches.size(); ++i) {
-                request.set_parameter(entry.param_names[i], matches[i + 1]);
+    if (method_it != routes_.end()) {
+        for (auto& entry: method_it->second) {
+            if (!entry.is_regex || !entry.regex_pattern.has_value()) {
+                continue;
             }
-            for (size_t i = entry.param_names.size(); i + 1 < matches.size(); ++i) {
-                request.set_parameter(to_string(i + 1), matches[i + 1]);
+
+            const match_result matches = entry.regex_pattern->search(search_path);
+            if (matches.matched()) {
+                for (size_t i = 0; i < entry.param_names.size() && i + 1 < matches.size(); ++i) {
+                    request.set_parameter(entry.param_names[i], matches[i + 1]);
+                }
+                for (size_t i = entry.param_names.size(); i + 1 < matches.size(); ++i) {
+                    request.set_parameter(to_string(i + 1), matches[i + 1]);
+                }
+                return entry.handler;
             }
-            return entry.handler;
         }
     }
 
+    // RFC 9110 §9.3.2: HEAD is GET without the response body.
+    // If no explicit HEAD route exists, reuse the GET handler;
+    // the send layer suppresses the payload via http_response::allows_body()/include_body.
+    if (method.is_head()) {
+        return find_handler(http_method::GET(), path, request);
+    }
     return {};
 }
 
 string http_router::allowed_methods(const string& path) const {
-    string search_path = path;
-    if (!strict_routing && search_path.length() > 1 && search_path.ends_with("/")) {
-        search_path = search_path.head(search_path.length() - 1);
-    }
+    const string search_path = normalize_path(path);
 
     string result;
     for (const auto& route: routes_) {
@@ -220,13 +288,13 @@ string http_router::allowed_methods(const string& path) const {
         bool matched = false;
 
         const auto trie_it = tries_.find(method);
-        if (trie_it != tries_.end() && trie_it->second.contains_path(search_path, case_sensitive)) {
+        if (trie_it != tries_.end() && trie_it->second->contains_path(search_path, case_sensitive)) {
             matched = true;
         }
 
         if (!matched) {
             for (const auto& entry: route.second) {
-                if (entry.is_regex && entry.regex_pattern->match(search_path)) {
+                if (entry.is_regex && entry.regex_pattern.has_value() && entry.regex_pattern->match(search_path)) {
                     matched = true;
                     break;
                 }
@@ -240,7 +308,33 @@ string http_router::allowed_methods(const string& path) const {
             result += method;
         }
     }
+
+    // A GET resource implicitly supports HEAD (RFC 9110 §9.3.2); advertise it.
+    if (http_header_list_contains(result.view(), "GET") && !http_header_list_contains(result.view(), "HEAD")) {
+        if (!result.empty()) {
+            result += ", ";
+        }
+        result += "HEAD";
+    }
     return result;
+}
+
+bool http_router::path_exists(const string& path) const {
+    const string search_path = normalize_path(path);
+
+    for (const auto& trie_pair: tries_) {
+        if (trie_pair.second->contains_path(search_path, case_sensitive)) {
+            return true;
+        }
+    }
+    for (const auto& route: routes_) {
+        for (const auto& entry: route.second) {
+            if (entry.is_regex && entry.regex_pattern.has_value() && entry.regex_pattern->match(search_path)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 void http_router::setup_default_handlers() {
@@ -252,7 +346,7 @@ void http_router::setup_default_handlers() {
                         "<html><head><title>404 Not Found</title></head>"
                         "<body><h1>404 - Not Found</h1>"
                         "<p>The requested resource was not found: " +
-                        request.path +
+                        html_escape(request.path.view()) +
                         "</p>"
                         "</body></html>";
     };
@@ -269,7 +363,7 @@ void http_router::setup_default_handlers() {
                         "<html><head><title>405 Method Not Allowed</title></head>"
                         "<body><h1>405 - Method Not Allowed</h1>"
                         "<p>The method " +
-                        request.method.to_string() +
+                        html_escape(request.method.to_string().view()) +
                         " is not allowed for this resource.</p>"
                         "</body></html>";
     };
@@ -286,6 +380,17 @@ void http_router::setup_default_handlers() {
     };
 }
 
+void http_router::handle_exception(http_request& request, http_response& response, const exception& e) {
+    if (exception_handler_) {
+        exception_handler_(request, response, e);
+        return;
+    }
+    response.status = http_status::internal_server_error;
+    response.status_message = "Internal Server Error";
+    response.set_content_type(http_content::PLAIN_TEXT());
+    response.body = "Internal Server Error";
+}
+
 void http_router::resolve_handler(http_request& request, http_response& response) {
     const auto handler = find_handler(request.method, request.path, request);
 
@@ -295,28 +400,7 @@ void http_router::resolve_handler(http_request& request, http_response& response
         return;
     }
 
-    bool path_exists = false;
-    for (const auto& trie_pair: tries_) {
-        if (trie_pair.second.contains_path(request.path, case_sensitive)) {
-            path_exists = true;
-            break;
-        }
-    }
-    if (!path_exists) {
-        for (const auto& route: routes_) {
-            for (const auto& entry: route.second) {
-                if (entry.is_regex && entry.regex_pattern->match(request.path)) {
-                    path_exists = true;
-                    break;
-                }
-            }
-            if (path_exists) {
-                break;
-            }
-        }
-    }
-
-    if (path_exists) {
+    if (path_exists(request.path)) {
         method_not_allowed_handler_(request, response);
     } else {
         not_found_handler_(request, response);
@@ -331,6 +415,9 @@ http_response http_router::handle_request(http_request& request) {
 
     try {
         if (!middleware_chain_.execute_pre_filters(request, response)) {
+            // A short-circuited request (CSRF/rate-limit/cache hit) still gets
+            // the reverse-order post chain so security and logging headers land.
+            middleware_chain_.execute_post_filters(request, response);
             return response;
         }
 
@@ -339,23 +426,13 @@ http_response http_router::handle_request(http_request& request) {
         try {
             resolve_handler(request, response);
         } catch (const exception& e) {
-            if (exception_handler_) {
-                exception_handler_(request, response, e);
-                return response;
-            }
-            throw;
+            handle_exception(request, response, e);
+            return response;
         }
 
         middleware_chain_.execute_post_filters(request, response);
     } catch (const exception& e) {
-        if (exception_handler_) {
-            exception_handler_(request, response, e);
-        } else {
-            response.status = http_status::internal_server_error;
-            response.status_message = "Internal Server Error";
-            response.set_content_type(http_content::PLAIN_TEXT());
-            response.body = "Internal Server Error";
-        }
+        handle_exception(request, response, e);
     }
 
     return response;
@@ -378,7 +455,10 @@ void http_router::handle_request_async_with_request(http_request request,
     middleware_chain_.execute_pre_filters_async(
             *req, *response, req->context, [this, req, response, cb = move(cb)](bool ok) mutable {
                 if (!ok) {
-                    cb(*req, move(*response));
+                    // Short-circuit: still run post filters in reverse order.
+                    middleware_chain_.execute_post_filters_async(
+                            *req, *response, req->context,
+                            [req, response, cb = move(cb)]() mutable { cb(*req, move(*response)); });
                     return;
                 }
 
@@ -386,15 +466,9 @@ void http_router::handle_request_async_with_request(http_request request,
                     middleware_chain_.execute_filters(*req, *response);
                     resolve_handler(*req, *response);
                 } catch (const exception& e) {
-                    if (exception_handler_) {
-                        exception_handler_(*req, *response, e);
-                        cb(*req, move(*response));
-                        return;
-                    }
-                    response->status = http_status::internal_server_error;
-                    response->status_message = "Internal Server Error";
-                    response->set_content_type(http_content::PLAIN_TEXT());
-                    response->body = "Internal Server Error";
+                    handle_exception(*req, *response, e);
+                    cb(*req, move(*response));
+                    return;
                 }
 
                 middleware_chain_.execute_post_filters_async(
@@ -412,6 +486,11 @@ size_t http_router::route_count() const noexcept {
     return count;
 }
 
+void http_router::clear_routes() noexcept {
+    routes_.clear();
+    tries_.clear();
+}
+
 bool http_router::has_route(const http_method& method, const string& path) const {
     const auto method_it = routes_.find(method.method());
     if (method_it == routes_.end()) {
@@ -425,12 +504,12 @@ bool http_router::has_route(const http_method& method, const string& path) const
     }
 
     const auto trie_it = tries_.find(method.method());
-    if (trie_it != tries_.end() && trie_it->second.contains_path(path, case_sensitive)) {
+    if (trie_it != tries_.end() && trie_it->second->contains_path(normalize_path(path), case_sensitive)) {
         return true;
     }
 
     for (const auto& entry: method_it->second) {
-        if (entry.is_regex && entry.regex_pattern->match(path)) {
+        if (entry.is_regex && entry.regex_pattern.has_value() && entry.regex_pattern->match(path)) {
             return true;
         }
     }

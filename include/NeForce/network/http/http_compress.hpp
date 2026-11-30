@@ -19,6 +19,11 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @addtogroup HTTPFilter HTTP 过滤器
+ * @{
+ */
+
+/**
  * @class compress_filter
  * @brief HTTP响应压缩过滤器
  *
@@ -38,6 +43,8 @@ public:
 
     // TODO: Brotli compression support — add 'br' to Accept-Encoding negotiation, Brotli offers ~20% better compression than gzip
 };
+
+/** @} */ // HTTPFilter
 
 /** @} */ // HTTP
 

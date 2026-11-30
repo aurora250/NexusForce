@@ -25,19 +25,33 @@ struct byte_range {
 };
 
 /**
- * @brief 解析HTTP Range头部值
- * @param range_header Range头部值（不含"bytes="前缀）
- * @param file_size 文件总大小
- * @param max_ranges 最大允许的范围数量，超出时拒绝整个请求
- * @return 解析出的字节范围列表，无效返回空vector
+ * @enum range_parse_result
+ * @brief Range 头解析结果
+ *
+ * RFC 9110 §14.2/§14.4 要求区分语法错误或未知单位（忽略 Range，200）与合法但不可满足（416）。
  */
-vector<byte_range> NEFORCE_API parse_ranges(string_view range_header, uint64_t file_size, size_t max_ranges = 100);
+enum class range_parse_result : uint8_t {
+    ok,            ///< 至少有一个可满足范围
+    unsatisfiable, ///< 语法合法但没有任何可满足范围
+    ignore         ///< 语法错误、未知单位或范围数量超限，应忽略 Range
+};
 
 /**
- * @brief 构建Content-Range头部值
+ * @brief 解析 Range 头并区分可满足性
+ * @param range_header Range 字段值
+ * @param file_size 表示总长度
+ * @param ranges 输出可满足范围
+ * @param max_ranges 最大允许范围数量
+ * @return 解析结果
+ */
+range_parse_result NEFORCE_API parse_ranges_ex(string_view range_header, uint64_t file_size, vector<byte_range>& ranges,
+                                               size_t max_ranges = 100);
+
+/**
+ * @brief 构建 Content-Range 头部值
  * @param range 字节范围
  * @param total_size 总大小
- * @return Content-Range值，如 "bytes 0-1023/4096"
+ * @return Content-Range
  */
 string NEFORCE_API build_content_range(const byte_range& range, uint64_t total_size);
 

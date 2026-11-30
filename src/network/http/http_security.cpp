@@ -2,13 +2,16 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
-void security_headers_filter::post_filter(http_request& /*request*/, http_response& response) {
-    if (enable_hsts) {
+void security_headers_filter::post_filter(http_request& request, http_response& response) {
+    // RFC 6797 §7.2: an HSTS Host MUST NOT send the STS header over non-secure transport.
+    // The transport-layer flag cannot be spoofed.
+    if (enable_hsts && request.secure_transport && hsts_max_age.count() > 0) {
         string hsts = "max-age=" + to_string(hsts_max_age.count());
         if (hsts_include_subdomains) {
             hsts += "; includeSubDomains";
         }
-        if (hsts_preload) {
+        // RFC 6797 §14.1 / preload policy: preload only with a long lifetime and includeSubDomains.
+        if (hsts_preload && hsts_include_subdomains && hsts_max_age.count() >= 31536000) {
             hsts += "; preload";
         }
         response.set_header(http_key::Strict_Transport_Security(), move(hsts));

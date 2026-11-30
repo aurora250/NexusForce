@@ -16,8 +16,7 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
- * @defgroup RotatingFile 轮转文件
- * @brief 原始数据文件的大小轮转
+ * @addtogroup File 文件
  * @{
  */
 
@@ -122,7 +121,7 @@ private:
     bool rotate_indexed();
 };
 
-/** @} */ // RotatingFile
+/** @} */ // File
 
 NEFORCE_END_NAMESPACE__
 #endif // NEFORCE_CORE_FILE_ROTATING_FILE_HPP__

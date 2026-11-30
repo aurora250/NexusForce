@@ -85,7 +85,7 @@ public:
      * @brief 从原生句柄构造
      * @param fd 原生socket句柄
      */
-    explicit ssl_socket(const native_handle_type fd) :
+    explicit ssl_socket(const native_socket_type fd) :
     tcp_socket(fd) {}
 
     /**

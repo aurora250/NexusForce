@@ -9,9 +9,10 @@
  * 中间件链和异常处理等功能。
  */
 
+#include "NeForce/core/container/unordered_map.hpp"
+#include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/string/regex.hpp"
 #include "NeForce/network/http/http_filter.hpp"
-#include "NeForce/network/http/radix_router.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -36,6 +37,8 @@ NEFORCE_BEGIN_HTTP__
  * - 自定义异常处理器
  * - 大小写敏感/不敏感路由
  *
+ * 静态段、`:param` 参数段与 `*` 通配符段路由保存在段式Trie中，仅显式正则模式才保留在正则回退列表中。
+ *
  * 使用示例：
  * @code
  * http_router router;
@@ -52,7 +55,7 @@ NEFORCE_BEGIN_HTTP__
  * });
  *
  * // 通配符
- * router.get("/files\ *", [](http_request& req, http_response& res) {
+ * router.get("/files/ *", [](http_request& req, http_response& res) {
  *     string path = req.parameter("*");
  *     // 处理文件请求
  * });
@@ -81,6 +84,8 @@ public:
     using exception_handler_t = function<void(http_request&, http_response&, const exception&)>; ///< 异常处理器类型
 
 private:
+    class route_trie;
+
     struct route_entry {
         string pattern;                ///< 路由模式
         http_handler_t handler;        ///< 处理器函数
@@ -90,7 +95,7 @@ private:
     };
 
     flat_unordered_map<string, vector<route_entry>> routes_; ///< HTTP方法到路由条目的映射
-    flat_unordered_map<string, route_trie> tries_;           ///< 每方法的路由Trie
+    unordered_map<string, shared_ptr<route_trie>> tries_;    ///< 每方法的路由Trie
     http_filter_chain middleware_chain_;                     ///< 中间件链
 
     http_handler_t not_found_handler_;          ///< 404处理器
@@ -108,18 +113,15 @@ public:
 private:
     NEFORCE_NODISCARD http_handler_t find_handler(const http_method& method, const string& path, http_request& request);
     NEFORCE_NODISCARD string allowed_methods(const string& path) const;
+    NEFORCE_NODISCARD string normalize_path(const string& path) const;
+    NEFORCE_NODISCARD bool path_exists(const string& path) const;
+    void handle_exception(http_request& request, http_response& response, const exception& e);
     void resolve_handler(http_request& request, http_response& response);
 
     void setup_default_handlers();
 
 public:
-    /**
-     * @brief 构造函数
-     *
-     * 初始化默认的404、405和异常处理器。
-     */
     http_router();
-
     ~http_router() = default;
 
     http_router(const http_router&) = delete;
@@ -166,42 +168,43 @@ public:
      *
      * 路由模式语法：
      * - `/users/:id` - 路径参数，匹配`/users/123`，提取id=123
-     * - `/files/ *` - 通配符，匹配`/files/a/b/c`，提取*=a/b/c
-     * - `/user/([0-9]+)` - 正则表达式，匹配数字ID
+     * - `/files/ *` - 通配符，匹配`/files/a/b/c`，提取`*`=a/b/c，参数名固定为 `"*"`
+     * - `/user/([0-9]+)` - 显式正则表达式，匹配数字ID
+     *
+     * @note 不含 `(`/`[` 的普通模式进入段式Trie，显式正则模式保留在回退列表中，仅在Trie未命中时按注册顺序尝试
+     * @note 通配符 `*` 必须作为路径的最后一个段
      */
     void route(const http_method& method, const string& path, const http_handler_t& handler);
 
     /**
      * @brief 添加中间件
-     * @param middleware 中间件对象（转移所有权）
+     * @param middleware 中间件对象
      */
-    void use(unique_ptr<http_filter> middleware) { middleware_chain_.add_filter(_NEFORCE move(middleware)); }
+    void use(unique_ptr<http_filter> middleware);
 
     /**
      * @brief 获取中间件链引用
      * @return 中间件链引用
      */
-    http_filter_chain& middleware_chain() noexcept { return middleware_chain_; }
+    http_filter_chain& middleware_chain() noexcept;
 
     /**
      * @brief 设置404处理器
      * @param handler 处理器
      */
-    void set_not_found_handler(http_handler_t handler) { not_found_handler_ = _NEFORCE move(handler); }
+    void set_not_found_handler(http_handler_t handler);
 
     /**
      * @brief 设置405处理器
      * @param handler 处理器
      */
-    void set_method_not_allowed_handler(http_handler_t handler) {
-        method_not_allowed_handler_ = _NEFORCE move(handler);
-    }
+    void set_method_not_allowed_handler(http_handler_t handler);
 
     /**
      * @brief 设置异常处理器
      * @param handler 处理器
      */
-    void set_exception_handler(exception_handler_t handler) { exception_handler_ = _NEFORCE move(handler); }
+    void set_exception_handler(exception_handler_t handler);
 
     /**
      * @brief 处理HTTP请求
@@ -213,31 +216,29 @@ public:
      * 2. 执行核心过滤器
      * 3. 查找匹配的路由处理器
      * 4. 执行处理器
-     * 5. 执行后过滤器
+     * 5. 逆序执行后过滤器
      * 6. 返回响应
      */
     http_response handle_request(http_request& request);
 
     /**
-     * @brief 异步处理HTTP请求（回调模式）
+     * @brief 异步处理HTTP请求
      * @param request HTTP请求对象
      * @param cb 处理完成回调，接收响应对象
      *
      * 与 handle_request 等效，但支持 async_filter 中间件。
-     * 若无 async_filter，内部直接调用同步路径（零开销）。
-     * 适用于 HTTP/2 和事件驱动模式下的请求分发。
      *
      * 处理流程：
      * 1. 执行异步预过滤器链
      * 2. 查找匹配的路由处理器并执行
-     * 3. 执行异步后过滤器链
+     * 3. 逆序执行异步后过滤器链
      * 4. 调用 cb(response)
      */
     void handle_request_async(http_request request, function<void(http_response)> cb);
 
     /**
      * @brief 异步处理请求并保留请求对象
-     * @param request HTTP请求（按值接管）
+     * @param request HTTP请求
      * @param cb 完成回调，参数为请求与响应
      * @note request 引用仅在回调执行期间有效
      */
@@ -260,10 +261,7 @@ public:
     /**
      * @brief 清空所有路由
      */
-    void clear_routes() noexcept {
-        routes_.clear();
-        tries_.clear();
-    }
+    void clear_routes() noexcept;
 };
 
 /** @} */ // HTTP

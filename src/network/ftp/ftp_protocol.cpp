@@ -49,12 +49,12 @@ ssize_t ftp_protocol::ctrl_recv(char* buf, const size_t len) {
         buffer_pos_ = 0;
         ssize_t n = 0;
         if (tls_active_) {
-            n = ctrl_ssl_.read(buffer_, kBufferSize);
+            n = ctrl_ssl_.read(buffer_, buffer_size);
         } else {
-            if (fd_ == invalid_handle) {
+            if (fd_ == invalid_socket) {
                 return -1;
             }
-            n = ::recv(fd_, buffer_, static_cast<int>(kBufferSize), 0);
+            n = ::recv(fd_, buffer_, static_cast<int>(buffer_size), 0);
         }
 
         if (n <= 0) {

@@ -35,6 +35,12 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @defgroup HTTPFilter HTTP 过滤器
+ * @brief HTTP 过滤器组件
+ * @{
+ */
+
+/**
  * @class http_filter
  * @brief HTTP过滤器基类
  *
@@ -53,9 +59,6 @@ public:
      * @brief 核心过滤方法
      * @param request HTTP请求
      * @param response HTTP响应
-     *
-     * 执行实际的过滤逻辑。通常由具体处理器实现，
-     * 中间件过滤器可能不实现此方法。
      */
     virtual void do_filter(http_request& request, http_response& response) = 0;
 
@@ -64,8 +67,6 @@ public:
      * @param request HTTP请求
      * @param response HTTP响应
      * @return 返回false表示中断后续处理
-     *
-     * 在请求处理前调用，可以检查请求、修改请求或提前返回响应。
      */
     virtual bool pre_filter(http_request& request, http_response& response) { return true; }
 
@@ -73,8 +74,6 @@ public:
      * @brief 后处理方法
      * @param request HTTP请求
      * @param response HTTP响应
-     *
-     * 在响应发送前调用，可以修改响应头或正文。
      */
     virtual void post_filter(http_request& request, http_response& response) {}
 
@@ -97,7 +96,13 @@ private:
         unique_ptr<http_filter> filter;
         bool owned = true;
     };
-    vector<filter_entry> filters_; ///< 过滤器列表
+    using exception_handler_t = function<void(http_request&, http_response&, const exception&)>;
+
+    vector<filter_entry> filters_;          ///< 过滤器列表
+    exception_handler_t exception_handler_; ///< 过滤器异常处理器
+
+    void handle_exception(http_request& request, http_response& response, const exception& e);
+    void handle_unknown_exception(http_request& request, http_response& response);
 
 public:
     http_filter_chain() = default;
@@ -130,13 +135,13 @@ public:
      * @brief 获取过滤器数量
      * @return 过滤器数量
      */
-    NEFORCE_NODISCARD size_t size() const noexcept { return filters_.size(); }
+    NEFORCE_NODISCARD size_t size() const noexcept;
 
     /**
      * @brief 检查过滤器链是否为空
      * @return 为空返回true
      */
-    NEFORCE_NODISCARD bool empty() const noexcept { return filters_.empty(); }
+    NEFORCE_NODISCARD bool empty() const noexcept;
 
     /**
      * @brief 执行所有预过滤器
@@ -147,7 +152,7 @@ public:
     bool execute_pre_filters(http_request& request, http_response& response);
 
     /**
-     * @brief 执行所有后过滤器
+     * @brief 逆序执行所有后过滤器
      * @param request HTTP请求
      * @param response HTTP响应
      */
@@ -164,7 +169,7 @@ public:
                                    function<void(bool)> next);
 
     /**
-     * @brief 异步执行所有后过滤器（回调链模式）
+     * @brief 异步执行所有后过滤器
      * @param request HTTP请求
      * @param response HTTP响应
      * @param ctx 请求上下文
@@ -172,6 +177,12 @@ public:
      */
     void execute_post_filters_async(http_request& request, http_response& response, http_context& ctx,
                                     function<void()> next);
+
+    /**
+     * @brief 设置过滤器异常处理器
+     * @param handler 异常处理器，接收请求、响应与异常
+     */
+    void set_exception_handler(exception_handler_t handler);
 
     /**
      * @brief 执行所有核心过滤器
@@ -186,15 +197,16 @@ public:
  * @brief CORS跨域过滤器
  *
  * 处理跨域资源共享（CORS）请求，添加必要的响应头。
- * 自动处理OPTIONS预检请求。
+ * 自动处理OPTIONS预检请求，并按 WHATWG Fetch 校验 Access-Control-Request-Method/Headers。
  */
 class NEFORCE_API cors_filter final : public http_filter {
 public:
-    string allowed_origins;                                                   ///< 允许的源
-    http_method allowed_methods{http_method::DEFAULT()};                      ///< 允许的方法
-    string allowed_headers{"Content-Type, Cookie, Accept, X-Requested-With"}; ///< 允许的请求头
-    bool allow_credentials = true;                                            ///< 是否允许携带凭证
-    seconds max_age{86400};                                                   ///< 预检结果缓存时间
+    string allowed_origins; ///< 允许的源（逗号分隔或`*`）
+    http_method allowed_methods{http_method::DEFAULT() & http_method::PATCH() & http_method::HEAD()}; ///< 允许的方法
+    string allowed_headers{"Content-Type, Cookie, Accept, X-Requested-With"};                         ///< 允许的请求头
+    string expose_headers;         ///< 允许暴露给脚本的响应头
+    bool allow_credentials = true; ///< 是否允许携带凭证
+    seconds max_age{86400};        ///< 预检结果缓存时间
 
     cors_filter() = default;
 
@@ -241,9 +253,9 @@ private:
     bool enable_cache_ = true;                            ///< 是否启用缓存
     bool enable_range_ = true;                            ///< 是否启用Range请求支持
     byte_size max_file_size_{10_MB};                      ///< 最大文件大小
-    string spa_fallback_path_;                            ///< SPA回退文件路径（如"index.html"），空字符串禁用
+    string spa_fallback_path_;                            ///< SPA回退文件路径，空字符串禁用
     bool spa_fallback_enabled_ = false;                   ///< 是否启用SPA回退
-    vector<string> spa_exclude_paths_;                    ///< SPA回退排除路径前缀（如"/api"）
+    vector<string> spa_exclude_paths_;                    ///< SPA回退排除路径前缀
 
 public:
     /**
@@ -260,8 +272,6 @@ public:
      * @brief 检查路径是否安全
      * @param path 文件路径
      * @return 安全返回true
-     *
-     * 防止路径遍历攻击，拒绝包含".."或"//"的路径。
      */
     NEFORCE_NODISCARD static bool is_safe_path(const string& path);
 
@@ -281,11 +291,7 @@ public:
 
     /**
      * @brief 启用SPA回退模式
-     * @param index_file 回退文件路径（如"index.html"）
-     *
-     * 当请求的路径不是已知静态文件时，返回指定的回退文件。
-     * 用于 Vue Router / React Router 的 history 模式。
-     * 传入空字符串可禁用SPA回退。
+     * @param index_file 回退文件路径，传入空字符串可禁用SPA回退
      */
     void set_spa_fallback(string index_file);
 
@@ -303,16 +309,13 @@ public:
 
     /**
      * @brief 添加SPA回退排除路径
-     * @param path_prefix 路径前缀（如"/api"）
-     *
-     * 以该前缀开头的请求不会被SPA回退处理，将传递给路由器。
-     * 用于保护API路由不被SPA回退拦截。
+     * @param path_prefix 路径前缀
      */
     void add_spa_exclude_path(string path_prefix);
 
-    void set_enable_range(const bool enable) { enable_range_ = enable; }
-    void set_enable_cache(const bool enable) { enable_cache_ = enable; }
-    void set_max_file_size(byte_size size) { max_file_size_ = size; }
+    void set_enable_range(bool enable);
+    void set_enable_cache(bool enable);
+    void set_max_file_size(byte_size size);
 
     // TODO: Pre-compressed resource support — serve .gz/.br variants when client Accept-Encoding matches, avoiding on-the-fly compression
     // TODO: Directory listing — optional HTML directory listing for paths without an index file (Apache-style auto-index)
@@ -326,8 +329,8 @@ public:
  */
 class NEFORCE_API authentication_filter final : public http_filter {
 private:
-    vector<string> excluded_paths_;                      ///< 排除的路径（不要求认证）
-    vector<string> included_paths_;                      ///< 包含的路径（要求认证），为空时所有路径均需认证
+    vector<string> excluded_paths_;                      ///< 排除的路径
+    vector<string> included_paths_;                      ///< 包含的路径，为空时所有路径均需认证
     function<bool(const http_request&)> auth_validator_; ///< 认证验证器
 
     NEFORCE_NODISCARD bool is_path_excluded(const string& path) const;
@@ -340,42 +343,35 @@ public:
      * @brief 构造函数
      * @param validator 认证验证函数
      */
-    explicit authentication_filter(function<bool(const http_request&)> validator) :
-    auth_validator_(_NEFORCE move(validator)) {}
+    explicit authentication_filter(function<bool(const http_request&)> validator);
 
     /**
      * @brief 设置认证验证器
      * @param validator 验证函数
      */
-    void set_auth_validator(function<bool(const http_request&)> validator) {
-        auth_validator_ = _NEFORCE move(validator);
-    }
+    void set_auth_validator(function<bool(const http_request&)> validator);
 
     /**
-     * @brief 添加排除路径（不要求认证）
-     * @param path 路径（支持前缀匹配）
-     *
-     * 仅在 included_paths_ 为空时生效（全量认证模式）。
+     * @brief 添加排除路径
+     * @param path 路径
      */
-    void add_excluded_path(string path) { excluded_paths_.push_back(_NEFORCE move(path)); }
+    void add_excluded_path(string path);
 
     /**
-     * @brief 添加受保护路径（要求认证）
-     * @param path 路径（支持前缀匹配）
-     *
-     * 设置后仅这些路径需要认证，其余路径为公开访问。
+     * @brief 添加受保护路径
+     * @param path 路径
      */
-    void add_included_path(string path) { included_paths_.push_back(_NEFORCE move(path)); }
+    void add_included_path(string path);
 
     /**
      * @brief 清除所有排除路径
      */
-    void clear_excluded_paths() { excluded_paths_.clear(); }
+    void clear_excluded_paths();
 
     /**
      * @brief 清除所有包含路径
      */
-    void clear_included_paths() { included_paths_.clear(); }
+    void clear_included_paths();
 
     bool pre_filter(http_request& request, http_response& response) override;
     void do_filter(http_request& request, http_response& response) override {}
@@ -387,6 +383,8 @@ public:
 
 // TODO: Request validation filter — declarative field validation (required, min/max length, regex pattern, numeric range) with JSON error response
 // TODO: Server-side templating filter — render dynamic HTML using template engines (Jinja2-like, Mustache) with data injection from request context
+
+/** @} */ // HTTPFilter
 
 /** @} */ // HTTP
 

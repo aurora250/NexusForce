@@ -259,7 +259,7 @@ tcp_socket ftp_client::open_data_channel() {
     ::sockaddr_storage peer{};
     ::socklen_t plen = sizeof(peer);
     const auto client_fd = ::accept(listen_sock.native_handle(), reinterpret_cast<::sockaddr*>(&peer), &plen);
-    if (client_fd == invalid_handle) {
+    if (client_fd == invalid_socket) {
         NEFORCE_THROW_EXCEPTION(socket_exception("PORT: accept failed"));
     }
 

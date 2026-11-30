@@ -32,8 +32,8 @@ tcp_socket tcp_acceptor::accept() {
     ::sockaddr_storage client_storage{};
     ::socklen_t addrlen = sizeof(client_storage);
 
-    const native_handle_type client_fd = ::accept(fd_, reinterpret_cast<::sockaddr*>(&client_storage), &addrlen);
-    if (client_fd == invalid_handle) {
+    const native_socket_type client_fd = ::accept(fd_, reinterpret_cast<::sockaddr*>(&client_storage), &addrlen);
+    if (client_fd == invalid_socket) {
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to accept incoming connection"));
     }
 
@@ -48,8 +48,8 @@ optional<tcp_socket> tcp_acceptor::accept_nonblock() {
     ::sockaddr_storage client_storage{};
     ::socklen_t addrlen = sizeof(client_storage);
 
-    const native_handle_type client_fd = ::accept(fd_, reinterpret_cast<::sockaddr*>(&client_storage), &addrlen);
-    if (client_fd == invalid_handle) {
+    const native_socket_type client_fd = ::accept(fd_, reinterpret_cast<::sockaddr*>(&client_storage), &addrlen);
+    if (client_fd == invalid_socket) {
         const int error = network_exception::last_error().value();
         if (socket_exception::is_would_block(error)) {
             return none;
@@ -83,7 +83,7 @@ task<result<tcp_socket>> tcp_acceptor::async_accept(cancellation_slot slot) {
         co_return unexpected(accepted.error());
     }
 
-    tcp_socket client(static_cast<native_handle_type>(*accepted));
+    tcp_socket client(static_cast<native_socket_type>(*accepted));
     client.set_nonblocking(true);
     client.bind_reactor(*ctx);
     co_return client;
