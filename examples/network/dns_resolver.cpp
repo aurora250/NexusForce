@@ -2,25 +2,31 @@
  * @example dns_resolver.cpp
  * @brief DNS解析器示例
  *
- * 演示 dns_client 的核心功能：
+ * 演示 dns_resolver 的核心功能：
  * - 基本DNS查询（A/AAAA/MX/TXT/SOA记录）
  * - 反向DNS查询（PTR）
  * - 批量查询
  * - 自定义DNS服务器
  * - 缓存控制
  * - DNSSEC支持
+ * - 根提示迭代解析
+ * - 本地 DNSSEC 链验证
  */
 
 #include <NeForce/core/system/console.hpp>
-#include <NeForce/network/dns/dns_client.hpp>
+#include <NeForce/network/dns/dns_resolver.hpp>
 
 using namespace neforce;
+using namespace neforce::dns;
 
 int main() {
     reactor io_ctx;
 
-    dns_client client(
-            dns_client::config{.server = "114.114.114.114", .port = ports::dns, .timeout = milliseconds(5000)}, io_ctx);
+    dns_resolver::config config;
+    config.server = "114.114.114.114";
+    config.port = ports::dns;
+    config.timeout = milliseconds(5000);
+    dns_resolver client(config, io_ctx);
     println("DNS Server: 114.114.114.114");
 
     // ========== A记录查询（IPv4） ==========
@@ -132,6 +138,31 @@ int main() {
         client.set_dnssec_ok(true);
         client.set_edns_udp_payload(4096);
         println("  DNSSEC enabled, EDNS0 payload: 4096 bytes");
+    }
+
+    // ========== 本地 DNSSEC 验证 ==========
+    println("\n=== Local DNSSEC Validation ===");
+    try {
+        dns_resolver::config validated_config = config;
+        validated_config.server = "8.8.8.8";
+        validated_config.validate_dnssec = true;
+        dns_resolver validated(validated_config, io_ctx);
+        const auto result = validated.query("example.com", dns_record::A);
+        printfln("  Authenticated: {}", result.authenticated_data ? "yes" : "no");
+    } catch (const exception& e) {
+        printfln("  Error: {}", e.what());
+    }
+
+    // ========== 根提示迭代解析 ==========
+    println("\n=== Iterative Resolution ===");
+    try {
+        dns_resolver::config iterative_config = config;
+        iterative_config.iterative = true;
+        dns_resolver iterative(iterative_config, io_ctx);
+        const auto result = iterative.query("example.com", dns_record::A);
+        printfln("  Answer count: {}", result.answers.size());
+    } catch (const exception& e) {
+        printfln("  Error: {}", e.what());
     }
 
     println("\nAll DNS examples completed");

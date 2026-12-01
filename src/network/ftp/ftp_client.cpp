@@ -449,7 +449,7 @@ void ftp_client::connect(const ip_address& addr, const tls_mode mode, ssl_contex
     }
 }
 
-void ftp_client::connect(const string& hostname, const ports port, const tls_mode mode, dns_client* dns,
+void ftp_client::connect(const string& hostname, const ports port, const tls_mode mode, dns::dns_resolver* dns,
                          ssl_context* ctx, const string& sni) {
     if (hostname.empty()) {
         NEFORCE_THROW_EXCEPTION(value_exception("FTP hostname cannot be empty"));
@@ -464,8 +464,8 @@ void ftp_client::connect(const string& hostname, const ports port, const tls_mod
         return;
     }
 
-    optional<dns_client> local_dns;
-    dns_client* resolver = dns;
+    optional<dns::dns_resolver> local_dns;
+    dns::dns_resolver* resolver = dns;
     if (resolver == nullptr) {
         local_dns.emplace();
         resolver = &(*local_dns);

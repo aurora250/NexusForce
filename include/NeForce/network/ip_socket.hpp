@@ -3,10 +3,10 @@
 
 /**
  * @file ip_socket.hpp
- * @brief IP协议族Socket基类
+ * @brief IP 协议族 Socket 基类
  *
- * 此文件提供了面向IP协议族（IPv4/IPv6）的Socket基类实现。
- * 在socket_base的基础上增加了地址族约束和连接功能。
+ * 此文件提供了面向 IP 协议族的 Socket 基类实现。
+ * 在 socket_base 的基础上增加了地址族约束和连接功能。
  */
 
 #include "NeForce/network/socket_base.hpp"
@@ -20,10 +20,10 @@ NEFORCE_BEGIN_NAMESPACE__
 #pragma pack(push, 1)
 /**
  * @struct ip_header
- * @brief IPv4头部结构定义
+ * @brief IPv4 头部结构定义
  *
- * 定义IPv4数据包的头部格式，用于原始套接字操作。
- * 使用位域精确匹配IPv4头部字段布局。
+ * 定义 IPv4 数据包的头部格式，用于原始套接字操作。
+ * 使用位域精确匹配 IPv4 头部字段布局。
  *
  * IPv4头部格式：
  * - 版本(4位) + 头部长度(4位)
@@ -57,18 +57,15 @@ struct ip_header {
 
 /**
  * @class ip_socket
- * @brief IP协议族Socket基类
+ * @brief IP 协议族 Socket 基类
  *
- * 继承自socket_base，专门用于IP协议族（IPv4/IPv6）的Socket操作。
- * 增加了地址族约束、连接功能和地址族查询。
+ * 继承自 socket_base，专门用于 IP 协议族的 Socket 操作。
  *
  * 主要功能：
  * - 地址族约束
- * - IPv4/IPv6地址族检测
+ * - IPv4/IPv6 地址族检测
  * - 连接操作
- * - IP头结构定义
- *
- * @note 此类是抽象基类，具体使用TCP或UDP时应使用tcp_socket或udp_socket。
+ * - IP 头结构定义
  */
 class NEFORCE_API ip_socket : public socket_base {
 protected:
@@ -77,65 +74,50 @@ protected:
     void open_ip(ip_family f, type t, protocol p);
 
 public:
-    /**
-     * @brief 默认构造函数
-     */
-    ip_socket() = default;
+    ip_socket();
+    ~ip_socket() override = default;
 
-    /**
-     * @brief 从原生句柄构造
-     * @param fd 原生socket句柄
-     */
-    explicit ip_socket(const native_socket_type fd) noexcept :
-    socket_base(fd) {}
-
-    ip_socket(ip_socket&&) noexcept = default;
-    ip_socket& operator=(ip_socket&&) noexcept = default;
-
+    ip_socket(ip_socket&&) noexcept;
+    ip_socket& operator=(ip_socket&&) noexcept;
     ip_socket(const ip_socket&) = delete;
     ip_socket& operator=(const ip_socket&) = delete;
 
     /**
-     * @brief 析构函数
+     * @brief 从原生句柄构造
+     * @param fd 原生 socket 句柄
      */
-    ~ip_socket() override = default;
+    explicit ip_socket(native_socket_type fd) noexcept;
 
     /**
      * @brief 获取地址族
      */
-    NEFORCE_NODISCARD ip_family address_family() const noexcept { return family_; }
+    NEFORCE_NODISCARD ip_family address_family() const noexcept;
 
     /**
      * @brief 检查是否为 IPv4
-     * @return IPv4返回true
+     * @return IPv4 返回 true
      */
-    NEFORCE_NODISCARD bool is_ipv4() const noexcept { return family_ == ip_family::inet4; }
+    NEFORCE_NODISCARD bool is_ipv4() const noexcept;
 
     /**
      * @brief 检查是否为 IPv6
-     * @return IPv6返回true
+     * @return IPv6 返回 true
      */
-    NEFORCE_NODISCARD bool is_ipv6() const noexcept { return family_ == ip_family::inet6; }
+    NEFORCE_NODISCARD bool is_ipv6() const noexcept;
 
     /**
      * @brief 连接到远程 TCP 端点
      * @param endpoint 远程IP地址和端口
      * @throws socket_exception 连接失败时抛出
-     * @throws value_exception socket未打开或端点无效时抛出
-     *
-     * 发起TCP连接到指定的远程服务器。
-     * 对于非阻塞socket，连接可能不会立即完成。
+     * @throws value_exception socket 未打开或端点无效时抛出
      */
     virtual void connect(const ip_address& endpoint);
 
     /**
-     * @brief 关闭socket
-     * @return 关闭成功返回true
+     * @brief 关闭 socket
+     * @return 关闭成功返回 true
      */
-    bool close() noexcept override {
-        family_ = ip_family::undef;
-        return socket_base::close();
-    }
+    bool close() noexcept override;
 };
 
 /** @} */ // SocketBase

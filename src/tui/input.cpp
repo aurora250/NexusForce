@@ -81,8 +81,8 @@ void input_driver::start() {
     ::signal(SIGWINCH, sigwinch_handler);
 
     ctx_.add_fd(
-            STDIN_FILENO, epoll_event::in,
-            [this](int fd, epoll_event events, error_code ec) { drain_stdin(fd, events, ec); }, false);
+            static_cast<native_socket_type>(STDIN_FILENO), epoll_event::in,
+            [this](native_socket_type fd, epoll_event events, error_code ec) { drain_stdin(fd, events, ec); }, false);
 
 #else
     stdin_handle_ = ::GetStdHandle(STD_INPUT_HANDLE);

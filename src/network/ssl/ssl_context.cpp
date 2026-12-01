@@ -220,6 +220,9 @@ namespace {
 } // namespace
 
 
+ssl_context::ssl_context(ssl_method method, none_t /*none*/) :
+method_(method) {}
+
 ssl_context::ssl_context(const ssl_method method) :
 method_(method) {
     ctx_ = ::SSL_CTX_new(convert_method(method));
@@ -263,7 +266,7 @@ method_(method) {
 }
 
 ssl_context ssl_context::share() const {
-    ssl_context copy(method_, nullptr);
+    ssl_context copy(method_, none);
     copy.ctx_ = ctx_;
     copy.cert_loaded_ = cert_loaded_;
     if (copy.ctx_ != nullptr) {
@@ -304,7 +307,7 @@ ssl_context ssl_context::clone() const {
         NEFORCE_THROW_EXCEPTION(ssl_exception("Failed to increment SSL_CTX reference count"));
     }
 
-    ssl_context cloned(method_, nullptr);
+    ssl_context cloned(method_, none);
     cloned.ctx_ = ctx;
     cloned.cert_loaded_ = cert_loaded_;
     return cloned;
@@ -312,7 +315,7 @@ ssl_context ssl_context::clone() const {
 
 shared_ptr<ssl_context> ssl_context::clone_shared() const { return make_shared<ssl_context>(clone()); }
 
-bool ssl_context::load_certificate(const string& cert_file, const string& key_file) {
+bool ssl_context::load_certificate(const path& cert_file, const path& key_file) {
     if (unlikely(ctx_ == nullptr)) {
         return false;
     }
@@ -330,7 +333,7 @@ bool ssl_context::load_certificate(const string& cert_file, const string& key_fi
     return true;
 }
 
-void ssl_context::load_certificate_from_memory(const string& cert_pem, const string& key_pem) {
+void ssl_context::load_certificate_memory(const string& cert_pem, const string& key_pem) {
     if (unlikely(ctx_ == nullptr)) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
@@ -365,7 +368,7 @@ void ssl_context::load_certificate_from_memory(const string& cert_pem, const str
     cert_loaded_ = true;
 }
 
-bool ssl_context::load_verify_locations(const string& ca_file, const string& ca_path) {
+bool ssl_context::load_verify_locations(const path& ca_file, const path& ca_path) {
     if (unlikely(ctx_ == nullptr)) {
         return false;
     }
@@ -522,6 +525,14 @@ void ssl_context::set_alpn_protos(const vector<string>& protocols) {
     }
     install_alpn_select_callback(ssl_ctx, alpn_data);
 }
+
+void* ssl_context::native_handle() const noexcept { return ctx_; }
+
+ssl_context::operator bool() const noexcept { return ctx_ != nullptr; }
+
+bool ssl_context::is_valid() const noexcept { return ctx_ != nullptr; }
+
+bool ssl_context::has_certificate() const noexcept { return cert_loaded_; }
 
 void ssl_context::reset(void* ctx) noexcept {
     if (ctx_ != nullptr) {

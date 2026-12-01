@@ -182,37 +182,30 @@ public:
 
     /**
      * @brief 转换为字符串表示
-     * @return 格式化的IP:端口字符串
-     *
-     * IPv4格式：192.168.1.1:8080
-     * IPv6格式：[2001:db8::1]:443
+     * @return 格式化的 IP: 端口字符串
      */
     NEFORCE_NODISCARD string to_string() const;
 
     /**
-     * @brief 从字符串解析IP地址
-     * @param host IP地址字符串
+     * @brief 从字符串解析 IP 地址
+     * @param host IP 地址字符串
      * @param port 端口号
-     * @return 解析成功返回ip_address对象，失败返回none
-     *
-     * 支持IPv4点分十进制和IPv6十六进制格式。
-     * 不支持域名解析（如有需要请使用dns_client）。
+     * @return ip_address 对象
+     * @note 不支持域名解析，如有需要请使用 dns_resolver
      */
     NEFORCE_NODISCARD static optional<ip_address> parse(const string& host, ports port = ports{}) noexcept;
 
     /**
      * @brief 相等比较运算符
-     * @param other 另一个IP地址
+     * @param other 另一个 IP 地址
      * @return 地址和端口都相等返回true
-     *
-     * 比较IP地址和端口，不比较地址族以外的字段。
      */
     NEFORCE_NODISCARD bool operator==(const ip_address& other) const;
 
     /**
      * @brief 不等比较运算符
-     * @param other 另一个IP地址
-     * @return 不相等返回true
+     * @param other 另一个 IP 地址
+     * @return 不相等返回 true
      */
     NEFORCE_NODISCARD bool operator!=(const ip_address& other) const { return !(*this == other); }
 };

@@ -11,6 +11,10 @@ add_executable(NexusForceUnitTests
         test_crash_dump.cpp
         test_db.cpp
         test_dns.cpp
+        test_dns_edns.cpp
+        test_dns_recursive.cpp
+        test_dns_zone_transfer.cpp
+        test_dnssec.cpp
         test_encoding.cpp
         test_encrypt.cpp
         test_exception.cpp
@@ -31,6 +35,8 @@ add_executable(NexusForceUnitTests
         test_memory.cpp
         test_memory_pool.cpp
         test_network.cpp
+        test_smtp_security.cpp
+        test_smtp_queue.cpp
         test_network_ssl_tcp.cpp
         test_network_util.cpp
         test_nexusrsvp.cpp
@@ -104,7 +110,7 @@ set_target_properties(NexusForceTestPlugin PROPERTIES
 add_dependencies(NexusForceUnitTests NexusForceTestPlugin)
 target_compile_definitions(NexusForceUnitTests PRIVATE NEFORCE_TEST_PLUGIN_PATH="$<TARGET_FILE:NexusForceTestPlugin>")
 
-get_filename_component(NEFORCE_REGEX_CONFORMANCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../conformance/regex/cases.txt" ABSOLUTE)
+get_filename_component(NEFORCE_REGEX_CONFORMANCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../resource/regex_cases.txt" ABSOLUTE)
 target_compile_definitions(NexusForceUnitTests PRIVATE NEFORCE_REGEX_CONFORMANCE_FILE="${NEFORCE_REGEX_CONFORMANCE_PATH}")
 
 

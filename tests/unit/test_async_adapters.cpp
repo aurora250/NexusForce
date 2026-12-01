@@ -4,7 +4,7 @@
 #include <NeForce/core/async/future/adapters.hpp>
 #include <NeForce/core/async/future/future.hpp>
 #include <NeForce/core/async/future/promise.hpp>
-#include "async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 

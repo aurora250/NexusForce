@@ -3,9 +3,9 @@
 
 /**
  * @file ssl_acceptor.hpp
- * @brief SSL/TLS Acceptor实现
+ * @brief SSL/TLS Acceptor 实现
  *
- * 此文件提供了SSL/TLS Acceptor的实现。
+ * 此文件提供了 SSL/TLS Acceptor 的实现。
  */
 
 #include "NeForce/network/ssl/ssl_socket.hpp"
@@ -19,20 +19,17 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @class ssl_acceptor
- * @brief SSL/TLS服务器Acceptor类
- *
- * 实现SSL/TLS服务器的连接接受功能，继承自tcp_acceptor。
- * 自动为每个接受的连接完成SSL/TLS握手，返回加密的ssl_socket。
+ * @brief SSL/TLS 服务器 Acceptor
  *
  * 使用示例：
  * @code
- * // 创建SSL上下文
+ * // 创建 SSL 上下文
  * ssl_context ctx(ssl_method::TLS_SERVER);
  * ctx.load_certificate("server.crt", "server.key");
  * ctx.load_verify_locations("ca.crt");
- * ctx.require_client_certificate();  // 可选：要求客户端证书
+ * ctx.require_client_certificate();  // 可选要求客户端证书
  *
- * // 创建SSL Acceptor
+ * // 创建 SSL Acceptor
  * ssl_acceptor acceptor;
  * acceptor.set_ssl_context(move(ctx));
  *
@@ -44,7 +41,7 @@ NEFORCE_BEGIN_NAMESPACE__
  *
  * while (true) {
  *     try {
- *         // 接受TLS客户端连接
+ *         // 接受 TLS 客户端连接
  *         auto client = acceptor.accept_ssl();
  *
  *         // 获取客户端地址
@@ -71,57 +68,48 @@ NEFORCE_BEGIN_NAMESPACE__
  * }
  * @endcode
  *
- * @note 需要先设置有效的SSL上下文才能接受连接。
- *       SSL上下文应包含服务器证书和私钥。
+ * @note 需要先设置有效的 SSL 上下文才能接受连接，SSL 上下文应包含服务器证书和私钥
  */
 class NEFORCE_API ssl_acceptor final : public tcp_acceptor {
 private:
-    ssl_context ctx_; ///< SSL上下文
+    ssl_context ctx_; ///< SSL 上下文
 
 public:
-    /**
-     * @brief 默认构造函数
-     */
-    ssl_acceptor() = default;
+    ssl_acceptor();
 
     /**
-     * @brief 设置SSL上下文
-     * @param ctx SSL上下文对象
+     * @brief 设置 SSL 上下文
+     * @param ctx SSL 上下文对象
      * @throws ssl_exception 上下文无效时抛出
-     *
-     * 设置用于TLS握手的SSL上下文。
-     * 必须在调用accept_ssl()之前调用。
      */
     void set_ssl_context(ssl_context ctx);
 
     /**
-     * @brief 获取SSL上下文引用
-     * @return SSL上下文引用
+     * @brief 获取 SSL 上下文引用
+     * @return SSL 上下文引用
      */
-    NEFORCE_NODISCARD ssl_context& context() noexcept { return ctx_; }
+    NEFORCE_NODISCARD ssl_context& context() noexcept;
 
     /**
-     * @brief 获取SSL上下文常量引用
-     * @return SSL上下文常量引用
+     * @brief 获取 SSL 上下文常量引用
+     * @return SSL 上下文常量引用
      */
-    NEFORCE_NODISCARD const ssl_context& context() const noexcept { return ctx_; }
+    NEFORCE_NODISCARD const ssl_context& context() const noexcept;
 
     /**
-     * @brief 接受TLS客户端连接
-     * @return 已建立TLS连接的SSL socket
+     * @brief 接受 TLS 客户端连接
+     * @return 已建立 TLS 连接的 SSL socket
      * @throws socket_exception 接受连接失败时抛出
-     * @throws ssl_exception SSL握手失败时抛出
-     * @throws value_exception acceptor未打开或SSL上下文无效时抛出
+     * @throws ssl_exception SSL 握手失败时抛出
+     * @throws value_exception acceptor 未打开或 SSL 上下文无效时抛出
      */
     NEFORCE_NODISCARD ssl_socket accept_ssl();
 
     /**
-     * @brief 非阻塞接受TLS客户端连接
-     * @return 有新连接返回已建立TLS连接的SSL socket，无连接返回none
+     * @brief 非阻塞接受 TLS 客户端连接
+     * @return 有新连接返回已建立 TLS 连接的 SSL socket，无连接返回 none
      * @throws socket_exception 发生错误时抛出
-     * @throws ssl_exception SSL握手失败时抛出
-     *
-     * 非阻塞地尝试接受新的TLS连接并完成握手，需要先设置acceptor为非阻塞模式。
+     * @throws ssl_exception SSL 握手失败时抛出
      */
     NEFORCE_NODISCARD optional<ssl_socket> accept_ssl_nonblock();
 

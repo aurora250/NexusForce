@@ -50,6 +50,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * | Telnet        | 23     | RFC 854（Telnet 协议规范）                             | 远程登录协议             |
  * | SMTP          | 25     | RFC 5321 §4.5.3.2（简单邮件传输协议）                  | 电子邮件传输             |
  * | DNS           | 53     | RFC 1035 §4.2（域名实现与规范）                        | 域名系统                 |
+ * | DNS over TLS  | 853    | RFC 7858 §3（DNS over TLS）                            | 加密 DNS 传输            |
  * | TFTP          | 69     | RFC 1350 §5（简单文件传输协议）                        | 简单文件传输协议         |
  * | POP3          | 110    | RFC 1939 §4（邮局协议版本3）                           | 电子邮件接收协议         |
  * | IMAP          | 143    | RFC 3501 §2.1（互联网消息访问协议）                    | 电子邮件访问协议         |
@@ -152,6 +153,7 @@ struct NEFORCE_API ports : iobject<ports> {
         smtps = 465,       ///< SMTPS协议端口
         smtp_submit = 587, ///< SMTP邮件提交端口
         ldaps = 636,       ///< LDAPS协议端口
+        dot = 853,         ///< DNS over TLS 端口
         imaps = 993,       ///< IMAPS协议端口
         pop3s = 995,       ///< POP3S协议端口
 

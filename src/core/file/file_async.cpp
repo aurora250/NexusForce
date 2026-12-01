@@ -234,7 +234,7 @@ void file_async::ensure_state(reactor& ctx) {
 
     if (state_ != nullptr && state_->queue != nullptr) {
         ctx_->add_fd(state_->queue->native_handle(), epoll_event::in,
-                     [this](int /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
+                     [this](native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
                          if (state_ != nullptr && state_->queue != nullptr) {
                              state_->queue->drain();
                          }

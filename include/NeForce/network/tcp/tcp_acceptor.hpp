@@ -3,9 +3,9 @@
 
 /**
  * @file tcp_acceptor.hpp
- * @brief TCP Acceptor实现
+ * @brief TCP Acceptor 实现
  *
- * 此文件提供了TCP Acceptor的实现。
+ * 此文件提供了 TCP Acceptor 的实现。
  */
 
 #include "NeForce/network/tcp/tcp_socket.hpp"
@@ -13,16 +13,16 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @defgroup TCP TCP
- * @brief TCP通信相关组件
+ * @brief TCP 通信相关组件
  * @{
  */
 
 /**
  * @class tcp_acceptor
- * @brief TCP Acceptor类
+ * @brief TCP Acceptor 类
  *
- * 实现TCP服务器的连接接受功能，负责监听端口并接受客户端连接。
- * 继承自ip_socket，提供专门用于服务器端的操作。
+ * 实现 TCP 服务器的连接接受功能，负责监听端口并接受客户端连接。
+ * 继承自 ip_socket，提供专门用于服务器端的操作。
  *
  * 主要功能：
  * - 绑定到本地端点
@@ -31,7 +31,7 @@ NEFORCE_BEGIN_NAMESPACE__
  *
  * 使用示例：
  * @code
- * // TCP服务器示例
+ * // TCP 服务器示例
  * tcp_acceptor acceptor;
  *
  * // 绑定并监听端口
@@ -93,24 +93,19 @@ public:
     void open(const ip_address& endpoint, int backlog = max_backlog);
 
     /**
-     * @brief 接受客户端连接（阻塞模式）
-     * @return 新的TCP socket对象
+     * @brief 接受客户端连接
+     * @return 新的 TCP socket 对象
      * @throws socket_exception 接受失败时抛出
-     * @throws value_exception acceptor未打开时抛出
+     * @throws value_exception acceptor 未打开时抛出
      *
-     * 阻塞等待直到有新连接到达，然后返回代表该连接的socket。
-     * 返回的socket可用于与客户端通信。
+     * 阻塞等待直到有新连接到达，然后返回代表该连接的 socket。
      */
     NEFORCE_NODISCARD tcp_socket accept();
 
     /**
      * @brief 非阻塞接受客户端连接
-     * @return 有新连接返回socket对象，无连接返回none
+     * @return 有新连接返回 socket 对象，无连接返回 none
      * @throws socket_exception 发生错误时抛出
-     *
-     * 非阻塞地尝试接受新连接。
-     * 如果没有待处理的连接，立即返回none。
-     * 需要先设置socket为非阻塞模式。
      */
     NEFORCE_NODISCARD optional<tcp_socket> accept_nonblock();
 
@@ -119,9 +114,6 @@ public:
      * @brief 异步接受客户端连接
      * @param slot 取消槽
      * @return 已连接的 socket 或错误码
-     *
-     * 接受的新 socket 处于非阻塞模式并绑定到 acceptor 所属 reactor。
-     * 未显式传入取消槽时使用等待方协程自己的取消槽。
      * @note acceptor 必须已打开且处于监听状态
      */
     task<result<tcp_socket>> async_accept(cancellation_slot slot = {});

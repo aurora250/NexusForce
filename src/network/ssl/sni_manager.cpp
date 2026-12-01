@@ -17,6 +17,8 @@ namespace {
 } // namespace
 
 
+sni_manager::sni_manager() = default;
+
 void sni_manager::add_host(const string& hostname, ssl_context ctx) { hosts_[hostname.lowercase()] = move(ctx); }
 
 void sni_manager::remove_host(const string& hostname) { hosts_.erase(hostname.lowercase()); }
@@ -57,14 +59,14 @@ int sni_manager::sni_callback(void* ssl, int* /*alert*/, void* arg) {
         return SSL_TLSEXT_ERR_OK;
     }
 
-    const char* server_name = SSL_get_servername(static_cast<SSL*>(ssl), TLSEXT_NAMETYPE_host_name);
+    const char* server_name = ::SSL_get_servername(static_cast<::SSL*>(ssl), TLSEXT_NAMETYPE_host_name);
     if (server_name == nullptr) {
         return SSL_TLSEXT_ERR_OK;
     }
 
-    void* ctx = manager->select_ssl_ctx(string(server_name));
+    void* ctx = manager->select_ssl_ctx(server_name);
     if (ctx != nullptr) {
-        SSL_set_SSL_CTX(static_cast<SSL*>(ssl), static_cast<SSL_CTX*>(ctx));
+        ::SSL_set_SSL_CTX(static_cast<::SSL*>(ssl), static_cast<::SSL_CTX*>(ctx));
     }
     return SSL_TLSEXT_ERR_OK;
 }

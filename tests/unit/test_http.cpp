@@ -28,6 +28,7 @@
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include "../helper/utils.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
@@ -4601,11 +4602,7 @@ protected:
 
 TEST_F(HttpServerAlpnTest, HttpsConstructorSetsAlpnProtocols) {
     ssl_context ctx(ssl_method::tls_server);
-#ifdef NEFORCE_PLATFORM_WINDOWS
-    bool cert_loaded = ctx.load_certificate("D:/OpenSSL/server.crt", "D:/OpenSSL/server.key");
-#else
-    bool cert_loaded = ctx.load_certificate("/home/huenqi/server.crt", "/home/huenqi/server.key");
-#endif
+    bool cert_loaded = ctx.load_certificate(server_cert, server_key);
     if (!cert_loaded) {
         GTEST_SKIP() << "Test certificate not found (run 'openssl req -x509 ...' first)";
     }

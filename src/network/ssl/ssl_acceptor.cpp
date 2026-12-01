@@ -1,12 +1,18 @@
 #include <NeForce/network/ssl/ssl_acceptor.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
+ssl_acceptor::ssl_acceptor() = default;
+
 void ssl_acceptor::set_ssl_context(ssl_context ctx) {
     if (!ctx.is_valid()) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("Invalid SSL context"));
     }
     ctx_ = move(ctx);
 }
+
+ssl_context& ssl_acceptor::context() noexcept { return ctx_; }
+
+const ssl_context& ssl_acceptor::context() const noexcept { return ctx_; }
 
 ssl_socket ssl_acceptor::accept_ssl() {
     if (!is_open()) {

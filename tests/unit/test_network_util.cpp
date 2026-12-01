@@ -1705,7 +1705,7 @@ protected:
 TEST_F(MacAddressTest, DefaultConstructor) {
     mac_address mac;
     const auto& bytes = mac.bytes();
-    for (size_t i = 0; i < mac_address::MAC_LEN; ++i) {
+    for (size_t i = 0; i < mac_address::mac_len; ++i) {
         EXPECT_EQ(bytes[i], byte_t(0));
     }
 }
@@ -1747,7 +1747,7 @@ TEST_F(MacAddressTest, BytesAccessor) {
     EXPECT_EQ(bytes[5], byte_t(0x06));
 }
 
-TEST_F(MacAddressTest, MacLenConstant) { EXPECT_EQ(mac_address::MAC_LEN, 6u); }
+TEST_F(MacAddressTest, MacLenConstant) { EXPECT_EQ(mac_address::mac_len, 6u); }
 
 TEST_F(MacAddressTest, ParseValidColonSeparated) {
     auto result = mac_address::parse("00:11:22:33:44:55");

@@ -4,18 +4,17 @@
 #include "NeForce/network/tcp/tcp_acceptor.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
-class NEFORCE_API ftp_session final : public ftp_protocol {
+class NEFORCE_API ftp_session final : public ftp_socket {
 public:
     explicit ftp_session(tcp_socket&& sock) :
-    ftp_protocol(sock.release()) {}
+    ftp_socket(sock.release()) {}
 
     ftp_session(const ftp_session&) = delete;
     ftp_session& operator=(const ftp_session&) = delete;
-
     ftp_session(ftp_session&&) = default;
     ftp_session& operator=(ftp_session&&) = default;
 
-    ~ftp_session() override = default;
+    ~ftp_session() override;
 
     pair<string, string> read_command();
 

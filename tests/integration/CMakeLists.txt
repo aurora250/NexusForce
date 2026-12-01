@@ -1,7 +1,9 @@
 add_executable(NexusForceIntegrationTest
         main.cpp
         test_db.cpp
-        test_dns_client.cpp
+        test_dns_resolver.cpp
+        test_dns_process.cpp
+        test_smtp_server.cpp
         test_http.cpp
         test_http2_grpc_component_integration.cpp
         test_http_websocket_integration.cpp

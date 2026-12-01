@@ -3,7 +3,7 @@
 #include <NeForce/logging/logger.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
-ftp_protocol::ftp_protocol(ftp_protocol&& other) noexcept :
+ftp_socket::ftp_socket(ftp_socket&& other) noexcept :
 ip_socket(move(other)),
 tls_active_(other.tls_active_),
 ctrl_ssl_(move(other.ctrl_ssl_)),
@@ -17,7 +17,7 @@ data_tls_(other.data_tls_) {
     buffer_size_ = exchange(other.buffer_size_, 0);
 }
 
-ftp_protocol& ftp_protocol::operator=(ftp_protocol&& other) noexcept {
+ftp_socket& ftp_socket::operator=(ftp_socket&& other) noexcept {
     if (addressof(other) == this) {
         return *this;
     }
@@ -33,14 +33,14 @@ ftp_protocol& ftp_protocol::operator=(ftp_protocol&& other) noexcept {
     return *this;
 }
 
-ssize_t ftp_protocol::ctrl_send(const char* data, const size_t len) {
+ssize_t ftp_socket::ctrl_send(const char* data, const size_t len) {
     if (tls_active_) {
         return ctrl_ssl_.write(data, len);
     }
     return ::send(fd_, data, static_cast<int>(len), 0);
 }
 
-ssize_t ftp_protocol::ctrl_recv(char* buf, const size_t len) {
+ssize_t ftp_socket::ctrl_recv(char* buf, const size_t len) {
     if (len == 0) {
         return 0;
     }
@@ -71,7 +71,7 @@ ssize_t ftp_protocol::ctrl_recv(char* buf, const size_t len) {
     return static_cast<ssize_t>(to_copy);
 }
 
-bool ftp_protocol::ctrl_read_line(string& out) {
+bool ftp_socket::ctrl_read_line(string& out) {
     out.clear();
     char ch = 0;
     while (true) {
@@ -91,7 +91,7 @@ bool ftp_protocol::ctrl_read_line(string& out) {
     }
 }
 
-ftp_protocol::response ftp_protocol::read_response() {
+ftp_socket::response ftp_socket::read_response() {
     response resp{0, {}};
     string line;
     bool in_multiline = false;
@@ -154,7 +154,7 @@ ftp_protocol::response ftp_protocol::read_response() {
 }
 
 
-void ftp_protocol::send_response(const int code, const string& msg) {
+void ftp_socket::send_response(const int code, const string& msg) {
     string full = to_string(code) + " " + msg + "\r\n";
     size_t total = 0;
     while (total < full.size()) {
@@ -166,6 +166,6 @@ void ftp_protocol::send_response(const int code, const string& msg) {
     }
 }
 
-void ftp_protocol::send_response(const response& resp) { send_response(resp.code, resp.message); }
+void ftp_socket::send_response(const response& resp) { send_response(resp.code, resp.message); }
 
 NEFORCE_END_NAMESPACE__

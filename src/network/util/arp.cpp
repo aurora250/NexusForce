@@ -345,7 +345,7 @@ optional<mac_address> arp::resolve(const ip_address& target, const milliseconds 
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
     // Using system SendARP
-    ::ULONG mac[2] = {0};
+    ::ULONG mac[2] = {};
     ::ULONG mac_len = 6;
     const auto ip_addr = static_cast<::IPAddr>(target.address().get<::sockaddr_in>().sin_addr.s_addr);
 

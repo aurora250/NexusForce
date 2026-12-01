@@ -1,5 +1,5 @@
 #include <NeForce/core/memory/endian.hpp>
-#include <NeForce/network/dns/dns_client.hpp>
+#include <NeForce/network/dns/dns_resolver.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <ws2tcpip.h>
@@ -7,6 +7,7 @@
 #    include <arpa/inet.h>
 #endif
 using namespace neforce;
+using namespace neforce::dns;
 
 namespace {
     byte_vector make_header(const uint16_t id, const uint16_t flags, const uint16_t qdcount = 0,
@@ -198,7 +199,7 @@ namespace {
 } // namespace
 
 TEST(DnsMessageBuilding, QueryHeaderFormat) {
-    auto q = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, false);
+    auto q = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, false);
 
     ASSERT_GE(q.size(), sizeof(dns_header) + 13 + 4);
 
@@ -220,7 +221,7 @@ TEST(DnsMessageBuilding, QueryHeaderFormat) {
 }
 
 TEST(DnsMessageBuilding, DomainNameEncoding) {
-    auto q = dns_client::build_query("www.example.com", dns_record::A, dns_class::internet, true, false);
+    auto q = dns_resolver::build_query("www.example.com", dns_record::A, dns_class::internet, true, false);
 
     size_t offset = sizeof(dns_header);
     EXPECT_EQ(q[offset], 3);
@@ -236,14 +237,14 @@ TEST(DnsMessageBuilding, DomainNameEncoding) {
 }
 
 TEST(DnsMessageBuilding, TrailingDotIsStripped) {
-    auto q1 = dns_client::build_query("example.com.", dns_record::A, dns_class::internet, true, false);
-    auto q2 = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, false);
+    auto q1 = dns_resolver::build_query("example.com.", dns_record::A, dns_class::internet, true, false);
+    auto q2 = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, false);
     EXPECT_EQ(q1.size(), q2.size());
     EXPECT_TRUE(equal(q1.begin() + 2, q1.end(), q2.begin() + 2));
 }
 
 TEST(DnsMessageBuilding, QueryWithEDNS0) {
-    auto q = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 1232);
+    auto q = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 1232);
 
     const uint16_t arcount = endian::read_be16(q.data() + 10);
     EXPECT_EQ(arcount, 1);
@@ -260,14 +261,14 @@ TEST(DnsMessageBuilding, QueryWithEDNS0) {
 }
 
 TEST(DnsMessageBuilding, QueryWithoutRD) {
-    auto q = dns_client::build_query("example.com", dns_record::A, dns_class::internet, false, false);
+    auto q = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, false, false);
     const uint16_t flags = endian::read_be16(q.data() + 2);
     EXPECT_EQ(flags & 0x0100, 0);
     EXPECT_EQ(flags & 0x8000, 0);
 }
 
 TEST(DnsMessageBuilding, QueryWithDNSsecOK) {
-    auto q = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, true, 1232);
+    auto q = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, true, 1232);
 
     const uint16_t arcount = endian::read_be16(q.data() + 10);
     ASSERT_EQ(arcount, 1);
@@ -278,12 +279,12 @@ TEST(DnsMessageBuilding, QueryWithDNSsecOK) {
 }
 
 TEST(DnsMessageBuilding, DifferentRecordTypes) {
-    auto q_a = dns_client::build_query("example.com", dns_record::A, dns_class::internet, false, false);
-    auto q_aaaa = dns_client::build_query("example.com", dns_record::AAAA, dns_class::internet, false, false);
-    auto q_mx = dns_client::build_query("example.com", dns_record::MX, dns_class::internet, false, false);
-    auto q_srv = dns_client::build_query("example.com", dns_record::SRV, dns_class::internet, false, false);
-    auto q_soa = dns_client::build_query("example.com", dns_record::SOA, dns_class::internet, false, false);
-    auto q_txt = dns_client::build_query("example.com", dns_record::TXT, dns_class::internet, false, false);
+    auto q_a = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, false, false);
+    auto q_aaaa = dns_resolver::build_query("example.com", dns_record::AAAA, dns_class::internet, false, false);
+    auto q_mx = dns_resolver::build_query("example.com", dns_record::MX, dns_class::internet, false, false);
+    auto q_srv = dns_resolver::build_query("example.com", dns_record::SRV, dns_class::internet, false, false);
+    auto q_soa = dns_resolver::build_query("example.com", dns_record::SOA, dns_class::internet, false, false);
+    auto q_txt = dns_resolver::build_query("example.com", dns_record::TXT, dns_class::internet, false, false);
 
     EXPECT_NE(q_a, q_aaaa);
     EXPECT_NE(q_a, q_mx);
@@ -293,10 +294,10 @@ TEST(DnsMessageBuilding, DifferentRecordTypes) {
 }
 
 TEST(DnsMessageBuilding, DifferentClasses) {
-    auto q_in = dns_client::build_query("example.com", dns_record::A, dns_class::internet, false, false);
-    auto q_ch = dns_client::build_query("example.com", dns_record::A, dns_class::chaos, false, false);
-    auto q_hs = dns_client::build_query("example.com", dns_record::A, dns_class::hesiod, false, false);
-    auto q_any = dns_client::build_query("example.com", dns_record::A, dns_class::any, false, false);
+    auto q_in = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, false, false);
+    auto q_ch = dns_resolver::build_query("example.com", dns_record::A, dns_class::chaos, false, false);
+    auto q_hs = dns_resolver::build_query("example.com", dns_record::A, dns_class::hesiod, false, false);
+    auto q_any = dns_resolver::build_query("example.com", dns_record::A, dns_class::any, false, false);
 
     EXPECT_NE(q_in, q_ch);
     EXPECT_NE(q_in, q_hs);
@@ -310,7 +311,7 @@ TEST(DnsResponseParsing, BasicAResponse) {
     append_question(resp, "example.com", 1);
     append_a_record(resp, "example.com", 300, "93.184.216.34");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     EXPECT_EQ(result.response_code, dns_response::non_error);
     EXPECT_TRUE(result.recursive_available);
@@ -318,7 +319,7 @@ TEST(DnsResponseParsing, BasicAResponse) {
     EXPECT_EQ(result.answers[0].type, dns_record::A);
     EXPECT_EQ(result.answers[0].name, "example.com");
     EXPECT_EQ(result.answers[0].data, "93.184.216.34");
-    EXPECT_EQ(result.answers[0].ttl, 300);
+    EXPECT_EQ(result.answers[0].ttl, seconds{300});
 }
 
 TEST(DnsResponseParsing, AAAAAResponse) {
@@ -328,13 +329,13 @@ TEST(DnsResponseParsing, AAAAAResponse) {
     append_question(resp, "ipv6.example.com", 28);
     append_aaaa_record(resp, "ipv6.example.com", 600, "2001:db8::1");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].type, dns_record::AAAA);
     EXPECT_EQ(result.answers[0].name, "ipv6.example.com");
     EXPECT_EQ(result.answers[0].data, "2001:db8::1");
-    EXPECT_EQ(result.answers[0].ttl, 600);
+    EXPECT_EQ(result.answers[0].ttl, seconds{600});
 }
 
 TEST(DnsResponseParsing, CNAMEResponse) {
@@ -344,7 +345,7 @@ TEST(DnsResponseParsing, CNAMEResponse) {
     append_question(resp, "alias.example.com", 5);
     append_cname_record(resp, "alias.example.com", 300, "target.example.com");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].type, dns_record::CNAME);
@@ -359,7 +360,7 @@ TEST(DnsResponseParsing, MXResponse) {
     append_mx_record(resp, "example.com", 300, 10, "mail.example.com");
     append_mx_record(resp, "example.com", 300, 20, "mail2.example.com");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 2);
     EXPECT_EQ(result.answers[0].type, dns_record::MX);
@@ -374,7 +375,7 @@ TEST(DnsResponseParsing, TXTResponse) {
     append_question(resp, "example.com", 16);
     append_txt_record(resp, "example.com", 300, "v=spf1 -all");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].type, dns_record::TXT);
@@ -389,7 +390,7 @@ TEST(DnsResponseParsing, SRVResponse) {
     append_srv_record(resp, "_sip._tcp.example.com", 300, 10, 60, 5060, "sip1.example.com");
     append_srv_record(resp, "_sip._tcp.example.com", 300, 20, 40, 5060, "sip2.example.com");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 2);
     EXPECT_EQ(result.answers[0].type, dns_record::SRV);
@@ -405,7 +406,7 @@ TEST(DnsResponseParsing, SOAResponse) {
     append_soa_record(resp, "example.com", 3600, "ns1.example.com", "admin.example.com", 2024010101, 7200, 3600,
                       1209600, 86400);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].type, dns_record::SOA);
@@ -419,7 +420,7 @@ TEST(DnsResponseParsing, PTRResponse) {
     append_question(resp, "1.0.0.127.in-addr.arpa", 12);
     append_cname_record(resp, "1.0.0.127.in-addr.arpa", 300, "localhost");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].type, dns_record::CNAME);
 }
@@ -431,7 +432,7 @@ TEST(DnsResponseParsing, NSResponse) {
     append_question(resp, "example.com", 2);
     append_cname_record(resp, "example.com", 86400, "ns1.example.com");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
 }
 
@@ -441,7 +442,7 @@ TEST(DnsHeaderFlags, QRBitMustBeSet) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(DnsHeaderFlags, ResponseIDValidation) {
@@ -450,7 +451,7 @@ TEST(DnsHeaderFlags, ResponseIDValidation) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(DnsHeaderFlags, ResponseIDZeroSkipsValidation) {
@@ -459,7 +460,7 @@ TEST(DnsHeaderFlags, ResponseIDZeroSkipsValidation) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    EXPECT_NO_THROW({ dns_client::parse_response(resp, 0); });
+    EXPECT_NO_THROW({ dns_resolver::parse_response(resp, 0); });
 }
 
 TEST(DnsHeaderFlags, AABitExtraction) {
@@ -468,7 +469,7 @@ TEST(DnsHeaderFlags, AABitExtraction) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.authoritative);
 }
 
@@ -478,7 +479,7 @@ TEST(DnsHeaderFlags, TCBitDetection) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.truncated);
 }
 
@@ -488,7 +489,7 @@ TEST(DnsHeaderFlags, RABitExtraction) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_FALSE(result.recursive_available);
 }
 
@@ -496,7 +497,7 @@ TEST(DnsHeaderFlags, RCODENoError) {
     auto hdr = make_header(1234, 0x8180, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::non_error);
     EXPECT_TRUE(result.is_success());
 }
@@ -505,7 +506,7 @@ TEST(DnsHeaderFlags, RCODEFormatError) {
     auto hdr = make_header(1234, 0x8181, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::format_error);
     EXPECT_FALSE(result.is_success());
 }
@@ -514,7 +515,7 @@ TEST(DnsHeaderFlags, RCODEServerFailure) {
     auto hdr = make_header(1234, 0x8182, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::server_failure);
 }
 
@@ -522,7 +523,7 @@ TEST(DnsHeaderFlags, RCODENXDomain) {
     auto hdr = make_header(1234, 0x8183, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::name_error);
 }
 
@@ -530,7 +531,7 @@ TEST(DnsHeaderFlags, RCODENotImplemented) {
     auto hdr = make_header(1234, 0x8184, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::not_implemented);
 }
 
@@ -538,7 +539,7 @@ TEST(DnsHeaderFlags, RCODERefused) {
     auto hdr = make_header(1234, 0x8185, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::refused);
 }
 
@@ -549,7 +550,7 @@ TEST(Edns0, OPTRecordParsing) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 1232, 0, 0, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.udp_payload_size, 1232);
     EXPECT_EQ(result.extended_rcode, 0);
     EXPECT_EQ(result.edns_version, 0);
@@ -563,7 +564,7 @@ TEST(Edns0, ExtendedRCODE) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 1232, 1, 0, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::format_error);
     EXPECT_EQ(result.extended_rcode, 1);
     EXPECT_EQ(result.full_rcode(), 17);
@@ -576,7 +577,7 @@ TEST(Edns0, UDPPayloadSize) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 4096, 0, 0, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.udp_payload_size, 4096);
 }
 
@@ -587,7 +588,7 @@ TEST(Edns0, EDNSVersion) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 512, 0, 1, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.edns_version, 1);
 }
 
@@ -598,7 +599,7 @@ TEST(Edns0, DNSsecOK) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 1232, 0, 0, true);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.dnssec_ok);
 }
 
@@ -608,7 +609,7 @@ TEST(Edns0, NoOPTRecordDefault) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.udp_payload_size, 512);
     EXPECT_EQ(result.extended_rcode, 0);
     EXPECT_EQ(result.edns_version, 0);
@@ -624,7 +625,7 @@ TEST(Edns0, MultipleAdditionalWithOPT) {
     append_a_record(resp, "extra.example.com", 300, "5.6.7.8");
     append_opt_record(resp, 4096, 0, 0, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].data, "1.2.3.4");
     EXPECT_EQ(result.additional.size(), 1);
@@ -655,7 +656,7 @@ TEST(DomainNameCompression, SimplePointer) {
     ::inet_pton(AF_INET, "1.2.3.4", &addr2);
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&addr2), reinterpret_cast<const byte_t*>(&addr2) + 4);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 2);
     EXPECT_EQ(result.answers[0].name, "example.com");
     EXPECT_EQ(result.answers[1].name, "example.com");
@@ -663,18 +664,18 @@ TEST(DomainNameCompression, SimplePointer) {
 
 TEST(ErrorHandling, ResponseTooShort) {
     byte_vector resp(5, 0);
-    EXPECT_THROW({ dns_client::parse_response(resp, 0); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 0); }, dns_exception);
 }
 
 TEST(ErrorHandling, IncompleteHeader) {
     byte_vector resp(11, 0);
-    EXPECT_THROW({ dns_client::parse_response(resp, 0); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 0); }, dns_exception);
 }
 
 TEST(ErrorHandling, QuestionSectionExceedsBuffer) {
     auto hdr = make_header(1234, 0x8180, 1, 0, 0, 0);
     byte_vector resp(hdr.begin(), hdr.end());
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ErrorHandling, UnknownRecordType) {
@@ -698,7 +699,7 @@ TEST(ErrorHandling, UnknownRecordType) {
     resp.push_back(0x03);
     resp.push_back(0x04);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_FALSE(result.answers[0].data.empty());
 }
@@ -711,7 +712,7 @@ TEST(SectionParsing, AuthoritySection) {
     append_a_record(resp, "example.com", 300, "93.184.216.34");
     append_cname_record(resp, "example.com", 86400, "ns1.example.com");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.authorities.size(), 1);
 }
@@ -725,7 +726,7 @@ TEST(SectionParsing, MultipleAnswers) {
     append_a_record(resp, "example.com", 300, "2.2.2.2");
     append_a_record(resp, "example.com", 300, "3.3.3.3");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 3);
     EXPECT_EQ(result.answers[0].data, "1.1.1.1");
     EXPECT_EQ(result.answers[1].data, "2.2.2.2");
@@ -738,7 +739,7 @@ TEST(SectionParsing, EmptyResponseNoError) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "nonexistent.example.com", 1);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.response_code, dns_response::name_error);
     EXPECT_TRUE(result.answers.empty());
     EXPECT_FALSE(result.is_success());
@@ -751,7 +752,7 @@ TEST(FullRcode, BaseRcodeOnly) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 1232, 0, 0, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.full_rcode(), 3);
 }
 
@@ -762,7 +763,7 @@ TEST(FullRcode, ExtendedRcodeBADVERS) {
     append_question(resp, "example.com", 1);
     append_opt_record(resp, 1232, 1, 0, false);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.full_rcode(), 16);
 }
 
@@ -773,7 +774,7 @@ TEST(ClassField, InternetClass) {
     append_question(resp, "example.com", 1, 1);
     append_a_record(resp, "example.com", 300, "1.2.3.4");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(static_cast<uint16_t>(result.answers[0].class_type), 1);
 }
@@ -785,7 +786,7 @@ TEST(ClassField, ANYClass) {
     append_question(resp, "example.com", 1, 255);
     append_a_record(resp, "example.com", 300, "1.2.3.4");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(static_cast<uint16_t>(result.answers[0].class_type), 1);
 }
@@ -820,7 +821,7 @@ TEST(DnsRecord, ValueConstruction) {
     EXPECT_EQ(r.name, "example.com");
     EXPECT_EQ(r.type, dns_record::AAAA);
     EXPECT_EQ(r.class_type, dns_class::internet);
-    EXPECT_EQ(r.ttl, 600);
+    EXPECT_EQ(r.ttl, seconds{600});
     EXPECT_EQ(r.data, "2001:db8::1");
 }
 
@@ -879,22 +880,22 @@ TEST(DnsSrvRecord, ValueConstruction) {
 TEST(DnsSoaRecord, DefaultConstruction) {
     dns_soa_record soa;
     EXPECT_EQ(soa.serial, 0);
-    EXPECT_EQ(soa.refresh, 0);
-    EXPECT_EQ(soa.retry, 0);
-    EXPECT_EQ(soa.expire, 0);
-    EXPECT_EQ(soa.minimum, 0);
+    EXPECT_EQ(soa.refresh, seconds{0});
+    EXPECT_EQ(soa.retry, seconds{0});
+    EXPECT_EQ(soa.expire, seconds{0});
+    EXPECT_EQ(soa.minimum, seconds{0});
     EXPECT_TRUE(soa.mname.empty());
     EXPECT_TRUE(soa.rname.empty());
 }
 
 TEST(EdnsConstants, StandardValues) {
-    EXPECT_EQ(edns::OPT_TYPE, 41);
-    EXPECT_EQ(edns::DEFAULT_UDP_PAYLOAD, 1232);
-    EXPECT_EQ(edns::MAX_UDP_PAYLOAD, 4096);
-    EXPECT_EQ(edns::VERSION, 0);
-    EXPECT_EQ(edns::DO_BIT, 0x8000);
-    EXPECT_EQ(edns::NEGATIVE_CACHE_TTL, seconds(30));
-    EXPECT_EQ(edns::MAX_UDP_RETRIES, 2);
+    EXPECT_EQ(edns::opt_type, 41);
+    EXPECT_EQ(edns::default_udp_payload, 1232);
+    EXPECT_EQ(edns::max_udp_payload, 4096);
+    EXPECT_EQ(edns::version, 0);
+    EXPECT_EQ(edns::do_bit, 0x8000);
+    EXPECT_EQ(edns::negative_cache_ttl, seconds(30));
+    EXPECT_EQ(edns::max_udp_retries, 2);
 }
 
 TEST(DnsException, TimeoutCreation) {
@@ -914,108 +915,108 @@ TEST(DnsException, ParseErrorCreation) {
     EXPECT_NE(string(e.what()).find("invalid format"), string::npos);
 }
 
-TEST(DnsClientConfig, DefaultConfiguration) {
-    dns_client::config cfg;
+TEST(DnsResolverConfig, DefaultConfiguration) {
+    dns_resolver::config cfg;
     EXPECT_EQ(cfg.server, "8.8.8.8");
     EXPECT_EQ(cfg.port, ports::dns);
     EXPECT_EQ(cfg.timeout, milliseconds(5000));
 }
 
-TEST(DnsClient, ConstructWithValidConfig) {
+TEST(DnsResolver, ConstructWithValidConfig) {
     reactor ctx;
-    dns_client::config cfg;
+    dns_resolver::config cfg;
     cfg.server = "1.1.1.1";
     cfg.timeout = milliseconds(3000);
-    EXPECT_NO_THROW({ dns_client client(cfg, ctx); });
+    EXPECT_NO_THROW({ dns_resolver client(cfg, ctx); });
 }
 
-TEST(DnsClient, ConstructWithEmptyServerThrows) {
+TEST(DnsResolver, ConstructWithEmptyServerThrows) {
     reactor ctx;
-    dns_client::config cfg;
+    dns_resolver::config cfg;
     cfg.server = "";
-    EXPECT_THROW({ dns_client client(cfg, ctx); }, dns_exception);
+    EXPECT_THROW({ dns_resolver client(cfg, ctx); }, dns_exception);
 }
 
-TEST(DnsClient, ConstructWithZeroTimeoutThrows) {
+TEST(DnsResolver, ConstructWithZeroTimeoutThrows) {
     reactor ctx;
-    dns_client::config cfg;
+    dns_resolver::config cfg;
     cfg.timeout = milliseconds(0);
-    EXPECT_THROW({ dns_client client(cfg, ctx); }, dns_exception);
+    EXPECT_THROW({ dns_resolver client(cfg, ctx); }, dns_exception);
 }
 
-TEST(DnsClient, ConstructWithNegativeTimeoutThrows) {
+TEST(DnsResolver, ConstructWithNegativeTimeoutThrows) {
     reactor ctx;
-    dns_client::config cfg;
+    dns_resolver::config cfg;
     cfg.timeout = milliseconds(-1);
-    EXPECT_THROW({ dns_client client(cfg, ctx); }, dns_exception);
+    EXPECT_THROW({ dns_resolver client(cfg, ctx); }, dns_exception);
 }
 
-TEST(DnsClient, DefaultConstructorDoesNotThrow) {
-    EXPECT_NO_THROW({ dns_client client; });
+TEST(DnsResolver, DefaultConstructorDoesNotThrow) {
+    EXPECT_NO_THROW({ dns_resolver client; });
 }
 
-TEST(DnsClient, ConstructWithTCPFlag) {
+TEST(DnsResolver, ConstructWithTCPFlag) {
     reactor ctx;
-    dns_client::config cfg;
-    EXPECT_NO_THROW({ dns_client client(cfg, ctx, true); });
-    EXPECT_NO_THROW({ dns_client client(cfg, ctx, false); });
+    dns_resolver::config cfg;
+    EXPECT_NO_THROW({ dns_resolver client(cfg, ctx, true); });
+    EXPECT_NO_THROW({ dns_resolver client(cfg, ctx, false); });
 }
 
-TEST(DnsClient, SetConfig) {
-    dns_client client;
-    dns_client::config cfg;
+TEST(DnsResolver, SetConfig) {
+    dns_resolver client;
+    dns_resolver::config cfg;
     cfg.server = "9.9.9.9";
     cfg.timeout = milliseconds(2000);
     EXPECT_NO_THROW({ client.set_config(cfg); });
 }
 
-TEST(DnsClient, SetTimeout) {
-    dns_client client;
+TEST(DnsResolver, SetTimeout) {
+    dns_resolver client;
     EXPECT_NO_THROW({ client.set_timeout(milliseconds(1000)); });
     EXPECT_NO_THROW({ client.set_timeout(milliseconds(10000)); });
 }
 
-TEST(DnsClient, SetUseTCP) {
-    dns_client client;
+TEST(DnsResolver, SetUseTCP) {
+    dns_resolver client;
     client.set_use_tcp(true);
     client.set_use_tcp(false);
 }
 
-TEST(DnsClient, SetCacheTTL) {
-    dns_client client;
+TEST(DnsResolver, SetCacheTTL) {
+    dns_resolver client;
     client.set_cache_ttl(seconds(60));
     client.set_cache_ttl(seconds(600));
     client.set_cache_ttl(seconds(0));
 }
 
-TEST(DnsClient, SetRecursionDesired) {
-    dns_client client;
+TEST(DnsResolver, SetRecursionDesired) {
+    dns_resolver client;
     client.set_recursion_desired(true);
     client.set_recursion_desired(false);
 }
 
-TEST(DnsClient, SetEDNSUDPPayload) {
-    dns_client client;
+TEST(DnsResolver, SetEDNSUDPPayload) {
+    dns_resolver client;
     client.set_edns_udp_payload(512);
     client.set_edns_udp_payload(1232);
     client.set_edns_udp_payload(4096);
 }
 
-TEST(DnsClient, SetDNSsecOK) {
-    dns_client client;
+TEST(DnsResolver, SetDNSsecOK) {
+    dns_resolver client;
     client.set_dnssec_ok(true);
     client.set_dnssec_ok(false);
 }
 
-TEST(DnsClient, ClearCache) {
-    dns_client client;
+TEST(DnsResolver, ClearCache) {
+    dns_resolver client;
     EXPECT_NO_THROW({ client.clear_cache(); });
 }
 
 TEST(DnsMessageBuilding, CustomEDNSPayloadSize) {
-    auto q512 = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 512);
-    auto q1232 = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 1232);
-    auto q4096 = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 4096);
+    auto q512 = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 512);
+    auto q1232 = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 1232);
+    auto q4096 = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 4096);
 
     for (const auto& q: {q512, q1232, q4096}) {
         const uint16_t arcount = endian::read_be16(q.data() + 10);
@@ -1027,14 +1028,14 @@ TEST(DnsMessageBuilding, CustomEDNSPayloadSize) {
 }
 
 TEST(DnsMessageBuilding, DNSSECFlagInQuery) {
-    auto q_with = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, true, 1232);
+    auto q_with = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, true, 1232);
     auto q_without =
-            dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 1232);
+            dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 1232);
     EXPECT_NE(q_with, q_without);
 }
 
 TEST(DnsMessageBuilding, EDNSDisabledARCountZero) {
-    auto q = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, false);
+    auto q = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, false);
     const uint16_t arcount = endian::read_be16(q.data() + 10);
     EXPECT_EQ(arcount, 0);
 }
@@ -1047,15 +1048,15 @@ TEST(DnsMessageBuilding, QueryForAllRecordTypes) {
     };
 
     for (const auto& [type, name]: types) {
-        auto q = dns_client::build_query("test.example.com", type, dns_class::internet, true, false);
+        auto q = dns_resolver::build_query("test.example.com", type, dns_class::internet, true, false);
         ASSERT_GE(q.size(), sizeof(dns_header) + 18 + 4) << "Failed for type: " << name.data();
     }
 }
 
 TEST(DnsMessageBuilding, QueryIDIsRandom) {
-    auto q1 = dns_client::build_query("example.com");
-    auto q2 = dns_client::build_query("example.com");
-    auto q3 = dns_client::build_query("example.com");
+    auto q1 = dns_resolver::build_query("example.com");
+    auto q2 = dns_resolver::build_query("example.com");
+    auto q3 = dns_resolver::build_query("example.com");
     const uint16_t id1 = endian::read_be16(q1.data());
     const uint16_t id2 = endian::read_be16(q2.data());
     const uint16_t id3 = endian::read_be16(q3.data());
@@ -1082,7 +1083,7 @@ TEST(ParseEdgeCases, InvalidARecordLength) {
     resp.push_back(0x02);
     resp.push_back(0x03);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, InvalidAAAARecordLength) {
@@ -1106,7 +1107,7 @@ TEST(ParseEdgeCases, InvalidAAAARecordLength) {
     resp.push_back(0x03);
     resp.push_back(0x04);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, InvalidMXRecordLength) {
@@ -1127,7 +1128,7 @@ TEST(ParseEdgeCases, InvalidMXRecordLength) {
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
     resp.push_back(0x00);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, InvalidSRVRecordLength) {
@@ -1150,7 +1151,7 @@ TEST(ParseEdgeCases, InvalidSRVRecordLength) {
         resp.push_back(0x00);
     }
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, InvalidSOARecordLength) {
@@ -1173,7 +1174,7 @@ TEST(ParseEdgeCases, InvalidSOARecordLength) {
         resp.push_back(0x00);
     }
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, InvalidTXTRecordLength) {
@@ -1198,7 +1199,7 @@ TEST(ParseEdgeCases, InvalidTXTRecordLength) {
     resp.push_back('C');
     resp.push_back('D');
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, RDATAExceedsBuffer) {
@@ -1219,7 +1220,7 @@ TEST(ParseEdgeCases, RDATAExceedsBuffer) {
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
     resp.push_back(0x00);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, DomainNamePointerExceedsBuffer) {
@@ -1241,7 +1242,7 @@ TEST(ParseEdgeCases, DomainNamePointerExceedsBuffer) {
     resp.push_back(0xFF);
     resp.push_back(0xFF);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, TooManyCompressionJumps) {
@@ -1264,7 +1265,7 @@ TEST(ParseEdgeCases, TooManyCompressionJumps) {
     uint32_t ip = 0x01020304;
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ip), reinterpret_cast<const byte_t*>(&ip) + 4);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, OPTRecordNonRootName) {
@@ -1287,7 +1288,7 @@ TEST(ParseEdgeCases, OPTRecordNonRootName) {
     const uint16_t nrdlen = 0;
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, OPTRecordWrongType) {
@@ -1306,7 +1307,7 @@ TEST(ParseEdgeCases, OPTRecordWrongType) {
     const uint16_t nrdlen = 0;
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, IncompleteResourceRecord) {
@@ -1320,7 +1321,7 @@ TEST(ParseEdgeCases, IncompleteResourceRecord) {
     const uint16_t ntype = endian::host_to_network<uint16_t>(1);
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(ParseEdgeCases, IncompleteOPTRecord) {
@@ -1333,7 +1334,7 @@ TEST(ParseEdgeCases, IncompleteOPTRecord) {
     const uint16_t ntype = endian::host_to_network<uint16_t>(41);
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234); }, dns_exception);
 }
 
 TEST(AdvancedParsing, MixedAAndCNAMEResponse) {
@@ -1344,7 +1345,7 @@ TEST(AdvancedParsing, MixedAAndCNAMEResponse) {
     append_cname_record(resp, "www.example.com", 300, "server.example.com");
     append_a_record(resp, "server.example.com", 300, "1.2.3.4");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 2);
     EXPECT_EQ(result.answers[0].type, dns_record::CNAME);
     EXPECT_EQ(result.answers[0].data, "server.example.com");
@@ -1359,7 +1360,7 @@ TEST(AdvancedParsing, MultiLabelDomain) {
     append_question(resp, "deep.sub.domain.example.com", 1);
     append_a_record(resp, "deep.sub.domain.example.com", 300, "10.0.0.1");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].name, "deep.sub.domain.example.com");
     EXPECT_EQ(result.answers[0].data, "10.0.0.1");
@@ -1373,7 +1374,7 @@ TEST(AdvancedParsing, MXWithHighestPreference) {
     append_mx_record(resp, "example.com", 300, 65535, "backup.example.com");
     append_mx_record(resp, "example.com", 300, 0, "primary.example.com");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 2);
     EXPECT_EQ(result.answers[0].data, "65535 backup.example.com");
     EXPECT_EQ(result.answers[1].data, "0 primary.example.com");
@@ -1404,7 +1405,7 @@ TEST(AdvancedParsing, TXTMultiString) {
     resp.push_back('=');
     resp.push_back('d');
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].type, dns_record::TXT);
     EXPECT_EQ(result.answers[0].data, "a=bc=d");
@@ -1419,7 +1420,7 @@ TEST(AdvancedParsing, ResponseWithAllSections) {
     append_cname_record(resp, "example.com", 86400, "ns1.iana-servers.net");
     append_a_record(resp, "ns1.iana-servers.net", 86400, "192.0.2.1");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.authorities.size(), 1);
     EXPECT_EQ(result.additional.size(), 1);
@@ -1446,7 +1447,7 @@ TEST(AdvancedParsing, ResponseWithCompressedAuthorities) {
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
     resp.insert(resp.end(), ns_enc.begin(), ns_enc.end());
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.authorities.size(), 1);
     EXPECT_EQ(result.authorities[0].name, "example.com");
 }
@@ -1466,12 +1467,12 @@ TEST(AdvancedParsing, OPTWithRDATA) {
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
     const uint16_t nrdlen = endian::host_to_network<uint16_t>(4);
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    resp.push_back(0xAA);
-    resp.push_back(0xBB);
-    resp.push_back(0xCC);
-    resp.push_back(0xDD);
+    resp.push_back(0x00);
+    resp.push_back(0x0C);
+    resp.push_back(0x00);
+    resp.push_back(0x00);
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.udp_payload_size, 1232);
     EXPECT_TRUE(result.dnssec_ok);
 }
@@ -1501,8 +1502,8 @@ TEST(DnsQueryResult, QueryTimeDefault) {
 }
 
 TEST(DnsMessageBuilding, CasePatternApplied) {
-    auto q = dns_client::build_query("example.com", dns_record::A, dns_class::internet, true, false, false,
-                                     edns::DEFAULT_UDP_PAYLOAD, "ExAmPlE.CoM");
+    auto q = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, false, false,
+                                       edns::default_udp_payload, "ExAmPlE.CoM");
 
     size_t offset = sizeof(dns_header);
     EXPECT_EQ(q[offset], 7);
@@ -1514,9 +1515,9 @@ TEST(DnsMessageBuilding, CasePatternApplied) {
 }
 
 TEST(DnsMessageBuilding, CasePatternDoesNotChangeQuerySize) {
-    auto q1 = dns_client::build_query("www.example.com", dns_record::A, dns_class::internet, true, false);
-    auto q2 = dns_client::build_query("www.example.com", dns_record::A, dns_class::internet, true, false, false,
-                                      edns::DEFAULT_UDP_PAYLOAD, "WwW.ExAmPlE.CoM");
+    auto q1 = dns_resolver::build_query("www.example.com", dns_record::A, dns_class::internet, true, false);
+    auto q2 = dns_resolver::build_query("www.example.com", dns_record::A, dns_class::internet, true, false, false,
+                                        edns::default_udp_payload, "WwW.ExAmPlE.CoM");
     EXPECT_EQ(q1.size(), q2.size());
 }
 
@@ -1527,7 +1528,7 @@ TEST(DnsResponseParsing, ZeroX20ValidationPasses) {
     append_question(resp, "WwW.ExAmPlE.CoM", 1);
     append_a_record(resp, "WwW.ExAmPlE.CoM", 60, "1.2.3.4");
 
-    auto result = dns_client::parse_response(resp, 1234, "WwW.ExAmPlE.CoM");
+    auto result = dns_resolver::parse_response(resp, 1234, "WwW.ExAmPlE.CoM");
     EXPECT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 1);
     EXPECT_EQ(result.answers[0].data, "1.2.3.4");
@@ -1540,7 +1541,7 @@ TEST(DnsResponseParsing, ZeroX20ValidationRejectsCaseMismatch) {
     append_question(resp, "www.example.com", 1);
     append_a_record(resp, "www.example.com", 60, "1.2.3.4");
 
-    EXPECT_THROW({ dns_client::parse_response(resp, 1234, "WwW.ExAmPlE.CoM"); }, dns_exception);
+    EXPECT_THROW({ dns_resolver::parse_response(resp, 1234, "WwW.ExAmPlE.CoM"); }, dns_exception);
 }
 
 TEST(DnsResponseParsing, ZeroX20ValidationIsSkippedWhenEmpty) {
@@ -1550,7 +1551,7 @@ TEST(DnsResponseParsing, ZeroX20ValidationIsSkippedWhenEmpty) {
     append_question(resp, "www.example.com", 1);
     append_a_record(resp, "www.example.com", 60, "1.2.3.4");
 
-    auto result = dns_client::parse_response(resp, 1234);
+    auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_TRUE(result.is_success());
 }
 
@@ -1565,44 +1566,152 @@ namespace {
     }
 } // namespace
 
-TEST(DnsClientCache, EffectiveTTLUsesMinRecordTTL) {
+TEST(DnsResolverCache, EffectiveTTLUsesMinRecordTTL) {
     const auto result = make_ttl_result({60, 300, 900});
-    EXPECT_EQ(dns_client::effective_cache_ttl(result, seconds(300)), seconds(60));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(60));
 }
 
-TEST(DnsClientCache, EffectiveTTLCappedByConfiguredCap) {
+TEST(DnsResolverCache, EffectiveTTLCappedByConfiguredCap) {
     const auto result = make_ttl_result({86400});
-    EXPECT_EQ(dns_client::effective_cache_ttl(result, seconds(300)), seconds(300));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(300));
 }
 
-TEST(DnsClientCache, EffectiveTTLZeroTTLDisablesCaching) {
+TEST(DnsResolverCache, EffectiveTTLZeroTTLDisablesCaching) {
     const auto result = make_ttl_result({0});
-    EXPECT_EQ(dns_client::effective_cache_ttl(result, seconds(300)), seconds(0));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(0));
 }
 
-TEST(DnsClientCache, EffectiveTTLNegativeUsesNegativeCacheTTL) {
+TEST(DnsResolverCache, EffectiveTTLNegativeUsesNegativeCacheTTL) {
     const auto result = make_ttl_result({60}, false);
-    EXPECT_EQ(dns_client::effective_cache_ttl(result, seconds(300)), edns::NEGATIVE_CACHE_TTL);
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), edns::negative_cache_ttl);
 }
 
-TEST(DnsClientCache, EffectiveTTLNoAnswersUsesCap) {
+TEST(DnsResolverCache, EffectiveTTLNoAnswersUsesCap) {
     const dns_query_result result;
-    EXPECT_EQ(dns_client::effective_cache_ttl(result, seconds(300)), seconds(300));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(300));
 }
 
-TEST(DnsClientCache, EffectiveTTLCapZeroDisablesCaching) {
+TEST(DnsResolverCache, EffectiveTTLCapZeroDisablesCaching) {
     const auto result = make_ttl_result({60});
-    EXPECT_EQ(dns_client::effective_cache_ttl(result, seconds(0)), seconds(0));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(0)), seconds(0));
 }
 
-TEST(DnsClient, SetMaxUDPRetries) {
-    dns_client client;
+TEST(DnsResolver, SetMaxUDPRetries) {
+    dns_resolver client;
     client.set_max_udp_retries(0);
     client.set_max_udp_retries(3);
 }
 
-TEST(DnsClient, SetRandomizeCase) {
-    dns_client client;
+TEST(DnsResolver, SetRandomizeCase) {
+    dns_resolver client;
     client.set_randomize_case(false);
     client.set_randomize_case(true);
+}
+
+TEST(DnsResponseParsing, RejectsForwardCompressionPointer) {
+    byte_vector response;
+    auto header = make_header(1234, 0x8180, 1, 0, 0, 0);
+    response.insert(response.end(), header.begin(), header.end());
+    response.push_back(0xC0);
+    response.push_back(0x0C);
+    const uint16_t qtype = endian::host_to_network<uint16_t>(1);
+    response.insert(response.end(), reinterpret_cast<const byte_t*>(&qtype),
+                    reinterpret_cast<const byte_t*>(&qtype) + 2);
+    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
+    response.insert(response.end(), reinterpret_cast<const byte_t*>(&qclass),
+                    reinterpret_cast<const byte_t*>(&qclass) + 2);
+    EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
+}
+
+TEST(DnsResponseParsing, RejectsReservedLabelType) {
+    byte_vector response;
+    auto header = make_header(1234, 0x8180, 1, 0, 0, 0);
+    response.insert(response.end(), header.begin(), header.end());
+    response.push_back(0x40);
+    response.push_back(0x00);
+    EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
+}
+
+TEST(DnsResponseParsing, RejectsNonZeroOpcode) {
+    byte_vector response;
+    auto header = make_header(1234, 0x8980, 0, 0, 0, 0);
+    response.insert(response.end(), header.begin(), header.end());
+    EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
+}
+
+TEST(DnsResponseParsing, RejectsReservedZBit) {
+    byte_vector response;
+    auto header = make_header(1234, 0x81C0, 0, 0, 0, 0);
+    response.insert(response.end(), header.begin(), header.end());
+    EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
+}
+
+TEST(DnsResponseParsing, RejectsRdataNameOverrun) {
+    byte_vector response;
+    auto header = make_header(1234, 0x8180, 1, 1, 0, 0);
+    response.insert(response.end(), header.begin(), header.end());
+    append_question(response, "alias.example.com", 5);
+    response.push_back(0xC0);
+    response.push_back(0x0C);
+    const uint16_t type = endian::host_to_network<uint16_t>(5);
+    response.insert(response.end(), reinterpret_cast<const byte_t*>(&type), reinterpret_cast<const byte_t*>(&type) + 2);
+    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
+    response.insert(response.end(), reinterpret_cast<const byte_t*>(&qclass),
+                    reinterpret_cast<const byte_t*>(&qclass) + 2);
+    const uint32_t ttl = endian::host_to_network<uint32_t>(300);
+    response.insert(response.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
+    const uint16_t rdlength = endian::host_to_network<uint16_t>(3);
+    response.insert(response.end(), reinterpret_cast<const byte_t*>(&rdlength),
+                    reinterpret_cast<const byte_t*>(&rdlength) + 2);
+    response.push_back(0x03);
+    response.push_back('a');
+    response.push_back('b');
+    EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
+}
+
+TEST(Edns0, BadVersionReportsBadversAndIsNotSuccess) {
+    byte_vector response;
+    auto header = make_header(1234, 0x8180, 1, 0, 0, 1);
+    response.insert(response.end(), header.begin(), header.end());
+    append_question(response, "example.com", 1);
+    append_opt_record(response, 1232, 0, 1, false);
+
+    const auto result = dns_resolver::parse_response(response, 1234);
+    EXPECT_EQ(result.full_rcode(), 16u);
+    EXPECT_FALSE(result.is_success());
+}
+
+TEST(DnsMessageBuilding, ClampsEdnsPayloadToProtocolRange) {
+    auto query = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 100);
+    size_t offset = 12;
+    while (offset < query.size() && query[offset] != 0) {
+        offset += static_cast<size_t>(query[offset]) + 1;
+    }
+    offset += 1 + 4; // root + QTYPE + QCLASS
+    ASSERT_LT(offset + 4, query.size());
+    EXPECT_EQ(query[offset], 0u);
+    const uint16_t type = endian::read_be16(&query[offset + 1]);
+    EXPECT_EQ(type, edns::opt_type);
+    EXPECT_EQ(endian::read_be16(&query[offset + 3]), 512u);
+
+    query = dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false, 9999);
+    offset = 12;
+    while (offset < query.size() && query[offset] != 0) {
+        offset += static_cast<size_t>(query[offset]) + 1;
+    }
+    offset += 1 + 4;
+    ASSERT_LT(offset + 3, query.size());
+    EXPECT_EQ(endian::read_be16(&query[offset + 3]), edns::max_udp_payload);
+}
+
+TEST(DnsResolverReverse, IPv4Name) {
+    EXPECT_EQ(dns_resolver::reverse_name("192.0.2.33"), "33.2.0.192.in-addr.arpa");
+    EXPECT_THROW(dns_resolver::reverse_name("192.0.2"), dns_exception);
+    EXPECT_THROW(dns_resolver::reverse_name("not-an-ip"), dns_exception);
+}
+
+TEST(DnsResolverReverse, IPv6Name) {
+    EXPECT_EQ(dns_resolver::reverse_name("2001:db8::1"),
+              "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa");
+    EXPECT_THROW(dns_resolver::reverse_name("2001:db8::gg"), dns_exception);
 }

@@ -43,6 +43,20 @@ public:
     }
 
     /**
+     * @brief 从字符串构造字符集
+     * @param c 字符串
+     * @param n 字符串长度
+     * @return 包含字符串字符的字符集
+     */
+    NEFORCE_NODISCARD static constexpr charset from_chars(const char* c, size_t n) noexcept {
+        charset cs;
+        for (size_t i = 0; i < n; ++i) {
+            cs.insert(c[i]);
+        }
+        return cs;
+    }
+
+    /**
      * @brief 从字符范围构造字符集 [lo, hi]
      * @param lo 起始字符
      * @param hi 结束字符
@@ -309,6 +323,14 @@ public:
         cs.bits_[0] = constants::ascii_cntrl_low;
         cs.bits_[1] = constants::ascii_cntrl_high;
         return cs;
+    }
+
+    /**
+     * @brief ASCII 换行符集
+     * @return 字符集
+     */
+    NEFORCE_NODISCARD static constexpr charset ascii_newline() noexcept {
+        return from_char('\n') | from_char('\r');
     }
 
     /**

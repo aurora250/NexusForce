@@ -4,9 +4,8 @@
 #include <NeForce/core/async/io/registered_buffer.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
-#include "async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
-#include <thread>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <arpa/inet.h>
 #    include <netinet/in.h>
@@ -47,7 +46,7 @@ TEST(CompletionBackend, SubmitReadWriteOnSocketPair) {
         request.size = sizeof(buffer);
         co_return co_await ctx.async_submit(request, cancellation_slot{});
     });
-    const auto read = neforce_test::run(ctx, _NEFORCE move(reader));
+    const auto read = test::run(ctx, _NEFORCE move(reader));
     ASSERT_TRUE(read);
     EXPECT_EQ(*read, 5u);
     EXPECT_EQ(string_view(buffer, *read), "hello");
@@ -60,7 +59,7 @@ TEST(CompletionBackend, SubmitReadWriteOnSocketPair) {
         request.size = 5;
         co_return co_await ctx.async_submit(request, cancellation_slot{});
     });
-    const auto written = neforce_test::run(ctx, _NEFORCE move(writer));
+    const auto written = test::run(ctx, _NEFORCE move(writer));
     ASSERT_TRUE(written);
     EXPECT_EQ(*written, 5u);
 
@@ -85,7 +84,7 @@ TEST(CompletionBackend, TcpSocketReadIntoRegisteredBuffer) {
     tcp_socket socket(fds[0]);
     socket.bind_reactor(ctx);
 
-    const auto read = neforce_test::run(ctx, socket.read_into(*buffer));
+    const auto read = test::run(ctx, socket.read_into(*buffer));
     ASSERT_TRUE(read);
     EXPECT_EQ(*read, 5u);
     EXPECT_EQ(string_view(buffer->bytes().data(), *read), "fixed");
@@ -117,14 +116,14 @@ TEST(CompletionBackend, TcpSocketAsyncReadWriteUsesCompletionPath) {
         }
         co_return *n;
     });
-    const auto read = neforce_test::run(ctx, _NEFORCE move(reader));
+    const auto read = test::run(ctx, _NEFORCE move(reader));
     ASSERT_TRUE(read);
     EXPECT_EQ(*read, 10u);
 
     auto writer = make_task([&]() -> task<result<size_t>> {
         co_return co_await socket.async_write_some(memory_view<const char>("completion", 10));
     });
-    const auto written = neforce_test::run(ctx, _NEFORCE move(writer));
+    const auto written = test::run(ctx, _NEFORCE move(writer));
     ASSERT_TRUE(written);
     EXPECT_EQ(*written, 10u);
 
@@ -252,10 +251,10 @@ TEST(CompletionBackend, TcpAcceptorAndSocketRoundTrip) {
         socket.close();
     });
 
-    auto accepted = neforce_test::run(ctx, acceptor.async_accept(), seconds(3));
+    auto accepted = test::run(ctx, acceptor.async_accept(), seconds(3));
     ASSERT_TRUE(accepted);
     char buffer[8] = {};
-    const auto read = neforce_test::run(ctx, accepted->async_read_some(buffer), seconds(3));
+    const auto read = test::run(ctx, accepted->async_read_some(buffer), seconds(3));
     ASSERT_TRUE(read);
     EXPECT_EQ(*read, 4u);
     EXPECT_EQ(string_view(buffer, *read), "ping");
@@ -293,7 +292,7 @@ TEST(CompletionBackend, TcpSocketAsyncConnectCompletes) {
     tcp_socket client;
     client.open();
     client.bind_reactor(ctx);
-    const auto connected = neforce_test::run(ctx, client.async_connect(*bound), seconds(3));
+    const auto connected = test::run(ctx, client.async_connect(*bound), seconds(3));
     if (connected) {
         client.close();
     }

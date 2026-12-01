@@ -4,7 +4,7 @@
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/util/arp.hpp>
 #include <NeForce/network/icmp_socket.hpp>
-#include <NeForce/network/smtp_socket.hpp>
+#include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/system/console.hpp>

@@ -2,11 +2,11 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/icmp_socket.hpp>
 #include <NeForce/network/ip_socket.hpp>
-#include <NeForce/network/smtp_socket.hpp>
+#include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
-#include "async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <unistd.h>
@@ -231,7 +231,7 @@ TEST_F(SocketBaseTest, GetOptionUnopenedReturnsFalse) {
     socket_base sock;
     int val = 0;
     ::socklen_t len = sizeof(val);
-    EXPECT_FALSE(sock.get_option(SOL_SOCKET, SO_KEEPALIVE, &val, &len));
+    EXPECT_FALSE(sock.get_option(socket_level::socket, SO_KEEPALIVE, &val, &len));
 }
 
 TEST_F(SocketBaseTest, LocalEndpointUnopenedReturnsNone) {
@@ -668,7 +668,7 @@ TEST_F(IcmpSocketTest, AsyncPingInvalidIpDeliversError) {
     reactor ioc;
     icmp_socket sock;
     ip_address invalid;
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(invalid, milliseconds(100)));
+    const auto outcome = test::run(ioc, sock.async_ping(invalid, milliseconds(100)));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -678,7 +678,7 @@ TEST_F(IcmpSocketTest, AsyncPingIpv6DeliversError) {
     icmp_socket sock;
     auto ip = ip_address::parse("::1", ports::undef);
     ASSERT_TRUE(ip.has_value());
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(*ip, milliseconds(100)));
+    const auto outcome = test::run(ioc, sock.async_ping(*ip, milliseconds(100)));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -687,7 +687,7 @@ TEST_F(IcmpSocketTest, AsyncPingUnopenedSocketDeliversError) {
     reactor ioc;
     icmp_socket sock;
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(dest, milliseconds(100)));
+    const auto outcome = test::run(ioc, sock.async_ping(dest, milliseconds(100)));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -700,7 +700,7 @@ TEST_F(IcmpSocketTest, AsyncPingLoopbackSucceeds) {
     icmp_socket sock;
     sock.open();
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
+    const auto outcome = test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_TRUE(outcome->success);
     EXPECT_GE(outcome->rtt.count(), 0);
@@ -715,7 +715,7 @@ TEST_F(IcmpSocketTest, AsyncPingTimeoutReportsUnsuccessful) {
     sock.open();
     auto dest = ip_address::parse("192.0.2.1", ports::undef);
     ASSERT_TRUE(dest.has_value());
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
+    const auto outcome = test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_FALSE(outcome->success);
 }
@@ -740,19 +740,19 @@ protected:
 };
 
 TEST_F(SmtpSocketTest, DefaultConstructorNotConnected) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_FALSE(smtp.is_connected());
     EXPECT_FALSE(smtp.is_tls_active());
 }
 
 TEST_F(SmtpSocketTest, ConnectInvalidAddressThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     ip_address invalid;
     EXPECT_THROW(smtp.connect(invalid), value_exception);
 }
 
 TEST_F(SmtpSocketTest, SendWithoutConnectionThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     smtp_message msg;
     msg.from = "test@test.com";
     msg.to = {"someone@test.com"};
@@ -760,55 +760,55 @@ TEST_F(SmtpSocketTest, SendWithoutConnectionThrows) {
 }
 
 TEST_F(SmtpSocketTest, SendWithEmptyFromThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     smtp_message msg;
     EXPECT_THROW(smtp.send(msg), exception);
 }
 
 TEST_F(SmtpSocketTest, SendWithEmptyToThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     smtp_message msg;
     msg.from = "test@test.com";
     EXPECT_THROW(smtp.send(msg), exception);
 }
 
 TEST_F(SmtpSocketTest, AuthenticateWithoutConnectionThrows) {
-    smtp_socket smtp;
-    EXPECT_THROW(smtp.authenticate("user", "pass", smtp_socket::auth_method::plain), smtp_exception);
+    smtp_client smtp;
+    EXPECT_THROW(smtp.authenticate("user", "pass", smtp_client::auth_method::plain), smtp_exception);
 }
 
 TEST_F(SmtpSocketTest, StarttlsWithoutConnectionThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     ssl_context ctx(ssl_method::tls_client);
     EXPECT_THROW(smtp.starttls(ctx), smtp_exception);
 }
 
 TEST_F(SmtpSocketTest, DisconnectWithoutConnectionIsNoop) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_NO_THROW(smtp.disconnect());
 }
 
 TEST_F(SmtpSocketTest, NoopWithoutConnectionThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_THROW(smtp.noop(), smtp_exception);
 }
 
 TEST_F(SmtpSocketTest, TlsInactiveByDefault) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_FALSE(smtp.is_tls_active());
 }
 
 TEST_F(SmtpSocketTest, VerifyPeerOnUnconnectedReturnsFalse) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_FALSE(smtp.verify_peer());
 }
 
 TEST_F(SmtpSocketTest, AsyncConnectInvalidAddressDeliversError) {
     reactor ioc;
-    smtp_socket smtp;
+    smtp_client smtp;
     ip_address invalid;
     const auto outcome =
-            neforce_test::run(ioc, smtp.async_connect(invalid, "localhost", smtp_socket::tls_mode::none, nullptr, ""));
+            test::run(ioc, smtp.async_connect(invalid, "localhost", smtp_client::tls_mode::none, nullptr, ""));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());
@@ -843,9 +843,9 @@ TEST_F(SmtpSocketTest, AsyncConnectRefusedPortDeliversError) {
     }
 
     reactor ioc;
-    smtp_socket smtp;
-    const auto outcome = neforce_test::run(
-            ioc, smtp.async_connect(addr, "localhost", smtp_socket::tls_mode::none, nullptr, ""), seconds(3));
+    smtp_client smtp;
+    const auto outcome = test::run(
+            ioc, smtp.async_connect(addr, "localhost", smtp_client::tls_mode::none, nullptr, ""), seconds(3));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());

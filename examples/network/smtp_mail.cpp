@@ -2,7 +2,7 @@
  * @example smtp_mail.cpp
  * @brief SMTP邮件发送示例
  *
- * 演示 smtp_socket 的核心功能：
+ * 演示 smtp_client 的核心功能：
  * - 连接到SMTP服务器
  * - TLS加密（STARTTLS / 隐式TLS）
  * - 用户认证（PLAIN / LOGIN）
@@ -13,10 +13,11 @@
 
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/system/console.hpp>
-#include <NeForce/network/smtp_socket.hpp>
+#include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 
 using namespace neforce;
+using namespace neforce::dns;
 
 int main() {
     println("=== SMTP Client Example ===\n");
@@ -36,22 +37,20 @@ int main() {
     const string smtp_to = "1737900250@qq.com"; // 发给自己
 
     try {
-        smtp_socket smtp;
+        smtp_client smtp;
         reactor ctx;
-        dns_client resolver{dns_client::config{}, ctx, true};
+        dns_resolver resolver{dns_resolver::config{}, ctx, true};
 
         // 连接到SMTP服务器（使用STARTTLS）
         printfln("Connecting to {}:{}...", smtp_host, static_cast<uint16_t>(smtp_port));
-        smtp.connect(smtp_host, smtp_port, "nexusforce.local", smtp_socket::tls_mode::starttls, &resolver);
-
-        // STARTTLS 加密
-        println("Upgrading to TLS...");
         ssl_context ssl(ssl_method::tls_client);
-        smtp.starttls(ssl, smtp_host);
+        smtp.connect(smtp_host, smtp_port, "nexusforce.local", smtp_client::tls_mode::starttls, &resolver, &ssl,
+                     smtp_host);
+        println("TLS active: " + to_string(smtp.is_tls_active()));
 
         // 认证
         println("Authenticating...");
-        smtp.authenticate(smtp_user, auth_code, smtp_socket::auth_method::login);
+        smtp.authenticate(smtp_user, auth_code, smtp_client::auth_method::login);
 
         // 构建邮件
         smtp_message msg;

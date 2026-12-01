@@ -11,9 +11,9 @@
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/network/udp_socket.hpp>
-#include "utils.hpp"
+#include "../helper/utils.hpp"
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
-#include "../unit/async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 #include <openssl/ssl.h>
 using namespace neforce;
@@ -57,7 +57,7 @@ TEST_F(SslEchoIntegration, SslEchoRoundtrip) {
     ASSERT_TRUE(bound.has_value());
 
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     thread server_thread([&]() { run_ssl_echo_server(acceptor, server_ctx); });
 
@@ -91,7 +91,7 @@ TEST_F(SslEchoIntegration, SslMultipleMessages) {
     ASSERT_TRUE(bound.has_value());
 
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     thread server_thread([&]() {
         try {
@@ -144,7 +144,7 @@ TEST_F(SslEchoIntegration, SslPeerCertificateInfo) {
     ASSERT_TRUE(bound.has_value());
 
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     latch ssl_ready(1);
 
@@ -183,7 +183,7 @@ TEST_F(SslEchoIntegration, SslCipherAndProtocol) {
     ASSERT_TRUE(bound.has_value());
 
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     latch ssl_ready(1);
 
@@ -198,10 +198,10 @@ TEST_F(SslEchoIntegration, SslCipherAndProtocol) {
     client.init_client_ssl(client_ctx, "localhost");
     ssl_ready.wait();
 
-    string cipher = client.ssl().cipher_name();
+    string cipher = client.get_ssl_stream().cipher_name();
     EXPECT_FALSE(cipher.empty()) << "Cipher name should not be empty";
 
-    string version = client.ssl().version();
+    string version = client.get_ssl_stream().version();
     EXPECT_FALSE(version.empty()) << "Protocol version should not be empty";
 
     client.close();
@@ -219,7 +219,7 @@ protected:
 
 TEST_F(SslAcceptorIntegration, AcceptSslCompletesHandshake) {
     ssl_context ctx(ssl_method::tls_server);
-    ASSERT_TRUE(ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(ctx.load_certificate(server_cert, server_key));
 
     ssl_acceptor acceptor;
     acceptor.set_ssl_context(ctx.clone());
@@ -262,7 +262,7 @@ TEST_F(SslAcceptorIntegration, AcceptSslCompletesHandshake) {
 
 TEST_F(SslAcceptorIntegration, AcceptSslNonblock) {
     ssl_context ctx(ssl_method::tls_server);
-    ASSERT_TRUE(ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(ctx.load_certificate(server_cert, server_key));
 
     ssl_acceptor acceptor;
     acceptor.set_ssl_context(ctx.clone());
@@ -314,7 +314,7 @@ TEST_F(SslAcceptorIntegration, AcceptSslNonblock) {
 
 TEST_F(SslAcceptorIntegration, AcceptSslNonblockEmpty) {
     ssl_context ctx(ssl_method::tls_server);
-    ASSERT_TRUE(ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(ctx.load_certificate(server_cert, server_key));
 
     ssl_acceptor acceptor;
     acceptor.set_ssl_context(ctx.clone());
@@ -339,7 +339,7 @@ protected:
 
 TEST_F(SslClientIntegration, ConnectWithSslContext) {
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     tcp_acceptor acceptor;
     auto addr = ip_address::loopback();
@@ -390,7 +390,7 @@ TEST_F(SslClientIntegration, ConnectWithSslContext) {
 
 TEST_F(SslClientIntegration, PeerVerificationDisabled) {
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     tcp_acceptor acceptor;
     auto addr = ip_address::loopback();
@@ -442,7 +442,7 @@ TEST_F(SslClientIntegration, SniHostnameSetting) {
 
 TEST_F(SslClientIntegration, CertificateInfoAfterConnect) {
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     tcp_acceptor acceptor;
     auto addr = ip_address::loopback();
@@ -501,7 +501,7 @@ protected:
 
 TEST_F(SslServerIntegration, StartWithCertificate) {
     ssl_server server(ports(0), ctx_, 2);
-    ASSERT_TRUE(server.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server.load_certificate(server_cert, server_key));
 
     server.set_client_handler([](unique_ptr<tcp_socket> sock) {
         sock->send_all({"ssl_server_ok"});
@@ -540,7 +540,7 @@ TEST_F(SslServerIntegration, StartWithoutCertFails) {
 
 TEST_F(SslServerIntegration, StopAndRestart) {
     ssl_server server(ports(0), ctx_, 2);
-    ASSERT_TRUE(server.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server.load_certificate(server_cert, server_key));
 
     server.set_client_handler([](unique_ptr<tcp_socket> sock) {
         sock->send_all({"round1"});
@@ -582,7 +582,7 @@ TEST_F(SslServerIntegration, SetSslContextOverride) {
     ssl_server server(ports(0), ctx_, 2);
 
     ssl_context ctx(ssl_method::tls_server);
-    ASSERT_TRUE(ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(ctx.load_certificate(server_cert, server_key));
 
     server.set_ssl_context(move(ctx));
     EXPECT_TRUE(server.get_ssl_context().is_valid());
@@ -596,7 +596,7 @@ TEST_F(SslServerIntegration, SetSslContextOverride) {
 
 TEST_F(SslServerIntegration, CancelAsyncReadWrite) {
     ssl_server server(ports(0), ctx_, 2);
-    ASSERT_TRUE(server.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server.load_certificate(server_cert, server_key));
 
     server.set_client_handler([](unique_ptr<tcp_socket> sock) {
         this_thread::sleep_for(milliseconds(2000));
@@ -616,7 +616,7 @@ TEST_F(SslServerIntegration, CancelAsyncReadWrite) {
 
     auto& ssl_sock = dynamic_cast<ssl_socket&>(client.socket());
     char buf[256];
-    inner::spawn_callback(ctx_.get_executor(), ssl_sock.ssl().async_read_some({buf, sizeof(buf)}, slot),
+    inner::spawn_callback(ctx_.get_executor(), ssl_sock.get_ssl_stream().async_read_some({buf, sizeof(buf)}, slot),
                           [&](result<size_t>) { handler_called = true; });
 
     stop_src.cancel();
@@ -639,7 +639,7 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
     ASSERT_TRUE(bound.has_value());
 
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     latch server_ready(1);
     latch server_done(1);
@@ -651,14 +651,14 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
         srv.set_nonblocking(true);
         srv.prepare_server_ssl(server_ctx);
 
-        const auto handshake = neforce_test::run(sctx, srv.async_handshake(), seconds(5));
+        const auto handshake = test::run(sctx, srv.async_handshake(), seconds(5));
         server_ready.count_down();
 
         if (handshake) {
             char buf[256] = {};
-            const auto read_n = neforce_test::run(sctx, srv.async_read_some({buf, sizeof(buf)}), seconds(5));
+            const auto read_n = test::run(sctx, srv.async_read_some({buf, sizeof(buf)}), seconds(5));
             if (read_n && *read_n > 0) {
-                const auto written = neforce_test::run(sctx, async_write(srv, {buf, *read_n}), seconds(5));
+                const auto written = test::run(sctx, async_write(srv, {buf, *read_n}), seconds(5));
                 static_cast<void>(written);
             }
         }
@@ -675,16 +675,16 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
     client.set_nonblocking(true);
     client.prepare_client_ssl(client_ctx, "localhost");
 
-    const auto handshake = neforce_test::run(ctx_, client.async_handshake(), seconds(5));
+    const auto handshake = test::run(ctx_, client.async_handshake(), seconds(5));
     ASSERT_TRUE(handshake) << handshake.error().message().data();
     server_ready.wait();
 
     const string msg = "async tls roundtrip";
-    const auto written = neforce_test::run(ctx_, async_write(client, {msg.data(), msg.size()}), seconds(5));
+    const auto written = test::run(ctx_, async_write(client, {msg.data(), msg.size()}), seconds(5));
     ASSERT_TRUE(written) << written.error().message().data();
 
     char buf[256] = {};
-    const auto rd_n = neforce_test::run(ctx_, client.async_read_some({buf, sizeof(buf)}), seconds(5));
+    const auto rd_n = test::run(ctx_, client.async_read_some({buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(rd_n) << rd_n.error().message().data();
     EXPECT_EQ(*rd_n, msg.size());
     EXPECT_EQ(string_view(buf, *rd_n), msg);
@@ -697,7 +697,7 @@ TEST_F(SslEchoIntegration, AsyncHandshakeAndIoRoundtrip) {
 
 TEST_F(SslAcceptorIntegration, AsyncAcceptCompletesHandshakeAndEcho) {
     ssl_context ctx(ssl_method::tls_server);
-    ASSERT_TRUE(ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(ctx.load_certificate(server_cert, server_key));
 
     ssl_acceptor acceptor;
     acceptor.set_ssl_context(ctx.clone());
@@ -720,13 +720,13 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptCompletesHandshakeAndEcho) {
         client.close();
     });
 
-    auto accepted = neforce_test::run(ctx_, acceptor.async_accept(), seconds(8));
+    auto accepted = test::run(ctx_, acceptor.async_accept(), seconds(8));
     ASSERT_TRUE(accepted) << accepted.error().message().data();
     EXPECT_TRUE(accepted->is_open());
     EXPECT_TRUE(accepted->is_ssl());
 
     char buf[128] = {};
-    const auto rd_n = neforce_test::run(ctx_, accepted->async_read_some({buf, sizeof(buf)}), seconds(5));
+    const auto rd_n = test::run(ctx_, accepted->async_read_some({buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(rd_n) << rd_n.error().message().data();
     EXPECT_EQ(*rd_n, 17u);
     EXPECT_EQ(string_view(buf, 16), "async_accept_msg");
@@ -738,7 +738,7 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptCompletesHandshakeAndEcho) {
 
 TEST_F(SslAcceptorIntegration, AsyncAcceptPreCancelledSlotAborts) {
     ssl_context ctx(ssl_method::tls_server);
-    ASSERT_TRUE(ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(ctx.load_certificate(server_cert, server_key));
 
     ssl_acceptor acceptor;
     acceptor.set_ssl_context(ctx.clone());
@@ -748,7 +748,7 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptPreCancelledSlotAborts) {
     cancellation_slot slot(stop_src.signal());
     stop_src.cancel();
 
-    const auto outcome = neforce_test::run(ctx_, acceptor.async_accept(slot));
+    const auto outcome = test::run(ctx_, acceptor.async_accept(slot));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     acceptor.close();
@@ -756,7 +756,7 @@ TEST_F(SslAcceptorIntegration, AsyncAcceptPreCancelledSlotAborts) {
 
 TEST_F(SslClientIntegration, AsyncConnectEstablishesTls) {
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(SERVER_CERT, SERVER_KEY));
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
 
     tcp_acceptor acceptor;
     acceptor.open(ip_address::loopback());
@@ -790,7 +790,7 @@ TEST_F(SslClientIntegration, AsyncConnectEstablishesTls) {
     auto endpoint = ip_address::parse("127.0.0.1", bound->port());
     ASSERT_TRUE(endpoint.has_value());
 
-    const auto connected = neforce_test::run(ctx_, client.async_connect(*endpoint), seconds(8));
+    const auto connected = test::run(ctx_, client.async_connect(*endpoint), seconds(8));
     ASSERT_TRUE(connected) << connected.error().message().data();
     EXPECT_TRUE(client.is_connected());
     EXPECT_TRUE(client.is_ssl_initialized());

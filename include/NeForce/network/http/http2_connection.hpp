@@ -123,6 +123,7 @@ private:
     byte_vector read_buffer_;
     byte_vector write_buffer_;
     mutex write_mutex_;
+    mutable mutex io_mutex_;
     mutable recursive_mutex stream_mutex_;
 
     stream_handler stream_handler_;

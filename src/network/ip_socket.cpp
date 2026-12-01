@@ -16,6 +16,20 @@ void ip_socket::open_ip(const ip_family f, const type t, const protocol p) {
     family_ = f;
 }
 
+ip_socket::ip_socket() = default;
+
+ip_socket::ip_socket(const native_socket_type fd) noexcept :
+socket_base(fd) {}
+
+ip_socket::ip_socket(ip_socket&&) noexcept = default;
+ip_socket& ip_socket::operator=(ip_socket&&) noexcept = default;
+
+ip_family ip_socket::address_family() const noexcept { return family_; }
+
+bool ip_socket::is_ipv4() const noexcept { return family_ == ip_family::inet4; }
+
+bool ip_socket::is_ipv6() const noexcept { return family_ == ip_family::inet6; }
+
 void ip_socket::connect(const ip_address& endpoint) {
     if (!is_open()) {
         NEFORCE_THROW_EXCEPTION(value_exception("Socket is not open"));
@@ -26,6 +40,11 @@ void ip_socket::connect(const ip_address& endpoint) {
     if (::connect(fd_, endpoint.data(), endpoint.size()) < 0) {
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to connect to remote endpoint"));
     }
+}
+
+bool ip_socket::close() noexcept {
+    family_ = ip_family::undef;
+    return socket_base::close();
 }
 
 NEFORCE_END_NAMESPACE__

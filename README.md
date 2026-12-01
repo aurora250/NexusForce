@@ -290,7 +290,7 @@ See [HTTP/HTTPS performance test records](benchmark/network/http/PERFORMANCE.md)
 - **HTTP Client** - `http_client` scheme-aware mode (auto SSL for https), request/response handling, connection reuse + retry backoff
 - **TCP/UDP Socket** - High-performance `tcp_socket` / `udp_socket` with context-free coroutine operations (`async_connect` / `async_read_some` / `async_write_some` / `async_receive_from` / `async_send_to`)
 - **SSL/TLS** - Encrypted transport `ssl_context` / `ssl_stream`, SNI multi-certificate management `sni_manager`, ALPN protocol negotiation
-- **`dns_client`** - Domain name resolution, per-operation async state object architecture, completion-token async API (callback/cancellation slot/future/awaitable)
+- **`dns_resolver`** - Domain name resolution, per-operation async state object architecture, completion-token async
 - **`reactor`** - Unified event loop (Linux epoll readiness + io_uring completion + min-heap timer), coroutine I/O and cancellation model
 - **`async_filter`** - Async pre/post filter chain framework
 - **`byte_cursor`** - Zero-copy byte-level protocol parsing cursor, with bounds checking and bit-level buffering

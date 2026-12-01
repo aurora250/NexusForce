@@ -2,11 +2,11 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/icmp_socket.hpp>
-#include <NeForce/network/smtp_socket.hpp>
+#include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
-#include "utils.hpp"
-#include "../unit/async_test_helper.hpp"
+#include "../helper/utils.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <NeForce/core/system/process.hpp>
@@ -240,12 +240,12 @@ protected:
 };
 
 TEST_F(SmtpSocketIntegration, ConnectInvalidHostThrows) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_THROW(smtp.connect("", ports(25)), value_exception);
 }
 
 TEST_F(SmtpSocketIntegration, DisconnectWithoutConnectIsNoop) {
-    smtp_socket smtp;
+    smtp_client smtp;
     EXPECT_NO_THROW(smtp.disconnect());
     EXPECT_FALSE(smtp.is_connected());
 }
@@ -257,7 +257,7 @@ TEST_F(SmtpSocketIntegration, BuildMessageFormat) {
     msg.subject = "Test Subject";
     msg.body = "Test body line 1\r\nTest body line 2";
 
-    smtp_socket smtp;
+    smtp_client smtp;
     smtp_message msg2;
     msg2.from = "sender@test.com";
     msg2.to = {"recipient@test.com"};
@@ -320,7 +320,7 @@ TEST_F(SocketBaseIntegration, GetOptionOnOpenSocket) {
 
     int val = 0;
     ::socklen_t len = sizeof(val);
-    EXPECT_TRUE(sock.get_option(SOL_SOCKET, SO_REUSEADDR, &val, &len));
+    EXPECT_TRUE(sock.get_option(socket_level::socket, SO_REUSEADDR, &val, &len));
     sock.close();
 }
 
@@ -393,7 +393,7 @@ TEST_F(AsyncIcmpIntegration, AsyncPingLoopbackSucceeds) {
     ASSERT_NO_THROW(sock.open());
 
     auto dest = ip_address::loopback();
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
+    const auto outcome = test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_TRUE(outcome->success);
     EXPECT_GE(outcome->rtt.count(), 0);
@@ -410,7 +410,7 @@ TEST_F(AsyncIcmpIntegration, AsyncPingTimeout) {
 
     auto dest = ip_address::parse("192.0.2.1", ports::undef);
     ASSERT_TRUE(dest.has_value());
-    const auto outcome = neforce_test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
+    const auto outcome = test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_FALSE(outcome->success);
 }
@@ -479,9 +479,9 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectCompletesFullHandshake) {
     thread server_thread([&]() { run_fake_smtp_server(acceptor); });
 
     reactor ioc;
-    smtp_socket smtp;
-    const auto outcome = neforce_test::run(
-            ioc, smtp.async_connect(*bound, "local.test", smtp_socket::tls_mode::none, nullptr, ""), seconds(5));
+    smtp_client smtp;
+    const auto outcome = test::run(
+            ioc, smtp.async_connect(*bound, "local.test", smtp_client::tls_mode::none, nullptr, ""), seconds(5));
     ASSERT_TRUE(outcome) << outcome.error().message().data();
     EXPECT_TRUE(smtp.is_connected());
     EXPECT_FALSE(smtp.is_tls_active());
@@ -511,10 +511,10 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectStarttlsModeRequiresContext) {
     ASSERT_TRUE(bound.has_value());
 
     reactor ioc;
-    smtp_socket smtp;
+    smtp_client smtp;
     // ssl_ctx is nullptr for tls_mode::implicit: the operation must fail before any TLS I/O.
-    const auto outcome = neforce_test::run(
-            ioc, smtp.async_connect(*bound, "local.test", smtp_socket::tls_mode::implicit, nullptr, ""), seconds(3));
+    const auto outcome = test::run(
+            ioc, smtp.async_connect(*bound, "local.test", smtp_client::tls_mode::implicit, nullptr, ""), seconds(3));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());

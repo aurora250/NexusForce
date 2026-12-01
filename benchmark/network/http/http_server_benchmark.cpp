@@ -587,14 +587,14 @@ namespace {
         state.counters["max_us"] = benchmark::Counter(static_cast<double>(samples.back()));
     }
 
-    NEFORCE_NODISCARD string benchmark_cert_path() {
-        string path = environment::get("NEXUSFORCE_BENCH_CERT");
-        return !path.empty() ? move(path) : "/home/huenqi/server.crt";
+    NEFORCE_NODISCARD path benchmark_cert_path() {
+        string pth = environment::get("NEXUSFORCE_BENCH_CERT");
+        return !pth.empty() ? path{pth} : path{"/home/huenqi/server.crt"};
     }
 
-    NEFORCE_NODISCARD string benchmark_key_path() {
-        string path = environment::get("NEXUSFORCE_BENCH_KEY");
-        return !path.empty() ? move(path) : "/home/huenqi/server.key";
+    NEFORCE_NODISCARD path benchmark_key_path() {
+        string pth = environment::get("NEXUSFORCE_BENCH_KEY");
+        return !pth.empty() ? path{pth} : path{"/home/huenqi/server.key"};
     }
 
     void run_server_benchmark(benchmark::State& state, const int64_t client_count, const int64_t payload_size,
@@ -707,7 +707,7 @@ namespace {
         state.counters["failures"] = benchmark::Counter(static_cast<double>(total_failures));
         state.counters["tls_reused"] = benchmark::Counter(static_cast<double>(reused_sessions));
         if (session_cache) {
-            const auto cache_stats = session_cache->stats();
+            const auto cache_stats = session_cache->get_stats();
             state.counters["tls_cache_hits"] = benchmark::Counter(static_cast<double>(cache_stats.hits));
             state.counters["tls_cache_misses"] = benchmark::Counter(static_cast<double>(cache_stats.misses));
             state.counters["tls_tickets_stored"] = benchmark::Counter(static_cast<double>(cache_stats.stored));

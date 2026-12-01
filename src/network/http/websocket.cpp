@@ -1468,7 +1468,7 @@ void websocket_session::start_event_driven() {
     const auto fd = socket_->native_handle();
 
     auto self = shared_from_this();
-    ctx_->add_fd(fd, epoll_event::in, [self](int f, epoll_event ev, error_code ec) {
+    ctx_->add_fd(fd, epoll_event::in, [self](native_socket_type f, epoll_event ev, error_code ec) {
         if ((ev & epoll_event::in) != epoll_event::none) {
             self->on_readable(f, ev, ec);
         }

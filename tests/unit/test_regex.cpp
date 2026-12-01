@@ -840,7 +840,7 @@ TEST_F(RegexApiTest, SplitTreatsAnyNewlineConvention) {
 }
 
 #ifndef NEFORCE_REGEX_CONFORMANCE_FILE
-#    define NEFORCE_REGEX_CONFORMANCE_FILE "tests/conformance/regex/cases.txt"
+#    define NEFORCE_REGEX_CONFORMANCE_FILE "tests/resource/regex_cases.txt"
 #endif
 
 namespace {
@@ -909,9 +909,9 @@ namespace {
 
         const char* const candidates[] = {
                 NEFORCE_REGEX_CONFORMANCE_FILE,
-                "tests/conformance/regex/cases.txt",
-                "../../../tests/conformance/regex/cases.txt",
-                "../../../../tests/conformance/regex/cases.txt",
+                "tests/resource/regex_cases.txt",
+                "../../../tests/resource/regex_cases.txt",
+                "../../../../tests/resource/regex_cases.txt",
         };
 
         for (const char* candidate: candidates) {

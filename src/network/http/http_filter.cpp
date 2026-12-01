@@ -61,10 +61,6 @@ void http_filter_chain::clear() noexcept {
     filters_.clear();
 }
 
-size_t http_filter_chain::size() const noexcept { return filters_.size(); }
-
-bool http_filter_chain::empty() const noexcept { return filters_.empty(); }
-
 void http_filter_chain::handle_exception(http_request& request, http_response& response, const exception& e) {
     if (exception_handler_) {
         exception_handler_(request, response, e);
@@ -123,8 +119,6 @@ void http_filter_chain::execute_post_filters(http_request& request, http_respons
         }
     }
 }
-
-void http_filter_chain::set_exception_handler(exception_handler_t handler) { exception_handler_ = move(handler); }
 
 void http_filter_chain::execute_filters(http_request& request, http_response& response) {
     for (const auto& entry: filters_) {

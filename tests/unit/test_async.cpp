@@ -27,7 +27,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/tuple.hpp>
 #include <NeForce/core/file/file.hpp>
-#include "async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -3221,7 +3221,7 @@ TEST(IoContextTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
     // and was dropped, leaving the kernel watching the first direction. Components
     // re-register the same fd once per direction (connect waits for writability, the
     // following read waits for readability), so the read callback never fired.
-    int fds[2] = {-1, -1};
+    native_socket_type fds[2] = {-1, -1};
     ASSERT_EQ(::pipe(fds), 0);
 
     reactor ctx;
@@ -3229,13 +3229,13 @@ TEST(IoContextTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
     int read_ready_calls = 0;
 
     // A pipe's read end is never writable, so the first direction is registered but inert.
-    ctx.add_fd(fds[0], epoll_event::out, [&](int, epoll_event, error_code) { ++write_ready_calls; });
+    ctx.add_fd(fds[0], epoll_event::out, [&](native_socket_type, epoll_event, error_code) { ++write_ready_calls; });
 
     const char payload = 'x';
     ASSERT_EQ(::write(fds[1], &payload, 1), 1);
 
     // Re-register the same fd for readability while a byte is already buffered.
-    ctx.add_fd(fds[0], epoll_event::in, [&](int, epoll_event, error_code) { ++read_ready_calls; });
+    ctx.add_fd(fds[0], epoll_event::in, [&](native_socket_type, epoll_event, error_code) { ++read_ready_calls; });
 
     for (int i = 0; i < 10 && read_ready_calls == 0; ++i) {
         ctx.run_one(50);
@@ -3841,7 +3841,7 @@ TEST(BufferTest, ScatterGatherRead) {
     bufs.push_back(memory_view<char>(buf2, 4));
     bufs.push_back(memory_view<char>(buf3, 8));
 
-    const auto total = neforce_test::run(ctx, async_read(stream, bufs));
+    const auto total = test::run(ctx, async_read(stream, bufs));
 
     ASSERT_TRUE(total);
     EXPECT_EQ(*total, 16u);
@@ -3859,7 +3859,7 @@ TEST(BufferTest, ScatterGatherWrite) {
     bufs.push_back(memory_view<const char>(d2.data(), d2.size()));
     bufs.push_back(memory_view<const char>(d3.data(), d3.size()));
 
-    const auto total = neforce_test::run(ctx, async_write(stream, bufs));
+    const auto total = test::run(ctx, async_write(stream, bufs));
 
     ASSERT_TRUE(total);
     EXPECT_EQ(*total, 11u);
@@ -3874,7 +3874,7 @@ TEST(BufferTest, DynamicBufferRead) {
     reactor ctx;
     dynamic_buffer buf;
 
-    const auto total = neforce_test::run(ctx, async_read(stream, buf, 18));
+    const auto total = test::run(ctx, async_read(stream, buf, 18));
 
     ASSERT_TRUE(total);
     EXPECT_EQ(*total, 18u);
@@ -3887,7 +3887,7 @@ TEST(BufferTest, EmptyScatterGather) {
     reactor ctx;
     mutable_buffers bufs;
 
-    const auto total = neforce_test::run(ctx, async_read(stream, bufs));
+    const auto total = test::run(ctx, async_read(stream, bufs));
     ASSERT_TRUE(total);
     EXPECT_EQ(*total, 0u);
 }
@@ -4846,7 +4846,7 @@ TEST(AsyncTimeoutTest, CompletesBeforeTimeoutRunsHandlerOnce) {
     reactor ctx;
     instant_stream stream;
 
-    const auto outcome = neforce_test::run(ctx, timeout(stream.async_read_some(memory_view<char>{}), milliseconds(50)));
+    const auto outcome = test::run(ctx, timeout(stream.async_read_some(memory_view<char>{}), milliseconds(50)));
     ASSERT_TRUE(outcome);
     ASSERT_TRUE(*outcome);
     EXPECT_EQ(**outcome, 7u);
@@ -4856,7 +4856,7 @@ TEST(AsyncTimeoutTest, TimesOutAndReportsTimedOut) {
     reactor ctx;
     stalled_stream stream;
 
-    const auto outcome = neforce_test::run(ctx, timeout(stream.async_read_some(memory_view<char>{}), milliseconds(5)));
+    const auto outcome = test::run(ctx, timeout(stream.async_read_some(memory_view<char>{}), milliseconds(5)));
     ASSERT_FALSE(outcome);
     EXPECT_EQ(outcome.error(), errc::timed_out);
 }

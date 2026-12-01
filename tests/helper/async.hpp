@@ -5,7 +5,8 @@
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/optional.hpp>
-namespace neforce_test {
+
+namespace test {
 
     using namespace neforce;
 

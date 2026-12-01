@@ -220,7 +220,7 @@ bool reactor::fire_expired_timer() {
         return false;
     }
 
-    timer_callback callback;
+    function<void()> callback;
     {
         lock<mutex> lk(timer_mutex_);
         const auto it = timer_callbacks_.find(expired[0].id);
@@ -242,7 +242,7 @@ void reactor::process_timers(const size_t max_count) {
     }
 }
 
-size_t reactor::schedule_timer(const uint64_t delay_ms, timer_callback handler) {
+size_t reactor::schedule_timer(const uint64_t delay_ms, function<void()> handler) {
     const auto deadline = steady_clock::now() + milliseconds(delay_ms);
     size_t id = 0;
     {
@@ -282,14 +282,14 @@ size_t reactor::drain_handlers(const size_t max_count) {
 
 bool reactor::running_in_this_thread() const noexcept { return current_reactor == this; }
 
-void reactor::post(handler_type handler) {
+void reactor::post(function<void()> handler) {
     outstanding_work_.fetch_add(1, memory_order_relaxed);
     external_queue_.push(move(handler));
     external_queue_count_.fetch_add(1, memory_order_relaxed);
     wake();
 }
 
-void reactor::dispatch(handler_type handler) {
+void reactor::dispatch(function<void()> handler) {
     if (running_.load(memory_order_acquire) != 0) {
         post(move(handler));
     } else {
@@ -870,7 +870,7 @@ size_t reactor::run_one(int timeout_ms) {
     // wait up to timeout_ms for ONE ready handler.
 #ifdef NEFORCE_PLATFORM_WINDOWS
     // Ensure monitor thread is running to translate WSA events -> IOCP completions.
-    // run() starts the monitor internally, but direct run_one() callers (e.g. dns_client)
+    // run() starts the monitor internally, but direct run_one() callers (e.g. dns_resolver)
     // also need it — start it lazily on first use.
     bool expected_monitor = false;
     if (monitor_->monitor_running_.compare_exchange_strong(expected_monitor, true, memory_order_acq_rel)) {
@@ -1316,7 +1316,7 @@ namespace {
 
 task<result<io_event>> reactor::async_wait(const native_socket_type handle, const io_event interest,
                                            cancellation_slot slot) {
-    co_return co_await reactor_wait_awaiter{this, handle, interest, _NEFORCE move(slot)};
+    co_return co_await reactor_wait_awaiter{this, handle, interest, move(slot)};
 }
 
 task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot slot) {
@@ -1325,7 +1325,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
         if ((request.type == io_request::kind::read || request.type == io_request::kind::write) && request.size == 0) {
             co_return 0;
         }
-        co_return co_await completion_awaiter{this, request, _NEFORCE move(slot)};
+        co_return co_await completion_awaiter{this, request, move(slot)};
     }
 #    endif
     switch (request.type) {

@@ -16,6 +16,7 @@
 #include <NeForce/network/http/http_client.hpp>
 
 using namespace neforce;
+using namespace neforce::dns;
 using namespace neforce::http;
 
 int main() {
@@ -23,8 +24,11 @@ int main() {
     http_client client(context);
 
     // 配置DNS服务器（中国大陆需使用国内DNS）
-    client.get_client().set_dns_server(
-            dns_client::config{.server = "114.114.114.114", .port = ports::dns, .timeout = milliseconds(5000)});
+    dns_resolver::config dns_config;
+    dns_config.server = "114.114.114.114";
+    dns_config.port = ports::dns;
+    dns_config.timeout = milliseconds(5000);
+    client.get_client().set_dns_server(dns_config);
 
     // ========== GET请求 ==========
     println("=== GET Request ===");

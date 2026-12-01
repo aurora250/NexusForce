@@ -102,8 +102,7 @@ struct io_request {
  * @class reactor
  * @brief 统一异步操作核心
  *
- * 合并 I/O 多路复用（epoll/IOCP）、定时器管理和工作投递。
- * 所有异步操作以此为调度目标，替代分散的 event_loop 和 thread_pool 实例。
+ * 合并 I/O 多路复用、定时器管理和工作投递。
  *
  * 使用示例：
  * @code
@@ -112,17 +111,16 @@ struct io_request {
  * ctx.schedule_timer(1000, [] { println("1 second later"); });
  * ctx.run(); // 驱动事件循环
  * @endcode
- *
- * @note 单线程 run() 时所有 handler 串行执行，无需加锁。多线程 run_pool() 时需串行。
  */
 class NEFORCE_API reactor {
 public:
-    /// @brief 通用 handler 类型
-    using handler_type = function<void()>;
-    /// @brief fd 事件回调，参数为 (fd, events, error_code)
-    using fd_callback = function<void(int fd, epoll_event events, error_code ec)>;
-    /// @brief 定时器到期回调
-    using timer_callback = function<void()>;
+    /**
+     * @brief 描述符事件回调
+     * @param fd socket 句柄
+     * @param events epoll 事件
+     * @param ec 错误码
+     */
+    using fd_callback = function<void(native_socket_type fd, epoll_event events, error_code ec)>;
 
     class executor;
     class work;
@@ -218,13 +216,13 @@ public:
      * @brief 将 handler 投递到队列末尾
      * @param handler 要执行的回调
      */
-    void post(handler_type handler);
+    void post(function<void()> handler);
 
     /**
      * @brief 若当前在 reactor 线程上则立即执行 handler，否则 post
      * @param handler 要执行的回调
      */
-    void dispatch(handler_type handler);
+    void dispatch(function<void()> handler);
 
     /**
      * @brief 登记一项未完成的异步操作
@@ -307,7 +305,7 @@ public:
      * @param handler 到期时执行的回调
      * @return 定时器 ID，可用于 cancel_timer()
      */
-    size_t schedule_timer(uint64_t delay_ms, timer_callback handler);
+    size_t schedule_timer(uint64_t delay_ms, function<void()> handler);
 
     /**
      * @brief 取消待执行的定时器
@@ -396,10 +394,10 @@ private:
     flat_unordered_map<native_socket_type, fd_info> fd_map_;       ///< fd 到注册信息映射
     mutable mutex fd_mutex_;                                       ///< fd_map_ 锁
     heap_timer timers_;                                            ///< 定时器最小堆
-    flat_unordered_map<uint64_t, timer_callback> timer_callbacks_; ///< 定时器 ID 到回调
+    flat_unordered_map<uint64_t, function<void()>> timer_callbacks_; ///< 定时器 ID 到回调
 
     mutable mutex timer_mutex_;                    ///< timer_callbacks_ 锁
-    lock_free_queue<handler_type> external_queue_; ///< 跨线程 post 的 handler 队列
+    lock_free_queue<function<void()>> external_queue_; ///< 跨线程 post 的 handler 队列
     atomic<size_t> external_queue_count_{0};       ///< post 计数器
 
     struct monitor;
@@ -455,7 +453,7 @@ public:
      * @return 接受返回 true
      */
     // NOLINTNEXTLINE(modernize-use-nodiscard)
-    bool execute(handler_type handler) const {
+    bool execute(function<void()> handler) const {
         ctx_->post(move(handler));
         return !ctx_->stopped();
     }
@@ -467,7 +465,7 @@ public:
      * @return 接受返回 true
      */
     // NOLINTNEXTLINE(modernize-use-nodiscard)
-    bool schedule_at(time_point<steady_clock> when, handler_type handler) const {
+    bool schedule_at(time_point<steady_clock> when, function<void()> handler) const {
         const auto now = steady_clock::now();
         int64_t ms = 0;
         if (when > now) {

@@ -2442,6 +2442,15 @@ public:
     NEFORCE_CONSTEXPR20 basic_string& trim() noexcept { return trim_left().trim_right(); }
 
     /**
+     * @brief 去除两侧空白字符
+     * @return 副本
+     */
+    NEFORCE_CONSTEXPR20 basic_string trim() const noexcept {
+        basic_string tmp{*this};
+        return tmp.trim_left().trim_right();
+    }
+
+    /**
      * @brief 根据谓词去除左侧字符
      * @tparam Pred 谓词类型
      * @param pred 谓词函数
@@ -2548,6 +2557,21 @@ public:
     }
 
     /**
+     * @brief 去除末尾的换行符
+     * @return 自身引用
+     */
+    NEFORCE_CONSTEXPR20 basic_string& chomp() noexcept { return trim_right_if(charset::ascii_newline()); }
+
+    /**
+     * @brief 去除末尾的换行符
+     * @return 副本
+     */
+    NEFORCE_CONSTEXPR20 basic_string chomp() const noexcept {
+        basic_string tmp{*this};
+        return tmp.chomp();
+    }
+
+    /**
      * @brief 分割字符串
      * @param delimiters 分隔符集合
      * @param skip_empty 是否跳过空字符串
@@ -2631,6 +2655,24 @@ public:
         }
 
         return tokens;
+    }
+
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 vector<basic_string> split(const char delimiter,
+                                                                     const bool skip_empty = true) const {
+        return split(charset::from_char(delimiter), skip_empty);
+    }
+
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 vector<basic_string> split_line(const bool skip_empty = true) const {
+        vector<basic_string> lines = split(charset::from_char('\n'), false);
+        vector<basic_string> result;
+        result.reserve(lines.size());
+        for (auto& line: lines) {
+            line.chomp();
+            if (!skip_empty || !line.empty()) {
+                result.emplace_back(move(line));
+            }
+        }
+        return result;
     }
 
     /**

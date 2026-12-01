@@ -5,9 +5,9 @@
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #include <NeForce/network/udp_socket.hpp>
-#include "utils.hpp"
+#include "../helper/utils.hpp"
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
-#include "../unit/async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -134,6 +134,10 @@ TEST_F(TcpEchoIntegration, ConnectToUnreachableHost) {
         connected = client.connect(*addr, milliseconds(1000));
     } catch (const socket_exception& /* ignore */) {
         // ignore
+    }
+    if (connected) {
+        client.close();
+        GTEST_SKIP() << "TEST-NET-1 is intercepted/reachable in this environment";
     }
     EXPECT_FALSE(connected);
     client.close();
@@ -550,17 +554,17 @@ TEST_F(AsyncSocketIntegration, ConnectWriteReadUseFuture) {
     auto endpoint = ip_address::parse("127.0.0.1", test_port);
     ASSERT_TRUE(endpoint.has_value());
 
-    const auto connected = neforce_test::run(ctx_, sock.async_connect(*endpoint), seconds(5));
+    const auto connected = test::run(ctx_, sock.async_connect(*endpoint), seconds(5));
     ASSERT_TRUE(connected);
     EXPECT_TRUE(sock.is_open());
 
     const string msg = "hello_async_test";
-    const auto written = neforce_test::run(ctx_, async_write(sock, {msg.data(), msg.size()}), seconds(5));
+    const auto written = test::run(ctx_, async_write(sock, {msg.data(), msg.size()}), seconds(5));
     ASSERT_TRUE(written);
     EXPECT_EQ(*written, msg.size());
 
     char buf[256] = {};
-    const auto read_n = neforce_test::run(ctx_, sock.async_read_some({buf, sizeof(buf)}), seconds(5));
+    const auto read_n = test::run(ctx_, sock.async_read_some({buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(read_n);
     EXPECT_EQ(*read_n, msg.size());
     EXPECT_EQ(string_view(buf, *read_n), msg.view());
@@ -603,16 +607,16 @@ TEST_F(AsyncSocketIntegration, ConnectWriteReadLambda) {
     auto endpoint = ip_address::parse("127.0.0.1", test_port);
     ASSERT_TRUE(endpoint.has_value());
 
-    const auto connected = neforce_test::run(ctx_, sock.async_connect(*endpoint), seconds(5));
+    const auto connected = test::run(ctx_, sock.async_connect(*endpoint), seconds(5));
     ASSERT_TRUE(connected) << connected.error().message().data();
 
     const string msg = "lambda_test_msg";
-    const auto written = neforce_test::run(ctx_, async_write(sock, {msg.data(), msg.size()}), seconds(5));
+    const auto written = test::run(ctx_, async_write(sock, {msg.data(), msg.size()}), seconds(5));
     ASSERT_TRUE(written) << written.error().message().data();
     EXPECT_EQ(*written, msg.size());
 
     char buf[256] = {};
-    const auto read_n = neforce_test::run(ctx_, sock.async_read_some({buf, sizeof(buf)}), seconds(5));
+    const auto read_n = test::run(ctx_, sock.async_read_some({buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(read_n) << read_n.error().message().data();
     EXPECT_EQ(*read_n, msg.size());
     EXPECT_EQ(string_view(buf, *read_n), msg.view());
@@ -741,11 +745,11 @@ TEST_F(AsyncSocketIntegration, AsyncStreamPolymorphicDispatch) {
     const char msg[] = "polymorphic_test";
     char buf[256] = {};
 
-    const auto written = neforce_test::run(ctx_, async_write(io, {msg, sizeof(msg)}), seconds(5));
+    const auto written = test::run(ctx_, async_write(io, {msg, sizeof(msg)}), seconds(5));
     ASSERT_TRUE(written);
     EXPECT_EQ(*written, sizeof(msg));
 
-    const auto n = neforce_test::run(ctx_, async_read(io, {buf, sizeof(buf)}), seconds(5));
+    const auto n = test::run(ctx_, async_read(io, {buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(n);
     EXPECT_EQ(*n, sizeof(msg));
 
@@ -789,11 +793,11 @@ TEST_F(AsyncSocketIntegration, ForwardingAliasSendReceive) {
     const char msg[] = "alias_forwards_correctly";
     char buf[256] = {};
 
-    const auto written = neforce_test::run(ctx_, async_write(sock, {msg, sizeof(msg)}), seconds(5));
+    const auto written = test::run(ctx_, async_write(sock, {msg, sizeof(msg)}), seconds(5));
     ASSERT_TRUE(written);
     EXPECT_EQ(*written, sizeof(msg));
 
-    const auto n = neforce_test::run(ctx_, sock.async_read_some({buf, sizeof(buf)}), seconds(5));
+    const auto n = test::run(ctx_, sock.async_read_some({buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(n);
     EXPECT_EQ(*n, sizeof(msg));
 
@@ -833,16 +837,16 @@ TEST_F(AsyncSocketIntegration, TcpClientAsyncConnectWriteRead) {
     auto endpoint = ip_address::parse("127.0.0.1", test_port);
     ASSERT_TRUE(endpoint.has_value());
 
-    const auto connected = neforce_test::run(ctx_, client.async_connect(*endpoint), seconds(5));
+    const auto connected = test::run(ctx_, client.async_connect(*endpoint), seconds(5));
     ASSERT_TRUE(connected) << connected.error().message().data();
     EXPECT_TRUE(client.is_connected());
 
     const string msg = "tcp_client_async_echo";
-    const auto written = neforce_test::run(ctx_, client.async_write_some({msg.data(), msg.size()}), seconds(5));
+    const auto written = test::run(ctx_, client.async_write_some({msg.data(), msg.size()}), seconds(5));
     ASSERT_TRUE(written) << written.error().message().data();
 
     char buf[256] = {};
-    const auto read_n = neforce_test::run(ctx_, client.async_read_some({buf, sizeof(buf)}), seconds(5));
+    const auto read_n = test::run(ctx_, client.async_read_some({buf, sizeof(buf)}), seconds(5));
     ASSERT_TRUE(read_n) << read_n.error().message().data();
     EXPECT_EQ(*read_n, msg.size());
     EXPECT_EQ(string_view(buf, *read_n), msg);
@@ -885,7 +889,7 @@ TEST_F(AsyncSocketIntegration, TcpClientAsyncConnectRefusedPort) {
     }
 
     tcp_client client(ctx_);
-    const auto outcome = neforce_test::run(ctx_, client.async_connect(*endpoint), seconds(5));
+    const auto outcome = test::run(ctx_, client.async_connect(*endpoint), seconds(5));
     if (outcome) {
         // The freed dynamic port was grabbed by another process between the refusal
         // probe and the async connect; treat it as an environment race, not a failure.
@@ -901,11 +905,11 @@ TEST_F(AsyncSocketIntegration, TcpClientAsyncIoNotConnected) {
     tcp_client client(ctx_);
     char buf[8];
 
-    const auto read = neforce_test::run(ctx_, client.async_read_some({buf, sizeof(buf)}));
+    const auto read = test::run(ctx_, client.async_read_some({buf, sizeof(buf)}));
     EXPECT_FALSE(read);
     EXPECT_TRUE(read.error());
 
-    const auto write = neforce_test::run(ctx_, client.async_write_some({"x", 1}));
+    const auto write = test::run(ctx_, client.async_write_some({"x", 1}));
     EXPECT_FALSE(write);
     EXPECT_TRUE(write.error());
 }
@@ -938,7 +942,7 @@ TEST_F(AsyncSocketIntegration, TcpClientAsyncConnectCompletes) {
     auto endpoint = ip_address::parse("127.0.0.1", test_port);
     ASSERT_TRUE(endpoint.has_value());
 
-    const auto connected = neforce_test::run(ctx_, client.async_connect(*endpoint), seconds(5));
+    const auto connected = test::run(ctx_, client.async_connect(*endpoint), seconds(5));
     ASSERT_TRUE(connected);
     EXPECT_TRUE(client.is_connected());
 

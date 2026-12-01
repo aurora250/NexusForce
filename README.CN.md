@@ -286,7 +286,7 @@ HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](benchm
 - **HTTP 客户端** - `http_client` scheme 感知模式（https 自动 SSL），请求/响应处理，连接复用 + 重试退避
 - **TCP/UDP 套接字** - 高性能网络通信 `tcp_socket` / `udp_socket`，提供无上下文参数的协程操作
 - **SSL/TLS** - 加密网络传输 `ssl_context` / `ssl_stream`，SNI 多证书管理 `sni_manager`，ALPN 协议协商
-- **`dns_client`** - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API（回调/取消槽/future/awaitable）
+- **`dns_resolver`** - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API
 - **`reactor`** - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型
 - **`async_filter`** - 异步 pre/post 过滤链框架
 - **`byte_cursor`** - 无拷贝字节级协议解析游标，带边界检查与位级缓冲

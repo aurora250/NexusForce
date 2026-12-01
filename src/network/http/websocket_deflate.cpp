@@ -359,12 +359,16 @@ void websocket_deflate::reset_context() {
 string websocket_deflate::process(const string_view data, const bool is_final) {
     string output;
     const result result = process(data, is_final, 0, output);
+#ifdef NEFORCE_SUPPORT_ZLIB
     if (result == result::output_too_large) {
         NEFORCE_THROW_EXCEPTION(zlib_exception("WebSocket deflate output exceeds limit"));
     }
     if (result == result::invalid_input) {
         NEFORCE_THROW_EXCEPTION(zlib_exception("WebSocket deflate stream error"));
     }
+#else
+    ignore = result;
+#endif
     return output;
 }
 

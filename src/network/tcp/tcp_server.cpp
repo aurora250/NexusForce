@@ -44,7 +44,7 @@ void tcp_server_base::accept_loop() {
                 continue;
             }
 
-            client_handler_t handler;
+            client_handler handler;
             {
                 shared_lock<shared_mutex> lock(handler_mutex_);
                 handler = client_handler_;
@@ -82,6 +82,17 @@ void tcp_server_base::accept_loop() {
     }
 }
 
+void tcp_server_base::handle_client(unique_ptr<tcp_socket> client) {
+    if (likely(static_cast<bool>(client_handler_))) {
+        client_handler_(move(client));
+    }
+}
+
+bool tcp_server_base::prepare_client(tcp_socket& client) {
+    static_cast<void>(client);
+    return true;
+}
+
 tcp_server_base::tcp_server_base(const ports port, reactor& ctx, const size_t worker_count) :
 ctx_(ctx),
 port_(port),
@@ -91,7 +102,9 @@ worker_count_(worker_count == 0 ? processors : worker_count) {
     }
 }
 
-bool tcp_server_base::set_client_handler(client_handler_t handler) {
+tcp_server_base::~tcp_server_base() { stop(); }
+
+bool tcp_server_base::set_client_handler(client_handler handler) {
     unique_lock<shared_mutex> lock(handler_mutex_);
     if (running_) {
         return false;
@@ -100,7 +113,7 @@ bool tcp_server_base::set_client_handler(client_handler_t handler) {
     return true;
 }
 
-bool tcp_server_base::set_exception_handler(exception_handler_t handler) {
+bool tcp_server_base::set_exception_handler(exception_handler handler) {
     unique_lock<shared_mutex> lock(handler_mutex_);
     if (running_) {
         return false;
@@ -182,6 +195,10 @@ void tcp_server_base::stop() {
     }
 }
 
+bool tcp_server_base::is_running() const noexcept { return running_; }
+
+ports tcp_server_base::port() const noexcept { return port_; }
+
 void tcp_server::create_acceptor(const ip_address& endpoint, int backlog) {
     auto acc = make_unique<tcp_acceptor>();
     acc->open(endpoint, backlog);
@@ -208,7 +225,7 @@ ssl_server::ssl_server(const ports port, reactor& ctx, const size_t worker_count
 tcp_server_base(port, ctx, worker_count),
 ssl_ctx_(ssl_method::tls_server) {}
 
-bool ssl_server::load_certificate(const string& cert_file, const string& key_file) {
+bool ssl_server::load_certificate(const path& cert_file, const path& key_file) {
     if (is_running()) {
         return false;
     }
@@ -227,6 +244,10 @@ void ssl_server::set_ssl_context(ssl_context ctx) {
     }
     ssl_ctx_ = move(ctx);
 }
+
+ssl_context& ssl_server::get_ssl_context() noexcept { return ssl_ctx_; }
+
+const ssl_context& ssl_server::get_ssl_context() const noexcept { return ssl_ctx_; }
 
 bool ssl_server::start(const int backlog) noexcept {
     if (!ssl_ctx_.is_valid() || !ssl_ctx_.has_certificate()) {

@@ -1,6 +1,7 @@
 #include <NeForce/core/memory/byte_cursor.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/http/http2_connection.hpp>
+#include <NeForce/network/ssl/ssl_socket.hpp>
 #include <algorithm>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -95,7 +96,7 @@ void http2_connection::start() {
         auto weak_self = weak_from_this();
         ctx_->add_fd(
                 socket_->native_handle(), epoll_event::in,
-                [weak_self](int, epoll_event, error_code) {
+                [weak_self](native_socket_type, epoll_event, error_code) {
                     const auto self = weak_self.lock();
                     if (!self || self->closed_) {
                         return;
@@ -134,6 +135,10 @@ void http2_connection::on_readable(native_socket_type /*fd*/, epoll_event /*even
     byte_t buffer[16384];
     const ssize_t received = socket_->receive(memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)));
     if (received <= 0) {
+        const auto* ssl = dynamic_cast<ssl_socket*>(socket_.get());
+        if (received == 0 && ssl != nullptr && ssl->read_would_block()) {
+            return;
+        }
         lock<recursive_mutex> lk(stream_mutex_);
         close_connection(received == 0 ? http2_error::no_error : http2_error::internal_error);
         return;

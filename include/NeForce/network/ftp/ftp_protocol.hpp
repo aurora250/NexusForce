@@ -10,7 +10,7 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 NEFORCE_ERROR_BUILD_NETWORK_CLASS(ftp_exception, "FTP Operation Failed.")
 
-class NEFORCE_API ftp_protocol : public ip_socket {
+class NEFORCE_API ftp_socket : public ip_socket {
 public:
     enum class transfer_mode {
         ascii,
@@ -56,16 +56,16 @@ protected:
     size_t buffer_pos_ = 0;
     size_t buffer_size_ = 0;
 
-    ftp_protocol() = default;
+    ftp_socket() = default;
 
-    ftp_protocol(ftp_protocol&& other) noexcept;
-    ftp_protocol& operator=(ftp_protocol&& other) noexcept;
+    ftp_socket(ftp_socket&& other) noexcept;
+    ftp_socket& operator=(ftp_socket&& other) noexcept;
 
-    explicit ftp_protocol(native_socket_type fd) :
+    explicit ftp_socket(native_socket_type fd) :
     ip_socket(fd) {}
 
 public:
-    ~ftp_protocol() override = default;
+    ~ftp_socket() override = default;
 
 protected:
     ssize_t ctrl_send(const char* data, size_t len);

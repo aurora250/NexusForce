@@ -4,7 +4,7 @@ NEFORCE_BEGIN_NAMESPACE__
 
 void tcp_client_base::ensure_dns() const {
     if (!dns_) {
-        dns_ = make_unique<dns_client>(dns_config_, *dns_ctx_, dns_use_tcp_);
+        dns_ = make_unique<dns::dns_resolver>(dns_config_, *dns_ctx_, dns_use_tcp_);
     }
 }
 
@@ -92,6 +92,8 @@ void tcp_client_base::set_connect_timeout(const milliseconds timeout) {
     connect_timeout_ = timeout;
 }
 
+milliseconds tcp_client_base::connect_timeout() const noexcept { return connect_timeout_; }
+
 void tcp_client_base::set_send_timeout(const milliseconds timeout) {
     if (timeout <= milliseconds(0)) {
         NEFORCE_THROW_EXCEPTION(value_exception("Send timeout must be positive"));
@@ -99,12 +101,16 @@ void tcp_client_base::set_send_timeout(const milliseconds timeout) {
     send_timeout_ = timeout;
 }
 
+milliseconds tcp_client_base::send_timeout() const noexcept { return send_timeout_; }
+
 void tcp_client_base::set_recv_timeout(const milliseconds timeout) {
     if (timeout <= milliseconds(0)) {
         NEFORCE_THROW_EXCEPTION(value_exception("Receive timeout must be positive"));
     }
     recv_timeout_ = timeout;
 }
+
+milliseconds tcp_client_base::recv_timeout() const noexcept { return recv_timeout_; }
 
 void tcp_client_base::set_auto_reconnect(const bool enable, const int max_attempts) {
     if (max_attempts <= 0) {
@@ -114,12 +120,36 @@ void tcp_client_base::set_auto_reconnect(const bool enable, const int max_attemp
     reconnect_attempts_ = max_attempts;
 }
 
+bool tcp_client_base::is_auto_reconnect() const noexcept { return auto_reconnect_; }
+
+int tcp_client_base::reconnect_attempts() const noexcept { return reconnect_attempts_; }
+
+int tcp_client_base::current_reconnect_attempt() const noexcept { return current_reconnect_attempt_; }
+
 void tcp_client_base::set_reconnect_delay(const milliseconds delay) {
     if (delay < milliseconds(0)) {
         NEFORCE_THROW_EXCEPTION(value_exception("Reconnect delay cannot be negative"));
     }
     reconnect_delay_ = delay;
 }
+
+milliseconds tcp_client_base::reconnect_delay() const noexcept { return reconnect_delay_; }
+
+void tcp_client_base::set_prefer_ipv6(bool prefer) noexcept { prefer_ipv6_ = prefer; }
+
+bool tcp_client_base::prefer_ipv6() const noexcept { return prefer_ipv6_; }
+
+void tcp_client_base::set_dns_server(dns::dns_resolver::config cfg) {
+    dns_config_ = move(cfg);
+    ensure_dns();
+    dns_->set_config(dns_config_);
+}
+
+void tcp_client_base::set_exception_handler(exception_handler handler) { exception_handler_ = move(handler); }
+
+void tcp_client_base::set_connect_callback(connect_callback callback) { connect_callback_ = move(callback); }
+
+void tcp_client_base::set_disconnect_callback(disconnect_callback callback) { disconnect_callback_ = move(callback); }
 
 bool tcp_client_base::connect(const string& host, ports port) {
     if (host.empty()) {
@@ -231,6 +261,22 @@ void tcp_client_base::close_connection() noexcept {
     connected_port_ = ports::undef;
 }
 
+void tcp_client_base::handle_exception(const exception& e) const {
+    if (exception_handler_) {
+        exception_handler_(e);
+    }
+}
+
+tcp_client_base::tcp_client_base(reactor& ctx) :
+    dns_ctx_(&ctx) {}
+
+tcp_client_base::tcp_client_base(dns::dns_resolver::config cfg, reactor& ctx, bool use_tcp) :
+    dns_ctx_(&ctx),
+    dns_config_(move(cfg)),
+    dns_use_tcp_(use_tcp) {}
+
+tcp_client_base::~tcp_client_base() { close_connection(); }
+
 void tcp_client_base::disconnect() noexcept {
     if (!socket_) {
         return;
@@ -296,6 +342,8 @@ bool tcp_client_base::send_all(const void* data, size_t length) {
     }
     return true;
 }
+
+bool tcp_client_base::send_all(string_view data) { return send_all(data.data(), data.size()); }
 
 ssize_t tcp_client_base::receive(void* buffer, size_t length) {
     if (buffer == nullptr && length > 0) {
@@ -438,6 +486,8 @@ optional<string> tcp_client_base::receive_line(size_t max_length) {
     }
 }
 
+bool tcp_client_base::is_connected() const noexcept { return socket_ && socket_->is_open(); }
+
 tcp_socket& tcp_client_base::socket() {
     if (!socket_) {
         NEFORCE_THROW_EXCEPTION(value_exception("Socket is not connected"));
@@ -450,6 +500,16 @@ const tcp_socket& tcp_client_base::socket() const {
         NEFORCE_THROW_EXCEPTION(value_exception("Socket is not connected"));
     }
     return *socket_;
+}
+
+dns::dns_resolver& tcp_client_base::get_dns_resolver() {
+    ensure_dns();
+    return *dns_;
+}
+
+const dns::dns_resolver& tcp_client_base::get_dns_resolver() const {
+    ensure_dns();
+    return *dns_;
 }
 
 bool tcp_client_base::upgrade_to_ssl(ssl_context ctx, const string& hostname, const bool verify_peer) {
@@ -466,7 +526,7 @@ bool tcp_client_base::upgrade_to_ssl(ssl_context ctx, const string& hostname, co
     try {
         ctx.set_verify_mode(verify_peer ? ssl_verify::peer : ssl_verify::none);
 
-        auto ssl = make_unique<ssl_socket>(_NEFORCE move(*socket_));
+        auto ssl = make_unique<ssl_socket>(move(*socket_));
         if (receive_timeout.has_value()) {
             ssl->set_receive_timeout(receive_timeout.value());
         }
@@ -475,13 +535,21 @@ bool tcp_client_base::upgrade_to_ssl(ssl_context ctx, const string& hostname, co
         }
         ssl->set_tcp_nodelay(true);
         ssl->init_client_ssl(ctx, hostname);
-        socket_ = _NEFORCE move(ssl);
+        socket_ = move(ssl);
         return true;
     } catch (const exception&) {
         socket_.reset();
         return false;
     }
 }
+
+bool tcp_client_base::is_reconnecting() const noexcept { return is_reconnecting_; }
+
+const string& tcp_client_base::connected_host() const noexcept { return connected_host_; }
+
+ports tcp_client_base::connected_port() const noexcept { return connected_port_; }
+
+unique_ptr<tcp_socket> ssl_client::create_socket() { return make_unique<ssl_socket>(); }
 
 bool ssl_client::post_connect() {
     if (!ssl_ctx_) {
@@ -508,7 +576,7 @@ bool ssl_client::post_connect() {
 
         if (verify_peer_) {
             // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
-            if (!static_cast<ssl_socket*>(socket_.get())->ssl().verify_peer()) {
+            if (!static_cast<ssl_socket*>(socket_.get())->get_ssl_stream().verify_peer()) {
                 handle_exception(ssl_exception("Peer certificate verification failed"));
                 return false;
             }
@@ -521,6 +589,8 @@ bool ssl_client::post_connect() {
         return false;
     }
 }
+
+unique_ptr<tcp_socket> tcp_client::create_socket() { return make_unique<tcp_socket>(); }
 
 ssl_client::ssl_client(reactor& ioc, ssl_context ctx) :
 tcp_client_base(ioc),
@@ -559,6 +629,8 @@ void ssl_client::set_verify_peer(bool verify) {
     }
 }
 
+bool ssl_client::get_verify_peer() const noexcept { return verify_peer_; }
+
 void ssl_client::set_sni_hostname(string hostname) {
     if (is_connected()) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("Cannot set SNI hostname while connected"));
@@ -566,23 +638,25 @@ void ssl_client::set_sni_hostname(string hostname) {
     sni_hostname_ = move(hostname);
 }
 
-bool ssl_client::load_ca_file(const string& ca_file) {
+const string& ssl_client::sni_hostname() const noexcept { return sni_hostname_; }
+
+bool ssl_client::load_ca_file(const path& ca_file) {
     if (!ssl_ctx_) {
         ssl_ctx_ = ssl_context(ssl_method::tls_client);
         ssl_ctx_->set_verify_mode(verify_peer_ ? ssl_verify::peer : ssl_verify::none);
     }
-    return ssl_ctx_->load_verify_locations(ca_file, "");
+    return ssl_ctx_->load_verify_locations(ca_file, path{});
 }
 
-bool ssl_client::load_ca_path(const string& ca_path) {
+bool ssl_client::load_ca_path(const path& ca_path) {
     if (!ssl_ctx_) {
         ssl_ctx_ = ssl_context(ssl_method::tls_client);
         ssl_ctx_->set_verify_mode(verify_peer_ ? ssl_verify::peer : ssl_verify::none);
     }
-    return ssl_ctx_->load_verify_locations("", ca_path);
+    return ssl_ctx_->load_verify_locations(path{}, ca_path);
 }
 
-NEFORCE_NODISCARD string ssl_client::peer_certificate_info() const {
+string ssl_client::peer_certificate_info() const {
     if (!is_connected() || !ssl_initialized_) {
         return "";
     }
@@ -590,23 +664,29 @@ NEFORCE_NODISCARD string ssl_client::peer_certificate_info() const {
     return static_cast<const ssl_socket*>(socket_.get())->peer_certificate_info();
 }
 
-NEFORCE_NODISCARD string ssl_client::cipher_name() const {
+string ssl_client::cipher_name() const {
     if (!is_connected() || !ssl_initialized_) {
         return "";
     }
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
-    return static_cast<const ssl_socket*>(socket_.get())->ssl().cipher_name();
+    return static_cast<const ssl_socket*>(socket_.get())->get_ssl_stream().cipher_name();
 }
 
-NEFORCE_NODISCARD string ssl_client::protocol_version() const {
+string ssl_client::protocol_version() const {
     if (!is_connected() || !ssl_initialized_) {
         return "";
     }
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
-    return static_cast<const ssl_socket*>(socket_.get())->ssl().version();
+    return static_cast<const ssl_socket*>(socket_.get())->get_ssl_stream().version();
 }
 
-ssl_socket& ssl_client::ssl_socket_ref() {
+bool ssl_client::has_ssl_context() const noexcept { return ssl_ctx_.has_value() && ssl_ctx_->is_valid(); }
+
+bool ssl_client::is_ssl_initialized() const noexcept { return ssl_initialized_; }
+
+void ssl_client::set_session_cache(shared_ptr<ssl_session_cache> cache) { session_cache_ = move(cache); }
+
+ssl_socket& ssl_client::get_ssl_socket() {
     if (!socket_ || !ssl_initialized_) {
         NEFORCE_THROW_EXCEPTION(value_exception("SSL socket is not available"));
     }
@@ -614,7 +694,7 @@ ssl_socket& ssl_client::ssl_socket_ref() {
     return *static_cast<ssl_socket*>(socket_.get());
 }
 
-const ssl_socket& ssl_client::ssl_socket_ref() const {
+const ssl_socket& ssl_client::get_ssl_socket() const {
     if (!socket_ || !ssl_initialized_) {
         NEFORCE_THROW_EXCEPTION(value_exception("SSL socket is not available"));
     }
@@ -685,11 +765,11 @@ void ssl_client::cache_session() {
     if (ssl_sock == nullptr || !ssl_sock->is_ssl()) {
         return;
     }
-    if (!ssl_sock->ssl().session_resumable()) {
+    if (!ssl_sock->get_ssl_stream().session_resumable()) {
         return;
     }
     const string& hostname = sni_hostname_.empty() ? connected_host() : sni_hostname_;
-    if (void* session = ssl_sock->ssl().export_session()) {
+    if (void* session = ssl_sock->get_ssl_stream().export_session()) {
         session_cache_->store(hostname, connected_port(), session);
     }
 }
@@ -716,7 +796,7 @@ task<result<void>> ssl_client::async_post_connect(tcp_socket* sock) {
     if (!handshake) {
         co_return unexpected(handshake.error());
     }
-    if (verify_peer_ && !ssl_sock->ssl().verify_peer()) {
+    if (verify_peer_ && !ssl_sock->get_ssl_stream().verify_peer()) {
         co_return unexpected(make_error_code(errc::permission_denied));
     }
     ssl_initialized_ = true;

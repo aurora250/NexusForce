@@ -69,13 +69,10 @@ public:
     void close() noexcept;
 
     /**
-     * @brief 解析IP地址对应的MAC地址
-     * @param target 目标IPv4地址
-     * @param timeout 超时时间（毫秒），默认1000ms
-     * @return 成功返回MAC地址，失败返回none
-     *
-     * 发送ARP请求并等待ARP应答，获取目标IP的MAC地址。
-     * 如果超时未收到应答，返回none。
+     * @brief 解析 IP 地址对应的 MAC 地址
+     * @param target 目标 IPv4 地址
+     * @param timeout 超时时间，默认 1000ms
+     * @return MAC 地址
      */
     optional<mac_address> resolve(const ip_address& target, milliseconds timeout = milliseconds(1000));
 };

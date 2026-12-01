@@ -3,9 +3,9 @@
 
 /**
  * @file socket_base.hpp
- * @brief Socket基础类实现
+ * @brief Socket 基础类实现
  *
- * 此文件提供了Socket基础类。
+ * 此文件提供了 Socket 基础类。
  */
 
 #include "NeForce/core/time/duration.hpp"
@@ -26,15 +26,15 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @struct socket_exception
- * @brief Socket操作异常类
+ * @brief Socket 操作异常类
  *
- * Socket操作失败时抛出的异常，封装了系统错误码。
+ * Socket 操作失败时抛出的异常，封装了系统错误码。
  */
 struct socket_exception final : network_exception {
     /**
      * @brief 检查错误码是否表示操作会阻塞
      * @param error 错误码
-     * @return 是会阻塞返回true
+     * @return 是会阻塞返回 true
      */
     static bool NEFORCE_API is_would_block(int error) noexcept;
 
@@ -68,20 +68,16 @@ struct socket_exception final : network_exception {
 
 /**
  * @class socket_base
- * @brief Socket基础类
- *
- * 提供跨平台的socket基础操作，是所有socket类的基类。
- * 支持移动语义，不支持拷贝。
+ * @brief Socket 基础类
  *
  * 主要功能：
- * - Socket创建和关闭
+ * - Socket 创建和关闭
  * - 阻塞/非阻塞模式设置
- * - Socket选项配置（地址重用、端口重用、TCP_NODELAY、KeepAlive等）
+ * - 地址重用、端口重用、TCP_NODELAY、KeepAlive
  * - 收发缓冲区大小设置
  * - 超时设置
  * - 本地/远程端点查询
  * - 绑定和监听
- * - 移动语义支持
  */
 class NEFORCE_API socket_base {
 public:
@@ -96,13 +92,13 @@ public:
         fin_wait1 = 4,
         fin_wait2 = 5,
         time_wait = 6,
-        closed = 7, ///< 连接关闭 / Linux 的 CLOSE
+        closed = 7, ///< 连接关闭 / (Linux CLOSE)
         close_wait = 8,
         last_ack = 9,
         listen = 10,
         closing = 11,
-        new_syn_recv = 12, ///< Linux 特有
-        delete_tcb = 13,   ///< Windows 特有
+        new_syn_recv = 12, ///< (Linux)
+        delete_tcb = 13,   ///< (Windows)
         unconnected = 14,  ///< UDP 未连接状态
     };
 
@@ -115,24 +111,23 @@ public:
      * @brief socket 类型枚举
      */
     enum class type : int32_t {
-        stream = SOCK_STREAM,       ///< 流式套接字（TCP）
-        dgram = SOCK_DGRAM,         ///< 数据报套接字（UDP）
+        stream = SOCK_STREAM,       ///< 流式套接字 TCP
+        dgram = SOCK_DGRAM,         ///< 数据报套接字 UDP
         raw = SOCK_RAW,             ///< 原始套接字
         rdm = SOCK_RDM,             ///< 可靠数据报套接字
-        seqpacket = SOCK_SEQPACKET, ///< 有序分组套接字（SCTP）
-#if defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)
-        cloexec = SOCK_CLOEXEC,   ///< 执行时关闭标志
-        nonblock = SOCK_NONBLOCK, ///< 非阻塞标志
-#endif
-#ifdef NEFORCE_PLATFORM_LINUX
-        dccp = SOCK_DCCP, ///< 数据报拥塞控制协议（DCCP）
-#endif
+        seqpacket = SOCK_SEQPACKET, ///< 有序分组套接字 SCTP
+    };
+
+    /**
+     * @brief socket 选项层级
+     */
+    enum class level : int32_t {
+        socket = SOL_SOCKET,
+        tcp = IPPROTO_TCP
     };
 
     /**
      * @brief socket 协议枚举
-     *
-     * 封装了底层协议标识常量，用于指定套接字使用的网络协议类型。
      */
     enum class protocol : int32_t {
         auto_ = 0,           ///< 自动选择协议
@@ -143,18 +138,6 @@ public:
         raw = IPPROTO_RAW,   ///< 原始 IP 数据包
         esp = IPPROTO_ESP,   ///< IPsec 封装安全载荷
         ah = IPPROTO_AH,     ///< IPsec 认证头
-#if defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)
-        dccp = IPPROTO_DCCP, ///< 数据报拥塞控制协议
-#endif
-#ifdef NEFORCE_PLATFORM_LINUX
-        ip = ETH_P_IP,       ///< IPv4 以太网帧类型
-        arp = ETH_P_ARP,     ///< 地址解析协议帧类型
-        ipv6 = ETH_P_IPV6,   ///< IPv6 以太网帧类型
-        lat = ETH_P_LAT,     ///< 局域传输协议
-        vlan = ETH_P_8021Q,  ///< IEEE 802.1Q VLAN 标签帧
-        lldp = ETH_P_LLDP,   ///< 链路层发现协议
-        mpls = ETH_P_MPLS_UC ///< 多协议标签交换单播
-#endif
     };
 
     /**
@@ -175,67 +158,46 @@ public:
     };
 
 protected:
-    native_socket_type fd_ = invalid_socket; ///< Socket句柄
+    native_socket_type fd_ = invalid_socket; ///< Socket 句柄
     bool nonblocking_{false};                ///< 非阻塞模式状态跟踪
 
 public:
-    /**
-     * @brief 默认构造函数
-     */
     socket_base();
-
-    /**
-     * @brief 从原生句柄构造
-     * @param fd 原生socket句柄
-     */
-    explicit socket_base(const native_socket_type fd) noexcept :
-    fd_(fd) {}
+    virtual ~socket_base();
 
     socket_base(const socket_base&) = delete;
     socket_base& operator=(const socket_base&) = delete;
-
-    /**
-     * @brief 移动构造函数
-     * @param other 源对象
-     */
-    socket_base(socket_base&& other) noexcept :
-    fd_(exchange(other.fd_, invalid_socket)),
-    nonblocking_(exchange(other.nonblocking_, false)) {}
-
-    /**
-     * @brief 移动赋值运算符
-     * @param other 源对象
-     * @return 自身引用
-     */
+    socket_base(socket_base&& other) noexcept;
     socket_base& operator=(socket_base&& other) noexcept;
 
     /**
-     * @brief 析构函数
+     * @brief 从原生句柄构造
+     * @param fd 原生 socket 句柄
      */
-    virtual ~socket_base() { socket_base::close(); }
+    explicit socket_base(native_socket_type fd) noexcept;
 
     /**
      * @brief 获取原生句柄
-     * @return 原生socket句柄
+     * @return 原生 socket 句柄
      */
-    NEFORCE_NODISCARD native_socket_type native_handle() const noexcept { return fd_; }
+    NEFORCE_NODISCARD native_socket_type native_handle() const noexcept;
 
     /**
-     * @brief 检查socket是否已打开
-     * @return 已打开返回true
+     * @brief 检查 socket 是否已打开
+     * @return 已打开返回 true
      */
-    NEFORCE_NODISCARD bool is_open() const noexcept { return fd_ != invalid_socket; }
+    NEFORCE_NODISCARD bool is_open() const noexcept;
 
     /**
      * @brief 布尔转换运算符
-     * @return 已打开返回true
+     * @return 已打开返回 true
      */
-    explicit operator bool() const noexcept { return is_open(); }
+    explicit operator bool() const noexcept;
 
     /**
-     * @brief 打开socket
+     * @brief 打开 socket
      * @param f 地址族
-     * @param t socket类型
+     * @param t socket 类型
      * @param p 协议
      * @throws socket_exception 创建失败时抛出
      * @throws value_exception 地址族无效时抛出
@@ -243,60 +205,60 @@ public:
     void open(ip_family f, type t = type::stream, protocol p = protocol::auto_);
 
     /**
-     * @brief 关闭socket
-     * @return 关闭成功返回true
+     * @brief 关闭 socket
+     * @return 关闭成功返回 true
      */
     virtual bool close() noexcept;
 
     /**
-     * @brief 尝试打开socket
+     * @brief 尝试打开 socket
      * @param f 地址族
-     * @param t socket类型
+     * @param t socket 类型
      * @param p 协议
-     * @return 打开成功返回true
+     * @return 打开成功返回 true
      */
     bool try_open(ip_family f, type t = type::stream, protocol p = protocol::auto_) noexcept;
 
     /**
      * @brief 查询是否为非阻塞模式
-     * @return 非阻塞返回true
+     * @return 非阻塞返回 true
      */
     NEFORCE_NODISCARD bool is_nonblocking() const noexcept;
 
     /**
      * @brief 设置非阻塞模式
      * @param enable 是否启用
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
     bool set_nonblocking(bool enable) noexcept;
 
     /**
      * @brief 关闭发送方向
-     * @return 成功返回true
+     * @return 成功返回 true
      */
     bool shutdown_send() noexcept;
 
     /**
      * @brief 关闭接收方向
-     * @return 成功返回true
+     * @return 成功返回 true
      */
     bool shutdown_receive() noexcept;
 
     /**
      * @brief 关闭双向通信
-     * @return 成功返回true
+     * @return 成功返回 true
      */
     bool shutdown_both() noexcept;
 
     /**
      * @brief 设置socket选项
-     * @param level 协议层（SOL_SOCKET、IPPROTO_TCP等）
+     * @param level 协议层
      * @param optname 选项名
      * @param value 选项值指针
      * @param len 值长度
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
-    bool set_option(int level, int optname, const void* value, ::socklen_t len) noexcept;
+    bool set_option(level level, int optname, const void* value, int len) noexcept;
 
     /**
      * @brief 获取socket选项
@@ -304,147 +266,147 @@ public:
      * @param optname 选项名
      * @param optval 输出缓冲区
      * @param optlen 输入输出长度
-     * @return 获取成功返回true
+     * @return 获取成功返回 true
      */
-    bool get_option(int level, int optname, void* optval, ::socklen_t* optlen) const noexcept;
+    bool get_option(level level, int optname, void* optval, int* optlen) const noexcept;
 
     /**
      * @brief 查询地址重用
-     * @return 已启用返回true，失败返回false
+     * @return 已启用返回 true
      */
     NEFORCE_NODISCARD bool get_reuse_address() const noexcept;
 
     /**
      * @brief 设置地址重用
      * @param enable 是否启用
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
     bool set_reuse_address(bool enable = true) noexcept;
 
     /**
      * @brief 查询端口重用
-     * @return 已启用返回true，失败或平台不支持返回false
+     * @return 已启用返回 true
      */
     NEFORCE_NODISCARD bool get_reuse_port() const noexcept;
 
     /**
      * @brief 设置端口重用
      * @param enable 是否启用
-     * @return 设置成功返回true（Windows不支持）
+     * @return 设置成功返回 true
      */
     bool set_reuse_port(bool enable = true) noexcept;
 
     /**
-     * @brief 查询TCP KeepAlive
-     * @return 已启用返回true，失败返回false
+     * @brief 查询 TCP KeepAlive
+     * @return 已启用返回 true
      */
     NEFORCE_NODISCARD bool get_keep_alive() const noexcept;
 
     /**
-     * @brief 设置TCP KeepAlive
+     * @brief 设置 TCP KeepAlive
      * @param enable 是否启用
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
     bool set_keep_alive(bool enable = true) noexcept;
 
     /**
-     * @brief 查询Nagle算法
-     * @return 已禁用Nagle返回true，失败返回false
+     * @brief 查询 Nagle 算法
+     * @return 已禁用 Nagle 返回true
      */
     NEFORCE_NODISCARD bool get_tcp_nodelay() const noexcept;
 
     /**
-     * @brief 设置禁用Nagle算法
+     * @brief 设置禁用 Nagle 算法
      * @param enable 是否启用
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
     bool set_tcp_nodelay(bool enable = true) noexcept;
 
     /**
      * @brief 查询接收缓冲区大小
-     * @return 缓冲区大小（字节），失败返回-1
+     * @return 缓冲区字节，失败返回 -1
      */
     NEFORCE_NODISCARD int get_receive_buffer_size() const noexcept;
 
     /**
      * @brief 设置接收缓冲区大小
-     * @param size 缓冲区大小（字节）
-     * @return 设置成功返回true
+     * @param size 缓冲区字节
+     * @return 设置成功返回 true
      */
     bool set_receive_buffer_size(int size) noexcept;
 
     /**
      * @brief 查询发送缓冲区大小
-     * @return 缓冲区大小（字节），失败返回-1
+     * @return 缓冲区字节，失败返回 -1
      */
     NEFORCE_NODISCARD int get_send_buffer_size() const noexcept;
 
     /**
      * @brief 设置发送缓冲区大小
-     * @param size 缓冲区大小（字节）
-     * @return 设置成功返回true
+     * @param size 缓冲区字节
+     * @return 设置成功返回 true
      */
     bool set_send_buffer_size(int size) noexcept;
 
     /**
      * @brief 获取发送超时时间
-     * @return 超时时间，失败返回none
+     * @return 超时时间，失败返回 none
      */
     NEFORCE_NODISCARD optional<milliseconds> get_send_timeout() const noexcept;
 
     /**
      * @brief 设置发送超时时间
      * @param timeout 超时时间
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
     bool set_send_timeout(milliseconds timeout) noexcept;
 
     /**
      * @brief 获取接收超时时间
-     * @return 超时时间，失败返回none
+     * @return 超时时间，失败返回 none
      */
     NEFORCE_NODISCARD optional<milliseconds> get_receive_timeout() const noexcept;
 
     /**
      * @brief 设置接收超时时间
      * @param timeout 超时时间
-     * @return 设置成功返回true
+     * @return 设置成功返回 true
      */
     bool set_receive_timeout(milliseconds timeout) noexcept;
 
     /**
      * @brief 获取本地端点地址
-     * @return 本地IP地址和端口，失败返回none
+     * @return 本地 IP 地址和端口，失败返回 none
      */
     NEFORCE_NODISCARD optional<ip_address> local_endpoint() const;
 
     /**
      * @brief 获取远程端点地址
-     * @return 远程IP地址和端口，失败返回none
+     * @return 远程 IP 地址和端口，失败返回 none
      */
     NEFORCE_NODISCARD optional<ip_address> remote_endpoint() const;
 
     /**
-     * @brief 绑定socket到本地地址
-     * @param endpoint 要绑定的IP地址和端口
+     * @brief 绑定 socket 到本地地址
+     * @param endpoint 要绑定的 IP 地址和端口
      * @throws socket_exception 绑定失败时抛出
-     * @throws value_exception socket未打开或端点无效时抛出
+     * @throws value_exception socket 未打开或端点无效时抛出
      */
     void bind(const ip_address& endpoint);
 
     /**
-     * @brief 开始监听连接（TCP）
+     * @brief 开始监听连接
      * @param backlog 连接队列大小
      * @throws socket_exception 监听失败时抛出
-     * @throws value_exception socket未打开时抛出
+     * @throws value_exception socket 未打开时抛出
      */
     void listen(int backlog);
 
     /**
-     * @brief 释放socket所有权
-     * @return 原生socket句柄
+     * @brief 释放 socket 所有权
+     * @return 原生 socket 句柄
      */
-    NEFORCE_NODISCARD native_socket_type release() noexcept { return exchange(fd_, invalid_socket); }
+    NEFORCE_NODISCARD native_socket_type release() noexcept;
 
     /**
      * @brief 将平台相关的原始状态码归一化为统一枚举
@@ -463,8 +425,8 @@ public:
 
     /**
      * @brief 将平台原始状态码直接转换为名称
-     * @param raw  原始状态码
-     * @param udp  是否为 UDP
+     * @param raw 原始状态码
+     * @param udp 是否为 UDP
      * @return 状态名称
      */
     NEFORCE_NODISCARD static string_view state_name(uint8_t raw, bool udp) noexcept;
@@ -473,7 +435,7 @@ public:
      * @brief 枚举指定地址族与协议的套接字表
      * @param family 地址族
      * @param proto  协议
-     * @return 成功返回条目列表；平台不支持或系统调用失败返回 none
+     * @return 成功返回条目列表，平台不支持或系统调用失败返回 none
      */
     NEFORCE_NODISCARD static optional<vector<diag_entry>> enumerate_sockets(ip_family family, protocol proto);
 };
@@ -488,6 +450,11 @@ using socket_type = socket_base::type;
  * @brief socket 协议枚举
  */
 using socket_protocol = socket_base::protocol;
+
+/**
+ * @brief socket 选项层级
+ */
+using socket_level = socket_base::level;
 
 /** @} */ // SocketBase
 

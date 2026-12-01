@@ -1,5 +1,6 @@
 #ifndef NEFORCE_TESTS_INTEGRATION_UTILS_HPP__
 #define NEFORCE_TESTS_INTEGRATION_UTILS_HPP__
+#include <NeForce/core/file/path.hpp>
 #include <NeForce/network/udp_socket.hpp>
 
 inline bool network_available() {
@@ -18,11 +19,11 @@ inline bool network_available() {
 }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-NEFORCE_INLINE17 constexpr const char* SERVER_CERT = "D:/OpenSSL/server.crt";
-NEFORCE_INLINE17 constexpr const char* SERVER_KEY = "D:/OpenSSL/server.key";
+static neforce::path server_cert{"D:/OpenSSL/server.crt"};
+static neforce::path server_key{"D:/OpenSSL/server.key"};
 #else
-NEFORCE_INLINE17 constexpr const char* SERVER_CERT = "/home/huenqi/server.crt";
-NEFORCE_INLINE17 constexpr const char* SERVER_KEY = "/home/huenqi/server.key";
+static neforce::path server_cert = {"/home/huenqi/server.crt"};
+static neforce::path server_key = {"/home/huenqi/server.key"};
 #endif
 
 #endif // NEFORCE_TESTS_INTEGRATION_UTILS_HPP__

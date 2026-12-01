@@ -14,7 +14,7 @@
 #include <NeForce/core/file/temp_file.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/time/duration.hpp>
-#include "async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <unistd.h>
@@ -5098,7 +5098,7 @@ TEST_F(FileAsyncTest, ReadImmediate) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 10));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 10));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 10u);
     EXPECT_EQ(buffer.substr(0, 10), "async read");
@@ -5112,7 +5112,7 @@ TEST_F(FileAsyncTest, ReadWithOffset) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 10, 10));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 10, 10));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 10u);
     EXPECT_EQ(buffer.substr(0, 10), "ABCDEFGHIJ");
@@ -5126,7 +5126,7 @@ TEST_F(FileAsyncTest, ReadZeroSize) {
     file_async async(f.native_handle());
 
     string buffer = "original";
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 0));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 0));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 0u);
 }
@@ -5142,7 +5142,7 @@ TEST_F(FileAsyncTest, ReadEntireFile) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 1000));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 1000));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 1000u);
     EXPECT_EQ(buffer[0], 'S');
@@ -5159,7 +5159,7 @@ TEST_F(FileAsyncTest, ReadCurrentFilePointer) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 5));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 5));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(buffer.substr(0, 5), "FGHIJ");
 }
@@ -5171,7 +5171,7 @@ TEST_F(FileAsyncTest, WriteImmediate) {
     file f(p, false, file_access::write, file_shared::share_read);
     file_async async(f.native_handle());
 
-    const auto outcome = neforce_test::run(ctx_, async.async_write(string("async write test data"), 21));
+    const auto outcome = test::run(ctx_, async.async_write(string("async write test data"), 21));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 21u);
     f.close();
@@ -5187,7 +5187,7 @@ TEST_F(FileAsyncTest, WriteWithOffset) {
     file f(p, false, file_access::write, file_shared::share_read);
     file_async async(f.native_handle());
 
-    const auto outcome = neforce_test::run(ctx_, async.async_write(string("HELLO"), 5, 10));
+    const auto outcome = test::run(ctx_, async.async_write(string("HELLO"), 5, 10));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 5u);
     f.close();
@@ -5207,7 +5207,7 @@ TEST_F(FileAsyncTest, WriteMaxSize) {
     file_async async(f.native_handle());
 
     string data = "write all of this string";
-    const auto outcome = neforce_test::run(ctx_, async.async_write(data, numeric_traits<file_async::size_type>::max()));
+    const auto outcome = test::run(ctx_, async.async_write(data, numeric_traits<file_async::size_type>::max()));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, data.size());
     f.close();
@@ -5224,7 +5224,7 @@ TEST_F(FileAsyncTest, WaitWithTimeout) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 10000));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 10000));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 10000u);
 }
@@ -5237,7 +5237,7 @@ TEST_F(FileAsyncTest, WaitAlreadyCompleted) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 4));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 4));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 4u);
 }
@@ -5250,7 +5250,7 @@ TEST_F(FileAsyncTest, WaitInfiniteTimeout) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 500));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 500));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 500u);
 }
@@ -5263,7 +5263,7 @@ TEST_F(FileAsyncTest, CancelRead) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 50000));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 50000));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 50000u);
 }
@@ -5275,7 +5275,7 @@ TEST_F(FileAsyncTest, CancelWrite) {
     file f(p, false, file_access::write, file_shared::share_read);
     file_async async(f.native_handle());
 
-    const auto outcome = neforce_test::run(ctx_, async.async_write(string(50000, 'C'), 50000));
+    const auto outcome = test::run(ctx_, async.async_write(string(50000, 'C'), 50000));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 50000u);
 }
@@ -5287,7 +5287,7 @@ TEST_F(FileAsyncTest, CancelAlreadyCompleted) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 4));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 4));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 4u);
     EXPECT_EQ(buffer.substr(0, 4), "data");
@@ -5303,9 +5303,9 @@ TEST_F(FileAsyncTest, MultipleReads) {
     string buf1;
     string buf2;
     string buf3;
-    const auto outcome1 = neforce_test::run(ctx_, async.async_read(buf1, 1000, 0));
-    const auto outcome2 = neforce_test::run(ctx_, async.async_read(buf2, 1000, 1000));
-    const auto outcome3 = neforce_test::run(ctx_, async.async_read(buf3, 1000, 2000));
+    const auto outcome1 = test::run(ctx_, async.async_read(buf1, 1000, 0));
+    const auto outcome2 = test::run(ctx_, async.async_read(buf2, 1000, 1000));
+    const auto outcome3 = test::run(ctx_, async.async_read(buf3, 1000, 2000));
     ASSERT_TRUE(outcome1);
     ASSERT_TRUE(outcome2);
     ASSERT_TRUE(outcome3);
@@ -5321,9 +5321,9 @@ TEST_F(FileAsyncTest, MultipleWrites) {
     file f(p, false, file_access::write, file_shared::share_read);
     file_async async(f.native_handle());
 
-    const auto outcome1 = neforce_test::run(ctx_, async.async_write(string(100, 'A'), 100, 0));
-    const auto outcome2 = neforce_test::run(ctx_, async.async_write(string(100, 'B'), 100, 100));
-    const auto outcome3 = neforce_test::run(ctx_, async.async_write(string(100, 'C'), 100, 200));
+    const auto outcome1 = test::run(ctx_, async.async_write(string(100, 'A'), 100, 0));
+    const auto outcome2 = test::run(ctx_, async.async_write(string(100, 'B'), 100, 100));
+    const auto outcome3 = test::run(ctx_, async.async_write(string(100, 'C'), 100, 200));
     ASSERT_TRUE(outcome1);
     ASSERT_TRUE(outcome2);
     ASSERT_TRUE(outcome3);
@@ -5348,7 +5348,7 @@ TEST_F(FileAsyncTest, ReadLargeBuffer) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, large_size));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, large_size));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, large_size);
     EXPECT_EQ(buffer[0], 'H');
@@ -5367,7 +5367,7 @@ TEST_F(FileAsyncTest, WriteLargeData) {
     data[0] = 'F';
     data[large_size - 1] = 'L';
 
-    const auto outcome = neforce_test::run(ctx_, async.async_write(data, large_size));
+    const auto outcome = test::run(ctx_, async.async_write(data, large_size));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, large_size);
     f.close();
@@ -5387,7 +5387,7 @@ TEST_F(FileAsyncTest, MoveConstructor) {
     file_async async2(move(async1));
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async2.async_read(buffer, 11));
+    const auto outcome = test::run(ctx_, async2.async_read(buffer, 11));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(buffer.substr(0, 11), "move constr");
 }
@@ -5407,7 +5407,7 @@ TEST_F(FileAsyncTest, MoveAssignment) {
     async1 = move(async2);
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async1.async_read(buffer, 6));
+    const auto outcome = test::run(ctx_, async1.async_read(buffer, 6));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(buffer.substr(0, 6), "second");
 }
@@ -5420,7 +5420,7 @@ TEST_F(FileAsyncTest, MoveAssignmentSelf) {
     file_async async(f.native_handle());
 
     string buffer;
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 4));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 4));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(buffer.substr(0, 4), "self");
 
@@ -5437,7 +5437,7 @@ TEST_F(FileAsyncTest, DestructorCancelsOperations) {
         file_async async(f.native_handle());
 
         string buffer;
-        const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 20000));
+        const auto outcome = test::run(ctx_, async.async_read(buffer, 20000));
         ASSERT_TRUE(outcome);
         EXPECT_EQ(*outcome, 20000u);
     }
@@ -5456,7 +5456,7 @@ TEST_F(FileAsyncTest, ReadBufferPreallocation) {
     buffer.reserve(50);
     buffer = string(50, '\0');
 
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 21));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 21));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(*outcome, 21u);
     EXPECT_EQ(buffer.substr(0, 21), "preallocation test da");
@@ -5474,7 +5474,7 @@ TEST_F(FileAsyncTest, PreCancelledSlotReadReportsAborted) {
     file_async async(f.native_handle());
 
     string buffer(256, '\0');
-    const auto outcome = neforce_test::run(ctx_, async.async_read(buffer, 256, -1, slot));
+    const auto outcome = test::run(ctx_, async.async_read(buffer, 256, -1, slot));
     ASSERT_FALSE(outcome);
     EXPECT_EQ(outcome.error().value(), static_cast<int>(errc::operation_canceled));
     EXPECT_EQ(buffer.size(), 0u);
@@ -5568,12 +5568,12 @@ TEST_F(FileAsyncTest, OverlappedHandleWriteThenReadBack) {
     ASSERT_TRUE(f.is_opened());
     file_async async(f.native_handle());
 
-    const auto written = neforce_test::run(ctx_, async.async_write(string("overlapped-write"), 16, 0));
+    const auto written = test::run(ctx_, async.async_write(string("overlapped-write"), 16, 0));
     ASSERT_TRUE(written);
     EXPECT_EQ(*written, 16u);
 
     string buf;
-    const auto read = neforce_test::run(ctx_, async.async_read(buf, 16, 0));
+    const auto read = test::run(ctx_, async.async_read(buf, 16, 0));
     ASSERT_TRUE(read);
     EXPECT_EQ(buf, "overlapped-write");
 }

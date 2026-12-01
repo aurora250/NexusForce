@@ -7,7 +7,7 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <openssl/ssl.h>
-#include "async_test_helper.hpp"
+#include "../helper/async.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -62,7 +62,7 @@ TEST_F(SslContextTest, SessionCacheConsumesEachTicketOncePerEndpoint) {
     EXPECT_EQ(cache.acquire("example.com", ports(443)), nullptr);
     EXPECT_EQ(cache.acquire("example.com", ports(8443)), nullptr);
 
-    const auto stats = cache.stats();
+    const auto stats = cache.get_stats();
     EXPECT_EQ(stats.hits, 2);
     EXPECT_EQ(stats.misses, 2);
     EXPECT_EQ(stats.stored, 2);
@@ -181,27 +181,27 @@ TEST_F(SslContextTest, ServerContextDoesNotVerifyPeerByDefault) {
 
 TEST_F(SslContextTest, LoadVerifyLocationsEmptyPathsReturnsFalse) {
     ssl_context ctx;
-    EXPECT_FALSE(ctx.load_verify_locations("", ""));
+    EXPECT_FALSE(ctx.load_verify_locations(path{}, path{}));
 }
 
 TEST_F(SslContextTest, LoadCertificateFileNotFoundReturnsFalse) {
     ssl_context ctx;
-    EXPECT_FALSE(ctx.load_certificate("/nonexistent/cert.pem", "/nonexistent/key.pem"));
+    EXPECT_FALSE(ctx.load_certificate(path{"/nonexistent/cert.pem"}, path{"/nonexistent/key.pem"}));
 }
 
 TEST_F(SslContextTest, LoadVerifyLocationsInvalidFileReturnsFalse) {
     ssl_context ctx;
-    EXPECT_FALSE(ctx.load_verify_locations("/nonexistent/ca.pem", ""));
+    EXPECT_FALSE(ctx.load_verify_locations(path{"/nonexistent/ca.pem"}, path{}));
 }
 
 TEST_F(SslContextTest, LoadCertificateFromMemoryInvalidPemThrows) {
     ssl_context ctx;
-    EXPECT_THROW(ctx.load_certificate_from_memory("not-valid-pem", "not-valid-pem"), ssl_exception);
+    EXPECT_THROW(ctx.load_certificate_memory("not-valid-pem", "not-valid-pem"), ssl_exception);
 }
 
 TEST_F(SslContextTest, LoadCertificateFromMemoryEmptyDataThrows) {
     ssl_context ctx;
-    EXPECT_THROW(ctx.load_certificate_from_memory("", ""), value_exception);
+    EXPECT_THROW(ctx.load_certificate_memory("", ""), value_exception);
 }
 
 TEST_F(SslContextTest, MoveConstructorIsNoexcept) { EXPECT_TRUE(is_nothrow_move_constructible_v<ssl_context>); }
@@ -461,12 +461,12 @@ TEST_F(SslSocketTest, IsSslInitiallyFalse) {
 
 TEST_F(SslSocketTest, SslAccessorThrowsWhenNotInitialized) {
     ssl_socket sock;
-    EXPECT_THROW(ignore = sock.ssl(), ssl_exception);
+    EXPECT_THROW(ignore = sock.get_ssl_stream(), ssl_exception);
 }
 
 TEST_F(SslSocketTest, SslConstAccessorThrowsWhenNotInitialized) {
     const ssl_socket sock;
-    EXPECT_THROW(ignore = sock.ssl(), ssl_exception);
+    EXPECT_THROW(ignore = sock.get_ssl_stream(), ssl_exception);
 }
 
 TEST_F(SslSocketTest, InitServerSslWithoutOpenThrows) {
@@ -887,12 +887,12 @@ TEST_F(TcpClientTest, ExceptionHandlerIsCalled) {
 }
 
 TEST_F(TcpClientTest, ConnectInvalidHostReturnsFalse) {
-    dns_client::config cfg;
+    dns::dns_resolver::config cfg;
     cfg.server = "127.0.0.1";
     cfg.port = ports(9u);
     cfg.timeout = milliseconds(200);
     tcp_client client(cfg, ctx_);
-    client.get_dns_client().set_max_udp_retries(0);
+    client.get_dns_resolver().set_max_udp_retries(0);
 
     EXPECT_FALSE(client.connect("invalid-host-that-does-not-exist.test", ports(80)));
     EXPECT_FALSE(client.is_connected());
@@ -924,7 +924,7 @@ TEST_F(SslClientTest, ConstructorWithSslContext) {
 
 TEST_F(SslClientTest, LoadCaFileCreatesContext) {
     ssl_client client(ctx_);
-    client.load_ca_file("/nonexistent/ca.pem");
+    client.load_ca_file(path{"/nonexistent/ca.pem"});
     EXPECT_TRUE(client.has_ssl_context());
 }
 
@@ -991,12 +991,12 @@ TEST_F(SslClientTest, ProtocolVersionReturnsStringNotStringView) {
 
 TEST_F(SslClientTest, SslSocketRefNotConnectedThrows) {
     ssl_client client(ctx_);
-    EXPECT_THROW(ignore = client.ssl_socket_ref(), value_exception);
+    EXPECT_THROW(ignore = client.get_ssl_socket(), value_exception);
 }
 
 TEST_F(SslClientTest, LoadCaPathCreatesContext) {
     ssl_client client(ctx_);
-    client.load_ca_path("/nonexistent/ca_dir");
+    client.load_ca_path(path{"/nonexistent/ca_dir"});
     EXPECT_TRUE(client.has_ssl_context());
 }
 
@@ -1121,7 +1121,7 @@ TEST_F(SslSocketTest, PrepareClientSslWithHostnameMarksSsl) {
 TEST_F(SslSocketTest, AsyncHandshakeBeforePrepareDeliversError) {
     reactor ioc;
     ssl_socket sock;
-    const auto outcome = neforce_test::run(ioc, sock.async_handshake());
+    const auto outcome = test::run(ioc, sock.async_handshake());
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -1131,7 +1131,7 @@ TEST_F(SslSocketTest, AsyncReadWithoutTlsRoutesToTcpSocket) {
     ssl_socket sock;
     sock.open(ip_family::inet4);
     char buf[16];
-    const auto outcome = neforce_test::run(ioc, sock.async_read_some({buf, sizeof(buf)}));
+    const auto outcome = test::run(ioc, sock.async_read_some({buf, sizeof(buf)}));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     sock.close();
@@ -1141,7 +1141,7 @@ TEST_F(SslSocketTest, AsyncWriteWithoutTlsRoutesToTcpSocket) {
     reactor ioc;
     ssl_socket sock;
     sock.open(ip_family::inet4);
-    const auto outcome = neforce_test::run(ioc, sock.async_write_some({"x", 1}));
+    const auto outcome = test::run(ioc, sock.async_write_some({"x", 1}));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     sock.close();
@@ -1150,7 +1150,7 @@ TEST_F(SslSocketTest, AsyncWriteWithoutTlsRoutesToTcpSocket) {
 TEST_F(SslAcceptorTest, AsyncAcceptWithoutOpenDeliversError) {
     reactor ioc;
     ssl_acceptor acceptor;
-    const auto outcome = neforce_test::run(ioc, acceptor.async_accept());
+    const auto outcome = test::run(ioc, acceptor.async_accept());
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -1158,14 +1158,14 @@ TEST_F(SslAcceptorTest, AsyncAcceptWithoutOpenDeliversError) {
 TEST_F(TcpClientTest, AsyncReadBeforeConnectDeliversError) {
     tcp_client client(ctx_);
     char buf[8];
-    const auto outcome = neforce_test::run(ctx_, client.async_read_some({buf, sizeof(buf)}));
+    const auto outcome = test::run(ctx_, client.async_read_some({buf, sizeof(buf)}));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
 
 TEST_F(TcpClientTest, AsyncWriteBeforeConnectDeliversError) {
     tcp_client client(ctx_);
-    const auto outcome = neforce_test::run(ctx_, client.async_write_some({"x", 1}));
+    const auto outcome = test::run(ctx_, client.async_write_some({"x", 1}));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -1173,7 +1173,7 @@ TEST_F(TcpClientTest, AsyncWriteBeforeConnectDeliversError) {
 TEST_F(TcpClientTest, AsyncConnectInvalidEndpointDeliversError) {
     tcp_client client(ctx_);
     ip_address invalid;
-    const auto outcome = neforce_test::run(ctx_, client.async_connect(invalid));
+    const auto outcome = test::run(ctx_, client.async_connect(invalid));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -1186,7 +1186,7 @@ TEST_F(TcpClientTest, AsyncConnectPreCancelledSlotAborts) {
     cancellation_slot slot(stop_src.signal());
     stop_src.cancel();
 
-    const auto outcome = neforce_test::run(ctx_, client.async_connect(endpoint, slot));
+    const auto outcome = test::run(ctx_, client.async_connect(endpoint, slot));
     ASSERT_FALSE(outcome);
     EXPECT_EQ(outcome.error().value(), static_cast<int>(errc::operation_canceled));
 }

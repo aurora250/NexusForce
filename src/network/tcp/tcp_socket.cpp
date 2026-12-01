@@ -114,7 +114,7 @@ bool tcp_socket::connect(const ip_address& endpoint, const milliseconds timeout,
 
     int optval = 0;
     ::socklen_t optlen = sizeof(optval);
-    if (!get_option(SOL_SOCKET, SO_ERROR, &optval, &optlen) || optval != 0) {
+    if (!get_option(socket_level::socket, SO_ERROR, &optval, &optlen) || optval != 0) {
         if (was_blocking) {
             ignore = set_nonblocking(false);
         }

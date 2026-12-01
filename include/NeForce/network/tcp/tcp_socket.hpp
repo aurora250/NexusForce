@@ -3,9 +3,9 @@
 
 /**
  * @file tcp_socket.hpp
- * @brief TCP Socket实现
+ * @brief TCP Socket 实现
  *
- * 此文件提供了TCP Socket的实现。
+ * 此文件提供了 TCP Socket 的实现。
  */
 
 #include "NeForce/core/async/io/stream.hpp"
@@ -16,27 +16,22 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @defgroup TCP TCP
- * @brief TCP通信相关组件
+ * @brief TCP 通信相关组件
  * @{
  */
 
 /**
  * @class tcp_socket
- * @brief TCP Socket类
- *
- * 实现TCP协议的流式socket，
- * TCP是面向连接的协议，提供可靠的数据传输、流量控制和拥塞控制。
+ * @brief TCP Socket 类
  *
  * 主要功能：
- * - TCP socket创建和打开
- * - 连接建立（支持超时）
- * - 数据发送（普通、带超时、全部发送）
- * - 数据接收（普通、全部接收）
- * - SSL/TLS支持接口
+ * - 连接管理
+ * - 数据发送/接收
+ * - SSL/TLS
  *
  * 使用示例：
  * @code
- * // TCP客户端示例
+ * // TCP 客户端示例
  * tcp_socket client;
  * client.open(AF_INET);
  *
@@ -52,7 +47,7 @@ NEFORCE_BEGIN_NAMESPACE__
  *     }
  * }
  *
- * // TCP服务器示例
+ * // TCP 服务器示例
  * tcp_socket server;
  * server.open(AF_INET);
  * auto local = ip_address::any(ports(8080));
@@ -65,39 +60,23 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class NEFORCE_API tcp_socket : public ip_socket, public stream {
 public:
-    /**
-     * @brief 默认构造函数
-     */
     tcp_socket() = default;
+    ~tcp_socket() override = default;
 
-    /**
-     * @brief 移动构造函数
-     */
     tcp_socket(tcp_socket&&) = default;
-
-    /**
-     * @brief 移动赋值运算符
-     */
     tcp_socket& operator=(tcp_socket&&) = default;
 
     /**
      * @brief 从原生句柄构造
-     * @param fd 原生socket句柄
+     * @param fd 原生 socket 句柄
      */
     explicit tcp_socket(native_socket_type fd) :
     ip_socket(fd) {}
 
     /**
-     * @brief 析构函数
-     */
-    ~tcp_socket() override = default;
-
-    /**
-     * @brief 打开TCP socket
-     * @param f 地址族，默认IPv4
+     * @brief 打开 socket
+     * @param f 地址族
      * @throws socket_exception 创建失败时抛出
-     *
-     * 创建TCP协议的socket，使用SOCK_STREAM类型和IPPROTO_TCP协议。
      */
     void open(ip_family f = ip_family::inet4);
 
@@ -106,25 +85,20 @@ public:
      * @param endpoint 远程端点地址
      * @param timeout 连接超时时间
      * @param was_blocking 连接前是否处于阻塞模式
-     * @return 连接成功返回true，超时返回false
+     * @return 连接成功返回 true，超时返回 false
      * @throws socket_exception 连接失败时抛出
-     * @throws value_exception socket未打开或端点无效时抛出
-     *
-     * 发起TCP连接到指定的远程服务器，支持超时控制。
-     * 非阻塞模式下，此函数会等待连接完成或超时。
+     * @throws value_exception socket 未打开或端点无效时抛出
      */
     bool connect(const ip_address& endpoint, milliseconds timeout, bool was_blocking = true);
 
     /**
      * @brief 发送数据
      * @param data 要发送的数据
-     * @param flags 发送标志（通常为0）
+     * @param flags 发送标志
      * @return 实际发送的字节数
      * @throws socket_exception 发送失败时抛出
      * @throws value_exception socket未打开时抛出
-     *
-     * 发送数据到已连接的远程端点。
-     * 可能只发送部分数据，需要循环调用直到全部发送完成。
+     * @note 可能只发送部分数据，需要循环调用直到全部发送完成
      */
     virtual ssize_t send(memory_view<const char> data, int flags = 0);
 
@@ -132,11 +106,9 @@ public:
      * @brief 带超时的发送数据
      * @param data 要发送的数据
      * @param timeout 发送超时时间
-     * @param flags 发送标志（通常为0）
+     * @param flags 发送标志
      * @return 实际发送的字节数
      * @throws socket_exception 发送失败或超时时抛出
-     *
-     * 在指定超时时间内等待socket可写，然后发送数据。
      */
     ssize_t send(memory_view<const char> data, milliseconds timeout, int flags = 0);
 
@@ -144,39 +116,30 @@ public:
      * @brief 发送所有数据
      * @param data 要发送的数据
      * @throws socket_exception 发送失败时抛出
-     *
-     * 循环发送直到所有数据发送完毕。
-     * 适用于阻塞模式下的完整数据发送。
      */
     void send_all(memory_view<const char> data);
 
     /**
      * @brief 接收数据
      * @param buffer 接收缓冲区
-     * @param flags 接收标志（通常为0）
-     * @return 实际接收的字节数（0表示连接关闭）
+     * @param flags 接收标志
+     * @return 实际接收的字节数，0 表示连接关闭
      * @throws socket_exception 接收失败时抛出
-     * @throws value_exception socket未打开时抛出
-     *
-     * 从已连接的远程端点接收数据。
-     * 返回0表示对端已关闭连接。
+     * @throws value_exception socket 未打开时抛出
      */
     virtual ssize_t receive(memory_view<char> buffer, int flags = 0);
 
     /**
      * @brief 接收指定大小的所有数据
      * @param expected_size 期望接收的字节数
-     * @return 实际接收的数据（可能小于expected_size）
+     * @return 实际接收的数据
      * @throws socket_exception 接收失败时抛出
-     *
-     * 循环接收直到达到期望大小或连接关闭。
-     * 适用于需要完整接收特定大小数据的场景。
      */
     vector<char> receive_all(size_t expected_size);
 
     /**
-     * @brief 检查是否为SSL/TLS socket
-     * @return 始终返回false（基类实现）
+     * @brief 检查是否为 SSL/TLS socket
+     * @return 始终返回 false
      */
     NEFORCE_NODISCARD virtual bool is_ssl() const noexcept { return false; }
 
@@ -186,8 +149,6 @@ public:
      * @param endpoint 远程端点地址
      * @param slot 取消槽
      * @return 连接成功返回空，失败返回错误码
-     *
-     * socket 在操作期间为非阻塞模式，连接成功后保持非阻塞。
      */
     task<result<void>> async_connect(ip_address endpoint, cancellation_slot slot = {});
 

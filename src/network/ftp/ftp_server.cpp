@@ -1,13 +1,15 @@
 #include <NeForce/network/ftp/ftp_server.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
+ftp_session::~ftp_session() = default;
+
 pair<string, string> ftp_session::read_command() {
     string line;
     if (!ctrl_read_line(line)) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Connection closed by peer"));
     }
 
-    size_t space_pos = line.find(' ');
+    const size_t space_pos = line.find(' ');
     if (space_pos == string::npos) {
         return {line, ""};
     }

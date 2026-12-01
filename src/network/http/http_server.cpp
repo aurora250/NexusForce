@@ -1627,7 +1627,7 @@ http_server::~http_server() {
     }
 }
 
-bool http_server::load_certificate(const string& cert_file, const string& key_file) {
+bool http_server::load_certificate(const path& cert_file, const path& key_file) {
     auto* ssl_srv = dynamic_cast<ssl_server*>(server_.get());
     if (ssl_srv == nullptr) {
         return false;

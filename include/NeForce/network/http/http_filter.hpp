@@ -135,13 +135,13 @@ public:
      * @brief 获取过滤器数量
      * @return 过滤器数量
      */
-    NEFORCE_NODISCARD size_t size() const noexcept;
+    NEFORCE_NODISCARD size_t size() const noexcept { return filters_.size(); }
 
     /**
      * @brief 检查过滤器链是否为空
      * @return 为空返回true
      */
-    NEFORCE_NODISCARD bool empty() const noexcept;
+    NEFORCE_NODISCARD bool empty() const noexcept { return filters_.empty(); }
 
     /**
      * @brief 执行所有预过滤器
@@ -182,7 +182,7 @@ public:
      * @brief 设置过滤器异常处理器
      * @param handler 异常处理器，接收请求、响应与异常
      */
-    void set_exception_handler(exception_handler_t handler);
+    void set_exception_handler(exception_handler_t handler) { exception_handler_ = _NEFORCE move(handler); }
 
     /**
      * @brief 执行所有核心过滤器

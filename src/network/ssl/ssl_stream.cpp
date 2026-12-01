@@ -56,6 +56,8 @@ void ssl_stream::handle_ssl_error(const int ret, const char* operation) {
     }
 }
 
+ssl_stream::ssl_stream() = default;
+
 ssl_stream::ssl_stream(ssl_stream&& other) noexcept :
 ssl_(other.ssl_),
 last_error_(move(other.last_error_)) {
@@ -72,6 +74,8 @@ ssl_stream& ssl_stream::operator=(ssl_stream&& other) noexcept {
     last_error_ = move(other.last_error_);
     return *this;
 }
+
+ssl_stream::ssl_stream(const ssl_context& ctx) { reset(ctx); }
 
 ssl_stream::~ssl_stream() { free_ssl(); }
 
@@ -447,6 +451,14 @@ string ssl_stream::alpn_negotiated() const {
     return {reinterpret_cast<const char*>(data), len};
 }
 
+const string& ssl_stream::last_error() const { return last_error_; }
+
+bool ssl_stream::is_valid() const noexcept { return ssl_ != nullptr; }
+
+ssl_stream::operator bool() const noexcept { return is_valid(); }
+
+void* ssl_stream::native_handle() const noexcept { return ssl_; }
+
 void* ssl_stream::release() noexcept {
     auto* tmp = ssl_;
     ssl_ = nullptr;
@@ -468,7 +480,7 @@ task<result<void>> ssl_stream::async_handshake(cancellation_slot slot) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
 
-    const auto fd = ::SSL_get_fd(ssl);
+    const auto fd = static_cast<native_socket_type>(::SSL_get_fd(ssl));
     while (true) {
         const int ret = ::SSL_do_handshake(ssl);
         if (ret == 1) {
@@ -510,7 +522,7 @@ task<result<size_t>> ssl_stream::async_read_some(memory_view<char> buffer, cance
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
 
-    const auto fd = ::SSL_get_fd(ssl);
+    const auto fd = static_cast<native_socket_type>(::SSL_get_fd(ssl));
     while (true) {
         const int ret = ::SSL_read(ssl, buffer.data(), static_cast<int>(buffer.size()));
         if (ret > 0) {
@@ -556,7 +568,7 @@ task<result<size_t>> ssl_stream::async_write_some(memory_view<const char> buffer
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
 
-    const auto fd = ::SSL_get_fd(ssl);
+    const auto fd = static_cast<native_socket_type>(::SSL_get_fd(ssl));
     while (true) {
         const int ret = ::SSL_write(ssl, buffer.data(), static_cast<int>(buffer.size()));
         if (ret > 0) {

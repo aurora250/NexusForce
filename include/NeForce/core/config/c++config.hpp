@@ -603,9 +603,21 @@
 #define NEFORCE_BEGIN_SERIALIZE__ namespace __NEFORCE_SERIALIZE_NAMESPACE__ {
 #define NEFORCE_END_SERIALIZE__ }
 
+#define __NEFORCE_DNS_NAMESPACE__ dns
+#define NEFORCE_BEGIN_DNS__ namespace __NEFORCE_DNS_NAMESPACE__ {
+#define NEFORCE_END_DNS__ }
+
+#define __NEFORCE_FTP_NAMESPACE__ ftp
+#define NEFORCE_BEGIN_FTP__ namespace __NEFORCE_FTP_NAMESPACE__ {
+#define NEFORCE_END_FTP__ }
+
 #define __NEFORCE_HTTP_NAMESPACE__ http
 #define NEFORCE_BEGIN_HTTP__ namespace __NEFORCE_HTTP_NAMESPACE__ {
 #define NEFORCE_END_HTTP__ }
+
+#define __NEFORCE_SMTP_NAMESPACE__ smtp
+#define NEFORCE_BEGIN_SMTP__ namespace __NEFORCE_SMTP_NAMESPACE__ {
+#define NEFORCE_END_SMTP__ }
 
 #define __NEFORCE_TUI_NAMESPACE__ tui
 #define NEFORCE_BEGIN_TUI__ namespace __NEFORCE_TUI_NAMESPACE__ {

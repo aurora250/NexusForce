@@ -28,7 +28,7 @@
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <NeForce/core/time/datetime.hpp>
 #include <gtest/gtest.h>
-#include "utils.hpp"
+#include "../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::http;
 
@@ -1970,8 +1970,8 @@ protected:
 
 TEST_F(H2TlsIntegrationTest, H2AlpnNegotiationServerClient) {
     ssl_context server_ctx(ssl_method::tls_server);
-    if (!server_ctx.load_certificate(SERVER_CERT, SERVER_KEY)) {
-        GTEST_SKIP() << "Test certificate not found at " << SERVER_CERT;
+    if (!server_ctx.load_certificate(server_cert, server_key)) {
+        GTEST_SKIP() << "Test certificate not found at " << server_cert.data();
     }
 
     // Bind an ephemeral port. A hardcoded one collides with anything else already
@@ -2010,8 +2010,8 @@ TEST_F(H2TlsIntegrationTest, H2AlpnNegotiationServerClient) {
 
 TEST_F(H2TlsIntegrationTest, Http11AlpnFallback) {
     ssl_context server_ctx(ssl_method::tls_server);
-    if (!server_ctx.load_certificate(SERVER_CERT, SERVER_KEY)) {
-        GTEST_SKIP() << "Test certificate not found at " << SERVER_CERT;
+    if (!server_ctx.load_certificate(server_cert, server_key)) {
+        GTEST_SKIP() << "Test certificate not found at " << server_cert.data();
     }
 
     http_server server(ports(0), ctx_, move(server_ctx), 1);
@@ -2536,8 +2536,8 @@ TEST_F(HttpServerStatusIntegration, PluggableSessionStorePersistsAcrossRequests)
 
 TEST_F(HttpClientLocalServerIntegration, HttpsThroughConnectProxyUsesTlsInTls) {
     ssl_context server_ctx(ssl_method::tls_server);
-    if (!server_ctx.load_certificate(SERVER_CERT, SERVER_KEY)) {
-        GTEST_SKIP() << "Test certificate not found at " << SERVER_CERT;
+    if (!server_ctx.load_certificate(server_cert, server_key)) {
+        GTEST_SKIP() << "Test certificate not found at " << server_cert.data();
     }
 
     tcp_acceptor proxy_acceptor;

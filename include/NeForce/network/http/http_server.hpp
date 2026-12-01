@@ -215,7 +215,7 @@ public:
      * @param key_file 私钥文件路径
      * @return 加载成功返回true
      */
-    bool load_certificate(const string& cert_file, const string& key_file);
+    bool load_certificate(const path& cert_file, const path& key_file);
 
     /**
      * @brief 添加SNI多域名证书

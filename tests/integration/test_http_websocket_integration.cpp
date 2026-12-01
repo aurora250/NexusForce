@@ -3,7 +3,7 @@
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/http/websocket.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
-#include "utils.hpp"
+#include "../helper/utils.hpp"
 
 using namespace neforce;
 using namespace neforce::http;

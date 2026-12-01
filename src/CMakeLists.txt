@@ -144,7 +144,10 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/logging/log_sink.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/logging/logger.cpp
 
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dns_client.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dns_message.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dns_resolver.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dns_zone_transfer.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dnssec.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_protocol.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_server.cpp
@@ -175,7 +178,13 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket_deflate.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/icmp_socket.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ip_socket.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp_socket.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_socket.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_client.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_session.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_server.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_security.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_queue.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/smtp/smtp_relay.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/socket_base.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/sni_manager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_acceptor.cpp

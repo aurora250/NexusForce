@@ -5,7 +5,7 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    string session_key(const string& host, const ports port) { return host + ":" + format("{}", port.value()); }
+    string session_key(const string& host, const ports port) { return format("{}:{}", host, port.value()); }
 } // namespace
 
 
@@ -28,6 +28,8 @@ void* ssl_session_cache::acquire(const string& host, const ports port) {
 }
 
 void ssl_session_cache::store(const string& host, const ports port, void* session) {
+    static constexpr size_t max_sessions_per_endpoint = 32;
+
     if (session == nullptr) {
         return;
     }
@@ -42,8 +44,8 @@ void ssl_session_cache::store(const string& host, const ports port, void* sessio
     stored_.fetch_add(1, memory_order_relaxed);
 }
 
-ssl_session_cache_stats ssl_session_cache::stats() const noexcept {
-    ssl_session_cache_stats result;
+ssl_session_cache::stats ssl_session_cache::get_stats() const noexcept {
+    stats result;
     result.hits = hits_.load(memory_order_relaxed);
     result.misses = misses_.load(memory_order_relaxed);
     result.stored = stored_.load(memory_order_relaxed);

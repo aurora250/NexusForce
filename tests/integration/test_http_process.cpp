@@ -1,12 +1,15 @@
 #include <gtest/gtest.h>
-#include <cstdio>
-#include <fstream>
+#include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/path.hpp>
+#include <NeForce/core/file/file.hpp>
+#include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/network/http/http_client.hpp>
+#include <NeForce/network/http/grpc.hpp>
 #include <NeForce/network/http/http_server.hpp>
+#include <NeForce/network/http/websocket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
-#include "utils.hpp"
+#include "../helper/utils.hpp"
 
 using namespace neforce;
 using namespace neforce::http;
@@ -49,7 +52,29 @@ namespace {
         return "python3";
 #endif
     }
+    captured_process run_python_script(const string& script, const vector<string>& args, const int timeout_ms = 15000) {
+        const string code = "import base64;exec(base64.b64decode('" + base64_encode(script.view()) + "'))";
+        vector<string> full_args = {"-u", "-c", code};
+        for (const auto& arg: args) {
+            full_args.push_back(arg);
+        }
+        return run_capture(python_executable(), full_args, timeout_ms);
+    }
+
+    captured_process run_python_script_retry(const string& script, const vector<string>& args,
+                                             const int timeout_ms = 15000, const int attempts = 2) {
+        captured_process result;
+        for (int attempt = 0; attempt < attempts; ++attempt) {
+            result = run_python_script(script, args, timeout_ms);
+            if (result.exit_code == 0) {
+                break;
+            }
+            this_thread::sleep_for(milliseconds(100));
+        }
+        return result;
+    }
 } // namespace
+
 
 class HttpProcessInteropTest : public ::testing::Test {
 protected:
@@ -116,6 +141,7 @@ TEST_F(HttpProcessInteropTest, CurlClientAgainstNeForceServer) {
     EXPECT_TRUE(chunked_result.output.contains("chunked-body"));
 
     server.stop();
+    this_thread::sleep_for(milliseconds(300));
 }
 
 TEST_F(HttpProcessInteropTest, NeForceClientAgainstPythonServer) {
@@ -160,14 +186,13 @@ server.close()
 }
 
 TEST_F(HttpProcessInteropTest, CurlThroughNeForceConnectToExternalTlsServer) {
-    const string cert = SERVER_CERT;
-    const string key = SERVER_KEY;
-    if (!path(cert).exists() || !path(key).exists()) {
+    if (!server_cert.exists() || !server_key.exists()) {
         GTEST_SKIP();
     }
 
     const ports name_port = allocate_loopback_port();
-    const string ready_file = path::current_path().str() + "/http_tls_ready_" + to_string(name_port.value()) + ".tmp";
+    string tmp_name = "http_tls_ready_" + to_string(name_port.value()) + ".tmp";
+    const path ready_file{path::current_path() / tmp_name.view()};
     const string script = R"PY(
 import socket, ssl, sys
 cert, key, ready_file = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -195,25 +220,25 @@ server.close()
     tls_process.set_capture_stdout(true).set_capture_stderr(true);
     try {
         tls_process.set_work_dir(path::current_path())
-                .start(python_executable(), {"-u", "-c", script, cert, key, ready_file});
+                .start(python_executable(), {"-u", "-c", script, server_cert.str(), server_key.str(), ready_file.str()});
     } catch (const exception&) {
         GTEST_SKIP();
     }
-    for (int attempt = 0; attempt < 150 && !path(ready_file).exists(); ++attempt) {
+    for (int attempt = 0; attempt < 150 && !ready_file.exists(); ++attempt) {
         this_thread::sleep_for(milliseconds(100));
     }
-    if (!path(ready_file).exists()) {
+    if (!ready_file.exists()) {
         tls_process.terminate();
         GTEST_SKIP();
     }
     int tls_port_number = 0;
     {
-        std::ifstream ready_stream(std::string(ready_file.data(), ready_file.size()));
-        ready_stream >> tls_port_number;
+        file ready_stream(ready_file);
+        tls_port_number = to_int32(ready_stream.read().view());
     }
     if (tls_port_number <= 0 || tls_port_number > 65535) {
         tls_process.terminate();
-        ::remove(ready_file.data());
+        filesystem::remove(ready_file);
         GTEST_SKIP();
     }
     const ports tls_port(static_cast<uint16_t>(tls_port_number));
@@ -235,13 +260,11 @@ server.close()
 
     proxy.stop();
     EXPECT_EQ(tls_process.wait(10000), 0);
-    ::remove(ready_file.data());
+    filesystem::remove(ready_file);
 }
 
 TEST_F(HttpProcessInteropTest, NeForceClientTlsInTlsThroughExternalConnectProxy) {
-    const string cert = SERVER_CERT;
-    const string key = SERVER_KEY;
-    if (!path(cert).exists() || !path(key).exists()) {
+    if (!server_cert.exists() || !server_key.exists()) {
         GTEST_SKIP();
     }
 
@@ -250,8 +273,9 @@ TEST_F(HttpProcessInteropTest, NeForceClientTlsInTlsThroughExternalConnectProxy)
     while (proxy_port == tls_port) {
         proxy_port = allocate_loopback_port();
     }
-    const string ready_file =
-            path::current_path().str() + "/http_proxy_ready_" + to_string(proxy_port.value()) + ".tmp";
+
+    string name = "http_proxy_ready_" + to_string(proxy_port.value()) + ".tmp";
+    const path ready_file = path::current_path() / name.view();
 
     const string script = R"PY(
 import select, socket, ssl, sys, threading
@@ -316,15 +340,15 @@ proxy.close()
     proxy_process.set_capture_stdout(true).set_capture_stderr(true);
     try {
         proxy_process.set_work_dir(path::current_path())
-                .start(python_executable(), {"-u", "-c", script, cert, key, to_string(tls_port.value()),
-                                             to_string(proxy_port.value()), ready_file});
+                .start(python_executable(), {"-u", "-c", script, server_cert.str(), server_key.str(),
+                    to_string(tls_port.value()), to_string(proxy_port.value()), ready_file.str()});
     } catch (const exception&) {
         GTEST_SKIP();
     }
-    for (int attempt = 0; attempt < 150 && !path(ready_file).exists(); ++attempt) {
+    for (int attempt = 0; attempt < 150 && !ready_file.exists(); ++attempt) {
         this_thread::sleep_for(milliseconds(100));
     }
-    if (!path(ready_file).exists()) {
+    if (!ready_file.exists()) {
         proxy_process.terminate();
         GTEST_SKIP();
     }
@@ -340,5 +364,368 @@ proxy.close()
     client.close();
 
     EXPECT_EQ(proxy_process.wait(10000), 0);
-    ::remove(ready_file.data());
+    filesystem::remove(ready_file);
+}
+
+TEST_F(HttpProcessInteropTest, PythonH2ClientAgainstNeForceServer) {
+    reactor server_ctx;
+    http_server server(ports(0u), server_ctx, 2);
+    server.router().get("/bootstrap", [](http_request&, http_response& res) { res.body = "boot"; });
+    server.router().get("/h2", [](http_request&, http_response& res) { res.body = "h2-ok"; });
+    ASSERT_TRUE(server.start());
+    const ports port = server.port();
+
+    const string script = R"PY(
+import base64, socket, sys
+from h2.connection import H2Connection
+from h2.config import H2Configuration
+from h2.events import ResponseReceived, DataReceived, TrailersReceived, StreamEnded
+
+host, port = "127.0.0.1", int(sys.argv[1])
+sock = socket.create_connection((host, port), 5)
+sock.settimeout(5)
+client = H2Connection(config=H2Configuration(client_side=True, header_encoding="utf-8"))
+settings = client.initiate_upgrade_connection()
+settings_b64 = settings.decode()
+request = ("GET /bootstrap HTTP/1.1\r\nHost: %s:%d\r\nConnection: Upgrade, HTTP2-Settings\r\n"
+           "Upgrade: h2c\r\nHTTP2-Settings: %s\r\n\r\n" % (host, port, settings_b64))
+sock.sendall(request.encode())
+buf = b""
+while b"\r\n\r\n" not in buf:
+    buf += sock.recv(65535)
+head, rest = buf.split(b"\r\n\r\n", 1)
+assert b" 101 " in head, head
+client.receive_data(rest)
+sock.sendall(client.data_to_send())
+
+def read_stream(stream_id):
+    body = b""
+    status = None
+    trailers = {}
+    ended = False
+    while not ended:
+        data = sock.recv(65535)
+        if not data:
+            break
+        for event in client.receive_data(data):
+            if isinstance(event, ResponseReceived) and event.stream_id == stream_id:
+                status = int(dict(event.headers).get(":status", 0))
+            elif isinstance(event, DataReceived) and event.stream_id == stream_id:
+                body += event.data
+            elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
+                trailers = dict(event.headers)
+            elif isinstance(event, StreamEnded) and event.stream_id == stream_id:
+                ended = True
+        out = client.data_to_send()
+        if out:
+            sock.sendall(out)
+    return status, body, trailers
+
+print("BOOT", read_stream(1))
+client.send_headers(3, [(":method", "GET"), (":scheme", "http"), (":path", "/h2"),
+                        (":authority", "%s:%d" % (host, port))], end_stream=True)
+sock.sendall(client.data_to_send())
+print("GET", read_stream(3))
+sock.close()
+)PY";
+    const auto result = run_python_script_retry(script, {to_string(port.value())}, 15000);
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("BOOT (200, b'boot', {})"));
+    EXPECT_TRUE(result.output.contains("GET (200, b'h2-ok', {})"));
+    server.stop();
+    this_thread::sleep_for(milliseconds(300));
+}
+
+TEST_F(HttpProcessInteropTest, PythonGrpcClientAgainstNeForceServer) {
+    reactor server_ctx;
+    http_server server(ports(0u), server_ctx, 2);
+    server.router().get("/bootstrap", [](http_request&, http_response& res) { res.body = "boot"; });
+    server.router().post("/helloworld.Greeter/SayHello", [](http_request& request, http_response& res) {
+        grpc_framer framer;
+        vector<grpc_message> messages;
+        if (framer.decode(reinterpret_cast<const byte_t*>(request.body.data()), request.body.size(), messages) <= 0 ||
+            messages.empty()) {
+            grpc_handler::send_error(res, grpc_status::invalid_argument, "bad frame");
+            return;
+        }
+        const string name(reinterpret_cast<const char*>(messages[0].payload.data()), messages[0].payload.size());
+        grpc_message reply;
+        const string text = "Hello, " + name + "!";
+        reply.payload.assign(text.begin(), text.end());
+        const auto encoded = grpc_framer::encode(reply);
+        res.body = string(reinterpret_cast<const char*>(encoded.data()), encoded.size());
+        res.set_content_type("application/grpc");
+        res.trailers["grpc-status"] = "0";
+        res.trailers["grpc-message"] = "";
+    });
+    ASSERT_TRUE(server.start());
+    const ports port = server.port();
+
+    const string script = R"PY(
+import socket, sys
+from h2.connection import H2Connection
+from h2.config import H2Configuration
+from h2.events import ResponseReceived, DataReceived, TrailersReceived, StreamEnded
+
+host, port = "127.0.0.1", int(sys.argv[1])
+sock = socket.create_connection((host, port), 5)
+sock.settimeout(5)
+client = H2Connection(config=H2Configuration(client_side=True, header_encoding="utf-8"))
+settings = client.initiate_upgrade_connection()
+request = ("GET /bootstrap HTTP/1.1\r\nHost: %s:%d\r\nConnection: Upgrade, HTTP2-Settings\r\n"
+           "Upgrade: h2c\r\nHTTP2-Settings: %s\r\n\r\n" % (host, port, settings.decode()))
+sock.sendall(request.encode())
+buf = b""
+while b"\r\n\r\n" not in buf:
+    buf += sock.recv(65535)
+head, rest = buf.split(b"\r\n\r\n", 1)
+assert b" 101 " in head, head
+client.receive_data(rest)
+sock.sendall(client.data_to_send())
+
+def read_stream(stream_id):
+    body = b""
+    status = None
+    trailers = {}
+    ended = False
+    while not ended:
+        data = sock.recv(65535)
+        if not data:
+            break
+        for event in client.receive_data(data):
+            if isinstance(event, ResponseReceived) and event.stream_id == stream_id:
+                status = int(dict(event.headers).get(":status", 0))
+            elif isinstance(event, DataReceived) and event.stream_id == stream_id:
+                body += event.data
+            elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
+                trailers = dict(event.headers)
+            elif isinstance(event, StreamEnded) and event.stream_id == stream_id:
+                ended = True
+        out = client.data_to_send()
+        if out:
+            sock.sendall(out)
+    return status, body, trailers
+
+read_stream(1)
+payload = b"Nexus"
+frame = b"\x00" + len(payload).to_bytes(4, "big") + payload
+client.send_headers(3, [(":method", "POST"), (":scheme", "http"),
+                        (":path", "/helloworld.Greeter/SayHello"), (":authority", "%s:%d" % (host, port)),
+                        ("content-type", "application/grpc"), ("te", "trailers")], end_stream=False)
+client.send_data(3, frame, end_stream=True)
+sock.sendall(client.data_to_send())
+status, body, trailers = read_stream(3)
+reply = body[5:].decode()
+print("GRPC", status, reply, trailers.get("grpc-status"))
+sock.close()
+)PY";
+    const auto result = run_python_script_retry(script, {to_string(port.value())}, 15000);
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("GRPC 200 Hello, Nexus! 0"));
+    server.stop();
+    this_thread::sleep_for(milliseconds(300));
+}
+
+TEST_F(HttpProcessInteropTest, PythonWebSocketClientAgainstNeForceServer) {
+    reactor server_ctx;
+    http_server server(ports(0u), server_ctx, 1);
+    server.websocket().set_subprotocol_selector([](const vector<string>& requested) {
+        for (const auto& value: requested) {
+            if (value == "chat") {
+                return string("chat");
+            }
+        }
+        return string{};
+    });
+    server.websocket().route("/echo", [](websocket_server::session_ptr session) {
+        const weak_ptr<websocket_session> weak = session;
+        session->set_message_handler([weak](const string& message, websocket_opcode opcode) {
+            if (const auto current = weak.lock()) {
+                current->send("echo:" + message, opcode);
+            }
+        });
+    });
+    ASSERT_TRUE(server.start());
+    const ports port = server.port();
+
+    const string script = R"PY(
+import asyncio, sys, websockets
+
+async def main():
+    uri = "ws://127.0.0.1:%d/echo" % int(sys.argv[1])
+    async with websockets.connect(uri, subprotocols=["chat"]) as ws:
+        await ws.send("hello")
+        text = await ws.recv()
+        pong = await ws.ping("p")
+        await asyncio.wait_for(pong, 2)
+        await ws.send(b"bin")
+        binary = await ws.recv()
+        protocol = ws.subprotocol
+        await ws.close(1000, "bye")
+        print("WS", protocol, text, binary.decode())
+
+asyncio.run(main())
+)PY";
+    const auto result = run_python_script_retry(script, {to_string(port.value())}, 15000);
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("WS chat echo:hello echo:bin"));
+    server.stop();
+    this_thread::sleep_for(milliseconds(300));
+}
+
+TEST_F(HttpProcessInteropTest, PythonH2TlsAlpnClient) {
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
+    reactor server_ioc;
+    http_server server(ports(0u), server_ioc, move(server_ctx), 2);
+    server.router().get("/tls-h2", [](http_request&, http_response& res) { res.body = "tls-h2-ok"; });
+    ASSERT_TRUE(server.start());
+
+    const string script = R"PY(
+import socket, ssl, sys
+from h2.connection import H2Connection
+from h2.config import H2Configuration
+from h2.events import ResponseReceived, DataReceived, StreamEnded
+
+host, port = "127.0.0.1", int(sys.argv[1])
+context = ssl.create_default_context()
+context.check_hostname = False
+context.verify_mode = ssl.CERT_NONE
+context.set_alpn_protocols(["h2"])
+raw = socket.create_connection((host, port), 5)
+sock = context.wrap_socket(raw, server_hostname="localhost")
+print("ALPN", sock.selected_alpn_protocol())
+client = H2Connection(config=H2Configuration(client_side=True, header_encoding="utf-8"))
+client.initiate_connection()
+sock.sendall(client.data_to_send())
+client.send_headers(1, [(":method", "GET"), (":scheme", "https"), (":path", "/tls-h2"),
+                        (":authority", "localhost:%d" % port)], end_stream=True)
+sock.sendall(client.data_to_send())
+status = None
+body = b""
+ended = False
+while not ended:
+    data = sock.recv(65535)
+    if not data:
+        break
+    for event in client.receive_data(data):
+        if isinstance(event, ResponseReceived) and event.stream_id == 1:
+            status = int(dict(event.headers).get(":status", 0))
+        elif isinstance(event, DataReceived) and event.stream_id == 1:
+            body += event.data
+        elif isinstance(event, StreamEnded) and event.stream_id == 1:
+            ended = True
+    out = client.data_to_send()
+    if out:
+        sock.sendall(out)
+print("H2TLS", status, body.decode())
+sock.close()
+)PY";
+    const auto result = run_python_script_retry(script, {to_string(server.port().value())}, 15000);
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("ALPN h2"));
+    EXPECT_TRUE(result.output.contains("H2TLS 200 tls-h2-ok"));
+    server.stop();
+}
+
+TEST_F(HttpProcessInteropTest, PythonWebSocketStressAndDeflate) {
+    reactor server_ctx;
+    http_server server(ports(0u), server_ctx, 2);
+    server.websocket().set_subprotocol_selector([](const vector<string>& requested) {
+        for (const auto& value: requested) {
+            if (value == "chat") {
+                return string("chat");
+            }
+        }
+        return string{};
+    });
+    server.websocket().route("/echo", [](websocket_server::session_ptr session) {
+        const weak_ptr<websocket_session> weak = session;
+        session->set_message_handler([weak](const string& message, websocket_opcode opcode) {
+            if (const auto current = weak.lock()) {
+                current->send("echo:" + message, opcode);
+            }
+        });
+    });
+    ASSERT_TRUE(server.start());
+    const ports port = server.port();
+
+    const string script = R"PY(
+import asyncio, sys, websockets
+
+async def one(index):
+    uri = "ws://127.0.0.1:%d/echo" % int(sys.argv[1])
+    async with websockets.connect(uri, subprotocols=["chat"], compression="deflate", max_size=None) as ws:
+        payload = ("x" * 100000) + str(index)
+        await ws.send(payload)
+        echoed = await ws.recv()
+        await ws.send([b"frag", b"ment"])
+        binary = await ws.recv()
+        extensions = str(ws.extensions)
+        return echoed == ("echo:" + payload) and binary == b"echo:fragment" and "PerMessageDeflate" in extensions
+
+async def main():
+    results = await asyncio.gather(*[one(i) for i in range(8)])
+    print("WS-STRESS", all(results), len(results))
+
+asyncio.run(main())
+)PY";
+    const auto result = run_python_script_retry(script, {to_string(port.value())}, 30000);
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("WS-STRESS True 8"));
+    server.stop();
+}
+
+TEST_F(HttpProcessInteropTest, PythonOfficialGrpcChannelOverTls) {
+    const path cert_file = path::current_path() / "tests/resource/test-server.crt";
+    const path key_file = path::current_path() / "tests/resource/test-server.key";
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(cert_file, key_file));
+    reactor server_ioc;
+    http_server server(ports(0u), server_ioc, move(server_ctx), 2);
+    server.router().post("/helloworld.Greeter/SayHello", [](http_request& request, http_response& res) {
+        grpc_framer framer;
+        vector<grpc_message> messages;
+        if (framer.decode(reinterpret_cast<const byte_t*>(request.body.data()), request.body.size(), messages) <= 0 ||
+            messages.empty()) {
+            grpc_handler::send_error(res, grpc_status::invalid_argument, "bad frame");
+            return;
+        }
+        const string name(reinterpret_cast<const char*>(messages[0].payload.data()), messages[0].payload.size());
+        grpc_message reply;
+        const string text = "Hello, " + name + "!";
+        reply.payload.assign(text.begin(), text.end());
+        const auto encoded = grpc_framer::encode(reply);
+        res.body = string(reinterpret_cast<const char*>(encoded.data()), encoded.size());
+        res.set_content_type("application/grpc");
+        res.trailers["grpc-status"] = "0";
+    });
+    server.router().post("/helloworld.Greeter/Fail", [](http_request&, http_response& res) {
+        grpc_handler::send_error(res, grpc_status::invalid_argument, "bad request");
+    });
+    ASSERT_TRUE(server.start());
+
+    const string script = R"PY(
+import grpc, sys
+port, cert = int(sys.argv[1]), sys.argv[2]
+credentials = grpc.ssl_channel_credentials(root_certificates=open(cert, "rb").read())
+options = (("grpc.ssl_target_name_override", "localhost"),)
+channel = grpc.secure_channel("127.0.0.1:%d" % port, credentials, options=options)
+stub = channel.unary_unary("/helloworld.Greeter/SayHello", request_serializer=lambda v: v,
+                           response_deserializer=lambda v: v)
+print("GRPC-OK", stub(b"Nexus", timeout=15).decode())
+fail_stub = channel.unary_unary("/helloworld.Greeter/Fail", request_serializer=lambda v: v,
+                                response_deserializer=lambda v: v)
+try:
+    fail_stub(b"", timeout=15)
+except grpc.RpcError as error:
+    print("GRPC-ERR", error.code().name)
+channel.close()
+)PY";
+    const auto result = run_python_script_retry(script, {to_string(server.port().value()), cert_file.str()}, 40000, 2);
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("GRPC-OK Hello, Nexus!"));
+    EXPECT_TRUE(result.output.contains("GRPC-ERR INVALID_ARGUMENT"));
+    server.stop();
+    this_thread::sleep_for(milliseconds(300));
 }

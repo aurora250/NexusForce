@@ -1,11 +1,11 @@
 #ifndef NEFORCE_NETWORK_FTP_FTP_CLIENT_HPP__
 #define NEFORCE_NETWORK_FTP_FTP_CLIENT_HPP__
-#include "NeForce/network/dns/dns_client.hpp"
+#include "NeForce/network/dns/dns_resolver.hpp"
 #include "NeForce/network/ftp/ftp_protocol.hpp"
 #include "NeForce/network/tcp/tcp_socket.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
-class NEFORCE_API ftp_client final : public ftp_protocol {
+class NEFORCE_API ftp_client final : public ftp_socket {
 public:
     struct entry {
         string name;
@@ -60,7 +60,7 @@ public:
                  const string& sni_hostname = "");
 
     void connect(const string& hostname, ports port = ports::ftp, tls_mode mode = tls_mode::none,
-                 dns_client* dns = nullptr, ssl_context* ctx = nullptr, const string& sni = "");
+                 dns::dns_resolver* dns = nullptr, ssl_context* ctx = nullptr, const string& sni = "");
 
     tls_info upgrade_tls(ssl_context& ctx, const string& sni_hostname = "");
 

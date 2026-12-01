@@ -38,20 +38,17 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class NEFORCE_API sni_manager {
 private:
-    /// @brief hostname → SSL 上下文映射
-    flat_unordered_map<string, ssl_context> hosts_;
-    /// @brief 默认 SSL 上下文（SNI 未匹配时使用）
-    ssl_context default_context_;
-    /// @brief 是否已设置默认上下文
-    bool has_default_ = false;
+    flat_unordered_map<string, ssl_context> hosts_; ///< hostname 至 SSL 上下文映射
+    ssl_context default_context_; ///< 默认 SSL 上下文
+    bool has_default_ = false; ///< 是否已设置默认上下文
 
 public:
-    sni_manager() = default;
+    sni_manager();
 
     /**
-     * @brief 添加域名及其SSL上下文
+     * @brief 添加域名及其 SSL 上下文
      * @param hostname 域名
-     * @param ctx SSL上下文
+     * @param ctx SSL 上下文
      */
     void add_host(const string& hostname, ssl_context ctx);
 
@@ -62,15 +59,16 @@ public:
     void remove_host(const string& hostname);
 
     /**
-     * @brief 设置默认SSL上下文（SNI未匹配时使用）
-     * @param ctx 默认SSL上下文
+     * @brief 设置默认 SSL 上下文
+     * @param ctx 默认 SSL 上下文
+     * @note SNI 未匹配时使用
      */
     void set_default_context(ssl_context ctx);
 
     /**
-     * @brief 根据SNI hostname选择SSL_CTX
-     * @param server_name 客户端发送的SNI hostname
-     * @return 匹配的SSL_CTX指针，未找到返回默认上下文或nullptr
+     * @brief 根据 SNI hostname 选择 SSL_CTX
+     * @param server_name 客户端发送的 SNI hostname
+     * @return 匹配的 SSL_CTX 指针，未找到返回默认上下文或 nullptr
      *
      * 匹配规则：
      * 1. 精确匹配 hostname
@@ -90,10 +88,7 @@ public:
     NEFORCE_NODISCARD size_t host_count() const noexcept { return hosts_.size(); }
 
     /**
-     * @brief SNI回调函数
-     *
-     * 此静态函数可作为OpenSSL的SNI回调，自动查询sni_manager实例。
-     * 通过SSL_CTX_set_tlsext_servername_arg设置manager指针。
+     * @brief SNI 回调函数
      */
     static int sni_callback(void* ssl, int* alert, void* arg);
 };

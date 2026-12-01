@@ -3,6 +3,20 @@
 #include <openssl/x509.h>
 NEFORCE_BEGIN_NAMESPACE__
 
+ssl_socket::ssl_socket() = default;
+
+ssl_socket::~ssl_socket() = default;
+
+ssl_socket::ssl_socket(ssl_socket&& other) noexcept = default;
+
+ssl_socket& ssl_socket::operator=(ssl_socket&& other) noexcept = default;
+
+ssl_socket::ssl_socket(const native_socket_type fd) :
+tcp_socket(fd) {}
+
+ssl_socket::ssl_socket(tcp_socket sock) :
+tcp_socket(move(sock)) {}
+
 bool ssl_socket::close() noexcept {
     if (ssl_.has_value()) {
         ssl_->close();
@@ -10,6 +24,8 @@ bool ssl_socket::close() noexcept {
     }
     return tcp_socket::close();
 }
+
+bool ssl_socket::is_ssl() const noexcept { return ssl_.has_value(); }
 
 void ssl_socket::prepare_server_ssl(const ssl_context& ctx) {
     if (!is_open()) {
@@ -113,6 +129,20 @@ void ssl_socket::drain_session_tickets() {
     set_nonblocking(was_nonblocking);
 }
 
+ssl_stream& ssl_socket::get_ssl_stream() {
+    if (!ssl_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL stream not initialized"));
+    }
+    return *ssl_;
+}
+
+const ssl_stream& ssl_socket::get_ssl_stream() const {
+    if (!ssl_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL stream not initialized"));
+    }
+    return *ssl_;
+}
+
 ssize_t ssl_socket::send(memory_view<const char> data, const int flags) {
     if (ssl_ && ssl_->is_valid()) {
         if (data.empty()) {
@@ -122,6 +152,12 @@ ssize_t ssl_socket::send(memory_view<const char> data, const int flags) {
     }
     return tcp_socket::send(data, flags);
 }
+
+bool ssl_socket::read_would_block() const noexcept {
+    return ssl_.has_value() && ssl_->last_error() == "SSL_read would block";
+}
+
+bool ssl_socket::session_reused() const noexcept { return ssl_.has_value() && ssl_->session_reused(); }
 
 ssize_t ssl_socket::receive(memory_view<char> buffer, const int flags) {
     if (ssl_ && ssl_->is_valid()) {
