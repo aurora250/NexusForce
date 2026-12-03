@@ -53,7 +53,7 @@ int main() {
 
     // ========== 文件输出 + 轮转 ==========
     printcln(color::cyan(), "\n--- 文件输出 ---");
-    auto file = make_shared<file_sink>(path("logs/app.log"), 1024 * 1024, true, 5);
+    auto file = make_shared<file_sink>(path("logs/app.log"), 1_MB, true, 5);
     file->set_formatter(make_unique<log_formatter>("[{time}] [{level}] {file}:{line} - {message}"));
     log->add_sink(file);
     NEFORCE_LOG_INFO("这条日志同时输出到控制台和文件");

@@ -14,6 +14,7 @@
 
 #include "NeForce/core/file/file.hpp"
 #include "NeForce/core/sync/mutex.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/logging/log_sink.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 

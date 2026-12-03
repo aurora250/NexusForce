@@ -286,7 +286,7 @@ TEST_F(SmtpServerTest, RejectsOversizedDeclaredMessage) {
     server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
     smtp_server::config cfg;
     cfg.session.hostname = "nexus.test";
-    cfg.session.max_message_size = 128;
+    cfg.session.max_message_size = 128_B;
     ASSERT_TRUE(server_->set_config(cfg));
     server_->set_message_handler([this](const smtp_transaction& transaction) {
         lock<mutex> lk(mutex_);

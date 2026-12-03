@@ -474,6 +474,45 @@ add_subdirectory(benchmark)
 add_subdirectory(docs)
 
 
+# 收集所有目录下的可执行文件与库目标
+function(_nexusforce_collect_binary_targets directory out_var)
+    set(_collected "")
+    get_property(_targets DIRECTORY "${directory}" PROPERTY BUILDSYSTEM_TARGETS)
+    get_property(_subdirs DIRECTORY "${directory}" PROPERTY SUBDIRECTORIES)
+    foreach(_target IN LISTS _targets)
+        list(APPEND _collected "${_target}")
+    endforeach()
+    foreach(_subdir IN LISTS _subdirs)
+        _nexusforce_collect_binary_targets("${_subdir}" _nexusforce_sub_targets)
+        list(APPEND _collected ${_nexusforce_sub_targets})
+    endforeach()
+    set(${out_var} "${_collected}" PARENT_SCOPE)
+endfunction()
+
+_nexusforce_collect_binary_targets("${CMAKE_SOURCE_DIR}" _nexusforce_all_targets)
+set(_nexusforce_binary_targets "")
+foreach(_target IN LISTS _nexusforce_all_targets)
+    get_target_property(_nexusforce_aliased "${_target}" ALIASED_TARGET)
+    if(_nexusforce_aliased)
+        continue()
+    endif()
+    get_target_property(_nexusforce_type "${_target}" TYPE)
+    if(_nexusforce_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY)$")
+        list(APPEND _nexusforce_binary_targets "${_target}")
+    endif()
+endforeach()
+list(REMOVE_DUPLICATES _nexusforce_binary_targets)
+
+if(_nexusforce_binary_targets)
+    add_custom_target(all-targets
+            DEPENDS ${_nexusforce_binary_targets}
+            COMMENT "Building all NexusForce executables and libraries")
+    set_target_properties(all-targets PROPERTIES FOLDER "utils")
+else()
+    message(WARNING "all-targets: no executable or library targets found")
+endif()
+
+
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/NeForce/
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/NeForce
         FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h" PATTERN "*.asm"

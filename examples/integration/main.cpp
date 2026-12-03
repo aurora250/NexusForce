@@ -363,7 +363,7 @@ void setup_logging() {
     console_sink->set_formatter(make_unique<log_formatter>("[{time}] [{level}] {message}"));
     root->add_sink(console_sink);
 
-    auto file_sink = make_shared<neforce::file_sink>(path("logs/task_server.log"), 10 * 1024 * 1024, true, 3);
+    auto file_sink = make_shared<neforce::file_sink>(path("logs/task_server.log"), 10_MB, true, 3);
     file_sink->set_formatter(make_unique<log_formatter>("[{time}] [{level}] {file}:{line} - {message}"));
     root->add_sink(file_sink);
 
