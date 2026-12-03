@@ -1,3 +1,8 @@
+option(NEXUSFORCE_BUILD_FUZZERS "Build libFuzzer targets for HTTP parsers" OFF)
+if(NEXUSFORCE_BUILD_FUZZERS)
+    add_subdirectory(fuzz)
+endif()
+
 if(NOT NEXUSFORCE_BUILD_TESTS)
     message(STATUS "Skipping tests build (NEXUSFORCE_BUILD_TESTS=OFF)")
     return()

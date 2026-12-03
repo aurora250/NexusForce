@@ -291,6 +291,8 @@
 #    endif
 #endif
 
+#define NEFORCE_C_API extern "C"
+
 /** @} */ // APIImpExpSpec
 
 /**
@@ -606,6 +608,10 @@
 #define __NEFORCE_DNS_NAMESPACE__ dns
 #define NEFORCE_BEGIN_DNS__ namespace __NEFORCE_DNS_NAMESPACE__ {
 #define NEFORCE_END_DNS__ }
+
+#define __NEFORCE_ICMP_NAMESPACE__ icmp
+#define NEFORCE_BEGIN_ICMP__ namespace __NEFORCE_ICMP_NAMESPACE__ {
+#define NEFORCE_END_ICMP__ }
 
 #define __NEFORCE_FTP_NAMESPACE__ ftp
 #define NEFORCE_BEGIN_FTP__ namespace __NEFORCE_FTP_NAMESPACE__ {

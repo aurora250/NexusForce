@@ -475,6 +475,42 @@ TEST_F(HttpServerIntegrationTest, ServerRouterAccess) {
     EXPECT_EQ(resp.body, "test ok");
 }
 
+TEST_F(HttpServerIntegrationTest, HeadPreservesContentLengthWithoutBody) {
+    http_server server(ports(0), ctx_, 1);
+    server.router().get("/head", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.set_header("Content-Length", "123");
+        res.body = "must-not-be-sent";
+    });
+    ASSERT_TRUE(server.start());
+
+    http_client client(ctx_);
+    const auto response = client.head("http://127.0.0.1:" + to_string(server.port().value()) + "/head");
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(response.header("content-length"), "123");
+    EXPECT_TRUE(response.body.empty());
+    client.close();
+    server.stop();
+}
+
+TEST_F(HttpServerIntegrationTest, ChunkedResponseIsCompleteAndDecoded) {
+    http_server server(ports(0), ctx_, 1);
+    server.router().get("/chunked", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.chunked_encoding = true;
+        res.body = "chunked-response-body";
+    });
+    ASSERT_TRUE(server.start());
+
+    http_client client(ctx_);
+    const auto response = client.get("http://127.0.0.1:" + to_string(server.port().value()) + "/chunked");
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(response.body, "chunked-response-body");
+    EXPECT_TRUE(response.header("transfer-encoding").empty() || response.header("transfer-encoding") == "chunked");
+    client.close();
+    server.stop();
+}
+
 TEST_F(HttpServerIntegrationTest, ServerCookieNameConfiguration) {
     http_server server(ports{18082}, ctx_);
     server.set_cookie_name(http_cookie_name::PHPSESSID());
@@ -2176,6 +2212,28 @@ TEST_F(HttpServerStatusIntegration, UnsupportedHttpVersionReturns505) {
     server.stop();
 }
 
+TEST_F(HttpServerStatusIntegration, AsyncChunkedRequestWithTrailerCompletes) {
+    const ports port = allocate_port();
+    http_server server(port, ctx_, 1);
+    server.enable_async_http1 = true;
+    server.router().post("/echo", [](http_request& request, http_response& res) {
+        res.status = http_status::ok;
+        res.body = request.body;
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    tcp_client client(client_ctx);
+    ASSERT_TRUE(client.connect("127.0.0.1", port));
+    ASSERT_TRUE(client.send_all(
+            "POST /echo HTTP/1.1\r\nHost: test\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
+            "5\r\nhello\r\n0\r\nX-Trailer: 1\r\n\r\n"));
+    const string response = receive_response(client);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 200 OK\r\n"));
+    EXPECT_TRUE(response.ends_with("hello"));
+    server.stop();
+}
+
 TEST_F(HttpServerStatusIntegration, TooManyHeadersReturns431) {
     const ports port = allocate_port();
     http_server server(port, ctx_, 1);
@@ -2646,4 +2704,63 @@ TEST_F(HttpServerStatusIntegration, ConnectTunnelEnforcesAllowlistAndRelays) {
     // Give the relay worker time to observe the half-close before the next test
     // binds another loopback server.
     this_thread::sleep_for(milliseconds(300));
+}
+
+class HttpClientLocalTest : public ::testing::Test {
+protected:
+    void SetUp() override {}
+    void TearDown() override {}
+    reactor server_ctx_;
+    reactor client_ctx_;
+};
+
+TEST_F(HttpClientLocalTest, LocalHttpServerSyncAndAsyncRequests) {
+    ports test_port(0u);
+    {
+        tcp_acceptor tmp;
+        tmp.open(ip_address::loopback());
+        auto bound = tmp.local_endpoint();
+        if (bound.has_value()) {
+            test_port = bound->port();
+        }
+        tmp.close();
+    }
+
+    http_server server(test_port, server_ctx_, 1);
+    server.router().get("/ping", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.status_message = "OK";
+        res.body = "pong";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    http_client client(client_ctx_);
+
+    auto response = client.get("http://127.0.0.1:" + to_string(test_port.value()) + "/ping");
+    EXPECT_TRUE(response.is_success());
+    EXPECT_EQ(response.body, "pong");
+
+    client.close();
+    this_thread::sleep_for(milliseconds(200));
+
+    http_client_request req;
+    req.method = http_method::GET();
+    req.host = "127.0.0.1";
+    req.scheme = "http";
+    req.port = test_port;
+    req.path = "/ping";
+    auto fut = client.request_async(req);
+    auto deadline = steady_clock::now() + seconds(5);
+    while (fut.wait_for(milliseconds(0)) != future_status::ready && steady_clock::now() < deadline) {
+        client_ctx_.run_one(100);
+    }
+    ASSERT_EQ(fut.wait_for(milliseconds(0)), future_status::ready);
+    auto async_resp = fut.get();
+    EXPECT_TRUE(async_resp.is_success());
+    EXPECT_EQ(async_resp.body, "pong");
+
+    client.close();
+    server.stop();
 }

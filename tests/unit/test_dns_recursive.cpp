@@ -7,6 +7,7 @@
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include <gtest/gtest.h>
+#include "../helper/async.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <ws2tcpip.h>
 #else
@@ -348,4 +349,52 @@ TEST_F(DnsRecursiveTest, UsesConfiguredRootServerOnly) {
     ASSERT_TRUE(result.is_success());
     ASSERT_EQ(result.answers.size(), 1U);
     EXPECT_EQ(result.answers[0].data, "10.7.7.7");
+}
+
+TEST_F(DnsRecursiveTest, QnameMinimizationQueriesSuffixes) {
+    atomic<bool> root_ok{false};
+    atomic<bool> tld_ok{false};
+    atomic<bool> auth_ok{false};
+
+    serve("127.0.0.1", [&root_ok](const byte_vector& query) {
+        root_ok = question_name(query) == "test" && question_type(query) == 2;
+        return make_referral(query, "test", "ns.test", "127.0.0.2");
+    });
+    serve("127.0.0.2", [&tld_ok](const byte_vector& query) {
+        tld_ok = question_name(query) == "example.test" && question_type(query) == 2;
+        return make_referral(query, "example.test", "ns.example.test", "127.0.0.3");
+    });
+    serve("127.0.0.3", [&auth_ok](const byte_vector& query) {
+        auth_ok = question_name(query) == "www.example.test" && question_type(query) == 1;
+        return make_answer(query, "www.example.test", "10.2.3.4");
+    });
+
+    reactor ioc;
+    auto cfg = config();
+    cfg.qname_minimization = true;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+
+    ASSERT_TRUE(result.is_success());
+    ASSERT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers[0].data, "10.2.3.4");
+    EXPECT_TRUE(root_ok.load());
+    EXPECT_TRUE(tld_ok.load());
+    EXPECT_TRUE(auth_ok.load());
+}
+
+TEST_F(DnsRecursiveTest, AsyncIterativeResolution) {
+    serve("127.0.0.1", [](const byte_vector& query) { return make_referral(query, "test", "ns.test", "127.0.0.2"); });
+    serve("127.0.0.2", [](const byte_vector& query) {
+        return make_referral(query, "example.test", "ns.example.test", "127.0.0.3");
+    });
+    serve("127.0.0.3", [](const byte_vector& query) { return make_answer(query, "async.example.test", "10.8.8.8"); });
+
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto outcome =
+            test::run(ioc, resolver.async_query("async.example.test", dns_record::A, dns_class::internet), seconds(5));
+    ASSERT_TRUE(outcome);
+    ASSERT_FALSE(outcome->answers.empty());
+    EXPECT_EQ(outcome->answers[0].data, "10.8.8.8");
 }

@@ -51,7 +51,7 @@ byte_vector zlib_compressor::compress_data(const byte_t* data, const size_t size
             unreachable();
     }
 
-    ::uLongf compressed_size = ::compressBound(static_cast<::uLong>(size));
+    ::uLongf compressed_size = ::compressBound(static_cast<::uLong>(size)) + 64;
     byte_vector compressed(compressed_size);
 
     ::z_stream stream{};
@@ -129,6 +129,11 @@ byte_vector zlib_compressor::decompress_data(byte_t* data, const size_t size, si
 
         const size_t have = chunk_size - stream.avail_out;
         decompressed.resize(decompressed.size() - chunk_size + have);
+
+        if ((result == Z_BUF_ERROR || result == Z_OK) && have == 0 && stream.avail_in == 0) {
+            ::inflateEnd(&stream);
+            NEFORCE_THROW_EXCEPTION(zlib_exception("Truncated compressed stream"));
+        }
     } while (result != Z_STREAM_END);
 
     const int end_result = ::inflateEnd(&stream);

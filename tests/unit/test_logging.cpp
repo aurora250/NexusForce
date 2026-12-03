@@ -181,7 +181,7 @@ protected:
 
 TEST_F(FileSinkTest, CreateAndWrite) {
     {
-        file_sink sink(filename, 1024, false);
+        file_sink sink(filename, 1_KB, false);
         sink.set_formatter(make_unique<log_formatter>("[{level}] {message}"));
         sink.log(make_event("hello file"));
         sink.flush();
@@ -196,7 +196,7 @@ TEST_F(FileSinkTest, CreateAndWrite) {
 
 TEST_F(FileSinkTest, SizeRotation) {
     {
-        file_sink sink(filename, 100, false);
+        file_sink sink(filename, 100_B, false);
         sink.set_formatter(make_unique<log_formatter>("{message}"));
         for (int i = 0; i < 20; ++i) {
             auto ev = make_event("data block number " + to_string(i));
@@ -214,7 +214,7 @@ TEST_F(FileSinkTest, SizeRotation) {
 
 TEST_F(FileSinkTest, DateRotationEnabled) {
     {
-        file_sink sink(filename, 10 * 1024 * 1024, true);
+        file_sink sink(filename, 10_MB, true);
         sink.set_formatter(make_unique<log_formatter>("{message}"));
         sink.log(make_event("dated log"));
         sink.flush();
@@ -227,7 +227,7 @@ TEST_F(FileSinkTest, DateRotationEnabled) {
 
 TEST_F(FileSinkTest, MaxFilesRetention) {
     {
-        file_sink sink(filename, 50, false, 2);
+        file_sink sink(filename, 50_B, false, 2);
         sink.set_formatter(make_unique<log_formatter>("{message}"));
         for (int i = 0; i < 30; ++i) {
             auto ev = make_event("data block number " + to_string(i));
@@ -247,7 +247,7 @@ TEST_F(FileSinkTest, MaxFilesRetention) {
 
 TEST_F(FileSinkTest, SetFormatterWhileLogging) {
     {
-        file_sink sink(filename, 10 * 1024 * 1024, false);
+        file_sink sink(filename, 10_MB, false);
         sink.set_formatter(make_unique<log_formatter>("{message}"));
 
         vector<thread> workers;

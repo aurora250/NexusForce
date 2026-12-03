@@ -11,8 +11,14 @@ add_executable(NexusForceUnitTests
         test_crash_dump.cpp
         test_db.cpp
         test_dns.cpp
+        test_dns_cache.cpp
         test_dns_edns.cpp
+        test_dns_message.cpp
         test_dns_recursive.cpp
+        test_dns_resolver_features.cpp
+        test_dns_server_pool.cpp
+        test_dns_system_config.cpp
+        test_dns_update.cpp
         test_dns_zone_transfer.cpp
         test_dnssec.cpp
         test_encoding.cpp
@@ -25,11 +31,17 @@ add_executable(NexusForceUnitTests
         test_http.cpp
         test_http_core_standards.cpp
         test_http2_standards.cpp
+        test_http2_client_standards.cpp
+        test_http2_push_priority.cpp
+        test_grpc_p1_standards.cpp
+        test_http_sse_streaming.cpp
         test_websocket_standards.cpp
+        test_websocket_client_standards.cpp
         test_http_proxy_standards.cpp
         test_http_routing_standards.cpp
         test_iterator.cpp
         test_kdf.cpp
+        test_icmp.cpp
         test_logging.cpp
         test_md.cpp
         test_memory.cpp
@@ -37,6 +49,8 @@ add_executable(NexusForceUnitTests
         test_network.cpp
         test_smtp_security.cpp
         test_smtp_queue.cpp
+        test_smtp_mime.cpp
+        test_smtp_transport_policy.cpp
         test_network_ssl_tcp.cpp
         test_network_util.cpp
         test_nexusrsvp.cpp

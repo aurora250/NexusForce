@@ -719,6 +719,28 @@ TEST_F(HttpResponseTest, TunnelResponseSuppressesContentLength) {
     EXPECT_FALSE(result.contains("Content-Length"));
 }
 
+TEST_F(HttpResponseTest, ChunkedResponseDropsContentLength) {
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.chunked_encoding = true;
+    resp.set_header("Content-Length", "11");
+    resp.body = "hello-world";
+    const auto result = resp.to_string();
+    EXPECT_TRUE(result.contains("Transfer-Encoding: chunked"));
+    EXPECT_FALSE(result.contains("Content-Length"));
+}
+
+TEST_F(HttpResponseTest, StreamingResponseDropsContentLength) {
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_header("Content-Length", "11");
+    resp.set_sse();
+    resp.stream_body = [](const http_response::body_writer& write) { static_cast<void>(write("data: x\n\n")); };
+    const auto result = resp.build_header_string();
+    EXPECT_TRUE(result.contains("Transfer-Encoding: chunked"));
+    EXPECT_FALSE(result.contains("Content-Length"));
+}
+
 TEST_F(HttpResponseTest, SetContentTypeWithContentObject) {
     http_response resp;
     resp.set_content_type(http_content::JSON_APP());
@@ -2259,8 +2281,8 @@ protected:
 };
 
 TEST_F(HpackTest, EncodeDecodeRoundTrip) {
-    hpack_encoder encoder(4096);
-    hpack_decoder decoder(4096);
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
 
     vector<hpack_header_field> headers = {
             {":method", "GET"},   {":path", "/index.html"},        {":authority", "example.com"},
@@ -2278,8 +2300,8 @@ TEST_F(HpackTest, EncodeDecodeRoundTrip) {
 }
 
 TEST_F(HpackTest, StaticTableIndexing) {
-    hpack_encoder encoder(4096);
-    hpack_decoder decoder(4096);
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
 
     vector<hpack_header_field> headers = {{":method", "GET"}};
     auto encoded = encoder.encode(headers);
@@ -2292,8 +2314,8 @@ TEST_F(HpackTest, StaticTableIndexing) {
 }
 
 TEST_F(HpackTest, DynamicTableInsertion) {
-    hpack_encoder encoder(4096);
-    hpack_decoder decoder(4096);
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
 
     vector<hpack_header_field> headers1 = {{"x-custom-1", "value1"}};
     auto encoded1 = encoder.encode(headers1);
@@ -2307,14 +2329,14 @@ TEST_F(HpackTest, DynamicTableInsertion) {
 }
 
 TEST_F(HpackTest, DecodeStaticTableEntries) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
 
     vector<hpack_header_field> headers = {
             {":status", "200"},
             {"content-type", "text/html"},
     };
 
-    hpack_encoder encoder(4096);
+    hpack_encoder encoder(4_KB);
     auto encoded = encoder.encode(headers);
     auto decoded = decoder.decode(encoded.data(), encoded.size());
 
@@ -2334,7 +2356,7 @@ TEST_F(HpackTest, MaliciousIntegerDoesNotOverflow) {
     }
     malicious.push_back(0x01);
 
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     auto result = decoder.decode(malicious.data(), malicious.size());
     SUCCEED();
 }
@@ -2352,7 +2374,7 @@ TEST_F(HpackTest, OversizedStringLengthDoesNotOverflow) {
     crafted.push_back(0x01);
     crafted.push_back('a');
 
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     auto result = decoder.decode(crafted.data(), crafted.size());
     SUCCEED();
 }
@@ -2505,7 +2527,7 @@ TEST_F(Http2FrameTest, EncodeDecodeRstStreamFrame) {
 TEST_F(Http2FrameTest, EncodeDecodeWindowUpdateFrame) {
     http2_window_update_frame wuf;
     wuf.stream_id = 3;
-    wuf.window_size_increment = 1024;
+    wuf.window_size_increment = 1_KB;
 
     auto encoded = framer.encode_window_update_frame(wuf);
     EXPECT_EQ(encoded.size(), 9u + 4u);
@@ -2562,7 +2584,7 @@ TEST_F(Http2FrameTest, FrameHeaderEncodeGolden) {
 }
 
 TEST_F(Http2FrameTest, HuffmanEosSymbolRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     byte_vector crafted;
     crafted.push_back(0x10);
     crafted.push_back(0x00);
@@ -2576,7 +2598,7 @@ TEST_F(Http2FrameTest, HuffmanEosSymbolRejected) {
 }
 
 TEST_F(Http2FrameTest, HuffmanInvalidPaddingRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     byte_vector crafted;
     crafted.push_back(0x10);
     crafted.push_back(0x00);
@@ -2661,52 +2683,52 @@ protected:
 
 TEST_F(Http2FlowControlTest, DefaultConnectionWindow) {
     http2_flow_control fc;
-    EXPECT_EQ(fc.connection_window(), 65535u);
+    EXPECT_EQ(fc.connection_window(), 65535_B);
 }
 
 TEST_F(Http2FlowControlTest, CustomInitialWindow) {
-    http2_flow_control fc(32768);
-    EXPECT_EQ(fc.connection_window(), 32768u);
+    http2_flow_control fc(32768_B);
+    EXPECT_EQ(fc.connection_window(), 32768_B);
 }
 
 TEST_F(Http2FlowControlTest, CanSendWithinWindow) {
-    http2_flow_control fc(65535);
-    EXPECT_TRUE(fc.can_send(1, 1000));
-    EXPECT_TRUE(fc.can_send(0, 65535));
+    http2_flow_control fc(65535_B);
+    EXPECT_TRUE(fc.can_send(1, 1000_B));
+    EXPECT_TRUE(fc.can_send(0, 65535_B));
 }
 
 TEST_F(Http2FlowControlTest, CannotSendBeyondWindow) {
-    http2_flow_control fc(1000);
-    EXPECT_FALSE(fc.can_send(1, 2000));
+    http2_flow_control fc(1000_B);
+    EXPECT_FALSE(fc.can_send(1, 2000_B));
 }
 
 TEST_F(Http2FlowControlTest, ConsumeReducesWindow) {
-    http2_flow_control fc(65535);
-    uint32_t before = fc.window(1);
-    fc.consume(1, 1000);
+    http2_flow_control fc(65535_B);
+    auto before = fc.window(1);
+    fc.consume(1, 1000_B);
     EXPECT_EQ(fc.window(1), before - 1000);
 }
 
 TEST_F(Http2FlowControlTest, AddWindowIncreasesWindow) {
-    http2_flow_control fc(65535);
-    fc.consume(1, 5000);
-    uint32_t after_consume = fc.window(1);
-    fc.add_window(1, 3000);
+    http2_flow_control fc(65535_B);
+    fc.consume(1, 5000_B);
+    auto after_consume = fc.window(1);
+    fc.add_window(1, 3000_B);
     EXPECT_EQ(fc.window(1), after_consume + 3000);
 }
 
 TEST_F(Http2FlowControlTest, ConnectionWindowAffectsStreams) {
-    http2_flow_control fc(1000);
-    EXPECT_TRUE(fc.can_send(1, 1000));
-    fc.consume(1, 800);
-    EXPECT_TRUE(fc.can_send(2, 200));
-    EXPECT_FALSE(fc.can_send(2, 300));
+    http2_flow_control fc(1000_B);
+    EXPECT_TRUE(fc.can_send(1, 1000_B));
+    fc.consume(1, 800_B);
+    EXPECT_TRUE(fc.can_send(2, 200_B));
+    EXPECT_FALSE(fc.can_send(2, 300_B));
 }
 
 TEST_F(Http2FlowControlTest, SetInitialWindow) {
-    http2_flow_control fc(65535);
-    fc.set_initial_window(32768);
-    EXPECT_EQ(fc.window(10), 32768u);
+    http2_flow_control fc(65535_B);
+    fc.set_initial_window(32768_B);
+    EXPECT_EQ(fc.window(10), 32768_B);
 }
 
 class Http2SettingsTest : public ::testing::Test {
@@ -2717,10 +2739,10 @@ protected:
 
 TEST_F(Http2SettingsTest, DefaultValues) {
     auto s = http2_settings::defaults();
-    EXPECT_EQ(s.header_table_size(), 4096u);
+    EXPECT_EQ(s.header_table_size(), 4_KB);
     EXPECT_FALSE(s.enable_push());
-    EXPECT_EQ(s.initial_window_size(), 65535u);
-    EXPECT_EQ(s.max_frame_size(), 16384u);
+    EXPECT_EQ(s.initial_window_size(), 65535_B);
+    EXPECT_EQ(s.max_frame_size(), 16_KB);
 }
 
 TEST_F(Http2SettingsTest, SetAndGet) {
@@ -2737,7 +2759,7 @@ TEST_F(Http2SettingsTest, ApplyRemoteSettings) {
 
     local.apply_remote_settings(sf);
     EXPECT_EQ(local.max_concurrent_streams(), 50u);
-    EXPECT_EQ(local.initial_window_size(), 131072u);
+    EXPECT_EQ(local.initial_window_size(), 131072_B);
 }
 
 class SniManagerTest : public ::testing::Test {
@@ -4086,7 +4108,7 @@ TEST_F(Http2FrameEncodeTest, EncodeRstStreamFrame) {
 TEST_F(Http2FrameEncodeTest, EncodeWindowUpdateFrame) {
     http2_window_update_frame wf;
     wf.stream_id = 3;
-    wf.window_size_increment = 65535;
+    wf.window_size_increment = 65535_B;
     auto frame = http2_framer::encode_window_update_frame(wf);
     ASSERT_EQ(frame.size(), 13u); // 9 header + 4 increment
     EXPECT_EQ(frame[3], 0x08);    // WINDOW_UPDATE type
@@ -4489,7 +4511,7 @@ TEST_F(HpackRoundtripTest, DecodeInvalidData) {
 }
 
 TEST_F(HpackRoundtripTest, DynamicTableEvolution) {
-    hpack_encoder encoder(4096);
+    hpack_encoder encoder(4_KB);
     vector<hpack_header_field> headers1 = {{"x-repeat", "value1"}};
     auto e1 = encoder.encode(headers1);
     EXPECT_GT(encoder.table_size(), 0u);
@@ -4500,8 +4522,8 @@ TEST_F(HpackRoundtripTest, DynamicTableEvolution) {
 }
 
 TEST_F(HpackRoundtripTest, MaxTableSizeLimits) {
-    hpack_encoder encoder(256);
-    hpack_decoder decoder(256);
+    hpack_encoder encoder(256_B);
+    hpack_decoder decoder(256_B);
 
     vector<hpack_header_field> headers;
     for (int i = 0; i < 20; ++i) {
@@ -4805,6 +4827,114 @@ TEST_F(HttpClientStreamIoTest, DefaultConfigEnablesKeepAliveAndRetryPolicy) {
     EXPECT_EQ(cfg.keep_alive_idle_timeout, milliseconds(60000));
     EXPECT_EQ(cfg.stream_idle_timeout, milliseconds(300000));
     EXPECT_EQ(cfg.retry.max_attempts, 1u);
+}
+
+TEST_F(HttpClientStreamIoTest, ContentLengthZeroCompletesWithoutWaitingForClose) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+    thread server_thread([&server] {
+        tcp_socket sock = server.accept();
+        read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n");
+        this_thread::sleep_for_ms(1500);
+        sock.close();
+    });
+    const auto start = steady_clock::now();
+    http_client client(ctx_);
+    http_stream_observer observer;
+    observer.on_data = [](const string_view) { return true; };
+    const auto response = client.request_stream(make_get_request(server, "/empty"), observer);
+    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
+    server_thread.join();
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_LT(elapsed.count(), 1000);
+}
+
+TEST_F(HttpClientStreamIoTest, SkipsInformationalResponses) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+    thread server_thread([&server] {
+        tcp_socket sock = server.accept();
+        read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 103 Early Hints\r\nLink: </a>; rel=preload\r\n\r\n");
+        raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+        sock.close();
+    });
+    http_client client(ctx_);
+    string body;
+    http_stream_observer observer;
+    observer.on_data = [&body](const string_view data) {
+        body.append(data.data(), data.size());
+        return true;
+    };
+    const auto response = client.request_stream(make_get_request(server, "/hints"), observer);
+    server_thread.join();
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_EQ(body, "ok");
+}
+
+TEST_F(HttpClientStreamIoTest, RejectsChunkWithoutCrlfAfterData) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+    thread server_thread([&server] {
+        tcp_socket sock = server.accept();
+        read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhelloXX0\r\n\r\n");
+        sock.close();
+    });
+    http_client client(ctx_);
+    http_stream_observer observer;
+    string body;
+    observer.on_data = [&body](const string_view data) {
+        body.append(data.data(), data.size());
+        return true;
+    };
+    const auto response = client.request_stream(make_get_request(server, "/bad-chunk"), observer);
+    server_thread.join();
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_TRUE(body.empty());
+    EXPECT_FALSE(client.is_connected());
+}
+
+TEST_F(HttpClientStreamIoTest, RawChunkedTransferEncodingIsCaseInsensitive) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+    thread server_thread([&server] {
+        tcp_socket sock = server.accept();
+        read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 200 OK\r\nTransfer-Encoding: Chunked\r\n\r\n2\r\nok\r\n0\r\n\r\n");
+        sock.close();
+    });
+    http_client client(ctx_);
+    http_client_request req = make_get_request(server, "/raw-chunked");
+    const auto raw = client.request_raw(req);
+    server_thread.join();
+    EXPECT_TRUE(raw.data.contains("ok"));
+    EXPECT_TRUE(raw.data.ends_with("0\r\n\r\n"));
+}
+
+TEST_F(HttpClientStreamIoTest, StreamFollowsRedirect) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+    thread server_thread([&server] {
+        tcp_socket sock = server.accept();
+        read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 302 Found\r\nLocation: /final\r\nContent-Length: 0\r\n\r\n");
+        read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+        sock.close();
+    });
+    http_client client(ctx_);
+    string body;
+    http_stream_observer observer;
+    observer.on_data = [&body](const string_view data) {
+        body.append(data.data(), data.size());
+        return true;
+    };
+    const auto response = client.request_stream(make_get_request(server, "/start"), observer);
+    server_thread.join();
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_EQ(body, "ok");
 }
 
 TEST_F(HttpClientStreamIoTest, ChunkedStreamDeliversBodyIncrementally) {

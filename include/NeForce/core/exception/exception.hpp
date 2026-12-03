@@ -256,7 +256,7 @@ NEFORCE_NORETURN void NEFORCE_API throw_with_stack(const exception& err);
 #if (defined(NEFORCE_STATE_DEBUG) || !defined(NDEBUG))
 #    define NEFORCE_REPORT_EXCEPTION(err) report_with_stack(err)
 #else
-#    define NEFORCE_REPORT_EXCEPTION(err)
+#    define NEFORCE_REPORT_EXCEPTION(err) (static_cast<void>(0))
 #endif
 
 /** @} */ // ExceptionHandling

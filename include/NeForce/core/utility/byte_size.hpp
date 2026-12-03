@@ -214,6 +214,12 @@ public:
     NEFORCE_NODISCARD constexpr uint64_t bytes() const noexcept { return bytes_; }
 
     /**
+     * @brief 获取字节数
+     * @return 原始字节数
+     */
+    NEFORCE_NODISCARD constexpr uint32_t bytes32() const noexcept { return static_cast<uint32_t>(bytes_); }
+
+    /**
      * @brief 转换为指定单位的值
      * @param u 目标单位
      * @param binary 是否使用二进制
@@ -308,6 +314,46 @@ public:
     NEFORCE_NODISCARD constexpr size_t to_hash() const noexcept { return hash<uint64_t>()(bytes_); }
 };
 
+NEFORCE_NODISCARD constexpr byte_size operator+(const uint64_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs + rhs.bytes()};
+}
+NEFORCE_NODISCARD constexpr byte_size operator+(const int64_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs + rhs.bytes()};
+}
+NEFORCE_NODISCARD constexpr byte_size operator+(const uint32_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs + rhs.bytes()};
+}
+NEFORCE_NODISCARD constexpr byte_size operator+(const int32_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs + rhs.bytes()};
+}
+
+NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const uint64_t& rhs) noexcept {
+    return byte_size{lhs.bytes() + rhs};
+}
+NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const int64_t& rhs) noexcept {
+    return byte_size{lhs.bytes() + rhs};
+}
+NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const uint32_t& rhs) noexcept {
+    return byte_size{lhs.bytes() + rhs};
+}
+NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const int32_t& rhs) noexcept {
+    return byte_size{lhs.bytes() + rhs};
+}
+
+NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const uint64_t& rhs) noexcept {
+    return byte_size{lhs.bytes() - rhs};
+}
+NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const int64_t& rhs) noexcept {
+    return byte_size{lhs.bytes() - rhs};
+}
+NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const uint32_t& rhs) noexcept {
+    return byte_size{lhs.bytes() - rhs};
+}
+NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const int32_t& rhs) noexcept {
+    return byte_size{lhs.bytes() - rhs};
+}
+
+
 /**
  * @brief byte_size 的类型解包特化
  *
@@ -362,13 +408,12 @@ NEFORCE_INLINE17 constexpr byte_size_unit_mapping byte_size_unit_mappings[] = {
 };
 
 constexpr uint64_t byte_size_get_multiplier(byte_size::unit u, bool binary) {
-    const auto& table = binary ? byte_size_binary_multipliers : byte_size_decimal_multipliers;
     const auto index = static_cast<size_t>(u);
     constexpr size_t table_size = 7; // B, KB, MB, GB, TB, PB, EB
     if (index >= table_size) {
         NEFORCE_THROW_EXCEPTION(value_exception("Invalid unit for multiplier"));
     }
-    return table[index];
+    return binary ? byte_size_binary_multipliers[index] : byte_size_decimal_multipliers[index];
 }
 
 constexpr byte_size::unit byte_size_parse_unit(const string_view unit_str) {

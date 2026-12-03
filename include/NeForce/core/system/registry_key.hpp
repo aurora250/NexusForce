@@ -13,6 +13,8 @@
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include "NeForce/core/exception/system_exception.hpp"
 #    include <windef.h>
+#    include <apisetcconv.h>
+#    include <minwinbase.h>
 #    include <winreg.h>
 NEFORCE_BEGIN_NAMESPACE__
 

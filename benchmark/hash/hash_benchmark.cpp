@@ -21,7 +21,7 @@ namespace {
     void run_hash(benchmark::State& state, Function&& function) {
         const vector<byte_t> data = make_data(static_cast<size_t>(state.range(0)));
         for (auto _: state) {
-            const byte_vector digest = function(data.view());
+            byte_vector digest = function(data.view());
             benchmark::DoNotOptimize(digest);
         }
         state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * state.range(0));
@@ -51,7 +51,7 @@ static void bm_blake3(benchmark::State& state) {
 static void bm_base32_encode(benchmark::State& state) {
     const vector<byte_t> data = make_data(static_cast<size_t>(state.range(0)));
     for (auto _: state) {
-        const string encoded = base32::encode(data.view());
+        string encoded = base32::encode(data.view());
         benchmark::DoNotOptimize(encoded);
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * state.range(0));
@@ -61,7 +61,7 @@ static void bm_base32_decode(benchmark::State& state) {
     const vector<byte_t> data = make_data(static_cast<size_t>(state.range(0)));
     const string encoded = base32::encode(data.view());
     for (auto _: state) {
-        const byte_vector decoded = base32::decode(encoded.view());
+        byte_vector decoded = base32::decode(encoded.view());
         benchmark::DoNotOptimize(decoded);
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * state.range(0));

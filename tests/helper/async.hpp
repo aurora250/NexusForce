@@ -44,5 +44,5 @@ namespace test {
         return _NEFORCE move(*state->outcome);
     }
 
-} // namespace neforce_test
+} // namespace test
 #endif // NEFORCE_TESTS_ASYNC_TEST_HELPER_HPP__

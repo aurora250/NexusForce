@@ -412,6 +412,7 @@ http_response http_router::handle_request(http_request& request) {
     if (!request.version.empty()) {
         response.version = request.version;
     }
+    response.push_callback = request.push_callback;
 
     try {
         if (!middleware_chain_.execute_pre_filters(request, response)) {
@@ -451,6 +452,7 @@ void http_router::handle_request_async_with_request(http_request request,
     if (!req->version.empty()) {
         response->version = req->version;
     }
+    response->push_callback = req->push_callback;
 
     middleware_chain_.execute_pre_filters_async(
             *req, *response, req->context, [this, req, response, cb = move(cb)](bool ok) mutable {

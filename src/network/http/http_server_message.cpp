@@ -89,6 +89,18 @@ namespace {
             pos = slash + 1;
         }
     }
+
+    void validate_sse_field(const string_view value, const char* name) {
+        if (value.find('\r') != string_view::npos || value.find('\n') != string_view::npos) {
+            NEFORCE_THROW_EXCEPTION(http_exception(string("SSE ") + name + " field must not contain CR or LF"));
+        }
+    }
+
+    void append_sse_data_line(string& output, const string_view line) {
+        output += "data: ";
+        output.append(line.data(), line.size());
+        output += '\n';
+    }
 } // namespace
 
 
@@ -184,6 +196,13 @@ string_view http_server_request::parameter(const string& name) const {
 void http_server_request::set_parameter(const string& name, string value) { parameters[name] = move(value); }
 
 bool http_server_request::has_parameter(const string& name) const { return parameters.find(name) != parameters.end(); }
+
+bool http_server_request::push(const string_view path, const flat_unordered_map<string, string>& headers) {
+    if (!push_callback) {
+        return false;
+    }
+    return push_callback(path, headers);
+}
 
 string_view http_server_request::cookie(const string& name) const {
     const auto it = cookies.find(name);
@@ -511,7 +530,14 @@ string http_response::build_header_string() const {
         result += version + " " + _NEFORCE to_string(static_cast<uint16_t>(status)) + " " + use_status_msg + "\r\n";
     }
 
+    const bool streaming = static_cast<bool>(stream_body);
+    const bool use_chunked = redirect_url.empty() && (chunked_encoding || streaming) && allows_body() &&
+                             !version.starts_with("HTTP/1.0") && !has_header(http_key::Transfer_Encoding());
     for (const auto& header: headers) {
+        if ((use_chunked || streaming) && header.first.compare_ignore_case(http_key::Content_Length().view()) == 0) {
+            // RFC 9112 §6.1: Transfer-Encoding and Content-Length must not both appear.
+            continue;
+        }
         result += header.first + ": " + header.second + "\r\n";
     }
 
@@ -531,11 +557,9 @@ string http_response::build_header_string() const {
         result += "\r\n";
     }
 
-    const bool use_chunked =
-            redirect_url.empty() && chunked_encoding && allows_body() && !has_header(http_key::Transfer_Encoding());
     if (use_chunked) {
         result += http_key::Transfer_Encoding() + ": chunked\r\n";
-    } else if (redirect_url.empty() && !suppress_content_length && allows_body() &&
+    } else if (redirect_url.empty() && !suppress_content_length && !streaming && allows_body() &&
                !has_header(http_key::Content_Length())) {
         result += http_key::Content_Length() + ": " + _NEFORCE to_string(body_view().size()) + "\r\n";
     }
@@ -567,6 +591,13 @@ void http_server_response::set_header(const string& name, string value) {
     headers[name] = move(value);
 }
 
+bool http_server_response::push(const string_view path, const flat_unordered_map<string, string>& headers) {
+    if (!push_callback) {
+        return false;
+    }
+    return push_callback(path, headers);
+}
+
 bool http_server_response::has_header(const string& name) const {
     for (const auto& entry: headers) {
         if (entry.first.compare_ignore_case(name.view()) == 0) {
@@ -590,8 +621,10 @@ void http_server_response::set_content_type(string value) { headers[http_key::Co
 string http_server_response::to_string() const {
     string result = build_header_string();
     if (redirect_url.empty() && allows_body()) {
-        if (chunked_encoding) {
-            const string_view data = body_view();
+        if (chunked_encoding || is_streaming()) {
+            // A streaming body is produced by the server send path;
+            // serialization can only emit the framing header plus an empty last-chunk.
+            const string_view data = is_streaming() ? string_view{} : body_view();
             if (!data.empty()) {
                 result += format("{:x}", data.size());
                 result += "\r\n";
@@ -617,6 +650,81 @@ string_view http_server_response::body_view() const {
 void http_server_response::set_body_view(string_view view) {
     body_ref = memory_view<const char>(view.data(), view.size());
     body.clear();
+}
+
+void http_server_response::set_sse() {
+    set_content_type("text/event-stream");
+    set_header("Cache-Control", "no-cache");
+    set_header("Connection", "keep-alive");
+    set_header("X-Accel-Buffering", "no");
+    chunked_encoding = true;
+    suppress_content_length = true;
+}
+
+void http_server_response::set_sse_stream(body_producer producer) {
+    set_sse();
+    stream_body = move(producer);
+}
+
+string sse_event(const sse_event_fields& fields) {
+    validate_sse_field(fields.event.view(), "event");
+    validate_sse_field(fields.id.view(), "id");
+
+    string result;
+    result.reserve(64 + fields.event.size() + fields.id.size());
+    if (!fields.event.empty()) {
+        result += "event: ";
+        result += fields.event;
+        result += '\n';
+    }
+    if (!fields.id.empty()) {
+        result += "id: ";
+        result += fields.id;
+        result += '\n';
+    }
+    if (fields.retry) {
+        result += "retry: ";
+        result += _NEFORCE to_string(fields.retry->count());
+        result += '\n';
+    }
+    if (fields.data.empty()) {
+        append_sse_data_line(result, string_view{});
+    } else {
+        for (const auto& line: fields.data) {
+            append_sse_data_line(result, line.view());
+        }
+    }
+    result += '\n';
+    return result;
+}
+
+string sse_event(const string_view data) {
+    sse_event_fields fields;
+    size_t start = 0;
+    while (true) {
+        const size_t newline = data.find('\n', start);
+        string_view line = newline == string_view::npos ? data.tail(start) : data.view(start, newline - start);
+        if (!line.empty() && line[line.size() - 1] == '\r') {
+            line = line.head(line.size() - 1);
+        }
+        fields.data.emplace_back(line.data(), line.size());
+        if (newline == string_view::npos) {
+            break;
+        }
+        start = newline + 1;
+    }
+    return sse_event(fields);
+}
+
+string sse_comment(const string_view comment) {
+    validate_sse_field(comment, "comment");
+
+    string result;
+    result.reserve(comment.size() + 4);
+    result += ": ";
+    result.append(comment.data(), comment.size());
+    result += "\n\n";
+    return result;
 }
 
 NEFORCE_END_HTTP__

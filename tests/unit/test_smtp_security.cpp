@@ -7,11 +7,14 @@
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/network/smtp/smtp_security.hpp>
+#include <openssl/bio.h>
 #include <openssl/evp.h>
+#include <openssl/pem.h>
 #include <openssl/rsa.h>
 #include <openssl/x509.h>
 using namespace neforce;
 using namespace neforce::dns;
+using namespace neforce::smtp;
 
 namespace {
 
@@ -249,6 +252,8 @@ namespace {
         void aaaa(const string& name, const string& value) { put("28", name, value); }
 
         void mx(const string& name, const string& value) { put("15", name, value); }
+
+        void ptr(const string& name, const string& value) { put("12", name, value); }
     };
 
     string type_prefix(const dns_record::raw type) {
@@ -261,6 +266,8 @@ namespace {
                 return "28";
             case dns_record::MX:
                 return "15";
+            case dns_record::PTR:
+                return "12";
             default:
                 return "0";
         }
@@ -623,4 +630,465 @@ TEST(SmtpSecuritySpam, CustomBlockedAddress) {
     spam_filter filter;
     filter.set_config(config);
     EXPECT_TRUE(filter.is_spam(transaction));
+}
+
+namespace {
+
+    bool generate_ed25519_key(rsa_key& holder) {
+        EVP_PKEY_CTX* context = EVP_PKEY_CTX_new_from_name(nullptr, "ED25519", nullptr);
+        if (context == nullptr) {
+            return false;
+        }
+        const bool success = EVP_PKEY_keygen_init(context) == 1 && EVP_PKEY_keygen(context, &holder.key) == 1;
+        EVP_PKEY_CTX_free(context);
+        return success;
+    }
+
+    string export_private_key_pem(EVP_PKEY* key) {
+        BIO* bio = BIO_new(BIO_s_mem());
+        if (bio == nullptr) {
+            return {};
+        }
+        if (PEM_write_bio_PrivateKey(bio, key, nullptr, nullptr, 0, nullptr, nullptr) != 1) {
+            BIO_free(bio);
+            return {};
+        }
+        BUF_MEM* buffer = nullptr;
+        BIO_get_mem_ptr(bio, &buffer);
+        string pem;
+        if (buffer != nullptr) {
+            pem = string(buffer->data, buffer->length);
+        }
+        BIO_free(bio);
+        return pem;
+    }
+
+    string ed25519_public_record(EVP_PKEY* key, const bool der) {
+        if (der) {
+            const int length = i2d_PUBKEY(key, nullptr);
+            if (length <= 0) {
+                return {};
+            }
+            byte_vector encoded;
+            encoded.resize(static_cast<size_t>(length));
+            unsigned char* cursor = encoded.data();
+            if (i2d_PUBKEY(key, &cursor) != length) {
+                return {};
+            }
+            return "v=DKIM1; k=ed25519; p=" + encode_base64(encoded);
+        }
+        byte_vector raw;
+        raw.resize(32);
+        size_t length = raw.size();
+        if (EVP_PKEY_get_raw_public_key(key, raw.data(), &length) != 1) {
+            return {};
+        }
+        raw.resize(length);
+        return "v=DKIM1; k=ed25519; p=" + encode_base64(raw);
+    }
+
+    string plain_message(const string& body) {
+        return "From: Alice <alice@example.com>\r\n"
+               "To: Bob <bob@example.com>\r\n"
+               "Subject: Quarterly report\r\n"
+               "Date: Tue, 01 Dec 2026 00:00:00 +0000\r\n"
+               "Message-ID: <report-1@example.com>\r\n"
+               "\r\n" +
+               body;
+    }
+
+    dkim_signing_options make_signing_options(const string& domain, const string& selector, const bool relaxed) {
+        dkim_signing_options options;
+        options.domain = domain;
+        options.selector = selector;
+        options.header_canonicalization = relaxed ? dkim_canonicalization::relaxed : dkim_canonicalization::simple;
+        options.body_canonicalization = relaxed ? dkim_canonicalization::relaxed : dkim_canonicalization::simple;
+        options.timestamp = static_cast<uint64_t>(1700000000);
+        return options;
+    }
+
+    string sign_message(dkim_signer& signer, const string& message, const dkim_signing_options& options) {
+        return signer.sign(message.view(), options);
+    }
+
+} // namespace
+
+TEST(SmtpSecuritySpf, MacroMechanismExpansion) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("macro.example.com", "v=spf1 exists:%{l}.%{d} -all");
+    store.a("user.macro.example.com", "192.0.2.1");
+    store.txt("ip.example.com", "v=spf1 exists:%{ir}.%{v}._spf.%{d} -all");
+    store.a("1.2.0.192.in-addr._spf.ip.example.com", "192.0.2.1");
+    store.txt("helo.example.com", "v=spf1 exists:%{h}.%{d} -all");
+    store.a("mail.helo.example.com.helo.example.com", "192.0.2.1");
+
+    spf_checker checker(resolver, spf_provider(store));
+    EXPECT_EQ(checker.check("192.0.2.1", "helo.example.com", "user@macro.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo.example.com", "user@ip.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("192.0.2.2", "helo.example.com", "user@ip.example.com").status, spf_status::fail);
+    EXPECT_EQ(checker.check("192.0.2.1", "mail.helo.example.com", "user@helo.example.com").status, spf_status::pass);
+}
+
+TEST(SmtpSecuritySpf, MacroTransformersAndEscapes) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("exp.example.com", "v=spf1 -all exp=explain.%{d}");
+    store.txt("explain.exp.example.com", "%{s} from %{o} client %{i} domain %{d2} sep%_dash%-percent%%");
+
+    spf_checker checker(resolver, spf_provider(store));
+    const spf_result result = checker.check("192.0.2.99", "helo.example.com", "user@exp.example.com");
+    EXPECT_EQ(result.status, spf_status::fail);
+    EXPECT_EQ(result.explanation,
+              "user@exp.example.com from exp.example.com client 192.0.2.99 domain example.com sep dash%20percent%");
+}
+
+TEST(SmtpSecuritySpf, MacroExpansionFailureIsPermerror) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("bad.example.com", "v=spf1 exists:%{z}.%{d} -all");
+    store.txt("bad2.example.com", "v=spf1 exists:%(i).%{d} -all");
+
+    spf_checker checker(resolver, spf_provider(store));
+    EXPECT_EQ(checker.check("192.0.2.1", "helo.example.com", "user@bad.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo.example.com", "user@bad2.example.com").status, spf_status::permerror);
+}
+
+TEST(SmtpSecuritySpf, PtrMechanism) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("ptr.example.com", "v=spf1 ptr -all");
+    store.ptr("55.2.0.192.in-addr.arpa", "mail.ptr.example.com");
+    store.ptr("56.2.0.192.in-addr.arpa", "mail.ptr.example.com");
+    store.a("mail.ptr.example.com", "192.0.2.55");
+
+    spf_checker checker(resolver, spf_provider(store));
+    EXPECT_EQ(checker.check("192.0.2.55", "helo.example.com", "user@ptr.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("192.0.2.56", "helo.example.com", "user@ptr.example.com").status, spf_status::fail);
+}
+
+TEST(SmtpSecuritySpf, PtrCanBeDisabled) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("ptr.example.com", "v=spf1 ptr -all");
+    store.ptr("55.2.0.192.in-addr.arpa", "mail.ptr.example.com");
+    store.a("mail.ptr.example.com", "192.0.2.55");
+
+    spf_options options;
+    options.enable_ptr = false;
+    spf_checker checker(resolver, spf_provider(store), options);
+    EXPECT_EQ(checker.check("192.0.2.55", "helo.example.com", "user@ptr.example.com").status, spf_status::fail);
+}
+
+TEST(SmtpSecuritySpf, VoidLookupLimit) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("void.example.com", "v=spf1 a:v1.example.com a:v2.example.com a:v3.example.com -all");
+    store.txt("void2.example.com", "v=spf1 a:v1.example.com a:v2.example.com -all");
+
+    spf_checker checker(resolver, spf_provider(store));
+    EXPECT_EQ(checker.check("192.0.2.1", "helo.example.com", "user@void.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo.example.com", "user@void2.example.com").status, spf_status::fail);
+}
+
+TEST(SmtpSecurityDkim, SignerRsaRoundTrip) {
+    rsa_key key;
+    ASSERT_TRUE(generate_rsa_key(key));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+
+    const string pem = export_private_key_pem(key.key);
+    ASSERT_FALSE(pem.empty());
+    dkim_signer signer(pem.view());
+    EXPECT_EQ(signer.algorithm(), "rsa-sha256");
+    dkim_verifier verifier(resolver, dkim_provider(store));
+
+    const string relaxed_message =
+            sign_message(signer, plain_message("Hello world\r\n"), make_signing_options("example.com", "rsa", true));
+    EXPECT_EQ(verifier.verify(relaxed_message.view()).status, dkim_status::pass);
+
+    const string simple_message =
+            sign_message(signer, plain_message("Hello world\r\n"), make_signing_options("example.com", "rsa", false));
+    EXPECT_EQ(verifier.verify(simple_message.view()).status, dkim_status::pass);
+
+    const string free_signed = sign_dkim(plain_message("Free function\r\n").view(), pem.view(),
+                                         make_signing_options("example.com", "rsa", true));
+    EXPECT_EQ(verifier.verify(free_signed.view()).status, dkim_status::pass);
+}
+
+TEST(SmtpSecurityDkim, SignerEd25519RoundTrip) {
+    rsa_key key;
+    ASSERT_TRUE(generate_ed25519_key(key));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("ed._domainkey.example.com", ed25519_public_record(key.key, false));
+
+    const string pem = export_private_key_pem(key.key);
+    ASSERT_FALSE(pem.empty());
+    dkim_signer signer(pem.view());
+    EXPECT_EQ(signer.algorithm(), "ed25519-sha256");
+    dkim_verifier verifier(resolver, dkim_provider(store));
+
+    const string relaxed_message =
+            sign_message(signer, plain_message("Hello world\r\n"), make_signing_options("example.com", "ed", true));
+    EXPECT_EQ(verifier.verify(relaxed_message.view()).status, dkim_status::pass);
+
+    const string simple_message =
+            sign_message(signer, plain_message("Hello world\r\n"), make_signing_options("example.com", "ed", false));
+    EXPECT_EQ(verifier.verify(simple_message.view()).status, dkim_status::pass);
+}
+
+TEST(SmtpSecurityDkim, SignerEd25519DerPublicKey) {
+    rsa_key key;
+    ASSERT_TRUE(generate_ed25519_key(key));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("ed._domainkey.example.com", ed25519_public_record(key.key, true));
+
+    const string pem = export_private_key_pem(key.key);
+    ASSERT_FALSE(pem.empty());
+    dkim_signer signer(pem.view());
+    const string message =
+            sign_message(signer, plain_message("Der key\r\n"), make_signing_options("example.com", "ed", true));
+    EXPECT_EQ(dkim_verifier(resolver, dkim_provider(store)).verify(message.view()).status, dkim_status::pass);
+}
+
+TEST(SmtpSecurityDkim, SignerTamperedBodyFails) {
+    rsa_key key;
+    ASSERT_TRUE(generate_rsa_key(key));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+
+    dkim_signer signer(export_private_key_pem(key.key).view());
+    string message =
+            sign_message(signer, plain_message("Hello world\r\n"), make_signing_options("example.com", "rsa", true));
+    message += "Tampered line\r\n";
+    EXPECT_EQ(dkim_verifier(resolver, dkim_provider(store)).verify(message.view()).status, dkim_status::fail);
+}
+
+TEST(SmtpSecurityDkim, SignerHeaderListControlsCoverage) {
+    rsa_key key;
+    ASSERT_TRUE(generate_rsa_key(key));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+
+    dkim_signer signer(export_private_key_pem(key.key).view());
+    dkim_signing_options options = make_signing_options("example.com", "rsa", true);
+    options.signed_headers.push_back("From");
+    options.signed_headers.push_back("Subject");
+    string message = sign_message(signer, plain_message("Hello world\r\n"), options);
+
+    dkim_verifier verifier(resolver, dkim_provider(store));
+    EXPECT_EQ(verifier.verify(message.view()).status, dkim_status::pass);
+
+    const size_t date_position = message.find("Tue, 01 Dec 2026");
+    ASSERT_NE(date_position, string::npos);
+    message = message.substr(0, date_position) + "Wed, 02 Dec 2026" + message.tail(date_position + 16);
+    EXPECT_EQ(verifier.verify(message.view()).status, dkim_status::pass);
+
+    const size_t subject_position = message.find("Subject: Quarterly report");
+    ASSERT_NE(subject_position, string::npos);
+    message = message.substr(0, subject_position) + "Subject: Different report" + message.tail(subject_position + 25);
+    EXPECT_EQ(verifier.verify(message.view()).status, dkim_status::fail);
+}
+
+TEST(SmtpSecurityDkim, SignerBodyLength) {
+    rsa_key key;
+    ASSERT_TRUE(generate_rsa_key(key));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+
+    dkim_signer signer(export_private_key_pem(key.key).view());
+    const string body = "Signed body\r\n";
+    dkim_signing_options options = make_signing_options("example.com", "rsa", true);
+    options.body_length = static_cast<uint64_t>(body.size());
+    string message = sign_message(signer, plain_message(body), options);
+    message += "Appended trailer\r\n";
+    EXPECT_EQ(dkim_verifier(resolver, dkim_provider(store)).verify(message.view()).status, dkim_status::pass);
+}
+
+TEST(SmtpSecurityDkim, MultipleSignaturesRsaAndEd25519) {
+    rsa_key rsa;
+    ASSERT_TRUE(generate_rsa_key(rsa));
+    rsa_key ed;
+    ASSERT_TRUE(generate_ed25519_key(ed));
+    dns_resolver resolver;
+    record_store store;
+    store.txt("rsa._domainkey.example.com", public_key_record(rsa.key));
+    store.txt("ed._domainkey.example.com", ed25519_public_record(ed.key, false));
+
+    dkim_signer rsa_signer(export_private_key_pem(rsa.key).view());
+    dkim_signer ed_signer(export_private_key_pem(ed.key).view());
+    string message = sign_message(rsa_signer, plain_message("Multi signature\r\n"),
+                                  make_signing_options("example.com", "rsa", true));
+    message = sign_message(ed_signer, message, make_signing_options("example.com", "ed", true));
+
+    dkim_verifier verifier(resolver, dkim_provider(store));
+    EXPECT_EQ(verifier.verify(message.view()).status, dkim_status::pass);
+
+    message += "Tampered\r\n";
+    EXPECT_EQ(verifier.verify(message.view()).status, dkim_status::fail);
+}
+
+TEST(SmtpSecurityDkim, SignerRejectsInvalidKey) {
+    EXPECT_THROW(dkim_signer(string_view("not a private key")), value_exception);
+}
+
+TEST(SmtpSecurityDmarc, PublicSuffixListAlignment) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("_dmarc.example.co.uk", "v=DMARC1; p=reject");
+
+    spf_result spf;
+    spf.status = spf_status::pass;
+    spf.domain = "mail.example.co.uk";
+    dkim_result dkim;
+    dkim.status = dkim_status::fail;
+
+    const dmarc_result aligned =
+            dmarc_evaluator(resolver, dmarc_provider(store)).evaluate("shop.example.co.uk", spf, dkim);
+    EXPECT_TRUE(aligned.spf_aligned);
+    EXPECT_TRUE(aligned.aligned);
+    EXPECT_EQ(aligned.organizational_domain, "example.co.uk");
+    EXPECT_EQ(aligned.policy, dmarc_policy::reject);
+
+    spf.domain = "other.co.uk";
+    const dmarc_result misaligned =
+            dmarc_evaluator(resolver, dmarc_provider(store)).evaluate("shop.example.co.uk", spf, dkim);
+    EXPECT_FALSE(misaligned.spf_aligned);
+    EXPECT_FALSE(misaligned.aligned);
+}
+
+TEST(SmtpSecurityDmarc, CustomPublicSuffixProvider) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("_dmarc.shop.example.internal", "v=DMARC1; p=reject");
+
+    spf_result spf;
+    spf.status = spf_status::pass;
+    spf.domain = "other.example.internal";
+    dkim_result dkim;
+    dkim.status = dkim_status::fail;
+
+    const dmarc_result builtin =
+            dmarc_evaluator(resolver, dmarc_provider(store)).evaluate("shop.example.internal", spf, dkim);
+    EXPECT_TRUE(builtin.spf_aligned);
+
+    dmarc_options options;
+    options.public_suffix = [](const string_view domain) -> optional<string> {
+        const string value(domain);
+        if (value == "shop.example.internal" || value == "other.example.internal") {
+            return optional<string>("example.internal");
+        }
+        return optional<string>();
+    };
+    const dmarc_result custom =
+            dmarc_evaluator(resolver, dmarc_provider(store), options).evaluate("shop.example.internal", spf, dkim);
+    EXPECT_FALSE(custom.spf_aligned);
+    EXPECT_FALSE(custom.aligned);
+}
+
+TEST(SmtpSecurityDmarc, PctSampling) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("_dmarc.pct.example", "v=DMARC1; p=reject; pct=50");
+    store.txt("_dmarc.zero.example", "v=DMARC1; p=reject; pct=0");
+
+    spf_result spf;
+    spf.status = spf_status::fail;
+    dkim_result dkim;
+    dkim.status = dkim_status::fail;
+
+    dmarc_options selected;
+    selected.pct_sampler = []() { return 10u; };
+    const dmarc_result selected_result =
+            dmarc_evaluator(resolver, dmarc_provider(store), selected).evaluate("pct.example", spf, dkim);
+    EXPECT_TRUE(selected_result.pct_sampled);
+    EXPECT_EQ(selected_result.published_policy, dmarc_policy::reject);
+    EXPECT_EQ(selected_result.policy, dmarc_policy::reject);
+
+    dmarc_options skipped;
+    skipped.pct_sampler = []() { return 90u; };
+    const dmarc_result skipped_result =
+            dmarc_evaluator(resolver, dmarc_provider(store), skipped).evaluate("pct.example", spf, dkim);
+    EXPECT_FALSE(skipped_result.pct_sampled);
+    EXPECT_EQ(skipped_result.published_policy, dmarc_policy::reject);
+    EXPECT_EQ(skipped_result.policy, dmarc_policy::quarantine);
+
+    const dmarc_result zero_result =
+            dmarc_evaluator(resolver, dmarc_provider(store)).evaluate("zero.example", spf, dkim);
+    EXPECT_FALSE(zero_result.pct_sampled);
+    EXPECT_EQ(zero_result.pct, 0);
+    EXPECT_EQ(zero_result.policy, dmarc_policy::quarantine);
+}
+
+TEST(SmtpSecurityDmarc, ReportsAndFailureOptions) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("_dmarc.tags.example", "v=DMARC1; p=reject; sp=none; adkim=s; aspf=r; pct=25; fo=1:d; rf=afrf; ri=7200; "
+                                     "rua=mailto:a@tags.example,mailto:b@tags.example; ruf=mailto:f@tags.example");
+
+    spf_result spf;
+    spf.status = spf_status::fail;
+    dkim_result dkim;
+    dkim.status = dkim_status::fail;
+
+    const dmarc_result result = dmarc_evaluator(resolver, dmarc_provider(store)).evaluate("tags.example", spf, dkim);
+    EXPECT_EQ(result.pct, 25);
+    EXPECT_EQ(result.dkim_alignment, dmarc_alignment_mode::strict);
+    EXPECT_EQ(result.spf_alignment, dmarc_alignment_mode::relaxed);
+    EXPECT_TRUE(result.fo.on_any_fail);
+    EXPECT_TRUE(result.fo.on_dkim_fail);
+    EXPECT_FALSE(result.fo.on_all_fail);
+    EXPECT_EQ(result.rf.size(), 1u);
+    EXPECT_EQ(result.rf.front(), "afrf");
+    EXPECT_EQ(result.ri, 7200u);
+    EXPECT_EQ(result.rua.size(), 2u);
+    EXPECT_EQ(result.ruf.size(), 1u);
+}
+
+TEST(SmtpSecurityDmarc, AggregateReportXmlEscaping) {
+    dmarc_aggregate_report report;
+    report.org_name = "A&B <Corp> \"Q\"";
+    report.email = "o'brien@example.com";
+    report.report_id = "id-1";
+    report.date_begin = 1700000000;
+    report.date_end = 1700086400;
+    report.domain = "example.com";
+    report.policy = dmarc_policy::reject;
+    report.subdomain_policy = dmarc_policy::quarantine;
+    report.pct = 50;
+    report.fo = "1:d";
+
+    dmarc_report_record record;
+    record.source_ip = "192.0.2.1";
+    record.count = 3;
+    record.disposition = dmarc_policy::reject;
+    record.dkim_result = "pass";
+    record.spf_result = "fail";
+    record.header_from = "example.com";
+    dmarc_report_dkim_auth dkim_auth;
+    dkim_auth.domain = "example.com";
+    dkim_auth.selector = "sel";
+    dkim_auth.result = "pass";
+    record.dkim_auth.push_back(dkim_auth);
+    dmarc_report_spf_auth spf_auth;
+    spf_auth.domain = "example.com";
+    spf_auth.result = "fail";
+    record.spf_auth.push_back(spf_auth);
+    report.records.push_back(record);
+
+    const string xml = build_dmarc_aggregate_report_xml(report);
+    EXPECT_NE(xml.find("<org_name>A&amp;B &lt;Corp&gt; &quot;Q&quot;</org_name>"), string::npos);
+    EXPECT_NE(xml.find("<email>o&apos;brien@example.com</email>"), string::npos);
+    EXPECT_NE(xml.find("<policy_published>"), string::npos);
+    EXPECT_NE(xml.find("<disposition>reject</disposition>"), string::npos);
+    EXPECT_NE(xml.find("<source_ip>192.0.2.1</source_ip>"), string::npos);
+    EXPECT_NE(xml.find("<result>pass</result>"), string::npos);
+    EXPECT_NE(xml.find("<pct>50</pct>"), string::npos);
+    EXPECT_EQ(xml.find("<org_name>A&B"), string::npos);
 }

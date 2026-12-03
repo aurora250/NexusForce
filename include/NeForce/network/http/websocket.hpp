@@ -20,6 +20,21 @@
 #include "NeForce/network/http/websocket_deflate.hpp"
 #include "NeForce/network/ssl/ssl_socket.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+
+/**
+ * @addtogroup Exceptions 异常类集
+ * @{
+ */
+
+/**
+ * @struct websocket_exception
+ * @extends network_exception
+ * @brief WebSocket 操作异常
+ */
+NEFORCE_ERROR_BUILD_NETWORK_CLASS(websocket_exception, "WebSocket Operation Failed.")
+
+/** @} */ // Exceptions
+
 NEFORCE_BEGIN_HTTP__
 
 /**

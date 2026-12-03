@@ -45,9 +45,9 @@
  * @note 缺少该属性时符号名会被修饰或对外不可见，插件管理器将无法解析入口点。
  */
 #if defined(NEFORCE_PLATFORM_WINDOWS)
-#    define NEFORCE_PLUGIN_EXPORT extern "C" __declspec(dllexport)
+#    define NEFORCE_PLUGIN_EXPORT NEFORCE_C_API NEFORCE_API_EXPORT_DLL
 #else
-#    define NEFORCE_PLUGIN_EXPORT extern "C" __attribute__((visibility("default")))
+#    define NEFORCE_PLUGIN_EXPORT NEFORCE_C_API NEFORCE_API_EXPORT
 #endif
 
 /** @} */ // Plugin

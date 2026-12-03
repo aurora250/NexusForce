@@ -391,14 +391,14 @@ private:
     atomic<size_t> outstanding_work_{0}; ///< 待处理工作数
     atomic<size_t> registered_fds_{0};   ///<  add_fd() 注册的 fd 数量
 
-    flat_unordered_map<native_socket_type, fd_info> fd_map_;       ///< fd 到注册信息映射
-    mutable mutex fd_mutex_;                                       ///< fd_map_ 锁
-    heap_timer timers_;                                            ///< 定时器最小堆
+    flat_unordered_map<native_socket_type, fd_info> fd_map_;         ///< fd 到注册信息映射
+    mutable mutex fd_mutex_;                                         ///< fd_map_ 锁
+    heap_timer timers_;                                              ///< 定时器最小堆
     flat_unordered_map<uint64_t, function<void()>> timer_callbacks_; ///< 定时器 ID 到回调
 
-    mutable mutex timer_mutex_;                    ///< timer_callbacks_ 锁
+    mutable mutex timer_mutex_;                        ///< timer_callbacks_ 锁
     lock_free_queue<function<void()>> external_queue_; ///< 跨线程 post 的 handler 队列
-    atomic<size_t> external_queue_count_{0};       ///< post 计数器
+    atomic<size_t> external_queue_count_{0};           ///< post 计数器
 
     struct monitor;
     unique_ptr<monitor> monitor_; ///< 事件监控

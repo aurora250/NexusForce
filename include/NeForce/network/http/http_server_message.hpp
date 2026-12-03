@@ -22,6 +22,7 @@
 #include "NeForce/core/container/buffer_chain.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/utility/any.hpp"
+#include "NeForce/core/utility/optional.hpp"
 #include "NeForce/network/http/http_session.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -36,6 +37,51 @@ NEFORCE_BEGIN_HTTP__
  * @brief 请求上下文，跨过滤器/中间件传递任意数据
  */
 using http_context = flat_unordered_map<string, any>;
+
+/**
+ * @brief HTTP/2 服务端推送处理器
+ * @param path 推送资源路径，必须以 '/' 开头
+ * @param headers 附加请求头
+ * @return 已发起推送返回 true
+ * @note 仅 HTTP/2 连接会注入该回调
+ */
+using http_push_handler = function<bool(string_view path, const flat_unordered_map<string, string>& headers)>;
+
+
+/**
+ * @struct sse_event_fields
+ * @brief Server-Sent Events 事件字段
+ */
+struct NEFORCE_API sse_event_fields {
+    string event;                 ///< 事件类型
+    string id;                    ///< 事件 ID
+    vector<string> data;          ///< 数据行，按顺序输出为多条 data 字段
+    optional<milliseconds> retry; ///< 客户端重连间隔，无值时不输出
+};
+
+/**
+ * @brief 编码一个 Server-Sent Events 事件帧
+ * @param fields 事件字段
+ * @return 以空行结尾的 SSE 帧文本
+ * @throws http_exception event 或 id 含有 CR/LF 时抛出
+ * @note 输出使用 LF 作为行分隔符
+ */
+NEFORCE_API string sse_event(const sse_event_fields& fields);
+
+/**
+ * @brief 编码一个只包含 data 字段的 SSE 事件帧
+ * @param data 事件数据，每一行都会编码为独立的 data 字段
+ * @return 以空行结尾的 SSE 帧文本
+ */
+NEFORCE_API string sse_event(string_view data);
+
+/**
+ * @brief 编码一个 SSE 注释帧
+ * @param comment 注释文本，通常用于心跳
+ * @return 以空行结尾的注释帧文本
+ * @throws http_exception comment 含有 CR/LF 时抛出
+ */
+NEFORCE_API string sse_comment(string_view comment);
 
 
 /**
@@ -174,8 +220,17 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
     flat_unordered_map<string, string> form_data;  ///< 表单数据
     flat_unordered_map<string, string> trailers;   ///< Trailer头部
 
-    http_session_handle session; ///< 会话句柄
-    http_context context;        ///< 请求上下文
+    http_session_handle session;     ///< 会话句柄
+    http_context context;            ///< 请求上下文
+    http_push_handler push_callback; ///< 服务端推送回调，由 HTTP/2 连接注入
+
+    /**
+     * @brief 发起 HTTP/2 服务端推送
+     * @param path 推送资源路径，必须以 '/' 开头
+     * @param headers 附加请求头
+     * @return 已发起推送返回 true
+     */
+    bool push(string_view path, const flat_unordered_map<string, string>& headers = {});
 
     /**
      * @brief 获取参数值
@@ -357,6 +412,9 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
  * @endcode
  */
 struct NEFORCE_API http_server_response : istringify<http_server_response> {
+    using body_writer = function<bool(string_view)>;   ///< 流式正文写入器，返回 false 表示停止生成
+    using body_producer = function<void(body_writer)>; ///< 流式正文生成器
+
     string version{"HTTP/1.1"};                  ///< HTTP版本
     http_status status{http_status::not_found};  ///< HTTP状态码
     string status_message;                       ///< 状态消息
@@ -371,11 +429,13 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
     bool suppress_content_length{false};         ///< 是否禁止输出Content-Length
     string raw_response;                         ///< 原始 HTTP 响应
     bool close_after_send{false};                ///< 发送后是否关闭前端连接
+    http_push_handler push_callback;             ///< 服务端推送回调，由 HTTP/2 连接注入
+    body_producer stream_body;                   ///< 流式正文回调，忽略响应正文数据
 
     /**
      * @brief 默认构造函数
      *
-     * 设置默认Content-Type为text/plain，Connection为close。
+     * 设置默认 Content-Type 为 text/plain，Connection 为 close。
      */
     http_server_response();
 
@@ -396,31 +456,32 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
     /**
      * @brief 检查响应头是否存在
      * @param name 头名称
-     * @return 存在返回true
+     * @return 存在返回 true
      */
     NEFORCE_NODISCARD bool has_header(const string& name) const;
 
     /**
      * @brief 检查当前状态码是否允许携带响应正文
-     * @return 允许携带正文返回true
+     * @return 允许携带正文返回 true
      */
     NEFORCE_NODISCARD bool allows_body() const noexcept;
 
     /**
-     * @brief 设置Content-Type
-     * @param value HTTP内容类型对象
+     * @brief 设置 Content-Type
+     * @param value HTTP 内容类型对象
      */
     void set_content_type(http_content value);
 
     /**
-     * @brief 设置Content-Type
+     * @brief 设置 Content-Type
      * @param value 内容类型字符串
      */
     void set_content_type(string value);
 
     /**
-     * @brief 序列化为HTTP响应字符串
-     * @return HTTP响应字符串
+     * @brief 序列化为 HTTP 响应字符串
+     * @return HTTP 响应字符串
+     * @note 流式正文不会在此处执行，只输出响应头与 chunked 结束块
      */
     NEFORCE_NODISCARD string to_string() const;
 
@@ -436,9 +497,35 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
     void set_body_view(string_view view);
 
     /**
+     * @brief 检查是否设置了流式正文回调
+     * @return 设置了流式正文回调返回 true
+     */
+    NEFORCE_NODISCARD bool is_streaming() const noexcept { return static_cast<bool>(stream_body); }
+
+    /**
+     * @brief 将响应配置为 Server-Sent Events 流
+     * @note 需设置 `stream_body` 才会真正产生流式正文
+     */
+    void set_sse();
+
+    /**
+     * @brief 配置 SSE 流并设置正文生成器
+     * @param producer 流式正文生成器，可为空以仅配置响应头
+     */
+    void set_sse_stream(body_producer producer);
+
+    /**
      * @brief 构建响应头字符串
      */
     NEFORCE_NODISCARD string build_header_string() const;
+
+    /**
+     * @brief 发起 HTTP/2 服务端推送
+     * @param path 推送资源路径，必须以 '/' 开头
+     * @param headers 附加请求头
+     * @return 已发起推送返回 true
+     */
+    bool push(string_view path, const flat_unordered_map<string, string>& headers = {});
 
     // TODO: Problem Details (RFC 9457) — add set_problem_detail(type, title, detail, instance) for standardized error responses
 };

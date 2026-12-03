@@ -7,6 +7,8 @@
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/smtp/smtp_queue.hpp>
 #include <NeForce/network/smtp/smtp_relay.hpp>
+#include <NeForce/network/ssl/ssl_context.hpp>
+#include <NeForce/network/ssl/ssl_exception.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
@@ -18,6 +20,7 @@
 #endif
 using namespace neforce;
 using namespace neforce::dns;
+using namespace neforce::smtp;
 
 namespace {
     string make_temp_path() {
@@ -299,9 +302,16 @@ namespace {
 
         void set_reject(const bool reject) { reject_.store(reject); }
 
+        void set_reject_auth(const bool reject) { reject_auth_.store(reject); }
+
         vector<captured_message> messages() const {
             lock<mutex> guard(mutex_);
             return messages_;
+        }
+
+        vector<string> auth_commands() const {
+            lock<mutex> guard(mutex_);
+            return auth_commands_;
         }
 
     private:
@@ -338,6 +348,29 @@ namespace {
             while (read_line(socket, line)) {
                 if (line.head(4).compare_ignore_case("EHLO") == 0 || line.head(4).compare_ignore_case("HELO") == 0) {
                     send_line(socket, "250 mock\r\n");
+                } else if (line.head(4).compare_ignore_case("AUTH") == 0) {
+                    {
+                        lock<mutex> guard(mutex_);
+                        auth_commands_.push_back(line);
+                    }
+                    if (reject_auth_.load()) {
+                        send_line(socket, "535 authentication failed\r\n");
+                    } else if (line.head(10).compare_ignore_case("AUTH PLAIN") == 0) {
+                        send_line(socket, "235 authenticated\r\n");
+                    } else if (line.head(10).compare_ignore_case("AUTH LOGIN") == 0) {
+                        send_line(socket, "334 VXNlcm5hbWU6\r\n");
+                        string credential;
+                        if (!read_line(socket, credential)) {
+                            return;
+                        }
+                        send_line(socket, "334 UGFzc3dvcmQ6\r\n");
+                        if (!read_line(socket, credential)) {
+                            return;
+                        }
+                        send_line(socket, "235 authenticated\r\n");
+                    } else {
+                        send_line(socket, "504 unrecognized\r\n");
+                    }
                 } else if (line.head(4).compare_ignore_case("MAIL") == 0) {
                     if (reject_.load()) {
                         send_line(socket, "550 rejected\r\n");
@@ -395,8 +428,10 @@ namespace {
         thread worker_;
         atomic<bool> running_{false};
         atomic<bool> reject_{false};
+        atomic<bool> reject_auth_{false};
         mutable mutex mutex_;
         vector<captured_message> messages_;
+        vector<string> auth_commands_;
     };
 
     class SmtpQueueTest : public ::testing::Test {
@@ -426,6 +461,7 @@ TEST_F(SmtpQueueTest, EnqueueListLoadRoundTrip) {
     message.dsn_return_full = true;
     message.dsn_envid = "env-123";
     message.dsn_notify = "FAILURE,DELAY";
+    message.raw_content = "From: sender@example.org\r\nContent-Type: multipart/mixed; boundary=b\r\n\r\n--b--\r\n";
     const string id = queue.enqueue(message, "relay.example.org");
     ASSERT_FALSE(id.empty());
     EXPECT_EQ(queue.size(), 1u);
@@ -453,6 +489,7 @@ TEST_F(SmtpQueueTest, EnqueueListLoadRoundTrip) {
     EXPECT_FALSE(entries[0].message.dsn_return_headers);
     EXPECT_EQ(entries[0].message.dsn_envid, "env-123");
     EXPECT_EQ(entries[0].message.dsn_notify, "FAILURE,DELAY");
+    EXPECT_EQ(entries[0].message.raw_content, message.raw_content);
 
     auto loaded = queue.load(id);
     ASSERT_TRUE(loaded.has_value());
@@ -535,7 +572,7 @@ TEST_F(SmtpQueueTest, RejectsInvalidIdAndOversizedMessage) {
     EXPECT_THROW(static_cast<void>(queue.load("../escape")), value_exception);
 
     smtp_queue::config cfg = queue_config();
-    cfg.max_message_size = 32;
+    cfg.max_message_size = 32_B;
     smtp_queue limited(cfg);
     EXPECT_THROW(limited.enqueue(make_test_message()), value_exception);
 }
@@ -912,7 +949,388 @@ TEST(SmtpRelayConfig, RejectsInvalidConfiguration) {
 TEST(SmtpRelayTls, TlsModeBuildsContext) {
     smtp_relay::config cfg;
     cfg.hostname = "relay.test";
-    cfg.mode = smtp_client::tls_mode::starttls;
+    cfg.mode = tls_mode::starttls;
     smtp_relay relay(cfg);
-    EXPECT_EQ(relay.get_config().mode, smtp_client::tls_mode::starttls);
+    EXPECT_EQ(relay.get_config().mode, tls_mode::starttls);
+}
+
+TEST_F(SmtpQueueTest, DueReturnsEntriesInRetryOrder) {
+    smtp_queue queue(queue_config());
+    const string first = queue.enqueue(make_test_message(), "", "due-a");
+    const string second = queue.enqueue(make_test_message(), "", "due-b");
+    const string third = queue.enqueue(make_test_message(), "", "due-c");
+    const auto now = system_clock::now();
+    EXPECT_TRUE(queue.mark_attempt(second, "retry later", now + seconds(5)));
+    EXPECT_TRUE(queue.mark_attempt(first, "retry now", now));
+    EXPECT_TRUE(queue.mark_attempt(third, "retry much later", now + seconds(600)));
+
+    const auto entries = queue.due(now, 0);
+    ASSERT_EQ(entries.size(), 1u);
+    EXPECT_EQ(entries[0].id, first);
+
+    const auto later = queue.due(now + seconds(10), 0);
+    ASSERT_EQ(later.size(), 2u);
+    EXPECT_EQ(later[0].id, first);
+    EXPECT_EQ(later[1].id, second);
+
+    const auto limited = queue.due(now + seconds(10), 1);
+    ASSERT_EQ(limited.size(), 1u);
+    EXPECT_EQ(limited[0].id, first);
+
+    EXPECT_EQ(queue.due(now + seconds(1), 0).size(), 1u);
+    EXPECT_EQ(queue.due(now + seconds(600), 0).size(), 3u);
+}
+
+TEST_F(SmtpQueueTest, DueSkipsEntriesUnderLease) {
+    smtp_queue queue(queue_config());
+    const string id = queue.enqueue(make_test_message(), "", "leased-due");
+    const auto now = system_clock::now();
+    EXPECT_TRUE(queue.due(now, 0).size() == 1u);
+    EXPECT_TRUE(queue.claim(id, seconds(30), now));
+    EXPECT_TRUE(queue.due(now, 0).empty());
+    EXPECT_EQ(queue.due(now + seconds(31), 0).size(), 1u);
+    EXPECT_FALSE(queue.release(id));
+}
+
+TEST_F(SmtpQueueTest, ClaimAndReleaseAreExclusive) {
+    smtp_queue queue(queue_config());
+    const string id = queue.enqueue(make_test_message(), "", "claimed-entry");
+    const auto now = system_clock::now();
+    EXPECT_TRUE(queue.claim(id, seconds(30), now));
+    EXPECT_FALSE(queue.claim(id, seconds(30), now));
+    EXPECT_TRUE(queue.release(id));
+    EXPECT_TRUE(queue.claim(id, seconds(30), now));
+    EXPECT_TRUE(queue.release(id));
+    EXPECT_FALSE(queue.release(id));
+    EXPECT_FALSE(queue.claim("missing-entry", seconds(30), now));
+}
+
+TEST_F(SmtpQueueTest, ClaimLeaseExpires) {
+    smtp_queue queue(queue_config());
+    const string id = queue.enqueue(make_test_message(), "", "expiring-entry");
+    const auto now = system_clock::now();
+    EXPECT_TRUE(queue.claim(id, seconds(10), now));
+    EXPECT_FALSE(queue.claim(id, seconds(10), now + seconds(5)));
+    EXPECT_TRUE(queue.claim(id, seconds(10), now + seconds(11)));
+    EXPECT_TRUE(queue.release(id));
+}
+
+TEST_F(SmtpQueueTest, ConcurrentClaimsAreExclusive) {
+    smtp_queue setup(queue_config());
+    const string id = setup.enqueue(make_test_message(), "", "contended-entry");
+    const auto now = system_clock::now();
+    atomic<int> wins{0};
+    vector<thread> workers;
+    for (int index = 0; index < 8; ++index) {
+        workers.emplace_back([this, &wins, &id, now] {
+            smtp_queue queue(queue_config());
+            if (queue.claim(id, seconds(60), now)) {
+                ++wins;
+            }
+        });
+    }
+    for (auto& worker: workers) {
+        worker.join();
+    }
+    EXPECT_EQ(wins.load(), 1);
+}
+
+TEST_F(SmtpQueueTest, BounceEntryRoundTripsAcrossReopen) {
+    const smtp_message original = make_test_message();
+    string id;
+    {
+        smtp_queue queue(queue_config());
+        id = queue.enqueue_bounce(original, "550 mailbox unavailable", 550);
+        ASSERT_FALSE(id.empty());
+        const auto entries = queue.list();
+        ASSERT_EQ(entries.size(), 1u);
+        ASSERT_TRUE(entries[0].bounce.has_value());
+        EXPECT_EQ(entries[0].bounce->original_from, original.from);
+        ASSERT_EQ(entries[0].bounce->recipients.size(), 4u);
+        EXPECT_EQ(entries[0].bounce->status, 550);
+        EXPECT_EQ(entries[0].bounce->reason, "550 mailbox unavailable");
+        ASSERT_EQ(entries[0].message.to.size(), 1u);
+        EXPECT_EQ(entries[0].message.to[0], original.from);
+        EXPECT_NE(entries[0].message.subject.find("Delivery Status"), string::npos);
+    }
+
+    smtp_queue reopened(queue_config());
+    const auto loaded = reopened.load(id);
+    ASSERT_TRUE(loaded.has_value());
+    ASSERT_TRUE(loaded->bounce.has_value());
+    EXPECT_EQ(loaded->bounce->original_from, original.from);
+    ASSERT_EQ(loaded->bounce->recipients.size(), 4u);
+    EXPECT_EQ(loaded->bounce->status, 550);
+    EXPECT_EQ(loaded->message.to[0], original.from);
+
+    smtp_message anonymous = make_test_message();
+    anonymous.from.clear();
+    EXPECT_TRUE(reopened.enqueue_bounce(anonymous, "no sender", 550).empty());
+}
+
+TEST_F(SmtpQueueTest, StatisticsAggregateQueueState) {
+    smtp_queue queue(queue_config());
+    const string first = queue.enqueue(make_test_message(), "", "stats-a");
+    ignore = queue.enqueue(make_test_message(), "", "stats-b");
+    const auto now = system_clock::now();
+    EXPECT_TRUE(queue.mark_attempt(first, "451 temporary", now));
+
+    auto snapshot = queue.stats();
+    EXPECT_EQ(snapshot.pending, 2u);
+    EXPECT_EQ(snapshot.attempts, 1u);
+    EXPECT_EQ(snapshot.failures, 1u);
+    EXPECT_EQ(snapshot.last_error, "451 temporary");
+
+    EXPECT_TRUE(queue.mark_attempt("stats-b", "550 permanent", now));
+    snapshot = queue.stats();
+    EXPECT_EQ(snapshot.pending, 2u);
+    EXPECT_EQ(snapshot.attempts, 2u);
+    EXPECT_EQ(snapshot.failures, 2u);
+    EXPECT_EQ(snapshot.last_error, "550 permanent");
+}
+
+TEST_F(SmtpQueueTest, RejectsInvalidLease) {
+    smtp_queue queue(queue_config());
+    const string id = queue.enqueue(make_test_message());
+    EXPECT_THROW(static_cast<void>(queue.claim(id, milliseconds(0))), value_exception);
+    EXPECT_THROW(static_cast<void>(queue.claim(id, milliseconds(-1))), value_exception);
+    EXPECT_FALSE(queue.release("missing-entry"));
+}
+
+TEST_F(SmtpQueueTest, LegacySpoolFileStillLoads) {
+    string legacy = "NEFORCE-SMTP-SPOOL 1\n";
+    legacy += "id=legacy-entry\n";
+    legacy += "next_hop=\n";
+    legacy += "attempts=2\n";
+    legacy += "created=1700000000\n";
+    legacy += "next_retry=1700000100\n";
+    legacy += "last_error=451 try later\n";
+    legacy += "from=alice@example.com\n";
+    legacy += "to=bob@example.org\n";
+    legacy += "subject=legacy\n";
+    legacy += "is_html=0\n";
+    legacy += "smtp_utf8=0\n";
+    legacy += "dsn_full=0\n";
+    legacy += "dsn_headers=0\n";
+    legacy += "dsn_envid=\n";
+    legacy += "dsn_notify=\n";
+    legacy += "body_length=5\n";
+    legacy += "\nhello";
+    ASSERT_TRUE(filesystem::create_and_write(directory_ / "legacy-entry.msg", legacy));
+
+    smtp_queue queue(queue_config());
+    const auto entries = queue.list();
+    ASSERT_EQ(entries.size(), 1u);
+    EXPECT_EQ(entries[0].id, "legacy-entry");
+    EXPECT_EQ(entries[0].attempts, 2u);
+    EXPECT_EQ(entries[0].last_error, "451 try later");
+    EXPECT_EQ(entries[0].message.body, "hello");
+    EXPECT_FALSE(entries[0].bounce.has_value());
+    EXPECT_EQ(system_clock::to_seconds(entries[0].next_retry).count(), 1700000100);
+
+    const auto loaded = queue.load("legacy-entry");
+    ASSERT_TRUE(loaded.has_value());
+    EXPECT_EQ(loaded->message.from, "alice@example.com");
+}
+
+TEST_F(SmtpRelayTest, SmarthostPlainAuthIsPerformed) {
+    smtp_relay::config cfg = relay_config();
+    cfg.smarthost = "127.0.0.1";
+    cfg.auth = auth_method::plain;
+    cfg.username = "alice";
+    cfg.password = "secret";
+    smtp_relay relay(cfg);
+
+    EXPECT_TRUE(relay.deliver(make_test_message()));
+    const auto commands = server_.auth_commands();
+    ASSERT_EQ(commands.size(), 1u);
+    EXPECT_EQ(commands[0], "AUTH PLAIN AGFsaWNlAHNlY3JldA==");
+    EXPECT_EQ(server_.messages().size(), 1u);
+}
+
+TEST_F(SmtpRelayTest, SmarthostLoginAuthIsPerformed) {
+    smtp_relay::config cfg = relay_config();
+    cfg.smarthost = "127.0.0.1";
+    cfg.auth = auth_method::login;
+    cfg.username = "alice";
+    cfg.password = "secret";
+    smtp_relay relay(cfg);
+
+    EXPECT_TRUE(relay.deliver(make_test_message()));
+    const auto commands = server_.auth_commands();
+    ASSERT_EQ(commands.size(), 1u);
+    EXPECT_EQ(commands[0], "AUTH LOGIN");
+    EXPECT_EQ(server_.messages().size(), 1u);
+}
+
+TEST_F(SmtpRelayTest, SmarthostAuthFailureQueuesMessage) {
+    server_.set_reject_auth(true);
+    smtp_queue queue(queue_config());
+    smtp_relay::config cfg = relay_config();
+    cfg.smarthost = "127.0.0.1";
+    cfg.auth = auth_method::plain;
+    cfg.username = "alice";
+    cfg.password = "secret";
+    cfg.queue = &queue;
+    smtp_relay relay(cfg);
+
+    EXPECT_FALSE(relay.deliver(make_test_message()));
+    EXPECT_FALSE(server_.auth_commands().empty());
+    ASSERT_EQ(queue.size(), 1u);
+    const auto entries = queue.list();
+    ASSERT_EQ(entries.size(), 1u);
+    EXPECT_NE(entries[0].last_error.find("535"), string::npos);
+}
+
+TEST_F(SmtpRelayTest, DeliveryResultReportsPermanentFailure) {
+    server_.set_reject(true);
+    smtp_relay::config cfg = relay_config();
+    cfg.smarthost = "127.0.0.1";
+    smtp_relay relay(cfg);
+
+    const auto result = relay.deliver_with_result(make_test_message());
+    EXPECT_EQ(result.status, smtp_relay::delivery_status::permfail);
+    EXPECT_FALSE(result.succeeded());
+    EXPECT_EQ(result.failed_recipients.size(), 4u);
+    EXPECT_FALSE(result.error.empty());
+}
+
+TEST_F(SmtpRelayTest, DeliveryResultReportsPartialFailure) {
+    mock_dns_server dns([](const byte_vector& query) -> byte_vector {
+        const string name = question_name(query);
+        const uint16_t type = question_type(query);
+        if (type == 1) {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.1");
+            return response;
+        }
+        if (type == 15 && name == "ok.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_mx_record(response, name.view(), 10, "mx.ok.test");
+            return response;
+        }
+        return make_header(query, 0x8403, 0);
+    });
+    ASSERT_TRUE(dns.start());
+
+    dns_resolver::config dns_config;
+    dns_config.iterative = true;
+    dns_config.root_servers = {"127.0.0.1"};
+    dns_config.port = dns.port();
+    dns_config.timeout = milliseconds(2000);
+    dns_config.use_hosts = false;
+    dns_resolver resolver;
+    resolver.set_config(dns_config);
+
+    smtp_relay::config cfg = relay_config();
+    cfg.dns = &resolver;
+    smtp_relay relay(cfg);
+
+    smtp_message message;
+    message.from = "alice@example.com";
+    message.to = {"a@bad.test", "b@ok.test"};
+    message.subject = "partial result";
+    message.body = "hello";
+    const auto result = relay.deliver_with_result(message);
+    EXPECT_EQ(result.status, smtp_relay::delivery_status::partial);
+    ASSERT_EQ(result.failed_recipients.size(), 1u);
+    EXPECT_EQ(result.failed_recipients[0], "a@bad.test");
+    EXPECT_FALSE(result.error.empty());
+    dns.stop();
+}
+
+TEST_F(SmtpRelayTest, RetryDueCreatesBounceAtMaxAttempts) {
+    server_.set_reject(true);
+    smtp_queue::config queue_cfg = queue_config();
+    queue_cfg.max_attempts = 2;
+    smtp_queue queue(queue_cfg);
+    const string id = queue.enqueue(make_test_message());
+
+    smtp_relay::config cfg = relay_config();
+    cfg.smarthost = "127.0.0.1";
+    cfg.queue = &queue;
+    smtp_relay relay(cfg);
+
+    EXPECT_EQ(relay.retry_due(0), 1u);
+    auto entries = queue.list();
+    ASSERT_EQ(entries.size(), 1u);
+    EXPECT_EQ(entries[0].id, id);
+    EXPECT_EQ(entries[0].attempts, 1u);
+
+    EXPECT_EQ(relay.retry_due(0), 1u);
+    entries = queue.list();
+    ASSERT_EQ(entries.size(), 1u);
+    EXPECT_NE(entries[0].id, id);
+    ASSERT_TRUE(entries[0].bounce.has_value());
+    EXPECT_EQ(entries[0].bounce->status, 550);
+    EXPECT_EQ(entries[0].bounce->original_from, "alice@example.com");
+    EXPECT_EQ(entries[0].bounce->recipients.size(), 4u);
+    ASSERT_EQ(entries[0].message.to.size(), 1u);
+    EXPECT_EQ(entries[0].message.to[0], "alice@example.com");
+
+    server_.set_reject(false);
+    EXPECT_EQ(relay.retry_due(0), 1u);
+    EXPECT_EQ(queue.size(), 0u);
+    const auto captured = server_.messages();
+    ASSERT_EQ(captured.size(), 1u);
+    ASSERT_EQ(captured[0].recipients.size(), 1u);
+    EXPECT_EQ(captured[0].recipients[0], "alice@example.com");
+}
+
+TEST_F(SmtpRelayTest, RetryDueBouncesExhaustedEntries) {
+    smtp_queue::config queue_cfg = queue_config();
+    queue_cfg.max_attempts = 1;
+    smtp_queue queue(queue_cfg);
+    const string id = queue.enqueue(make_test_message());
+    EXPECT_TRUE(queue.mark_attempt(id, "550 rejected", system_clock::now()));
+
+    smtp_relay::config cfg = relay_config();
+    cfg.smarthost = "127.0.0.1";
+    cfg.queue = &queue;
+    smtp_relay relay(cfg);
+
+    EXPECT_EQ(relay.retry_due(0), 1u);
+    const auto entries = queue.list();
+    ASSERT_EQ(entries.size(), 1u);
+    ASSERT_TRUE(entries[0].bounce.has_value());
+    EXPECT_EQ(entries[0].bounce->status, 550);
+}
+
+TEST(SmtpRelayConfig, StoresDomainLimitAndLease) {
+    smtp_relay::config cfg;
+    cfg.hostname = "relay.test";
+    cfg.max_per_domain = 2;
+    cfg.retry_lease = milliseconds(1500);
+    cfg.auth = auth_method::plain;
+    cfg.username = "user";
+    cfg.password = "pass";
+    smtp_relay relay(cfg);
+    EXPECT_EQ(relay.get_config().max_per_domain, 2u);
+    EXPECT_EQ(relay.get_config().retry_lease.count(), 1500);
+    EXPECT_EQ(relay.get_config().username, "user");
+    EXPECT_EQ(relay.get_config().auth, auth_method::plain);
+
+    cfg.retry_lease = milliseconds(0);
+    EXPECT_THROW(smtp_relay{cfg}, value_exception);
+    cfg.retry_lease = milliseconds(100);
+    cfg.username.clear();
+    EXPECT_THROW(smtp_relay{cfg}, value_exception);
+}
+
+TEST(SmtpRelayTls, ExternalContextAndCaOptions) {
+    ssl_context context(ssl_method::tls_client);
+    smtp_relay::config cfg;
+    cfg.hostname = "relay.test";
+    cfg.mode = tls_mode::starttls;
+    cfg.tls_context = &context;
+    cfg.verify_peer = false;
+    smtp_relay relay(cfg);
+    EXPECT_EQ(relay.get_config().tls_context, &context);
+
+    cfg.tls_context = nullptr;
+    smtp_relay internal(cfg);
+    EXPECT_EQ(internal.get_config().tls_context, nullptr);
+
+    cfg.ca_file = path(make_temp_path() + ".pem");
+    EXPECT_THROW(smtp_relay{cfg}, ssl_exception);
 }

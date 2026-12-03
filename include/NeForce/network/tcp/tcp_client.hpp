@@ -43,10 +43,10 @@ public:
 
 protected:
     mutable unique_ptr<dns::dns_resolver> dns_; ///< DNS 解析客户端
-    reactor* dns_ctx_{nullptr};            ///< DNS 客户端使用的执行上下文
+    reactor* dns_ctx_{nullptr};                 ///< DNS 客户端使用的执行上下文
     dns::dns_resolver::config dns_config_;      ///< 自定义 DNS 配置
-    bool dns_use_tcp_{false};              ///< DNS 是否使用 TCP
-    unique_ptr<tcp_socket> socket_;        ///< TCP socket
+    bool dns_use_tcp_{false};                   ///< DNS 是否使用 TCP
+    unique_ptr<tcp_socket> socket_;             ///< TCP socket
 
     string connected_host_;                    ///< 已连接的主机名
     ports connected_port_;                     ///< 已连接的端口

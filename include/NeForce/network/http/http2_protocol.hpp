@@ -12,6 +12,7 @@
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/byte_cursor.hpp"
 #include "NeForce/core/string/string.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -29,32 +30,32 @@ NEFORCE_BEGIN_HTTP__
 /**
  * @brief HTTP/2 最大帧负载大小（RFC 7540 §4.1）
  */
-NEFORCE_INLINE17 constexpr uint32_t http2_max_frame_size = 16384;
+NEFORCE_INLINE17 constexpr auto http2_max_frame_size = 16_KB;
 
 /**
  * @brief HTTP/2 最小 SETTINGS_MAX_FRAME_SIZE（RFC 7540 §6.5.2）
  */
-NEFORCE_INLINE17 constexpr uint32_t http2_min_max_frame_size = 16384;
+NEFORCE_INLINE17 constexpr auto http2_min_max_frame_size = 16_KB;
 
 /**
  * @brief HTTP/2 最大 SETTINGS_MAX_FRAME_SIZE（RFC 7540 §6.5.2）
  */
-NEFORCE_INLINE17 constexpr uint32_t http2_max_max_frame_size = 16777215;
+NEFORCE_INLINE17 constexpr auto http2_max_max_frame_size = 16777215_B;
 
 /**
  * @brief HPACK 默认动态表大小
  */
-NEFORCE_INLINE17 constexpr uint32_t http2_default_header_table_size = 4096;
+NEFORCE_INLINE17 constexpr auto http2_default_header_table_size = 4_KB;
 
 /**
  * @brief 默认初始流控窗口
  */
-NEFORCE_INLINE17 constexpr uint32_t http2_default_initial_window_size = 65535;
+NEFORCE_INLINE17 constexpr auto http2_default_initial_window_size = 65535_B;
 
 /**
  * @brief 流控窗口上限（RFC 7540 §6.9.1）
  */
-NEFORCE_INLINE17 constexpr uint32_t http2_max_window_size = 0x7FFFFFFF;
+NEFORCE_INLINE17 constexpr auto http2_max_window_size = 0x7FFFFFFF_B;
 
 /**
  * @brief HTTP/2 客户端连接前言（RFC 7540 §3.5）
@@ -141,6 +142,7 @@ enum class http2_header_validation : uint8_t {
     uppercase_header_name = 8,       ///< 头名包含大写字母
     forbidden_connection_header = 9, ///< 出现 HTTP/2 禁止的连接特定头
     invalid_content_length = 10,     ///< content-length 取值非法
+    invalid_te = 11,                 ///< TE 字段取值不是 trailers
 };
 
 
@@ -231,6 +233,109 @@ struct http2_priority {
 };
 
 /**
+ * @class http2_priority_tree
+ * @brief HTTP/2 流优先级依赖树
+ *
+ * 维护流之间的依赖关系、权重与独占标记。
+ * 树根固定为流 0，未在树中登记的流按默认优先级处理（依赖流 0、权重 16）。
+ * PRIORITY 帧可为尚未打开的空闲流建立占位节点，HEADERS 帧携带的优先级也在同一棵树中更新。
+ *
+ * @warning 本类不是线程安全的
+ */
+class NEFORCE_API http2_priority_tree {
+private:
+    struct node {
+        uint32_t parent = 0;
+        uint8_t weight = 15;
+        bool exclusive = false;
+        vector<uint32_t> children;
+    };
+
+    flat_unordered_map<uint32_t, node> nodes_;
+
+    void ensure_stream(uint32_t stream_id);
+    void detach(uint32_t stream_id);
+
+public:
+    http2_priority_tree();
+
+    /**
+     * @brief 插入或更新流的优先级
+     * @param stream_id 流 ID，必须非 0
+     * @param priority 优先级信息，weight 为线上编码值（0 表示权重 1，255 表示权重 256）
+     * @return 更新成功返回 true
+     */
+    bool update(uint32_t stream_id, const http2_priority& priority);
+
+    /**
+     * @brief 移除流，并把其子流改为依赖其父流
+     * @param stream_id 流 ID
+     * @return 流存在且移除成功返回 true
+     */
+    bool remove(uint32_t stream_id);
+
+    /**
+     * @brief 检查流是否已登记
+     * @param stream_id 流 ID
+     * @return 已登记返回 true
+     */
+    NEFORCE_NODISCARD bool contains(uint32_t stream_id) const noexcept;
+
+    /**
+     * @brief 获取流的父流 ID
+     * @param stream_id 流 ID
+     * @return 父流 ID，流未登记时返回 0
+     */
+    NEFORCE_NODISCARD uint32_t parent(uint32_t stream_id) const noexcept;
+
+    /**
+     * @brief 获取流的线上编码权重
+     * @param stream_id 流 ID
+     * @return 0 到 255 的编码权重，流未登记时返回默认值 15
+     */
+    NEFORCE_NODISCARD uint8_t weight(uint32_t stream_id) const noexcept;
+
+    /**
+     * @brief 获取流的实际权重
+     * @param stream_id 流 ID
+     * @return 1 到 256 的实际权重，流未登记时返回默认值 16
+     */
+    NEFORCE_NODISCARD uint32_t effective_weight(uint32_t stream_id) const noexcept;
+
+    /**
+     * @brief 获取流的直接子流列表
+     * @param stream_id 流 ID
+     * @return 子流 ID 列表
+     */
+    NEFORCE_NODISCARD vector<uint32_t> children(uint32_t stream_id) const;
+
+    /**
+     * @brief 检查一个流是否位于另一个流的子树中
+     * @param stream_id 待检查的流 ID
+     * @param ancestor 可能的祖先流 ID
+     * @return stream_id 等于 ancestor 或位于其子树中返回 true
+     */
+    NEFORCE_NODISCARD bool is_descendant(uint32_t stream_id, uint32_t ancestor) const noexcept;
+
+    /**
+     * @brief 计算整棵树的优先级遍历顺序
+     * @return 从根开始的深度优先顺序，同一父节点的子流按有效权重降序排列，权重相同时按流 ID 升序排列
+     */
+    NEFORCE_NODISCARD vector<uint32_t> priority_order() const;
+
+    /**
+     * @brief 获取树中根以外的已登记的流数量
+     * @return 流数量
+     */
+    NEFORCE_NODISCARD size_t size() const noexcept;
+
+    /**
+     * @brief 清空所有流并重建空树
+     */
+    void clear();
+};
+
+/**
  * @struct http2_headers_payload
  * @brief 剥离 PADDED 与 PRIORITY 字段后的 HEADERS 负载
  */
@@ -301,8 +406,8 @@ struct http2_goaway_frame {
  * @brief WINDOW_UPDATE 帧（RFC 7540 §6.9）
  */
 struct http2_window_update_frame {
-    uint32_t stream_id;             ///< 流 ID
-    uint32_t window_size_increment; ///< 窗口增量
+    uint32_t stream_id;              ///< 流 ID
+    byte_size window_size_increment; ///< 窗口增量
 };
 
 /**
@@ -379,18 +484,18 @@ private:
         size_t value_len;
     };
 
-    uint32_t max_table_size_;                ///< 动态表最大大小
-    uint32_t current_table_size_ = 0;        ///< 当前动态表占用大小
+    byte_size max_table_size_;               ///< 动态表最大大小
+    byte_size current_table_size_;           ///< 当前动态表占用大小
     vector<table_entry> dynamic_table_;      ///< 动态表条目列表
     bool pending_table_size_update_ = false; ///< 是否需要在下一个头部块开头发送动态表大小更新
 
     void add_to_dynamic_table(const string& name, const string& value);
-    void evict_for_size(uint32_t needed);
+    void evict_for_size(byte_size needed);
     NEFORCE_NODISCARD int32_t find_in_tables(const string& name, const string& value) const;
     NEFORCE_NODISCARD int32_t find_name_in_tables(const string& name) const;
 
 public:
-    explicit hpack_encoder(uint32_t max_table_size = http2_default_header_table_size);
+    explicit hpack_encoder(byte_size max_table_size = http2_default_header_table_size);
 
     /**
      * @brief 编码一组头部字段
@@ -403,12 +508,12 @@ public:
      * @brief 设置动态表最大大小，对端 SETTINGS_HEADER_TABLE_SIZE
      * @param size 新的最大大小
      */
-    void set_max_table_size(uint32_t size);
+    void set_max_table_size(byte_size size);
 
     /**
      * @brief 获取当前动态表最大大小
      */
-    NEFORCE_NODISCARD uint32_t max_table_size() const noexcept { return max_table_size_; }
+    NEFORCE_NODISCARD byte_size max_table_size() const noexcept { return max_table_size_; }
 
     /**
      * @brief 获取当前动态表条目数
@@ -418,7 +523,7 @@ public:
     /**
      * @brief 获取当前动态表占用字节数
      */
-    NEFORCE_NODISCARD uint32_t current_table_size() const noexcept { return current_table_size_; }
+    NEFORCE_NODISCARD byte_size current_table_size() const noexcept { return current_table_size_; }
 };
 
 /**
@@ -440,19 +545,19 @@ private:
         size_t value_len;
     };
 
-    uint32_t max_table_size_;               ///< 动态表当前最大大小
-    uint32_t max_allowed_table_size_;       ///< 本端允许的最大动态表大小
-    uint32_t current_table_size_ = 0;       ///< 当前动态表占用大小
+    byte_size max_table_size_;              ///< 动态表当前最大大小
+    byte_size max_allowed_table_size_;      ///< 本端允许的最大动态表大小
+    byte_size current_table_size_;          ///< 当前动态表占用大小
     vector<table_entry> dynamic_table_;     ///< 动态表条目列表
     hpack_error error_ = hpack_error::none; ///< 最近一次解码错误
 
     void add_to_dynamic_table(const string& name, const string& value);
-    void evict_for_size(uint32_t needed);
+    void evict_for_size(byte_size needed);
     NEFORCE_NODISCARD bool resolve_index(uint32_t index, string& name, string& value);
     bool decode_impl(byte_cursor& cur, vector<hpack_header_field>* fields, const header_callback* cb);
 
 public:
-    explicit hpack_decoder(uint32_t max_table_size = http2_default_header_table_size);
+    explicit hpack_decoder(byte_size max_table_size = http2_default_header_table_size);
 
     /**
      * @brief 解码一个完整头部块
@@ -476,12 +581,12 @@ public:
      * @brief 设置本端允许的动态表最大大小
      * @param size 新的最大大小
      */
-    void set_max_table_size(uint32_t size);
+    void set_max_table_size(byte_size size);
 
     /**
      * @brief 获取本端允许的动态表最大大小
      */
-    NEFORCE_NODISCARD uint32_t max_table_size() const noexcept;
+    NEFORCE_NODISCARD byte_size max_table_size() const noexcept;
 
     /**
      * @brief 获取动态表条目数
@@ -491,7 +596,7 @@ public:
     /**
      * @brief 获取动态表占用字节数
      */
-    NEFORCE_NODISCARD uint32_t current_table_size() const noexcept;
+    NEFORCE_NODISCARD byte_size current_table_size() const noexcept;
 
     /**
      * @brief 最近一次解码是否失败
@@ -520,13 +625,14 @@ public:
                                          const byte_t* payload, size_t len)>;
 
 private:
-    byte_vector partial_buffer_;                     ///< 不完整帧的缓冲数据
-    uint32_t max_frame_size_ = http2_max_frame_size; ///< 本端允许的最大帧负载大小
-    http2_error error_ = http2_error::no_error;      ///< 最近一次解析错误
+    byte_vector partial_buffer_;                      ///< 不完整帧的缓冲数据
+    byte_size max_frame_size_ = http2_max_frame_size; ///< 本端允许的最大帧负载大小
+    http2_error error_ = http2_error::no_error;       ///< 最近一次解析错误
 
 public:
     static byte_vector encode_data_frame(const http2_data_frame& frame);
     static byte_vector encode_headers_frame(const http2_headers_frame& frame);
+    static byte_vector encode_priority_frame(uint32_t stream_id, const http2_priority& priority);
     static byte_vector encode_push_promise_frame(const http2_push_promise_frame& frame);
     static byte_vector encode_rst_stream_frame(const http2_rst_stream_frame& frame);
     static byte_vector encode_settings_frame(const http2_settings_frame& frame);
@@ -565,12 +671,12 @@ public:
      * @brief 设置本端允许接收的最大帧负载大小
      * @param size SETTINGS_MAX_FRAME_SIZE，超范围时按 RFC 取值范围截断
      */
-    void set_max_frame_size(uint32_t size) noexcept;
+    void set_max_frame_size(byte_size size) noexcept;
 
     /**
      * @brief 获取本端允许接收的最大帧负载大小
      */
-    NEFORCE_NODISCARD uint32_t max_frame_size() const noexcept;
+    NEFORCE_NODISCARD byte_size max_frame_size() const noexcept;
 
     /**
      * @brief 最近一次解码是否失败
@@ -627,6 +733,8 @@ public:
     NEFORCE_NODISCARD bool is_closed() const noexcept;
 
     void on_send_headers(bool end_stream) noexcept;
+    void on_send_push_promise() noexcept;
+
     void on_send_data(bool end_stream) noexcept;
     void on_receive_headers(bool end_stream) noexcept;
     void on_receive_data(bool end_stream) noexcept;
@@ -634,18 +742,18 @@ public:
     void on_receive_rst_stream() noexcept;
     void close() noexcept;
 
-    NEFORCE_NODISCARD uint32_t local_window() const noexcept;
-    NEFORCE_NODISCARD uint32_t remote_window() const noexcept;
-    void consume_local_window(uint32_t amount) noexcept;
-    void consume_remote_window(uint32_t amount) noexcept;
-    void add_local_window(uint32_t amount) noexcept;
-    void add_remote_window(uint32_t amount) noexcept;
+    NEFORCE_NODISCARD byte_size local_window() const noexcept;
+    NEFORCE_NODISCARD byte_size remote_window() const noexcept;
+    void consume_local_window(byte_size amount) noexcept;
+    void consume_remote_window(byte_size amount) noexcept;
+    void add_local_window(byte_size amount) noexcept;
+    void add_remote_window(byte_size amount) noexcept;
 
 private:
     uint32_t stream_id_;                                         ///< 流 ID
-    http2_stream_state state_ = http2_stream_state::idle;        /// < 当前流状态
-    uint32_t local_window_ = http2_default_initial_window_size;  ///< 本地流控窗口
-    uint32_t remote_window_ = http2_default_initial_window_size; ///< 远端流控窗口
+    http2_stream_state state_{http2_stream_state::idle};         /// < 当前流状态
+    byte_size local_window_{http2_default_initial_window_size};  ///< 本地流控窗口
+    byte_size remote_window_{http2_default_initial_window_size}; ///< 远端流控窗口
 };
 
 /**
@@ -655,14 +763,14 @@ private:
  */
 class NEFORCE_API http2_flow_control {
 public:
-    explicit http2_flow_control(uint32_t initial_window = http2_default_initial_window_size);
+    explicit http2_flow_control(byte_size initial_window = http2_default_initial_window_size);
 
     /**
      * @brief 设置新流的初始窗口
      * @param size 新的初始窗口大小
      * @return 调整成功返回 true，既有流窗口加上差值后超过 2^31-1 时返回 false
      */
-    bool set_initial_window(uint32_t size) noexcept;
+    bool set_initial_window(byte_size size) noexcept;
 
     /**
      * @brief 检查当前窗口是否允许发送指定字节数
@@ -670,7 +778,7 @@ public:
      * @param amount 字节数
      * @return 连接级与流级窗口均足够返回 true
      */
-    NEFORCE_NODISCARD bool can_send(uint32_t stream_id, uint32_t amount) const;
+    NEFORCE_NODISCARD bool can_send(uint32_t stream_id, byte_size amount) const;
 
     /**
      * @brief 消费窗口
@@ -678,7 +786,7 @@ public:
      * @param amount 字节数
      * @return 成功返回 true，窗口不足时返回 false
      */
-    bool consume(uint32_t stream_id, uint32_t amount);
+    bool consume(uint32_t stream_id, byte_size amount);
 
     /**
      * @brief 增加窗口 WINDOW_UPDATE
@@ -686,24 +794,24 @@ public:
      * @param amount 增量
      * @return 成功返回 true，增量为 0 或结果超过 2^31-1 时返回 false
      */
-    bool add_window(uint32_t stream_id, uint32_t amount);
+    bool add_window(uint32_t stream_id, byte_size amount);
 
     /**
      * @brief 获取流级可用窗口
      * @param stream_id 流 ID
      * @return 可发送字节数，窗口为负时返回 0
      */
-    NEFORCE_NODISCARD uint32_t window(uint32_t stream_id) const;
+    NEFORCE_NODISCARD byte_size window(uint32_t stream_id) const;
 
     /**
      * @brief 获取连接级流控窗口
      */
-    NEFORCE_NODISCARD uint32_t connection_window() const noexcept;
+    NEFORCE_NODISCARD byte_size connection_window() const noexcept;
 
 private:
-    uint32_t initial_window_;                              ///< 新流的初始窗口大小
-    uint32_t connection_window_;                           ///< 连接级流控窗口
-    flat_unordered_map<uint32_t, int64_t> stream_windows_; ///< 流 ID 到流级窗口映射
+    byte_size initial_window_;                               ///< 新流的初始窗口大小
+    byte_size connection_window_;                            ///< 连接级流控窗口
+    flat_unordered_map<uint32_t, byte_size> stream_windows_; ///< 流 ID 到流级窗口映射
 };
 
 
@@ -718,11 +826,11 @@ public:
     void set(http2_settings_id id, uint32_t value);
     NEFORCE_NODISCARD uint32_t get(http2_settings_id id) const;
 
-    NEFORCE_NODISCARD uint32_t header_table_size() const;
+    NEFORCE_NODISCARD byte_size header_table_size() const;
     NEFORCE_NODISCARD bool enable_push() const;
     NEFORCE_NODISCARD uint32_t max_concurrent_streams() const;
-    NEFORCE_NODISCARD uint32_t initial_window_size() const;
-    NEFORCE_NODISCARD uint32_t max_frame_size() const;
+    NEFORCE_NODISCARD byte_size initial_window_size() const;
+    NEFORCE_NODISCARD byte_size max_frame_size() const;
     NEFORCE_NODISCARD uint32_t max_header_list_size() const;
 
     void apply_remote_settings(const http2_settings_frame& frame);

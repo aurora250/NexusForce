@@ -329,9 +329,7 @@ public:
      * @brief ASCII 换行符集
      * @return 字符集
      */
-    NEFORCE_NODISCARD static constexpr charset ascii_newline() noexcept {
-        return from_char('\n') | from_char('\r');
-    }
+    NEFORCE_NODISCARD static constexpr charset ascii_newline() noexcept { return from_char('\n') | from_char('\r'); }
 
     /**
      * @brief ASCII 可打印字符 32~126

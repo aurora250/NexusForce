@@ -1,6 +1,7 @@
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
-#include <NeForce/network/icmp_socket.hpp>
+#include <NeForce/core/system/process.hpp>
+#include <NeForce/network/icmp/icmp_socket.hpp>
 #include <NeForce/network/ip_socket.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/socket_base.hpp>
@@ -8,14 +9,13 @@
 #include <NeForce/network/udp_socket.hpp>
 #include "../helper/async.hpp"
 #include <gtest/gtest.h>
-#ifdef NEFORCE_PLATFORM_POSIX
-#    include <unistd.h>
-#endif
 using namespace neforce;
+using namespace neforce::icmp;
+using namespace neforce::smtp;
 
 bool has_root() {
 #ifdef NEFORCE_PLATFORM_POSIX
-    return ::geteuid() == 0;
+    return process::privilege_level::privileged == process::get_privilege_level();
 #else
     return true;
 #endif
@@ -774,7 +774,7 @@ TEST_F(SmtpSocketTest, SendWithEmptyToThrows) {
 
 TEST_F(SmtpSocketTest, AuthenticateWithoutConnectionThrows) {
     smtp_client smtp;
-    EXPECT_THROW(smtp.authenticate("user", "pass", smtp_client::auth_method::plain), smtp_exception);
+    EXPECT_THROW(smtp.authenticate("user", "pass", auth_method::plain), smtp_exception);
 }
 
 TEST_F(SmtpSocketTest, StarttlsWithoutConnectionThrows) {
@@ -808,7 +808,7 @@ TEST_F(SmtpSocketTest, AsyncConnectInvalidAddressDeliversError) {
     smtp_client smtp;
     ip_address invalid;
     const auto outcome =
-            test::run(ioc, smtp.async_connect(invalid, "localhost", smtp_client::tls_mode::none, nullptr, ""));
+            test::run(ioc, smtp.async_connect(invalid, "localhost", tls_mode::none, nullptr, ""));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());
@@ -844,8 +844,8 @@ TEST_F(SmtpSocketTest, AsyncConnectRefusedPortDeliversError) {
 
     reactor ioc;
     smtp_client smtp;
-    const auto outcome = test::run(
-            ioc, smtp.async_connect(addr, "localhost", smtp_client::tls_mode::none, nullptr, ""), seconds(3));
+    const auto outcome =
+            test::run(ioc, smtp.async_connect(addr, "localhost", tls_mode::none, nullptr, ""), seconds(3));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());

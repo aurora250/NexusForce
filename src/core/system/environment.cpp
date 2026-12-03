@@ -12,7 +12,7 @@
 #    include <unistd.h>
 #endif
 #ifdef NEFORCE_PLATFORM_FREEBSD
-extern "C" {
+NEFORCE_C_API {
 extern char** environ;
 }
 #endif

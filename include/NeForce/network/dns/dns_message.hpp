@@ -19,6 +19,7 @@
 
 #include "NeForce/core/string/string.hpp"
 #include "NeForce/core/time/duration.hpp"
+#include "NeForce/core/utility/optional.hpp"
 #include "NeForce/network/util/network_exception.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__
@@ -74,9 +75,9 @@ public:
  * @defgroup DNS DNS
  * @brief DNS组件
  *
- * 本模块提供 DNS 消息构建/解析、存根与迭代解析、缓存、常用记录类型、
- * EDNS0、同步/异步 DoT/DoH（含 HTTP/2）、DNSSEC 本地验证与否定证明，
- * 以及 AXFR/IXFR 区域传输。
+ * 本模块提供完整的 DNS 报文构建/解析、存根与迭代解析（可选 RFC 9156 QNAME 最小化）、
+ * LRU/TTL/负缓存与 serve-stale、系统 DNS 配置与上游健康池、UDP/TCP、同步/异步 DoT 与 DoH（HTTP/2 连接复用）、
+ * DNSSEC 本地验证与 RFC 5011 信任锚、AXFR/IXFR + TSIG、 RFC 2136 UPDATE / RFC 1996 NOTIFY。
  *
  * @section standards 对齐的国际标准
  *
@@ -85,22 +86,29 @@ public:
  *   https://www.rfc-editor.org/rfc/rfc1034.html
  * - **IETF STD 13 / RFC 1035**：域名 — 实现与规范
  *   https://www.rfc-editor.org/rfc/rfc1035.html
+ * - **IETF RFC 2181**：DNS 规范的澄清（含 TTL 范围）
+ * - **IETF RFC 2308**：DNS 查询的否定缓存
  *
  * **DNS 扩展与更新：**
- * - **IETF RFC 2181**：DNS 规范的澄清
- *   https://www.rfc-editor.org/rfc/rfc2181.html
  * - **IETF RFC 6891**：DNS 扩展机制 (EDNS0)
  *   https://www.rfc-editor.org/rfc/rfc6891.html
  * - **IETF RFC 7871**：EDNS Client Subnet
  *   https://www.rfc-editor.org/rfc/rfc7871.html
- * - **IETF RFC 7873**：DNS Cookies
- *   https://www.rfc-editor.org/rfc/rfc7873.html
+ * - **IETF RFC 7873 / RFC 9018**：DNS Cookies 与其互操作
  * - **IETF RFC 7830**：EDNS Padding
- *   https://www.rfc-editor.org/rfc/rfc7830.html
+ * - **IETF RFC 2136**：DNS 动态更新
+ *   https://www.rfc-editor.org/rfc/rfc2136.html
+ * - **IETF RFC 1996**：区域变更通知 (NOTIFY)
+ *   https://www.rfc-editor.org/rfc/rfc1996.html
  *
  * **DNS 记录类型定义：**
  * - **IANA DNS Parameters Registry**：DNS 参数注册表
  *   https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml
+ * - **IETF RFC 2782**：SRV 记录与 priority/weight 选择
+ * - **IETF RFC 3596**：AAAA 记录
+ * - **IETF RFC 7505**：空 MX 记录
+ * - **IETF RFC 9460**：SVCB / HTTPS 服务绑定
+ * - **IETF RFC 8659**：CAA 记录
  *
  * **DNS 传输协议：**
  * - **IETF RFC 7766**：DNS over TCP 实现要求
@@ -109,39 +117,40 @@ public:
  *   https://www.rfc-editor.org/rfc/rfc7858.html
  * - **IETF RFC 8484**：DNS over HTTPS (DoH)
  *   https://www.rfc-editor.org/rfc/rfc8484.html
+ * - **IETF RFC 8305**：Happy Eyeballs v2
  *
  * **DNSSEC：**
  * - **IETF RFC 4033 / 4034 / 4035**：DNSSEC 简介、资源记录与协议修改
+ * - **IETF RFC 5011**：DNSSEC 信任锚自动更新
  * - **IETF RFC 5155**：NSEC3 哈希认证拒绝
- * - **IETF RFC 5702 / 6605 / 8080**：RSA、ECDSA、Ed25519 签名算法
+ * - **IETF RFC 5702 / 6605 / 8080**：RSA、ECDSA、Ed25519/Ed448
+ * - **IETF RFC 8767**：serve-stale
+ * - **IETF RFC 8945**：TSIG
+ * - **IETF RFC 9156**：QNAME 最小化
  *
- * **IPv6 地址记录：**
- * - **IETF RFC 3596**：DNS 对 IPv6 的扩展 (AAAA 记录)
- *   https://www.rfc-editor.org/rfc/rfc3596.html
- *
- * **邮件交换记录：**
- * - **IETF RFC 1035 §3.3.9**：MX 记录定义
- * - **IETF RFC 7505**：空 MX 记录（"." 表示不接收邮件）
- *   https://www.rfc-editor.org/rfc/rfc7505.html
- *
- * **服务定位记录：**
- * - **IETF RFC 2782**：DNS SRV 记录
- *   https://www.rfc-editor.org/rfc/rfc2782.html
+ * **区域传输与本地名称：**
+ * - **IETF RFC 5936**：AXFR
+ * - **IETF RFC 1995**：IXFR
+ * - **IETF RFC 6761**：localhost 特殊用途域名
  *
  * @section dns_capabilities 实现能力
  * | 能力 | 覆盖 |
  * |---|---|
- * | 查询/响应编码 | RFC 1035 头部、问题段、常见 RR；OPT 伪记录 |
- * | 域名压缩 | 解码支持反向压缩指针，拒绝前向指针、环、保留标签类型与越界 |
- * | 传输 | UDP + TC 截断 TCP 重试；同步/异步 TCP 复用、DoT、DoH（HTTP/2 优先，HTTP/1.1 回退） |
- * | 区域传输 | AXFR（RFC 5936）与 IXFR（RFC 1995），TCP/DoT 多消息分帧 |
- * | 缓存 | 记录最小 TTL、配置上限与 RFC 2308 NXDOMAIN/NODATA 负缓存 |
- * | 记录类型 | A、AAAA、NS、CNAME、SOA、PTR、MX、TXT、SRV、NAPTR、CAA、TLSA、SVCB/HTTPS、DNSKEY、DS、RRSIG、NSEC；NSEC3 由验证器内部解析 |
- * | EDNS 选项 | 通用 code/data 解析；ECS/Cookie/Padding 构造器；ECS 参与缓存键，Cookie 支持生命周期与 BADCOOKIE 重试 |
- * | 名称策略 | search_domains、ndots、hosts 文件（A/AAAA） |
- * | 上游 | 主服务器 + `servers` 同步故障切换；`iterative` 根提示迭代与 bailiwick 校验 |
- * | DNSSEC | 本地 RRSIG/DNSKEY/DS 链验证、AD 置位；NSEC/NSEC3 认证拒绝、opt-out 与超大迭代 |
- * | 安全 | 0x20 大小写随机化、随机 TXID、源端口轮换 |
+ * | 报文/记录 API | 完整 `dns_message` 创建/解析/序列化、任意 section/opcode、`RAW_RR`、未知类型与最大名称边界 |
+ * | 解析严格性 | 压缩指针环/前向/越界/保留标签拒绝，OPT 仅 ADDITIONAL 且唯一，TTL 高位归零，SVCB 参数有序，CAA Tag/Value 校验 |
+ * | 传输 | UDP/TCP、TC 回退、同步/异步 DoT（会话恢复/TFO/空闲池）、DoH（HTTP/1.1 chunked、HTTP/2 同步/异步连接复用/HPACK/流控） |
+ * | 缓存 | LRU 容量、TTL、RFC 2308 正/负缓存、RFC 8767 serve-stale、prefetch、ECS 精确隔离与 scope 安全 |
+ * | EDNS | ECS/Cookie/Padding、扩展 RCODE、FORMERR/NOTIMP 无 EDNS 回退与服务器能力缓存 |
+ * | Cookie | 客户端生命周期、BADCOOKIE 重试、server cookie 轮换保留/无新 cookie 清理 |
+ * | 记录类型 | A、AAAA、NS、CNAME、SOA、PTR、HINFO、MX、TXT、SIG、SRV、NAPTR、DS、SSHFP、RRSIG、NSEC、DNSKEY、NSEC3、NSEC3PARAM、TLSA、SVCB/HTTPS、URI、CAA、ANY |
+ * | 名称策略 | search_domains、ndots、hosts 多地址、`localhost.`/`*.localhost.`、系统 resolv.conf/注册表、sortlist |
+ * | 上游 | 主/备服务器、健康评分、隔离/探测、动态超时、rotate，非零 RCODE/空 NOERROR 切换 |
+ * | DNSSEC | RRSIG/DNSKEY/DS 链、AD、NSEC/NSEC3、opt-out、aggressive cache、Ed448、RFC 5011 |
+ * | 区域传输 | AXFR/IXFR、TCP/DoT、TSIG（md5/sha1/sha256/sha512）、流式回调、IXFR 回退、总 deadline |
+ * | 动态更新 | RFC 2136 Zone/Prerequisite/Update，RFC 1996 NOTIFY，UDP/TCP |
+ * | 服务选择 | RFC 2782 SRV priority/weight 排序与 `select_srv` |
+ * | 并发 | 内置 reactor/coroutine，`set_context`/`poll`/`post` 供外部事件循环驱动，异步 DoH/DoT 连接池 |
+ * | 安全 | 0x20 大小写随机化、随机 TXID、源端口轮换、TSIG、严格报文校验 |
  *
  * @section dns_message_structure DNS 消息结构
  * 根据 RFC 1035 §4.1，DNS 消息由以下部分组成：
@@ -163,7 +172,9 @@ public:
  * | 6      | TC    | 截断标志（响应被截断，需使用 TCP 重试）                       |
  * | 7      | RD    | 期望递归查询                                                  |
  * | 8      | RA    | 递归可用                                                      |
- * | 9-11   | Z     | 保留位（必须为0）                                             |
+ * | 9      | Z     | 保留位                                                      |
+ * | 10     | AD    | 数据已通过 DNSSEC 验证（RFC 4035）                            |
+ * | 11     | CD    | 关闭 DNSSEC 检查（RFC 4035）                                  |
  * | 12-15  | RCODE | 响应码：0=无错误, 1=格式错误, 2=服务器失败, 3=名称错误等      |
  *
  * @section dns_record_types DNS 记录类型
@@ -180,6 +191,19 @@ public:
  * | TXT    | 16  | RFC 1035      | 文本字符串                             |
  * | AAAA   | 28  | RFC 3596      | IPv6 地址                              |
  * | SRV    | 33  | RFC 2782      | 服务定位器                             |
+ * | NAPTR  | 35  | RFC 3403      | 命名权威指针                           |
+ * | DS     | 43  | RFC 4034      | 委派签名                               |
+ * | SSHFP  | 44  | RFC 4255      | SSH 主机密钥指纹                       |
+ * | RRSIG  | 46  | RFC 4034      | 资源记录签名                           |
+ * | NSEC   | 47  | RFC 4034      | 下一安全记录                           |
+ * | DNSKEY | 48  | RFC 4034      | DNS 公钥                               |
+ * | NSEC3  | 50  | RFC 5155      | 哈希认证拒绝                           |
+ * | NSEC3PARAM | 51 | RFC 5155   | NSEC3 参数                             |
+ * | TLSA   | 52  | RFC 6698      | TLS 证书关联                           |
+ * | SVCB   | 64  | RFC 9460      | 服务绑定                               |
+ * | HTTPS  | 65  | RFC 9460      | HTTPS 服务绑定                         |
+ * | URI    | 256 | RFC 7553      | URI 映射                               |
+ * | CAA    | 257 | RFC 8659      | 证书颁发机构授权                       |
  *
  * @section dns_opcodes 操作码与响应码
  * **操作码（OPCODE）**（RFC 1035 §4.1.1，RFC 1996，RFC 2136）：
@@ -208,20 +232,24 @@ public:
  * | 1   | IN       | Internet（最常用） |
  * | 3   | CH       | CHAOS 类           |
  * | 4   | HS       | Hesiod             |
+ * | 254 | NONE     | 动态更新删除/不存在 |
  * | 255 | ANY      | 任何类（通配）     |
  *
  * @section dns_transport DNS 传输协议
- * 根据 RFC 1035 §4.2 和 RFC 7766：
- * - **UDP**：默认传输协议，消息大小限制为 512 字节（EDNS0 可扩展）
- * - **TCP**：当响应被截断（TC 标志置位）或消息超过 UDP 限制时自动切换
- * - **本实现**：优先使用 UDP，若响应截断则自动通过 TCP 重试
+ * 根据 RFC 1035 §4.2、RFC 7766、RFC 7858 与 RFC 8484：
+ * - **UDP**：默认传输，传统 512 字节上限，EDNS0 可协商更大载荷
+ * - **TCP**：TC 截断或超过 UDP 限制时自动回退，支持长度分帧与连接复用
+ * - **DoT**：TLS + ALPN，支持 SNI/证书校验、TLS 会话恢复与 TCP Fast Open
+ * - **DoH**：HTTP/1.1 chunked 与 HTTP/2 HPACK、流控、连接复用
+ * - **本实现**：优先 UDP，截断自动 TCP，可显式选择 TCP/DoT/DoH
  *
  * @section dns_caching DNS 缓存机制
- * 根据 RFC 1035 §7.2 的 TTL 规范：
- * - 每条资源记录包含 TTL（生存时间，秒）
- * - 缓存条目按记录的 TTL 值过期
- * - 本实现支持自定义缓存 TTL 上限（默认 300 秒）
- * - 缓存条目在查询前检查有效期，过期后自动刷新
+ * 根据 RFC 2181、RFC 2308 与 RFC 8767：
+ * - 每条资源记录包含 TTL，最高位为 1 的非法 TTL 按 0 处理
+ * - 缓存使用 LRU 容量上限，并可配置 TTL 上限
+ * - NXDOMAIN/NODATA 使用 SOA TTL 与 MINIMUM 的较小值，无 SOA 的 NODATA 不缓存
+ * - `serve_stale` 在上游失败时可在窗口内返回过期数据并标记 `stale`
+ * - ECS 响应 scope>0 时不写入无 ECS 的全局键，避免跨客户端串缓存
  *
  * @section reverse_dns 反向 DNS 查询
  * 根据 RFC 1035 §3.5，PTR 记录用于 IP 地址到域名的映射：
@@ -262,6 +290,7 @@ enum class dns_class : uint16_t {
     internet = 1, ///< Internet (IN)
     chaos = 3,    ///< CHAOS
     hesiod = 4,   ///< Hesiod
+    none = 254,   ///< NONE
     any = 255     ///< 任何类
 };
 
@@ -288,32 +317,41 @@ struct NEFORCE_API dns_record {
      * @brief DNS 记录类型枚举
      */
     enum raw : uint16_t {
-        A = 1,       ///< IPv4 地址记录
-        NS = 2,      ///< 名称服务器记录
-        CNAME = 5,   ///< 规范名称记录
-        SOA = 6,     ///< 授权开始记录
-        PTR = 12,    ///< 指针记录
-        MX = 15,     ///< 邮件交换记录
-        TXT = 16,    ///< 文本记录
-        AAAA = 28,   ///< IPv6 地址记录
-        SRV = 33,    ///< 服务定位记录
-        NAPTR = 35,  ///< 命名权威指针记录
-        DS = 43,     ///< 委派签名记录
-        RRSIG = 46,  ///< 资源记录签名
-        NSEC = 47,   ///< 下一安全记录
-        DNSKEY = 48, ///< DNS 公钥记录
-        TLSA = 52,   ///< TLS 证书关联记录
-        SVCB = 64,   ///< 服务绑定记录
-        HTTPS = 65,  ///< HTTPS 服务绑定记录
-        CAA = 257    ///< 证书颁发机构授权记录
+        RAW_RR = 0,      ///< 未知/原始记录占位，真实类型由 @c wire_type 携带
+        A = 1,           ///< IPv4 地址记录
+        NS = 2,          ///< 名称服务器记录
+        CNAME = 5,       ///< 规范名称记录
+        SOA = 6,         ///< 授权开始记录
+        PTR = 12,        ///< 指针记录
+        HINFO = 13,      ///< 主机信息记录
+        MX = 15,         ///< 邮件交换记录
+        TXT = 16,        ///< 文本记录
+        SIG = 24,        ///< 签名记录
+        AAAA = 28,       ///< IPv6 地址记录
+        SRV = 33,        ///< 服务定位记录
+        NAPTR = 35,      ///< 命名权威指针记录
+        DS = 43,         ///< 委派签名记录
+        SSHFP = 44,      ///< SSH 主机密钥指纹记录
+        RRSIG = 46,      ///< 资源记录签名
+        NSEC = 47,       ///< 下一安全记录
+        DNSKEY = 48,     ///< DNS 公钥记录
+        NSEC3 = 50,      ///< NSEC3 哈希认证拒绝记录
+        NSEC3PARAM = 51, ///< NSEC3 参数记录
+        TLSA = 52,       ///< TLS 证书关联记录
+        SVCB = 64,       ///< 服务绑定记录
+        HTTPS = 65,      ///< HTTPS 服务绑定记录
+        ANY = 255,       ///< 任意类型
+        URI = 256,       ///< URI 记录
+        CAA = 257        ///< 证书颁发机构授权记录
     };
 
-    string name;          ///< 记录名称
-    string data;          ///< 记录数据
-    byte_vector rdata;    ///< 规范化 RDATA
-    seconds ttl;          ///< 生存时间
-    raw type{raw::A};     ///< 记录类型
-    dns_class class_type; ///< 查询类
+    string name;                               ///< 记录名称
+    string data;                               ///< 记录数据的人类可读表示，未知类型为十六进制
+    byte_vector rdata;                         ///< 规范化 RDATA
+    seconds ttl{0};                            ///< 生存时间
+    raw type{raw::A};                          ///< 记录类型
+    uint16_t wire_type{0};                     ///< 线上类型编号，0 表示使用 type 的值
+    dns_class class_type{dns_class::internet}; ///< 查询类
 
     dns_record();
 
@@ -326,6 +364,52 @@ struct NEFORCE_API dns_record {
      * @param d 记录数据
      */
     dns_record(string n, raw t, dns_class c, uint32_t ttl_val, string d);
+
+    /**
+     * @brief 获取实际的线上类型编号
+     * @return wire_type 非 0 时返回 wire_type，否则返回 type 的转换值
+     */
+    NEFORCE_NODISCARD uint16_t effective_type() const noexcept;
+
+    /**
+     * @brief 构造一条携带原始 RDATA 的资源记录
+     * @param n 记录名称
+     * @param type 线上类型编号
+     * @param c 查询类
+     * @param ttl 生存时间
+     * @param rdata 原始 RDATA 字节，不得包含压缩名称
+     * @return 记录对象，type 为 RAW_RR 且 wire_type 为给定类型
+     */
+    static dns_record raw_record(string n, uint16_t type, dns_class c, seconds ttl, byte_vector rdata);
+
+    /**
+     * @brief 序列化一条资源记录
+     * @param record 待序列化的记录
+     * @return 记录在报文中的完整字节表示
+     * @throws dns_exception 记录名称非法、RDATA 过长或文本数据无法转换时抛出
+     */
+    static byte_vector serialize_record(const dns_record& record);
+};
+
+/**
+ * @struct dns_question
+ * @brief DNS 问题段条目
+ */
+struct NEFORCE_API dns_question {
+    string name;                           ///< 查询域名
+    dns_record::raw type{dns_record::A};   ///< 查询类型
+    dns_class qclass{dns_class::internet}; ///< 查询类
+};
+
+/**
+ * @enum dns_section
+ * @brief DNS 消息段标识
+ */
+enum class dns_section : uint8_t {
+    question = 0,  ///< 问题段
+    answer = 1,    ///< 回答段
+    authority = 2, ///< 权威段
+    additional = 3 ///< 附加段
 };
 
 
@@ -337,6 +421,133 @@ struct dns_edns_option {
     uint16_t code{0}; ///< 选项代码
     byte_vector data; ///< 选项数据
 };
+
+
+/**
+ * @struct records
+ * @brief 常见资源记录 RDATA 的强类型解析
+ */
+struct records {
+    ~records() = delete;
+
+    /**
+     * @struct hinfo
+     * @brief HINFO 记录内容
+     */
+    struct NEFORCE_API hinfo {
+        string cpu; ///< CPU 描述
+        string os;  ///< 操作系统描述
+    };
+
+    /**
+     * @brief 解析 HINFO 记录
+     * @param record 记录对象
+     * @return HINFO 内容
+     * @throws dns_exception RDATA 不是两个合法字符字符串时抛出
+     */
+    static NEFORCE_API hinfo parse_hinfo(const dns_record& record);
+
+    /**
+     * @struct sshfp
+     * @brief SSHFP 记录内容
+     */
+    struct NEFORCE_API sshfp {
+        uint8_t algorithm{0};        ///< 公钥算法（1=RSA，2=DSA，4=ECDSA）
+        uint8_t fingerprint_type{0}; ///< 指纹类型（1=SHA-1，2=SHA-256）
+        string fingerprint;          ///< 小写十六进制指纹
+    };
+
+    /**
+     * @brief 解析 SSHFP 记录
+     * @param record 记录对象
+     * @return SSHFP 内容
+     * @throws dns_exception RDATA 长度不足时抛出
+     */
+    static NEFORCE_API sshfp parse_sshfp(const dns_record& record);
+
+    /**
+     * @struct uri
+     * @brief URI 记录内容
+     */
+    struct NEFORCE_API uri {
+        uint16_t priority{0}; ///< 优先级，数值越小越优先
+        uint16_t weight{0};   ///< 权重
+        string target;        ///< URI 目标字符串
+    };
+
+    /**
+     * @brief 解析 URI 记录
+     * @param record 记录对象
+     * @return URI 内容
+     * @throws dns_exception RDATA 长度不足时抛出
+     */
+    static NEFORCE_API uri parse_uri(const dns_record& record);
+
+    /**
+     * @struct nsec3
+     * @brief NSEC3 记录内容
+     */
+    struct NEFORCE_API nsec3 {
+        uint8_t hash_algorithm{0}; ///< 哈希算法（1=SHA-1）
+        uint8_t flags{0};          ///< 标志位，0x01 表示 opt-out
+        uint16_t iterations{0};    ///< 额外哈希迭代次数
+        string salt;               ///< 小写十六进制盐值，空表示零长度
+        string next;               ///< 小写十六进制的下一个哈希拥有者名称
+        byte_vector bitmap;        ///< 类型位图原始字节
+    };
+
+    /**
+     * @brief 解析 NSEC3 记录
+     * @param record 记录对象
+     * @return NSEC3 内容
+     * @throws dns_exception 盐值、下一哈希或长度字段越界时抛出
+     */
+    static NEFORCE_API nsec3 parse_nsec3(const dns_record& record);
+
+    /**
+     * @struct nsec3param
+     * @brief NSEC3PARAM 记录内容
+     */
+    struct NEFORCE_API nsec3param {
+        uint8_t hash_algorithm{0}; ///< 哈希算法
+        uint8_t flags{0};          ///< 标志位
+        uint16_t iterations{0};    ///< 额外哈希迭代次数
+        string salt;               ///< 小写十六进制盐值，空表示零长度
+    };
+
+    /**
+     * @brief 解析 NSEC3PARAM 记录
+     * @param record 记录对象
+     * @return NSEC3PARAM 内容
+     * @throws dns_exception 长度字段越界或存在多余字节时抛出
+     */
+    static NEFORCE_API nsec3param parse_nsec3param(const dns_record& record);
+
+    /**
+     * @struct sig
+     * @brief SIG/RRSIG 记录的基本字段
+     */
+    struct NEFORCE_API sig {
+        uint16_t type_covered{0}; ///< 被签名的记录类型
+        uint8_t algorithm{0};     ///< 签名算法
+        uint8_t labels{0};        ///< 原始所有者名称的标签数
+        uint32_t original_ttl{0}; ///< 原始 TTL
+        uint32_t expiration{0};   ///< 签名过期时间，Unix 时间戳
+        uint32_t inception{0};    ///< 签名生效时间，Unix 时间戳
+        uint16_t key_tag{0};      ///< 签名密钥标签
+        string signer;            ///< 签名者名称
+        byte_vector signature;    ///< 签名原始字节
+    };
+
+    /**
+     * @brief 解析 SIG 或 RRSIG 记录的基本字段
+     * @param record 记录对象，类型应为 dns_record::SIG 或 dns_record::RRSIG
+     * @return 签名基本字段
+     * @throws dns_exception RDATA 过短、签名者名称非法或截断时抛出
+     */
+    static NEFORCE_API sig parse_sig(const dns_record& record);
+};
+
 
 /**
  * @struct dns_query_result
@@ -358,6 +569,7 @@ struct dns_query_result {
     bool recursive_available{false};                     ///< 递归查询是否可用
     bool authenticated_data{false};                      ///< 上游已通过 DNSSEC 验证
     bool checking_disabled{false};                       ///< 请求/响应关闭 DNSSEC 检查
+    bool stale{false};                                   ///< 是否来自过期缓存
 
     /**
      * @brief 检查查询是否成功
@@ -434,6 +646,127 @@ namespace edns {
     NEFORCE_API dns_edns_option make_padding(size_t size);
 } // namespace edns
 
+
+/**
+ * @struct dns_parse_options
+ * @brief DNS 消息解析选项
+ */
+struct dns_parse_options {
+    optional<uint16_t> check_id;        ///< 非空时要求消息 ID 与其相等
+    optional<string> expected_question; ///< 非空时要求首个问题名称与其相等
+};
+
+/**
+ * @class dns_message
+ * @brief 可读写的 DNS 报文
+ *
+ * 以结构化字段表示 RFC 1035 定义的 DNS 消息，并负责报文与字段之间的双向转换。
+ * 支持 QUERY、IQUERY、STATUS、NOTIFY 与 UPDATE 操作码，对 UPDATE 仅提供与 QUERY 相同的段级编码/解析能力。
+ */
+class NEFORCE_API dns_message {
+public:
+    uint16_t id{0};                              ///< 消息 ID
+    bool qr{false};                              ///< QR 位，false 为查询，true 为响应
+    dns_opcode opcode{dns_opcode::query};        ///< 操作码
+    bool aa{false};                              ///< AA 位，权威回答
+    bool tc{false};                              ///< TC 位，响应被截断
+    bool rd{false};                              ///< RD 位，期望递归
+    bool ra{false};                              ///< RA 位，递归可用
+    bool ad{false};                              ///< AD 位，数据已通过 DNSSEC 验证
+    bool cd{false};                              ///< CD 位，关闭 DNSSEC 检查
+    dns_response rcode{dns_response::non_error}; ///< 响应码低 4 位
+    uint8_t extended_rcode{0};                   ///< EDNS 扩展响应码高 8 位
+    vector<dns_question> questions;              ///< 问题段
+    vector<dns_record> answers;                  ///< 回答段
+    vector<dns_record> authorities;              ///< 权威段
+    vector<dns_record> additionals;              ///< 附加段
+    bool edns_present{false};                    ///< 是否存在 EDNS OPT 伪记录
+    uint16_t edns_udp_payload{0};                ///< EDNS UDP 载荷大小
+    uint8_t edns_version{0};                     ///< EDNS 版本号
+    bool edns_do{false};                         ///< EDNS DO 位
+    vector<dns_edns_option> edns_options;        ///< EDNS 选项列表
+
+    /**
+     * @brief 获取完整响应码
+     * @return 扩展响应码与低 4 位响应码组合而成的 12 位值
+     */
+    NEFORCE_NODISCARD uint16_t full_rcode() const noexcept;
+
+    /**
+     * @brief 判断是否为响应报文
+     * @return QR 位为 true 时返回 true
+     */
+    NEFORCE_NODISCARD bool is_response() const noexcept;
+
+    /**
+     * @brief 添加一个问题
+     * @param name 查询域名，末尾点可有可无
+     * @param type 查询类型
+     * @param qclass 查询类
+     */
+    void add_question(string name, dns_record::raw type, dns_class qclass = dns_class::internet);
+
+    /**
+     * @brief 添加一个问题
+     * @param question 问题对象
+     */
+    void add_question(dns_question question);
+
+    /**
+     * @brief 向指定段添加一条资源记录
+     * @param section 目标段，question 段使用记录的名称、类型与类构造问题
+     * @param record 资源记录
+     * @note EDNS 字段请使用 set_edns()
+     */
+    void add_record(dns_section section, dns_record record);
+
+    /**
+     * @brief 设置 EDNS0 OPT 伪记录
+     * @param udp_payload UDP 载荷大小
+     * @param version EDNS 版本号
+     * @param dnssec_ok DO 位
+     * @param options EDNS 选项列表
+     */
+    void set_edns(uint16_t udp_payload = edns::default_udp_payload, uint8_t version = edns::version,
+                  bool dnssec_ok = false, vector<dns_edns_option> options = {});
+
+    /**
+     * @brief 判断是否存在 EDNS OPT 伪记录
+     * @return 存在返回 true
+     */
+    NEFORCE_NODISCARD bool has_edns() const noexcept { return edns_present; }
+
+    /**
+     * @brief 查找 EDNS OPT 伪记录
+     * @return 存在时返回合成的 OPT 记录
+     */
+    NEFORCE_NODISCARD optional<dns_record> find_opt() const;
+
+    /**
+     * @brief 从字节流解析 DNS 报文
+     * @param data 报文数据
+     * @param options 解析选项
+     * @return 解析后的消息对象
+     * @throws dns_exception 报文截断、名称压缩指针非法、保留标签类型、段计数越界、已知记录 RDATA 非法或选项校验失败时抛出
+     */
+    static dns_message parse(string_view data, const dns_parse_options& options = {});
+
+    /**
+     * @brief 从字节向量解析 DNS 报文
+     * @param data 报文数据
+     * @param options 解析选项
+     * @return 解析后的消息对象
+     * @throws dns_exception 报文截断、名称压缩指针非法、保留标签类型、段计数越界、已知记录 RDATA 非法或选项校验失败时抛出
+     */
+    static dns_message parse(const byte_vector& data, const dns_parse_options& options = {});
+
+    /**
+     * @brief 序列化 DNS 报文
+     * @return 完整报文字节，不进行名称压缩
+     * @throws dns_exception 域名非法、记录 RDATA 超过 65535 字节、段计数溢出或无 OPT 却设置了扩展响应码时抛出
+     */
+    NEFORCE_NODISCARD byte_vector serialize() const;
+};
 
 /**
  * @struct dns_srv_record

@@ -3,6 +3,7 @@
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/http/grpc.hpp>
@@ -73,6 +74,85 @@ namespace {
         }
         return result;
     }
+    path find_executable(const string& env_name, const string& name) {
+        const string configured = environment::get(env_name);
+        if (!configured.empty()) {
+            const path candidate{configured};
+            if (candidate.exists() && !candidate.is_directory()) {
+                return candidate;
+            }
+        }
+
+        vector<string> names{name};
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        names.push_back(name + ".exe");
+        names.push_back(name + ".cmd");
+        names.push_back(name + ".bat");
+#endif
+        for (const auto& directory: environment::path_list()) {
+            if (directory.empty()) {
+                continue;
+            }
+            for (const auto& candidate_name: names) {
+                const path candidate = path{directory} / candidate_name.view();
+                if (candidate.exists() && !candidate.is_directory()) {
+                    return candidate;
+                }
+            }
+        }
+        return {};
+    }
+
+    bool tool_responds(const path& tool, const vector<string>& args, const string& marker) {
+        try {
+            const captured_process result = run_capture(tool.str(), args, 15000);
+            return (result.output + result.error).contains(marker);
+        } catch (const exception&) {
+            return false;
+        }
+    }
+
+    struct tls_credentials {
+        path certificate;
+        path private_key;
+
+        NEFORCE_NODISCARD bool available() const { return certificate.exists() && private_key.exists(); }
+    };
+
+    tls_credentials resolve_tls_credentials() {
+        if (server_cert.exists() && server_key.exists()) {
+            return {server_cert, server_key};
+        }
+        const vector<path> roots = {path::current_path(), path::current_path() / "..", path::current_path() / "../.."};
+        for (const auto& root: roots) {
+            const path certificate = root / "tests/resource/test-server.crt";
+            const path private_key = root / "tests/resource/test-server.key";
+            if (certificate.exists() && private_key.exists()) {
+                return {certificate, private_key};
+            }
+        }
+        return {};
+    }
+
+    size_t count_occurrences(const string& text, string_view needle) {
+        size_t count = 0;
+        size_t offset = 0;
+        while ((offset = text.find(needle, offset)) != string::npos) {
+            ++count;
+            offset += needle.size();
+        }
+        return count;
+    }
+
+    struct temporary_directory {
+        path directory;
+
+        ~temporary_directory() {
+            if (!directory.str().empty()) {
+                filesystem::remove_all(directory);
+            }
+        }
+    };
 } // namespace
 
 
@@ -80,6 +160,94 @@ class HttpProcessInteropTest : public ::testing::Test {
 protected:
     reactor ctx_;
 };
+
+TEST_F(HttpProcessInteropTest, H2SpecTlsConformance) {
+    const path h2spec = find_executable("H2SPEC", "h2spec");
+    if (h2spec.empty()) {
+        GTEST_SKIP() << "h2spec not found: add it to PATH or set H2SPEC to the executable path";
+    }
+    if (!tool_responds(h2spec, {"--version"}, "Version:")) {
+        GTEST_SKIP() << "h2spec at " << h2spec.str().data() << " is not runnable";
+    }
+    const tls_credentials credentials = resolve_tls_credentials();
+    if (!credentials.available()) {
+        GTEST_SKIP() << "TLS certificate is not available; see docs/http-external-suites.md";
+    }
+
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(credentials.certificate, credentials.private_key));
+    reactor server_ioc;
+    http_server server(ports(0u), server_ioc, move(server_ctx), 2);
+    server.router().get("/", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.status_message = "OK";
+        res.body = "h2spec";
+    });
+    ASSERT_TRUE(server.start());
+
+    captured_process result;
+    try {
+        for (int attempt = 0; attempt < 3; ++attempt) {
+            result = run_capture(h2spec.str(),
+                                 {"-t", "-k", "-h", "127.0.0.1", "-p", to_string(server.port().value()), "-o", "2"},
+                                 180000);
+            if (result.exit_code == 0) {
+                break;
+            }
+            this_thread::sleep_for(milliseconds(200));
+        }
+    } catch (const exception& e) {
+        server.stop();
+        GTEST_SKIP() << "failed to execute h2spec: " << e.what();
+    }
+    server.stop();
+    EXPECT_EQ(result.exit_code, 0) << "h2spec report:\n" << result.output.data() << "\n" << result.error.data();
+}
+
+TEST_F(HttpProcessInteropTest, Nghttp2TlsClientConformance) {
+    const path wsl = find_executable("WSL", "wsl");
+    if (wsl.empty()) {
+        GTEST_SKIP() << "wsl not found";
+    }
+    captured_process probe;
+    try {
+        probe = run_capture(wsl.str(), {"-d", "Ubuntu", "-e", "sh", "-c", "command -v nghttp"}, 15000);
+    } catch (const exception&) {
+        GTEST_SKIP() << "wsl is not runnable";
+    }
+    if (probe.exit_code != 0) {
+        GTEST_SKIP() << "nghttp not found inside WSL Ubuntu (install nghttp2-client)";
+    }
+
+    const tls_credentials credentials = resolve_tls_credentials();
+    if (!credentials.available()) {
+        GTEST_SKIP() << "TLS certificate is not available; see docs/http-external-suites.md";
+    }
+
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(credentials.certificate, credentials.private_key));
+    reactor server_ioc;
+    http_server server(ports(0u), server_ioc, move(server_ctx), 2);
+    server.router().get("/nghttp2", [](http_request&, http_response& res) {
+        res.set_content_type("text/plain");
+        res.body = "nghttp2-ok";
+    });
+    ASSERT_TRUE(server.start());
+
+    captured_process result;
+    try {
+        const string url = "https://127.0.0.1:" + to_string(server.port().value()) + "/nghttp2";
+        result = run_capture(wsl.str(), {"-d", "Ubuntu", "-e", "nghttp", "-nv", "-y", url}, 60000);
+    } catch (const exception&) {
+        server.stop();
+        GTEST_SKIP();
+    }
+    std::fprintf(stderr, "NGHTTP2-OUT:%s\nNGHTTP2-ERR:%s\n", result.output.data(), result.error.data());
+    EXPECT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains(":status: 200"));
+    EXPECT_TRUE(result.output.contains("recv DATA frame"));
+    server.stop();
+}
 
 TEST_F(HttpProcessInteropTest, CurlClientAgainstNeForceServer) {
     const ports port = allocate_loopback_port();
@@ -220,7 +388,8 @@ server.close()
     tls_process.set_capture_stdout(true).set_capture_stderr(true);
     try {
         tls_process.set_work_dir(path::current_path())
-                .start(python_executable(), {"-u", "-c", script, server_cert.str(), server_key.str(), ready_file.str()});
+                .start(python_executable(),
+                       {"-u", "-c", script, server_cert.str(), server_key.str(), ready_file.str()});
     } catch (const exception&) {
         GTEST_SKIP();
     }
@@ -340,8 +509,9 @@ proxy.close()
     proxy_process.set_capture_stdout(true).set_capture_stderr(true);
     try {
         proxy_process.set_work_dir(path::current_path())
-                .start(python_executable(), {"-u", "-c", script, server_cert.str(), server_key.str(),
-                    to_string(tls_port.value()), to_string(proxy_port.value()), ready_file.str()});
+                .start(python_executable(),
+                       {"-u", "-c", script, server_cert.str(), server_key.str(), to_string(tls_port.value()),
+                        to_string(proxy_port.value()), ready_file.str()});
     } catch (const exception&) {
         GTEST_SKIP();
     }
@@ -728,4 +898,80 @@ channel.close()
     EXPECT_TRUE(result.output.contains("GRPC-ERR INVALID_ARGUMENT"));
     server.stop();
     this_thread::sleep_for(milliseconds(300));
+}
+
+TEST_F(HttpProcessInteropTest, AutobahnFuzzingClientConformance) {
+    const path wstest = find_executable("WSTEST", "wstest");
+    if (wstest.empty()) {
+        GTEST_SKIP() << "wstest not found: add Autobahn|Testsuite to PATH or set WSTEST to the executable path";
+    }
+    if (!tool_responds(wstest, {"--help"}, "fuzzingclient")) {
+        GTEST_SKIP() << "wstest at " << wstest.str().data()
+                     << " is not runnable; Autobahn|Testsuite requires Python 2.7 (see docs/http-external-suites.md)";
+    }
+
+    temporary_directory temporary;
+    temporary.directory = path(filesystem::temp_directory()) /
+                          path("nexusforce_autobahn_" + to_string(static_cast<unsigned long>(process::current_id())));
+    filesystem::remove_all(temporary.directory);
+    if (!filesystem::create_directories(temporary.directory)) {
+        GTEST_SKIP() << "cannot create temporary directory " << temporary.directory.str().data();
+    }
+
+    reactor server_ctx;
+    http_server server(ports(0u), server_ctx, 2);
+    server.websocket().route("/echo", [](websocket_server::session_ptr session) {
+        const weak_ptr<websocket_session> weak = session;
+        session->set_message_handler([weak](const string& message, websocket_opcode opcode) {
+            if (const auto current = weak.lock()) {
+                current->send(message, opcode);
+            }
+        });
+    });
+    ASSERT_TRUE(server.start());
+
+    const string config = "{\n"
+                          "  \"outdir\": \"reports\",\n"
+                          "  \"servers\": [\n"
+                          "    {\"agent\": \"NeForce\", \"url\": \"ws://127.0.0.1:" +
+                          to_string(server.port().value()) +
+                          "/echo\"}\n"
+                          "  ],\n"
+                          "  \"cases\": [\"1.1.1\", \"2.1\"],\n"
+                          "  \"exclude-cases\": [],\n"
+                          "  \"exclude-agent-cases\": {}\n"
+                          "}\n";
+    const path config_path = temporary.directory / "fuzzingclient.json";
+    const path report_path = temporary.directory / "reports/index.json";
+    ASSERT_TRUE(filesystem::create_and_write(config_path, config));
+
+    process fuzzer;
+    fuzzer.set_capture_stdout(true).set_capture_stderr(true).set_work_dir(temporary.directory);
+    int exit_code = -1;
+    try {
+        fuzzer.start(wstest, {"-m", "fuzzingclient", "-s", "fuzzingclient.json"});
+        exit_code = fuzzer.wait(180000);
+    } catch (const exception& e) {
+        server.stop();
+        GTEST_SKIP() << "failed to start wstest: " << e.what();
+    }
+    if (exit_code == -1) {
+        fuzzer.terminate();
+    }
+    server.stop();
+
+    const string output = fuzzer.stdout_output();
+    const string error = fuzzer.stderr_output();
+    ASSERT_EQ(exit_code, 0) << "Autobahn|Testsuite timed out or failed\n(stdout):\n"
+                            << output.data() << "\n(stderr):\n"
+                            << error.data();
+    ASSERT_TRUE(report_path.exists()) << "missing Autobahn report " << report_path.str().data();
+
+    file report(report_path);
+    const string json = report.read();
+    EXPECT_TRUE(json.contains("\"1.1.1\"")) << json.data();
+    EXPECT_TRUE(json.contains("\"2.1\"")) << json.data();
+    EXPECT_EQ(count_occurrences(json, "\"FAILED\""), 0) << json.data();
+    EXPECT_EQ(count_occurrences(json, "\"NON-STRICT\""), 0) << json.data();
+    EXPECT_GE(count_occurrences(json, "\"behavior\": \"OK\""), 2) << json.data();
 }

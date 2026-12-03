@@ -3,7 +3,7 @@
 
 /**
  * @file grpc.hpp
- * @brief gRPC 协议支持（基于 HTTP/2）
+ * @brief 基于 HTTP/2 的 gRPC 协议支持
  */
 
 #include "NeForce/core/functional/function.hpp"
@@ -52,9 +52,18 @@ struct hpack_header_field;
  *   https://www.rfc-editor.org/rfc/rfc7541.html
  *
  * @section grpc_capabilities 能力范围
- * - 已实现：unary 调用、服务端流式调用、消息前缀编解码、压缩标志校验、
- *   content-type / TE 校验、grpc-timeout 解析、grpc-message percent-encoding、响应 trailers。
- * - 未实现：客户端流式与双向流式调用、消息压缩/解压（gzip 等编码）、protobuf 生成、gRPC-Web、拦截器链。
+ * 支持范围：
+ * - unary 调用
+ * - 服务端流式调用
+ * - 双向流会话
+ * - 消息前缀编解码
+ * - identity/gzip 消息压缩与 grpc-encoding / grpc-accept-encoding 协商
+ * - 压缩标志校验
+ * - content-type / TE 校验
+ * - grpc-timeout 解析
+ * - grpc-message percent-encoding
+ * - 响应 trailers
+ * - unary 与 server-stream 可插拔拦截器链
  *
  * @section grpc_status_codes gRPC 状态码说明
  * 根据 gRPC 协议规范，gRPC 状态码用于表示 RPC 调用的结果：
@@ -70,8 +79,14 @@ struct hpack_header_field;
  * @{
  */
 
-NEFORCE_INLINE17 constexpr string_view grpc_content_type = "application/grpc";
-NEFORCE_INLINE17 constexpr string_view grpc_content_type_proto = "application/grpc+proto";
+/**
+ * @enum grpc_compression
+ * @brief gRPC 消息压缩算法
+ */
+enum class grpc_compression : uint8_t {
+    identity = 0, ///< 不压缩
+    gzip = 1      ///< gzip
+};
 
 /**
  * @brief gRPC 状态码
@@ -96,11 +111,64 @@ enum class grpc_status : uint8_t {
     unauthenticated = 16,    ///< 未通过认证
 };
 
+/** @} */ // gRPC
+
+/** @} */ // HTTP2
+
+/** @} */ // HTTP
+
+NEFORCE_END_HTTP__
+
+/**
+ * @addtogroup Exceptions 异常类集
+ * @{
+ */
+
+/**
+ * @struct grpc_exception
+ * @brief 携带 gRPC 状态码的异常
+ */
+struct NEFORCE_API grpc_exception final : exception {
+    http::grpc_status status{http::grpc_status::unknown};
+
+    /**
+     * @brief 构造函数
+     * @param code gRPC 状态码
+     * @param info 错误说明
+     */
+    explicit grpc_exception(http::grpc_status code, const char* info = "gRPC call failed.") noexcept :
+    exception(info),
+    status(code) {}
+
+    NEFORCE_NODISCARD const char* type() const noexcept override { return "grpc_exception"; }
+    NEFORCE_NODISCARD exception* clone() const override { return new grpc_exception(*this); }
+    NEFORCE_NORETURN void rethrow() const override { throw *this; }
+};
+
+/** @} */ // Exceptions
+
+NEFORCE_BEGIN_HTTP__
+
+/**
+ * @addtogroup HTTP HTTP
+ * @{
+ */
+
+/**
+ * @addtogroup HTTP2 HTTP/2
+ * @{
+ */
+
+/**
+ * @addtogroup gRPC gRPC
+ * @{
+ */
+
 /**
  * @struct grpc_message
  * @brief gRPC 消息帧
  *
- * gRPC消息格式（RFC标准）：
+ * gRPC消息格式：
  *   [1 byte: compressed-flag (0=uncompressed, 1=compressed)]
  *   [4 bytes: message-length (big-endian)]
  *   [message-length bytes: payload]
@@ -115,6 +183,220 @@ struct grpc_message {
     payload(move(data)) {}
 };
 
+
+/**
+ * @class grpc_interceptor_chain
+ * @brief gRPC 拦截器链
+ *
+ * 支持一元调用与服务端流式调用两条独立链路。
+ *
+ * @note 拦截器实例会被复制进链中，应可拷贝且线程安全
+ */
+class NEFORCE_API grpc_interceptor_chain {
+public:
+    using next = function<grpc_status(const grpc_message&, grpc_message&)>;
+    using interceptor = function<grpc_status(const grpc_message&, grpc_message&, const next&)>;
+    using stream_next = function<grpc_status(const grpc_message&)>;
+    using stream_interceptor = function<grpc_status(const grpc_message&, const stream_next&)>;
+
+private:
+    vector<interceptor> interceptors_;
+    vector<stream_interceptor> stream_interceptors_;
+
+public:
+    /**
+     * @brief 添加一元调用拦截器
+     * @param value 拦截器
+     */
+    void add(interceptor value);
+
+    /**
+     * @brief 添加服务端流式调用拦截器
+     * @param value 拦截器，接收首条请求消息并返回最终状态
+     */
+    void add_stream(stream_interceptor value);
+
+    /**
+     * @brief 执行一元拦截器链并调用最终 handler
+     * @param request 明文请求消息
+     * @param response 响应消息
+     * @param terminal 业务 handler
+     * @param error_message 可选错误说明输出
+     * @return gRPC 状态
+     */
+    NEFORCE_NODISCARD grpc_status run(const grpc_message& request, grpc_message& response,
+                                      function<grpc_status(const grpc_message&, grpc_message&)> terminal,
+                                      string* error_message = nullptr) const;
+
+    /**
+     * @brief 执行服务端流式拦截器链并调用最终流处理
+     * @param request 首条明文请求消息
+     * @param terminal 流处理，负责启动业务处理器
+     * @param error_message 可选错误说明输出
+     * @return gRPC 状态
+     */
+    NEFORCE_NODISCARD grpc_status run_stream(const grpc_message& request,
+                                             function<grpc_status(const grpc_message&)> terminal,
+                                             string* error_message = nullptr) const;
+
+    /**
+     * @brief 是否拥有拦截器
+     * @return 无拦截器则返回 true
+     */
+    NEFORCE_NODISCARD bool empty() const noexcept;
+
+    /**
+     * @brief 获取一元拦截器数量
+     * @return 拦截器数量
+     */
+    NEFORCE_NODISCARD size_t size() const noexcept;
+
+    /**
+     * @brief 获取流式拦截器数量
+     * @return 拦截器数量
+     */
+    NEFORCE_NODISCARD size_t stream_size() const noexcept;
+};
+
+/**
+ * @class grpc_logging_interceptor
+ * @brief 日志拦截器示例
+ */
+class NEFORCE_API grpc_logging_interceptor {
+public:
+    /// 日志输出回调
+    using log_sink = function<void(string_view level, string_view message)>;
+
+    /**
+     * @brief 构造函数
+     * @param sink 日志输出回调
+     * @param prefix 日志前缀
+     */
+    explicit grpc_logging_interceptor(log_sink sink, string prefix = "grpc");
+
+    /**
+     * @brief 一元调用拦截
+     * @param request 请求消息
+     * @param response 响应消息
+     * @param continuation 后继调用
+     * @return gRPC 状态
+     */
+    grpc_status operator()(const grpc_message& request, grpc_message& response,
+                           const grpc_interceptor_chain::next& continuation) const;
+
+    /**
+     * @brief 服务端流式调用拦截
+     * @param request 首条请求消息
+     * @param continuation 后继调用
+     * @return gRPC 状态
+     */
+    grpc_status operator()(const grpc_message& request, const grpc_interceptor_chain::stream_next& continuation) const;
+
+private:
+    log_sink sink_; ///< 日志输出回调
+    string prefix_; ///< 日志前缀
+};
+
+/**
+ * @class grpc_auth_interceptor
+ * @brief 认证拦截器示例
+ *
+ * 从关联请求的 authorization 头提取 Bearer token，并通过校验回调决定是否放行。
+ */
+class NEFORCE_API grpc_auth_interceptor {
+public:
+    /// token 校验回调
+    using token_validator = function<bool(string_view token)>;
+
+    /**
+     * @brief 构造函数
+     * @param request 关联的 HTTP 请求
+     * @param validator token 校验回调
+     * @param scheme 认证方案名称
+     */
+    explicit grpc_auth_interceptor(const http_request& request, token_validator validator, string scheme = "Bearer");
+
+    /**
+     * @brief 一元调用拦截
+     * @param request 请求消息
+     * @param response 响应消息
+     * @param continuation 后继调用
+     * @return 认证通过返回后继状态，否则返回 unauthenticated
+     */
+    grpc_status operator()(const grpc_message& request, grpc_message& response,
+                           const grpc_interceptor_chain::next& continuation) const;
+
+    /**
+     * @brief 服务端流式调用拦截
+     * @param request 首条请求消息
+     * @param continuation 后继调用
+     * @return 认证通过返回后继状态，否则返回 unauthenticated
+     */
+    grpc_status operator()(const grpc_message& request, const grpc_interceptor_chain::stream_next& continuation) const;
+
+private:
+    NEFORCE_NODISCARD grpc_status authorize() const;
+
+    const http_request* request_; ///< 关联请求
+    token_validator validator_;   ///< token 校验回调
+    string scheme_;               ///< 认证方案名称
+};
+
+/**
+ * @class grpc_metrics_interceptor
+ * @brief 指标拦截器示例
+ */
+class NEFORCE_API grpc_metrics_interceptor {
+public:
+    /**
+     * @struct metrics_snapshot
+     * @brief 指标快照
+     */
+    struct metrics_snapshot {
+        uint64_t calls{0};                  ///< 调用总数
+        uint64_t failures{0};               ///< 失败调用数
+        microseconds total_microseconds{0}; ///< 累计耗时
+    };
+
+    grpc_metrics_interceptor();
+
+    /**
+     * @brief 一元调用拦截
+     * @param request 请求消息
+     * @param response 响应消息
+     * @param continuation 后继调用
+     * @return 后继状态
+     */
+    grpc_status operator()(const grpc_message& request, grpc_message& response,
+                           const grpc_interceptor_chain::next& continuation) const;
+
+    /**
+     * @brief 服务端流式调用拦截
+     * @param request 首条请求消息
+     * @param continuation 后继调用
+     * @return 后继状态
+     */
+    grpc_status operator()(const grpc_message& request, const grpc_interceptor_chain::stream_next& continuation) const;
+
+    /**
+     * @brief 获取指标快照
+     * @return 线程安全的指标快照
+     */
+    NEFORCE_NODISCARD metrics_snapshot snapshot() const noexcept;
+
+private:
+    struct metrics_state {
+        mutable mutex mutex_;               ///< 保护以下计数器
+        uint64_t calls{0};                  ///< 调用总数
+        uint64_t failures{0};               ///< 失败调用数
+        microseconds total_microseconds{0}; ///< 累计耗时
+    };
+
+    void record(bool failed, microseconds ms) const noexcept;
+
+    shared_ptr<metrics_state> state_; ///< 共享计数状态
+};
+
 /**
  * @class grpc_framer
  * @brief gRPC消息帧编解码器
@@ -123,9 +405,9 @@ struct grpc_message {
  */
 class NEFORCE_API grpc_framer {
 public:
-    /// 最大接收消息大小（默认4MB）
-    byte_size max_receive_size{4_MB};
+    byte_size max_receive_size{4_MB}; ///< 最大接收消息大小
 
+public:
     grpc_framer() = default;
 
     /**
@@ -149,25 +431,42 @@ public:
     int decode(const byte_t* data, size_t len, vector<grpc_message>& out);
 };
 
+
 /**
  * @class grpc_stream_writer
  * @brief gRPC over HTTP/2 服务端流写入器
  */
 class NEFORCE_API grpc_stream_writer {
 private:
-    http2_connection& connection_; ///< 所属 HTTP/2 连接
-    uint32_t stream_id_;           ///< 目标流
-    bool started_{false};          ///< 是否已发送响应头
-    bool finished_{false};         ///< 是否已发送尾部
-    byte_vector pending_;          ///< 待发送的连续 gRPC 帧
+    http2_connection& connection_;                             ///< 所属 HTTP/2 连接
+    uint32_t stream_id_;                                       ///< 目标流
+    grpc_compression compression_{grpc_compression::identity}; ///< 响应压缩算法
+    bool started_{false};                                      ///< 是否已发送响应头
+    bool finished_{false};                                     ///< 是否已发送尾部
+    byte_vector pending_;                                      ///< 待发送的连续 gRPC 帧
 
 public:
     /**
      * @brief 构造写入器
      * @param connection HTTP/2 连接
      * @param stream_id 目标流 ID
+     * @param compression 响应压缩算法，默认 identity
      */
-    grpc_stream_writer(http2_connection& connection, uint32_t stream_id);
+    grpc_stream_writer(http2_connection& connection, uint32_t stream_id,
+                       grpc_compression compression = grpc_compression::identity);
+
+    /**
+     * @brief 设置响应压缩算法
+     * @param compression 压缩算法
+     * @note 必须在发送响应头之前调用；发送响应头之后调用不会生效
+     */
+    void set_compression(grpc_compression compression) noexcept;
+
+    /**
+     * @brief 获取响应压缩算法
+     * @return 当前压缩算法
+     */
+    NEFORCE_NODISCARD grpc_compression compression() const noexcept;
 
     /**
      * @brief 发送 gRPC 响应头
@@ -193,16 +492,143 @@ public:
      */
     void finish(grpc_status status = grpc_status::ok, const string& message = {});
 
-    NEFORCE_NODISCARD bool started() const noexcept { return started_; }
-    NEFORCE_NODISCARD bool finished() const noexcept { return finished_; }
+    NEFORCE_NODISCARD bool started() const noexcept;
+
+    NEFORCE_NODISCARD bool finished() const noexcept;
+};
+
+
+/**
+ * @class grpc_bidi_session
+ * @brief gRPC 双向流会话
+ *
+ * 组合 grpc_stream_writer 与增量帧解码器：调用方把 http2_connection 的 DATA 分块
+ * 交给 process()，每解出一条消息便回调业务处理器；业务可通过 send()/finish()
+ * 立即回写响应消息或结束流。请求与响应分别按 grpc-encoding 解压/压缩，支持 identity/gzip。
+ *
+ * 使用示例：
+ * @code
+ * grpc_bidi_session session(connection, stream_id, "gzip", grpc_compression::gzip);
+ * session.set_handler([](grpc_bidi_session& s, const grpc_message& request, bool end_stream) {
+ *     grpc_message reply;
+ *     reply.payload = request.payload;
+ *     s.send(reply);
+ *     if (end_stream) {
+ *         s.finish(grpc_status::ok);
+ *     }
+ * });
+ * grpc_bidi_session::attach(connection, session);
+ * @endcode
+ */
+class NEFORCE_API grpc_bidi_session {
+public:
+    /**
+     * @brief gRPC 双向流消息回调
+     * @param session 当前双向流会话
+     * @param message 已解码的请求消息
+     * @param end_stream 该消息之后客户端是否已结束发送
+     */
+    using message_handler = function<void(grpc_bidi_session& session, const grpc_message& message, bool end_stream)>;
+
+public:
+    /**
+     * @brief 构造双向流会话
+     * @param connection HTTP/2 连接
+     * @param stream_id 目标流 ID
+     * @param request_encoding 请求压缩算法名称
+     * @param response_encoding 响应压缩算法
+     */
+    grpc_bidi_session(http2_connection& connection, uint32_t stream_id, string request_encoding = {},
+                      grpc_compression response_encoding = grpc_compression::identity);
+
+    ~grpc_bidi_session() = default;
+    grpc_bidi_session(const grpc_bidi_session&) = delete;
+    grpc_bidi_session& operator=(const grpc_bidi_session&) = delete;
+
+    /**
+     * @brief 发送响应头
+     */
+    void start();
+
+    /**
+     * @brief 发送一条明文响应消息
+     * @param message 消息
+     */
+    bool send(const grpc_message& message);
+
+    /**
+     * @brief 发送 trailers 并结束流
+     * @param status 状态
+     * @param message 消息
+     */
+    void finish(grpc_status status = grpc_status::ok, const string& message = {});
+
+    /**
+     * @brief 设置完整消息回调
+     * @param handler 消息回调
+     */
+    void set_message_handler(message_handler handler);
+
+    /**
+     * @brief 处理一个请求 DATA 分块
+     * @param data 数据指针，可为空
+     * @param len 数据长度
+     * @param end_stream 是否为流的最后一个 DATA 分块
+     * @return 成功返回 true，帧格式错误、编码错误或存在残留半包返回 false
+     */
+    bool process(const byte_t* data, size_t len, bool end_stream);
+
+    /**
+     * @brief 处理一个请求 DATA 分块（显式指定回调）
+     * @param data 数据指针，可为空
+     * @param len 数据长度
+     * @param end_stream 是否为流的最后一个 DATA 分块
+     * @param handler 消息回调
+     * @return 成功返回 true，帧格式错误、编码错误或存在残留半包返回 false
+     */
+    bool process(const byte_t* data, size_t len, bool end_stream, const message_handler& handler);
+
+    /**
+     * @brief 将双向会话接入 HTTP/2 连接的 DATA 分块回调
+     * @param connection HTTP/2 连接
+     * @param session 会话实例
+     */
+    static void attach(http2_connection& connection, grpc_bidi_session& session);
+
+    NEFORCE_NODISCARD bool started() const noexcept;
+
+    NEFORCE_NODISCARD bool finished() const noexcept;
+
+    NEFORCE_NODISCARD uint32_t stream_id() const noexcept;
+
+private:
+    http2_connection& connection_;
+    uint32_t stream_id_;
+    string encoding_;
+    grpc_stream_writer writer_;
+    grpc_framer framer_;
+    byte_vector pending_;
+    message_handler handler_;
 };
 
 /**
+ * @struct grpc_stream_settings
+ * @brief 服务端流式调用的压缩协商与拦截器配置
+ */
+struct NEFORCE_API grpc_stream_settings {
+    string_view grpc_encoding;                                      ///< 请求压缩算法
+    string_view grpc_accept_encoding;                               ///< 可接受的响应压缩算法
+    grpc_compression response_encoding{grpc_compression::identity}; ///< 期望的响应压缩算法
+    const grpc_interceptor_chain* interceptors{nullptr};            ///< 流式拦截器链
+};
+
+
+/**
  * @class grpc_handler
- * @brief gRPC服务处理器基类
+ * @brief gRPC 服务处理器基类
  *
- * 基于HTTP请求/响应模型实现gRPC unary调用。
- * 将gRPC帧解码为请求消息，执行处理逻辑，编码响应消息。
+ * 基于 HTTP 请求/响应模型实现 gRPC unary 调用。
+ * 将 gRPC 帧解码为请求消息，执行处理逻辑，编码响应消息。
  *
  * 使用示例：
  * @code
@@ -213,7 +639,7 @@ public:
  *     }
  * };
  *
- * // 在HTTP路由中使用
+ * // 在 HTTP 路由中使用
  * router.post("/my.package.MyService/MyMethod", [&](http_request& req, http_response& res) {
  *     MyService svc;
  *     svc.process_unary(req, res);
@@ -225,29 +651,28 @@ public:
     using unary_handler = function<grpc_message(const grpc_message&)>;
     using stream_handler = function<void(const grpc_message&, function<void(grpc_message)>)>;
 
+public:
+    bool require_te_trailers{false};                                   ///< 是否强制要求 TE: trailers
+    grpc_compression response_compression{grpc_compression::identity}; ///< 一元调用的响应压缩算法
+
 private:
     grpc_framer framer_;
+    grpc_interceptor_chain interceptors_;
 
 public:
-    /**
-     * @brief 是否强制要求 TE: trailers
-     * @note 为 false 时缺失 TE: trailers 仅作为警告，为 true 时按 gRPC HTTP/2 映射拒绝该请求
-     */
-    bool require_te_trailers{false};
+    grpc_handler();
+    virtual ~grpc_handler();
 
-public:
-    grpc_handler() = default;
-    virtual ~grpc_handler() = default;
+    NEFORCE_NODISCARD grpc_interceptor_chain& interceptors() noexcept;
+
+    NEFORCE_NODISCARD const grpc_interceptor_chain& interceptors() const noexcept;
 
     /**
-     * @brief 处理一元(unary) gRPC调用
+     * @brief 处理一元 (unary) gRPC 调用
      * @param request 请求
      * @param response 响应
      * @param handler 业务处理函数
-     *
-     * 失败时返回 HTTP 200 + 非 0 grpc-status 的 trailers-only 响应。
-     *
-     * @note 请求必须恰好包含一条消息，且 content-type 以 application/grpc 开头
+     * @note 请求必须恰好包含一条消息且 content-type 以 application/grpc 开始
      */
     void process_unary(http_request& request, http_response& response, unary_handler handler);
 
@@ -258,10 +683,21 @@ public:
      * @param data 请求 DATA
      * @param len 请求长度
      * @param handler 流处理器，通过 sink 逐条发送响应消息
-     * @note 需要调用方在 http2_connection 的 stream_handler 中接入
      */
     static void process_server_stream(http2_connection& connection, uint32_t stream_id, const byte_t* data, size_t len,
                                       const stream_handler& handler);
+
+    /**
+     * @brief 处理 HTTP/2 服务端流式调用
+     * @param connection HTTP/2 连接
+     * @param stream_id 流 ID
+     * @param data 请求 DATA
+     * @param len 请求长度
+     * @param handler 流处理器
+     * @param settings 压缩协商与拦截器配置
+     */
+    static void process_server_stream(http2_connection& connection, uint32_t stream_id, const byte_t* data, size_t len,
+                                      const stream_handler& handler, const grpc_stream_settings& settings);
 
     /**
      * @brief 发送gRPC错误响应
@@ -317,14 +753,51 @@ public:
      * @return 原始消息，非法转义序列按字面量保留
      */
     static string decode_message(string_view value);
+
+    /**
+     * @brief 检查 gRPC 压缩算法名称是否受支持
+     * @param encoding grpc-encoding 值
+     * @return 支持返回 true
+     */
+    NEFORCE_NODISCARD static bool compression_supported(string_view encoding) noexcept;
+
+    /**
+     * @brief 获取压缩算法的规范名称
+     * @param compression 压缩算法
+     * @return "identity" 或 "gzip"
+     */
+    NEFORCE_NODISCARD static string_view compression_name(grpc_compression compression) noexcept;
+
+    /**
+     * @brief 判断 grpc-accept-encoding 是否接受指定压缩算法
+     * @param accept_encoding grpc-accept-encoding 头值，逗号分隔
+     * @param compression 待协商的响应压缩算法
+     * @return 接受返回 true
+     */
+    NEFORCE_NODISCARD static bool accepts_encoding(string_view accept_encoding, grpc_compression compression);
+
+    /**
+     * @brief 按 gRPC 压缩算法压缩消息负载
+     * @param message 明文输入消息
+     * @param compression 算法
+     * @return 压缩后的消息，compressed 标志已设置
+     * @throws http_exception 算法不受支持、zlib 未编译或输入已带压缩标志
+     */
+    NEFORCE_NODISCARD static grpc_message compress_message(const grpc_message& message, grpc_compression compression);
+
+    /**
+     * @brief 按 gRPC 压缩算法解压消息负载
+     * @param message 输入消息
+     * @param encoding grpc-encoding 值
+     * @return 解压后的消息，compressed 为 false
+     * @throws http_exception 算法不受支持、zlib 未编译、数据损坏或压缩标志与编码矛盾
+     */
+    NEFORCE_NODISCARD static grpc_message decompress_message(const grpc_message& message, string_view encoding);
 };
 
-// TODO: Client streaming support — implement request-streaming handler with backpressure and flow control
-// TODO: Server streaming support — implement response-streaming handler with chunked gRPC frames
-// TODO: Bidirectional streaming support — full duplex bidi streaming with concurrent read/write channels
+// TODO: Client streaming helpers — expose a request-streaming session with explicit backpressure control
 // TODO: Protobuf integration — code generation from .proto files, typed request/response wrappers (beyond raw byte_vector)
 // TODO: gRPC-Web support — gRPC-Web protocol translation for browser-based gRPC clients (text and binary modes)
-// TODO: gRPC interceptor chain — unary/stream interceptor stack for logging, auth, metrics, tracing
 
 /** @} */ // gRPC
 

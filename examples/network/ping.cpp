@@ -1,24 +1,24 @@
 /**
  * @example ping.cpp
- * @brief ICMP Ping/Traceroute示例
+ * @brief ICMP Ping/Traceroute 示例
  *
- * 演示 icmp_socket 的核心功能：
- * - ICMP Echo请求（Ping）
+ * 演示 ICMP 组件：
+ * - ICMP Echo Ping 与统计
  * - 网络路径追踪（Traceroute）
- * - RTT测量
- * - TTL控制
+ * - RTT、TTL、丢包率
  *
- * @note Linux需要root权限运行原始ICMP套接字。使用 sudo ./NexusForcePingExample
+ * @note Linux 需要 root/CAP_NET_RAW，Windows 需要管理员权限
  */
 
 #include <NeForce/core/system/console.hpp>
-#include <NeForce/network/icmp_socket.hpp>
+#include <NeForce/network/icmp/icmp_ping.hpp>
+#include <NeForce/network/icmp/icmp_traceroute.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 
 using namespace neforce;
+using namespace neforce::icmp;
 
 int main() {
-    // 解析目标地址
     const string target = "8.8.8.8";
     auto dest = ip_address::parse(target);
     if (!dest) {
@@ -27,66 +27,68 @@ int main() {
     }
 
     icmp_socket sock;
-    sock.open();
-
-    // 打开ICMP原始套接字（需要root权限）
-    if (!sock.is_open()) {
-        println("Failed to open ICMP socket. Try running with sudo.");
+    try {
+        sock.open();
+    } catch (const exception& e) {
+        printfln("Failed to open ICMP socket: {}", e.what());
         return 1;
     }
 
-    // ========== Ping ==========
-    printfln("=== Ping {} ===\n", target);
-    {
-        int sent = 0;
-        int received = 0;
+    icmp_ping ping(sock);
+    ping_options ping_config;
+    ping_config.count = 4;
+    ping_config.timeout = milliseconds(2000);
+    ping_config.payload_size = 32;
+    const auto report = ping.run(*dest, ping_config);
 
-        for (int i = 0; i < 4; ++i) {
-            auto result = sock.ping(*dest, milliseconds(2000));
-
-            if (result.success) {
-                printfln("{} bytes from {}: icmp_seq={} ttl={} time={}ms", result.reply_size,
-                         result.destination.to_string(), i + 1, result.reply_ttl, result.rtt.count());
-                ++received;
-            } else {
-                printfln("Request timeout for icmp_seq={}", i + 1);
-            }
-            ++sent;
+    printfln("=== Ping {} ===", target);
+    for (size_t index = 0; index < report.replies.size(); ++index) {
+        const auto& result = report.replies[index];
+        if (result.success) {
+            printfln("{} bytes from {}: icmp_seq={} ttl={} time={}ms", result.reply_size, result.responder.to_string(),
+                     index + 1, result.reply_ttl, result.rtt.count());
+        } else if (result.error.has_value()) {
+            printfln("icmp_seq={} error: {} (type={} code={})", index + 1, result.error->message,
+                     static_cast<int>(result.error->type), result.error->code);
+        } else {
+            printfln("Request timeout for icmp_seq={}", index + 1);
         }
-
-        printfln("\n--- {} ping statistics ---", target);
-        printfln("{} packets transmitted, {} received, {}% loss", sent, received, (sent - received) * 100 / sent);
     }
+    printfln("--- {} ping statistics ---", target);
+    printfln("{} transmitted, {} received, {:.1f}% loss, min/avg/max = {}/{}/{} ms", report.statistics.sent,
+             report.statistics.received, report.statistics.loss_percent, report.statistics.min_rtt.count(),
+             report.statistics.avg_rtt.count(), report.statistics.max_rtt.count());
 
-    // ========== Traceroute ==========
-    printfln("\n=== Traceroute to {} ===\n", target);
-
-    using neforce::printf;
-
-    {
-        auto hops = sock.traceroute(*dest, 30, milliseconds(2000), 3);
-
-        for (size_t i = 0; i < hops.size(); ++i) {
-            const auto& hop = hops[i];
-            printf("{}  ", i + 1);
-
-            if (!hop.address.is_valid()) {
-                println("* * *");
-            } else {
-                printf("{}  ", hop.address.to_string());
-
-                for (const auto& rtt: hop.rtt) {
-                    printf("{:.1f}ms  ", rtt.count());
+    printfln("=== Traceroute to {} ===", target);
+    icmp_traceroute tracer(sock);
+    traceroute_options trace_config;
+    trace_config.max_hops = 8;
+    trace_config.probes_per_hop = 2;
+    trace_config.probe_timeout = milliseconds(1000);
+    const auto trace = tracer.run(*dest, trace_config);
+    for (size_t index = 0; index < trace.hops.size(); ++index) {
+        const auto& hop = trace.hops[index];
+        printf("{}  ", index + 1);
+        if (!hop.address.is_valid()) {
+            println("* * *");
+        } else {
+            printf("{}  ", hop.address.to_string());
+            for (const auto& rtt: hop.rtt) {
+                if (rtt < milliseconds(0)) {
+                    print("*  ");
+                } else {
+                    printf("{}ms  ", rtt.count());
                 }
-                printfln("{}", hop.reached ? "(reached)" : "");
             }
-
-            if (hop.reached) {
-                break;
+            if (hop.error.has_value()) {
+                printf("[{}]", hop.error->message);
+            } else if (hop.reached) {
+                print("(reached)");
             }
+            println("");
         }
     }
 
-    println("\nAll ICMP examples completed");
+    printfln("Traceroute reached: {}", trace.reached);
     return 0;
 }

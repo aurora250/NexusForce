@@ -268,12 +268,12 @@ void tcp_client_base::handle_exception(const exception& e) const {
 }
 
 tcp_client_base::tcp_client_base(reactor& ctx) :
-    dns_ctx_(&ctx) {}
+dns_ctx_(&ctx) {}
 
 tcp_client_base::tcp_client_base(dns::dns_resolver::config cfg, reactor& ctx, bool use_tcp) :
-    dns_ctx_(&ctx),
-    dns_config_(move(cfg)),
-    dns_use_tcp_(use_tcp) {}
+dns_ctx_(&ctx),
+dns_config_(move(cfg)),
+dns_use_tcp_(use_tcp) {}
 
 tcp_client_base::~tcp_client_base() { close_connection(); }
 

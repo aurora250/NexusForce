@@ -1,0 +1,893 @@
+#include <gtest/gtest.h>
+#include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/network/http/grpc.hpp>
+#include <NeForce/network/http/http2_connection.hpp>
+#include <NeForce/network/http/http2_protocol.hpp>
+using namespace neforce;
+using namespace neforce::http;
+
+namespace {
+    grpc_message make_message(const string& text, bool compressed = false) {
+        grpc_message msg;
+        msg.payload.assign(reinterpret_cast<const byte_t*>(text.data()),
+                           reinterpret_cast<const byte_t*>(text.data()) + text.size());
+        msg.compressed = compressed;
+        return msg;
+    }
+
+    string message_text(const grpc_message& msg) {
+        return string(reinterpret_cast<const char*>(msg.payload.data()), msg.payload.size());
+    }
+
+    struct decoded_frame {
+        http2_frame_type type{};
+        http2_flag flags{0};
+        uint32_t stream_id{0};
+        byte_vector payload;
+    };
+
+    uint32_t read_be32(const byte_vector& data, const size_t offset) {
+        return (static_cast<uint32_t>(data[offset]) << 24) | (static_cast<uint32_t>(data[offset + 1]) << 16) |
+               (static_cast<uint32_t>(data[offset + 2]) << 8) | static_cast<uint32_t>(data[offset + 3]);
+    }
+
+    byte_vector to_bytes(const string_view view) {
+        byte_vector result;
+        result.reserve(view.size());
+        for (const char c: view) {
+            result.push_back(static_cast<byte_t>(c));
+        }
+        return result;
+    }
+
+    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
+        byte_vector result = lhs;
+        result.insert(result.end(), rhs.begin(), rhs.end());
+        return result;
+    }
+
+    vector<decoded_frame> split_frames(const byte_vector& bytes) {
+        vector<decoded_frame> frames;
+        size_t offset = 0;
+        while (offset + 9 <= bytes.size()) {
+            const uint32_t length = (static_cast<uint32_t>(bytes[offset]) << 16) |
+                                    (static_cast<uint32_t>(bytes[offset + 1]) << 8) |
+                                    static_cast<uint32_t>(bytes[offset + 2]);
+            if (offset + 9 + length > bytes.size()) {
+                break;
+            }
+            decoded_frame frame;
+            frame.type = static_cast<http2_frame_type>(bytes[offset + 3]);
+            frame.flags = static_cast<http2_flag>(bytes[offset + 4]);
+            frame.stream_id = (static_cast<uint32_t>(bytes[offset + 5] & 0x7F) << 24) |
+                              (static_cast<uint32_t>(bytes[offset + 6]) << 16) |
+                              (static_cast<uint32_t>(bytes[offset + 7]) << 8) |
+                              static_cast<uint32_t>(bytes[offset + 8]);
+            frame.payload.assign(bytes.begin() + static_cast<ptrdiff_t>(offset + 9),
+                                 bytes.begin() + static_cast<ptrdiff_t>(offset + 9 + length));
+            frames.push_back(move(frame));
+            offset += 9 + length;
+        }
+        return frames;
+    }
+
+    byte_vector handshake() {
+        byte_vector bytes = to_bytes(http2_client_preface);
+        http2_settings_frame settings;
+        return concat(bytes, http2_framer::encode_settings_frame(settings));
+    }
+
+    byte_vector make_headers_frame(const uint32_t stream_id, const vector<hpack_header_field>& headers,
+                                   const bool end_stream, const bool end_headers = true) {
+        http2_headers_frame frame;
+        frame.stream_id = stream_id;
+        hpack_encoder encoder(http2_default_header_table_size);
+        frame.header_block = encoder.encode(headers);
+        frame.end_stream = end_stream;
+        frame.end_headers = end_headers;
+        return http2_framer::encode_headers_frame(frame);
+    }
+
+    byte_vector make_data_frame(const uint32_t stream_id, const string_view data, const bool end_stream) {
+        http2_data_frame frame;
+        frame.stream_id = stream_id;
+        frame.data = to_bytes(data);
+        frame.end_stream = end_stream;
+        return http2_framer::encode_data_frame(frame);
+    }
+
+    vector<hpack_header_field> request_headers(const string_view method, const string_view path) {
+        vector<hpack_header_field> headers;
+        headers.push_back({":method", string(method)});
+        headers.push_back({":scheme", "https"});
+        headers.push_back({":path", string(path)});
+        headers.push_back({":authority", "example.com"});
+        headers.push_back({"content-type", "application/grpc"});
+        headers.push_back({"te", "trailers"});
+        headers.push_back({"grpc-accept-encoding", "identity, gzip"});
+        return headers;
+    }
+
+    vector<hpack_header_field> decode_header_block(const byte_vector& block) {
+        hpack_decoder decoder;
+        hpack_error error = hpack_error::none;
+        vector<hpack_header_field> fields;
+        if (!decoder.decode(block.data(), block.size(), fields, error)) {
+            return {};
+        }
+        return fields;
+    }
+
+    string header_value(const vector<hpack_header_field>& fields, const string_view name) {
+        for (const auto& field: fields) {
+            if (field.name.view() == name) {
+                return field.value;
+            }
+        }
+        return {};
+    }
+
+    struct connection_harness {
+        reactor ctx;
+        byte_vector output;
+        shared_ptr<http2_connection> conn;
+
+        connection_harness() {
+            conn = make_shared<http2_connection>(ctx);
+            conn->set_output_sink([this](const byte_t* data, size_t len) {
+                if (data != nullptr && len > 0) {
+                    output.insert(output.end(), data, data + len);
+                }
+            });
+        }
+
+        void start() { conn->start(); }
+
+        void feed(const byte_vector& bytes) { conn->process_input(bytes.data(), bytes.size()); }
+
+        void feed_handshake() { feed(handshake()); }
+
+        void feed_grpc_headers(const uint32_t stream_id, const bool end_stream = false,
+                               const char* encoding = nullptr) {
+            auto headers = request_headers("POST", "/test.Service/Method");
+            if (encoding != nullptr) {
+                headers.push_back({"grpc-encoding", string(encoding)});
+            }
+            feed(make_headers_frame(stream_id, headers, end_stream));
+        }
+
+        vector<decoded_frame> take_frames() {
+            auto frames = split_frames(output);
+            output.clear();
+            return frames;
+        }
+    };
+
+    http_request make_unary_request(const grpc_message& message, const char* accept_encoding = nullptr,
+                                    const char* encoding = nullptr) {
+        http_request request;
+        request.method = http_method::POST();
+        request.path = "/test.Service/Method";
+        request.set_header("content-type", "application/grpc");
+        request.set_header("te", "trailers");
+        if (accept_encoding != nullptr) {
+            request.set_header("grpc-accept-encoding", accept_encoding);
+        }
+        if (encoding != nullptr) {
+            request.set_header("grpc-encoding", encoding);
+        }
+        const auto frame = grpc_framer::encode(message);
+        request.body.assign(reinterpret_cast<const char*>(frame.data()), frame.size());
+        return request;
+    }
+
+    vector<grpc_message> decode_body(const string& body) {
+        vector<grpc_message> messages;
+        grpc_framer framer;
+        if (framer.decode(reinterpret_cast<const byte_t*>(body.data()), body.size(), messages) < 0) {
+            return {};
+        }
+        return messages;
+    }
+
+    byte_vector concat_data_frames(const vector<decoded_frame>& frames, const uint32_t stream_id) {
+        byte_vector data;
+        for (const auto& frame: frames) {
+            if (frame.type == http2_frame_type::data && frame.stream_id == stream_id) {
+                data.insert(data.end(), frame.payload.begin(), frame.payload.end());
+            }
+        }
+        return data;
+    }
+} // namespace
+
+
+TEST(GrpcCompressionTest, SupportsIdentityAndGzip) {
+    EXPECT_TRUE(grpc_handler::compression_supported(""));
+    EXPECT_TRUE(grpc_handler::compression_supported("identity"));
+    EXPECT_TRUE(grpc_handler::compression_supported("IDENTITY"));
+#ifdef NEFORCE_SUPPORT_ZLIB
+    EXPECT_TRUE(grpc_handler::compression_supported("gzip"));
+    EXPECT_TRUE(grpc_handler::compression_supported("GZip"));
+#else
+    EXPECT_FALSE(grpc_handler::compression_supported("gzip"));
+#endif
+    EXPECT_FALSE(grpc_handler::compression_supported("br"));
+}
+
+TEST(GrpcCompressionTest, IdentityLeavesPayloadUntouched) {
+    const grpc_message input = make_message("identity");
+    const grpc_message compressed = grpc_handler::compress_message(input, grpc_compression::identity);
+    EXPECT_FALSE(compressed.compressed);
+    EXPECT_EQ(compressed.payload, input.payload);
+
+    const grpc_message decoded = grpc_handler::decompress_message(compressed, "identity");
+    EXPECT_FALSE(decoded.compressed);
+    EXPECT_EQ(decoded.payload, input.payload);
+}
+
+TEST(GrpcCompressionTest, RejectsCompressingAnAlreadyCompressedMessage) {
+    grpc_message already;
+    already.compressed = true;
+    already.payload = {static_cast<byte_t>(0x1f), static_cast<byte_t>(0x8b)};
+    EXPECT_THROW(static_cast<void>(grpc_handler::compress_message(already, grpc_compression::identity)), exception);
+    EXPECT_THROW(static_cast<void>(grpc_handler::compress_message(already, grpc_compression::gzip)), exception);
+}
+
+TEST(GrpcCompressionTest, RejectsCompressedFlagWithoutNegotiatedEncoding) {
+    http_request request;
+    grpc_message message;
+    message.compressed = true;
+
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::internal);
+
+    request.set_header("grpc-encoding", "identity");
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::internal);
+
+    request.set_header("grpc-encoding", "br");
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
+
+    request.set_header("grpc-encoding", "gzip");
+#ifdef NEFORCE_SUPPORT_ZLIB
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::ok);
+#else
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
+#endif
+
+    message.compressed = false;
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::ok);
+}
+
+TEST(GrpcCompressionTest, NegotiatesAcceptEncoding) {
+    EXPECT_TRUE(grpc_handler::accepts_encoding("", grpc_compression::identity));
+    EXPECT_TRUE(grpc_handler::accepts_encoding("identity", grpc_compression::identity));
+#ifdef NEFORCE_SUPPORT_ZLIB
+    EXPECT_TRUE(grpc_handler::accepts_encoding("identity, gzip", grpc_compression::gzip));
+    EXPECT_TRUE(grpc_handler::accepts_encoding("GZIP", grpc_compression::gzip));
+    EXPECT_FALSE(grpc_handler::accepts_encoding("identity", grpc_compression::gzip));
+    EXPECT_FALSE(grpc_handler::accepts_encoding("deflate, br", grpc_compression::gzip));
+#else
+    EXPECT_FALSE(grpc_handler::accepts_encoding("gzip", grpc_compression::gzip));
+#endif
+}
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST(GrpcCompressionTest, GzipRoundTripsPayload) {
+    const grpc_message input = make_message(string(4096, 'x'));
+    const grpc_message compressed = grpc_handler::compress_message(input, grpc_compression::gzip);
+    ASSERT_TRUE(compressed.compressed);
+    EXPECT_LT(compressed.payload.size(), input.payload.size());
+    ASSERT_GE(compressed.payload.size(), 2u);
+    EXPECT_EQ(compressed.payload[0], static_cast<byte_t>(0x1f));
+    EXPECT_EQ(compressed.payload[1], static_cast<byte_t>(0x8b));
+
+    const grpc_message decoded = grpc_handler::decompress_message(compressed, "gzip");
+    EXPECT_FALSE(decoded.compressed);
+    EXPECT_EQ(message_text(decoded), message_text(input));
+}
+
+TEST(GrpcCompressionTest, GzipRoundTripsEmptyPayload) {
+    const grpc_message input;
+    const grpc_message compressed = grpc_handler::compress_message(input, grpc_compression::gzip);
+    ASSERT_TRUE(compressed.compressed);
+    EXPECT_FALSE(compressed.payload.empty());
+
+    const grpc_message decoded = grpc_handler::decompress_message(compressed, "gzip");
+    EXPECT_FALSE(decoded.compressed);
+    EXPECT_TRUE(decoded.payload.empty());
+}
+
+TEST(GrpcCompressionTest, CorruptGzipThrows) {
+    grpc_message corrupt;
+    corrupt.compressed = true;
+    corrupt.payload = {static_cast<byte_t>(0x1f), static_cast<byte_t>(0x8b), static_cast<byte_t>(0x08),
+                       static_cast<byte_t>(0x00), static_cast<byte_t>(0x00)};
+    EXPECT_THROW(static_cast<void>(grpc_handler::decompress_message(corrupt, "gzip")), exception);
+}
+#endif
+
+TEST(GrpcCompressionTest, DecompressRequiresMatchingEncoding) {
+    grpc_message compressed;
+    compressed.compressed = true;
+    compressed.payload = {static_cast<byte_t>(0x1f), static_cast<byte_t>(0x8b)};
+    EXPECT_THROW(static_cast<void>(grpc_handler::decompress_message(compressed, "")), exception);
+    EXPECT_THROW(static_cast<void>(grpc_handler::decompress_message(compressed, "identity")), exception);
+    EXPECT_THROW(static_cast<void>(grpc_handler::decompress_message(compressed, "br")), exception);
+}
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST(GrpcCompressionTest, UnaryCompressesResponseWhenAccepted) {
+    http_request request = make_unary_request(make_message("hello"), "identity, gzip");
+    grpc_handler handler;
+    handler.response_compression = grpc_compression::gzip;
+
+    http_response response;
+    handler.process_unary(request, response,
+                          [](const grpc_message& incoming) { return make_message("echo:" + message_text(incoming)); });
+
+    ASSERT_EQ(response.trailers["grpc-status"], "0");
+    EXPECT_EQ(response.header("grpc-encoding"), "gzip");
+
+    const auto messages = decode_body(response.body);
+    ASSERT_EQ(messages.size(), 1u);
+    EXPECT_TRUE(messages.front().compressed);
+    const grpc_message decoded = grpc_handler::decompress_message(messages.front(), "gzip");
+    EXPECT_EQ(message_text(decoded), "echo:hello");
+}
+
+TEST(GrpcCompressionTest, UnaryFallsBackToIdentityWhenNotAccepted) {
+    http_request request = make_unary_request(make_message("hello"), "identity");
+    grpc_handler handler;
+    handler.response_compression = grpc_compression::gzip;
+
+    http_response response;
+    handler.process_unary(request, response,
+                          [](const grpc_message& incoming) { return make_message("echo:" + message_text(incoming)); });
+
+    EXPECT_EQ(response.trailers["grpc-status"], "0");
+    EXPECT_TRUE(response.header("grpc-encoding").empty());
+
+    const auto messages = decode_body(response.body);
+    ASSERT_EQ(messages.size(), 1u);
+    EXPECT_FALSE(messages.front().compressed);
+    EXPECT_EQ(message_text(messages.front()), "echo:hello");
+}
+
+TEST(GrpcCompressionTest, UnaryDecompressesCompressedRequest) {
+    const grpc_message compressed = grpc_handler::compress_message(make_message("hello"), grpc_compression::gzip);
+    http_request request = make_unary_request(compressed, "identity, gzip", "gzip");
+
+    grpc_handler handler;
+    bool handler_saw_plaintext = false;
+    http_response response;
+    handler.process_unary(request, response, [&handler_saw_plaintext](const grpc_message& incoming) {
+        handler_saw_plaintext = !incoming.compressed && message_text(incoming) == "hello";
+        return make_message("ok");
+    });
+
+    EXPECT_TRUE(handler_saw_plaintext);
+    EXPECT_EQ(response.trailers["grpc-status"], "0");
+}
+#endif
+
+TEST(GrpcCompressionTest, UnaryRejectsCompressedFlagWithoutEncoding) {
+    grpc_message message;
+    message.compressed = true;
+    message.payload = {static_cast<byte_t>(0x1f)};
+    http_request request = make_unary_request(message);
+    grpc_handler handler;
+    http_response response;
+    bool called = false;
+    handler.process_unary(request, response, [&called](const grpc_message&) {
+        called = true;
+        return grpc_message{};
+    });
+
+    EXPECT_FALSE(called);
+    EXPECT_EQ(response.trailers["grpc-status"], "13");
+}
+
+TEST(GrpcInterceptorTest, RunsInOrderAndCanShortCircuit) {
+    grpc_interceptor_chain chain;
+    vector<int> order;
+    chain.add([&order](const grpc_message& req, grpc_message& res, const grpc_interceptor_chain::next& next) {
+        order.push_back(1);
+        const grpc_status status = next(req, res);
+        order.push_back(2);
+        return status;
+    });
+    chain.add([&order](const grpc_message& req, grpc_message& res, const grpc_interceptor_chain::next& next) {
+        order.push_back(3);
+        const grpc_status status = next(req, res);
+        order.push_back(4);
+        return status;
+    });
+
+    grpc_message response;
+    EXPECT_EQ(chain.run(make_message("req"), response,
+                        [](const grpc_message&, grpc_message& out) {
+                            out = make_message("res");
+                            return grpc_status::ok;
+                        }),
+              grpc_status::ok);
+    EXPECT_EQ(order, (vector<int>{1, 3, 4, 2}));
+    EXPECT_EQ(message_text(response), "res");
+
+    grpc_interceptor_chain rejecting;
+    rejecting.add([](const grpc_message&, grpc_message&, const grpc_interceptor_chain::next&) {
+        return grpc_status::unauthenticated;
+    });
+    bool terminal_called = false;
+    EXPECT_EQ(rejecting.run(make_message("req"), response,
+                            [&terminal_called](const grpc_message&, grpc_message&) {
+                                terminal_called = true;
+                                return grpc_status::ok;
+                            }),
+              grpc_status::unauthenticated);
+    EXPECT_FALSE(terminal_called);
+}
+
+TEST(GrpcInterceptorTest, StreamChainRunsInOrder) {
+    grpc_interceptor_chain chain;
+    vector<int> order;
+    chain.add_stream([&order](const grpc_message& req, const grpc_interceptor_chain::stream_next& next) {
+        order.push_back(1);
+        const grpc_status status = next(req);
+        order.push_back(2);
+        return status;
+    });
+    chain.add_stream([&order](const grpc_message& req, const grpc_interceptor_chain::stream_next& next) {
+        order.push_back(3);
+        const grpc_status status = next(req);
+        order.push_back(4);
+        return status;
+    });
+
+    EXPECT_EQ(chain.run_stream(make_message("req"),
+                               [&order](const grpc_message&) {
+                                   order.push_back(5);
+                                   return grpc_status::ok;
+                               }),
+              grpc_status::ok);
+    EXPECT_EQ(order, (vector<int>{1, 3, 5, 4, 2}));
+    EXPECT_EQ(chain.stream_size(), 2u);
+}
+
+TEST(GrpcInterceptorTest, MapsExceptionsToStatus) {
+    grpc_interceptor_chain chain;
+    chain.add([](const grpc_message&, grpc_message&, const grpc_interceptor_chain::next&) -> grpc_status {
+        throw grpc_exception(grpc_status::permission_denied, "denied");
+    });
+
+    grpc_message response;
+    string error;
+    EXPECT_EQ(chain.run(
+                      make_message("req"), response, [](const grpc_message&, grpc_message&) { return grpc_status::ok; },
+                      &error),
+              grpc_status::permission_denied);
+    EXPECT_EQ(error, "denied");
+
+    grpc_interceptor_chain generic;
+    generic.add([](const grpc_message&, grpc_message&, const grpc_interceptor_chain::next&) -> grpc_status {
+        throw exception("boom");
+    });
+    error.clear();
+    EXPECT_EQ(generic.run(
+                      make_message("req"), response, [](const grpc_message&, grpc_message&) { return grpc_status::ok; },
+                      &error),
+              grpc_status::internal);
+    EXPECT_EQ(error, "boom");
+}
+
+TEST(GrpcInterceptorTest, MapsTerminalExceptionToStatus) {
+    grpc_interceptor_chain chain;
+    grpc_message response;
+    EXPECT_EQ(chain.run(make_message("req"), response,
+                        [](const grpc_message&, grpc_message&) -> grpc_status {
+                            throw grpc_exception(grpc_status::not_found, "gone");
+                        }),
+              grpc_status::not_found);
+}
+
+TEST(GrpcInterceptorTest, UnaryHandlerDecompressesAndInvokesChain) {
+    const grpc_message compressed = grpc_handler::compress_message(make_message("hello"), grpc_compression::gzip);
+    http_request request = make_unary_request(compressed, "identity, gzip", "gzip");
+
+    grpc_handler handler;
+    bool intercepted = false;
+    handler.interceptors().add(
+            [&intercepted](const grpc_message& req, grpc_message& res, const grpc_interceptor_chain::next& next) {
+                intercepted = true;
+                EXPECT_EQ(message_text(req), "hello");
+                return next(req, res);
+            });
+
+    http_response response;
+    handler.process_unary(request, response,
+                          [](const grpc_message& req) { return make_message("echo:" + message_text(req)); });
+
+    EXPECT_TRUE(intercepted);
+    EXPECT_EQ(response.status, http_status::ok);
+    EXPECT_EQ(response.trailers["grpc-status"], "0");
+    EXPECT_EQ(message_text(decode_body(response.body).front()), "echo:hello");
+}
+
+TEST(GrpcInterceptorTest, UnaryMapsInterceptorExceptionToTrailerStatus) {
+    http_request request = make_unary_request(make_message("hello"));
+    grpc_handler handler;
+    handler.interceptors().add(
+            [](const grpc_message&, grpc_message&, const grpc_interceptor_chain::next&) -> grpc_status {
+                throw grpc_exception(grpc_status::permission_denied, "denied");
+            });
+
+    http_response response;
+    bool called = false;
+    handler.process_unary(request, response, [&called](const grpc_message&) {
+        called = true;
+        return grpc_message{};
+    });
+
+    EXPECT_FALSE(called);
+    EXPECT_EQ(response.trailers["grpc-status"], "7");
+    EXPECT_EQ(grpc_handler::decode_message(response.trailers["grpc-message"].view()), "denied");
+}
+
+TEST(GrpcInterceptorTest, AuthRejectsMissingAndAcceptsBearerToken) {
+    http_request request = make_unary_request(make_message("hello"));
+
+    grpc_handler handler;
+    handler.interceptors().add(
+            grpc_auth_interceptor(request, [](const string_view token) { return token == "secret"; }));
+
+    http_response response;
+    bool called = false;
+    handler.process_unary(request, response, [&called](const grpc_message&) {
+        called = true;
+        return make_message("ok");
+    });
+    EXPECT_FALSE(called);
+    EXPECT_EQ(response.trailers["grpc-status"], "16");
+
+    request.set_header("authorization", "Bearer secret");
+    http_response authorized;
+    handler.process_unary(request, authorized, [&called](const grpc_message&) {
+        called = true;
+        return make_message("ok");
+    });
+    EXPECT_TRUE(called);
+    EXPECT_EQ(authorized.trailers["grpc-status"], "0");
+}
+
+TEST(GrpcInterceptorTest, LoggingInterceptorEmitsBeginAndEnd) {
+    http_request request = make_unary_request(make_message("hello"));
+    vector<string> lines;
+    grpc_handler handler;
+    handler.interceptors().add(grpc_logging_interceptor([&lines](const string_view level, const string_view message) {
+        EXPECT_EQ(level, "debug");
+        lines.push_back(string(message));
+    }));
+
+    http_response response;
+    handler.process_unary(request, response,
+                          [](const grpc_message& incoming) { return make_message("echo:" + message_text(incoming)); });
+
+    ASSERT_EQ(lines.size(), 2u);
+    EXPECT_NE(lines[0].find("unary begin"), string::npos);
+    EXPECT_NE(lines[1].find("status=0"), string::npos);
+}
+
+TEST(GrpcInterceptorTest, MetricsCountsSuccessAndFailure) {
+    grpc_metrics_interceptor metrics;
+    grpc_handler handler;
+    handler.interceptors().add(metrics);
+
+    http_request success_request = make_unary_request(make_message("hello"));
+    http_request failure_request = make_unary_request(make_message("hello"));
+
+    http_response success;
+    handler.process_unary(success_request, success, [](const grpc_message&) { return make_message("ok"); });
+
+    http_response failure;
+    handler.process_unary(failure_request, failure, [](const grpc_message&) -> grpc_message {
+        throw grpc_exception(grpc_status::not_found, "gone");
+    });
+
+    EXPECT_EQ(failure.trailers["grpc-status"], "5");
+    const auto snapshot = metrics.snapshot();
+    EXPECT_EQ(snapshot.calls, 2u);
+    EXPECT_EQ(snapshot.failures, 1u);
+}
+
+TEST(GrpcServerStreamTest, AppliesSettingsAndInterceptors) {
+    connection_harness harness;
+    harness.start();
+    harness.take_frames();
+
+    grpc_interceptor_chain chain;
+    vector<int> order;
+    chain.add_stream([&order](const grpc_message& req, const grpc_interceptor_chain::stream_next& next) {
+        order.push_back(1);
+        const grpc_status status = next(req);
+        order.push_back(2);
+        return status;
+    });
+    chain.add_stream([&order](const grpc_message& req, const grpc_interceptor_chain::stream_next& next) {
+        order.push_back(3);
+        const grpc_status status = next(req);
+        order.push_back(4);
+        return status;
+    });
+
+    grpc_stream_settings settings;
+    settings.grpc_accept_encoding = "identity, gzip";
+    settings.response_encoding = grpc_compression::gzip;
+    settings.interceptors = &chain;
+
+    const auto request_frame = grpc_framer::encode(make_message("stream-request"));
+    size_t streamed = 0;
+    grpc_handler::process_server_stream(
+            *harness.conn, 1, request_frame.data(), request_frame.size(),
+            [&streamed](const grpc_message& request, const function<void(grpc_message)> sink) {
+                EXPECT_EQ(message_text(request), "stream-request");
+                sink(make_message("part-1"));
+                sink(make_message("part-2"));
+                ++streamed;
+            },
+            settings);
+
+    EXPECT_EQ(order, (vector<int>{1, 3, 4, 2}));
+    EXPECT_EQ(streamed, 1u);
+
+    const auto frames = harness.take_frames();
+    ASSERT_GE(frames.size(), 3u);
+    EXPECT_EQ(frames.front().type, http2_frame_type::headers);
+    const string encoding = header_value(decode_header_block(frames.front().payload), "grpc-encoding");
+#ifdef NEFORCE_SUPPORT_ZLIB
+    EXPECT_EQ(encoding, "gzip");
+#else
+    EXPECT_TRUE(encoding.empty());
+#endif
+
+    const auto data = concat_data_frames(frames, 1);
+    const auto messages = decode_body(string(reinterpret_cast<const char*>(data.data()), data.size()));
+    ASSERT_EQ(messages.size(), 2u);
+#ifdef NEFORCE_SUPPORT_ZLIB
+    EXPECT_TRUE(messages[0].compressed);
+    EXPECT_EQ(message_text(grpc_handler::decompress_message(messages[0], "gzip")), "part-1");
+    EXPECT_TRUE(messages[1].compressed);
+    EXPECT_EQ(message_text(grpc_handler::decompress_message(messages[1], "gzip")), "part-2");
+#else
+    EXPECT_EQ(message_text(messages[0]), "part-1");
+    EXPECT_EQ(message_text(messages[1]), "part-2");
+#endif
+
+    bool has_status = false;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::headers && frame.stream_id == 1 &&
+            (frame.flags & http2_flag::end_stream) != http2_flag::none) {
+            has_status = header_value(decode_header_block(frame.payload), "grpc-status") == "0";
+        }
+    }
+    EXPECT_TRUE(has_status);
+}
+
+TEST(GrpcServerStreamTest, LegacySignatureStreamsUncompressed) {
+    connection_harness harness;
+    harness.start();
+    harness.take_frames();
+
+    const auto request_frame = grpc_framer::encode(make_message("legacy"));
+    bool handler_called = false;
+    grpc_handler::process_server_stream(
+            *harness.conn, 1, request_frame.data(), request_frame.size(),
+            [&handler_called](const grpc_message& request, const function<void(grpc_message)> sink) {
+                handler_called = true;
+                EXPECT_EQ(message_text(request), "legacy");
+                sink(make_message("one"));
+                sink(make_message("two"));
+            });
+    EXPECT_TRUE(handler_called);
+
+    const auto frames = harness.take_frames();
+    ASSERT_GE(frames.size(), 3u);
+    EXPECT_TRUE(header_value(decode_header_block(frames.front().payload), "grpc-encoding").empty());
+
+    const auto data = concat_data_frames(frames, 1);
+    const auto messages = decode_body(string(reinterpret_cast<const char*>(data.data()), data.size()));
+    ASSERT_EQ(messages.size(), 2u);
+    EXPECT_FALSE(messages[0].compressed);
+    EXPECT_EQ(message_text(messages[0]), "one");
+    EXPECT_EQ(message_text(messages[1]), "two");
+}
+
+TEST(GrpcServerStreamTest, InterceptorExceptionMapsToTrailerStatus) {
+    connection_harness harness;
+    harness.start();
+    harness.take_frames();
+
+    grpc_interceptor_chain chain;
+    chain.add_stream([](const grpc_message&, const grpc_interceptor_chain::stream_next&) -> grpc_status {
+        throw grpc_exception(grpc_status::unauthenticated, "no token");
+    });
+    grpc_stream_settings settings;
+    settings.interceptors = &chain;
+
+    const auto request_frame = grpc_framer::encode(make_message("req"));
+    bool handler_called = false;
+    grpc_handler::process_server_stream(
+            *harness.conn, 1, request_frame.data(), request_frame.size(),
+            [&handler_called](const grpc_message&, const function<void(grpc_message)>) { handler_called = true; },
+            settings);
+    EXPECT_FALSE(handler_called);
+
+    const auto frames = harness.take_frames();
+    string status;
+    string message;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::headers && frame.stream_id == 1 &&
+            (frame.flags & http2_flag::end_stream) != http2_flag::none) {
+            const auto trailers = decode_header_block(frame.payload);
+            status = header_value(trailers, "grpc-status");
+            message = header_value(trailers, "grpc-message");
+        }
+    }
+    EXPECT_EQ(status, "16");
+    EXPECT_EQ(grpc_handler::decode_message(message.view()), "no token");
+}
+
+TEST(GrpcBidiTest, DecodesIncrementalMessagesAndEndStream) {
+    reactor ctx;
+    http2_connection connection(ctx);
+    grpc_bidi_session session(connection, 1u);
+
+    const byte_vector first = grpc_framer::encode(make_message("one"));
+    const byte_vector second = grpc_framer::encode(make_message("two"));
+    byte_vector combined = first;
+    combined.insert(combined.end(), second.begin(), second.end());
+
+    vector<string> received;
+    bool last_seen = false;
+    const grpc_bidi_session::message_handler handler =
+            [&received, &last_seen](grpc_bidi_session&, const grpc_message& message, const bool end_stream) {
+                received.push_back(message_text(message));
+                last_seen = last_seen || end_stream;
+            };
+
+    EXPECT_TRUE(session.process(combined.data(), 3, false, handler));
+    EXPECT_TRUE(received.empty());
+    EXPECT_TRUE(session.process(combined.data() + 3, combined.size() - 3, true, handler));
+    EXPECT_EQ(received, (vector<string>{"one", "two"}));
+    EXPECT_TRUE(last_seen);
+}
+
+TEST(GrpcBidiTest, ConnectsToHttp2DataHandler) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.take_frames();
+    harness.feed_grpc_headers(1);
+    harness.take_frames();
+
+    grpc_bidi_session session(*harness.conn, 1u);
+    vector<string> received;
+    bool half_closed = false;
+    session.set_message_handler(
+            [&received, &half_closed](grpc_bidi_session&, const grpc_message& message, const bool end_stream) {
+                received.push_back(message_text(message));
+                half_closed = half_closed || end_stream;
+            });
+    grpc_bidi_session::attach(*harness.conn, session);
+
+    byte_vector combined = grpc_framer::encode(make_message("one"));
+    const byte_vector second = grpc_framer::encode(make_message("two"));
+    combined.insert(combined.end(), second.begin(), second.end());
+    const size_t split = 3;
+
+    harness.feed(make_data_frame(1, string_view(reinterpret_cast<const char*>(combined.data()), split), false));
+    EXPECT_TRUE(received.empty());
+    harness.feed(make_data_frame(
+            1, string_view(reinterpret_cast<const char*>(combined.data() + split), combined.size() - split), true));
+
+    EXPECT_EQ(received, (vector<string>{"one", "two"}));
+    EXPECT_TRUE(half_closed);
+}
+
+TEST(GrpcBidiTest, SendsMessagesAndTrailersThroughConnection) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.take_frames();
+    harness.feed_grpc_headers(1);
+    harness.take_frames();
+
+    grpc_bidi_session session(*harness.conn, 1u);
+    grpc_bidi_session::attach(*harness.conn, session);
+    EXPECT_TRUE(session.send(make_message("reply")));
+    session.finish(grpc_status::ok);
+
+    const auto frames = harness.take_frames();
+    ASSERT_GE(frames.size(), 3u);
+    EXPECT_EQ(frames.front().type, http2_frame_type::headers);
+    EXPECT_EQ(header_value(decode_header_block(frames.front().payload), "content-type"), "application/grpc");
+
+    const auto data = concat_data_frames(frames, 1);
+    const auto messages = decode_body(string(reinterpret_cast<const char*>(data.data()), data.size()));
+    ASSERT_EQ(messages.size(), 1u);
+    EXPECT_EQ(message_text(messages.front()), "reply");
+
+    bool has_status = false;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::headers && frame.stream_id == 1 &&
+            (frame.flags & http2_flag::end_stream) != http2_flag::none) {
+            has_status = header_value(decode_header_block(frame.payload), "grpc-status") == "0";
+        }
+    }
+    EXPECT_TRUE(has_status);
+    EXPECT_TRUE(session.finished());
+}
+
+TEST(GrpcBidiTest, SendsCompressedRepliesWhenConfigured) {
+#ifdef NEFORCE_SUPPORT_ZLIB
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.take_frames();
+    harness.feed_grpc_headers(1);
+    harness.take_frames();
+
+    grpc_bidi_session session(*harness.conn, 1u, "", grpc_compression::gzip);
+    grpc_bidi_session::attach(*harness.conn, session);
+    EXPECT_TRUE(session.send(make_message("compressed reply")));
+    session.finish(grpc_status::ok);
+
+    const auto frames = harness.take_frames();
+    ASSERT_GE(frames.size(), 3u);
+    EXPECT_EQ(header_value(decode_header_block(frames.front().payload), "grpc-encoding"), "gzip");
+
+    const auto data = concat_data_frames(frames, 1);
+    const auto messages = decode_body(string(reinterpret_cast<const char*>(data.data()), data.size()));
+    ASSERT_EQ(messages.size(), 1u);
+    EXPECT_TRUE(messages.front().compressed);
+    EXPECT_EQ(message_text(grpc_handler::decompress_message(messages.front(), "gzip")), "compressed reply");
+#endif
+}
+
+TEST(GrpcBidiTest, DecodesCompressedRequestsWhenConfigured) {
+#ifdef NEFORCE_SUPPORT_ZLIB
+    reactor ctx;
+    http2_connection connection(ctx);
+    grpc_bidi_session session(connection, 1u, "gzip");
+
+    const auto compressed = grpc_handler::compress_message(make_message("ping"), grpc_compression::gzip);
+    const auto frame = grpc_framer::encode(compressed);
+
+    vector<string> received;
+    session.set_message_handler([&received](grpc_bidi_session&, const grpc_message& message, const bool) {
+        EXPECT_FALSE(message.compressed);
+        received.push_back(message_text(message));
+    });
+    EXPECT_TRUE(session.process(frame.data(), frame.size(), true));
+    EXPECT_EQ(received, (vector<string>{"ping"}));
+#endif
+}
+
+TEST(GrpcBidiTest, RejectsTruncatedFrameAtEndOfStream) {
+    reactor ctx;
+    http2_connection connection(ctx);
+    grpc_bidi_session session(connection, 1u);
+
+    const byte_vector partial{0x00, 0x00, 0x00, 0x00, 0x10, 'a'};
+    EXPECT_FALSE(session.process(partial.data(), partial.size(), true));
+}
+
+TEST(GrpcBidiTest, RejectsCompressedMessageWithoutEncoding) {
+    reactor ctx;
+    http2_connection connection(ctx);
+    grpc_bidi_session session(connection, 1u);
+
+    grpc_message corrupted;
+    corrupted.compressed = true;
+    corrupted.payload = {static_cast<byte_t>(0x1f), static_cast<byte_t>(0x8b)};
+    const auto frame = grpc_framer::encode(corrupted);
+    EXPECT_FALSE(session.process(frame.data(), frame.size(), true));
+}

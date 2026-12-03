@@ -66,9 +66,13 @@ namespace {
                 content_length = uinteger64::parse(cl).value();
             }
             const string_view te = header.header_ci("Transfer-Encoding");
-            if (!te.empty() && ascii_icontains(te, "chunked")) {
-                return pending.find("\r\n0\r\n\r\n", header_end + 4) != string::npos ||
-                       pending.view(header_end + 4).starts_with("0\r\n\r\n");
+            if (!te.empty() && http_header_list_contains(te, "chunked")) {
+                const size_t body_start = header_end + 4;
+                if (pending.view(body_start).starts_with("0\r\n")) {
+                    return pending.view(body_start).find("\r\n\r\n") != string_view::npos;
+                }
+                const size_t last = pending.find("\r\n0\r\n", body_start);
+                return last != string::npos && pending.find("\r\n\r\n", last + 5) != string::npos;
             }
             return pending.size() >= header_end + 4 + content_length;
         } catch (...) {
@@ -267,29 +271,126 @@ namespace {
         return move(str);
     }
 
+    NEFORCE_NODISCARD string make_chunk_frame(const string_view chunk) {
+        string frame;
+        frame.reserve(chunk.size() + 24);
+        frame += format("{:x}", chunk.size());
+        frame += "\r\n";
+        frame.append(chunk.data(), chunk.size());
+        frame += "\r\n";
+        return frame;
+    }
 
-    void send_response(tcp_socket* client_socket, const http_response& response, const bool include_body = true) {
+    NEFORCE_NODISCARD string make_chunked_terminator(const flat_unordered_map<string, string>& trailers) {
+        string terminator = "0\r\n";
+        for (const auto& trailer: trailers) {
+            terminator += trailer.first + ": " + trailer.second + "\r\n";
+        }
+        terminator += "\r\n";
+        return terminator;
+    }
+
+    NEFORCE_NODISCARD bool send_streaming_response(tcp_socket* client_socket, const http_response& response) {
+        http_response prepared = response;
+        prepared.body.clear();
+        prepared.body_ref = {};
+        prepared.suppress_content_length = true;
+        erase_header_ci(prepared.headers, "transfer-encoding");
+        erase_header_ci(prepared.headers, "content-length");
+        erase_header_ci(prepared.headers, "connection");
+        prepared.chunked_encoding = !prepared.version.starts_with("HTTP/1.0");
+        if (prepared.version.starts_with("HTTP/1.0") || response.close_after_send) {
+            // HTTP/1.0 streams are close-delimited; a chunked HTTP/1.1 stream also ends
+            // cleanly before the connection is dropped.
+            prepared.set_header(http_key::Connection(), "close");
+        }
+        const bool chunked = prepared.chunked_encoding;
+
+        const string header = prepared.build_header_string();
+        try {
+            client_socket->send_all(memory_view<const char>(header.data(), header.size()));
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+            return false;
+        }
+
+        bool writable = true;
+        const auto write_chunk = [client_socket, chunked, &writable](const string_view chunk) -> bool {
+            if (!writable) {
+                return false;
+            }
+            if (chunk.empty()) {
+                // A zero-length chunk is the last-chunk marker, so empty writes are not framed.
+                return true;
+            }
+            try {
+                if (chunked) {
+                    const string frame = make_chunk_frame(chunk);
+                    client_socket->send_all(memory_view<const char>(frame.data(), frame.size()));
+                } else {
+                    client_socket->send_all(memory_view<const char>(chunk.data(), chunk.size()));
+                }
+                return true;
+            } catch (const exception& e) {
+                NEFORCE_REPORT_EXCEPTION(e);
+                writable = false;
+                return false;
+            }
+        };
+
+        bool completed = false;
+        try {
+            response.stream_body(write_chunk);
+            completed = writable;
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+        } catch (...) {
+            NEFORCE_REPORT_EXCEPTION(value_exception("unknown exception in HTTP stream body"));
+        }
+        if (!completed) {
+            return false;
+        }
+
+        if (chunked) {
+            const string terminator = make_chunked_terminator(response.trailers);
+            try {
+                client_socket->send_all(memory_view<const char>(terminator.data(), terminator.size()));
+            } catch (const exception& e) {
+                NEFORCE_REPORT_EXCEPTION(e);
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+    NEFORCE_NODISCARD bool send_response(tcp_socket* client_socket, const http_response& response,
+                                         const bool include_body = true) {
         if (!response.raw_response.empty()) {
             client_socket->send_all(
                     memory_view<const char>(response.raw_response.data(), response.raw_response.size()));
-            return;
+            return true;
         }
 
         const bool write_body = include_body && response.redirect_url.empty() && response.allows_body();
+
+        if (write_body && response.is_streaming()) {
+            return send_streaming_response(client_socket, response);
+        }
 
         if (response.chunked_encoding && write_body) {
             // Chunked framing must be generated from to_string();
             // the body below is the decoded payload and cannot be sent raw.
             const string chunked = response.to_string();
             client_socket->send_all(memory_view<const char>(chunked.data(), chunked.size()));
-            return;
+            return true;
         }
 
         if (client_socket->is_ssl()) {
             // SSL_write needs one contiguous buffer, so serialize header and body once.
             const string tls_data = include_body ? response.to_string() : response.build_header_string();
             client_socket->send_all(memory_view<const char>(tls_data.data(), tls_data.size()));
-            return;
+            return true;
         }
 
         const string header = response.build_header_string();
@@ -302,7 +403,7 @@ namespace {
             iov[1].iov_base = const_cast<char*>(response.body_view().data());
             iov[1].iov_len = response.body_view().size();
 
-            while (iov[0].iov_len > 0) {
+            while (iov[0].iov_len > 0 || iov[1].iov_len > 0) {
                 const ssize_t n = ::writev(client_socket->native_handle(), iov, 2);
                 if (n <= 0) {
                     NEFORCE_THROW_EXCEPTION(socket_exception("send_response writev failed"));
@@ -318,7 +419,7 @@ namespace {
                     iov[0].iov_len -= written;
                 }
             }
-            return;
+            return true;
         }
 #endif
 
@@ -327,6 +428,7 @@ namespace {
             data += response.body_view();
         }
         client_socket->send_all(memory_view<const char>(data.data(), data.size()));
+        return true;
     }
 
     void add_session_cookie(const http_request& request, http_response& response, http_session* session,
@@ -394,7 +496,7 @@ namespace {
                                   html_escape(message.view()) +
                                   "</p>"
                                   "</body></html>";
-            send_response(client_socket, error_response);
+            static_cast<void>(send_response(client_socket, error_response));
             // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (const exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
@@ -676,7 +778,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
         }
 
         if (is_chunked) {
-            const size_t raw_limit = max_body_size.bytes() + max_header_size.bytes() + 1024;
+            const byte_size raw_limit = max_body_size + max_header_size + 1_KB;
             string decoded;
             flat_unordered_map<string, string> trailers;
             for (;;) {
@@ -692,7 +794,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
                 if (state == chunk_scan_state::error) {
                     throw_status_error(http_status::bad_request, "Malformed chunked body");
                 }
-                if (pending.size() - body_start >= raw_limit) {
+                if (pending.size() - body_start >= raw_limit.bytes()) {
                     throw_status_error(http_status::payload_too_large, "Request body too large");
                 }
                 const ssize_t n = receive_or_timeout(memory_view<char>(buffer));
@@ -949,6 +1051,12 @@ public:
             } else if (version.starts_with("HTTP/1.0")) {
                 response.set_header(http_key::Connection(), "keep-alive");
             }
+            if (include_body && response.redirect_url.empty() && response.allows_body() && response.is_streaming()) {
+                // HTTP/1.0 has no chunked framing, so the stream is delimited by closing the connection.
+                write_close_ = close_after || version.starts_with("HTTP/1.0");
+                stream_body_response(response);
+                return;
+            }
             write_data_ = include_body ? response.to_string() : response.build_header_string();
         } else {
             write_data_ = move(response.raw_response);
@@ -956,6 +1064,87 @@ public:
         write_offset_ = 0;
         write_close_ = close_after;
         write_next();
+    }
+
+    void stream_body_response(const http_response& response) {
+        http_response prepared = response;
+        prepared.body.clear();
+        prepared.body_ref = {};
+        prepared.suppress_content_length = true;
+        erase_header_ci(prepared.headers, "transfer-encoding");
+        erase_header_ci(prepared.headers, "content-length");
+        erase_header_ci(prepared.headers, "connection");
+        prepared.chunked_encoding = !prepared.version.starts_with("HTTP/1.0");
+        if (prepared.version.starts_with("HTTP/1.0") || write_close_) {
+            prepared.set_header(http_key::Connection(), "close");
+        }
+        const bool chunked = prepared.chunked_encoding;
+
+        // The event-driven session normally writes non-blocking; a streaming producer
+        // must block so that a slow client creates backpressure instead of unbounded buffering.
+        if (socket_->is_nonblocking() && !socket_->set_nonblocking(false)) {
+            close();
+            return;
+        }
+
+        const string header = prepared.build_header_string();
+        try {
+            socket_->send_all(memory_view<const char>(header.data(), header.size()));
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+            close();
+            return;
+        }
+
+        bool writable = true;
+        const auto write_chunk = [this, chunked, &writable](const string_view chunk) -> bool {
+            if (!writable) {
+                return false;
+            }
+            if (chunk.empty()) {
+                // A zero-length chunk is the last-chunk marker, so empty writes are not framed.
+                return true;
+            }
+            try {
+                if (chunked) {
+                    const string frame = make_chunk_frame(chunk);
+                    socket_->send_all(memory_view<const char>(frame.data(), frame.size()));
+                } else {
+                    socket_->send_all(memory_view<const char>(chunk.data(), chunk.size()));
+                }
+                return true;
+            } catch (const exception& e) {
+                NEFORCE_REPORT_EXCEPTION(e);
+                writable = false;
+                return false;
+            }
+        };
+
+        bool completed = false;
+        try {
+            response.stream_body(write_chunk);
+            completed = writable;
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+        } catch (...) {
+            NEFORCE_REPORT_EXCEPTION(value_exception("unknown exception in HTTP stream body"));
+        }
+        if (!completed) {
+            close();
+            return;
+        }
+
+        if (chunked) {
+            const string terminator = make_chunked_terminator(response.trailers);
+            try {
+                socket_->send_all(memory_view<const char>(terminator.data(), terminator.size()));
+            } catch (const exception& e) {
+                NEFORCE_REPORT_EXCEPTION(e);
+                close();
+                return;
+            }
+        }
+        on_write_complete();
     }
 
     void write_next() {
@@ -1122,7 +1311,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             keep_alive = request.is_keep_alive();
             ++processed;
 
-            if (!pending.empty() && keep_alive && response.raw_response.empty() &&
+            if (!pending.empty() && keep_alive && response.raw_response.empty() && !response.is_streaming() &&
                 (max_keep_alive_requests == 0 || processed < max_keep_alive_requests) &&
                 has_complete_request(pending, max_server_header_size.bytes())) {
                 string batch = include_body ? response.to_string() : response.build_header_string();
@@ -1146,7 +1335,14 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             }
 
             // NOLINTNEXTLINE(clang-analyzer-cplusplus.Move)
-            send_response(client_socket.get(), response, include_body);
+            if (!send_response(client_socket.get(), response, include_body)) {
+                // A broken stream cannot be framed any further; drop the connection.
+                keep_alive = false;
+            }
+            if (response.is_streaming() && response.version.starts_with("HTTP/1.0")) {
+                // An HTTP/1.0 stream has no chunked framing and is delimited by EOF.
+                keep_alive = false;
+            }
             if (response.close_after_send) {
                 keep_alive = false;
             }
@@ -1201,7 +1397,7 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
                 upgrade_required.status = http_status::upgrade_required;
                 upgrade_required.status_message = "Upgrade Required";
                 upgrade_required.set_header(http_key::Sec_WebSocket_Version(), "13");
-                send_response(client_socket.get(), upgrade_required);
+                static_cast<void>(send_response(client_socket.get(), upgrade_required));
                 return true;
             }
             const string_view key = request.header(http_key::Sec_WebSocket_Key());
@@ -1246,7 +1442,7 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
             }
 #endif
 
-            send_response(client_socket.get(), upgrade_response);
+            static_cast<void>(send_response(client_socket.get(), upgrade_response));
 
             // Ownership of the socket always transfers to the WebSocket layer,
             // even when the route lookup fails (the 101 was already sent).
@@ -1260,7 +1456,7 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
     not_impl.status_message = "Not Implemented";
     not_impl.set_content_type(http_content::PLAIN_TEXT());
     not_impl.body = "Unsupported upgrade protocol";
-    send_response(client_socket.get(), not_impl);
+    static_cast<void>(send_response(client_socket.get(), not_impl));
     return true;
 }
 
@@ -1357,7 +1553,7 @@ void http_server::handle_connect(const unique_ptr<tcp_socket>& client_socket, ht
     established.status_message = "Connection Established";
     established.headers.clear();
     established.suppress_content_length = true;
-    send_response(client_socket.get(), established);
+    static_cast<void>(send_response(client_socket.get(), established));
 
     const auto client_fd = client_socket->native_handle();
     const auto tunnel_fd = tunnel.socket().native_handle();
@@ -1567,7 +1763,7 @@ server_(make_unique<tcp_server>(port, ioc, worker_count)) {
         upgrade_resp.status_message = "Switching Protocols";
         upgrade_resp.set_header("Connection", "Upgrade");
         upgrade_resp.set_header("Upgrade", "h2c");
-        send_response(sock, upgrade_resp);
+        static_cast<void>(send_response(sock, upgrade_resp));
 
         auto conn = make_shared<http2_connection>(unique_ptr<tcp_socket>(sock), *ctx_);
         conn->set_router(&router_);
@@ -1585,12 +1781,11 @@ server_(make_unique<tcp_server>(port, ioc, worker_count)) {
 
         // RFC 7540 §3.2: after h2c upgraded，raw HTTP/1.1 request will be regarded as the HEADERS frame of stream 1
         http_response h2_resp = router_.handle_request(request);
-        vector<hpack_header_field> resp_headers;
-        resp_headers.push_back({":status", to_string(static_cast<uint16_t>(h2_resp.status))});
-        for (const auto& h: h2_resp.headers) {
-            resp_headers.push_back({h.first.lowercase(), h.second});
+        if (request.method.is_head()) {
+            h2_resp.body.clear();
+            h2_resp.body_ref = {};
         }
-        conn->send_response(1, resp_headers, h2_resp.body_view(), true);
+        conn->send_http_response(1, h2_resp, true);
 
         // Keep connection alive to prevent premature destruction of I/O callbacks on reactor pool threads
         {

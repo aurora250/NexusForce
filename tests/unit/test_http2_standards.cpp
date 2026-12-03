@@ -120,7 +120,7 @@ namespace {
         return http2_framer::encode_settings_frame(frame);
     }
 
-    byte_vector make_window_update(uint32_t stream_id, uint32_t increment) {
+    byte_vector make_window_update(uint32_t stream_id, byte_size increment) {
         http2_window_update_frame frame;
         frame.stream_id = stream_id;
         frame.window_size_increment = increment;
@@ -177,10 +177,91 @@ namespace {
     }
 } // namespace
 
+
+TEST(Http2ConnectionStandards, PrefaceMustBeFollowedBySettings) {
+    connection_harness harness;
+    harness.start();
+    harness.output.clear();
+
+    byte_vector bytes = to_bytes(http2_client_preface);
+    auto ping = raw_frame_header(8, http2_frame_type::ping, http2_flag::none, 0);
+    ping.resize(17, 0);
+    bytes.insert(bytes.end(), ping.begin(), ping.end());
+    harness.feed(bytes);
+
+    http2_error code = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    EXPECT_TRUE(find_goaway(harness.take_frames(), code, last_stream_id));
+    EXPECT_EQ(code, http2_error::protocol_error);
+}
+
+TEST(Http2ConnectionStandards, PrefaceFollowedBySettingsIsAccepted) {
+    connection_harness harness;
+    harness.start();
+    harness.output.clear();
+    harness.feed_handshake();
+
+    http2_error code = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    EXPECT_FALSE(find_goaway(harness.take_frames(), code, last_stream_id));
+}
+
+TEST(Http2ConnectionStandards, SplitResponseHeadersKeepEndStreamOnHeaders) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers("GET", "/"), true));
+    harness.take_frames();
+
+    vector<hpack_header_field> response{{":status", "200"}, {"x-big", string(100000, 'b')}};
+    harness.conn->send_response(1, response, {}, true);
+    const auto frames = harness.take_frames();
+    ASSERT_GE(frames.size(), 2u);
+    EXPECT_EQ(frames.front().type, http2_frame_type::headers);
+    EXPECT_NE(frames.front().flags & http2_flag::end_stream, http2_flag::none);
+    EXPECT_EQ(frames.back().type, http2_frame_type::continuation);
+    EXPECT_NE(frames.back().flags & http2_flag::end_headers, http2_flag::none);
+}
+
+TEST(Http2ConnectionStandards, HeaderBlockLimitRejectsRequest) {
+    connection_harness harness;
+    harness.conn->set_max_header_block_size(64_B);
+    harness.start();
+    harness.feed_handshake();
+    auto headers = request_headers("GET", "/");
+    headers.push_back({"x-padding", string(512, 'p')});
+    harness.feed(make_headers_frame(1, headers, true));
+    http2_error code = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    EXPECT_TRUE(find_goaway(harness.take_frames(), code, last_stream_id));
+    EXPECT_EQ(code, http2_error::enhance_your_calm);
+}
+
+TEST(Http2ConnectionStandards, RequestBodyLimitRejectsOversizedData) {
+    connection_harness harness;
+    harness.conn->set_max_request_body_size(4_B);
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers("POST", "/"), false));
+    harness.take_frames();
+    harness.feed(make_data_frame(1, "0123456789", true));
+    const auto frames = harness.take_frames();
+    bool reset = false;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::rst_stream && frame.payload.size() >= 4) {
+            const auto reset_code = static_cast<http2_error>(read_be32(frame.payload, 0));
+            if (reset_code == http2_error::enhance_your_calm) {
+                reset = true;
+            }
+        }
+    }
+    EXPECT_TRUE(reset);
+}
+
 TEST(Http2FrameStandards, OversizedFrameRejected) {
     http2_framer framer;
     size_t callbacks = 0;
-    const auto header = raw_frame_header(http2_max_frame_size + 1, http2_frame_type::data, http2_flag::none, 1);
+    const auto header = raw_frame_header(http2_max_frame_size.bytes() + 1, http2_frame_type::data, http2_flag::none, 1);
     framer.decode_frames(header.data(), header.size(),
                          [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++callbacks; });
     EXPECT_TRUE(framer.has_error());
@@ -190,8 +271,8 @@ TEST(Http2FrameStandards, OversizedFrameRejected) {
 
 TEST(Http2FrameStandards, MaxFrameSizeIsConfigurable) {
     http2_framer framer;
-    framer.set_max_frame_size(32768);
-    EXPECT_EQ(framer.max_frame_size(), 32768u);
+    framer.set_max_frame_size(32_KB);
+    EXPECT_EQ(framer.max_frame_size(), 32_KB);
 
     http2_data_frame frame;
     frame.stream_id = 1;
@@ -402,11 +483,11 @@ TEST(Http2PayloadStandards, PaddedDataIsStripped) {
 
 TEST(HpackStandards, EncoderEmitsTableSizeUpdateFirst) {
     hpack_encoder encoder;
-    encoder.set_max_table_size(0);
+    encoder.set_max_table_size(byte_size{});
     const auto block = encoder.encode({{"x-test", "1"}});
     ASSERT_FALSE(block.empty());
     EXPECT_EQ(block[0], 0x20);
-    EXPECT_EQ(encoder.max_table_size(), 0u);
+    EXPECT_EQ(encoder.max_table_size(), byte_size{});
 
     hpack_decoder decoder;
     hpack_error error = hpack_error::none;
@@ -420,7 +501,7 @@ TEST(HpackStandards, EncoderEmitsTableSizeUpdateFirst) {
 }
 
 TEST(HpackStandards, TableSizeUpdateAboveSettingsRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0x3F, 0xE1, 0x3F};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -430,7 +511,7 @@ TEST(HpackStandards, TableSizeUpdateAboveSettingsRejected) {
 }
 
 TEST(HpackStandards, TableSizeUpdateAfterFieldRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0x82, 0x20};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -439,7 +520,7 @@ TEST(HpackStandards, TableSizeUpdateAfterFieldRejected) {
 }
 
 TEST(HpackStandards, StaticIndexZeroRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0x80};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -448,7 +529,7 @@ TEST(HpackStandards, StaticIndexZeroRejected) {
 }
 
 TEST(HpackStandards, DynamicIndexOutOfRangeRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0xBE};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -457,7 +538,7 @@ TEST(HpackStandards, DynamicIndexOutOfRangeRejected) {
 }
 
 TEST(HpackStandards, IntegerOverflowRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0xFF, 0x80, 0x80, 0x80, 0x80, 0x80};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -466,7 +547,7 @@ TEST(HpackStandards, IntegerOverflowRejected) {
 }
 
 TEST(HpackStandards, HuffmanEosRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0x00, 0x84, 0xFF, 0xFF, 0xFF, 0xFF};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -475,7 +556,7 @@ TEST(HpackStandards, HuffmanEosRejected) {
 }
 
 TEST(HpackStandards, HuffmanInvalidPaddingRejected) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     const byte_vector block{0x00, 0x81, 0x18};
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
@@ -484,7 +565,7 @@ TEST(HpackStandards, HuffmanInvalidPaddingRejected) {
 }
 
 TEST(HpackStandards, ErrorStateCanBeReset) {
-    hpack_decoder decoder(4096);
+    hpack_decoder decoder(4_KB);
     hpack_error error = hpack_error::none;
     vector<hpack_header_field> fields;
     const byte_vector invalid{0x80};
@@ -495,8 +576,8 @@ TEST(HpackStandards, ErrorStateCanBeReset) {
 }
 
 TEST(HpackStandards, DynamicTableRoundTrip) {
-    hpack_encoder encoder(4096);
-    hpack_decoder decoder(4096);
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
 
     const vector<hpack_header_field> headers{{"x-custom", "value"}};
     const auto first = encoder.encode(headers);
@@ -517,10 +598,10 @@ TEST(HpackStandards, DynamicTableRoundTrip) {
 TEST(Http2SettingsStandards, DefaultsAreValid) {
     http2_settings settings;
     const vector<http2_settings_entry> entries{
-            {http2_settings_id::header_table_size, settings.header_table_size()},
+            {http2_settings_id::header_table_size, settings.header_table_size().bytes32()},
             {http2_settings_id::max_concurrent_streams, settings.max_concurrent_streams()},
-            {http2_settings_id::initial_window_size, settings.initial_window_size()},
-            {http2_settings_id::max_frame_size, settings.max_frame_size()}};
+            {http2_settings_id::initial_window_size, settings.initial_window_size().bytes32()},
+            {http2_settings_id::max_frame_size, settings.max_frame_size().bytes32()}};
     EXPECT_EQ(http2_validate_settings(entries), http2_error::no_error);
 }
 
@@ -534,9 +615,9 @@ TEST(Http2SettingsStandards, InitialWindowAboveMaxRejected) {
 }
 
 TEST(Http2SettingsStandards, MaxFrameSizeOutOfRangeRejected) {
-    EXPECT_EQ(http2_validate_settings({{http2_settings_id::max_frame_size, http2_min_max_frame_size - 1}}),
+    EXPECT_EQ(http2_validate_settings({{http2_settings_id::max_frame_size, http2_min_max_frame_size.bytes() - 1}}),
               http2_error::protocol_error);
-    EXPECT_EQ(http2_validate_settings({{http2_settings_id::max_frame_size, http2_max_max_frame_size + 1}}),
+    EXPECT_EQ(http2_validate_settings({{http2_settings_id::max_frame_size, http2_max_max_frame_size.bytes() + 1}}),
               http2_error::protocol_error);
 }
 
@@ -546,73 +627,73 @@ TEST(Http2SettingsStandards, UnknownSettingIsIgnored) {
 }
 
 TEST(Http2FlowControlStandards, ConsumeBeyondWindowRejected) {
-    http2_flow_control control(100);
-    EXPECT_FALSE(control.consume(1, 200));
-    EXPECT_EQ(control.window(1), 100u);
-    EXPECT_EQ(control.connection_window(), 100u);
+    http2_flow_control control(100_B);
+    EXPECT_FALSE(control.consume(1, 200_B));
+    EXPECT_EQ(control.window(1), 100_B);
+    EXPECT_EQ(control.connection_window(), 100_B);
 }
 
 TEST(Http2FlowControlStandards, ConsumeDoesNotWrap) {
-    http2_flow_control control(100);
-    EXPECT_TRUE(control.consume(1, 60));
-    EXPECT_FALSE(control.consume(1, 41));
-    EXPECT_EQ(control.window(1), 40u);
-    EXPECT_EQ(control.connection_window(), 40u);
+    http2_flow_control control(100_B);
+    EXPECT_TRUE(control.consume(1, 60_B));
+    EXPECT_FALSE(control.consume(1, 41_B));
+    EXPECT_EQ(control.window(1), 40_B);
+    EXPECT_EQ(control.connection_window(), 40_B);
 }
 
 TEST(Http2FlowControlStandards, ZeroWindowUpdateRejected) {
     http2_flow_control control;
-    EXPECT_FALSE(control.add_window(0, 0));
-    EXPECT_FALSE(control.add_window(1, 0));
+    EXPECT_FALSE(control.add_window(0, 0_B));
+    EXPECT_FALSE(control.add_window(1, 0_B));
     EXPECT_EQ(control.connection_window(), http2_default_initial_window_size);
 }
 
 TEST(Http2FlowControlStandards, WindowUpdateOverflowRejected) {
-    http2_flow_control control(100);
+    http2_flow_control control(100_B);
     EXPECT_TRUE(control.add_window(0, http2_max_window_size - 100));
     EXPECT_EQ(control.connection_window(), http2_max_window_size);
-    EXPECT_FALSE(control.add_window(0, 1));
+    EXPECT_FALSE(control.add_window(0, 1_B));
     EXPECT_EQ(control.connection_window(), http2_max_window_size);
 }
 
 TEST(Http2FlowControlStandards, ConnectionAndStreamWindowsAreIndependent) {
-    http2_flow_control control(1000);
-    EXPECT_TRUE(control.consume(1, 800));
-    EXPECT_EQ(control.connection_window(), 200u);
-    EXPECT_EQ(control.window(1), 200u);
+    http2_flow_control control(1000_B);
+    EXPECT_TRUE(control.consume(1, 800_B));
+    EXPECT_EQ(control.connection_window(), 200_B);
+    EXPECT_EQ(control.window(1), 200_B);
 
-    EXPECT_TRUE(control.consume(2, 200));
-    EXPECT_EQ(control.connection_window(), 0u);
-    EXPECT_EQ(control.window(2), 800u);
-    EXPECT_FALSE(control.can_send(2, 1));
+    EXPECT_TRUE(control.consume(2, 200_B));
+    EXPECT_EQ(control.connection_window(), 0_B);
+    EXPECT_EQ(control.window(2), 800_B);
+    EXPECT_FALSE(control.can_send(2, 1_B));
 
-    EXPECT_TRUE(control.add_window(0, 100));
-    EXPECT_TRUE(control.can_send(2, 100));
+    EXPECT_TRUE(control.add_window(0, 100_B));
+    EXPECT_TRUE(control.can_send(2, 100_B));
 }
 
 TEST(Http2FlowControlStandards, InitialWindowChangeAdjustsExistingStreams) {
-    http2_flow_control control(65535);
-    EXPECT_TRUE(control.consume(1, 1000));
-    EXPECT_TRUE(control.set_initial_window(32768));
-    EXPECT_EQ(control.window(1), 31768u);
-    EXPECT_EQ(control.window(3), 32768u);
-    EXPECT_EQ(control.connection_window(), 64535u);
+    http2_flow_control control(65535_B);
+    EXPECT_TRUE(control.consume(1, 1000_B));
+    EXPECT_TRUE(control.set_initial_window(32_KB));
+    EXPECT_EQ(control.window(1), 31768_B);
+    EXPECT_EQ(control.window(3), 32_KB);
+    EXPECT_EQ(control.connection_window(), 64535_B);
 }
 
 TEST(Http2FlowControlStandards, InitialWindowMayBecomeNegative) {
-    http2_flow_control control(65535);
-    EXPECT_TRUE(control.consume(1, 1000));
-    EXPECT_TRUE(control.set_initial_window(500));
-    EXPECT_EQ(control.window(1), 0u);
-    EXPECT_FALSE(control.can_send(1, 1));
+    http2_flow_control control(65535_B);
+    EXPECT_TRUE(control.consume(1, 1000_B));
+    EXPECT_TRUE(control.set_initial_window(500_B));
+    EXPECT_EQ(control.window(1), 0_B);
+    EXPECT_FALSE(control.can_send(1, 1_B));
 
-    EXPECT_TRUE(control.add_window(1, 600));
-    EXPECT_EQ(control.window(1), 100u);
-    EXPECT_TRUE(control.can_send(1, 100));
+    EXPECT_TRUE(control.add_window(1, 600_B));
+    EXPECT_EQ(control.window(1), 100_B);
+    EXPECT_TRUE(control.can_send(1, 100_B));
 }
 
 TEST(Http2FlowControlStandards, InitialWindowChangeOverflowRejected) {
-    http2_flow_control control(1);
+    http2_flow_control control(1_B);
     EXPECT_TRUE(control.add_window(1, http2_max_window_size - 1));
     EXPECT_FALSE(control.set_initial_window(http2_max_window_size));
     EXPECT_EQ(control.window(1), http2_max_window_size);
@@ -1060,7 +1141,7 @@ TEST(Http2ConnectionStandards, WindowUpdateResumesQueuedData) {
     }
     EXPECT_EQ(data_bytes, 100u);
 
-    harness.feed(make_window_update(1, 200));
+    harness.feed(make_window_update(1, 200_B));
     frames = harness.take_frames();
     data_bytes = 0;
     bool saw_end_stream = false;
@@ -1195,7 +1276,7 @@ TEST(Http2ConnectionStandards, WindowUpdateZeroOnConnectionSendsGoaway) {
     harness.feed_handshake();
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_window_update(0, 0));
+    harness.feed(make_window_update(0, 0_B));
 
     const auto frames = harness.take_frames();
     http2_error error = http2_error::no_error;
@@ -1382,6 +1463,8 @@ TEST(GrpcStandards, CompressedFlagWithoutEncodingRejected) {
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::internal);
 
     request.set_header("grpc-encoding", "gzip");
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::ok);
+    request.set_header("grpc-encoding", "br");
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
 
     message.compressed = false;

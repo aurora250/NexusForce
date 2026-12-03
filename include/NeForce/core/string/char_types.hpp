@@ -284,17 +284,6 @@ NEFORCE_CONST_FUNCTION constexpr bool is_alpha_or_digit(const CharT c) noexcept 
 }
 
 /**
- * @brief 检查字符是否为数字或字母
- * @tparam CharT 字符类型
- * @param c 要检查的字符
- * @return 如果字符是数字或字母则返回true，否则返回false
- */
-template <typename CharT>
-NEFORCE_CONST_FUNCTION constexpr bool is_digit_or_alpha(const CharT c) noexcept {
-    return _NEFORCE is_digit(c) || _NEFORCE is_alpha(c);
-}
-
-/**
  * @brief 检查字符是否为单词
  * @tparam CharT 字符类型
  * @param c 要检查的字符
@@ -304,11 +293,7 @@ NEFORCE_CONST_FUNCTION constexpr bool is_digit_or_alpha(const CharT c) noexcept 
  */
 template <typename CharT>
 NEFORCE_CONST_FUNCTION constexpr bool is_word(const CharT c) noexcept {
-    static_assert(is_character_v<CharT>, "character required");
     const auto uc = static_cast<make_unsigned_t<CharT>>(c);
-    if (uc > 127) {
-        return false;
-    }
     return is_alpha_or_digit(c) || uc == '_';
 }
 

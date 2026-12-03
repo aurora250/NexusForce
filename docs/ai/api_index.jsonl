@@ -47,6 +47,7 @@
 {"name": "NEFORCE_ERROR_BUILD_DERIVED_CLASS", "kind": "macro", "ns": "neforce", "header": "NeForce/core/exception/exception.hpp", "brief": "构建可派生的异常类宏"}
 {"name": "NEFORCE_ERROR_BUILD_FINAL_CLASS", "kind": "macro", "ns": "neforce", "header": "NeForce/core/exception/exception.hpp", "brief": "构建最终异常类宏"}
 {"name": "NEFORCE_ERROR_BUILD_NETWORK_CLASS", "kind": "macro", "ns": "neforce", "header": "NeForce/network/util/network_exception.hpp", "brief": "构建网络异常类宏"}
+{"name": "NEFORCE_ERROR_BUILD_NETWORK_CLASS", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "由 smtp_client.hpp 定义的 SMTP 投递消息"}
 {"name": "NEFORCE_ERROR_BUILD_SYSTEM_CLASS", "kind": "macro", "ns": "neforce", "header": "NeForce/core/exception/system_exception.hpp", "brief": ""}
 {"name": "NEFORCE_FUTEX_HAS_ADVANCED", "kind": "macro", "ns": "neforce", "header": "NeForce/core/sync/futex.hpp", "brief": ""}
 {"name": "NEFORCE_GET_LOGGER", "kind": "macro", "ns": "neforce", "header": "NeForce/logging/logger.hpp", "brief": "创建或获取命名 Logger"}
@@ -523,6 +524,7 @@
 {"name": "buffer_chain::segment", "kind": "struct", "ns": "neforce", "header": "NeForce/core/container/buffer_chain.hpp", "brief": ""}
 {"name": "build_content_range", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/http_range.hpp", "brief": "构建 Content-Range 头部值"}
 {"name": "build_cursor_shape", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/terminal_protocol.hpp", "brief": "构造光标形状序列"}
+{"name": "build_dmarc_aggregate_report_xml", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "构造 DMARC 聚合报告 XML"}
 {"name": "build_focus_events", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/terminal_protocol.hpp", "brief": "构造启用/禁用焦点事件的序列"}
 {"name": "build_forward_request", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/reverse_proxy.hpp", "brief": ""}
 {"name": "build_forward_response", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/reverse_proxy.hpp", "brief": ""}
@@ -735,6 +737,7 @@
 {"name": "compressed_pair", "kind": "function", "ns": "neforce", "header": "NeForce/core/utility/compressed_pair.hpp", "brief": ""}
 {"name": "compressed_pair< IfEmpty, T, false >", "kind": "struct", "ns": "neforce", "header": "NeForce/core/utility/compressed_pair.hpp", "brief": "压缩对特化，未启用EBCO优化"}
 {"name": "compute_layout", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/layout.hpp", "brief": "Flexbox 布局计算"}
+{"name": "compute_websocket_accept", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/websocket_client.hpp", "brief": "计算 RFC 6455 §4.2.2 定义的 Sec-WebSocket-Accept 值"}
 {"name": "concat_adaptor", "kind": "struct", "ns": "neforce::ranges::views", "header": "NeForce/core/iterator/ranges/views.hpp", "brief": "concat 适配器，绑定第二个范围得到闭包或直接拼接两个范围"}
 {"name": "concat_adaptor_closure", "kind": "struct", "ns": "neforce::ranges::views", "header": "NeForce/core/iterator/ranges/views.hpp", "brief": "concat 适配器闭包，持有第二个范围"}
 {"name": "concat_iterator", "kind": "struct", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/concat_view.hpp", "brief": "顺序拼接两个范围后的迭代器"}
@@ -821,6 +824,11 @@
 {"name": "cv_status", "kind": "enum", "ns": "neforce", "header": "NeForce/core/sync/condition_variable.hpp", "brief": "条件变量等待状态"}
 {"name": "daemon", "kind": "class", "ns": "neforce", "header": "NeForce/core/system/daemon.hpp", "brief": "守护进程"}
 {"name": "daemon_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/core/system/daemon.hpp", "brief": "守护进程操作异常"}
+{"name": "dane_checker", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "DANE TLSA 证书检查器"}
+{"name": "dane_policy", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "DANE 校验结果"}
+{"name": "dane_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "DANE TLSA 校验结果状态"}
+{"name": "dane_tlsa_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "DANE TLSA 原始 RDATA 查询回调"}
+{"name": "dane_tlsa_record", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "一条解析后的 TLSA 记录（RFC 6698 §2.1）"}
 {"name": "darken", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/theme.hpp", "brief": "向黑色插值"}
 {"name": "data", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取容器的底层数据指针"}
 {"name": "data", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取const容器的const底层数据指针"}
@@ -850,6 +858,7 @@
 {"name": "declval", "kind": "function", "ns": "neforce", "header": "NeForce/core/typeinfo/type_traits.hpp", "brief": "获取类型的右值引用，仅用于非求值上下文"}
 {"name": "declvoid", "kind": "function", "ns": "neforce", "header": "NeForce/core/typeinfo/type_traits.hpp", "brief": "将类型映射为void，仅用于非求值上下文"}
 {"name": "decode_png", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/image.hpp", "brief": "解码 PNG 图像"}
+{"name": "decode_rfc2047", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "解码 RFC 2047 encoded-word"}
 {"name": "decorator", "kind": "typedef", "ns": "neforce::tui", "header": "NeForce/tui/dom/element.hpp", "brief": "元素装饰器"}
 {"name": "default_construct_tag", "kind": "struct", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": "默认构造标签"}
 {"name": "default_deleter", "kind": "struct", "ns": "neforce", "header": "NeForce/core/utility/deleter.hpp", "brief": "默认删除器"}
@@ -867,6 +876,7 @@
 {"name": "descending_order", "kind": "struct", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/order_by_view.hpp", "brief": "反序比较器适配器"}
 {"name": "deserialize_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/core/serialize/serialize_exception.hpp", "brief": "反序列化异常"}
 {"name": "destination", "kind": "function", "ns": "neforce::md_inline", "header": "NeForce/core/file/md/markdown_value.hpp", "brief": "链接地址"}
+{"name": "destination_unreachable_code", "kind": "enum", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Destination Unreachable 的 Code"}
 {"name": "destroy", "kind": "function", "ns": "neforce", "header": "NeForce/core/memory/construct.hpp", "brief": "销毁单个对象"}
 {"name": "destroy", "kind": "function", "ns": "neforce", "header": "NeForce/core/memory/construct.hpp", "brief": "销毁迭代器范围内的对象序列"}
 {"name": "detach", "kind": "function", "ns": "neforce", "header": "NeForce/core/async/coroutine/task.hpp", "brief": "放弃任务所有权"}
@@ -897,36 +907,62 @@
 {"name": "divides", "kind": "struct", "ns": "neforce", "header": "NeForce/core/functional/functor.hpp", "brief": "除法运算仿函数"}
 {"name": "divides< void >", "kind": "struct", "ns": "neforce", "header": "NeForce/core/functional/functor.hpp", "brief": "divides的void特化，支持透明操作"}
 {"name": "divmod128", "kind": "function", "ns": "neforce::uint128_t", "header": "NeForce/core/numeric/int128.hpp", "brief": "128位除法辅助函数"}
+{"name": "dkim_canonicalization", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 规范化算法"}
 {"name": "dkim_key_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 公钥记录查询回调"}
 {"name": "dkim_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 验证结果"}
-{"name": "dkim_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 验证结果状态（RFC 6376 §3.9）"}
-{"name": "dkim_verifier", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM（RFC 6376）验证器"}
-{"name": "dmarc_alignment_mode", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 对齐模式（adkim/aspf）"}
+{"name": "dkim_signer", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 签名器"}
+{"name": "dkim_signing_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 签名选项"}
+{"name": "dkim_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 验证结果状态"}
+{"name": "dkim_verifier", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DKIM 验证器"}
+{"name": "dmarc_aggregate_report", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 聚合反馈报告（RFC 7489 §7.2 / 附录 C）"}
+{"name": "dmarc_alignment_mode", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 对齐模式"}
 {"name": "dmarc_evaluator", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC（RFC 7489）评估器"}
-{"name": "dmarc_policy", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 处置策略（RFC 7489 §6.3）"}
+{"name": "dmarc_fo_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC fo= 失败报告选项（RFC 7489 §6.4）"}
+{"name": "dmarc_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 评估选项"}
+{"name": "dmarc_policy", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 处置策略"}
 {"name": "dmarc_record_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 记录查询回调"}
+{"name": "dmarc_report_dkim_auth", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 聚合报告中的 DKIM 认证结果"}
+{"name": "dmarc_report_record", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 聚合报告中的单条消息聚合记录"}
+{"name": "dmarc_report_spf_auth", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 聚合报告中的 SPF 认证结果"}
 {"name": "dmarc_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "DMARC 评估结果"}
-{"name": "dns_class", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS查询类枚举"}
-{"name": "dns_edns_option", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "EDNS0 选项（RFC 6891 §6.1.2）"}
+{"name": "dns_cache", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_cache.hpp", "brief": "DNS 查询结果缓存"}
+{"name": "dns_cache_config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_cache.hpp", "brief": "DNS 缓存配置"}
+{"name": "dns_cache_stats", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_cache.hpp", "brief": "DNS 缓存统计计数"}
+{"name": "dns_class", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS 查询类枚举"}
+{"name": "dns_edns_option", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "EDNS0 选项"}
+{"name": "dns_endpoint", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_resolver.hpp", "brief": "DNS 解析得到的地址与端口"}
 {"name": "dns_exception", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS异常类"}
 {"name": "dns_header", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS消息头部结构"}
-{"name": "dns_opcode", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS操作码枚举"}
+{"name": "dns_message", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "可读写的 DNS 报文"}
+{"name": "dns_opcode", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS 操作码枚举"}
+{"name": "dns_parse_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS 消息解析选项"}
 {"name": "dns_query_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS查询结果结构"}
+{"name": "dns_question", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS 问题段条目"}
 {"name": "dns_record", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS资源记录结构"}
 {"name": "dns_resolver", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_resolver.hpp", "brief": "DNS 解析器"}
 {"name": "dns_resolver::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_resolver.hpp", "brief": "DNS客户端配置"}
-{"name": "dns_response", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS响应码枚举"}
+{"name": "dns_response", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS 响应码枚举"}
+{"name": "dns_section", "kind": "enum", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS 消息段标识"}
+{"name": "dns_server", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_server_pool.hpp", "brief": "DNS 上游服务器及其健康状态"}
+{"name": "dns_server_pool", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_server_pool.hpp", "brief": "DNS 上游服务器池"}
+{"name": "dns_server_pool::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_server_pool.hpp", "brief": "服务器池配置"}
 {"name": "dns_soa_record", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS SOA（Start of Authority）资源记录"}
 {"name": "dns_srv_record", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "DNS SRV资源记录"}
+{"name": "dns_system_config", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_system_config.hpp", "brief": "系统 DNS 配置"}
+{"name": "dns_trust_anchor_store", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "信任锚状态机"}
+{"name": "dns_update", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_update.hpp", "brief": "RFC 2136 动态更新请求构造器"}
+{"name": "dns_update_client", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_update.hpp", "brief": "RFC 2136 UPDATE / RFC 1996 NOTIFY 传输客户端"}
+{"name": "dns_update_client::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_update.hpp", "brief": "客户端配置"}
+{"name": "dns_update_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_update.hpp", "brief": "动态更新/NOTIFY 响应"}
 {"name": "dns_zone_transfer", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dns_zone_transfer.hpp", "brief": "DNS 区域传输客户端"}
 {"name": "dns_zone_transfer::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_zone_transfer.hpp", "brief": "区域传输配置"}
 {"name": "dns_zone_transfer::result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dns_zone_transfer.hpp", "brief": "区域传输结果"}
-{"name": "dnssec_dnskey", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "解析后的 DNSKEY 记录（RFC 4034 §2.1）"}
-{"name": "dnssec_ds", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "解析后的 DS 记录（RFC 4034 §5.1）"}
+{"name": "dnssec_dnskey", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "解析后的 DNSKEY 记录="}
+{"name": "dnssec_ds", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "解析后的 DS 记录"}
 {"name": "dnssec_fetch", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "DNSSEC 辅助查询回调"}
-{"name": "dnssec_rrsig", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "解析后的 RRSIG 记录（RFC 4034 §3.1）"}
+{"name": "dnssec_rrsig", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "解析后的 RRSIG 记录"}
 {"name": "dnssec_validation", "kind": "struct", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "DNSSEC 验证结论"}
-{"name": "dnssec_validator", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "本地 DNSSEC 验证器"}
+{"name": "dnssec_validator", "kind": "class", "ns": "neforce", "header": "NeForce/network/dns/dnssec.hpp", "brief": "DNSSEC 验证器"}
 {"name": "drop_adaptor", "kind": "struct", "ns": "neforce::ranges::views", "header": "NeForce/core/iterator/ranges/views.hpp", "brief": "drop 适配器，绑定计数得到闭包或直接跳过范围前段"}
 {"name": "drop_adaptor_closure", "kind": "struct", "ns": "neforce::ranges::views", "header": "NeForce/core/iterator/ranges/views.hpp", "brief": "drop 适配器闭包，持有要丢弃的元素个数"}
 {"name": "drop_view", "kind": "class", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/drop_view.hpp", "brief": "丢弃前若干个元素的 view"}
@@ -966,6 +1002,8 @@
 {"name": "encode_frame", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/websocket.hpp", "brief": ""}
 {"name": "encode_iterm2", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/image.hpp", "brief": "编码 iTerm2 内联图像命令"}
 {"name": "encode_kitty", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/image.hpp", "brief": "编码 Kitty 图形协议命令"}
+{"name": "encode_rfc2047", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "将文本编码为 RFC 2047 encoded-word"}
+{"name": "encode_rfc2231", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "将文本编码为 RFC 2231 扩展参数值"}
 {"name": "encode_sixel", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/image.hpp", "brief": "编码 DEC sixel 图像"}
 {"name": "end", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取容器的结束迭代器"}
 {"name": "end", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取const容器的结束迭代器"}
@@ -1011,8 +1049,6 @@
 {"name": "escape", "kind": "function", "ns": "neforce", "header": "NeForce/core/string/string.hpp", "brief": "转义字符串视图中的特殊字符"}
 {"name": "escape", "kind": "function", "ns": "neforce", "header": "NeForce/core/string/string.hpp", "brief": "转义字符串中的特殊字符"}
 {"name": "escape", "kind": "function", "ns": "neforce", "header": "NeForce/core/string/string.hpp", "brief": "转义C风格字符串中的特殊字符"}
-{"name": "evaluate_dmarc", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "评估 DMARC（默认 DNS 解析）"}
-{"name": "evaluate_dmarc", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "评估 DMARC（自定义记录回调）"}
 {"name": "event_dispatcher", "kind": "class", "ns": "neforce::tui", "header": "NeForce/tui/event_dispatcher.hpp", "brief": "事件分发器"}
 {"name": "exa", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/numeric/ratio.hpp", "brief": "艾（10^18）"}
 {"name": "exact_arg_construct_tag", "kind": "struct", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": "精确参数构造标签"}
@@ -1129,6 +1165,7 @@
 {"name": "fnv_hash_string64", "kind": "function", "ns": "neforce", "header": "NeForce/core/hash/fnv.hpp", "brief": "字符串类型的 FNV 64位 哈希"}
 {"name": "focus_event", "kind": "struct", "ns": "neforce::tui", "header": "NeForce/tui/events.hpp", "brief": "终端焦点事件"}
 {"name": "focus_manager", "kind": "class", "ns": "neforce::tui", "header": "NeForce/tui/focus_manager.hpp", "brief": "焦点管理器"}
+{"name": "fold_header", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "按 RFC 5322 折行一个头部字段"}
 {"name": "for_each", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/shift.hpp", "brief": "对范围元素应用函数"}
 {"name": "for_each_n", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/shift.hpp", "brief": "对指定数量的元素应用函数"}
 {"name": "format", "kind": "function", "ns": "neforce", "header": "NeForce/core/string/format.hpp", "brief": "格式化字符串"}
@@ -1263,10 +1300,19 @@
 {"name": "group_by_self_adaptor_closure", "kind": "struct", "ns": "neforce::ranges::views", "header": "NeForce/core/iterator/ranges/views.hpp", "brief": "按元素自身分组的适配器闭包"}
 {"name": "group_by_view", "kind": "class", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/group_by_view.hpp", "brief": "按键分组的视图"}
 {"name": "grouping", "kind": "class", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/group_by_view.hpp", "brief": "分组结果"}
+{"name": "grpc_auth_interceptor", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "认证拦截器示例"}
+{"name": "grpc_bidi_handler", "kind": "typedef", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC 双向流消息回调"}
+{"name": "grpc_bidi_session", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC 双向流会话（服务端）"}
+{"name": "grpc_compression", "kind": "enum", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC 消息压缩算法"}
+{"name": "grpc_exception", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "携带 gRPC 状态码的异常"}
 {"name": "grpc_framer", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC消息帧编解码器"}
 {"name": "grpc_handler", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC服务处理器基类"}
+{"name": "grpc_interceptor_chain", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC 拦截器链"}
+{"name": "grpc_logging_interceptor", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "日志拦截器示例"}
 {"name": "grpc_message", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC 消息帧"}
+{"name": "grpc_metrics_interceptor", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "指标拦截器示例"}
 {"name": "grpc_status", "kind": "enum", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC 状态码"}
+{"name": "grpc_stream_settings", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "服务端流式调用的压缩协商与拦截器配置"}
 {"name": "grpc_stream_writer", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/grpc.hpp", "brief": "gRPC over HTTP/2 服务端流写入器"}
 {"name": "handle", "kind": "function", "ns": "neforce::this_thread", "header": "NeForce/core/thread/thread.hpp", "brief": "获取当前线程句柄"}
 {"name": "has_ambiguous_request_framing", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/reverse_proxy.hpp", "brief": ""}
@@ -1305,6 +1351,7 @@
 {"name": "highlighter", "kind": "class", "ns": "neforce::tui", "header": "NeForce/tui/dom/highlight.hpp", "brief": "语言高亮器"}
 {"name": "highlighter_count", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/highlight.hpp", "brief": "支持的语言数量"}
 {"name": "highlighter_language", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/highlight.hpp", "brief": "按索引获取支持的语言名"}
+{"name": "hinfo", "kind": "struct", "ns": "neforce::records", "header": "NeForce/network/dns/dns_message.hpp", "brief": "HINFO 记录内容（RFC 1035 §3.3.2）"}
 {"name": "hit_test_at", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/renderer.hpp", "brief": "命中测试"}
 {"name": "hkdf_sha256", "kind": "function", "ns": "neforce", "header": "NeForce/core/kdf/hkdf.hpp", "brief": "HKDF-SHA256 派生便捷函数"}
 {"name": "hkdf_sha512", "kind": "function", "ns": "neforce", "header": "NeForce/core/kdf/hkdf.hpp", "brief": "HKDF-SHA512 派生便捷函数"}
@@ -1317,6 +1364,8 @@
 {"name": "hpack_error", "kind": "enum", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "HPACK 解码错误类型（RFC 7541 §5、§6）"}
 {"name": "hpack_header_field", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "HPACK 头部字段"}
 {"name": "hscroll_indicator", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/scroll_indicator.hpp", "brief": "创建水平滚动指示器"}
+{"name": "http2_client", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/http2_client.hpp", "brief": "HTTP/2 客户端"}
+{"name": "http2_client_response", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_client.hpp", "brief": "HTTP/2 客户端响应"}
 {"name": "http2_connection", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/http2_connection.hpp", "brief": "HTTP/2 连接管理器"}
 {"name": "http2_continuation_frame", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "CONTINUATION 帧（RFC 7540 §6.10）"}
 {"name": "http2_data_frame", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "DATA 帧（RFC 7540 §6.1）"}
@@ -1332,6 +1381,7 @@
 {"name": "http2_headers_payload", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "剥离 PADDED 与 PRIORITY 字段后的 HEADERS 负载"}
 {"name": "http2_ping_frame", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "PING 帧（RFC 7540 §6.7）"}
 {"name": "http2_priority", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "流优先级信息（RFC 7540 §5.3）"}
+{"name": "http2_priority_tree", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "HTTP/2 流优先级依赖树（RFC 7540 §5.3）"}
 {"name": "http2_push_promise_frame", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "PUSH_PROMISE 帧（RFC 7540 §6.6）"}
 {"name": "http2_request_head_info", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "请求头部中与消息体定界相关的信息"}
 {"name": "http2_rst_stream_frame", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http2_protocol.hpp", "brief": "RST_STREAM 帧（RFC 7540 §6.4）"}
@@ -1358,6 +1408,7 @@
 {"name": "http_filter_chain", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/http_filter.hpp", "brief": "HTTP过滤器链"}
 {"name": "http_key", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http_constants.hpp", "brief": ""}
 {"name": "http_method", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http_constants.hpp", "brief": "HTTP方法定义"}
+{"name": "http_push_handler", "kind": "typedef", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "HTTP/2 服务端推送处理器"}
 {"name": "http_request", "kind": "typedef", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "HTTP请求类型别名"}
 {"name": "http_response", "kind": "typedef", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "HTTP响应类型别名"}
 {"name": "http_router", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/http_router.hpp", "brief": "HTTP路由器类"}
@@ -1371,10 +1422,24 @@
 {"name": "iarithmetic", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/inumeric.hpp", "brief": "算术运算接口基类"}
 {"name": "ibinary", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/inumeric.hpp", "brief": "位运算接口基类"}
 {"name": "icharacter", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/icharacter.hpp", "brief": "字符类型接口"}
-{"name": "icmp_header", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp_socket.hpp", "brief": "ICMP头部结构定义"}
-{"name": "icmp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/icmp_socket.hpp", "brief": "ICMP Socket类"}
-{"name": "icmp_socket::ping_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp_socket.hpp", "brief": "Ping操作结果"}
-{"name": "icmp_socket::traceroute_hop", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp_socket.hpp", "brief": "Traceroute跳点信息"}
+{"name": "icmp_address_mask", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Address Mask Request/Reply 的可变部分"}
+{"name": "icmp_destination_unreachable", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Destination Unreachable 的可变部分"}
+{"name": "icmp_echo", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Echo Request/Reply 的可变部分"}
+{"name": "icmp_error", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "ICMP 错误详情"}
+{"name": "icmp_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "ICMP 报文或 Socket 操作异常"}
+{"name": "icmp_extension", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "RFC 4884 多部分消息扩展"}
+{"name": "icmp_extension_object", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "RFC 4884 扩展对象"}
+{"name": "icmp_header", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Echo/Timestamp 类 ICMP 的 8 字节头"}
+{"name": "icmp_message", "kind": "class", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "一条完整 ICMPv4 报文"}
+{"name": "icmp_packet", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "解析后的 IPv4 + ICMP 数据包"}
+{"name": "icmp_parameter_problem", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Parameter Problem 的可变部分"}
+{"name": "icmp_ping", "kind": "class", "ns": "neforce", "header": "NeForce/network/icmp/icmp_ping.hpp", "brief": "Ping 引擎"}
+{"name": "icmp_redirect", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Redirect 的可变部分"}
+{"name": "icmp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/icmp/icmp_socket.hpp", "brief": "IPv4 ICMP 原始 Socket"}
+{"name": "icmp_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "一次 ICMP 探测的结果状态"}
+{"name": "icmp_time_exceeded", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Time Exceeded 的可变部分"}
+{"name": "icmp_timestamp", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Timestamp Request/Reply 的可变部分"}
+{"name": "icmp_traceroute", "kind": "class", "ns": "neforce", "header": "NeForce/network/icmp/icmp_traceroute.hpp", "brief": "Traceroute 引擎"}
 {"name": "icollector", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/icollector.hpp", "brief": "集合器接口模板"}
 {"name": "icommon", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/icommon.hpp", "brief": "通用接口，同时具备可比较和可哈希功能"}
 {"name": "icomparable", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/icommon.hpp", "brief": "可比较对象接口模板"}
@@ -1448,6 +1513,7 @@
 {"name": "integer8", "kind": "struct", "ns": "neforce", "header": "NeForce/core/utility/packages.hpp", "brief": "8位整数包装类"}
 {"name": "integer_sequence", "kind": "struct", "ns": "neforce", "header": "NeForce/core/utility/integer_sequence.hpp", "brief": "编译时整数序列容器"}
 {"name": "integral_constant", "kind": "struct", "ns": "neforce", "header": "NeForce/core/typeinfo/type_traits.hpp", "brief": "整数常量包装器"}
+{"name": "internet_checksum", "kind": "function", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "计算 Internet 校验和"}
 {"name": "intmax_t", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": "最大有符号整数类型"}
 {"name": "intptr_t", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": ""}
 {"name": "introspective_sort", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/sort.hpp", "brief": "内省排序"}
@@ -1473,7 +1539,7 @@
 {"name": "iovec", "kind": "struct", "ns": "neforce", "header": "NeForce/core/container/buffer_chain.hpp", "brief": ""}
 {"name": "ip_address", "kind": "class", "ns": "neforce", "header": "NeForce/network/util/ip_address.hpp", "brief": "IP地址封装类"}
 {"name": "ip_family", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/util/ip_address.hpp", "brief": "网络地址族类型枚举"}
-{"name": "ip_header", "kind": "struct", "ns": "neforce", "header": "NeForce/network/ip_socket.hpp", "brief": "IPv4头部结构定义"}
+{"name": "ip_header", "kind": "struct", "ns": "neforce", "header": "NeForce/network/ip_socket.hpp", "brief": "IPv4 头部结构定义"}
 {"name": "ip_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/ip_socket.hpp", "brief": "IP 协议族 Socket 基类"}
 {"name": "ipackage", "kind": "struct", "ns": "neforce", "header": "NeForce/core/interface/ipackage.hpp", "brief": "基础数值包装接口"}
 {"name": "iplugin", "kind": "struct", "ns": "neforce", "header": "NeForce/plugin/iplugin.hpp", "brief": "插件接口基类"}
@@ -1997,6 +2063,15 @@
 {"name": "move_constructible", "kind": "concept", "ns": "neforce", "header": "NeForce/core/typeinfo/concepts.hpp", "brief": "检查类型是否可移动构造"}
 {"name": "move_if_noexcept", "kind": "function", "ns": "neforce", "header": "NeForce/core/typeinfo/type_traits.hpp", "brief": "在安全的情况下执行移动操作"}
 {"name": "move_iterator", "kind": "class", "ns": "neforce", "header": "NeForce/core/iterator/move_iterator.hpp", "brief": ""}
+{"name": "mta_sts_http_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "MTA-STS 策略 HTTP 抓取回调"}
+{"name": "mta_sts_http_response", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "注入式 HTTP 抓取结果"}
+{"name": "mta_sts_mode", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "MTA-STS 策略模式（RFC 8461 §3.2）"}
+{"name": "mta_sts_policy", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "已解析的 MTA-STS 策略"}
+{"name": "mta_sts_resolver", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "MTA-STS 策略解析器与内存缓存"}
+{"name": "mta_sts_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "MTA-STS 策略抓取结果"}
+{"name": "mta_sts_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "MTA-STS 策略抓取结果状态"}
+{"name": "mta_sts_txt_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "MTA-STS TXT 记录查询回调"}
+{"name": "mta_sts_txt_record", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "_mta-sts.<domain> TXT 记录中的版本与策略标识"}
 {"name": "mulhi_i16", "kind": "function", "ns": "neforce::simd", "header": "NeForce/core/simd/scalar/arithmetic.hpp", "brief": "8 路 16-bit 有符号整数乘法（取高半部分）"}
 {"name": "mulhi_i16_block", "kind": "function", "ns": "neforce::simd", "header": "NeForce/core/simd/scalar/block.hpp", "brief": "批量16-bit 有符号整数乘法（取高半部分）"}
 {"name": "mullo_i16", "kind": "function", "ns": "neforce::simd", "header": "NeForce/core/simd/scalar/arithmetic.hpp", "brief": "8 路 16-bit 整数乘法（取低半部分）"}
@@ -2065,6 +2140,8 @@
 {"name": "nothrow_t", "kind": "struct", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": "不抛出错误标签类型"}
 {"name": "notification", "kind": "class", "ns": "neforce", "header": "NeForce/core/sync/notification.hpp", "brief": "一次性通知类"}
 {"name": "notify_method", "kind": "enum", "ns": "neforce::tui", "header": "NeForce/tui/terminal_protocol.hpp", "brief": "通知方式"}
+{"name": "nsec3", "kind": "struct", "ns": "neforce::records", "header": "NeForce/network/dns/dns_message.hpp", "brief": "NSEC3 记录内容（RFC 5155 §3.2）"}
+{"name": "nsec3param", "kind": "struct", "ns": "neforce::records", "header": "NeForce/network/dns/dns_message.hpp", "brief": "NSEC3PARAM 记录内容（RFC 5155 §4.2）"}
 {"name": "nshot_t", "kind": "enum", "ns": "neforce", "header": "NeForce/core/functional/signals.hpp", "brief": "多次连接标签"}
 {"name": "nth_element", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/sort.hpp", "brief": "第n个元素选择"}
 {"name": "nth_element", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/sort.hpp", "brief": "第n个元素选择"}
@@ -2421,6 +2498,7 @@
 {"name": "paragraph", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/paragraph.hpp", "brief": "创建居左对齐段落"}
 {"name": "paragraph_align_center", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/paragraph.hpp", "brief": "创建居中对齐段落"}
 {"name": "paragraph_align_right", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/paragraph.hpp", "brief": "创建居右对齐段落"}
+{"name": "parameter_problem_code", "kind": "enum", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Parameter Problem 的 Code"}
 {"name": "parity", "kind": "function", "ns": "neforce", "header": "NeForce/core/memory/bit.hpp", "brief": "计算整数的奇偶性"}
 {"name": "parity32", "kind": "function", "ns": "neforce", "header": "NeForce/core/memory/bit.hpp", "brief": "计算32位整数的奇偶性"}
 {"name": "parity64", "kind": "function", "ns": "neforce", "header": "NeForce/core/memory/bit.hpp", "brief": "计算64位整数的奇偶性"}
@@ -2453,12 +2531,17 @@
 {"name": "percent_decode", "kind": "function", "ns": "neforce", "header": "NeForce/core/encoding/percent.hpp", "brief": "百分号解码便捷函数"}
 {"name": "percent_encode", "kind": "function", "ns": "neforce", "header": "NeForce/core/encoding/percent.hpp", "brief": "百分号编码便捷函数"}
 {"name": "percent_encode_form", "kind": "function", "ns": "neforce", "header": "NeForce/core/encoding/percent.hpp", "brief": "表单编码便捷函数"}
+{"name": "permits", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_transport_policy.hpp", "brief": "判断 MX 主机是否被 MTA-STS 策略允许"}
 {"name": "peta", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/numeric/ratio.hpp", "brief": "拍（10^15）"}
 {"name": "pgsql_connect", "kind": "class", "ns": "neforce", "header": "NeForce/db/pgsql/pgsql_connect.hpp", "brief": "PostgreSQL数据库连接类"}
 {"name": "pgsql_factory", "kind": "class", "ns": "neforce", "header": "NeForce/db/pgsql/pgsql_connect.hpp", "brief": "PostgreSQL连接工厂类"}
 {"name": "pgsql_prepared_statement", "kind": "class", "ns": "neforce", "header": "NeForce/db/pgsql/pgsql_prepared_statement.hpp", "brief": "PostgreSQL预处理语句类"}
 {"name": "pgsql_tb_result", "kind": "class", "ns": "neforce", "header": "NeForce/db/pgsql/pgsql_result.hpp", "brief": "PostgreSQL查询结果集类"}
 {"name": "pico", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/numeric/ratio.hpp", "brief": "皮（10^-12）"}
+{"name": "ping_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "Ping 配置"}
+{"name": "ping_report", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "Ping 多次探测结果"}
+{"name": "ping_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "单次 Ping 结果"}
+{"name": "ping_statistics", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "Ping 汇总统计"}
 {"name": "pipe", "kind": "class", "ns": "neforce", "header": "NeForce/core/system/pipe.hpp", "brief": "匿名管道类"}
 {"name": "pipe_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/core/system/pipe.hpp", "brief": "管道操作异常"}
 {"name": "placeholder", "kind": "struct", "ns": "neforce", "header": "NeForce/core/functional/bind.hpp", "brief": "占位符类型"}
@@ -2528,6 +2611,7 @@
 {"name": "ptrdiff_t", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": ""}
 {"name": "pty", "kind": "class", "ns": "neforce", "header": "NeForce/core/system/pty.hpp", "brief": "伪终端会话"}
 {"name": "pty_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/core/system/pty.hpp", "brief": "伪终端操作失败"}
+{"name": "public_suffix_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "公共后缀列表查询回调"}
 {"name": "push_heap", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/heap.hpp", "brief": "向堆中插入元素"}
 {"name": "push_heap", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/heap.hpp", "brief": "向堆中插入元素"}
 {"name": "push_leonardo_heap", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/leonardo_heap.hpp", "brief": "向莱昂纳多堆中推入元素"}
@@ -2536,6 +2620,8 @@
 {"name": "quick_exit", "kind": "function", "ns": "neforce", "header": "NeForce/core/exception/terminate.hpp", "brief": "快速退出程序"}
 {"name": "quick_sort", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/sort.hpp", "brief": "快速排序"}
 {"name": "quick_sort", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/sort.hpp", "brief": "快速排序"}
+{"name": "quote_printable_decode", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "解码 quoted-printable 文本"}
+{"name": "quote_printable_encode", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "使用 quoted-printable 编码正文"}
 {"name": "radian2angular", "kind": "function", "ns": "neforce", "header": "NeForce/core/numeric/math.hpp", "brief": "弧度转角度"}
 {"name": "radiobox", "kind": "function", "ns": "neforce::tui::components", "header": "NeForce/tui/component/radiobox.hpp", "brief": "创建单选按钮组"}
 {"name": "radiobox_option", "kind": "struct", "ns": "neforce::tui::components", "header": "NeForce/tui/component/radiobox.hpp", "brief": "单选按钮组配置"}
@@ -2589,6 +2675,7 @@
 {"name": "reconciler", "kind": "class", "ns": "neforce::tui", "header": "NeForce/tui/reconciler.hpp", "brief": "差分渲染引擎"}
 {"name": "recorder", "kind": "class", "ns": "neforce::tui", "header": "NeForce/tui/recorder.hpp", "brief": "会话录制器"}
 {"name": "recursive_mutex", "kind": "class", "ns": "neforce", "header": "NeForce/core/sync/mutex.hpp", "brief": "递归互斥锁"}
+{"name": "redirect_code", "kind": "enum", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Redirect 的 Code"}
 {"name": "redis_connect", "kind": "struct", "ns": "neforce", "header": "NeForce/db/redis/redis_connect.hpp", "brief": "Redis数据库连接类"}
 {"name": "redis_factory", "kind": "class", "ns": "neforce", "header": "NeForce/db/redis/redis_connect.hpp", "brief": "Redis连接工厂类"}
 {"name": "redis_result", "kind": "struct", "ns": "neforce", "header": "NeForce/db/redis/redis_result.hpp", "brief": "Redis结果集类"}
@@ -2772,6 +2859,7 @@
 {"name": "serial_executor", "kind": "class", "ns": "neforce", "header": "NeForce/core/async/execution/serial_executor.hpp", "brief": "串行执行器"}
 {"name": "serialize_context", "kind": "struct", "ns": "neforce::serialize", "header": "NeForce/core/serialize/serializer_base.hpp", "brief": "序列化上下文"}
 {"name": "serialize_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/core/serialize/serialize_exception.hpp", "brief": "序列化异常"}
+{"name": "serialize_record", "kind": "function", "ns": "neforce", "header": "NeForce/network/dns/dns_message.hpp", "brief": "序列化一条资源记录的便捷函数（不压缩域名）"}
 {"name": "session_store", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/session_store.hpp", "brief": "会话存储抽象接口"}
 {"name": "set", "kind": "class", "ns": "neforce", "header": "NeForce/core/container/set.hpp", "brief": "集合容器"}
 {"name": "set", "kind": "function", "ns": "neforce", "header": "NeForce/core/container/set.hpp", "brief": ""}
@@ -2826,7 +2914,9 @@
 {"name": "shuffle", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/shuffle.hpp", "brief": "随机重排序列"}
 {"name": "shuffle", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/shuffle.hpp", "brief": "随机重排序列（使用自定义随机数生成器）"}
 {"name": "shuffle_bytes", "kind": "function", "ns": "neforce::simd", "header": "NeForce/core/simd/scalar/bytes.hpp", "brief": "按索引表逐字节重排向量"}
+{"name": "sig", "kind": "struct", "ns": "neforce::records", "header": "NeForce/network/dns/dns_message.hpp", "brief": "SIG/RRSIG 记录的基本字段（RFC 4034 §3）"}
 {"name": "sign", "kind": "function", "ns": "neforce", "header": "NeForce/core/numeric/math.hpp", "brief": "获取数值的符号"}
+{"name": "sign_dkim", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "使用 PEM 私钥为邮件签名"}
 {"name": "signal", "kind": "struct", "ns": "neforce", "header": "NeForce/core/functional/signals.hpp", "brief": "信号类"}
 {"name": "signal_base", "kind": "class", "ns": "neforce", "header": "NeForce/core/functional/signals.hpp", "brief": "信号类型擦除基类"}
 {"name": "signal_blocker", "kind": "class", "ns": "neforce", "header": "NeForce/core/functional/signals.hpp", "brief": "信号阻塞器"}
@@ -2858,26 +2948,36 @@
 {"name": "sliding_view", "kind": "class", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/sliding_view.hpp", "brief": "滑动窗口视图"}
 {"name": "sliding_view", "kind": "function", "ns": "neforce::ranges", "header": "NeForce/core/iterator/ranges/sliding_view.hpp", "brief": ""}
 {"name": "smooth_sort", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/leonardo_heap.hpp", "brief": "平滑排序"}
+{"name": "smtp_attachment", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "MIME 附件或内嵌资源"}
+{"name": "smtp_bounce", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_queue.hpp", "brief": "投递失败退信（DSN）元数据"}
 {"name": "smtp_client", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_client.hpp", "brief": "SMTP 客户端"}
-{"name": "smtp_client::starttls_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_client.hpp", "brief": "STARTTLS升级结果"}
+{"name": "smtp_client::starttls_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_client.hpp", "brief": "STARTTLS 升级结果"}
 {"name": "smtp_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_socket.hpp", "brief": "SMTP操作异常类"}
+{"name": "smtp_mailbox", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "邮件地址与可选显示名"}
 {"name": "smtp_message", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_client.hpp", "brief": "SMTP邮件消息结构"}
+{"name": "smtp_mime_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "SMTP MIME 消息构造或解析异常"}
+{"name": "smtp_mime_message", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_mime.hpp", "brief": "RFC 5322/MIME 邮件消息"}
 {"name": "smtp_queue", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_queue.hpp", "brief": "SMTP 投递队列"}
 {"name": "smtp_queue::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_queue.hpp", "brief": "SMTP 队列配置"}
 {"name": "smtp_queue::damage", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_queue.hpp", "brief": "损坏 spool 文件报告"}
 {"name": "smtp_queue::entry", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_queue.hpp", "brief": "队列条目"}
+{"name": "smtp_queue::statistics", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_queue.hpp", "brief": "队列统计快照"}
 {"name": "smtp_relay", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_relay.hpp", "brief": "SMTP 多级中继"}
 {"name": "smtp_relay::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_relay.hpp", "brief": "SMTP 中继配置"}
+{"name": "smtp_relay::delivery_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_relay.hpp", "brief": "单次投递的详细结果"}
+{"name": "smtp_scram_credentials", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_session.hpp", "brief": "SCRAM-SHA-256 服务端凭据"}
 {"name": "smtp_server", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_server.hpp", "brief": "SMTP 服务端"}
 {"name": "smtp_server::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_server.hpp", "brief": "服务器与会话配置"}
+{"name": "smtp_server_metrics", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_server.hpp", "brief": "SMTP 服务器运行指标快照"}
 {"name": "smtp_session", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_session.hpp", "brief": "SMTP 服务端会话"}
 {"name": "smtp_session::config", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_session.hpp", "brief": "会话配置"}
 {"name": "smtp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_socket.hpp", "brief": "SMTP 共享传输基类"}
 {"name": "smtp_transaction", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_session.hpp", "brief": "一次 SMTP 邮件事务"}
 {"name": "sni_manager", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/sni_manager.hpp", "brief": "SNI (Server Name Indication) 证书管理器"}
-{"name": "socket_base", "kind": "class", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "Socket基础类"}
+{"name": "socket_base", "kind": "class", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "Socket 基础类"}
 {"name": "socket_base::diag_entry", "kind": "struct", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "跨平台套接字条目"}
-{"name": "socket_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "Socket操作异常类"}
+{"name": "socket_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "Socket 操作异常类"}
+{"name": "socket_level", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "socket 选项层级"}
 {"name": "socket_protocol", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "socket 协议枚举"}
 {"name": "socket_type", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/socket_base.hpp", "brief": "socket 类型枚举"}
 {"name": "sort", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/sort.hpp", "brief": "标准排序"}
@@ -2913,10 +3013,11 @@
 {"name": "sparse_vector", "kind": "class", "ns": "neforce", "header": "NeForce/core/container/sparse_vector.hpp", "brief": "稀疏向量容器"}
 {"name": "sparse_vector_iterator", "kind": "struct", "ns": "neforce", "header": "NeForce/core/container/sparse_vector.hpp", "brief": "稀疏向量迭代器"}
 {"name": "spawn", "kind": "function", "ns": "neforce", "header": "NeForce/core/async/coroutine/task.hpp", "brief": "启动任务并返回热任务"}
-{"name": "spf_checker", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF（RFC 7208）检查器"}
+{"name": "spf_checker", "kind": "class", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF 检查器"}
+{"name": "spf_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF 检查选项"}
 {"name": "spf_record_provider", "kind": "typedef", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF 记录查询回调"}
 {"name": "spf_result", "kind": "struct", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF 检查结果"}
-{"name": "spf_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF 检查结果状态（RFC 7208 §2.6）"}
+{"name": "spf_status", "kind": "enum", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "SPF 检查结果状态"}
 {"name": "spinner", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/dom/spinner.hpp", "brief": "创建加载旋转动画"}
 {"name": "spinner_frame", "kind": "function", "ns": "neforce::tui", "header": "NeForce/tui/component/motion.hpp", "brief": "取当前帧"}
 {"name": "spinner_frame_set", "kind": "struct", "ns": "neforce::tui", "header": "NeForce/tui/component/motion.hpp", "brief": "旋转动画帧集"}
@@ -2949,23 +3050,28 @@
 {"name": "sqlite_prepared_statement", "kind": "class", "ns": "neforce", "header": "NeForce/db/sqlite/sqlite_prepared_statement.hpp", "brief": "SQLite预处理语句类"}
 {"name": "sqlite_result", "kind": "struct", "ns": "neforce", "header": "NeForce/db/sqlite/sqlite_result.hpp", "brief": "SQLite查询结果集类"}
 {"name": "square_root", "kind": "function", "ns": "neforce", "header": "NeForce/core/numeric/math.hpp", "brief": "计算平方根"}
+{"name": "sse_comment", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "编码一个 SSE 注释帧"}
+{"name": "sse_event", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "编码一个 Server-Sent Events 事件帧"}
+{"name": "sse_event", "kind": "function", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "编码一个只包含 data 字段的 SSE 事件帧"}
+{"name": "sse_event_fields", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/http_server_message.hpp", "brief": "Server-Sent Events 事件字段"}
+{"name": "sshfp", "kind": "struct", "ns": "neforce::records", "header": "NeForce/network/dns/dns_message.hpp", "brief": "SSHFP 记录内容（RFC 4255）"}
 {"name": "ssize", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取容器的有符号大小"}
 {"name": "ssize", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取数组的有符号大小"}
 {"name": "ssize", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/type_erase.hpp", "brief": "获取初始化列表的有符号大小"}
 {"name": "ssize_t", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": ""}
-{"name": "ssl_acceptor", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_acceptor.hpp", "brief": "SSL/TLS服务器Acceptor类"}
+{"name": "ssl_acceptor", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_acceptor.hpp", "brief": "SSL/TLS 服务器 Acceptor"}
 {"name": "ssl_category", "kind": "function", "ns": "neforce", "header": "NeForce/network/ssl/ssl_exception.hpp", "brief": "获取SSL错误类别单例"}
-{"name": "ssl_client", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_client.hpp", "brief": "SSL/TLS客户端类"}
-{"name": "ssl_context", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_context.hpp", "brief": "SSL/TLS上下文管理类"}
+{"name": "ssl_client", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_client.hpp", "brief": "SSL/TLS 客户端类"}
+{"name": "ssl_context", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_context.hpp", "brief": "SSL/TLS 上下文管理类"}
 {"name": "ssl_error_category", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_exception.hpp", "brief": "OpenSSL错误类别"}
 {"name": "ssl_exception", "kind": "struct", "ns": "neforce", "header": "NeForce/network/ssl/ssl_exception.hpp", "brief": "SSL操作异常"}
-{"name": "ssl_method", "kind": "enum", "ns": "neforce", "header": "NeForce/network/ssl/ssl_context.hpp", "brief": "SSL/TLS方法类型"}
+{"name": "ssl_method", "kind": "enum", "ns": "neforce", "header": "NeForce/network/ssl/ssl_context.hpp", "brief": "SSL/TLS 方法类型"}
 {"name": "ssl_option", "kind": "enum", "ns": "neforce", "header": "NeForce/network/ssl/ssl_context.hpp", "brief": "SSL/TLS 选项"}
-{"name": "ssl_server", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_server.hpp", "brief": "SSL/TLS服务器类"}
-{"name": "ssl_session_cache", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_session_cache.hpp", "brief": "TLS 会话票据缓存统计"}
-{"name": "ssl_session_cache_stats", "kind": "struct", "ns": "neforce", "header": "NeForce/network/ssl/ssl_session_cache.hpp", "brief": ""}
-{"name": "ssl_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_socket.hpp", "brief": "SSL/TLS安全Socket类"}
-{"name": "ssl_stream", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_stream.hpp", "brief": "SSL/TLS流封装类"}
+{"name": "ssl_server", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_server.hpp", "brief": "SSL/TLS 服务器类"}
+{"name": "ssl_session_cache", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_session_cache.hpp", "brief": "跨连接复用 TLS 会话"}
+{"name": "ssl_session_cache::stats", "kind": "struct", "ns": "neforce", "header": "NeForce/network/ssl/ssl_session_cache.hpp", "brief": ""}
+{"name": "ssl_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_socket.hpp", "brief": "SSL/TLS 安全 Socket 类"}
+{"name": "ssl_stream", "kind": "class", "ns": "neforce", "header": "NeForce/network/ssl/ssl_stream.hpp", "brief": "SSL/TLS 流封装类"}
 {"name": "ssl_verify", "kind": "enum", "ns": "neforce", "header": "NeForce/network/ssl/ssl_context.hpp", "brief": "SSL/TLS 对等方证书验证标志"}
 {"name": "stack", "kind": "class", "ns": "neforce", "header": "NeForce/core/container/stack.hpp", "brief": "栈容器适配器"}
 {"name": "stack", "kind": "function", "ns": "neforce", "header": "NeForce/core/container/stack.hpp", "brief": ""}
@@ -3152,12 +3258,12 @@
 {"name": "task< void >::promise_type", "kind": "struct", "ns": "neforce", "header": "NeForce/core/async/coroutine/task.hpp", "brief": ""}
 {"name": "task_group", "kind": "struct", "ns": "neforce", "header": "NeForce/core/async/execution/thread_pool.hpp", "brief": "任务组"}
 {"name": "task_info", "kind": "struct", "ns": "neforce", "header": "NeForce/core/async/execution/thread_pool.hpp", "brief": "任务信息"}
-{"name": "tcp_acceptor", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_acceptor.hpp", "brief": "TCP Acceptor类"}
+{"name": "tcp_acceptor", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_acceptor.hpp", "brief": "TCP Acceptor 类"}
 {"name": "tcp_client", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_client.hpp", "brief": "TCP客户端类"}
-{"name": "tcp_client_base", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_client.hpp", "brief": "TCP客户端基类"}
+{"name": "tcp_client_base", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_client.hpp", "brief": "TCP 客户端基类"}
 {"name": "tcp_server", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_server.hpp", "brief": "TCP服务器类"}
-{"name": "tcp_server_base", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_server.hpp", "brief": "TCP服务器基类"}
-{"name": "tcp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_socket.hpp", "brief": "TCP Socket类"}
+{"name": "tcp_server_base", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_server.hpp", "brief": "TCP 服务器基类"}
+{"name": "tcp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/tcp/tcp_socket.hpp", "brief": "TCP Socket 类"}
 {"name": "temp_file", "kind": "class", "ns": "neforce", "header": "NeForce/core/file/temp_file.hpp", "brief": "临时文件管理类"}
 {"name": "temporary_buffer", "kind": "struct", "ns": "neforce", "header": "NeForce/core/memory/temporary_buffer.hpp", "brief": "临时缓冲区类"}
 {"name": "temporary_guard", "kind": "struct", "ns": "neforce", "header": "NeForce/core/memory/construct.hpp", "brief": ""}
@@ -3208,6 +3314,7 @@
 {"name": "time", "kind": "class", "ns": "neforce", "header": "NeForce/core/time/datetime.hpp", "brief": "时间类"}
 {"name": "time_cast", "kind": "function", "ns": "neforce", "header": "NeForce/core/time/duration.hpp", "brief": "持续时间类型转换"}
 {"name": "time_cast", "kind": "function", "ns": "neforce", "header": "NeForce/core/time/time_point.hpp", "brief": "时间点类型转换"}
+{"name": "time_exceeded_code", "kind": "enum", "ns": "neforce", "header": "NeForce/network/icmp/icmp_message.hpp", "brief": "Time Exceeded 的 Code"}
 {"name": "time_point", "kind": "class", "ns": "neforce", "header": "NeForce/core/time/time_point.hpp", "brief": "时间点类模板"}
 {"name": "timed_backoff_spin_policy", "kind": "struct", "ns": "neforce", "header": "NeForce/core/atomic/atomic_timed_wait.hpp", "brief": "带退避策略的定时自旋策略"}
 {"name": "timeout", "kind": "function", "ns": "neforce", "header": "NeForce/core/async/coroutine/compose.hpp", "brief": "给任务加超时"}
@@ -3312,6 +3419,9 @@
 {"name": "totally_ordered_with", "kind": "concept", "ns": "neforce", "header": "NeForce/core/typeinfo/concepts.hpp", "brief": "检查两个类型是否可以互相完全有序比较"}
 {"name": "trace_allocator", "kind": "class", "ns": "neforce", "header": "NeForce/core/memory/trace_memory.hpp", "brief": "内存追踪分配器"}
 {"name": "trace_allocator::rebind", "kind": "struct", "ns": "neforce", "header": "NeForce/core/memory/trace_memory.hpp", "brief": "分配器绑定模板"}
+{"name": "traceroute_hop", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "Traceroute 单跳结果"}
+{"name": "traceroute_options", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "Traceroute 配置"}
+{"name": "traceroute_report", "kind": "struct", "ns": "neforce", "header": "NeForce/network/icmp/icmp_types.hpp", "brief": "Traceroute 结果"}
 {"name": "transform", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/shift.hpp", "brief": "对范围元素应用一元变换"}
 {"name": "transform", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/shift.hpp", "brief": "对两个范围元素应用二元变换"}
 {"name": "transform_adaptor", "kind": "struct", "ns": "neforce::ranges::views", "header": "NeForce/core/iterator/ranges/views.hpp", "brief": "transform 适配器，绑定变换函数得到闭包或直接作用于范围"}
@@ -3362,7 +3472,7 @@
 {"name": "u8character", "kind": "struct", "ns": "neforce", "header": "NeForce/core/string/utf.hpp", "brief": "char8_t类型包装类"}
 {"name": "u8string", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/string/string.hpp", "brief": "UTF-8字符串"}
 {"name": "u8string_view", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/string/string_view.hpp", "brief": "UTF-8字符串视图"}
-{"name": "udp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/udp_socket.hpp", "brief": "UDP Socket类"}
+{"name": "udp_socket", "kind": "class", "ns": "neforce", "header": "NeForce/network/udp_socket.hpp", "brief": "UDP Socket 类"}
 {"name": "uint128_t", "kind": "struct", "ns": "neforce", "header": "NeForce/core/numeric/int128.hpp", "brief": "128位无符号整数类型"}
 {"name": "uint16_t", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/typeinfo/types.hpp", "brief": "16位无符号整数类型"}
 {"name": "uint32_constant", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/typeinfo/type_traits.hpp", "brief": "32位无符号整数常量包装器"}
@@ -3488,6 +3598,7 @@
 {"name": "unwrap_reference_t", "kind": "typedef", "ns": "neforce", "header": "NeForce/core/utility/reference_wrapper.hpp", "brief": "unwrap_reference的便捷别名"}
 {"name": "upper_bound", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/search.hpp", "brief": "查找有序范围中第一个大于指定值的元素位置"}
 {"name": "upper_bound", "kind": "function", "ns": "neforce", "header": "NeForce/core/algorithm/search.hpp", "brief": "upper_bound的默认比较版本"}
+{"name": "uri", "kind": "struct", "ns": "neforce::records", "header": "NeForce/network/dns/dns_message.hpp", "brief": "URI 记录内容（RFC 7553）"}
 {"name": "url", "kind": "struct", "ns": "neforce", "header": "NeForce/network/util/url.hpp", "brief": "URL统一资源定位符"}
 {"name": "utf8_iterator", "kind": "class", "ns": "neforce", "header": "NeForce/core/string/utf_iterator.hpp", "brief": "UTF-8前向迭代器，遍历字符串中的Unicode码点"}
 {"name": "utf8_range", "kind": "class", "ns": "neforce", "header": "NeForce/core/string/utf_iterator.hpp", "brief": "UTF-8码点遍历范围"}
@@ -3511,8 +3622,7 @@
 {"name": "vector", "kind": "function", "ns": "neforce", "header": "NeForce/core/container/vector.hpp", "brief": ""}
 {"name": "vector", "kind": "function", "ns": "neforce", "header": "NeForce/core/container/vector.hpp", "brief": ""}
 {"name": "vector_iterator", "kind": "struct", "ns": "neforce", "header": "NeForce/core/container/vector.hpp", "brief": "向量迭代器"}
-{"name": "verify_dkim", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "验证邮件的 DKIM 签名（默认 DNS 解析）"}
-{"name": "verify_dkim", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "验证邮件的 DKIM 签名（自定义公钥记录回调）"}
+{"name": "verify_dkim", "kind": "function", "ns": "neforce", "header": "NeForce/network/smtp/smtp_security.hpp", "brief": "验证邮件的 DKIM 签名"}
 {"name": "view_base", "kind": "struct", "ns": "neforce::ranges", "header": "NeForce/core/typeinfo/concepts.hpp", "brief": "范围视图的基类模板"}
 {"name": "virtual_list", "kind": "function", "ns": "neforce::tui::components", "header": "NeForce/tui/component/virtual_list.hpp", "brief": "创建虚拟列表组件"}
 {"name": "virtual_list_option", "kind": "struct", "ns": "neforce::tui::components", "header": "NeForce/tui/component/virtual_list.hpp", "brief": "虚拟列表配置"}
@@ -3525,6 +3635,8 @@
 {"name": "weak_from_this", "kind": "function", "ns": "neforce::enable_shared_from_this", "header": "NeForce/core/memory/shared_ptr.hpp", "brief": "获取指向 this 的弱指针"}
 {"name": "weak_from_this", "kind": "function", "ns": "neforce::enable_shared_from_this", "header": "NeForce/core/memory/shared_ptr.hpp", "brief": "获取指向 this 的常量弱指针"}
 {"name": "weak_ptr", "kind": "class", "ns": "neforce", "header": "NeForce/core/memory/weak_ptr.hpp", "brief": "弱智能指针类模板"}
+{"name": "websocket_client", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/websocket_client.hpp", "brief": "同步阻塞 WebSocket 客户端"}
+{"name": "websocket_client_message", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/websocket_client.hpp", "brief": "WebSocket 客户端接收结果"}
 {"name": "websocket_deflate", "kind": "class", "ns": "neforce::http", "header": "NeForce/network/http/websocket_deflate.hpp", "brief": "per-message deflate 压缩/解压器"}
 {"name": "websocket_frame_header", "kind": "struct", "ns": "neforce::http", "header": "NeForce/network/http/websocket.hpp", "brief": "WebSocket帧头部结构"}
 {"name": "websocket_opcode", "kind": "enum", "ns": "neforce::http", "header": "NeForce/network/http/websocket.hpp", "brief": "WebSocket帧操作码"}

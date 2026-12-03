@@ -1,10 +1,14 @@
+#include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/path.hpp>
+#include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
+#include <NeForce/network/smtp/smtp_mime.hpp>
 #include <NeForce/network/smtp/smtp_security.hpp>
 #include <NeForce/network/smtp/smtp_server.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <NeForce/network/tcp/tcp_socket.hpp>
 #include "../helper/utils.hpp"
 #ifdef NEFORCE_STANDARD_20
 #    include <NeForce/core/async/coroutine/task.hpp>
@@ -12,6 +16,7 @@
 #endif
 #include <gtest/gtest.h>
 using namespace neforce;
+using namespace neforce::smtp;
 
 namespace {
     string python_executable() {
@@ -30,10 +35,10 @@ namespace {
         return port;
     }
 
-    bool wait_ready(const string& file, const process& child, const int timeout_ms = 5000) {
+    bool wait_ready(const path& file, const process& child, const int timeout_ms = 5000) {
         const auto deadline = steady_clock::now() + milliseconds(timeout_ms);
         while (steady_clock::now() < deadline) {
-            if (path(file).exists()) {
+            if (file.exists()) {
                 return true;
             }
             if (!child.is_running()) {
@@ -93,7 +98,7 @@ namespace {
 TEST_F(SmtpServerTest, ClientSendsMessageThroughServer) {
     try {
         smtp_client client;
-        client.connect(ip_address::loopback(port_), "client.test", smtp_client::tls_mode::none);
+        client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
 
         smtp_message message;
         message.from = "sender@example.com";
@@ -112,6 +117,7 @@ TEST_F(SmtpServerTest, ClientSendsMessageThroughServer) {
     EXPECT_EQ(received.from, "sender@example.com");
     ASSERT_EQ(received.recipients.size(), 1U);
     EXPECT_EQ(received.recipients[0], "to@example.com");
+    EXPECT_TRUE(received.data.starts_with("Received:"));
     EXPECT_TRUE(received.data.contains("Subject: hello"));
     EXPECT_TRUE(received.data.contains("body"));
 }
@@ -133,12 +139,12 @@ TEST_F(SmtpServerTest, RequiresAuthenticationWhenConfigured) {
     ASSERT_TRUE(server_->start());
 
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     smtp_message message;
     message.from = "sender@example.com";
     message.to = {"to@example.com"};
     EXPECT_THROW(client.send(message), smtp_exception);
-    client.authenticate("user", "pass", smtp_client::auth_method::plain);
+    client.authenticate("user", "pass", auth_method::plain);
     client.send(message);
     client.disconnect();
     EXPECT_EQ(last_message().from, "sender@example.com");
@@ -165,7 +171,7 @@ TEST_F(SmtpServerTest, StartTlsAndImplicitTls) {
     ssl_context client_tls(ssl_method::tls_client);
     client_tls.set_verify_mode(ssl_verify::none);
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     const auto upgraded = client.starttls(client_tls, "localhost");
     EXPECT_TRUE(upgraded.upgraded);
     EXPECT_TRUE(client.is_tls_active());
@@ -199,7 +205,7 @@ TEST_F(SmtpServerTest, ImplicitTlsHandshake) {
     ssl_context client_tls(ssl_method::tls_client);
     client_tls.set_verify_mode(ssl_verify::none);
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::implicit, &client_tls,
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit, &client_tls,
                    "localhost");
     EXPECT_TRUE(client.is_tls_active());
     smtp_message message;
@@ -231,7 +237,7 @@ TEST_F(SmtpServerTest, AutoStartTlsOnConnect) {
     ssl_context client_tls(ssl_method::tls_client);
     client_tls.set_verify_mode(ssl_verify::none);
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::starttls, &client_tls,
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::starttls, &client_tls,
                    "localhost");
     EXPECT_TRUE(client.is_tls_active());
     smtp_message message;
@@ -264,7 +270,7 @@ TEST_F(SmtpServerTest, RequiresStartTlsBeforeMail) {
     ssl_context client_tls(ssl_method::tls_client);
     client_tls.set_verify_mode(ssl_verify::none);
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     smtp_message message;
     message.from = "plain@example.com";
     message.to = {"to@example.com"};
@@ -289,7 +295,7 @@ TEST_F(SmtpServerTest, RejectsOversizedDeclaredMessage) {
     ASSERT_TRUE(server_->start());
 
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     smtp_message message;
     message.from = "big@example.com";
     message.to = {"to@example.com"};
@@ -311,7 +317,7 @@ TEST_F(SmtpServerTest, EnforcesRecipientLimitAndDotStuffing) {
     ASSERT_TRUE(server_->start());
 
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     smtp_message too_many;
     too_many.from = "sender@example.com";
     too_many.to = {"a@example.com", "b@example.com"};
@@ -328,7 +334,7 @@ TEST_F(SmtpServerTest, EnforcesRecipientLimitAndDotStuffing) {
     ASSERT_TRUE(server_->start());
 
     smtp_client second;
-    second.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    second.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     smtp_message dot_message;
     dot_message.from = "sender@example.com";
     dot_message.to = {"a@example.com"};
@@ -341,7 +347,7 @@ TEST_F(SmtpServerTest, EnforcesRecipientLimitAndDotStuffing) {
 
 TEST_F(SmtpServerTest, PipelinesAndUsesBdatChunking) {
     smtp_client client;
-    client.connect(ip_address::loopback(port_), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
     EXPECT_TRUE(client.has_capability("PIPELINING"));
     EXPECT_TRUE(client.has_capability("CHUNKING"));
 
@@ -361,7 +367,7 @@ TEST_F(SmtpServerTest, PipelinesAndUsesBdatChunking) {
 
 TEST_F(SmtpServerTest, DsnAndSmtpUtf8ParametersArePropagated) {
     smtp_client client;
-    client.connect(ip_address::loopback(port_), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
     EXPECT_TRUE(client.has_capability("SMTPUTF8"));
     EXPECT_TRUE(client.has_capability("DSN"));
 
@@ -404,7 +410,7 @@ TEST_F(SmtpServerTest, RequiresClientCertificateForTls) {
     no_cert.set_verify_mode(ssl_verify::none);
     smtp_client anonymous;
     EXPECT_THROW(anonymous.connect(ip_address::loopback(server_->port()), "client.test",
-                                   smtp_client::tls_mode::implicit, &no_cert, "localhost"),
+                                   tls_mode::implicit, &no_cert, "localhost"),
                  smtp_exception);
 
     ssl_context with_cert(ssl_method::tls_client);
@@ -412,7 +418,7 @@ TEST_F(SmtpServerTest, RequiresClientCertificateForTls) {
     with_cert.set_verify_mode(ssl_verify::none);
     smtp_client authenticated;
     try {
-        authenticated.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::implicit,
+        authenticated.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit,
                               &with_cert, "localhost");
     } catch (const exception& e) {
         GTEST_SKIP() << "test certificate is not usable as a client certificate: " << e.what();
@@ -446,7 +452,7 @@ TEST_F(SmtpServerTest, SecurityFilterRejectsSpam) {
     ASSERT_TRUE(server_->start());
 
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
     smtp_message spam;
     spam.from = "spam@example.com";
     spam.to = {"to@example.com"};
@@ -460,6 +466,52 @@ TEST_F(SmtpServerTest, SecurityFilterRejectsSpam) {
     client.send(normal);
     client.disconnect();
     EXPECT_EQ(last_message().from, "ok@example.com");
+}
+
+TEST_F(SmtpServerTest, SendsMimeMessageWithAttachment) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+
+    smtp_mime_message mime;
+    mime.from = {"发送者", "sender@example.com"};
+    mime.to.push_back({"收件人", "to@example.com"});
+    mime.subject = "MIME 附件测试";
+    mime.text_body = "纯文本内容";
+    smtp_attachment attachment;
+    attachment.filename = "报告.txt";
+    attachment.content_type = "text/plain";
+    attachment.data = {'a', 't', 't', 'a', 'c', 'h'};
+    mime.attachments.push_back(attachment);
+    client.send(mime);
+    client.disconnect();
+
+    const auto received = last_message();
+    ASSERT_FALSE(received.data.empty());
+    const auto parsed = smtp_mime_message::parse(received.data.view());
+    EXPECT_EQ(parsed.subject, "MIME 附件测试");
+    ASSERT_EQ(parsed.attachments.size(), 1U);
+    EXPECT_EQ(parsed.attachments[0].filename, "报告.txt");
+    ASSERT_EQ(parsed.attachments[0].data.size(), 6U);
+    EXPECT_EQ(static_cast<char>(parsed.attachments[0].data[0]), 'a');
+    EXPECT_EQ(static_cast<char>(parsed.attachments[0].data[5]), 'h');
+}
+
+TEST_F(SmtpServerTest, SendsMimeMessageThroughBdat) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+    ASSERT_TRUE(client.has_capability("CHUNKING"));
+
+    smtp_mime_message mime;
+    mime.from = {"", "sender@example.com"};
+    mime.to.push_back({"", "to@example.com"});
+    mime.subject = "BDAT MIME";
+    mime.text_body = "chunked mime body";
+    client.send_bdat(mime, 23);
+    client.disconnect();
+
+    const auto parsed = smtp_mime_message::parse(last_message().data.view());
+    EXPECT_EQ(parsed.subject, "BDAT MIME");
+    EXPECT_EQ(parsed.text_body, "chunked mime body");
 }
 
 TEST_F(SmtpServerTest, PythonSmtplibClientSendsMessage) {
@@ -489,8 +541,9 @@ client.quit()
 
 TEST(SmtpExternalTest, ClientAgainstPythonServer) {
     const ports port = allocate_port();
-    const string ready_file = path::current_path().str() + "/smtp_python_ready_" + to_string(port.value()) + ".tmp";
-    ::remove(ready_file.data());
+    const string name = "smtp_python_ready_" + to_string(port.value()) + ".tmp";
+    const path ready_file = path::current_path() / name.view();
+    filesystem::remove(ready_file);
     const string script = R"PY(
 import socket, sys
 port, ready = int(sys.argv[1]), sys.argv[2]
@@ -539,18 +592,18 @@ finally:
     process child;
     child.set_capture_stdout(true).set_capture_stderr(true);
     try {
-        child.start(python_executable(), {"-u", "-c", script, to_string(port.value()), ready_file});
+        child.start(python_executable(), {"-u", "-c", script, to_string(port.value()), ready_file.str()});
     } catch (const exception&) {
         GTEST_SKIP() << "python is not available";
     }
     if (!wait_ready(ready_file, child)) {
         child.terminate();
-        ::remove(ready_file.data());
+        filesystem::remove(ready_file);
         GTEST_SKIP() << "python SMTP server did not start: " << child.stderr_output().data();
     }
 
     smtp_client client;
-    client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
+    client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
     smtp_message message;
     message.from = "sender@example.com";
     message.to = {"dest@example.com"};
@@ -669,7 +722,7 @@ TEST(SmtpAsyncSessionTest, DeliversMessageThroughAsyncSession) {
 
     const auto report = drive_async_session(setup, [](ports port) {
         smtp_client client;
-        client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
+        client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
         smtp_message message;
         message.from = "async@example.com";
         message.to = {"dest@example.com"};
@@ -701,7 +754,7 @@ TEST(SmtpAsyncSessionTest, DeliversChunkedMessageThroughBdat) {
 
     const auto report = drive_async_session(setup, [](ports port) {
         smtp_client client;
-        client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
+        client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
         smtp_message message;
         message.from = "bdat-async@example.com";
         message.to = {"dest@example.com"};
@@ -729,7 +782,7 @@ TEST(SmtpAsyncSessionTest, PropagatesSmtpUtf8AndDsnRet) {
 
     const auto report = drive_async_session(setup, [](ports port) {
         smtp_client client;
-        client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
+        client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
         smtp_message message;
         message.from = "utf8-async@example.com";
         message.to = {"dest@example.com"};
@@ -764,8 +817,8 @@ TEST(SmtpAsyncSessionTest, AuthenticatesThenDeliversMessage) {
 
     const auto report = drive_async_session(setup, [](ports port) {
         smtp_client client;
-        client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
-        client.authenticate("async-user", "async-pass", smtp_client::auth_method::login);
+        client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
+        client.authenticate("async-user", "async-pass", auth_method::login);
         smtp_message message;
         message.from = "auth@example.com";
         message.to = {"dest@example.com"};
@@ -803,7 +856,7 @@ TEST(SmtpAsyncSessionTest, UpgradesToTlsThenDeliversMessage) {
         ssl_context client_tls(ssl_method::tls_client);
         client_tls.set_verify_mode(ssl_verify::none);
         smtp_client client;
-        client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
+        client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
         const auto upgrade = client.starttls(client_tls, "localhost");
         upgraded = upgrade.upgraded;
         smtp_message message;
@@ -843,7 +896,7 @@ TEST(SmtpAsyncSessionTest, CancelledSessionReturnsError) {
             setup,
             [](ports port) {
                 smtp_client client;
-                client.connect(ip_address::loopback(port), "client.test", smtp_client::tls_mode::none);
+                client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
                 this_thread::sleep_for(milliseconds(800));
                 client.disconnect();
             },
@@ -855,3 +908,574 @@ TEST(SmtpAsyncSessionTest, CancelledSessionReturnsError) {
     EXPECT_NE(report.server_error.value(), 0);
 }
 #endif
+
+namespace {
+    class raw_smtp_client {
+    public:
+        explicit raw_smtp_client(ports port) {
+            socket_.open(ip_family::inet4);
+            if (!socket_.connect(ip_address::loopback(port), milliseconds(3000))) {
+                NEFORCE_THROW_EXCEPTION(value_exception("raw SMTP client connect failed"));
+            }
+            socket_.set_receive_timeout(milliseconds(5000));
+        }
+
+        raw_smtp_client(const raw_smtp_client&) = delete;
+        raw_smtp_client& operator=(const raw_smtp_client&) = delete;
+
+        struct reply {
+            int code{0};
+            string text;
+        };
+
+        string read_line() {
+            string line;
+            char ch = 0;
+            while (true) {
+                const ssize_t received = socket_.receive(memory_view<char>(&ch, 1));
+                if (received <= 0) {
+                    return line;
+                }
+                if (ch == '\n') {
+                    return line;
+                }
+                if (ch != '\r') {
+                    line += ch;
+                }
+            }
+        }
+
+        reply read_reply() {
+            reply result;
+            while (true) {
+                const string line = read_line();
+                if (line.size() < 3) {
+                    return result;
+                }
+                result.code = (line[0] - '0') * 100 + (line[1] - '0') * 10 + (line[2] - '0');
+                if (!result.text.empty()) {
+                    result.text += '\n';
+                }
+                if (line.size() > 4) {
+                    result.text += line.tail(4);
+                }
+                if (line.size() < 4 || line[3] != '-') {
+                    return result;
+                }
+            }
+        }
+
+        void send_line(string_view line) {
+            const string data = string(line) + "\r\n";
+            socket_.send_all(memory_view<const char>(data.data(), data.size()));
+        }
+
+        void close() { socket_.close(); }
+
+    private:
+        tcp_socket socket_;
+    };
+
+    string scram_salt() { return base64_encode(string("scram-test-salt-0123456789")); }
+
+    void install_scram_provider(smtp_server& server) {
+        const string salt = scram_salt();
+        server.set_scram_credentials_provider([salt](const string_view user, smtp_scram_credentials& credentials) {
+            if (user != "scram-user") {
+                return false;
+            }
+            credentials.password = "correct horse battery staple";
+            credentials.salt = salt;
+            credentials.iterations = 4096;
+            return true;
+        });
+    }
+
+    void install_oauth_validator(smtp_server& server) {
+        server.set_oauth_validator([](const string_view user, const string_view token) {
+            return user == "oauth-user" && token == "good-token";
+        });
+    }
+
+    const string scram_bad_nonce_script = R"PY(
+import base64, socket, sys
+port, ready = int(sys.argv[1]), sys.argv[2]
+server = socket.socket()
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind(('127.0.0.1', port))
+server.listen(1)
+open(ready, 'w').write('ready')
+conn, _ = server.accept()
+f = conn.makefile('rb')
+
+def send(line):
+    conn.sendall((line + '\r\n').encode())
+
+def decode(text):
+    return base64.b64decode(text.encode()).decode()
+
+def encode(text):
+    return base64.b64encode(text.encode()).decode()
+
+send('220 py.local ESMTP')
+try:
+    while True:
+        raw = f.readline()
+        if not raw:
+            break
+        text = raw.decode('utf-8', 'replace').strip()
+        upper = text.upper()
+        if upper.startswith('QUIT'):
+            send('221 bye')
+            break
+        if upper.startswith('EHLO'):
+            send('250-py.local')
+            send('250 AUTH SCRAM-SHA-256')
+        elif upper.startswith('AUTH SCRAM-SHA-256'):
+            first = decode(text.split(' ', 2)[2])
+            nonce = first.split('r=')[1]
+            server_first = 'r=WRONG' + nonce + ',s=' + encode('salt-0123456789') + ',i=4096'
+            send('334 ' + encode(server_first))
+        else:
+            send('250 ok')
+finally:
+    conn.close()
+    server.close()
+)PY";
+
+    const string scram_bad_signature_script = R"PY(
+import base64, socket, sys
+port, ready = int(sys.argv[1]), sys.argv[2]
+server = socket.socket()
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind(('127.0.0.1', port))
+server.listen(1)
+open(ready, 'w').write('ready')
+conn, _ = server.accept()
+f = conn.makefile('rb')
+
+def send(line):
+    conn.sendall((line + '\r\n').encode())
+
+def decode(text):
+    return base64.b64decode(text.encode()).decode()
+
+def encode(text):
+    return base64.b64encode(text.encode()).decode()
+
+send('220 py.local ESMTP')
+state = 0
+try:
+    while True:
+        raw = f.readline()
+        if not raw:
+            break
+        text = raw.decode('utf-8', 'replace').strip()
+        upper = text.upper()
+        if upper.startswith('QUIT'):
+            send('221 bye')
+            break
+        if upper.startswith('EHLO'):
+            send('250-py.local')
+            send('250 AUTH SCRAM-SHA-256')
+            continue
+        if state == 0 and upper.startswith('AUTH SCRAM-SHA-256'):
+            first = decode(text.split(' ', 2)[2])
+            nonce = first.split('r=')[1]
+            server_first = 'r=' + nonce + 'SERVER,s=' + encode('salt-0123456789') + ',i=4096'
+            send('334 ' + encode(server_first))
+            state = 1
+            continue
+        if state == 1:
+            send('235 ' + encode('v=' + base64.b64encode(b'\x00' * 32).decode()))
+            state = 2
+            continue
+        send('250 ok')
+finally:
+    conn.close()
+    server.close()
+)PY";
+} // namespace
+
+TEST_F(SmtpServerTest, ScramSha256AuthenticatesAndDelivers) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 2);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    install_scram_provider(*server_);
+    server_->set_message_handler([this](const smtp_transaction& transaction) {
+        lock<mutex> guard(mutex_);
+        last_ = transaction;
+    });
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    EXPECT_TRUE(client.has_capability("SCRAM-SHA-256"));
+    client.authenticate("scram-user", "correct horse battery staple", auth_method::scram_sha256);
+
+    smtp_message message;
+    message.from = "scram@example.com";
+    message.to = {"dest@example.com"};
+    message.subject = "scram";
+    message.body = "scram-body";
+    client.send(message);
+    client.disconnect();
+
+    EXPECT_EQ(last_message().from, "scram@example.com");
+    EXPECT_TRUE(last_message().data.contains("scram-body"));
+}
+
+TEST_F(SmtpServerTest, ScramSha256RejectsWrongPassword) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    install_scram_provider(*server_);
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    EXPECT_THROW(client.authenticate("scram-user", "wrong password", auth_method::scram_sha256),
+                 smtp_exception);
+    EXPECT_EQ(client.last_response().code, 535);
+    EXPECT_EQ(client.last_response().enhanced_status, "5.7.8");
+    client.disconnect();
+}
+
+TEST_F(SmtpServerTest, ScramSha256RejectsMismatchedServerNonce) {
+    const ports port = allocate_port();
+    const string name = "smtp_scram_nonce_" + to_string(port.value()) + ".tmp";
+    const path ready_file = path::current_path() / name.view();
+    filesystem::remove(ready_file);
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    try {
+        child.start(python_executable(),
+                    {"-u", "-c", scram_bad_nonce_script, to_string(port.value()), ready_file.str()});
+    } catch (const exception&) {
+        GTEST_SKIP() << "python is not available";
+    }
+    if (!wait_ready(ready_file, child)) {
+        child.terminate();
+        filesystem::remove(ready_file);
+        GTEST_SKIP() << "python SCRAM server did not start: " << child.stderr_output().data();
+    }
+
+    smtp_client client;
+    client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
+    EXPECT_THROW(client.authenticate("scram-user", "whatever", auth_method::scram_sha256), smtp_exception);
+    client.disconnect();
+
+    const int rc = child.wait(10000);
+    filesystem::remove(ready_file);
+    EXPECT_EQ(rc, 0) << child.stderr_output().data();
+}
+
+TEST_F(SmtpServerTest, ScramSha256RejectsWrongServerSignature) {
+    const ports port = allocate_port();
+    const string name = "/smtp_scram_signature_" + to_string(port.value()) + ".tmp";
+    const path ready_file = path::current_path() / name.view();
+    filesystem::remove(ready_file);
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    try {
+        child.start(python_executable(),
+                    {"-u", "-c", scram_bad_signature_script, to_string(port.value()), ready_file.str()});
+    } catch (const exception&) {
+        GTEST_SKIP() << "python is not available";
+    }
+    if (!wait_ready(ready_file, child)) {
+        child.terminate();
+        filesystem::remove(ready_file);
+        GTEST_SKIP() << "python SCRAM server did not start: " << child.stderr_output().data();
+    }
+
+    smtp_client client;
+    client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
+    EXPECT_THROW(client.authenticate("scram-user", "whatever", auth_method::scram_sha256), smtp_exception);
+    client.disconnect();
+
+    const int rc = child.wait(10000);
+    filesystem::remove(ready_file);
+    EXPECT_EQ(rc, 0) << child.stderr_output().data();
+}
+
+TEST_F(SmtpServerTest, OauthBearerAuthenticatesAndDelivers) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    install_oauth_validator(*server_);
+    server_->set_message_handler([this](const smtp_transaction& transaction) {
+        lock<mutex> guard(mutex_);
+        last_ = transaction;
+    });
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    EXPECT_TRUE(client.has_capability("OAUTHBEARER"));
+    EXPECT_TRUE(client.has_capability("XOAUTH2"));
+    client.authenticate("oauth-user", "good-token", auth_method::oauthbearer);
+
+    smtp_message message;
+    message.from = "oauth@example.com";
+    message.to = {"dest@example.com"};
+    message.subject = "oauth";
+    client.send(message);
+    client.disconnect();
+
+    EXPECT_EQ(last_message().from, "oauth@example.com");
+}
+
+TEST_F(SmtpServerTest, OauthBearerRejectsInvalidToken) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    install_oauth_validator(*server_);
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    EXPECT_THROW(client.authenticate("oauth-user", "bad-token", auth_method::oauthbearer), smtp_exception);
+    EXPECT_EQ(client.last_response().code, 535);
+    EXPECT_EQ(client.last_response().enhanced_status, "5.7.8");
+    client.disconnect();
+}
+
+TEST_F(SmtpServerTest, Xoauth2Authenticates) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    install_oauth_validator(*server_);
+    server_->set_message_handler([this](const smtp_transaction& transaction) {
+        lock<mutex> guard(mutex_);
+        last_ = transaction;
+    });
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    client.authenticate("oauth-user", "good-token", auth_method::xoauth2);
+
+    smtp_message message;
+    message.from = "xoauth2@example.com";
+    message.to = {"dest@example.com"};
+    client.send(message);
+    client.disconnect();
+
+    EXPECT_EQ(last_message().from, "xoauth2@example.com");
+}
+
+TEST_F(SmtpServerTest, SmtpUtf8AcceptsUnicodeMessage) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+
+    smtp_message message;
+    message.from = "用户@例子.com";
+    message.to = {"收件人@例子.com"};
+    message.subject = "你好，世界";
+    message.body = "UTF-8 正文";
+    message.smtp_utf8 = true;
+    client.send(message);
+    client.disconnect();
+
+    const auto received = last_message();
+    EXPECT_EQ(received.from, "用户@例子.com");
+    ASSERT_EQ(received.recipients.size(), 1U);
+    EXPECT_EQ(received.recipients[0], "收件人@例子.com");
+    EXPECT_TRUE(received.smtp_utf8);
+    EXPECT_TRUE(received.data.contains("你好，世界"));
+    EXPECT_TRUE(received.data.contains("UTF-8 正文"));
+}
+
+TEST_F(SmtpServerTest, SmtpUtf8RejectsInvalidClientAddress) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+
+    smtp_message bad_sender;
+    bad_sender.from = "bad\xC3\x28@example.com";
+    bad_sender.to = {"dest@example.com"};
+    bad_sender.smtp_utf8 = true;
+    EXPECT_THROW(client.send(bad_sender), value_exception);
+
+    smtp_message bad_subject;
+    bad_subject.from = "sender@example.com";
+    bad_subject.to = {"dest@example.com"};
+    bad_subject.subject = "bad\xFF\xFE";
+    bad_subject.smtp_utf8 = true;
+    EXPECT_THROW(client.send(bad_subject), value_exception);
+    client.disconnect();
+}
+
+TEST_F(SmtpServerTest, SmtpUtf8ServerRejectsInvalidRecipient) {
+    raw_smtp_client client(port_);
+    ASSERT_EQ(client.read_reply().code, 220);
+    client.send_line("EHLO raw.test");
+    ASSERT_EQ(client.read_reply().code, 250);
+    client.send_line("MAIL FROM:<sender@example.com> SMTPUTF8");
+    ASSERT_EQ(client.read_reply().code, 250);
+    client.send_line("RCPT TO:<bad\xC3\x28@example.com>");
+    const auto rejected = client.read_reply();
+    EXPECT_EQ(rejected.code, 553);
+    EXPECT_TRUE(rejected.text.contains("5.1.3"));
+    client.send_line("QUIT");
+    client.read_reply();
+    client.close();
+}
+
+TEST_F(SmtpServerTest, OrcptIsPropagatedToTransaction) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+
+    smtp_message message;
+    message.from = "sender@example.com";
+    message.to = {"dest@example.com"};
+    message.dsn_orcpt = "rfc822;original@example.com";
+    message.dsn_notify = "SUCCESS,FAILURE";
+    client.send(message);
+    client.disconnect();
+
+    const auto received = last_message();
+    EXPECT_EQ(received.dsn_orcpt, "rfc822;original@example.com");
+    ASSERT_EQ(received.dsn_notify.size(), 1U);
+    EXPECT_EQ(received.dsn_notify[0], "SUCCESS,FAILURE");
+}
+
+TEST_F(SmtpServerTest, OrcptInvalidClientFormatIsRejected) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+
+    smtp_message message;
+    message.from = "sender@example.com";
+    message.to = {"dest@example.com"};
+    message.dsn_orcpt = "bogus;value";
+    EXPECT_THROW(client.send(message), value_exception);
+    client.disconnect();
+}
+
+TEST_F(SmtpServerTest, OrcptInvalidServerParameterIsRejected) {
+    raw_smtp_client client(port_);
+    ASSERT_EQ(client.read_reply().code, 220);
+    client.send_line("EHLO raw.test");
+    ASSERT_EQ(client.read_reply().code, 250);
+    client.send_line("MAIL FROM:<sender@example.com>");
+    ASSERT_EQ(client.read_reply().code, 250);
+    client.send_line("RCPT TO:<dest@example.com> ORCPT=bogus;value");
+    const auto rejected = client.read_reply();
+    EXPECT_EQ(rejected.code, 501);
+    EXPECT_TRUE(rejected.text.contains("5.5.4"));
+    client.send_line("QUIT");
+    client.read_reply();
+    client.close();
+}
+
+TEST_F(SmtpServerTest, EnhancedStatusCodeIsParsedByClient) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+    EXPECT_THROW(client.authenticate("user", "wrong", auth_method::plain), smtp_exception);
+    EXPECT_EQ(client.last_response().code, 535);
+    EXPECT_EQ(client.last_response().enhanced_status, "5.7.8");
+    client.disconnect();
+}
+
+TEST_F(SmtpServerTest, MetricsHandlerReportsCounters) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    server_->set_authenticator(
+            [](const string_view user, const string_view password) { return user == "user" && password == "pass"; });
+    server_->set_message_filter([](const smtp_transaction& transaction, string& reason) {
+        if (transaction.data.contains("Subject: blocked")) {
+            reason = "blocked by test policy";
+            return false;
+        }
+        return true;
+    });
+    const auto metrics = make_shared<smtp_server_metrics>();
+    const auto calls = make_shared<atomic<int>>(0);
+    server_->set_metrics_handler([metrics, calls](const smtp_server_metrics& snapshot) {
+        *metrics = snapshot;
+        calls->fetch_add(1);
+    });
+    server_->set_message_handler([](const smtp_transaction& /* transaction */) {});
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    EXPECT_THROW(client.authenticate("user", "wrong", auth_method::plain), smtp_exception);
+
+    smtp_message blocked;
+    blocked.from = "sender@example.com";
+    blocked.to = {"dest@example.com"};
+    blocked.subject = "blocked";
+    EXPECT_THROW(client.send(blocked), smtp_exception);
+
+    smtp_message accepted;
+    accepted.from = "sender@example.com";
+    accepted.to = {"dest@example.com"};
+    accepted.subject = "accepted";
+    client.send(accepted);
+    client.disconnect();
+
+    const auto deadline = steady_clock::now() + seconds(5);
+    while (calls->load() == 0 && steady_clock::now() < deadline) {
+        this_thread::sleep_for(milliseconds(20));
+    }
+    ASSERT_GT(calls->load(), 0);
+    EXPECT_EQ(metrics->accepted, 1U);
+    EXPECT_EQ(metrics->rejected, 1U);
+    EXPECT_EQ(metrics->sessions, 1U);
+    EXPECT_EQ(metrics->active, 0U);
+    EXPECT_EQ(metrics->auth_failures, 1U);
+}
+
+TEST_F(SmtpServerTest, EhloAdvertisesL3Capabilities) {
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 1);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(5000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    server_->set_authenticator(
+            [](const string_view user, const string_view password) { return user == "user" && password == "pass"; });
+    install_scram_provider(*server_);
+    install_oauth_validator(*server_);
+    ASSERT_TRUE(server_->start());
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
+    EXPECT_TRUE(client.has_capability("SMTPUTF8"));
+    EXPECT_TRUE(client.has_capability("DSN"));
+    EXPECT_TRUE(client.has_capability("ENHANCEDSTATUSCODES"));
+    EXPECT_TRUE(client.has_capability("AUTH"));
+    EXPECT_TRUE(client.has_capability("PLAIN"));
+    EXPECT_TRUE(client.has_capability("LOGIN"));
+    EXPECT_TRUE(client.has_capability("SCRAM-SHA-256"));
+    EXPECT_TRUE(client.has_capability("OAUTHBEARER"));
+    EXPECT_TRUE(client.has_capability("XOAUTH2"));
+    client.disconnect();
+}

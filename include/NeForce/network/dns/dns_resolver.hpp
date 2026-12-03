@@ -18,11 +18,19 @@
 #include "NeForce/core/sync/shared_mutex.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/utility/optional.hpp"
-#include "NeForce/network/dns/dns_message.hpp"
-#include "NeForce/network/tcp/tcp_socket.hpp"
+#include "NeForce/network/dns/dns_cache.hpp"
+#include "NeForce/network/dns/dns_server_pool.hpp"
+#include "NeForce/network/dns/dns_system_config.hpp"
+#include "NeForce/network/ssl/ssl_socket.hpp"
 #include "NeForce/network/udp_socket.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+
+namespace http {
+    class hpack_encoder;
+    class hpack_decoder;
+} // namespace http
+
 NEFORCE_BEGIN_DNS__
 
 /**
@@ -32,6 +40,15 @@ NEFORCE_BEGIN_DNS__
 
 class dnssec_validator;
 struct dnssec_validation;
+
+/**
+ * @struct dns_endpoint
+ * @brief DNS 解析得到的地址与端口
+ */
+struct NEFORCE_API dns_endpoint {
+    ip_address address;       ///< 地址
+    ports port{ports::undef}; ///< 端口
+};
 
 
 /**
@@ -83,25 +100,28 @@ public:
         bool verify_tls{true};               ///< 是否校验 DoT 证书
         bool use_hosts{true};                ///< 是否在发起网络查询前检查 hosts
         bool iterative{false};               ///< 是否从根提示开始执行迭代解析
+        bool qname_minimization{false};      ///< 迭代解析是否启用 RFC 9156 QNAME 最小化
         bool doh_verify{true};               ///< 是否校验 DoH 证书
         bool doh_http2{true};                ///< DoH 是否优先协商 HTTP/2，失败回退 HTTP/1.1
         bool validate_dnssec{false};         ///< 是否本地验证 DNSSEC 链
         bool use_cookies{false};             ///< 是否自动协商 DNS Cookie
+        bool tcp_fastopen{false};            ///< 是否尝试 TCP Fast Open（平台支持时）
+        bool use_edns{true};                 ///< 是否在查询中携带 EDNS0 OPT
+        bool edns_fallback{true};            ///< EDNS 不受支持时是否自动无 EDNS 重试
+        bool use_system_config{false};       ///< 构造时是否加载系统 DNS 配置
+        dns_cache_config cache;              ///< 缓存容量/TTL/陈旧/预取策略
+        dns_server_pool::config health;      ///< 上游健康评分/隔离/动态超时策略
     };
 
 private:
     struct dns_query_state;
 
+    struct async_doh_h2_connection;
+
     struct pending_entry {
         weak_ptr<dns_query_state> op;                             ///< 待处理查询操作
         byte_vector query_data;                                   ///< 查询数据
         steady_clock::time_point created_at{steady_clock::now()}; ///< 创建时间
-    };
-
-    struct cache_entry {
-        dns_query_result result;             ///< 查询结果
-        steady_clock::time_point created_at; ///< 创建时间
-        seconds ttl{0};                      ///< 生效 TTL
     };
 
     struct cookie_state {
@@ -115,11 +135,12 @@ private:
         mutex mutex;                                      ///< 保护 Cookie 状态
     };
 
-    config config_{};                               ///< 客户端配置
-    flat_unordered_map<string, cache_entry> cache_; ///< DNS 缓存
-    mutable shared_mutex cache_mutex_;              ///< 缓存互斥锁
-    seconds cache_ttl_{300};                        ///< 缓存 TTL 上限
-    bool use_tcp_ = false;                          ///< 是否强制使用 TCP
+    config config_;                             ///< 客户端配置
+    unique_ptr<dns_cache> cache_;               ///< LRU/TTL/陈旧/预取缓存
+    unique_ptr<dns_server_pool> server_pool_;   ///< 上游健康池
+    optional<dns_system_config> system_config_; ///< 最近加载的系统 DNS 配置
+    seconds cache_ttl_{300};                    ///< 缓存 TTL 上限
+    bool use_tcp_ = false;                      ///< 是否强制使用 TCP
 
     bool recursion_desired_ = true;                        ///< 是否期望递归查询
     uint16_t edns_udp_payload_{edns::default_udp_payload}; ///< EDNS0 UDP载荷大小
@@ -136,12 +157,25 @@ private:
     unique_ptr<thread_pool> dnssec_pool_;              ///< 异步查询的 DNSSEC 验证线程池
     mutable mutex dnssec_pool_mutex_;                  ///< 保护验证线程池创建
 
-    shared_ptr<cookie_store> cookies_{make_shared<cookie_store>()}; ///< 可与子解析器共享的 Cookie 存储
-    flat_unordered_map<uint16_t, pending_entry> pending_queries_;   ///< 待处理查询
-    mutable mutex pending_mutex_;                                   ///< 待处理查询互斥锁
-    mutable mutex send_mutex_;                                      ///< 发送互斥锁
-    reactor* ctx_{nullptr};                                         ///< 异步 I/O 执行上下文
-    atomic<bool> io_running_{false};                                ///< I/O循环运行标志
+    shared_ptr<cookie_store> cookies_{make_shared<cookie_store>()};                 ///< 可与子解析器共享的 Cookie 存储
+    flat_unordered_map<string, void*> tls_sessions_;                                ///< DoT TLS 会话缓存
+    mutable mutex tls_session_mutex_;                                               ///< 保护 TLS 会话缓存
+    mutable flat_unordered_map<string, steady_clock::time_point> edns_unsupported_; ///< 已知不支持 EDNS 的上游
+    mutable mutex edns_state_mutex_;                                                ///< 保护 EDNS 能力状态
+    unique_ptr<ssl_socket> doh_h2_socket_;                                          ///< 复用的 DoH HTTP/2 连接
+    mutable mutex doh_h2_mutex_;                                                    ///< 保护 DoH HTTP/2 连接
+    uint32_t doh_h2_next_stream_{1};                                                ///< 下一个 HTTP/2 流 ID
+    unique_ptr<http::hpack_encoder> doh_h2_encoder_;                                ///< 复用的 HPACK 编码器
+    unique_ptr<http::hpack_decoder> doh_h2_decoder_;                                ///< 复用的 HPACK 解码器
+    vector<unique_ptr<async_doh_h2_connection>> async_doh_h2_idle_;                 ///< 异步 DoH 连接池
+    mutable mutex async_doh_h2_mutex_;                                              ///< 保护异步 DoH 连接池
+    vector<unique_ptr<ssl_socket>> async_tls_idle_;                                 ///< 异步 DoT 空闲连接池
+    mutable mutex async_tls_pool_mutex_;                                            ///< 保护异步 DoT 空闲连接池
+    flat_unordered_map<uint16_t, pending_entry> pending_queries_;                   ///< 待处理查询
+    mutable mutex pending_mutex_;                                                   ///< 待处理查询互斥锁
+    mutable mutex send_mutex_;                                                      ///< 发送互斥锁
+    reactor* ctx_{nullptr};                                                         ///< 异步 I/O 执行上下文
+    atomic<bool> io_running_{false};                                                ///< I/O循环运行标志
 
     uint8_t max_udp_retries_{edns::max_udp_retries};  ///< UDP最大重试次数
     bool case_randomize_{true};                       ///< 0x20 随机大小写编码开关
@@ -163,6 +197,7 @@ private:
     void rotate_socket();
 
     optional<dns_query_result> check_cache(const string& key);
+    optional<dns_query_result> check_stale_cache(const string& key);
     void update_cache(const string& key, const dns_query_result& result);
 
     dns_query_result query_single(string_view domain, dns_record::raw type, dns_class qclass);
@@ -176,9 +211,22 @@ private:
     string cookie_key_for(const ip_address& server) const;
     vector<dns_edns_option> effective_edns_options(const string& key);
     void update_cookie(const string& key, const dns_query_result& result);
+    void reset_server_cookie(const string& key);
+    NEFORCE_NODISCARD bool edns_available(const string& server_key) const;
+    void mark_edns_unsupported(const string& server_key);
+    void mark_edns_supported(const string& server_key);
+    void* duplicate_tls_session(const string& key);
+    void store_tls_session(const string& key, ssl_socket& socket);
     void close_tcp_pool() noexcept;
     vector<string> search_candidates(string_view domain) const;
     optional<dns_query_result> lookup_hosts(string_view domain, dns_record::raw type) const;
+    void rebuild_cache();
+    void rebuild_server_pool();
+    dns_query_result query_with_pool(const string& candidate, dns_record::raw type, dns_class qclass);
+    string ecs_scope_from_result(const dns_query_result& result) const;
+    void apply_system_config(const dns_system_config& system_config);
+    thread_pool* background_pool();
+    void schedule_prefetch(const string& candidate, dns_record::raw type, dns_class qclass);
 
     shared_ptr<dns_query_state> start_query(string_view domain, dns_record::raw type, dns_class qclass,
                                             cancellation_slot* slot,
@@ -191,6 +239,10 @@ private:
                                                    cancellation_slot slot);
     task<result<dns_query_result>> async_doh_h2_query(string domain, dns_record::raw type, dns_class qclass,
                                                       cancellation_slot slot);
+    task<result<byte_vector>> async_doh_h2_exchange(ssl_socket& socket, const string& authority, const string& path,
+                                                    const byte_vector& query, uint32_t stream_id, bool send_preface,
+                                                    http::hpack_encoder& encoder, http::hpack_decoder& decoder,
+                                                    cancellation_slot slot);
     task<result<dns_query_result>> async_transport(string domain, dns_record::raw type, dns_class qclass,
                                                    cancellation_slot slot);
 #endif
@@ -199,7 +251,7 @@ public:
     /**
      * @brief 默认构造函数
      */
-    dns_resolver() = default;
+    dns_resolver();
 
     /**
      * @brief 构造函数
@@ -221,112 +273,100 @@ public:
      * @brief 设置客户端配置
      * @param cfg 新配置
      */
-    void set_config(config cfg) noexcept {
-        config_ = move(cfg);
-        reset_dnssec_validator();
-    }
+    void set_config(config cfg);
 
     /**
      * @brief 设置超时时间
      * @param timeout 超时时间
      */
-    void set_timeout(const milliseconds timeout) noexcept { config_.timeout = timeout; }
+    void set_timeout(milliseconds timeout) noexcept;
 
     /**
      * @brief 获取单轮查询超时时间
      * @return 当前单轮查询超时
      */
-    NEFORCE_NODISCARD milliseconds timeout() const noexcept { return config_.timeout; }
+    NEFORCE_NODISCARD milliseconds timeout() const noexcept;
 
     /**
      * @brief 设置是否使用 TCP
      * @param use_tcp 是否使用 TCP
      */
-    void set_use_tcp(const bool use_tcp) noexcept { use_tcp_ = use_tcp; }
+    void set_use_tcp(bool use_tcp) noexcept;
 
     /**
      * @brief 设置缓存 TTL 上限
      * @param ttl 缓存生存时间上限
      */
-    void set_cache_ttl(const seconds ttl) noexcept { cache_ttl_ = ttl; }
+    void set_cache_ttl(seconds ttl) noexcept;
 
     /**
      * @brief 设置是否期望递归查询
      * @param rd 是否期望递归
      */
-    void set_recursion_desired(const bool rd) { recursion_desired_ = rd; }
+    void set_recursion_desired(bool rd);
 
     /**
      * @brief 启用或禁用递归迭代解析
      * @param enable true 时从根提示开始逐级跟随委派
      * @note 迭代解析要求能直接访问根服务器与各权威服务器，启用后忽略 `server`/`servers` 的递归上游配置
      */
-    void set_iterative(const bool enable) noexcept { config_.iterative = enable; }
+    void set_iterative(bool enable) noexcept;
 
     /**
      * @brief 是否启用递归迭代解析
      * @return 启用返回 true
      */
-    NEFORCE_NODISCARD bool iterative() const noexcept { return config_.iterative; }
+    NEFORCE_NODISCARD bool iterative() const noexcept;
 
     /**
      * @brief 设置 EDNS0 UDP 载荷大小
      * @param payload_size UDP 载荷大小
      */
-    void set_edns_udp_payload(const uint16_t payload_size) noexcept {
-        edns_udp_payload_ = payload_size < 512
-                                    ? 512
-                                    : (payload_size > edns::max_udp_payload ? edns::max_udp_payload : payload_size);
-    }
+    void set_edns_udp_payload(uint16_t payload_size) noexcept;
 
     /**
      * @brief 设置每个查询附加的 EDNS0 选项
      * @param options 选项列表
      */
-    void set_edns_options(vector<dns_edns_option> options) noexcept { edns_options_ = move(options); }
+    void set_edns_options(vector<dns_edns_option> options) noexcept;
 
     /**
      * @brief 获取当前 EDNS0 选项
      * @return 选项列表
      */
-    NEFORCE_NODISCARD const vector<dns_edns_option>& edns_options() const noexcept { return edns_options_; }
+    NEFORCE_NODISCARD const vector<dns_edns_option>& edns_options() const noexcept;
 
     /**
      * @brief 启用或禁用自动 DNS Cookie 协商
      * @param enable true 时为每个上游生成并持久化客户端 Cookie，保存服务端 Cookie
      * @note 若 `set_edns_options()` 中已包含 COOKIE 选项，则手动选项优先
      */
-    void set_cookies(const bool enable) noexcept { config_.use_cookies = enable; }
+    void set_cookies(bool enable) noexcept;
 
     /**
      * @brief 是否启用自动 DNS Cookie 协商
      * @return 启用返回 true
      */
-    NEFORCE_NODISCARD bool cookies() const noexcept { return config_.use_cookies; }
+    NEFORCE_NODISCARD bool cookies() const noexcept;
 
     /**
      * @brief 设置是否请求 DNSSEC
      * @param ok 是否启用 DNSSEC
      */
-    void set_dnssec_ok(const bool ok) noexcept { dnssec_ok_ = ok; }
+    void set_dnssec_ok(bool ok) noexcept;
 
     /**
      * @brief 要求使用已通过 DNSSEC 验证的上游应答
      * @param require true 时拒绝 AD=0 的应答
      * @note 本库不执行本地 RRSIG/DS 链验证
      */
-    void set_require_dnssec(const bool require) noexcept {
-        require_dnssec_ = require;
-        if (require) {
-            dnssec_ok_ = true;
-        }
-    }
+    void set_require_dnssec(bool require) noexcept;
 
     /**
      * @brief 是否要求上游 DNSSEC 认证
      * @return 要求返回 true
      */
-    NEFORCE_NODISCARD bool require_dnssec() const noexcept { return require_dnssec_; }
+    NEFORCE_NODISCARD bool require_dnssec() const noexcept;
 
     /**
      * @brief 启用本地 DNSSEC 链验证
@@ -339,25 +379,25 @@ public:
      * @brief 是否启用本地 DNSSEC 链验证
      * @return 启用返回 true
      */
-    NEFORCE_NODISCARD bool validate_dnssec() const noexcept { return config_.validate_dnssec; }
+    NEFORCE_NODISCARD bool validate_dnssec() const noexcept;
 
     /**
-     * @brief 设置UDP最大重试次数
+     * @brief 设置 UDP 最大重试次数
      * @param retries 重试次数上限
      */
-    void set_max_udp_retries(const uint8_t retries) noexcept { max_udp_retries_ = retries; }
+    void set_max_udp_retries(uint8_t retries) noexcept;
 
     /**
-     * @brief 获取UDP最大重试次数
+     * @brief 获取 UDP 最大重试次数
      * @return 当前重试次数上限
      */
-    NEFORCE_NODISCARD uint8_t max_udp_retries() const noexcept { return max_udp_retries_; }
+    NEFORCE_NODISCARD uint8_t max_udp_retries() const noexcept;
 
     /**
-     * @brief 设置0x20随机大小写编码开关
+     * @brief 设置 0x20 随机大小写编码开关
      * @param enable 是否启用
      */
-    void set_randomize_case(const bool enable) noexcept { case_randomize_ = enable; }
+    void set_randomize_case(bool enable) noexcept;
 
     /**
      * @brief 计算缓存生效TTL
@@ -372,6 +412,141 @@ public:
      * @brief 清空缓存
      */
     void clear_cache() noexcept;
+
+    /**
+     * @brief 设置缓存容量
+     * @param capacity 最大条目数
+     * @note 容量变化会重建缓存并清空现有条目
+     */
+    void set_cache_capacity(byte_size capacity);
+
+    /**
+     * @brief 设置陈旧缓存窗口
+     * @param window 过期后仍可返回的时长，0 表示禁用
+     */
+    void set_serve_stale(seconds window);
+
+    /**
+     * @brief 设置预取阈值
+     * @param threshold 剩余 TTL 低于该值时标记预取，0 表示禁用
+     */
+    void set_prefetch_threshold(seconds threshold);
+
+    /**
+     * @brief 获取缓存统计
+     * @return 统计计数快照
+     */
+    NEFORCE_NODISCARD dns_cache_stats cache_stats() const;
+
+    /**
+     * @brief 设置异步 I/O 上下文
+     * @param ctx reactor 引用
+     */
+    void set_context(reactor& ctx) noexcept;
+
+    /**
+     * @brief 获取异步 I/O 上下文
+     * @return 上下文指针，未设置时为空
+     */
+    NEFORCE_NODISCARD reactor* context() const noexcept;
+
+    /**
+     * @brief 驱动一次异步 I/O 事件循环
+     * @param timeout 最长等待时间，0 表示只轮询不等待
+     */
+    void poll(milliseconds timeout = milliseconds(0));
+
+    /**
+     * @brief 向异步 I/O 上下文投递任务
+     * @param handler 任务
+     */
+    void post(function<void()> handler);
+
+    /**
+     * @brief 返回当前需要预取的缓存键
+     * @return 缓存键列表
+     */
+    NEFORCE_NODISCARD vector<string> prefetch_keys() const;
+
+    /**
+     * @brief 主动刷新指定名称的缓存
+     * @param domain 域名
+     * @param type 记录类型
+     * @param qclass 查询类
+     */
+    void prefetch(string_view domain, dns_record::raw type, dns_class qclass = dns_class::internet);
+
+    /**
+     * @brief 从系统配置加载名称服务器、搜索域、ndots、超时与 rotate
+     * @return 成功加载返回 true
+     */
+    bool load_system_config();
+
+    /**
+     * @brief 应用显式系统配置
+     * @param system_config 系统配置
+     */
+    void set_system_config(dns_system_config system_config);
+
+    /**
+     * @brief 系统配置变化时重新加载
+     * @return 变化并应用返回 true
+     */
+    bool reload_system_config();
+
+    /**
+     * @brief 获取上游健康状态快照
+     * @return 服务器状态列表
+     */
+    NEFORCE_NODISCARD vector<dns_server> server_health() const;
+
+    /**
+     * @brief 重置上游健康状态
+     */
+    void reset_server_health();
+
+    /**
+     * @brief 解析主机的 A/AAAA 地址
+     * @param host 主机名
+     * @param port 端口，默认 0
+     * @param prefer_ipv6 是否优先 IPv6
+     * @return Happy Eyeballs 顺序的地址列表
+     */
+    NEFORCE_NODISCARD vector<ip_address> resolve_host(string_view host, ports port = ports::undef,
+                                                      bool prefer_ipv6 = false);
+
+    /**
+     * @brief 解析主机与服务的端点列表
+     * @param host 主机名
+     * @param service 服务名或数字端口
+     * @param prefer_ipv6 是否优先 IPv6
+     * @return 端点列表
+     */
+    NEFORCE_NODISCARD vector<dns_endpoint> resolve_endpoints(string_view host, string_view service,
+                                                             bool prefer_ipv6 = false);
+
+    /**
+     * @brief 按 Happy Eyeballs 竞速连接多个端点
+     * @param endpoints 候选端点，按优先级排列
+     * @param timeout 总连接超时
+     * @param attempt_delay 相邻候选启动间隔，默认 250ms
+     * @return 首个连接成功的 socket，全部失败返回空
+     */
+    NEFORCE_NODISCARD static unique_ptr<tcp_socket> connect_endpoints(const vector<ip_address>& endpoints,
+                                                                      milliseconds timeout,
+                                                                      milliseconds attempt_delay = milliseconds(250));
+
+    /**
+     * @brief 解析主机并执行 Happy Eyeballs 竞速连接
+     * @param host 主机名
+     * @param service 服务名或数字端口
+     * @param timeout 总连接超时
+     * @param prefer_ipv6 是否优先 IPv6
+     * @return 首个连接成功的 socket，全部失败返回空
+     */
+    NEFORCE_NODISCARD unique_ptr<tcp_socket> connect_host(string_view host, string_view service,
+                                                          milliseconds timeout = milliseconds(5000),
+                                                          bool prefer_ipv6 = false);
 
     /**
      * @brief 执行DNS查询
@@ -440,6 +615,27 @@ public:
     vector<dns_srv_record> resolve_srv(string_view domain);
 
     /**
+     * @brief 按 RFC 2782 优先级与权重排序 SRV 记录
+     * @param domain 域名
+     * @return 排序后的记录，最低 priority 组在前，组内按权重随机排列
+     */
+    vector<dns_srv_record> resolve_srv_ordered(string_view domain);
+
+    /**
+     * @brief 对已获得的 SRV 记录按 RFC 2782 排序
+     * @param records 输入记录
+     * @return 最低 priority 组在前，组内按权重随机排列
+     */
+    NEFORCE_NODISCARD static vector<dns_srv_record> order_srv_records(vector<dns_srv_record> records);
+
+    /**
+     * @brief 选择一条 SRV 目标
+     * @param domain 域名
+     * @return 首选记录；无记录时为空
+     */
+    NEFORCE_NODISCARD optional<dns_srv_record> select_srv(string_view domain);
+
+    /**
      * @brief 解析 SOA 记录
      * @param domain 域名
      * @return SOA 记录
@@ -452,7 +648,6 @@ public:
      * @return 域名
      * @throws dns_exception 地址格式无效时抛出
      */
-    // TODO: using ip_address instead of using ip string_view
     static string reverse_name(string_view ip);
 
     /**

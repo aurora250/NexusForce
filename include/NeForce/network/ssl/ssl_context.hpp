@@ -141,6 +141,14 @@ public:
 
     /**
      * @brief 加载 PEM 证书和私钥
+     * @param cert_file 证书文件路径
+     * @param key_file 私钥文件路径
+     * @return 加载成功返回 true
+     */
+    bool load_certificate(const string& cert_file, const string& key_file);
+
+    /**
+     * @brief 加载 PEM 证书和私钥
      * @param cert_pem PEM 证书数据
      * @param key_pem PEM 私钥数据
      * @throws ssl_exception SSL上下文为空或解析、设置失败时抛出

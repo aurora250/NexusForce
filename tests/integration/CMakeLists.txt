@@ -7,7 +7,6 @@ add_executable(NexusForceIntegrationTest
         test_http.cpp
         test_http2_grpc_component_integration.cpp
         test_http_websocket_integration.cpp
-        test_network.cpp
         test_network_socket.cpp
         test_ssl_socket.cpp
         test_tcp_socket.cpp

@@ -3,18 +3,52 @@
 #include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/network/smtp/smtp_relay.hpp>
+#include <NeForce/network/smtp/smtp_transport_policy.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_SMTP__
 
 namespace {
     constexpr string_view relay_hops_header = "X-NeForce-Relay-Hops";
-    constexpr size_t max_error_length = 1024;
+    constexpr auto max_error_length = 1_KB;
 
-    NEFORCE_NODISCARD string truncate_text(const string& text, const size_t limit) {
-        if (text.size() <= limit) {
+    NEFORCE_NODISCARD string truncate_text(const string& text) {
+        if (text.size() <= max_error_length.bytes()) {
             return text;
         }
-        return text.head(limit);
+        return text.head(max_error_length.bytes());
+    }
+
+    NEFORCE_NODISCARD int extract_smtp_status(const string& error) {
+        for (size_t i = 0; i + 3 <= error.size(); ++i) {
+            const char first = error[i];
+            const char second = error[i + 1];
+            const char third = error[i + 2];
+            if (first < '0' || first > '9' || second < '0' || second > '9' || third < '0' || third > '9') {
+                continue;
+            }
+            const int code = (first - '0') * 100 + (second - '0') * 10 + (third - '0');
+            if (code >= 400 && code <= 599) {
+                return code;
+            }
+        }
+        return 0;
+    }
+
+    NEFORCE_NODISCARD bool is_permanent_error(const string& error) {
+        const int status = extract_smtp_status(error);
+        if (status >= 500 && status <= 599) {
+            return true;
+        }
+        return error.find("hop limit") != string::npos || error.find("no MX record") != string::npos ||
+               error.find("recipient without domain") != string::npos ||
+               error.find("empty envelope sender") != string::npos || error.find("no recipients") != string::npos;
+    }
+
+    void append_recipients(vector<string>& output, const smtp_message& message) {
+        output.insert(output.end(), message.to.begin(), message.to.end());
+        output.insert(output.end(), message.cc.begin(), message.cc.end());
+        output.insert(output.end(), message.bcc.begin(), message.bcc.end());
     }
 
     NEFORCE_NODISCARD string domain_of(const string& address) {
@@ -115,6 +149,27 @@ namespace {
 } // namespace
 
 
+class smtp_relay::domain_guard {
+private:
+    smtp_relay* relay_;
+    string domain_;
+    bool acquired_;
+
+public:
+    domain_guard(smtp_relay& relay, string domain) :
+    relay_(&relay),
+    domain_(move(domain)),
+    acquired_(relay.acquire_domain(domain_)) {}
+    ~domain_guard() {
+        if (acquired_) {
+            relay_->release_domain(domain_);
+        }
+    }
+    domain_guard(const domain_guard&) = delete;
+    domain_guard& operator=(const domain_guard&) = delete;
+    NEFORCE_NODISCARD bool acquired() const noexcept { return acquired_; }
+};
+
 smtp_relay::smtp_relay() = default;
 
 smtp_relay::smtp_relay(config cfg) { set_config(move(cfg)); }
@@ -129,16 +184,32 @@ void smtp_relay::set_config(config cfg) {
     if (!cfg.port) {
         NEFORCE_THROW_EXCEPTION(value_exception("SMTP relay port is invalid"));
     }
+    if (cfg.auth != auth_method::none && cfg.username.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("SMTP relay authentication requires a username"));
+    }
+    if (cfg.retry_lease.count() <= 0) {
+        NEFORCE_THROW_EXCEPTION(value_exception("SMTP relay retry_lease must be positive"));
+    }
 
     unique_ptr<ssl_context> context;
-    if (cfg.mode != smtp_client::tls_mode::none) {
+    if (cfg.mode != tls_mode::none && cfg.tls_context == nullptr) {
         context = make_unique<ssl_context>(ssl_method::tls_client);
+        if (!cfg.ca_file.empty() || !cfg.ca_path.empty()) {
+            if (!context->load_verify_locations(cfg.ca_file, cfg.ca_path)) {
+                NEFORCE_THROW_EXCEPTION(ssl_exception("Failed to load SMTP relay CA locations"));
+            }
+        }
+        if (!cfg.verify_peer) {
+            context->set_verify_mode(ssl_verify::none);
+        }
     }
     config_ = move(cfg);
     ssl_context_ = move(context);
 }
 
-bool smtp_relay::send_to_host(const smtp_message& message, const string& host, string& error) {
+const smtp_relay::config& smtp_relay::get_config() const noexcept { return config_; }
+
+bool smtp_relay::send_to_host(const smtp_message& message, const string& host, const bool authenticate, string& error) {
     if (host.empty()) {
         error = "empty SMTP host";
         return false;
@@ -169,6 +240,7 @@ bool smtp_relay::send_to_host(const smtp_message& message, const string& host, s
     }
 
     const string sni_hostname = literal ? string() : host;
+    const ssl_context* context = config_.tls_context != nullptr ? config_.tls_context : ssl_context_.get();
     string last_error;
     for (const auto& address_text: addresses) {
         const auto endpoint = ip_address::parse(address_text, config_.port);
@@ -177,9 +249,12 @@ bool smtp_relay::send_to_host(const smtp_message& message, const string& host, s
         }
         smtp_client client;
         try {
-            client.connect(*endpoint, config_.hostname, config_.mode, ssl_context_.get(), sni_hostname);
+            client.connect(*endpoint, config_.hostname, config_.mode, context, sni_hostname);
             client.set_send_timeout(config_.timeout);
             client.set_receive_timeout(config_.timeout);
+            if (authenticate && config_.auth != auth_method::none) {
+                client.authenticate(config_.username, config_.password, config_.auth);
+            }
             client.send(message);
             try {
                 client.disconnect();
@@ -209,7 +284,8 @@ bool smtp_relay::send_relay(const smtp_message& message, const string& host, con
     }
     smtp_message forwarded = message;
     set_relay_hops(forwarded, hops + 1);
-    return send_to_host(forwarded, host, error);
+    const bool authenticate = !config_.smarthost.empty() && host == config_.smarthost;
+    return send_to_host(forwarded, host, authenticate, error);
 }
 
 bool smtp_relay::deliver_mx(const smtp_message& message, string& error, optional<smtp_message>& failed_message) {
@@ -239,6 +315,7 @@ bool smtp_relay::deliver_mx(const smtp_message& message, string& error, optional
     failed.from = message.from;
     failed.subject = message.subject;
     failed.body = message.body;
+    failed.raw_content = message.raw_content;
     failed.is_html = message.is_html;
     failed.extra_headers = message.extra_headers;
 
@@ -246,31 +323,54 @@ bool smtp_relay::deliver_mx(const smtp_message& message, string& error, optional
         const string& domain = item.first;
         const recipient_group& group = item.second;
 
-        smtp_message part = message;
-        part.to = group.to;
-        part.cc = group.cc;
-        part.bcc = group.bcc;
-        // smtp_client::send() requires a non-empty To envelope;
-        // promote Cc/Bcc when a domain has no direct To recipients.
-        if (part.to.empty()) {
-            if (!part.cc.empty()) {
-                part.to = move(part.cc);
-                part.cc.clear();
-            } else {
-                part.to = move(part.bcc);
-                part.bcc.clear();
-            }
-        }
-
+        const domain_guard guard(*this, domain);
         bool delivered = false;
         string domain_error;
-        if (domain.empty()) {
+        if (!guard.acquired()) {
+            domain_error = "domain concurrency limit reached for " + domain;
+        } else if (domain.empty()) {
             domain_error = "recipient without domain";
         } else {
+            smtp_message part = message;
+            part.to = group.to;
+            part.cc = group.cc;
+            part.bcc = group.bcc;
+            // smtp_client::send() requires a non-empty To envelope;
+            // promote Cc/Bcc when a domain has no direct To recipients.
+            if (part.to.empty()) {
+                if (!part.cc.empty()) {
+                    part.to = move(part.cc);
+                    part.cc.clear();
+                } else {
+                    part.to = move(part.bcc);
+                    part.bcc.clear();
+                }
+            }
+
             try {
-                const vector<mx_host> hosts = parse_mx_records(config_.dns->resolve_mx(domain.view()));
+                vector<mx_host> hosts = parse_mx_records(config_.dns->resolve_mx(domain.view()));
+                if (config_.mta_sts != nullptr && !hosts.empty()) {
+                    const mta_sts_result sts = config_.mta_sts->fetch(domain.view());
+                    if (!sts.is_ok() && config_.require_mta_sts) {
+                        domain_error = "MTA-STS policy unavailable for " + domain + ": " + sts.reason;
+                        hosts.clear();
+                    } else if (sts.is_ok() && sts.policy.mode == mta_sts_mode::enforce) {
+                        vector<mx_host> permitted;
+                        for (const auto& host: hosts) {
+                            if (permits(sts.policy, host.host.view())) {
+                                permitted.push_back(host);
+                            }
+                        }
+                        if (permitted.empty()) {
+                            domain_error = "MTA-STS policy permits no MX for " + domain;
+                        }
+                        hosts = move(permitted);
+                    }
+                }
                 if (hosts.empty()) {
-                    domain_error = "no MX record for " + domain;
+                    if (domain_error.empty()) {
+                        domain_error = "no MX record for " + domain;
+                    }
                 } else {
                     string last_error;
                     size_t cursor = 0;
@@ -284,7 +384,7 @@ bool smtp_relay::deliver_mx(const smtp_message& message, string& error, optional
                         for (size_t attempt = 0; attempt < tier_size; ++attempt) {
                             const size_t index = cursor + ((start + attempt) % tier_size);
                             string send_error;
-                            if (send_to_host(part, hosts[index].host, send_error)) {
+                            if (send_to_host(part, hosts[index].host, false, send_error)) {
                                 delivered = true;
                                 break;
                             }
@@ -366,7 +466,8 @@ void smtp_relay::enqueue_failure(const smtp_message& message, const string& next
             return;
         }
         const seconds delay = config_.queue->get_config().retry_interval;
-        ignore = config_.queue->mark_attempt(id, truncate_text(error, max_error_length), system_clock::now() + delay);
+        config_.queue->mark_attempt(id, truncate_text(error), system_clock::now() + delay);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
         // Queue persistence errors must not mask the original delivery failure.
     }
@@ -383,9 +484,54 @@ size_t smtp_relay::next_rotation(const string& domain, const size_t count) {
     return start;
 }
 
-bool smtp_relay::deliver(const smtp_message& message) {
-    if (message.from.empty() || recipient_count(message) == 0) {
+bool smtp_relay::acquire_domain(const string& domain) {
+    if (config_.max_per_domain == 0) {
+        return true;
+    }
+    lock<mutex> guard(domain_mutex_);
+    size_t& active = active_domains_[domain];
+    if (active >= config_.max_per_domain) {
         return false;
+    }
+    ++active;
+    return true;
+}
+
+void smtp_relay::release_domain(const string& domain) noexcept {
+    lock<mutex> guard(domain_mutex_);
+    const auto position = active_domains_.find(domain);
+    if (position == active_domains_.end()) {
+        return;
+    }
+    if (position->second > 1) {
+        --position->second;
+    } else {
+        active_domains_.erase(position);
+    }
+}
+
+void smtp_relay::enqueue_bounce_and_remove(const smtp_queue::entry& stored, const string& error) {
+    if (config_.queue == nullptr) {
+        return;
+    }
+    try {
+        // An empty id means the original envelope has no sender, so the DSN cannot be routed.
+        // Removing the exhausted entry in either case prevents an endless retry loop.
+        config_.queue->enqueue_bounce(stored.message, truncate_text(error), extract_smtp_status(error));
+        config_.queue->remove(stored.id);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // Keep the exhausted entry if the bounce cannot be persisted.
+    }
+}
+
+smtp_relay::delivery_result smtp_relay::deliver_with_result(const smtp_message& message) {
+    delivery_result result;
+    if (message.from.empty() || recipient_count(message) == 0) {
+        result.status = delivery_status::permfail;
+        result.error = message.from.empty() ? "empty envelope sender" : "no recipients";
+        append_recipients(result.failed_recipients, message);
+        return result;
     }
 
     string error;
@@ -399,36 +545,80 @@ bool smtp_relay::deliver(const smtp_message& message) {
         error = "unknown SMTP relay error";
     }
     if (delivered) {
-        return true;
+        return result;
     }
 
     const smtp_message& pending = failed_message.has_value() ? *failed_message : message;
     enqueue_failure(pending, config_.smarthost.empty() ? "" : config_.smarthost, error);
-    return false;
+
+    if (failed_message.has_value()) {
+        append_recipients(result.failed_recipients, *failed_message);
+        const size_t total = recipient_count(message);
+        const size_t failed = recipient_count(*failed_message);
+        if (failed < total) {
+            result.status = delivery_status::partial;
+        } else {
+            result.status = is_permanent_error(error) ? delivery_status::permfail : delivery_status::tempfail;
+        }
+    } else {
+        append_recipients(result.failed_recipients, message);
+        result.status = is_permanent_error(error) ? delivery_status::permfail : delivery_status::tempfail;
+    }
+    result.error = error;
+    return result;
 }
 
-size_t smtp_relay::retry_once() {
+bool smtp_relay::deliver(const smtp_message& message) { return deliver_with_result(message).succeeded(); }
+
+size_t smtp_relay::retry_due(const size_t limit) { return retry_due_impl(limit, true); }
+
+size_t smtp_relay::retry_once() { return retry_due_impl(0, false); }
+
+size_t smtp_relay::retry_due_impl(const size_t limit, const bool bounce_on_exhaustion) {
     if (config_.queue == nullptr) {
         return 0;
     }
+
+    const auto now = system_clock::now();
     vector<smtp_queue::entry> entries;
     try {
-        entries = config_.queue->list();
+        entries = config_.queue->due(now, limit);
     } catch (...) {
         return 0;
     }
 
     const smtp_queue::config queue_config = config_.queue->get_config();
-    const auto now = system_clock::now();
     size_t retried = 0;
     for (const auto& item: entries) {
-        if (queue_config.max_attempts > 0 && item.attempts >= queue_config.max_attempts) {
-            continue;
-        }
         if (now < item.next_retry) {
             continue;
         }
+        const bool exhausted = queue_config.max_attempts > 0 && item.attempts >= queue_config.max_attempts;
+        if (exhausted && !bounce_on_exhaustion) {
+            continue;
+        }
+
+        bool claimed = false;
+        try {
+            claimed = config_.queue->claim(item.id, config_.retry_lease, now);
+        } catch (...) {
+            claimed = false;
+        }
+        if (!claimed) {
+            continue;
+        }
         ++retried;
+
+        if (exhausted) {
+            enqueue_bounce_and_remove(item, item.last_error);
+            try {
+                config_.queue->release(item.id);
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // The lease expires on its own; a failed release must not stop the batch.
+            }
+            continue;
+        }
 
         string error;
         optional<smtp_message> failed_message;
@@ -443,7 +633,7 @@ size_t smtp_relay::retry_once() {
 
         try {
             if (delivered) {
-                ignore = config_.queue->remove(item.id);
+                config_.queue->remove(item.id);
             } else {
                 smtp_queue::entry updated = item;
                 if (failed_message.has_value()) {
@@ -452,15 +642,29 @@ size_t smtp_relay::retry_once() {
                 if (updated.attempts != 0xFFFFFFFFU) {
                     ++updated.attempts;
                 }
-                updated.last_error = truncate_text(error, max_error_length);
+                updated.last_error = truncate_text(error);
                 updated.next_retry = system_clock::now() + queue_config.retry_interval;
-                ignore = config_.queue->update(updated);
+                const bool reached = bounce_on_exhaustion && queue_config.max_attempts > 0 &&
+                                     updated.attempts >= queue_config.max_attempts;
+                if (reached) {
+                    enqueue_bounce_and_remove(updated, error);
+                } else {
+                    config_.queue->update(updated);
+                }
             }
+            // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
             // Keep retrying the remaining entries even if one spool update fails.
+        }
+        try {
+            config_.queue->release(item.id);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // The lease expires on its own; a failed release must not stop the batch.
         }
     }
     return retried;
 }
 
+NEFORCE_END_SMTP__
 NEFORCE_END_NAMESPACE__

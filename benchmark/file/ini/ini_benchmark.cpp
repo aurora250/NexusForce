@@ -203,7 +203,7 @@ static void BM_IniBuild(benchmark::State& state) {
     const size_t sections = static_cast<size_t>(state.range(0));
     const size_t fields = static_cast<size_t>(state.range(1));
     for (auto _: state) {
-        const string text = build_document(sections, fields);
+        string text = build_document(sections, fields);
         benchmark::DoNotOptimize(text);
     }
     state.SetItemsProcessed(state.iterations() * static_cast<int64_t>(sections * fields));

@@ -505,7 +505,7 @@ namespace {
     NEFORCE_NODISCARD bool h2_read_grpc_stream(tcp_client& client, const uint32_t stream_id,
                                                const uint32_t expected_messages, uint32_t& messages) {
         messages = 0;
-        uint32_t consumed = 0;
+        byte_size consumed;
         byte_vector response_data;
         for (;;) {
             h2_raw_frame frame;
@@ -526,15 +526,15 @@ namespace {
             }
             if (frame.stream_id == stream_id && frame.type == static_cast<uint8_t>(http2_frame_type::data)) {
                 response_data.insert(response_data.end(), frame.payload.begin(), frame.payload.end());
-                consumed += static_cast<uint32_t>(frame.payload.size());
-                if (consumed >= 16384) {
+                consumed += byte_size(frame.payload.size());
+                if (consumed >= 16_KB) {
                     http2_window_update_frame update;
                     update.stream_id = 0;
                     update.window_size_increment = consumed;
                     if (!h2_send_frame(client, http2_framer::encode_window_update_frame(update))) {
                         return false;
                     }
-                    consumed = 0;
+                    consumed = byte_size{};
                 }
             }
             if (frame.stream_id == stream_id && frame.type == static_cast<uint8_t>(http2_frame_type::headers) &&

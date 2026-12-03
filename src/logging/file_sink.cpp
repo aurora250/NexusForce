@@ -20,7 +20,7 @@ void file_sink::open_new_file() {
     if (!file_.open(move(p), true, file_access::write, file_shared::share_write, file_creation::open_force)) {
         NEFORCE_THROW_EXCEPTION(file_exception("Failed to open log file"));
     }
-    current_size_ = file_.size();
+    current_size_ = byte_size{file_.size()};
 }
 
 void file_sink::rotate_file() {
@@ -55,7 +55,7 @@ void file_sink::rotate_by_date(string today) {
 
     current_date_ = move(today);
     file_index_ = 0;
-    current_size_ = 0;
+    current_size_ = byte_size{};
     open_new_file();
 }
 
@@ -83,7 +83,7 @@ void file_sink::cleanup_old_files() {
     }
 }
 
-file_sink::file_sink(path filename, const size_t max_file_size, const bool enable_date_rotation,
+file_sink::file_sink(path filename, const byte_size max_file_size, const bool enable_date_rotation,
                      const size_t max_files) :
 base_filename_(move(filename)),
 max_file_size_(max_file_size),
@@ -116,12 +116,13 @@ void file_sink::log(const log_event& event) {
         open_new_file();
     }
 
-    if (current_size_ + formatted.size() + 1 > max_file_size_) {
+    const byte_size inc{formatted.size() + 1};
+    if (current_size_ + inc > max_file_size_) {
         rotate_file();
     }
 
     file_.write(formatted + "\n");
-    current_size_ += formatted.size() + 1;
+    current_size_ += inc;
 
     if (should_auto_flush()) {
         last_flush_ = timestamp::now();

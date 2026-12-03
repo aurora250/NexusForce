@@ -205,6 +205,9 @@ private:
 
                 return;
             }
+            default: {
+                break;
+            }
         }
     }
 

@@ -315,7 +315,7 @@ ssl_context ssl_context::clone() const {
 
 shared_ptr<ssl_context> ssl_context::clone_shared() const { return make_shared<ssl_context>(clone()); }
 
-bool ssl_context::load_certificate(const path& cert_file, const path& key_file) {
+bool ssl_context::load_certificate(const string& cert_file, const string& key_file) {
     if (unlikely(ctx_ == nullptr)) {
         return false;
     }
@@ -331,6 +331,10 @@ bool ssl_context::load_certificate(const path& cert_file, const path& key_file) 
     }
     cert_loaded_ = true;
     return true;
+}
+
+bool ssl_context::load_certificate(const path& cert_file, const path& key_file) {
+    return load_certificate(cert_file.str(), key_file.str());
 }
 
 void ssl_context::load_certificate_memory(const string& cert_pem, const string& key_pem) {

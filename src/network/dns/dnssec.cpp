@@ -19,6 +19,8 @@ NEFORCE_BEGIN_DNS__
 namespace {
     constexpr int64_t dnssec_clock_skew = 300;
 
+    int64_t current_unix_seconds() noexcept { return system_clock::now().since_epoch().to_sec().count(); }
+
     bool read_u16(const byte_vector& data, const size_t offset, uint16_t& value) noexcept {
         if (offset > data.size() || data.size() - offset < 2) {
             return false;
@@ -483,6 +485,25 @@ namespace {
         return true;
     }
 
+    bool verify_ed448(const byte_vector& public_key, const byte_vector& signature, const byte_vector& data,
+                      string* error) {
+        if (public_key.size() != 57) {
+            return set_error(error, "invalid Ed448 public key length");
+        }
+        if (signature.size() != 114) {
+            return set_error(error, "invalid Ed448 signature length");
+        }
+        unique_ptr<::EVP_PKEY, pkey_deleter> pkey(
+                ::EVP_PKEY_new_raw_public_key_ex(nullptr, "ED448", nullptr, public_key.data(), public_key.size()));
+        if (!pkey) {
+            return set_error(error, "failed to import Ed448 public key");
+        }
+        if (!digest_verify(pkey.get(), nullptr, signature, data)) {
+            return set_error(error, "Ed448 signature verification failed");
+        }
+        return true;
+    }
+
     bool verify_signature(const uint8_t algorithm, const byte_vector& public_key, const byte_vector& signature,
                           const byte_vector& data, string* error) {
         switch (algorithm) {
@@ -497,6 +518,8 @@ namespace {
                 return verify_ecdsa(public_key, "secp384r1", 48, EVP_sha384(), signature, data, error);
             case 15:
                 return verify_ed25519(public_key, signature, data, error);
+            case 16:
+                return verify_ed448(public_key, signature, data, error);
             default:
                 return set_error(error, "unsupported DNSSEC algorithm");
         }
@@ -758,11 +781,13 @@ namespace {
     struct verified_nsec_entry {
         nsec_data data;
         string zone;
+        seconds ttl{0};
     };
 
     struct verified_nsec3_entry {
         nsec3_data data;
         string zone;
+        seconds ttl{0};
     };
 
     bool bitmap_is_valid(const byte_vector& bitmap) {
@@ -1027,6 +1052,256 @@ namespace {
 } // namespace
 
 
+struct dns_trust_anchor_store::impl {
+    using state_type = dns_trust_anchor_store::anchor_state;
+
+    struct observed_key {
+        uint16_t key_tag{0};
+        uint8_t algorithm{0};
+        uint16_t flags{0};
+        byte_vector public_key;
+        byte_vector wire;
+        dns_record record;
+        bool ambiguous{false};
+
+        NEFORCE_NODISCARD bool secure_entry_point() const noexcept { return (flags & 0x0001) != 0; }
+        NEFORCE_NODISCARD bool zone_key() const noexcept { return (flags & 0x0100) != 0; }
+        NEFORCE_NODISCARD bool revoked() const noexcept { return (flags & 0x0080) != 0; }
+    };
+
+    struct anchor_entry {
+        uint16_t key_tag{0};
+        uint8_t algorithm{0};
+        dns_record record;
+        byte_vector public_key;
+        bool has_public_key{false};
+        state_type state{state_type::valid};
+        int64_t first_seen{0};
+        int64_t remove_at{0};
+    };
+
+    seconds hold_down{0};
+    map<string, anchor_entry> entries;
+
+    static string entry_key(const uint16_t key_tag, const uint8_t algorithm) {
+        return to_string(key_tag) + "/" + to_string(algorithm);
+    }
+
+    NEFORCE_NODISCARD bool matches(const anchor_entry& entry, const observed_key& key) const {
+        if (entry.has_public_key) {
+            return entry.algorithm == key.algorithm && entry.public_key == key.public_key;
+        }
+        dns_record candidate = key.record;
+        if (key.revoked()) {
+            if (candidate.rdata.size() < 4) {
+                return false;
+            }
+            // The REVOKE bit changes the key tag, so the DS digest is checked with the bit cleared.
+            candidate.rdata[1] = static_cast<byte_t>(candidate.rdata[1] & 0x7F);
+        }
+        return dnssec_validator::verify_ds(entry.record, candidate);
+    }
+
+    dns_record make_ds(const observed_key& key) const {
+        dnssec_dnskey parsed;
+        byte_vector wire;
+        if (!parse_dnskey_impl(key.record, parsed, wire)) {
+            return {};
+        }
+        unsigned char digest[EVP_MAX_MD_SIZE];
+        unsigned int length = 0;
+        if (EVP_Digest(wire.data(), wire.size(), digest, &length, EVP_sha256(), nullptr) != 1) {
+            return {};
+        }
+        dns_record record;
+        record.name = normalize_name(key.record.name.view());
+        record.type = dns_record::DS;
+        record.class_type = dns_class::internet;
+        record.ttl = key.record.ttl;
+        append_u16(record.rdata, parsed.key_tag);
+        record.rdata.push_back(parsed.algorithm);
+        record.rdata.push_back(2);
+        record.rdata.insert(record.rdata.end(), digest, digest + length);
+        return record;
+    }
+};
+
+dns_trust_anchor_store::dns_trust_anchor_store(const seconds hold_down_seconds, vector<dns_record> initial_anchors) :
+impl_(new impl()) {
+    impl_->hold_down = hold_down_seconds;
+    for (const auto& anchor: initial_anchors) {
+        if (anchor.type == dns_record::DS) {
+            dnssec_ds ds;
+            byte_vector wire;
+            if (!parse_ds_impl(anchor, ds, wire)) {
+                continue;
+            }
+            const string map_key = impl::entry_key(ds.key_tag, ds.algorithm);
+            if (impl_->entries.find(map_key) != impl_->entries.end()) {
+                continue;
+            }
+            impl::anchor_entry entry;
+            entry.key_tag = ds.key_tag;
+            entry.algorithm = ds.algorithm;
+            entry.record = anchor;
+            entry.state = impl::state_type::valid;
+            impl_->entries[map_key] = move(entry);
+        } else if (anchor.type == dns_record::DNSKEY) {
+            dnssec_dnskey key;
+            byte_vector wire;
+            if (!parse_dnskey_impl(anchor, key, wire)) {
+                continue;
+            }
+            const string map_key = impl::entry_key(key.key_tag, key.algorithm);
+            if (impl_->entries.find(map_key) != impl_->entries.end()) {
+                continue;
+            }
+            impl::anchor_entry entry;
+            entry.key_tag = key.key_tag;
+            entry.algorithm = key.algorithm;
+            entry.record = anchor;
+            entry.public_key = key.public_key;
+            entry.has_public_key = true;
+            entry.state = impl::state_type::valid;
+            impl_->entries[map_key] = move(entry);
+        }
+    }
+}
+
+dns_trust_anchor_store::~dns_trust_anchor_store() = default;
+
+vector<dns_record> dns_trust_anchor_store::observe(const vector<dns_record>& dnskey_rrset, const uint32_t now) {
+    vector<impl::observed_key> observed;
+    for (const auto& record: dnskey_rrset) {
+        if (record.type != dns_record::DNSKEY) {
+            continue;
+        }
+        dnssec_dnskey key;
+        byte_vector wire;
+        if (!parse_dnskey_impl(record, key, wire)) {
+            continue;
+        }
+        impl::observed_key item;
+        item.key_tag = key.key_tag;
+        item.algorithm = key.algorithm;
+        item.flags = key.flags;
+        item.public_key = key.public_key;
+        item.wire = move(wire);
+        item.record = record;
+        observed.push_back(move(item));
+    }
+
+    for (size_t i = 0; i < observed.size(); ++i) {
+        for (size_t j = i + 1; j < observed.size(); ++j) {
+            if (observed[i].key_tag == observed[j].key_tag && observed[i].algorithm == observed[j].algorithm &&
+                observed[i].wire != observed[j].wire) {
+                // Same key tag and algorithm with different key material is a contradictory RRset.
+                observed[i].ambiguous = true;
+                observed[j].ambiguous = true;
+            }
+        }
+    }
+
+    vector<string> rollback_keys;
+    for (auto iter = impl_->entries.begin(); iter != impl_->entries.end();) {
+        auto& entry = iter->second;
+        const impl::observed_key* match = nullptr;
+        for (const auto& key: observed) {
+            if (!key.ambiguous && impl_->matches(entry, key)) {
+                match = &key;
+                break;
+            }
+        }
+
+        switch (entry.state) {
+            case impl::state_type::valid: {
+                if (match != nullptr) {
+                    if (match->revoked()) {
+                        entry.state = impl::state_type::remove_pending;
+                        entry.remove_at = static_cast<int64_t>(now) + impl_->hold_down.count();
+                    } else if (!entry.has_public_key) {
+                        entry.public_key = match->public_key;
+                        entry.has_public_key = true;
+                    }
+                }
+                ++iter;
+                break;
+            }
+            case impl::state_type::add_pending: {
+                if (match == nullptr || match->revoked() || !match->secure_entry_point() || !match->zone_key()) {
+                    rollback_keys.push_back(iter->first);
+                    ++iter;
+                    break;
+                }
+                if (static_cast<int64_t>(now) - entry.first_seen >= impl_->hold_down.count()) {
+                    entry.state = impl::state_type::valid;
+                }
+                ++iter;
+                break;
+            }
+            case impl::state_type::remove_pending: {
+                if (static_cast<int64_t>(now) >= entry.remove_at) {
+                    entry.state = impl::state_type::removed;
+                }
+                ++iter;
+                break;
+            }
+            case impl::state_type::removed: {
+                ++iter;
+                break;
+            }
+        }
+    }
+
+    for (const auto& key: rollback_keys) {
+        impl_->entries.erase(key);
+    }
+
+    for (const auto& key: observed) {
+        if (key.ambiguous || key.revoked() || !key.secure_entry_point() || !key.zone_key()) {
+            continue;
+        }
+        const string map_key = impl::entry_key(key.key_tag, key.algorithm);
+        if (impl_->entries.find(map_key) != impl_->entries.end()) {
+            continue;
+        }
+        impl::anchor_entry entry;
+        entry.key_tag = key.key_tag;
+        entry.algorithm = key.algorithm;
+        entry.record = impl_->make_ds(key);
+        if (entry.record.rdata.empty()) {
+            continue;
+        }
+        entry.public_key = key.public_key;
+        entry.has_public_key = true;
+        entry.state = impl::state_type::add_pending;
+        entry.first_seen = static_cast<int64_t>(now);
+        impl_->entries[map_key] = move(entry);
+    }
+
+    return anchors();
+}
+
+vector<dns_record> dns_trust_anchor_store::anchors() const {
+    vector<dns_record> result;
+    for (const auto& item: impl_->entries) {
+        if (item.second.state == impl::state_type::valid) {
+            result.push_back(item.second.record);
+        }
+    }
+    return result;
+}
+
+dns_trust_anchor_store::anchor_state dns_trust_anchor_store::state_for(const uint16_t key_tag,
+                                                                       const uint8_t algorithm) const {
+    const auto found = impl_->entries.find(impl::entry_key(key_tag, algorithm));
+    if (found == impl_->entries.end()) {
+        return anchor_state::removed;
+    }
+    return found->second.state;
+}
+
+
 struct dnssec_validator::impl {
     enum class chain_state : uint8_t {
         ok,
@@ -1041,9 +1316,99 @@ struct dnssec_validator::impl {
         NEFORCE_NODISCARD bool is_ok() const noexcept { return state == chain_state::ok; }
     };
 
+    struct denial_cache_entry {
+        string zone;
+        int64_t expires_at{0};
+    };
+
+    struct denial_zone_proof {
+        vector<verified_nsec_entry> nsecs;
+        vector<verified_nsec3_entry> nsec3s;
+        int64_t expires_at{0};
+    };
+
     dnssec_fetch fetch;
     vector<dns_record> trust_anchors;
     mutable map<string, vector<dns_record>> zone_keys;
+    mutable map<string, denial_cache_entry> denial_cache;
+    mutable map<string, denial_zone_proof> denial_zone_cache;
+
+    static string denial_cache_key(const string& qname, const dns_record::raw qtype, const bool name_error) {
+        string key(qname);
+        key += '#';
+        key += to_string(static_cast<uint16_t>(qtype));
+        key += name_error ? "#nx" : "#nodata";
+        return key;
+    }
+
+    NEFORCE_NODISCARD bool cached_denial(const string& qname, const dns_record::raw qtype,
+                                         const bool name_error) const {
+        const string key = denial_cache_key(qname, qtype, name_error);
+        const auto found = denial_cache.find(key);
+        if (found == denial_cache.end()) {
+            return false;
+        }
+        if (current_unix_seconds() >= found->second.expires_at) {
+            denial_cache.erase(found);
+            return false;
+        }
+        return zone_keys.find(found->second.zone) != zone_keys.end();
+    }
+
+    NEFORCE_NODISCARD bool cached_denial_proof(const string& qname, const dns_record::raw qtype,
+                                               const bool name_error) const {
+        vector<string> zones;
+        vector<string> expired;
+        const int64_t now = current_unix_seconds();
+        for (const auto& item: denial_zone_cache) {
+            if (now >= item.second.expires_at) {
+                expired.push_back(item.first);
+                continue;
+            }
+            if (zone_keys.find(item.first) == zone_keys.end()) {
+                continue;
+            }
+            if (!is_subdomain(qname.view(), item.first.view())) {
+                continue;
+            }
+            zones.push_back(item.first);
+        }
+        for (const auto& zone: expired) {
+            denial_zone_cache.erase(zone);
+        }
+        while (!zones.empty()) {
+            size_t best = 0;
+            for (size_t i = 1; i < zones.size(); ++i) {
+                if (label_count(zones[i].view()) > label_count(zones[best].view())) {
+                    best = i;
+                }
+            }
+            const string zone = zones[best];
+            zones[best] = zones.back();
+            zones.pop_back();
+            const auto found = denial_zone_cache.find(zone);
+            if (found == denial_zone_cache.end()) {
+                continue;
+            }
+            if (!found->second.nsecs.empty() &&
+                validate_nsec_proof(qname, qtype, name_error, found->second.nsecs).is_ok()) {
+                return true;
+            }
+            if (!found->second.nsec3s.empty() &&
+                validate_nsec3_proof(qname, qtype, name_error, found->second.nsec3s).is_ok()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void remember_denial(const string& qname, const dns_record::raw qtype, const bool name_error, const string& zone,
+                         const int64_t ttl_seconds) const {
+        denial_cache_entry entry;
+        entry.zone = zone;
+        entry.expires_at = current_unix_seconds() + (ttl_seconds > 0 ? ttl_seconds : 0);
+        denial_cache[denial_cache_key(qname, qtype, name_error)] = move(entry);
+    }
 
     static chain_result result(const chain_state state, string reason) {
         chain_result value;
@@ -1352,6 +1717,18 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
                                                                              const string& qname,
                                                                              const dns_record::raw qtype,
                                                                              const bool name_error) const {
+    bool has_denial_records = false;
+    for (const auto& record: response.authorities) {
+        if (record.type == dns_record::NSEC || record.type == type_nsec3) {
+            has_denial_records = true;
+            break;
+        }
+    }
+    if (!has_denial_records && (!name_error || response.answers.empty()) &&
+        (cached_denial(qname, qtype, name_error) || cached_denial_proof(qname, qtype, name_error))) {
+        return result(chain_state::ok, {});
+    }
+
     vector<verified_nsec_entry> nsecs;
     vector<verified_nsec3_entry> nsec3s;
 
@@ -1389,6 +1766,7 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
             verified_nsec_entry entry;
             entry.data = move(parsed);
             entry.zone = zone;
+            entry.ttl = record.ttl;
             nsecs.push_back(move(entry));
         }
     }
@@ -1437,6 +1815,7 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
             verified_nsec3_entry entry;
             entry.data = move(parsed);
             entry.zone = zone;
+            entry.ttl = record.ttl;
             nsec3s.push_back(move(entry));
         }
     }
@@ -1481,13 +1860,44 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
             zone_nsec3s.push_back(entry);
         }
     }
+    chain_result proof = result(chain_state::insecure, "insecure");
     if (!zone_nsecs.empty()) {
-        return validate_nsec_proof(qname, qtype, name_error, zone_nsecs);
+        proof = validate_nsec_proof(qname, qtype, name_error, zone_nsecs);
+    } else if (!zone_nsec3s.empty()) {
+        proof = validate_nsec3_proof(qname, qtype, name_error, zone_nsec3s);
     }
-    if (!zone_nsec3s.empty()) {
-        return validate_nsec3_proof(qname, qtype, name_error, zone_nsec3s);
+    if (proof.state == chain_state::ok) {
+        int64_t minimum_ttl = -1;
+        for (const auto& entry: zone_nsecs) {
+            const int64_t candidate = entry.ttl.count();
+            if (minimum_ttl < 0 || candidate < minimum_ttl) {
+                minimum_ttl = candidate;
+            }
+        }
+        for (const auto& entry: zone_nsec3s) {
+            const int64_t candidate = entry.ttl.count();
+            if (minimum_ttl < 0 || candidate < minimum_ttl) {
+                minimum_ttl = candidate;
+            }
+        }
+        for (const auto& record: response.authorities) {
+            if (record.type != dns_record::RRSIG) {
+                continue;
+            }
+            const int64_t candidate = record.ttl.count();
+            if (minimum_ttl < 0 || candidate < minimum_ttl) {
+                minimum_ttl = candidate;
+            }
+        }
+        remember_denial(qname, qtype, name_error, selected_zone, minimum_ttl);
+
+        denial_zone_proof zone_cache;
+        zone_cache.nsecs = zone_nsecs;
+        zone_cache.nsec3s = move(zone_nsec3s);
+        zone_cache.expires_at = current_unix_seconds() + (minimum_ttl > 0 ? minimum_ttl : 0);
+        denial_zone_cache[selected_zone] = move(zone_cache);
     }
-    return result(chain_state::insecure, "insecure");
+    return proof;
 }
 
 dnssec_validator::impl::chain_result
@@ -1922,6 +2332,7 @@ bool dnssec_validator::is_supported_algorithm(const uint8_t algorithm) noexcept 
         case 13:
         case 14:
         case 15:
+        case 16:
             return true;
         default:
             return false;

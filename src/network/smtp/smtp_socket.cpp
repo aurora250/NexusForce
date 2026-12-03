@@ -1,5 +1,8 @@
 #include <NeForce/network/smtp/smtp_socket.hpp>
 #include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/numeric/random/secret.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include <openssl/ssl.h>
@@ -9,6 +12,270 @@
 #    include <sys/socket.h>
 #endif
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_SMTP__
+
+namespace {
+    // RFC 2034 enhanced status code is the first token of the reply text and has the form "class.subject.detail".
+    // The class is limited to 2, 4 and 5.
+    bool is_enhanced_status_token(const string_view token) noexcept {
+        if (token.size() < 5 || token.size() > 11) {
+            return false;
+        }
+        const char cls = token[0];
+        if (cls != '2' && cls != '4' && cls != '5') {
+            return false;
+        }
+        size_t position = 1;
+        for (int part = 0; part < 2; ++part) {
+            if (position >= token.size() || token[position] != '.') {
+                return false;
+            }
+            ++position;
+            size_t digits = 0;
+            while (position < token.size() && is_digit(token[position])) {
+                ++position;
+                ++digits;
+            }
+            if (digits == 0 || digits > 3) {
+                return false;
+            }
+        }
+        return position == token.size();
+    }
+
+    void capture_enhanced_status(smtp_response& result) {
+        const size_t newline = result.message.find('\n');
+        const string first = result.message.head(newline == string::npos ? string::npos : newline).trim();
+        if (first.empty()) {
+            return;
+        }
+        const size_t space = first.find(' ');
+        const string token = space == string::npos ? first : first.head(space);
+        if (is_enhanced_status_token(token.view())) {
+            result.enhanced_status = token;
+        }
+    }
+
+    cbyte_view as_bytes(const string_view data) noexcept {
+        return cbyte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+    }
+
+    char lower_ascii(const char c) noexcept { return c >= 'A' && c <= 'Z' ? static_cast<char>(c + ('a' - 'A')) : c; }
+
+    bool equals_ignore_case(const string_view lhs, const string_view rhs) noexcept {
+        if (lhs.size() != rhs.size()) {
+            return false;
+        }
+        for (size_t i = 0; i < lhs.size(); ++i) {
+            if (lower_ascii(lhs[i]) != lower_ascii(rhs[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+} // namespace
+
+
+NEFORCE_BEGIN_INNER__
+
+bool is_valid_utf8(const string_view data) noexcept {
+    const auto* bytes = reinterpret_cast<const unsigned char*>(data.data());
+    const size_t size = data.size();
+    size_t i = 0;
+    while (i < size) {
+        const unsigned char lead = bytes[i];
+        if (lead < 0x80) {
+            ++i;
+            continue;
+        }
+        size_t length = 0;
+        uint32_t codepoint_value = 0;
+        if ((lead & 0xE0) == 0xC0) {
+            length = 2;
+            codepoint_value = lead & 0x1FU;
+            if (codepoint_value < 2U) {
+                return false;
+            }
+        } else if ((lead & 0xF0) == 0xE0) {
+            length = 3;
+            codepoint_value = lead & 0x0FU;
+        } else if ((lead & 0xF8) == 0xF0) {
+            length = 4;
+            codepoint_value = lead & 0x07U;
+        } else {
+            return false;
+        }
+        if (i + length > size) {
+            return false;
+        }
+        for (size_t k = 1; k < length; ++k) {
+            if ((bytes[i + k] & 0xC0) != 0x80) {
+                return false;
+            }
+            codepoint_value = (codepoint_value << 6) | (bytes[i + k] & 0x3FU);
+        }
+        if ((length == 3 && codepoint_value < 0x800U) || (length == 4 && codepoint_value < 0x10000U)) {
+            return false;
+        }
+        if (codepoint_value > 0x10FFFFU || (codepoint_value >= 0xD800U && codepoint_value <= 0xDFFFU)) {
+            return false;
+        }
+        i += length;
+    }
+    return true;
+}
+
+bool is_valid_dsn_orcpt(const string_view value) noexcept {
+    static constexpr string_view prefix = "rfc822;";
+    if (value.size() <= prefix.size()) {
+        return false;
+    }
+    if (!equals_ignore_case(value.head(prefix.size()), prefix)) {
+        return false;
+    }
+    for (size_t i = prefix.size(); i < value.size(); ++i) {
+        const auto c = static_cast<unsigned char>(value[i]);
+        if (c <= 0x20U || c == 0x7FU) {
+            return false;
+        }
+    }
+    return true;
+}
+
+byte_vector hmac_sha256(const cbyte_view key, const cbyte_view data) {
+    constexpr size_t block_size = 64;
+    byte_t normalized[block_size]{};
+    if (key.size() > block_size) {
+        const byte_vector digest = SHA256::hash(key);
+        memory_copy(normalized, digest.data(), digest.size());
+    } else if (key.size() > 0) {
+        memory_copy(normalized, key.data(), key.size());
+    }
+    byte_vector inner(block_size + data.size());
+    for (size_t i = 0; i < block_size; ++i) {
+        inner[i] = static_cast<byte_t>(normalized[i] ^ 0x36U);
+    }
+    if (data.size() > 0) {
+        memory_copy(inner.data() + block_size, data.data(), data.size());
+    }
+    const byte_vector inner_digest = SHA256::hash(inner.view());
+    byte_vector outer(block_size + inner_digest.size());
+    for (size_t i = 0; i < block_size; ++i) {
+        outer[i] = static_cast<byte_t>(normalized[i] ^ 0x5CU);
+    }
+    memory_copy(outer.data() + block_size, inner_digest.data(), inner_digest.size());
+    return SHA256::hash(outer.view());
+}
+
+byte_vector pbkdf2_sha256(const string_view password, const cbyte_view salt, const uint32_t iterations) {
+    if (iterations == 0) {
+        NEFORCE_THROW_EXCEPTION(value_exception("PBKDF2 iteration count must be positive"));
+    }
+    byte_vector salted(salt.size() + 4);
+    if (salt.size() > 0) {
+        memory_copy(salted.data(), salt.data(), salt.size());
+    }
+    salted[salt.size()] = 0;
+    salted[salt.size() + 1] = 0;
+    salted[salt.size() + 2] = 0;
+    salted[salt.size() + 3] = 1;
+    const cbyte_view key = as_bytes(password);
+    byte_vector u = hmac_sha256(key, salted.view());
+    byte_vector output = u;
+    for (uint32_t round = 1; round < iterations; ++round) {
+        u = hmac_sha256(key, u.view());
+        for (size_t i = 0; i < output.size(); ++i) {
+            output[i] = static_cast<byte_t>(output[i] ^ u[i]);
+        }
+    }
+    return output;
+}
+
+bool constant_time_equal(const cbyte_view lhs, const cbyte_view rhs) noexcept {
+    if (lhs.size() != rhs.size()) {
+        return false;
+    }
+    unsigned char difference = 0;
+    for (size_t i = 0; i < lhs.size(); ++i) {
+        difference |= static_cast<unsigned char>(lhs[i] ^ rhs[i]);
+    }
+    return difference == 0;
+}
+
+string random_nonce(const size_t bytes) {
+    const size_t count = bytes == 0 ? 18 : bytes;
+    byte_vector raw(count);
+    size_t offset = 0;
+    while (offset < count) {
+        const uint64_t value = secret::next_uint64();
+        const size_t chunk = min<size_t>(sizeof(value), count - offset);
+        memory_copy(raw.data() + offset, &value, chunk);
+        offset += chunk;
+    }
+    string encoded = base64_encode(raw);
+    while (encoded.ends_with('=')) {
+        encoded = encoded.head(encoded.size() - 1);
+    }
+    return encoded;
+}
+
+string saslname_encode(const string_view name) {
+    string encoded;
+    encoded.reserve(name.size() + 8);
+    for (const char c: name) {
+        if (c == ',') {
+            encoded += "=2C";
+        } else if (c == '=') {
+            encoded += "=3D";
+        } else {
+            encoded += c;
+        }
+    }
+    return encoded;
+}
+
+string saslname_decode(const string_view name) {
+    string decoded;
+    decoded.reserve(name.size());
+    for (size_t i = 0; i < name.size(); ++i) {
+        if (name[i] == '=' && i + 2 < name.size() && (name[i + 1] == '2' || name[i + 1] == '3')) {
+            const char low = lower_ascii(name[i + 2]);
+            if (name[i + 1] == '2' && low == 'c') {
+                decoded += ',';
+                i += 2;
+                continue;
+            }
+            if (name[i + 1] == '3' && low == 'd') {
+                decoded += '=';
+                i += 2;
+                continue;
+            }
+        }
+        decoded += name[i];
+    }
+    return decoded;
+}
+
+bool scram_attribute(const string_view message, const string_view key, string& value) {
+    size_t position = 0;
+    while (position <= message.size()) {
+        const size_t comma = message.find(',', position);
+        const string_view part =
+                message.view(position, comma == string_view::npos ? string_view::npos : comma - position);
+        if (part.size() > key.size() && part.starts_with(key) && part[key.size()] == '=') {
+            value.assign(part.data() + key.size() + 1, part.size() - key.size() - 1);
+            return true;
+        }
+        if (comma == string_view::npos) {
+            break;
+        }
+        position = comma + 1;
+    }
+    return false;
+}
+
+NEFORCE_END_INNER__
+
 
 ssize_t smtp_socket::raw_send(const char* data, const size_t len) {
     if (tls_active_) {
@@ -80,8 +347,8 @@ bool smtp_socket::read_line(string& out, const size_t limit) {
     }
 }
 
-smtp_socket::response smtp_socket::read_response(const size_t max_lines) {
-    response result{};
+smtp_response smtp_socket::read_response(const size_t max_lines) {
+    smtp_response result{};
     string line;
     size_t lines = 0;
     while (true) {
@@ -110,6 +377,7 @@ smtp_socket::response smtp_socket::read_response(const size_t max_lines) {
         }
         result.code = code;
         if (!multi) {
+            capture_enhanced_status(result);
             return result;
         }
     }
@@ -202,7 +470,7 @@ task<result<size_t>> smtp_socket::async_send_raw(reactor& ctx, const memory_view
         co_return 0;
     }
     if (tls_active_) {
-        co_return co_await ssl_.async_write_some(data, _NEFORCE move(slot));
+        co_return co_await ssl_.async_write_some(data, move(slot));
     }
     while (true) {
 #    ifdef NEFORCE_PLATFORM_WINDOWS
@@ -277,8 +545,8 @@ task<result<string>> smtp_socket::async_read_line(reactor& ctx, cancellation_slo
     }
 }
 
-task<result<smtp_socket::response>> smtp_socket::async_read_response(reactor& ctx, cancellation_slot slot) {
-    response result{};
+task<result<smtp_response>> smtp_socket::async_read_response(reactor& ctx, cancellation_slot slot) {
+    smtp_response result{};
     size_t lines = 0;
     while (true) {
         const auto line = co_await async_read_line(ctx, slot);
@@ -308,6 +576,7 @@ task<result<smtp_socket::response>> smtp_socket::async_read_response(reactor& ct
         }
         result.code = code;
         if (!multi) {
+            capture_enhanced_status(result);
             co_return result;
         }
     }
@@ -332,7 +601,7 @@ task<result<void>> smtp_socket::async_send_all(reactor& ctx, const string_view d
 task<result<byte_vector>> smtp_socket::async_read_exact(const size_t size, cancellation_slot slot) {
     reactor* ctx = ctx_;
     if (ctx == nullptr) {
-        ctx = co_await inner::current_reactor{};
+        ctx = co_await _NEFORCE inner::current_reactor{};
     }
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
@@ -351,13 +620,13 @@ task<result<byte_vector>> smtp_socket::async_read_exact(const size_t size, cance
         }
         offset += *received;
     }
-    co_return _NEFORCE move(buffer);
+    co_return move(buffer);
 }
 
 task<result<void>> smtp_socket::async_accept_tls(cancellation_slot slot) {
     reactor* ctx = ctx_;
     if (ctx == nullptr) {
-        ctx = co_await inner::current_reactor{};
+        ctx = co_await _NEFORCE inner::current_reactor{};
     }
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
@@ -399,4 +668,5 @@ string smtp_socket::cipher_name() const { return ssl_.cipher_name(); }
 
 string smtp_socket::tls_version() const { return ssl_.version(); }
 
+NEFORCE_END_SMTP__
 NEFORCE_END_NAMESPACE__

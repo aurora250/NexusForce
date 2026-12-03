@@ -101,6 +101,68 @@ struct dnssec_validation {
 };
 
 /**
+ * @class dns_trust_anchor_store
+ * @brief 信任锚状态机
+ *
+ * 跟踪 DNSKEY 信任锚的 add/remove hold-down 状态。
+ * 观察到的 SEP+ZONE 密钥在连续 hold-down 后转为有效锚，带 REVOKE 位的有效锚在 remove hold-down 后移除。
+ */
+class NEFORCE_API dns_trust_anchor_store {
+public:
+    /**
+     * @enum anchor_state
+     * @brief 信任锚状态
+     */
+    enum class anchor_state : uint8_t {
+        add_pending,    ///< 等待加入 hold-down
+        valid,          ///< 有效信任锚
+        remove_pending, ///< 等待撤销 hold-down
+        removed         ///< 已移除
+    };
+
+private:
+    struct impl;
+    unique_ptr<impl> impl_;
+
+public:
+    ~dns_trust_anchor_store();
+
+    /**
+     * @brief 构造函数
+     * @param hold_down_seconds hold-down 时长，默认 30 天
+     * @param initial_anchors 初始 DS/DNSKEY 信任锚
+     */
+    explicit dns_trust_anchor_store(seconds hold_down_seconds = seconds{30U * 24U * 60U * 60U},
+                                    vector<dns_record> initial_anchors = {});
+
+    dns_trust_anchor_store(const dns_trust_anchor_store&) = delete;
+    dns_trust_anchor_store& operator=(const dns_trust_anchor_store&) = delete;
+
+    /**
+     * @brief 观察一次 DNSKEY RRset
+     * @param dnskey_rrset 根区 DNSKEY RRset
+     * @param now 当前 Unix 时间戳
+     * @return 当前有效锚
+     */
+    vector<dns_record> observe(const vector<dns_record>& dnskey_rrset, uint32_t now);
+
+    /**
+     * @brief 获取当前有效锚
+     * @return DS/DNSKEY 记录列表
+     */
+    NEFORCE_NODISCARD vector<dns_record> anchors() const;
+
+    /**
+     * @brief 查询指定密钥的状态
+     * @param key_tag 密钥标签
+     * @param algorithm 算法
+     * @return 锚状态，未知密钥返回 removed
+     */
+    NEFORCE_NODISCARD anchor_state state_for(uint16_t key_tag, uint8_t algorithm) const;
+};
+
+
+/**
  * @brief DNSSEC 辅助查询回调
  *
  * 用于获取指定名称与类型的 RRset。回调应返回原始应答验证器，自身负责筛选与校验。

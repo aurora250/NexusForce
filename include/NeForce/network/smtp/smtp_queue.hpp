@@ -14,11 +14,24 @@
 #include "NeForce/core/utility/optional.hpp"
 #include "NeForce/network/smtp/smtp_client.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_SMTP__
 
 /**
  * @addtogroup SMTP SMTP
  * @{
  */
+
+/**
+ * @struct smtp_bounce
+ * @brief 投递失败退信元数据
+ */
+struct NEFORCE_API smtp_bounce {
+    string original_from;             ///< 原始信封发件人
+    vector<string> recipients;        ///< 投递失败的收件人
+    string reason;                    ///< 诊断信息
+    int status{0};                    ///< SMTP 诊断码，0 表示未知
+    system_clock::time_point created; ///< 退信生成时间
+};
 
 /**
  * @class smtp_queue
@@ -40,7 +53,7 @@ public:
         path directory;                            ///< spool 目录
         uint32_t max_attempts{5};                  ///< 单封邮件最大投递尝试次数，0 表示不限
         seconds retry_interval{60};                ///< 两次投递尝试之间的默认间隔
-        size_t max_message_size{10 * 1024 * 1024}; ///< 单封邮件序列化后的最大字节数，0 表示不限
+        byte_size max_message_size{10_MB}; ///< 单封邮件序列化后的最大字节数，0 表示不限
     };
 
     /**
@@ -55,6 +68,7 @@ public:
         system_clock::time_point next_retry; ///< 下次可重试时间
         string last_error;                   ///< 最近一次投递失败原因
         smtp_message message;                ///< 被持久化的邮件
+        optional<smtp_bounce> bounce;        ///< 退信元数据，普通邮件为空
     };
 
     /**
@@ -66,12 +80,24 @@ public:
         string reason; ///< 跳过该文件的原因
     };
 
+    /**
+     * @struct statistics
+     * @brief 队列统计快照
+     */
+    struct statistics {
+        size_t pending{0};    ///< 当前待投递条目数量
+        uint64_t attempts{0}; ///< 所有条目累计记录的投递尝试次数
+        uint64_t failures{0}; ///< 至少失败过一次的条目数量
+        string last_error;    ///< 最近一次失败条目的诊断信息，无失败时为空
+    };
+
 private:
     config config_{};     ///< 队列配置
     mutable mutex mutex_; ///< 串行化本进程内的 spool 访问
 
     NEFORCE_NODISCARD path entry_path(const string& id) const;
     void ensure_directory() const;
+    NEFORCE_NODISCARD string enqueue_entry(entry value);
 
 public:
     smtp_queue();
@@ -101,7 +127,7 @@ public:
      * @brief 获取当前配置
      * @return 配置常量引用
      */
-    NEFORCE_NODISCARD const config& get_config() const noexcept { return config_; }
+    NEFORCE_NODISCARD const config& get_config() const noexcept;
 
     /**
      * @brief 将邮件写入队列
@@ -113,6 +139,27 @@ public:
      * @throws file_exception spool 文件写入或重命名失败时抛出
      */
     string enqueue(const smtp_message& message, const string& next_hop = "", const string& id = "");
+
+    /**
+     * @brief 将投递失败邮件转换为退信并写入队列
+     * @param original 原始邮件
+     * @param reason 诊断信息
+     * @param status SMTP 诊断码，0 表示未知
+     * @return 退信条目 id，原始发件人为空时返回空
+     * @throws value_exception 序列化后超过 `max_message_size` 时抛出
+     * @throws file_exception spool 文件写入或重命名失败时抛出
+     */
+    string enqueue_bounce(const smtp_message& original, const string& reason, int status = 0);
+
+    /**
+     * @brief 查询在指定时刻到期的队列条目
+     * @param now 参考时间
+     * @param limit 最大返回数量，0 表示不限
+     * @return 按 `next_retry` 升序排列的到期条目
+     * @throws value_exception 目录配置无效时抛出
+     * @throws file_exception 目录无法创建时抛出
+     */
+    NEFORCE_NODISCARD vector<entry> due(system_clock::time_point now, size_t limit = 0);
 
     /**
      * @brief 列出所有未删除的队列条目
@@ -132,6 +179,14 @@ public:
      * @note 损坏文件不计数
      */
     NEFORCE_NODISCARD size_t size();
+
+    /**
+     * @brief 获取队列统计快照
+     * @return 待投递数量、累计尝试、失败条目数与最近错误
+     * @throws value_exception 目录配置无效时抛出
+     * @throws file_exception 目录无法创建时抛出
+     */
+    NEFORCE_NODISCARD statistics stats();
 
     /**
      * @brief 按 id 读取条目
@@ -163,17 +218,36 @@ public:
     bool mark_attempt(const string& id, const string& error, system_clock::time_point next_retry);
 
     /**
+     * @brief 获取条目的投递租约
+     * @param id 条目 id
+     * @param lease 租约时长，必须为正
+     * @param now 参考时间
+     * @return 成功获取租约返回 true，条目不存在或租约仍被其他调用方持有返回 false
+     * @throws value_exception id 非法、租约时长非正或目录配置无效时抛出
+     * @throws file_exception 目录无法创建时抛出
+     */
+    bool claim(const string& id, milliseconds lease, system_clock::time_point now = system_clock::now());
+
+    /**
+     * @brief 释放条目的投递租约
+     * @param id 条目 id
+     * @return 成功释放尚未过期的租约返回 true
+     * @throws value_exception id 非法时抛出
+     */
+    bool release(const string& id);
+
+    /**
      * @brief 原子重写条目
      * @param value 完整条目，`id` 必须有效
      * @return 写入成功返回 true
      * @throws value_exception id 非法或目录配置无效时抛出
      * @throws file_exception 目录无法创建或重写失败时抛出
-     * @note 允许覆盖不存在的条目
      */
     bool update(const entry& value);
 };
 
 /** @} */ // SMTP
 
+NEFORCE_END_SMTP__
 NEFORCE_END_NAMESPACE__
 #endif // NEFORCE_NETWORK_SMTP_SMTP_QUEUE_HPP__

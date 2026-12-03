@@ -200,7 +200,7 @@ static void BM_EnvRoundTrip(benchmark::State& state) {
 static void BM_EnvBuild(benchmark::State& state) {
     const size_t fields = static_cast<size_t>(state.range(0));
     for (auto _: state) {
-        const string text = build_document(fields);
+        string text = build_document(fields);
         benchmark::DoNotOptimize(text);
     }
     state.SetItemsProcessed(state.iterations() * static_cast<int64_t>(fields));

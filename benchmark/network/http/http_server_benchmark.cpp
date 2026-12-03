@@ -434,7 +434,7 @@ namespace {
                 if (frame.type == static_cast<uint8_t>(http2_frame_type::data) && frame.stream_id == 0) {
                     http2_window_update_frame window;
                     window.stream_id = 0;
-                    window.window_size_increment = static_cast<uint32_t>(frame.payload.size());
+                    window.window_size_increment = byte_size(frame.payload.size());
                     if (!send_h2_frame(client, http2_framer::encode_window_update_frame(window))) {
                         return false;
                     }
@@ -463,7 +463,7 @@ namespace {
         if (connection_received > 0) {
             http2_window_update_frame window;
             window.stream_id = 0;
-            window.window_size_increment = static_cast<uint32_t>(connection_received);
+            window.window_size_increment = byte_size(connection_received);
             if (!send_h2_frame(client, http2_framer::encode_window_update_frame(window))) {
                 return false;
             }
@@ -519,7 +519,7 @@ namespace {
         if (concurrent_streams > 1) {
             http2_window_update_frame connection_window;
             connection_window.stream_id = 0;
-            connection_window.window_size_increment = 1U << 20;
+            connection_window.window_size_increment = byte_size{1U << 20};
             if (!send_h2_frame(client, http2_framer::encode_window_update_frame(connection_window))) {
                 result.failures = request_count;
                 client.disconnect();

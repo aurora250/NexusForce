@@ -39,8 +39,8 @@ NEFORCE_BEGIN_NAMESPACE__
 class NEFORCE_API sni_manager {
 private:
     flat_unordered_map<string, ssl_context> hosts_; ///< hostname 至 SSL 上下文映射
-    ssl_context default_context_; ///< 默认 SSL 上下文
-    bool has_default_ = false; ///< 是否已设置默认上下文
+    ssl_context default_context_;                   ///< 默认 SSL 上下文
+    bool has_default_ = false;                      ///< 是否已设置默认上下文
 
 public:
     sni_manager();

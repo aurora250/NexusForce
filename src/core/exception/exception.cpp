@@ -7,7 +7,7 @@
 #        include <eh.h>
 #    endif
 #    ifdef NEFORCE_COMPILER_MINGW
-extern "C" int __cxa_uncaught_exception() __attribute__((weak));
+NEFORCE_C_API int __cxa_uncaught_exception() __attribute__((weak));
 #    endif
 #endif
 #ifdef NEFORCE_PLATFORM_POSIX

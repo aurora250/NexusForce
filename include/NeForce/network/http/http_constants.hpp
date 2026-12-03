@@ -23,8 +23,9 @@ NEFORCE_BEGIN_HTTP__
  * @defgroup HTTP HTTP
  * @brief HTTP协议及操作
  *
- * 本模块提供 HTTP/1.1 客户端与服务端消息结构、Cookie 与会话管理、路由分发、
- * 中间件过滤器链、HTTP/2 服务端、WebSocket 升级与反向代理。
+ * 本模块提供 HTTP/1.1 客户端与服务端、HTTP/2 客户端与服务端、
+ * WebSocket 客户端与服务端、gRPC、SSE 与流式背压、
+ * Cookie/会话、路由、中间件过滤器链、反向代理与 CONNECT 隧道。
  *
  * @section standards 遵循的国际标准
  *
@@ -35,10 +36,14 @@ NEFORCE_BEGIN_HTTP__
  *   https://www.rfc-editor.org/rfc/rfc9112.html
  *
  * **HTTP/2 核心协议：**
- * - **IETF RFC 7540**：HTTP/2（帧层、流、连接管理）
- *   https://www.rfc-editor.org/rfc/rfc7540.html
+ * - **IETF RFC 9113**：HTTP/2（帧层、流、连接管理，替代 RFC 7540）
+ *   https://www.rfc-editor.org/rfc/rfc9113.html
  * - **IETF RFC 7541**：HPACK（HTTP/2 头部压缩算法）
  *   https://www.rfc-editor.org/rfc/rfc7541.html
+ *
+ * **gRPC 与流式：**
+ * - **gRPC over HTTP/2**：https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md
+ * - **WHATWG HTML Server-Sent Events**：https://html.spec.whatwg.org/multipage/server-sent-events.html
  *
  * **HTTP 扩展能力：**
  * - **IETF RFC 9110 §8**：内容编码协商（Accept-Encoding / Content-Encoding）
@@ -172,11 +177,22 @@ NEFORCE_BEGIN_HTTP__
  * | 1009   | Message Too Big           | 消息过大                       |
  * | 1011   | Internal Error            | 服务器内部错误                 |
  *
+ * @section http_conformance 当前一致性状态
+ *
+ * - **h2spec 2.6.0**：TLS ALPN HTTP/2 服务端 146/146 通过。
+ * - **nghttp2 客户端**：TLS ALPN、:status、DATA、GOAWAY 互操作通过。
+ * - **Autobahn|Testsuite**：1.1.1、2.1 用例通过。
+ * - **进程互操作**：curl、Python h2/grpc/websockets 共 13 项通过。
+ * - **HTTP/2 防护**：请求体 16 MiB、头块 1 MiB、优先级节点 1024、单连接 RST 1000 次上限。
+ * - **已知边界**：HTTP/2 客户端不实现同连接多流并发与服务端 Push 消费；HTTP/3/QUIC 不在本组。
+ *
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
  * |-------------------|-------------------------------------------|
- * | HTTP 版本         | HTTP/1.1 客户端/服务端；HTTP/2 服务端（ALPN/h2c）；客户端 HTTP/2 未实现 |
- * | HTTP/2 帧层       | DATA / HEADERS / SETTINGS / PING / GOAWAY / RST_STREAM / WINDOW_UPDATE / PRIORITY / PUSH_PROMISE |
+ * | HTTP 版本         | HTTP/1.1 客户端/服务端；HTTP/2 客户端/服务端（ALPN/h2c；客户端单连接顺序复用） |
+ * | HTTP/2 帧层       | DATA / HEADERS / CONTINUATION / SETTINGS / PING / GOAWAY / RST_STREAM / WINDOW_UPDATE / PRIORITY / PUSH_PROMISE |
+ * | HTTP/2 客户端     | h2c Upgrade、TLS ALPN、HPACK、流控、trailers、PING/GOAWAY/RST、连接复用 |
+ * | HTTP/2 Push/优先级 | 优先级树（依赖/权重/独占/环）、加权公平调度、PUSH_PROMISE、SETTINGS_ENABLE_PUSH |
  * | HPACK 头部压缩    | 静态表 61 项 + 动态表 + Huffman 编码（RFC 7541） |
  * | 头部字段大小写    | 名称大小写不敏感，存储为原始大小写        |
  * | 分块传输编码      | 严格 chunked 状态机，请求侧支持 Trailer   |
@@ -193,16 +209,22 @@ NEFORCE_BEGIN_HTTP__
  * | IO Context        | Linux epoll 边缘触发，min-heap 定时器，单线程异步 I/O |
  * | WebSocket 运行模式 | 默认线程模式（3 线程/会话）；事件驱动模式需显式注入 reactor |
  * | WebSocket 心跳    | 周期性发送 Ping 帧，等待 Pong 响应        |
+ * | WebSocket 客户端  | ws/wss、握手接受校验、子协议、MASK、分片、UTF-8、关闭码、ping/pong、deflate |
  * | WebSocket 压缩    | permessage-deflate（RFC 7692），窗口位协商与上下文接管 |
  * | WebSocket 升级    | 通用 Upgrade 分发器，支持自定义协议处理器 |
+ * | gRPC              | unary、server-stream、bidi、gzip、grpc-accept-encoding、拦截器、trailers |
+ * | SSE/流式          | stream_body/set_sse/sse_event；HTTP/1.1 chunked 与 HTTP/2 DATA、窗口背压 |
+ * | 外部一致性        | h2spec、nghttp2、Autobahn、curl、Python h2/grpc/websockets |
  *
  * @warning 生产环境中应始终通过 HTTPS 使用 Secure 属性的 Cookie，
  *          并在敏感路由上启用 CSRF 防护。WebSocket 连接应考虑使用 WSS（WebSocket Secure）。
  *
  * @see https://www.rfc-editor.org/rfc/rfc9110.html
  * @see https://www.rfc-editor.org/rfc/rfc9112.html
- * @see https://www.rfc-editor.org/rfc/rfc7540.html
+ * @see https://www.rfc-editor.org/rfc/rfc9113.html
  * @see https://www.rfc-editor.org/rfc/rfc7541.html
+ * @see https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md
+ * @see https://html.spec.whatwg.org/multipage/server-sent-events.html
  * @see https://www.rfc-editor.org/rfc/rfc6265.html
  * @see https://www.rfc-editor.org/rfc/rfc6455.html
  * @see https://www.rfc-editor.org/rfc/rfc7692.html

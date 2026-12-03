@@ -37,8 +37,8 @@ protected:
     ports port_;                         ///< 监听端口
     atomic<bool> running_{false};        ///< 运行标志
     // TODO: using thread_pool instead
-    vector<thread> worker_threads_;      ///< 工作线程列表
-    size_t worker_count_;                ///< 工作线程数
+    vector<thread> worker_threads_; ///< 工作线程列表
+    size_t worker_count_;           ///< 工作线程数
 
     mutable shared_mutex handler_mutex_;
 

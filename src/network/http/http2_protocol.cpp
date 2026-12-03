@@ -1,3 +1,4 @@
+#include <NeForce/core/algorithm/remove.hpp>
 #include <NeForce/core/memory/byte_cursor.hpp>
 #include <NeForce/network/http/http2_protocol.hpp>
 NEFORCE_BEGIN_NAMESPACE__
@@ -419,21 +420,218 @@ namespace {
 } // namespace
 
 
-hpack_encoder::hpack_encoder(uint32_t max_table_size) :
+http2_priority_tree::http2_priority_tree() { nodes_[0] = node{}; }
+
+void http2_priority_tree::ensure_stream(const uint32_t stream_id) {
+    if (stream_id == 0 || nodes_.contains(stream_id)) {
+        return;
+    }
+    node placeholder;
+    placeholder.parent = 0;
+    nodes_[stream_id] = move(placeholder);
+    nodes_[0].children.push_back(stream_id);
+}
+
+void http2_priority_tree::detach(const uint32_t stream_id) {
+    const auto it = nodes_.find(stream_id);
+    if (it == nodes_.end() || stream_id == 0) {
+        return;
+    }
+    auto parent_it = nodes_.find(it->second.parent);
+    if (parent_it == nodes_.end()) {
+        return;
+    }
+    auto& siblings = parent_it->second.children;
+    siblings.erase(_NEFORCE remove(siblings.begin(), siblings.end(), stream_id), siblings.end());
+}
+
+bool http2_priority_tree::update(const uint32_t stream_id, const http2_priority& priority) {
+    if (stream_id == 0) {
+        return false;
+    }
+    const uint32_t dependency = priority.stream_dependency;
+    if (dependency == stream_id) {
+        return false;
+    }
+
+    ensure_stream(dependency);
+    ensure_stream(stream_id);
+
+    // RFC 7540 §5.3.3: move a descendant dependency up to the old parent before
+    // attaching the reprioritized stream below it, which keeps the tree acyclic.
+    if (is_descendant(dependency, stream_id)) {
+        const auto old_parent_it = nodes_.find(stream_id);
+        if (old_parent_it == nodes_.end()) {
+            return false;
+        }
+        const uint32_t old_parent = old_parent_it->second.parent;
+        detach(dependency);
+        nodes_[dependency].parent = old_parent;
+        nodes_[old_parent].children.push_back(dependency);
+    }
+
+    if (!nodes_.contains(stream_id)) {
+        return false;
+    }
+    detach(stream_id);
+
+    auto& stream_node = nodes_[stream_id];
+    stream_node.parent = dependency;
+    stream_node.weight = priority.weight;
+    stream_node.exclusive = priority.exclusive;
+
+    auto& dependency_node = nodes_[dependency];
+    if (priority.exclusive) {
+        vector<uint32_t> previous_children = move(dependency_node.children);
+        dependency_node.children.clear();
+        dependency_node.children.push_back(stream_id);
+        stream_node.children.insert(stream_node.children.end(), previous_children.begin(), previous_children.end());
+        for (const uint32_t child: previous_children) {
+            const auto child_it = nodes_.find(child);
+            if (child_it != nodes_.end()) {
+                child_it->second.parent = stream_id;
+            }
+        }
+    } else {
+        dependency_node.children.push_back(stream_id);
+    }
+    return true;
+}
+
+bool http2_priority_tree::remove(const uint32_t stream_id) {
+    if (stream_id == 0) {
+        return false;
+    }
+    const auto it = nodes_.find(stream_id);
+    if (it == nodes_.end()) {
+        return false;
+    }
+
+    const uint32_t parent_id = it->second.parent;
+    vector<uint32_t> children = move(it->second.children);
+    detach(stream_id);
+
+    auto parent_it = nodes_.find(parent_id);
+    if (parent_it == nodes_.end()) {
+        parent_it = nodes_.find(0);
+    }
+    for (const uint32_t child: children) {
+        auto child_it = nodes_.find(child);
+        if (child_it == nodes_.end()) {
+            continue;
+        }
+        child_it->second.parent = parent_id;
+        parent_it->second.children.push_back(child);
+    }
+    nodes_.erase(stream_id);
+    return true;
+}
+
+bool http2_priority_tree::contains(const uint32_t stream_id) const noexcept {
+    return stream_id != 0 && nodes_.contains(stream_id);
+}
+
+uint32_t http2_priority_tree::parent(const uint32_t stream_id) const noexcept {
+    const auto it = nodes_.find(stream_id);
+    return it == nodes_.end() ? 0 : it->second.parent;
+}
+
+uint8_t http2_priority_tree::weight(const uint32_t stream_id) const noexcept {
+    const auto it = nodes_.find(stream_id);
+    return it == nodes_.end() ? uint8_t{15} : it->second.weight;
+}
+
+uint32_t http2_priority_tree::effective_weight(const uint32_t stream_id) const noexcept {
+    return static_cast<uint32_t>(weight(stream_id)) + 1;
+}
+
+vector<uint32_t> http2_priority_tree::children(const uint32_t stream_id) const {
+    const auto it = nodes_.find(stream_id);
+    return it == nodes_.end() ? vector<uint32_t>{} : it->second.children;
+}
+
+bool http2_priority_tree::is_descendant(const uint32_t stream_id, const uint32_t ancestor) const noexcept {
+    uint32_t current = stream_id;
+    size_t guard = 0;
+    while (current != 0 && guard++ <= nodes_.size()) {
+        if (current == ancestor) {
+            return true;
+        }
+        const auto it = nodes_.find(current);
+        if (it == nodes_.end()) {
+            return false;
+        }
+        current = it->second.parent;
+    }
+    return false;
+}
+
+vector<uint32_t> http2_priority_tree::priority_order() const {
+    vector<uint32_t> order;
+    vector<uint32_t> stack;
+
+    const auto sort_children = [this](vector<uint32_t>& children) {
+        sort(children.begin(), children.end(), [this](const uint32_t lhs, const uint32_t rhs) {
+            const uint32_t lhs_weight = effective_weight(lhs);
+            const uint32_t rhs_weight = effective_weight(rhs);
+            if (lhs_weight != rhs_weight) {
+                return lhs_weight > rhs_weight;
+            }
+            return lhs < rhs;
+        });
+    };
+
+    const auto root_it = nodes_.find(0);
+    if (root_it == nodes_.end()) {
+        return order;
+    }
+    vector<uint32_t> root_children = root_it->second.children;
+    sort_children(root_children);
+    for (auto it = root_children.rbegin(); it != root_children.rend(); ++it) {
+        stack.push_back(*it);
+    }
+
+    while (!stack.empty()) {
+        const uint32_t stream_id = stack.back();
+        stack.pop_back();
+        order.push_back(stream_id);
+
+        const auto node_it = nodes_.find(stream_id);
+        if (node_it == nodes_.end()) {
+            continue;
+        }
+        vector<uint32_t> children = node_it->second.children;
+        sort_children(children);
+        for (auto it = children.rbegin(); it != children.rend(); ++it) {
+            stack.push_back(*it);
+        }
+    }
+    return order;
+}
+
+size_t http2_priority_tree::size() const noexcept { return !nodes_.empty() ? nodes_.size() - 1 : 0; }
+
+void http2_priority_tree::clear() {
+    nodes_.clear();
+    nodes_[0] = node{};
+}
+
+
+hpack_encoder::hpack_encoder(byte_size max_table_size) :
 max_table_size_(max_table_size) {}
 
-void hpack_encoder::set_max_table_size(uint32_t size) {
+void hpack_encoder::set_max_table_size(byte_size size) {
     if (size == max_table_size_ && !pending_table_size_update_) {
         return;
     }
     max_table_size_ = size;
     pending_table_size_update_ = true;
-    evict_for_size(0);
+    evict_for_size(byte_size{0});
 }
 
 void hpack_encoder::add_to_dynamic_table(const string& name, const string& value) {
-    const size_t entry_size = name.size() + value.size() + 32;
-    evict_for_size(static_cast<uint32_t>(min<size_t>(entry_size, 0xFFFFFFFFUL)));
+    const byte_size entry_size{name.size() + value.size() + 32};
+    evict_for_size(byte_size(min<size_t>(entry_size.bytes(), 0xFFFFFFFFUL)));
 
     if (entry_size > max_table_size_) {
         return;
@@ -445,13 +643,13 @@ void hpack_encoder::add_to_dynamic_table(const string& name, const string& value
     entry.name_len = name.size();
     entry.value_len = value.size();
     dynamic_table_.insert(dynamic_table_.begin(), move(entry));
-    current_table_size_ += static_cast<uint32_t>(entry_size);
+    current_table_size_ += entry_size;
 }
 
-void hpack_encoder::evict_for_size(uint32_t needed) {
-    while (static_cast<uint64_t>(current_table_size_) + needed > max_table_size_ && !dynamic_table_.empty()) {
+void hpack_encoder::evict_for_size(byte_size needed) {
+    while (current_table_size_ + needed > max_table_size_ && !dynamic_table_.empty()) {
         const auto& last = dynamic_table_.back();
-        current_table_size_ -= static_cast<uint32_t>(last.name_len + last.value_len + 32);
+        current_table_size_ -= byte_size(last.name_len + last.value_len + 32);
         dynamic_table_.pop_back();
     }
 }
@@ -491,7 +689,7 @@ byte_vector hpack_encoder::encode(const vector<hpack_header_field>& headers) {
     // RFC 7541 §6.3: a dynamic table size update must appear at the beginning of the block.
     if (pending_table_size_update_) {
         output.push_back(0x20);
-        encode_integer(max_table_size_, 5, output);
+        encode_integer(max_table_size_.bytes(), 5, output);
         pending_table_size_update_ = false;
     }
 
@@ -524,21 +722,21 @@ byte_vector hpack_encoder::encode(const vector<hpack_header_field>& headers) {
     return output;
 }
 
-hpack_decoder::hpack_decoder(uint32_t max_table_size) :
+hpack_decoder::hpack_decoder(byte_size max_table_size) :
 max_table_size_(max_table_size),
 max_allowed_table_size_(max_table_size) {}
 
-void hpack_decoder::set_max_table_size(uint32_t size) {
+void hpack_decoder::set_max_table_size(byte_size size) {
     max_allowed_table_size_ = size;
     max_table_size_ = size;
-    evict_for_size(0);
+    evict_for_size(byte_size{0});
 }
 
-uint32_t hpack_decoder::max_table_size() const noexcept { return max_allowed_table_size_; }
+byte_size hpack_decoder::max_table_size() const noexcept { return max_allowed_table_size_; }
 
 size_t hpack_decoder::table_size() const noexcept { return dynamic_table_.size(); }
 
-uint32_t hpack_decoder::current_table_size() const noexcept { return current_table_size_; }
+byte_size hpack_decoder::current_table_size() const noexcept { return current_table_size_; }
 
 bool hpack_decoder::has_error() const noexcept { return error_ != hpack_error::none; }
 
@@ -547,8 +745,8 @@ hpack_error hpack_decoder::error() const noexcept { return error_; }
 void hpack_decoder::reset_error() noexcept { error_ = hpack_error::none; }
 
 void hpack_decoder::add_to_dynamic_table(const string& name, const string& value) {
-    const size_t entry_size = name.size() + value.size() + 32;
-    evict_for_size(static_cast<uint32_t>(min<size_t>(entry_size, 0xFFFFFFFFUL)));
+    const byte_size entry_size{name.size() + value.size() + 32};
+    evict_for_size(byte_size(min<size_t>(entry_size.bytes(), 0xFFFFFFFFUL)));
     if (entry_size > max_table_size_) {
         return;
     }
@@ -558,13 +756,13 @@ void hpack_decoder::add_to_dynamic_table(const string& name, const string& value
     entry.name_len = name.size();
     entry.value_len = value.size();
     dynamic_table_.insert(dynamic_table_.begin(), move(entry));
-    current_table_size_ += static_cast<uint32_t>(entry_size);
+    current_table_size_ += entry_size;
 }
 
-void hpack_decoder::evict_for_size(uint32_t needed) {
-    while (static_cast<uint64_t>(current_table_size_) + needed > max_table_size_ && !dynamic_table_.empty()) {
+void hpack_decoder::evict_for_size(byte_size needed) {
+    while (current_table_size_ + needed > max_table_size_ && !dynamic_table_.empty()) {
         const auto& last = dynamic_table_.back();
-        current_table_size_ -= static_cast<uint32_t>(last.name_len + last.value_len + 32);
+        current_table_size_ -= byte_size(last.name_len + last.value_len + 32);
         dynamic_table_.pop_back();
     }
 }
@@ -652,12 +850,13 @@ bool hpack_decoder::decode_impl(byte_cursor& cur, vector<hpack_header_field>* fi
                 error_ = hpack_error::invalid_table_size_update;
                 return false;
             }
-            if (new_size > max_allowed_table_size_) {
+            if (new_size > max_allowed_table_size_.bytes()) {
                 error_ = hpack_error::table_size_exceeded;
                 return false;
             }
-            max_table_size_ = new_size;
-            evict_for_size(0);
+            max_table_size_ = byte_size{new_size};
+            evict_for_size(byte_size{0});
+            continue;
         } else if ((first & 0xF0) == 0x10 || (first & 0xF0) == 0x00) {
             uint32_t name_index = 0;
             if (!decode_integer(cur, 4, name_index, error_)) {
@@ -754,16 +953,31 @@ byte_vector http2_framer::encode_headers_frame(const http2_headers_frame& frame)
         result.push_back(frame.pad_length);
     }
     if (frame.has_priority) {
-        result.push_back(static_cast<byte_t>((frame.priority.stream_dependency >> 24) & 0x7F));
-        result.push_back(static_cast<byte_t>((frame.priority.stream_dependency >> 16) & 0xFF));
-        result.push_back(static_cast<byte_t>((frame.priority.stream_dependency >> 8) & 0xFF));
-        result.push_back(static_cast<byte_t>(frame.priority.stream_dependency & 0xFF));
+        const uint32_t dependency = frame.priority.stream_dependency & 0x7FFFFFFF;
+        result.push_back(static_cast<byte_t>(((dependency >> 24) & 0x7F) | (frame.priority.exclusive ? 0x80 : 0)));
+        result.push_back(static_cast<byte_t>((dependency >> 16) & 0xFF));
+        result.push_back(static_cast<byte_t>((dependency >> 8) & 0xFF));
+        result.push_back(static_cast<byte_t>(dependency & 0xFF));
         result.push_back(frame.priority.weight);
     }
     result.insert(result.end(), frame.header_block.begin(), frame.header_block.end());
     if (frame.pad_length > 0) {
         result.resize(result.size() + frame.pad_length, 0);
     }
+    return result;
+}
+
+byte_vector http2_framer::encode_priority_frame(const uint32_t stream_id, const http2_priority& priority) {
+    if (stream_id == 0) {
+        return {};
+    }
+    byte_vector result = build_frame_header(http2_frame_type::priority, http2_flag::none, stream_id, 5);
+    const uint32_t dependency = priority.stream_dependency & 0x7FFFFFFF;
+    result.push_back(static_cast<byte_t>(((dependency >> 24) & 0x7F) | (priority.exclusive ? 0x80 : 0)));
+    result.push_back(static_cast<byte_t>((dependency >> 16) & 0xFF));
+    result.push_back(static_cast<byte_t>((dependency >> 8) & 0xFF));
+    result.push_back(static_cast<byte_t>(dependency & 0xFF));
+    result.push_back(priority.weight);
     return result;
 }
 
@@ -855,7 +1069,7 @@ byte_vector http2_framer::encode_goaway_frame(const http2_goaway_frame& frame) {
 
 byte_vector http2_framer::encode_window_update_frame(const http2_window_update_frame& frame) {
     byte_vector result = build_frame_header(http2_frame_type::window_update, http2_flag::none, frame.stream_id, 4);
-    const uint32_t inc = frame.window_size_increment & 0x7FFFFFFF;
+    const uint32_t inc = frame.window_size_increment.bytes() & 0x7FFFFFFF;
     result.push_back(static_cast<byte_t>((inc >> 24) & 0xFF));
     result.push_back(static_cast<byte_t>((inc >> 16) & 0xFF));
     result.push_back(static_cast<byte_t>((inc >> 8) & 0xFF));
@@ -871,7 +1085,7 @@ byte_vector http2_framer::encode_continuation_frame(const http2_continuation_fra
     return result;
 }
 
-void http2_framer::set_max_frame_size(uint32_t size) noexcept {
+void http2_framer::set_max_frame_size(byte_size size) noexcept {
     if (size < http2_min_max_frame_size) {
         max_frame_size_ = http2_min_max_frame_size;
     } else if (size > http2_max_max_frame_size) {
@@ -881,7 +1095,7 @@ void http2_framer::set_max_frame_size(uint32_t size) noexcept {
     }
 }
 
-uint32_t http2_framer::max_frame_size() const noexcept { return max_frame_size_; }
+byte_size http2_framer::max_frame_size() const noexcept { return max_frame_size_; }
 
 bool http2_framer::has_error() const noexcept { return error_ != http2_error::no_error; }
 
@@ -973,7 +1187,7 @@ void http2_framer::decode_frames(const byte_t* data, size_t len, frame_callback 
                                    (static_cast<uint32_t>(header[6]) << 16) | (static_cast<uint32_t>(header[7]) << 8) |
                                    static_cast<uint32_t>(header[8]);
 
-        if (length > max_frame_size_) {
+        if (length > max_frame_size_.bytes()) {
             error_ = http2_error::frame_size_error;
             partial_buffer_.clear();
             return;
@@ -1038,6 +1252,12 @@ void http2_stream::on_send_headers(bool end_stream) noexcept {
     }
 }
 
+void http2_stream::on_send_push_promise() noexcept {
+    if (state_ == http2_stream_state::idle) {
+        state_ = http2_stream_state::reserved_local;
+    }
+}
+
 void http2_stream::on_send_data(bool end_stream) noexcept {
     if (!end_stream) {
         return;
@@ -1089,45 +1309,45 @@ void http2_stream::on_receive_rst_stream() noexcept { state_ = http2_stream_stat
 
 void http2_stream::close() noexcept { state_ = http2_stream_state::closed; }
 
-uint32_t http2_stream::local_window() const noexcept { return local_window_; }
+byte_size http2_stream::local_window() const noexcept { return local_window_; }
 
-uint32_t http2_stream::remote_window() const noexcept { return remote_window_; }
+byte_size http2_stream::remote_window() const noexcept { return remote_window_; }
 
-void http2_stream::consume_local_window(uint32_t amount) noexcept {
+void http2_stream::consume_local_window(byte_size amount) noexcept {
     if (amount <= local_window_) {
         local_window_ -= amount;
     }
 }
 
-void http2_stream::consume_remote_window(uint32_t amount) noexcept {
+void http2_stream::consume_remote_window(byte_size amount) noexcept {
     if (amount <= remote_window_) {
         remote_window_ -= amount;
     }
 }
 
-void http2_stream::add_local_window(uint32_t amount) noexcept {
-    if (static_cast<uint64_t>(local_window_) + amount <= http2_max_window_size) {
+void http2_stream::add_local_window(byte_size amount) noexcept {
+    if (local_window_ + amount <= http2_max_window_size) {
         local_window_ += amount;
     }
 }
 
-void http2_stream::add_remote_window(uint32_t amount) noexcept {
-    if (static_cast<uint64_t>(remote_window_) + amount <= http2_max_window_size) {
+void http2_stream::add_remote_window(byte_size amount) noexcept {
+    if (remote_window_ + amount <= http2_max_window_size) {
         remote_window_ += amount;
     }
 }
 
-http2_flow_control::http2_flow_control(uint32_t initial_window) :
+http2_flow_control::http2_flow_control(byte_size initial_window) :
 initial_window_(initial_window),
 connection_window_(initial_window) {}
 
-bool http2_flow_control::set_initial_window(uint32_t size) noexcept {
+bool http2_flow_control::set_initial_window(byte_size size) noexcept {
     if (size == initial_window_) {
         return true;
     }
-    const int64_t delta = static_cast<int64_t>(size) - static_cast<int64_t>(initial_window_);
+    const byte_size delta = size - initial_window_;
     for (const auto& entry: stream_windows_) {
-        if (entry.second + delta > static_cast<int64_t>(http2_max_window_size)) {
+        if (entry.second + delta > http2_max_window_size) {
             return false;
         }
     }
@@ -1138,7 +1358,7 @@ bool http2_flow_control::set_initial_window(uint32_t size) noexcept {
     return true;
 }
 
-bool http2_flow_control::can_send(uint32_t stream_id, uint32_t amount) const {
+bool http2_flow_control::can_send(uint32_t stream_id, byte_size amount) const {
     if (amount > connection_window_) {
         return false;
     }
@@ -1146,11 +1366,11 @@ bool http2_flow_control::can_send(uint32_t stream_id, uint32_t amount) const {
         return true;
     }
     const auto it = stream_windows_.find(stream_id);
-    const int64_t stream_window = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
-    return stream_window >= static_cast<int64_t>(amount);
+    const byte_size stream_window = (it != stream_windows_.end()) ? it->second : initial_window_;
+    return stream_window >= amount;
 }
 
-bool http2_flow_control::consume(uint32_t stream_id, uint32_t amount) {
+bool http2_flow_control::consume(uint32_t stream_id, byte_size amount) {
     if (amount > connection_window_) {
         return false;
     }
@@ -1159,52 +1379,52 @@ bool http2_flow_control::consume(uint32_t stream_id, uint32_t amount) {
         return true;
     }
     const auto it = stream_windows_.find(stream_id);
-    const int64_t stream_window = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
-    if (stream_window < static_cast<int64_t>(amount)) {
+    const byte_size stream_window = (it != stream_windows_.end()) ? it->second : initial_window_;
+    if (stream_window < amount) {
         return false;
     }
     connection_window_ -= amount;
-    stream_windows_[stream_id] = stream_window - static_cast<int64_t>(amount);
+    stream_windows_[stream_id] = stream_window - amount;
     return true;
 }
 
-bool http2_flow_control::add_window(uint32_t stream_id, uint32_t amount) {
-    if (amount == 0) {
+bool http2_flow_control::add_window(uint32_t stream_id, byte_size amount) {
+    if (amount.is_zero()) {
         return false;
     }
     if (stream_id == 0) {
-        if (static_cast<uint64_t>(connection_window_) + amount > http2_max_window_size) {
+        if (connection_window_ + amount > http2_max_window_size) {
             return false;
         }
         connection_window_ += amount;
         return true;
     }
     const auto it = stream_windows_.find(stream_id);
-    const int64_t current = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
-    if (current + static_cast<int64_t>(amount) > static_cast<int64_t>(http2_max_window_size)) {
+    const byte_size current = (it != stream_windows_.end()) ? it->second : initial_window_;
+    if (current + amount > http2_max_window_size) {
         return false;
     }
-    stream_windows_[stream_id] = current + static_cast<int64_t>(amount);
+    stream_windows_[stream_id] = current + amount;
     return true;
 }
 
-uint32_t http2_flow_control::window(uint32_t stream_id) const {
+byte_size http2_flow_control::window(uint32_t stream_id) const {
     const auto it = stream_windows_.find(stream_id);
-    const int64_t current = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_);
-    return current > 0 ? static_cast<uint32_t>(current) : 0U;
+    const byte_size current = (it != stream_windows_.end()) ? it->second : initial_window_;
+    return max(current, byte_size{});
 }
 
-uint32_t http2_flow_control::connection_window() const noexcept { return connection_window_; }
+byte_size http2_flow_control::connection_window() const noexcept { return connection_window_; }
 
 http2_settings::http2_settings() {
     constexpr uint32_t http2_default_max_concurrent_streams = 100;
     constexpr uint32_t http2_default_max_header_list_size = 0xFFFFFFFF;
 
-    set(http2_settings_id::header_table_size, http2_default_header_table_size);
+    set(http2_settings_id::header_table_size, http2_default_header_table_size.bytes());
     set(http2_settings_id::enable_push, 0);
     set(http2_settings_id::max_concurrent_streams, http2_default_max_concurrent_streams);
-    set(http2_settings_id::initial_window_size, http2_default_initial_window_size);
-    set(http2_settings_id::max_frame_size, http2_max_frame_size);
+    set(http2_settings_id::initial_window_size, http2_default_initial_window_size.bytes());
+    set(http2_settings_id::max_frame_size, http2_max_frame_size.bytes());
     set(http2_settings_id::max_header_list_size, http2_default_max_header_list_size);
 }
 
@@ -1215,11 +1435,16 @@ uint32_t http2_settings::get(http2_settings_id id) const {
     return (it != params_.end()) ? it->second : 0;
 }
 
-uint32_t http2_settings::header_table_size() const { return get(http2_settings_id::header_table_size); }
+byte_size http2_settings::header_table_size() const { return byte_size{get(http2_settings_id::header_table_size)}; }
+
 bool http2_settings::enable_push() const { return get(http2_settings_id::enable_push) != 0; }
+
 uint32_t http2_settings::max_concurrent_streams() const { return get(http2_settings_id::max_concurrent_streams); }
-uint32_t http2_settings::initial_window_size() const { return get(http2_settings_id::initial_window_size); }
-uint32_t http2_settings::max_frame_size() const { return get(http2_settings_id::max_frame_size); }
+
+byte_size http2_settings::initial_window_size() const { return byte_size{get(http2_settings_id::initial_window_size)}; }
+
+byte_size http2_settings::max_frame_size() const { return byte_size{get(http2_settings_id::max_frame_size)}; }
+
 uint32_t http2_settings::max_header_list_size() const { return get(http2_settings_id::max_header_list_size); }
 
 void http2_settings::apply_remote_settings(const http2_settings_frame& frame) {
@@ -1227,7 +1452,7 @@ void http2_settings::apply_remote_settings(const http2_settings_frame& frame) {
         const uint32_t value = entry.value;
         switch (entry.id) {
             case http2_settings_id::max_frame_size:
-                if (value < http2_min_max_frame_size || value > http2_max_max_frame_size) {
+                if (value < http2_min_max_frame_size.bytes() || value > http2_max_max_frame_size.bytes()) {
                     continue;
                 }
                 break;
@@ -1237,7 +1462,7 @@ void http2_settings::apply_remote_settings(const http2_settings_frame& frame) {
                 }
                 break;
             case http2_settings_id::initial_window_size:
-                if (value > http2_max_window_size) {
+                if (value > http2_max_window_size.bytes()) {
                     continue;
                 }
                 break;
@@ -1263,12 +1488,12 @@ http2_error http2_validate_settings(const vector<http2_settings_entry>& entries)
                 }
                 break;
             case http2_settings_id::initial_window_size:
-                if (entry.value > http2_max_window_size) {
+                if (entry.value > http2_max_window_size.bytes()) {
                     return http2_error::flow_control_error;
                 }
                 break;
             case http2_settings_id::max_frame_size:
-                if (entry.value < http2_min_max_frame_size || entry.value > http2_max_max_frame_size) {
+                if (entry.value < http2_min_max_frame_size.bytes() || entry.value > http2_max_max_frame_size.bytes()) {
                     return http2_error::protocol_error;
                 }
                 break;
@@ -1343,6 +1568,9 @@ http2_header_validation http2_validate_request_headers(const vector<hpack_header
         }
         if (is_forbidden_connection_header(name.view())) {
             return http2_header_validation::forbidden_connection_header;
+        }
+        if (name == "te" && field.value != "trailers") {
+            return http2_header_validation::invalid_te;
         }
         if (name == "content-length") {
             uint64_t parsed = 0;

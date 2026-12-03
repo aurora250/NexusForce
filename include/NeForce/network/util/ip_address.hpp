@@ -131,8 +131,6 @@ public:
      * @param port 端口号
      * @param f 地址族，默认为INET4
      * @return 通配地址对象
-     *
-     * 通配地址用于绑定到所有网络接口。
      */
     NEFORCE_NODISCARD static ip_address any(ports port = ports::undef, family f = family::inet4) noexcept;
 

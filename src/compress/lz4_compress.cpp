@@ -1,4 +1,5 @@
 #include <NeForce/compress/lz4_compress.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #ifdef NEFORCE_SUPPORT_LZ4
 #    include <lz4hc.h>
 NEFORCE_BEGIN_NAMESPACE__
@@ -40,12 +41,12 @@ byte_vector lz4_compressor::decompress_data(const byte_t* data, const size_t siz
     int result = 0;
     int attempt = 0;
     constexpr int max_attempts = 10;
-    constexpr size_t max_buffer_size{1024ULL * 1024 * 1024};
+    constexpr auto max_buffer_size = 1_GB;
 
     do {
         if (attempt > 0) {
             estimated_original_size *= 2;
-            if (estimated_original_size > max_buffer_size) {
+            if (estimated_original_size > max_buffer_size.bytes()) {
                 NEFORCE_THROW_EXCEPTION(lz4_exception("Decompression buffer size exceeded maximum limit"));
             }
             decompressed.resize(estimated_original_size);

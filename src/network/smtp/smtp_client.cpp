@@ -1,16 +1,29 @@
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
+#include <NeForce/network/smtp/smtp_mime.hpp>
 #include <openssl/ssl.h>
-#include <ctime>
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_SMTP__
 
 namespace {
+    bool ascii_text(const string_view text) {
+        for (const char chr: text) {
+            if (static_cast<unsigned char>(chr) >= 0x80U) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     string build_message(const smtp_message& msg) {
         const auto now = system_clock::now();
         const auto secs = system_clock::to_seconds(now);
+
+        // TODO: use datetime instead
         const auto t = static_cast<::time_t>(secs.count());
         ::tm gmt{};
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -58,13 +71,90 @@ namespace {
         result += "\r\n" + msg.body + "\r\n";
         return result;
     }
+
+    cbyte_view bytes_of(const string_view data) noexcept {
+        return cbyte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+    }
+
+    byte_vector xor_bytes(const cbyte_view lhs, const cbyte_view rhs) {
+        byte_vector output(lhs.size());
+        for (size_t i = 0; i < lhs.size(); ++i) {
+            output[i] = static_cast<byte_t>(lhs[i] ^ rhs[i]);
+        }
+        return output;
+    }
+
+    bool parse_uint(const string_view text, uint32_t& value) {
+        if (text.empty()) {
+            return false;
+        }
+        uint64_t parsed = 0;
+        for (const char c: text) {
+            if (c < '0' || c > '9') {
+                return false;
+            }
+            parsed = parsed * 10 + static_cast<uint64_t>(c - '0');
+            if (parsed > 100000000ULL) {
+                return false;
+            }
+        }
+        value = static_cast<uint32_t>(parsed);
+        return true;
+    }
+
+    string decode_auth_payload(const string& text) {
+        const string payload = string(text).trim();
+        if (payload.empty()) {
+            return {};
+        }
+        try {
+            return base64_decode(payload.view());
+        } catch (const exception&) {
+            NEFORCE_THROW_EXCEPTION(smtp_exception("Invalid base64 payload in AUTH exchange"));
+        }
+    }
+
+    byte_vector decode_auth_bytes(const string& text) {
+        const string payload = string(text).trim();
+        try {
+            return base64::decode(payload.view());
+        } catch (const exception&) {
+            NEFORCE_THROW_EXCEPTION(smtp_exception("Invalid base64 payload in AUTH exchange"));
+        }
+    }
+
+    bool token_is_server_final(const string& token) {
+        try {
+            return string(base64_decode(string(token).trim().view())).starts_with("v=");
+        } catch (const exception&) {
+            return false;
+        }
+    }
+
+    string extract_scram_server_final(const string& message) {
+        const string trimmed = string(message).trim();
+        if (token_is_server_final(trimmed)) {
+            return base64_decode(trimmed.view());
+        }
+        for (const auto& token: trimmed.split(" ")) {
+            if (!token.empty() && token_is_server_final(token)) {
+                return base64_decode(string(token).trim().view());
+            }
+        }
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server-final message is missing"));
+    }
 } // namespace
 
 
-smtp_client::response smtp_client::send_command(const string& cmd) {
+smtp_response smtp_client::send_command(const string& cmd) {
     write_all(cmd.view());
     write_all("\r\n");
-    return read_response();
+    return read_tracked();
+}
+
+smtp_response smtp_client::read_tracked() {
+    last_response_ = read_response();
+    return last_response_;
 }
 
 void smtp_client::expect_code(const int expected, const string& cmd) {
@@ -93,8 +183,22 @@ void smtp_client::do_ehlo(const string& domain) {
         if (trimmed.empty()) {
             continue;
         }
-        const size_t space = trimmed.find(' ');
-        capabilities_.push_back((space == string::npos ? trimmed : trimmed.head(space)).uppercase());
+        vector<string> words;
+        for (const auto& word: trimmed.split(" ")) {
+            if (!word.empty()) {
+                words.push_back(word);
+            }
+        }
+        if (words.empty()) {
+            continue;
+        }
+        const string token = string(words[0]).uppercase();
+        capabilities_.push_back(token);
+        if (token == "AUTH") {
+            for (size_t i = 1; i < words.size(); ++i) {
+                capabilities_.push_back(string(words[i]).uppercase());
+            }
+        }
     }
 }
 
@@ -109,7 +213,7 @@ bool smtp_client::has_capability(const string_view name) const {
 }
 
 void smtp_client::read_expect(const int expected, const string& command) {
-    const auto resp = read_response();
+    const auto resp = read_tracked();
     if (resp.code != expected) {
         NEFORCE_THROW_EXCEPTION(smtp_exception("SMTP command failed: " + command + " expected " + to_string(expected) +
                                                " got " + to_string(resp.code) + ": " + resp.message));
@@ -140,7 +244,39 @@ string smtp_client::build_rcpt_command(const smtp_message& msg, const string& re
     if (!msg.dsn_notify.empty()) {
         command += " NOTIFY=" + msg.dsn_notify;
     }
+    if (!msg.dsn_orcpt.empty()) {
+        command += " ORCPT=" + msg.dsn_orcpt;
+    }
     return command;
+}
+
+void smtp_client::validate_outgoing_message(const smtp_message& msg) const {
+    if (msg.from.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("SMTP message 'from' field is empty"));
+    }
+    if (msg.to.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("SMTP message has no recipients"));
+    }
+    if (!msg.dsn_orcpt.empty() && !inner::is_valid_dsn_orcpt(msg.dsn_orcpt.view())) {
+        NEFORCE_THROW_EXCEPTION(value_exception("DSN ORCPT must use the rfc822;addr form"));
+    }
+    if (!msg.smtp_utf8) {
+        return;
+    }
+    if (!has_capability("SMTPUTF8")) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Server does not support SMTPUTF8"));
+    }
+    if (!inner::is_valid_utf8(msg.from.view()) || !inner::is_valid_utf8(msg.subject.view())) {
+        NEFORCE_THROW_EXCEPTION(value_exception("SMTPUTF8 requires a valid UTF-8 sender and subject"));
+    }
+    const vector<string>* const lists[] = {&msg.to, &msg.cc, &msg.bcc};
+    for (const auto* list: lists) {
+        for (const auto& address: *list) {
+            if (!inner::is_valid_utf8(address.view())) {
+                NEFORCE_THROW_EXCEPTION(value_exception("SMTPUTF8 requires valid UTF-8 recipient addresses"));
+            }
+        }
+    }
 }
 
 void smtp_client::do_post_connect(const string& domain, const tls_mode mode, const ssl_context* ctx,
@@ -155,7 +291,7 @@ void smtp_client::do_post_connect(const string& domain, const tls_mode mode, con
         prepare_client_tls(*ctx, sni_hostname);
         connect_tls();
     }
-    const auto greeting = read_response();
+    const auto greeting = read_tracked();
     if (greeting.code != 220) {
         close();
         NEFORCE_THROW_EXCEPTION(smtp_exception("SMTP server did not send 220 greeting"));
@@ -186,7 +322,7 @@ void smtp_client::open_and_connect(const ip_address& addr) {
 smtp_client::smtp_client() = default;
 
 smtp_client::smtp_client(native_socket_type fd) noexcept :
-    smtp_socket(fd) {}
+smtp_socket(fd) {}
 
 void smtp_client::connect(const ip_address& addr, const string& domain, const tls_mode mode, const ssl_context* ctx,
                           const string& sni_hostname) {
@@ -247,7 +383,7 @@ void smtp_client::disconnect() {
     close();
 }
 
-smtp_client::starttls_result smtp_client::starttls(const ssl_context& ctx, const string& sni_hostname) {
+starttls_result smtp_client::starttls(const ssl_context& ctx, const string& sni_hostname) {
     if (!is_connected()) {
         NEFORCE_THROW_EXCEPTION(smtp_exception("Not connected to SMTP server"));
     }
@@ -264,6 +400,95 @@ smtp_client::starttls_result smtp_client::starttls(const ssl_context& ctx, const
     result.tls_version = tls_version();
     result.peer_verified = verify_peer();
     return result;
+}
+
+void smtp_client::do_scram_sha256(const string& username, const string& password) {
+    if (!has_capability("SCRAM-SHA-256")) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Server does not support SCRAM-SHA-256"));
+    }
+    // Channel binding is not implemented, so the GS2 header advertises the
+    // client's inability to use it ("n"); the server still accepts "y,,".
+    const string gs2_header = "n,,";
+    const string client_nonce = inner::random_nonce();
+    const string client_first_bare = "n=" + inner::saslname_encode(username.view()) + ",r=" + client_nonce;
+    const string client_first = gs2_header + client_first_bare;
+    auto response_message = send_command("AUTH SCRAM-SHA-256 " + base64_encode(client_first));
+    if (response_message.code != 334) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM-SHA-256 client-first rejected: " +
+                                               to_string(response_message.code) + ": " + response_message.message));
+    }
+    const string server_first = decode_auth_payload(response_message.message);
+    string server_nonce;
+    string salt_text;
+    string iterations_text;
+    if (!inner::scram_attribute(server_first.view(), "r", server_nonce) ||
+        !inner::scram_attribute(server_first.view(), "s", salt_text) ||
+        !inner::scram_attribute(server_first.view(), "i", iterations_text)) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Malformed SCRAM server-first message"));
+    }
+    string mandatory_extension;
+    if (inner::scram_attribute(server_first.view(), "m", mandatory_extension)) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Unsupported mandatory SCRAM extension"));
+    }
+    if (!server_nonce.starts_with(client_nonce) || server_nonce.size() <= client_nonce.size()) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server nonce does not extend the client nonce"));
+    }
+    uint32_t iterations = 0;
+    if (!parse_uint(iterations_text.view(), iterations) || iterations < 4096U || iterations > 1000000U) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM iteration count is outside the supported range"));
+    }
+    const byte_vector salt = decode_auth_bytes(salt_text);
+    if (salt.empty()) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM salt is empty"));
+    }
+    const string client_final_without_proof = "c=" + base64_encode(gs2_header) + ",r=" + server_nonce;
+    const string auth_message = client_first_bare + "," + server_first + "," + client_final_without_proof;
+    const byte_vector salted_password = inner::pbkdf2_sha256(password.view(), salt.view(), iterations);
+    const byte_vector client_key = inner::hmac_sha256(salted_password.view(), bytes_of(string_view("Client Key")));
+    const byte_vector stored_key = SHA256::hash(client_key.view());
+    const byte_vector client_signature = inner::hmac_sha256(stored_key.view(), bytes_of(auth_message.view()));
+    const byte_vector client_proof = xor_bytes(client_key.view(), client_signature.view());
+    const string client_final = client_final_without_proof + ",p=" + base64_encode(client_proof);
+    auto final_response = send_command(base64_encode(client_final));
+    string server_final;
+    if (final_response.code == 334) {
+        server_final = decode_auth_payload(final_response.message);
+        write_all("\r\n");
+        read_expect(235, "AUTH SCRAM-SHA-256");
+    } else if (final_response.code == 235) {
+        server_final = extract_scram_server_final(final_response.message);
+    } else {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM-SHA-256 client-final rejected: " +
+                                               to_string(final_response.code) + ": " + final_response.message));
+    }
+    const byte_vector server_key = inner::hmac_sha256(salted_password.view(), bytes_of(string_view("Server Key")));
+    const byte_vector server_signature = inner::hmac_sha256(server_key.view(), bytes_of(auth_message.view()));
+    string encoded_signature;
+    if (!inner::scram_attribute(server_final.view(), "v", encoded_signature)) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server-final message does not contain a verifier"));
+    }
+    const byte_vector received_signature = decode_auth_bytes(encoded_signature);
+    if (!inner::constant_time_equal(received_signature.view(), server_signature.view())) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server signature verification failed"));
+    }
+}
+
+void smtp_client::do_oauthbearer(const string& username, const string& token) {
+    if (!has_capability("OAUTHBEARER")) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Server does not support OAUTHBEARER"));
+    }
+    const string host = server_domain_.empty() ? string("localhost") : server_domain_;
+    string payload = "n,a=" + inner::saslname_encode(username.view()) + ",\x01host=" + host + "\x01";
+    payload += "auth=Bearer " + token + "\x01\x01";
+    expect_code(235, "AUTH OAUTHBEARER " + base64_encode(payload));
+}
+
+void smtp_client::do_xoauth2(const string& username, const string& token) {
+    if (!has_capability("XOAUTH2")) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Server does not support XOAUTH2"));
+    }
+    string payload = "user=" + username + "\001auth=Bearer " + token + "\x01\x01";
+    expect_code(235, "AUTH XOAUTH2 " + base64_encode(payload));
 }
 
 void smtp_client::authenticate(const string& username, const string& password, const auth_method method) {
@@ -289,6 +514,15 @@ void smtp_client::authenticate(const string& username, const string& password, c
             expect_code(235, base64_encode(password));
             break;
         }
+        case auth_method::scram_sha256:
+            do_scram_sha256(username, password);
+            break;
+        case auth_method::oauthbearer:
+            do_oauthbearer(username, password);
+            break;
+        case auth_method::xoauth2:
+            do_xoauth2(username, password);
+            break;
         case auth_method::none:
         default:
             break;
@@ -299,26 +533,57 @@ void smtp_client::send(const smtp_message& msg) {
     if (!is_connected()) {
         NEFORCE_THROW_EXCEPTION(smtp_exception("Not connected to SMTP server"));
     }
-    if (msg.from.empty()) {
-        NEFORCE_THROW_EXCEPTION(value_exception("SMTP message 'from' field is empty"));
+    validate_outgoing_message(msg);
+    send_content(msg, msg.raw_content.empty() ? build_message(msg) : msg.raw_content);
+}
+
+void smtp_client::send(const smtp_mime_message& msg) {
+    if (!is_connected()) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Not connected to SMTP server"));
     }
-    if (msg.to.empty()) {
-        NEFORCE_THROW_EXCEPTION(value_exception("SMTP message has no recipients"));
+    smtp_message envelope;
+    envelope.from = msg.from.address;
+    const vector<smtp_mailbox>* const lists[] = {&msg.to, &msg.cc, &msg.bcc};
+    for (const auto* list: lists) {
+        for (const auto& mailbox: *list) {
+            if (mailbox.address.empty()) {
+                NEFORCE_THROW_EXCEPTION(value_exception("MIME mailbox address is empty"));
+            }
+            if (!inner::is_valid_utf8(mailbox.address.view())) {
+                NEFORCE_THROW_EXCEPTION(value_exception("MIME mailbox address is not valid UTF-8"));
+            }
+        }
     }
-    if (msg.smtp_utf8 && !has_capability("SMTPUTF8")) {
-        NEFORCE_THROW_EXCEPTION(smtp_exception("Server does not support SMTPUTF8"));
+    for (const auto& mailbox: msg.to) {
+        envelope.to.push_back(mailbox.address);
     }
-    const string content = build_message(msg);
+    for (const auto& mailbox: msg.cc) {
+        envelope.cc.push_back(mailbox.address);
+    }
+    for (const auto& mailbox: msg.bcc) {
+        envelope.bcc.push_back(mailbox.address);
+    }
+    envelope.smtp_utf8 = !ascii_text(envelope.from.view());
+    for (const auto* list: {&envelope.to, &envelope.cc, &envelope.bcc}) {
+        for (const auto& address: *list) {
+            envelope.smtp_utf8 = envelope.smtp_utf8 || !ascii_text(address.view());
+        }
+    }
+    validate_outgoing_message(envelope);
+    send_content(envelope, msg.format());
+}
+
+void smtp_client::send_content(const smtp_message& envelope, const string& content) {
     vector<string> commands;
-    commands.push_back(build_mail_command(msg, content.size()));
-    for (const auto& address: msg.to) {
-        commands.push_back(build_rcpt_command(msg, address));
+    commands.push_back(build_mail_command(envelope, content.size()));
+    for (const auto& address: envelope.to) {
+        commands.push_back(build_rcpt_command(envelope, address));
     }
-    for (const auto& address: msg.cc) {
-        commands.push_back(build_rcpt_command(msg, address));
+    for (const auto& address: envelope.cc) {
+        commands.push_back(build_rcpt_command(envelope, address));
     }
-    for (const auto& address: msg.bcc) {
-        commands.push_back(build_rcpt_command(msg, address));
+    for (const auto& address: envelope.bcc) {
+        commands.push_back(build_rcpt_command(envelope, address));
     }
     if (has_capability("PIPELINING")) {
         string batch;
@@ -356,7 +621,7 @@ void smtp_client::send(const smtp_message& msg) {
     }
     escaped += "\r\n.\r\n";
     write_all(escaped.view());
-    const auto end_resp = read_response();
+    const auto end_resp = read_tracked();
     if (end_resp.code != 250) {
         NEFORCE_THROW_EXCEPTION(smtp_exception("SMTP message delivery failed"));
     }
@@ -372,19 +637,53 @@ void smtp_client::send_bdat(const smtp_message& msg, const size_t chunk_size) {
     if (chunk_size == 0) {
         NEFORCE_THROW_EXCEPTION(value_exception("BDAT chunk size cannot be zero"));
     }
-    if (msg.from.empty() || msg.to.empty()) {
-        NEFORCE_THROW_EXCEPTION(value_exception("SMTP message requires from and recipients"));
+    validate_outgoing_message(msg);
+    send_bdat_content(msg, msg.raw_content.empty() ? build_message(msg) : msg.raw_content, chunk_size);
+}
+
+void smtp_client::send_bdat(const smtp_mime_message& msg, const size_t chunk_size) {
+    if (!is_connected()) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Not connected to SMTP server"));
     }
-    const string content = build_message(msg);
-    expect_code(250, build_mail_command(msg, content.size()));
-    for (const auto& address: msg.to) {
-        expect_code(250, build_rcpt_command(msg, address));
+    if (!has_capability("CHUNKING")) {
+        NEFORCE_THROW_EXCEPTION(smtp_exception("Server does not support CHUNKING/BDAT"));
     }
-    for (const auto& address: msg.cc) {
-        expect_code(250, build_rcpt_command(msg, address));
+    if (chunk_size == 0) {
+        NEFORCE_THROW_EXCEPTION(value_exception("BDAT chunk size cannot be zero"));
     }
-    for (const auto& address: msg.bcc) {
-        expect_code(250, build_rcpt_command(msg, address));
+    smtp_message envelope;
+    envelope.from = msg.from.address;
+    for (const auto& mailbox: msg.to) {
+        envelope.to.push_back(mailbox.address);
+    }
+    for (const auto& mailbox: msg.cc) {
+        envelope.cc.push_back(mailbox.address);
+    }
+    for (const auto& mailbox: msg.bcc) {
+        envelope.bcc.push_back(mailbox.address);
+    }
+    envelope.smtp_utf8 = !ascii_text(envelope.from.view());
+    for (const auto* list: {&envelope.to, &envelope.cc, &envelope.bcc}) {
+        for (const auto& address: *list) {
+            envelope.smtp_utf8 = envelope.smtp_utf8 || !ascii_text(address.view());
+        }
+    }
+    validate_outgoing_message(envelope);
+    send_bdat_content(envelope, msg.format(), chunk_size);
+}
+
+const vector<string>& smtp_client::capabilities() const noexcept { return capabilities_; }
+
+void smtp_client::send_bdat_content(const smtp_message& envelope, const string& content, const size_t chunk_size) {
+    expect_code(250, build_mail_command(envelope, content.size()));
+    for (const auto& address: envelope.to) {
+        expect_code(250, build_rcpt_command(envelope, address));
+    }
+    for (const auto& address: envelope.cc) {
+        expect_code(250, build_rcpt_command(envelope, address));
+    }
+    for (const auto& address: envelope.bcc) {
+        expect_code(250, build_rcpt_command(envelope, address));
     }
     if (content.empty()) {
         write_all("BDAT 0 LAST\r\n");
@@ -402,7 +701,11 @@ void smtp_client::send_bdat(const smtp_message& msg, const size_t chunk_size) {
     }
 }
 
+const smtp_response& smtp_client::last_response() const noexcept { return last_response_; }
+
 void smtp_client::noop() { expect_code(250, "NOOP"); }
+
+bool smtp_client::is_connected() const noexcept { return connected_ && is_open(); }
 
 #ifdef NEFORCE_STANDARD_20
 task<result<void>> smtp_client::async_connect(ip_address addr, string domain, const tls_mode mode,
@@ -410,7 +713,7 @@ task<result<void>> smtp_client::async_connect(ip_address addr, string domain, co
     if (!addr.is_valid()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
-    reactor* ctx = co_await inner::current_reactor{};
+    reactor* ctx = co_await _NEFORCE inner::current_reactor{};
     if (ctx == nullptr) {
         ctx = ctx_;
     }
@@ -535,4 +838,5 @@ task<result<void>> smtp_client::async_connect(ip_address addr, string domain, co
 }
 #endif
 
+NEFORCE_END_SMTP__
 NEFORCE_END_NAMESPACE__

@@ -17,6 +17,7 @@
 #include <NeForce/network/util/url.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <arpa/inet.h>
+#    include <netinet/tcp.h>
 #    include <cerrno>
 #endif
 NEFORCE_BEGIN_NAMESPACE__
@@ -33,6 +34,155 @@ namespace {
     template <typename T, typename U>
     enable_if_t<!is_integral_v<T>, uint64_t> id_cast(const U id) noexcept {
         return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(id));
+    }
+
+    bool sortlist_match(const ip_address& address, const ip_address& network, const ip_address& mask) {
+        if (!address.is_valid() || address.is_ipv4() != network.is_ipv4() || network.is_ipv4() != mask.is_ipv4()) {
+            return false;
+        }
+        if (address.is_ipv4()) {
+            const auto* value = reinterpret_cast<const sockaddr_in*>(address.data());
+            const auto* net = reinterpret_cast<const sockaddr_in*>(network.data());
+            const auto* bits = reinterpret_cast<const sockaddr_in*>(mask.data());
+            return (value->sin_addr.s_addr & bits->sin_addr.s_addr) == (net->sin_addr.s_addr & bits->sin_addr.s_addr);
+        }
+        const auto* value = reinterpret_cast<const sockaddr_in6*>(address.data());
+        const auto* net = reinterpret_cast<const sockaddr_in6*>(network.data());
+        const auto* bits = reinterpret_cast<const sockaddr_in6*>(mask.data());
+        for (size_t i = 0; i < 16; ++i) {
+            if ((value->sin6_addr.s6_addr[i] & bits->sin6_addr.s6_addr[i]) !=
+                (net->sin6_addr.s6_addr[i] & bits->sin6_addr.s6_addr[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    uint32_t sortlist_rank(const ip_address& address, const dns_system_config* config) {
+        if (config == nullptr) {
+            return numeric_traits<uint32_t>::max();
+        }
+        for (size_t i = 0; i < config->sortlist.size(); ++i) {
+            if (sortlist_match(address, config->sortlist[i].first, config->sortlist[i].second)) {
+                return static_cast<uint32_t>(i);
+            }
+        }
+        return numeric_traits<uint32_t>::max();
+    }
+
+    void enable_tcp_fastopen(socket_base& socket) {
+#if defined(NEFORCE_PLATFORM_POSIX) && defined(TCP_FASTOPEN_CONNECT)
+        const int one = 1;
+        static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), IPPROTO_TCP, TCP_FASTOPEN_CONNECT,
+                                       &one, sizeof(one)));
+#else
+        static_cast<void>(socket);
+#endif
+    }
+
+    bool is_localhost_name(const string_view name) {
+        string text(name);
+        while (!text.empty() && text.back() == '.') {
+            text.pop_back();
+        }
+        for (char& c: text) {
+            if (c >= 'A' && c <= 'Z') {
+                c = static_cast<char>(c - 'A' + 'a');
+            }
+        }
+        return text == "localhost" || text.ends_with(".localhost");
+    }
+
+    pair<string, ports> parse_server_endpoint(const string& text, const ports default_port) {
+        string address = text;
+        ports port = default_port;
+        auto parse_port = [&port](const string_view value) {
+            if (value.empty()) {
+                return false;
+            }
+            for (const char c: value) {
+                if (c < '0' || c > '9') {
+                    return false;
+                }
+            }
+            try {
+                const uint64_t parsed = uinteger64::parse(value).value();
+                if (parsed == 0 || parsed > 65535) {
+                    return false;
+                }
+                port = ports{static_cast<uint16_t>(parsed)};
+                return true;
+            } catch (...) {
+                return false;
+            }
+        };
+
+        if (!address.empty() && address.front() == '[') {
+            const size_t close = address.find(']');
+            if (close != string::npos) {
+                const string host = address.substr(1, close - 1);
+                if (close + 1 < address.size() && address[close + 1] == ':') {
+                    if (parse_port(address.view().substr(close + 2))) {
+                        address = host;
+                    }
+                } else if (close + 1 == address.size()) {
+                    address = host;
+                }
+            }
+        } else {
+            size_t first = address.find(':');
+            size_t last = address.rfind(':');
+            if (first != string::npos && first == last) {
+                if (parse_port(address.view().substr(first + 1))) {
+                    address = address.substr(0, first);
+                }
+            }
+        }
+        return {move(address), port};
+    }
+
+    optional<ports> service_to_port(const string_view service) {
+        if (service.empty()) {
+            return ports{ports::undef};
+        }
+        optional<uint64_t> numeric;
+        bool digits = !service.empty();
+        for (const char c: service) {
+            if (c < '0' || c > '9') {
+                digits = false;
+                break;
+            }
+        }
+        if (digits) {
+            try {
+                numeric = uinteger64::parse(service).value();
+            } catch (...) {
+                numeric = none;
+            }
+        }
+        if (numeric && numeric.value() <= 65535) {
+            return ports{static_cast<uint16_t>(numeric.value())};
+        }
+        const string name = string(service).lowercase();
+        if (name == "domain" || name == "dns") {
+            return ports{ports::dns};
+        }
+        if (name == "http") {
+            return ports{ports::http};
+        }
+        if (name == "https") {
+            return ports{ports::https};
+        }
+        if (name == "ssh") {
+            return ports{ports::ssh};
+        }
+        if (name == "smtp") {
+            return ports{ports::smtp};
+        }
+        if (name == "ftp") {
+            return ports{ports::ftp};
+        }
+        return none;
     }
 
     uint16_t generate_dns_resolver_id() {
@@ -77,6 +227,10 @@ namespace {
 
     class doh_h2_exchange {
     public:
+        explicit doh_h2_exchange(const uint32_t stream_id = 1, http::hpack_decoder* decoder = nullptr) :
+        stream_id_(stream_id),
+        decoder_(decoder) {}
+
         void feed(const byte_t* data, const size_t length) {
             framer_.decode_frames(data, length,
                                   [this](const http::http2_frame_type type, const http::http2_flag flags,
@@ -86,6 +240,10 @@ namespace {
             if (framer_.has_error()) {
                 failed_ = true;
                 error_ = "HTTP/2 frame decoding failed";
+            }
+            if (done_ && !failed_ && has_content_length_ && body_.size() != content_length_) {
+                failed_ = true;
+                error_ = "HTTP/2 content-length mismatch";
             }
         }
 
@@ -108,7 +266,8 @@ namespace {
             }
             auto error = http::hpack_error::none;
             vector<http::hpack_header_field> fields;
-            if (!decoder_.decode(header_fragment_.data(), header_fragment_.size(), fields, error)) {
+            http::hpack_decoder& decoder = decoder_ != nullptr ? *decoder_ : local_decoder_;
+            if (!decoder.decode(header_fragment_.data(), header_fragment_.size(), fields, error)) {
                 failed_ = true;
                 error_ = "HTTP/2 HPACK decoding failed";
                 return;
@@ -123,6 +282,15 @@ namespace {
                         return;
                     }
                     status_ = static_cast<int>(parsed.value());
+                } else if (field.name == "content-length") {
+                    const auto parsed = uinteger64::parse(field.value.view());
+                    if (!parsed) {
+                        failed_ = true;
+                        error_ = "Invalid HTTP/2 content-length";
+                        return;
+                    }
+                    content_length_ = parsed.value();
+                    has_content_length_ = true;
                 }
             }
         }
@@ -130,6 +298,11 @@ namespace {
         void on_frame(const http::http2_frame_type type, const http::http2_flag flags, const uint32_t stream_id,
                       const byte_t* payload, const size_t payload_length) {
             if (done_ || failed_) {
+                return;
+            }
+            if (type != http::http2_frame_type::settings && type != http::http2_frame_type::ping &&
+                type != http::http2_frame_type::push_promise && type != http::http2_frame_type::goaway &&
+                stream_id != stream_id_) {
                 return;
             }
             switch (type) {
@@ -195,7 +368,7 @@ namespace {
                     if (payload_length > 0) {
                         http::http2_window_update_frame update;
                         update.stream_id = stream_id;
-                        update.window_size_increment = static_cast<uint32_t>(payload_length);
+                        update.window_size_increment = byte_size(payload_length);
                         auto encoded = http::http2_framer::encode_window_update_frame(update);
                         pending_.insert(pending_.end(), encoded.begin(), encoded.end());
                         update.stream_id = 0;
@@ -204,6 +377,20 @@ namespace {
                     }
                     if ((static_cast<uint8_t>(flags) & static_cast<uint8_t>(http::http2_flag::end_stream)) != 0) {
                         done_ = true;
+                    }
+                    break;
+                }
+                case http::http2_frame_type::push_promise: {
+                    if (payload_length >= 4) {
+                        const uint32_t promised = (static_cast<uint32_t>(payload[0] & 0x7F) << 24) |
+                                                  (static_cast<uint32_t>(payload[1]) << 16) |
+                                                  (static_cast<uint32_t>(payload[2]) << 8) |
+                                                  static_cast<uint32_t>(payload[3]);
+                        http::http2_rst_stream_frame reset;
+                        reset.stream_id = promised;
+                        reset.error_code = http::http2_error::cancel;
+                        const auto encoded = http::http2_framer::encode_rst_stream_frame(reset);
+                        pending_.insert(pending_.end(), encoded.begin(), encoded.end());
                     }
                     break;
                 }
@@ -223,22 +410,35 @@ namespace {
         }
 
         http::http2_framer framer_;
-        http::hpack_decoder decoder_;
+        http::hpack_decoder local_decoder_;
+        http::hpack_decoder* decoder_{nullptr};
         byte_vector header_fragment_;
         byte_vector pending_;
         byte_vector body_;
         string error_;
         int status_{0};
+        uint64_t content_length_{0};
+        bool has_content_length_{false};
         bool done_{false};
         bool failed_{false};
+        uint32_t stream_id_{1};
     };
 
-    byte_vector build_doh_h2_request(const string_view authority, const string_view path, const byte_vector& query) {
-        byte_vector request(http::http2_client_preface.begin(), http::http2_client_preface.end());
+    byte_vector build_doh_h2_request(const string_view authority, const string_view path, const byte_vector& query,
+                                     const uint32_t stream_id = 1, const bool include_preface = true,
+                                     http::hpack_encoder* encoder = nullptr) {
+        byte_vector request;
+        if (include_preface) {
+            request.insert(request.end(), http::http2_client_preface.begin(), http::http2_client_preface.end());
 
-        http::http2_settings_frame settings;
-        auto encoded = http::http2_framer::encode_settings_frame(settings);
-        request.insert(request.end(), encoded.begin(), encoded.end());
+            http::http2_settings_frame settings;
+            settings.entries.push_back({http::http2_settings_id::enable_push, 0});
+            if (encoder == nullptr) {
+                settings.entries.push_back({http::http2_settings_id::header_table_size, 0});
+            }
+            auto encoded_settings = http::http2_framer::encode_settings_frame(settings);
+            request.insert(request.end(), encoded_settings.begin(), encoded_settings.end());
+        }
 
         vector<http::hpack_header_field> headers;
         headers.push_back({":method", "POST"});
@@ -250,18 +450,19 @@ namespace {
         headers.push_back({"user-agent", "NeForce"});
         headers.push_back({"content-length", to_string(query.size())});
 
-        http::hpack_encoder encoder;
+        http::hpack_encoder local_encoder(byte_size{});
+        http::hpack_encoder& active_encoder = encoder != nullptr ? *encoder : local_encoder;
         http::http2_headers_frame headers_frame;
-        headers_frame.stream_id = 1;
-        headers_frame.header_block = encoder.encode(headers);
+        headers_frame.stream_id = stream_id;
+        headers_frame.header_block = active_encoder.encode(headers);
         headers_frame.end_headers = true;
         headers_frame.end_stream = query.empty();
-        encoded = http::http2_framer::encode_headers_frame(headers_frame);
+        auto encoded = http::http2_framer::encode_headers_frame(headers_frame);
         request.insert(request.end(), encoded.begin(), encoded.end());
 
         if (!query.empty()) {
             http::http2_data_frame data_frame;
-            data_frame.stream_id = 1;
+            data_frame.stream_id = stream_id;
             data_frame.data = query;
             data_frame.end_stream = true;
             encoded = http::http2_framer::encode_data_frame(data_frame);
@@ -271,9 +472,13 @@ namespace {
     }
 
     optional<byte_vector> doh_h2_exchange_sync(ssl_socket& socket, const string& authority, const string& path,
-                                               const byte_vector& query, const milliseconds timeout, string* error) {
+                                               const byte_vector& query, const milliseconds timeout, string* error,
+                                               const uint32_t stream_id = 1, const bool include_preface = true,
+                                               http::hpack_encoder* encoder = nullptr,
+                                               http::hpack_decoder* decoder = nullptr) {
         try {
-            const auto request = build_doh_h2_request(authority.view(), path.view(), query);
+            const auto request =
+                    build_doh_h2_request(authority.view(), path.view(), query, stream_id, include_preface, encoder);
             socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(request.data()), request.size()));
         } catch (...) {
             if (error != nullptr) {
@@ -282,7 +487,7 @@ namespace {
             return none;
         }
 
-        doh_h2_exchange exchange;
+        doh_h2_exchange exchange(stream_id, decoder);
         byte_t buffer[8192];
         const auto deadline = steady_clock::now() + timeout;
         while (!exchange.complete() && !exchange.failed() && steady_clock::now() < deadline) {
@@ -655,7 +860,9 @@ namespace {
                 NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid TXT record"));
             }
 
-            result.append(reinterpret_cast<const char*>(&rdata[offset]), len);
+            if (len > 0) {
+                result.append(reinterpret_cast<const char*>(rdata.data() + offset), len);
+            }
             offset += len;
         }
 
@@ -741,7 +948,10 @@ namespace {
         if (offset + length > end || offset + length > data.size()) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error(what));
         }
-        string value(reinterpret_cast<const char*>(&data[offset]), length);
+        string value;
+        if (length > 0) {
+            value.assign(reinterpret_cast<const char*>(data.data() + offset), length);
+        }
         offset += length;
         return value;
     }
@@ -784,8 +994,17 @@ namespace {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid CAA record length"));
         }
         const size_t tag_length = rdata[1];
+        if (tag_length == 0) {
+            NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("CAA tag must not be empty"));
+        }
         if (2 + tag_length > rdata.size()) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("CAA tag exceeds RDATA"));
+        }
+        for (size_t i = 0; i < tag_length; ++i) {
+            const auto c = static_cast<unsigned char>(rdata[2 + i]);
+            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))) {
+                NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("CAA tag must be alphanumeric"));
+            }
         }
         const string tag(reinterpret_cast<const char*>(&rdata[2]), tag_length);
         const string value(reinterpret_cast<const char*>(&rdata[2 + tag_length]), rdata.size() - 2 - tag_length);
@@ -796,8 +1015,8 @@ namespace {
         if (rdata_end > data.size() || offset > rdata_end || rdata_end - offset < 4) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid NAPTR record length"));
         }
-        const uint16_t order = read_network_be<uint16_t>(data, offset);
-        const uint16_t preference = read_network_be<uint16_t>(data, offset + 2);
+        const auto order = read_network_be<uint16_t>(data, offset);
+        const auto preference = read_network_be<uint16_t>(data, offset + 2);
         offset += 4;
         const string flags = parse_char_string(data, offset, rdata_end, "NAPTR flags exceed RDATA");
         const string services = parse_char_string(data, offset, rdata_end, "NAPTR services exceed RDATA");
@@ -818,11 +1037,67 @@ namespace {
                bytes_to_hex(rdata, 3);
     }
 
+    void validate_svcb_parameters(const byte_vector& data, const size_t begin, const size_t end) {
+        size_t offset = begin;
+        uint16_t previous_key = 0;
+        bool first = true;
+        while (offset < end) {
+            if (end - offset < 4) {
+                NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Truncated SVCB parameter header"));
+            }
+            const auto key = read_network_be<uint16_t>(data, offset);
+            const auto length = read_network_be<uint16_t>(data, offset + 2);
+            offset += 4;
+            if (length > end - offset) {
+                NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("SVCB parameter exceeds RDATA"));
+            }
+            if (!first && key <= previous_key) {
+                NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("SVCB parameters must be strictly increasing"));
+            }
+            if (key == 0) {
+                if (length < 2 || (length % 2) != 0) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid SVCB mandatory parameter"));
+                }
+                uint16_t last = 0;
+                for (size_t i = 0; i < length; i += 2) {
+                    const auto required = read_network_be<uint16_t>(data, offset + i);
+                    if (required <= last || required == 0) {
+                        NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid SVCB mandatory key list"));
+                    }
+                    last = required;
+                }
+            } else if (key == 1) {
+                if (length == 0) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Empty SVCB alpn parameter"));
+                }
+            } else if (key == 2) {
+                if (length != 0) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("SVCB no-default-alpn must be empty"));
+                }
+            } else if (key == 3) {
+                if (length != 2) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("SVCB port must be two bytes"));
+                }
+            } else if (key == 4) {
+                if (length == 0 || (length % 4) != 0) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid SVCB ipv4hint length"));
+                }
+            } else if (key == 6) {
+                if (length == 0 || (length % 16) != 0) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid SVCB ipv6hint length"));
+                }
+            }
+            previous_key = key;
+            first = false;
+            offset += length;
+        }
+    }
+
     string parse_svcb_record(const byte_vector& data, size_t offset, const size_t rdata_end) {
         if (rdata_end > data.size() || offset > rdata_end || rdata_end - offset < 2) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid SVCB record length"));
         }
-        const uint16_t priority = read_network_be<uint16_t>(data, offset);
+        const auto priority = read_network_be<uint16_t>(data, offset);
         offset += 2;
         string target = decode_domain_name(data, offset, rdata_end);
         if (target.empty()) {
@@ -831,6 +1106,7 @@ namespace {
         if (offset > rdata_end) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("SVCB target exceeds RDATA"));
         }
+        validate_svcb_parameters(data, offset, rdata_end);
         const byte_vector params(data.begin() + static_cast<ptrdiff_t>(offset),
                                  data.begin() + static_cast<ptrdiff_t>(rdata_end));
         return to_string(priority) + " " + target + " " + bytes_to_hex(params);
@@ -910,7 +1186,8 @@ namespace {
         record.class_type = static_cast<dns_class>(read_network_be<uint16_t>(data, offset));
         offset += 2;
 
-        record.ttl = seconds{read_network_be<uint32_t>(data, offset)};
+        const auto ttl_wire = read_network_be<uint32_t>(data, offset);
+        record.ttl = seconds{ttl_wire > 0x7FFFFFFFU ? 0 : ttl_wire};
         offset += 4;
 
         const auto rdlength = read_network_be<uint16_t>(data, offset);
@@ -976,6 +1253,48 @@ namespace {
                     record.rdata.insert(record.rdata.end(), mname.begin(), mname.end());
                     record.rdata.insert(record.rdata.end(), rname.begin(), rname.end());
                     record.rdata.insert(record.rdata.end(), rdata.end() - 20, rdata.end());
+                    break;
+                }
+                case dns_record::HINFO: {
+                    const auto value = records::parse_hinfo(record);
+                    record.data = value.cpu + " " + value.os;
+                    break;
+                }
+                case dns_record::SSHFP: {
+                    const auto value = records::parse_sshfp(record);
+                    record.data = to_string(static_cast<uint32_t>(value.algorithm)) + " " +
+                                  to_string(static_cast<uint32_t>(value.fingerprint_type)) + " " + value.fingerprint;
+                    break;
+                }
+                case dns_record::URI: {
+                    const auto value = records::parse_uri(record);
+                    record.data = to_string(static_cast<uint32_t>(value.priority)) + " " +
+                                  to_string(static_cast<uint32_t>(value.weight)) + " " + value.target;
+                    break;
+                }
+                case dns_record::NSEC3: {
+                    const auto value = records::parse_nsec3(record);
+                    record.data = to_string(static_cast<uint32_t>(value.hash_algorithm)) + " " +
+                                  to_string(static_cast<uint32_t>(value.flags)) + " " +
+                                  to_string(static_cast<uint32_t>(value.iterations)) + " " + value.salt + " " +
+                                  value.next + " " + bytes_to_hex(value.bitmap);
+                    break;
+                }
+                case dns_record::NSEC3PARAM: {
+                    const auto value = records::parse_nsec3param(record);
+                    record.data = to_string(static_cast<uint32_t>(value.hash_algorithm)) + " " +
+                                  to_string(static_cast<uint32_t>(value.flags)) + " " +
+                                  to_string(static_cast<uint32_t>(value.iterations)) + " " + value.salt;
+                    break;
+                }
+                case dns_record::SIG: {
+                    const auto value = records::parse_sig(record);
+                    record.data = to_string(static_cast<uint32_t>(value.type_covered)) + " " +
+                                  to_string(static_cast<uint32_t>(value.algorithm)) + " " +
+                                  to_string(static_cast<uint32_t>(value.labels)) + " " + to_string(value.original_ttl) +
+                                  " " + to_string(value.expiration) + " " + to_string(value.inception) + " " +
+                                  to_string(static_cast<uint32_t>(value.key_tag)) + " " + value.signer + " " +
+                                  base64_encode(value.signature);
                     break;
                 }
                 case dns_record::DNSKEY: {
@@ -1122,12 +1441,22 @@ namespace {
 
         result.answers.reserve(header.ancount);
         for (uint16_t i = 0; i < header.ancount; ++i) {
-            result.answers.push_back(parse_resource_record(response, offset));
+            auto record = parse_resource_record(response, offset);
+            if (record.effective_type() == edns::opt_type) {
+                NEFORCE_THROW_EXCEPTION(
+                        dns_exception::parse_error("OPT record is only allowed in the additional section"));
+            }
+            result.answers.push_back(move(record));
         }
 
         result.authorities.reserve(header.nscount);
         for (uint16_t i = 0; i < header.nscount; ++i) {
-            result.authorities.push_back(parse_resource_record(response, offset));
+            auto record = parse_resource_record(response, offset);
+            if (record.effective_type() == edns::opt_type) {
+                NEFORCE_THROW_EXCEPTION(
+                        dns_exception::parse_error("OPT record is only allowed in the additional section"));
+            }
+            result.authorities.push_back(move(record));
         }
 
         bool opt_seen = false;
@@ -1168,7 +1497,7 @@ namespace {
                 c = static_cast<char>(c - 'A' + 'a');
             }
         }
-        string key = normalized + "_"_s + to_string(static_cast<int>(type)) + "_" + to_string(static_cast<int>(qclass));
+        string key = normalized + "_" + to_string(static_cast<int>(type)) + "_" + to_string(static_cast<int>(qclass));
         if (options != nullptr) {
             for (const auto& option: *options) {
                 if (option.code == edns::client_subnet) {
@@ -1249,6 +1578,44 @@ namespace {
             }
         }
         return count;
+    }
+
+    string iterative_minimized_name(const string& current, const string& zone) {
+        string name = iterative_normalize(current.view());
+        const string known = iterative_normalize(zone.view());
+        if (name.empty()) {
+            return name;
+        }
+        vector<string> labels;
+        size_t start = 0;
+        while (start <= name.size()) {
+            const size_t dot = name.find('.', start);
+            const size_t end = dot == string::npos ? name.size() : dot;
+            labels.push_back(name.substr(start, end - start));
+            if (dot == string::npos) {
+                break;
+            }
+            start = dot + 1;
+        }
+        if (known.empty()) {
+            return labels.back() + ".";
+        }
+        const size_t known_labels = iterative_label_count(known);
+        if (labels.size() <= known_labels) {
+            return name;
+        }
+        const size_t first = labels.size() - known_labels - 1;
+        if (first == 0) {
+            return name;
+        }
+        string result;
+        for (size_t i = first; i < labels.size(); ++i) {
+            if (!result.empty()) {
+                result.push_back('.');
+            }
+            result += labels[i];
+        }
+        return result + ".";
     }
 
     vector<string> default_root_server_addresses() {
@@ -1511,17 +1878,78 @@ namespace {
             }
             return none;
         }
-        const string head(response.head(header_end + 4));
+        const string head = response.head(header_end + 4);
+        const string lower = head.lowercase();
         if (!head.contains(" 200 ")) {
             if (error != nullptr) {
                 *error = "DoH server returned a non-200 response";
             }
             return none;
         }
-        byte_vector body(response.size() - (header_end + 4));
-        for (size_t i = header_end + 4; i < response.size(); ++i) {
-            body[i - (header_end + 4)] = static_cast<byte_t>(response[i]);
+
+        byte_vector body;
+        const size_t body_start = header_end + 4;
+        if (lower.contains("transfer-encoding:") && lower.find("chunked") != string::npos) {
+            size_t position = body_start;
+            while (position < response.size()) {
+                const size_t line_end = response.find("\r\n", position);
+                if (line_end == string::npos) {
+                    if (error != nullptr) {
+                        *error = "DoH chunk header is truncated";
+                    }
+                    return none;
+                }
+                const string line = response.substr(position, line_end - position);
+                const size_t semicolon = line.find(';');
+                const string_view size_text = line.view(0, semicolon == string::npos ? line.size() : semicolon);
+                uint64_t chunk_size = 0;
+                for (const char c: size_text) {
+                    const int digit = c >= '0' && c <= '9'   ? c - '0'
+                                      : c >= 'a' && c <= 'f' ? c - 'a' + 10
+                                      : c >= 'A' && c <= 'F' ? c - 'A' + 10
+                                                             : -1;
+                    if (digit < 0) {
+                        if (error != nullptr) {
+                            *error = "Invalid DoH chunk size";
+                        }
+                        return none;
+                    }
+                    chunk_size = chunk_size * 16 + static_cast<uint64_t>(digit);
+                }
+                position = line_end + 2;
+                if (chunk_size == 0) {
+                    break;
+                }
+                if (chunk_size > response.size() - position) {
+                    if (error != nullptr) {
+                        *error = "DoH chunk exceeds body";
+                    }
+                    return none;
+                }
+                body.insert(body.end(), response.data() + position, response.data() + position + chunk_size);
+                position += static_cast<size_t>(chunk_size);
+                if (position + 2 > response.size() || response[position] != '\r' || response[position + 1] != '\n') {
+                    if (error != nullptr) {
+                        *error = "DoH chunk is not terminated";
+                    }
+                    return none;
+                }
+                position += 2;
+            }
+        } else {
+            const size_t content_length = lower.find("content-length:");
+            size_t length = response.size() - body_start;
+            if (content_length != string::npos) {
+                const size_t value_start = content_length + 15;
+                const size_t value_end = lower.find("\r\n", value_start);
+                const auto parsed = uinteger64::parse(lower.view(value_start, value_end - value_start).trim());
+                if (parsed && parsed.value() <= response.size() - body_start) {
+                    length = static_cast<size_t>(parsed.value());
+                }
+            }
+            body.assign(response.data() + body_start, response.data() + body_start + length);
         }
+
         if (body.empty()) {
             if (error != nullptr) {
                 *error = "DoH response body is empty";
@@ -1533,6 +1961,14 @@ namespace {
 #endif
 } // namespace
 
+
+struct dns_resolver::async_doh_h2_connection {
+    shared_ptr<ssl_socket> socket;
+    unique_ptr<http::hpack_encoder> encoder;
+    unique_ptr<http::hpack_decoder> decoder;
+    uint32_t next_stream{1};
+    bool preface_sent{false};
+};
 
 struct dns_resolver::dns_query_state : enable_shared_from_this<dns_query_state> {
     dns_resolver* client;
@@ -1583,8 +2019,8 @@ void dns_resolver::dns_query_state::start() {
     deadline_ = start_time_ + milliseconds(static_cast<int64_t>(budget));
 
     expected_question_ = randomize_case_pattern(domain.view(), client->case_randomize_);
-    query_data_ = build_query(domain.view(), type, qclass, client->recursion_desired_, true, client->dnssec_ok_,
-                              client->edns_udp_payload_, expected_question_.view(),
+    query_data_ = build_query(domain.view(), type, qclass, client->recursion_desired_, client->config_.use_edns,
+                              client->dnssec_ok_, client->edns_udp_payload_, expected_question_.view(),
                               client->effective_edns_options(client->cookie_key()));
     query_id_ = endian::read_be16(query_data_.data());
 
@@ -1623,8 +2059,8 @@ void dns_resolver::dns_query_state::start() {
 
 void dns_resolver::dns_query_state::retry_udp() {
     expected_question_ = randomize_case_pattern(domain.view(), client->case_randomize_);
-    query_data_ = build_query(domain.view(), type, qclass, client->recursion_desired_, true, client->dnssec_ok_,
-                              client->edns_udp_payload_, expected_question_.view(),
+    query_data_ = build_query(domain.view(), type, qclass, client->recursion_desired_, client->config_.use_edns,
+                              client->dnssec_ok_, client->edns_udp_payload_, expected_question_.view(),
                               client->effective_edns_options(client->cookie_key()));
     query_id_ = endian::read_be16(query_data_.data());
 
@@ -1717,8 +2153,8 @@ void dns_resolver::dns_query_state::start_tcp_fallback() {
         deadline_ = start_time_ + milliseconds(timeout_.count());
 
         expected_question_ = randomize_case_pattern(domain.view(), client->case_randomize_);
-        query_data_ = build_query(domain.view(), type, qclass, client->recursion_desired_, true, client->dnssec_ok_,
-                                  client->edns_udp_payload_, expected_question_.view(),
+        query_data_ = build_query(domain.view(), type, qclass, client->recursion_desired_, client->config_.use_edns,
+                                  client->dnssec_ok_, client->edns_udp_payload_, expected_question_.view(),
                                   client->effective_edns_options(client->cookie_key()));
         query_id_ = endian::read_be16(query_data_.data());
 
@@ -2005,6 +2441,11 @@ void dns_resolver::rotate_socket() {
     query_count_ = 0;
 }
 
+dns_resolver::dns_resolver() {
+    rebuild_cache();
+    rebuild_server_pool();
+}
+
 dns_resolver::dns_resolver(config cfg, reactor& ctx, const bool use_tcp) :
 config_(move(cfg)),
 use_tcp_(use_tcp),
@@ -2015,6 +2456,21 @@ ctx_(&ctx) {
     if (config_.timeout <= milliseconds(0)) {
         NEFORCE_THROW_EXCEPTION(dns_exception("Timeout must be positive"));
     }
+    rebuild_cache();
+    if (config_.use_system_config) {
+        static_cast<void>(load_system_config());
+    }
+    rebuild_server_pool();
+}
+
+void dns_resolver::set_config(config cfg) {
+    config_ = move(cfg);
+    reset_dnssec_validator();
+    rebuild_cache();
+    if (config_.use_system_config) {
+        static_cast<void>(load_system_config());
+    }
+    rebuild_server_pool();
 }
 
 dns_resolver::~dns_resolver() {
@@ -2024,6 +2480,44 @@ dns_resolver::~dns_resolver() {
     } catch (const exception& e) {
         NEFORCE_REPORT_EXCEPTION(e);
     }
+    {
+        lock<mutex> lk(tls_session_mutex_);
+        for (auto& entry: tls_sessions_) {
+            ssl_stream::free_session(entry.second);
+        }
+        tls_sessions_.clear();
+    }
+}
+
+void* dns_resolver::duplicate_tls_session(const string& key) {
+    lock<mutex> lk(tls_session_mutex_);
+    const auto entry = tls_sessions_.find(key);
+    return entry == tls_sessions_.end() ? nullptr : ssl_stream::duplicate_session(entry->second);
+}
+
+void dns_resolver::store_tls_session(const string& key, ssl_socket& socket) {
+    try {
+        socket.drain_session_tickets();
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+    void* session = socket.get_ssl_stream().export_session();
+    if (session == nullptr) {
+        return;
+    }
+    void* copy = ssl_stream::duplicate_session(session);
+    if (copy == nullptr) {
+        return;
+    }
+    lock<mutex> lk(tls_session_mutex_);
+    const auto existing = tls_sessions_.find(key);
+    if (existing != tls_sessions_.end()) {
+        ssl_stream::free_session(existing->second);
+        existing->second = copy;
+    } else {
+        tls_sessions_.emplace(key, copy);
+    }
 }
 
 void dns_resolver::ensure_io_started() {
@@ -2032,9 +2526,9 @@ void dns_resolver::ensure_io_started() {
     }
 }
 
-shared_ptr<dns_resolver::dns_query_state> dns_resolver::start_query(const string_view domain, const dns_record::raw type,
-                                                                 const dns_class qclass, cancellation_slot* slot,
-                                                                 function<void(error_code, dns_query_result)> handler) {
+shared_ptr<dns_resolver::dns_query_state>
+dns_resolver::start_query(const string_view domain, const dns_record::raw type, const dns_class qclass,
+                          cancellation_slot* slot, function<void(error_code, dns_query_result)> handler) {
     const auto op = make_shared<dns_query_state>();
     op->client = this;
     op->domain = domain;
@@ -2061,54 +2555,109 @@ task<result<dns_query_result>> dns_resolver::async_tls_query(const string domain
     }
 
     const string case_pattern = randomize_case_pattern(domain.view(), case_randomize_);
-    const byte_vector query =
-            build_query(domain.view(), type, qclass, recursion_desired_, true, dnssec_ok_ || require_dnssec_,
-                        edns_udp_payload_, case_pattern.view(), effective_edns_options(cookie_key()));
+    const byte_vector query = build_query(domain.view(), type, qclass, recursion_desired_, config_.use_edns,
+                                          dnssec_ok_ || require_dnssec_, edns_udp_payload_, case_pattern.view(),
+                                          effective_edns_options(cookie_key()));
     const uint16_t query_id = endian::read_be16(query.data());
 
-    ssl_socket socket;
-    socket.open();
-    auto connected = co_await socket.async_connect(*endpoint, slot);
-    if (!connected) {
-        co_return unexpected(connected.error());
+    unique_ptr<ssl_socket> socket;
+    bool reused = false;
+    {
+        lock<mutex> lk(async_tls_pool_mutex_);
+        while (!async_tls_idle_.empty()) {
+            auto candidate = move(async_tls_idle_.back());
+            async_tls_idle_.pop_back();
+            if (candidate && candidate->is_open()) {
+                socket = move(candidate);
+                reused = true;
+                break;
+            }
+        }
+    }
+    if (!socket) {
+        socket = make_unique<ssl_socket>();
     }
 
-    ssl_context context(ssl_method::tls_client);
-    context.set_verify_mode(config_.verify_tls ? ssl_verify::peer : ssl_verify::none);
-    try {
-        socket.prepare_client_ssl(context, config_.tls_server_name.empty() ? config_.server : config_.tls_server_name);
-    } catch (...) {
-        co_return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
+    if (!reused) {
+        socket->open();
+        if (config_.tcp_fastopen) {
+            enable_tcp_fastopen(*socket);
+        }
+        auto connected = co_await socket->async_connect(*endpoint, slot);
+        if (!connected) {
+            socket->close();
+            co_return unexpected(connected.error());
+        }
+
+        ssl_context context(ssl_method::tls_client);
+        context.set_verify_mode(config_.verify_tls ? ssl_verify::peer : ssl_verify::none);
+        context.enable_session_reuse(true);
+        const string session_key = cookie_key();
+        void* session = duplicate_tls_session(session_key);
+        try {
+            socket->prepare_client_ssl(context,
+                                       config_.tls_server_name.empty() ? config_.server : config_.tls_server_name);
+            if (session != nullptr) {
+                socket->get_ssl_stream().import_session(session);
+                ssl_stream::free_session(session);
+                session = nullptr;
+            }
+        } catch (...) {
+            if (session != nullptr) {
+                ssl_stream::free_session(session);
+            }
+            socket->close();
+            co_return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
+        }
+        auto handshake = co_await socket->async_handshake(slot);
+        if (!handshake) {
+            socket->close();
+            co_return unexpected(handshake.error());
+        }
+        store_tls_session(session_key, *socket);
     }
-    auto handshake = co_await socket.async_handshake(slot);
-    if (!handshake) {
-        co_return unexpected(handshake.error());
-    }
+
+    const auto release = [&]() {
+        if (!socket || !socket->is_open()) {
+            return;
+        }
+        lock<mutex> lk(async_tls_pool_mutex_);
+        if (async_tls_idle_.size() < 2) {
+            async_tls_idle_.push_back(move(socket));
+        } else {
+            socket->close();
+        }
+    };
 
     byte_vector framed(query.size() + 2);
     framed[0] = static_cast<byte_t>((query.size() >> 8) & 0xFF);
     framed[1] = static_cast<byte_t>(query.size() & 0xFF);
     memory_copy(framed.data() + 2, query.data(), query.size());
     auto written = co_await async_write_all(
-            socket, memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()), slot);
+            *socket, memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()), slot);
     if (!written) {
+        socket->close();
         co_return unexpected(written.error());
     }
 
-    auto body = co_await async_read_dns_body(socket, slot);
+    auto body = co_await async_read_dns_body(*socket, slot);
     if (!body) {
+        socket->close();
         co_return unexpected(body.error());
     }
 
     try {
         auto result = parse_response(*body, query_id, case_pattern.view());
         if (require_dnssec_ && !result.authenticated_data) {
+            release();
             co_return unexpected(make_error_code(errc::permission_denied));
         }
         update_cookie(cookie_key(), result);
         update_cache(create_cache_key(domain.view(), type, qclass, &edns_options_), result);
+        release();
         co_return result;
     } catch (...) {
+        release();
         co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
     }
 }
@@ -2126,16 +2675,62 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
     }
 
     const string case_pattern = randomize_case_pattern(domain.view(), case_randomize_);
-    const byte_vector query =
-            build_query(domain.view(), type, qclass, recursion_desired_, true, dnssec_ok_ || require_dnssec_,
-                        edns_udp_payload_, case_pattern.view(), effective_edns_options(cookie_key()));
+    const byte_vector query = build_query(domain.view(), type, qclass, recursion_desired_, config_.use_edns,
+                                          dnssec_ok_ || require_dnssec_, edns_udp_payload_, case_pattern.view(),
+                                          effective_edns_options(cookie_key()));
     const uint16_t query_id = endian::read_be16(query.data());
     const string host_header =
             endpoint.port == ports::https ? endpoint.host : endpoint.host + ":" + to_string(endpoint.port.value());
     const string path = endpoint.path.empty() ? "/" : endpoint.path;
 
-    ssl_socket socket;
+    unique_ptr<async_doh_h2_connection> pooled;
+    if (config_.doh_http2) {
+        lock<mutex> lk(async_doh_h2_mutex_);
+        if (!async_doh_h2_idle_.empty()) {
+            pooled = move(async_doh_h2_idle_.back());
+            async_doh_h2_idle_.pop_back();
+        }
+    }
+    if (pooled) {
+        const uint32_t stream_id = pooled->next_stream;
+        pooled->next_stream += 2;
+        auto exchanged =
+                co_await async_doh_h2_exchange(*pooled->socket, host_header, path, query, stream_id,
+                                               !pooled->preface_sent, *pooled->encoder, *pooled->decoder, slot);
+        if (!exchanged) {
+            pooled->socket->close();
+            co_return unexpected(exchanged.error());
+        }
+        pooled->preface_sent = true;
+        try {
+            auto result = parse_response(*exchanged, query_id, case_pattern.view());
+            if (require_dnssec_ && !result.authenticated_data) {
+                pooled->socket->close();
+                co_return unexpected(make_error_code(errc::permission_denied));
+            }
+            update_cookie(cookie_key(), result);
+            update_cache(create_cache_key(domain.view(), type, qclass, &edns_options_), result);
+            {
+                lock<mutex> lk(async_doh_h2_mutex_);
+                if (async_doh_h2_idle_.size() < 2) {
+                    async_doh_h2_idle_.push_back(move(pooled));
+                } else {
+                    pooled->socket->close();
+                }
+            }
+            co_return result;
+        } catch (...) {
+            pooled->socket->close();
+            co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
+        }
+    }
+
+    auto socket_owner = make_shared<ssl_socket>();
+    ssl_socket& socket = *socket_owner;
     socket.open();
+    if (config_.tcp_fastopen) {
+        enable_tcp_fastopen(socket);
+    }
     auto connected = co_await socket.async_connect(*address, slot);
     if (!connected) {
         co_return unexpected(connected.error());
@@ -2158,39 +2753,42 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
 
     optional<byte_vector> body;
     if (config_.doh_http2 && socket.get_alpn_negotiated() == "h2") {
-        const auto request = build_doh_h2_request(host_header.view(), path.view(), query);
-        auto written = co_await async_write_all(
-                socket, memory_view<const char>(reinterpret_cast<const char*>(request.data()), request.size()), slot);
-        if (!written) {
-            co_return unexpected(written.error());
+        unique_ptr<async_doh_h2_connection> connection;
+        {
+            lock<mutex> lk(async_doh_h2_mutex_);
+            if (!async_doh_h2_idle_.empty()) {
+                connection = move(async_doh_h2_idle_.back());
+                async_doh_h2_idle_.pop_back();
+            }
+        }
+        if (!connection) {
+            connection = make_unique<async_doh_h2_connection>();
+            connection->socket = move(socket_owner);
+            connection->encoder = make_unique<http::hpack_encoder>();
+            connection->decoder = make_unique<http::hpack_decoder>();
+        } else {
+            socket.close();
         }
 
-        doh_h2_exchange exchange;
-        byte_t buffer[8192];
-        while (!exchange.complete() && !exchange.failed()) {
-            auto received = co_await socket.async_read_some(
-                    memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)), slot);
-            if (!received) {
-                co_return unexpected(received.error());
-            }
-            if (*received == 0) {
-                break;
-            }
-            exchange.feed(buffer, *received);
-            auto pending = exchange.take_pending();
-            if (!pending.empty()) {
-                auto sent = co_await async_write_all(
-                        socket, memory_view<const char>(reinterpret_cast<const char*>(pending.data()), pending.size()),
-                        slot);
-                if (!sent) {
-                    co_return unexpected(sent.error());
-                }
+        const uint32_t stream_id = connection->next_stream;
+        connection->next_stream += 2;
+        auto exchanged = co_await async_doh_h2_exchange(*connection->socket, host_header, path, query, stream_id,
+                                                        !connection->preface_sent, *connection->encoder,
+                                                        *connection->decoder, slot);
+        if (!exchanged) {
+            connection->socket->close();
+            co_return unexpected(exchanged.error());
+        }
+        connection->preface_sent = true;
+        body = move(*exchanged);
+        {
+            lock<mutex> lk(async_doh_h2_mutex_);
+            if (async_doh_h2_idle_.size() < 2) {
+                async_doh_h2_idle_.push_back(move(connection));
+            } else {
+                connection->socket->close();
             }
         }
-        if (!exchange.complete() || exchange.status() != 200) {
-            co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
-        }
-        body = exchange.body();
     } else {
         string request = "POST " + path + " HTTP/1.1\r\nHost: " + host_header +
                          "\r\nContent-Type: application/dns-message\r\nAccept: application/dns-message\r\nConnection: "
@@ -2252,6 +2850,46 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
     }
 }
 
+task<result<byte_vector>> dns_resolver::async_doh_h2_exchange(ssl_socket& socket, const string& authority,
+                                                              const string& path, const byte_vector& query,
+                                                              const uint32_t stream_id, const bool send_preface,
+                                                              http::hpack_encoder& encoder,
+                                                              http::hpack_decoder& decoder, cancellation_slot slot) {
+    const auto request = build_doh_h2_request(authority.view(), path.view(), query, stream_id, send_preface, &encoder);
+    auto written = co_await async_write_all(
+            socket, memory_view<const char>(reinterpret_cast<const char*>(request.data()), request.size()), slot);
+    if (!written) {
+        co_return unexpected(written.error());
+    }
+
+    doh_h2_exchange exchange(stream_id, &decoder);
+    byte_t buffer[8192];
+    while (!exchange.complete() && !exchange.failed()) {
+        auto received = co_await socket.async_read_some(
+                memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)), slot);
+        if (!received) {
+            co_return unexpected(received.error());
+        }
+        if (*received == 0) {
+            break;
+        }
+        exchange.feed(buffer, *received);
+        auto pending = exchange.take_pending();
+        if (!pending.empty()) {
+            auto sent = co_await async_write_all(
+                    socket, memory_view<const char>(reinterpret_cast<const char*>(pending.data()), pending.size()),
+                    slot);
+            if (!sent) {
+                co_return unexpected(sent.error());
+            }
+        }
+    }
+    if (!exchange.complete() || exchange.failed() || exchange.status() != 200) {
+        co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
+    }
+    co_return exchange.body();
+}
+
 task<result<dns_query_result>> dns_resolver::async_doh_h2_query(const string domain, const dns_record::raw type,
                                                                 const dns_class qclass, cancellation_slot slot) {
     co_return co_await async_doh_query(move(domain), type, qclass, slot);
@@ -2260,11 +2898,18 @@ task<result<dns_query_result>> dns_resolver::async_doh_h2_query(const string dom
 task<result<dns_query_result>> dns_resolver::async_transport(const string domain, const dns_record::raw type,
                                                              const dns_class qclass, cancellation_slot slot) {
     if (config_.iterative) {
-        try {
-            co_return query_iterative_sync(domain.view(), type, qclass);
-        } catch (...) {
+        thread_pool* pool = background_pool();
+        if (pool == nullptr) {
             co_return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
         }
+        auto submission = pool->submit_task([this, domain, type, qclass]() -> result<dns_query_result> {
+            try {
+                return query_iterative_sync(domain.view(), type, qclass);
+            } catch (...) {
+                return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
+            }
+        });
+        co_return co_await neforce::move(submission.future);
     }
     if (!config_.doh_url.empty()) {
         co_return co_await async_doh_query(domain, type, qclass, slot);
@@ -2309,6 +2954,13 @@ task<result<dns_query_result>> dns_resolver::async_query(const string domain, co
     if (ctx_ == nullptr && !config_.iterative) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
+    if (is_localhost_name(domain.view()) && (type == dns_record::A || type == dns_record::AAAA)) {
+        dns_query_result local;
+        local.response_code = dns_response::non_error;
+        local.authoritative = true;
+        local.answers.emplace_back(domain, type, dns_class::internet, 0, type == dns_record::A ? "127.0.0.1" : "::1");
+        co_return local;
+    }
 
     optional<dns_query_result> value;
     const auto cache_key = create_cache_key(domain.view(), type, qclass, &edns_options_);
@@ -2335,6 +2987,16 @@ task<result<dns_query_result>> dns_resolver::async_query(const string domain, co
         if (!config_.use_cookies || value->full_rcode() != 23) {
             break;
         }
+        bool has_server_cookie = false;
+        for (const auto& option: value->edns_options) {
+            if (option.code == edns::cookie && option.data.size() >= 16) {
+                has_server_cookie = true;
+                break;
+            }
+        }
+        if (!has_server_cookie) {
+            reset_server_cookie(cookie_key());
+        }
         value.reset();
     }
 
@@ -2356,17 +3018,7 @@ task<result<dns_query_result>> dns_resolver::async_query(const string domain, co
             }
         }
 
-        thread_pool* pool = nullptr;
-        {
-            lock<mutex> lk(dnssec_pool_mutex_);
-            if (!dnssec_pool_) {
-                auto created = make_unique<thread_pool>();
-                if (created->start(1)) {
-                    dnssec_pool_ = move(created);
-                }
-            }
-            pool = dnssec_pool_.get();
-        }
+        thread_pool* pool = background_pool();
         if (pool == nullptr) {
             co_return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
         }
@@ -2458,9 +3110,9 @@ optional<dns_query_result> dns_resolver::lookup_hosts(const string_view domain, 
 
     static const auto hosts_path =
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        path{"C:/Windows/System32/drivers/etc/hosts"};
+            path{"C:/Windows/System32/drivers/etc/hosts"};
 #else
-        path{"/etc/hosts" };
+            path{"/etc/hosts"};
 #endif
 
     auto path = config_.hosts_file.empty() ? hosts_path : config_.hosts_file;
@@ -2479,6 +3131,7 @@ optional<dns_query_result> dns_resolver::lookup_hosts(const string_view domain, 
         }
     }
 
+    vector<string> addresses;
     for (const auto& line: hosts.read_lines()) {
         const auto tokens = line.split(" \t");
         if (tokens.empty() || tokens[0].empty() || tokens[0][0] == '#') {
@@ -2506,11 +3159,25 @@ optional<dns_query_result> dns_resolver::lookup_hosts(const string_view domain, 
             if ((family == AF_INET6 && type != dns_record::AAAA) || (family == AF_INET && type != dns_record::A)) {
                 continue;
             }
-            dns_query_result result;
-            result.response_code = dns_response::non_error;
-            result.answers.emplace_back(domain, type, dns_class::internet, 0, address);
-            return optional<dns_query_result>{move(result)};
+            bool duplicate = false;
+            for (const auto& existing: addresses) {
+                if (existing == address) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                addresses.push_back(address);
+            }
         }
+    }
+    if (!addresses.empty()) {
+        dns_query_result result;
+        result.response_code = dns_response::non_error;
+        for (const auto& address: addresses) {
+            result.answers.emplace_back(domain, type, dns_class::internet, 0, address);
+        }
+        return optional<dns_query_result>{move(result)};
     }
     return none;
 }
@@ -2518,6 +3185,13 @@ optional<dns_query_result> dns_resolver::lookup_hosts(const string_view domain, 
 dns_query_result dns_resolver::query(const string_view domain, const dns_record::raw type, const dns_class qclass) {
     if (domain.empty()) {
         NEFORCE_THROW_EXCEPTION(dns_exception("Domain name cannot be empty"));
+    }
+    if (is_localhost_name(domain) && (type == dns_record::A || type == dns_record::AAAA)) {
+        dns_query_result local;
+        local.response_code = dns_response::non_error;
+        local.authoritative = true;
+        local.answers.emplace_back(domain, type, dns_class::internet, 0, type == dns_record::A ? "127.0.0.1" : "::1");
+        return local;
     }
     if (ctx_ == nullptr && !config_.iterative && !config_.servers.empty()) {
         NEFORCE_THROW_EXCEPTION(dns_exception("DNS client is not bound to a reactor"));
@@ -2536,33 +3210,13 @@ dns_query_result dns_resolver::query(const string_view domain, const dns_record:
         if (config_.iterative) {
             return query_iterative_sync(candidate.view(), type, qclass);
         }
-        if (config_.servers.empty()) {
-            return query_single(candidate.view(), type, qclass);
-        }
-        exception_ptr failure;
-        for (const auto& server: config_.servers) {
-            try {
-                dns_resolver::config failover_config = config_;
-                failover_config.server = server;
-                failover_config.servers.clear();
-                reactor failover_reactor;
-                dns_resolver failover(failover_config, failover_reactor, use_tcp_);
-                failover.set_max_udp_retries(max_udp_retries_);
-                failover.set_randomize_case(case_randomize_);
-                failover.set_dnssec_ok(dnssec_ok_);
-                failover.set_require_dnssec(require_dnssec_);
-                failover.set_edns_udp_payload(edns_udp_payload_);
-                failover.set_edns_options(edns_options_);
-                failover.cookies_ = cookies_;
-                return failover.query_single(candidate.view(), type, qclass);
-            } catch (...) {
-                failure = current_exception();
+        if (auto cached = check_cache(create_cache_key(candidate.view(), type, qclass, &edns_options_))) {
+            if (cache_ && cache_->needs_prefetch(create_cache_key(candidate.view(), type, qclass, &edns_options_))) {
+                schedule_prefetch(candidate, type, qclass);
             }
+            return move(*cached);
         }
-        if (failure) {
-            rethrow_exception(failure);
-        }
-        NEFORCE_THROW_EXCEPTION(dns_exception("DNS failover list is empty"));
+        return query_with_pool(candidate, type, qclass);
     };
 
     for (const auto& candidate: candidates) {
@@ -2572,6 +3226,16 @@ dns_query_result dns_resolver::query(const string_view domain, const dns_record:
         try {
             auto result = query_candidate(candidate);
             if (config_.use_cookies && result.full_rcode() == 23) {
+                bool has_server_cookie = false;
+                for (const auto& option: result.edns_options) {
+                    if (option.code == edns::cookie && option.data.size() >= 16) {
+                        has_server_cookie = true;
+                        break;
+                    }
+                }
+                if (!has_server_cookie) {
+                    reset_server_cookie(cookie_key());
+                }
                 result = query_candidate(candidate);
             }
             if (config_.use_cookies && result.full_rcode() == 23) {
@@ -2595,6 +3259,9 @@ dns_query_result dns_resolver::query(const string_view domain, const dns_record:
             }
             return result;
         } catch (...) {
+            if (auto stale = check_stale_cache(create_cache_key(candidate.view(), type, qclass, &edns_options_))) {
+                return move(*stale);
+            }
             last_error = current_exception();
         }
     }
@@ -2607,6 +3274,123 @@ dns_query_result dns_resolver::query(const string_view domain, const dns_record:
     NEFORCE_THROW_EXCEPTION(dns_exception("No DNS candidate name to query"));
 }
 
+dns_query_result dns_resolver::query_with_pool(const string& candidate, const dns_record::raw type,
+                                               const dns_class qclass) {
+    if (!server_pool_ || server_pool_->empty()) {
+        return query_single(candidate.view(), type, qclass);
+    }
+
+    auto servers = server_pool_->candidates();
+    if (servers.empty()) {
+        NEFORCE_THROW_EXCEPTION(dns_exception("DNS server pool has no available server"));
+    }
+    const auto server_key = [](const dns_server& server) {
+        return server.address + ":" + to_string(server.port.value());
+    };
+    const auto run_server = [&](const dns_server& server, const bool use_edns) -> dns_query_result {
+        dns_resolver::config server_config = config_;
+        server_config.server = server.address;
+        server_config.port = server.port;
+        server_config.servers.clear();
+        server_config.use_system_config = false;
+        server_config.use_edns = use_edns;
+        const milliseconds dynamic_timeout = server_pool_->timeout_for(server.address);
+        if (dynamic_timeout.count() > 0) {
+            server_config.timeout = dynamic_timeout;
+        }
+
+        reactor server_reactor;
+        dns_resolver server_resolver(server_config, server_reactor, use_tcp_);
+        server_resolver.set_max_udp_retries(max_udp_retries_);
+        server_resolver.set_randomize_case(case_randomize_);
+        server_resolver.set_dnssec_ok(dnssec_ok_);
+        server_resolver.set_require_dnssec(require_dnssec_);
+        server_resolver.set_edns_udp_payload(edns_udp_payload_);
+        server_resolver.set_edns_options(edns_options_);
+        server_resolver.cookies_ = cookies_;
+        return server_resolver.query_single(candidate.view(), type, qclass);
+    };
+    const auto is_edns_error = [](const dns_query_result& result) {
+        return result.response_code == dns_response::format_error ||
+               result.response_code == dns_response::not_implemented;
+    };
+
+    if (servers.size() == 1) {
+        const auto& server = servers.front();
+        const string key = server_key(server);
+        const bool use_edns = config_.use_edns && edns_available(key);
+        const auto start = steady_clock::now();
+        try {
+            auto result = use_edns ? query_single(candidate.view(), type, qclass) : run_server(server, false);
+            bool result_used_edns = use_edns;
+            if (use_edns && config_.edns_fallback && is_edns_error(result)) {
+                mark_edns_unsupported(key);
+                result = run_server(server, false);
+                result_used_edns = false;
+            }
+            if (result_used_edns && !is_edns_error(result)) {
+                mark_edns_supported(key);
+            }
+            server_pool_->record_success(server.address, time_cast<milliseconds>(steady_clock::now() - start));
+            return result;
+        } catch (...) {
+            server_pool_->record_failure(server.address);
+            throw;
+        }
+    }
+
+    exception_ptr failure;
+    optional<dns_query_result> last_result;
+    const auto should_try_next = [](const dns_query_result& result) {
+        if (result.full_rcode() != 0) {
+            return true;
+        }
+        if (!result.answers.empty()) {
+            return false;
+        }
+        return result.authorities.empty();
+    };
+    for (const auto& server: servers) {
+        const string key = server_key(server);
+        const bool use_edns = config_.use_edns && edns_available(key);
+        const auto start = steady_clock::now();
+        try {
+            auto result = run_server(server, use_edns);
+            bool result_used_edns = use_edns;
+            if (use_edns && config_.edns_fallback && is_edns_error(result)) {
+                mark_edns_unsupported(key);
+                result = run_server(server, false);
+                result_used_edns = false;
+            }
+            if (result_used_edns && !is_edns_error(result)) {
+                mark_edns_supported(key);
+            }
+            const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
+            if (should_try_next(result)) {
+                if (result.full_rcode() != 3) {
+                    server_pool_->record_failure(server.address);
+                }
+                last_result = move(result);
+                continue;
+            }
+            server_pool_->record_success(server.address, elapsed);
+            update_cache(create_cache_key(candidate.view(), type, qclass, &edns_options_), result);
+            return result;
+        } catch (...) {
+            server_pool_->record_failure(server.address);
+            failure = current_exception();
+        }
+    }
+
+    if (last_result) {
+        return move(*last_result);
+    }
+    if (failure) {
+        rethrow_exception(failure);
+    }
+    NEFORCE_THROW_EXCEPTION(dns_exception("DNS query failed on all upstream servers"));
+}
+
 void dns_resolver::close_tcp_pool() noexcept {
     lock<mutex> lk(tcp_pool_mutex_);
     if (tcp_pool_) {
@@ -2614,6 +3398,44 @@ void dns_resolver::close_tcp_pool() noexcept {
         tcp_pool_.reset();
     }
 }
+
+void dns_resolver::set_timeout(const milliseconds timeout) noexcept { config_.timeout = timeout; }
+
+milliseconds dns_resolver::timeout() const noexcept { return config_.timeout; }
+
+void dns_resolver::set_use_tcp(const bool use_tcp) noexcept { use_tcp_ = use_tcp; }
+
+void dns_resolver::set_cache_ttl(const seconds ttl) noexcept { cache_ttl_ = ttl; }
+
+void dns_resolver::set_recursion_desired(const bool rd) { recursion_desired_ = rd; }
+
+void dns_resolver::set_iterative(const bool enable) noexcept { config_.iterative = enable; }
+
+bool dns_resolver::iterative() const noexcept { return config_.iterative; }
+
+void dns_resolver::set_edns_udp_payload(const uint16_t payload_size) noexcept {
+    edns_udp_payload_ =
+            payload_size < 512 ? 512 : (payload_size > edns::max_udp_payload ? edns::max_udp_payload : payload_size);
+}
+
+void dns_resolver::set_edns_options(vector<dns_edns_option> options) noexcept { edns_options_ = move(options); }
+
+const vector<dns_edns_option>& dns_resolver::edns_options() const noexcept { return edns_options_; }
+
+void dns_resolver::set_cookies(const bool enable) noexcept { config_.use_cookies = enable; }
+
+bool dns_resolver::cookies() const noexcept { return config_.use_cookies; }
+
+void dns_resolver::set_dnssec_ok(const bool ok) noexcept { dnssec_ok_ = ok; }
+
+void dns_resolver::set_require_dnssec(const bool require) noexcept {
+    require_dnssec_ = require;
+    if (require) {
+        dnssec_ok_ = true;
+    }
+}
+
+bool dns_resolver::require_dnssec() const noexcept { return require_dnssec_; }
 
 void dns_resolver::set_validate_dnssec(const bool enable) {
     config_.validate_dnssec = enable;
@@ -2667,6 +3489,41 @@ vector<dns_edns_option> dns_resolver::effective_edns_options(const string& key) 
     return options;
 }
 
+void dns_resolver::reset_server_cookie(const string& key) {
+    if (!config_.use_cookies) {
+        return;
+    }
+    const auto store = cookies_;
+    lock<mutex> lk(store->mutex);
+    const auto entry = store->entries.find(key);
+    if (entry != store->entries.end()) {
+        entry->second.server_cookie.clear();
+    }
+}
+
+bool dns_resolver::edns_available(const string& server_key) const {
+    lock<mutex> lk(edns_state_mutex_);
+    const auto entry = edns_unsupported_.find(server_key);
+    if (entry == edns_unsupported_.end()) {
+        return true;
+    }
+    if (steady_clock::now() >= entry->second) {
+        edns_unsupported_.erase(entry);
+        return true;
+    }
+    return false;
+}
+
+void dns_resolver::mark_edns_unsupported(const string& server_key) {
+    lock<mutex> lk(edns_state_mutex_);
+    edns_unsupported_[server_key] = steady_clock::now() + seconds(3600);
+}
+
+void dns_resolver::mark_edns_supported(const string& server_key) {
+    lock<mutex> lk(edns_state_mutex_);
+    edns_unsupported_.erase(server_key);
+}
+
 void dns_resolver::update_cookie(const string& key, const dns_query_result& result) {
     if (!config_.use_cookies) {
         return;
@@ -2699,6 +3556,17 @@ void dns_resolver::update_cookie(const string& key, const dns_query_result& resu
 void dns_resolver::reset_dnssec_validator() noexcept {
     lock<mutex> lk(dnssec_mutex_);
     dnssec_validator_.reset();
+}
+
+thread_pool* dns_resolver::background_pool() {
+    lock<mutex> lk(dnssec_pool_mutex_);
+    if (!dnssec_pool_) {
+        auto created = make_unique<thread_pool>();
+        if (created->start(1)) {
+            dnssec_pool_ = move(created);
+        }
+    }
+    return dnssec_pool_.get();
 }
 
 dns_query_result dns_resolver::fetch_dnssec_record(const string_view name, const dns_record::raw type) {
@@ -2740,15 +3608,32 @@ dns_query_result dns_resolver::query_tcp_sync(const string_view domain, const dn
             if (config_.use_tls) {
                 auto secure = make_unique<ssl_socket>();
                 secure->open();
+                if (config_.tcp_fastopen) {
+                    enable_tcp_fastopen(*secure);
+                }
                 if (!secure->connect(*endpoint, config_.timeout)) {
                     return false;
                 }
                 try {
                     ssl_context context(ssl_method::tls_client);
                     context.set_verify_mode(config_.verify_tls ? ssl_verify::peer : ssl_verify::none);
+                    context.enable_session_reuse(true);
                     const string& server_name =
                             config_.tls_server_name.empty() ? config_.server : config_.tls_server_name;
-                    secure->init_client_ssl(context, server_name);
+                    const string session_key = cookie_key();
+                    void* session = duplicate_tls_session(session_key);
+                    try {
+                        secure->init_client_ssl(context, server_name, session);
+                    } catch (...) {
+                        if (session != nullptr) {
+                            ssl_stream::free_session(session);
+                        }
+                        throw;
+                    }
+                    if (session != nullptr) {
+                        ssl_stream::free_session(session);
+                    }
+                    store_tls_session(session_key, *secure);
                     tcp_pool_ = move(secure);
                 } catch (...) {
                     return false;
@@ -2756,6 +3641,9 @@ dns_query_result dns_resolver::query_tcp_sync(const string_view domain, const dn
             } else {
                 tcp_pool_ = make_unique<tcp_socket>();
                 tcp_pool_->open();
+                if (config_.tcp_fastopen) {
+                    enable_tcp_fastopen(*tcp_pool_);
+                }
                 if (!tcp_pool_->connect(*endpoint, config_.timeout)) {
                     tcp_pool_.reset();
                     return false;
@@ -2810,8 +3698,9 @@ dns_query_result dns_resolver::query_tcp_sync(const string_view domain, const dn
     };
 
     const string case_pattern = randomize_case_pattern(domain, case_randomize_);
-    byte_vector query = build_query(domain, type, qclass, recursion_desired_, true, dnssec_ok_ || require_dnssec_,
-                                    edns_udp_payload_, case_pattern.view(), effective_edns_options(cookie_key()));
+    byte_vector query =
+            build_query(domain, type, qclass, recursion_desired_, config_.use_edns, dnssec_ok_ || require_dnssec_,
+                        edns_udp_payload_, case_pattern.view(), effective_edns_options(cookie_key()));
     const uint16_t query_id = endian::read_be16(query.data());
 
     const auto start = steady_clock::now();
@@ -2848,14 +3737,80 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
     }
 
     const string case_pattern = randomize_case_pattern(domain, case_randomize_);
-    const byte_vector query = build_query(domain, type, qclass, recursion_desired_, true, dnssec_ok_ || require_dnssec_,
-                                          edns_udp_payload_, case_pattern.view(), effective_edns_options(cookie_key()));
+    const byte_vector query =
+            build_query(domain, type, qclass, recursion_desired_, config_.use_edns, dnssec_ok_ || require_dnssec_,
+                        edns_udp_payload_, case_pattern.view(), effective_edns_options(cookie_key()));
     const uint16_t query_id = endian::read_be16(query.data());
     const string host_header =
             endpoint.port == ports::https ? endpoint.host : endpoint.host + ":" + to_string(endpoint.port.value());
 
+    if (config_.doh_http2) {
+        lock<mutex> h2_lock(doh_h2_mutex_);
+        bool first_request = false;
+        if (!doh_h2_socket_ || !doh_h2_socket_->is_open()) {
+            auto candidate = make_unique<ssl_socket>();
+            candidate->open();
+            if (config_.tcp_fastopen) {
+                enable_tcp_fastopen(*candidate);
+            }
+            if (candidate->connect(*address, config_.timeout)) {
+                candidate->set_receive_timeout(config_.timeout);
+                candidate->set_send_timeout(config_.timeout);
+                ssl_context h2_context(ssl_method::tls_client);
+                try {
+                    h2_context.set_verify_mode(config_.doh_verify ? ssl_verify::peer : ssl_verify::none);
+                    h2_context.set_alpn_protos({"h2", "http/1.1"});
+                    const string& server_name = config_.doh_tls_name.empty() ? endpoint.host : config_.doh_tls_name;
+                    candidate->init_client_ssl(h2_context, server_name);
+                } catch (...) {
+                    candidate->close();
+                    candidate.reset();
+                }
+                if (candidate && candidate->get_alpn_negotiated() == "h2") {
+                    doh_h2_socket_ = move(candidate);
+                    doh_h2_encoder_ = make_unique<http::hpack_encoder>();
+                    doh_h2_decoder_ = make_unique<http::hpack_decoder>();
+                    doh_h2_next_stream_ = 1;
+                    first_request = true;
+                } else if (candidate) {
+                    candidate->close();
+                }
+            }
+        }
+
+        if (doh_h2_socket_ && doh_h2_socket_->is_open() && doh_h2_socket_->get_alpn_negotiated() == "h2") {
+            if (!doh_h2_encoder_ || !doh_h2_decoder_) {
+                doh_h2_encoder_ = make_unique<http::hpack_encoder>();
+                doh_h2_decoder_ = make_unique<http::hpack_decoder>();
+            }
+            const uint32_t stream_id = doh_h2_next_stream_;
+            doh_h2_next_stream_ += 2;
+            string error;
+            auto body = doh_h2_exchange_sync(*doh_h2_socket_, host_header, endpoint.path.empty() ? "/" : endpoint.path,
+                                             query, config_.timeout, &error, stream_id, first_request,
+                                             doh_h2_encoder_.get(), doh_h2_decoder_.get());
+            if (!body) {
+                doh_h2_socket_->close();
+                doh_h2_socket_.reset();
+                doh_h2_encoder_.reset();
+                doh_h2_decoder_.reset();
+                throw dns_exception::network_error(error.empty() ? "DoH HTTP/2 exchange failed" : error);
+            }
+            auto result = parse_response(*body, query_id, case_pattern.view());
+            if (require_dnssec_ && !result.authenticated_data) {
+                throw dns_exception("DNSSEC validation failed: upstream response has AD=0");
+            }
+            update_cookie(cookie_key(), result);
+            update_cache(create_cache_key(domain, type, qclass, &edns_options_), result);
+            return result;
+        }
+    }
+
     ssl_socket socket;
     socket.open();
+    if (config_.tcp_fastopen) {
+        enable_tcp_fastopen(socket);
+    }
     if (!socket.connect(*address, config_.timeout)) {
         NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH connection failed"));
     }
@@ -2871,23 +3826,6 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
         socket.init_client_ssl(context, server_name);
     } catch (const exception&) {
         throw dns_exception::network_error("DoH TLS handshake failed");
-    }
-
-    if (config_.doh_http2 && socket.get_alpn_negotiated() == "h2") {
-        string error;
-        auto body = doh_h2_exchange_sync(socket, host_header, endpoint.path.empty() ? "/" : endpoint.path, query,
-                                         config_.timeout, &error);
-        socket.close();
-        if (!body) {
-            throw dns_exception::network_error(error.empty() ? "DoH HTTP/2 exchange failed" : error);
-        }
-        auto result = parse_response(*body, query_id, case_pattern.view());
-        if (require_dnssec_ && !result.authenticated_data) {
-            throw dns_exception("DNSSEC validation failed: upstream response has AD=0");
-        }
-        update_cookie(cookie_key(), result);
-        update_cache(create_cache_key(domain, type, qclass, &edns_options_), result);
-        return result;
     }
 
     string request = "POST " + (endpoint.path.empty() ? "/" : endpoint.path) + " HTTP/1.1\r\nHost: " + host_header +
@@ -2938,12 +3876,12 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
     if (header_end == string::npos || !response.head(header_end).contains(" 200 ")) {
         NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH response is incomplete"));
     }
-    const size_t body_start = header_end + 4;
-    byte_vector body(response.size() - body_start);
-    for (size_t i = body_start; i < response.size(); ++i) {
-        body[i - body_start] = static_cast<byte_t>(response[i]);
+    string body_error;
+    const auto body = extract_doh_http1_body(response.view(), &body_error);
+    if (!body) {
+        NEFORCE_THROW_EXCEPTION(dns_exception::network_error(body_error.empty() ? "DoH body is invalid" : body_error));
     }
-    auto result = parse_response(body, query_id, case_pattern.view());
+    auto result = parse_response(*body, query_id, case_pattern.view());
     if (require_dnssec_ && !result.authenticated_data) {
         NEFORCE_THROW_EXCEPTION(dns_exception("DNSSEC validation failed: upstream response has AD=0"));
     }
@@ -3045,32 +3983,48 @@ dns_query_result dns_resolver::query_iterative_sync(const string_view domain, co
         const uint64_t step_limit = 64 + static_cast<uint64_t>(config_.max_iterative_depth) * 4;
 
         for (uint64_t step = 0; step < step_limit; ++step) {
-            optional<dns_query_result> response;
-            exception_ptr last_error;
-            for (const auto& server: servers) {
-                try {
-                    const string server_cookie_key = cookie_key_for(server);
-                    auto result =
-                            iterative_udp_query(server, current.empty() ? string_view(".") : current.view(), query_type,
-                                                qclass, config_.timeout, dnssec_ok_ || require_dnssec_,
-                                                edns_udp_payload_, effective_edns_options(server_cookie_key));
-                    if (!result) {
-                        continue;
+            const auto ask = [&](const string_view name,
+                                 const dns_record::raw question_type) -> optional<dns_query_result> {
+                optional<dns_query_result> response;
+                exception_ptr last_error;
+                for (const auto& server: servers) {
+                    try {
+                        const string server_cookie_key = cookie_key_for(server);
+                        auto result = iterative_udp_query(server, name.empty() ? string_view(".") : name, question_type,
+                                                          qclass, config_.timeout, dnssec_ok_ || require_dnssec_,
+                                                          edns_udp_payload_, effective_edns_options(server_cookie_key));
+                        if (!result) {
+                            continue;
+                        }
+                        update_cookie(server_cookie_key, *result);
+                        if (result->is_success() || result->response_code == dns_response::name_error) {
+                            response = move(*result);
+                            break;
+                        }
+                    } catch (...) {
+                        last_error = current_exception();
                     }
-                    update_cookie(server_cookie_key, *result);
-                    if (result->is_success() || result->response_code == dns_response::name_error) {
-                        response = move(*result);
-                        break;
-                    }
-                } catch (...) {
-                    last_error = current_exception();
                 }
-            }
-            if (!response) {
                 if (last_error) {
                     rethrow_exception(last_error);
                 }
+                return response;
+            };
+
+            const string minimized = config_.qname_minimization ? iterative_minimized_name(current, zone) : current;
+            const bool is_minimized = minimized != current;
+            auto response =
+                    ask(is_minimized ? minimized.view() : current.view(), is_minimized ? dns_record::NS : query_type);
+            if (!response) {
                 NEFORCE_THROW_EXCEPTION(dns_exception::network_error("Iterative DNS query failed"));
+            }
+            if (is_minimized &&
+                (response->response_code == dns_response::name_error ||
+                 (response->is_success() && response->answers.empty() && response->authorities.empty()))) {
+                auto full = ask(current.view(), query_type);
+                if (full) {
+                    response = move(full);
+                }
             }
 
             auto& result = *response;
@@ -3085,7 +4039,7 @@ dns_query_result dns_resolver::query_iterative_sync(const string_view domain, co
                     break;
                 }
             }
-            if (has_answer) {
+            if (has_answer && !is_minimized) {
                 return finish(move(result));
             }
 
@@ -3106,6 +4060,19 @@ dns_query_result dns_resolver::query_iterative_sync(const string_view domain, co
                 zone.clear();
                 visited_zones.clear();
                 continue;
+            }
+
+            if (is_minimized && result.authoritative) {
+                vector<dns_record> referrals;
+                for (const auto& record: result.answers) {
+                    if (record.type == dns_record::NS && iterative_name_equal(record.name, minimized)) {
+                        referrals.push_back(record);
+                    }
+                }
+                if (!referrals.empty()) {
+                    result.authorities = move(referrals);
+                    result.authoritative = false;
+                }
             }
 
             if (result.authoritative) {
@@ -3162,8 +4129,9 @@ dns_query_result dns_resolver::query_iterative_sync(const string_view domain, co
                             auto ns_result = resolve(target.view(), ns_type, static_cast<uint8_t>(depth + 1));
                             auto resolved = iterative_extract_addresses(ns_result.answers, target, config_.port);
                             addresses.insert(addresses.end(), resolved.begin(), resolved.end());
-                        } catch (...) {
                             // NOLINTNEXTLINE(bugprone-empty-catch)
+                        } catch (...) {
+                            // ignore
                         }
                         if (!addresses.empty()) {
                             break;
@@ -3338,6 +4306,57 @@ vector<dns_srv_record> dns_resolver::resolve_srv(const string_view domain) {
     return srv_records;
 }
 
+vector<dns_srv_record> dns_resolver::order_srv_records(vector<dns_srv_record> records) {
+    sort(records.begin(), records.end(),
+         [](const dns_srv_record& left, const dns_srv_record& right) { return left.priority < right.priority; });
+
+    vector<dns_srv_record> ordered;
+    ordered.reserve(records.size());
+    size_t begin = 0;
+    while (begin < records.size()) {
+        size_t end = begin + 1;
+        while (end < records.size() && records[end].priority == records[begin].priority) {
+            ++end;
+        }
+        vector<dns_srv_record> remaining(records.begin() + static_cast<ptrdiff_t>(begin),
+                                         records.begin() + static_cast<ptrdiff_t>(end));
+        while (!remaining.empty()) {
+            uint64_t total = 0;
+            for (const auto& record: remaining) {
+                total += record.weight;
+            }
+            size_t chosen = 0;
+            if (total > 0) {
+                const auto ticket = secret::next_int<uint64_t>(total);
+                uint64_t cumulative = 0;
+                for (size_t i = 0; i < remaining.size(); ++i) {
+                    cumulative += remaining[i].weight;
+                    if (ticket < cumulative) {
+                        chosen = i;
+                        break;
+                    }
+                }
+            }
+            ordered.push_back(remaining[chosen]);
+            remaining.erase(remaining.begin() + static_cast<ptrdiff_t>(chosen));
+        }
+        begin = end;
+    }
+    return ordered;
+}
+
+vector<dns_srv_record> dns_resolver::resolve_srv_ordered(const string_view domain) {
+    return order_srv_records(resolve_srv(domain));
+}
+
+optional<dns_srv_record> dns_resolver::select_srv(const string_view domain) {
+    auto records = resolve_srv_ordered(domain);
+    if (records.empty()) {
+        return none;
+    }
+    return optional<dns_srv_record>{move(records.front())};
+}
+
 optional<dns_soa_record> dns_resolver::resolve_soa(const string_view domain) {
     const auto result = query(domain, dns_record::SOA);
 
@@ -3358,6 +4377,194 @@ optional<dns_soa_record> dns_resolver::resolve_soa(const string_view domain) {
         }
     }
     return none;
+}
+
+vector<ip_address> dns_resolver::resolve_host(const string_view host, const ports port, const bool prefer_ipv6) {
+    vector<ip_address> ipv4;
+    vector<ip_address> ipv6;
+    try {
+        for (const auto& address: resolve_aaaa(host)) {
+            if (const auto parsed = ip_address::parse(address, port)) {
+                ipv6.push_back(*parsed);
+            }
+        }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+    try {
+        for (const auto& address: resolve_a(host)) {
+            if (const auto parsed = ip_address::parse(address, port)) {
+                ipv4.push_back(*parsed);
+            }
+        }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+
+    const auto rank = [this](const ip_address& address) {
+        return sortlist_rank(address, system_config_ ? &*system_config_ : nullptr);
+    };
+    sort(ipv4.begin(), ipv4.end(),
+         [&rank](const ip_address& lhs, const ip_address& rhs) { return rank(lhs) < rank(rhs); });
+    sort(ipv6.begin(), ipv6.end(),
+         [&rank](const ip_address& lhs, const ip_address& rhs) { return rank(lhs) < rank(rhs); });
+
+    vector<ip_address> result;
+    size_t v4_index = 0;
+    size_t v6_index = 0;
+    bool take_v6 = prefer_ipv6 ? true : !ipv6.empty();
+    while (v4_index < ipv4.size() || v6_index < ipv6.size()) {
+        if (take_v6 && v6_index < ipv6.size()) {
+            result.push_back(ipv6[v6_index++]);
+        } else if (!take_v6 && v4_index < ipv4.size()) {
+            result.push_back(ipv4[v4_index++]);
+        } else if (v6_index < ipv6.size()) {
+            result.push_back(ipv6[v6_index++]);
+        } else {
+            result.push_back(ipv4[v4_index++]);
+        }
+        take_v6 = !take_v6;
+    }
+    return result;
+}
+
+
+vector<dns_endpoint> dns_resolver::resolve_endpoints(const string_view host, const string_view service,
+                                                     const bool prefer_ipv6) {
+    const auto port = service_to_port(service);
+    if (!port) {
+        NEFORCE_THROW_EXCEPTION(dns_exception("Unknown service name or invalid port"));
+    }
+    vector<dns_endpoint> endpoints;
+    for (const auto& address: resolve_host(host, *port, prefer_ipv6)) {
+        endpoints.push_back(dns_endpoint{address, *port});
+    }
+    return endpoints;
+}
+
+unique_ptr<tcp_socket> dns_resolver::connect_endpoints(const vector<ip_address>& endpoints, const milliseconds timeout,
+                                                       const milliseconds attempt_delay) {
+    struct attempt {
+        unique_ptr<tcp_socket> socket;
+    };
+
+    vector<attempt> attempts;
+    size_t next_index = 0;
+    auto next_start = steady_clock::now();
+    const auto deadline = steady_clock::now() + timeout;
+    auto start_one = [&]() -> unique_ptr<tcp_socket> {
+        while (next_index < endpoints.size()) {
+            const auto& endpoint = endpoints[next_index++];
+            if (!endpoint.is_valid()) {
+                continue;
+            }
+            auto socket = make_unique<tcp_socket>();
+            try {
+                socket->open(endpoint.is_ipv4() ? ip_family::inet4 : ip_family::inet6);
+                socket->set_nonblocking(true);
+            } catch (...) {
+                continue;
+            }
+            const int result = ::connect(socket->native_handle(), endpoint.data(), endpoint.size());
+            if (result == 0) {
+                socket->set_nonblocking(false);
+                return socket;
+            }
+            const int error = network_exception::last_error().value();
+#ifdef NEFORCE_PLATFORM_WINDOWS
+            const bool in_progress = error == WSAEWOULDBLOCK || error == WSAEINPROGRESS;
+#else
+            const bool in_progress = error == EINPROGRESS;
+#endif
+            if (in_progress) {
+                attempts.push_back(attempt{move(socket)});
+            }
+        }
+        return nullptr;
+    };
+
+    while (steady_clock::now() < deadline) {
+        while (next_index < endpoints.size() && steady_clock::now() >= next_start) {
+            if (auto connected = start_one()) {
+                return connected;
+            }
+            next_start = steady_clock::now() + attempt_delay;
+        }
+
+        if (attempts.empty()) {
+            if (next_index >= endpoints.size()) {
+                break;
+            }
+            continue;
+        }
+
+        ::fd_set write_set;
+        FD_ZERO(&write_set);
+        native_socket_type max_fd = 0;
+        for (const auto& entry: attempts) {
+            const auto fd = entry.socket->native_handle();
+            FD_SET(fd, &write_set);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+            static_cast<void>(max_fd);
+#else
+            if (fd > max_fd) {
+                max_fd = static_cast<int>(fd);
+            }
+#endif
+        }
+
+        ::timeval wait_time{};
+        wait_time.tv_sec = 0;
+        wait_time.tv_usec = 50 * 1000;
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        const int selected = ::select(0, nullptr, &write_set, nullptr, &wait_time);
+#else
+        const int selected = ::select(max_fd + 1, nullptr, &write_set, nullptr, &wait_time);
+#endif
+        if (selected <= 0) {
+            continue;
+        }
+
+        for (size_t i = 0; i < attempts.size();) {
+            const auto fd = attempts[i].socket->native_handle();
+            if (FD_ISSET(fd, &write_set)) {
+                int socket_error = 0;
+                ::socklen_t length = sizeof(socket_error);
+                if (::getsockopt(fd, SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&socket_error), &length) == 0 &&
+                    socket_error == 0) {
+                    auto connected = move(attempts[i].socket);
+                    attempts.erase(attempts.begin() + static_cast<ptrdiff_t>(i));
+                    for (auto& entry: attempts) {
+                        entry.socket->close();
+                    }
+                    connected->set_nonblocking(false);
+                    return connected;
+                }
+                attempts[i].socket->close();
+                attempts.erase(attempts.begin() + static_cast<ptrdiff_t>(i));
+                continue;
+            }
+            ++i;
+        }
+    }
+
+    for (auto& entry: attempts) {
+        entry.socket->close();
+    }
+    return nullptr;
+}
+
+unique_ptr<tcp_socket> dns_resolver::connect_host(const string_view host, const string_view service,
+                                                  const milliseconds timeout, const bool prefer_ipv6) {
+    const auto endpoints = resolve_endpoints(host, service, prefer_ipv6);
+    vector<ip_address> addresses;
+    addresses.reserve(endpoints.size());
+    for (const auto& endpoint: endpoints) {
+        addresses.push_back(endpoint.address);
+    }
+    return connect_endpoints(addresses, timeout);
 }
 
 string dns_resolver::reverse_name(const string_view ip) {
@@ -3466,56 +4673,217 @@ vector<dns_query_result> dns_resolver::batch_query(const vector<string>& domains
 }
 
 optional<dns_query_result> dns_resolver::check_cache(const string& key) {
-    {
-        shared_lock<shared_mutex> read_lock(cache_mutex_);
-        const auto it = cache_.find(key);
-        if (it != cache_.end()) {
-            const auto now = steady_clock::now();
-            const auto age = time_cast<seconds>(now - it->second.created_at);
-            if (age < it->second.ttl) {
-                return optional<dns_query_result>{it->second.result};
-            }
-        } else {
-            return none;
-        }
+    if (!cache_ || !cache_->enabled()) {
+        return none;
     }
+    return cache_->get(key, false, nullptr);
+}
 
-    lock<shared_mutex> write_lock(cache_mutex_);
-    const auto it = cache_.find(key);
-    if (it != cache_.end()) {
-        const auto now = steady_clock::now();
-        const auto age = time_cast<seconds>(now - it->second.created_at);
-        if (age >= it->second.ttl) {
-            cache_.erase(it);
-        } else {
-            return optional<dns_query_result>{it->second.result};
-        }
+optional<dns_query_result> dns_resolver::check_stale_cache(const string& key) {
+    if (!cache_ || !cache_->enabled() || config_.cache.serve_stale.count() <= 0) {
+        return none;
     }
-
+    bool stale = false;
+    auto result = cache_->get(key, true, &stale);
+    if (result && stale) {
+        result->stale = true;
+        return result;
+    }
     return none;
 }
 
 void dns_resolver::clear_cache() noexcept {
-    lock<shared_mutex> write_lock(cache_mutex_);
-    cache_.clear();
+    if (cache_) {
+        cache_->clear();
+    }
 }
 
 void dns_resolver::update_cache(const string& key, const dns_query_result& result) {
+    if (!cache_ || !cache_->enabled()) {
+        return;
+    }
+    const bool key_has_ecs = key.contains("_ecs_");
+    for (const auto& option: result.edns_options) {
+        if (option.code != edns::client_subnet || option.data.size() < 4) {
+            continue;
+        }
+        // A response scoped to a client subnet must never be stored under a scope-independent key,
+        // otherwise another client could receive it.
+        if (!key_has_ecs && option.data[3] > 0) {
+            return;
+        }
+    }
     const seconds ttl = effective_cache_ttl(result, cache_ttl_);
     if (ttl.count() <= 0) {
         return;
     }
-    lock<shared_mutex> write_lock(cache_mutex_);
-    cache_[key] = cache_entry{result, steady_clock::now(), ttl};
+    cache_->put(key, result, ttl, ecs_scope_from_result(result));
 }
 
+string dns_resolver::ecs_scope_from_result(const dns_query_result& result) const {
+    for (const auto& option: result.edns_options) {
+        if (option.code != edns::client_subnet || option.data.size() < 4) {
+            continue;
+        }
+        const auto family = static_cast<uint16_t>((option.data[0] << 8) | option.data[1]);
+        const auto scope = static_cast<uint32_t>(option.data[3]);
+        return to_string(family) + "/" + to_string(scope);
+    }
+    return {};
+}
+
+void dns_resolver::rebuild_cache() { cache_ = make_unique<dns_cache>(config_.cache); }
+
+void dns_resolver::rebuild_server_pool() {
+    server_pool_ = make_unique<dns_server_pool>(config_.health);
+    if (!config_.server.empty()) {
+        auto endpoint = parse_server_endpoint(config_.server, config_.port);
+        server_pool_->add_server(endpoint.first, endpoint.second);
+    }
+    for (const auto& server: config_.servers) {
+        if (!server.empty()) {
+            auto endpoint = parse_server_endpoint(server, config_.port);
+            server_pool_->add_server(endpoint.first, endpoint.second);
+        }
+    }
+}
+
+void dns_resolver::set_cache_capacity(const byte_size capacity) {
+    config_.cache.capacity = capacity;
+    rebuild_cache();
+}
+
+void dns_resolver::set_serve_stale(const seconds window) {
+    config_.cache.serve_stale = window;
+    rebuild_cache();
+}
+
+void dns_resolver::set_prefetch_threshold(const seconds threshold) {
+    config_.cache.prefetch_threshold = threshold;
+    rebuild_cache();
+}
+
+dns_cache_stats dns_resolver::cache_stats() const { return cache_ ? cache_->stats() : dns_cache_stats{}; }
+
+void dns_resolver::set_context(reactor& ctx) noexcept { ctx_ = &ctx; }
+
+reactor* dns_resolver::context() const noexcept { return ctx_; }
+
+void dns_resolver::poll(milliseconds timeout) {
+    if (ctx_ != nullptr) {
+        ctx_->run_one(static_cast<int>(timeout.count()));
+    }
+}
+
+void dns_resolver::post(function<void()> handler) {
+    if (ctx_ != nullptr) {
+        ctx_->post(move(handler));
+    }
+}
+
+vector<string> dns_resolver::prefetch_keys() const {
+    return cache_ ? cache_->keys_needing_prefetch() : vector<string>{};
+}
+
+void dns_resolver::schedule_prefetch(const string& candidate, const dns_record::raw type, const dns_class qclass) {
+    thread_pool* pool = background_pool();
+    if (pool == nullptr) {
+        return;
+    }
+    const auto cfg = config_;
+    const string cache_key = create_cache_key(candidate.view(), type, qclass, &edns_options_);
+    pool->post_task([this, cfg, candidate, type, qclass, cache_key]() {
+        try {
+            reactor local_reactor;
+            dns_resolver local(cfg, local_reactor);
+            local.cookies_ = cookies_;
+            const auto result = local.query_single(candidate.view(), type, qclass);
+            update_cache(cache_key, result);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+    });
+}
+
+void dns_resolver::prefetch(const string_view domain, const dns_record::raw type, const dns_class qclass) {
+    schedule_prefetch(domain, type, qclass);
+}
+
+bool dns_resolver::load_system_config() {
+    auto loaded = dns_system_config::load_platform();
+    if (!loaded) {
+        return false;
+    }
+    set_system_config(move(*loaded));
+    return true;
+}
+
+void dns_resolver::set_system_config(dns_system_config system_config) {
+    system_config_ = move(system_config);
+    apply_system_config(*system_config_);
+}
+
+bool dns_resolver::reload_system_config() {
+    if (!system_config_ || !system_config_->reload_if_changed()) {
+        return false;
+    }
+    apply_system_config(*system_config_);
+    return true;
+}
+
+void dns_resolver::apply_system_config(const dns_system_config& system_config) {
+    if (!system_config.nameservers.empty()) {
+        config_.server = system_config.nameservers.front();
+        config_.servers.assign(system_config.nameservers.begin() + 1, system_config.nameservers.end());
+    }
+    if (!system_config.search_domains.empty()) {
+        config_.search_domains = system_config.search_domains;
+    }
+    config_.ndots = system_config.ndots;
+    if (system_config.timeout.count() > 0) {
+        config_.timeout = system_config.timeout;
+    }
+    config_.health.rotate = system_config.rotate;
+    rebuild_server_pool();
+}
+
+vector<dns_server> dns_resolver::server_health() const {
+    return server_pool_ ? server_pool_->snapshot() : vector<dns_server>{};
+}
+
+void dns_resolver::reset_server_health() {
+    if (server_pool_) {
+        server_pool_->reset();
+    }
+}
+
+bool dns_resolver::validate_dnssec() const noexcept { return config_.validate_dnssec; }
+
+void dns_resolver::set_max_udp_retries(const uint8_t retries) noexcept { max_udp_retries_ = retries; }
+
+uint8_t dns_resolver::max_udp_retries() const noexcept { return max_udp_retries_; }
+
+void dns_resolver::set_randomize_case(const bool enable) noexcept { case_randomize_ = enable; }
+
 seconds dns_resolver::effective_cache_ttl(const dns_query_result& result, const seconds cap) {
-    if (!result.is_success()) {
+    const bool nxdomain = result.full_rcode() == 3;
+    bool nodata = false;
+    if (result.is_success() && result.answers.empty()) {
+        for (const auto& record: result.authorities) {
+            if (record.type == dns_record::SOA) {
+                nodata = true;
+                break;
+            }
+        }
+    }
+
+    if (!result.is_success() && !nxdomain) {
         // RFC 2308 §5: only NXDOMAIN/NODATA are negatively cached;
         // SERVFAIL, REFUSED and other transient failures must not be cached.
-        if (result.response_code != dns_response::name_error && result.full_rcode() != 3) {
-            return seconds{0};
-        }
+        return seconds{0};
+    }
+    if (nxdomain || nodata) {
         for (const auto& record: result.authorities) {
             if (record.type != dns_record::SOA) {
                 continue;
@@ -3534,6 +4902,10 @@ seconds dns_resolver::effective_cache_ttl(const dns_query_result& result, const 
             const int64_t capped = min<int64_t>(negative, cap.count());
             return seconds(max<int64_t>(0, capped));
         }
+        if (!nxdomain) {
+            // NODATA without SOA has no RFC 2308 negative TTL.
+            return seconds{0};
+        }
         const int64_t capped = min<int64_t>(edns::negative_cache_ttl.count(), cap.count());
         return seconds(max<int64_t>(0, capped));
     }
@@ -3545,7 +4917,8 @@ seconds dns_resolver::effective_cache_ttl(const dns_query_result& result, const 
         found = true;
     }
     if (!found) {
-        return seconds(max<int64_t>(0, cap.count()));
+        // Do not cache an empty NOERROR response without a negative SOA.
+        return seconds{0};
     }
 
     const int64_t effective = min<int64_t>(min_record_ttl.count(), cap.count());

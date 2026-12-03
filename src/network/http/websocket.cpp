@@ -1,4 +1,5 @@
 #include <NeForce/core/memory/endian.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/network/http/websocket.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
@@ -7,15 +8,15 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
-    constexpr size_t max_ctrl_queue_size = 256;
-    constexpr size_t max_read_chunk_size = 64 * 1024;
-    constexpr int64_t heartbeat_interval_ms = 30'000;
-    constexpr int64_t heartbeat_timeout_ms = 10'000;
-    constexpr int64_t heartbeat_tick_ms = 500;
-    constexpr int64_t close_handshake_timeout_ms = 2'000;
+    constexpr auto max_ctrl_queue_size = 256_B;
+    constexpr auto max_read_chunk_size = 64_KB;
+    constexpr milliseconds heartbeat_interval{30'000};
+    constexpr milliseconds heartbeat_timeout{10'000};
+    constexpr milliseconds heartbeat_tick{500};
+    constexpr milliseconds close_handshake_timeout{2'000};
     constexpr uint64_t max_frame_length_msb = 0x8000'0000'0000'0000ULL;
 
-    int64_t now_ms() noexcept { return time_cast<milliseconds>(steady_clock::now().since_epoch()).count(); }
+    milliseconds now_ms() noexcept { return steady_clock::now().since_epoch().to_milli(); }
 
     bool last_error_would_block() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -664,7 +665,7 @@ bool websocket_session::queue_frame(byte_vector frame, const bool is_control) {
     {
         lock<mutex> lk(write_mutex_);
         if (is_control) {
-            if (ctrl_queue_.size() >= max_ctrl_queue_size) {
+            if (ctrl_queue_.size() >= max_ctrl_queue_size.bytes()) {
                 return false;
             }
             ctrl_queue_.push(move(frame));
@@ -919,7 +920,7 @@ void websocket_session::read_loop() {
     }
     static_cast<void>(self);
     try {
-        byte_t buffer[max_read_chunk_size];
+        byte_t buffer[max_read_chunk_size.bytes()];
         while (running_) {
             const ssize_t received =
                     socket_->receive(memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)));
@@ -993,9 +994,9 @@ bool websocket_session::dispatch(const inner::ws_frame_header_info& header, stri
             return true;
         }
         case websocket_opcode::pong: {
-            const int64_t now = now_ms();
+            const int64_t now = now_ms().count();
             if (ping_pending_.load()) {
-                if (now - ping_sent_ms_.load() <= heartbeat_timeout_ms) {
+                if (now - ping_sent_ms_.load() <= heartbeat_timeout.count()) {
                     ping_pending_ = false;
                     last_pong_ms_ = now;
                 }
@@ -1067,7 +1068,7 @@ bool websocket_session::begin_close(websocket_status status, const string& reaso
         close_status_ = status;
         close_reason_ = safe_reason;
     }
-    close_deadline_ms_ = now_ms() + close_handshake_timeout_ms;
+    close_deadline_ms_ = milliseconds{now_ms() + close_handshake_timeout}.count();
     queue_close_frame(inner::encode_frame(websocket_opcode::close,
                                           inner::encode_close_payload(status, safe_reason.view()).view()));
     return true;
@@ -1100,7 +1101,7 @@ void websocket_session::handle_close_frame(string payload) {
             close_status_ = status;
             close_reason_ = reason;
         }
-        close_deadline_ms_ = now_ms() + close_handshake_timeout_ms;
+        close_deadline_ms_ = milliseconds{now_ms() + close_handshake_timeout}.count();
         if (info.has_status) {
             send_raw_close(inner::encode_close_payload(info.status, string_view{}));
         } else {
@@ -1140,7 +1141,7 @@ void websocket_session::heartbeat_loop() {
     try {
         while (running_) {
             for (int i = 0; i < 10 && running_; ++i) {
-                this_thread::sleep_for(milliseconds(heartbeat_tick_ms / 10));
+                this_thread::sleep_for(milliseconds(heartbeat_tick / 10));
             }
             if (!running_) {
                 break;
@@ -1163,7 +1164,7 @@ void websocket_session::on_tick() {
     if (!running_ || closed_once_.test()) {
         return;
     }
-    const int64_t now = now_ms();
+    const int64_t now = now_ms().count();
 
     if (closing_) {
         if (now >= close_deadline_ms_.load()) {
@@ -1180,7 +1181,7 @@ void websocket_session::on_tick() {
     }
 
     if (ping_pending_.load()) {
-        if (now - ping_sent_ms_.load() > heartbeat_timeout_ms) {
+        if (now - ping_sent_ms_.load() > heartbeat_timeout.count()) {
             begin_close(websocket_status::going_away, "Heartbeat timeout");
             close_when_drained_ = true;
             if (event_driven_) {
@@ -1192,7 +1193,7 @@ void websocket_session::on_tick() {
         return;
     }
 
-    if (now - last_pong_ms_.load() >= heartbeat_interval_ms) {
+    if (now - last_pong_ms_.load() >= heartbeat_interval.count()) {
         ping_pending_ = true;
         ping_sent_ms_ = now;
         if (!queue_frame(inner::encode_frame(websocket_opcode::ping, {}), true)) {
@@ -1281,7 +1282,7 @@ void websocket_session::start() {
     if (running_.exchange(true)) {
         return;
     }
-    last_pong_ms_ = now_ms();
+    last_pong_ms_ = now_ms().count();
     ping_sent_ms_ = 0;
     try {
         socket_->set_tcp_nodelay(true);
@@ -1337,7 +1338,7 @@ void websocket_session::close(const websocket_status status, const string& reaso
         return;
     }
 
-    const int64_t deadline = now_ms() + close_handshake_timeout_ms;
+    const milliseconds deadline = now_ms() + close_handshake_timeout;
     while (!closed_once_.test() && running_ && now_ms() < deadline) {
         this_thread::sleep_for(milliseconds(10));
     }
@@ -1482,7 +1483,7 @@ void websocket_session::start_event_driven() {
     }
 
     heartbeat_timer_id_ =
-            ctx_->schedule_timer(static_cast<uint64_t>(heartbeat_tick_ms), [self]() { self->on_heartbeat_timer(); });
+            ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
 }
 
 void websocket_session::on_readable(native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
@@ -1491,7 +1492,7 @@ void websocket_session::on_readable(native_socket_type /*fd*/, epoll_event /*eve
         return;
     }
 
-    byte_t buffer[max_read_chunk_size];
+    byte_t buffer[max_read_chunk_size.bytes()];
     while (running_ && !aborting_) {
         ssize_t received = 0;
         try {
@@ -1530,7 +1531,7 @@ void websocket_session::on_heartbeat_timer() {
     }
     auto self = shared_from_this();
     heartbeat_timer_id_ =
-            ctx_->schedule_timer(static_cast<uint64_t>(heartbeat_tick_ms), [self]() { self->on_heartbeat_timer(); });
+            ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
 }
 
 bool websocket_session::is_io_thread() const {

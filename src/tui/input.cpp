@@ -10,11 +10,7 @@
 #        include <consoleapi.h>
 #        include <consoleapi2.h>
 #    endif
-#    include <WinBase.h>
-#    include <WinNls.h>
-#    include <conio.h>
-#    include <synchapi.h>
-#    include <processthreadsapi.h>
+#    include <windows.h>
 #endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_TUI__

@@ -36,22 +36,17 @@ void process_watcher::release_handles() {
 
 void process_watcher::attach_pipe() {
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    const auto fd = out_pipe_->native_read_handle();
     ctx_.add_fd(
-            fd, epoll_event::in, [this](native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
-                drain_pipe();
-            },
-            false);
+            out_pipe_->native_read_handle(), epoll_event::in,
+            [this](native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) { drain_pipe(); }, false);
 #endif
 }
 
 void process_watcher::attach_pty() {
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    const auto fd = term_->master_handle();
     ctx_.add_fd(
-            fd, epoll_event::in, [this](native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
-                drain_pty();
-            }, false);
+            term_->master_handle(), epoll_event::in,
+            [this](native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) { drain_pty(); }, false);
 #endif
 }
 

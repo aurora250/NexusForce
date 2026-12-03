@@ -104,7 +104,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * @brief 将浮点数安全转换为 int64_t
  * @tparam T 浮点类型
  * @param x 原数值
- * @return 截断后的整数；NaN、无穷大或超出 int64_t 表示范围时返回 0
+ * @return 截断后的整数，NaN、无穷大或超出 int64_t 表示范围时返回 0
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr int64_t safe_truncate(const T x) noexcept {
@@ -122,7 +122,7 @@ NEFORCE_CONST_FUNCTION constexpr int64_t safe_truncate(const T x) noexcept {
 }
 
 /**
- * @brief 将非负浮点数安全转换为 uint64_t（避免 >= 2^63 时的 UB）
+ * @brief 将非负浮点数安全转换为 uint64_t
  * @tparam T 浮点类型
  * @param x 原数值
  * @return 对应的 uint64_t 值
@@ -141,10 +141,7 @@ NEFORCE_CONST_FUNCTION constexpr uint64_t safe_decimal_to_uint64(const T x) noex
 /**
  * @brief 计算斐波那契数
  * @param n 索引位置
- * @return 第n个斐波那契数
- *
- * 如果n小于预计算的数量，直接返回预计算结果；
- * 否则递归计算。
+ * @return 第 n 个斐波那契数
  */
 NEFORCE_PURE_FUNCTION constexpr uint64_t fibonacci(const uint32_t n) noexcept {
     constexpr uint32_t fibonacci_table_count = extent_v<decltype(constants::fibonacci_table)>;
@@ -164,9 +161,7 @@ NEFORCE_PURE_FUNCTION constexpr uint64_t fibonacci(const uint32_t n) noexcept {
 /**
  * @brief 计算莱昂纳多数
  * @param n 索引位置
- * @return 第n个莱昂纳多数
- *
- * 莱昂纳多数：L(n) = 2 * F(n+1) - 1
+ * @return 第 n 个莱昂纳多数
  */
 NEFORCE_PURE_FUNCTION constexpr uint64_t leonardo(const uint32_t n) noexcept { return 2 * fibonacci(n + 1) - 1; }
 
@@ -195,7 +190,7 @@ NEFORCE_PURE_FUNCTION constexpr T radian2angular(const T radian) noexcept {
 }
 
 /**
- * @brief 取绝对值（有符号数版本）
+ * @brief 有符号取绝对值
  * @tparam T 数值类型
  * @param x 原数值
  * @return 绝对值
@@ -206,7 +201,7 @@ NEFORCE_CONST_FUNCTION constexpr enable_if_t<is_signed_v<T>, T> absolute(const T
 }
 
 /**
- * @brief 取绝对值（无符号数版本）
+ * @brief 无符号取绝对值
  * @tparam T 数值类型
  * @param x 原数值
  * @return 原数值
@@ -221,8 +216,6 @@ NEFORCE_CONST_FUNCTION constexpr enable_if_t<is_unsigned_v<T>, T> absolute(const
  * @tparam T 数值类型
  * @param x 唯一参数
  * @return 参数本身
- *
- * 递归sum的终止位置
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr const T& sum(const T& x) noexcept {
@@ -257,7 +250,7 @@ constexpr decltype(auto) average(Args... args) {
  * @brief 获取数值的符号
  * @tparam T 数值类型
  * @param value 原数值
- * @return 符号值：正数返回1，负数返回-1，零返回0
+ * @return 符号值，正数返回 1，负数返回 -1，零返回 0
  */
 template <typename T>
 constexpr int sign(const T& value) noexcept {
@@ -309,7 +302,7 @@ NEFORCE_CONST_FUNCTION constexpr T lcm(const T& m, const T& n) noexcept {
  * @param x 被除数
  * @param y 除数
  * @return x除以y的余数
- * @exception math_exception 除数为0时
+ * @exception math_exception 除数为 0 时抛出
  */
 template <typename T>
 constexpr enable_if_t<is_floating_point_v<T>, T> mod(const T x, const T y) {
@@ -330,8 +323,8 @@ constexpr enable_if_t<is_floating_point_v<T>, T> mod(const T x, const T y) {
  * @tparam T 整数类型
  * @param x 被除数
  * @param y 除数
- * @return x除以y的余数
- * @exception math_exception 除数为0时
+ * @return x 除以 y 的余数
+ * @exception math_exception 除数为 0 时抛出
  */
 template <typename T>
 constexpr enable_if_t<is_integral_v<T>, T> mod(const T x, const T y) {
@@ -342,13 +335,11 @@ constexpr enable_if_t<is_integral_v<T>, T> mod(const T x, const T y) {
 }
 
 /**
- * @brief 幂运算
+ * @brief 计算 x 的 n 次幂
  * @tparam T 底数类型
  * @param x 底数
  * @param n 指数
- * @return x的n次幂
- *
- * 使用快速幂算法实现。
+ * @return x^n
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T power(const T& x, uint32_t n) noexcept {
@@ -369,8 +360,8 @@ NEFORCE_CONST_FUNCTION constexpr T power(const T& x, uint32_t n) noexcept {
 }
 
 /**
- * @brief 计算e的n次幂
- * @tparam T 浮点类型，默认为 decimal_t
+ * @brief 计算 e 的 n 次幂
+ * @tparam T 浮点类型
  * @param n 指数
  * @return e^n
  */
@@ -382,12 +373,9 @@ NEFORCE_PURE_FUNCTION constexpr T exponential(const uint32_t n) noexcept {
 
 /**
  * @brief 计算 2 的整数次幂
- * @tparam T 浮点类型，默认为 decimal_t
+ * @tparam T 浮点类型
  * @param exponent 指数
  * @return 2^exponent
- *
- * 使用二进制幂计算，最多需要 2 * log₂(|exponent|) 次乘法，
- * 结果超出浮点表示范围时按 IEEE 754 规则上溢为无穷大或下溢为 0。
  */
 template <typename T = decimal_t>
 NEFORCE_PURE_FUNCTION constexpr T power2(const int64_t exponent) noexcept {
@@ -413,8 +401,6 @@ NEFORCE_PURE_FUNCTION constexpr T power2(const int64_t exponent) noexcept {
  * @tparam T 浮点类型
  * @param value 输入输出参数，输入为正数，输出归一化到 [1, 2) 的尾数
  * @return 归一化使用的指数
- *
- * 归一化前的数值 = 归一化后的数值 × 2^返回值
  */
 template <typename T>
 constexpr int64_t normalize_power2(T& value) noexcept {
@@ -456,8 +442,6 @@ constexpr int64_t normalize_power2(T& value) noexcept {
  * @tparam T 浮点类型
  * @param x 指数
  * @return e^x
- *
- * 采用范围归约 + 泰勒展开 + 2 的整数次幂缩放
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T exponential_e(const T x) noexcept {
@@ -511,8 +495,6 @@ NEFORCE_PURE_FUNCTION constexpr T exponential_e(const T x) noexcept {
  * @tparam T 浮点类型
  * @param x 真数
  * @return ln(x)
- *
- * 采用倒数归约 + 2 的整数次幂阶梯归约 + 反正切级数
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T logarithm_e(const T x) noexcept {
@@ -655,9 +637,6 @@ constexpr T logarithm_10(const T x) {
  * @param x 被开方数
  * @param precise 精度要求
  * @return √x
- *
- * 使用 2 的整数次幂阶梯把 x 归一化为 m·2^k（m ∈ [1, 4)、k 为偶数）后做牛顿迭代，
- * 收敛后再补一次迭代，使结果达到 T 的机器精度。
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T
@@ -703,9 +682,6 @@ square_root(const T x, const type_identity_t<T> precise = constants::default_tol
  * @param x 被开方数
  * @param precise 精度要求
  * @return ³√x
- *
- * 使用 2 的整数次幂阶梯把 x 归一化为 m·2^k（m ∈ [1, 8)、k 为 3 的倍数）后做牛顿迭代，
- * 收敛后再补一次迭代，使结果达到 T 的机器精度。
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T
@@ -760,12 +736,9 @@ NEFORCE_CONST_FUNCTION constexpr uint64_t factorial(const uint32_t n) noexcept {
 
 /**
  * @brief 计算阶乘的自然对数
- * @tparam T 浮点类型，默认为 decimal_t
+ * @tparam T 浮点类型
  * @param n 非负整数
  * @return ln(n!)
- *
- * n ≤ 32 时直接查表，n > 32 时使用斯特林级数
- * ln(n!) = (n + 1/2)ln(n) - n + ln(2π)/2 + 1/(12n) - 1/(360n³) + 1/(1260n⁵) - 1/(1680n⁷)
  */
 template <typename T = decimal_t>
 NEFORCE_PURE_FUNCTION constexpr T logarithm_factorial(const uint64_t n) noexcept {
@@ -921,7 +894,7 @@ NEFORCE_CONST_FUNCTION constexpr T round(const T x) noexcept {
  * @brief 向下舍入到指定位数
  * @tparam T 浮点类型
  * @param x 原数值
- * @param bit 位数，>0表示小数位，0表示整数位
+ * @param bit 位数，>0 表示小数位，0 表示整数位
  * @return 向下舍入后的值
  */
 template <typename T>
@@ -1020,8 +993,8 @@ NEFORCE_CONST_FUNCTION constexpr T truncate(const T x) noexcept {
  * @param x 待判断值
  * @param axis 基准值
  * @param toler 容差
- * @return 如果x接近axis的整数倍则返回true
- * @exception math_exception 当axis为0时抛出
+ * @return x 接近 axis 的整数倍则返回 true
+ * @exception math_exception axis 为 0 时抛出
  */
 template <typename T>
 constexpr bool around_multiple(const T x, const type_identity_t<T> axis,
@@ -1035,11 +1008,11 @@ constexpr bool around_multiple(const T x, const type_identity_t<T> axis,
 }
 
 /**
- * @brief 判断是否接近π的整数倍
+ * @brief 判断是否接近 π 的整数倍
  * @tparam T 浮点类型
  * @param x 待判断值
  * @param toler 容差
- * @return 如果x接近π的整数倍则返回true
+ * @return 如果 x 接近 π 的整数倍则返回 true
  */
 template <typename T>
 constexpr bool around_pi(const T x, const type_identity_t<T> toler = constants::loose_tolerance_v<T>) {
@@ -1051,7 +1024,7 @@ constexpr bool around_pi(const T x, const type_identity_t<T> toler = constants::
  * @tparam T 浮点类型
  * @param x 待判断值
  * @param toler 容差
- * @return 如果|x| < toler则返回true
+ * @return 如果 |x| < toler 则返回 true
  */
 template <typename T>
 constexpr bool around_zero(const T x, const type_identity_t<T> toler = constants::loose_tolerance_v<T>) noexcept {
@@ -1063,9 +1036,7 @@ constexpr bool around_zero(const T x, const type_identity_t<T> toler = constants
  * @tparam T 浮点类型
  * @param x 被除数
  * @param y 除数
- * @return x除以y的余数
- *
- * 使用对称舍入规则
+ * @return x 除以 y 的余数
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T remainder(const T x, const type_identity_t<T> y) noexcept {
@@ -1079,7 +1050,7 @@ NEFORCE_CONST_FUNCTION constexpr T remainder(const T x, const type_identity_t<T>
  * @brief 获取小数部分
  * @tparam T 浮点类型
  * @param x 原数值
- * @return x的小数部分
+ * @return x 的小数部分
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T float_part(const T x) noexcept {
@@ -1092,8 +1063,6 @@ NEFORCE_CONST_FUNCTION constexpr T float_part(const T x) noexcept {
  * @param x 原数值
  * @param int_ptr 指向整数部分的指针
  * @return 小数部分
- *
- * 将x的整数部分存入int_ptr，返回小数部分。
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T float_apart(T x, int64_t* int_ptr) noexcept {
@@ -1163,8 +1132,6 @@ NEFORCE_END_INNER__
  * @tparam T 浮点类型
  * @param x 弧度值
  * @return sin(x)
- *
- * 使用泰勒展开计算，先进行周期性处理。
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T sine(T x) noexcept {
@@ -1207,8 +1174,6 @@ NEFORCE_PURE_FUNCTION constexpr T sine(T x) noexcept {
  * @tparam T 浮点类型
  * @param x 弧度值
  * @return cos(x)
- *
- * 利用恒等式 cos(x) = sin(π/2 - x) 计算。
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T cosine(T x) noexcept {
@@ -1243,7 +1208,7 @@ NEFORCE_PURE_FUNCTION constexpr T cosine(T x) noexcept {
  * @tparam T 浮点类型
  * @param x 弧度值
  * @return tan(x)
- * @exception math_exception 当x接近π/2的奇数倍时抛出
+ * @exception math_exception 当 x 接近 π/2 的奇数倍时抛出
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T tangent(T x) noexcept {
@@ -1297,7 +1262,7 @@ NEFORCE_PURE_FUNCTION constexpr T tangent(T x) noexcept {
  * @tparam T 浮点类型
  * @param x 弧度值
  * @return cot(x)
- * @exception math_exception 当x接近π的整数倍时抛出
+ * @exception math_exception 当 x 接近 π 的整数倍时抛出
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T cotangent(const T x) noexcept {
@@ -1308,9 +1273,7 @@ NEFORCE_PURE_FUNCTION constexpr T cotangent(const T x) noexcept {
  * @brief 计算反正切值
  * @tparam T 浮点类型
  * @param x 参数
- * @return arctan(x)（弧度值，范围(-π/2, π/2)）
- *
- * 当|x|>1时，利用恒等式 arctan(x) = π/2 - arctan(1/x)。
+ * @return arctan(x)
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T arctangent(T x) noexcept {
@@ -1357,8 +1320,8 @@ NEFORCE_PURE_FUNCTION constexpr T arctangent(T x) noexcept {
 /**
  * @brief 计算反正弦值
  * @tparam T 浮点类型
- * @param x 参数（|x| ≤ 1）
- * @return arcsin(x)（弧度值，范围[-π/2, π/2]）
+ * @param x 参数，|x| ≤ 1
+ * @return arcsin(x)
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T arcsine(const T x) noexcept {
@@ -1381,8 +1344,8 @@ NEFORCE_PURE_FUNCTION constexpr T arcsine(const T x) noexcept {
 /**
  * @brief 计算反余弦值
  * @tparam T 浮点类型
- * @param x 参数（|x| ≤ 1）
- * @return arccos(x)（弧度值，范围[0, π]）
+ * @param x 参数，|x| ≤ 1
+ * @return arccos(x)
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T arccosine(const T x) noexcept {

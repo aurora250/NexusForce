@@ -1,12 +1,12 @@
 /**
  * @example smtp_mail.cpp
- * @brief SMTP邮件发送示例
+ * @brief SMTP 邮件发送示例
  *
  * 演示 smtp_client 的核心功能：
- * - 连接到SMTP服务器
- * - TLS加密（STARTTLS / 隐式TLS）
+ * - 连接到 SMTP 服务器
+ * - TLS 加密（STARTTLS / 隐式 TLS）
  * - 用户认证（PLAIN / LOGIN）
- * - 发送纯文本/HTML邮件
+ * - 发送 TEXT/HTML 邮件
  * - 抄送/密送支持
  * - 自定义邮件头
  */
@@ -18,6 +18,7 @@
 
 using namespace neforce;
 using namespace neforce::dns;
+using namespace neforce::smtp;
 
 int main() {
     println("=== SMTP Client Example ===\n");
@@ -44,13 +45,13 @@ int main() {
         // 连接到SMTP服务器（使用STARTTLS）
         printfln("Connecting to {}:{}...", smtp_host, static_cast<uint16_t>(smtp_port));
         ssl_context ssl(ssl_method::tls_client);
-        smtp.connect(smtp_host, smtp_port, "nexusforce.local", smtp_client::tls_mode::starttls, &resolver, &ssl,
+        smtp.connect(smtp_host, smtp_port, "nexusforce.local", tls_mode::starttls, &resolver, &ssl,
                      smtp_host);
         println("TLS active: " + to_string(smtp.is_tls_active()));
 
         // 认证
         println("Authenticating...");
-        smtp.authenticate(smtp_user, auth_code, smtp_client::auth_method::login);
+        smtp.authenticate(smtp_user, auth_code, auth_method::login);
 
         // 构建邮件
         smtp_message msg;

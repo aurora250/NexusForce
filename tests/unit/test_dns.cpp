@@ -1588,7 +1588,88 @@ TEST(DnsResolverCache, EffectiveTTLNegativeUsesNegativeCacheTTL) {
 
 TEST(DnsResolverCache, EffectiveTTLNoAnswersUsesCap) {
     const dns_query_result result;
-    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(300));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(0));
+}
+
+TEST(DnsResolverCache, EffectiveTTLNodataUsesSoaMinimum) {
+    dns_query_result result;
+    result.response_code = dns_response::non_error;
+    result.authorities.emplace_back("example.com", dns_record::SOA, dns_class::internet, 3600,
+                                    "ns.example.com hostmaster.example.com 1 2 3 4 5");
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(5));
+}
+
+TEST(DnsResolverCache, EffectiveTTLNxdomainWithoutSoaUsesNegativeDefault) {
+    dns_query_result result;
+    result.response_code = dns_response::name_error;
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(30));
+}
+
+TEST(DnsResolverCache, EffectiveTTLServfailIsNotCached) {
+    dns_query_result result;
+    result.response_code = dns_response::server_failure;
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(0));
+}
+
+TEST(DnsResponseParsing, AcceptsEmptyTxtRecord) {
+    byte_vector resp;
+    const auto hdr = make_header(1234, 0x8180, 1, 1, 0, 0);
+    resp.insert(resp.end(), hdr.begin(), hdr.end());
+    append_question(resp, "txt.example.com", 16);
+    append_txt_record(resp, "txt.example.com", 60, "");
+    const auto result = dns_resolver::parse_response(resp, 1234);
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_TRUE(result.answers[0].data.empty());
+}
+
+TEST(DnsResponseParsing, RejectsOptOutsideAdditionalSection) {
+    byte_vector resp;
+    const auto hdr = make_header(1234, 0x8180, 1, 1, 0, 0);
+    resp.insert(resp.end(), hdr.begin(), hdr.end());
+    append_question(resp, "example.com", 1);
+    const auto name = encode_name("example.com");
+    resp.insert(resp.end(), name.begin(), name.end());
+    const uint16_t type = endian::host_to_network<uint16_t>(41);
+    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
+    const uint32_t ttl = endian::host_to_network<uint32_t>(0);
+    const uint16_t rdlength = 0;
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&type), reinterpret_cast<const byte_t*>(&type) + 2);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&qclass), reinterpret_cast<const byte_t*>(&qclass) + 2);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&rdlength), reinterpret_cast<const byte_t*>(&rdlength) + 2);
+    EXPECT_THROW(static_cast<void>(dns_resolver::parse_response(resp, 1234)), dns_exception);
+}
+
+TEST(DnsResponseParsing, ClampsHighBitTtlToZero) {
+    byte_vector resp;
+    const auto hdr = make_header(1234, 0x8180, 1, 1, 0, 0);
+    resp.insert(resp.end(), hdr.begin(), hdr.end());
+    append_question(resp, "example.com", 1);
+    append_a_record(resp, "example.com", 0x80000000U, "192.0.2.1");
+    const auto result = dns_resolver::parse_response(resp, 1234);
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].ttl, seconds{0});
+}
+
+TEST(DnsResponseParsing, RejectsInvalidCaaTag) {
+    byte_vector resp;
+    const auto hdr = make_header(1234, 0x8180, 1, 1, 0, 0);
+    resp.insert(resp.end(), hdr.begin(), hdr.end());
+    append_question(resp, "example.com", 257);
+    const auto name = encode_name("example.com");
+    resp.insert(resp.end(), name.begin(), name.end());
+    const uint16_t type = endian::host_to_network<uint16_t>(257);
+    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
+    const uint32_t ttl = endian::host_to_network<uint32_t>(60);
+    const uint16_t rdlength = endian::host_to_network<uint16_t>(3);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&type), reinterpret_cast<const byte_t*>(&type) + 2);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&qclass), reinterpret_cast<const byte_t*>(&qclass) + 2);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
+    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&rdlength), reinterpret_cast<const byte_t*>(&rdlength) + 2);
+    resp.push_back(0);
+    resp.push_back(1);
+    resp.push_back(static_cast<byte_t>('-'));
+    EXPECT_THROW(static_cast<void>(dns_resolver::parse_response(resp, 1234)), dns_exception);
 }
 
 TEST(DnsResolverCache, EffectiveTTLCapZeroDisablesCaching) {

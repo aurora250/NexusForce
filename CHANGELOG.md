@@ -4,6 +4,8 @@
 
 ### 🚀 New Features
 
+- ICMP 报文 RFC 792 Echo/Destination Unreachable/Source Quench/Redirect/Time Exceeded/Parameter Problem/Timestamp/Address Mask 解析与构造，Internet Checksum、完整 IPv4 封装解析、RFC 4884 扩展与校验
+- ICMP Socket `IP_TTL`/`IP_TOS`、源地址绑定、固定 deadline、Checksum/Code/源地址/内嵌原始 Echo 校验、错误报文返回、唯一 ID/Sequence 与参数边界
 - DNS 新增 RFC 3596 `ip6.arpa` IPv6 反向名称构造与 PTR 查询，`reverse_name()` 统一 IPv4/IPv6 严格地址校验
 - DNS EDNS0 增加 BADVERS 处理、OPT 唯一性校验与 UDP 载荷 512–4096 clamp
 - DNS 新增 EDNS0 ECS/Cookie/Padding 选项构造与通用选项解析；新增 NAPTR/CAA/TLSA/SVCB/HTTPS/DNSKEY/DS/RRSIG/NSEC 记录解析
@@ -21,8 +23,25 @@
 - DNS 新增 `ports::dot`（853）与 `config.dot_port`，DoT 默认不再错误使用 53 端口
 - DNS ECS 选项纳入缓存键，不同 EDNS Client Subnet 的应答不再串用缓存
 - DNS 新增 DNS Cookie 生命周期（RFC 7873）：客户端 Cookie 生成/小时轮换、服务端 Cookie 持久化、响应校验与 BADCOOKIE 同步/异步重试
+- DNS 新增完整 `dns_message` 创建/解析/序列化 API、任意 section/opcode、`RAW_RR` 与 HINFO/SSHFP/URI/NSEC3/NSEC3PARAM/SIG 类型
+- DNS 新增 `dns_system_config`（resolv.conf/Windows 注册表/sortlist/search/ndots），可应用到解析器并检测变更
+- DNS 新增 `dns_cache`（LRU 容量、RFC 8767 serve-stale、预取标记、ECS 作用域、统计）与 `dns_server_pool`（健康评分/隔离/动态超时/rotate）
+- DNS DoH 支持 HTTP/1.1 chunked、HTTP/2 `SETTINGS_ENABLE_PUSH=0`/PUSH_PROMISE 拒绝/content-length 校验；DoT 支持 TLS 会话复用与可选 TCP Fast Open
+- DNS 新增 `async_query` 迭代解析线程池卸载、`resolve_host`/`resolve_endpoints`（A/AAAA Happy Eyeballs 顺序、服务名、sortlist）与 reactor 上下文注入
+- DNS 新增 RFC 8305 `connect_endpoints` 非阻塞错峰竞速与 `connect_host` 组合连接 API；同步 DoH 复用 HTTP/2 连接/HPACK 动态表，异步 DoT 增加空闲连接池
+- DNS AXFR/IXFR 新增 RFC 8945 TSIG、流式回调、IXFR 失败自动回退 AXFR、总 deadline
+- DNS DNSSEC 新增 Ed448、RFC 5011 信任锚状态机、aggressive NSEC/NSEC3 否定缓存
+- DNS 新增 RFC 2136 UPDATE/RFC 1996 NOTIFY 客户端（`dns_update`/`dns_update_client`，UDP/TCP）
+- DNS 新增 EDNS FORMERR/NOTIMP 无 EDNS 回退与按服务器能力缓存
+- DNS 迭代解析新增可选 RFC 9156 QNAME 最小化；ECS scope>0 结果不写入全局缓存键
+- DNS 异步 DoH HTTP/2 新增连接池/连接复用与 HPACK 状态持久化
 - SMTP 新增 PIPELINING、CHUNKING/BDAT、DSN、SMTPUTF8、异步 `smtp_session::run_async`、TLS 客户端证书认证
 - SMTP 新增 `smtp_security`（SPF、DKIM、DMARC、反垃圾过滤）与 `smtp_queue`/`smtp_relay`
+- SMTP 新增 `smtp_mime`：multipart/alternative/related/mixed、附件、RFC 2047/2231、Base64/Quoted-Printable、递归解析与 `smtp_client` 发送集成
+- SMTP AUTH 新增 SCRAM-SHA-256、OAUTHBEARER、XOAUTH2；新增 SMTPUTF8 校验证、DSN ORCPT、Enhanced Status Codes 与服务端指标回调
+- SMTP 安全提升：SPF 宏/ptr/void lookup、DKIM RSA/Ed25519 签名、DMARC PSL/pct/fo/rf/ri/rua/ruf 与聚合报告 XML
+- SMTP 队列/中继提升：due/claim 租约/退信/统计、smarthost AUTH、MTA-STS 策略过滤、TLS 上下文/CA 配置
+- SMTP 新增 `smtp_transport_policy`：MTA-STS 获取/缓存/通配匹配与 DANE TLSA 证书/SPKI 校验
 - 正则新增 `{,n}` 量词，等价 `{0,n}`，`{,}` 仍按字面量处理
 - 正则新增 `\h` `\H` `\v` `\V` 空白类（`\v` 语义改为 PCRE2 的垂直空白类）、`\C` 单码元、`\N{U+XXXX}`、`\g{-1}` 相对反向引用
 - 正则新增断言条件 `(?(?=X)Y|Z)` / `(?(?!X)Y|Z)`，以及回溯控制动词 `(*ACCEPT)` / `(*FAIL)` / `(*F)` / `(*SKIP)` / `(*PRUNE)`
@@ -214,6 +233,11 @@
 - `reverse_proxy_stats` 新增 `async_requests` / `async_connections` / `async_errors`；异步后端连接池按 backend 复用，支持空闲上限与并发/排队上限
 - `http_server` 新增 `h2_max_concurrent_streams`（默认 100）；HTTP/2 基准扩展到 256 streams/连接
 - `http_server_response` 新增 `body_ref` / `set_body_view()`，外部正文视图可直接参与 `writev`/序列化，避免 64 KiB 响应的一次正文拷贝
+- `http_server_response` 新增流式正文回调 `stream_body`、`set_sse()` / `set_sse_stream()`：先发送响应头，再按 chunked 逐块写 SSE 正文，写入器返回 false 时停止；HTTP/1.1 同步/事件驱动路径与 HTTP/2 服务端均支持
+- 新增 SSE 帧编码 `sse_event()` / `sse_event_fields` 及心跳注释 `sse_comment()`
+- `http2_connection` 新增公开的 `send_http_response()` 流式响应与 `set_stream_backpressure_limit()`：HEADERS 不带 END_STREAM，DATA 遵守连接/流窗口，窗口不足时缓冲待发数据并在背压阈值处让写入器返回 false
+- gRPC 新增 identity/gzip 压缩、grpc-accept-encoding 协商、unary/server-stream 拦截器链与 grpc_bidi_session 双向流
+- HTTP/2 新增优先级树与加权公平调度、服务端 push_resource/push_promise 及 request/response.push()
 - 添加屏幕选区 `tui::screen_selection` 与 `paint_selection()` / `selection_text()`：以帧缓冲单元格为坐标跨组件选取，行内尾随空白裁剪、宽字符续列跳过
 - `reconciler` 接入鼠标拖选：左键按下拖动即开始选区，`Ctrl+C` 复制并清空选区，其余按键、滚轮、窗口变化都会丢弃选区；`set_clipboard_writer()` 可接管复制目标
 - `components::composer` 提交时记录历史，单行编辑下 `Up`/`Down` 浏览提交历史（多行时仍由编辑器移动光标）
@@ -234,6 +258,9 @@
 
 ### 🔧 Improvements
 
+- HTTP/1.1 客户端修复 chunked 响应 CL 冲突、`Content-Length: 0` 流式完成、1xx 跳过、重定向、chunked CRLF/大小写与 async trailer readiness
+- HTTP/2 客户端新增 `http2_client`，支持 h2c Upgrade、TLS ALPN、HPACK、流控、trailers、GOAWAY/RST 与连接复用
+- WebSocket 客户端新增 `websocket_client`，支持 ws/wss、握手/子协议、MASK/分片/UTF-8/关闭码、ping/pong、permessage-deflate
 - HTTP 客户端 HTTPS 代理实现 CONNECT + TLS-in-TLS：向代理发送 CONNECT、校验 2xx，再通过 `tcp_client_base::upgrade_to_ssl()` 在已连接 socket 上完成目标 SNI/证书校验与握手，同一代理隧道按目标 origin 复用
 - HTTP 服务端 CONNECT 增加目标白名单、IPv6 authority-form 解析、双向 half-close 传播与 60s 空闲超时
 - DNS 缓存键大小写/尾点归一化，`clear_cache()` 加锁，仅负缓存 NXDOMAIN/NODATA 并优先使用 SOA MINIMUM
@@ -527,6 +554,8 @@
 
 ### 🐛 Bug Fixes
 
+- HTTP h2spec TLS ALPN 修复连续 HPACK dynamic table size update、TE 非 trailers 流错误、TLS WANT_READ 误判 EOF 与 HTTP/2 socket 读写并发
+- 修复 ICMP 审计中的 macOS/FreeBSD Traceroute 失效、Echo Reply 源地址/Code/Checksum 未校验、Time Exceeded Code 1 误作跳点、异步超时/取消/洪泛绕过与 payload 生命周期问题
 - DNS 压缩名称解码改为“指针必须指向更早偏移 + 根标签终止 + wire 长度 ≤255 + 保留标签拒绝”，并按 RDLENGTH 限制 RDATA 名称，修复越界/环/长链误拒
 - DNS 校验响应 opcode、保留 Z 位与 QDCOUNT；`is_success()` 纳入 EDNS 扩展 rcode，修复 BADVERS 被当作成功
 - HTTP `Transfer-Encoding` 与 `Content-Length` 并存一律 400；chunked 解析改为严格状态机，支持 Trailer，修复正文含 `0\r\n\r\n` 被截断/带 Trailer 挂起
@@ -859,6 +888,11 @@
 
 ### 🔧 Improvements
 
+- `dns_client` 深度重构为 per-operation 异步状态对象架构，`pending_entry` 基于 `weak_ptr` 管理生命周期
+- `dns_client` 添加 completion-token 异步 API：`async_query()` 六重载（回调/取消槽/模板令牌/`use_future`/`detached`/`use_awaitable`）
+- `dns_client` 添加 `cancellation_slot` 支持，可取消飞行中的 DNS 查询
+- 添加 `async_result<use_future_t, void(error_code, dns_query_result)>` 和 `future_handler<error_code, dns_query_result>` 特化
+- `drain_events()` 使用 CAS 替代无条件 store 调度 drain 任务，消除高并发下的低效重提交洪
 - `tcp_socket` 继承 `async_stream` 抽象接口，统一异步读写协议
 - `tcp_client` / `tcp_server` / `tcp_acceptor` 适配 `io_context` + `cancellation_slot` 异步模式
 - `http_client` / `http_server` / `http2_connection` / `websocket` / `reverse_proxy` 适配 `io_context` 事件驱动模型
@@ -931,14 +965,6 @@
 - 修复 `io_context::~io_context()` 在 `run_one()` 惰性启动 monitor 线程后未 join，导致 `~thread()` 对 joinable 线程调用 `terminate`
 - 修复 `ssl_stream::connect()` / `accept()` 中 `ERR_get_error` 双重消费错误队列，导致 `handle_ssl_error` 获取不到真实错误
 - 修复 `ssl_context` 在 Windows 上无法加载系统 CA 证书，导致 TLS 客户端证书验证失败（错误码 167772294 / `0xA000086`）
-
-### 🔧 Improvements
-
-- `dns_client` 深度重构为 per-operation 异步状态对象架构，`pending_entry` 基于 `weak_ptr` 管理生命周期
-- `dns_client` 添加 completion-token 异步 API：`async_query()` 六重载（回调/取消槽/模板令牌/`use_future`/`detached`/`use_awaitable`）
-- `dns_client` 添加 `cancellation_slot` 支持，可取消飞行中的 DNS 查询
-- 添加 `async_result<use_future_t, void(error_code, dns_query_result)>` 和 `future_handler<error_code, dns_query_result>` 特化
-- `drain_events()` 使用 CAS 替代无条件 store 调度 drain 任务，消除高并发下的低效重提交洪
 
 ## [1.0.0-beta] - 2026-05-18
 

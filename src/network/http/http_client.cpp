@@ -210,10 +210,21 @@ namespace {
                     if (semicolon != string::npos) {
                         size_str = size_str.head(semicolon);
                     }
+                    size_str = size_str.trim();
+                    if (size_str.empty()) {
+                        failed_ = true;
+                        return false;
+                    }
+                    for (const char c: size_str) {
+                        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) {
+                            failed_ = true;
+                            return false;
+                        }
+                    }
 
                     size_t chunk_size = 0;
                     try {
-                        chunk_size = hexadecimal::parse(size_str.trim()).value();
+                        chunk_size = hexadecimal::parse(size_str).value();
                     } catch (...) {
                         failed_ = true;
                         return false;
@@ -241,6 +252,10 @@ namespace {
                 } else if (state_ == state::data_crlf) {
                     if (buffer_.size() - offset_ < 2) {
                         break;
+                    }
+                    if (buffer_.view(offset_, 2) != "\r\n") {
+                        failed_ = true;
+                        return false;
                     }
                     offset_ += 2;
                     state_ = state::size_line;
@@ -1147,13 +1162,15 @@ http_client_response http_client::stream_once(const http_client_request& request
     const stream_timeout_guard timeout_guard(client_, config_.stream_idle_timeout);
 
     const auto aborted_by_caller = [handle] { return handle != nullptr && handle->is_aborted(); };
-    const auto emit = [&observer, handle](const string_view data) {
+    bool body_emitted = false;
+    const auto emit = [&observer, handle, &body_emitted](const string_view data) {
         if (handle != nullptr && handle->is_aborted()) {
             return false;
         }
         if (!observer.on_data) {
             return true;
         }
+        body_emitted = true;
         if (observer.on_data(data)) {
             return true;
         }
@@ -1267,13 +1284,39 @@ http_client_response http_client::stream_once(const http_client_request& request
     string pending = head.view(body_offset);
     head.clear();
 
+    uint16_t status_code = static_cast<uint16_t>(meta.status);
+    while (status_code >= 100 && status_code < 200 && status_code != 101) {
+        string next_head = move(pending);
+        size_t next_end = next_head.find(http_split2);
+        while (next_end == string::npos) {
+            const ssize_t n = receive_chunk(buffer.data(), buffer.size());
+            if (n <= 0) {
+                transport_failed = true;
+                client_.disconnect();
+                return response;
+            }
+            last_data_at = steady_clock::now();
+            raw_read += static_cast<uint64_t>(n);
+            next_head.append(buffer.data(), static_cast<size_t>(n));
+            next_end = next_head.find(http_split2);
+        }
+        http_client_response next_meta;
+        size_t next_body_offset = 0;
+        if (!parse_response_head(next_head.view(), next_meta, request.host, request.path, next_body_offset)) {
+            transport_failed = true;
+            client_.disconnect();
+            return response;
+        }
+        pending = next_head.view(next_body_offset);
+        meta = move(next_meta);
+        status_code = static_cast<uint16_t>(meta.status);
+    }
+
     if (observer.on_headers) {
         observer.on_headers(meta);
     }
 
-    const auto status_code = static_cast<uint16_t>(meta.status);
-    bool complete = request.method.is_head() || status_code == 204 || status_code == 304 ||
-                    (status_code >= 100 && status_code < 200);
+    bool complete = request.method.is_head() || status_code == 204 || status_code == 304 || status_code == 101;
     bool aborted = false;
 
     if (!complete && meta.chunked) {
@@ -1326,10 +1369,13 @@ http_client_response http_client::stream_once(const http_client_request& request
             raw_read += static_cast<uint64_t>(n);
             decoder.push(string_view(buffer.data(), static_cast<size_t>(n)));
         }
-    } else if (!complete && meta.content_length > 0) {
+    } else if (!complete && meta.has_content_length) {
         uint64_t remaining = meta.content_length;
+        if (remaining == 0) {
+            complete = true;
+        }
 
-        while (true) {
+        while (remaining > 0) {
             if (!pending.empty()) {
                 const size_t take = min<size_t>(pending.size(), static_cast<size_t>(remaining));
                 if (take > 0) {
@@ -1432,7 +1478,7 @@ http_client_response http_client::stream_once(const http_client_request& request
 
     update_cookies(response.cookies, req_url);
 
-    if (!aborted && !transport_failed && raw_read == 0 && config_.follow_redirects &&
+    if (!aborted && !transport_failed && !body_emitted && config_.follow_redirects &&
         is_followable_redirect(response.status) && redirect_count < config_.max_redirects) {
         optional<http_client_request> follow_up = build_redirect_request(request, response, move(req_url));
         if (follow_up) {
@@ -1987,7 +2033,7 @@ http_client::raw_response http_client::read_raw_response(const bool head) {
                     NEFORCE_REPORT_EXCEPTION(e);
                 }
             } else if (name.compare_ignore_case("transfer-encoding") == 0) {
-                chunked = value.contains("chunked");
+                chunked = http_header_list_contains(value, "chunked");
             } else if (name.compare_ignore_case("connection") == 0) {
                 close_after = string(value).lowercase().contains("close");
             }
@@ -2016,9 +2062,18 @@ http_client::raw_response http_client::read_raw_response(const bool head) {
                 if (semicolon != string_view::npos) {
                     line = line.head(semicolon);
                 }
+                line = line.trim();
+                if (line.empty()) {
+                    return false;
+                }
+                for (const char c: line) {
+                    if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) {
+                        return false;
+                    }
+                }
                 size_t size = 0;
                 try {
-                    size = hexadecimal::parse(line.trim()).value();
+                    size = hexadecimal::parse(line).value();
                     // NOLINTNEXTLINE(bugprone-empty-catch)
                 } catch (const exception&) {
                     return false;
@@ -2034,6 +2089,9 @@ http_client::raw_response http_client::read_raw_response(const bool head) {
                     return data.find(http_split2, body_pos) != string::npos;
                 }
                 if (size > data.size() - body_pos || data.size() - body_pos - size < 2) {
+                    return false;
+                }
+                if (data.compare(body_pos + size, 2, http_split) != 0) {
                     return false;
                 }
                 body_pos += size + 2;

@@ -6,6 +6,7 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #include <exception>
 #include "crash_dump_native.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -16,11 +17,15 @@
 #    include <stringapiset.h>
 #    include <errhandlingapi.h>
 #    include <timezoneapi.h>
-#    include <verrsrc.h>
 #    include <windef.h>
+#    include <winnt.h>
+#    include <winver.h>
 #    include <DbgHelp.h>
 #    ifdef NEFORCE_COMPILER_MSVC
 #        include <intrin.h>
+#    endif
+#    ifndef NEFORCE_COMPILER_MINGW
+#        include <windows.h>
 #    endif
 #    ifdef exception_code
 #        undef exception_code
@@ -36,16 +41,20 @@
 #    endif
 #    include <unistd.h>
 #endif
+#ifdef NEFORCE_COMPILER_MINGW
+NEFORCE_ALWAYS_INLINE_INLINE void* _ReturnAddress() noexcept { return __builtin_return_address(0); }
+#endif
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    constexpr size_t directory_capacity = 2048;
-    constexpr size_t prefix_capacity = 96;
-    constexpr size_t summary_capacity = 1024;
-    constexpr size_t detail_capacity = 256;
-    constexpr size_t default_max_segments = 2048;
-    constexpr uint64_t default_max_segment_bytes = 512ULL * 1024ULL * 1024ULL;
-    constexpr uint64_t default_max_file_bytes = 2ULL * 1024ULL * 1024ULL * 1024ULL;
+    constexpr auto directory_capacity = 2_KB;
+    constexpr auto prefix_capacity = 96_B;
+    constexpr auto summary_capacity = 1_KB;
+    constexpr auto detail_capacity = 256_B;
+    constexpr auto default_max_segments = 2_KB;
+    constexpr auto default_max_segment_bytes = 512_MB;
+    constexpr auto default_max_file_bytes = 2_GB;
+    constexpr auto alternate_stack_bytes = 64_KB;
 
     using inner::native_dump_path_capacity;
     using inner::native_dump_request;
@@ -58,9 +67,9 @@ namespace {
         const char* directory{nullptr};
         const char* prefix{nullptr};
         bool include_memory{false};
-        uint32_t max_segments{static_cast<uint32_t>(default_max_segments)};
-        uint64_t max_segment_bytes{default_max_segment_bytes};
-        uint64_t max_file_bytes{default_max_file_bytes};
+        uint32_t max_segments{default_max_segments.bytes32()};
+        uint64_t max_segment_bytes{default_max_segment_bytes.bytes()};
+        uint64_t max_file_bytes{default_max_file_bytes.bytes()};
         bool kernel_core_fallback{true};
         int64_t utc_offset_seconds{0};
         crash_dump::callback callback{nullptr};
@@ -68,12 +77,12 @@ namespace {
     };
 
     struct published_state {
-        char directory[directory_capacity]{};
-        char prefix[prefix_capacity]{};
+        char directory[directory_capacity.bytes()]{};
+        char prefix[prefix_capacity.bytes()]{};
         bool include_memory{false};
-        uint32_t max_segments{static_cast<uint32_t>(default_max_segments)};
-        uint64_t max_segment_bytes{default_max_segment_bytes};
-        uint64_t max_file_bytes{default_max_file_bytes};
+        uint32_t max_segments{default_max_segments.bytes32()};
+        uint64_t max_segment_bytes{default_max_segment_bytes.bytes()};
+        uint64_t max_file_bytes{default_max_file_bytes.bytes()};
         bool kernel_core_fallback{true};
         int64_t utc_offset_seconds{0};
         crash_dump::callback callback{nullptr};
@@ -83,7 +92,7 @@ namespace {
     published_state g_published{};
     atomic<bool> g_installed{false};
     atomic<bool> g_in_crash{false};
-    char g_summary[summary_capacity]{};
+    char g_summary[summary_capacity.bytes()]{};
 
     terminate_handler g_previous_terminate_handler{nullptr};
     terminate_handler g_previous_neforce_terminate_handler{nullptr};
@@ -97,7 +106,7 @@ namespace {
     constexpr size_t fatal_signal_count = sizeof(fatal_signals) / sizeof(fatal_signals[0]);
     struct ::sigaction g_previous_actions[fatal_signal_count]{};
     bool g_signal_installed{false};
-    alignas(16) char g_alternate_stack[64 * 1024]{};
+    alignas(16) char g_alternate_stack[alternate_stack_bytes.bytes()]{};
 #endif
 
     mutex& install_mutex() noexcept {
@@ -420,7 +429,7 @@ namespace {
 #endif
         }
 
-        char inner[detail_capacity]{};
+        char inner[detail_capacity.bytes()]{};
         try {
             const auto current = current_exception();
             if (current) {
@@ -443,7 +452,7 @@ namespace {
         ::RtlCaptureContext(&win_context);
         ::EXCEPTION_RECORD record{};
         record.ExceptionCode = 0xE0004E46U;
-        record.ExceptionAddress = static_cast<void*>(::_ReturnAddress());
+        record.ExceptionAddress = ::_ReturnAddress();
         ::EXCEPTION_POINTERS pointers{};
         pointers.ExceptionRecord = &record;
         pointers.ContextRecord = &win_context;
@@ -806,7 +815,7 @@ void crash_dump::uninstall_handlers() noexcept {
 bool crash_dump::handlers_installed() noexcept { return g_installed.load(memory_order_acquire); }
 
 crash_dump::result crash_dump::write(const crash_dump::options& options) noexcept {
-    thread_local char prefix_buffer[prefix_capacity]{};
+    thread_local char prefix_buffer[prefix_capacity.bytes()]{};
 
     crash_dump::result busy{};
     busy.format = crash_dump::native_format();

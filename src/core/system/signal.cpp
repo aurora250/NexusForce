@@ -12,7 +12,9 @@
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <windef.h>
 #    include <WinBase.h>
-#    include <consoleapi2.h>
+#    ifndef NEFORCE_COMPILER_MINGW
+#        include <consoleapi2.h>
+#    endif
 #    include <processthreadsapi.h>
 #endif
 #ifdef NEFORCE_PLATFORM_POSIX

@@ -4,6 +4,7 @@
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
+#include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
@@ -273,7 +274,31 @@ namespace {
         rdata.push_back(3);
         rdata.push_back(15);
         rdata.insert(rdata.end(), public_key.begin(), public_key.end());
-        result.dnskey_rdata = _NEFORCE move(rdata);
+        result.dnskey_rdata = move(rdata);
+        return result;
+    }
+
+    test_key make_ed448_key() {
+        test_key result;
+        result.algorithm = 16;
+        result.key = EVP_PKEY_Q_keygen(nullptr, nullptr, "ED448");
+        if (result.key == nullptr) {
+            return result;
+        }
+        size_t length = 0;
+        if (EVP_PKEY_get_raw_public_key(result.key, nullptr, &length) != 1 || length != 57) {
+            return result;
+        }
+        byte_vector public_key(length);
+        if (EVP_PKEY_get_raw_public_key(result.key, public_key.data(), &length) != 1) {
+            return result;
+        }
+        byte_vector rdata;
+        put_u16(rdata, 257);
+        rdata.push_back(3);
+        rdata.push_back(16);
+        rdata.insert(rdata.end(), public_key.begin(), public_key.end());
+        result.dnskey_rdata = move(rdata);
         return result;
     }
 
@@ -492,6 +517,27 @@ namespace {
         record.ttl = seconds{3600};
         record.rdata = rdata;
         return record;
+    }
+
+    dns_record make_dnskey_with_flags(const string& owner, const test_key& key, const uint16_t flags) {
+        byte_vector rdata = key.dnskey_rdata;
+        if (rdata.size() >= 2) {
+            rdata[0] = static_cast<byte_t>(flags >> 8);
+            rdata[1] = static_cast<byte_t>(flags & 0xFF);
+        }
+        return make_record(owner, dns_record::DNSKEY, rdata);
+    }
+
+    dns_record make_key_with_tag(const test_key& original, const uint16_t desired_tag) {
+        for (uint32_t attempt = 0; attempt < 300000; ++attempt) {
+            byte_vector candidate = original.dnskey_rdata;
+            candidate[candidate.size() - 1] = static_cast<byte_t>(attempt & 0xFF);
+            candidate[candidate.size() - 2] = static_cast<byte_t>((attempt >> 8) & 0xFF);
+            if (reference_key_tag(candidate) == desired_tag) {
+                return make_record("", dns_record::DNSKEY, candidate);
+            }
+        }
+        return {};
     }
 
     byte_vector make_type_bitmap(const vector<uint16_t>& types) {
@@ -831,10 +877,43 @@ TEST(DnssecAlgorithms, VerifiesAdditionalSupportedAlgorithms) {
     EXPECT_TRUE(dnssec_validator::is_supported_algorithm(13));
     EXPECT_TRUE(dnssec_validator::is_supported_algorithm(14));
     EXPECT_TRUE(dnssec_validator::is_supported_algorithm(15));
+    EXPECT_TRUE(dnssec_validator::is_supported_algorithm(16));
     EXPECT_FALSE(dnssec_validator::is_supported_algorithm(1));
     EXPECT_FALSE(dnssec_validator::is_supported_algorithm(3));
     EXPECT_FALSE(dnssec_validator::is_supported_algorithm(12));
     EXPECT_FALSE(dnssec_validator::is_supported_algorithm(99));
+}
+
+TEST(DnssecAlgorithms, VerifiesEd448) {
+    const test_key ed448 = make_ed448_key();
+    ASSERT_TRUE(ed448.valid());
+    ASSERT_EQ(ed448.dnskey_rdata.size(), 61u);
+    expect_algorithm_verifies(ed448);
+}
+
+TEST(DnssecAlgorithms, RejectsInvalidEd448Signatures) {
+    const test_key key = make_ed448_key();
+    ASSERT_TRUE(key.valid());
+    const test_key wrong = make_ed448_key();
+    ASSERT_TRUE(wrong.valid());
+
+    const vector<byte_vector> rdatas = {{192, 0, 2, 16}};
+    vector<dns_record> rrset;
+    for (const auto& rdata: rdatas) {
+        rrset.push_back(make_record("www.example.com", dns_record::A, rdata));
+    }
+    const dns_record rrsig =
+            make_rrsig_for("www.example.com", "example.com", key, dns_record::A, dns_class::internet, rdatas, 3);
+    const dns_record dnskey = make_dnskey_record("example.com", key);
+    const dns_record wrong_dnskey = make_dnskey_record("example.com", wrong);
+    string error;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, rrsig, wrong_dnskey, test_now, &error));
+    EXPECT_FALSE(error.empty());
+
+    dns_record tampered = rrsig;
+    tampered.rdata.back() ^= 0x01;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, tampered, dnskey, test_now, &error));
+    EXPECT_FALSE(error.empty());
 }
 
 TEST(DnssecRrsig, RejectsTamperedDataAndWrongKey) {
@@ -1267,4 +1346,207 @@ TEST(DnssecDenial, ReportsInsecureWhenDenialRecordsAreMissing) {
     EXPECT_FALSE(nodata_result.secure);
     EXPECT_FALSE(nodata_result.bogus);
     EXPECT_EQ(nodata_result.reason, "insecure");
+}
+
+TEST(DnssecTrustAnchorStore, AcceptsDsAndDnskeyAnchors) {
+    const test_key key = make_rsa_key(8);
+    ASSERT_TRUE(key.valid());
+    dns_trust_anchor_store ds_store(seconds{1000}, {make_ds_record("", key)});
+    ASSERT_EQ(ds_store.anchors().size(), 1u);
+    EXPECT_EQ(ds_store.anchors().front().type, dns_record::DS);
+    EXPECT_EQ(ds_store.state_for(key.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
+
+    dns_trust_anchor_store dnskey_store(seconds{1000}, {make_dnskey_record("", key)});
+    ASSERT_EQ(dnskey_store.anchors().size(), 1u);
+    EXPECT_EQ(dnskey_store.anchors().front().type, dns_record::DNSKEY);
+    EXPECT_EQ(dnskey_store.state_for(key.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
+}
+
+TEST(DnssecTrustAnchorStore, AddsKeyAfterContinuousHoldDown) {
+    const test_key anchor = make_rsa_key(8);
+    const test_key candidate = make_rsa_key(8);
+    ASSERT_TRUE(anchor.valid());
+    ASSERT_TRUE(candidate.valid());
+    dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
+    const vector<dns_record> rrset = {make_dnskey_with_flags("", anchor, 257),
+                                      make_dnskey_with_flags("", candidate, 257)};
+
+    EXPECT_EQ(store.observe(rrset, 100).size(), 1u);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::add_pending);
+    EXPECT_EQ(store.observe(rrset, 1099).size(), 1u);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::add_pending);
+
+    const auto anchors = store.observe(rrset, 1100);
+    EXPECT_EQ(anchors.size(), 2u);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
+}
+
+TEST(DnssecTrustAnchorStore, ResetsPendingKeyWhenObservationGaps) {
+    const test_key anchor = make_rsa_key(8);
+    const test_key candidate = make_rsa_key(8);
+    ASSERT_TRUE(anchor.valid());
+    ASSERT_TRUE(candidate.valid());
+    dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
+    const vector<dns_record> with_candidate = {make_dnskey_with_flags("", anchor, 257),
+                                               make_dnskey_with_flags("", candidate, 257)};
+    const vector<dns_record> anchor_only = {make_dnskey_with_flags("", anchor, 257)};
+
+    store.observe(with_candidate, 100);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::add_pending);
+    store.observe(anchor_only, 200);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::removed);
+
+    store.observe(with_candidate, 300);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::add_pending);
+    store.observe(with_candidate, 1299);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::add_pending);
+    store.observe(with_candidate, 1300);
+    EXPECT_EQ(store.state_for(candidate.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
+}
+
+TEST(DnssecTrustAnchorStore, RemovesRevokedAnchorAfterHoldDown) {
+    const test_key anchor = make_rsa_key(8);
+    ASSERT_TRUE(anchor.valid());
+    dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
+    const vector<dns_record> revoked = {make_dnskey_with_flags("", anchor, 257 | 0x0080)};
+
+    EXPECT_TRUE(store.observe(revoked, 1000).empty());
+    EXPECT_EQ(store.state_for(anchor.tag(), 8), dns_trust_anchor_store::anchor_state::remove_pending);
+    EXPECT_TRUE(store.observe(revoked, 1999).empty());
+    EXPECT_EQ(store.state_for(anchor.tag(), 8), dns_trust_anchor_store::anchor_state::remove_pending);
+    EXPECT_TRUE(store.observe(revoked, 2000).empty());
+    EXPECT_EQ(store.state_for(anchor.tag(), 8), dns_trust_anchor_store::anchor_state::removed);
+}
+
+TEST(DnssecTrustAnchorStore, RejectsContradictoryAndRevokedUnknownKeys) {
+    const test_key anchor = make_rsa_key(8);
+    ASSERT_TRUE(anchor.valid());
+    dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
+
+    const dns_record fake = make_key_with_tag(anchor, anchor.tag());
+    ASSERT_FALSE(fake.rdata.empty());
+    store.observe({make_dnskey_with_flags("", anchor, 257), fake}, 100);
+    EXPECT_EQ(store.anchors().size(), 1u);
+    EXPECT_EQ(store.state_for(anchor.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
+
+    store.observe({fake}, 5000);
+    EXPECT_EQ(store.anchors().size(), 1u);
+    EXPECT_EQ(store.state_for(anchor.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
+
+    const test_key unknown = make_rsa_key(8);
+    ASSERT_TRUE(unknown.valid());
+    store.observe({make_dnskey_with_flags("", anchor, 257), make_dnskey_with_flags("", unknown, 257 | 0x0080)}, 5000);
+    EXPECT_EQ(store.anchors().size(), 1u);
+}
+
+TEST(DnssecNegativeCache, ReusesValidatedNsecNodata) {
+    chain_environment env;
+    build_chain(env, {});
+    ASSERT_TRUE(env.example_key.valid());
+    const dns_record nsec = make_nsec_record("host.example.com", "zzz.example.com", {28, 46, 47});
+    const dns_record nsec_sig = make_rrsig_for("host.example.com", "example.com", env.example_key, dns_record::NSEC,
+                                               dns_class::internet, {nsec.rdata}, 3);
+    dnssec_validator validator(make_fetch(env), {make_ds_record("", env.root_key)});
+    const auto first =
+            validator.validate(make_denial_result({nsec, nsec_sig}, false), "host.example.com", dns_record::A);
+    ASSERT_TRUE(first.secure);
+
+    dns_query_result cached_response;
+    const auto second = validator.validate(cached_response, "host.example.com", dns_record::A);
+    EXPECT_TRUE(second.secure);
+    EXPECT_FALSE(second.bogus);
+
+    const auto other_type = validator.validate(cached_response, "host.example.com", dns_record::AAAA);
+    EXPECT_FALSE(other_type.secure);
+    EXPECT_FALSE(other_type.bogus);
+
+    const auto absent_type = validator.validate(cached_response, "host.example.com", dns_record::MX);
+    EXPECT_TRUE(absent_type.secure);
+    EXPECT_FALSE(absent_type.bogus);
+}
+
+TEST(DnssecNegativeCache, ReusesValidatedNsecNxdomain) {
+    chain_environment env;
+    build_chain(env, {});
+    ASSERT_TRUE(env.example_key.valid());
+    const dns_record cover = make_nsec_record("a.example.com", "z.example.com", {46, 47});
+    const dns_record cover_sig = make_rrsig_for("a.example.com", "example.com", env.example_key, dns_record::NSEC,
+                                                dns_class::internet, {cover.rdata}, 3);
+    const dns_record wildcard = make_nsec_record("example.com", "a.example.com", {2, 6, 46, 47, 48});
+    const dns_record wildcard_sig = make_rrsig_for("example.com", "example.com", env.example_key, dns_record::NSEC,
+                                                   dns_class::internet, {wildcard.rdata}, 2);
+    dnssec_validator validator(make_fetch(env), {make_ds_record("", env.root_key)});
+    const auto first = validator.validate(make_denial_result({cover, cover_sig, wildcard, wildcard_sig}, true),
+                                          "missing.example.com", dns_record::A);
+    ASSERT_TRUE(first.secure);
+
+    dns_query_result cached_response;
+    cached_response.response_code = dns_response::name_error;
+    const auto second = validator.validate(cached_response, "missing.example.com", dns_record::A);
+    EXPECT_TRUE(second.secure);
+    EXPECT_FALSE(second.bogus);
+
+    dns_query_result aggressive_response;
+    aggressive_response.response_code = dns_response::name_error;
+    const auto aggressive = validator.validate(aggressive_response, "other.example.com", dns_record::A);
+    EXPECT_TRUE(aggressive.secure);
+    EXPECT_FALSE(aggressive.bogus);
+}
+
+TEST(DnssecNegativeCache, ReusesValidatedNsec3Nodata) {
+    chain_environment env;
+    build_chain(env, {});
+    ASSERT_TRUE(env.example_key.valid());
+    const byte_vector salt;
+    const auto owner_hash = nsec3_hash_value("host.example.com", salt, 0);
+    const string owner = nsec3_label(owner_hash) + ".example.com";
+    const dns_record nsec3 =
+            make_nsec3_record(owner, 0, 0, salt, nsec3_hash_value("zzz.example.com", salt, 0), {28, 46, 50});
+    const dns_record nsec3_sig =
+            make_rrsig_for(owner, "example.com", env.example_key, nsec3_type, dns_class::internet, {nsec3.rdata}, 3);
+    dnssec_validator validator(make_fetch(env), {make_ds_record("", env.root_key)});
+    const auto first =
+            validator.validate(make_denial_result({nsec3, nsec3_sig}, false), "host.example.com", dns_record::A);
+    ASSERT_TRUE(first.secure);
+
+    dns_query_result cached_response;
+    const auto second = validator.validate(cached_response, "host.example.com", dns_record::A);
+    EXPECT_TRUE(second.secure);
+    EXPECT_FALSE(second.bogus);
+}
+
+TEST(DnssecNegativeCache, ReusesValidatedNsec3NxdomainAggressively) {
+    chain_environment env;
+    build_chain(env, {});
+    ASSERT_TRUE(env.example_key.valid());
+    dnssec_validator validator(make_fetch(env), {make_ds_record("", env.root_key)});
+    const auto first = validator.validate(make_denial_result(make_nsec3_nxdomain_records(env, 0), true),
+                                          "missing.example.com", dns_record::A);
+    ASSERT_TRUE(first.secure);
+
+    dns_query_result cached_response;
+    cached_response.response_code = dns_response::name_error;
+    const auto second = validator.validate(cached_response, "other.example.com", dns_record::A);
+    EXPECT_TRUE(second.secure);
+    EXPECT_FALSE(second.bogus);
+}
+
+TEST(DnssecNegativeCache, ExpiresCachedDenial) {
+    chain_environment env;
+    build_chain(env, {});
+    ASSERT_TRUE(env.example_key.valid());
+    dns_record nsec = make_nsec_record("host.example.com", "zzz.example.com", {28, 46, 47});
+    nsec.ttl = seconds{0};
+    const dns_record nsec_sig = make_rrsig_for("host.example.com", "example.com", env.example_key, dns_record::NSEC,
+                                               dns_class::internet, {nsec.rdata}, 3);
+    dnssec_validator validator(make_fetch(env), {make_ds_record("", env.root_key)});
+    const auto first =
+            validator.validate(make_denial_result({nsec, nsec_sig}, false), "host.example.com", dns_record::A);
+    ASSERT_TRUE(first.secure);
+
+    dns_query_result cached_response;
+    const auto second = validator.validate(cached_response, "host.example.com", dns_record::A);
+    EXPECT_FALSE(second.secure);
+    EXPECT_FALSE(second.bogus);
+    EXPECT_EQ(second.reason, "insecure");
 }

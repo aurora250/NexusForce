@@ -82,7 +82,7 @@ namespace {
 
     bool is_id_char(const char character) noexcept {
         const auto value = static_cast<byte_t>(character);
-        return is_digit_or_alpha(character) || value == '_' || value >= 0x80;
+        return is_alpha_or_digit(character) || value == '_' || value >= 0x80;
     }
 
     bool is_arrow_char(const char character) noexcept {
@@ -95,8 +95,6 @@ namespace {
         }
         return position;
     }
-
-    string trim_copy(const string_view text) { return string(text.trim()); }
 
     string_view strip_comment(const string_view line) noexcept {
         const size_t marker = line.find("%%");
@@ -201,7 +199,7 @@ namespace {
     }
 
     bool is_directive_line(const string_view text) noexcept {
-        constexpr string_view directives[] = {
+        static constexpr string_view directives[] = {
                 "subgraph", "end",       "classDef", "class",    "style",   "linkStyle",
                 "click",    "direction", "accTitle", "accDescr", "section",
         };
@@ -263,7 +261,7 @@ namespace {
         return 0;
     }
 
-    const char* directions_glyph(const edge_style style, const uint8_t mask) noexcept {
+    string_view directions_glyph(const edge_style style, const uint8_t mask) noexcept {
         if (style == edge_style::thick) {
             switch (mask) {
                 case DIR_UP | DIR_DOWN:
@@ -324,7 +322,7 @@ namespace {
             case DIR_UP | DIR_DOWN | DIR_LEFT | DIR_RIGHT:
                 return "┼";
             default:
-                return nullptr;
+                return "";
         }
     }
 
@@ -423,8 +421,8 @@ namespace {
             if (existing == 0 && cell.glyph != " ") {
                 return;
             }
-            const char* glyph = directions_glyph(style, static_cast<uint8_t>(existing | mask));
-            if (glyph == nullptr) {
+            const string_view glyph = directions_glyph(style, static_cast<uint8_t>(existing | mask));
+            if (glyph.empty()) {
                 return;
             }
             cell.glyph = glyph;
@@ -948,11 +946,11 @@ namespace {
 
         void finish(mermaid_art& art) const {
             size_t first = 0;
-            while (first < lines_.size() && trim_copy(lines_[first].view()).empty()) {
+            while (first < lines_.size() && lines_[first].view().trim().empty()) {
                 ++first;
             }
             size_t last = lines_.size();
-            while (last > first && trim_copy(lines_[last - 1].view()).empty()) {
+            while (last > first && lines_[last - 1].view().trim().empty()) {
                 --last;
             }
             if (first >= last) {
@@ -2567,13 +2565,13 @@ namespace {
         if (css != string_view::npos) {
             label = string(label.view().substr(0, css));
         }
-        label = trim_copy(label.view());
+        label = label.trim();
 
         struct wrapper_info {
             const string_view open;
             const string_view close;
         };
-        constexpr wrapper_info wrappers[] = {
+        static constexpr wrapper_info wrappers[] = {
                 {"((", "))"}, {"{{", "}}"}, {"))", "(("}, {"[", "]"}, {"(", ")"}, {")", "("},
         };
 
@@ -2587,18 +2585,18 @@ namespace {
             if (label.size() < open_position + open.size() + close.size()) {
                 continue;
             }
-            const string prefix = trim_copy(label.view().substr(0, open_position));
+            const string prefix = label.view(0, open_position).trim();
             if (!prefix.empty() && prefix.view().contains(' ')) {
                 continue;
             }
-            const string inner = trim_copy(label.view().substr(
-                    open_position + open.size(), label.size() - open_position - open.size() - close.size()));
+            const string inner = label.view(
+                    open_position + open.size(), label.size() - open_position - open.size() - close.size()).trim();
             if (!inner.empty()) {
                 label = inner;
                 break;
             }
         }
-        return trim_copy(label.view());
+        return label.trim();
     }
 
     bool build_mindmap(const mermaid_document& document, const header_info& header, mindmap_data& data) {
@@ -3706,7 +3704,7 @@ namespace {
                 if (close == string_view::npos) {
                     return false;
                 }
-                result.label = trim_copy(text.substr(position + 2, close - position - 2));
+                result.label = text.view(position + 2, close - position - 2).trim();
                 result.shape = node_shape::circle;
                 result.explicit_declaration = true;
                 position = close + 2;
@@ -3715,7 +3713,7 @@ namespace {
                 if (close == string_view::npos) {
                     return false;
                 }
-                result.label = trim_copy(text.substr(position + 1, close - position - 1));
+                result.label = text.view(position + 1, close - position - 1).trim();
                 result.shape = node_shape::rounded;
                 result.explicit_declaration = true;
                 position = close + 1;
@@ -3725,7 +3723,7 @@ namespace {
             if (close == string_view::npos) {
                 return false;
             }
-            result.label = trim_copy(text.substr(position + 1, close - position - 1));
+            result.label = text.view(position + 1, close - position - 1).trim();
             result.shape = node_shape::rectangle;
             result.explicit_declaration = true;
             position = close + 1;
@@ -3734,7 +3732,7 @@ namespace {
             if (close == string_view::npos) {
                 return false;
             }
-            result.label = trim_copy(text.substr(position + 1, close - position - 1));
+            result.label = text.view(position + 1, close - position - 1).trim();
             result.shape = node_shape::diamond;
             result.explicit_declaration = true;
             position = close + 1;
@@ -3789,7 +3787,7 @@ namespace {
                         --label_end;
                     }
                     if (label_end > label_begin) {
-                        label = trim_copy(text.substr(label_begin, label_end - label_begin));
+                        label = text.view(label_begin, label_end - label_begin);
                         style = classify_edge_style(tail);
                         arrow = tail_head;
                         position = tail_end;
@@ -3799,7 +3797,7 @@ namespace {
                             if (close == string_view::npos) {
                                 return false;
                             }
-                            const string post = trim_copy(text.substr(after + 1, close - after - 1));
+                            const string post = text.view(after + 1, close - after - 1).trim();
                             if (!post.empty()) {
                                 label = post;
                             }
@@ -3819,7 +3817,7 @@ namespace {
             if (close == string_view::npos) {
                 return false;
             }
-            label = trim_copy(text.substr(after + 1, close - after - 1));
+            label = text.view(after + 1, close - after - 1).trim();
             position = close + 1;
         }
         return true;
@@ -4436,7 +4434,7 @@ namespace {
             rest = rest.substr(close + 1).trim();
             string id = label;
             if (matches_keyword(rest, "as")) {
-                id = trim_copy(rest.substr(2));
+                id = rest.view(2).trim();
             }
             if (!id.empty()) {
                 ensure_node(graph, id.view(), label.view(), node_shape::rectangle, true);
@@ -4446,8 +4444,8 @@ namespace {
 
         const size_t as_position = rest.find(" as ");
         if (as_position != string_view::npos) {
-            const string id = trim_copy(rest.substr(0, as_position));
-            const string alias = trim_copy(rest.substr(as_position + 4));
+            const string id = rest.view(0, as_position).trim();
+            const string alias = rest.view(as_position + 4).trim();
             if (!id.empty()) {
                 const string_view display = alias.empty() ? id.view() : alias.view();
                 ensure_node(graph, id.view(), display, node_shape::rectangle, true);
@@ -4660,7 +4658,7 @@ namespace {
         string message_body;
         if (colon != string_view::npos) {
             receiver = right.substr(0, colon).trim();
-            message_body = trim_copy(right.substr(colon + 1));
+            message_body = right.view(colon + 1).trim();
         }
         while (!receiver.empty() && (receiver.front() == '+' || receiver.front() == '-')) {
             receiver.remove_prefix(1);
@@ -4696,9 +4694,9 @@ namespace {
         const string_view trimmed = text.trim();
         const size_t colon = trimmed.find(':');
         if (colon != string_view::npos) {
-            body = trim_copy(trimmed.substr(colon + 1));
+            body = trimmed.view(colon + 1).trim();
         } else {
-            body = trim_copy(trimmed.substr(4));
+            body = trimmed.view(4).trim();
         }
         return true;
     }
@@ -4707,7 +4705,7 @@ namespace {
         if (text == "end" || text.starts_with("}") || text == "--") {
             return true;
         }
-        constexpr string_view directives[] = {
+        static constexpr string_view directives[] = {
                 "autonumber", "activate", "deactivate", "loop", "alt", "else",   "opt",     "par", "and",
                 "critical",   "option",   "break",      "rect", "box", "create", "destroy", "end",
         };

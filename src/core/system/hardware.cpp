@@ -10,6 +10,9 @@
 #    include <WinUser.h>
 #    include <winreg.h>
 #    include <SetupAPI.h>
+#    ifdef NEFORCE_ARCH_X86
+#        include <intrin.h>
+#    endif
 #endif
 #if defined(NEFORCE_PLATFORM_POSIX) && defined(NEFORCE_ARCH_X86)
 #    include <cpuid.h>
@@ -153,8 +156,15 @@ namespace {
 
     void fill_cpu_cpuid(sysinfo::cpu_info& cpu) {
 #if defined(NEFORCE_PLATFORM_WINDOWS) && defined(NEFORCE_ARCH_X86)
+#    ifdef NEFORCE_COMPILER_MINGW
+        unsigned int registers[4] = {};
+        if (::__get_cpuid(1, &registers[0], &registers[1], &registers[2], &registers[3]) == 0) {
+            return;
+        }
+#    else
         int registers[4] = {};
         ::__cpuid(registers, 1);
+#    endif
 #elif defined(NEFORCE_PLATFORM_POSIX) && defined(NEFORCE_ARCH_X86)
         unsigned int registers[4] = {};
         if (::__get_cpuid(1, &registers[0], &registers[1], &registers[2], &registers[3]) == 0) {
@@ -183,10 +193,19 @@ namespace {
 
     void fill_cpu_instructions(sysinfo::cpu_info& cpu) {
 #if defined(NEFORCE_PLATFORM_WINDOWS) && defined(NEFORCE_ARCH_X86)
+#    ifdef NEFORCE_COMPILER_MINGW
+        unsigned int leaf1[4] = {};
+        unsigned int leaf7[4] = {};
+        if (::__get_cpuid(1, &leaf1[0], &leaf1[1], &leaf1[2], &leaf1[3]) == 0 ||
+            ::__get_cpuid_count(7, 0, &leaf7[0], &leaf7[1], &leaf7[2], &leaf7[3]) == 0) {
+            return;
+        }
+#    else
         int leaf1[4] = {};
         int leaf7[4] = {};
         ::__cpuid(leaf1, 1);
         ::__cpuidex(leaf7, 7, 0);
+#    endif
 #elif (defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)) && defined(NEFORCE_ARCH_X86)
         unsigned int leaf1[4] = {};
         unsigned int leaf7[4] = {};
@@ -297,12 +316,14 @@ namespace {
     };
 
     bool load_smbios(smbios_data& data) {
-        const ::DWORD size = ::GetSystemFirmwareTable('RSMB', 0, nullptr, 0);
+        constexpr ::DWORD dw = static_cast<::DWORD>('R') | static_cast<::DWORD>('S' << 8) |
+                               static_cast<::DWORD>('M' << 16) | static_cast<::DWORD>('B' << 24);
+        const ::DWORD size = ::GetSystemFirmwareTable(dw, 0, nullptr, 0);
         if (size < 16) {
             return false;
         }
         data.bytes.resize(size);
-        if (::GetSystemFirmwareTable('RSMB', 0, data.bytes.data(), size) != size) {
+        if (::GetSystemFirmwareTable(dw, 0, data.bytes.data(), size) != size) {
             data.bytes.clear();
             return false;
         }
@@ -498,7 +519,11 @@ namespace {
             while (cursor + sizeof(::SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX) <= end) {
                 auto* info = reinterpret_cast<::SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX*>(cursor);
                 if (info->Relationship == ::RelationProcessorCore) {
+#    if defined(NTDDI_WIN10) && (NTDDI_VERSION >= NTDDI_WIN10) && !defined(NEFORCE_COMPILER_MINGW)
                     const uint8_t efficiency = info->Processor.EfficiencyClass;
+#    else
+                    const uint8_t efficiency = 0;
+#    endif
                     bool found = false;
                     for (auto& entry: classes) {
                         if (entry.first == efficiency) {
@@ -1686,6 +1711,7 @@ namespace {
             }
         }
 
+        // TODO: use byte_size instead
         cpu.l1_kib = static_cast<uint32_t>(sysctl_u64_of("hw.l1icachesize") / 1024ULL);
         cpu.l2_kib = static_cast<uint32_t>(sysctl_u64_of("hw.l2cachesize") / 1024ULL);
         cpu.l3_kib = static_cast<uint32_t>(sysctl_u64_of("hw.l3cachesize") / 1024ULL);

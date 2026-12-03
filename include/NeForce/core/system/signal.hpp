@@ -18,11 +18,12 @@
 #    include "NeForce/core/config/windef.hpp"
 #    include <minwindef.h>
 #    include <winnt.h>
-#    include <consoleapi.h>
 #    ifdef NEFORCE_COMPILER_MINGW
 #        include <windef.h>
 #        include <wingdi.h>
 #        include <wincon.h>
+#    else
+#        include <consoleapi.h>
 #    endif
 #endif
 #ifdef NEFORCE_PLATFORM_POSIX

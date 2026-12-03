@@ -1,6 +1,7 @@
 #include <NeForce/network/smtp/smtp_queue.hpp>
 #include <NeForce/core/algorithm/sort.hpp>
 #include <NeForce/core/atomic/atomic.hpp>
+#include <NeForce/core/container/map.hpp>
 #include <NeForce/core/exception/system_exception.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
@@ -8,6 +9,7 @@
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/process.hpp>
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_SMTP__
 
 namespace {
     constexpr string_view spool_magic = "NEFORCE-SMTP-SPOOL 1";
@@ -114,6 +116,80 @@ namespace {
         return current + 1;
     }
 
+    NEFORCE_NODISCARD mutex& lease_mutex() {
+        static mutex value;
+        return value;
+    }
+
+    NEFORCE_NODISCARD map<string, system_clock::time_point>& lease_registry() {
+        static map<string, system_clock::time_point> value;
+        return value;
+    }
+
+    NEFORCE_NODISCARD string lease_key(const path& directory, const string& id) {
+        string key = directory.str();
+        key += '|';
+        key += id;
+        return key;
+    }
+
+    // Expired leases are purged lazily; an active lease keeps the entry out of due().
+    NEFORCE_NODISCARD bool lease_active(const string& key, const system_clock::time_point now) {
+        lock<mutex> guard(lease_mutex());
+        auto& registry = lease_registry();
+        const auto position = registry.find(key);
+        if (position == registry.end()) {
+            return false;
+        }
+        if (!(now < position->second)) {
+            registry.erase(position);
+            return false;
+        }
+        return true;
+    }
+
+    NEFORCE_NODISCARD string bounce_body(const smtp_message& original, const string& reason, const int status) {
+        string body = "This is an automatically generated Delivery Status Notification.\r\n\r\n";
+        body += "Original envelope sender: ";
+        body += original.from;
+        body += "\r\nFailed recipients:\r\n";
+        const auto append_recipient = [&body](const string& address) {
+            body += "  ";
+            body += address;
+            body += "\r\n";
+        };
+        for (const auto& address: original.to) {
+            append_recipient(address);
+        }
+        for (const auto& address: original.cc) {
+            append_recipient(address);
+        }
+        for (const auto& address: original.bcc) {
+            append_recipient(address);
+        }
+        body += "\r\nDiagnostic-Code: smtp; ";
+        if (status > 0) {
+            body += to_string(static_cast<int64_t>(status));
+            body += ' ';
+        }
+        body += reason;
+        body += "\r\n";
+        return body;
+    }
+
+    NEFORCE_NODISCARD smtp_bounce make_bounce(const smtp_message& original, const string& reason, const int status,
+                                              const system_clock::time_point created) {
+        smtp_bounce value;
+        value.original_from = original.from;
+        value.recipients = original.to;
+        value.recipients.insert(value.recipients.end(), original.cc.begin(), original.cc.end());
+        value.recipients.insert(value.recipients.end(), original.bcc.begin(), original.bcc.end());
+        value.reason = reason;
+        value.status = status;
+        value.created = created;
+        return value;
+    }
+
     NEFORCE_NODISCARD bool parse_entry(const string_view content, smtp_queue::entry& value, string& reason) {
         const size_t separator = content.find("\n\n");
         if (separator == string_view::npos) {
@@ -128,9 +204,13 @@ namespace {
         bool have_id = false;
         bool have_from = false;
         bool have_body_length = false;
+        bool have_raw_length = false;
         bool pending_header_name = false;
+        bool have_bounce = false;
         string header_name;
         uint64_t body_length = 0;
+        uint64_t raw_length = 0;
+        smtp_bounce pending_bounce;
         size_t position = 0;
 
         while (position <= header_block.size()) {
@@ -183,6 +263,34 @@ namespace {
                     value.next_retry = seconds_to_time(static_cast<int64_t>(seconds_since_epoch));
                 } else if (key == "last_error") {
                     value.last_error = move(decoded);
+                } else if (key == "bounce") {
+                    have_bounce = decoded == "1" || decoded.lowercase() == "true";
+                } else if (key == "bounce_from") {
+                    pending_bounce.original_from = move(decoded);
+                } else if (key == "bounce_recipient") {
+                    pending_bounce.recipients.push_back(move(decoded));
+                } else if (key == "bounce_reason") {
+                    pending_bounce.reason = move(decoded);
+                } else if (key == "bounce_status") {
+                    size_t index = 0;
+                    try {
+                        const int32_t status = to_int32(decoded.view(), &index);
+                        if (index != decoded.size()) {
+                            reason = "invalid bounce_status field";
+                            return false;
+                        }
+                        pending_bounce.status = status;
+                    } catch (...) {
+                        reason = "invalid bounce_status field";
+                        return false;
+                    }
+                } else if (key == "bounce_created") {
+                    uint64_t seconds_since_epoch = 0;
+                    if (!parse_uint64(decoded.view(), seconds_since_epoch)) {
+                        reason = "invalid bounce_created field";
+                        return false;
+                    }
+                    pending_bounce.created = seconds_to_time(static_cast<int64_t>(seconds_since_epoch));
                 } else if (key == "from") {
                     value.message.from = move(decoded);
                     have_from = true;
@@ -222,6 +330,12 @@ namespace {
                         return false;
                     }
                     have_body_length = true;
+                } else if (key == "raw_length") {
+                    if (!parse_uint64(decoded.view(), raw_length)) {
+                        reason = "invalid raw_length field";
+                        return false;
+                    }
+                    have_raw_length = true;
                 }
             }
             if (end_of_line == string_view::npos) {
@@ -238,11 +352,19 @@ namespace {
             reason = "missing required spool field";
             return false;
         }
-        if (body.size() != body_length) {
+        if (body.size() != body_length + raw_length) {
             reason = "body length mismatch";
             return false;
         }
-        value.message.body = string(body);
+        if (have_bounce) {
+            value.bounce = move(pending_bounce);
+        }
+        value.message.body = string(body.substr(0, static_cast<size_t>(body_length)));
+        if (raw_length > 0) {
+            value.message.raw_content =
+                    string(body.substr(static_cast<size_t>(body_length), static_cast<size_t>(raw_length)));
+        }
+        static_cast<void>(have_raw_length);
         return true;
     }
 
@@ -257,6 +379,17 @@ namespace {
         append_field(output, "created", to_string(time_to_seconds(value.created)));
         append_field(output, "next_retry", to_string(time_to_seconds(value.next_retry)));
         append_field(output, "last_error", value.last_error);
+        if (value.bounce.has_value()) {
+            const smtp_bounce& bounce = *value.bounce;
+            append_field(output, "bounce", string_view("1"));
+            append_field(output, "bounce_from", bounce.original_from);
+            for (const auto& recipient: bounce.recipients) {
+                append_field(output, "bounce_recipient", recipient);
+            }
+            append_field(output, "bounce_reason", bounce.reason);
+            append_field(output, "bounce_status", to_string(static_cast<int64_t>(bounce.status)));
+            append_field(output, "bounce_created", to_string(time_to_seconds(bounce.created)));
+        }
         append_field(output, "from", value.message.from);
         for (const auto& recipient: value.message.to) {
             append_field(output, "to", recipient);
@@ -279,8 +412,10 @@ namespace {
             append_field(output, "h_value", header.second);
         }
         append_field(output, "body_length", to_string(static_cast<int64_t>(value.message.body.size())));
+        append_field(output, "raw_length", to_string(static_cast<int64_t>(value.message.raw_content.size())));
         output += '\n';
         output += value.message.body;
+        output += value.message.raw_content;
         return output;
     }
 
@@ -368,17 +503,47 @@ void smtp_queue::ensure_directory() const {
 
 smtp_queue::smtp_queue() = default;
 
-string smtp_queue::enqueue(const smtp_message& message, const string& next_hop, const string& id) {
-    ensure_directory();
-    spool_guard spool(mutex_, config_.directory);
+const smtp_queue::config& smtp_queue::get_config() const noexcept { return config_; }
 
+string smtp_queue::enqueue(const smtp_message& message, const string& next_hop, const string& id) {
     entry value;
     value.message = message;
     value.next_hop = next_hop;
     value.attempts = 0;
     value.created = system_clock::now();
     value.next_retry = value.created;
-    if (id.empty()) {
+    if (!id.empty()) {
+        if (!is_valid_id(id.view())) {
+            NEFORCE_THROW_EXCEPTION(value_exception("Invalid SMTP queue entry id"));
+        }
+        value.id = id;
+    }
+    return enqueue_entry(move(value));
+}
+
+string smtp_queue::enqueue_bounce(const smtp_message& original, const string& reason, const int status) {
+    if (original.from.empty()) {
+        return string();
+    }
+
+    const auto created = system_clock::now();
+    entry value;
+    value.message.from = "MAILER-DAEMON@localhost";
+    value.message.to.push_back(original.from);
+    value.message.subject = "Delivery Status Notification (Failure)";
+    value.message.body = bounce_body(original, reason, status);
+    value.message.extra_headers["X-NeForce-Bounce"] = "1";
+    value.bounce = make_bounce(original, reason, status, created);
+    value.created = created;
+    value.next_retry = created;
+    return enqueue_entry(move(value));
+}
+
+string smtp_queue::enqueue_entry(entry value) {
+    ensure_directory();
+    spool_guard spool(mutex_, config_.directory);
+
+    if (value.id.empty()) {
         static atomic<uint64_t> id_counter{0};
         const string stamp = to_string(time_to_seconds(value.created));
         for (;;) {
@@ -392,15 +557,10 @@ string smtp_queue::enqueue(const smtp_message& message, const string& next_hop, 
                 break;
             }
         }
-    } else {
-        if (!is_valid_id(id.view())) {
-            NEFORCE_THROW_EXCEPTION(value_exception("Invalid SMTP queue entry id"));
-        }
-        value.id = id;
     }
 
     const string content = serialize_entry(value);
-    if (config_.max_message_size > 0 && content.size() > config_.max_message_size) {
+    if (!config_.max_message_size.is_zero() && content.size() > config_.max_message_size.bytes()) {
         NEFORCE_THROW_EXCEPTION(value_exception("SMTP message exceeds queue max_message_size"));
     }
     write_atomically(config_.directory, entry_path(value.id), content);
@@ -465,6 +625,56 @@ vector<smtp_queue::entry> smtp_queue::list(vector<damage>* damaged) {
 }
 
 size_t smtp_queue::size() { return list(nullptr).size(); }
+
+vector<smtp_queue::entry> smtp_queue::due(const system_clock::time_point now, const size_t limit) {
+    vector<entry> entries = list(nullptr);
+    vector<entry> result;
+    if (limit != 0) {
+        result.reserve(entries.size() < limit ? entries.size() : limit);
+    }
+    for (auto& item: entries) {
+        if (now < item.next_retry) {
+            continue;
+        }
+        if (lease_active(lease_key(config_.directory, item.id), now)) {
+            continue;
+        }
+        result.push_back(move(item));
+        if (limit != 0 && result.size() >= limit) {
+            break;
+        }
+    }
+
+    sort(result.begin(), result.end(), [](const entry& lhs, const entry& rhs) {
+        if (lhs.next_retry < rhs.next_retry) {
+            return true;
+        }
+        if (rhs.next_retry < lhs.next_retry) {
+            return false;
+        }
+        return lhs.id < rhs.id;
+    });
+    return result;
+}
+
+smtp_queue::statistics smtp_queue::stats() {
+    statistics result;
+    const vector<entry> entries = list(nullptr);
+    result.pending = entries.size();
+    system_clock::time_point latest;
+    for (const auto& item: entries) {
+        result.attempts += item.attempts;
+        if (item.last_error.empty()) {
+            continue;
+        }
+        ++result.failures;
+        if (result.last_error.empty() || !(item.created < latest)) {
+            latest = item.created;
+            result.last_error = item.last_error;
+        }
+    }
+    return result;
+}
 
 optional<smtp_queue::entry> smtp_queue::load(const string& id) {
     if (!is_valid_id(id.view())) {
@@ -532,6 +742,48 @@ bool smtp_queue::mark_attempt(const string& id, const string& error, const syste
     return true;
 }
 
+bool smtp_queue::claim(const string& id, const milliseconds lease, const system_clock::time_point now) {
+    if (!is_valid_id(id.view())) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid SMTP queue entry id"));
+    }
+    if (lease.count() <= 0) {
+        NEFORCE_THROW_EXCEPTION(value_exception("SMTP queue lease must be positive"));
+    }
+    ensure_directory();
+    {
+        spool_guard spool(mutex_, config_.directory);
+        if (!entry_path(id).is_file()) {
+            return false;
+        }
+    }
+
+    const string key = lease_key(config_.directory, id);
+    lock<mutex> guard(lease_mutex());
+    auto& registry = lease_registry();
+    const auto position = registry.find(key);
+    if (position != registry.end() && now < position->second) {
+        return false;
+    }
+    registry[key] = now + lease;
+    return true;
+}
+
+bool smtp_queue::release(const string& id) {
+    if (!is_valid_id(id.view())) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid SMTP queue entry id"));
+    }
+
+    const string key = lease_key(config_.directory, id);
+    lock<mutex> guard(lease_mutex());
+    auto& registry = lease_registry();
+    const auto position = registry.find(key);
+    if (position == registry.end()) {
+        return false;
+    }
+    registry.erase(position);
+    return true;
+}
+
 bool smtp_queue::update(const entry& value) {
     if (!is_valid_id(value.id.view())) {
         NEFORCE_THROW_EXCEPTION(value_exception("Invalid SMTP queue entry id"));
@@ -540,11 +792,12 @@ bool smtp_queue::update(const entry& value) {
     spool_guard spool(mutex_, config_.directory);
 
     const string content = serialize_entry(value);
-    if (config_.max_message_size > 0 && content.size() > config_.max_message_size) {
+    if (!config_.max_message_size.is_zero() && content.size() > config_.max_message_size.bytes()) {
         NEFORCE_THROW_EXCEPTION(value_exception("SMTP message exceeds queue max_message_size"));
     }
     write_atomically(config_.directory, entry_path(value.id), content);
     return true;
 }
 
+NEFORCE_END_SMTP__
 NEFORCE_END_NAMESPACE__

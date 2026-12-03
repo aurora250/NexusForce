@@ -33,9 +33,9 @@
 #    include <sys/umtx.h>
 #endif
 #ifdef NEFORCE_PLATFORM_MACOS
-extern "C" int __ulock_wait2(::uint32_t operation, void* addr, ::uint64_t value, ::uint64_t timeout_ns,
+NEFORCE_C_API int __ulock_wait2(::uint32_t operation, void* addr, ::uint64_t value, ::uint64_t timeout_ns,
                              ::uint64_t value2);
-extern "C" int __ulock_wake(::uint32_t operation, void* addr, ::uint64_t wake_value);
+NEFORCE_C_API int __ulock_wake(::uint32_t operation, void* addr, ::uint64_t wake_value);
 #    ifndef UL_COMPARE_AND_WAIT
 #        define UL_COMPARE_AND_WAIT 1
 #    endif

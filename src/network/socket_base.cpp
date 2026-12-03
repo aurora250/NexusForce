@@ -71,11 +71,11 @@ socket_base::socket_base() {
 socket_base::~socket_base() { socket_base::close(); }
 
 socket_base::socket_base(const native_socket_type fd) noexcept :
-    fd_(fd) {}
+fd_(fd) {}
 
 socket_base::socket_base(socket_base&& other) noexcept :
-    fd_(exchange(other.fd_, invalid_socket)),
-    nonblocking_(exchange(other.nonblocking_, false)) {}
+fd_(exchange(other.fd_, invalid_socket)),
+nonblocking_(exchange(other.nonblocking_, false)) {}
 
 socket_base& socket_base::operator=(socket_base&& other) noexcept {
     if (addressof(other) == this) {
@@ -637,7 +637,7 @@ optional<vector<socket_base::diag_entry>> socket_base::enumerate_sockets(const i
     }
 
     vector<diag_entry> entries;
-    alignas(::nlmsghdr) char response[16384] = {};
+    alignas(::nlmsghdr) char response[16384] = {}; // 16 KB
     for (;;) {
         const ssize_t bytes = ::recv(netlink_fd, response, sizeof(response), 0);
         if (bytes < 0) {
