@@ -210,11 +210,11 @@ bool socket_base::shutdown_both() noexcept {
 #endif
 }
 
-bool socket_base::set_option(const level level, const int optname, const void* value, const int len) noexcept {
+bool socket_base::set_option(const level level, const int optname, const void* value, const ::socklen_t len) noexcept {
     return ::setsockopt(fd_, static_cast<int>(level), optname, static_cast<const char*>(value), len) == 0;
 }
 
-bool socket_base::get_option(const level level, const int optname, void* optval, int* optlen) const noexcept {
+bool socket_base::get_option(const level level, const int optname, void* optval, ::socklen_t* optlen) const noexcept {
     if (!is_open()) {
         return false;
     }

@@ -14,7 +14,7 @@ namespace {
     // Hard limits so a misbehaving server cannot keep the client reading forever.
     constexpr size_t max_zone_messages = 65536;
     constexpr size_t max_zone_records = 10000000;
-    constexpr size_t max_ixfr_deltas = 1u << 20;
+    constexpr size_t max_ixfr_deltas = 1U << 20;
 
     constexpr uint16_t axfr_query_type = 252;
     constexpr uint16_t ixfr_query_type = 251;

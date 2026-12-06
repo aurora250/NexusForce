@@ -97,7 +97,7 @@ bool load_balancer::run_health_check(const health_check_handler& checker, const 
 
     auto promise = make_shared<_NEFORCE promise<bool>>();
     auto future = promise->get_future();
-    const health_check_handler callback = checker;
+    const health_check_handler& callback = checker;
     const load_balancer::backend* target = &backend;
     try {
         thread([promise, callback, target]() {
@@ -106,7 +106,9 @@ bool load_balancer::run_health_check(const health_check_handler& checker, const 
             } catch (...) {
                 try {
                     promise->set_value(false);
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
                 } catch (...) {
+                    // ignore
                 }
             }
         }).detach();
@@ -144,7 +146,7 @@ void load_balancer::run_health_checks() {
     }
 
     const auto now_ms = static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000);
-    const uint64_t interval_ms = static_cast<uint64_t>(interval.count() > 0 ? interval.count() : 0);
+    const auto interval_ms = static_cast<uint64_t>(interval.count() > 0 ? interval.count() : 0);
 
     for (const auto& backend: snapshot) {
         const uint64_t last = backend->last_health_check_ms.load();

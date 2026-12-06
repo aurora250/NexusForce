@@ -204,7 +204,12 @@ namespace {
                 out.write("\\t", 2);
                 break;
             default:
-                const char unicode[6] = {'\\', 'u', '0', '0', hex_char(static_cast<uint8_t>((c >> 4) & 0x0F)), hex_char(static_cast<uint8_t>(c & 0x0F))};
+                const char unicode[6] = {'\\',
+                                         'u',
+                                         '0',
+                                         '0',
+                                         hex_char(static_cast<uint8_t>((c >> 4) & 0x0F)),
+                                         hex_char(static_cast<uint8_t>(c & 0x0F))};
                 out.write(unicode, 6);
                 break;
         }

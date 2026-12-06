@@ -45,8 +45,7 @@ int main() {
         // 连接到SMTP服务器（使用STARTTLS）
         printfln("Connecting to {}:{}...", smtp_host, static_cast<uint16_t>(smtp_port));
         ssl_context ssl(ssl_method::tls_client);
-        smtp.connect(smtp_host, smtp_port, "nexusforce.local", tls_mode::starttls, &resolver, &ssl,
-                     smtp_host);
+        smtp.connect(smtp_host, smtp_port, "nexusforce.local", tls_mode::starttls, &resolver, &ssl, smtp_host);
         println("TLS active: " + to_string(smtp.is_tls_active()));
 
         // 认证

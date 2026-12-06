@@ -110,7 +110,9 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector percent_decode(const string_view text) 
  * @param data 输入字节序列
  * @return 表单编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string percent_encode_form(const const_byte_view data) { return percent::encode_form(data); }
+NEFORCE_ALWAYS_INLINE_INLINE string percent_encode_form(const const_byte_view data) {
+    return percent::encode_form(data);
+}
 
 /** @} */ // Percent
 

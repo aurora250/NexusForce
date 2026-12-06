@@ -1323,7 +1323,8 @@ __NEFORCE_TARGET_APS byte_vector AES256::decrypt_cbc(const_byte_view data, const
     return result;
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
+NEFORCE_OPTIMIZE("O3")
+byte_vector AES256::encrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
     byte_vector padded{data.data(), data.size()};
     const byte_t padding = 16 - (padded.size() % 16);
     for (byte_t i = 0; i < padding; ++i) {
@@ -1332,7 +1333,8 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_cbc_pkcs7(const_byte_view dat
     return encrypt_cbc(padded.view(), key, iv);
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
+NEFORCE_OPTIMIZE("O3")
+byte_vector AES256::decrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
     byte_vector decrypted = decrypt_cbc(data, key, iv);
     if (decrypted.empty()) {
         return decrypted;
@@ -1355,8 +1357,8 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_cbc_pkcs7(const_byte_view dat
 }
 
 NEFORCE_OPTIMIZE("O3")
-byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, byte_t* tag,
-                                const size_t tag_len) {
+byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad,
+                                byte_t* tag, const size_t tag_len) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
     }
@@ -1457,8 +1459,8 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
 }
 
 NEFORCE_OPTIMIZE("O3")
-byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, const_byte_view tag,
-                                const size_t tag_len) {
+byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad,
+                                const_byte_view tag, const size_t tag_len) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
     }

@@ -10,7 +10,7 @@ using namespace neforce;
 using namespace http;
 
 namespace {
-    constexpr size_t test_max_message_size = 16u * 1024u * 1024u;
+    constexpr auto test_max_message_size = 16_MB;
 
     websocket_client::options fast_options() {
         websocket_client::options opts;
@@ -157,14 +157,14 @@ namespace {
         string payload;
     };
 
-    wire_frame read_masked_frame(tcp_socket& sock, const bool expect_masked = true,
+    wire_frame read_masked_frame(tcp_socket& sock, byte_vector& buffer, const bool expect_masked = true,
                                  const bool permessage_deflate = false) {
-        byte_vector buffer;
         byte_t chunk[4096];
         while (true) {
             http::inner::ws_frame_header_info header;
-            const auto error = http::inner::parse_frame_header(buffer.data(), buffer.size(), expect_masked,
-                                                               permessage_deflate, test_max_message_size, header);
+            const auto error =
+                    http::inner::parse_frame_header(buffer.data(), buffer.size(), expect_masked, permessage_deflate,
+                                                    test_max_message_size, header);
             if (error == http::inner::ws_frame_error::none) {
                 const size_t payload_length = static_cast<size_t>(header.payload_length);
                 const size_t total = header.header_length + payload_length;
@@ -184,6 +184,7 @@ namespace {
                                                 buffer.data() + header.header_length - 4);
                     }
                 }
+                buffer.erase(buffer.begin(), buffer.begin() + static_cast<ptrdiff_t>(total));
                 return wire_frame{header.opcode, header.fin, header.rsv1, move(payload)};
             }
             if (error != http::inner::ws_frame_error::need_more_data) {
@@ -195,6 +196,12 @@ namespace {
             }
             buffer.insert(buffer.end(), chunk, chunk + received);
         }
+    }
+
+    wire_frame read_masked_frame(tcp_socket& sock, const bool expect_masked = true,
+                                 const bool permessage_deflate = false) {
+        byte_vector buffer;
+        return read_masked_frame(sock, buffer, expect_masked, permessage_deflate);
     }
 
     uint16_t close_code_of(const string& payload) {
@@ -421,8 +428,9 @@ TEST_F(WebsocketClientIoTest, SendsFragmentedBinaryMessageWithMask) {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
-            first = read_masked_frame(sock);
-            second = read_masked_frame(sock);
+            byte_vector frames;
+            first = read_masked_frame(sock, frames);
+            second = read_masked_frame(sock, frames);
         } catch (const exception& e) {
             server_error = e.what();
         }

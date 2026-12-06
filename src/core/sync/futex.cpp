@@ -34,7 +34,7 @@
 #endif
 #ifdef NEFORCE_PLATFORM_MACOS
 NEFORCE_C_API int __ulock_wait2(::uint32_t operation, void* addr, ::uint64_t value, ::uint64_t timeout_ns,
-                             ::uint64_t value2);
+                                ::uint64_t value2);
 NEFORCE_C_API int __ulock_wake(::uint32_t operation, void* addr, ::uint64_t wake_value);
 #    ifndef UL_COMPARE_AND_WAIT
 #        define UL_COMPARE_AND_WAIT 1

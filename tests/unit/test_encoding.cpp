@@ -415,7 +415,8 @@ TEST(Base32Test, EncodeRfc4648Vectors) {
     EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foo"), 3}), string("MZXW6==="));
     EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foob"), 4}), string("MZXW6YQ="));
     EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("fooba"), 5}), string("MZXW6YTB"));
-    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foobar"), 6}), string("MZXW6YTBOI======"));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foobar"), 6}),
+              string("MZXW6YTBOI======"));
 }
 
 TEST(Base32Test, DecodeRfc4648Vectors) {
@@ -479,7 +480,8 @@ TEST(Base32Test, HexEncodeRfc4648Vectors) {
     EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foo"), 3}), string("CPNMU==="));
     EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foob"), 4}), string("CPNMUOG="));
     EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("fooba"), 5}), string("CPNMUOJ1"));
-    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foobar"), 6}), string("CPNMUOJ1E8======"));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foobar"), 6}),
+              string("CPNMUOJ1E8======"));
 }
 
 TEST(Base32Test, HexDecodeRoundTrip) {

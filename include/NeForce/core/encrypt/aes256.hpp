@@ -178,8 +178,8 @@ struct NEFORCE_API AES256 {
      * @return 加密后的密文（长度与明文相同）
      * @throws value_exception 参数无效时抛出
      */
-    static byte_vector encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, byte_t* tag,
-                                   size_t tag_len);
+    static byte_vector encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad,
+                                   byte_t* tag, size_t tag_len);
 
     /**
      * @brief AES-256-GCM 解密并验证标签
@@ -192,8 +192,8 @@ struct NEFORCE_API AES256 {
      * @return 解密后的明文
      * @throws value_exception 解密失败或标签验证失败时抛出
      */
-    static byte_vector decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, const_byte_view tag,
-                                   size_t tag_len);
+    static byte_vector decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad,
+                                   const_byte_view tag, size_t tag_len);
 };
 
 

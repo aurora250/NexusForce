@@ -153,8 +153,8 @@ NEFORCE_API bool is_valid_close_status(uint16_t code) noexcept;
 NEFORCE_API bool is_sendable_close_status(uint16_t code) noexcept;
 
 NEFORCE_API ws_frame_error parse_frame_header(const byte_t* data, size_t size, bool expect_masked,
-                                              bool permessage_deflate, size_t max_message_size,
-                                              ws_frame_header_info& header) noexcept;
+                                              bool permessage_deflate, byte_size max_message_size,
+                                              ws_frame_header_info& header);
 NEFORCE_API ws_close_info parse_close_payload(string_view payload);
 NEFORCE_API string encode_close_payload(websocket_status status, string_view reason);
 NEFORCE_API void apply_mask(byte_t* data, size_t size, const byte_t key[4]) noexcept;
@@ -169,9 +169,9 @@ public:
         websocket_opcode opcode = websocket_opcode::text;
     };
 
-    explicit message_assembler(size_t max_message_size = 16u * 1024u * 1024u);
+    explicit message_assembler(byte_size max_message_size = 16_MB);
 
-    void set_max_message_size(size_t max_message_size) noexcept;
+    void set_max_message_size(byte_size max_message_size) noexcept;
     void set_decompressor(websocket_deflate* decompressor) noexcept;
 
     result push(const ws_frame_header_info& header, string payload);
@@ -181,14 +181,14 @@ public:
     NEFORCE_NODISCARD size_t buffered_size() const noexcept { return fragment_buffer_.size(); }
 
 private:
-    size_t max_message_size_;
+    byte_size max_message_size_;
     websocket_deflate* decompressor_{nullptr};
     string fragment_buffer_;
     websocket_opcode fragment_opcode_{websocket_opcode::text};
     bool in_fragment_{false};
     bool compressed_{false};
 
-    size_t accumulation_limit() const noexcept;
+    NEFORCE_NODISCARD byte_size accumulation_limit() const;
     result finalize(websocket_opcode opcode, bool compressed, string data);
 };
 
@@ -379,13 +379,14 @@ private:
     mutex close_mutex_;                                                ///< 关闭码/原因互斥锁
     websocket_status close_status_ = websocket_status::normal_closure; ///< 关闭状态码
     string close_reason_;                                              ///< 关闭原因
-    condition_variable write_cv_;                                      ///< 写条件变量
-    queue<byte_vector> write_queue_;                                   ///< 普通消息队列
-    queue<byte_vector> ctrl_queue_;                                    ///< 控制帧队列
-    byte_vector pending_close_frame_;                                  ///< 待发送的 Close 帧
-    size_t pending_bytes_ = 0;                                         ///< 数据队列待发送字节数
-    size_t max_pending_bytes_ = 8u * 1024u * 1024u;                    ///< 数据队列字节上限
-    size_t max_message_size_ = 16u * 1024u * 1024u;                    ///< 单条消息大小上限
+
+    condition_variable write_cv_;        ///< 写条件变量
+    queue<byte_vector> write_queue_;     ///< 普通消息队列
+    queue<byte_vector> ctrl_queue_;      ///< 控制帧队列
+    byte_vector pending_close_frame_;    ///< 待发送的 Close 帧
+    byte_size pending_bytes_;            ///< 数据队列待发送字节数
+    byte_size max_pending_bytes_ = 8_MB; ///< 数据队列字节上限
+    byte_size max_message_size_ = 16_MB; ///< 单条消息大小上限
 
     byte_vector current_frame_;    ///< 事件模式下正在发送的帧
     size_t current_offset_ = 0;    ///< 当前帧已发送偏移
@@ -521,26 +522,26 @@ public:
      * @param bytes 上限字节数，默认 16MB
      * @note 必须在 `start()` 之前调用
      */
-    void set_max_message_size(size_t bytes);
+    void set_max_message_size(byte_size bytes);
 
     /**
      * @brief 获取单条消息大小上限
      * @return 上限字节数
      */
-    NEFORCE_NODISCARD size_t max_message_size() const noexcept;
+    NEFORCE_NODISCARD byte_size max_message_size() const noexcept;
 
     /**
      * @brief 设置发送队列字节上限
      * @param bytes 上限字节数，默认 8MB
      * @note 必须在 `start()` 之前调用
      */
-    void set_max_pending_bytes(size_t bytes) noexcept;
+    void set_max_pending_bytes(byte_size bytes) noexcept;
 
     /**
      * @brief 获取发送队列字节上限
      * @return 上限字节数
      */
-    NEFORCE_NODISCARD size_t max_pending_bytes() const noexcept;
+    NEFORCE_NODISCARD byte_size max_pending_bytes() const noexcept;
 
     /**
      * @brief 设置permessage-deflate配置

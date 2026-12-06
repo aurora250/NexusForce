@@ -39,7 +39,7 @@ namespace {
             return false;
         }
         for (const char c: host) {
-            if (!((c >= '0' && c <= '9') || c == '.')) {
+            if (!is_digit(c) && c != '.') {
                 return false;
             }
         }
@@ -232,7 +232,7 @@ void http2_client::apply_config() {
         local_settings_.set(http2_settings_id::header_table_size, config_.header_table_size.bytes());
         decoder_.set_max_table_size(config_.header_table_size);
     }
-    local_settings_.set(http2_settings_id::enable_push, config_.enable_push ? 1u : 0u);
+    local_settings_.set(http2_settings_id::enable_push, static_cast<uint32_t>(config_.enable_push));
     if (config_.max_concurrent_streams > 0) {
         local_settings_.set(http2_settings_id::max_concurrent_streams, config_.max_concurrent_streams);
     }
@@ -432,7 +432,7 @@ byte_size http2_client::remote_frame_size() const noexcept {
 vector<http2_settings_entry> http2_client::local_settings_entries() const {
     vector<http2_settings_entry> entries;
     entries.push_back({http2_settings_id::header_table_size, local_settings_.header_table_size().bytes32()});
-    entries.push_back({http2_settings_id::enable_push, config_.enable_push ? 1u : 0u});
+    entries.push_back({http2_settings_id::enable_push, static_cast<uint32_t>(config_.enable_push)});
     entries.push_back({http2_settings_id::max_concurrent_streams, local_settings_.max_concurrent_streams()});
     entries.push_back({http2_settings_id::initial_window_size, local_settings_.initial_window_size().bytes32()});
     byte_size max_frame_size = local_settings_.max_frame_size();
@@ -522,14 +522,12 @@ bool http2_client::pump_once(const steady_clock::time_point deadline) {
     if (now >= deadline) {
         return false;
     }
-    auto remaining_ms = time_cast<milliseconds>(deadline - now).count();
-    if (remaining_ms <= 0) {
+    auto remaining_ms = time_cast<milliseconds>(deadline - now);
+    if (remaining_ms.count() <= 0) {
         return false;
     }
-    if (remaining_ms > h2_max_wait_slice_ms) {
-        remaining_ms = h2_max_wait_slice_ms;
-    }
-    if (!wait_readable_once(static_cast<int>(remaining_ms))) {
+    remaining_ms = min<milliseconds>(remaining_ms, h2_max_wait_slice_ms);
+    if (!wait_readable_once(static_cast<int>(remaining_ms.count()))) {
         return false;
     }
 
@@ -573,14 +571,12 @@ string http2_client::receive_http1_head(const steady_clock::time_point deadline)
         if (now >= deadline) {
             throw_timeout();
         }
-        auto remaining_ms = time_cast<milliseconds>(deadline - now).count();
-        if (remaining_ms <= 0) {
+        auto remaining_ms = time_cast<milliseconds>(deadline - now);
+        if (remaining_ms.count() <= 0) {
             throw_timeout();
         }
-        if (remaining_ms > h2_max_wait_slice_ms) {
-            remaining_ms = h2_max_wait_slice_ms;
-        }
-        if (!wait_readable_once(static_cast<int>(remaining_ms))) {
+        remaining_ms = min<milliseconds>(remaining_ms, h2_max_wait_slice_ms);
+        if (!wait_readable_once(static_cast<int>(remaining_ms.count()))) {
             throw_timeout();
         }
         const ssize_t received = client_.receive(buffer, sizeof(buffer));
@@ -967,9 +963,7 @@ void http2_client::send_headers_block(const uint32_t stream_id, const byte_vecto
     bool first = true;
     while (offset < header_block.size()) {
         size_t chunk = header_block.size() - offset;
-        if (chunk > max_frame.bytes()) {
-            chunk = max_frame.bytes();
-        }
+        chunk = min(chunk, max_frame.bytes());
         const bool last = offset + chunk >= header_block.size();
         if (first) {
             http2_headers_frame frame;
@@ -1068,9 +1062,7 @@ void http2_client::send_request_body(const uint32_t stream_id, const string& bod
     while (offset < total) {
         size_t available = send_flow_control_.window(stream_id).bytes();
         const size_t connection_available = send_flow_control_.connection_window().bytes();
-        if (available > connection_available) {
-            available = connection_available;
-        }
+        available = min(available, connection_available);
         if (available == 0) {
             if (!pump_once(deadline)) {
                 throw_timeout();
@@ -1084,13 +1076,9 @@ void http2_client::send_request_body(const uint32_t stream_id, const string& bod
             continue;
         }
         size_t chunk = total - offset;
-        if (chunk > available) {
-            chunk = available;
-        }
+        chunk = min(chunk, available);
         const uint32_t max_frame = remote_frame_size().bytes();
-        if (chunk > max_frame) {
-            chunk = max_frame;
-        }
+        chunk = min<size_t>(chunk, max_frame);
 
         http2_data_frame frame;
         frame.stream_id = stream_id;
@@ -1121,7 +1109,7 @@ void http2_client::send_h2c_upgrade_request(const http_client_request& req, cons
         append_be32(settings_payload, entry.value);
     }
     // RFC 7540 §3.2.1: HTTP2-Settings is base64url without padding.
-    const string settings_b64 = base64::encode_url(const_byte_view{settings_payload.data(), settings_payload.size()}, false);
+    const string settings_b64 = base64::encode_url(settings_payload.view(), false);
 
     string head;
     head += req.method.method();
@@ -1221,7 +1209,7 @@ http2_client_response http2_client::framed_exchange(const http_client_request& r
                                                     const steady_clock::time_point deadline) {
     wait_for_peer_settings(deadline);
 
-    if (next_stream_id_ == 0 || next_stream_id_ > 0x7FFFFFFFu) {
+    if (next_stream_id_ == 0 || next_stream_id_ > 0x7FFFFFFFU) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 stream identifier space exhausted"));
     }
     const uint32_t stream_id = next_stream_id_;

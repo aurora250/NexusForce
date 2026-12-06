@@ -94,7 +94,7 @@ public:
         milliseconds send_timeout{5000};                      ///< 单次发送超时
         milliseconds receive_timeout{5000};                   ///< 默认接收超时
         milliseconds close_timeout{2000};                     ///< 关闭握手等待超时
-        size_t max_message_size{16U * 1024U * 1024U};         ///< 单条消息大小上限
+        byte_size max_message_size{16_MB};                    ///< 单条消息大小上限
         bool verify_ssl{true};                                ///< wss 是否校验服务端证书
         bool enable_permessage_deflate{true};                 ///< 是否协商 permessage-deflate
         string origin;                                        ///< 可选的 Origin 头

@@ -2589,8 +2589,9 @@ namespace {
             if (!prefix.empty() && prefix.view().contains(' ')) {
                 continue;
             }
-            const string inner = label.view(
-                    open_position + open.size(), label.size() - open_position - open.size() - close.size()).trim();
+            const string inner =
+                    label.view(open_position + open.size(), label.size() - open_position - open.size() - close.size())
+                            .trim();
             if (!inner.empty()) {
                 label = inner;
                 break;

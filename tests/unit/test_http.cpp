@@ -2738,6 +2738,54 @@ protected:
     void TearDown() override {}
 };
 
+TEST_F(Http2FlowControlTest, DecreaseInitialWindowAdjustsExistingStreams) {
+    http2_flow_control fc(65535_B);
+    ASSERT_TRUE(fc.consume(1, 1000_B));
+    ASSERT_TRUE(fc.set_initial_window(32768_B));
+    EXPECT_EQ(fc.window(1), 31768_B);
+    EXPECT_EQ(fc.window(2), 32768_B);
+}
+
+TEST_F(Http2FlowControlTest, DecreaseInitialWindowPreservesNegativeDebt) {
+    http2_flow_control fc(1000_B);
+    ASSERT_TRUE(fc.consume(1, 900_B));
+    ASSERT_TRUE(fc.set_initial_window(0_B));
+    EXPECT_EQ(fc.window(1), 0_B);
+    EXPECT_FALSE(fc.can_send(1, 1_B));
+    ASSERT_TRUE(fc.add_window(1, 1000_B));
+    EXPECT_EQ(fc.window(1), 100_B);
+    EXPECT_TRUE(fc.can_send(1, 100_B));
+}
+
+TEST_F(Http2FlowControlTest, RejectInitialWindowIncreaseBeyondStreamLimit) {
+    http2_flow_control fc(1000_B);
+    ASSERT_TRUE(fc.consume(1, 0_B));
+    ASSERT_TRUE(fc.set_initial_window(2000_B));
+    ASSERT_TRUE(fc.add_window(1, 0x7FFFFFFF_B - 2000_B));
+    EXPECT_FALSE(fc.set_initial_window(2001_B));
+    EXPECT_EQ(fc.window(1), http2_max_window_size);
+    EXPECT_EQ(fc.window(2), 2000_B);
+}
+
+TEST_F(Http2FlowControlTest, StreamWindowOperationsClampWithoutUnderflow) {
+    http2_stream stream(1);
+    stream.consume_local_window(100_B);
+    EXPECT_EQ(stream.local_window(), 65435_B);
+    stream.consume_local_window(100000_B);
+    EXPECT_EQ(stream.local_window(), 65435_B);
+
+    const byte_size headroom = http2_max_window_size - stream.local_window();
+    stream.add_local_window(headroom);
+    EXPECT_EQ(stream.local_window(), http2_max_window_size);
+    stream.add_local_window(1_B);
+    EXPECT_EQ(stream.local_window(), http2_max_window_size);
+
+    stream.consume_remote_window(100_B);
+    EXPECT_EQ(stream.remote_window(), 65435_B);
+    stream.add_remote_window(1_B);
+    EXPECT_EQ(stream.remote_window(), 65436_B);
+}
+
 TEST_F(Http2SettingsTest, DefaultValues) {
     auto s = http2_settings::defaults();
     EXPECT_EQ(s.header_table_size(), 4_KB);
@@ -3220,7 +3268,7 @@ TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
 
     tcp_socket peer(fds[1]);
     peer.set_receive_timeout(milliseconds(1000));
-    const auto read_frame = [&peer](byte_t& type, byte_t& flags, byte_vector& payload) {
+    const auto read_frame = [&peer](byte_t& type, http2_flag& flags, byte_vector& payload) {
         byte_t header[9];
         size_t offset = 0;
         while (offset < sizeof(header)) {
@@ -3234,7 +3282,7 @@ TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
         const uint32_t length =
                 (static_cast<uint32_t>(header[0]) << 16) | (static_cast<uint32_t>(header[1]) << 8) | header[2];
         type = header[3];
-        flags = header[4];
+        flags = static_cast<http2_flag>(header[4]);
         payload.resize(length);
         offset = 0;
         while (offset < length) {
@@ -3249,11 +3297,11 @@ TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
     };
 
     byte_t type = 0;
-    byte_t flags = 0;
+    http2_flag flags = http2_flag::none;
     byte_vector payload;
     ASSERT_TRUE(read_frame(type, flags, payload));
     EXPECT_EQ(type, static_cast<byte_t>(http2_frame_type::headers));
-    EXPECT_EQ(flags & http2_flag::end_stream, 0);
+    EXPECT_EQ(flags & http2_flag::end_stream, http2_flag::none);
 
     ASSERT_TRUE(read_frame(type, flags, payload));
     EXPECT_EQ(type, static_cast<byte_t>(http2_frame_type::data));
@@ -3265,7 +3313,7 @@ TEST_F(GrpcTest, Http2ServerStreamWriterEmitsHeadersDataAndTrailers) {
 
     ASSERT_TRUE(read_frame(type, flags, payload));
     EXPECT_EQ(type, static_cast<byte_t>(http2_frame_type::headers));
-    EXPECT_NE(flags & http2_flag::end_stream, 0);
+    EXPECT_NE(flags & http2_flag::end_stream, http2_flag::none);
 }
 #endif
 

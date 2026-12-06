@@ -68,6 +68,7 @@ namespace {
                 if (index == header.second.size()) {
                     return value;
                 }
+                // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (...) {
                 // Malformed hop counter is treated as absent.
             }
@@ -258,6 +259,7 @@ bool smtp_relay::send_to_host(const smtp_message& message, const string& host, c
             client.send(message);
             try {
                 client.disconnect();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (...) {
                 // The message was accepted; failing QUIT must not turn delivery into a failure.
             }
@@ -479,7 +481,7 @@ size_t smtp_relay::next_rotation(const string& domain, const size_t count) {
     }
     unique_lock<mutex> guard(rotation_mutex_);
     uint32_t& value = rotations_[domain];
-    const size_t start = static_cast<size_t>(value % count);
+    const auto start = static_cast<size_t>(value % count);
     ++value;
     return start;
 }

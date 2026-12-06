@@ -32,9 +32,9 @@ namespace {
         }
         char probe = 0;
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        const int received = ::recv(static_cast<SOCKET>(socket.native_handle()), &probe, 1, MSG_PEEK);
+        const auto received = ::recv(socket.native_handle(), &probe, 1, MSG_PEEK);
 #else
-        const int received = ::recv(static_cast<int>(socket.native_handle()), &probe, 1, MSG_PEEK | MSG_DONTWAIT);
+        const auto received = ::recv(socket.native_handle(), &probe, 1, MSG_PEEK | MSG_DONTWAIT);
 #endif
         return received == 0;
     }
@@ -203,8 +203,8 @@ bool is_valid_close_status(const uint16_t code) noexcept {
 bool is_sendable_close_status(const uint16_t code) noexcept { return is_valid_close_status(code); }
 
 ws_frame_error parse_frame_header(const byte_t* data, const size_t size, const bool expect_masked,
-                                  const bool permessage_deflate, const size_t max_message_size,
-                                  ws_frame_header_info& header) noexcept {
+                                  const bool permessage_deflate, const byte_size max_message_size,
+                                  ws_frame_header_info& header) {
     header = ws_frame_header_info{};
     if (data == nullptr || size < 2) {
         return ws_frame_error::need_more_data;
@@ -288,14 +288,14 @@ ws_frame_error parse_frame_header(const byte_t* data, const size_t size, const b
         return ws_frame_error::protocol_error;
     }
     if (!is_control) {
-        size_t payload_limit = max_message_size;
+        byte_size payload_limit = max_message_size;
         if (permessage_deflate) {
-            const size_t extra = max_message_size / 1024u + 1024u;
-            if (max_message_size <= static_cast<size_t>(-1) - extra) {
+            const byte_size extra = max_message_size / 1024U + 1024U;
+            if (max_message_size <= byte_size(-1) - extra) {
                 payload_limit = max_message_size + extra;
             }
         }
-        if (payload_length > payload_limit) {
+        if (payload_length > payload_limit.bytes()) {
             return ws_frame_error::message_too_big;
         }
     }
@@ -360,23 +360,23 @@ void apply_mask(byte_t* data, const size_t size, const byte_t key[4]) noexcept {
     }
 }
 
-message_assembler::message_assembler(const size_t max_message_size) :
-max_message_size_(max_message_size == 0 ? 16u * 1024u * 1024u : max_message_size) {}
+message_assembler::message_assembler(const byte_size max_message_size) :
+max_message_size_(max_message_size.is_zero() ? 16_MB : max_message_size) {}
 
-void message_assembler::set_max_message_size(const size_t max_message_size) noexcept {
-    if (max_message_size != 0) {
+void message_assembler::set_max_message_size(const byte_size max_message_size) noexcept {
+    if (!max_message_size.is_zero()) {
         max_message_size_ = max_message_size;
     }
 }
 
 void message_assembler::set_decompressor(websocket_deflate* decompressor) noexcept { decompressor_ = decompressor; }
 
-size_t message_assembler::accumulation_limit() const noexcept {
+byte_size message_assembler::accumulation_limit() const {
     if (!compressed_) {
         return max_message_size_;
     }
-    const size_t extra = max_message_size_ / 1024u + 1024u;
-    constexpr size_t limit = static_cast<size_t>(-1);
+    const byte_size extra = (max_message_size_ / 1_KB) + 1_KB;
+    constexpr byte_size limit(-1);
     if (max_message_size_ > limit - extra) {
         return limit;
     }
@@ -403,7 +403,7 @@ message_assembler::result message_assembler::finalize(const websocket_opcode opc
             return outcome;
         }
     } else {
-        if (data.size() > max_message_size_) {
+        if (data.size() > max_message_size_.bytes()) {
             outcome.error = ws_frame_error::message_too_big;
             return outcome;
         }
@@ -435,7 +435,7 @@ message_assembler::result message_assembler::push(const ws_frame_header_info& he
             compressed_ = header.rsv1;
             fragment_buffer_ = move(payload);
             in_fragment_ = true;
-            if (fragment_buffer_.size() > accumulation_limit()) {
+            if (fragment_buffer_.size() > accumulation_limit().bytes()) {
                 reset();
                 outcome.error = ws_frame_error::message_too_big;
             }
@@ -454,7 +454,7 @@ message_assembler::result message_assembler::push(const ws_frame_header_info& he
             if (!payload.empty()) {
                 fragment_buffer_.append(payload.data(), payload.size());
             }
-            if (fragment_buffer_.size() > accumulation_limit()) {
+            if (fragment_buffer_.size() > accumulation_limit().bytes()) {
                 reset();
                 outcome.error = ws_frame_error::message_too_big;
                 return outcome;
@@ -661,7 +661,7 @@ bool websocket_session::queue_frame(byte_vector frame, const bool is_control) {
     if (!is_control && (closing_ || closed_once_.test())) {
         return false;
     }
-    const size_t frame_size = frame.size();
+    const byte_size frame_size{frame.size()};
     {
         lock<mutex> lk(write_mutex_);
         if (is_control) {
@@ -670,7 +670,7 @@ bool websocket_session::queue_frame(byte_vector frame, const bool is_control) {
             }
             ctrl_queue_.push(move(frame));
         } else {
-            if (max_pending_bytes_ != 0 &&
+            if (!max_pending_bytes_.is_zero() &&
                 (frame_size > max_pending_bytes_ || pending_bytes_ > max_pending_bytes_ - frame_size)) {
                 return false;
             }
@@ -728,7 +728,7 @@ bool websocket_session::acquire_next_frame() {
                 while (!write_queue_.empty()) {
                     write_queue_.pop();
                 }
-                pending_bytes_ = 0;
+                pending_bytes_ = byte_size{};
             } else {
                 current_frame_ = move(write_queue_.front());
                 write_queue_.pop();
@@ -751,10 +751,11 @@ bool websocket_session::acquire_next_frame() {
 void websocket_session::finish_current_frame() {
     if (!current_is_ctrl_) {
         lock<mutex> lk(write_mutex_);
-        if (pending_bytes_ >= current_frame_.size()) {
-            pending_bytes_ -= current_frame_.size();
+        const byte_size frame_size{current_frame_.size()};
+        if (pending_bytes_ >= frame_size) {
+            pending_bytes_ -= frame_size;
         } else {
-            pending_bytes_ = 0;
+            pending_bytes_ = byte_size{};
         }
     }
     current_frame_.clear();
@@ -870,7 +871,7 @@ void websocket_session::write_loop() {
                             while (!write_queue_.empty()) {
                                 write_queue_.pop();
                             }
-                            pending_bytes_ = 0;
+                            pending_bytes_ = byte_size{};
                         } else {
                             frame = move(write_queue_.front());
                             write_queue_.pop();
@@ -890,10 +891,11 @@ void websocket_session::write_loop() {
 
             if (!is_control) {
                 lock<mutex> lk(write_mutex_);
-                if (pending_bytes_ >= frame.size()) {
-                    pending_bytes_ -= frame.size();
+                const byte_size frame_size{frame.size()};
+                if (pending_bytes_ >= frame_size) {
+                    pending_bytes_ -= frame_size;
                 } else {
-                    pending_bytes_ = 0;
+                    pending_bytes_ = byte_size{};
                 }
             }
         }
@@ -1359,17 +1361,17 @@ void websocket_session::stop() {
     do_stop(websocket_status::going_away, "Session stopped");
 }
 
-void websocket_session::set_max_message_size(const size_t bytes) {
-    if (bytes == 0) {
+void websocket_session::set_max_message_size(const byte_size bytes) {
+    if (bytes.is_zero()) {
         return;
     }
     max_message_size_ = bytes;
     assembler_.set_max_message_size(bytes);
 }
 
-size_t websocket_session::max_message_size() const noexcept { return max_message_size_; }
+byte_size websocket_session::max_message_size() const noexcept { return max_message_size_; }
 
-void websocket_session::set_max_pending_bytes(const size_t bytes) noexcept { max_pending_bytes_ = bytes; }
+void websocket_session::set_max_pending_bytes(const byte_size bytes) noexcept { max_pending_bytes_ = bytes; }
 
 bool websocket_session::send(const string& data, const websocket_opcode opcode) {
     if (!running_ || closing_ || closed_once_.test()) {
@@ -1382,7 +1384,7 @@ bool websocket_session::send(const string& data, const websocket_opcode opcode) 
 #ifdef NEFORCE_SUPPORT_ZLIB
     if (deflate_compressor_) {
         string compressed;
-        if (deflate_compressor_->process(data.view(), true, 0, compressed) == websocket_deflate::result::ok) {
+        if (deflate_compressor_->process(data.view(), true, byte_size{}, compressed) == websocket_deflate::result::ok) {
             if (!queue_frame(inner::encode_frame(opcode, compressed.view(), true, true))) {
                 if (!closing_ && !closed_once_.test()) {
                     fail_connection(websocket_status::message_too_big, "Send queue limit exceeded");
@@ -1417,7 +1419,7 @@ void websocket_session::set_close_handler(close_handler handler) { on_close_ = m
 
 void websocket_session::set_error_handler(error_handler handler) { on_error_ = move(handler); }
 
-size_t websocket_session::max_pending_bytes() const noexcept { return max_pending_bytes_; }
+byte_size websocket_session::max_pending_bytes() const noexcept { return max_pending_bytes_; }
 
 void websocket_session::set_deflate_config(const websocket_deflate::config& cfg) {
     deflate_config_ = cfg;
@@ -1482,8 +1484,7 @@ void websocket_session::start_event_driven() {
         schedule_flush();
     }
 
-    heartbeat_timer_id_ =
-            ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
+    heartbeat_timer_id_ = ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
 }
 
 void websocket_session::on_readable(native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
@@ -1530,8 +1531,7 @@ void websocket_session::on_heartbeat_timer() {
         return;
     }
     auto self = shared_from_this();
-    heartbeat_timer_id_ =
-            ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
+    heartbeat_timer_id_ = ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
 }
 
 bool websocket_session::is_io_thread() const {

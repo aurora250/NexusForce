@@ -144,7 +144,8 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_keyed(const const_byte_view key,
  * @param length 期望的输出字节数，默认 32
  * @return 派生出的密钥材料
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_derive_key(const const_byte_view context, const const_byte_view key_material,
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_derive_key(const const_byte_view context,
+                                                           const const_byte_view key_material,
                                                            const size_t length = 32) {
     return BLAKE3::derive_key(context, key_material, length);
 }

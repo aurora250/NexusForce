@@ -12,9 +12,9 @@
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
-#include "../helper/utils.hpp"
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include "../helper/async.hpp"
+#include "../helper/utils.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <ws2tcpip.h>

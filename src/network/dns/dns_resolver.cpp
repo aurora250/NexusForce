@@ -702,12 +702,12 @@ namespace {
             if (option_bytes > 65535) {
                 NEFORCE_THROW_EXCEPTION(dns_exception("EDNS options exceed 65535 bytes"));
             }
-            const uint16_t rdlength = endian::host_to_network<uint16_t>(static_cast<uint16_t>(option_bytes));
+            const auto rdlength = endian::host_to_network<uint16_t>(static_cast<uint16_t>(option_bytes));
             query.insert(query.end(), reinterpret_cast<const byte_t*>(&rdlength),
                          reinterpret_cast<const byte_t*>(&rdlength) + sizeof(rdlength));
             for (const auto& option: edns_options) {
-                const uint16_t code = endian::host_to_network(option.code);
-                const uint16_t length = endian::host_to_network(static_cast<uint16_t>(option.data.size()));
+                const auto code = endian::host_to_network(option.code);
+                const auto length = endian::host_to_network(static_cast<uint16_t>(option.data.size()));
                 query.insert(query.end(), reinterpret_cast<const byte_t*>(&code),
                              reinterpret_cast<const byte_t*>(&code) + sizeof(code));
                 query.insert(query.end(), reinterpret_cast<const byte_t*>(&length),
@@ -920,7 +920,7 @@ namespace {
         if (rdata.size() < 4) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid DS record length"));
         }
-        const uint16_t key_tag = static_cast<uint16_t>((rdata[0] << 8) | rdata[1]);
+        const auto key_tag = static_cast<uint16_t>((rdata[0] << 8) | rdata[1]);
         return to_string(key_tag) + " " + to_string(rdata[2]) + " " + to_string(rdata[3]) + " " +
                bytes_to_hex(rdata, 4);
     }
@@ -945,13 +945,13 @@ namespace {
         if (rdata_end > data.size() || offset > rdata_end || rdata_end - offset < 18) {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid RRSIG record length"));
         }
-        const uint16_t type_covered = read_network_be<uint16_t>(data, offset);
-        const uint8_t algorithm = data[offset + 2];
-        const uint8_t labels = data[offset + 3];
-        const uint32_t original_ttl = read_network_be<uint32_t>(data, offset + 4);
-        const uint32_t expiration = read_network_be<uint32_t>(data, offset + 8);
-        const uint32_t inception = read_network_be<uint32_t>(data, offset + 12);
-        const uint16_t key_tag = read_network_be<uint16_t>(data, offset + 16);
+        const auto type_covered = read_network_be<uint16_t>(data, offset);
+        const auto algorithm = data[offset + 2];
+        const auto labels = data[offset + 3];
+        const auto original_ttl = read_network_be<uint32_t>(data, offset + 4);
+        const auto expiration = read_network_be<uint32_t>(data, offset + 8);
+        const auto inception = read_network_be<uint32_t>(data, offset + 12);
+        const auto key_tag = read_network_be<uint16_t>(data, offset + 16);
         offset += 18;
         const string signer = decode_domain_name(data, offset, rdata_end);
         if (offset > rdata_end) {
@@ -986,8 +986,8 @@ namespace {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("CAA tag exceeds RDATA"));
         }
         for (size_t i = 0; i < tag_length; ++i) {
-            const auto c = static_cast<unsigned char>(rdata[2 + i]);
-            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))) {
+            const auto c = static_cast<char>(rdata[2 + i]);
+            if (!is_alpha_or_digit(c)) {
                 NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("CAA tag must be alphanumeric"));
             }
         }
@@ -1145,7 +1145,7 @@ namespace {
             }
             dns_edns_option option;
             option.code = read_network_be<uint16_t>(data, offset);
-            const uint16_t option_length = read_network_be<uint16_t>(data, offset + 2);
+            const auto option_length = read_network_be<uint16_t>(data, offset + 2);
             offset += 4;
             if (option_length > opt_end - offset) {
                 NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("EDNS option exceeds RDATA"));
@@ -1676,7 +1676,7 @@ namespace {
         udp_socket socket;
         try {
             socket.open(server.is_ipv6() ? ip_family::inet6 : ip_family::inet4);
-            socket.bind(ip_address::any(ports(0u), socket.address_family()));
+            socket.bind(ip_address::any(ports{}, socket.address_family()));
             socket.set_receive_timeout(timeout);
         } catch (...) {
             return none;
@@ -2884,6 +2884,7 @@ task<result<dns_query_result>> dns_resolver::async_transport(const string domain
         if (pool == nullptr) {
             co_return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
         }
+        // NOLINTNEXTLINE(bugprone-exception-escape)
         auto submission = pool->submit_task([this, domain, type, qclass]() -> result<dns_query_result> {
             try {
                 return query_iterative_sync(domain.view(), type, qclass);
@@ -4499,7 +4500,7 @@ unique_ptr<tcp_socket> dns_resolver::connect_endpoints(const vector<ip_address>&
 
         ::timeval wait_time{};
         wait_time.tv_sec = 0;
-        wait_time.tv_usec = 50 * 1000;
+        wait_time.tv_usec = 50L * 1000L;
 #ifdef NEFORCE_PLATFORM_WINDOWS
         const int selected = ::select(0, nullptr, &write_set, nullptr, &wait_time);
 #else
@@ -4773,6 +4774,7 @@ void dns_resolver::schedule_prefetch(const string& candidate, const dns_record::
     }
     const auto cfg = config_;
     const string cache_key = create_cache_key(candidate.view(), type, qclass, &edns_options_);
+    // NOLINTNEXTLINE(bugprone-exception-escape)
     pool->post_task([this, cfg, candidate, type, qclass, cache_key]() {
         try {
             reactor local_reactor;

@@ -123,8 +123,8 @@ struct NEFORCE_API HKDF_SHA512 {
  * @return 派生出的密钥材料
  * @throws value_exception 当 length 超过 255 × 32 字节时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
-                                                     const size_t length) {
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const const_byte_view ikm, const const_byte_view salt,
+                                                     const const_byte_view info, const size_t length) {
     return HKDF::derive(ikm, salt, info, length);
 }
 
@@ -137,8 +137,8 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const const_byte_view ikm, 
  * @return 派生出的密钥材料
  * @throws value_exception 当 length 超过 255 × 64 字节时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha512(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
-                                                     const size_t length) {
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha512(const const_byte_view ikm, const const_byte_view salt,
+                                                     const const_byte_view info, const size_t length) {
     return HKDF_SHA512::derive(ikm, salt, info, length);
 }
 

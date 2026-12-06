@@ -230,7 +230,7 @@ grpc_status grpc_metrics_interceptor::operator()(const grpc_message& request, gr
         record(true, microseconds{0});
         throw;
     }
-    const microseconds elapsed = time_cast<microseconds>(steady_clock::now() - start);
+    const auto elapsed = time_cast<microseconds>(steady_clock::now() - start);
     record(status != grpc_status::ok, max(elapsed, microseconds{0}));
     return status;
 }

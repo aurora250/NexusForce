@@ -526,8 +526,8 @@ namespace {
                     fail_parse("CAA tag length is invalid");
                 }
                 for (size_t i = 0; i < tag_length; ++i) {
-                    const auto c = static_cast<unsigned char>(data[begin + 2 + i]);
-                    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))) {
+                    const auto c = static_cast<char>(data[begin + 2 + i]);
+                    if (!is_alpha_or_digit(c)) {
                         fail_parse("CAA tag contains a non-alphanumeric character");
                     }
                 }
@@ -820,7 +820,7 @@ namespace {
                     fail_dns("CAA tag must not be empty");
                 }
                 for (const char c: tokens[1]) {
-                    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))) {
+                    if (!is_alpha_or_digit(c)) {
                         fail_dns("CAA tag must be alphanumeric");
                     }
                 }

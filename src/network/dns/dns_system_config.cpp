@@ -148,7 +148,7 @@ namespace {
                 uint16_t value = 0;
                 for (uint32_t bit = 0; bit < 16; ++bit) {
                     if (group * 16 + bit < prefix) {
-                        value = static_cast<uint16_t>(value | (1u << (15 - bit)));
+                        value = static_cast<uint16_t>(value | (1U << (15 - bit)));
                     }
                 }
                 if (group != 0) {
@@ -164,7 +164,7 @@ namespace {
                 uint32_t value = 0;
                 for (uint32_t bit = 0; bit < 8; ++bit) {
                     if (octet * 8 + bit < prefix) {
-                        value |= (1u << (7 - bit));
+                        value |= (1U << (7 - bit));
                     }
                 }
                 if (octet != 0) {

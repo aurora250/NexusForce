@@ -50,9 +50,9 @@ public:
      * @brief SMTP 队列配置
      */
     struct config {
-        path directory;                            ///< spool 目录
-        uint32_t max_attempts{5};                  ///< 单封邮件最大投递尝试次数，0 表示不限
-        seconds retry_interval{60};                ///< 两次投递尝试之间的默认间隔
+        path directory;                    ///< spool 目录
+        uint32_t max_attempts{5};          ///< 单封邮件最大投递尝试次数，0 表示不限
+        seconds retry_interval{60};        ///< 两次投递尝试之间的默认间隔
         byte_size max_message_size{10_MB}; ///< 单封邮件序列化后的最大字节数，0 表示不限
     };
 

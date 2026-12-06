@@ -369,9 +369,7 @@ namespace {
             }
 
             size_t data_end = part_limit >= 2 ? part_limit - 2 : part_limit;
-            if (data_end < data_start) {
-                data_end = data_start;
-            }
+            data_end = max(data_end, data_start);
             const size_t data_size = data_end - data_start;
 
             if (headers.empty()) {

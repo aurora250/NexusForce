@@ -809,9 +809,9 @@ public:
     NEFORCE_NODISCARD byte_size connection_window() const noexcept;
 
 private:
-    byte_size initial_window_;                               ///< 新流的初始窗口大小
-    byte_size connection_window_;                            ///< 连接级流控窗口
-    flat_unordered_map<uint32_t, byte_size> stream_windows_; ///< 流 ID 到流级窗口映射
+    byte_size initial_window_;                             ///< 新流的初始窗口大小
+    byte_size connection_window_;                          ///< 连接级流控窗口
+    flat_unordered_map<uint32_t, int64_t> stream_windows_; ///< 流 ID 到流级窗口映射
 };
 
 

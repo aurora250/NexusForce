@@ -11,6 +11,7 @@
 
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/core/string/string.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -106,7 +107,7 @@ public:
      * @param out 处理结果
      * @return 处理结果状态
      */
-    result process(string_view data, bool is_final, size_t max_output_size, string& out);
+    result process(string_view data, bool is_final, byte_size max_output_size, string& out);
 
     /**
      * @brief 重置上下文

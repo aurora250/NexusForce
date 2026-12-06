@@ -52,7 +52,7 @@ struct NEFORCE_API mta_sts_policy {
     mta_sts_mode mode{mta_sts_mode::none}; ///< 策略模式
     vector<string> mx;                     ///< 允许的 MX 主机模式，可含 *. 通配前缀
     seconds max_age{0};                    ///< 策略有效期的最大秒数
-    system_clock::time_point fetched{};    ///< 策略的抓取时刻
+    system_clock::time_point fetched;      ///< 策略的抓取时刻
     string policy_id;                      ///< _mta-sts TXT 记录 id
     string raw;                            ///< 策略原文
 };

@@ -60,7 +60,9 @@ bool health_check_filter::run_check(const check_callback& check, const milliseco
             } catch (...) {
                 try {
                     promise_ptr->set_value(false);
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
                 } catch (...) {
+                    // ignore
                 }
             }
         }).detach();

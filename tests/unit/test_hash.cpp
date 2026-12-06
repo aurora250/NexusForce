@@ -633,7 +633,7 @@ TEST(SHA1Test, ConvenienceFunctionReturnsRawBytes) {
 
 TEST(SHA512Test, HashHexEmptyString) {
     EXPECT_EQ(SHA512::hash_hex(const_byte_view{}), "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce"
-                                              "47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e");
+                                                   "47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e");
 }
 
 TEST(SHA512Test, HashHexAbc) {
@@ -696,7 +696,7 @@ TEST(SHA512Test, ConvenienceOverloads) {
 
 TEST(BLAKE2bTest, EmptyString) {
     EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{}), "786a02f742015903c6c6fd852552d272912f4740e15847618a86e217f71f5419"
-                                               "d25e1031afee585313896444934eb04b903a685b1448b755d56f701afe9be2ce");
+                                                    "d25e1031afee585313896444934eb04b903a685b1448b755d56f701afe9be2ce");
 }
 
 TEST(BLAKE2bTest, Abc) {
@@ -708,7 +708,8 @@ TEST(BLAKE2bTest, Abc) {
 
 TEST(BLAKE2bTest, DigestSize256) {
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{}, 32), "0e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8");
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{}, 32),
+              "0e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8");
     EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{data, 3}, 32),
               "bddd813c634239723171ef3fee98579b94964e3bb1cb3e427262c8c068d52319");
 }
@@ -851,7 +852,8 @@ namespace {
 TEST(BLAKE3Test, KnownVectors) {
     EXPECT_EQ(BLAKE3::hash_hex(const_byte_view{}), "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262");
     const byte_t abc[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE3::hash_hex(const_byte_view{abc, 3}), "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85");
+    EXPECT_EQ(BLAKE3::hash_hex(const_byte_view{abc, 3}),
+              "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85");
     const string_view fox{"The quick brown fox jumps over the lazy dog"};
     EXPECT_EQ(blake3(fox), "2f1514181aadccd913abd94cfa592701a5686ab23f8df1dff1b74710febc6d4a");
 }
@@ -943,7 +945,8 @@ TEST(BLAKE3Test, DeriveKey) {
     const string_view context{"NexusForce BLAKE3 test"};
     const string_view material{"material-1234567890"};
     EXPECT_EQ(BLAKE3::derive_key(const_byte_view{reinterpret_cast<const byte_t*>(context.data()), context.size()},
-                                 const_byte_view{reinterpret_cast<const byte_t*>(material.data()), material.size()}, 64),
+                                 const_byte_view{reinterpret_cast<const byte_t*>(material.data()), material.size()},
+                                 64),
               [&] {
                   const string hex = "874a03ee0399af148ee9f497de21b99912bc18be62f4af09cab84201a2771d54"
                                      "a5ae3421bf608b93bf249e192d9fda5b6e559a01be054e26702a0607d18df987";

@@ -130,7 +130,7 @@ namespace {
         const string program = process::search_path(executable);
         if (program.empty()) {
             const error_code error{ENOENT, system_category()};
-            NEFORCE_THROW_EXCEPTION(pty_exception("executable not found: " + executable, error));
+            NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("executable not found: " + executable, error));
         }
         return program;
     }
@@ -301,8 +301,8 @@ void pseudo_terminal::open(const console_size size) {
 #endif
 }
 
-void pseudo_terminal::start(const string& executable, const vector<string>& args, const string& work_dir, const vector<string>& env,
-                const bool merged_stderr) {
+void pseudo_terminal::start(const string& executable, const vector<string>& args, const string& work_dir,
+                            const vector<string>& env, const bool merged_stderr) {
     if (impl_->handle_ == invalid_handle) {
         NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("pseudo terminal is not open"));
     }
@@ -825,8 +825,7 @@ io_result<size_t> pseudo_terminal::write_some(const const_byte_view buffer, io_d
     if (buffer.empty()) {
         return size_t{0};
     }
-    const int result =
-            write(string_view(reinterpret_cast<const char*>(buffer.data()), buffer.size()));
+    const int result = write(string_view(reinterpret_cast<const char*>(buffer.data()), buffer.size()));
     if (result < 0) {
         return unexpected(make_error_code(io_errc::broken_pipe));
     }

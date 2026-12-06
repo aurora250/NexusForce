@@ -42,7 +42,7 @@ TEST(HKDFTest, Rfc5869TestCase1) {
 
     const byte_vector okm = HKDF::expand(prk.view(), info.view(), 42);
     EXPECT_EQ(okm, hex_bytes("3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf"
-                            "34007208d5b887185865"));
+                             "34007208d5b887185865"));
 
     EXPECT_EQ(HKDF::derive(ikm.view(), salt.view(), info.view(), 42), okm);
     EXPECT_EQ(hkdf_sha256(ikm.view(), salt.view(), info.view(), 42), okm);
@@ -58,8 +58,8 @@ TEST(HKDFTest, Rfc5869TestCase2) {
 
     const byte_vector okm = HKDF::derive(ikm.view(), salt.view(), info.view(), 82);
     EXPECT_EQ(okm, hex_bytes("b11e398dc80327a1c8e7f78c596a49344f012eda2d4efad8a050cc4c19afa97c"
-                            "59045a99cac7827271cb41c65e590e09da3275600c2f09b8367793a9aca3db71"
-                            "cc30c58179ec3e87c14c01d5c1f3434f1d87"));
+                             "59045a99cac7827271cb41c65e590e09da3275600c2f09b8367793a9aca3db71"
+                             "cc30c58179ec3e87c14c01d5c1f3434f1d87"));
 }
 
 TEST(HKDFTest, Rfc5869TestCase3EmptySaltAndInfo) {
@@ -70,7 +70,7 @@ TEST(HKDFTest, Rfc5869TestCase3EmptySaltAndInfo) {
 
     const byte_vector okm = HKDF::derive(ikm.view(), const_byte_view{}, const_byte_view{}, 42);
     EXPECT_EQ(okm, hex_bytes("8da4e775a563c18f715f802a063c5a31b8a11f5c5ee1879ec3454e5f3c738d2d"
-                            "9d201395faa4b61a96c8"));
+                             "9d201395faa4b61a96c8"));
 }
 
 TEST(HKDFTest, EmptySaltEqualsZeroSalt) {
@@ -86,12 +86,12 @@ TEST(HKDFTest, Sha512KnownVector) {
 
     const byte_vector prk = HKDF_SHA512::extract(salt.view(), ikm.view());
     EXPECT_EQ(prk, hex_bytes("665799823737ded04a88e47e54a5890bb2c3d247c7a4254a8e61350723590a26"
-                            "c36238127d8661b88cf80ef802d57e2f7cebcf1e00e083848be19929c61b4237"));
+                             "c36238127d8661b88cf80ef802d57e2f7cebcf1e00e083848be19929c61b4237"));
 
     const byte_vector okm = HKDF_SHA512::derive(ikm.view(), salt.view(), info.view(), 82);
     EXPECT_EQ(okm, hex_bytes("832390086cda71fb47625bb5ceb168e4c8e26a1a16ed34d9fc7fe92c14815793"
-                            "38da362cb8d9f925d7cbcce0dff7098769cf15959867d571c1715450cb530137"
-                            "be3fb62f3cf32b84feba8f1eb1b563e20d97"));
+                             "38da362cb8d9f925d7cbcce0dff7098769cf15959867d571c1715450cb530137"
+                             "be3fb62f3cf32b84feba8f1eb1b563e20d97"));
     EXPECT_EQ(hkdf_sha512(ikm.view(), salt.view(), info.view(), 82), okm);
 }
 

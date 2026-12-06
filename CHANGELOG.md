@@ -557,6 +557,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `http2_flow_control::set_initial_window()` 降低初始窗口时在 `noexcept` 函数内因 `byte_size` 无符号减法下溢触发 `value_exception`，最终 `terminate`；流级窗口改为有符号 `int64_t`，允许 RFC 7540 §6.9.2 的负窗口，并校验窗口值不超过 2^31-1；`http2_stream` 的窗口增减改为字节级算术，避免 `noexcept` 路径上的下溢/溢出
 - 修复 `element_view` 在底层解引用返回临时元组时按右值引用返回元素、引用立即悬垂的问题（MSVC C4172）；此类情况现在按值返回，并补充 prvalue 元组提取测试
 - 修复 HTTP 服务端 `remote_address`/连接限制/限流键混入端口导致按 IP 策略失效，改用 `ip_address::to_ip_string()`
 - 修复 HTTP 重定向在 `move(base_url)` 后继续读取基准 URL，以及相对 Location 解析不完整；统一改用 `url::resolve()` 并保留同源凭据判断

@@ -463,7 +463,7 @@ namespace {
 
     NEFORCE_NODISCARD string decode_extended_parameter(const string_view value) {
         const string stripped = strip_extended_prefix(value);
-        const string bytes = decode_percent_value(stripped.view());
+        string bytes = decode_percent_value(stripped.view());
         const string charset = extended_parameter_charset(value);
         if (!charset.empty()) {
             const string converted = decode_charset(charset.view(), bytes.view());
@@ -471,7 +471,7 @@ namespace {
                 return converted;
             }
         }
-        return bytes;
+        return move(bytes);
     }
 
     // Resolves "name", "name*", and RFC 2231 "name*0*; name*1*" continuations.
@@ -551,14 +551,14 @@ namespace {
                     encoded += piece.second.second;
                 }
             }
-            const string bytes = decode_percent_value(encoded.view());
+            string bytes = decode_percent_value(encoded.view());
             if (!charset.empty()) {
                 const string converted = decode_charset(charset.view(), bytes.view());
                 if (!converted.empty() || bytes.empty()) {
                     return converted;
                 }
             }
-            return bytes;
+            return move(bytes);
         }
 
         string result;
@@ -1395,7 +1395,8 @@ namespace {
         }
 
         const header_field* type_field = find_header(head.fields, "Content-Type");
-        const media_type content_type = type_field ? parse_media_type(type_field->value.view()) : default_media_type();
+        const media_type content_type =
+                (type_field != nullptr) ? parse_media_type(type_field->value.view()) : default_media_type();
 
         if (content_type.type == "multipart") {
             const mime_parameter* boundary = find_parameter(content_type.parameters, "boundary");
@@ -1920,9 +1921,7 @@ string quote_printable_decode(const string_view text) {
 string fold_header(const string_view name, const string_view value, size_t limit) {
     validate_header_name(name);
     validate_header_value(value, "header value");
-    if (limit < 16) {
-        limit = 16;
-    }
+    limit = max<size_t>(limit, 16);
 
     vector<string_view> tokens;
     size_t position = 0;

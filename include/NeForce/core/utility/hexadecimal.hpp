@@ -350,8 +350,7 @@ NEFORCE_NODISCARD NEFORCE_API string to_hex(const byte_vector& data, hex_case le
  * @param letter_case 字母大小写
  * @return 不含分隔符的十六进制字符串
  */
-NEFORCE_NODISCARD NEFORCE_API string to_hex(const byte_t* data, size_t size,
-                                            hex_case letter_case = hex_case::lower);
+NEFORCE_NODISCARD NEFORCE_API string to_hex(const byte_t* data, size_t size, hex_case letter_case = hex_case::lower);
 
 /**
  * @brief 将字节序列以十六进制追加到字符串
@@ -376,8 +375,7 @@ NEFORCE_API void append_hex(string& out, const byte_vector& data, hex_case lette
  * @param size 字节数
  * @param letter_case 字母大小写
  */
-NEFORCE_API void append_hex(string& out, const byte_t* data, size_t size,
-                            hex_case letter_case = hex_case::lower);
+NEFORCE_API void append_hex(string& out, const byte_t* data, size_t size, hex_case letter_case = hex_case::lower);
 
 /**
  * @brief 解码十六进制字符串

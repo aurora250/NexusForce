@@ -36,8 +36,8 @@ private:
     mutex mutex_;               ///< 写文件互斥锁
     path base_filename_;        ///< 基础文件名
     string current_date_;       ///< 当前日期字符串
-    byte_size max_file_size_;      ///< 单文件最大字节数
-    byte_size current_size_;       ///< 当前文件已写入字节数
+    byte_size max_file_size_;   ///< 单文件最大字节数
+    byte_size current_size_;    ///< 当前文件已写入字节数
     int file_index_;            ///< 当前轮转索引
     bool enable_date_rotation_; ///< 是否启用日期轮转
     size_t max_files_;          ///< 最大保留文件数，0=无限制
@@ -56,8 +56,8 @@ public:
      * @param enable_date_rotation 是否启用日期轮转
      * @param max_files 最大保留文件数， 0 为无限制
      */
-    explicit file_sink(path filename, byte_size max_file_size = 10_MB,
-                       bool enable_date_rotation = true, size_t max_files = 0);
+    explicit file_sink(path filename, byte_size max_file_size = 10_MB, bool enable_date_rotation = true,
+                       size_t max_files = 0);
 
     /**
      * @brief 输出日志到文件

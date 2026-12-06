@@ -12,9 +12,7 @@
 #    include <unistd.h>
 #endif
 #ifdef NEFORCE_PLATFORM_FREEBSD
-NEFORCE_C_API {
-extern char** environ;
-}
+NEFORCE_C_API { extern char** environ; }
 #endif
 #ifdef NEFORCE_PLATFORM_MACOS
 #    include <crt_externs.h>

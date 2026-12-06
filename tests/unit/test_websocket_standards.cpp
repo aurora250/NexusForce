@@ -65,7 +65,7 @@ namespace {
 
     parse_outcome parse_bytes(const byte_vector& frame, const bool expect_masked = true,
                               const bool permessage_deflate = false,
-                              const size_t max_message_size = 16u * 1024u * 1024u) {
+                              const byte_size max_message_size = 16_MB) {
         parse_outcome outcome;
         outcome.error = http::inner::parse_frame_header(frame.data(), frame.size(), expect_masked, permessage_deflate,
                                                         max_message_size, outcome.header);
@@ -200,7 +200,7 @@ TEST(WebSocketFrameParse, NeedsMoreData) {
 
 TEST(WebSocketFrameParse, RejectsPayloadOverLimit) {
     const auto frame = client_frame(websocket_opcode::binary, "0123456789");
-    EXPECT_EQ(parse_bytes(frame, true, false, 4).error, http::inner::ws_frame_error::message_too_big);
+    EXPECT_EQ(parse_bytes(frame, true, false, 4_B).error, http::inner::ws_frame_error::message_too_big);
 }
 
 TEST(WebSocketFrameEncode, ServerFramesAreUnmaskedAndMinimallyEncoded) {
@@ -379,7 +379,7 @@ TEST(WebSocketMessageAssembler, RejectsDataFrameDuringFragment) {
 }
 
 TEST(WebSocketMessageAssembler, RejectsOversizedFragmentTotal) {
-    http::inner::message_assembler assembler(10);
+    http::inner::message_assembler assembler(10_B);
     EXPECT_EQ(assembler.push(frame_header(websocket_opcode::binary, false), "012345").error,
               http::inner::ws_frame_error::none);
     const auto outcome = assembler.push(frame_header(websocket_opcode::continuation, true), "678901");
@@ -389,7 +389,7 @@ TEST(WebSocketMessageAssembler, RejectsOversizedFragmentTotal) {
 }
 
 TEST(WebSocketMessageAssembler, RejectsSingleFrameOverLimit) {
-    http::inner::message_assembler assembler(4);
+    http::inner::message_assembler assembler(4_B);
     const auto outcome = assembler.push(frame_header(websocket_opcode::binary, true), "12345");
     EXPECT_EQ(outcome.error, http::inner::ws_frame_error::message_too_big);
 }
@@ -472,12 +472,12 @@ TEST(WebSocketDeflateStream, RoundTripsNegotiatedWindowBits) {
         EXPECT_EQ(compressor.window_bits(), bits);
 
         string compressed;
-        ASSERT_EQ(compressor.process(message.view(), true, 0, compressed), websocket_deflate::result::ok)
+        ASSERT_EQ(compressor.process(message.view(), true, 0_B, compressed), websocket_deflate::result::ok)
                 << "bits=" << bits;
         ASSERT_FALSE(compressed.empty());
 
         string restored;
-        ASSERT_EQ(decompressor.process(compressed.view(), true, 0, restored), websocket_deflate::result::ok)
+        ASSERT_EQ(decompressor.process(compressed.view(), true, 0_B, restored), websocket_deflate::result::ok)
                 << "bits=" << bits;
         EXPECT_EQ(restored, message);
     }
@@ -487,16 +487,16 @@ TEST(WebSocketDeflateStream, EightBitInflateFallsBackToSupportedWindow) {
     websocket_deflate compressor(true, 9, true);
     websocket_deflate decompressor(false, 8, true);
     string compressed;
-    ASSERT_EQ(compressor.process("hello hello hello", true, 0, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process("hello hello hello", true, 0_B, compressed), websocket_deflate::result::ok);
     string restored;
-    EXPECT_EQ(decompressor.process(compressed.view(), true, 0, restored), websocket_deflate::result::ok);
+    EXPECT_EQ(decompressor.process(compressed.view(), true, 0_B, restored), websocket_deflate::result::ok);
     EXPECT_EQ(restored, "hello hello hello");
 }
 
 TEST(WebSocketDeflateStream, StripsAndRestoresTrailer) {
     websocket_deflate compressor(true, 15, true);
     string compressed;
-    ASSERT_EQ(compressor.process("Hello", true, 0, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process("Hello", true, 0_B, compressed), websocket_deflate::result::ok);
     ASSERT_GE(compressed.size(), 4u);
     const bool has_trailer = static_cast<uint8_t>(compressed[compressed.size() - 4]) == 0x00 &&
                              static_cast<uint8_t>(compressed[compressed.size() - 3]) == 0x00 &&
@@ -505,7 +505,7 @@ TEST(WebSocketDeflateStream, StripsAndRestoresTrailer) {
     EXPECT_FALSE(has_trailer);
 
     string empty;
-    ASSERT_EQ(compressor.process(string_view{}, true, 0, empty), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process(string_view{}, true, 0_B, empty), websocket_deflate::result::ok);
     ASSERT_EQ(empty.size(), 1u);
     EXPECT_EQ(static_cast<uint8_t>(empty[0]), 0x00u);
 }
@@ -515,13 +515,13 @@ TEST(WebSocketDeflateStream, ContextTakeoverRoundTrip) {
     websocket_deflate decompressor(false, 15, false);
     string first;
     string second;
-    ASSERT_EQ(compressor.process("first message", true, 0, first), websocket_deflate::result::ok);
-    ASSERT_EQ(compressor.process("second message", true, 0, second), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process("first message", true, 0_B, first), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process("second message", true, 0_B, second), websocket_deflate::result::ok);
 
     string restored_first;
     string restored_second;
-    ASSERT_EQ(decompressor.process(first.view(), true, 0, restored_first), websocket_deflate::result::ok);
-    ASSERT_EQ(decompressor.process(second.view(), true, 0, restored_second), websocket_deflate::result::ok);
+    ASSERT_EQ(decompressor.process(first.view(), true, 0_B, restored_first), websocket_deflate::result::ok);
+    ASSERT_EQ(decompressor.process(second.view(), true, 0_B, restored_second), websocket_deflate::result::ok);
     EXPECT_EQ(restored_first, "first message");
     EXPECT_EQ(restored_second, "second message");
 }
@@ -529,10 +529,10 @@ TEST(WebSocketDeflateStream, ContextTakeoverRoundTrip) {
 TEST(WebSocketDeflateStream, EnforcesDecompressionLimit) {
     websocket_deflate compressor(true, 15, true);
     string compressed;
-    ASSERT_EQ(compressor.process(string(64 * 1024, 'z').view(), true, 0, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process(string(64 * 1024, 'z').view(), true, 0_B, compressed), websocket_deflate::result::ok);
     websocket_deflate decompressor(false, 15, true);
     string restored;
-    EXPECT_EQ(decompressor.process(compressed.view(), true, 1024, restored),
+    EXPECT_EQ(decompressor.process(compressed.view(), true, 1_KB, restored),
               websocket_deflate::result::output_too_large);
 }
 
@@ -540,7 +540,7 @@ TEST(WebSocketMessageAssembler, DecompressesSingleFrameMessage) {
     websocket_deflate compressor(true, 15, true);
     websocket_deflate decompressor(false, 15, true);
     string compressed;
-    ASSERT_EQ(compressor.process("compressed hello", true, 0, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process("compressed hello", true, 0_B, compressed), websocket_deflate::result::ok);
 
     http::inner::message_assembler assembler;
     assembler.set_decompressor(&decompressor);
@@ -554,7 +554,7 @@ TEST(WebSocketMessageAssembler, DecompressesFragmentedMessage) {
     const string message = "fragmented permessage-deflate payload";
     websocket_deflate compressor(true, 15, true);
     string compressed;
-    ASSERT_EQ(compressor.process(message.view(), true, 0, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process(message.view(), true, 0_B, compressed), websocket_deflate::result::ok);
     ASSERT_GT(compressed.size(), 2u);
 
     const size_t split = compressed.size() / 2;
@@ -578,11 +578,11 @@ TEST(WebSocketMessageAssembler, RejectsCompressionBomb) {
     const string bomb = string(1024 * 1024, 'a');
     websocket_deflate compressor(true, 15, true);
     string compressed;
-    ASSERT_EQ(compressor.process(bomb.view(), true, 0, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(compressor.process(bomb.view(), true, 0_B, compressed), websocket_deflate::result::ok);
     ASSERT_LT(compressed.size(), 4096u);
 
     websocket_deflate decompressor(false, 15, true);
-    http::inner::message_assembler assembler(4096);
+    http::inner::message_assembler assembler(4_KB);
     assembler.set_decompressor(&decompressor);
     const auto outcome = assembler.push(frame_header(websocket_opcode::text, true, true), compressed);
     EXPECT_EQ(outcome.error, http::inner::ws_frame_error::message_too_big);

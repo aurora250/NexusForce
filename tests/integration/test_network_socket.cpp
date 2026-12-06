@@ -15,16 +15,6 @@ using namespace neforce;
 using namespace neforce::icmp;
 using namespace neforce::smtp;
 
-namespace {
-    bool has_root() {
-#ifdef NEFORCE_PLATFORM_LINUX
-        return process::current_privilege_level() == process::privilege_level::privileged;
-#else
-        return true;
-#endif
-    }
-} // namespace
-
 class UdpSocketIntegration : public ::testing::Test {
 protected:
     void SetUp() override {}
@@ -482,8 +472,8 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectCompletesFullHandshake) {
 
     reactor ioc;
     smtp_client smtp;
-    const auto outcome = test::run(
-            ioc, smtp.async_connect(*bound, "local.test", tls_mode::none, nullptr, ""), seconds(5));
+    const auto outcome =
+            test::run(ioc, smtp.async_connect(*bound, "local.test", tls_mode::none, nullptr, ""), seconds(5));
     ASSERT_TRUE(outcome) << outcome.error().message().data();
     EXPECT_TRUE(smtp.is_connected());
     EXPECT_FALSE(smtp.is_tls_active());
@@ -515,8 +505,8 @@ TEST_F(SmtpAsyncConnectIntegration, AsyncConnectStarttlsModeRequiresContext) {
     reactor ioc;
     smtp_client smtp;
     // ssl_ctx is nullptr for tls_mode::implicit: the operation must fail before any TLS I/O.
-    const auto outcome = test::run(
-            ioc, smtp.async_connect(*bound, "local.test", tls_mode::implicit, nullptr, ""), seconds(3));
+    const auto outcome =
+            test::run(ioc, smtp.async_connect(*bound, "local.test", tls_mode::implicit, nullptr, ""), seconds(3));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());

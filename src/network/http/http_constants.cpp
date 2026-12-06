@@ -2,6 +2,51 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
+namespace {
+    int cookie_month_index(const string_view mon) noexcept {
+        static constexpr string_view months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+        for (int i = 0; i < 12; ++i) {
+            if (http_iequals(mon, months[i])) {
+                return i + 1;
+            }
+        }
+        return 0;
+    }
+
+    bool parse_cookie_uint(const string_view text, int& out) noexcept {
+        if (text.empty()) {
+            return false;
+        }
+        int value = 0;
+        for (const char c: text) {
+            if (c < '0' || c > '9') {
+                return false;
+            }
+            value = value * 10 + (c - '0');
+            if (value > 100000) {
+                return false;
+            }
+        }
+        out = value;
+        return true;
+    }
+
+    bool parse_cookie_clock(const string_view text, int& hour, int& minute, int& second) noexcept {
+        const size_t c1 = text.find(':');
+        if (c1 == string_view::npos) {
+            return false;
+        }
+        const size_t c2 = text.find(':', c1 + 1);
+        if (c2 == string_view::npos) {
+            return false;
+        }
+        return parse_cookie_uint(text.head(c1), hour) && parse_cookie_uint(text.view(c1 + 1, c2 - c1 - 1), minute) &&
+               parse_cookie_uint(text.tail(c2 + 1), second);
+    }
+} // namespace
+
+
 string http_status_message(const http_status status) {
     switch (status) {
         case http_status::continue_:
@@ -723,54 +768,11 @@ bool http_content_type_is(const string_view content_type, const string_view medi
 
 string http_format_date(const datetime& value) { return value.to_RFC1123(); }
 
-namespace {
-    int cookie_month_index(const string_view mon) noexcept {
-        static constexpr string_view months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                                                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-        for (int i = 0; i < 12; ++i) {
-            if (http_iequals(mon, months[i])) {
-                return i + 1;
-            }
-        }
-        return 0;
-    }
-
-    bool parse_cookie_uint(const string_view text, int& out) noexcept {
-        if (text.empty()) {
-            return false;
-        }
-        int value = 0;
-        for (const char c: text) {
-            if (c < '0' || c > '9') {
-                return false;
-            }
-            value = value * 10 + (c - '0');
-            if (value > 100000) {
-                return false;
-            }
-        }
-        out = value;
-        return true;
-    }
-
-    bool parse_cookie_clock(const string_view text, int& hour, int& minute, int& second) noexcept {
-        const size_t c1 = text.find(':');
-        if (c1 == string_view::npos) {
-            return false;
-        }
-        const size_t c2 = text.find(':', c1 + 1);
-        if (c2 == string_view::npos) {
-            return false;
-        }
-        return parse_cookie_uint(text.head(c1), hour) && parse_cookie_uint(text.view(c1 + 1, c2 - c1 - 1), minute) &&
-               parse_cookie_uint(text.tail(c2 + 1), second);
-    }
-} // namespace
-
 bool http_parse_cookie_date(const string_view value, datetime& out) noexcept {
     try {
         out = datetime::parse_RFC1123(value);
         return true;
+        // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
         // Fall through to the tolerant RFC 6265 §5.1.1 parser below.
     }

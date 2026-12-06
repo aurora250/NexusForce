@@ -438,11 +438,11 @@ optional<icmp_packet> icmp_socket::receive(const ip_address& target, const uint1
             continue;
         }
         try {
-            const auto packet =
-                    icmp_packet::parse(memory_view<const byte_t>(buffer.data(), static_cast<size_t>(received)));
+            auto packet = icmp_packet::parse(memory_view<const byte_t>(buffer.data(), static_cast<size_t>(received)));
             if (matches_response(packet, target, identifier, sequence, allow_errors)) {
-                return packet;
+                return move(packet);
             }
+            // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (const icmp_exception&) {
             // Malformed datagrams are discarded; the deadline still applies.
         }
@@ -467,9 +467,9 @@ ping_result icmp_socket::ping_impl(const ip_address& dest, const ping_options& o
         bind_source(*options.source);
     }
     const auto payload = make_payload(options);
-    const uint32_t token = next_probe_token();
-    const uint16_t identifier = static_cast<uint16_t>(token == 0 ? 1 : (token & 0xFFFFU));
-    const uint16_t actual_sequence =
+    const auto token = next_probe_token();
+    const auto identifier = static_cast<uint16_t>(token == 0 ? 1 : (token & 0xFFFFU));
+    const auto actual_sequence =
             options.sequence.has_value() ? *options.sequence : static_cast<uint16_t>((token >> 16U) & 0xFFFFU);
     const auto message = icmp_message::make_echo_request(identifier, actual_sequence, payload.view());
 
@@ -601,15 +601,15 @@ vector<traceroute_hop> icmp_socket::traceroute(const ip_address& dest, const tra
         bind_source(*options.source);
     }
     const auto payload = make_payload(options);
-    const uint32_t token = next_probe_token();
-    const uint16_t identifier = static_cast<uint16_t>(token == 0 ? 1 : (token & 0xFFFFU));
+    const auto token = next_probe_token();
+    const auto identifier = static_cast<uint16_t>(token == 0 ? 1 : (token & 0xFFFFU));
     vector<traceroute_hop> hops;
     bool stop = false;
     for (int ttl = 1; ttl <= options.max_hops && !stop; ++ttl) {
         traceroute_hop hop;
         hop.rtt.reserve(static_cast<size_t>(options.probes_per_hop));
         for (int probe = 0; probe < options.probes_per_hop; ++probe) {
-            const uint16_t sequence = static_cast<uint16_t>((ttl << 8) | probe);
+            const auto sequence = static_cast<uint16_t>((ttl << 8) | probe);
             const auto message = icmp_message::make_echo_request(
                     identifier, sequence, memory_view<const byte_t>(payload.data(), payload.size()));
             const auto started = steady_clock::now();
@@ -713,7 +713,7 @@ task<result<icmp_packet>> icmp_socket::async_receive_impl(ip_address target, con
                 if (matches_response(packet, target, identifier, sequence, allow_errors)) {
                     co_return packet;
                 }
-                // NOLINTNEXTLINE(concurrency-mt-unsafe)
+                // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (const icmp_exception&) {
                 // Discard malformed datagrams; the deadline still applies.
             }

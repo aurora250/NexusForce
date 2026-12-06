@@ -1314,26 +1314,34 @@ byte_size http2_stream::local_window() const noexcept { return local_window_; }
 byte_size http2_stream::remote_window() const noexcept { return remote_window_; }
 
 void http2_stream::consume_local_window(byte_size amount) noexcept {
-    if (amount <= local_window_) {
-        local_window_ -= amount;
+    if (amount.bytes() <= local_window_.bytes()) {
+        local_window_ = byte_size(local_window_.bytes() - amount.bytes());
     }
 }
 
 void http2_stream::consume_remote_window(byte_size amount) noexcept {
-    if (amount <= remote_window_) {
-        remote_window_ -= amount;
+    if (amount.bytes() <= remote_window_.bytes()) {
+        remote_window_ = byte_size(remote_window_.bytes() - amount.bytes());
     }
 }
 
 void http2_stream::add_local_window(byte_size amount) noexcept {
-    if (local_window_ + amount <= http2_max_window_size) {
-        local_window_ += amount;
+    if (amount > http2_max_window_size) {
+        return;
+    }
+    const uint64_t updated = local_window_.bytes() + amount.bytes();
+    if (updated <= http2_max_window_size.bytes()) {
+        local_window_ = byte_size(updated);
     }
 }
 
 void http2_stream::add_remote_window(byte_size amount) noexcept {
-    if (remote_window_ + amount <= http2_max_window_size) {
-        remote_window_ += amount;
+    if (amount > http2_max_window_size) {
+        return;
+    }
+    const uint64_t updated = remote_window_.bytes() + amount.bytes();
+    if (updated <= http2_max_window_size.bytes()) {
+        remote_window_ = byte_size(updated);
     }
 }
 
@@ -1342,12 +1350,17 @@ initial_window_(initial_window),
 connection_window_(initial_window) {}
 
 bool http2_flow_control::set_initial_window(byte_size size) noexcept {
+    if (size > http2_max_window_size) {
+        return false;
+    }
     if (size == initial_window_) {
         return true;
     }
-    const byte_size delta = size - initial_window_;
+
+    const auto delta = static_cast<int64_t>(size.bytes()) - static_cast<int64_t>(initial_window_.bytes());
+    constexpr auto max_window = static_cast<int64_t>(http2_max_window_size.bytes());
     for (const auto& entry: stream_windows_) {
-        if (entry.second + delta > http2_max_window_size) {
+        if (entry.second + delta > max_window) {
             return false;
         }
     }
@@ -1366,8 +1379,9 @@ bool http2_flow_control::can_send(uint32_t stream_id, byte_size amount) const {
         return true;
     }
     const auto it = stream_windows_.find(stream_id);
-    const byte_size stream_window = (it != stream_windows_.end()) ? it->second : initial_window_;
-    return stream_window >= amount;
+    const int64_t stream_window =
+            (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_.bytes());
+    return stream_window >= static_cast<int64_t>(amount.bytes());
 }
 
 bool http2_flow_control::consume(uint32_t stream_id, byte_size amount) {
@@ -1379,19 +1393,21 @@ bool http2_flow_control::consume(uint32_t stream_id, byte_size amount) {
         return true;
     }
     const auto it = stream_windows_.find(stream_id);
-    const byte_size stream_window = (it != stream_windows_.end()) ? it->second : initial_window_;
-    if (stream_window < amount) {
+    const int64_t stream_window =
+            (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_.bytes());
+    if (stream_window < static_cast<int64_t>(amount.bytes())) {
         return false;
     }
     connection_window_ -= amount;
-    stream_windows_[stream_id] = stream_window - amount;
+    stream_windows_[stream_id] = stream_window - static_cast<int64_t>(amount.bytes());
     return true;
 }
 
 bool http2_flow_control::add_window(uint32_t stream_id, byte_size amount) {
-    if (amount.is_zero()) {
+    if (amount.is_zero() || amount > http2_max_window_size) {
         return false;
     }
+    const auto increment = static_cast<int64_t>(amount.bytes());
     if (stream_id == 0) {
         if (connection_window_ + amount > http2_max_window_size) {
             return false;
@@ -1400,18 +1416,18 @@ bool http2_flow_control::add_window(uint32_t stream_id, byte_size amount) {
         return true;
     }
     const auto it = stream_windows_.find(stream_id);
-    const byte_size current = (it != stream_windows_.end()) ? it->second : initial_window_;
-    if (current + amount > http2_max_window_size) {
+    const int64_t current = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_.bytes());
+    if (current + increment > static_cast<int64_t>(http2_max_window_size.bytes())) {
         return false;
     }
-    stream_windows_[stream_id] = current + amount;
+    stream_windows_[stream_id] = current + increment;
     return true;
 }
 
 byte_size http2_flow_control::window(uint32_t stream_id) const {
     const auto it = stream_windows_.find(stream_id);
-    const byte_size current = (it != stream_windows_.end()) ? it->second : initial_window_;
-    return max(current, byte_size{});
+    const int64_t current = (it != stream_windows_.end()) ? it->second : static_cast<int64_t>(initial_window_.bytes());
+    return current > 0 ? byte_size(static_cast<uint64_t>(current)) : byte_size{};
 }
 
 byte_size http2_flow_control::connection_window() const noexcept { return connection_window_; }

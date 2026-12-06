@@ -68,7 +68,7 @@ public:
 
     /// @brief 定位起点
     enum class origin : int8_t {
-        begin, ///< 从文件头
+        begin,   ///< 从文件头
         current, ///< 从当前位置
         end      ///< 从文件尾
     };
@@ -85,13 +85,13 @@ public:
      * @brief 当前逻辑位置
      * @return 位置或错误
      */
-    virtual io_result<uint64_t> tell() const = 0;
+    NEFORCE_NODISCARD virtual io_result<uint64_t> tell() const = 0;
 
     /**
      * @brief 总大小
      * @return 大小或错误
      */
-    virtual io_result<uint64_t> size() const = 0;
+    NEFORCE_NODISCARD virtual io_result<uint64_t> size() const = 0;
 };
 
 /**

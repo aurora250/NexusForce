@@ -23,7 +23,7 @@ namespace {
             if (!reply.success) {
                 continue;
             }
-            const double value = static_cast<double>(reply.rtt.count());
+            const auto value = static_cast<double>(reply.rtt.count());
             if (first) {
                 statistics.min_rtt = reply.rtt;
                 statistics.max_rtt = reply.rtt;
@@ -72,7 +72,7 @@ ping_report icmp_ping::run(const ip_address& destination, const ping_options& op
     report.destination = destination;
     report.replies.reserve(options.count);
     for (size_t index = 0; index < options.count; ++index) {
-        auto current = options;
+        const auto& current = options;
         report.replies.push_back(socket_->ping(destination, current));
         accumulate(report.statistics, report.replies.back());
         if (index + 1 < options.count && options.interval > milliseconds(0)) {

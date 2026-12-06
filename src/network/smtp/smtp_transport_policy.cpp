@@ -36,8 +36,7 @@ namespace {
                 previous_dot = true;
                 continue;
             }
-            if ((chr < 'a' || chr > 'z') && (chr < 'A' || chr > 'Z') && (chr < '0' || chr > '9') &&
-                  chr != '-') {
+            if ((chr < 'a' || chr > 'z') && (chr < 'A' || chr > 'Z') && (chr < '0' || chr > '9') && chr != '-') {
                 return false;
             }
             previous_dot = false;
@@ -70,8 +69,7 @@ namespace {
 
     bool looks_like_oversize(const string& message) {
         const string lowered = message.lowercase();
-        return lowered.contains("max_response") || lowered.contains("too large") ||
-               lowered.contains("response size");
+        return lowered.contains("max_response") || lowered.contains("too large") || lowered.contains("response size");
     }
 
     optional<byte_vector> extract_spki(const byte_vector& certificate_der) {

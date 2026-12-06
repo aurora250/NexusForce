@@ -75,7 +75,8 @@ struct NEFORCE_API chacha20_poly1305 {
      * @return 加密后的密文（长度与明文相同）
      * @throws value_exception 当密钥长度不是32字节、nonce长度不是12字节或tag为null时抛出
      */
-    static byte_vector encrypt(const_byte_view data, const_byte_view key, const_byte_view nonce, const_byte_view aad, byte_t* tag);
+    static byte_vector encrypt(const_byte_view data, const_byte_view key, const_byte_view nonce, const_byte_view aad,
+                               byte_t* tag);
 
     /**
      * @brief ChaCha20-Poly1305 AEAD 解密
@@ -88,7 +89,8 @@ struct NEFORCE_API chacha20_poly1305 {
      * @throws value_exception 当密钥长度不是32字节、nonce长度不是12字节、
      *                         tag长度不是16字节或认证失败时抛出
      */
-    static byte_vector decrypt(const_byte_view data, const_byte_view key, const_byte_view nonce, const_byte_view aad, const_byte_view tag);
+    static byte_vector decrypt(const_byte_view data, const_byte_view key, const_byte_view nonce, const_byte_view aad,
+                               const_byte_view tag);
 };
 
 /** @} */ // ChaCha20Poly1305

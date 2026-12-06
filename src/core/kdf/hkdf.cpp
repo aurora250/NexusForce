@@ -109,20 +109,24 @@ namespace {
     }
 
     template <typename Hash>
-    byte_vector hkdf_derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info, const size_t length) {
+    byte_vector hkdf_derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
+                            const size_t length) {
         const byte_vector prk = hkdf_extract<Hash>(salt, ikm);
         return hkdf_expand<Hash>(prk.view(), info, length);
     }
 } // namespace
 
 
-byte_vector HKDF::extract(const const_byte_view salt, const const_byte_view ikm) { return hkdf_extract<SHA256>(salt, ikm); }
+byte_vector HKDF::extract(const const_byte_view salt, const const_byte_view ikm) {
+    return hkdf_extract<SHA256>(salt, ikm);
+}
 
 byte_vector HKDF::expand(const const_byte_view prk, const const_byte_view info, const size_t length) {
     return hkdf_expand<SHA256>(prk, info, length);
 }
 
-byte_vector HKDF::derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info, const size_t length) {
+byte_vector HKDF::derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
+                         const size_t length) {
     return hkdf_derive<SHA256>(ikm, salt, info, length);
 }
 

@@ -194,7 +194,7 @@ public:
             // Medium priority: :param matches exactly one non-empty segment.
             if (current_node.param_index != numeric_traits<size_t>::max() && !segment.empty()) {
                 vector<string> values = current.values;
-                values.emplace_back(string(segment));
+                values.emplace_back(segment);
                 stack.push_back({current_node.param_index, current.segment_index + 1, move(values)});
             }
 

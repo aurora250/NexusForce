@@ -8,18 +8,11 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include "../helper/async.hpp"
+#include "../helper/utils.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::icmp;
 using namespace neforce::smtp;
-
-bool has_root() {
-#ifdef NEFORCE_PLATFORM_POSIX
-    return process::privilege_level::privileged == process::get_privilege_level();
-#else
-    return true;
-#endif
-}
 
 class IpHeaderTest : public ::testing::Test {
 protected:
@@ -807,8 +800,7 @@ TEST_F(SmtpSocketTest, AsyncConnectInvalidAddressDeliversError) {
     reactor ioc;
     smtp_client smtp;
     ip_address invalid;
-    const auto outcome =
-            test::run(ioc, smtp.async_connect(invalid, "localhost", tls_mode::none, nullptr, ""));
+    const auto outcome = test::run(ioc, smtp.async_connect(invalid, "localhost", tls_mode::none, nullptr, ""));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());
@@ -844,8 +836,7 @@ TEST_F(SmtpSocketTest, AsyncConnectRefusedPortDeliversError) {
 
     reactor ioc;
     smtp_client smtp;
-    const auto outcome =
-            test::run(ioc, smtp.async_connect(addr, "localhost", tls_mode::none, nullptr, ""), seconds(3));
+    const auto outcome = test::run(ioc, smtp.async_connect(addr, "localhost", tls_mode::none, nullptr, ""), seconds(3));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
     EXPECT_FALSE(smtp.is_connected());

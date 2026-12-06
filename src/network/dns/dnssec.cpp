@@ -1079,7 +1079,7 @@ struct dns_trust_anchor_store::impl {
         return dnssec_validator::verify_ds(entry.record, candidate);
     }
 
-    dns_record make_ds(const observed_key& key) const {
+    NEFORCE_NODISCARD dns_record make_ds(const observed_key& key) const {
         dnssec_dnskey parsed;
         byte_vector wire;
         if (!parse_dnskey_impl(key.record, parsed, wire)) {
@@ -1412,7 +1412,7 @@ struct dnssec_validator::impl {
     chain_result verify_denial_rrset(const vector<dns_record>& authorities, const string& owner, dns_record::raw type,
                                      string* zone) const;
 
-    chain_result validate_denial(const dns_query_result& result, const string& qname, dns_record::raw qtype,
+    chain_result validate_denial(const dns_query_result& response, const string& qname, dns_record::raw qtype,
                                  bool name_error) const;
 
     chain_result validate_nsec_proof(const string& qname, dns_record::raw qtype, bool name_error,
@@ -1484,9 +1484,9 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::ensure_zone_keys(co
     if (zone_keys.find(zone) != zone_keys.end()) {
         return result(chain_state::ok, {});
     }
-    const auto parent = ensure_zone_keys(parent_zone(zone));
+    auto parent = ensure_zone_keys(parent_zone(zone));
     if (!parent.is_ok()) {
-        return parent;
+        return move(parent);
     }
     if (!fetch) {
         return result(chain_state::insecure, "insecure");
@@ -1653,9 +1653,9 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::verify_denial_rrset
             continue;
         }
         const string signer = normalize_name(signature->signer.view());
-        const auto chain = ensure_zone_keys(signer);
+        auto chain = ensure_zone_keys(signer);
         if (chain.state == chain_state::bogus) {
-            return chain;
+            return move(chain);
         }
         if (chain.state == chain_state::insecure) {
             had_insecure_chain = true;

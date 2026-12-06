@@ -358,7 +358,7 @@ void websocket_deflate::reset_context() {
 
 string websocket_deflate::process(const string_view data, const bool is_final) {
     string output;
-    const result result = process(data, is_final, 0, output);
+    const result result = process(data, is_final, byte_size{}, output);
 #ifdef NEFORCE_SUPPORT_ZLIB
     if (result == result::output_too_large) {
         NEFORCE_THROW_EXCEPTION(zlib_exception("WebSocket deflate output exceeds limit"));
@@ -373,7 +373,7 @@ string websocket_deflate::process(const string_view data, const bool is_final) {
 }
 
 websocket_deflate::result websocket_deflate::process(const string_view data, const bool is_final,
-                                                     const size_t max_output_size, string& out) {
+                                                     const byte_size max_output_size, string& out) {
 #ifdef NEFORCE_SUPPORT_ZLIB
     out.clear();
     if (!ensure_initialized()) {
@@ -420,7 +420,7 @@ websocket_deflate::result websocket_deflate::process(const string_view data, con
 
         const size_t produced = sizeof(buffer) - stream.avail_out;
         if (produced > 0) {
-            if (max_output_size != 0 && out.size() + produced > max_output_size) {
+            if (!max_output_size.is_zero() && out.size() + produced > max_output_size.bytes()) {
                 reset_context();
                 return result::output_too_large;
             }

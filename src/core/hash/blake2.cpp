@@ -309,7 +309,9 @@ byte_vector BLAKE2b::hash(const const_byte_view data, const size_t digest_size) 
     return blake2b_hash(data, const_byte_view{}, digest_size);
 }
 
-string BLAKE2b::hash_hex(const const_byte_view data, const size_t digest_size) { return to_hex(hash(data, digest_size)); }
+string BLAKE2b::hash_hex(const const_byte_view data, const size_t digest_size) {
+    return to_hex(hash(data, digest_size));
+}
 
 byte_vector BLAKE2b::keyed_hash(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
     return blake2b_hash(data, key, digest_size);
@@ -323,7 +325,9 @@ byte_vector BLAKE2s::hash(const const_byte_view data, const size_t digest_size) 
     return blake2s_hash(data, const_byte_view{}, digest_size);
 }
 
-string BLAKE2s::hash_hex(const const_byte_view data, const size_t digest_size) { return to_hex(hash(data, digest_size)); }
+string BLAKE2s::hash_hex(const const_byte_view data, const size_t digest_size) {
+    return to_hex(hash(data, digest_size));
+}
 
 byte_vector BLAKE2s::keyed_hash(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
     return blake2s_hash(data, key, digest_size);

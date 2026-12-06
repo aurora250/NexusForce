@@ -228,7 +228,7 @@ public:
      * 从指定数值构造持续时间，支持隐式或显式转换。
      */
     template <typename Rep2, typename = enable_if_t<is_convertible_v<const Rep2&, rep>>>
-    constexpr explicit duration(const Rep2& rep2) :
+    constexpr duration(const Rep2& rep2) :
     rep_(static_cast<rep>(rep2)) {}
 
     /**

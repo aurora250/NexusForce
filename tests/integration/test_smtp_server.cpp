@@ -205,8 +205,7 @@ TEST_F(SmtpServerTest, ImplicitTlsHandshake) {
     ssl_context client_tls(ssl_method::tls_client);
     client_tls.set_verify_mode(ssl_verify::none);
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit, &client_tls,
-                   "localhost");
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit, &client_tls, "localhost");
     EXPECT_TRUE(client.is_tls_active());
     smtp_message message;
     message.from = "implicit@example.com";
@@ -237,8 +236,7 @@ TEST_F(SmtpServerTest, AutoStartTlsOnConnect) {
     ssl_context client_tls(ssl_method::tls_client);
     client_tls.set_verify_mode(ssl_verify::none);
     smtp_client client;
-    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::starttls, &client_tls,
-                   "localhost");
+    client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::starttls, &client_tls, "localhost");
     EXPECT_TRUE(client.is_tls_active());
     smtp_message message;
     message.from = "auto-starttls@example.com";
@@ -409,8 +407,8 @@ TEST_F(SmtpServerTest, RequiresClientCertificateForTls) {
     ssl_context no_cert(ssl_method::tls_client);
     no_cert.set_verify_mode(ssl_verify::none);
     smtp_client anonymous;
-    EXPECT_THROW(anonymous.connect(ip_address::loopback(server_->port()), "client.test",
-                                   tls_mode::implicit, &no_cert, "localhost"),
+    EXPECT_THROW(anonymous.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit, &no_cert,
+                                   "localhost"),
                  smtp_exception);
 
     ssl_context with_cert(ssl_method::tls_client);
@@ -418,8 +416,8 @@ TEST_F(SmtpServerTest, RequiresClientCertificateForTls) {
     with_cert.set_verify_mode(ssl_verify::none);
     smtp_client authenticated;
     try {
-        authenticated.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit,
-                              &with_cert, "localhost");
+        authenticated.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::implicit, &with_cert,
+                              "localhost");
     } catch (const exception& e) {
         GTEST_SKIP() << "test certificate is not usable as a client certificate: " << e.what();
     }
@@ -1142,8 +1140,7 @@ TEST_F(SmtpServerTest, ScramSha256RejectsWrongPassword) {
 
     smtp_client client;
     client.connect(ip_address::loopback(server_->port()), "client.test", tls_mode::none);
-    EXPECT_THROW(client.authenticate("scram-user", "wrong password", auth_method::scram_sha256),
-                 smtp_exception);
+    EXPECT_THROW(client.authenticate("scram-user", "wrong password", auth_method::scram_sha256), smtp_exception);
     EXPECT_EQ(client.last_response().code, 535);
     EXPECT_EQ(client.last_response().enhanced_status, "5.7.8");
     client.disconnect();

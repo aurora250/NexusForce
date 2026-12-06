@@ -5,19 +5,12 @@
 #include <NeForce/network/icmp/icmp_traceroute.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include "../helper/async.hpp"
+#include "../helper/utils.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::icmp;
 
 namespace {
-    bool has_root() {
-#ifdef NEFORCE_PLATFORM_POSIX
-        return process::privilege_level::privileged == process::get_privilege_level();
-#else
-        return true;
-#endif
-    }
-
     ip_address loopback4() { return ip_address::loopback(ports::undef, ip_family::inet4); }
 
     byte_vector ipv4_packet(const icmp_message& message, const uint16_t fragment = 0, const byte_t source_last = 1,

@@ -423,7 +423,7 @@ void websocket_client::connect(const string& ws_url, const options& opts) {
         opts.receive_timeout <= milliseconds(0) || opts.close_timeout <= milliseconds(0)) {
         NEFORCE_THROW_EXCEPTION(value_exception("WebSocket timeouts must be positive"));
     }
-    if (opts.max_message_size == 0) {
+    if (opts.max_message_size.is_zero()) {
         NEFORCE_THROW_EXCEPTION(value_exception("WebSocket max message size must be positive"));
     }
 
@@ -580,6 +580,7 @@ websocket_client::read_result websocket_client::read_more(const milliseconds tim
     }
 
     if (socket->is_ssl()) {
+        // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
         auto* secure = static_cast<ssl_socket*>(socket);
         if (secure->read_would_block()) {
             return read_result::timeout;

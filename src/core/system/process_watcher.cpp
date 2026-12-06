@@ -23,10 +23,10 @@ bool process_watcher::supports_pty() noexcept { return pseudo_terminal::is_avail
 void process_watcher::release_handles() {
 #ifndef NEFORCE_PLATFORM_WINDOWS
     if (term_ != nullptr) {
-        ctx_.remove_fd(static_cast<reactor::native_handle_type>(term_->master_handle()));
+        ctx_.remove_fd(term_->master_handle());
     }
     if (out_pipe_ != nullptr) {
-        ctx_.remove_fd(static_cast<reactor::native_handle_type>(out_pipe_->native_read_handle()));
+        ctx_.remove_fd(out_pipe_->native_read_handle());
     }
 #endif
     term_.reset();

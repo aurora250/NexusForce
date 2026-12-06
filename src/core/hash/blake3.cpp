@@ -367,8 +367,8 @@ namespace {
             const size_t offset = index * BLAKE3_CHUNK_SIZE;
             const size_t remaining = data.size() - offset;
             const size_t length = remaining < BLAKE3_CHUNK_SIZE ? remaining : BLAKE3_CHUNK_SIZE;
-            cvs.push_back(blake3_chunk_cv(const_byte_view{data.data() + offset, length}, static_cast<uint64_t>(index), key,
-                                          base_flags));
+            cvs.push_back(blake3_chunk_cv(const_byte_view{data.data() + offset, length}, static_cast<uint64_t>(index),
+                                          key, base_flags));
         }
 
         size_t split = 1;

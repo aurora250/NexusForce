@@ -491,7 +491,7 @@ namespace {
         if (name == "a" || name == "mx" || name == "ptr") {
             term.kind = name == "a" ? spf_term_kind::a : (name == "mx" ? spf_term_kind::mx : spf_term_kind::ptr);
             term.argument = string(body.substr(name_end));
-            return !(term.kind == spf_term_kind::ptr && !term.argument.empty() && term.argument.front() != ':');
+            return term.kind != spf_term_kind::ptr || term.argument.empty() || term.argument.front() == ':';
         }
         if (name == "include" || name == "exists") {
             if (colon == string::npos) {
@@ -1236,9 +1236,7 @@ namespace {
         if (result.blocked) {
             result.score += config.blocked_score;
         }
-        if (result.score < 0) {
-            result.score = 0;
-        }
+        result.score = max(result.score, 0);
         return result;
     }
 
@@ -1634,8 +1632,9 @@ namespace {
         return optional<string>(best);
     }
 
-    string organizational_domain_with_psl(const string_view domain, const dmarc_options::public_suffix_provider& provider) {
-        const string value = normalize_domain(domain);
+    string organizational_domain_with_psl(const string_view domain,
+                                          const dmarc_options::public_suffix_provider& provider) {
+        string value = normalize_domain(domain);
         if (value.empty()) {
             return {};
         }
@@ -1672,7 +1671,8 @@ namespace {
     }
 
     bool domains_aligned_with_psl(const string_view authenticated, const string_view from,
-                                  const dmarc_alignment_mode mode, const dmarc_options::public_suffix_provider& provider) {
+                                  const dmarc_alignment_mode mode,
+                                  const dmarc_options::public_suffix_provider& provider) {
         const string left = normalize_domain(authenticated);
         const string right = normalize_domain(from);
         if (left.empty() || right.empty()) {
@@ -1925,9 +1925,9 @@ namespace {
         if (!context) {
             return {};
         }
-        ::EVP_PKEY* mutable_key = const_cast<::EVP_PKEY*>(key);
+        auto* mutable_key = const_cast<::EVP_PKEY*>(key);
         byte_vector digest;
-        const byte_t* input = reinterpret_cast<const byte_t*>(data.data());
+        const auto* input = reinterpret_cast<const byte_t*>(data.data());
         size_t input_size = data.size();
         if (ed25519) {
             const const_byte_view view{input, input_size};
@@ -2633,7 +2633,9 @@ spf_result spf_checker::evaluate(const string& domain, eval_state& state) const 
                         }
                     }
                 }
+                // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (...) {
+                // ignore
             }
         }
     }
@@ -2894,10 +2896,9 @@ optional<string> dmarc_evaluator::lookup(const string_view name) const {
     return optional<string>(joined);
 }
 
-dmarc_result dmarc_evaluator::evaluate(const string_view from_domain, const spf_result& spf,
-                                       const dkim_result& dkim) const {
+dmarc_result dmarc_evaluator::evaluate(const string_view from, const spf_result& spf, const dkim_result& dkim) const {
     dmarc_result result;
-    const string domain = normalize_domain(from_domain);
+    const string domain = normalize_domain(from);
     result.from_domain = domain;
     result.domain = domain;
     if (domain.empty()) {

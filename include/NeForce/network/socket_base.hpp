@@ -258,7 +258,7 @@ public:
      * @param len 值长度
      * @return 设置成功返回 true
      */
-    bool set_option(level level, int optname, const void* value, int len) noexcept;
+    bool set_option(level level, int optname, const void* value, ::socklen_t len) noexcept;
 
     /**
      * @brief 获取socket选项
@@ -268,7 +268,7 @@ public:
      * @param optlen 输入输出长度
      * @return 获取成功返回 true
      */
-    bool get_option(level level, int optname, void* optval, int* optlen) const noexcept;
+    bool get_option(level level, int optname, void* optval, ::socklen_t* optlen) const noexcept;
 
     /**
      * @brief 查询地址重用

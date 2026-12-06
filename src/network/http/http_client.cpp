@@ -776,7 +776,7 @@ bool http_client::ensure_connected(const string& host, const ports port, const b
             if (!ip_literal) {
                 ip_literal = !host.empty();
                 for (const char c: host) {
-                    if (!((c >= '0' && c <= '9') || c == '.')) {
+                    if (!is_digit(c) && c != '.') {
                         ip_literal = false;
                         break;
                     }
@@ -1229,7 +1229,7 @@ http_client_response http_client::stream_once(const http_client_request& request
     string pending = head.view(body_offset);
     head.clear();
 
-    uint16_t status_code = static_cast<uint16_t>(meta.status);
+    auto status_code = static_cast<uint16_t>(meta.status);
     while (status_code >= 100 && status_code < 200 && status_code != 101) {
         string next_head = move(pending);
         size_t next_end = next_head.find(http_split2);

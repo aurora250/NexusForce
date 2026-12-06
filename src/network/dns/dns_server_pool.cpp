@@ -24,7 +24,7 @@ namespace {
         if (config.isolation_time < milliseconds{0}) {
             NEFORCE_THROW_EXCEPTION(value_exception("dns_server_pool isolation_time must not be negative"));
         }
-        if (!(config.probe_probability >= 0.0 && config.probe_probability <= 1.0)) {
+        if (config.probe_probability < 0.0 || config.probe_probability > 1.0) {
             NEFORCE_THROW_EXCEPTION(value_exception("dns_server_pool probe_probability must be in [0, 1]"));
         }
         if (config.min_timeout < milliseconds{0}) {

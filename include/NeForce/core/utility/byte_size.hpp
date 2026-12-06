@@ -286,6 +286,20 @@ public:
         return byte_size(bytes_ - rhs.bytes_);
     }
 
+    NEFORCE_NODISCARD constexpr byte_size operator*(byte_size factor) const {
+        if (!factor.is_zero() && bytes_ > numeric_traits<uint64_t>::max() / factor.bytes()) {
+            NEFORCE_THROW_EXCEPTION(value_exception("Memory size multiplication overflow"));
+        }
+        return byte_size(bytes_ * factor.bytes());
+    }
+
+    NEFORCE_NODISCARD constexpr byte_size operator/(byte_size divisor) const {
+        if (divisor.is_zero()) {
+            NEFORCE_THROW_EXCEPTION(value_exception("Division by zero"));
+        }
+        return byte_size(bytes_ / divisor.bytes());
+    }
+
     NEFORCE_NODISCARD constexpr byte_size operator*(uint64_t factor) const {
         if (factor > 0 && bytes_ > numeric_traits<uint64_t>::max() / factor) {
             NEFORCE_THROW_EXCEPTION(value_exception("Memory size multiplication overflow"));

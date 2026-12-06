@@ -495,7 +495,7 @@ private:
     record_provider provider_;             ///< DMARC 记录查询回调
     dmarc_options options_;                ///< 评估选项
 
-    optional<string> lookup(string_view name) const;
+    NEFORCE_NODISCARD optional<string> lookup(string_view name) const;
 
 public:
     /**
@@ -528,12 +528,12 @@ public:
 
     /**
      * @brief 评估 DMARC 策略与对齐
-     * @param from_domain RFC 5322 From 头中的域名
+     * @param from RFC 5322 From 头中的域名
      * @param spf SPF 检查结果
      * @param dkim DKIM 验证结果
      * @return DMARC 评估结果
      */
-    dmarc_result evaluate(string_view from_domain, const spf_result& spf, const dkim_result& dkim) const;
+    NEFORCE_NODISCARD dmarc_result evaluate(string_view from, const spf_result& spf, const dkim_result& dkim) const;
 
     /**
      * @brief 获取当前评估选项

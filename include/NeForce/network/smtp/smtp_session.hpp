@@ -71,6 +71,7 @@ public:
         bool enable_smtputf8{true};             ///< 是否声明 SMTPUTF8
         bool require_client_certificate{false}; ///< 是否要求 TLS 客户端证书
 
+        // NOLINTNEXTLINE(hicpp-use-equals-default,modernize-use-equals-default)
         config() {}
     };
 

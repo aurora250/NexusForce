@@ -148,14 +148,14 @@ byte_vector hmac_sha256(const const_byte_view key, const const_byte_view data) {
     if (key.size() > block_size) {
         const byte_vector digest = SHA256::hash(key);
         memory_copy(normalized, digest.data(), digest.size());
-    } else if (key.size() > 0) {
+    } else if (!key.empty()) {
         memory_copy(normalized, key.data(), key.size());
     }
     byte_vector inner(block_size + data.size());
     for (size_t i = 0; i < block_size; ++i) {
         inner[i] = static_cast<byte_t>(normalized[i] ^ 0x36U);
     }
-    if (data.size() > 0) {
+    if (!data.empty()) {
         memory_copy(inner.data() + block_size, data.data(), data.size());
     }
     const byte_vector inner_digest = SHA256::hash(inner.view());
@@ -172,7 +172,7 @@ byte_vector pbkdf2_sha256(const string_view password, const const_byte_view salt
         NEFORCE_THROW_EXCEPTION(value_exception("PBKDF2 iteration count must be positive"));
     }
     byte_vector salted(salt.size() + 4);
-    if (salt.size() > 0) {
+    if (!salt.empty()) {
         memory_copy(salted.data(), salt.data(), salt.size());
     }
     salted[salt.size()] = 0;

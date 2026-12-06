@@ -40,7 +40,7 @@ NEFORCE_BEGIN_DNS__
  * @brief DNS 缓存配置
  */
 struct dns_cache_config {
-    byte_size capacity{1_KB};         ///< 缓存容量，必须大于 0
+    byte_size capacity{1_KB};      ///< 缓存容量，必须大于 0
     seconds max_ttl{86400};        ///< 单个条目允许的最大 TTL，0 表示不限制
     seconds serve_stale{0};        ///< 过期后仍可返回的陈旧窗口，0 表示禁用
     seconds prefetch_threshold{0}; ///< 剩余 TTL 低于该值时标记需要预取，0 表示禁用
