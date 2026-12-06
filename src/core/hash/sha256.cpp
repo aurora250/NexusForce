@@ -29,7 +29,7 @@ namespace {
 } // namespace
 
 
-byte_vector SHA256::hash(const cbyte_view data) {
+byte_vector SHA256::hash(const const_byte_view data) {
     byte_vector byte_data{data.data(), data.size()};
     const uint64_t original_len = byte_data.size();
     byte_data.push_back(0x80);
@@ -89,13 +89,6 @@ byte_vector SHA256::hash(const cbyte_view data) {
     return result;
 }
 
-string SHA256::hash_hex(const cbyte_view data) {
-    byte_vector hash_result = hash(data);
-    string hex_result;
-    for (const byte_t byte: hash_result) {
-        hex_result += format("{:02x}", byte);
-    }
-    return hex_result;
-}
+string SHA256::hash_hex(const const_byte_view data) { return to_hex(hash(data)); }
 
 NEFORCE_END_NAMESPACE__

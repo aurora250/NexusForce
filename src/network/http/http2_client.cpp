@@ -1121,7 +1121,7 @@ void http2_client::send_h2c_upgrade_request(const http_client_request& req, cons
         append_be32(settings_payload, entry.value);
     }
     // RFC 7540 §3.2.1: HTTP2-Settings is base64url without padding.
-    const string settings_b64 = base64::encode_url(cbyte_view{settings_payload.data(), settings_payload.size()}, false);
+    const string settings_b64 = base64::encode_url(const_byte_view{settings_payload.data(), settings_payload.size()}, false);
 
     string head;
     head += req.method.method();

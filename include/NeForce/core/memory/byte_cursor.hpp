@@ -48,8 +48,8 @@ public:
     data_(data),
     size_(size) {}
 
-    /// @brief 从 cbyte_view 构造
-    explicit byte_cursor(cbyte_view view) noexcept :
+    /// @brief 从 const_byte_view 构造
+    explicit byte_cursor(const_byte_view view) noexcept :
     data_(view.data()),
     size_(view.size()) {}
 
@@ -182,11 +182,11 @@ public:
      * @param count 要读取的字节数
      * @return 成功返回字节视图，数据不足返回 none
      */
-    NEFORCE_NODISCARD optional<cbyte_view> try_read_bytes(size_t count) noexcept {
+    NEFORCE_NODISCARD optional<const_byte_view> try_read_bytes(size_t count) noexcept {
         if (pos_ + count > size_) {
             return none;
         }
-        cbyte_view view(data_ + pos_, count);
+        const_byte_view view(data_ + pos_, count);
         pos_ += count;
         return view;
     }

@@ -15,6 +15,8 @@ using namespace neforce::dns;
 using namespace neforce::smtp;
 
 namespace {
+    using mta_sts_http_provider = mta_sts_resolver::http_provider;
+
     struct test_certificate {
         EVP_PKEY* key{nullptr};
         X509* cert{nullptr};
@@ -93,7 +95,7 @@ namespace {
     }
 
     byte_vector digest(const byte_vector& data, const bool sha512) {
-        const cbyte_view view{data.data(), data.size()};
+        const const_byte_view view{data.data(), data.size()};
         return sha512 ? SHA512::hash(view) : SHA256::hash(view);
     }
 

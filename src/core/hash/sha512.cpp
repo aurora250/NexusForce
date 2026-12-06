@@ -1,4 +1,5 @@
 #include <NeForce/core/hash/sha512.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -40,7 +41,7 @@ namespace {
 } // namespace
 
 
-byte_vector SHA512::hash(const cbyte_view data) {
+byte_vector SHA512::hash(const const_byte_view data) {
     byte_vector byte_data{data.data(), data.size()};
     const uint64_t original_len = byte_data.size();
     byte_data.push_back(0x80);
@@ -111,16 +112,6 @@ byte_vector SHA512::hash(const cbyte_view data) {
     return result;
 }
 
-string SHA512::hash_hex(const cbyte_view data) {
-    constexpr string_view hex_chars = "0123456789abcdef";
-    const byte_vector digest = hash(data);
-    string result;
-    result.reserve(digest.size() * 2);
-    for (const byte_t byte: digest) {
-        result.push_back(hex_chars[byte >> 4]);
-        result.push_back(hex_chars[byte & 0x0F]);
-    }
-    return result;
-}
+string SHA512::hash_hex(const const_byte_view data) { return to_hex(hash(data)); }
 
 NEFORCE_END_NAMESPACE__

@@ -2,6 +2,7 @@
 #include "NeForce/core/memory/memory.hpp"
 #include "NeForce/core/string/format.hpp"
 #include "NeForce/core/string/to_string.hpp"
+#include "NeForce/core/utility/hexadecimal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -59,7 +60,6 @@ namespace {
         }
     };
 
-    constexpr string_view k_hex_digits = "0123456789abcdef";
     constexpr double k_pow10[] = {1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6};
 
     size_t write_uinteger(char* buffer, uint64_t value) noexcept;
@@ -204,7 +204,7 @@ namespace {
                 out.write("\\t", 2);
                 break;
             default:
-                const char unicode[6] = {'\\', 'u', '0', '0', k_hex_digits[(c >> 4) & 0x0F], k_hex_digits[c & 0x0F]};
+                const char unicode[6] = {'\\', 'u', '0', '0', hex_char(static_cast<uint8_t>((c >> 4) & 0x0F)), hex_char(static_cast<uint8_t>(c & 0x0F))};
                 out.write(unicode, 6);
                 break;
         }
@@ -255,8 +255,8 @@ namespace {
                     scratch[count++] = 'u';
                     scratch[count++] = '0';
                     scratch[count++] = '0';
-                    scratch[count++] = k_hex_digits[(c >> 4) & 0x0F];
-                    scratch[count++] = k_hex_digits[c & 0x0F];
+                    scratch[count++] = hex_char(static_cast<uint8_t>((c >> 4) & 0x0F));
+                    scratch[count++] = hex_char(static_cast<uint8_t>(c & 0x0F));
                     break;
             }
         }

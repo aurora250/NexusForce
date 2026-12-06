@@ -103,6 +103,30 @@ namespace {
         }
     };
 
+    struct to_ip_string_visitor {
+        char buffer[INET6_ADDRSTRLEN];
+
+        template <typename T>
+        enable_if_t<is_same_v<T, ::sockaddr_in>, string> operator()(const T& value) {
+            if (::inet_ntop(AF_INET, &value.sin_addr, static_cast<char*>(buffer), sizeof(buffer))) {
+                return string(static_cast<char*>(buffer));
+            }
+            return ""_s;
+        }
+        template <typename T>
+        enable_if_t<is_same_v<T, ::sockaddr_in6>, string> operator()(const T& value) {
+            if (::inet_ntop(AF_INET6, &value.sin6_addr, static_cast<char*>(buffer), sizeof(buffer))) {
+                return string(static_cast<char*>(buffer));
+            }
+            return ""_s;
+        }
+        template <typename T>
+        enable_if_t<!is_same_v<T, ::sockaddr_in> && !is_same_v<T, ::sockaddr_in6>, string>
+        operator()(const T& /*unused*/) {
+            return ""_s;
+        }
+    };
+
     struct equal_visitor {
         const ip_address& other;
 
@@ -183,6 +207,8 @@ ip_address::family ip_address::address_family() const noexcept { return addr_.vi
 ports ip_address::port() const noexcept { return ports{addr_.visit(port_visitor{})}; }
 
 string ip_address::to_string() const { return addr_.visit(to_string_visitor{}); }
+
+string ip_address::to_ip_string() const { return addr_.visit(to_ip_string_visitor{}); }
 
 optional<ip_address> ip_address::parse(const string& host, const ports port) noexcept {
     ip_address result;

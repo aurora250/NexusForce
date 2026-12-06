@@ -60,14 +60,14 @@ struct NEFORCE_API BLAKE3 {
      * @param data 输入数据
      * @return 32 字节的哈希值
      */
-    static byte_vector hash(cbyte_view data);
+    static byte_vector hash(const_byte_view data);
 
     /**
      * @brief 计算 BLAKE3 哈希值的十六进制表示
      * @param data 输入数据
      * @return 64 字符的小写十六进制字符串
      */
-    static string hash_hex(cbyte_view data);
+    static string hash_hex(const_byte_view data);
 
     /**
      * @brief 计算可扩展输出
@@ -75,7 +75,7 @@ struct NEFORCE_API BLAKE3 {
      * @param length 期望的输出字节数
      * @return 指定长度的输出
      */
-    static byte_vector hash_xof(cbyte_view data, size_t length);
+    static byte_vector hash_xof(const_byte_view data, size_t length);
 
     /**
      * @brief 密钥化 BLAKE3 哈希
@@ -84,7 +84,7 @@ struct NEFORCE_API BLAKE3 {
      * @return 32 字节的哈希值
      * @throws value_exception 当密钥长度不是 32 字节时抛出
      */
-    static byte_vector keyed_hash(cbyte_view key, cbyte_view data);
+    static byte_vector keyed_hash(const_byte_view key, const_byte_view data);
 
     /**
      * @brief BLAKE3 密钥派生模式
@@ -93,7 +93,7 @@ struct NEFORCE_API BLAKE3 {
      * @param length 期望的输出字节数，默认 32
      * @return 派生出的密钥材料
      */
-    static byte_vector derive_key(cbyte_view context, cbyte_view key_material, size_t length = 32);
+    static byte_vector derive_key(const_byte_view context, const_byte_view key_material, size_t length = 32);
 };
 
 /**
@@ -117,7 +117,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string blake3(const string& data) { return _NEFORCE
  * @param data 输入数据
  * @return 32 字节的哈希值
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3(const cbyte_view data) { return BLAKE3::hash(data); }
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3(const const_byte_view data) { return BLAKE3::hash(data); }
 
 /**
  * @brief BLAKE3 哈希便捷函数（字节向量版本）
@@ -133,7 +133,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3(const byte_vector& data) { retur
  * @return 32 字节的哈希值
  * @throws value_exception 当密钥长度不是 32 字节时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_keyed(const cbyte_view key, const cbyte_view data) {
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_keyed(const const_byte_view key, const const_byte_view data) {
     return BLAKE3::keyed_hash(key, data);
 }
 
@@ -144,7 +144,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_keyed(const cbyte_view key, cons
  * @param length 期望的输出字节数，默认 32
  * @return 派生出的密钥材料
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_derive_key(const cbyte_view context, const cbyte_view key_material,
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake3_derive_key(const const_byte_view context, const const_byte_view key_material,
                                                            const size_t length = 32) {
     return BLAKE3::derive_key(context, key_material, length);
 }

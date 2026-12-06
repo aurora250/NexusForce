@@ -733,7 +733,7 @@ namespace {
         }
     }
 
-    NEFORCE_NODISCARD string base64_wrapped(const cbyte_view data) {
+    NEFORCE_NODISCARD string base64_wrapped(const const_byte_view data) {
         const string encoded = base64_encode(data);
         string result;
         result.reserve(encoded.size() + encoded.size() / base64_line_length * 2);
@@ -1547,7 +1547,7 @@ namespace {
             result += "=?";
             result += charset_name;
             result += "?B?";
-            result += base64_encode(cbyte_view{reinterpret_cast<const byte_t*>(chunk.data()), chunk.size()});
+            result += base64_encode(const_byte_view{reinterpret_cast<const byte_t*>(chunk.data()), chunk.size()});
             result += "?=";
             chunk.clear();
         };

@@ -138,7 +138,7 @@ namespace {
         static constexpr string_view websocket_guid = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
         const string combined = string(key) + websocket_guid;
         const string sha1_result = sha1(combined);
-        return base64_encode(cbyte_view{reinterpret_cast<const byte_t*>(sha1_result.data()), sha1_result.size()});
+        return base64_encode(const_byte_view{reinterpret_cast<const byte_t*>(sha1_result.data()), sha1_result.size()});
     }
 
     enum class chunk_scan_state {
@@ -694,7 +694,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
         http_request request = http_request::parse(pending.view(0, header_end + 4));
         request.secure_transport = client_socket->is_ssl();
         if (const auto endpoint = client_socket->remote_endpoint()) {
-            request.remote_address = endpoint->to_string();
+            request.remote_address = endpoint->to_ip_string();
         }
 
         if (request.version != "HTTP/1.1" && request.version != "HTTP/1.0") {
@@ -1230,7 +1230,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
     if (max_connections_per_ip > 0) {
         const auto endpoint = client_socket->remote_endpoint();
         if (endpoint.has_value()) {
-            client_ip = endpoint.value().to_string();
+            client_ip = endpoint.value().to_ip_string();
             lock<mutex> lk(conn_mutex_);
             if (conn_per_ip_[client_ip] >= max_connections_per_ip) {
                 return;

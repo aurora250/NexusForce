@@ -19,7 +19,6 @@
  * - 内容类型设置
  */
 
-#include "NeForce/core/container/buffer_chain.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/utility/any.hpp"
 #include "NeForce/core/utility/optional.hpp"

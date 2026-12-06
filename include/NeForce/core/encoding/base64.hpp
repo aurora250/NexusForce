@@ -82,7 +82,7 @@ struct NEFORCE_API base64 {
      * @param data 要编码的二进制数据
      * @return 编码后的Base64字符串
      */
-    static string encode(cbyte_view data);
+    static string encode(const_byte_view data);
 
     /**
      * @brief Base64解码
@@ -98,7 +98,7 @@ struct NEFORCE_API base64 {
      * @param padding 是否添加填充符'='（默认不填充）
      * @return URL安全的Base64字符串
      */
-    static string encode_url(cbyte_view data, bool padding = false);
+    static string encode_url(const_byte_view data, bool padding = false);
 
     /**
      * @brief URL安全的Base64解码
@@ -115,7 +115,7 @@ struct NEFORCE_API base64 {
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const cbyte_view data) {
+NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const const_byte_view data) {
     if (data.empty()) {
         return {};
     }
@@ -143,7 +143,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const string& data) {
     if (data.empty()) {
         return {};
     }
-    return base64::encode(cbyte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
+    return base64::encode(const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
 }
 
 

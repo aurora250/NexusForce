@@ -28,14 +28,14 @@ TEST(Lz4Compressor, CompressDecompressIterators) {
 TEST(Lz4Compressor, CompressDecompressStringView) {
     auto original = make_sample_string();
     auto compressed = lz4_compressor::compress(original.view());
-    auto decompressed = lz4_compressor::decompress(cbyte_view(compressed.data(), compressed.size()));
+    auto decompressed = lz4_compressor::decompress(const_byte_view(compressed.data(), compressed.size()));
     EXPECT_EQ(string_view(reinterpret_cast<const char*>(decompressed.data()), decompressed.size()), original);
 }
 
 TEST(Lz4Compressor, CompressDecompressByteVector) {
     auto original = make_sample_vector();
     auto compressed = lz4_compressor::compress(original);
-    auto decompressed = lz4_compressor::decompress(cbyte_view(compressed.data(), compressed.size()));
+    auto decompressed = lz4_compressor::decompress(const_byte_view(compressed.data(), compressed.size()));
     EXPECT_EQ(decompressed, original);
 }
 
@@ -84,8 +84,8 @@ protected:
 
 TEST_F(StreamCompressorTest, CompressDecompressRoundTrip) {
     lz4_compressor::stream_compressor sc(0);
-    auto part1 = sc.compress(cbyte_view(original_.data(), 10));
-    auto part2 = sc.compress(cbyte_view(original_.data() + 10, original_.size() - 10));
+    auto part1 = sc.compress(const_byte_view(original_.data(), 10));
+    auto part2 = sc.compress(const_byte_view(original_.data() + 10, original_.size() - 10));
     auto finish = sc.finish();
     EXPECT_TRUE(finish.empty());
 
@@ -103,7 +103,7 @@ TEST_F(StreamCompressorTest, CompressDecompressRoundTrip) {
 
 TEST_F(StreamCompressorTest, SingleBlockAndFinish) {
     lz4_compressor::stream_compressor sc;
-    auto compressed = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+    auto compressed = sc.compress(const_byte_view(original_.data(), original_.size()), true);
     lz4_compressor::stream_decompressor sd;
     auto decompressed = sd.decompress(compressed.view(), true);
     EXPECT_EQ(decompressed, original_);
@@ -114,7 +114,7 @@ TEST_F(StreamCompressorTest, MultipleBlocks) {
     vector<byte_vector> compressed_blocks;
     for (size_t i = 0; i < original_.size(); i += 16) {
         size_t len = min(static_cast<size_t>(16), original_.size() - i);
-        auto block = sc.compress(cbyte_view(original_.data() + i, len), (i + len) >= original_.size());
+        auto block = sc.compress(const_byte_view(original_.data() + i, len), (i + len) >= original_.size());
         if (!block.empty()) {
             compressed_blocks.push_back(move(block));
         }
@@ -139,55 +139,55 @@ TEST_F(StreamCompressorTest, MultipleBlocks) {
 TEST_F(StreamCompressorTest, InputBlockExceedsLimitThrows) {
     lz4_compressor::stream_compressor sc;
     byte_vector large(lz4_compressor::block_size + 1, 0x41);
-    EXPECT_THROW(sc.compress(cbyte_view(large.data(), large.size())), lz4_exception);
+    EXPECT_THROW(sc.compress(const_byte_view(large.data(), large.size())), lz4_exception);
 }
 
 TEST_F(StreamCompressorTest, CompressAfterFinishThrows) {
     lz4_compressor::stream_compressor sc;
-    sc.compress(cbyte_view(original_.data(), 1), true);
-    EXPECT_THROW(sc.compress(cbyte_view(original_.data(), 1)), lz4_exception);
+    sc.compress(const_byte_view(original_.data(), 1), true);
+    EXPECT_THROW(sc.compress(const_byte_view(original_.data(), 1)), lz4_exception);
 }
 
 TEST_F(StreamCompressorTest, UninitializedCompressorThrows) {
     lz4_compressor::stream_compressor sc;
     lz4_compressor::stream_compressor moved(move(sc));
-    EXPECT_THROW(sc.compress(cbyte_view(original_.data(), 1)), lz4_exception);
+    EXPECT_THROW(sc.compress(const_byte_view(original_.data(), 1)), lz4_exception);
 }
 
 TEST_F(StreamCompressorTest, MoveConstructorTransfersState) {
     lz4_compressor::stream_compressor sc1(5);
-    auto block = sc1.compress(cbyte_view(original_.data(), 5));
+    auto block = sc1.compress(const_byte_view(original_.data(), 5));
     EXPECT_FALSE(block.empty());
     auto input_before = sc1.bytes_input();
 
     lz4_compressor::stream_compressor sc2(move(sc1));
     EXPECT_EQ(sc2.bytes_input(), input_before);
-    auto block2 = sc2.compress(cbyte_view(original_.data(), 5));
+    auto block2 = sc2.compress(const_byte_view(original_.data(), 5));
     EXPECT_FALSE(block2.empty());
 }
 
 TEST_F(StreamCompressorTest, MoveAssignment) {
     lz4_compressor::stream_compressor sc1(3);
-    sc1.compress(cbyte_view(original_.data(), 5));
+    sc1.compress(const_byte_view(original_.data(), 5));
     lz4_compressor::stream_compressor sc2(0);
     sc2 = move(sc1);
-    auto block = sc2.compress(cbyte_view(original_.data() + 5, 5));
+    auto block = sc2.compress(const_byte_view(original_.data() + 5, 5));
     EXPECT_FALSE(block.empty());
 }
 
 TEST_F(StreamCompressorTest, SelfMoveAssignment) {
     lz4_compressor::stream_compressor sc(0);
-    sc.compress(cbyte_view(original_.data(), 5));
+    sc.compress(const_byte_view(original_.data(), 5));
     sc = move(sc);
-    auto block = sc.compress(cbyte_view(original_.data() + 5, 5));
+    auto block = sc.compress(const_byte_view(original_.data() + 5, 5));
     EXPECT_FALSE(block.empty());
 }
 
 TEST_F(StreamCompressorTest, ResetAfterUse) {
     lz4_compressor::stream_compressor sc(4);
-    sc.compress(cbyte_view(original_.data(), 10));
+    sc.compress(const_byte_view(original_.data(), 10));
     sc.reset(1);
-    auto block = sc.compress(cbyte_view(original_.data(), 20), true);
+    auto block = sc.compress(const_byte_view(original_.data(), 20), true);
     lz4_compressor::stream_decompressor sd;
     auto dec = sd.decompress(block.view(), true);
     EXPECT_EQ(dec, byte_vector(original_.begin(), original_.begin() + 20));
@@ -195,7 +195,7 @@ TEST_F(StreamCompressorTest, ResetAfterUse) {
 
 TEST_F(StreamCompressorTest, Statistics) {
     lz4_compressor::stream_compressor sc;
-    auto block = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+    auto block = sc.compress(const_byte_view(original_.data(), original_.size()), true);
     EXPECT_EQ(sc.bytes_input(), original_.size());
     EXPECT_EQ(sc.bytes_output(), block.size());
     if (original_.size() > 0) {
@@ -218,9 +218,9 @@ TEST_F(StreamCompressorTest, StringViewOverload) {
 
 TEST_F(StreamCompressorTest, HighCompressionModeDispatchesCorrectly) {
     lz4_compressor::stream_compressor hc_sc(9);
-    auto hc_block = hc_sc.compress(cbyte_view(original_.data(), original_.size()), true);
+    auto hc_block = hc_sc.compress(const_byte_view(original_.data(), original_.size()), true);
     lz4_compressor::stream_compressor fast_sc(0);
-    auto fast_block = fast_sc.compress(cbyte_view(original_.data(), original_.size()), true);
+    auto fast_block = fast_sc.compress(const_byte_view(original_.data(), original_.size()), true);
     byte_vector hc_dec, fast_dec;
     {
         lz4_compressor::stream_decompressor sd;
@@ -242,7 +242,7 @@ protected:
     void SetUp() override {
         original_ = make_sample_vector();
         lz4_compressor::stream_compressor sc;
-        compressed_ = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+        compressed_ = sc.compress(const_byte_view(original_.data(), original_.size()), true);
     }
 };
 
@@ -266,9 +266,9 @@ TEST_F(StreamDecompressorTest, UninitializedDecompressorThrows) {
 
 TEST_F(StreamDecompressorTest, MoveConstructor) {
     lz4_compressor::stream_compressor sc;
-    auto cblock1 = sc.compress(cbyte_view(original_.data(), original_.size() / 2));
+    auto cblock1 = sc.compress(const_byte_view(original_.data(), original_.size() / 2));
     auto cblock2 = sc.compress(
-            cbyte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
+            const_byte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
 
     lz4_compressor::stream_decompressor sd1;
     auto part = sd1.decompress(cblock1.view());
@@ -286,9 +286,9 @@ TEST_F(StreamDecompressorTest, MoveConstructor) {
 
 TEST_F(StreamDecompressorTest, MoveAssignment) {
     lz4_compressor::stream_compressor sc;
-    auto cblock1 = sc.compress(cbyte_view(original_.data(), original_.size() / 2));
+    auto cblock1 = sc.compress(const_byte_view(original_.data(), original_.size() / 2));
     auto cblock2 = sc.compress(
-            cbyte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
+            const_byte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
 
     lz4_compressor::stream_decompressor sd1;
     sd1.decompress(cblock1.view());
@@ -300,9 +300,9 @@ TEST_F(StreamDecompressorTest, MoveAssignment) {
 
 TEST_F(StreamDecompressorTest, SelfMoveAssignment) {
     lz4_compressor::stream_compressor sc;
-    auto cblock1 = sc.compress(cbyte_view(original_.data(), original_.size() / 2));
+    auto cblock1 = sc.compress(const_byte_view(original_.data(), original_.size() / 2));
     auto cblock2 = sc.compress(
-            cbyte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
+            const_byte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
 
     lz4_compressor::stream_decompressor sd;
     sd.decompress(cblock1.view());
@@ -313,9 +313,9 @@ TEST_F(StreamDecompressorTest, SelfMoveAssignment) {
 
 TEST_F(StreamDecompressorTest, Reset) {
     lz4_compressor::stream_compressor sc;
-    auto cblock1 = sc.compress(cbyte_view(original_.data(), original_.size() / 2));
+    auto cblock1 = sc.compress(const_byte_view(original_.data(), original_.size() / 2));
     auto cblock2 = sc.compress(
-            cbyte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
+            const_byte_view(original_.data() + original_.size() / 2, original_.size() - original_.size() / 2), true);
 
     lz4_compressor::stream_decompressor sd;
     sd.decompress(cblock1.view());
@@ -439,8 +439,8 @@ protected:
 
 TEST_F(ZlibStreamCompressorTest, CompressDecompressRoundTrip) {
     zlib_compressor::stream_compressor sc;
-    auto part1 = sc.compress(cbyte_view(original_.data(), 10));
-    auto part2 = sc.compress(cbyte_view(original_.data() + 10, original_.size() - 10), true);
+    auto part1 = sc.compress(const_byte_view(original_.data(), 10));
+    auto part2 = sc.compress(const_byte_view(original_.data() + 10, original_.size() - 10), true);
 
     zlib_compressor::stream_decompressor sd;
     auto dec1 = sd.decompress(part1.view());
@@ -454,7 +454,7 @@ TEST_F(ZlibStreamCompressorTest, CompressDecompressRoundTrip) {
 
 TEST_F(ZlibStreamCompressorTest, SingleBlockAndFinish) {
     zlib_compressor::stream_compressor sc;
-    auto compressed = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+    auto compressed = sc.compress(const_byte_view(original_.data(), original_.size()), true);
     zlib_compressor::stream_decompressor sd;
     auto decompressed = sd.decompress(compressed.view(), true);
     EXPECT_EQ(decompressed, original_);
@@ -465,7 +465,7 @@ TEST_F(ZlibStreamCompressorTest, MultipleBlocks) {
     byte_vector acc_compressed;
     for (size_t i = 0; i < original_.size(); i += 16) {
         size_t len = min(static_cast<size_t>(16), original_.size() - i);
-        auto block = sc.compress(cbyte_view(original_.data() + i, len), (i + len) >= original_.size());
+        auto block = sc.compress(const_byte_view(original_.data() + i, len), (i + len) >= original_.size());
         acc_compressed.insert(acc_compressed.end(), block.begin(), block.end());
     }
 
@@ -485,43 +485,43 @@ TEST_F(ZlibStreamCompressorTest, MultipleBlocks) {
 TEST_F(ZlibStreamCompressorTest, UninitializedCompressorThrows) {
     zlib_compressor::stream_compressor sc;
     zlib_compressor::stream_compressor moved(move(sc));
-    EXPECT_THROW(sc.compress(cbyte_view(original_.data(), 1)), zlib_exception);
+    EXPECT_THROW(sc.compress(const_byte_view(original_.data(), 1)), zlib_exception);
 }
 
 TEST_F(ZlibStreamCompressorTest, MoveConstructorTransfersState) {
     zlib_compressor::stream_compressor sc1;
-    sc1.compress(cbyte_view(original_.data(), 5));
+    sc1.compress(const_byte_view(original_.data(), 5));
     auto input_before = sc1.bytes_input();
 
     zlib_compressor::stream_compressor sc2(move(sc1));
     EXPECT_EQ(sc2.bytes_input(), input_before);
-    EXPECT_THROW(sc1.compress(cbyte_view(original_.data(), 1)), zlib_exception);
+    EXPECT_THROW(sc1.compress(const_byte_view(original_.data(), 1)), zlib_exception);
 }
 
 TEST_F(ZlibStreamCompressorTest, MoveAssignment) {
     zlib_compressor::stream_compressor sc1;
-    sc1.compress(cbyte_view(original_.data(), 5));
+    sc1.compress(const_byte_view(original_.data(), 5));
     auto input_before = sc1.bytes_input();
 
     zlib_compressor::stream_compressor sc2;
     sc2 = move(sc1);
     EXPECT_EQ(sc2.bytes_input(), input_before);
-    EXPECT_THROW(sc1.compress(cbyte_view(original_.data(), 1)), zlib_exception);
+    EXPECT_THROW(sc1.compress(const_byte_view(original_.data(), 1)), zlib_exception);
 }
 
 TEST_F(ZlibStreamCompressorTest, SelfMoveAssignment) {
     zlib_compressor::stream_compressor sc;
-    sc.compress(cbyte_view(original_.data(), 5));
+    sc.compress(const_byte_view(original_.data(), 5));
     sc = move(sc);
-    auto block = sc.compress(cbyte_view(original_.data() + 5, original_.size() - 5), true);
+    auto block = sc.compress(const_byte_view(original_.data() + 5, original_.size() - 5), true);
     EXPECT_FALSE(block.empty());
 }
 
 TEST_F(ZlibStreamCompressorTest, ResetAfterUse) {
     zlib_compressor::stream_compressor sc(compress_level::best_compression);
-    sc.compress(cbyte_view(original_.data(), 10));
+    sc.compress(const_byte_view(original_.data(), 10));
     sc.reset(compress_level::best_speed);
-    auto block = sc.compress(cbyte_view(original_.data(), 20), true);
+    auto block = sc.compress(const_byte_view(original_.data(), 20), true);
     zlib_compressor::stream_decompressor sd;
     auto dec = sd.decompress(block.view(), true);
     EXPECT_EQ(dec, byte_vector(original_.begin(), original_.begin() + 20));
@@ -529,7 +529,7 @@ TEST_F(ZlibStreamCompressorTest, ResetAfterUse) {
 
 TEST_F(ZlibStreamCompressorTest, Statistics) {
     zlib_compressor::stream_compressor sc;
-    auto block = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+    auto block = sc.compress(const_byte_view(original_.data(), original_.size()), true);
     EXPECT_EQ(sc.bytes_input(), original_.size());
     EXPECT_EQ(sc.bytes_output(), block.size());
     if (original_.size() > 0) {
@@ -553,7 +553,7 @@ TEST_F(ZlibStreamCompressorTest, StringViewOverload) {
 TEST_F(ZlibStreamCompressorTest, FormatAndStrategyRoundTrip) {
     for (auto fmt: {compress_format::zlib, compress_format::gzip, compress_format::deflate}) {
         zlib_compressor::stream_compressor sc(compress_level::default_level, compress_strategy::default_strategy, fmt);
-        auto compressed = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+        auto compressed = sc.compress(const_byte_view(original_.data(), original_.size()), true);
         zlib_compressor::stream_decompressor sd(fmt);
         auto decompressed = sd.decompress(compressed.view(), true);
         EXPECT_EQ(decompressed, original_) << "format=" << static_cast<int>(fmt);
@@ -567,7 +567,7 @@ protected:
     void SetUp() override {
         original_ = make_zlib_sample_vector();
         zlib_compressor::stream_compressor sc;
-        compressed_ = sc.compress(cbyte_view(original_.data(), original_.size()), true);
+        compressed_ = sc.compress(const_byte_view(original_.data(), original_.size()), true);
     }
 };
 
@@ -645,7 +645,7 @@ TEST(ZstdCompressor, CompressAndDecompressString) {
     const string original{"Hello, Zstandard! repeated repeated repeated repeated."};
     const auto compressed = zstd_compressor::compress(original.view());
     ASSERT_FALSE(compressed.empty());
-    const auto decompressed = zstd_compressor::decompress(cbyte_view(compressed.data(), compressed.size()));
+    const auto decompressed = zstd_compressor::decompress(const_byte_view(compressed.data(), compressed.size()));
     EXPECT_EQ(string_view(reinterpret_cast<const char*>(decompressed.data()), decompressed.size()), original.view());
 }
 
@@ -670,7 +670,7 @@ TEST(ZstdCompressor, CorruptFrameThrows) {
         GTEST_SKIP() << "zstd is not linked";
     }
     const byte_vector corrupt{1, 2, 3, 4};
-    EXPECT_THROW((void) zstd_compressor::decompress(cbyte_view(corrupt.data(), corrupt.size())), zstd_exception);
+    EXPECT_THROW((void) zstd_compressor::decompress(const_byte_view(corrupt.data(), corrupt.size())), zstd_exception);
 }
 
 #endif

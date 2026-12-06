@@ -5,6 +5,7 @@
 #include <NeForce/core/numeric/random.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/string/to_numerics.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/dns/dnssec.hpp>
@@ -617,38 +618,21 @@ namespace {
         }
 
         const string& hex = tokens[3];
-        if (hex.empty() || hex.size() % 2 != 0) {
+        if (hex.empty()) {
             return none;
         }
-        byte_vector digest;
-        digest.reserve(hex.size() / 2);
-        for (size_t i = 0; i < hex.size(); i += 2) {
-            const auto decode = [](const char c) -> int {
-                if (c >= '0' && c <= '9') {
-                    return c - '0';
-                }
-                if (c >= 'a' && c <= 'f') {
-                    return c - 'a' + 10;
-                }
-                if (c >= 'A' && c <= 'F') {
-                    return c - 'A' + 10;
-                }
-                return -1;
-            };
-            const int high = decode(hex[i]);
-            const int low = decode(hex[i + 1]);
-            if (high < 0 || low < 0) {
-                return none;
-            }
-            digest.push_back(static_cast<byte_t>((high << 4) | low));
+        auto digest = from_hex(hex.view());
+        if (!digest) {
+            return none;
         }
+        byte_vector digest_bytes = move(*digest);
 
         byte_vector rdata;
         rdata.push_back(static_cast<byte_t>((key_tag >> 8) & 0xFF));
         rdata.push_back(static_cast<byte_t>(key_tag & 0xFF));
         rdata.push_back(static_cast<byte_t>(algorithm));
         rdata.push_back(static_cast<byte_t>(digest_type));
-        rdata.insert(rdata.end(), digest.begin(), digest.end());
+        rdata.insert(rdata.end(), digest_bytes.begin(), digest_bytes.end());
 
         dns_record record;
         record.name = "";
@@ -912,12 +896,13 @@ namespace {
     }
 
     string bytes_to_hex(const byte_vector& data, const size_t begin = 0) {
-        string result;
-        result.reserve((data.size() - begin) * 2);
-        for (size_t i = begin; i < data.size(); ++i) {
-            result += format("{:02x}", data[i]);
+        if (begin > data.size()) {
+            NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Hexadecimal range exceeds buffer"));
         }
-        return result;
+        if (begin == data.size()) {
+            return {};
+        }
+        return to_hex(const_byte_view(data.data() + begin, data.size() - begin));
     }
 
     string parse_dnskey_record(const byte_vector& rdata) {
@@ -1358,10 +1343,7 @@ namespace {
                     break;
                 }
                 default: {
-                    record.data = "";
-                    for (const byte_t byte: rdata) {
-                        record.data += format("{:02x}", byte);
-                    }
+                    record.data = to_hex(rdata);
                     break;
                 }
             }
@@ -4578,13 +4560,12 @@ string dns_resolver::reverse_name(const string_view ip) {
         if (::inet_pton(AF_INET6, text.data(), address) != 1) {
             NEFORCE_THROW_EXCEPTION(dns_exception("Invalid IPv6 address"));
         }
-        constexpr char hex[] = "0123456789abcdef";
         string reverse_domain;
         reverse_domain.reserve(4 * 32 + 9);
         for (int i = 15; i >= 0; --i) {
-            reverse_domain += hex[address[i] & 0x0F];
+            reverse_domain += hex_char(static_cast<uint8_t>(address[i] & 0x0F));
             reverse_domain += '.';
-            reverse_domain += hex[(address[i] >> 4) & 0x0F];
+            reverse_domain += hex_char(static_cast<uint8_t>((address[i] >> 4) & 0x0F));
             reverse_domain += '.';
         }
         reverse_domain += "ip6.arpa";

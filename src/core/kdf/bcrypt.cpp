@@ -425,10 +425,10 @@ string bcrypt::hash(const string_view password, const uint32_t cost) {
             salt[i + j] = static_cast<byte_t>((value >> (j * 8)) & 0xFF);
         }
     }
-    return hash(password, cbyte_view{salt, BCRYPT_SALT_SIZE}, cost);
+    return hash(password, const_byte_view{salt, BCRYPT_SALT_SIZE}, cost);
 }
 
-string bcrypt::hash(const string_view password, const cbyte_view salt, const uint32_t cost) {
+string bcrypt::hash(const string_view password, const const_byte_view salt, const uint32_t cost) {
     if (cost < 4 || cost > 31) {
         NEFORCE_THROW_EXCEPTION(value_exception("bcrypt cost must be in [4, 31]"));
     }

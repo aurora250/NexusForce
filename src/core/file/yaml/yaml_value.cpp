@@ -1,5 +1,6 @@
 #include <NeForce/core/algorithm/sort.hpp>
 #include <NeForce/core/file/yaml/yaml_value.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -191,9 +192,8 @@ namespace {
                 default: {
                     if (static_cast<uint8_t>(ch) < 0x20) {
                         out += "\\u00";
-                        constexpr char digits[] = "0123456789ABCDEF";
-                        out += digits[(static_cast<uint8_t>(ch) >> 4) & 0x0F];
-                        out += digits[static_cast<uint8_t>(ch) & 0x0F];
+                        out += hex_char(static_cast<uint8_t>((static_cast<uint8_t>(ch) >> 4) & 0x0F), hex_case::upper);
+                        out += hex_char(static_cast<uint8_t>(static_cast<uint8_t>(ch) & 0x0F), hex_case::upper);
                     } else {
                         out += ch;
                     }

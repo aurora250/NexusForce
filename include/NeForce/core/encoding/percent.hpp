@@ -53,7 +53,7 @@ struct NEFORCE_API percent {
      * @param encode_slash 是否编码 `/`，默认 true
      * @return 编码后的 ASCII 字符串
      */
-    static string encode(cbyte_view data, bool encode_slash = true);
+    static string encode(const_byte_view data, bool encode_slash = true);
 
     /**
      * @brief 解码百分号编码
@@ -76,7 +76,7 @@ struct NEFORCE_API percent {
      * @param data 输入字节序列
      * @return `application/x-www-form-urlencoded` 字符串，空格编码为 `+`
      */
-    static string encode_form(cbyte_view data);
+    static string encode_form(const_byte_view data);
 
     /**
      * @brief 宽容解码
@@ -93,7 +93,7 @@ struct NEFORCE_API percent {
  * @param encode_slash 是否编码 `/`，默认 true
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string percent_encode(const cbyte_view data, const bool encode_slash = true) {
+NEFORCE_ALWAYS_INLINE_INLINE string percent_encode(const const_byte_view data, const bool encode_slash = true) {
     return percent::encode(data, encode_slash);
 }
 
@@ -110,7 +110,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector percent_decode(const string_view text) 
  * @param data 输入字节序列
  * @return 表单编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string percent_encode_form(const cbyte_view data) { return percent::encode_form(data); }
+NEFORCE_ALWAYS_INLINE_INLINE string percent_encode_form(const const_byte_view data) { return percent::encode_form(data); }
 
 /** @} */ // Percent
 

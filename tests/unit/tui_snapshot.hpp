@@ -28,7 +28,7 @@ namespace tui_snapshot {
         if (!in.is_opened()) {
             return {};
         }
-        return in.read_binary();
+        return in.read();
     }
 
     inline void write_file(const neforce::string& path, const neforce::string& content) {

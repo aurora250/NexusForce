@@ -7,7 +7,7 @@ namespace {
 } // namespace
 
 
-byte_vector SHA1::hash(cbyte_view data) {
+byte_vector SHA1::hash(const_byte_view data) {
     const uint64_t original_len = data.size();
 
     if (original_len > 0x1FFFFFFFFFFFFFFFULL) {
@@ -88,13 +88,6 @@ byte_vector SHA1::hash(cbyte_view data) {
     return result;
 }
 
-string SHA1::hash_hex(cbyte_view data) {
-    byte_vector hash_result = hash(data);
-    string hex_result;
-    for (const byte_t byte: hash_result) {
-        hex_result += format("{:02x}", byte);
-    }
-    return hex_result;
-}
+string SHA1::hash_hex(const_byte_view data) { return to_hex(hash(data)); }
 
 NEFORCE_END_NAMESPACE__

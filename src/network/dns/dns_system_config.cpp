@@ -1,6 +1,7 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/string/charset.hpp>
 #include <NeForce/core/string/to_numerics.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/dns/dns_system_config.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/system/registry_key.hpp>
@@ -132,9 +133,8 @@ namespace {
     }
 
     void append_hex16(string& out, const uint16_t value) {
-        static constexpr char digits[] = "0123456789abcdef";
         for (int shift = 12; shift >= 0; shift -= 4) {
-            out.push_back(digits[(value >> shift) & 0xFU]);
+            out.push_back(hex_char(static_cast<uint8_t>((value >> shift) & 0x0FU)));
         }
     }
 

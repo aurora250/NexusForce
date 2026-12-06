@@ -137,10 +137,8 @@ public:
      * @param index 参数索引
      * @param value 字节视图
      * @return 绑定成功返回true
-     *
-     * 二进制参数使用格式1（二进制）传输，适用于BYTEA类型。
      */
-    bool bind_param(uint32_t index, cbyte_view value) override;
+    bool bind_param(uint32_t index, const_byte_view value) override;
 
     /**
      * @brief 执行非查询语句

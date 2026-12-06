@@ -1,4 +1,5 @@
 #include <NeForce/network/http/multipart_parser.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -199,21 +200,9 @@ namespace {
             if (i + 2 >= value.size()) {
                 return false;
             }
-            const auto hex_value = [](const char digit) -> int {
-                if (digit >= '0' && digit <= '9') {
-                    return digit - '0';
-                }
-                if (digit >= 'a' && digit <= 'f') {
-                    return digit - 'a' + 10;
-                }
-                if (digit >= 'A' && digit <= 'F') {
-                    return digit - 'A' + 10;
-                }
-                return -1;
-            };
-            const int high = hex_value(value[i + 1]);
-            const int low = hex_value(value[i + 2]);
-            if (high < 0 || low < 0) {
+            const byte_t high = hexadecimal::xdigit_value(value[i + 1]);
+            const byte_t low = hexadecimal::xdigit_value(value[i + 2]);
+            if (high == hexadecimal::invalid_xdigit || low == hexadecimal::invalid_xdigit) {
                 return false;
             }
             out += static_cast<char>((high << 4) | low);
@@ -543,21 +532,9 @@ string multipart_parser::normalize_filename(const string_view filename) {
             }
             continue;
         }
-        const auto hex_value = [](const char digit) -> int {
-            if (digit >= '0' && digit <= '9') {
-                return digit - '0';
-            }
-            if (digit >= 'a' && digit <= 'f') {
-                return digit - 'a' + 10;
-            }
-            if (digit >= 'A' && digit <= 'F') {
-                return digit - 'A' + 10;
-            }
-            return -1;
-        };
-        const int high = hex_value(filename[i + 1]);
-        const int low = hex_value(filename[i + 2]);
-        if (high < 0 || low < 0) {
+        const byte_t high = hexadecimal::xdigit_value(filename[i + 1]);
+        const byte_t low = hexadecimal::xdigit_value(filename[i + 2]);
+        if (high == hexadecimal::invalid_xdigit || low == hexadecimal::invalid_xdigit) {
             decoded += c;
             continue;
         }

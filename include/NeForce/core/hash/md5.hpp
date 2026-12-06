@@ -78,14 +78,14 @@ struct NEFORCE_API MD5 {
      * @param data 输入数据
      * @return 16字节的哈希值
      */
-    static byte_vector hash(cbyte_view data);
+    static byte_vector hash(const_byte_view data);
 
     /**
      * @brief 计算MD5哈希值的十六进制表示
      * @param data 输入数据
      * @return 32字符的十六进制字符串
      */
-    static string hash_hex(cbyte_view data);
+    static string hash_hex(const_byte_view data);
 };
 
 
@@ -112,9 +112,9 @@ NEFORCE_ALWAYS_INLINE_INLINE string md5(const string& data) {
  * @param data 输入数据
  * @return 16字节的哈希值
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector md5(const cbyte_view data) {
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector md5(const const_byte_view data) {
     if (data.empty()) {
-        return MD5::hash(cbyte_view{});
+        return MD5::hash(const_byte_view{});
     }
     return MD5::hash(data);
 }
@@ -126,7 +126,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector md5(const cbyte_view data) {
  */
 NEFORCE_ALWAYS_INLINE_INLINE byte_vector md5(const byte_vector& data) {
     if (data.empty()) {
-        return MD5::hash(cbyte_view{});
+        return MD5::hash(const_byte_view{});
     }
     return MD5::hash(data.view());
 }

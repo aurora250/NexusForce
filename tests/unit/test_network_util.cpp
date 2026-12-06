@@ -1,4 +1,5 @@
 #include <NeForce/network/util/arp.hpp>
+#include <NeForce/network/util/mail_address.hpp>
 #include <NeForce/network/util/url.hpp>
 #include <NeForce/network/util/mac_address.hpp>
 #include <NeForce/network/util/network_exception.hpp>
@@ -903,6 +904,54 @@ TEST_F(UrlTest, ToStringNonZeroPortWithUndefDefault) {
     EXPECT_EQ(u.to_string(), "http://example.com:8080/path");
 }
 
+TEST_F(UrlTest, ToStringIpv6AddsBrackets) {
+    url u = url::parse("http://[::1]:8080/path");
+    EXPECT_EQ(u.to_string(), "http://[::1]:8080/path");
+}
+
+TEST_F(UrlTest, AppendPathSegment) {
+    url u = url::parse("https://example.com/api");
+    EXPECT_EQ((u / "v1").to_string(), "https://example.com/api/v1");
+    EXPECT_EQ((u / "/v1").to_string(), "https://example.com/api/v1");
+    EXPECT_EQ((u / "v1/").to_string(), "https://example.com/api/v1/");
+    EXPECT_EQ((u / "v1" / "users").to_string(), "https://example.com/api/v1/users");
+}
+
+TEST_F(UrlTest, AppendPathSegmentKeepsQueryAndFragment) {
+    url u = url::parse("https://example.com/api?x=1#top");
+    EXPECT_EQ((u / "v1").to_string(), "https://example.com/api/v1?x=1#top");
+}
+
+TEST_F(UrlTest, AppendEmptyPathSegmentIsNoop) {
+    url u = url::parse("https://example.com/api");
+    EXPECT_EQ((u / "").to_string(), "https://example.com/api");
+}
+
+TEST_F(UrlTest, ResolveRfc3986Examples) {
+    const url base = url::parse("http://a/b/c/d;p?q");
+    EXPECT_EQ(base.resolve("g").to_string(), "http://a/b/c/g");
+    EXPECT_EQ(base.resolve("./g").to_string(), "http://a/b/c/g");
+    EXPECT_EQ(base.resolve("g/").to_string(), "http://a/b/c/g/");
+    EXPECT_EQ(base.resolve("/g").to_string(), "http://a/g");
+    EXPECT_EQ(base.resolve("//g").to_string(), "http://g/");
+    EXPECT_EQ(base.resolve("?y").to_string(), "http://a/b/c/d;p?y");
+    EXPECT_EQ(base.resolve("g?y").to_string(), "http://a/b/c/g?y");
+    EXPECT_EQ(base.resolve("#s").to_string(), "http://a/b/c/d;p?q#s");
+    EXPECT_EQ(base.resolve("../g").to_string(), "http://a/b/g");
+    EXPECT_EQ(base.resolve("../../g").to_string(), "http://a/g");
+    EXPECT_EQ(base.resolve("http://x/y").to_string(), "http://x/y");
+}
+
+TEST_F(UrlTest, ResolveNetworkPathWithPort) {
+    const url base = url::parse("https://example.com/api");
+    EXPECT_EQ(base.resolve("//cdn.example.com:8443/lib.js").to_string(), "https://cdn.example.com:8443/lib.js");
+}
+
+TEST_F(UrlTest, LexicallyNormalRemovesDotSegments) {
+    const url u = url::parse("http://example.com/a/./b/../c");
+    EXPECT_EQ(u.lexically_normal().to_string(), "http://example.com/a/c");
+}
+
 TEST_F(UrlTest, EncodeBasic) {
     EXPECT_EQ(url::encode("hello world"), "hello%20world");
     EXPECT_EQ(url::encode("hello%20world"), "hello%2520world");
@@ -1494,6 +1543,21 @@ TEST_F(IpAddressTest, ToStringIpv6) {
     auto addr = ip_address::loopback(ports(443u), ip_family::inet6);
     string str = addr.to_string();
     EXPECT_EQ(str, "[::1]:443");
+}
+
+TEST_F(IpAddressTest, ToIpStringIpv4OmitsPort) {
+    auto addr = ip_address::loopback(ports(8080u), ip_family::inet4);
+    EXPECT_EQ(addr.to_ip_string(), "127.0.0.1");
+}
+
+TEST_F(IpAddressTest, ToIpStringIpv6OmitsPortAndBrackets) {
+    auto addr = ip_address::loopback(ports(443u), ip_family::inet6);
+    EXPECT_EQ(addr.to_ip_string(), "::1");
+}
+
+TEST_F(IpAddressTest, ToIpStringInvalid) {
+    ip_address addr;
+    EXPECT_EQ(addr.to_ip_string(), "");
 }
 
 TEST_F(IpAddressTest, ToStringInvalid) {
@@ -2133,6 +2197,57 @@ TEST_F(ArpTest, DoubleOpenIsSafe) {
         EXPECT_TRUE(resolver.open(nullptr));
         resolver.close();
     }
+}
+
+TEST(MailAddressTest, ParsePlainAddress) {
+    auto mail = mail_address::parse("User.Name+tag@Example.COM");
+    ASSERT_TRUE(mail);
+    EXPECT_TRUE(mail->is_valid());
+    EXPECT_EQ(mail->local_part(), "User.Name+tag");
+    EXPECT_EQ(mail->domain(), "example.com");
+    EXPECT_EQ(mail->to_string(), "User.Name+tag@example.com");
+}
+
+TEST(MailAddressTest, ParseAngleBracketsAndWhitespace) {
+    auto mail = mail_address::parse("  <user@example.com>  ");
+    ASSERT_TRUE(mail);
+    EXPECT_EQ(mail->to_string(), "user@example.com");
+}
+
+TEST(MailAddressTest, ParseQuotedLocalPart) {
+    auto mail = mail_address::parse("\"a b\\\"c\"@example.com");
+    ASSERT_TRUE(mail);
+    EXPECT_EQ(mail->local_part(), "\"a b\\\"c\"");
+    EXPECT_EQ(mail->to_string(), "\"a b\\\"c\"@example.com");
+}
+
+TEST(MailAddressTest, RejectsMalformedAddresses) {
+    EXPECT_FALSE(mail_address::parse(""));
+    EXPECT_FALSE(mail_address::parse("user"));
+    EXPECT_FALSE(mail_address::parse("@example.com"));
+    EXPECT_FALSE(mail_address::parse("user@"));
+    EXPECT_FALSE(mail_address::parse(".user@example.com"));
+    EXPECT_FALSE(mail_address::parse("user..name@example.com"));
+    EXPECT_FALSE(mail_address::parse("user@-example.com"));
+    EXPECT_FALSE(mail_address::parse("user@example-.com"));
+    EXPECT_FALSE(mail_address::parse("user@example..com"));
+    EXPECT_FALSE(mail_address::parse("user@example.com\r\nBcc: evil@example.com"));
+    EXPECT_FALSE(mail_address::parse("Name <user@example.com>"));
+}
+
+TEST(MailAddressTest, Equality) {
+    auto first = mail_address::parse("user@EXAMPLE.com");
+    auto second = mail_address::parse("user@example.com");
+    auto third = mail_address::parse("other@example.com");
+    ASSERT_TRUE(first);
+    ASSERT_TRUE(second);
+    ASSERT_TRUE(third);
+    EXPECT_EQ(*first, *second);
+    EXPECT_NE(*first, *third);
+}
+
+TEST(MailAddressTest, FromStringThrowsOnInvalid) {
+    EXPECT_THROW(ignore = mail_address::from_string("not-an-address"), value_exception);
 }
 
 TEST_F(ArpTest, ResolveLocalhostWithoutOpen) {

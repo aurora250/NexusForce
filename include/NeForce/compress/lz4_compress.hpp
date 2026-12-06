@@ -164,7 +164,7 @@ public:
      * @return 解压缩后的字节向量
      * @throws lz4_exception 当解压缩失败或超出最大缓冲区限制时抛出
      */
-    NEFORCE_NODISCARD static byte_vector decompress(const cbyte_view& data, const size_t estimated_original_size = 0) {
+    NEFORCE_NODISCARD static byte_vector decompress(const const_byte_view& data, const size_t estimated_original_size = 0) {
         return decompress_data(data.data(), data.size(), estimated_original_size);
     }
 
@@ -227,7 +227,7 @@ public:
          *
          * 输入数据块大小不能超过block_size（64KB）。
          */
-        byte_vector compress(const cbyte_view& data, bool finish = false);
+        byte_vector compress(const const_byte_view& data, bool finish = false);
 
         /**
          * @brief 压缩字符串视图

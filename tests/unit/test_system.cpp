@@ -9,7 +9,7 @@
 #include <NeForce/core/system/pipe.hpp>
 #include <NeForce/core/time/datetime.hpp>
 #include <NeForce/core/system/process.hpp>
-#include <NeForce/core/system/pty.hpp>
+#include <NeForce/core/system/pseudo_terminal.hpp>
 #include <NeForce/core/system/share_memory.hpp>
 #include <NeForce/core/system/signal.hpp>
 #include <NeForce/core/system/stacktrace.hpp>
@@ -8355,17 +8355,17 @@ TEST_F(ProcessTest, SearchPathNonexistentReturnsEmpty) {
 class PtyTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        if (!pty::is_available()) {
+        if (!pseudo_terminal::is_available()) {
             GTEST_SKIP() << "pseudo terminal is not available in this environment";
         }
     }
 
-    static string open_session(pty& session, const int columns = 80, const int rows = 24) {
-        session.open(pty::console_size{columns, rows});
+    static string open_session(pseudo_terminal& session, const int columns = 80, const int rows = 24) {
+        session.open(pseudo_terminal::console_size{columns, rows});
         return {};
     }
 
-    static string read_until(pty& session, const string_view needle, const int attempts = 600) {
+    static string read_until(pseudo_terminal& session, const string_view needle, const int attempts = 600) {
         string collected;
         int idle_after_exit = 0;
         for (int i = 0; i < attempts; ++i) {
@@ -8450,25 +8450,25 @@ protected:
 class PtySessionTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        if (!pty::is_supported()) {
+        if (!pseudo_terminal::is_supported()) {
             GTEST_SKIP() << "the pseudo terminal API is not present on this platform";
         }
-        if (!pty::is_available()) {
+        if (!pseudo_terminal::is_available()) {
             GTEST_SKIP() << "pseudo terminal is not available in this environment";
         }
     }
 };
 
 TEST_F(PtySessionTest, OpenExposesMasterHandle) {
-    pty session;
-    session.open(pty::console_size{100, 30});
+    pseudo_terminal session;
+    session.open(pseudo_terminal::console_size{100, 30});
     EXPECT_TRUE(session.is_master_handle_valid());
     EXPECT_FALSE(session.is_running());
 }
 
 TEST_F(PtyTest, RunsCommandAndReportsExitCode) {
-    pty session;
-    session.open(pty::console_size{100, 30});
+    pseudo_terminal session;
+    session.open(pseudo_terminal::console_size{100, 30});
     session.start(shell_executable(), shell_echo_exit_args(5));
 
     const string collected = read_until(session, "pty-ok");
@@ -8478,15 +8478,15 @@ TEST_F(PtyTest, RunsCommandAndReportsExitCode) {
 }
 
 TEST_F(PtySessionTest, MissingExecutableThrowsInsteadOfSilentExit) {
-    pty session;
+    pseudo_terminal session;
     session.open();
 
-    EXPECT_THROW(session.start("nonexistent_executable_xyz_12345", {}), pty_exception);
+    EXPECT_THROW(session.start("nonexistent_executable_xyz_12345", {}), pseudo_terminal_exception);
     EXPECT_FALSE(session.is_running());
 }
 
 TEST_F(PtyTest, EnvironmentVariablesAreAppendedToTheChild) {
-    pty session;
+    pseudo_terminal session;
     session.open();
     session.start(shell_executable(), shell_env_args(), "", {"NEFORCE_PTY_TEST=pty-42"});
 
@@ -8505,7 +8505,7 @@ TEST_F(PtyTest, WorkDirectoryAppliesToTheChild) {
     const string work_dir = "/tmp";
 #endif
 
-    pty session;
+    pseudo_terminal session;
     session.open();
     session.start(shell_executable(), shell_work_dir_args(), work_dir);
 
@@ -8520,7 +8520,7 @@ TEST_F(PtyTest, SignalledChildReportsNegativeCode) {
     // reports an ordinary process exit code, so the negative-code contract is POSIX only.
     GTEST_SKIP() << "signal exit status is POSIX only";
 #else
-    pty session;
+    pseudo_terminal session;
     session.open();
     session.start(sleep_executable(), sleep_args());
     this_thread::sleep_for(milliseconds(50));
@@ -8531,7 +8531,7 @@ TEST_F(PtyTest, SignalledChildReportsNegativeCode) {
 }
 
 TEST_F(PtyTest, WaitTimeoutKeepsChildRunning) {
-    pty session;
+    pseudo_terminal session;
     session.open();
     session.start(sleep_executable(), sleep_args());
 

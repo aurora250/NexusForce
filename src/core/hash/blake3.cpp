@@ -1,4 +1,5 @@
 #include <NeForce/core/hash/blake3.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -126,7 +127,7 @@ namespace {
         }
     }
 
-    blake3_output blake3_chunk_output(const cbyte_view chunk, const uint64_t chunk_counter, const uint32_t* key,
+    blake3_output blake3_chunk_output(const const_byte_view chunk, const uint64_t chunk_counter, const uint32_t* key,
                                       const uint32_t base_flags) noexcept {
         uint32_t cv[8];
         for (size_t i = 0; i < 8; ++i) {
@@ -173,7 +174,7 @@ namespace {
         return output;
     }
 
-    blake3_cv blake3_chunk_cv(const cbyte_view chunk, const uint64_t chunk_index, const uint32_t* key,
+    blake3_cv blake3_chunk_cv(const const_byte_view chunk, const uint64_t chunk_index, const uint32_t* key,
                               const uint32_t base_flags) noexcept {
         blake3_cv cv{};
         const blake3_output output = blake3_chunk_output(chunk, chunk_index, key, base_flags);
@@ -335,7 +336,7 @@ namespace {
         return blake3_parent_cv(left, right, key, base_flags);
     }
 
-    blake3_output blake3_root_node(const cbyte_view data, const uint32_t* key, const uint32_t base_flags) {
+    blake3_output blake3_root_node(const const_byte_view data, const uint32_t* key, const uint32_t base_flags) {
         const size_t chunk_count = data.empty() ? 1 : (data.size() + BLAKE3_CHUNK_SIZE - 1) / BLAKE3_CHUNK_SIZE;
         if (chunk_count == 1) {
             return blake3_chunk_output(data, 0, key, base_flags);
@@ -366,7 +367,7 @@ namespace {
             const size_t offset = index * BLAKE3_CHUNK_SIZE;
             const size_t remaining = data.size() - offset;
             const size_t length = remaining < BLAKE3_CHUNK_SIZE ? remaining : BLAKE3_CHUNK_SIZE;
-            cvs.push_back(blake3_chunk_cv(cbyte_view{data.data() + offset, length}, static_cast<uint64_t>(index), key,
+            cvs.push_back(blake3_chunk_cv(const_byte_view{data.data() + offset, length}, static_cast<uint64_t>(index), key,
                                           base_flags));
         }
 
@@ -379,13 +380,13 @@ namespace {
         return blake3_parent_output(left.words, right.words, key, base_flags);
     }
 
-    void blake3_load_key(const cbyte_view key, uint32_t* words) noexcept {
+    void blake3_load_key(const const_byte_view key, uint32_t* words) noexcept {
         for (size_t i = 0; i < 8; ++i) {
             words[i] = endian::read_le32(key.data() + i * 4);
         }
     }
 
-    byte_vector blake3_hash_internal(const cbyte_view data, const uint32_t* key, const uint32_t base_flags,
+    byte_vector blake3_hash_internal(const const_byte_view data, const uint32_t* key, const uint32_t base_flags,
                                      const size_t length) {
         const blake3_output root = blake3_root_node(data, key, base_flags);
         byte_vector result(length);
@@ -394,29 +395,18 @@ namespace {
         }
         return result;
     }
-
-    string blake3_to_hex(const byte_vector& bytes) {
-        constexpr char hex_chars[] = "0123456789abcdef";
-        string result;
-        result.reserve(bytes.size() * 2);
-        for (const byte_t byte: bytes) {
-            result.push_back(hex_chars[byte >> 4]);
-            result.push_back(hex_chars[byte & 0x0F]);
-        }
-        return result;
-    }
 } // namespace
 
 
-byte_vector BLAKE3::hash(const cbyte_view data) { return blake3_hash_internal(data, BLAKE3_IV, 0, 32); }
+byte_vector BLAKE3::hash(const const_byte_view data) { return blake3_hash_internal(data, BLAKE3_IV, 0, 32); }
 
-string BLAKE3::hash_hex(const cbyte_view data) { return blake3_to_hex(hash(data)); }
+string BLAKE3::hash_hex(const const_byte_view data) { return to_hex(hash(data)); }
 
-byte_vector BLAKE3::hash_xof(const cbyte_view data, const size_t length) {
+byte_vector BLAKE3::hash_xof(const const_byte_view data, const size_t length) {
     return blake3_hash_internal(data, BLAKE3_IV, 0, length);
 }
 
-byte_vector BLAKE3::keyed_hash(const cbyte_view key, const cbyte_view data) {
+byte_vector BLAKE3::keyed_hash(const const_byte_view key, const const_byte_view data) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("BLAKE3 key must be exactly 32 bytes"));
     }
@@ -425,7 +415,7 @@ byte_vector BLAKE3::keyed_hash(const cbyte_view key, const cbyte_view data) {
     return blake3_hash_internal(data, key_words, BLAKE3_KEYED_HASH, 32);
 }
 
-byte_vector BLAKE3::derive_key(const cbyte_view context, const cbyte_view key_material, const size_t length) {
+byte_vector BLAKE3::derive_key(const const_byte_view context, const const_byte_view key_material, const size_t length) {
     const byte_vector context_key = blake3_hash_internal(context, BLAKE3_IV, BLAKE3_DERIVE_KEY_CONTEXT, 32);
     uint32_t context_words[8];
     blake3_load_key(context_key.view(), context_words);

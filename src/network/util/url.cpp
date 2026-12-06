@@ -5,8 +5,87 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    cbyte_view as_bytes(const string_view text) noexcept {
-        return cbyte_view{reinterpret_cast<const byte_t*>(text.data()), text.size()};
+    const_byte_view as_bytes(const string_view text) noexcept {
+        return const_byte_view{reinterpret_cast<const byte_t*>(text.data()), text.size()};
+    }
+
+    void pop_last_segment(string& path) {
+        const size_t slash = path.find_last_of('/');
+        if (slash == string::npos) {
+            path.clear();
+        } else {
+            path.resize(slash);
+        }
+    }
+
+    string remove_dot_segments(const string_view input_path) {
+        string input(input_path);
+        string output;
+        while (!input.empty()) {
+            if (input.starts_with("../")) {
+                input = input.tail(3);
+            } else if (input.starts_with("./")) {
+                input = input.tail(2);
+            } else if (input.starts_with("/./")) {
+                string next = "/";
+                next += input.tail(3);
+                input = move(next);
+            } else if (input == "/.") {
+                input = "/";
+            } else if (input.starts_with("/../")) {
+                string next = "/";
+                next += input.tail(4);
+                input = move(next);
+                pop_last_segment(output);
+            } else if (input == "/..") {
+                input = "/";
+                pop_last_segment(output);
+            } else if (input == "." || input == "..") {
+                input.clear();
+            } else {
+                size_t segment_end = 0;
+                if (input.front() == '/') {
+                    segment_end = input.find('/', 1);
+                } else {
+                    segment_end = input.find('/');
+                }
+                if (segment_end == string::npos) {
+                    output += input;
+                    input.clear();
+                } else {
+                    output += input.head(segment_end);
+                    input = input.tail(segment_end);
+                }
+            }
+        }
+        return output;
+    }
+
+    struct reference_parts {
+        string_view path;
+        string_view query;
+        string_view fragment;
+        bool has_query{false};
+        bool has_fragment{false};
+    };
+
+    reference_parts split_reference(const string_view reference) {
+        reference_parts parts;
+        string_view remainder = reference;
+        const size_t fragment_pos = remainder.find('#');
+        if (fragment_pos != string_view::npos) {
+            parts.has_fragment = true;
+            parts.fragment = remainder.tail(fragment_pos + 1);
+            remainder = remainder.head(fragment_pos);
+        }
+        const size_t query_pos = remainder.find('?');
+        if (query_pos != string_view::npos) {
+            parts.has_query = true;
+            parts.query = remainder.tail(query_pos + 1);
+            remainder = remainder.head(query_pos);
+        }
+        parts.path = remainder;
+        return parts;
     }
 } // namespace
 
@@ -147,7 +226,12 @@ url url::parse(const string_view str) {
 }
 
 string url::to_string() const {
-    string ret = scheme + "://" + host;
+    string ret = scheme + "://";
+    if (host.contains(':')) {
+        ret += "[" + host + "]";
+    } else {
+        ret += host;
+    }
 
     bool show_port = static_cast<bool>(port);
     if (show_port) {
@@ -170,6 +254,99 @@ string url::to_string() const {
     }
 
     return ret;
+}
+
+url& url::operator/=(const string_view segment) {
+    if (segment.empty()) {
+        return *this;
+    }
+    if (path.empty()) {
+        path = "/";
+    }
+    string_view rest = segment;
+    while (!rest.empty() && rest.front() == '/') {
+        rest.remove_prefix(1);
+    }
+    if (path.back() != '/') {
+        path += '/';
+    }
+    path += rest;
+    return *this;
+}
+
+url url::operator/(const string_view segment) const {
+    url result = *this;
+    result /= segment;
+    return result;
+}
+
+url url::resolve(const string_view reference) const {
+    if (!is_valid()) {
+        NEFORCE_THROW_EXCEPTION(network_exception("Base URL is invalid"));
+    }
+    if (reference.empty()) {
+        url result = *this;
+        result.fragment.clear();
+        return result;
+    }
+
+    const size_t scheme_end = reference.find("://");
+    if (scheme_end != string_view::npos) {
+        return url::parse(reference);
+    }
+
+    const reference_parts parts = split_reference(reference);
+    if (parts.path.starts_with("//")) {
+        string absolute = scheme;
+        absolute += ':';
+        absolute += parts.path;
+        if (parts.has_query) {
+            absolute += '?';
+            absolute += parts.query;
+        }
+        if (parts.has_fragment) {
+            absolute += '#';
+            absolute += parts.fragment;
+        }
+        return url::parse(absolute.view());
+    }
+
+    url result = *this;
+    if (parts.path.empty()) {
+        if (parts.has_query) {
+            result.query = string(parts.query);
+        }
+    } else if (parts.path.front() == '/') {
+        result.path = remove_dot_segments(parts.path);
+        result.query = parts.has_query ? string(parts.query) : string{};
+    } else {
+        string merged;
+        if (!path.empty()) {
+            const size_t slash = path.find_last_of('/');
+            if (slash != string::npos) {
+                merged = path.head(slash + 1);
+            }
+        }
+        merged += parts.path;
+        result.path = remove_dot_segments(merged.view());
+        result.query = parts.has_query ? string(parts.query) : string{};
+    }
+    if (result.path.empty()) {
+        result.path = "/";
+    }
+    result.fragment = parts.has_fragment ? string(parts.fragment) : string{};
+    return result;
+}
+
+url url::lexically_normal() const {
+    url result = *this;
+    result.path = remove_dot_segments(path.view());
+    if (result.path.empty()) {
+        result.path = "/";
+    } else if (result.path.front() != '/') {
+        result.path = "/" + result.path;
+    }
+    return result;
 }
 
 string url::encode(const string_view str, const bool encode_slash) {

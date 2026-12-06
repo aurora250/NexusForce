@@ -92,14 +92,14 @@ struct NEFORCE_API SHA256 {
      * @param data 输入数据
      * @return 32字节的哈希值
      */
-    static byte_vector hash(cbyte_view data);
+    static byte_vector hash(const_byte_view data);
 
     /**
      * @brief 计算SHA-256哈希值的十六进制表示
      * @param data 输入数据
      * @return 64字符的十六进制字符串
      */
-    static string hash_hex(cbyte_view data);
+    static string hash_hex(const_byte_view data);
 };
 
 
@@ -126,7 +126,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string sha256(const string& data) {
  * @param data 输入数据
  * @return 32字节的哈希值
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector sha256(const cbyte_view data) { return SHA256::hash(data); }
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector sha256(const const_byte_view data) { return SHA256::hash(data); }
 
 /**
  * @brief SHA-256哈希便捷函数（字节向量版本）

@@ -3,6 +3,7 @@
 #include "NeForce/core/memory/memory.hpp"
 #include "NeForce/core/numeric/numeric_traits.hpp"
 #include "NeForce/core/string/to_numerics.hpp"
+#include "NeForce/core/utility/hexadecimal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -44,16 +45,8 @@ namespace {
     }
 
     int hex_value(const char c) noexcept {
-        if (c >= '0' && c <= '9') {
-            return c - '0';
-        }
-        if (c >= 'a' && c <= 'f') {
-            return c - 'a' + 10;
-        }
-        if (c >= 'A' && c <= 'F') {
-            return c - 'A' + 10;
-        }
-        return -1;
+        const byte_t value = hexadecimal::xdigit_value(c);
+        return value == hexadecimal::invalid_xdigit ? -1 : static_cast<int>(value);
     }
 
     void append_utf8(string& out, const unsigned int code_point) {

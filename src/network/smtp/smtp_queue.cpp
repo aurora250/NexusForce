@@ -8,6 +8,7 @@
 #include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/process.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
 
@@ -18,28 +19,19 @@ namespace {
     constexpr size_t max_id_length = 128;
 
     NEFORCE_NODISCARD int hex_value(const char c) noexcept {
-        if (c >= '0' && c <= '9') {
-            return c - '0';
-        }
-        if (c >= 'a' && c <= 'f') {
-            return c - 'a' + 10;
-        }
-        if (c >= 'A' && c <= 'F') {
-            return c - 'A' + 10;
-        }
-        return -1;
+        const byte_t value = hexadecimal::xdigit_value(c);
+        return value == hexadecimal::invalid_xdigit ? -1 : static_cast<int>(value);
     }
 
     NEFORCE_NODISCARD string escape_value(const string_view value) {
-        static constexpr char digits[] = "0123456789ABCDEF";
         string escaped;
         escaped.reserve(value.size());
         for (size_t i = 0; i < value.size(); ++i) {
             const auto byte = static_cast<unsigned char>(value[i]);
             if (byte == '%' || byte < 0x20 || byte == 0x7F) {
                 escaped.push_back('%');
-                escaped.push_back(digits[(byte >> 4) & 0x0F]);
-                escaped.push_back(digits[byte & 0x0F]);
+                escaped.push_back(hex_char(static_cast<uint8_t>((byte >> 4) & 0x0F), hex_case::upper));
+                escaped.push_back(hex_char(static_cast<uint8_t>(byte & 0x0F), hex_case::upper));
             } else {
                 escaped.push_back(static_cast<char>(byte));
             }

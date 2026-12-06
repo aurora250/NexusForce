@@ -142,7 +142,7 @@ public:
      * @param value 字节视图
      * @return 绑定成功返回true
      */
-    bool bind_param(uint32_t index, cbyte_view value) override;
+    bool bind_param(uint32_t index, const_byte_view value) override;
 
     /**
      * @brief 执行非查询语句

@@ -3179,7 +3179,7 @@ TEST(MemoryViewTest, ByteView) {
 
 TEST(MemoryViewTest, ConstByteView) {
     const int x = 42;
-    cbyte_view cbv(reinterpret_cast<const byte_t*>(&x), sizeof(x));
+    const_byte_view cbv(reinterpret_cast<const byte_t*>(&x), sizeof(x));
     EXPECT_EQ(cbv.size(), sizeof(int));
     EXPECT_EQ(cbv.data(), reinterpret_cast<const byte_t*>(&x));
 }

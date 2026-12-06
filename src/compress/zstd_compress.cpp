@@ -67,7 +67,7 @@ bool zstd_compressor::decompress_prefix_data(const byte_t* data, const size_t si
     return true;
 }
 
-byte_vector zstd_compressor::decompress(const cbyte_view& data, const size_t estimated_original_size) {
+byte_vector zstd_compressor::decompress(const const_byte_view& data, const size_t estimated_original_size) {
     (void) estimated_original_size;
     string decoded;
     bool torn = false;

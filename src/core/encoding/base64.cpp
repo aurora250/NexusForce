@@ -169,7 +169,7 @@ namespace {
 } // namespace
 
 
-string base64::encode(const cbyte_view data) {
+string base64::encode(const const_byte_view data) {
     if (data.empty()) {
         return {};
     }
@@ -305,7 +305,7 @@ byte_vector base64::decode(const string_view data) {
     return result;
 }
 
-string base64::encode_url(const cbyte_view data, const bool padding) {
+string base64::encode_url(const const_byte_view data, const bool padding) {
     if (data.empty()) {
         return {};
     }

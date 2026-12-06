@@ -185,6 +185,12 @@ public:
     NEFORCE_NODISCARD string to_string() const;
 
     /**
+     * @brief 仅转换为 IP 地址文本
+     * @return IPv4 点分十进制或 IPv6 冒号分隔文本，不含端口和方括号
+     */
+    NEFORCE_NODISCARD string to_ip_string() const;
+
+    /**
      * @brief 从字符串解析 IP 地址
      * @param host IP 地址字符串
      * @param port 端口号

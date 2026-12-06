@@ -56,8 +56,8 @@ namespace {
         }
     }
 
-    cbyte_view as_bytes(const string_view data) noexcept {
-        return cbyte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+    const_byte_view as_bytes(const string_view data) noexcept {
+        return const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
     }
 
     char lower_ascii(const char c) noexcept { return c >= 'A' && c <= 'Z' ? static_cast<char>(c + ('a' - 'A')) : c; }
@@ -142,7 +142,7 @@ bool is_valid_dsn_orcpt(const string_view value) noexcept {
     return true;
 }
 
-byte_vector hmac_sha256(const cbyte_view key, const cbyte_view data) {
+byte_vector hmac_sha256(const const_byte_view key, const const_byte_view data) {
     constexpr size_t block_size = 64;
     byte_t normalized[block_size]{};
     if (key.size() > block_size) {
@@ -167,7 +167,7 @@ byte_vector hmac_sha256(const cbyte_view key, const cbyte_view data) {
     return SHA256::hash(outer.view());
 }
 
-byte_vector pbkdf2_sha256(const string_view password, const cbyte_view salt, const uint32_t iterations) {
+byte_vector pbkdf2_sha256(const string_view password, const const_byte_view salt, const uint32_t iterations) {
     if (iterations == 0) {
         NEFORCE_THROW_EXCEPTION(value_exception("PBKDF2 iteration count must be positive"));
     }
@@ -179,7 +179,7 @@ byte_vector pbkdf2_sha256(const string_view password, const cbyte_view salt, con
     salted[salt.size() + 1] = 0;
     salted[salt.size() + 2] = 0;
     salted[salt.size() + 3] = 1;
-    const cbyte_view key = as_bytes(password);
+    const const_byte_view key = as_bytes(password);
     byte_vector u = hmac_sha256(key, salted.view());
     byte_vector output = u;
     for (uint32_t round = 1; round < iterations; ++round) {
@@ -191,7 +191,7 @@ byte_vector pbkdf2_sha256(const string_view password, const cbyte_view salt, con
     return output;
 }
 
-bool constant_time_equal(const cbyte_view lhs, const cbyte_view rhs) noexcept {
+bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
     if (lhs.size() != rhs.size()) {
         return false;
     }

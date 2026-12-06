@@ -26,7 +26,7 @@ namespace {
 } // namespace
 
 
-byte_vector MD5::hash(const cbyte_view data) {
+byte_vector MD5::hash(const const_byte_view data) {
     byte_vector byte_data{data.begin(), data.end()};
     const uint64_t original_len = byte_data.size();
 
@@ -98,13 +98,6 @@ byte_vector MD5::hash(const cbyte_view data) {
     return result;
 }
 
-string MD5::hash_hex(const cbyte_view data) {
-    byte_vector hash_result = hash(data);
-    string hex_result;
-    for (const byte_t byte: hash_result) {
-        hex_result += format("{:02x}", byte);
-    }
-    return hex_result;
-}
+string MD5::hash_hex(const const_byte_view data) { return to_hex(hash(data)); }
 
 NEFORCE_END_NAMESPACE__

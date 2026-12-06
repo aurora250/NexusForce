@@ -1,13 +1,14 @@
-#ifndef NEFORCE_CORE_SYSTEM_PTY_HPP__
-#define NEFORCE_CORE_SYSTEM_PTY_HPP__
+#ifndef NEFORCE_CORE_SYSTEM_PSEUDO_TERMINAL_HPP__
+#define NEFORCE_CORE_SYSTEM_PSEUDO_TERMINAL_HPP__
 
 /**
- * @file pty.hpp
+ * @file pseudo_terminal.hpp
  * @brief 伪终端
  *
- * 在 POSIX 系统上创建伪终端并在其上启动子进程，使子进程获得真正的终端语义。
+ * 创建伪终端并在其上启动子进程，使子进程获得真正的终端语义。
  */
 
+#include "NeForce/core/io/byte_stream.hpp"
 #include "NeForce/core/system/console.hpp"
 #include "NeForce/core/system/signal.hpp"
 #include "NeForce/core/exception/system_exception.hpp"
@@ -21,10 +22,10 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
- * @struct pty_exception
+ * @struct pseudo_terminal_exception
  * @brief 伪终端操作失败
  */
-NEFORCE_ERROR_BUILD_SYSTEM_CLASS(pty_exception, "Pseudo Terminal Operation Failed.")
+NEFORCE_ERROR_BUILD_SYSTEM_CLASS(pseudo_terminal_exception, "Pseudo Terminal Operation Failed.")
 
 /** @} */ // Exceptions
 
@@ -35,37 +36,37 @@ NEFORCE_ERROR_BUILD_SYSTEM_CLASS(pty_exception, "Pseudo Terminal Operation Faile
  */
 
 /**
- * @class pty
+ * @class pseudo_terminal
  * @brief 伪终端会话
  *
  * @code
- * pty session;
+ * pseudo_terminal session;
  * session.open(pty::console_size{120, 40});  // 终端尺寸
  * session.start("/bin/bash", {"-lc", "ls --color=auto"});
  * const string output = session.read_available();  // 或接入 reactor
  * const int code = session.wait(5000);
  * @endcode
  */
-class NEFORCE_API pty {
+class NEFORCE_API pseudo_terminal {
 public:
     using console_size = sys_console::console_size;
 
     /**
      * @brief 创建未初始化的伪终端
      */
-    pty();
+    pseudo_terminal();
 
     /**
      * @brief 析构
      *
      * 关闭主端并回收子进程。
      */
-    ~pty();
+    ~pseudo_terminal();
 
-    pty(const pty&) = delete;
-    pty& operator=(const pty&) = delete;
-    pty(pty&& other) noexcept;
-    pty& operator=(pty&& other) noexcept;
+    pseudo_terminal(const pseudo_terminal&) = delete;
+    pseudo_terminal& operator=(const pseudo_terminal&) = delete;
+    pseudo_terminal(pseudo_terminal&& other) noexcept;
+    pseudo_terminal& operator=(pseudo_terminal&& other) noexcept;
 
     /**
      * @brief 当前平台是否支持伪终端
@@ -82,7 +83,7 @@ public:
     /**
      * @brief 打开伪终端
      * @param size 终端大小
-     * @throws pty_exception 平台不支持或打开失败
+     * @throws pseudo_terminal_exception 平台不支持或打开失败
      */
     void open(console_size size = console_size{80, 24});
 
@@ -93,7 +94,7 @@ public:
      * @param work_dir 工作目录，空表示继承
      * @param env `键=值` 形式的环境变量
      * @param merged_stderr 保留参数以与管道模式对齐
-     * @throws pty_exception 操作失败时抛出
+     * @throws pseudo_terminal_exception 操作失败时抛出
      */
     void start(const string& executable, const vector<string>& args = {}, const string& work_dir = {},
                const vector<string>& env = {}, bool merged_stderr = true);
@@ -136,11 +137,27 @@ public:
     int read(void* buffer, size_t size) noexcept;
 
     /**
+     * @brief 读取一次
+     * @param buffer 接收缓冲区
+     * @param deadline 截止时间
+     * @return 读取字节数
+     */
+    io_result<size_t> read_some(byte_view buffer, io_deadline deadline = {});
+
+    /**
      * @brief 写入数据
      * @param data 数据
      * @return 实际写入字节数，-1 表示失败
      */
     int write(string_view data) noexcept;
+
+    /**
+     * @brief 写入一次
+     * @param buffer 发送缓冲区
+     * @param deadline 截止时间
+     * @return 写入字节数
+     */
+    io_result<size_t> write_some(const_byte_view buffer, io_deadline deadline = {});
 
     /**
      * @brief 调整窗口尺寸
@@ -171,9 +188,7 @@ public:
     /**
      * @brief 等待子进程退出
      * @param timeout_ms 超时毫秒，负数表示一直等待
-     * @return 退出码；超时返回 -1
-     *
-     * 退出码与 `process::wait()` 一致：正常退出为退出状态，被信号终止为负的信号值。
+     * @return 退出码，超时返回 -1
      */
     int wait(int timeout_ms = -1);
 
@@ -204,4 +219,4 @@ private:
 /** @} */ // Pty
 
 NEFORCE_END_NAMESPACE__
-#endif // NEFORCE_CORE_SYSTEM_PTY_HPP__
+#endif // NEFORCE_CORE_SYSTEM_PSEUDO_TERMINAL_HPP__

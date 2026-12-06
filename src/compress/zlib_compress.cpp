@@ -236,7 +236,7 @@ void zlib_compressor::stream_compressor::soft_reset() {
     bytes_output_ = 0;
 }
 
-byte_vector zlib_compressor::stream_compressor::compress(const cbyte_view& data, const bool finish) {
+byte_vector zlib_compressor::stream_compressor::compress(const const_byte_view& data, const bool finish) {
     if (!initialized_) {
         NEFORCE_THROW_EXCEPTION(zlib_exception("Compressor not initialized"));
     }
@@ -276,10 +276,10 @@ byte_vector zlib_compressor::stream_compressor::compress(const cbyte_view& data,
 }
 
 byte_vector zlib_compressor::stream_compressor::compress(const string_view data, const bool finish) {
-    return compress(cbyte_view(reinterpret_cast<const byte_t*>(data.data()), data.size()), finish);
+    return compress(const_byte_view(reinterpret_cast<const byte_t*>(data.data()), data.size()), finish);
 }
 
-byte_vector zlib_compressor::stream_compressor::finish() { return compress(cbyte_view{}, true); }
+byte_vector zlib_compressor::stream_compressor::finish() { return compress(const_byte_view{}, true); }
 
 zlib_compressor::stream_decompressor::stream_decompressor(const compress_format format) { reset(format); }
 

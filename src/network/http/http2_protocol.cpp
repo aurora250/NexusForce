@@ -193,7 +193,7 @@ namespace {
         return symbols;
     }
 
-    bool decode_huffman(cbyte_view input, string& output, hpack_error& error) {
+    bool decode_huffman(const_byte_view input, string& output, hpack_error& error) {
         constexpr uint64_t eos_code = 0x3FFFFFFFULL;
         const auto& symbols = huffman_symbols();
 

@@ -1,4 +1,5 @@
 #include <NeForce/core/hash/blake2.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -166,7 +167,7 @@ namespace {
         }
     }
 
-    void blake2b_update(blake2b_state* state, const cbyte_view data) {
+    void blake2b_update(blake2b_state* state, const const_byte_view data) {
         if (data.empty()) {
             return;
         }
@@ -194,7 +195,7 @@ namespace {
         }
     }
 
-    void blake2s_update(blake2s_state* state, const cbyte_view data) {
+    void blake2s_update(blake2s_state* state, const const_byte_view data) {
         if (data.empty()) {
             return;
         }
@@ -256,18 +257,7 @@ namespace {
         return result;
     }
 
-    string to_hex(const byte_vector& bytes) {
-        constexpr char hex_chars[] = "0123456789abcdef";
-        string result;
-        result.reserve(bytes.size() * 2);
-        for (const byte_t byte: bytes) {
-            result.push_back(hex_chars[byte >> 4]);
-            result.push_back(hex_chars[byte & 0x0F]);
-        }
-        return result;
-    }
-
-    byte_vector blake2b_hash(const cbyte_view data, const cbyte_view key, const size_t digest_size) {
+    byte_vector blake2b_hash(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
         if (digest_size == 0 || digest_size > 64) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid BLAKE2b digest size"));
         }
@@ -283,14 +273,14 @@ namespace {
             for (size_t i = 0; i < key.size(); ++i) {
                 key_block[i] = key[i];
             }
-            blake2b_update(&state, cbyte_view{key_block, 128});
+            blake2b_update(&state, const_byte_view{key_block, 128});
         }
 
         blake2b_update(&state, data);
         return blake2b_final(&state);
     }
 
-    byte_vector blake2s_hash(const cbyte_view data, const cbyte_view key, const size_t digest_size) {
+    byte_vector blake2s_hash(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
         if (digest_size == 0 || digest_size > 32) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid BLAKE2s digest size"));
         }
@@ -306,7 +296,7 @@ namespace {
             for (size_t i = 0; i < key.size(); ++i) {
                 key_block[i] = key[i];
             }
-            blake2s_update(&state, cbyte_view{key_block, 64});
+            blake2s_update(&state, const_byte_view{key_block, 64});
         }
 
         blake2s_update(&state, data);
@@ -315,31 +305,31 @@ namespace {
 } // namespace
 
 
-byte_vector BLAKE2b::hash(const cbyte_view data, const size_t digest_size) {
-    return blake2b_hash(data, cbyte_view{}, digest_size);
+byte_vector BLAKE2b::hash(const const_byte_view data, const size_t digest_size) {
+    return blake2b_hash(data, const_byte_view{}, digest_size);
 }
 
-string BLAKE2b::hash_hex(const cbyte_view data, const size_t digest_size) { return to_hex(hash(data, digest_size)); }
+string BLAKE2b::hash_hex(const const_byte_view data, const size_t digest_size) { return to_hex(hash(data, digest_size)); }
 
-byte_vector BLAKE2b::keyed_hash(const cbyte_view data, const cbyte_view key, const size_t digest_size) {
+byte_vector BLAKE2b::keyed_hash(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
     return blake2b_hash(data, key, digest_size);
 }
 
-string BLAKE2b::keyed_hash_hex(const cbyte_view data, const cbyte_view key, const size_t digest_size) {
+string BLAKE2b::keyed_hash_hex(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
     return to_hex(keyed_hash(data, key, digest_size));
 }
 
-byte_vector BLAKE2s::hash(const cbyte_view data, const size_t digest_size) {
-    return blake2s_hash(data, cbyte_view{}, digest_size);
+byte_vector BLAKE2s::hash(const const_byte_view data, const size_t digest_size) {
+    return blake2s_hash(data, const_byte_view{}, digest_size);
 }
 
-string BLAKE2s::hash_hex(const cbyte_view data, const size_t digest_size) { return to_hex(hash(data, digest_size)); }
+string BLAKE2s::hash_hex(const const_byte_view data, const size_t digest_size) { return to_hex(hash(data, digest_size)); }
 
-byte_vector BLAKE2s::keyed_hash(const cbyte_view data, const cbyte_view key, const size_t digest_size) {
+byte_vector BLAKE2s::keyed_hash(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
     return blake2s_hash(data, key, digest_size);
 }
 
-string BLAKE2s::keyed_hash_hex(const cbyte_view data, const cbyte_view key, const size_t digest_size) {
+string BLAKE2s::keyed_hash_hex(const const_byte_view data, const const_byte_view key, const size_t digest_size) {
     return to_hex(keyed_hash(data, key, digest_size));
 }
 

@@ -1,0 +1,15 @@
+# PostgreSQL
+if(NEXUSFORCE_ENABLE_POSTGRESQL)
+    find_package(PostgreSQL QUIET)
+
+    if(TARGET PostgreSQL::PostgreSQL)
+        nexusforce_link_module(Db PRIVATE PostgreSQL::PostgreSQL)
+        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_POSTGRESQL NEFORCE_SUPPORT_DB)
+        set(NEXUSFORCE_POSTGRESQL_LINKED TRUE PARENT_SCOPE)
+        message(STATUS "PostgreSQL linked successfully")
+    else()
+        message(WARNING "PostgreSQL not found - related functionality will be disabled")
+    endif()
+else()
+    message(STATUS "PostgreSQL support disabled")
+endif()

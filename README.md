@@ -218,7 +218,7 @@ The core components of NexusForce strictly adhere to relevant international stan
 - **`heap_timer`** - min-heap timer
 - **`stream`** - Completion-contract interface: one completion per `async_read_some` / `async_write_some`, with `read_into` for registered buffers
 - **io_uring completion backend** - `READ` / `WRITE` / `ACCEPT` / `CONNECT`, registered buffers and two-phase cancellation
-- **`async_read()` / `async_write()`** - Coroutine combinators that retry partial reads/writes until the buffer is filled or fully sent, including scatter-gather and `dynamic_buffer` overloads
+- **`async_read()` / `async_write()`** - Coroutine combinators that retry partial reads/writes until the buffer is filled or fully sent, including scatter-gather and `byte_queue` overloads
 - **`thread_pool_executor`** - Adapts `thread_pool::submit_task()` to standard executor interface
 - **`generator` / `task`** - Coroutine primitives and task generator
 - **`connection` / `signal` / `signal_base`** - Observer pattern signal-slot, `signal_base` provides type-erased base for reflection-driven dynamic connections
@@ -237,7 +237,7 @@ The core components of NexusForce strictly adhere to relevant international stan
 - **`flat_hashtable`** - High-performance SwissTable open addressing flat hash table, H2 pre-filtering + SIMD group probing; see [flat hash table performance test records](benchmark/container/hashtable/PERFORMANCE.md)
 - **`bloom_filter`** - Probabilistic data structure
 - **`lru_cache` / `ttl_cache`** - Cache policies based on Least Recently Used / Time-To-Live
-- **`buffer_chain`** - Zero-copy chained buffer, supports writev aggregated output
+- **`byte_queue`** - Growable byte queue with offset consume, commit validation and `max_size`
 - **`sparse_vector`** - Sorted flat-array based associative container, O(log n) binary search, O(1) cache-friendly iteration
 - **`bitmap` / `bitset`** - Efficient bit manipulation containers
 
@@ -293,7 +293,7 @@ See [HTTP/HTTPS performance test records](benchmark/network/http/PERFORMANCE.md)
 - **`dns_resolver`** - Domain name resolution, per-operation async state object architecture, completion-token async
 - **`reactor`** - Unified event loop (Linux epoll readiness + io_uring completion + min-heap timer), coroutine I/O and cancellation model
 - **`async_filter`** - Async pre/post filter chain framework
-- **`byte_cursor`** - Zero-copy byte-level protocol parsing cursor, with bounds checking and bit-level buffering
+- **`byte_reader`** - Zero-copy byte-level protocol parsing cursor, with bounds checking and bit-level buffering
 - **`load_balancer`** - Connection pool + round-robin load balancing
 - **FTP** - FTP server and client
 - **ICMP/SMTP** - ICMP and SMTP protocol operations
@@ -473,7 +473,7 @@ See [TUI performance test records](benchmark/tui/PERFORMANCE.md) for TUI renderi
 | 📦 Package Manager                | [vcpkg](https://github.com/microsoft/vcpkg)                         | Latest              |
 | 🎨 Code Formatter                 | [clang-format](https://clang.llvm.org/docs/ClangFormat.html)        | 19.0                |
 | 🔍 Static Analyzer                | [clang-tidy](https://clang.llvm.org/extra/clang-tidy/)              | 19.0                |
-| ⚠️ Mandatory Dependencies (vcpkg) | [OpenSSL](https://www.openssl.org/)                                 | 3.6.0               |
+| ⚠️ Mandatory Dependencies (vcpkg) | [OpenSSL](https://www.openssl.org/)                                 | 3.0.0               |
 | 📦 Optional Dependencies (vcpkg)  | [libpq](https://www.postgresql.org/)                                | 16.0                |
 |                                   | [libmysql](https://www.mysql.com/)                                  | 8.0                 |
 |                                   | [sqlite3](https://sqlite.org/index.html)                            | 3.0                 |

@@ -189,7 +189,6 @@ namespace {
     // Rejects CTLs and encodes octets that may not appear in a request-target.
     // Percent signs are left untouched so the original percent-encoding survives.
     NEFORCE_NODISCARD bool encode_request_target(const string_view value, string& out) {
-        static constexpr char hex_digits[] = "0123456789ABCDEF";
         out.clear();
         out.reserve(value.size());
         for (const char c: value) {
@@ -202,8 +201,8 @@ namespace {
                 continue;
             }
             out += '%';
-            out += hex_digits[(byte >> 4) & 0x0F];
-            out += hex_digits[byte & 0x0F];
+            out += hex_char(static_cast<uint8_t>((byte >> 4) & 0x0F), hex_case::upper);
+            out += hex_char(static_cast<uint8_t>(byte & 0x0F), hex_case::upper);
         }
         return true;
     }

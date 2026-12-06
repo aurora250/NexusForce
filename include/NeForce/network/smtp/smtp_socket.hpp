@@ -153,10 +153,10 @@ NEFORCE_BEGIN_INNER__
 NEFORCE_API bool is_valid_utf8(string_view data) noexcept;
 NEFORCE_API bool is_valid_dsn_orcpt(string_view value) noexcept;
 
-NEFORCE_API byte_vector hmac_sha256(cbyte_view key, cbyte_view data);
-NEFORCE_API byte_vector pbkdf2_sha256(string_view password, cbyte_view salt, uint32_t iterations);
+NEFORCE_API byte_vector hmac_sha256(const_byte_view key, const_byte_view data);
+NEFORCE_API byte_vector pbkdf2_sha256(string_view password, const_byte_view salt, uint32_t iterations);
 
-NEFORCE_API bool constant_time_equal(cbyte_view lhs, cbyte_view rhs) noexcept;
+NEFORCE_API bool constant_time_equal(const_byte_view lhs, const_byte_view rhs) noexcept;
 
 NEFORCE_API string random_nonce(size_t bytes = 18);
 

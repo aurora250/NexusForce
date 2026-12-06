@@ -38,7 +38,7 @@ public:
     /** @brief 指针类型 */
     using pointer = add_pointer_t<element_type>;
     /** @brief 引用类型 */
-    using reference = element_type;
+    using reference = conditional_t<is_lvalue_reference_v<element_type>, element_type, value_type>;
 
     /**
      * @brief 默认构造函数

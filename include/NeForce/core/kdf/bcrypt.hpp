@@ -63,7 +63,7 @@ struct NEFORCE_API bcrypt {
      * @return 60 字符的 `$2b$` 格式哈希
      * @throws value_exception 当 cost 超出范围或盐长度不是 16 字节时抛出
      */
-    static string hash(string_view password, cbyte_view salt, uint32_t cost = 12);
+    static string hash(string_view password, const_byte_view salt, uint32_t cost = 12);
 
     /**
      * @brief 校验口令与哈希是否匹配

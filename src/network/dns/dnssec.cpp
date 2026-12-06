@@ -5,6 +5,7 @@
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/dns/dnssec.hpp>
 #include <openssl/bn.h>
@@ -177,35 +178,11 @@ namespace {
         return true;
     }
 
-    int hex_value(const char chr) noexcept {
-        if (chr >= '0' && chr <= '9') {
-            return chr - '0';
-        }
-        if (chr >= 'a' && chr <= 'f') {
-            return chr - 'a' + 10;
-        }
-        if (chr >= 'A' && chr <= 'F') {
-            return chr - 'A' + 10;
-        }
-        return -1;
-    }
-
     bool hex_decode(const string_view text, byte_vector& output) {
-        if (text.empty() || text.size() % 2 != 0) {
+        if (text.empty()) {
             return false;
         }
-        byte_vector decoded;
-        decoded.reserve(text.size() / 2);
-        for (size_t i = 0; i < text.size(); i += 2) {
-            const int high = hex_value(text[i]);
-            const int low = hex_value(text[i + 1]);
-            if (high < 0 || low < 0) {
-                return false;
-            }
-            decoded.push_back(static_cast<byte_t>((high << 4) | low));
-        }
-        output = move(decoded);
-        return true;
+        return from_hex(text, output);
     }
 
     bool byte_vector_to_wire(const string& raw, byte_vector& output) {

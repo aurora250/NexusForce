@@ -469,7 +469,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 | 📦 包管理器        | [vcpkg](https://github.com/microsoft/vcpkg)                         | Latest       |
 | 🎨 代码格式化      | [clang-format](https://clang.llvm.org/docs/ClangFormat.html)        | 19.0         |
 | 🔍 静态分析        | [clang-tidy](https://clang.llvm.org/extra/clang-tidy/)              | 19.0         |
-| ⚠️ 必选依赖(vcpkg) | [OpenSSL](https://www.openssl.org/)                                 | 3.6.0        |
+| ⚠️ 必选依赖(vcpkg) | [OpenSSL](https://www.openssl.org/)                                 | 3.0.0        |
 | 📦 可选依赖(vcpkg) | [libpq](https://www.postgresql.org/)                                | 16.0         |
 |                    | [libmysql](https://www.mysql.com/)                                  | 8.0          |
 |                    | [sqlite3](https://sqlite.org/index.html)                            | 3.0          |

@@ -7,11 +7,11 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
 
 namespace {
-    cbyte_view bytes_of(const string_view data) noexcept {
-        return cbyte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+    const_byte_view bytes_of(const string_view data) noexcept {
+        return const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
     }
 
-    byte_vector xor_bytes(const cbyte_view lhs, const cbyte_view rhs) {
+    byte_vector xor_bytes(const const_byte_view lhs, const const_byte_view rhs) {
         byte_vector output(lhs.size());
         for (size_t i = 0; i < lhs.size(); ++i) {
             output[i] = static_cast<byte_t>(lhs[i] ^ rhs[i]);

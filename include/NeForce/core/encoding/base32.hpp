@@ -63,7 +63,7 @@ struct NEFORCE_API base32 {
      * @param data 要编码的二进制数据
      * @return 大写且带填充的 Base32 字符串
      */
-    static string encode(cbyte_view data);
+    static string encode(const_byte_view data);
 
     /**
      * @brief 标准 Base32 解码（RFC 4648 §6）
@@ -78,7 +78,7 @@ struct NEFORCE_API base32 {
      * @param data 要编码的二进制数据
      * @return 大写且带填充的 base32hex 字符串
      */
-    static string encode_hex(cbyte_view data);
+    static string encode_hex(const_byte_view data);
 
     /**
      * @brief 扩展十六进制 Base32 解码（RFC 4648 §7）
@@ -94,7 +94,7 @@ struct NEFORCE_API base32 {
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const cbyte_view data) { return base32::encode(data); }
+NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const const_byte_view data) { return base32::encode(data); }
 
 /**
  * @brief 标准 Base32 编码便捷函数（字节向量版本）
@@ -109,7 +109,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const byte_vector& data) { ret
  * @return 编码后的字符串
  */
 NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const string& data) {
-    return base32::encode(cbyte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
+    return base32::encode(const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
 }
 
 /**
@@ -128,7 +128,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string base32_decode(const string_view data) {
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_hex_encode(const cbyte_view data) { return base32::encode_hex(data); }
+NEFORCE_ALWAYS_INLINE_INLINE string base32_hex_encode(const const_byte_view data) { return base32::encode_hex(data); }
 
 /**
  * @brief base32hex 解码便捷函数

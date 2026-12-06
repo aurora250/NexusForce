@@ -56,7 +56,7 @@ struct NEFORCE_API BLAKE2b {
      * @return 指定长度的哈希值
      * @throws value_exception 当 digest_size 不在 1-64 范围内时抛出
      */
-    static byte_vector hash(cbyte_view data, size_t digest_size = 64);
+    static byte_vector hash(const_byte_view data, size_t digest_size = 64);
 
     /**
      * @brief 计算 BLAKE2b 哈希值的十六进制表示
@@ -65,7 +65,7 @@ struct NEFORCE_API BLAKE2b {
      * @return 小写十六进制字符串
      * @throws value_exception 当 digest_size 不在 1-64 范围内时抛出
      */
-    static string hash_hex(cbyte_view data, size_t digest_size = 64);
+    static string hash_hex(const_byte_view data, size_t digest_size = 64);
 
     /**
      * @brief 计算密钥化 BLAKE2b 哈希值
@@ -75,7 +75,7 @@ struct NEFORCE_API BLAKE2b {
      * @return 指定长度的哈希值
      * @throws value_exception 当密钥或 digest_size 超出范围时抛出
      */
-    static byte_vector keyed_hash(cbyte_view data, cbyte_view key, size_t digest_size = 64);
+    static byte_vector keyed_hash(const_byte_view data, const_byte_view key, size_t digest_size = 64);
 
     /**
      * @brief 计算密钥化 BLAKE2b 哈希值的十六进制表示
@@ -85,7 +85,7 @@ struct NEFORCE_API BLAKE2b {
      * @return 小写十六进制字符串
      * @throws value_exception 当密钥或 digest_size 超出范围时抛出
      */
-    static string keyed_hash_hex(cbyte_view data, cbyte_view key, size_t digest_size = 64);
+    static string keyed_hash_hex(const_byte_view data, const_byte_view key, size_t digest_size = 64);
 };
 
 /**
@@ -100,7 +100,7 @@ struct NEFORCE_API BLAKE2s {
      * @return 指定长度的哈希值
      * @throws value_exception 当 digest_size 不在 1-32 范围内时抛出
      */
-    static byte_vector hash(cbyte_view data, size_t digest_size = 32);
+    static byte_vector hash(const_byte_view data, size_t digest_size = 32);
 
     /**
      * @brief 计算 BLAKE2s 哈希值的十六进制表示
@@ -109,7 +109,7 @@ struct NEFORCE_API BLAKE2s {
      * @return 小写十六进制字符串
      * @throws value_exception 当 digest_size 不在 1-32 范围内时抛出
      */
-    static string hash_hex(cbyte_view data, size_t digest_size = 32);
+    static string hash_hex(const_byte_view data, size_t digest_size = 32);
 
     /**
      * @brief 计算密钥化 BLAKE2s 哈希值
@@ -119,7 +119,7 @@ struct NEFORCE_API BLAKE2s {
      * @return 指定长度的哈希值
      * @throws value_exception 当密钥或 digest_size 超出范围时抛出
      */
-    static byte_vector keyed_hash(cbyte_view data, cbyte_view key, size_t digest_size = 32);
+    static byte_vector keyed_hash(const_byte_view data, const_byte_view key, size_t digest_size = 32);
 
     /**
      * @brief 计算密钥化 BLAKE2s 哈希值的十六进制表示
@@ -129,7 +129,7 @@ struct NEFORCE_API BLAKE2s {
      * @return 小写十六进制字符串
      * @throws value_exception 当密钥或 digest_size 超出范围时抛出
      */
-    static string keyed_hash_hex(cbyte_view data, cbyte_view key, size_t digest_size = 32);
+    static string keyed_hash_hex(const_byte_view data, const_byte_view key, size_t digest_size = 32);
 };
 
 /**
@@ -161,7 +161,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string blake2b(const string& data, const size_t dig
  * @return 哈希值
  * @throws value_exception 当 digest_size 非法时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2b(const cbyte_view data, const size_t digest_size = 64) {
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2b(const const_byte_view data, const size_t digest_size = 64) {
     return BLAKE2b::hash(data, digest_size);
 }
 
@@ -184,7 +184,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2b(const byte_vector& data, const 
  * @return 哈希值
  * @throws value_exception 当密钥或 digest_size 非法时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2b_keyed(const cbyte_view data, const cbyte_view key,
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2b_keyed(const const_byte_view data, const const_byte_view key,
                                                        const size_t digest_size = 64) {
     return BLAKE2b::keyed_hash(data, key, digest_size);
 }
@@ -218,7 +218,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string blake2s(const string& data, const size_t dig
  * @return 哈希值
  * @throws value_exception 当 digest_size 非法时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2s(const cbyte_view data, const size_t digest_size = 32) {
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2s(const const_byte_view data, const size_t digest_size = 32) {
     return BLAKE2s::hash(data, digest_size);
 }
 
@@ -241,7 +241,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2s(const byte_vector& data, const 
  * @return 哈希值
  * @throws value_exception 当密钥或 digest_size 非法时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2s_keyed(const cbyte_view data, const cbyte_view key,
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector blake2s_keyed(const const_byte_view data, const const_byte_view key,
                                                        const size_t digest_size = 32) {
     return BLAKE2s::keyed_hash(data, key, digest_size);
 }

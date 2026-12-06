@@ -169,7 +169,7 @@ bool mysql_prepared_statement::bind_param(const uint32_t index, const float64_t 
     }
 }
 
-bool mysql_prepared_statement::bind_param(const uint32_t index, const cbyte_view value) {
+bool mysql_prepared_statement::bind_param(const uint32_t index, const const_byte_view value) {
     try {
         throw_if_stmt_null(stmt_);
         if (index >= param_count_) {

@@ -18,7 +18,7 @@ process_watcher::~process_watcher() {
     }
 }
 
-bool process_watcher::supports_pty() noexcept { return pty::is_available(); }
+bool process_watcher::supports_pty() noexcept { return pseudo_terminal::is_available(); }
 
 void process_watcher::release_handles() {
 #ifndef NEFORCE_PLATFORM_WINDOWS
@@ -58,11 +58,11 @@ bool process_watcher::start(const string& executable, const vector<string>& args
     settle_polls_ = 0;
     poll_interval_ms_ = max(1, opt.poll_interval_ms);
 
-    const bool want_pty = opt.use_pty && pty::is_available();
+    const bool want_pty = opt.use_pty && pseudo_terminal::is_available();
     if (want_pty) {
-        term_ = make_unique<pty>();
+        term_ = make_unique<pseudo_terminal>();
         try {
-            term_->open(pty::console_size{opt.pty_columns, opt.pty_rows});
+            term_->open(pseudo_terminal::console_size{opt.pty_columns, opt.pty_rows});
             term_->start(executable, args, opt.work_dir, opt.env, opt.merge_stderr);
         } catch (...) {
             term_.reset();

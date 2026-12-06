@@ -142,7 +142,7 @@ bool sqlite_prepared_statement::bind_param(const uint32_t index, const float64_t
     return true;
 }
 
-bool sqlite_prepared_statement::bind_param(const uint32_t index, const cbyte_view value) {
+bool sqlite_prepared_statement::bind_param(const uint32_t index, const const_byte_view value) {
     if (!prepared_ || stmt_ == nullptr || index == 0 || index > param_count_ || value.empty()) {
         last_error_ = "Invalid parameter or null pointer for blob";
         return false;

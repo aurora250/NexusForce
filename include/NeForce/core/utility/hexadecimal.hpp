@@ -3,14 +3,17 @@
 
 /**
  * @file hexadecimal.hpp
- * @brief 十六进制数值包装类
+ * @brief 十六进制数值包装与字节序列编解码
  *
- * 此文件提供了十六进制数值的包装类，
- * 支持十六进制字符串的解析、位操作、格式化输出等功能。
+ * 此文件提供 hexadecimal 数值包装类，以及字节序列与十六进制文本之间的
+ * 公共编解码函数，供协议实现、哈希与标识符格式化复用。
  */
 
+#include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/interface/iobject.hpp"
+#include "NeForce/core/memory/memory_view.hpp"
 #include "NeForce/core/string/format.hpp"
+#include "NeForce/core/utility/optional.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -294,6 +297,104 @@ NEFORCE_CONSTEXPR20 string hexadecimal::to_string() const { return format("{:#x}
 /// @endcond
 
 /** @} */ // Packages
+
+/**
+ * @defgroup Hexadecimal 十六进制
+ * @brief 十六进制字符与字节序列编解码
+ * @{
+ */
+
+/**
+ * @enum hex_case
+ * @brief 十六进制字符输出大小写
+ */
+enum class hex_case : uint8_t {
+    lower, ///< 小写 a-f
+    upper  ///< 大写 A-F
+};
+
+/**
+ * @brief 将半字节转换为十六进制字符
+ * @param value 半字节值
+ * @param letter_case 字母大小写
+ * @return 对应的十六进制字符
+ */
+NEFORCE_NODISCARD constexpr char hex_char(const uint8_t value, const hex_case letter_case = hex_case::lower) noexcept {
+    const uint8_t digit = value & 0x0FU;
+    if (digit < 10) {
+        return static_cast<char>('0' + digit);
+    }
+    return static_cast<char>((letter_case == hex_case::upper ? 'A' : 'a') + (digit - 10));
+}
+
+/**
+ * @brief 将字节序列编码为十六进制字符串
+ * @param data 字节序列
+ * @param letter_case 字母大小写
+ * @return 不含分隔符的十六进制字符串
+ */
+NEFORCE_NODISCARD NEFORCE_API string to_hex(const_byte_view data, hex_case letter_case = hex_case::lower);
+
+/**
+ * @brief 将字节向量编码为十六进制字符串
+ * @param data 字节向量
+ * @param letter_case 字母大小写
+ * @return 不含分隔符的十六进制字符串
+ */
+NEFORCE_NODISCARD NEFORCE_API string to_hex(const byte_vector& data, hex_case letter_case = hex_case::lower);
+
+/**
+ * @brief 将原始字节缓冲区编码为十六进制字符串
+ * @param data 字节缓冲区起始地址
+ * @param size 字节数
+ * @param letter_case 字母大小写
+ * @return 不含分隔符的十六进制字符串
+ */
+NEFORCE_NODISCARD NEFORCE_API string to_hex(const byte_t* data, size_t size,
+                                            hex_case letter_case = hex_case::lower);
+
+/**
+ * @brief 将字节序列以十六进制追加到字符串
+ * @param out 输出字符串
+ * @param data 字节序列
+ * @param letter_case 字母大小写
+ */
+NEFORCE_API void append_hex(string& out, const_byte_view data, hex_case letter_case = hex_case::lower);
+
+/**
+ * @brief 将字节向量以十六进制追加到字符串
+ * @param out 输出字符串
+ * @param data 字节向量
+ * @param letter_case 字母大小写
+ */
+NEFORCE_API void append_hex(string& out, const byte_vector& data, hex_case letter_case = hex_case::lower);
+
+/**
+ * @brief 将原始字节缓冲区以十六进制追加到字符串
+ * @param out 输出字符串
+ * @param data 字节缓冲区起始地址
+ * @param size 字节数
+ * @param letter_case 字母大小写
+ */
+NEFORCE_API void append_hex(string& out, const byte_t* data, size_t size,
+                            hex_case letter_case = hex_case::lower);
+
+/**
+ * @brief 解码十六进制字符串
+ * @param text 不含分隔符的十六进制字符串，允许大小写混合
+ * @return 解码后的字节向量，长度为奇数或包含非十六进制字符时返回 none
+ */
+NEFORCE_NODISCARD NEFORCE_API optional<byte_vector> from_hex(string_view text);
+
+/**
+ * @brief 解码十六进制字符串到字节向量
+ * @param text 不含分隔符的十六进制字符串，允许大小写混合
+ * @param out 输出字节向量，失败时保持不变
+ * @return 解码成功返回 true，长度为奇数或包含非十六进制字符时返回 false
+ */
+NEFORCE_API bool from_hex(string_view text, byte_vector& out);
+
+/** @} */ // Hexadecimal
 
 NEFORCE_BEGIN_LITERALS__
 

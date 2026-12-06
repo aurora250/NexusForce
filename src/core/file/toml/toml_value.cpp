@@ -1,6 +1,7 @@
 #include "NeForce/core/file/toml/toml_value.hpp"
 #include "NeForce/core/memory/memory.hpp"
 #include "NeForce/core/string/to_string.hpp"
+#include "NeForce/core/utility/hexadecimal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -11,7 +12,6 @@ namespace {
 
     constexpr size_t k_max_integer_chars = 20;
     constexpr size_t k_number_buffer_size = k_max_integer_chars + 12;
-    constexpr string_view k_hex_digits = "0123456789abcdef";
 
     size_t write_uinteger(char* buffer, uint64_t value) noexcept {
         char reversed[k_max_integer_chars];
@@ -131,7 +131,7 @@ namespace {
                 out.write("\\t", 2);
                 break;
             default: {
-                const char unicode[6] = {'\\', 'u', '0', '0', k_hex_digits[(c >> 4) & 0x0F], k_hex_digits[c & 0x0F]};
+                const char unicode[6] = {'\\', 'u', '0', '0', hex_char(static_cast<uint8_t>((c >> 4) & 0x0F)), hex_char(static_cast<uint8_t>(c & 0x0F))};
                 out.write(unicode, 6);
                 break;
             }

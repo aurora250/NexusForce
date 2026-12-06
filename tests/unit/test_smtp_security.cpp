@@ -18,6 +18,8 @@ using namespace neforce::smtp;
 
 namespace {
 
+    using dmarc_record_provider = dmarc_evaluator::record_provider;
+
     string lower_case(const string& value) {
         string result = value;
         result.lowercase();
@@ -108,11 +110,11 @@ namespace {
     }
 
     byte_vector digest_bytes(const string& data, const bool sha1) {
-        const cbyte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+        const const_byte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
         return sha1 ? SHA1::hash(view) : SHA256::hash(view);
     }
 
-    string encode_base64(const byte_vector& data) { return base64::encode(cbyte_view{data.data(), data.size()}); }
+    string encode_base64(const byte_vector& data) { return base64::encode(const_byte_view{data.data(), data.size()}); }
 
     struct rsa_key {
         EVP_PKEY* key{nullptr};
@@ -1046,7 +1048,7 @@ TEST(SmtpSecurityDmarc, ReportsAndFailureOptions) {
     EXPECT_FALSE(result.fo.on_all_fail);
     EXPECT_EQ(result.rf.size(), 1u);
     EXPECT_EQ(result.rf.front(), "afrf");
-    EXPECT_EQ(result.ri, 7200u);
+    EXPECT_EQ(result.ri, seconds(7200));
     EXPECT_EQ(result.rua.size(), 2u);
     EXPECT_EQ(result.ruf.size(), 1u);
 }

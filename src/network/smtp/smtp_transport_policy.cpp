@@ -1,8 +1,3 @@
-/**
- * @file smtp_transport_policy.cpp
- * @brief MTA-STS and DANE transport policy implementation
- */
-
 #include <NeForce/network/smtp/smtp_transport_policy.hpp>
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/hash/sha256.hpp>
@@ -10,6 +5,7 @@
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/network/http/http_client.hpp>
+#include <NeForce/network/util/url.hpp>
 #include <openssl/x509.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
@@ -40,8 +36,8 @@ namespace {
                 previous_dot = true;
                 continue;
             }
-            if (!((chr >= 'a' && chr <= 'z') || (chr >= 'A' && chr <= 'Z') || (chr >= '0' && chr <= '9') ||
-                  chr == '-')) {
+            if ((chr < 'a' || chr > 'z') && (chr < 'A' || chr > 'Z') && (chr < '0' || chr > '9') &&
+                  chr != '-') {
                 return false;
             }
             previous_dot = false;
@@ -69,13 +65,13 @@ namespace {
 
     bool looks_like_timeout(const string& message) {
         const string lowered = message.lowercase();
-        return lowered.find("timeout") != string::npos || lowered.find("timed out") != string::npos;
+        return lowered.contains("timeout") || lowered.contains("timed out");
     }
 
     bool looks_like_oversize(const string& message) {
         const string lowered = message.lowercase();
-        return lowered.find("max_response") != string::npos || lowered.find("too large") != string::npos ||
-               lowered.find("response size") != string::npos;
+        return lowered.contains("max_response") || lowered.contains("too large") ||
+               lowered.contains("response size");
     }
 
     optional<byte_vector> extract_spki(const byte_vector& certificate_der) {
@@ -109,7 +105,7 @@ namespace {
         if (candidate.empty()) {
             return false;
         }
-        const cbyte_view view{candidate.data(), candidate.size()};
+        const const_byte_view view{candidate.data(), candidate.size()};
         switch (record.matching) {
             case 0:
                 return record.data == candidate;
@@ -502,11 +498,13 @@ mta_sts_http_response mta_sts_resolver::http_get(const string_view url) {
 
 mta_sts_result mta_sts_resolver::fetch_policy_text(const string& host, const mta_sts_txt_record& txt) {
     mta_sts_result result;
-    string url = "https://mta-sts." + host + "/.well-known/mta-sts.txt";
+    const string policy_url = "https://mta-sts." + host + "/.well-known/mta-sts.txt";
+    url current = url::parse(policy_url.view());
     uint32_t redirects = 0;
 
     for (;;) {
-        const mta_sts_http_response response = http_get(url.view());
+        const string current_text = current.to_string();
+        const mta_sts_http_response response = http_get(current_text.view());
         if (!response.error.empty()) {
             if (looks_like_timeout(response.error)) {
                 result.status = mta_sts_status::timeout;
@@ -530,23 +528,21 @@ mta_sts_result mta_sts_resolver::fetch_policy_text(const string& host, const mta
                 return result;
             }
             const string_view location = response.location.view().trim();
-            string next;
-            if (location.starts_with("https://")) {
-                next = location;
-            } else if (location.starts_with("http://")) {
+            url next;
+            try {
+                next = current.resolve(location);
+            } catch (...) {
+                result.status = mta_sts_status::fetch_error;
+                result.reason = "policy redirect has an invalid Location header";
+                return result;
+            }
+            if (next.scheme != "https") {
                 result.status = mta_sts_status::insecure_redirect;
                 result.reason = "policy redirect is not HTTPS";
                 return result;
-            } else {
-                const string base = "https://mta-sts." + host;
-                if (!location.empty() && location[0] == '/') {
-                    next = base + location;
-                } else {
-                    next = base + "/.well-known/" + location;
-                }
             }
             ++redirects;
-            url = move(next);
+            current = move(next);
             continue;
         }
         if (response.status_code != 200) {

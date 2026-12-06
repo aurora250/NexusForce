@@ -12,6 +12,24 @@ namespace {
     constexpr string_view http_split = "\r\n";
     constexpr string_view http_split2 = "\r\n\r\n";
 
+    bool parse_chunk_size(const string_view text, size_t& value) noexcept {
+        value = 0;
+        if (text.empty()) {
+            return false;
+        }
+        for (const char chr: text) {
+            const byte_t digit = hexadecimal::xdigit_value(chr);
+            if (digit == hexadecimal::invalid_xdigit) {
+                return false;
+            }
+            if (value > (numeric_traits<size_t>::max() - digit) / 16) {
+                return false;
+            }
+            value = value * 16 + digit;
+        }
+        return true;
+    }
+
     bool parse_chunked_body(const string_view chunked, string& decoded) {
         decoded.clear();
         size_t pos = 0;
@@ -30,9 +48,7 @@ namespace {
             }
 
             size_t chunk_size = 0;
-            try {
-                chunk_size = hexadecimal::parse(size_str).value();
-            } catch (...) {
+            if (!parse_chunk_size(size_str, chunk_size)) {
                 return false;
             }
 
@@ -41,7 +57,7 @@ namespace {
             if (chunk_size == 0) {
                 break;
             }
-            if (pos + chunk_size + 2 > size) {
+            if (pos + 2 > size || chunk_size > size - pos - 2) {
                 return false;
             }
 
@@ -211,21 +227,8 @@ namespace {
                         size_str = size_str.head(semicolon);
                     }
                     size_str = size_str.trim();
-                    if (size_str.empty()) {
-                        failed_ = true;
-                        return false;
-                    }
-                    for (const char c: size_str) {
-                        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) {
-                            failed_ = true;
-                            return false;
-                        }
-                    }
-
                     size_t chunk_size = 0;
-                    try {
-                        chunk_size = hexadecimal::parse(size_str).value();
-                    } catch (...) {
+                    if (!parse_chunk_size(size_str, chunk_size)) {
                         failed_ = true;
                         return false;
                     }
@@ -340,40 +343,6 @@ namespace {
                status == http_status::permanent_redirect;
     }
 
-    string normalize_redirect_path(const string_view raw_path) {
-        vector<string_view> segments;
-        size_t pos = 0;
-        while (pos <= raw_path.size()) {
-            const size_t slash = raw_path.find('/', pos);
-            const size_t end = slash == string_view::npos ? raw_path.size() : slash;
-            const string_view segment = raw_path.view(pos, end - pos);
-            if (segment.empty() || segment == ".") {
-                // Skip empty segments (including the leading slash) and ".".
-            } else if (segment == "..") {
-                if (!segments.empty()) {
-                    segments.pop_back();
-                }
-            } else {
-                segments.push_back(segment);
-            }
-            if (slash == string_view::npos) {
-                break;
-            }
-            pos = slash + 1;
-        }
-        string normalized = "/";
-        for (size_t i = 0; i < segments.size(); ++i) {
-            if (i != 0) {
-                normalized += "/";
-            }
-            normalized += string(segments[i]);
-        }
-        if (!raw_path.empty() && raw_path.back() == '/' && normalized.back() != '/') {
-            normalized += "/";
-        }
-        return normalized;
-    }
-
     // Resolves the Location header of a redirect into a follow-up request.
     // The scheme has to be carried over: an http -> https redirect would otherwise be replayed as plain HTTP.
     optional<http_client_request> build_redirect_request(const http_client_request& request,
@@ -392,31 +361,7 @@ namespace {
 
         url new_url;
         try {
-            if (location.starts_with("http://") || location.starts_with("https://")) {
-                new_url = url::parse(location);
-            } else if (location.starts_with("//")) {
-                const string absolute_location = base_url.scheme + ":" + string(location);
-                new_url = url::parse(absolute_location.view());
-            } else if (location.starts_with("/")) {
-                new_url = move(base_url);
-                const size_t query_pos = location.find('?');
-                new_url.path =
-                        normalize_redirect_path(query_pos == string_view::npos ? location : location.head(query_pos));
-                new_url.query = query_pos == string_view::npos ? string{} : string(location.tail(query_pos + 1));
-            } else if (location.starts_with("?")) {
-                new_url = move(base_url);
-                new_url.query = string(location.tail(1));
-            } else {
-                new_url = move(base_url);
-                const size_t query_pos = location.find('?');
-                const string_view relative_path = query_pos == string_view::npos ? location : location.head(query_pos);
-                const size_t last_slash = new_url.path.find_last_of('/');
-                const string directory =
-                        last_slash == string::npos ? string("/") : string(new_url.path.head(last_slash + 1));
-                const string merged_path = directory + string(relative_path);
-                new_url.path = normalize_redirect_path(merged_path.view());
-                new_url.query = query_pos == string_view::npos ? string{} : string(location.tail(query_pos + 1));
-            }
+            new_url = base_url.resolve(location);
         } catch (...) {
             return none;
         }
@@ -2063,19 +2008,8 @@ http_client::raw_response http_client::read_raw_response(const bool head) {
                     line = line.head(semicolon);
                 }
                 line = line.trim();
-                if (line.empty()) {
-                    return false;
-                }
-                for (const char c: line) {
-                    if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) {
-                        return false;
-                    }
-                }
                 size_t size = 0;
-                try {
-                    size = hexadecimal::parse(line).value();
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception&) {
+                if (!parse_chunk_size(line, size)) {
                     return false;
                 }
                 body_pos = eol + 2;

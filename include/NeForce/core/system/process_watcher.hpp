@@ -13,7 +13,7 @@
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/core/system/pipe.hpp"
 #include "NeForce/core/system/process.hpp"
-#include "NeForce/core/system/pty.hpp"
+#include "NeForce/core/system/pseudo_terminal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -159,7 +159,7 @@ private:
     serial_executor& strand_;
     unique_ptr<process> proc_;
     unique_ptr<pipe> out_pipe_;
-    unique_ptr<pty> term_;
+    unique_ptr<pseudo_terminal> term_;
     function<void(string_view)> on_output_;
     function<void(int)> on_exit_;
     int poll_interval_ms_ = 30;

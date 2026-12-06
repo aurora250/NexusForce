@@ -20,7 +20,7 @@ namespace {
     };
 
     template <typename Hash>
-    byte_vector hmac_hash(const cbyte_view key, const cbyte_view data) {
+    byte_vector hmac_hash(const const_byte_view key, const const_byte_view data) {
         constexpr size_t block_size = hmac_traits<Hash>::block_size;
 
         byte_vector normalized;
@@ -57,7 +57,7 @@ namespace {
     }
 
     template <typename Hash>
-    byte_vector hkdf_extract(const cbyte_view salt, const cbyte_view ikm) {
+    byte_vector hkdf_extract(const const_byte_view salt, const const_byte_view ikm) {
         constexpr size_t digest_size = hmac_traits<Hash>::digest_size;
         if (salt.empty()) {
             byte_vector zero_salt;
@@ -71,7 +71,7 @@ namespace {
     }
 
     template <typename Hash>
-    byte_vector hkdf_expand(const cbyte_view prk, const cbyte_view info, const size_t length) {
+    byte_vector hkdf_expand(const const_byte_view prk, const const_byte_view info, const size_t length) {
         constexpr size_t digest_size = hmac_traits<Hash>::digest_size;
         if (length == 0) {
             return {};
@@ -109,32 +109,32 @@ namespace {
     }
 
     template <typename Hash>
-    byte_vector hkdf_derive(const cbyte_view ikm, const cbyte_view salt, const cbyte_view info, const size_t length) {
+    byte_vector hkdf_derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info, const size_t length) {
         const byte_vector prk = hkdf_extract<Hash>(salt, ikm);
         return hkdf_expand<Hash>(prk.view(), info, length);
     }
 } // namespace
 
 
-byte_vector HKDF::extract(const cbyte_view salt, const cbyte_view ikm) { return hkdf_extract<SHA256>(salt, ikm); }
+byte_vector HKDF::extract(const const_byte_view salt, const const_byte_view ikm) { return hkdf_extract<SHA256>(salt, ikm); }
 
-byte_vector HKDF::expand(const cbyte_view prk, const cbyte_view info, const size_t length) {
+byte_vector HKDF::expand(const const_byte_view prk, const const_byte_view info, const size_t length) {
     return hkdf_expand<SHA256>(prk, info, length);
 }
 
-byte_vector HKDF::derive(const cbyte_view ikm, const cbyte_view salt, const cbyte_view info, const size_t length) {
+byte_vector HKDF::derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info, const size_t length) {
     return hkdf_derive<SHA256>(ikm, salt, info, length);
 }
 
-byte_vector HKDF_SHA512::extract(const cbyte_view salt, const cbyte_view ikm) {
+byte_vector HKDF_SHA512::extract(const const_byte_view salt, const const_byte_view ikm) {
     return hkdf_extract<SHA512>(salt, ikm);
 }
 
-byte_vector HKDF_SHA512::expand(const cbyte_view prk, const cbyte_view info, const size_t length) {
+byte_vector HKDF_SHA512::expand(const const_byte_view prk, const const_byte_view info, const size_t length) {
     return hkdf_expand<SHA512>(prk, info, length);
 }
 
-byte_vector HKDF_SHA512::derive(const cbyte_view ikm, const cbyte_view salt, const cbyte_view info,
+byte_vector HKDF_SHA512::derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
                                 const size_t length) {
     return hkdf_derive<SHA512>(ikm, salt, info, length);
 }

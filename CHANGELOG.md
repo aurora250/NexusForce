@@ -4,6 +4,9 @@
 
 ### 🚀 New Features
 
+- `url` 新增 path 风格 `operator/`、`operator/=`、RFC 3986 §5 `resolve()` 与 `lexically_normal()`
+- 新增 `network/util/mail_address` bare addr-spec 解析、域名小写规范化、dot-atom/quoted-string 校验
+- `ip_address` 新增 `to_ip_string()`，HTTP 服务端按来源 IP 的连接限制、限流分桶与 `remote_address` 不再混入端口
 - ICMP 报文 RFC 792 Echo/Destination Unreachable/Source Quench/Redirect/Time Exceeded/Parameter Problem/Timestamp/Address Mask 解析与构造，Internet Checksum、完整 IPv4 封装解析、RFC 4884 扩展与校验
 - ICMP Socket `IP_TTL`/`IP_TOS`、源地址绑定、固定 deadline、Checksum/Code/源地址/内嵌原始 Echo 校验、错误报文返回、唯一 ID/Sequence 与参数边界
 - DNS 新增 RFC 3596 `ip6.arpa` IPv6 反向名称构造与 PTR 查询，`reverse_name()` 统一 IPv4/IPv6 严格地址校验
@@ -554,6 +557,12 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `element_view` 在底层解引用返回临时元组时按右值引用返回元素、引用立即悬垂的问题（MSVC C4172）；此类情况现在按值返回，并补充 prvalue 元组提取测试
+- 修复 HTTP 服务端 `remote_address`/连接限制/限流键混入端口导致按 IP 策略失效，改用 `ip_address::to_ip_string()`
+- 修复 HTTP 重定向在 `move(base_url)` 后继续读取基准 URL，以及相对 Location 解析不完整；统一改用 `url::resolve()` 并保留同源凭据判断
+- 修复 MTA-STS 相对 Location 被硬拼到 `/.well-known/` 的问题，改为 RFC 3986 合并并拒绝非 HTTPS 重定向
+- 修复 HTTP chunked 解析三处不一致：`parse_chunked_body` 接受 `-1`/`0x10`/空白并可能触发 size_t 回绕，现统一严格十六进制长度解析
+- 修复 HTTP/2 `set_initial_window()` 缩小时无符号下溢：流窗口允许临时为负，`window()` 对外返回 0，后续 WINDOW_UPDATE 先抵扣负值
 - HTTP h2spec TLS ALPN 修复连续 HPACK dynamic table size update、TE 非 trailers 流错误、TLS WANT_READ 误判 EOF 与 HTTP/2 socket 读写并发
 - 修复 ICMP 审计中的 macOS/FreeBSD Traceroute 失效、Echo Reply 源地址/Code/Checksum 未校验、Time Exceeded Code 1 误作跳点、异步超时/取消/洪泛绕过与 payload 生命周期问题
 - DNS 压缩名称解码改为“指针必须指向更早偏移 + 根标签终止 + wire 长度 ≤255 + 保留标签拒绝”，并按 RDLENGTH 限制 RDATA 名称，修复越界/环/长链误拒

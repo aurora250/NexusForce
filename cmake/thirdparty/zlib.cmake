@@ -1,0 +1,13 @@
+# zlib
+if(NEXUSFORCE_ENABLE_ZLIB)
+    find_package(ZLIB QUIET)
+    if(TARGET ZLIB::ZLIB)
+        nexusforce_link_module(Compress PRIVATE ZLIB::ZLIB)
+        nexusforce_link_module(Tui PRIVATE ZLIB::ZLIB)
+        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_ZLIB)
+        set(NEXUSFORCE_ZLIB_LINKED TRUE PARENT_SCOPE)
+        message(STATUS "ZLIB linked successfully")
+    endif()
+else()
+    message(STATUS "zlib support disabled")
+endif()

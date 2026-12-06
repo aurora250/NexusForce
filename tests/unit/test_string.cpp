@@ -826,44 +826,44 @@ TEST_F(IsAlphaOrDigitTest, NonAlphanumericControl) {
 TEST_F(IsAlphaOrDigitTest, NonAlphanumericExtended) { EXPECT_FALSE(is_alpha_or_digit('\x80')); }
 
 TEST_F(IsDigitOrAlphaTest, AlphanumericCharacters) {
-    EXPECT_TRUE(is_digit_or_alpha('0'));
-    EXPECT_TRUE(is_digit_or_alpha('5'));
-    EXPECT_TRUE(is_digit_or_alpha('9'));
-    EXPECT_TRUE(is_digit_or_alpha('A'));
-    EXPECT_TRUE(is_digit_or_alpha('Z'));
-    EXPECT_TRUE(is_digit_or_alpha('a'));
-    EXPECT_TRUE(is_digit_or_alpha('z'));
+    EXPECT_TRUE(is_alpha_or_digit('0'));
+    EXPECT_TRUE(is_alpha_or_digit('5'));
+    EXPECT_TRUE(is_alpha_or_digit('9'));
+    EXPECT_TRUE(is_alpha_or_digit('A'));
+    EXPECT_TRUE(is_alpha_or_digit('Z'));
+    EXPECT_TRUE(is_alpha_or_digit('a'));
+    EXPECT_TRUE(is_alpha_or_digit('z'));
 }
 
 TEST_F(IsDigitOrAlphaTest, NonAlphanumericPunctuation) {
-    EXPECT_FALSE(is_digit_or_alpha('!'));
-    EXPECT_FALSE(is_digit_or_alpha('@'));
-    EXPECT_FALSE(is_digit_or_alpha('['));
-    EXPECT_FALSE(is_digit_or_alpha('`'));
+    EXPECT_FALSE(is_alpha_or_digit('!'));
+    EXPECT_FALSE(is_alpha_or_digit('@'));
+    EXPECT_FALSE(is_alpha_or_digit('['));
+    EXPECT_FALSE(is_alpha_or_digit('`'));
 }
 
 TEST_F(IsDigitOrAlphaTest, NonAlphanumericSpace) {
-    EXPECT_FALSE(is_digit_or_alpha(' '));
-    EXPECT_FALSE(is_digit_or_alpha('\t'));
-    EXPECT_FALSE(is_digit_or_alpha('\n'));
+    EXPECT_FALSE(is_alpha_or_digit(' '));
+    EXPECT_FALSE(is_alpha_or_digit('\t'));
+    EXPECT_FALSE(is_alpha_or_digit('\n'));
 }
 
 TEST_F(IsDigitOrAlphaTest, NonAlphanumericControl) {
-    EXPECT_FALSE(is_digit_or_alpha('\0'));
-    EXPECT_FALSE(is_digit_or_alpha('\x7F'));
+    EXPECT_FALSE(is_alpha_or_digit('\0'));
+    EXPECT_FALSE(is_alpha_or_digit('\x7F'));
 }
 
-TEST_F(IsDigitOrAlphaTest, NonAlphanumericExtended) { EXPECT_FALSE(is_digit_or_alpha('\x80')); }
+TEST_F(IsDigitOrAlphaTest, NonAlphanumericExtended) { EXPECT_FALSE(is_alpha_or_digit('\x80')); }
 
 TEST_F(IsDigitOrAlphaTest, AllHexCharacters) {
     for (char c = '0'; c <= '9'; ++c) {
-        EXPECT_TRUE(is_digit_or_alpha(c));
+        EXPECT_TRUE(is_alpha_or_digit(c));
     }
     for (char c = 'A'; c <= 'F'; ++c) {
-        EXPECT_TRUE(is_digit_or_alpha(c));
+        EXPECT_TRUE(is_alpha_or_digit(c));
     }
     for (char c = 'a'; c <= 'f'; ++c) {
-        EXPECT_TRUE(is_digit_or_alpha(c));
+        EXPECT_TRUE(is_alpha_or_digit(c));
     }
 }
 

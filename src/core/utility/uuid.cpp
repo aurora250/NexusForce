@@ -99,7 +99,6 @@ optional<uint64_t> uuid::timestamp_v7() const noexcept {
 }
 
 string uuid::to_string() const {
-    constexpr char hex_digits[] = "0123456789abcdef";
     string result;
     result.reserve(36);
 
@@ -107,8 +106,8 @@ string uuid::to_string() const {
         if (i == 4 || i == 6 || i == 8 || i == 10) {
             result += '-';
         }
-        result += hex_digits[data_[i] >> 4];
-        result += hex_digits[data_[i] & 0x0F];
+        result += hex_char(static_cast<uint8_t>(data_[i] >> 4));
+        result += hex_char(static_cast<uint8_t>(data_[i] & 0x0F));
     }
     return result;
 }

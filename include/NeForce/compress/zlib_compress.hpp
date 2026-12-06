@@ -288,7 +288,7 @@ public:
          * @return 压缩后的数据块
          * @throws zlib_exception 当未初始化或压缩失败时抛出
          */
-        byte_vector compress(const cbyte_view& data, bool finish = false);
+        byte_vector compress(const const_byte_view& data, bool finish = false);
 
         /**
          * @brief 压缩字符串视图

@@ -93,7 +93,7 @@ public:
      * @return 解压后的字节向量
      * @throws zstd_exception 数据损坏或尾部不完整时抛出
      */
-    NEFORCE_NODISCARD static byte_vector decompress(const cbyte_view& data, size_t estimated_original_size = 0);
+    NEFORCE_NODISCARD static byte_vector decompress(const const_byte_view& data, size_t estimated_original_size = 0);
 
     /**
      * @brief 流式解压并保留不完整尾部之前的完整行前缀

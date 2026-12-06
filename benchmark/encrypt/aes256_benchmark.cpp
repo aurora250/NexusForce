@@ -35,11 +35,11 @@ namespace {
         }
     }
 
-    cbyte_view view_of(const vector<byte_t>& data) { return cbyte_view(data.data(), data.size()); }
-    cbyte_view view_of(const byte_t* data, const size_t size) { return cbyte_view(data, size); }
+    const_byte_view view_of(const vector<byte_t>& data) { return data.view(); }
+    const_byte_view view_of(const byte_t* data, const size_t size) { return const_byte_view(data, size); }
 
     byte_vector neforce_encrypt(const cipher_mode mode, const vector<byte_t>& plain, byte_t* tag) {
-        const cbyte_view key_view = view_of(key, sizeof(key));
+        const const_byte_view key_view = view_of(key, sizeof(key));
         switch (mode) {
             case cipher_mode::ecb: {
                 return AES256::encrypt_ecb(view_of(plain), key_view);
@@ -56,7 +56,7 @@ namespace {
     }
 
     byte_vector neforce_decrypt(const cipher_mode mode, const vector<byte_t>& cipher, const byte_t* tag) {
-        const cbyte_view key_view = view_of(key, sizeof(key));
+        const const_byte_view key_view = view_of(key, sizeof(key));
         switch (mode) {
             case cipher_mode::ecb: {
                 return AES256::decrypt_ecb(view_of(cipher), key_view);

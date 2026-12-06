@@ -7,6 +7,7 @@
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <exception>
 #include "crash_dump_native.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -144,10 +145,9 @@ namespace {
 
     size_t write_hex(char* buffer, const size_t capacity, const size_t offset, const uint64_t value,
                      const int digits) noexcept {
-        static constexpr char alphabet[] = "0123456789abcdef";
         size_t position = offset;
         for (int index = digits - 1; index >= 0 && position + 1 < capacity; --index) {
-            buffer[position++] = alphabet[(value >> (index * 4)) & 0xFU];
+            buffer[position++] = hex_char(static_cast<uint8_t>((value >> (index * 4)) & 0x0FU));
         }
         buffer[position] = '\0';
         return position;

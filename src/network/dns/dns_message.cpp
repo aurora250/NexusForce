@@ -2,6 +2,7 @@
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/string/format.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <WS2tcpip.h>
@@ -191,56 +192,19 @@ namespace {
         out.insert(out.end(), buffer, buffer + 4);
     }
 
-    constexpr string_view hex_digits = "0123456789abcdef";
-
-    string to_hex(const byte_t* data, const size_t size) {
-        string result;
-        result.reserve(size * 2);
-        for (size_t i = 0; i < size; ++i) {
-            result += hex_digits[(data[i] >> 4) & 0x0F];
-            result += hex_digits[data[i] & 0x0F];
-        }
-        return result;
-    }
-
-    string to_hex(const byte_vector& data, const size_t begin = 0) {
-        if (begin > data.size()) {
-            fail_dns("Hexadecimal range exceeds buffer");
-        }
-        if (begin == data.size()) {
+    string to_hex_from(const byte_vector& data, const size_t begin) {
+        if (begin >= data.size()) {
             return {};
         }
-        return to_hex(data.data() + begin, data.size() - begin);
-    }
-
-    int hex_value(const char c) noexcept {
-        if (c >= '0' && c <= '9') {
-            return c - '0';
-        }
-        if (c >= 'a' && c <= 'f') {
-            return c - 'a' + 10;
-        }
-        if (c >= 'A' && c <= 'F') {
-            return c - 'A' + 10;
-        }
-        return -1;
+        return to_hex(const_byte_view(data.data() + begin, data.size() - begin));
     }
 
     byte_vector decode_hex(const string& text, const char* what) {
-        if (text.size() % 2 != 0) {
+        auto decoded = from_hex(text.view());
+        if (!decoded) {
             fail_dns(what);
         }
-        byte_vector result;
-        result.reserve(text.size() / 2);
-        for (size_t i = 0; i < text.size(); i += 2) {
-            const int high = hex_value(text[i]);
-            const int low = hex_value(text[i + 1]);
-            if (high < 0 || low < 0) {
-                fail_dns(what);
-            }
-            result.push_back(static_cast<byte_t>((high << 4) | low));
-        }
-        return result;
+        return move(*decoded);
     }
 
     byte_vector decode_hex_or_empty(const string& text, const char* what) {
@@ -511,7 +475,7 @@ namespace {
                 }
                 const uint16_t key_tag = endian::read_be16(data + begin);
                 record.data = to_string(key_tag) + " " + to_string(static_cast<uint32_t>(data[begin + 2])) + " " +
-                              to_string(static_cast<uint32_t>(data[begin + 3])) + " " + to_hex(raw, 4);
+                              to_string(static_cast<uint32_t>(data[begin + 3])) + " " + to_hex_from(raw, 4);
                 return;
             }
             case dns_record::SIG:
@@ -603,7 +567,7 @@ namespace {
                 }
                 record.data = to_string(static_cast<uint32_t>(data[begin])) + " " +
                               to_string(static_cast<uint32_t>(data[begin + 1])) + " " +
-                              to_string(static_cast<uint32_t>(data[begin + 2])) + " " + to_hex(raw, 3);
+                              to_string(static_cast<uint32_t>(data[begin + 2])) + " " + to_hex_from(raw, 3);
                 return;
             }
             case dns_record::SVCB:
@@ -1059,7 +1023,7 @@ records::sshfp records::parse_sshfp(const dns_record& record) {
     sshfp value;
     value.algorithm = record.rdata[0];
     value.fingerprint_type = record.rdata[1];
-    value.fingerprint = to_hex(record.rdata, 2);
+    value.fingerprint = to_hex_from(record.rdata, 2);
     return value;
 }
 

@@ -149,7 +149,7 @@ public:
      *
      * 适用于BLOB类型的参数绑定。
      */
-    bool bind_param(uint32_t index, cbyte_view value) override;
+    bool bind_param(uint32_t index, const_byte_view value) override;
 
     /**
      * @brief 执行非查询语句

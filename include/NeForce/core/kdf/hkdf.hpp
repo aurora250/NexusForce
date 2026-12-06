@@ -55,7 +55,7 @@ struct NEFORCE_API HKDF {
      * @param ikm 输入密钥材料
      * @return 32 字节的伪随机密钥 PRK
      */
-    static byte_vector extract(cbyte_view salt, cbyte_view ikm);
+    static byte_vector extract(const_byte_view salt, const_byte_view ikm);
 
     /**
      * @brief HKDF-Expand：将伪随机密钥扩展为指定长度的输出
@@ -65,7 +65,7 @@ struct NEFORCE_API HKDF {
      * @return 派生出的密钥材料
      * @throws value_exception 当 length 超过 255 × 32 字节时抛出
      */
-    static byte_vector expand(cbyte_view prk, cbyte_view info, size_t length);
+    static byte_vector expand(const_byte_view prk, const_byte_view info, size_t length);
 
     /**
      * @brief 组合执行 Extract 与 Expand
@@ -76,7 +76,7 @@ struct NEFORCE_API HKDF {
      * @return 派生出的密钥材料
      * @throws value_exception 当 length 超过 255 × 32 字节时抛出
      */
-    static byte_vector derive(cbyte_view ikm, cbyte_view salt, cbyte_view info, size_t length);
+    static byte_vector derive(const_byte_view ikm, const_byte_view salt, const_byte_view info, size_t length);
 };
 
 /**
@@ -90,7 +90,7 @@ struct NEFORCE_API HKDF_SHA512 {
      * @param ikm 输入密钥材料
      * @return 64 字节的伪随机密钥 PRK
      */
-    static byte_vector extract(cbyte_view salt, cbyte_view ikm);
+    static byte_vector extract(const_byte_view salt, const_byte_view ikm);
 
     /**
      * @brief HKDF-Expand：将伪随机密钥扩展为指定长度的输出
@@ -100,7 +100,7 @@ struct NEFORCE_API HKDF_SHA512 {
      * @return 派生出的密钥材料
      * @throws value_exception 当 length 超过 255 × 64 字节时抛出
      */
-    static byte_vector expand(cbyte_view prk, cbyte_view info, size_t length);
+    static byte_vector expand(const_byte_view prk, const_byte_view info, size_t length);
 
     /**
      * @brief 组合执行 Extract 与 Expand
@@ -111,7 +111,7 @@ struct NEFORCE_API HKDF_SHA512 {
      * @return 派生出的密钥材料
      * @throws value_exception 当 length 超过 255 × 64 字节时抛出
      */
-    static byte_vector derive(cbyte_view ikm, cbyte_view salt, cbyte_view info, size_t length);
+    static byte_vector derive(const_byte_view ikm, const_byte_view salt, const_byte_view info, size_t length);
 };
 
 /**
@@ -123,7 +123,7 @@ struct NEFORCE_API HKDF_SHA512 {
  * @return 派生出的密钥材料
  * @throws value_exception 当 length 超过 255 × 32 字节时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const cbyte_view ikm, const cbyte_view salt, const cbyte_view info,
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
                                                      const size_t length) {
     return HKDF::derive(ikm, salt, info, length);
 }
@@ -137,7 +137,7 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const cbyte_view ikm, const
  * @return 派生出的密钥材料
  * @throws value_exception 当 length 超过 255 × 64 字节时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha512(const cbyte_view ikm, const cbyte_view salt, const cbyte_view info,
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha512(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
                                                      const size_t length) {
     return HKDF_SHA512::derive(ikm, salt, info, length);
 }

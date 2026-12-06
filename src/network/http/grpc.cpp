@@ -3,6 +3,7 @@
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #ifdef NEFORCE_SUPPORT_ZLIB
 #    include <NeForce/compress/zlib_compress.hpp>
 #endif
@@ -11,16 +12,8 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     int hex_value(const char c) {
-        if (c >= '0' && c <= '9') {
-            return c - '0';
-        }
-        if (c >= 'a' && c <= 'f') {
-            return c - 'a' + 10;
-        }
-        if (c >= 'A' && c <= 'F') {
-            return c - 'A' + 10;
-        }
-        return -1;
+        const byte_t value = hexadecimal::xdigit_value(c);
+        return value == hexadecimal::invalid_xdigit ? -1 : static_cast<int>(value);
     }
 
     bool header_list_contains(string_view value, string_view token) {
@@ -497,7 +490,6 @@ bool grpc_handler::parse_timeout(string_view value, uint64_t& timeout_millisecon
 }
 
 string grpc_handler::encode_message(const string& message) {
-    static constexpr char hex[] = "0123456789ABCDEF";
     string result;
     result.reserve(message.size());
 
@@ -507,8 +499,8 @@ string grpc_handler::encode_message(const string& message) {
             result.push_back(raw);
         } else {
             result.push_back('%');
-            result.push_back(hex[(value >> 4) & 0x0F]);
-            result.push_back(hex[value & 0x0F]);
+            result.push_back(hex_char(static_cast<uint8_t>((value >> 4) & 0x0F), hex_case::upper));
+            result.push_back(hex_char(static_cast<uint8_t>(value & 0x0F), hex_case::upper));
         }
     }
     return result;

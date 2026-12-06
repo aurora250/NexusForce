@@ -1,7 +1,7 @@
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/process.hpp>
-#include <NeForce/core/system/pty.hpp>
+#include <NeForce/core/system/pseudo_terminal.hpp>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <cerrno>
 #    include <csignal>
@@ -145,7 +145,7 @@ namespace {
 } // namespace
 
 
-struct pty::impl {
+struct pseudo_terminal::impl {
     native_handle_type handle_ = invalid_handle;
     int child_id_ = 0;
     int exit_code_ = -1;
@@ -160,14 +160,14 @@ struct pty::impl {
 #endif
 };
 
-pty::pty() :
+pseudo_terminal::pseudo_terminal() :
 impl_(make_unique<impl>()) {}
 
-pty::~pty() { close(); }
+pseudo_terminal::~pseudo_terminal() { close(); }
 
-pty::pty(pty&& other) noexcept = default;
+pseudo_terminal::pseudo_terminal(pseudo_terminal&& other) noexcept = default;
 
-pty& pty::operator=(pty&& other) noexcept {
+pseudo_terminal& pseudo_terminal::operator=(pseudo_terminal&& other) noexcept {
     if (this != &other) {
         close();
         impl_ = move(other.impl_);
@@ -175,7 +175,7 @@ pty& pty::operator=(pty&& other) noexcept {
     return *this;
 }
 
-bool pty::is_supported() noexcept {
+bool pseudo_terminal::is_supported() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     return conpty().valid();
 #else
@@ -183,7 +183,7 @@ bool pty::is_supported() noexcept {
 #endif
 }
 
-bool pty::is_available() noexcept {
+bool pseudo_terminal::is_available() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (!conpty().valid()) {
         return false;
@@ -194,7 +194,7 @@ bool pty::is_available() noexcept {
     // callers with an empty tool result. Probe the full data path once and cache the answer.
     static const bool usable = [] {
         try {
-            pty probe;
+            pseudo_terminal probe;
             probe.open(console_size{80, 24});
             probe.start("cmd.exe", {"/c", "echo neforce-pty-probe"});
             string seen;
@@ -233,12 +233,12 @@ bool pty::is_available() noexcept {
 #endif
 }
 
-void pty::open(const console_size size) {
+void pseudo_terminal::open(const console_size size) {
     close();
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (!conpty().valid()) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("ConPTY requires Windows 10 1809 or newer"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("ConPTY requires Windows 10 1809 or newer"));
     }
 
     impl_->columns_ = max(1, size.width);
@@ -259,7 +259,7 @@ void pty::open(const console_size size) {
         if (output_read != nullptr) {
             ::CloseHandle(output_read);
         }
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
 
     // The pseudo console owns the child side of both pipes;
@@ -272,7 +272,7 @@ void pty::open(const console_size size) {
         ::CloseHandle(input_write);
         ::CloseHandle(output_read);
         ::CloseHandle(output_write);
-        NEFORCE_THROW_EXCEPTION(pty_exception("CreatePseudoConsole failed", last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("CreatePseudoConsole failed", last_error()));
     }
 
     (void) ::SetHandleInformation(input_write, HANDLE_FLAG_INHERIT, 0);
@@ -289,27 +289,27 @@ void pty::open(const console_size size) {
 
     impl_->handle_ = ::posix_openpt(O_RDWR | O_NOCTTY);
     if (impl_->handle_ < 0) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("posix_openpt failed"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("posix_openpt failed"));
     }
     if (::grantpt(impl_->handle_) != 0 || ::unlockpt(impl_->handle_) != 0) {
         ::close(impl_->handle_);
         impl_->handle_ = -1;
-        NEFORCE_THROW_EXCEPTION(pty_exception("grantpt/unlockpt failed"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("grantpt/unlockpt failed"));
     }
     (void) set_nonblocking(impl_->handle_);
     apply_window_size(impl_->handle_, impl_->columns_, impl_->rows_);
 #endif
 }
 
-void pty::start(const string& executable, const vector<string>& args, const string& work_dir, const vector<string>& env,
+void pseudo_terminal::start(const string& executable, const vector<string>& args, const string& work_dir, const vector<string>& env,
                 const bool merged_stderr) {
     if (impl_->handle_ == invalid_handle) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("pseudo terminal is not open"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("pseudo terminal is not open"));
     }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (!impl_->finished_ && impl_->process_handle_ != nullptr) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("a child process is already running on this terminal"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("a child process is already running on this terminal"));
     }
     // A finished child keeps its handle so the exit code stays readable; drop it before the
     // next start() overwrites the field, otherwise every restart leaks one process handle.
@@ -330,7 +330,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
     auto* const attributes =
             static_cast<::LPPROC_THREAD_ATTRIBUTE_LIST>(::HeapAlloc(::GetProcessHeap(), 0, attribute_bytes));
     if (attributes == nullptr) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("failed to allocate the process attribute list"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("failed to allocate the process attribute list"));
     }
 
     struct attribute_guard {
@@ -344,7 +344,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
 
     if (::InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_bytes) == FALSE) {
         (void) ::HeapFree(::GetProcessHeap(), 0, attributes);
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
 
     const attribute_guard guard{attributes};
@@ -353,7 +353,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
     ::HANDLE pseudo = impl_->handle_;
     if (::UpdateProcThreadAttribute(attributes, 0, PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE, static_cast<::PVOID>(pseudo),
                                     sizeof(pseudo), nullptr, nullptr) == FALSE) {
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
 
     ::STARTUPINFOEXW startup{};
@@ -372,7 +372,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
     if (::CreateProcessW(nullptr, const_cast<wchar_t*>(wide_command.view().data()), nullptr, nullptr, FALSE, flags,
                          environment, work_dir.empty() ? nullptr : wide_directory.view().data(), &startup.StartupInfo,
                          &info) == FALSE) {
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
 
     ::CloseHandle(info.hThread);
@@ -381,7 +381,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
 
 #else
     if (!impl_->finished_ && impl_->child_id_ > 0) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("a child process is already running on this terminal"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("a child process is already running on this terminal"));
     }
     // A terminal exposes a single data stream, so stderr is always merged;
     // the flag only keeps the signature in sync with the pipe based process_watcher mode.
@@ -395,13 +395,13 @@ void pty::start(const string& executable, const vector<string>& args, const stri
     char slave_buffer[128];
     slave_buffer[0] = '\0';
     if (::ptsname_r(impl_->handle_, slave_buffer, sizeof(slave_buffer)) != 0 || slave_buffer[0] == '\0') {
-        NEFORCE_THROW_EXCEPTION(pty_exception("ptsname failed"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("ptsname failed"));
     }
 
     const string slave_path(slave_buffer);
     const int slave = ::open(slave_path.view().data(), O_RDWR | O_NOCTTY);
     if (slave < 0) {
-        NEFORCE_THROW_EXCEPTION(pty_exception("failed to open the pseudo terminal slave"));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("failed to open the pseudo terminal slave"));
     }
 
     vector<string> argv_storage;
@@ -444,14 +444,14 @@ void pty::start(const string& executable, const vector<string>& args, const stri
 #    ifdef NEFORCE_PLATFORM_MACOS
     if (::pipe(notify) == -1) {
         ::close(slave);
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
     ::fcntl(notify[0], F_SETFD, FD_CLOEXEC);
     ::fcntl(notify[1], F_SETFD, FD_CLOEXEC);
 #    else
     if (::pipe2(notify, O_CLOEXEC) == -1) {
         ::close(slave);
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
 #    endif
 
@@ -460,7 +460,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
         ::close(notify[0]);
         ::close(notify[1]);
         ::close(slave);
-        NEFORCE_THROW_EXCEPTION(pty_exception(last_error()));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(last_error()));
     }
 
     if (pid == 0) {
@@ -508,7 +508,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
         int status = 0;
         (void) ::waitpid(pid, &status, 0);
         const error_code error{child_errno, system_category()};
-        NEFORCE_THROW_EXCEPTION(pty_exception(error));
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception(error));
     }
 
     impl_->child_id_ = pid;
@@ -519,7 +519,7 @@ void pty::start(const string& executable, const vector<string>& args, const stri
     impl_->finished_ = false;
 }
 
-bool pty::is_running() const noexcept {
+bool pseudo_terminal::is_running() const noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->process_handle_ == nullptr || impl_->finished_) {
         return false;
@@ -530,7 +530,7 @@ bool pty::is_running() const noexcept {
 #endif
 }
 
-native_handle_type pty::master_handle() const noexcept {
+native_handle_type pseudo_terminal::master_handle() const noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     return impl_->read_handle_;
 #else
@@ -538,11 +538,11 @@ native_handle_type pty::master_handle() const noexcept {
 #endif
 }
 
-bool pty::is_master_handle_valid() const noexcept { return master_handle() != invalid_handle; }
+bool pseudo_terminal::is_master_handle_valid() const noexcept { return master_handle() != invalid_handle; }
 
-native_id_type pty::process_id() const noexcept { return static_cast<native_id_type>(impl_->child_id_); }
+native_id_type pseudo_terminal::process_id() const noexcept { return static_cast<native_id_type>(impl_->child_id_); }
 
-string pty::read_available() {
+string pseudo_terminal::read_available() {
     string result;
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -583,7 +583,7 @@ string pty::read_available() {
     return result;
 }
 
-int pty::read(void* buffer, const size_t size) noexcept {
+int pseudo_terminal::read(void* buffer, const size_t size) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->read_handle_ == nullptr || buffer == nullptr || size == 0) {
         return -1;
@@ -610,7 +610,7 @@ int pty::read(void* buffer, const size_t size) noexcept {
 #endif
 }
 
-int pty::write(const string_view data) noexcept {
+int pseudo_terminal::write(const string_view data) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->write_handle_ == nullptr || data.empty()) {
         return 0;
@@ -628,7 +628,7 @@ int pty::write(const string_view data) noexcept {
 #endif
 }
 
-void pty::resize(const int columns, const int rows) {
+void pseudo_terminal::resize(const int columns, const int rows) {
     impl_->columns_ = max(1, columns);
     impl_->rows_ = max(1, rows);
 
@@ -646,9 +646,9 @@ void pty::resize(const int columns, const int rows) {
 #endif
 }
 
-void pty::send_control(const char byte) { (void) write(string_view(&byte, 1)); }
+void pseudo_terminal::send_control(const char byte) { (void) write(string_view(&byte, 1)); }
 
-void pty::terminate(const system_signal::signal signal) {
+void pseudo_terminal::terminate(const system_signal::signal signal) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ignore = signal;
     // A Windows console application has no signal of its own: terminating the process is the
@@ -665,9 +665,9 @@ void pty::terminate(const system_signal::signal signal) {
 #endif
 }
 
-void pty::kill() { terminate(system_signal::signal::kill); }
+void pseudo_terminal::kill() { terminate(system_signal::signal::kill); }
 
-void pty::reap(const bool blocking, const int timeout_ms) {
+void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->process_handle_ == nullptr || impl_->finished_) {
         return;
@@ -725,7 +725,7 @@ void pty::reap(const bool blocking, const int timeout_ms) {
 #endif
 }
 
-int pty::wait(const int timeout_ms) {
+int pseudo_terminal::wait(const int timeout_ms) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->process_handle_ == nullptr) {
         return impl_->exit_code_;
@@ -741,9 +741,9 @@ int pty::wait(const int timeout_ms) {
     return impl_->finished_ ? impl_->exit_code_ : -1;
 }
 
-int pty::exit_code() const noexcept { return impl_->exit_code_; }
+int pseudo_terminal::exit_code() const noexcept { return impl_->exit_code_; }
 
-bool pty::poll_exit() noexcept {
+bool pseudo_terminal::poll_exit() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->process_handle_ == nullptr) {
         return true;
@@ -759,7 +759,7 @@ bool pty::poll_exit() noexcept {
     return impl_->finished_;
 }
 
-void pty::close() noexcept {
+void pseudo_terminal::close() noexcept {
     if (!impl_) {
         return;
     }
@@ -808,6 +808,29 @@ void pty::close() noexcept {
 #endif
 
     impl_->child_id_ = 0;
+}
+
+io_result<size_t> pseudo_terminal::read_some(const byte_view buffer, io_deadline /*deadline*/) {
+    if (buffer.empty()) {
+        return size_t{0};
+    }
+    const int result = read(buffer.data(), buffer.size());
+    if (result < 0) {
+        return unexpected(make_error_code(io_errc::would_block));
+    }
+    return static_cast<size_t>(result);
+}
+
+io_result<size_t> pseudo_terminal::write_some(const const_byte_view buffer, io_deadline /*deadline*/) {
+    if (buffer.empty()) {
+        return size_t{0};
+    }
+    const int result =
+            write(string_view(reinterpret_cast<const char*>(buffer.data()), buffer.size()));
+    if (result < 0) {
+        return unexpected(make_error_code(io_errc::broken_pipe));
+    }
+    return static_cast<size_t>(result);
 }
 
 NEFORCE_END_NAMESPACE__

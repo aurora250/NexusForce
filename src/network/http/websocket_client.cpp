@@ -88,7 +88,7 @@ namespace {
             nonce[i] = static_cast<byte_t>((high >> (56 - 8 * i)) & 0xFF);
             nonce[8 + i] = static_cast<byte_t>((low >> (56 - 8 * i)) & 0xFF);
         }
-        return base64_encode(cbyte_view{nonce, sizeof(nonce)});
+        return base64_encode(const_byte_view{nonce, sizeof(nonce)});
     }
 
     byte_vector encode_masked_frame(const websocket_opcode opcode, const string_view payload, const bool fin,

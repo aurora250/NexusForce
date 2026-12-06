@@ -8,25 +8,25 @@
 using namespace neforce;
 
 TEST(Base64Test, EncodeEmptyString) {
-    const string result = base64::encode(cbyte_view{});
+    const string result = base64::encode(const_byte_view{});
     EXPECT_EQ(result, "");
 }
 
 TEST(Base64Test, EncodeSingleByte) {
     const byte_t data[] = {static_cast<byte_t>('M')};
-    const string result = base64::encode(cbyte_view{data, 1});
+    const string result = base64::encode(const_byte_view{data, 1});
     EXPECT_EQ(result, "TQ==");
 }
 
 TEST(Base64Test, EncodeTwoBytes) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a')};
-    const string result = base64::encode(cbyte_view{data, 2});
+    const string result = base64::encode(const_byte_view{data, 2});
     EXPECT_EQ(result, "TWE=");
 }
 
 TEST(Base64Test, EncodeThreeBytes) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a'), static_cast<byte_t>('n')};
-    const string result = base64::encode(cbyte_view{data, 3});
+    const string result = base64::encode(const_byte_view{data, 3});
     EXPECT_EQ(result, "TWFu");
 }
 
@@ -36,13 +36,13 @@ TEST(Base64Test, EncodeFullAlphabet) {
                            0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26,
                            0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x32, 0x33,
                            0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F};
-    const string result = base64::encode(cbyte_view{data, 64});
+    const string result = base64::encode(const_byte_view{data, 64});
     EXPECT_EQ(result, "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==");
 }
 
 TEST(Base64Test, EncodeBinaryData) {
     const byte_t data[] = {0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
-    const string result = base64::encode(cbyte_view{data, 8});
+    const string result = base64::encode(const_byte_view{data, 8});
     EXPECT_EQ(result, "iVBORw0KGgo=");
 }
 
@@ -51,7 +51,7 @@ TEST(Base64Test, EncodeAllCharsAscii) {
     for (int i = 0; i < 128; i++) {
         ascii.push_back(static_cast<char>(i));
     }
-    const cbyte_view input{reinterpret_cast<const byte_t*>(ascii.data()), ascii.size()};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(ascii.data()), ascii.size()};
     const string result = base64::encode(input);
     const string expected = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+"
                             "P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn8=";
@@ -60,7 +60,7 @@ TEST(Base64Test, EncodeAllCharsAscii) {
 
 TEST(Base64Test, EncodeLongSequence) {
     string long_str(1000, 'A');
-    cbyte_view input{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()};
+    const_byte_view input{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()};
 
     string result = base64::encode(input);
     ASSERT_EQ(result.size(), 1336);
@@ -129,7 +129,7 @@ TEST(Base64Test, DecodeBinaryData) {
 TEST(Base64Test, DecodeLongSequence) {
     string long_str(1000, 'Q');
     const string base64_str =
-            base64::encode(cbyte_view{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()});
+            base64::encode(const_byte_view{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()});
     const byte_vector result = base64::decode(base64_str.view());
     const byte_vector expected(reinterpret_cast<const byte_t*>(long_str.data()),
                                reinterpret_cast<const byte_t*>(long_str.data()) + long_str.size());
@@ -155,55 +155,55 @@ TEST(Base64Test, DecodeInvalidPaddingThrows) {
 }
 
 TEST(Base64Test, EncodeUrlEmptyString) {
-    const string result = base64::encode_url(cbyte_view{}, false);
+    const string result = base64::encode_url(const_byte_view{}, false);
     EXPECT_EQ(result, "");
 }
 
 TEST(Base64Test, EncodeUrlSingleByteNoPadding) {
     const byte_t data[] = {static_cast<byte_t>('M')};
-    const string result = base64::encode_url(cbyte_view{data, 1}, false);
+    const string result = base64::encode_url(const_byte_view{data, 1}, false);
     EXPECT_EQ(result, "TQ");
 }
 
 TEST(Base64Test, EncodeUrlSingleByteWithPadding) {
     const byte_t data[] = {static_cast<byte_t>('M')};
-    const string result = base64::encode_url(cbyte_view{data, 1}, true);
+    const string result = base64::encode_url(const_byte_view{data, 1}, true);
     EXPECT_EQ(result, "TQ==");
 }
 
 TEST(Base64Test, EncodeUrlTwoBytesNoPadding) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a')};
-    const string result = base64::encode_url(cbyte_view{data, 2}, false);
+    const string result = base64::encode_url(const_byte_view{data, 2}, false);
     EXPECT_EQ(result, "TWE");
 }
 
 TEST(Base64Test, EncodeUrlTwoBytesWithPadding) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a')};
-    const string result = base64::encode_url(cbyte_view{data, 2}, true);
+    const string result = base64::encode_url(const_byte_view{data, 2}, true);
     EXPECT_EQ(result, "TWE=");
 }
 
 TEST(Base64Test, EncodeUrlThreeBytesNoPadding) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a'), static_cast<byte_t>('n')};
-    const string result = base64::encode_url(cbyte_view{data, 3}, false);
+    const string result = base64::encode_url(const_byte_view{data, 3}, false);
     EXPECT_EQ(result, "TWFu");
 }
 
 TEST(Base64Test, EncodeUrlThreeBytesWithPadding) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a'), static_cast<byte_t>('n')};
-    const string result = base64::encode_url(cbyte_view{data, 3}, true);
+    const string result = base64::encode_url(const_byte_view{data, 3}, true);
     EXPECT_EQ(result, "TWFu");
 }
 
 TEST(Base64Test, EncodeUrlWithPlusSlash) {
     const byte_t data[] = {0x3E, 0x3F, 0x3E};
-    const string result = base64::encode_url(cbyte_view{data, 3}, false);
+    const string result = base64::encode_url(const_byte_view{data, 3}, false);
     EXPECT_EQ(result, "Pj8-");
 }
 
 TEST(Base64Test, EncodeUrlLongSequenceNoPadding) {
     string long_str(1000, 'A');
-    cbyte_view input{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()};
+    const_byte_view input{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()};
     string result = base64::encode_url(input, false);
 
     EXPECT_EQ(result.find('+'), string::npos);
@@ -275,7 +275,7 @@ TEST(Base64Test, DecodeUrlInvalidCharacterThrows) {
 
 TEST(Base64Test, EncodeUrlAndDecodeRoundtrip) {
     const string original = "Hello World! 123 @#$%^&*()";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(original.data()), original.size()};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(original.data()), original.size()};
     const string encoded = base64::encode_url(input, false);
     const byte_vector decoded = base64::decode_url(encoded.view());
     const string decoded_str{reinterpret_cast<const char*>(decoded.data()), decoded.size()};
@@ -284,7 +284,7 @@ TEST(Base64Test, EncodeUrlAndDecodeRoundtrip) {
 
 TEST(Base64Test, EncodeStandardAndDecodeRoundtrip) {
     const string original = "Hello World! 123 @#$%^&*()";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(original.data()), original.size()};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(original.data()), original.size()};
     const string encoded = base64::encode(input);
     const byte_vector decoded = base64::decode(encoded.view());
     const string decoded_str{reinterpret_cast<const char*>(decoded.data()), decoded.size()};
@@ -293,7 +293,7 @@ TEST(Base64Test, EncodeStandardAndDecodeRoundtrip) {
 
 TEST(Base64Test, EncodeUrlAndStandardCompatibility) {
     const byte_t data[] = {0x3E, 0x3F, 0x3F};
-    const cbyte_view input{data, 3};
+    const const_byte_view input{data, 3};
     const string url_encoded = base64::encode_url(input, false);
     const string standard_encoded = base64::encode(input);
     EXPECT_NE(url_encoded, standard_encoded);
@@ -303,7 +303,7 @@ TEST(Base64Test, EncodeUrlAndStandardCompatibility) {
 
 TEST(Base64Test, ConvenientBase64EncodeByteView) {
     const byte_t data[] = {static_cast<byte_t>('M'), static_cast<byte_t>('a'), static_cast<byte_t>('n')};
-    const string result = base64_encode(cbyte_view{data, 3});
+    const string result = base64_encode(const_byte_view{data, 3});
     EXPECT_EQ(result, "TWFu");
 }
 
@@ -348,7 +348,7 @@ TEST(Base64Test, ConvenientBase64DecodeEmpty) {
 
 TEST(Base64Test, EncodeAllStandardAndUrlVariants) {
     const string original = "Hello World!";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(original.data()), original.size()};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(original.data()), original.size()};
     const string standard = base64::encode(input);
     const string url_no_pad = base64::encode_url(input, false);
     const string url_with_pad = base64::encode_url(input, true);
@@ -359,7 +359,7 @@ TEST(Base64Test, EncodeAllStandardAndUrlVariants) {
 
 TEST(Base64Test, EncodeUrlSpecialCharacters) {
     const byte_t data[] = {0xFF, 0x00, 0x80, 0x7F, 0x01, 0xFE};
-    const cbyte_view input{data, 6};
+    const const_byte_view input{data, 6};
     const string standard = base64::encode(input);
     const string url = base64::encode_url(input, false);
     EXPECT_EQ(standard, "/wCAfwH+");
@@ -374,7 +374,7 @@ TEST(Base64Test, DecodeUrlSpecialCharacters) {
 
 TEST(Base64Test, ConsistentEncodingAcrossCalls) {
     const byte_t data[] = {0x01, 0x02, 0x03, 0x04, 0x05};
-    const cbyte_view input{data, 5};
+    const const_byte_view input{data, 5};
     const string first = base64::encode(input);
     const string second = base64::encode(input);
     EXPECT_EQ(first, second);
@@ -402,20 +402,20 @@ TEST(Base64Test, EncodeUrlBinaryDataRoundtrip) {
     for (int i = 0; i < 256; i++) {
         binary.push_back(static_cast<byte_t>(i));
     }
-    const cbyte_view input{binary.data(), binary.size()};
+    const const_byte_view input{binary.data(), binary.size()};
     const string encoded = base64::encode_url(input, false);
     const byte_vector decoded = base64::decode_url(encoded.view());
     EXPECT_EQ(binary, decoded);
 }
 
 TEST(Base32Test, EncodeRfc4648Vectors) {
-    EXPECT_EQ(base32::encode(cbyte_view{}), string(""));
-    EXPECT_EQ(base32::encode(cbyte_view{reinterpret_cast<const byte_t*>("f"), 1}), string("MY======"));
-    EXPECT_EQ(base32::encode(cbyte_view{reinterpret_cast<const byte_t*>("fo"), 2}), string("MZXQ===="));
-    EXPECT_EQ(base32::encode(cbyte_view{reinterpret_cast<const byte_t*>("foo"), 3}), string("MZXW6==="));
-    EXPECT_EQ(base32::encode(cbyte_view{reinterpret_cast<const byte_t*>("foob"), 4}), string("MZXW6YQ="));
-    EXPECT_EQ(base32::encode(cbyte_view{reinterpret_cast<const byte_t*>("fooba"), 5}), string("MZXW6YTB"));
-    EXPECT_EQ(base32::encode(cbyte_view{reinterpret_cast<const byte_t*>("foobar"), 6}), string("MZXW6YTBOI======"));
+    EXPECT_EQ(base32::encode(const_byte_view{}), string(""));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("f"), 1}), string("MY======"));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("fo"), 2}), string("MZXQ===="));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foo"), 3}), string("MZXW6==="));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foob"), 4}), string("MZXW6YQ="));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("fooba"), 5}), string("MZXW6YTB"));
+    EXPECT_EQ(base32::encode(const_byte_view{reinterpret_cast<const byte_t*>("foobar"), 6}), string("MZXW6YTBOI======"));
 }
 
 TEST(Base32Test, DecodeRfc4648Vectors) {
@@ -473,18 +473,18 @@ TEST(Base32Test, DecodeInvalidPaddingThrows) {
 }
 
 TEST(Base32Test, HexEncodeRfc4648Vectors) {
-    EXPECT_EQ(base32::encode_hex(cbyte_view{}), string(""));
-    EXPECT_EQ(base32::encode_hex(cbyte_view{reinterpret_cast<const byte_t*>("f"), 1}), string("CO======"));
-    EXPECT_EQ(base32::encode_hex(cbyte_view{reinterpret_cast<const byte_t*>("fo"), 2}), string("CPNG===="));
-    EXPECT_EQ(base32::encode_hex(cbyte_view{reinterpret_cast<const byte_t*>("foo"), 3}), string("CPNMU==="));
-    EXPECT_EQ(base32::encode_hex(cbyte_view{reinterpret_cast<const byte_t*>("foob"), 4}), string("CPNMUOG="));
-    EXPECT_EQ(base32::encode_hex(cbyte_view{reinterpret_cast<const byte_t*>("fooba"), 5}), string("CPNMUOJ1"));
-    EXPECT_EQ(base32::encode_hex(cbyte_view{reinterpret_cast<const byte_t*>("foobar"), 6}), string("CPNMUOJ1E8======"));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{}), string(""));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("f"), 1}), string("CO======"));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("fo"), 2}), string("CPNG===="));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foo"), 3}), string("CPNMU==="));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foob"), 4}), string("CPNMUOG="));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("fooba"), 5}), string("CPNMUOJ1"));
+    EXPECT_EQ(base32::encode_hex(const_byte_view{reinterpret_cast<const byte_t*>("foobar"), 6}), string("CPNMUOJ1E8======"));
 }
 
 TEST(Base32Test, HexDecodeRoundTrip) {
     const byte_t data[] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08};
-    const cbyte_view view{data, sizeof(data)};
+    const const_byte_view view{data, sizeof(data)};
     const byte_vector expected{data, sizeof(data)};
     EXPECT_EQ(base32::decode_hex(base32::encode_hex(view).view()), expected);
 }
@@ -495,22 +495,22 @@ TEST(Base32Test, HexDecodeRejectsStandardAlphabet) {
 
 TEST(PercentTest, EncodeUnreservedUnchanged) {
     const char text[] = "AZaz09-_.~";
-    EXPECT_EQ(percent::encode(cbyte_view{reinterpret_cast<const byte_t*>(text), sizeof(text) - 1}),
+    EXPECT_EQ(percent::encode(const_byte_view{reinterpret_cast<const byte_t*>(text), sizeof(text) - 1}),
               string("AZaz09-_.~"));
 }
 
 TEST(PercentTest, EncodeReserved) {
     const char text[] = "a b";
-    EXPECT_EQ(percent::encode(cbyte_view{reinterpret_cast<const byte_t*>(text), 3}), string("a%20b"));
+    EXPECT_EQ(percent::encode(const_byte_view{reinterpret_cast<const byte_t*>(text), 3}), string("a%20b"));
 
     const char path[] = "/a/b";
-    EXPECT_EQ(percent::encode(cbyte_view{reinterpret_cast<const byte_t*>(path), 4}), string("%2Fa%2Fb"));
-    EXPECT_EQ(percent::encode(cbyte_view{reinterpret_cast<const byte_t*>(path), 4}, false), string("/a/b"));
+    EXPECT_EQ(percent::encode(const_byte_view{reinterpret_cast<const byte_t*>(path), 4}), string("%2Fa%2Fb"));
+    EXPECT_EQ(percent::encode(const_byte_view{reinterpret_cast<const byte_t*>(path), 4}, false), string("/a/b"));
 }
 
 TEST(PercentTest, EncodeUsesUppercaseHex) {
     const byte_t data[] = {0x00, 0x1F, 0x7F, 0x80, 0xFF};
-    EXPECT_EQ(percent::encode(cbyte_view{data, sizeof(data)}), string("%00%1F%7F%80%FF"));
+    EXPECT_EQ(percent::encode(const_byte_view{data, sizeof(data)}), string("%00%1F%7F%80%FF"));
 }
 
 TEST(PercentTest, Decode) {
@@ -537,7 +537,7 @@ TEST(PercentTest, DecodeTolerant) {
 
 TEST(PercentTest, EncodeForm) {
     const char text[] = "a b+c";
-    EXPECT_EQ(percent::encode_form(cbyte_view{reinterpret_cast<const byte_t*>(text), 5}), string("a+b%2Bc"));
+    EXPECT_EQ(percent::encode_form(const_byte_view{reinterpret_cast<const byte_t*>(text), 5}), string("a+b%2Bc"));
 }
 
 TEST(PercentTest, RoundTripAllBytes) {

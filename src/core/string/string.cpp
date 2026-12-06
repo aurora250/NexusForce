@@ -1,4 +1,5 @@
 #include <NeForce/core/string/string.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 string escape(const string_view str) {
@@ -46,10 +47,9 @@ string escape(const string_view str) {
             default: {
                 if (static_cast<byte_t>(c) < 0x20) {
                     result += "\\u";
-                    constexpr char hex[] = "0123456789abcdef";
                     result += "00";
-                    result += hex[(c >> 4) & 0x0F];
-                    result += hex[c & 0x0F];
+                    result += hex_char(static_cast<uint8_t>((c >> 4) & 0x0F));
+                    result += hex_char(static_cast<uint8_t>(c & 0x0F));
                 } else {
                     result += c;
                 }

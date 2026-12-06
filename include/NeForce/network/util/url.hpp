@@ -150,6 +150,9 @@ struct NEFORCE_API url : iobject<url> {
      */
     url() = default;
 
+    url(const url& other) = default;
+    url& operator=(const url& other) = default;
+
     url(url&& other) = default;
     url& operator=(url&& other) = default;
 
@@ -182,6 +185,42 @@ struct NEFORCE_API url : iobject<url> {
      * - 如果路径为空，则使用"/"
      */
     NEFORCE_NODISCARD string to_string() const;
+
+    /**
+     * @brief 追加路径段
+     * @param segment 要追加的路径段，可带前导或尾随斜杠
+     * @return 自身引用
+     * @note 空路径段为空操作，query 与 fragment 保持不变
+     */
+    url& operator/=(string_view segment);
+
+    /**
+     * @brief 追加路径段
+     * @param segment 要追加的路径段
+     * @return 追加后的新 URL
+     */
+    NEFORCE_NODISCARD url operator/(string_view segment) const;
+
+    /**
+     * @brief 解析相对引用
+     * @param reference 相对引用、绝对路径、网络路径或绝对 URL
+     * @return 解析后的绝对 URL
+     * @throws network_exception 引用或基准 URL 非法时抛出
+     *
+     * 支持以下形式：
+     * - `http://host/path`：直接返回解析后的绝对 URL
+     * - `//host/path`：继承基准 URL 的 scheme
+     * - `/path`：替换基准 URL 的路径
+     * - `path`、`../path`：相对基准 URL 的目录合并并移除点段
+     * - `?query`、`#fragment`：仅替换查询或片段
+     */
+    NEFORCE_NODISCARD url resolve(string_view reference) const;
+
+    /**
+     * @brief 移除路径中的点段
+     * @return 规范化后的新 URL
+     */
+    NEFORCE_NODISCARD url lexically_normal() const;
 
     /**
      * @brief URL编码字符串

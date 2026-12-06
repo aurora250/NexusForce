@@ -5,6 +5,7 @@
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/smtp/smtp_security.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include <openssl/bio.h>
@@ -675,7 +676,7 @@ namespace {
     }
 
     byte_vector hash_data(const string_view data, const bool use_sha1) {
-        const cbyte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+        const const_byte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
         return use_sha1 ? SHA1::hash(view) : SHA256::hash(view);
     }
 
@@ -1267,7 +1268,6 @@ namespace {
     }
 
     string macro_url_escape(const string_view text) {
-        static constexpr char hex_digits[] = "0123456789ABCDEF";
         string escaped;
         escaped.reserve(text.size());
         for (size_t i = 0; i < text.size(); ++i) {
@@ -1276,8 +1276,8 @@ namespace {
                 escaped += static_cast<char>(chr);
             } else {
                 escaped += '%';
-                escaped += hex_digits[(chr >> 4) & 0x0FU];
-                escaped += hex_digits[chr & 0x0FU];
+                escaped += hex_char(static_cast<uint8_t>((chr >> 4) & 0x0FU), hex_case::upper);
+                escaped += hex_char(static_cast<uint8_t>(chr & 0x0FU), hex_case::upper);
             }
         }
         return escaped;
@@ -1294,14 +1294,13 @@ namespace {
             }
             return text;
         }
-        static constexpr char hex_digits[] = "0123456789abcdef";
         for (size_t i = address.bytes.size(); i-- > 0;) {
             if (!text.empty()) {
                 text += '.';
             }
-            text += hex_digits[address.bytes[i] & 0x0FU];
+            text += hex_char(static_cast<uint8_t>(address.bytes[i] & 0x0FU));
             text += '.';
-            text += hex_digits[(address.bytes[i] >> 4) & 0x0FU];
+            text += hex_char(static_cast<uint8_t>((address.bytes[i] >> 4) & 0x0FU));
         }
         return text;
     }
@@ -1931,7 +1930,7 @@ namespace {
         const byte_t* input = reinterpret_cast<const byte_t*>(data.data());
         size_t input_size = data.size();
         if (ed25519) {
-            const cbyte_view view{input, input_size};
+            const const_byte_view view{input, input_size};
             digest = SHA256::hash(view);
             if (::EVP_DigestSignInit(context.get(), nullptr, nullptr, nullptr, mutable_key) != 1) {
                 return {};
@@ -1980,7 +1979,7 @@ namespace {
             }
             key = unique_ptr<::EVP_PKEY, pkey_deleter>(decoded);
         }
-        const cbyte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+        const const_byte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
         const byte_vector digest = SHA256::hash(view);
         unique_ptr<::EVP_MD_CTX, md_ctx_deleter> context(::EVP_MD_CTX_new());
         if (!context) {
@@ -2779,7 +2778,7 @@ string dkim_signer::sign_header(const string_view raw_message, const dkim_signin
         }
         canonical_body = canonical_body.substr(0, static_cast<size_t>(length));
     }
-    const cbyte_view body_view{reinterpret_cast<const byte_t*>(canonical_body.data()), canonical_body.size()};
+    const const_byte_view body_view{reinterpret_cast<const byte_t*>(canonical_body.data()), canonical_body.size()};
     const byte_vector body_digest = SHA256::hash(body_view);
     const string body_hash = base64::encode(body_digest.view());
 

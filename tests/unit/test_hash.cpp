@@ -18,7 +18,7 @@
 using namespace neforce;
 
 TEST(MD5Test, HashEmptyString) {
-    const byte_vector result = MD5::hash(cbyte_view{});
+    const byte_vector result = MD5::hash(const_byte_view{});
     const byte_vector expected{0xd4, 0x1d, 0x8c, 0xd9, 0x8f, 0x00, 0xb2, 0x04,
                                0xe9, 0x80, 0x09, 0x98, 0xec, 0xf8, 0x42, 0x7e};
     EXPECT_EQ(result, expected);
@@ -26,7 +26,7 @@ TEST(MD5Test, HashEmptyString) {
 
 TEST(MD5Test, HashSingleCharacterA) {
     const byte_t data[] = {static_cast<byte_t>('a')};
-    const cbyte_view input{data, 1};
+    const const_byte_view input{data, 1};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0x0c, 0xc1, 0x75, 0xb9, 0xc0, 0xf1, 0xb6, 0xa8,
                                0x31, 0xc3, 0x99, 0xe2, 0x69, 0x77, 0x26, 0x61};
@@ -35,7 +35,7 @@ TEST(MD5Test, HashSingleCharacterA) {
 
 TEST(MD5Test, HashThreeCharactersAbc) {
     const byte_t data[] = {static_cast<byte_t>('a'), static_cast<byte_t>('b'), static_cast<byte_t>('c')};
-    const cbyte_view input{data, 3};
+    const const_byte_view input{data, 3};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0x90, 0x01, 0x50, 0x98, 0x3c, 0xd2, 0x4f, 0xb0,
                                0xd6, 0x96, 0x3f, 0x7d, 0x28, 0xe1, 0x7f, 0x72};
@@ -44,7 +44,7 @@ TEST(MD5Test, HashThreeCharactersAbc) {
 
 TEST(MD5Test, HashMessageDigest) {
     const char* const msg = "message digest";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0xf9, 0x6b, 0x69, 0x7d, 0x7c, 0xb7, 0x93, 0x8d,
                                0x52, 0x5a, 0x2f, 0x31, 0xaa, 0xf1, 0x61, 0xd0};
@@ -53,7 +53,7 @@ TEST(MD5Test, HashMessageDigest) {
 
 TEST(MD5Test, HashLowerCaseAlphabet) {
     const char* const msg = "abcdefghijklmnopqrstuvwxyz";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0xc3, 0xfc, 0xd3, 0xd7, 0x61, 0x92, 0xe4, 0x00,
                                0x7d, 0xfb, 0x49, 0x6c, 0xca, 0x67, 0xe1, 0x3b};
@@ -62,7 +62,7 @@ TEST(MD5Test, HashLowerCaseAlphabet) {
 
 TEST(MD5Test, HashAlphanumeric) {
     const char* const msg = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0xd1, 0x74, 0xab, 0x98, 0xd2, 0x77, 0xd9, 0xf5,
                                0xa5, 0x61, 0x1c, 0x2c, 0x9f, 0x41, 0x9d, 0x9f};
@@ -71,7 +71,7 @@ TEST(MD5Test, HashAlphanumeric) {
 
 TEST(MD5Test, HashRepeating1234567890) {
     const char* const msg = "12345678901234567890123456789012345678901234567890123456789012345678901234567890";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0x57, 0xed, 0xf4, 0xa2, 0x2b, 0xe3, 0xc9, 0x55,
                                0xac, 0x49, 0xda, 0x2e, 0x21, 0x07, 0xb6, 0x7a};
@@ -81,7 +81,7 @@ TEST(MD5Test, HashRepeating1234567890) {
 TEST(MD5Test, HashExact64Bytes) {
     constexpr const char* const msg = "1234567890123456789012345678901234567890123456789012345678901234";
     static_assert(char_traits<char>::length(msg) == 64, "must be 64 bytes");
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), 64};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), 64};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0xeb, 0x6c, 0x41, 0x79, 0xc0, 0xa7, 0xc8, 0x2c,
                                0xc2, 0x82, 0x8c, 0x1e, 0x63, 0x38, 0xe1, 0x65};
@@ -93,7 +93,7 @@ TEST(MD5Test, HashExact120Bytes) {
                                       "1234567890123456789012345678901234567890"
                                       "1234567890123456789012345678901234567890";
     static_assert(char_traits<char>::length(msg) == 120, "must be 120 bytes");
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), 120};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), 120};
     const byte_vector result = MD5::hash(input);
     const byte_vector expected{0x1d, 0x45, 0x3b, 0x96, 0xd4, 0x8d, 0x5e, 0x0c,
                                0xec, 0x4a, 0x20, 0xa7, 0x1f, 0xec, 0xaa, 0x81};
@@ -101,20 +101,20 @@ TEST(MD5Test, HashExact120Bytes) {
 }
 
 TEST(MD5Test, HashHexEmptyString) {
-    const string result = MD5::hash_hex(cbyte_view{});
+    const string result = MD5::hash_hex(const_byte_view{});
     EXPECT_EQ(result, "d41d8cd98f00b204e9800998ecf8427e");
 }
 
 TEST(MD5Test, HashHexAbc) {
     const byte_t data[] = {static_cast<byte_t>('a'), static_cast<byte_t>('b'), static_cast<byte_t>('c')};
-    const cbyte_view input{data, 3};
+    const const_byte_view input{data, 3};
     const string result = MD5::hash_hex(input);
     EXPECT_EQ(result, "900150983cd24fb0d6963f7d28e17f72");
 }
 
 TEST(MD5Test, HashHexMessageDigest) {
     const char* const msg = "message digest";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
     const string result = MD5::hash_hex(input);
     EXPECT_EQ(result, "f96b697d7cb7938d525a2f31aaf161d0");
 }
@@ -140,7 +140,7 @@ TEST(MD5Test, ConvenienceStringAbc) {
 }
 
 TEST(MD5Test, ConvenienceCbyteViewEmpty) {
-    const byte_vector result = md5(cbyte_view{});
+    const byte_vector result = md5(const_byte_view{});
     const byte_vector expected{0xd4, 0x1d, 0x8c, 0xd9, 0x8f, 0x00, 0xb2, 0x04,
                                0xe9, 0x80, 0x09, 0x98, 0xec, 0xf8, 0x42, 0x7e};
     EXPECT_EQ(result, expected);
@@ -148,7 +148,7 @@ TEST(MD5Test, ConvenienceCbyteViewEmpty) {
 
 TEST(MD5Test, ConvenienceCbyteViewAbc) {
     const byte_t data[] = {static_cast<byte_t>('a'), static_cast<byte_t>('b'), static_cast<byte_t>('c')};
-    const cbyte_view input{data, 3};
+    const const_byte_view input{data, 3};
     const byte_vector result = md5(input);
     const byte_vector expected{0x90, 0x01, 0x50, 0x98, 0x3c, 0xd2, 0x4f, 0xb0,
                                0xd6, 0x96, 0x3f, 0x7d, 0x28, 0xe1, 0x7f, 0x72};
@@ -172,7 +172,7 @@ TEST(MD5Test, ConvenienceByteVectorAbc) {
 
 TEST(MD5Test, LongDataMultipleBlocks) {
     string long_str(10000, 'A');
-    const cbyte_view input{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(long_str.data()), long_str.size()};
     const byte_vector result = MD5::hash(input);
     EXPECT_EQ(result.size(), 16u);
     const byte_vector expected{0x0f, 0x53, 0x21, 0x7f, 0xc7, 0xc8, 0xe7, 0xf8,
@@ -182,7 +182,7 @@ TEST(MD5Test, LongDataMultipleBlocks) {
 
 TEST(MD5Test, ConsistentRepeatedHashes) {
     const char* const msg = "The quick brown fox jumps over the lazy dog";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), char_traits<char>::length(msg)};
     const byte_vector first = MD5::hash(input);
     const byte_vector second = MD5::hash(input);
     EXPECT_EQ(first, second);
@@ -190,7 +190,7 @@ TEST(MD5Test, ConsistentRepeatedHashes) {
 
 TEST(MD5Test, HashHexLowerCase) {
     const char* const msg = "MD5";
-    const cbyte_view input{reinterpret_cast<const byte_t*>(msg), 3};
+    const const_byte_view input{reinterpret_cast<const byte_t*>(msg), 3};
     const string hex = MD5::hash_hex(input);
     EXPECT_EQ(hex.size(), 32u);
     for (char c: hex) {
@@ -445,7 +445,7 @@ TEST_F(SHA256Test, ConvenienceFunctionSha256String) {
 
 TEST_F(SHA256Test, ConvenienceFunctionSha256CbyteView) {
     const char* input = "test";
-    auto result = sha256(cbyte_view{reinterpret_cast<const byte_t*>(input), 4});
+    auto result = sha256(const_byte_view{reinterpret_cast<const byte_t*>(input), 4});
     EXPECT_EQ(result.size(), 32);
 }
 
@@ -469,7 +469,7 @@ TEST_F(SHA256Test, ConvenienceFunctionEquivalentToStaticMethodString) {
 
 TEST_F(SHA256Test, ConvenienceFunctionEquivalentToStaticMethodCbyteView) {
     const char* input = "test";
-    auto result1 = sha256(cbyte_view{reinterpret_cast<const byte_t*>(input), 4});
+    auto result1 = sha256(const_byte_view{reinterpret_cast<const byte_t*>(input), 4});
     auto result2 = SHA256::hash({reinterpret_cast<const byte_t*>(input), 4});
     EXPECT_EQ(result1, result2);
 }
@@ -610,15 +610,15 @@ TEST_F(SHA256Test, HashZeroLengthByteVector) {
 
 
 TEST(SHA1Test, HashHexEmptyString) {
-    EXPECT_EQ(SHA1::hash_hex(cbyte_view{}), string("da39a3ee5e6b4b0d3255bfef95601890afd80709"));
+    EXPECT_EQ(SHA1::hash_hex(const_byte_view{}), string("da39a3ee5e6b4b0d3255bfef95601890afd80709"));
 }
 
 TEST(SHA1Test, HashHexAbc) {
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(SHA1::hash_hex(cbyte_view{data, 3}), string("a9993e364706816aba3e25717850c26c9cd0d89d"));
+    EXPECT_EQ(SHA1::hash_hex(const_byte_view{data, 3}), string("a9993e364706816aba3e25717850c26c9cd0d89d"));
 }
 
-TEST(SHA1Test, HashReturnSize) { EXPECT_EQ(SHA1::hash(cbyte_view{}).size(), static_cast<size_t>(20)); }
+TEST(SHA1Test, HashReturnSize) { EXPECT_EQ(SHA1::hash(const_byte_view{}).size(), static_cast<size_t>(20)); }
 
 TEST(SHA1Test, ConvenienceFunctionReturnsRawBytes) {
     const string raw = sha1(string_view{"abc"});
@@ -632,13 +632,13 @@ TEST(SHA1Test, ConvenienceFunctionReturnsRawBytes) {
 
 
 TEST(SHA512Test, HashHexEmptyString) {
-    EXPECT_EQ(SHA512::hash_hex(cbyte_view{}), "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce"
+    EXPECT_EQ(SHA512::hash_hex(const_byte_view{}), "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce"
                                               "47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e");
 }
 
 TEST(SHA512Test, HashHexAbc) {
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(SHA512::hash_hex(cbyte_view{data, 3}),
+    EXPECT_EQ(SHA512::hash_hex(const_byte_view{data, 3}),
               "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a"
               "2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f");
 }
@@ -650,13 +650,13 @@ TEST(SHA512Test, HashHexQuickBrownFox) {
 }
 
 TEST(SHA512Test, HashReturnSize) {
-    EXPECT_EQ(SHA512::hash(cbyte_view{}).size(), static_cast<size_t>(64));
-    EXPECT_EQ(SHA512::hash_hex(cbyte_view{}).size(), static_cast<size_t>(128));
+    EXPECT_EQ(SHA512::hash(const_byte_view{}).size(), static_cast<size_t>(64));
+    EXPECT_EQ(SHA512::hash_hex(const_byte_view{}).size(), static_cast<size_t>(128));
 }
 
 TEST(SHA512Test, HashDeterministic) {
     const byte_t data[] = {0x00, 0x11, 0x22, 0x33, 0x44};
-    EXPECT_EQ(SHA512::hash(cbyte_view{data, 5}), SHA512::hash(cbyte_view{data, 5}));
+    EXPECT_EQ(SHA512::hash(const_byte_view{data, 5}), SHA512::hash(const_byte_view{data, 5}));
 }
 
 TEST(SHA512Test, HashMultiBlock) {
@@ -687,7 +687,7 @@ TEST(SHA512Test, HashPaddingBoundaries) {
 
 TEST(SHA512Test, ConvenienceOverloads) {
     const byte_t data[] = {'a', 'b', 'c'};
-    const cbyte_view view{data, 3};
+    const const_byte_view view{data, 3};
     const byte_vector bytes{data, 3};
     EXPECT_EQ(sha512(bytes), SHA512::hash(view));
     EXPECT_EQ(sha512(string{"abc"}), SHA512::hash_hex(view));
@@ -695,21 +695,21 @@ TEST(SHA512Test, ConvenienceOverloads) {
 
 
 TEST(BLAKE2bTest, EmptyString) {
-    EXPECT_EQ(BLAKE2b::hash_hex(cbyte_view{}), "786a02f742015903c6c6fd852552d272912f4740e15847618a86e217f71f5419"
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{}), "786a02f742015903c6c6fd852552d272912f4740e15847618a86e217f71f5419"
                                                "d25e1031afee585313896444934eb04b903a685b1448b755d56f701afe9be2ce");
 }
 
 TEST(BLAKE2bTest, Abc) {
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE2b::hash_hex(cbyte_view{data, 3}),
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{data, 3}),
               "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d1"
               "7d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923");
 }
 
 TEST(BLAKE2bTest, DigestSize256) {
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE2b::hash_hex(cbyte_view{}, 32), "0e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8");
-    EXPECT_EQ(BLAKE2b::hash_hex(cbyte_view{data, 3}, 32),
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{}, 32), "0e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8");
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{data, 3}, 32),
               "bddd813c634239723171ef3fee98579b94964e3bb1cb3e427262c8c068d52319");
 }
 
@@ -719,7 +719,7 @@ TEST(BLAKE2bTest, Keyed) {
         key.push_back(static_cast<byte_t>(i));
     }
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE2b::keyed_hash_hex(cbyte_view{data, 3}, key.view()),
+    EXPECT_EQ(BLAKE2b::keyed_hash_hex(const_byte_view{data, 3}, key.view()),
               "06bbc3dedf13a31139498655251b7588ccd3bb5aaa071b2d44d8e0a04095579e"
               "d590fbfdcf941f4370ce5ce623624e7a76d33e7a8109dcda9b57d72f8f8efa51");
 }
@@ -736,13 +736,13 @@ TEST(BLAKE2bTest, MultiBlock) {
 TEST(BLAKE2bTest, VariableDigestSize) {
     const byte_t data[] = {0x01, 0x02, 0x03, 0x04, 0x05};
     for (size_t size = 1; size <= 64; ++size) {
-        EXPECT_EQ(BLAKE2b::hash(cbyte_view{data, 5}, size).size(), size);
+        EXPECT_EQ(BLAKE2b::hash(const_byte_view{data, 5}, size).size(), size);
     }
 }
 
 TEST(BLAKE2bTest, InvalidDigestSizeThrows) {
-    EXPECT_THROW(BLAKE2b::hash(cbyte_view{}, 0), value_exception);
-    EXPECT_THROW(BLAKE2b::hash(cbyte_view{}, 65), value_exception);
+    EXPECT_THROW(BLAKE2b::hash(const_byte_view{}, 0), value_exception);
+    EXPECT_THROW(BLAKE2b::hash(const_byte_view{}, 65), value_exception);
 }
 
 TEST(BLAKE2bTest, InvalidKeySizeThrows) {
@@ -750,16 +750,16 @@ TEST(BLAKE2bTest, InvalidKeySizeThrows) {
     for (size_t i = 0; i < 65; ++i) {
         key.push_back(0);
     }
-    EXPECT_THROW(BLAKE2b::keyed_hash(cbyte_view{}, key.view()), value_exception);
+    EXPECT_THROW(BLAKE2b::keyed_hash(const_byte_view{}, key.view()), value_exception);
 }
 
 TEST(BLAKE2sTest, EmptyString) {
-    EXPECT_EQ(BLAKE2s::hash_hex(cbyte_view{}), "69217a3079908094e11121d042354a7c1f55b6482ca1a51e1b250dfd1ed0eef9");
+    EXPECT_EQ(BLAKE2s::hash_hex(const_byte_view{}), "69217a3079908094e11121d042354a7c1f55b6482ca1a51e1b250dfd1ed0eef9");
 }
 
 TEST(BLAKE2sTest, Abc) {
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE2s::hash_hex(cbyte_view{data, 3}),
+    EXPECT_EQ(BLAKE2s::hash_hex(const_byte_view{data, 3}),
               "508c5e8c327c14e2e1a72ba34eeb452f37458b209ed63a294d999b4c86675982");
 }
 
@@ -769,17 +769,17 @@ TEST(BLAKE2sTest, Keyed) {
         key.push_back(static_cast<byte_t>(i));
     }
     const byte_t data[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE2s::keyed_hash_hex(cbyte_view{data, 3}, key.view()),
+    EXPECT_EQ(BLAKE2s::keyed_hash_hex(const_byte_view{data, 3}, key.view()),
               "a281f725754969a702f6fe36fc591b7def866e4b70173ece402fc01c064d6b65");
 }
 
 TEST(BLAKE2sTest, VariableDigestSize) {
     const byte_t data[] = {0x01, 0x02, 0x03};
     for (size_t size = 1; size <= 32; ++size) {
-        EXPECT_EQ(BLAKE2s::hash(cbyte_view{data, 3}, size).size(), size);
+        EXPECT_EQ(BLAKE2s::hash(const_byte_view{data, 3}, size).size(), size);
     }
-    EXPECT_THROW(BLAKE2s::hash(cbyte_view{}, 0), value_exception);
-    EXPECT_THROW(BLAKE2s::hash(cbyte_view{}, 33), value_exception);
+    EXPECT_THROW(BLAKE2s::hash(const_byte_view{}, 0), value_exception);
+    EXPECT_THROW(BLAKE2s::hash(const_byte_view{}, 33), value_exception);
 }
 
 TEST(BLAKE2bTest, BlockBoundaries) {
@@ -787,10 +787,10 @@ TEST(BLAKE2bTest, BlockBoundaries) {
     for (size_t i = 0; i < 129; ++i) {
         data.push_back(static_cast<byte_t>(i % 251));
     }
-    EXPECT_EQ(BLAKE2b::hash_hex(cbyte_view{data.data(), 128}),
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{data.data(), 128}),
               "2319e3789c47e2daa5fe807f61bec2a1a6537fa03f19ff32e87eecbfd64b7e0e"
               "8ccff439ac333b040f19b0c4ddd11a61e24ac1fe0f10a039806c5dcc0da3d115");
-    EXPECT_EQ(BLAKE2b::hash_hex(cbyte_view{data.data(), 129}),
+    EXPECT_EQ(BLAKE2b::hash_hex(const_byte_view{data.data(), 129}),
               "f59711d44a031d5f97a9413c065d1e614c417ede998590325f49bad2fd444d3e"
               "4418be19aec4e11449ac1a57207898bc57d76a1bcf3566292c20c683a5c4648f");
     for (size_t i = 129; i < 256; ++i) {
@@ -805,9 +805,9 @@ TEST(BLAKE2sTest, BlockBoundaries) {
     for (size_t i = 0; i < 128; ++i) {
         data.push_back(static_cast<byte_t>(i % 251));
     }
-    EXPECT_EQ(BLAKE2s::hash_hex(cbyte_view{data.data(), 64}),
+    EXPECT_EQ(BLAKE2s::hash_hex(const_byte_view{data.data(), 64}),
               "56f34e8b96557e90c1f24b52d0c89d51086acf1b00f634cf1dde9233b8eaaa3e");
-    EXPECT_EQ(BLAKE2s::hash_hex(cbyte_view{data.data(), 65}),
+    EXPECT_EQ(BLAKE2s::hash_hex(const_byte_view{data.data(), 65}),
               "1b53ee94aaf34e4b159d48de352c7f0661d0a40edff95a0b1639b4090e974472");
     EXPECT_EQ(BLAKE2s::hash_hex(data.view()), "1fa877de67259d19863a2a34bcc6962a2b25fcbf5cbecd7ede8f1fa36688a796");
 }
@@ -821,20 +821,20 @@ TEST(BLAKE2Test, KeyedEmptyMessage) {
     for (size_t i = 0; i < 32; ++i) {
         key32.push_back(static_cast<byte_t>(i));
     }
-    EXPECT_EQ(BLAKE2b::keyed_hash_hex(cbyte_view{}, key64.view()),
+    EXPECT_EQ(BLAKE2b::keyed_hash_hex(const_byte_view{}, key64.view()),
               "10ebb67700b1868efb4417987acf4690ae9d972fb7a590c2f02871799aaa4786"
               "b5e996e8f0f4eb981fc214b005f42d2ff4233499391653df7aefcbc13fc51568");
-    EXPECT_EQ(BLAKE2s::keyed_hash_hex(cbyte_view{}, key32.view()),
+    EXPECT_EQ(BLAKE2s::keyed_hash_hex(const_byte_view{}, key32.view()),
               "48a8997da407876b3d79c0d92325ad3b89cbb754d86ab71aee047ad345fd2c49");
 }
 
 TEST(BLAKE2Test, ConvenienceKeyed) {
     const byte_t data[] = {'a', 'b', 'c'};
     const byte_t key[] = {0x01, 0x02};
-    EXPECT_EQ(blake2b_keyed(cbyte_view{data, 3}, cbyte_view{key, 2}),
-              BLAKE2b::keyed_hash(cbyte_view{data, 3}, cbyte_view{key, 2}));
-    EXPECT_EQ(blake2s_keyed(cbyte_view{data, 3}, cbyte_view{key, 2}),
-              BLAKE2s::keyed_hash(cbyte_view{data, 3}, cbyte_view{key, 2}));
+    EXPECT_EQ(blake2b_keyed(const_byte_view{data, 3}, const_byte_view{key, 2}),
+              BLAKE2b::keyed_hash(const_byte_view{data, 3}, const_byte_view{key, 2}));
+    EXPECT_EQ(blake2s_keyed(const_byte_view{data, 3}, const_byte_view{key, 2}),
+              BLAKE2s::keyed_hash(const_byte_view{data, 3}, const_byte_view{key, 2}));
 }
 
 namespace {
@@ -849,9 +849,9 @@ namespace {
 } // namespace
 
 TEST(BLAKE3Test, KnownVectors) {
-    EXPECT_EQ(BLAKE3::hash_hex(cbyte_view{}), "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262");
+    EXPECT_EQ(BLAKE3::hash_hex(const_byte_view{}), "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262");
     const byte_t abc[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE3::hash_hex(cbyte_view{abc, 3}), "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85");
+    EXPECT_EQ(BLAKE3::hash_hex(const_byte_view{abc, 3}), "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85");
     const string_view fox{"The quick brown fox jumps over the lazy dog"};
     EXPECT_EQ(blake3(fox), "2f1514181aadccd913abd94cfa592701a5686ab23f8df1dff1b74710febc6d4a");
 }
@@ -903,7 +903,7 @@ TEST(BLAKE3Test, Avx2PartialChunkBoundaries) {
 
 TEST(BLAKE3Test, Xof) {
     const byte_t abc[] = {'a', 'b', 'c'};
-    const cbyte_view view{abc, 3};
+    const const_byte_view view{abc, 3};
     EXPECT_EQ(BLAKE3::hash_xof(view, 131), [&] {
         const string hex = "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85"
                            "1fb250ae7393f5d02813b65d521a0d492d9ba09cf7ce7f4cffd900f23374bf0b"
@@ -927,7 +927,7 @@ TEST(BLAKE3Test, KeyedHash) {
         key.push_back(static_cast<byte_t>(i));
     }
     const byte_t abc[] = {'a', 'b', 'c'};
-    EXPECT_EQ(BLAKE3::keyed_hash(key.view(), cbyte_view{abc, 3}), [&] {
+    EXPECT_EQ(BLAKE3::keyed_hash(key.view(), const_byte_view{abc, 3}), [&] {
         const string hex = "6da54495d8152f2bcba87bd7282df70901cdb66b4448ed5f4c7bd2852b8b5532";
         byte_vector expected;
         for (size_t i = 0; i + 1 < hex.size(); i += 2) {
@@ -936,14 +936,14 @@ TEST(BLAKE3Test, KeyedHash) {
         }
         return expected;
     }());
-    EXPECT_THROW(BLAKE3::keyed_hash(cbyte_view{abc, 3}, cbyte_view{abc, 3}), value_exception);
+    EXPECT_THROW(BLAKE3::keyed_hash(const_byte_view{abc, 3}, const_byte_view{abc, 3}), value_exception);
 }
 
 TEST(BLAKE3Test, DeriveKey) {
     const string_view context{"NexusForce BLAKE3 test"};
     const string_view material{"material-1234567890"};
-    EXPECT_EQ(BLAKE3::derive_key(cbyte_view{reinterpret_cast<const byte_t*>(context.data()), context.size()},
-                                 cbyte_view{reinterpret_cast<const byte_t*>(material.data()), material.size()}, 64),
+    EXPECT_EQ(BLAKE3::derive_key(const_byte_view{reinterpret_cast<const byte_t*>(context.data()), context.size()},
+                                 const_byte_view{reinterpret_cast<const byte_t*>(material.data()), material.size()}, 64),
               [&] {
                   const string hex = "874a03ee0399af148ee9f497de21b99912bc18be62f4af09cab84201a2771d54"
                                      "a5ae3421bf608b93bf249e192d9fda5b6e559a01be054e26702a0607d18df987";
@@ -958,11 +958,11 @@ TEST(BLAKE3Test, DeriveKey) {
 
 TEST(BLAKE3Test, Convenience) {
     const byte_t data[] = {0x00, 0x11, 0x22};
-    const cbyte_view view{data, 3};
+    const const_byte_view view{data, 3};
     const byte_vector bytes{data, 3};
     EXPECT_EQ(blake3(view), BLAKE3::hash(view));
     EXPECT_EQ(blake3(bytes), BLAKE3::hash(view));
-    EXPECT_EQ(blake3(string_view{"abc"}), BLAKE3::hash_hex(cbyte_view{reinterpret_cast<const byte_t*>("abc"), 3}));
+    EXPECT_EQ(blake3(string_view{"abc"}), BLAKE3::hash_hex(const_byte_view{reinterpret_cast<const byte_t*>("abc"), 3}));
 }
 class HashTest : public ::testing::Test {
 protected:

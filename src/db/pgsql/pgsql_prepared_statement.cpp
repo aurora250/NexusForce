@@ -100,7 +100,7 @@ bool pgsql_prepared_statement::bind_param(const uint32_t index, const float64_t 
     return bind_param(index, to_string(value));
 }
 
-bool pgsql_prepared_statement::bind_param(const uint32_t index, const cbyte_view value) {
+bool pgsql_prepared_statement::bind_param(const uint32_t index, const const_byte_view value) {
     if (index == 0 || index > param_count_) {
         set_error("Parameter index out of range", 3);
         return false;

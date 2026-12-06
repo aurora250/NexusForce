@@ -39,7 +39,7 @@ TEST_F(AES256Test, EncryptEcbSingleBlockKnownVector) {
     const byte_t expected[] = {0x8e, 0xa2, 0xb7, 0xca, 0x51, 0x67, 0x45, 0xbf,
                                0xea, 0xfc, 0x49, 0x90, 0x4b, 0x49, 0x60, 0x89};
 
-    auto encrypted = AES256::encrypt_ecb(cbyte_view{plaintext, 16}, cbyte_view{key_bytes, 32});
+    auto encrypted = AES256::encrypt_ecb(const_byte_view{plaintext, 16}, const_byte_view{key_bytes, 32});
     EXPECT_EQ(encrypted.size(), 16);
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(encrypted[i], expected[i]) << "Byte mismatch at index " << i;
@@ -55,7 +55,7 @@ TEST_F(AES256Test, DecryptEcbSingleBlockKnownVector) {
     const byte_t expected[] = {0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
                                0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff};
 
-    auto decrypted = AES256::decrypt_ecb(cbyte_view{ciphertext, 16}, cbyte_view{key_bytes, 32});
+    auto decrypted = AES256::decrypt_ecb(const_byte_view{ciphertext, 16}, const_byte_view{key_bytes, 32});
     EXPECT_EQ(decrypted.size(), 16);
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(decrypted[i], expected[i]) << "Byte mismatch at index " << i;
@@ -68,7 +68,7 @@ TEST_F(AES256Test, EncryptEcbAllZeroKeyTestVector) {
     const byte_t expected[] = {0xDC, 0x95, 0xC0, 0x78, 0xA2, 0x40, 0x89, 0x89,
                                0xAD, 0x48, 0xA2, 0x14, 0x92, 0x84, 0x20, 0x87};
 
-    auto encrypted = AES256::encrypt_ecb(cbyte_view{plaintext, 16}, cbyte_view{key_bytes, 32});
+    auto encrypted = AES256::encrypt_ecb(const_byte_view{plaintext, 16}, const_byte_view{key_bytes, 32});
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(encrypted[i], expected[i]);
     }
@@ -80,7 +80,7 @@ TEST_F(AES256Test, DecryptEcbAllZeroKeyTestVector) {
                                  0xAD, 0x48, 0xA2, 0x14, 0x92, 0x84, 0x20, 0x87};
     const byte_t expected[16] = {0};
 
-    auto decrypted = AES256::decrypt_ecb(cbyte_view{ciphertext, 16}, cbyte_view{key_bytes, 32});
+    auto decrypted = AES256::decrypt_ecb(const_byte_view{ciphertext, 16}, const_byte_view{key_bytes, 32});
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(decrypted[i], expected[i]);
     }
@@ -97,7 +97,7 @@ TEST_F(AES256Test, EncryptEcbTwoBlocksKnownVector) {
                                0x90, 0x4b, 0x49, 0x60, 0x89, 0x8e, 0xa2, 0xb7, 0xca, 0x51, 0x67,
                                0x45, 0xbf, 0xea, 0xfc, 0x49, 0x90, 0x4b, 0x49, 0x60, 0x89};
 
-    auto encrypted = AES256::encrypt_ecb(cbyte_view{plaintext, 32}, cbyte_view{key_bytes, 32});
+    auto encrypted = AES256::encrypt_ecb(const_byte_view{plaintext, 32}, const_byte_view{key_bytes, 32});
     for (size_t i = 0; i < 32; ++i) {
         EXPECT_EQ(encrypted[i], expected[i]);
     }
@@ -111,8 +111,8 @@ TEST_F(AES256Test, EncryptDecryptEcbPkcs7Roundtrip) {
     const char* plaintext = "Hello, AES-256!";
     const size_t plain_len = 15;
 
-    cbyte_view data{reinterpret_cast<const byte_t*>(plaintext), plain_len};
-    cbyte_view key_view{key_bytes, 32};
+    const_byte_view data{reinterpret_cast<const byte_t*>(plaintext), plain_len};
+    const_byte_view key_view{key_bytes, 32};
 
     auto encrypted = AES256::encrypt_ecb_pkcs7(data, key_view);
     EXPECT_EQ(encrypted.size(), 16);
@@ -129,7 +129,7 @@ TEST_F(AES256Test, EncryptDecryptEcbPkcs7VariousSizes) {
     const byte_t key_bytes[32] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a,
                                   0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
                                   0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f};
-    cbyte_view key_view{key_bytes, 32};
+    const_byte_view key_view{key_bytes, 32};
 
     const vector<size_t> test_sizes = {1, 15, 16, 17, 31, 32, 33};
 
@@ -157,8 +157,8 @@ TEST_F(AES256Test, DecryptEcbPkcs7Roundtrip) {
     const char* plaintext = "Hello, AES-256!";
     const size_t plain_len = 15;
 
-    cbyte_view data{reinterpret_cast<const byte_t*>(plaintext), plain_len};
-    cbyte_view key_view{key_bytes, 32};
+    const_byte_view data{reinterpret_cast<const byte_t*>(plaintext), plain_len};
+    const_byte_view key_view{key_bytes, 32};
 
     auto encrypted = AES256::encrypt_ecb_pkcs7(data, key_view);
     auto decrypted = AES256::decrypt_ecb_pkcs7(encrypted.view(), key_view);
@@ -219,9 +219,9 @@ TEST_F(AES256Test, EncryptCbcRoundtrip) {
         plaintext[i] = static_cast<byte_t>(i);
     }
 
-    cbyte_view data{plaintext, 32};
-    auto encrypted = AES256::encrypt_cbc(data, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
-    auto decrypted = AES256::decrypt_cbc(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
+    const_byte_view data{plaintext, 32};
+    auto encrypted = AES256::encrypt_cbc(data, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
+    auto decrypted = AES256::decrypt_cbc(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
 
     EXPECT_EQ(decrypted.size(), 32);
     for (size_t i = 0; i < 32; ++i) {
@@ -241,8 +241,8 @@ TEST_F(AES256Test, DecryptCbcRoundtrip) {
     }
 
     auto encrypted =
-            AES256::encrypt_cbc(cbyte_view{plaintext, 32}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
-    auto decrypted = AES256::decrypt_cbc(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
+            AES256::encrypt_cbc(const_byte_view{plaintext, 32}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
+    auto decrypted = AES256::decrypt_cbc(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
 
     EXPECT_EQ(decrypted.size(), 32);
     for (size_t i = 0; i < 32; ++i) {
@@ -259,9 +259,9 @@ TEST_F(AES256Test, EncryptCbcPkcs7Roundtrip) {
     const char* plaintext = "Hello, AES-256!";
     const size_t plain_len = 15;
 
-    cbyte_view data{reinterpret_cast<const byte_t*>(plaintext), plain_len};
-    auto encrypted = AES256::encrypt_cbc_pkcs7(data, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
-    auto decrypted = AES256::decrypt_cbc_pkcs7(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
+    const_byte_view data{reinterpret_cast<const byte_t*>(plaintext), plain_len};
+    auto encrypted = AES256::encrypt_cbc_pkcs7(data, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
+    auto decrypted = AES256::decrypt_cbc_pkcs7(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
 
     EXPECT_EQ(decrypted.size(), plain_len);
     for (size_t i = 0; i < plain_len; ++i) {
@@ -278,9 +278,9 @@ TEST_F(AES256Test, DecryptCbcPkcs7Roundtrip) {
     const char* plaintext = "Another test!";
     const size_t plain_len = 13;
 
-    auto encrypted = AES256::encrypt_cbc_pkcs7(cbyte_view{reinterpret_cast<const byte_t*>(plaintext), plain_len},
-                                               cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
-    auto decrypted = AES256::decrypt_cbc_pkcs7(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
+    auto encrypted = AES256::encrypt_cbc_pkcs7(const_byte_view{reinterpret_cast<const byte_t*>(plaintext), plain_len},
+                                               const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
+    auto decrypted = AES256::decrypt_cbc_pkcs7(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
 
     EXPECT_EQ(decrypted.size(), plain_len);
     for (size_t i = 0; i < plain_len; ++i) {
@@ -300,8 +300,8 @@ TEST_F(AES256Test, EncryptGcmKnownVectorTest1) {
                                    0xd6, 0xc8, 0xe3, 0x20, 0x13, 0xd3, 0xac, 0x34};
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 4}, tag, 16);
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 4}, tag, 16);
     EXPECT_EQ(encrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
         EXPECT_EQ(encrypted[i], expected_ciphertext[i]);
@@ -331,8 +331,8 @@ TEST_F(AES256Test, EncryptGcmKnownVector64Bytes) {
     }
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(plaintext.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 4}, tag, 16);
+    auto encrypted = AES256::encrypt_gcm(plaintext.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 4}, tag, 16);
     ASSERT_EQ(encrypted.size(), 64);
     for (size_t i = 0; i < 64; ++i) {
         EXPECT_EQ(encrypted[i], expected_ciphertext[i]);
@@ -340,8 +340,8 @@ TEST_F(AES256Test, EncryptGcmKnownVector64Bytes) {
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(tag[i], expected_tag[i]);
     }
-    auto decrypted = AES256::decrypt_gcm(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 4}, cbyte_view{tag, 16}, 16);
+    auto decrypted = AES256::decrypt_gcm(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 4}, const_byte_view{tag, 16}, 16);
     for (size_t i = 0; i < 64; ++i) {
         EXPECT_EQ(decrypted[i], plaintext[i]);
     }
@@ -371,8 +371,8 @@ TEST_F(AES256Test, EncryptGcmKnownVector144Bytes) {
     }
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(plaintext.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 4}, tag, 16);
+    auto encrypted = AES256::encrypt_gcm(plaintext.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 4}, tag, 16);
     ASSERT_EQ(encrypted.size(), 144);
     for (size_t i = 0; i < 144; ++i) {
         EXPECT_EQ(encrypted[i], expected_ciphertext[i]);
@@ -380,8 +380,8 @@ TEST_F(AES256Test, EncryptGcmKnownVector144Bytes) {
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(tag[i], expected_tag[i]);
     }
-    auto decrypted = AES256::decrypt_gcm(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 4}, cbyte_view{tag, 16}, 16);
+    auto decrypted = AES256::decrypt_gcm(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 4}, const_byte_view{tag, 16}, 16);
     for (size_t i = 0; i < 144; ++i) {
         EXPECT_EQ(decrypted[i], plaintext[i]);
     }
@@ -398,8 +398,8 @@ TEST_F(AES256Test, DecryptGcmKnownVectorTest1) {
                           0xd6, 0xc8, 0xe3, 0x20, 0x13, 0xd3, 0xac, 0x34};
     const byte_t expected_plaintext[] = {0x48, 0x65, 0x6c, 0x6c, 0x6f};
 
-    auto decrypted = AES256::decrypt_gcm(cbyte_view{ciphertext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 4}, cbyte_view{tag, 16}, 16);
+    auto decrypted = AES256::decrypt_gcm(const_byte_view{ciphertext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 4}, const_byte_view{tag, 16}, 16);
     EXPECT_EQ(decrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
         EXPECT_EQ(decrypted[i], expected_plaintext[i]);
@@ -419,9 +419,9 @@ TEST_F(AES256Test, DecryptGcmWrongTagTest) {
 
     EXPECT_THROW(
             {
-                auto decrypted = AES256::decrypt_gcm(cbyte_view{ciphertext, 5}, cbyte_view{key_bytes, 32},
-                                                     cbyte_view{iv_bytes, 12}, cbyte_view{aad, 4},
-                                                     cbyte_view{wrong_tag, 16}, 16);
+                auto decrypted = AES256::decrypt_gcm(const_byte_view{ciphertext, 5}, const_byte_view{key_bytes, 32},
+                                                     const_byte_view{iv_bytes, 12}, const_byte_view{aad, 4},
+                                                     const_byte_view{wrong_tag, 16}, 16);
             },
             value_exception);
 }
@@ -440,8 +440,8 @@ TEST_F(AES256Test, DecryptGcmWrongCiphertextTest) {
     EXPECT_THROW(
             {
                 auto decrypted =
-                        AES256::decrypt_gcm(cbyte_view{wrong_ciphertext, 5}, cbyte_view{key_bytes, 32},
-                                            cbyte_view{iv_bytes, 12}, cbyte_view{aad, 4}, cbyte_view{tag, 16}, 16);
+                        AES256::decrypt_gcm(const_byte_view{wrong_ciphertext, 5}, const_byte_view{key_bytes, 32},
+                                            const_byte_view{iv_bytes, 12}, const_byte_view{aad, 4}, const_byte_view{tag, 16}, 16);
             },
             value_exception);
 }
@@ -457,7 +457,7 @@ TEST_F(AES256Test, EncryptGcmKnownVectorNoAad) {
                                    0xc6, 0x67, 0x54, 0xe3, 0x4e, 0xc9, 0x2f, 0x88};
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 11}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 11}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
                                          {}, tag, 16);
     EXPECT_EQ(encrypted.size(), 11);
     for (size_t i = 0; i < 11; ++i) {
@@ -478,7 +478,7 @@ TEST_F(AES256Test, EncryptGcmTagLength12) {
     const byte_t expected_tag[] = {0x0a, 0xca, 0xd6, 0xf5, 0x5c, 0xdc, 0x52, 0xbf, 0x27, 0xbe, 0xab, 0x7e};
 
     byte_t tag[12];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
                                          {}, tag, 12);
     EXPECT_EQ(encrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
@@ -498,8 +498,8 @@ TEST_F(AES256Test, DecryptGcmTagLength12) {
     const byte_t tag[] = {0x0a, 0xca, 0xd6, 0xf5, 0x5c, 0xdc, 0x52, 0xbf, 0x27, 0xbe, 0xab, 0x7e};
     const byte_t expected_plaintext[] = {0x48, 0x65, 0x6c, 0x6c, 0x6f};
 
-    auto decrypted = AES256::decrypt_gcm(cbyte_view{ciphertext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         {}, cbyte_view{tag, 12}, 12);
+    auto decrypted = AES256::decrypt_gcm(const_byte_view{ciphertext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         {}, const_byte_view{tag, 12}, 12);
     EXPECT_EQ(decrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
         EXPECT_EQ(decrypted[i], expected_plaintext[i]);
@@ -518,7 +518,7 @@ TEST_F(AES256Test, EncryptGcmNon12ByteIv) {
                                    0x7f, 0x86, 0xe1, 0xb0, 0xb3, 0x53, 0xe0, 0x88};
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16},
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16},
                                          {}, tag, 16);
     EXPECT_EQ(encrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
@@ -540,8 +540,8 @@ TEST_F(AES256Test, DecryptGcmNon12ByteIv) {
                           0x7f, 0x86, 0xe1, 0xb0, 0xb3, 0x53, 0xe0, 0x88};
     const byte_t expected_plaintext[] = {0x48, 0x65, 0x6c, 0x6c, 0x6f};
 
-    auto decrypted = AES256::decrypt_gcm(cbyte_view{ciphertext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16},
-                                         {}, cbyte_view{tag, 16}, 16);
+    auto decrypted = AES256::decrypt_gcm(const_byte_view{ciphertext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16},
+                                         {}, const_byte_view{tag, 16}, 16);
     EXPECT_EQ(decrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
         EXPECT_EQ(decrypted[i], expected_plaintext[i]);
@@ -558,7 +558,7 @@ TEST_F(AES256Test, EncryptGcmAllZeroKeyAndIv) {
                                    0x26, 0x5b, 0x98, 0xb5, 0xd4, 0x8a, 0xb9, 0x19};
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 16}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 16}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
                                          {}, tag, 16);
     EXPECT_EQ(encrypted.size(), 16);
     for (size_t i = 0; i < 16; ++i) {
@@ -578,7 +578,7 @@ TEST_F(AES256Test, EncryptEcbKnownVectorNist) {
     const byte_t expected[] = {0xf3, 0xee, 0xd1, 0xbd, 0xb5, 0xd2, 0xa0, 0x3c,
                                0x06, 0x4b, 0x5a, 0x7e, 0x3d, 0xb1, 0x81, 0xf8};
 
-    auto encrypted = AES256::encrypt_ecb(cbyte_view{plaintext, 16}, cbyte_view{key_bytes, 32});
+    auto encrypted = AES256::encrypt_ecb(const_byte_view{plaintext, 16}, const_byte_view{key_bytes, 32});
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(encrypted[i], expected[i]);
     }
@@ -596,7 +596,7 @@ TEST_F(AES256Test, EncryptCbcKnownVectorNist) {
                                0x77, 0x9e, 0xab, 0xfb, 0x5f, 0x7b, 0xfb, 0xd6};
 
     auto encrypted =
-            AES256::encrypt_cbc(cbyte_view{plaintext, 16}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
+            AES256::encrypt_cbc(const_byte_view{plaintext, 16}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(encrypted[i], expected[i]);
     }
@@ -616,7 +616,7 @@ TEST_F(AES256Test, EncryptCbcTwoBlocksKnownVectorNist) {
                                0x80, 0x8d, 0x67, 0x9f, 0x77, 0x7b, 0xc6, 0x70, 0x2c, 0x7d};
 
     auto encrypted =
-            AES256::encrypt_cbc(cbyte_view{plaintext, 32}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 16});
+            AES256::encrypt_cbc(const_byte_view{plaintext, 32}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 16});
     for (size_t i = 0; i < 32; ++i) {
         EXPECT_EQ(encrypted[i], expected[i]);
     }
@@ -651,7 +651,7 @@ TEST_F(AES256Test, EncryptCbcPkcs7LongStringRoundTrip) {
         iv_bytes.push_back(static_cast<byte_t>(hex_val.value()));
     }
 
-    cbyte_view data{reinterpret_cast<const byte_t*>(original.data()), original.size()};
+    const_byte_view data{reinterpret_cast<const byte_t*>(original.data()), original.size()};
     auto encrypted = AES256::encrypt_cbc_pkcs7(data, key_bytes.view(), iv_bytes.view());
     auto decrypted = AES256::decrypt_cbc_pkcs7(encrypted.view(), key_bytes.view(), iv_bytes.view());
     string decrypted_str{reinterpret_cast<const char*>(decrypted.data()), decrypted.size()};
@@ -686,7 +686,7 @@ TEST_F(AES256Test, EncryptCbcPkcs7AllPaddingSizes) {
 
     for (size_t len = 0; len <= 32; ++len) {
         string original(len, static_cast<char>('A' + len % 26));
-        cbyte_view data{reinterpret_cast<const byte_t*>(original.data()), original.size()};
+        const_byte_view data{reinterpret_cast<const byte_t*>(original.data()), original.size()};
         auto encrypted = AES256::encrypt_cbc_pkcs7(data, key_bytes.view(), iv_bytes.view());
         auto decrypted = AES256::decrypt_cbc_pkcs7(encrypted.view(), key_bytes.view(), iv_bytes.view());
         string decrypted_str{reinterpret_cast<const char*>(decrypted.data()), decrypted.size()};
@@ -720,8 +720,8 @@ TEST_F(AES256Test, EncryptGcmKnownVectorWithLongAad) {
                                    0x92, 0xfa, 0x7e, 0xaf, 0xeb, 0x5c, 0x1d, 0x49};
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 5}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         cbyte_view{aad, 255}, tag, 16);
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 5}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         const_byte_view{aad, 255}, tag, 16);
     for (size_t i = 0; i < 5; ++i) {
         EXPECT_EQ(encrypted[i], expected_ciphertext[i]);
     }
@@ -745,7 +745,7 @@ TEST_F(AES256Test, EncryptGcmExactBlockBoundary) {
                                    0x31, 0x1b, 0x0f, 0x54, 0xd0, 0xd9, 0x5e, 0xf6};
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(cbyte_view{plaintext, 16}, cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
+    auto encrypted = AES256::encrypt_gcm(const_byte_view{plaintext, 16}, const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
                                          {}, tag, 16);
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(encrypted[i], expected_ciphertext[i]);
@@ -769,8 +769,8 @@ TEST_F(AES256Test, DecryptGcmExactBlockBoundary) {
         expected_plaintext[i] = static_cast<byte_t>(i);
     }
 
-    auto decrypted = AES256::decrypt_gcm(cbyte_view{ciphertext, 16}, cbyte_view{key_bytes, 32},
-                                         cbyte_view{iv_bytes, 12}, {}, cbyte_view{tag, 16}, 16);
+    auto decrypted = AES256::decrypt_gcm(const_byte_view{ciphertext, 16}, const_byte_view{key_bytes, 32},
+                                         const_byte_view{iv_bytes, 12}, {}, const_byte_view{tag, 16}, 16);
     for (size_t i = 0; i < 16; ++i) {
         EXPECT_EQ(decrypted[i], expected_plaintext[i]);
     }
@@ -791,11 +791,11 @@ TEST_F(AES256Test, EncryptDecryptGcmMultiBlockRoundTrip) {
     }
 
     byte_t tag[16];
-    auto encrypted = AES256::encrypt_gcm(plaintext.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
+    auto encrypted = AES256::encrypt_gcm(plaintext.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
                                          aad.view(), tag, 16);
     EXPECT_EQ(encrypted.size(), plaintext.size());
-    auto decrypted = AES256::decrypt_gcm(encrypted.view(), cbyte_view{key_bytes, 32}, cbyte_view{iv_bytes, 12},
-                                         aad.view(), cbyte_view{tag, 16}, 16);
+    auto decrypted = AES256::decrypt_gcm(encrypted.view(), const_byte_view{key_bytes, 32}, const_byte_view{iv_bytes, 12},
+                                         aad.view(), const_byte_view{tag, 16}, 16);
     EXPECT_EQ(decrypted.size(), plaintext.size());
     for (size_t i = 0; i < plaintext.size(); ++i) {
         EXPECT_EQ(decrypted[i], plaintext[i]);
@@ -865,9 +865,9 @@ TEST_F(ChaCha20Poly1305Test, EncryptRfc8439TestVector) {
     const size_t pt_len = char_traits<char>::length(plaintext_str);
 
     byte_t tag[16];
-    auto encrypted = chacha20_poly1305::encrypt(cbyte_view{reinterpret_cast<const byte_t*>(plaintext_str), pt_len},
-                                                cbyte_view{key_bytes, 32}, cbyte_view{nonce_bytes, 12},
-                                                cbyte_view{aad, 12}, tag);
+    auto encrypted = chacha20_poly1305::encrypt(const_byte_view{reinterpret_cast<const byte_t*>(plaintext_str), pt_len},
+                                                const_byte_view{key_bytes, 32}, const_byte_view{nonce_bytes, 12},
+                                                const_byte_view{aad, 12}, tag);
 
     ASSERT_EQ(encrypted.size(), pt_len);
     for (size_t i = 0; i < pt_len; ++i) {
@@ -900,8 +900,8 @@ TEST_F(ChaCha20Poly1305Test, DecryptRfc8439TestVector) {
     const size_t ct_len = sizeof(ciphertext);
     const size_t pt_len = char_traits<char>::length(expected_plaintext);
 
-    auto decrypted = chacha20_poly1305::decrypt(cbyte_view{ciphertext, ct_len}, cbyte_view{key_bytes, 32},
-                                                cbyte_view{nonce_bytes, 12}, cbyte_view{aad, 12}, cbyte_view{tag, 16});
+    auto decrypted = chacha20_poly1305::decrypt(const_byte_view{ciphertext, ct_len}, const_byte_view{key_bytes, 32},
+                                                const_byte_view{nonce_bytes, 12}, const_byte_view{aad, 12}, const_byte_view{tag, 16});
 
     ASSERT_EQ(decrypted.size(), pt_len);
     for (size_t i = 0; i < pt_len; ++i) {
@@ -914,13 +914,13 @@ TEST_F(ChaCha20Poly1305Test, DecryptRfc8439TestVector) {
 TEST_F(ChaCha20Poly1305Test, EncryptDecryptRoundtrip) {
     const char* plaintext_str = "Hello, ChaCha20-Poly1305!";
     const size_t pt_len = char_traits<char>::length(plaintext_str);
-    cbyte_view data{reinterpret_cast<const byte_t*>(plaintext_str), pt_len};
+    const_byte_view data{reinterpret_cast<const byte_t*>(plaintext_str), pt_len};
 
     byte_t tag[16];
     auto ciphertext = chacha20_poly1305::encrypt(data, key_32.view(), nonce_12.view(), {}, tag);
 
     auto decrypted =
-            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16});
+            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16});
 
     ASSERT_EQ(decrypted.size(), pt_len);
     for (size_t i = 0; i < pt_len; ++i) {
@@ -932,13 +932,13 @@ TEST_F(ChaCha20Poly1305Test, EncryptDecryptRoundtripWithAad) {
     const char* plaintext_str = "Data protected with associated data";
     const size_t pt_len = char_traits<char>::length(plaintext_str);
     const byte_t aad[] = {0xfe, 0xed, 0xfa, 0xce, 0xde, 0xad, 0xbe, 0xef};
-    cbyte_view data{reinterpret_cast<const byte_t*>(plaintext_str), pt_len};
+    const_byte_view data{reinterpret_cast<const byte_t*>(plaintext_str), pt_len};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(data, key_32.view(), nonce_12.view(), cbyte_view{aad, 8}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(data, key_32.view(), nonce_12.view(), const_byte_view{aad, 8}, tag);
 
-    auto decrypted = chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), cbyte_view{aad, 8},
-                                                cbyte_view{tag, 16});
+    auto decrypted = chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), const_byte_view{aad, 8},
+                                                const_byte_view{tag, 16});
 
     ASSERT_EQ(decrypted.size(), pt_len);
     for (size_t i = 0; i < pt_len; ++i) {
@@ -953,7 +953,7 @@ TEST_F(ChaCha20Poly1305Test, EncryptEmptyPlaintext) {
     EXPECT_TRUE(ciphertext.empty());
 
     auto decrypted =
-            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16});
+            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16});
     EXPECT_TRUE(decrypted.empty());
 }
 
@@ -961,12 +961,12 @@ TEST_F(ChaCha20Poly1305Test, EncryptEmptyAad) {
     const byte_t plaintext[] = {0x01, 0x02, 0x03, 0x04, 0x05};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag);
 
     ASSERT_EQ(ciphertext.size(), 5);
 
     auto decrypted =
-            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16});
+            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16});
 
     ASSERT_EQ(decrypted.size(), 5);
     for (size_t i = 0; i < 5; ++i) {
@@ -981,7 +981,7 @@ TEST_F(ChaCha20Poly1305Test, EncryptEmptyBoth) {
     EXPECT_TRUE(ciphertext.empty());
 
     auto decrypted =
-            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16});
+            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16});
     EXPECT_TRUE(decrypted.empty());
 }
 
@@ -989,13 +989,13 @@ TEST_F(ChaCha20Poly1305Test, DecryptTamperedCiphertextThrows) {
     const byte_t plaintext[] = {0x01, 0x02, 0x03, 0x04, 0x05};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag);
 
     byte_vector tampered(ciphertext.begin(), ciphertext.end());
     tampered[0] ^= 0x01;
 
     EXPECT_THROW(
-            { chacha20_poly1305::decrypt(tampered.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16}); },
+            { chacha20_poly1305::decrypt(tampered.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16}); },
             value_exception);
 }
 
@@ -1003,7 +1003,7 @@ TEST_F(ChaCha20Poly1305Test, DecryptTamperedTagThrows) {
     const byte_t plaintext[] = {0x01, 0x02, 0x03, 0x04, 0x05};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag);
 
     byte_t wrong_tag[16];
     for (size_t i = 0; i < 16; ++i) {
@@ -1014,7 +1014,7 @@ TEST_F(ChaCha20Poly1305Test, DecryptTamperedTagThrows) {
     EXPECT_THROW(
             {
                 chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {},
-                                           cbyte_view{wrong_tag, 16});
+                                           const_byte_view{wrong_tag, 16});
             },
             value_exception);
 }
@@ -1024,15 +1024,15 @@ TEST_F(ChaCha20Poly1305Test, DecryptTamperedAadThrows) {
     const byte_t aad[] = {0xaa, 0xbb, 0xcc, 0xdd};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 5}, key_32.view(), nonce_12.view(),
-                                                 cbyte_view{aad, 4}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 5}, key_32.view(), nonce_12.view(),
+                                                 const_byte_view{aad, 4}, tag);
 
     const byte_t wrong_aad[] = {0xaa, 0xbb, 0xcc, 0xde};
 
     EXPECT_THROW(
             {
-                chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), cbyte_view{wrong_aad, 4},
-                                           cbyte_view{tag, 16});
+                chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), const_byte_view{wrong_aad, 4},
+                                           const_byte_view{tag, 16});
             },
             value_exception);
 }
@@ -1049,7 +1049,7 @@ TEST_F(ChaCha20Poly1305Test, EncryptLargeData) {
     ASSERT_EQ(ciphertext.size(), 1024);
 
     auto decrypted =
-            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16});
+            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16});
 
     ASSERT_EQ(decrypted.size(), 1024);
     for (size_t i = 0; i < 1024; ++i) {
@@ -1061,8 +1061,8 @@ TEST_F(ChaCha20Poly1305Test, EncryptDeterministic) {
     const byte_t plaintext[] = {0x01, 0x02, 0x03, 0x04, 0x05};
 
     byte_t tag1[16], tag2[16];
-    auto ct1 = chacha20_poly1305::encrypt(cbyte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag1);
-    auto ct2 = chacha20_poly1305::encrypt(cbyte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag2);
+    auto ct1 = chacha20_poly1305::encrypt(const_byte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag1);
+    auto ct2 = chacha20_poly1305::encrypt(const_byte_view{plaintext, 5}, key_32.view(), nonce_12.view(), {}, tag2);
 
     ASSERT_EQ(ct1.size(), ct2.size());
     for (size_t i = 0; i < ct1.size(); ++i) {
@@ -1082,7 +1082,7 @@ TEST_F(ChaCha20Poly1305Test, EncryptInvalidKeySizeThrows) {
 
     EXPECT_THROW(
             {
-                chacha20_poly1305::encrypt(cbyte_view{plaintext, 3}, cbyte_view{bad_key, 31}, nonce_12.view(), {}, tag);
+                chacha20_poly1305::encrypt(const_byte_view{plaintext, 3}, const_byte_view{bad_key, 31}, nonce_12.view(), {}, tag);
             },
             value_exception);
 }
@@ -1093,7 +1093,7 @@ TEST_F(ChaCha20Poly1305Test, EncryptInvalidNonceSizeThrows) {
     byte_t tag[16];
 
     EXPECT_THROW(
-            { chacha20_poly1305::encrypt(cbyte_view{plaintext, 3}, key_32.view(), cbyte_view{bad_nonce, 8}, {}, tag); },
+            { chacha20_poly1305::encrypt(const_byte_view{plaintext, 3}, key_32.view(), const_byte_view{bad_nonce, 8}, {}, tag); },
             value_exception);
 }
 
@@ -1101,10 +1101,10 @@ TEST_F(ChaCha20Poly1305Test, DecryptInvalidTagSizeThrows) {
     const byte_t plaintext[] = {0x01, 0x02, 0x03};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 3}, key_32.view(), nonce_12.view(), {}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 3}, key_32.view(), nonce_12.view(), {}, tag);
 
     EXPECT_THROW(
-            { chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 12}); },
+            { chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 12}); },
             value_exception);
 }
 
@@ -1112,12 +1112,12 @@ TEST_F(ChaCha20Poly1305Test, DecryptShortCiphertextValidTag) {
     const byte_t plaintext[] = {0x42};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 1}, key_32.view(), nonce_12.view(), {}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 1}, key_32.view(), nonce_12.view(), {}, tag);
 
     ASSERT_EQ(ciphertext.size(), 1);
 
     auto decrypted =
-            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, cbyte_view{tag, 16});
+            chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(), {}, const_byte_view{tag, 16});
 
     ASSERT_EQ(decrypted.size(), 1);
     EXPECT_EQ(decrypted[0], plaintext[0]);
@@ -1127,7 +1127,7 @@ TEST_F(ChaCha20Poly1305Test, EncryptNullTagThrows) {
     const byte_t plaintext[] = {0x01, 0x02, 0x03};
 
     EXPECT_THROW(
-            { chacha20_poly1305::encrypt(cbyte_view{plaintext, 3}, key_32.view(), nonce_12.view(), {}, nullptr); },
+            { chacha20_poly1305::encrypt(const_byte_view{plaintext, 3}, key_32.view(), nonce_12.view(), {}, nullptr); },
             value_exception);
 }
 
@@ -1136,15 +1136,15 @@ TEST_F(ChaCha20Poly1305Test, DecryptWrongAadLength) {
     const byte_t aad[] = {0xaa, 0xbb, 0xcc, 0xdd};
 
     byte_t tag[16];
-    auto ciphertext = chacha20_poly1305::encrypt(cbyte_view{plaintext, 4}, key_32.view(), nonce_12.view(),
-                                                 cbyte_view{aad, 4}, tag);
+    auto ciphertext = chacha20_poly1305::encrypt(const_byte_view{plaintext, 4}, key_32.view(), nonce_12.view(),
+                                                 const_byte_view{aad, 4}, tag);
 
     const byte_t different_aad[] = {0xaa, 0xbb};
 
     EXPECT_THROW(
             {
                 chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(), nonce_12.view(),
-                                           cbyte_view{different_aad, 2}, cbyte_view{tag, 16});
+                                           const_byte_view{different_aad, 2}, const_byte_view{tag, 16});
             },
             value_exception);
 }

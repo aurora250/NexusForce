@@ -1,0 +1,12 @@
+# lz4
+if(NEXUSFORCE_ENABLE_LZ4)
+    find_package(lz4 CONFIG QUIET)
+    if(TARGET lz4::lz4)
+        nexusforce_link_module(Compress PRIVATE lz4::lz4)
+        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_LZ4)
+        set(NEXUSFORCE_LZ4_LINKED TRUE PARENT_SCOPE)
+        message(STATUS "lz4 linked successfully")
+    endif()
+else()
+    message(STATUS "lz4 support disabled")
+endif()

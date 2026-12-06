@@ -1097,7 +1097,7 @@ namespace {
 } // namespace
 
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb(const cbyte_view data, const cbyte_view key) {
+NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb(const const_byte_view data, const const_byte_view key) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
     }
@@ -1121,7 +1121,7 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb(const cbyte_view data, co
     return result;
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb(const cbyte_view data, const cbyte_view key) {
+NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb(const const_byte_view data, const const_byte_view key) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
     }
@@ -1145,7 +1145,7 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb(const cbyte_view data, co
     return result;
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb_pkcs7(const cbyte_view data, const cbyte_view key) {
+NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb_pkcs7(const const_byte_view data, const const_byte_view key) {
     byte_vector byte_data{data.data(), data.size()};
     const byte_t padding = 16 - (byte_data.size() % 16);
     for (byte_t i = 0; i < padding; ++i) {
@@ -1154,7 +1154,7 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb_pkcs7(const cbyte_view da
     return encrypt_ecb(byte_data.view(), key);
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb_pkcs7(const cbyte_view data, const cbyte_view key) {
+NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb_pkcs7(const const_byte_view data, const const_byte_view key) {
     byte_vector decrypted = decrypt_ecb(data, key);
     if (decrypted.empty()) {
         return decrypted;
@@ -1193,12 +1193,7 @@ string AES256::encrypt_ecb_hex(const string_view data, const string_view key_hex
     const byte_vector data_bytes(reinterpret_cast<const byte_t*>(data.data()), data.size());
     byte_vector encrypted = encrypt_ecb_pkcs7(data_bytes.view(), key_bytes.view());
 
-    string result;
-    for (const byte_t byte: encrypted) {
-        hexadecimal hex_byte(byte);
-        result += format("{:02x}", hex_byte);
-    }
-    return result;
+    return to_hex(encrypted);
 }
 
 string AES256::decrypt_ecb_hex(const string_view encrypted_hex, const string_view key_hex) {
@@ -1222,7 +1217,7 @@ string AES256::decrypt_ecb_hex(const string_view encrypted_hex, const string_vie
     return {reinterpret_cast<const char*>(decrypted.data()), decrypted.size()};
 }
 
-__NEFORCE_TARGET_APS byte_vector AES256::encrypt_cbc(cbyte_view data, cbyte_view key, cbyte_view iv) {
+__NEFORCE_TARGET_APS byte_vector AES256::encrypt_cbc(const_byte_view data, const_byte_view key, const_byte_view iv) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
     }
@@ -1267,7 +1262,7 @@ __NEFORCE_TARGET_APS byte_vector AES256::encrypt_cbc(cbyte_view data, cbyte_view
     return result;
 }
 
-__NEFORCE_TARGET_APS byte_vector AES256::decrypt_cbc(cbyte_view data, cbyte_view key, cbyte_view iv) {
+__NEFORCE_TARGET_APS byte_vector AES256::decrypt_cbc(const_byte_view data, const_byte_view key, const_byte_view iv) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
     }
@@ -1328,7 +1323,7 @@ __NEFORCE_TARGET_APS byte_vector AES256::decrypt_cbc(cbyte_view data, cbyte_view
     return result;
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_cbc_pkcs7(cbyte_view data, cbyte_view key, cbyte_view iv) {
+NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
     byte_vector padded{data.data(), data.size()};
     const byte_t padding = 16 - (padded.size() % 16);
     for (byte_t i = 0; i < padding; ++i) {
@@ -1337,7 +1332,7 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_cbc_pkcs7(cbyte_view data, cb
     return encrypt_cbc(padded.view(), key, iv);
 }
 
-NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_cbc_pkcs7(cbyte_view data, cbyte_view key, cbyte_view iv) {
+NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
     byte_vector decrypted = decrypt_cbc(data, key, iv);
     if (decrypted.empty()) {
         return decrypted;
@@ -1360,7 +1355,7 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_cbc_pkcs7(cbyte_view data, cb
 }
 
 NEFORCE_OPTIMIZE("O3")
-byte_vector AES256::encrypt_gcm(cbyte_view data, cbyte_view key, cbyte_view iv, cbyte_view aad, byte_t* tag,
+byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, byte_t* tag,
                                 const size_t tag_len) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
@@ -1462,7 +1457,7 @@ byte_vector AES256::encrypt_gcm(cbyte_view data, cbyte_view key, cbyte_view iv, 
 }
 
 NEFORCE_OPTIMIZE("O3")
-byte_vector AES256::decrypt_gcm(cbyte_view data, cbyte_view key, cbyte_view iv, cbyte_view aad, cbyte_view tag,
+byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, const_byte_view tag,
                                 const size_t tag_len) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));

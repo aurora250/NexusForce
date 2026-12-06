@@ -84,7 +84,7 @@ struct NEFORCE_API AES256 {
      * @return 加密后的数据
      * @throws value_exception 当密钥长度不是32字节或数据长度不是16的倍数时抛出
      */
-    static byte_vector encrypt_ecb(cbyte_view data, cbyte_view key);
+    static byte_vector encrypt_ecb(const_byte_view data, const_byte_view key);
 
     /**
      * @brief AES-256-ECB 解密
@@ -93,7 +93,7 @@ struct NEFORCE_API AES256 {
      * @return 解密后的数据
      * @throws value_exception 当密钥长度不是32字节或数据长度不是16的倍数时抛出
      */
-    static byte_vector decrypt_ecb(cbyte_view data, cbyte_view key);
+    static byte_vector decrypt_ecb(const_byte_view data, const_byte_view key);
 
     /**
      * @brief AES-256-ECB 加密（PKCS7填充）
@@ -102,7 +102,7 @@ struct NEFORCE_API AES256 {
      * @return 加密后的数据（自动添加PKCS7填充）
      * @throws value_exception 当密钥长度不是32字节时抛出
      */
-    static byte_vector encrypt_ecb_pkcs7(cbyte_view data, cbyte_view key);
+    static byte_vector encrypt_ecb_pkcs7(const_byte_view data, const_byte_view key);
 
     /**
      * @brief AES-256-ECB 解密（PKCS7填充）
@@ -111,7 +111,7 @@ struct NEFORCE_API AES256 {
      * @return 解密后的数据（自动移除PKCS7填充）
      * @throws value_exception 当密钥长度不是32字节或填充无效时抛出
      */
-    static byte_vector decrypt_ecb_pkcs7(cbyte_view data, cbyte_view key);
+    static byte_vector decrypt_ecb_pkcs7(const_byte_view data, const_byte_view key);
 
     /**
      * @brief AES-256-ECB 加密（十六进制接口）
@@ -137,7 +137,7 @@ struct NEFORCE_API AES256 {
      * @return 加密后的数据
      * @throws value_exception 参数长度不符时抛出
      */
-    static byte_vector encrypt_cbc(cbyte_view data, cbyte_view key, cbyte_view iv);
+    static byte_vector encrypt_cbc(const_byte_view data, const_byte_view key, const_byte_view iv);
 
     /**
      * @brief AES-256-CBC 解密
@@ -147,7 +147,7 @@ struct NEFORCE_API AES256 {
      * @return 解密后的数据
      * @throws value_exception 参数长度不符时抛出
      */
-    static byte_vector decrypt_cbc(cbyte_view data, cbyte_view key, cbyte_view iv);
+    static byte_vector decrypt_cbc(const_byte_view data, const_byte_view key, const_byte_view iv);
 
     /**
      * @brief AES-256-CBC 加密（PKCS7填充）
@@ -156,7 +156,7 @@ struct NEFORCE_API AES256 {
      * @param iv 16字节初始化向量
      * @return 加密后的数据
      */
-    static byte_vector encrypt_cbc_pkcs7(cbyte_view data, cbyte_view key, cbyte_view iv);
+    static byte_vector encrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv);
 
     /**
      * @brief AES-256-CBC 解密（PKCS7填充）
@@ -165,7 +165,7 @@ struct NEFORCE_API AES256 {
      * @param iv 16字节初始化向量
      * @return 解密后的数据
      */
-    static byte_vector decrypt_cbc_pkcs7(cbyte_view data, cbyte_view key, cbyte_view iv);
+    static byte_vector decrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv);
 
     /**
      * @brief AES-256-GCM 加密
@@ -178,7 +178,7 @@ struct NEFORCE_API AES256 {
      * @return 加密后的密文（长度与明文相同）
      * @throws value_exception 参数无效时抛出
      */
-    static byte_vector encrypt_gcm(cbyte_view data, cbyte_view key, cbyte_view iv, cbyte_view aad, byte_t* tag,
+    static byte_vector encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, byte_t* tag,
                                    size_t tag_len);
 
     /**
@@ -192,7 +192,7 @@ struct NEFORCE_API AES256 {
      * @return 解密后的明文
      * @throws value_exception 解密失败或标签验证失败时抛出
      */
-    static byte_vector decrypt_gcm(cbyte_view data, cbyte_view key, cbyte_view iv, cbyte_view aad, cbyte_view tag,
+    static byte_vector decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad, const_byte_view tag,
                                    size_t tag_len);
 };
 

@@ -468,7 +468,7 @@ memory_view(Iter, End) -> memory_view<remove_reference_t<iter_reference_t<Iter>>
 using byte_view = memory_view<byte_t>;
 
 /// 常量字节视图类型别名
-using cbyte_view = memory_view<const byte_t>;
+using const_byte_view = memory_view<const byte_t>;
 
 
 template <typename To, typename From, size_t Extent>

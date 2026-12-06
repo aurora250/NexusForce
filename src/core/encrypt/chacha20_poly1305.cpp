@@ -278,7 +278,7 @@ namespace {
 } // namespace
 
 
-byte_vector chacha20_poly1305::encrypt(cbyte_view data, cbyte_view key, cbyte_view nonce, cbyte_view aad, byte_t* tag) {
+byte_vector chacha20_poly1305::encrypt(const_byte_view data, const_byte_view key, const_byte_view nonce, const_byte_view aad, byte_t* tag) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("ChaCha20-Poly1305 requires 32-byte key"));
     }
@@ -316,8 +316,8 @@ byte_vector chacha20_poly1305::encrypt(cbyte_view data, cbyte_view key, cbyte_vi
     return ciphertext;
 }
 
-byte_vector chacha20_poly1305::decrypt(cbyte_view data, cbyte_view key, cbyte_view nonce, cbyte_view aad,
-                                       cbyte_view tag) {
+byte_vector chacha20_poly1305::decrypt(const_byte_view data, const_byte_view key, const_byte_view nonce, const_byte_view aad,
+                                       const_byte_view tag) {
     if (key.size() != 32) {
         NEFORCE_THROW_EXCEPTION(value_exception("ChaCha20-Poly1305 requires 32-byte key"));
     }

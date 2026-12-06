@@ -539,6 +539,20 @@ TEST(RangesTest, ElementsKeysValues) {
     ASSERT_EQ(values[2], "three");
 }
 
+TEST(RangesTest, ElementsOverPrvalueTuple) {
+    namespace rv = ranges::views;
+    vector<int> vec = {1, 2, 3};
+    auto view = vec | rv::transform([](int x) { return pair<int, int>{x, x * 2}; }) | rv::keys();
+    static_assert(is_same_v<iter_reference_t<decltype(view.begin())>, int>);
+    vector<int> keys;
+    for (auto k: view) {
+        keys.push_back(k);
+    }
+    ASSERT_EQ(keys.size(), 3);
+    ASSERT_EQ(keys[0], 1);
+    ASSERT_EQ(keys[2], 3);
+}
+
 TEST(RangesTest, ElementsConst) {
     namespace rv = ranges::views;
     const vector<tuple<int, double>> vec = {{1, 1.5}, {2, 2.5}};

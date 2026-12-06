@@ -6,6 +6,7 @@
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/utility/packages.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/numeric/math.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/memory/bit.hpp>
@@ -183,13 +184,12 @@ namespace {
         const size_t count = address.sll_halen > 6 ? 6 : static_cast<size_t>(address.sll_halen);
         string text;
         text.reserve(count * 3);
-        constexpr string_view digits = "0123456789ABCDEF";
         for (size_t i = 0; i < count; ++i) {
             if (i > 0) {
                 text.push_back(':');
             }
-            text.push_back(digits[(address.sll_addr[i] >> 4) & 0x0F]);
-            text.push_back(digits[address.sll_addr[i] & 0x0F]);
+            text.push_back(hex_char(static_cast<uint8_t>((address.sll_addr[i] >> 4) & 0x0F), hex_case::upper));
+            text.push_back(hex_char(static_cast<uint8_t>(address.sll_addr[i] & 0x0F), hex_case::upper));
         }
         return text;
     }
@@ -390,13 +390,12 @@ namespace {
         const size_t count = length > 6 ? 6 : static_cast<size_t>(length);
         string text;
         text.reserve(count * 3);
-        constexpr char digits[] = "0123456789ABCDEF";
         for (size_t i = 0; i < count; ++i) {
             if (i > 0) {
                 text.push_back(':');
             }
-            text.push_back(digits[(bytes[i] >> 4) & 0x0F]);
-            text.push_back(digits[bytes[i] & 0x0F]);
+            text.push_back(hex_char(static_cast<uint8_t>((bytes[i] >> 4) & 0x0F), hex_case::upper));
+            text.push_back(hex_char(static_cast<uint8_t>(bytes[i] & 0x0F), hex_case::upper));
         }
         return text;
     }

@@ -1,6 +1,6 @@
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/NexusForceCompilerOptions.cmake)
 
-# 链接文件
+# collect source files
 set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/lz4_compress.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/zlib_compress.cpp
@@ -18,6 +18,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/timer_scheduler.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/registered_buffer.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/io/stream.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/io/io_error.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base32.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base64.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/percent.cpp
@@ -106,7 +107,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/pipe.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/process.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/process_watcher.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/core/system/pty.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/system/pseudo_terminal.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/registry_key.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/share_memory.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/signal.cpp
@@ -213,6 +214,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/util/arp.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/util/ip_address.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/util/mac_address.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/util/mail_address.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/util/network_exception.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/util/ports.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/util/url.cpp
@@ -335,7 +337,7 @@ if(NOT _nf_partitioned_count EQUAL _nf_total_count)
     message(FATAL_ERROR "NexusForce: ${_nf_total_count} sources but only ${_nf_partitioned_count} assigned to modules")
 endif()
 
-# 模块间链接关系
+# link relay between modules
 target_link_libraries(NexusForceLogging PUBLIC NexusForceCore)
 target_link_libraries(NexusForceDb PUBLIC NexusForceCore)
 target_link_libraries(NexusForceCompress PUBLIC NexusForceCore)
@@ -343,7 +345,7 @@ target_link_libraries(NexusForceNetwork PUBLIC NexusForceCore NexusForceLogging 
 target_link_libraries(NexusForcePlugin PUBLIC NexusForceCore)
 target_link_libraries(NexusForceTui PUBLIC NexusForceCore)
 
-# 单体动态库 / 静态库
+# simple share / static library
 add_library(NexusForce SHARED ${NEXUSFORCE_SHARED_OBJECTS})
 add_library(NexusForce::NexusForce ALIAS NexusForce)
 
@@ -367,36 +369,13 @@ if(WIN32)
     endforeach()
 endif()
 
-# 共享库的对象需要 PIC
+
 if(WIN32 OR UNIX)
     set_target_properties(${NEXUSFORCE_SHARED_OBJECT_TARGETS} PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif()
 
-function(nexusforce_link_all mode)
-    foreach(_lib IN LISTS NEXUSFORCE_LINK_TARGETS)
-        target_link_libraries(${_lib} ${mode} ${ARGN})
-    endforeach()
-endfunction()
-
-function(nexusforce_link_module module mode)
-    foreach(_lib IN LISTS NEXUSFORCE_MONOLITHIC_TARGETS)
-        target_link_libraries(${_lib} ${mode} ${ARGN})
-    endforeach()
-    target_link_libraries(NexusForce${module} ${mode} ${ARGN})
-    foreach(_obj IN ITEMS NexusForce${module}SharedObjects NexusForce${module}StaticObjects)
-        target_link_libraries(${_obj} PRIVATE ${ARGN})
-    endforeach()
-endfunction()
-
-function(nexusforce_link_both mode)
-    nexusforce_link_all(${mode} ${ARGN})
-endfunction()
-
-function(nexusforce_define_both mode)
-    foreach(_lib IN LISTS NEXUSFORCE_LIB_TARGETS)
-        target_compile_definitions(${_lib} ${mode} ${ARGN})
-    endforeach()
-endfunction()
+# include helper functions
+include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/NexusForceHelperFunctions.cmake)
 
 nexusforce_define_both(PUBLIC
         $<$<CONFIG:Debug>:NEFORCE_STATE_DEBUG>
@@ -427,7 +406,7 @@ if(NEXUSFORCE_USING_SQLCIPHER)
 endif()
 
 
-# 编译设置
+# compile settings
 if(WIN32 OR UNIX)
     set_target_properties(${NEXUSFORCE_LIB_TARGETS} PROPERTIES
             CXX_STANDARD ${CMAKE_CXX_STANDARD}
@@ -446,7 +425,8 @@ set_target_properties(NexusForce PROPERTIES FOLDER "src/shared")
 set_target_properties(NexusForceStatic PROPERTIES FOLDER "src/static")
 set_target_properties(${NEXUSFORCE_COMPONENT_TARGETS} PROPERTIES FOLDER "src/static/components")
 
-# 链接头文件
+
+# index header files
 foreach(_lib IN LISTS NEXUSFORCE_LIB_TARGETS)
     target_include_directories(${_lib}
             PUBLIC
@@ -457,7 +437,8 @@ foreach(_lib IN LISTS NEXUSFORCE_LIB_TARGETS)
     )
 endforeach()
 
-# 编译选项
+
+# compile options
 foreach(_lib IN LISTS NEXUSFORCE_LIB_TARGETS)
     nexusforce_compiler_options(${_lib})
 endforeach()
@@ -468,166 +449,13 @@ if(MSVC)
     endforeach()
 endif()
 
-# 链接系统库
-if(WIN32)
-    nexusforce_link_both(PUBLIC
-            bcrypt cfgmgr32 Crypt32 DbgHelp iphlpapi Psapi pdh powrprof
-            SetupAPI Shell32 synchronization Wbemuuid ws2_32 wsock32
-    )
-elseif(APPLE)
-    # macOS deprecates the unnamed POSIX semaphore API and libc++ turns the
-    # deprecation into an error under -Werror.
-    foreach(_lib IN LISTS NEXUSFORCE_LIB_TARGETS)
-        target_compile_options(${_lib} PRIVATE -Wno-deprecated-declarations)
-    endforeach()
-    # Installed dylibs must be relocatable; the build tree keeps its absolute
-    # install name so examples can run from the build directory.
-    set_target_properties(NexusForce PROPERTIES INSTALL_NAME_DIR "@rpath")
-    # libSystem already provides pthread, dl and the backtrace symbols; there
-    # is no separate libatomic or librt to link.
-    nexusforce_link_both(PUBLIC "-framework Security")
-elseif(UNIX)
-    if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
-        # FreeBSD's libc already provides the atomic builtins; there is no libatomic.
-        # backtrace() lives in libexecinfo, so consumers of the library need it as well.
-        nexusforce_link_both(PUBLIC pthread execinfo devstat)
-    else()
-        nexusforce_link_both(PUBLIC
-                atomic pthread
-        )
-    endif()
-else()
-    message(FATAL_ERROR "This system is NOT SUPPORTED!")
-endif()
+
+# link system libraries
+include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/NexusForceSystemLibraries.cmake)
 
 
-if(NEXUSFORCE_ENABLE_POSTGRESQL)
-    find_package(PostgreSQL QUIET)
-
-    if(TARGET PostgreSQL::PostgreSQL)
-        nexusforce_link_module(Db PRIVATE PostgreSQL::PostgreSQL)
-        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_POSTGRESQL NEFORCE_SUPPORT_DB)
-        set(NEXUSFORCE_POSTGRESQL_LINKED TRUE PARENT_SCOPE)
-        message(STATUS "PostgreSQL linked successfully")
-    else()
-        message(WARNING "PostgreSQL not found - related functionality will be disabled")
-    endif()
-else()
-    message(STATUS "PostgreSQL support disabled")
-endif()
-
-if(NEXUSFORCE_ENABLE_MYSQL)
-    find_package(unofficial-libmysql CONFIG QUIET)
-    if(TARGET unofficial::libmysql::libmysql)
-        nexusforce_link_module(Db PRIVATE unofficial::libmysql::libmysql)
-        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_MYSQL NEFORCE_SUPPORT_DB)
-        set(NEXUSFORCE_MYSQL_LINKED TRUE PARENT_SCOPE)
-        message(STATUS "MySQL linked successfully")
-    else()
-        message(WARNING "MySQL not found - related functionality will be disabled")
-    endif()
-else()
-    message(STATUS "MySQL support disabled")
-endif()
-
-if(NEXUSFORCE_ENABLE_SQLITE3)
-    if(WIN32 AND NEXUSFORCE_USING_SQLCIPHER)
-        find_package(sqlcipher CONFIG QUIET)
-        if(TARGET sqlcipher::sqlcipher)
-            nexusforce_link_module(Db PRIVATE sqlcipher::sqlcipher)
-            nexusforce_define_both(PUBLIC
-                NEFORCE_SUPPORT_SQLITE3 NEFORCE_SUPPORT_SQLCIPHER NEFORCE_SUPPORT_DB
-                SQLITE_HAS_CODEC SQLITE_TEMP_STORE=2)
-            set(NEXUSFORCE_SQLCIPHER_LINKED TRUE PARENT_SCOPE)
-            set(NEXUSFORCE_SQLITE_LINKED TRUE PARENT_SCOPE)
-            message(STATUS "SQLCipher linked successfully")
-        else()
-            message(WARNING "SQLCipher not found - falling back to SQLite3 without encryption")
-            find_package(unofficial-sqlite3 CONFIG QUIET)
-            if(TARGET unofficial::sqlite3::sqlite3)
-                nexusforce_link_module(Db PRIVATE unofficial::sqlite3::sqlite3)
-                nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_SQLITE3 NEFORCE_SUPPORT_DB)
-                set(NEXUSFORCE_SQLITE_LINKED TRUE PARENT_SCOPE)
-                message(STATUS "SQLite3 linked successfully")
-            else()
-                message(WARNING "SQLite3 not found - related functionality will be disabled")
-            endif()
-        endif()
-    else()
-        find_package(unofficial-sqlite3 CONFIG QUIET)
-        if(TARGET unofficial::sqlite3::sqlite3)
-            nexusforce_link_module(Db PRIVATE unofficial::sqlite3::sqlite3)
-            nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_SQLITE3 NEFORCE_SUPPORT_DB)
-            set(NEXUSFORCE_SQLITE_LINKED TRUE PARENT_SCOPE)
-            message(STATUS "SQLite3 linked successfully")
-        else()
-            message(WARNING "SQLite3 not found - related functionality will be disabled")
-        endif()
-    endif()
-else()
-    message(STATUS "SQLite3 support disabled")
-endif()
-
-if(NEXUSFORCE_ENABLE_REDIS)
-    find_package(hiredis CONFIG QUIET)
-    if(TARGET hiredis::hiredis)
-        nexusforce_link_module(Db PRIVATE hiredis::hiredis)
-        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_HIREDIS NEFORCE_SUPPORT_DB)
-        set(NEXUSFORCE_REDIS_LINKED TRUE PARENT_SCOPE)
-        message(STATUS "hiredis linked successfully")
-    else()
-        message(WARNING "hiredis not found - related functionality will be disabled")
-    endif()
-else()
-    message(STATUS "Redis support disabled")
-endif()
-
-if(NEXUSFORCE_ENABLE_ZLIB)
-    find_package(ZLIB QUIET)
-    if(TARGET ZLIB::ZLIB)
-        nexusforce_link_module(Compress PRIVATE ZLIB::ZLIB)
-        nexusforce_link_module(Tui PRIVATE ZLIB::ZLIB)
-        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_ZLIB)
-        set(NEXUSFORCE_ZLIB_LINKED TRUE PARENT_SCOPE)
-        message(STATUS "ZLIB linked successfully")
-    endif()
-else()
-    message(STATUS "zlib support disabled")
-endif()
-
-if(NEXUSFORCE_ENABLE_LZ4)
-    find_package(lz4 CONFIG QUIET)
-    if(TARGET lz4::lz4)
-        nexusforce_link_module(Compress PRIVATE lz4::lz4)
-        nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_LZ4)
-        set(NEXUSFORCE_LZ4_LINKED TRUE PARENT_SCOPE)
-        message(STATUS "lz4 linked successfully")
-    endif()
-else()
-    message(STATUS "lz4 support disabled")
-endif()
-
-
-find_package(OpenSSL REQUIRED)
-nexusforce_link_module(Network PRIVATE OpenSSL::SSL OpenSSL::Crypto)
-nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_OPENSSL)
-message(STATUS "OpenSSL linked successfully")
-
-if(NEXUSFORCE_ENABLE_ZSTD)
-    find_path(NEFORCE_ZSTD_INCLUDE_DIR zstd.h)
-    find_library(NEFORCE_ZSTD_LIBRARY zstd)
-    if (NEFORCE_ZSTD_INCLUDE_DIR AND NEFORCE_ZSTD_LIBRARY)
-        foreach(_lib IN LISTS NEXUSFORCE_LIB_TARGETS)
-            target_include_directories(${_lib} PRIVATE ${NEFORCE_ZSTD_INCLUDE_DIR})
-        endforeach()
-        nexusforce_link_module(Compress PRIVATE ${NEFORCE_ZSTD_LIBRARY})
-        nexusforce_define_both(PRIVATE NEFORCE_SUPPORT_ZSTD)
-        set(NEXUSFORCE_ZSTD_LINKED TRUE PARENT_SCOPE)
-        message(STATUS "zstd linked successfully")
-    endif()
-else()
-    message(STATUS "zstd support disabled")
-endif()
+# thirdparty relay
+include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/NexusForceThirdParty.cmake)
 
 
 if(NEXUSFORCE_ENABLE_LOCALE)
@@ -640,20 +468,6 @@ if(NEXUSFORCE_ENABLE_LOCALE)
         )
     endforeach()
     nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_LOCALE)
-
-    if(NEXUSFORCE_ENABLE_ICU)
-        find_package(ICU QUIET COMPONENTS uc i18n)
-        if(TARGET ICU::uc AND TARGET ICU::i18n)
-            nexusforce_link_module(Core PRIVATE ICU::uc ICU::i18n)
-            nexusforce_define_both(PUBLIC NEFORCE_SUPPORT_ICU)
-            set(NEXUSFORCE_ICU_LINKED TRUE PARENT_SCOPE)
-            message(STATUS "ICU linked successfully")
-        else()
-            message(WARNING "ICU not found - the locale component falls back to its built-in backend")
-        endif()
-    else()
-        message(STATUS "ICU support disabled - the locale component uses its built-in backend")
-    endif()
 else()
     message(STATUS "locale component disabled - its sources and the ICU probe are skipped")
 endif()
@@ -661,9 +475,8 @@ endif()
 message(STATUS "")
 
 
-# 全局分配器覆盖目标
-# 打开 NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE 只构建提供者，不会让消费者自动继承；
-# 需要整进程统一的模块必须显式链接 NexusForceMemoryPoolOverrideStatic。
+# global allocator override
+# note: explicitly link NexusForceMemoryPoolOverrideStatic if you need to be unified across the whole process
 if(NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE)
     add_library(NexusForceMemoryPoolOverride OBJECT ${CMAKE_CURRENT_SOURCE_DIR}/core/memory/new.cpp)
     target_link_libraries(NexusForceMemoryPoolOverride PUBLIC NexusForce::NexusForce)
@@ -680,7 +493,8 @@ if(NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE)
             DEBUG_POSTFIX "d")
 endif()
 
-# 安装库文件
+
+# install libraries
 install(TARGETS NexusForce NexusForceStatic ${NEXUSFORCE_COMPONENT_TARGETS}
         EXPORT NexusForceTargets
 

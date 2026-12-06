@@ -125,7 +125,7 @@ void lz4_compressor::stream_compressor::reset(const int level) {
     bytes_output_ = 0;
 }
 
-byte_vector lz4_compressor::stream_compressor::compress(const cbyte_view& data, const bool finish) {
+byte_vector lz4_compressor::stream_compressor::compress(const const_byte_view& data, const bool finish) {
     if (stream_ == nullptr) {
         NEFORCE_THROW_EXCEPTION(lz4_exception("Compressor not initialized"));
     }
@@ -173,7 +173,7 @@ byte_vector lz4_compressor::stream_compressor::compress(const cbyte_view& data, 
 }
 
 byte_vector lz4_compressor::stream_compressor::compress(const string_view data, const bool finish) {
-    return compress(cbyte_view(reinterpret_cast<const byte_t*>(data.data()), data.size()), finish);
+    return compress(const_byte_view(reinterpret_cast<const byte_t*>(data.data()), data.size()), finish);
 }
 
 byte_vector lz4_compressor::stream_compressor::finish() {

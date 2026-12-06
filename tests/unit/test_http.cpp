@@ -1,3 +1,4 @@
+#include <NeForce/core/container/buffer_chain.hpp>
 #include <NeForce/network/http/http_constants.hpp>
 #include <NeForce/network/http/http_session.hpp>
 #include <NeForce/network/http/http_server_message.hpp>

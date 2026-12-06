@@ -1,4 +1,5 @@
 #include <NeForce/network/http/http_server_message.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/util/url.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -49,21 +50,9 @@ namespace {
             if (i + 2 >= raw_path.size()) {
                 NEFORCE_THROW_EXCEPTION(http_exception("Invalid percent-encoding in request target"));
             }
-            const auto hex_value = [](const char c) -> int {
-                if (c >= '0' && c <= '9') {
-                    return c - '0';
-                }
-                if (c >= 'a' && c <= 'f') {
-                    return c - 'a' + 10;
-                }
-                if (c >= 'A' && c <= 'F') {
-                    return c - 'A' + 10;
-                }
-                return -1;
-            };
-            const int hi = hex_value(raw_path[i + 1]);
-            const int lo = hex_value(raw_path[i + 2]);
-            if (hi < 0 || lo < 0) {
+            const byte_t hi = hexadecimal::xdigit_value(raw_path[i + 1]);
+            const byte_t lo = hexadecimal::xdigit_value(raw_path[i + 2]);
+            if (hi == hexadecimal::invalid_xdigit || lo == hexadecimal::invalid_xdigit) {
                 NEFORCE_THROW_EXCEPTION(http_exception("Invalid percent-encoding in request target"));
             }
             const int decoded = (hi << 4) | lo;

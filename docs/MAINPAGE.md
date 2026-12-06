@@ -145,7 +145,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **`cancellation_slot`** - 可中断的协程 I/O
 - **`heap_timer`** - 最小堆定时器
 - **`stream`** - 完成契约接口，每次 `async_read_some` / `async_write_some` 恰好一次完成，`read_into` 支持注册缓冲零拷贝读
-- **`async_read()` / `async_write()`** - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 `dynamic_buffer` 重载
+- **`async_read()` / `async_write()`** - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 `byte_queue` 重载
 - **`thread_pool_executor`** - 将 `thread_pool::submit_task()` 适配为标准 executor 接口
 - **`generator`/`task`** - 协程原语和任务生成器
 - **`connection`/`signal`/`signal_base`** - 观察者模式的信号槽，`signal_base` 提供类型擦除基类支持反射驱动的动态连接
@@ -164,7 +164,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **`flat_hashtable`** - SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测
 - **`bloom_filter`** - 概率性数据结构
 - **`lru_cache`/`ttl_cache`** - 基于最近最少使用/过期时间的缓存策略
-- **`buffer_chain`** - 零拷贝链式缓冲区，支持 writev 聚合输出
+- **`byte_queue`** - 可增长字节队列，偏移消费、commit 校验与 `max_size`
 - **`sparse_vector`** - 基于排序扁平数组的关联容器，O(log n) 二分查找，O(1) 缓存友好迭代
 - **`bitmap`/`bitset`** - 高效位操作容器
 
@@ -212,7 +212,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **`dns_resolver`** - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API
 - **`reactor`** - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型
 - **`async_filter`** - 异步 pre/post 过滤链框架
-- **`byte_cursor`** - 无拷贝字节级协议解析游标，带边界检查与位级缓冲
+- **`byte_reader`** - 无拷贝字节级协议解析游标，带边界检查与位级缓冲
 - **`load_balancer`** - 连接池 + 轮询负载均衡
 - **FTP** - FTP 服务器与客户端
 - **ICMP/SMTP** - ICMP 和 SMTP 协议操作

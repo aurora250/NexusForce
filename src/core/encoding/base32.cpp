@@ -31,7 +31,7 @@ namespace {
         return -1;
     }
 
-    string base32_encode_impl(const cbyte_view data, const string_view alphabet) {
+    string base32_encode_impl(const const_byte_view data, const string_view alphabet) {
         if (data.empty()) {
             return {};
         }
@@ -151,11 +151,11 @@ namespace {
 } // namespace
 
 
-string base32::encode(const cbyte_view data) { return base32_encode_impl(data, BASE32_ALPHABET); }
+string base32::encode(const const_byte_view data) { return base32_encode_impl(data, BASE32_ALPHABET); }
 
 byte_vector base32::decode(const string_view data) { return base32_decode_impl(data, false); }
 
-string base32::encode_hex(const cbyte_view data) { return base32_encode_impl(data, BASE32HEX_ALPHABET); }
+string base32::encode_hex(const const_byte_view data) { return base32_encode_impl(data, BASE32HEX_ALPHABET); }
 
 byte_vector base32::decode_hex(const string_view data) { return base32_decode_impl(data, true); }
 

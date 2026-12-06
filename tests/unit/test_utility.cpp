@@ -2102,6 +2102,92 @@ TEST(HexadecimalTest, PackageValueAccess) {
     EXPECT_EQ(h.value(), 42);
 }
 
+TEST(HexadecimalBytesTest, HexCharLowerAndUpper) {
+    EXPECT_EQ(hex_char(0), '0');
+    EXPECT_EQ(hex_char(9), '9');
+    EXPECT_EQ(hex_char(10), 'a');
+    EXPECT_EQ(hex_char(15), 'f');
+    EXPECT_EQ(hex_char(10, hex_case::upper), 'A');
+    EXPECT_EQ(hex_char(15, hex_case::upper), 'F');
+    EXPECT_EQ(hex_char(0x1A), 'a');
+}
+
+TEST(HexadecimalBytesTest, EncodeBytesLower) {
+    byte_vector data;
+    data.push_back(0x00);
+    data.push_back(0x0F);
+    data.push_back(0xA5);
+    data.push_back(0xFF);
+    EXPECT_EQ(to_hex(data), "000fa5ff");
+    EXPECT_EQ(to_hex(data, hex_case::upper), "000FA5FF");
+}
+
+TEST(HexadecimalBytesTest, EncodeEmpty) {
+    byte_vector data;
+    EXPECT_EQ(to_hex(data), "");
+    EXPECT_EQ(to_hex(data, hex_case::upper), "");
+}
+
+TEST(HexadecimalBytesTest, EncodeRawBuffer) {
+    const byte_t data[] = {0xDE, 0xAD, 0xBE, 0xEF};
+    EXPECT_EQ(to_hex(data, 4), "deadbeef");
+    EXPECT_EQ(to_hex(data, 4, hex_case::upper), "DEADBEEF");
+}
+
+TEST(HexadecimalBytesTest, AppendBytes) {
+    byte_vector data;
+    data.push_back(0x12);
+    data.push_back(0x34);
+    string result = "0x";
+    append_hex(result, data);
+    EXPECT_EQ(result, "0x1234");
+    append_hex(result, data, hex_case::upper);
+    EXPECT_EQ(result, "0x12341234");
+}
+
+TEST(HexadecimalBytesTest, DecodeLowerAndUpper) {
+    auto lower = from_hex("00ffa5");
+    ASSERT_TRUE(lower);
+    EXPECT_EQ(lower->size(), 3U);
+    EXPECT_EQ((*lower)[0], 0x00);
+    EXPECT_EQ((*lower)[1], 0xFF);
+    EXPECT_EQ((*lower)[2], 0xA5);
+
+    auto upper = from_hex("DEADBEEF");
+    ASSERT_TRUE(upper);
+    EXPECT_EQ(upper->size(), 4U);
+    EXPECT_EQ((*upper)[0], 0xDE);
+    EXPECT_EQ((*upper)[3], 0xEF);
+}
+
+TEST(HexadecimalBytesTest, DecodeEmpty) {
+    auto decoded = from_hex("");
+    ASSERT_TRUE(decoded);
+    EXPECT_TRUE(decoded->empty());
+}
+
+TEST(HexadecimalBytesTest, DecodeOddLengthFails) {
+    EXPECT_FALSE(from_hex("abc"));
+    byte_vector out;
+    out.push_back(0x55);
+    EXPECT_FALSE(from_hex("abc", out));
+    EXPECT_EQ(out.size(), 1U);
+    EXPECT_EQ(out[0], 0x55);
+}
+
+TEST(HexadecimalBytesTest, DecodeInvalidCharacterFails) {
+    EXPECT_FALSE(from_hex("0g"));
+    EXPECT_FALSE(from_hex(" 0"));
+}
+
+TEST(HexadecimalBytesTest, DecodeIntoVector) {
+    byte_vector out;
+    ASSERT_TRUE(from_hex("0102", out));
+    EXPECT_EQ(out.size(), 2U);
+    EXPECT_EQ(out[0], 0x01);
+    EXPECT_EQ(out[1], 0x02);
+}
+
 TEST(ByteSizeTest, DefaultConstructor_ZeroBytes) {
     byte_size bs;
     EXPECT_EQ(bs.bytes(), 0ULL);

@@ -29,23 +29,23 @@ namespace {
 } // namespace
 
 static void bm_sha256(benchmark::State& state) {
-    run_hash(state, [](const cbyte_view data) { return SHA256::hash(data); });
+    run_hash(state, [](const const_byte_view data) { return SHA256::hash(data); });
 }
 
 static void bm_sha512(benchmark::State& state) {
-    run_hash(state, [](const cbyte_view data) { return SHA512::hash(data); });
+    run_hash(state, [](const const_byte_view data) { return SHA512::hash(data); });
 }
 
 static void bm_blake2b(benchmark::State& state) {
-    run_hash(state, [](const cbyte_view data) { return BLAKE2b::hash(data); });
+    run_hash(state, [](const const_byte_view data) { return BLAKE2b::hash(data); });
 }
 
 static void bm_blake2s(benchmark::State& state) {
-    run_hash(state, [](const cbyte_view data) { return BLAKE2s::hash(data); });
+    run_hash(state, [](const const_byte_view data) { return BLAKE2s::hash(data); });
 }
 
 static void bm_blake3(benchmark::State& state) {
-    run_hash(state, [](const cbyte_view data) { return BLAKE3::hash(data); });
+    run_hash(state, [](const const_byte_view data) { return BLAKE3::hash(data); });
 }
 
 static void bm_base32_encode(benchmark::State& state) {
