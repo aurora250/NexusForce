@@ -2,6 +2,9 @@
 #include <NeForce/core/exception/system_exception.hpp>
 #include <NeForce/core/exception/terminate.hpp>
 #include <NeForce/core/memory/memory.hpp>
+#ifdef NEFORCE_PLATFORM_WINDOWS
+#    include <winnt.h>
+#endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_FIBER__
 
@@ -19,7 +22,7 @@ namespace {
         const uintptr_t top = align_down(reinterpret_cast<uintptr_t>(block.base) + block.size, 16);
 #if defined(NEFORCE_ARCH_X86_64)
 #    ifdef NEFORCE_PLATFORM_WINDOWS
-        const uintptr_t sp = top - 0x138;
+        const uintptr_t sp = top - 0x140;
         memory_zero(reinterpret_cast<void*>(sp), 0x138);
         *reinterpret_cast<uint32_t*>(sp + 0xE0) = 0x1F80;
         *reinterpret_cast<uint16_t*>(sp + 0xE4) = 0x037F;
@@ -66,6 +69,24 @@ context*& context::local_context() noexcept {
 #endif
     return current;
 }
+
+#ifdef NEFORCE_PLATFORM_WINDOWS
+
+context::stack_limits context::enter_stack_limits() noexcept {
+    auto* const tib = reinterpret_cast<::NT_TIB*>(::NtCurrentTeb());
+    const stack_limits saved{tib->StackBase, tib->StackLimit};
+    tib->StackBase = static_cast<char*>(stack_.base) + stack_.size;
+    tib->StackLimit = stack_.base;
+    return saved;
+}
+
+void context::leave_stack_limits(const stack_limits saved) noexcept {
+    auto* const tib = reinterpret_cast<::NT_TIB*>(::NtCurrentTeb());
+    tib->StackBase = saved.base;
+    tib->StackLimit = saved.limit;
+}
+
+#endif
 
 context::context(context&& other) noexcept :
 record_(other.record_),

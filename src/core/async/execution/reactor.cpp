@@ -1,4 +1,11 @@
 #include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/async/execution/heap_timer.hpp>
+#include <NeForce/core/container/flat_unordered_map.hpp>
+#include <NeForce/core/container/lock_free_queue.hpp>
+#include <NeForce/core/container/vector.hpp>
+#include <NeForce/core/memory/shared_ptr.hpp>
+#include <NeForce/core/memory/unique_ptr.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <NeForce/core/system/io_queue.hpp>
 #endif
@@ -71,9 +78,96 @@ namespace {
 } // namespace
 
 
-struct reactor::monitor {
+struct reactor::impl {
+    struct monitor;
+#ifdef NEFORCE_PLATFORM_LINUX
+    struct completion_state;
+    struct completion_awaiter;
+#endif
+    struct buffer_pool_state;
+
+    struct fd_info {
+        native_socket_type fd;
+        epoll_event events;
+        fd_callback callback;
+    };
+
+    using file_completion_callback = function<void(error_code, size_t, void*)>;
+
+    reactor* owner_{nullptr};
+    atomic<int> running_{0};
+    atomic<bool> stopped_{false};
+    backend kind_{backend::readiness};
+    size_t batch_{64};
+    size_t buffer_pool_size_{0};
+    atomic<size_t> outstanding_work_{0};
+    atomic<size_t> registered_fds_{0};
+
+    flat_unordered_map<native_socket_type, fd_info> fd_map_;
+    mutable mutex fd_mutex_;
+    heap_timer timers_;
+    flat_unordered_map<uint64_t, function<void()>> timer_callbacks_;
+
+    mutable mutex timer_mutex_;
+    lock_free_queue<function<void()>> external_queue_;
+    atomic<size_t> external_queue_count_{0};
+
+    unique_ptr<monitor> monitor_;
+    unique_ptr<buffer_pool_state> buffer_pool_;
+
+#ifdef NEFORCE_PLATFORM_LINUX
+    unique_ptr<io_queue> completion_queue_;
+    bool registered_buffers_{false};
+#endif
+
+    vector<thread> pool_threads_;
+    mutex pool_mutex_;
+
+    impl(reactor* owner, const options& opts);
+    ~impl();
+
+    uint64_t next_timer_deadline();
+    bool fire_expired_timer();
+    void process_timers(size_t max_count = numeric_traits<size_t>::max());
+    size_t schedule_timer(uint64_t delay_ms, function<void()> handler);
+    bool cancel_timer(size_t timer_id);
+    size_t drain_handlers(size_t max_count = 256);
+    bool running_in_this_thread() const noexcept;
+    void post(function<void()> handler);
+    void dispatch(function<void()> handler);
+    void work_started() noexcept;
+    void work_finished() noexcept;
+    bool has_outstanding_work() const noexcept;
+    bool has_pending_work() const noexcept;
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    reactor* owner_ = nullptr;
+    void* iocp_handle() const noexcept;
+    void register_file_completion(native_socket_type key, file_completion_callback callback);
+    void unregister_file_completion(native_socket_type key) noexcept;
+#endif
+#ifdef NEFORCE_PLATFORM_LINUX
+    void start_completion_backend();
+    void drain_completions();
+    bool submit_completion(const io_request& request, const shared_ptr<completion_state>& state);
+#endif
+    size_t completion_pending() const noexcept;
+    bool has_registered_buffers() const noexcept;
+    bool acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept;
+    void release_buffer(uint32_t index);
+    void add_fd(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered = true);
+    void mod_fd(native_socket_type fd, epoll_event events, bool edge_triggered = true);
+    void remove_fd(native_socket_type fd);
+    void wake() noexcept;
+    size_t run();
+    size_t run_one(int timeout_ms);
+    size_t poll();
+    size_t drain();
+    void run_pool(size_t n);
+    void stop();
+};
+
+struct reactor::impl::monitor {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    impl* owner_ = nullptr;
     native_handle_type iocp_handle_ = nullptr;
     native_handle_type wake_event_ = nullptr;
     thread monitor_thread_;
@@ -151,7 +245,7 @@ struct reactor::monitor {
 };
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-void reactor::monitor::monitor_loop() {
+void reactor::impl::monitor::monitor_loop() {
     while (monitor_running_) {
         unique_lock<mutex> lk(owner_->fd_mutex_);
 
@@ -200,7 +294,7 @@ void reactor::monitor::monitor_loop() {
 }
 #endif
 
-uint64_t reactor::next_timer_deadline() {
+uint64_t reactor::impl::next_timer_deadline() {
     steady_clock::time_point deadline;
     if (!timers_.next_deadline(deadline)) {
         return numeric_traits<uint64_t>::max();
@@ -208,7 +302,7 @@ uint64_t reactor::next_timer_deadline() {
     return static_cast<uint64_t>(time_cast<milliseconds>(deadline.since_epoch()).count());
 }
 
-bool reactor::fire_expired_timer() {
+bool reactor::impl::fire_expired_timer() {
     // The lock-free hint keeps the common "no timer due" case out of the heap lock.
     const int64_t hint = timers_.next_deadline_ns();
     if (hint == 0 || hint > steady_clock::now().since_epoch().count()) {
@@ -235,14 +329,14 @@ bool reactor::fire_expired_timer() {
     return true;
 }
 
-void reactor::process_timers(const size_t max_count) {
+void reactor::impl::process_timers(const size_t max_count) {
     size_t count = 0;
     while (count < max_count && fire_expired_timer()) {
         ++count;
     }
 }
 
-size_t reactor::schedule_timer(const uint64_t delay_ms, function<void()> handler) {
+size_t reactor::impl::schedule_timer(const uint64_t delay_ms, function<void()> handler) {
     const auto deadline = steady_clock::now() + milliseconds(delay_ms);
     size_t id = 0;
     {
@@ -255,7 +349,7 @@ size_t reactor::schedule_timer(const uint64_t delay_ms, function<void()> handler
     return id;
 }
 
-bool reactor::cancel_timer(const size_t timer_id) {
+bool reactor::impl::cancel_timer(const size_t timer_id) {
     const auto token = static_cast<heap_timer::token>(timer_id);
     const bool cancelled = timers_.cancel(token);
     if (cancelled) {
@@ -265,7 +359,7 @@ bool reactor::cancel_timer(const size_t timer_id) {
     return cancelled;
 }
 
-size_t reactor::drain_handlers(const size_t max_count) {
+size_t reactor::impl::drain_handlers(const size_t max_count) {
     size_t count = 0;
     for (size_t i = 0; i < max_count; ++i) {
         auto handler = external_queue_.try_pop();
@@ -280,16 +374,16 @@ size_t reactor::drain_handlers(const size_t max_count) {
     return count;
 }
 
-bool reactor::running_in_this_thread() const noexcept { return current_reactor == this; }
+bool reactor::impl::running_in_this_thread() const noexcept { return current_reactor == owner_; }
 
-void reactor::post(function<void()> handler) {
+void reactor::impl::post(function<void()> handler) {
     outstanding_work_.fetch_add(1, memory_order_relaxed);
     external_queue_.push(move(handler));
     external_queue_count_.fetch_add(1, memory_order_relaxed);
     wake();
 }
 
-void reactor::dispatch(function<void()> handler) {
+void reactor::impl::dispatch(function<void()> handler) {
     if (running_.load(memory_order_acquire) != 0) {
         post(move(handler));
     } else {
@@ -297,11 +391,11 @@ void reactor::dispatch(function<void()> handler) {
     }
 }
 
-void reactor::work_started() noexcept { outstanding_work_.fetch_add(1, memory_order_relaxed); }
+void reactor::impl::work_started() noexcept { outstanding_work_.fetch_add(1, memory_order_relaxed); }
 
-void reactor::work_finished() noexcept { outstanding_work_.fetch_sub(1, memory_order_relaxed); }
+void reactor::impl::work_finished() noexcept { outstanding_work_.fetch_sub(1, memory_order_relaxed); }
 
-bool reactor::has_outstanding_work() const noexcept {
+bool reactor::impl::has_outstanding_work() const noexcept {
     if (outstanding_work_.load(memory_order_acquire) != 0) {
         return true;
     }
@@ -311,7 +405,7 @@ bool reactor::has_outstanding_work() const noexcept {
     return !timers_.empty();
 }
 
-bool reactor::has_pending_work() const noexcept {
+bool reactor::impl::has_pending_work() const noexcept {
     if (has_outstanding_work()) {
         return true;
     }
@@ -319,13 +413,13 @@ bool reactor::has_pending_work() const noexcept {
 }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-void* reactor::iocp_handle() const noexcept { return monitor_ ? monitor_->iocp_handle_ : nullptr; }
+void* reactor::impl::iocp_handle() const noexcept { return monitor_ ? monitor_->iocp_handle_ : nullptr; }
 
-void reactor::register_file_completion(native_socket_type key, file_completion_callback callback) {
+void reactor::impl::register_file_completion(native_socket_type key, file_completion_callback callback) {
     monitor_->register_file_completion(key, move(callback));
 }
 
-void reactor::unregister_file_completion(native_socket_type key) noexcept {
+void reactor::impl::unregister_file_completion(native_socket_type key) noexcept {
     if (monitor_) {
         monitor_->unregister_file_completion(key);
     }
@@ -333,7 +427,7 @@ void reactor::unregister_file_completion(native_socket_type key) noexcept {
 #endif
 
 #ifdef NEFORCE_PLATFORM_LINUX
-struct reactor::completion_state {
+struct reactor::impl::completion_state {
     coroutine_handle<> continuation;
     atomic<int> phase{0}; ///< 0 等待，1 已挂起，2 已完成，3 已放弃
     error_code error;
@@ -370,8 +464,8 @@ struct reactor::completion_state {
     }
 };
 
-struct reactor::completion_awaiter {
-    reactor* ctx{nullptr};
+struct reactor::impl::completion_awaiter {
+    impl* ctx{nullptr};
     io_request request;
     cancellation_slot slot;
     shared_ptr<completion_state> state;
@@ -424,7 +518,7 @@ struct reactor::completion_awaiter {
 };
 #endif
 
-struct reactor::buffer_pool_state {
+struct reactor::impl::buffer_pool_state {
     struct slot {
         vector<char> storage;
     };
@@ -445,13 +539,11 @@ struct reactor::buffer_pool_state {
     }
 };
 
-reactor::reactor() :
-reactor(options{}) {}
-
-reactor::reactor(const options& opts) :
-monitor_(make_unique<monitor>()),
+reactor::impl::impl(reactor* owner, const options& opts) :
+owner_(owner),
 batch_(opts.batch),
-buffer_pool_size_(opts.buffer_pool_size) {
+buffer_pool_size_(opts.buffer_pool_size),
+monitor_(make_unique<monitor>()) {
     kind_ = opts.kind;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     monitor_->owner_ = this;
@@ -498,7 +590,7 @@ buffer_pool_size_(opts.buffer_pool_size) {
     }
 }
 
-reactor::~reactor() {
+reactor::impl::~impl() {
 #ifdef NEFORCE_PLATFORM_LINUX
     if (completion_queue_ != nullptr) {
         try {
@@ -519,7 +611,7 @@ reactor::~reactor() {
 }
 
 #ifdef NEFORCE_PLATFORM_LINUX
-void reactor::start_completion_backend() {
+void reactor::impl::start_completion_backend() {
     if (!io_queue::available()) {
         kind_ = backend::readiness;
         return;
@@ -549,7 +641,7 @@ void reactor::start_completion_backend() {
     }
 }
 
-void reactor::drain_completions() {
+void reactor::impl::drain_completions() {
     if (completion_queue_ == nullptr) {
         return;
     }
@@ -559,7 +651,7 @@ void reactor::drain_completions() {
     }
 }
 
-bool reactor::submit_completion(const io_request& request, const shared_ptr<completion_state>& state) {
+bool reactor::impl::submit_completion(const io_request& request, const shared_ptr<completion_state>& state) {
     if (completion_queue_ == nullptr || !completion_queue_->is_open()) {
         return false;
     }
@@ -596,7 +688,7 @@ bool reactor::submit_completion(const io_request& request, const shared_ptr<comp
 }
 #endif
 
-size_t reactor::completion_pending() const noexcept {
+size_t reactor::impl::completion_pending() const noexcept {
 #ifdef NEFORCE_PLATFORM_LINUX
     return completion_queue_ != nullptr ? completion_queue_->pending() : 0;
 #else
@@ -604,7 +696,7 @@ size_t reactor::completion_pending() const noexcept {
 #endif
 }
 
-bool reactor::has_registered_buffers() const noexcept {
+bool reactor::impl::has_registered_buffers() const noexcept {
 #ifdef NEFORCE_PLATFORM_LINUX
     return registered_buffers_;
 #else
@@ -612,7 +704,7 @@ bool reactor::has_registered_buffers() const noexcept {
 #endif
 }
 
-bool reactor::acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept {
+bool reactor::impl::acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept {
     if (buffer_pool_ == nullptr) {
         return false;
     }
@@ -628,7 +720,7 @@ bool reactor::acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcep
     return true;
 }
 
-void reactor::release_buffer(const uint32_t index) {
+void reactor::impl::release_buffer(const uint32_t index) {
     if (buffer_pool_ == nullptr || index >= buffer_pool_->slots.size()) {
         return;
     }
@@ -636,7 +728,7 @@ void reactor::release_buffer(const uint32_t index) {
     buffer_pool_->free_indices.push_back(index);
 }
 
-void reactor::add_fd(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered) {
+void reactor::impl::add_fd(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered) {
 #ifdef NEFORCE_PLATFORM_LINUX
     ::epoll_event ev{};
     ev.events = static_cast<uint32_t>(events | (edge_triggered ? epoll_event::et : epoll_event::none));
@@ -711,7 +803,7 @@ void reactor::add_fd(native_socket_type fd, epoll_event events, fd_callback cb, 
 #endif
 }
 
-void reactor::mod_fd(native_socket_type fd, epoll_event events, bool edge_triggered) {
+void reactor::impl::mod_fd(native_socket_type fd, epoll_event events, bool edge_triggered) {
     lock<mutex> lk(fd_mutex_);
 
     const auto it = fd_map_.find(fd);
@@ -735,7 +827,7 @@ void reactor::mod_fd(native_socket_type fd, epoll_event events, bool edge_trigge
 #endif
 }
 
-void reactor::remove_fd(native_socket_type fd) {
+void reactor::impl::remove_fd(native_socket_type fd) {
 #ifdef NEFORCE_PLATFORM_LINUX
     lock<mutex> lk(fd_mutex_);
     if (fd_map_.contains(fd)) {
@@ -776,7 +868,7 @@ void reactor::remove_fd(native_socket_type fd) {
 #endif
 }
 
-void reactor::wake() noexcept {
+void reactor::impl::wake() noexcept {
 #ifdef NEFORCE_PLATFORM_LINUX
     constexpr uint64_t val = 1;
     ::write(monitor_->wake_fd_, &val, sizeof(val));
@@ -788,8 +880,8 @@ void reactor::wake() noexcept {
 #endif
 }
 
-size_t reactor::run() {
-    reactor_scope scope{this};
+size_t reactor::impl::run() {
+    reactor_scope scope{owner_};
     running_.fetch_add(1, memory_order_relaxed);
     size_t total = 0;
 
@@ -865,8 +957,8 @@ size_t reactor::run() {
     return total;
 }
 
-size_t reactor::run_one(int timeout_ms) {
-    reactor_scope scope{this};
+size_t reactor::impl::run_one(int timeout_ms) {
+    reactor_scope scope{owner_};
     // wait up to timeout_ms for ONE ready handler.
 #ifdef NEFORCE_PLATFORM_WINDOWS
     // Ensure monitor thread is running to translate WSA events -> IOCP completions.
@@ -1071,7 +1163,7 @@ size_t reactor::run_one(int timeout_ms) {
     }
 }
 
-size_t reactor::poll() {
+size_t reactor::impl::poll() {
     size_t total = 0;
     size_t n = 0;
     do {
@@ -1081,7 +1173,7 @@ size_t reactor::poll() {
     return total;
 }
 
-size_t reactor::drain() {
+size_t reactor::impl::drain() {
     // Enter the stopped state first:
     // no iteration of run() may start a new fd wait while the queues below are being emptied.
     stopped_.store(true, memory_order_release);
@@ -1100,7 +1192,7 @@ size_t reactor::drain() {
     }
 }
 
-void reactor::run_pool(const size_t n) {
+void reactor::impl::run_pool(const size_t n) {
     {
         lock<mutex> lk(pool_mutex_);
         for (size_t i = 0; i < n; ++i) {
@@ -1116,7 +1208,7 @@ void reactor::run_pool(const size_t n) {
     }
 }
 
-void reactor::stop() {
+void reactor::impl::stop() {
     if (stopped_.load(memory_order_acquire)) {
         return;
     }
@@ -1145,8 +1237,6 @@ reactor::executor reactor::get_executor() noexcept { return executor(*this); }
 
 #ifdef NEFORCE_STANDARD_20
 namespace {
-    // TODO: using socket_base instead.
-
     error_code socket_error() noexcept {
 #    ifdef NEFORCE_PLATFORM_WINDOWS
         return error_code(::WSAGetLastError(), system_category());
@@ -1313,7 +1403,6 @@ namespace {
     };
 } // namespace
 
-
 task<result<io_event>> reactor::async_wait(const native_socket_type handle, const io_event interest,
                                            cancellation_slot slot) {
     co_return co_await reactor_wait_awaiter{this, handle, interest, move(slot)};
@@ -1321,11 +1410,11 @@ task<result<io_event>> reactor::async_wait(const native_socket_type handle, cons
 
 task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot slot) {
 #    ifdef NEFORCE_PLATFORM_LINUX
-    if (kind_ == backend::completion && completion_queue_ != nullptr) {
+    if (impl_->kind_ == backend::completion && impl_->completion_queue_ != nullptr) {
         if ((request.type == io_request::kind::read || request.type == io_request::kind::write) && request.size == 0) {
             co_return 0;
         }
-        co_return co_await completion_awaiter{this, request, move(slot)};
+        co_return co_await completion_awaiter{impl_.get(), request, move(slot)};
     }
 #    endif
     switch (request.type) {
@@ -1371,6 +1460,84 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
     }
     co_return unexpected(make_error_code(errc::invalid_argument));
 }
+#endif
+
+reactor::reactor() :
+impl_(make_unique<impl>(this, options{})) {}
+
+reactor::reactor(const options& opts) :
+impl_(make_unique<impl>(this, opts)) {}
+
+reactor::~reactor() = default;
+
+reactor::backend reactor::kind() const noexcept { return impl_->kind_; }
+
+size_t reactor::batch() const noexcept { return impl_->batch_; }
+
+size_t reactor::buffer_pool_size() const noexcept { return impl_->buffer_pool_size_; }
+
+bool reactor::stopped() const noexcept { return impl_->stopped_.load(memory_order_acquire); }
+
+void reactor::restart() { impl_->stopped_.store(false, memory_order_release); }
+
+size_t reactor::completion_pending() const noexcept { return impl_->completion_pending(); }
+
+bool reactor::has_registered_buffers() const noexcept { return impl_->has_registered_buffers(); }
+
+bool reactor::running_in_this_thread() const noexcept { return impl_->running_in_this_thread(); }
+
+void reactor::post(function<void()> handler) { impl_->post(move(handler)); }
+
+void reactor::dispatch(function<void()> handler) { impl_->dispatch(move(handler)); }
+
+void reactor::work_started() noexcept { impl_->work_started(); }
+
+void reactor::work_finished() noexcept { impl_->work_finished(); }
+
+size_t reactor::run() { return impl_->run(); }
+
+void reactor::run_pool(const size_t n) { impl_->run_pool(n); }
+
+size_t reactor::run_one(const int timeout_ms) { return impl_->run_one(timeout_ms); }
+
+size_t reactor::poll() { return impl_->poll(); }
+
+void reactor::stop() { impl_->stop(); }
+
+size_t reactor::drain() { return impl_->drain(); }
+
+size_t reactor::schedule_timer(const uint64_t delay_ms, function<void()> handler) {
+    return impl_->schedule_timer(delay_ms, move(handler));
+}
+
+bool reactor::cancel_timer(const size_t timer_id) { return impl_->cancel_timer(timer_id); }
+
+void reactor::add_fd(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered) {
+    impl_->add_fd(fd, events, move(cb), edge_triggered);
+}
+
+void reactor::mod_fd(native_socket_type fd, epoll_event events, bool edge_triggered) {
+    impl_->mod_fd(fd, events, edge_triggered);
+}
+
+void reactor::remove_fd(native_socket_type fd) { impl_->remove_fd(fd); }
+
+bool reactor::acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept {
+    return impl_->acquire_buffer(index, data, size);
+}
+
+void reactor::release_buffer(const uint32_t index) { impl_->release_buffer(index); }
+
+#ifdef NEFORCE_PLATFORM_WINDOWS
+
+void* reactor::iocp_handle() const noexcept { return impl_->iocp_handle(); }
+
+void reactor::register_file_completion(native_socket_type key, file_completion_callback callback) {
+    impl_->register_file_completion(key, move(callback));
+}
+
+void reactor::unregister_file_completion(native_socket_type key) noexcept { impl_->unregister_file_completion(key); }
+
 #endif
 
 NEFORCE_END_NAMESPACE__

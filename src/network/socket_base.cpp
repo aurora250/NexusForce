@@ -9,6 +9,7 @@
 #    include <cerrno>
 #    include <fcntl.h>
 #    include <netinet/tcp.h>
+#    include <sys/socket.h>
 #    include <unistd.h>
 #endif
 #ifdef NEFORCE_PLATFORM_LINUX

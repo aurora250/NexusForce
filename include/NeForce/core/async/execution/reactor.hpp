@@ -17,20 +17,13 @@
  */
 
 #include "NeForce/core/async/coroutine/task.hpp"
-#include "NeForce/core/async/execution/heap_timer.hpp"
 #include "NeForce/core/async/execution/work_guard.hpp"
-#include "NeForce/core/memory/unique_ptr.hpp"
-#include "NeForce/core/container/flat_unordered_map.hpp"
-#include "NeForce/core/container/lock_free_queue.hpp"
-#include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/exception/error_code.hpp"
 #include "NeForce/core/functional/function.hpp"
-#include "NeForce/core/memory/shared_ptr.hpp"
-#include "NeForce/core/sync/mutex.hpp"
+#include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/core/time/clocks.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
-class io_queue;
 class registered_buffer;
 
 
@@ -180,19 +173,19 @@ public:
      * @brief 查询后端类型
      * @return 后端类型
      */
-    NEFORCE_NODISCARD backend kind() const noexcept { return kind_; }
+    NEFORCE_NODISCARD backend kind() const noexcept;
 
     /**
      * @brief 单轮最多处理的事件数
      * @return 批量上限
      */
-    NEFORCE_NODISCARD size_t batch() const noexcept { return batch_; }
+    NEFORCE_NODISCARD size_t batch() const noexcept;
 
     /**
      * @brief 注册缓冲槽数量
      * @return 缓冲槽数量
      */
-    NEFORCE_NODISCARD size_t buffer_pool_size() const noexcept { return buffer_pool_size_; }
+    NEFORCE_NODISCARD size_t buffer_pool_size() const noexcept;
 
     /**
      * @brief 查询 completion 后端尚未收割的操作数
@@ -284,12 +277,12 @@ public:
     /**
      * @brief 检查是否已停止
      */
-    bool stopped() const noexcept { return stopped_.load(memory_order_acquire); }
+    NEFORCE_NODISCARD bool stopped() const noexcept;
 
     /**
      * @brief 重置停止标志，允许再次 run()
      */
-    void restart() { stopped_.store(false, memory_order_release); }
+    void restart();
 
     /**
      * @brief 排空已排队的工作后停止
@@ -359,82 +352,24 @@ public:
 #endif
 
 private:
-    // TODO: using pimpl for reactor
-
     friend class file_async;
+
+    struct impl;
+    unique_ptr<impl> impl_;
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
     using file_completion_callback = function<void(error_code, size_t, void*)>;
+
     NEFORCE_NODISCARD void* iocp_handle() const noexcept;
     void register_file_completion(uintptr_t key, file_completion_callback callback);
     void unregister_file_completion(uintptr_t key) noexcept;
 #endif
-#ifdef NEFORCE_PLATFORM_LINUX
-    struct completion_awaiter;
-    struct completion_state;
-#endif
-
-    /**
-     * @brief fd 注册信息
-     */
-    struct fd_info {
-        native_socket_type fd;
-        epoll_event events;
-        fd_callback callback;
-    };
-
-    atomic<int> running_{0};             ///< 正在运行的线程数
-    atomic<bool> stopped_{false};        ///< 停止标志
-    backend kind_{backend::readiness};   ///< 后端类型
-    size_t batch_{64};                   ///< 单轮事件上限
-    size_t buffer_pool_size_{0};         ///< 注册缓冲槽数量
-    atomic<size_t> outstanding_work_{0}; ///< 待处理工作数
-    atomic<size_t> registered_fds_{0};   ///<  add_fd() 注册的 fd 数量
-
-    flat_unordered_map<native_socket_type, fd_info> fd_map_;         ///< fd 到注册信息映射
-    mutable mutex fd_mutex_;                                         ///< fd_map_ 锁
-    heap_timer timers_;                                              ///< 定时器最小堆
-    flat_unordered_map<uint64_t, function<void()>> timer_callbacks_; ///< 定时器 ID 到回调
-
-    mutable mutex timer_mutex_;                        ///< timer_callbacks_ 锁
-    lock_free_queue<function<void()>> external_queue_; ///< 跨线程 post 的 handler 队列
-    atomic<size_t> external_queue_count_{0};           ///< post 计数器
-
-    struct monitor;
-    unique_ptr<monitor> monitor_; ///< 事件监控
-
-    struct buffer_pool_state;
-    unique_ptr<buffer_pool_state> buffer_pool_; ///< 注册缓冲槽池
-
-#ifdef NEFORCE_PLATFORM_LINUX
-    unique_ptr<io_queue> completion_queue_; ///< completion 后端的 io_uring 队列
-    bool registered_buffers_{false};        ///< 缓冲是否已注册到内核
-
-    void start_completion_backend();
-    void drain_completions();
-    bool submit_completion(const io_request& request, const shared_ptr<completion_state>& state);
-
-    friend struct completion_awaiter;
-#endif
-    NEFORCE_NODISCARD bool acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept;
-    void release_buffer(uint32_t index);
 
     friend class registered_buffer;
 
-    vector<thread> pool_threads_; ///< 工作线程列表
-    mutex pool_mutex_;            ///< 保护线程管理的互斥锁
-
-    NEFORCE_NODISCARD bool has_outstanding_work() const noexcept;
-    NEFORCE_NODISCARD bool has_pending_work() const noexcept;
-
-    uint64_t next_timer_deadline();
-    bool fire_expired_timer();
-    void process_timers(size_t max_count = numeric_traits<size_t>::max());
-
-    void wake() noexcept;
-    size_t drain_handlers(size_t max_count = 256);
+    NEFORCE_NODISCARD bool acquire_buffer(uint32_t& index, void*& data, size_t& size) noexcept;
+    void release_buffer(uint32_t index);
 };
-
 /**
  * @class reactor::executor
  * @brief reactor 的执行器句柄
@@ -533,13 +468,13 @@ public:
      */
     explicit work(reactor& ctx) :
     ctx_(&ctx) {
-        ctx_->outstanding_work_.fetch_add(1, memory_order_relaxed);
+        ctx_->work_started();
     }
 
     /**
      * @brief 减少工作计数
      */
-    ~work() { ctx_->outstanding_work_.fetch_sub(1, memory_order_relaxed); }
+    ~work() { ctx_->work_finished(); }
 
     work(const work&) = delete;
     work& operator=(const work&) = delete;

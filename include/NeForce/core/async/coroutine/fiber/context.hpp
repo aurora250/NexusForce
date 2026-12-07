@@ -124,8 +124,14 @@ public:
             started_ = true;
             record_->sp = initial_sp_;
         }
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        const stack_limits saved_limits = enter_stack_limits();
+#endif
         record_->sp = coro_context_jump(record_->sp);
         slot = previous;
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        leave_stack_limits(saved_limits);
+#endif
     }
 
     /**
@@ -167,13 +173,23 @@ public:
     NEFORCE_NODISCARD exception_ptr exception() const noexcept { return exception_; }
 
 private:
+    struct stack_limits {
+        void* base;
+        void* limit;
+    };
+
     friend void coro_context_entry(void* p, void* caller_sp);
+
     void release() noexcept;
     void patch_initial_self() noexcept;
     static context*& local_context() noexcept;
     NEFORCE_NORETURN static void resume_fail();
     NEFORCE_NORETURN static void suspend_fail();
     NEFORCE_NORETURN void unwind_fail();
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    stack_limits enter_stack_limits() noexcept;
+    static void leave_stack_limits(stack_limits saved) noexcept;
+#endif
 
     context_record* record_{nullptr}; ///< 上下文记录
     void* caller_sp_{nullptr};        ///< 调用者栈指针
