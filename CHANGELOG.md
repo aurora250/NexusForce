@@ -4,6 +4,7 @@
 
 ### 🚀 New Features
 
+- `stacktrace` 的 Linux/FreeBSD/macOS 符号解析改为进程内 ELF/Mach-O DWARF 解析器，支持 CU/DIE、DWARF v2–v5 行表、`.debug_rnglists`、内联函数名、ELF/Mach-O 符号表回退，并自动查找 macOS `.dSYM`
 - `url` 新增 path 风格 `operator/`、`operator/=`、RFC 3986 §5 `resolve()` 与 `lexically_normal()`
 - 新增 `network/util/mail_address` bare addr-spec 解析、域名小写规范化、dot-atom/quoted-string 校验
 - `ip_address` 新增 `to_ip_string()`，HTTP 服务端按来源 IP 的连接限制、限流分桶与 `remote_address` 不再混入端口

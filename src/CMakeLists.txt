@@ -112,6 +112,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/share_memory.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/signal.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/stacktrace.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/system/stacktrace_dwarf.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/system/sysinfo.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/lazy_thread.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/this_thread.cpp

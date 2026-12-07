@@ -7455,6 +7455,21 @@ TEST_F(StacktraceTest, SourceLine_NullAddress_ReturnsZero) {
     EXPECT_EQ(f.source_line(), 0u);
 }
 
+TEST_F(StacktraceTest, SourceLocation_WithDebugInfo_ResolvesTestFile) {
+    const stacktrace st = stacktrace::current(0, 16);
+    bool found = false;
+    for (const stacktrace::frame& current: st) {
+        const string file = current.source_file();
+        if (!file.empty() && file.find("test_system.cpp") != string::npos) {
+            found = true;
+            EXPECT_GT(current.source_line(), 0u);
+        }
+    }
+    if (!found) {
+        GTEST_SKIP() << "debug info unavailable";
+    }
+}
+
 TEST_F(StacktraceTest, Frame_Name_KnownExportedSymbol_IsReadable) {
 #if !defined(NEFORCE_PLATFORM_WINDOWS)
     const auto address = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(&neforce::stacktrace::current));

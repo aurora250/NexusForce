@@ -2,7 +2,6 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/system/dynamic_library.hpp>
 #include <NeForce/core/container/flat_unordered_map.hpp>
-#include <NeForce/core/string/format.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/core/sync/mutex.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -17,13 +16,12 @@
 #    endif
 #    include <DbgHelp.h>
 #else
-#    include <NeForce/core/string/to_numerics.hpp>
-#    include <cstdio>
 #    include <cstdlib>
 #    include <cxxabi.h>
 #    include <dlfcn.h>
 #    include <execinfo.h>
 #endif
+#include "stacktrace_dwarf.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -72,41 +70,11 @@ namespace {
         return symbol;
     }
 
-    string shell_quote(const string& value) {
-        string quoted("'");
-        for (const char c: value) {
-            if (c == '\'') {
-                quoted.append("'\\''");
-            } else {
-                quoted.push_back(c);
-            }
-        }
-        quoted.push_back('\'');
-        return quoted;
-    }
-
-#    if defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)
-    bool elf_is_position_independent(const string& module_path) {
-        const file input(path{module_path}, false, file_access::read, file_shared::share_read_write);
-        if (!input.is_opened()) {
-            return true;
-        }
-        unsigned char header[20] = {};
-        const auto count = input.read_binary(header, sizeof(header));
-        if (count < 18 || header[0] != 0x7F || header[1] != 'E' || header[2] != 'L' || header[3] != 'F') {
-            return true;
-        }
-        const bool little_endian = header[5] == 1;
-        const unsigned char low = little_endian ? header[16] : header[17];
-        const unsigned char high = little_endian ? header[17] : header[16];
-        const auto type = static_cast<uint16_t>(low | (static_cast<uint16_t>(high) << 8U));
-        return type == 3;
-    }
-#    endif
-
-#    if defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)
     void resolve_source_location(void* address, symbol_info& info) {
         info.source_checked = true;
+#    if defined(NEFORCE_PLATFORM_MACOS) && defined(NEFORCE_ARCH_ARM)
+        address = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(address) & 0x0000FFFFFFFFFFFFULL);
+#    endif
         const string module_path = dynamic_library::symbol_location(address);
         if (module_path.empty()) {
             return;
@@ -115,101 +83,21 @@ namespace {
         const uintptr_t base =
                 ::dladdr(address, &dl) != 0 ? reinterpret_cast<uintptr_t>(dl.dli_fbase) : static_cast<uintptr_t>(0);
         const auto runtime = reinterpret_cast<uintptr_t>(address);
-        const uintptr_t relative =
-                elf_is_position_independent(module_path) && base != 0 && runtime >= base ? runtime - base : runtime;
-        const string command = format("addr2line -e {} -f -C 0x{:x} 2>/dev/null", shell_quote(module_path), relative);
-        ::FILE* fp = ::popen(command.data(), "r");
-        if (fp == nullptr) {
+        inner::stacktrace_symbol resolved;
+        if (!inner::resolve_stacktrace_symbol(module_path, runtime, base, resolved)) {
             return;
         }
-        char function_buffer[1024] = {};
-        char location_buffer[1024] = {};
-        if (::fgets(function_buffer, sizeof(function_buffer), fp) != nullptr &&
-            ::fgets(location_buffer, sizeof(location_buffer), fp) != nullptr) {
-            string function(function_buffer);
-            while (!function.empty() && (function.back() == '\n' || function.back() == '\r')) {
-                function.pop_back();
-            }
-            if (info.name.empty() && !function.empty() && function != "??") {
-                info.name = move(function);
-            }
-            string location(location_buffer);
-            while (!location.empty() && (location.back() == '\n' || location.back() == '\r')) {
-                location.pop_back();
-            }
-            const size_t colon = location.rfind(':');
-            if (colon != string::npos && colon + 1 < location.size()) {
-                try {
-                    const auto line = to_uint64(location.view().substr(colon + 1));
-                    info.file = location.substr(0, colon);
-                    info.line = static_cast<size_t>(line);
-                } catch (const exception&) {
-                    info.file.clear();
-                    info.line = 0;
-                }
+        if (resolved.has_name && !resolved.name.empty()) {
+            const string demangled = demangle_symbol(resolved.name.data());
+            if (!demangled.empty()) {
+                info.name = demangled;
             }
         }
-        ::pclose(fp);
+        if (resolved.has_location && !resolved.file.empty() && resolved.line != 0) {
+            info.file = move(resolved.file);
+            info.line = static_cast<size_t>(resolved.line);
+        }
     }
-
-    // TODO: resolve symbols in-process (libdw, or one batched llvm-symbolizer call) instead of one
-    // popen("addr2line") per unresolved frame; the current path forks once per address and is only
-    // affordable for a crash-time dump.
-
-#    elif defined(NEFORCE_PLATFORM_MACOS)
-    void resolve_source_location(void* address, symbol_info& info) {
-        info.source_checked = true;
-        const string module_path = dynamic_library::symbol_location(address);
-        if (module_path.empty()) {
-            return;
-        }
-        ::Dl_info dl{};
-        const uintptr_t base =
-                ::dladdr(address, &dl) != 0 ? reinterpret_cast<uintptr_t>(dl.dli_fbase) : static_cast<uintptr_t>(0);
-        const auto runtime = reinterpret_cast<uintptr_t>(address);
-        const string command =
-                base != 0 ? format("atos -o {} -l 0x{:x} 0x{:x} 2>/dev/null", shell_quote(module_path), base, runtime)
-                          : format("atos -o {} 0x{:x} 2>/dev/null", shell_quote(module_path), runtime);
-        ::FILE* fp = ::popen(command.data(), "r");
-        if (fp == nullptr) {
-            return;
-        }
-        char output[2048] = {};
-        if (::fgets(output, sizeof(output), fp) != nullptr) {
-            string text(output);
-            while (!text.empty() && (text.back() == '\n' || text.back() == '\r')) {
-                text.pop_back();
-            }
-            const size_t in_position = text.find(" (in ");
-            if (in_position != string::npos) {
-                if (info.name.empty()) {
-                    info.name = text.substr(0, in_position);
-                }
-                const size_t close = text.rfind(')');
-                const size_t open = close == string::npos ? string::npos : text.rfind('(', close);
-                if (open != string::npos && close != string::npos && open < close) {
-                    const string location = text.substr(open + 1, close - open - 1);
-                    const size_t colon = location.rfind(':');
-                    if (colon != string::npos && colon + 1 < location.size()) {
-                        try {
-                            const auto line = to_uint64(location.view().substr(colon + 1));
-                            info.file = location.substr(0, colon);
-                            info.line = static_cast<size_t>(line);
-                        } catch (const exception&) {
-                            info.file.clear();
-                            info.line = 0;
-                        }
-                    }
-                }
-            } else if (info.name.empty()) {
-                info.name = move(text);
-            }
-        }
-        ::pclose(fp);
-    }
-#    else
-    void resolve_source_location(void*, symbol_info& info) { info.source_checked = true; }
-#    endif
 
     symbol_info get_symbol(void* address, const bool need_source) {
         lock<mutex> guard(symbol_cache_mutex());
@@ -275,10 +163,10 @@ string stacktrace::frame::source_file() const {
         TRUE) {
         return {line.FileName};
     }
+    return "";
 #else
     return get_symbol(address_, true).file;
 #endif
-    return "";
 }
 
 size_t stacktrace::frame::source_line() const {
@@ -291,15 +179,14 @@ size_t stacktrace::frame::source_line() const {
 
     ::IMAGEHLP_LINE64 line{};
     line.SizeOfStruct = sizeof(line);
-    ::DWORD displacement = 0;
-    if (::SymGetLineFromAddr64(::GetCurrentProcess(), reinterpret_cast<::DWORD64>(address_), &displacement, &line) ==
-        TRUE) {
+    ::DWORD disp = 0;
+    if (::SymGetLineFromAddr64(::GetCurrentProcess(), reinterpret_cast<::DWORD64>(address_), &disp, &line) == TRUE) {
         return static_cast<size_t>(line.LineNumber);
     }
+    return 0;
 #else
     return get_symbol(address_, true).line;
 #endif
-    return 0;
 }
 
 string stacktrace::frame::to_string() const {
