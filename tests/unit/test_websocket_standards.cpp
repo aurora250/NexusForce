@@ -64,8 +64,7 @@ namespace {
     };
 
     parse_outcome parse_bytes(const byte_vector& frame, const bool expect_masked = true,
-                              const bool permessage_deflate = false,
-                              const byte_size max_message_size = 16_MB) {
+                              const bool permessage_deflate = false, const byte_size max_message_size = 16_MB) {
         parse_outcome outcome;
         outcome.error = http::inner::parse_frame_header(frame.data(), frame.size(), expect_masked, permessage_deflate,
                                                         max_message_size, outcome.header);

@@ -7,6 +7,7 @@ add_executable(NexusForceUnitTests
         test_async_completion.cpp
         test_async_adapters.cpp
         test_complex_config.cpp
+        test_fiber.cpp
         test_compress.cpp
         test_crash_dump.cpp
         test_db.cpp

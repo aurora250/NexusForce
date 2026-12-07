@@ -221,6 +221,7 @@ The core components of NexusForce strictly adhere to relevant international stan
 - **`async_read()` / `async_write()`** - Coroutine combinators that retry partial reads/writes until the buffer is filled or fully sent, including scatter-gather and `byte_queue` overloads
 - **`thread_pool_executor`** - Adapts `thread_pool::submit_task()` to standard executor interface
 - **`generator` / `task`** - Coroutine primitives and task generator
+- **`fiber`** - Stackful coroutine primitives `context` / `virtual_stack_allocator` / `task`
 - **`connection` / `signal` / `signal_base`** - Observer pattern signal-slot, `signal_base` provides type-erased base for reflection-driven dynamic connections
 - **`call_once`** - Multi-threaded single-call implementation based on FUTEX
 - **Cancellation** - `cancellation_source` / `cancellation_signal` / `cancellation_slot` / `cancellation_state`, with cancellation inherited along the task chain

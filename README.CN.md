@@ -217,6 +217,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **`async_read()` / `async_write()`** - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 `dynamic_buffer` 重载
 - **`thread_pool_executor`** - 将 `thread_pool::submit_task()` 适配为标准 executor 接口
 - **`generator`/`task`** - 协程原语和任务生成器
+- **`fiber`** - 有栈协程原语 `context` / `virtual_stack_allocator` / `task`
 - **`connection`/`signal`/`signal_base`** - 观察者模式的信号槽，`signal_base` 提供类型擦除基类支持反射驱动的动态连接
 - **`call_once`** - 基于FUTEX的多线程单次调用实现
 - **异步取消** - `cancellation_source`/`cancellation_signal`/`cancellation_slot`/`cancellation_state`，取消沿任务链自动继承

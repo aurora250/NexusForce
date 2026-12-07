@@ -56,6 +56,7 @@
 - 新增 `async_scope`，托管子任务、记录首个错误、`join()` 等待全部退出、`cancel()` 整体取消，析构时取消并阻塞等待
 - 新增并发组合 `when_all` / `when_any` / `timeout`，在当前执行器上并发启动子任务，失败时取消其余并等待退出
 - 新增 `sync_await`，把任意 awaitable 包装为内联任务交给 `sync_wait` 驱动
+- 新增有栈协程原语 `fiber::context` / `fiber::stack` / `fiber::task`、带守卫页的虚拟内存栈、`fiber_await` 等待原语与 `spawn`/`detach`/`sync_wait` 门面
 - 新增 `channel::async_read()` / `async_write()` 协程接口，与阻塞读写共享队列，支持取消与关闭唤醒
 - 新增 `watch_process`，以任务执行器上的定时轮询等待进程退出
 - 新增 `stream` 完成契约与 `registered_buffer`，网络对象直接以协程实现该契约
