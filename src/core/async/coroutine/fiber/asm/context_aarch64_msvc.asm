@@ -1,6 +1,5 @@
 ; AArch64 Windows context switch (armasm64, ARM64 ABI)
-; void coro_context_jump(context_record* from, context_record* to)
-;   x0 = from, x1 = to
+; void* coro_context_jump(void* to_sp): x0 = to_sp
 
     AREA |.text|, CODE, READONLY, ALIGN=2
 
@@ -10,7 +9,8 @@
     EXPORT coro_context_bootstrap
 
 coro_context_jump PROC
-    sub sp, sp, #160
+    mov x10, x0
+    sub sp, sp, #176
     stp x19, x20, [sp, #0]
     stp x21, x22, [sp, #16]
     stp x23, x24, [sp, #32]
@@ -22,16 +22,14 @@ coro_context_jump PROC
     stp d12, d13, [sp, #128]
     stp d14, d15, [sp, #144]
     mrs x9, fpcr
-    str x9, [x0, #8]
+    str x9, [sp, #160]
     mrs x9, fpsr
-    str x9, [x0, #16]
-    mov x9, sp
-    str x9, [x0]
-    ldr x9, [x1]
-    mov sp, x9
-    ldr x9, [x1, #8]
+    str x9, [sp, #168]
+    mov x0, sp
+    mov sp, x10
+    ldr x9, [sp, #160]
     msr fpcr, x9
-    ldr x9, [x1, #16]
+    ldr x9, [sp, #168]
     msr fpsr, x9
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -43,11 +41,12 @@ coro_context_jump PROC
     ldp d10, d11, [sp, #112]
     ldp d12, d13, [sp, #128]
     ldp d14, d15, [sp, #144]
-    add sp, sp, #160
+    add sp, sp, #176
     ret
     ENDP
 
 coro_context_bootstrap PROC
+    mov x1, x0
     mov x0, x19
     bl coro_context_entry
     brk #0

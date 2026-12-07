@@ -1,14 +1,10 @@
-#if defined(__APPLE__)
-#    define CORO_SYM(name) _##name
-#else
-#    define CORO_SYM(name) name
-#endif
-
     .text
 
-    .globl CORO_SYM(coro_context_jump)
-    .type CORO_SYM(coro_context_jump), %function
-CORO_SYM(coro_context_jump):
+    .p2align 4
+    .globl coro_context_jump
+    .type coro_context_jump, %function
+coro_context_jump:
+    move $t1, $a0
     addi.d $sp, $sp, -160
     st.d $ra, $sp, 0
     st.d $fp, $sp, 8
@@ -31,8 +27,8 @@ CORO_SYM(coro_context_jump):
     fst.d $f31, $sp, 144
     movfcsr2gr $t0, $fcsr0
     st.w $t0, $sp, 152
-    st.d $sp, $a0, 0
-    ld.d $sp, $a1, 0
+    move $a0, $sp
+    move $sp, $t1
     ld.w $t0, $sp, 152
     movgr2fcsr $fcsr0, $t0
     fld.d $f24, $sp, 88
@@ -56,14 +52,16 @@ CORO_SYM(coro_context_jump):
     ld.d $ra, $sp, 0
     addi.d $sp, $sp, 160
     jirl $zero, $ra, 0
-    .size CORO_SYM(coro_context_jump), .-CORO_SYM(coro_context_jump)
+    .size coro_context_jump, .-coro_context_jump
 
-    .globl CORO_SYM(coro_context_bootstrap)
-    .type CORO_SYM(coro_context_bootstrap), %function
-CORO_SYM(coro_context_bootstrap):
-    or $a0, $s0, $zero
-    bl CORO_SYM(coro_context_entry)
+    .p2align 4
+    .globl coro_context_bootstrap
+    .type coro_context_bootstrap, %function
+coro_context_bootstrap:
+    move $a1, $a0
+    move $a0, $s0
+    bl coro_context_entry
     break 0
-    .size CORO_SYM(coro_context_bootstrap), .-CORO_SYM(coro_context_bootstrap)
+    .size coro_context_bootstrap, .-coro_context_bootstrap
 
     .section .note.GNU-stack, "", %progbits

@@ -262,6 +262,7 @@
 
 ### 🔧 Improvements
 
+- 有栈协程上下文切换改为寄存器传值 ABI，帧布局统一为 0x48 字节；当前帧查询使用 `initial-exec` TLS
 - HTTP/1.1 客户端修复 chunked 响应 CL 冲突、`Content-Length: 0` 流式完成、1xx 跳过、重定向、chunked CRLF/大小写与 async trailer readiness
 - HTTP/2 客户端新增 `http2_client`，支持 h2c Upgrade、TLS ALPN、HPACK、流控、trailers、GOAWAY/RST 与连接复用
 - WebSocket 客户端新增 `websocket_client`，支持 ws/wss、握手/子协议、MASK/分片/UTF-8/关闭码、ping/pong、permessage-deflate

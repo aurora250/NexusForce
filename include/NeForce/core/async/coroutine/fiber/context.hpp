@@ -30,7 +30,7 @@ struct forced_unwind {
     ~forced_unwind() = default;
 };
 
-NEFORCE_C_API void coro_context_entry(void* p);
+NEFORCE_C_API void coro_context_entry(void* p, void* caller_sp);
 
 /**
  * @class context
@@ -120,13 +120,13 @@ public:
     NEFORCE_NODISCARD exception_ptr exception() const noexcept { return exception_; }
 
 private:
-    friend void coro_context_entry(void* p);
+    friend void coro_context_entry(void* p, void* caller_sp);
     void release() noexcept;
     void patch_initial_self() noexcept;
     static context*& local_context() noexcept;
 
     context_record* record_{nullptr}; ///< 上下文记录
-    context_record* caller_{nullptr}; ///< 最近一次 resume 的调用者记录
+    void* caller_sp_{nullptr};        ///< 调用者栈指针（传值 ABI 后端使用）
     void* initial_sp_{nullptr};       ///< 首帧栈指针
     stack_block stack_;               ///< 栈块
     entry_type entry_;                ///< 入口

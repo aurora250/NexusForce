@@ -2,143 +2,74 @@
 #include <NeForce/core/exception/system_exception.hpp>
 #include <NeForce/core/exception/terminate.hpp>
 #include <NeForce/core/memory/memory.hpp>
-#if defined(NEFORCE_CORO_FORCE_UCONTEXT)
-#    include <ucontext.h>
-#    define NEFORCE_CORO_UCONTEXT 1
-#elif defined(NEFORCE_ARCH_X86_64)
-#    define NEFORCE_CORO_NATIVE 1
-#    define NEFORCE_CORO_NATIVE_X86_64 1
-#elif defined(NEFORCE_ARCH_AARCH64)
-#    define NEFORCE_CORO_NATIVE 1
-#    define NEFORCE_CORO_NATIVE_AARCH64 1
-#elif defined(NEFORCE_ARCH_RISCV64)
-#    define NEFORCE_CORO_NATIVE 1
-#    define NEFORCE_CORO_NATIVE_RISCV64 1
-#elif defined(NEFORCE_ARCH_LOONGARCH64)
-#    define NEFORCE_CORO_NATIVE 1
-#    define NEFORCE_CORO_NATIVE_LOONGARCH64 1
-#else
-#    include <ucontext.h>
-#    define NEFORCE_CORO_UCONTEXT 1
-#endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_FIBER__
 
-#if defined(NEFORCE_CORO_NATIVE)
 struct context_record {
     void* sp{nullptr};
-    uint64_t fpcr{0};
-    uint64_t fpsr{0};
 };
-#elif defined(NEFORCE_CORO_UCONTEXT)
-struct context_record {
-    ucontext_t uc{};
-};
-#else
-struct context_record {
-    void* unused{nullptr};
-};
-#endif
 
 namespace {
-#if defined(NEFORCE_CORO_NATIVE)
-    NEFORCE_C_API void coro_context_jump(context_record* from, context_record* to) noexcept;
+    NEFORCE_C_API void* coro_context_jump(void* to_sp) noexcept;
     NEFORCE_C_API void coro_context_bootstrap();
-#endif
-
-#if defined(NEFORCE_CORO_UCONTEXT)
-    thread_local context* t_starting = nullptr;
-
-    NEFORCE_C_API void coro_context_trampoline() {
-        context* self = t_starting;
-        t_starting = nullptr;
-        coro_context_entry(self);
-    }
-#endif
 
     NEFORCE_NORETURN void throw_context_error(const errc code) {
         NEFORCE_THROW_EXCEPTION(system_exception(make_error_code(code)));
     }
 
-#if defined(NEFORCE_CORO_NATIVE)
     size_t align_down(const size_t value, const size_t alignment) noexcept { return value & ~(alignment - 1); }
 
     void* build_initial_frame(context* self, const stack_block& block) noexcept {
         const uintptr_t top = align_down(reinterpret_cast<uintptr_t>(block.base) + block.size, 16);
-#    if defined(NEFORCE_CORO_NATIVE_X86_64)
-        uintptr_t sp = top - 8;
-        *reinterpret_cast<uintptr_t*>(sp) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap);
-#        if defined(NEFORCE_PLATFORM_WINDOWS)
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // rbp
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = reinterpret_cast<uintptr_t>(self); // rbx
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // rdi
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // rsi
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r12
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r13
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r14
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r15
-        sp -= 0xF8;                            // xmm6-xmm15、mxcsr、x87 control word
-        memory_zero(reinterpret_cast<void*>(sp), 0xF8);
+#if defined(NEFORCE_ARCH_X86_64)
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+        const uintptr_t sp = top - 0x138;
+        memory_zero(reinterpret_cast<void*>(sp), 0x138);
         *reinterpret_cast<uint32_t*>(sp + 0xE0) = 0x1F80;
         *reinterpret_cast<uint16_t*>(sp + 0xE4) = 0x037F;
-#        else
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // rbp
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = reinterpret_cast<uintptr_t>(self); // rbx
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r12
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r13
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r14
-        sp -= 8;
-        *reinterpret_cast<uintptr_t*>(sp) = 0; // r15
-        sp -= 16;
-        *reinterpret_cast<uint32_t*>(sp) = 0x1F80;
-        *reinterpret_cast<uint16_t*>(sp + 8) = 0x037F;
-#        endif
-        return reinterpret_cast<void*>(sp);
-#    elif defined(NEFORCE_CORO_NATIVE_AARCH64)
-        const uintptr_t sp = top - 160;
-        memory_zero(reinterpret_cast<void*>(sp), 160);
-        *reinterpret_cast<uintptr_t*>(sp + 0) = reinterpret_cast<uintptr_t>(self);
-        *reinterpret_cast<uintptr_t*>(sp + 88) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap);
-        return reinterpret_cast<void*>(sp);
-#    elif defined(NEFORCE_CORO_NATIVE_RISCV64)
-        uintptr_t sp = top - 208;
+        *reinterpret_cast<uintptr_t*>(sp + 0x128) = reinterpret_cast<uintptr_t>(self); // rbx
+        *reinterpret_cast<uintptr_t*>(sp + 0x138) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap);
+#    else
+        const uintptr_t sp = top - 0x48;
+        memory_zero(reinterpret_cast<void*>(sp), 0x48);
+        *reinterpret_cast<uint32_t*>(sp + 0x00) = 0x1F80;
+        *reinterpret_cast<uint16_t*>(sp + 0x04) = 0x037F;
+        *reinterpret_cast<uintptr_t*>(sp + 0x30) = reinterpret_cast<uintptr_t>(self); // rbx
+        *reinterpret_cast<uintptr_t*>(sp + 0x40) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap);
+#    endif
+#elif defined(NEFORCE_ARCH_AARCH64)
+        const uintptr_t sp = top - 176;
+        memory_zero(reinterpret_cast<void*>(sp), 176);
+        *reinterpret_cast<uintptr_t*>(sp + 0) = reinterpret_cast<uintptr_t>(self);                     // x19
+        *reinterpret_cast<uintptr_t*>(sp + 88) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap); // x30
+#elif defined(NEFORCE_ARCH_RISCV64)
+        const uintptr_t sp = top - 208;
         memory_zero(reinterpret_cast<void*>(sp), 208);
         *reinterpret_cast<uintptr_t*>(sp + 0) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap);
         *reinterpret_cast<uintptr_t*>(sp + 8) = reinterpret_cast<uintptr_t>(self); // s0
-        return reinterpret_cast<void*>(sp);
-#    elif defined(NEFORCE_CORO_NATIVE_LOONGARCH64)
-        uintptr_t sp = top - 160;
+#else
+        const uintptr_t sp = top - 160;
         memory_zero(reinterpret_cast<void*>(sp), 160);
         *reinterpret_cast<uintptr_t*>(sp + 0) = reinterpret_cast<uintptr_t>(&coro_context_bootstrap);
         *reinterpret_cast<uintptr_t*>(sp + 16) = reinterpret_cast<uintptr_t>(self); // s0
-        return reinterpret_cast<void*>(sp);
-#    endif
-    }
 #endif
+        return reinterpret_cast<void*>(sp);
+    }
 } // namespace
 
 
 context*& context::local_context() noexcept {
+#ifdef NEFORCE_COMPILER_GNUC
+    thread_local context* current __attribute__((tls_model("initial-exec"))) = nullptr;
+#else
     thread_local context* current = nullptr;
+#endif
     return current;
 }
 
 context::context(context&& other) noexcept :
 record_(other.record_),
-caller_(other.caller_),
+caller_sp_(other.caller_sp_),
 initial_sp_(other.initial_sp_),
 stack_(other.stack_),
 entry_(move(other.entry_)),
@@ -148,7 +79,7 @@ unwind_(other.unwind_),
 running_(other.running_.load()),
 exception_(move(other.exception_)) {
     other.record_ = nullptr;
-    other.caller_ = nullptr;
+    other.caller_sp_ = nullptr;
     other.initial_sp_ = nullptr;
     other.stack_ = stack_block{};
     other.started_ = false;
@@ -163,7 +94,7 @@ context& context::operator=(context&& other) noexcept {
     if (this != &other) {
         release();
         record_ = other.record_;
-        caller_ = other.caller_;
+        caller_sp_ = other.caller_sp_;
         initial_sp_ = other.initial_sp_;
         stack_ = other.stack_;
         entry_ = move(other.entry_);
@@ -173,7 +104,7 @@ context& context::operator=(context&& other) noexcept {
         running_.store(other.running_.load());
         exception_ = move(other.exception_);
         other.record_ = nullptr;
-        other.caller_ = nullptr;
+        other.caller_sp_ = nullptr;
         other.initial_sp_ = nullptr;
         other.stack_ = stack_block{};
         other.started_ = false;
@@ -193,28 +124,7 @@ context context::make(entry_type entry, size_t stack_size) {
     ctx.stack_ = allocator.allocate(stack_size);
     ctx.record_ = new context_record{};
     ctx.entry_ = move(entry);
-#if defined(NEFORCE_CORO_NATIVE)
     ctx.initial_sp_ = build_initial_frame(&ctx, ctx.stack_);
-#elif defined(NEFORCE_CORO_UCONTEXT)
-    if (::getcontext(&ctx.record_->uc) != 0) {
-        allocator.release(ctx.stack_);
-        ctx.stack_ = stack_block{};
-        delete ctx.record_;
-        ctx.record_ = nullptr;
-        throw_context_error(errc::invalid_argument);
-    }
-    ctx.record_->uc.uc_stack.ss_sp = ctx.stack_.base;
-    ctx.record_->uc.uc_stack.ss_size = ctx.stack_.size;
-    ctx.record_->uc.uc_stack.ss_flags = 0;
-    ctx.record_->uc.uc_link = nullptr;
-    ::makecontext(&ctx.record_->uc, reinterpret_cast<void (*)()>(&coro_context_trampoline), 0);
-#else
-    allocator.release(ctx.stack_);
-    ctx.stack_ = stack_block{};
-    delete ctx.record_;
-    ctx.record_ = nullptr;
-    throw_context_error(errc::function_not_supported);
-#endif
     return ctx;
 }
 
@@ -236,7 +146,7 @@ void context::release() noexcept {
     allocator.release(stack_);
     delete record_;
     record_ = nullptr;
-    caller_ = nullptr;
+    caller_sp_ = nullptr;
     initial_sp_ = nullptr;
     stack_ = stack_block{};
     entry_ = entry_type{};
@@ -250,36 +160,22 @@ void context::resume() {
     if (record_ == nullptr || finished_) {
         return;
     }
+#ifdef NEFORCE_STATE_DEBUG
     if (running_.exchange(true)) {
         throw_context_error(errc::invalid_argument);
     }
+#endif
     context* const previous = local_context();
-    context_record here{};
-    caller_ = &here;
     local_context() = this;
     if (!started_) {
         started_ = true;
-#if defined(NEFORCE_CORO_NATIVE)
         record_->sp = initial_sp_;
-#elif defined(NEFORCE_CORO_UCONTEXT)
-        t_starting = this;
-#endif
     }
-#if defined(NEFORCE_CORO_NATIVE)
-    coro_context_jump(&here, record_);
-#elif defined(NEFORCE_CORO_UCONTEXT)
-    if (::swapcontext(&here.uc, &record_->uc) != 0) {
-        local_context() = previous;
-        running_.store(false);
-        throw_context_error(errc::invalid_argument);
-    }
-#else
+    record_->sp = coro_context_jump(record_->sp);
     local_context() = previous;
+#ifdef NEFORCE_STATE_DEBUG
     running_.store(false);
-    throw_context_error(errc::function_not_supported);
 #endif
-    local_context() = previous;
-    running_.store(false);
 }
 
 void context::suspend() {
@@ -287,15 +183,7 @@ void context::suspend() {
     if (self == nullptr) {
         throw_context_error(errc::invalid_argument);
     }
-#if defined(NEFORCE_CORO_NATIVE)
-    coro_context_jump(self->record_, self->caller_);
-#elif defined(NEFORCE_CORO_UCONTEXT)
-    if (::swapcontext(&self->record_->uc, &self->caller_->uc) != 0) {
-        throw_context_error(errc::invalid_argument);
-    }
-#else
-    throw_context_error(errc::function_not_supported);
-#endif
+    self->caller_sp_ = coro_context_jump(self->caller_sp_);
     if (self->unwind_) {
         self->unwind_ = false;
         NEFORCE_THROW_EXCEPTION(forced_unwind{});
@@ -305,34 +193,28 @@ void context::suspend() {
 context* context::current() noexcept { return local_context(); }
 
 void context::patch_initial_self() noexcept {
-#if defined(NEFORCE_CORO_NATIVE_X86_64)
-#    if defined(NEFORCE_PLATFORM_WINDOWS)
+    if (initial_sp_ == nullptr) {
+        return;
+    }
+#if defined(NEFORCE_ARCH_X86_64)
+#    ifdef NEFORCE_PLATFORM_WINDOWS
     constexpr size_t self_slot = 0x128;
 #    else
-    constexpr size_t self_slot = 48;
+    constexpr size_t self_slot = 0x30;
 #    endif
-    if (initial_sp_ != nullptr) {
-        *reinterpret_cast<uintptr_t*>(static_cast<char*>(initial_sp_) + self_slot) = reinterpret_cast<uintptr_t>(this);
-    }
-#elif defined(NEFORCE_CORO_NATIVE_AARCH64)
-    if (initial_sp_ != nullptr) {
-        *reinterpret_cast<uintptr_t*>(initial_sp_) = reinterpret_cast<uintptr_t>(this);
-    }
-#elif defined(NEFORCE_CORO_NATIVE_RISCV64)
-    if (initial_sp_ != nullptr) {
-        *reinterpret_cast<uintptr_t*>(static_cast<char*>(initial_sp_) + 8) = reinterpret_cast<uintptr_t>(this);
-    }
-#elif defined(NEFORCE_CORO_NATIVE_LOONGARCH64)
-    if (initial_sp_ != nullptr) {
-        *reinterpret_cast<uintptr_t*>(static_cast<char*>(initial_sp_) + 16) = reinterpret_cast<uintptr_t>(this);
-    }
+#elif defined(NEFORCE_ARCH_AARCH64)
+    constexpr size_t self_slot = 0;
+#elif defined(NEFORCE_ARCH_RISCV64)
+    constexpr size_t self_slot = 8;
 #else
-    static_cast<void>(initial_sp_);
+    constexpr size_t self_slot = 16;
 #endif
+    *reinterpret_cast<uintptr_t*>(static_cast<char*>(initial_sp_) + self_slot) = reinterpret_cast<uintptr_t>(this);
 }
 
-NEFORCE_C_API void coro_context_entry(void* p) {
+NEFORCE_C_API void coro_context_entry(void* p, void* caller_sp) {
     auto* self = static_cast<context*>(p);
+    self->caller_sp_ = caller_sp;
     try {
         self->entry_();
         // NOLINTNEXTLINE(bugprone-empty-catch)
@@ -343,13 +225,7 @@ NEFORCE_C_API void coro_context_entry(void* p) {
     }
     self->finished_ = true;
     context::local_context() = nullptr;
-#if defined(NEFORCE_CORO_NATIVE)
-    coro_context_jump(self->record_, self->caller_);
-#elif defined(NEFORCE_CORO_UCONTEXT)
-    if (::swapcontext(&self->record_->uc, &self->caller_->uc) != 0) {
-        abort();
-    }
-#endif
+    coro_context_jump(self->caller_sp_);
     terminate();
 }
 

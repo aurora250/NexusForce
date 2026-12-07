@@ -1,6 +1,5 @@
-// x86_64 Windows context switch (GNU syntax, Win64 ABI) for the clang-cl toolchain.
-// void coro_context_jump(context_record* from, context_record* to)
-//   rcx = from, rdx = to
+# x86_64 Windows context switch (GNU syntax, Win64 ABI) for the clang-cl toolchain.
+# void* coro_context_jump(void* to_sp): rcx = to_sp
 
     .text
 
@@ -27,8 +26,8 @@ coro_context_jump:
     movaps %xmm15, 0x090(%rsp)
     stmxcsr 0x0E0(%rsp)
     fnstcw 0x0E4(%rsp)
-    movq %rsp, (%rcx)
-    movq (%rdx), %rsp
+    movq %rsp, %rax
+    movq %rcx, %rsp
     ldmxcsr 0x0E0(%rsp)
     fldcw 0x0E4(%rsp)
     movaps 0x000(%rsp), %xmm6
@@ -55,6 +54,7 @@ coro_context_jump:
     .globl coro_context_bootstrap
 coro_context_bootstrap:
     movq %rbx, %rcx
+    movq %rax, %rdx
     subq $0x20, %rsp
     callq coro_context_entry
     ud2

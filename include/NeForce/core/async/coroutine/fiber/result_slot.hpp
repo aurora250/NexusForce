@@ -20,8 +20,8 @@ NEFORCE_BEGIN_INNER__
  */
 template <typename T>
 struct result_slot {
-    optional<T> value{};       ///< 结果
-    exception_ptr exception;   ///< 异常
+    optional<T> value{};     ///< 结果
+    exception_ptr exception; ///< 异常
 
     void set_value(T v) { value.emplace(_NEFORCE move(v)); }
     void set_exception(exception_ptr e) { exception = _NEFORCE move(e); }

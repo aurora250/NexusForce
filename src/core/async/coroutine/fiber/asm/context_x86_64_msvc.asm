@@ -1,6 +1,5 @@
 ; x86_64 Windows context switch (MASM, Win64 ABI)
-; void coro_context_jump(context_record* from, context_record* to)
-;   rcx = from, rdx = to
+; void* coro_context_jump(void* to_sp): rcx = to_sp
 
 EXTERN coro_context_entry:PROC
 
@@ -31,8 +30,8 @@ coro_context_jump PROC
     stmxcsr dword ptr [rsp + 0E0h]
     fnstcw word ptr [rsp + 0E4h]
 
-    mov qword ptr [rcx], rsp
-    mov rsp, qword ptr [rdx]
+    mov rax, rsp
+    mov rsp, rcx
 
     ldmxcsr dword ptr [rsp + 0E0h]
     fldcw word ptr [rsp + 0E4h]
@@ -62,6 +61,7 @@ coro_context_jump ENDP
 PUBLIC coro_context_bootstrap
 coro_context_bootstrap PROC
     mov rcx, rbx
+    mov rdx, rax
     sub rsp, 20h
     call coro_context_entry
     int 3

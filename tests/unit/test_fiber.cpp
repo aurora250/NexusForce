@@ -91,8 +91,7 @@ TEST(FiberContext, SuspendAndResume) {
 }
 
 TEST(FiberContext, CapturesEntryException) {
-    fiber::context ctx = fiber::context::make(
-            [] { throw system_exception(make_error_code(errc::invalid_argument)); });
+    fiber::context ctx = fiber::context::make([] { throw system_exception(make_error_code(errc::invalid_argument)); });
 
     ctx.resume();
     EXPECT_TRUE(ctx.finished());
