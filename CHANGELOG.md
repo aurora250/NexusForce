@@ -57,6 +57,7 @@
 - 新增 `async_scope`，托管子任务、记录首个错误、`join()` 等待全部退出、`cancel()` 整体取消，析构时取消并阻塞等待
 - 新增并发组合 `when_all` / `when_any` / `timeout`，在当前执行器上并发启动子任务，失败时取消其余并等待退出
 - 新增 `sync_await`，把任意 awaitable 包装为内联任务交给 `sync_wait` 驱动
+- 新增有栈协程原语 `fiber::context` / `fiber::stack` / `fiber::task`、带守卫页的虚拟内存栈、`fiber_await` 等待原语与 `spawn`/`detach`/`sync_wait` 门面
 - 新增 `channel::async_read()` / `async_write()` 协程接口，与阻塞读写共享队列，支持取消与关闭唤醒
 - 新增 `watch_process`，以任务执行器上的定时轮询等待进程退出
 - 新增 `stream` 完成契约与 `registered_buffer`，网络对象直接以协程实现该契约
@@ -264,6 +265,7 @@
 
 ### 🔧 Improvements
 
+- 有栈协程上下文切换改为寄存器传值 ABI，返回方式由 `ret` 改为帧内继续地址的间接跳转以避开跨栈返回地址预测失配；FP 控制寄存器仅在控制位不同时恢复以避开 `ldmxcsr` 流水线冲刷；`resume`/`suspend` 内联到头文件
 - FTP 回复解析严格校验三位码/`SP`/`-`、多行结束与行长行数上限；PASV 仅取端口并按控制连接对端重建数据地址，服务端 PORT/EPRT 增加防反弹校验；EPSV 严格校验分隔符；SIZE/REST 限定二进制模式；传输结束码收敛为 226/250；控制命令拒绝 CR/LF
 - HTTP/1.1 客户端修复 chunked 响应 CL 冲突、`Content-Length: 0` 流式完成、1xx 跳过、重定向、chunked CRLF/大小写与 async trailer readiness
 - HTTP/2 客户端新增 `http2_client`，支持 h2c Upgrade、TLS ALPN、HPACK、流控、trailers、GOAWAY/RST 与连接复用

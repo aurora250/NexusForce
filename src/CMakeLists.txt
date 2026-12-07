@@ -1,5 +1,49 @@
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/NexusForceCompilerOptions.cmake)
 
+# coroutine context switch: hand-written assembly on every target.
+# Windows uses MASM / armasm64 under MSVC and GNU-syntax assembly under clang-cl.
+set(NEXUSFORCE_CORO_ASM_SOURCES "")
+if(WIN32)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        enable_language(ASM)
+        if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+            set(NEXUSFORCE_CORO_ASM_SOURCES
+                    ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_x86_64_win64.s)
+        elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+            set(NEXUSFORCE_CORO_ASM_SOURCES
+                    ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_aarch64_win64.s)
+        endif()
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+        enable_language(ASM_MASM)
+        set(NEXUSFORCE_CORO_ASM_SOURCES
+                ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_x86_64_msvc.asm)
+        set_source_files_properties(${NEXUSFORCE_CORO_ASM_SOURCES} PROPERTIES LANGUAGE ASM_MASM)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+        enable_language(ASM_MARMASM)
+        set(NEXUSFORCE_CORO_ASM_SOURCES
+                ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_aarch64_msvc.asm)
+        set_source_files_properties(${NEXUSFORCE_CORO_ASM_SOURCES} PROPERTIES LANGUAGE ASM_MARMASM)
+    endif()
+else()
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+        enable_language(ASM)
+        set(NEXUSFORCE_CORO_ASM_SOURCES
+                ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_x86_64_sysv.S)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+        enable_language(ASM)
+        set(NEXUSFORCE_CORO_ASM_SOURCES
+                ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_aarch64_aapcs64.S)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(riscv64)")
+        enable_language(ASM)
+        set(NEXUSFORCE_CORO_ASM_SOURCES
+                ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_riscv64_lp64d.S)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(loongarch64)")
+        enable_language(ASM)
+        set(NEXUSFORCE_CORO_ASM_SOURCES
+                ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/asm/context_loongarch64_lp64d.S)
+    endif()
+endif()
+
 # collect source files
 set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/lz4_compress.cpp
@@ -7,6 +51,9 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/compress/zstd_compress.cpp
 
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/async_scope.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/frame.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/context.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/stack.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/cancellation.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/task.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/executor.cpp
@@ -340,6 +387,12 @@ endforeach()
 list(LENGTH CPP_SOURCES _nf_total_count)
 if(NOT _nf_partitioned_count EQUAL _nf_total_count)
     message(FATAL_ERROR "NexusForce: ${_nf_total_count} sources but only ${_nf_partitioned_count} assigned to modules")
+endif()
+
+if(NEXUSFORCE_CORO_ASM_SOURCES)
+    foreach(_lib IN ITEMS NexusForceCoreSharedObjects NexusForceCoreStaticObjects)
+        target_sources(${_lib} PRIVATE ${NEXUSFORCE_CORO_ASM_SOURCES})
+    endforeach()
 endif()
 
 # link relay between modules

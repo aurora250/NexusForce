@@ -565,6 +565,10 @@
 #define NEFORCE_BEGIN_INNER__ namespace __NEFORCE_INNER_NAMESPACE__ {
 #define NEFORCE_END_INNER__ }
 
+#define __NEFORCE_FIBER_NAMESPACE__ fiber
+#define NEFORCE_BEGIN_FIBER__ namespace __NEFORCE_FIBER_NAMESPACE__ {
+#define NEFORCE_END_FIBER__ }
+
 #define __NEFORCE_SIMD_NAMESPACE__ simd
 #define NEFORCE_BEGIN_SIMD__ namespace __NEFORCE_SIMD_NAMESPACE__ {
 #define NEFORCE_END_SIMD__ }
