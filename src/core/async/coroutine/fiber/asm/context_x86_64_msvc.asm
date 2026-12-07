@@ -29,12 +29,25 @@ coro_context_jump PROC
     movaps xmmword ptr [rsp + 090h], xmm15
     stmxcsr dword ptr [rsp + 0E0h]
     fnstcw word ptr [rsp + 0E4h]
+    mov r9d, dword ptr [rsp + 0E0h]
+    movzx r11d, word ptr [rsp + 0E4h]
+    mov r10d, dword ptr [rcx + 0E0h]
+    movzx edx, word ptr [rcx + 0E4h]
+    and r9d, 0FFFFFFC0h
+    and r10d, 0FFFFFFC0h
 
     mov rax, rsp
     mov rsp, rcx
+    mov r8, qword ptr [rsp + 138h]
 
+    cmp r9d, r10d
+    je mx_skip
     ldmxcsr dword ptr [rsp + 0E0h]
+mx_skip:
+    cmp dx, r11w
+    je cw_skip
     fldcw word ptr [rsp + 0E4h]
+cw_skip:
     movaps xmm6, xmmword ptr [rsp + 000h]
     movaps xmm7, xmmword ptr [rsp + 010h]
     movaps xmm8, xmmword ptr [rsp + 020h]
@@ -55,7 +68,8 @@ coro_context_jump PROC
     pop rdi
     pop rbx
     pop rbp
-    ret
+    add rsp, 8
+    jmp r8
 coro_context_jump ENDP
 
 PUBLIC coro_context_bootstrap

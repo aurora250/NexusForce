@@ -29,8 +29,14 @@ coro_context_jump:
     st.w $t0, $sp, 152
     move $a0, $sp
     move $sp, $t1
-    ld.w $t0, $sp, 152
-    movgr2fcsr $fcsr0, $t0
+    ld.d $t2, $sp, 0
+    movfcsr2gr $t0, $fcsr0
+    ld.w $t1, $sp, 152
+    srli.d $t0, $t0, 5
+    srli.d $t1, $t1, 5
+    beq $t0, $t1, 1f
+    movgr2fcsr $fcsr0, $t1
+1:
     fld.d $f24, $sp, 88
     fld.d $f25, $sp, 96
     fld.d $f26, $sp, 104
@@ -49,9 +55,8 @@ coro_context_jump:
     ld.d $s7, $sp, 72
     ld.d $s8, $sp, 80
     ld.d $fp, $sp, 8
-    ld.d $ra, $sp, 0
     addi.d $sp, $sp, 160
-    jirl $zero, $ra, 0
+    jirl $zero, $t2, 0
     .size coro_context_jump, .-coro_context_jump
 
     .p2align 4

@@ -20,7 +20,21 @@ NEFORCE_BEGIN_FIBER__
  * @{
  */
 
-struct context_record;
+class context;
+
+#ifdef NEFORCE_PLATFORM_POSIX
+#    define NEFORCE_CORO_DIRECT_TLS 1
+extern NEFORCE_API thread_local context* current_context_ __attribute__((tls_model("initial-exec")));
+#endif
+
+
+/**
+ * @struct context_record
+ * @brief 保存协程栈指针的内部记录
+ */
+struct context_record {
+    void* sp{nullptr}; ///< 已保存的栈指针
+};
 
 /**
  * @struct forced_unwind
@@ -31,6 +45,8 @@ struct forced_unwind {
 };
 
 NEFORCE_C_API void coro_context_entry(void* p, void* caller_sp);
+NEFORCE_C_API void* coro_context_jump(void* to_sp) noexcept;
+
 
 /**
  * @class context
@@ -91,16 +107,47 @@ public:
 
     /**
      * @brief 切入本上下文，直到挂起或结束
-     * @throws system_exception 并发恢复或平台不支持
+     * @throws system_exception 并发恢复
      */
-    void resume();
+    void resume() {
+        if (record_ == nullptr || finished_) {
+            return;
+        }
+#if defined(NEFORCE_CORO_DIRECT_TLS)
+        context*& slot = current_context_;
+#else
+        context*& slot = local_context();
+#endif
+        context* const previous = slot;
+        slot = this;
+        if (!started_) {
+            started_ = true;
+            record_->sp = initial_sp_;
+        }
+        record_->sp = coro_context_jump(record_->sp);
+        slot = previous;
+    }
 
     /**
      * @brief 从当前上下文切回调用者
      * @throws system_exception 不在协程上下文中
      * @throws forced_unwind 已请求展开
      */
-    static void suspend();
+    static void suspend() {
+#if defined(NEFORCE_CORO_DIRECT_TLS)
+        context* self = current_context_;
+#else
+        context* self = local_context();
+#endif
+        if (self == nullptr) {
+            suspend_fail();
+        }
+        self->caller_sp_ = coro_context_jump(self->caller_sp_);
+        if (self->unwind_) {
+            self->unwind_ = false;
+            self->unwind_fail();
+        }
+    }
 
     /**
      * @brief 获取当前上下文
@@ -124,9 +171,12 @@ private:
     void release() noexcept;
     void patch_initial_self() noexcept;
     static context*& local_context() noexcept;
+    NEFORCE_NORETURN static void resume_fail();
+    NEFORCE_NORETURN static void suspend_fail();
+    NEFORCE_NORETURN void unwind_fail();
 
     context_record* record_{nullptr}; ///< 上下文记录
-    void* caller_sp_{nullptr};        ///< 调用者栈指针（传值 ABI 后端使用）
+    void* caller_sp_{nullptr};        ///< 调用者栈指针
     void* initial_sp_{nullptr};       ///< 首帧栈指针
     stack_block stack_;               ///< 栈块
     entry_type entry_;                ///< 入口

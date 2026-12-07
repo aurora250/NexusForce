@@ -35,8 +35,14 @@ coro_context_jump:
     sd t0, 200(sp)
     mv a0, sp
     mv sp, t1
-    ld t0, 200(sp)
-    fscsr t0
+    ld t2, 0(sp)
+    frcsr t0
+    ld t1, 200(sp)
+    andi t0, t0, -32
+    andi t1, t1, -32
+    beq t0, t1, 1f
+    fscsr t1
+1:
     fld fs0, 104(sp)
     fld fs1, 112(sp)
     fld fs2, 120(sp)
@@ -61,9 +67,8 @@ coro_context_jump:
     ld s9, 80(sp)
     ld s10, 88(sp)
     ld s11, 96(sp)
-    ld ra, 0(sp)
     addi sp, sp, 208
-    ret
+    jr t2
     .size coro_context_jump, .-coro_context_jump
 
     .p2align 4

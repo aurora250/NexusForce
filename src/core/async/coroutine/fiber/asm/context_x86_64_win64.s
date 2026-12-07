@@ -26,10 +26,23 @@ coro_context_jump:
     movaps %xmm15, 0x090(%rsp)
     stmxcsr 0x0E0(%rsp)
     fnstcw 0x0E4(%rsp)
+    movl 0x0E0(%rsp), %r9d
+    movzwl 0x0E4(%rsp), %r11d
+    movl 0x0E0(%rcx), %r10d
+    movzwl 0x0E4(%rcx), %edx
+    andl $0xFFFFFFC0, %r9d
+    andl $0xFFFFFFC0, %r10d
     movq %rsp, %rax
     movq %rcx, %rsp
+    movq 0x138(%rsp), %r8
+    cmpl %r9d, %r10d
+    je 1f
     ldmxcsr 0x0E0(%rsp)
+1:
+    cmpw %r11w, %dx
+    je 2f
     fldcw 0x0E4(%rsp)
+2:
     movaps 0x000(%rsp), %xmm6
     movaps 0x010(%rsp), %xmm7
     movaps 0x020(%rsp), %xmm8
@@ -49,7 +62,8 @@ coro_context_jump:
     popq %rdi
     popq %rbx
     popq %rbp
-    retq
+    addq $8, %rsp
+    jmpq *%r8
 
     .globl coro_context_bootstrap
 coro_context_bootstrap:

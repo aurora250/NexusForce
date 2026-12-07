@@ -24,10 +24,21 @@ coro_context_jump:
     str x9, [sp, #168]
     mov x0, sp
     mov sp, x10
-    ldr x9, [sp, #160]
-    msr fpcr, x9
-    ldr x9, [sp, #168]
-    msr fpsr, x9
+    ldr x8, [sp, #88]
+    mrs x9, fpcr
+    ldr x10, [sp, #160]
+    cmp x9, x10
+    beq 1f
+    msr fpcr, x10
+1:
+    mrs x9, fpsr
+    and x9, x9, #0xffffffffffffff00
+    ldr x10, [sp, #168]
+    and x10, x10, #0xffffffffffffff00
+    cmp x9, x10
+    beq 2f
+    msr fpsr, x10
+2:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
     ldp x23, x24, [sp, #32]
@@ -39,7 +50,7 @@ coro_context_jump:
     ldp d12, d13, [sp, #128]
     ldp d14, d15, [sp, #144]
     add sp, sp, #176
-    ret
+    br x8
 
     .p2align 4
     .globl coro_context_bootstrap

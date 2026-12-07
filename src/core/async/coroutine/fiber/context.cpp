@@ -5,10 +5,6 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_FIBER__
 
-struct context_record {
-    void* sp{nullptr};
-};
-
 namespace {
     NEFORCE_C_API void* coro_context_jump(void* to_sp) noexcept;
     NEFORCE_C_API void coro_context_bootstrap();
@@ -57,6 +53,10 @@ namespace {
     }
 } // namespace
 
+
+#if defined(NEFORCE_CORO_DIRECT_TLS)
+NEFORCE_API thread_local context* current_context_ = nullptr;
+#endif
 
 context*& context::local_context() noexcept {
 #ifdef NEFORCE_COMPILER_GNUC
@@ -156,39 +156,11 @@ void context::release() noexcept {
 
 context::~context() { release(); }
 
-void context::resume() {
-    if (record_ == nullptr || finished_) {
-        return;
-    }
-#ifdef NEFORCE_STATE_DEBUG
-    if (running_.exchange(true)) {
-        throw_context_error(errc::invalid_argument);
-    }
-#endif
-    context* const previous = local_context();
-    local_context() = this;
-    if (!started_) {
-        started_ = true;
-        record_->sp = initial_sp_;
-    }
-    record_->sp = coro_context_jump(record_->sp);
-    local_context() = previous;
-#ifdef NEFORCE_STATE_DEBUG
-    running_.store(false);
-#endif
-}
+void context::resume_fail() { throw_context_error(errc::invalid_argument); }
 
-void context::suspend() {
-    context* self = local_context();
-    if (self == nullptr) {
-        throw_context_error(errc::invalid_argument);
-    }
-    self->caller_sp_ = coro_context_jump(self->caller_sp_);
-    if (self->unwind_) {
-        self->unwind_ = false;
-        NEFORCE_THROW_EXCEPTION(forced_unwind{});
-    }
-}
+void context::suspend_fail() { throw_context_error(errc::invalid_argument); }
+
+void context::unwind_fail() { NEFORCE_THROW_EXCEPTION(forced_unwind{}); }
 
 context* context::current() noexcept { return local_context(); }
 
