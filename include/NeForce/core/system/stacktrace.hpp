@@ -59,19 +59,21 @@ public:
 
         /**
          * @brief 获取函数符号名称
-         * @return 解析后的函数名称；无法解析时返回 "<unknown>"
+         * @return 解析后的函数名称，无法解析时返回 "<unknown>"
          */
         NEFORCE_NODISCARD string name() const;
 
         /**
          * @brief 获取源文件路径
          * @return 源文件路径，不可用时返回空字符串
+         * @note 需要编译时保留调试信息（-g / dSYM / PDB）
          */
         NEFORCE_NODISCARD string source_file() const;
 
         /**
          * @brief 获取源文件行号
          * @return 行号，不可用时返回 0
+         * @note 需要编译时保留调试信息（-g / dSYM / PDB）
          */
         NEFORCE_NODISCARD size_t source_line() const;
 
