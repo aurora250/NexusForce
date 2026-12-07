@@ -24,6 +24,7 @@ add_executable(NexusForceUnitTests
         test_encoding.cpp
         test_encrypt.cpp
         test_exception.cpp
+        test_ftp.cpp
         test_file.cpp
         test_format.cpp
         test_functional.cpp

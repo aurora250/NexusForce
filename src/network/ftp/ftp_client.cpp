@@ -1,415 +1,38 @@
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/ftp/ftp_client.hpp>
-#ifdef NEFORCE_PLATFORM_POSIX
-#    include <arpa/inet.h>
-#endif
+#include <openssl/ssl.h>
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_FTP__
 
 namespace {
-    vector<char> read_data_channel(tcp_socket& sock) {
-        vector<char> result;
-        char buf[8192];
-        while (true) {
-            const ssize_t n = ::recv(sock.native_handle(), buf, sizeof(buf), 0);
-            if (n <= 0) {
-                break;
-            }
-            result.insert(result.end(), buf, buf + n);
-        }
-        return result;
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    constexpr bool native_newline_is_crlf = true;
+#else
+    constexpr bool native_newline_is_crlf = false;
+#endif
+
+    string response_error(const char* operation, const ftp_response& response) {
+        return string{operation} + " failed, server replied " + to_string(response.code) + " " + response.message;
     }
 
-    vector<char> read_data_channel_tls(ssl_stream& stream) {
-        vector<char> result;
-        char buf[8192];
-        while (true) {
-            const ssize_t n = stream.read(buf, sizeof(buf));
-            if (n <= 0) {
-                break;
+    bool contains_control_character(const string_view text) noexcept {
+        for (size_t i = 0; i < text.size(); ++i) {
+            const auto byte = static_cast<unsigned char>(text[i]);
+            if (byte < 0x20 || byte == 0x7F) {
+                return true;
             }
-            result.insert(result.end(), buf, buf + n);
         }
-        return result;
-    }
-
-    void write_data_channel(tcp_socket& sock, const char* data, const size_t len) {
-        size_t total = 0;
-        while (total < len) {
-            const ssize_t n = ::send(sock.native_handle(), data + total, static_cast<int>(len - total), 0);
-            if (n <= 0) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("Data channel write failed"));
-            }
-            total += static_cast<size_t>(n);
-        }
-    }
-
-    void write_data_channel_tls(ssl_stream& stream, const char* data, const size_t len) {
-        size_t total = 0;
-        while (total < len) {
-            const ssize_t n = stream.write(data + total, len - total);
-            if (n <= 0) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("TLS data channel write failed"));
-            }
-            total += static_cast<size_t>(n);
-        }
+        return false;
     }
 } // namespace
 
 
-ftp_client::response ftp_client::send_command(const string& cmd) {
-    const string full = cmd + "\r\n";
-    size_t total = 0;
-    while (total < full.size()) {
-        const ssize_t n = ctrl_send(full.data() + total, full.size() - total);
-        if (n <= 0) {
-            NEFORCE_THROW_EXCEPTION(ftp_exception("FTP control channel send failed"));
-        }
-        total += static_cast<size_t>(n);
-    }
-    return read_response();
-}
+ftp_client::ftp_client() = default;
 
-void ftp_client::expect_code(const int expected, const string& cmd) {
-    const auto resp = send_command(cmd);
-    if (resp.code != expected) {
-        const string err = "FTP command failed [" + cmd + "] expected=" + to_string(expected) +
-                           " got=" + to_string(resp.code) + " " + resp.message;
-        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
-    }
-}
+ftp_client::ftp_client(ftp_client&& other) noexcept = default;
 
-void ftp_client::expect_codes(const std::initializer_list<int> codes, const string& cmd) {
-    const auto resp = send_command(cmd);
-    for (const int c: codes) {
-        if (resp.code == c) {
-            return;
-        }
-    }
-    const string err = "FTP command failed [" + cmd + "] got=" + to_string(resp.code) + " " + resp.message;
-    NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
-}
-
-void ftp_client::do_ctrl_tls_handshake() {
-    if (ssl_ctx_ == nullptr) {
-        NEFORCE_THROW_EXCEPTION(value_exception("ssl_context required for FTPS"));
-    }
-
-    ctrl_ssl_.reset(*ssl_ctx_);
-    ctrl_ssl_.set_fd(fd_);
-    if (!sni_host_.empty()) {
-        ctrl_ssl_.set_sni_hostname(sni_host_);
-    }
-    ctrl_ssl_.connect();
-
-    tls_active_ = true;
-}
-
-tcp_socket ftp_client::open_data_channel() {
-    const bool use_ipv6 = address_family() == ip_family::inet6;
-
-    if (passive_mode_ == passive_mode::passive) {
-        if (use_ipv6) {
-            const auto resp = send_command("EPSV");
-            if (resp.code != 229) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("EPSV command failed"));
-            }
-            const auto msg = resp.message.view();
-            const size_t lp = msg.rfind('(');
-            const size_t rp = msg.rfind(')');
-            if (lp == string::npos || rp == string::npos || rp <= lp) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to parse EPSV response"));
-            }
-            const auto port_part = msg.substr(lp + 1, rp - lp - 1);
-            size_t p = port_part.rfind('|');
-            if (p == string::npos || p < 1) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("Invalid EPSV response format"));
-            }
-            const auto port_str = port_part.view(port_part.rfind('|', p - 1) + 1, p - port_part.rfind('|', p - 1) - 1);
-            const auto data_port = static_cast<uint16_t>(integer32::parse(port_str).value());
-
-            const auto ctrl_local = local_endpoint();
-            if (!ctrl_local) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to get control connection local address"));
-            }
-            string host_str = ctrl_local->to_string();
-            const size_t port_col = host_str.rfind(':');
-            if (port_col != string::npos) {
-                host_str = host_str.view(0, port_col);
-            }
-            if (host_str.starts_with("[")) {
-                host_str = host_str.view(1, host_str.size() - 2);
-            }
-
-            auto data_addr = ip_address::parse(host_str, ports(data_port));
-            if (!data_addr) {
-                NEFORCE_THROW_EXCEPTION(ftp_exception("Invalid data channel address from EPSV"));
-            }
-
-            tcp_socket data_sock;
-            data_sock.open(use_ipv6 ? ip_family::inet6 : ip_family::inet4);
-            static_cast<ip_socket&>(data_sock).connect(*data_addr);
-            return data_sock;
-        }
-
-        const auto resp = send_command("PASV");
-        if (resp.code != 227) {
-            NEFORCE_THROW_EXCEPTION(ftp_exception("PASV command failed"));
-        }
-
-        const auto msg = resp.message.view();
-        const size_t lp = msg.rfind('(');
-        const size_t rp = msg.rfind(')');
-        if (lp == string::npos || rp == string::npos || rp <= lp) {
-            NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to parse PASV response"));
-        }
-
-        const auto nums_str = msg.substr(lp + 1, rp - lp - 1);
-        int nums[6] = {};
-        size_t pos = 0;
-        int idx = 0;
-        while (idx < 6 && pos < nums_str.size()) {
-            const size_t comma = nums_str.find(',', pos);
-            const auto token = (comma == string::npos) ? nums_str.tail(pos) : nums_str.substr(pos, comma - pos);
-            nums[idx++] = integer32::parse(token).value();
-            if (comma == string::npos) {
-                break;
-            }
-            pos = comma + 1;
-        }
-        if (idx != 6) {
-            NEFORCE_THROW_EXCEPTION(ftp_exception("Invalid PASV address format"));
-        }
-
-        const string data_ip =
-                to_string(nums[0]) + "." + to_string(nums[1]) + "." + to_string(nums[2]) + "." + to_string(nums[3]);
-        const ports data_port{static_cast<uint16_t>(nums[4] * 256 + nums[5])};
-
-        auto data_addr = ip_address::parse(data_ip, data_port);
-        if (!data_addr) {
-            NEFORCE_THROW_EXCEPTION(ftp_exception("Invalid data channel address from PASV"));
-        }
-
-        tcp_socket data_sock;
-        data_sock.open();
-        static_cast<ip_socket&>(data_sock).connect(*data_addr);
-        return data_sock;
-    }
-
-    tcp_socket listen_sock;
-    listen_sock.open(use_ipv6 ? ip_family::inet6 : ip_family::inet4);
-    listen_sock.bind(ip_address::any(ports(0U), use_ipv6 ? ip_family::inet6 : ip_family::inet4));
-    listen_sock.listen(1);
-
-    const auto bound = listen_sock.local_endpoint();
-    if (!bound) {
-        NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to get bound address for active mode"));
-    }
-
-    const auto ctrl_local = local_endpoint();
-    if (!ctrl_local) {
-        NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to get control connection local address"));
-    }
-
-    if (use_ipv6) {
-        // RFC 2428 EPRT command: |2|<ipv6-address>|<tcp-port>|
-        string ctrl_str = ctrl_local->to_string();
-        const size_t port_col = ctrl_str.rfind(':');
-        string ctrl_host = ctrl_str.view(0, port_col);
-        if (ctrl_host.starts_with("[")) {
-            ctrl_host = ctrl_host.view(1, ctrl_host.size() - 2);
-        }
-        const string eprt_cmd = "EPRT |2|" + ctrl_host + "|" + to_string(static_cast<uint16_t>(bound->port())) + "|";
-        expect_code(200, eprt_cmd);
-    } else {
-        string local_ip;
-        {
-            char buf[INET_ADDRSTRLEN] = {};
-            const auto* sa4 = reinterpret_cast<const ::sockaddr_in*>(ctrl_local->data());
-            ::inet_ntop(AF_INET, &sa4->sin_addr, buf, sizeof(buf));
-            local_ip = buf;
-        }
-
-        const uint16_t bp = static_cast<uint16_t>(bound->port());
-        string ip_comma = local_ip;
-        for (char& c: ip_comma) {
-            if (c == '.') {
-                c = ',';
-            }
-        }
-
-        const string port_cmd = "PORT " + ip_comma + "," + to_string(bp >> 8) + "," + to_string(bp & 0xFF);
-        expect_code(200, port_cmd);
-    }
-
-    {
-        const int lfd = static_cast<int>(listen_sock.native_handle());
-        ::fd_set fds;
-        FD_ZERO(&fds);
-        FD_SET(lfd, &fds);
-        ::timeval tv{kActiveAcceptTimeoutSec, 0};
-        const int sel = ::select(lfd + 1, &fds, nullptr, nullptr, &tv);
-        if (sel < 0) {
-            NEFORCE_THROW_EXCEPTION(socket_exception("select failed"));
-        }
-        if (sel == 0) {
-            NEFORCE_THROW_EXCEPTION(socket_exception("accept timed out"));
-        }
-    }
-
-    ::sockaddr_storage peer{};
-    ::socklen_t plen = sizeof(peer);
-    const auto client_fd = ::accept(listen_sock.native_handle(), reinterpret_cast<::sockaddr*>(&peer), &plen);
-    if (client_fd == invalid_socket) {
-        NEFORCE_THROW_EXCEPTION(socket_exception("PORT: accept failed"));
-    }
-
-    return tcp_socket(client_fd);
-}
-
-ssl_stream ftp_client::wrap_data_channel(tcp_socket sock) {
-    if (ssl_ctx_ == nullptr) {
-        NEFORCE_THROW_EXCEPTION(value_exception("ssl_context required for data channel TLS"));
-    }
-
-    ssl_stream data_ssl;
-    data_ssl.reset(*ssl_ctx_);
-    data_ssl.set_fd(sock.release());
-
-    if (!sni_host_.empty()) {
-        data_ssl.set_sni_hostname(sni_host_);
-    }
-    data_ssl.connect();
-
-    return data_ssl;
-}
-
-void ftp_client::do_post_connect() {
-    const auto greeting = read_response();
-    if (greeting.code != 220) {
-        close();
-        NEFORCE_THROW_EXCEPTION(ftp_exception("FTP server did not send 220 greeting"));
-    }
-    connected_ = true;
-}
-
-vector<char> ftp_client::download_impl(const string& remote_path, tcp_socket& data_sock, const uint64_t offset) {
-    if (offset > 0) {
-        expect_code(350, "REST " + to_string(offset));
-    }
-
-    expect_codes({125, 150}, "RETR " + remote_path);
-
-    vector<char> data;
-    if (tls_active_ && data_tls_) {
-        auto data_ssl = wrap_data_channel(move(data_sock));
-        data = read_data_channel_tls(data_ssl);
-    } else {
-        data = read_data_channel(data_sock);
-        data_sock.close();
-    }
-
-    ignore = read_response();
-    return data;
-}
-
-void ftp_client::upload_impl(const string& remote_path, tcp_socket& data_sock, const char* data, const size_t len,
-                             const uint64_t offset) {
-    if (offset > 0) {
-        expect_code(350, "REST " + to_string(offset));
-    }
-
-    expect_codes({125, 150}, "STOR " + remote_path);
-
-    if (tls_active_ && data_tls_) {
-        auto data_ssl = wrap_data_channel(move(data_sock));
-        write_data_channel_tls(data_ssl, data, len);
-    } else {
-        write_data_channel(data_sock, data, len);
-        data_sock.close();
-    }
-
-    ignore = read_response();
-}
-
-void ftp_client::open_and_connect(const ip_address& addr) {
-    open_ip(addr.address_family(), type::stream, protocol::tcp);
-    set_receive_timeout(15000_ms);
-    if (::connect(fd_, addr.data(), addr.size()) != 0) {
-        close();
-        NEFORCE_THROW_EXCEPTION(socket_exception("Failed to connect to FTP server"));
-    }
-    clear_buffer();
-}
-
-ftp_client::entry ftp_client::parse_list_entry(const string& line) {
-    entry e;
-    e.raw = line;
-
-    if (line.empty()) {
-        return e;
-    }
-
-    if (line[0] >= '0' && line[0] <= '9') {
-        size_t pos = 0;
-        for (int field = 0; field < 2; ++field) {
-            while (pos < line.size() && line[pos] == ' ') {
-                ++pos;
-            }
-            while (pos < line.size() && line[pos] != ' ') {
-                ++pos;
-            }
-        }
-
-        while (pos < line.size() && line[pos] == ' ') {
-            ++pos;
-        }
-        if (line.substr(pos, 5) == "<DIR>") {
-            e.is_directory = true;
-            pos += 5;
-        } else {
-            e.is_directory = false;
-            size_t size_end = pos;
-            while (size_end < line.size() && line[size_end] != ' ') {
-                ++size_end;
-            }
-            e.size = static_cast<uint64_t>(to_int64(line.substr(pos, size_end - pos).view()));
-            pos = size_end;
-        }
-
-        while (pos < line.size() && line[pos] == ' ') {
-            ++pos;
-        }
-        e.name = line.substr(pos);
-        return e;
-    }
-
-    e.is_directory = (line[0] == 'd');
-
-    size_t pos = 0;
-    int fields = 0;
-    while (fields < 8 && pos < line.size()) {
-        while (pos < line.size() && line[pos] == ' ') {
-            ++pos;
-        }
-
-        const size_t start = pos;
-        while (pos < line.size() && line[pos] != ' ') {
-            ++pos;
-        }
-
-        if (fields == 4 && pos > start) {
-            e.size = static_cast<uint64_t>(to_int64(line.substr(start, pos - start).view()));
-        }
-        ++fields;
-    }
-
-    while (pos < line.size() && line[pos] == ' ') {
-        ++pos;
-    }
-    e.name = line.substr(pos);
-
-    return e;
-}
+ftp_client& ftp_client::operator=(ftp_client&& other) noexcept = default;
 
 ftp_client::~ftp_client() {
     if (!connected_) {
@@ -423,29 +46,122 @@ ftp_client::~ftp_client() {
     }
 }
 
+void ftp_client::set_config(config cfg) noexcept { config_ = cfg; }
+
+const ftp_client::config& ftp_client::get_config() const noexcept { return config_; }
+
+ftp_response ftp_client::send_command_once(const string& cmd) {
+    for (size_t i = 0; i < cmd.size(); ++i) {
+        const auto byte = static_cast<unsigned char>(cmd[i]);
+        if (byte < 0x20 || byte == 0x7F) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("FTP command must not contain control characters"));
+        }
+    }
+
+    const string full = cmd + "\r\n";
+    size_t sent = 0;
+    while (sent < full.size()) {
+        const ssize_t n = ctrl_send(full.data() + sent, full.size() - sent);
+        if (n <= 0) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("FTP control channel send failed"));
+        }
+        sent += static_cast<size_t>(n);
+    }
+    return read_response();
+}
+
+ftp_response ftp_client::send_command(const string& cmd) {
+    auto response = send_command_once(cmd);
+    if (response.code == static_cast<int>(ftp_reply_code::need_account) && !account_.empty()) {
+        const auto account_response = send_command_once("ACCT " + account_);
+        if (account_response.code != static_cast<int>(ftp_reply_code::user_logged_in) &&
+            account_response.code != static_cast<int>(ftp_reply_code::command_not_implemented)) {
+            const string err = response_error("ACCT", account_response);
+            NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+        }
+        response = send_command_once(cmd);
+    }
+    return response;
+}
+
+void ftp_client::expect_code(const int expected, const string& cmd) {
+    const auto resp = send_command(cmd);
+    if (resp.code != expected) {
+        const string err = response_error(cmd.data(), resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+}
+
+void ftp_client::open_and_connect(const ip_address& addr) {
+    tcp_socket::open(addr.address_family());
+    ignore = set_receive_timeout(config_.control_timeout);
+    ignore = set_send_timeout(config_.control_timeout);
+    if (!tcp_socket::connect(addr, config_.connect_timeout)) {
+        close();
+        NEFORCE_THROW_EXCEPTION(socket_exception("Failed to connect to FTP server"));
+    }
+    clear_buffer();
+}
+
+void ftp_client::do_ctrl_tls_handshake(const ssl_context& ctx) {
+    prepare_client_tls(ctx, sni_host_);
+    connect_tls();
+    tls_established_ = true;
+    ctrl_session_.reset(export_tls_session());
+}
+
+void ftp_client::do_post_connect() {
+    const auto greeting = read_response();
+    if (greeting.code != 220) {
+        close();
+        const string err = response_error("FTP greeting", greeting);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+    connected_ = true;
+}
+
+void ftp_client::reset_state() noexcept {
+    connected_ = false;
+    tls_established_ = false;
+    account_.clear();
+    ctrl_session_.reset();
+    reset_tls();
+    clear_buffer();
+    features_.clear();
+    features_known_ = false;
+    last_data_session_reused_ = false;
+}
+
 void ftp_client::connect(const ip_address& addr, const tls_mode mode, ssl_context* ctx, const string& sni_hostname) {
     if (!addr.is_valid()) {
         NEFORCE_THROW_EXCEPTION(value_exception("Invalid FTP server address"));
     }
-
-    connected_ = false;
-    tls_active_ = false;
-    tls_mode_ = mode;
-    ssl_ctx_ = ctx;
-    sni_host_ = sni_hostname;
-    data_tls_ = false;
-
-    open_and_connect(addr);
-
-    if (mode == tls_mode::implicit_) {
-        do_ctrl_tls_handshake();
+    if (mode != tls_mode::none && ctx == nullptr) {
+        NEFORCE_THROW_EXCEPTION(value_exception("ssl_context required for FTPS"));
     }
 
-    do_post_connect();
+    reset_state();
+    close();
+    tls_mode_ = mode;
+    sni_host_ = sni_hostname;
+    ssl_ctx_ = ctx;
 
-    if (mode == tls_mode::explicit_) {
-        expect_code(234, "AUTH TLS");
-        do_ctrl_tls_handshake();
+    try {
+        open_and_connect(addr);
+        if (mode == tls_mode::implicit) {
+            do_ctrl_tls_handshake(*ctx);
+            clear_buffer();
+        }
+        do_post_connect();
+        if (mode == tls_mode::explicit_) {
+            expect_code(static_cast<int>(ftp_reply_code::security_mechanism_accepted), "AUTH TLS");
+            do_ctrl_tls_handshake(*ctx);
+            clear_buffer();
+        }
+    } catch (...) {
+        reset_state();
+        close();
+        throw;
     }
 }
 
@@ -458,7 +174,7 @@ void ftp_client::connect(const string& hostname, const ports port, const tls_mod
     server_host_ = hostname;
     server_port_ = port;
 
-    auto direct = ip_address::parse(hostname, port);
+    const auto direct = ip_address::parse(hostname, port);
     if (direct) {
         connect(*direct, mode, ctx, sni.empty() ? hostname : sni);
         return;
@@ -471,45 +187,18 @@ void ftp_client::connect(const string& hostname, const ports port, const tls_mod
         resolver = &(*local_dns);
     }
 
-    const auto ips = resolver->resolve_a(hostname.view());
-    if (ips.empty()) {
-        NEFORCE_THROW_EXCEPTION(ftp_exception(("DNS resolution failed for FTP host: " + hostname).data()));
+    const auto addresses = resolver->resolve_host(hostname.view(), port);
+    if (addresses.empty()) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("DNS resolution failed for FTP host"));
     }
 
-    for (const auto& ip_str: ips) {
-        auto addr = ip_address::parse(ip_str, port);
-        if (!addr) {
-            continue;
-        }
-
+    for (const auto& address: addresses) {
         try {
-            connected_ = false;
-            tls_active_ = false;
-            tls_mode_ = mode;
-            ssl_ctx_ = ctx;
-            sni_host_ = sni.empty() ? hostname : sni;
-            data_tls_ = false;
-
-            open_and_connect(*addr);
-
-            if (mode == tls_mode::implicit_) {
-                do_ctrl_tls_handshake();
-                clear_buffer();
-            }
-
-            do_post_connect();
-
-            if (mode == tls_mode::explicit_) {
-                expect_code(234, "AUTH TLS");
-                do_ctrl_tls_handshake();
-            }
-
+            connect(address, mode, ctx, sni.empty() ? hostname : sni);
             return;
-
         } catch (...) {
+            reset_state();
             close();
-            clear_buffer();
-            connected_ = false;
         }
     }
 
@@ -524,52 +213,56 @@ ftp_client::tls_info ftp_client::upgrade_tls(ssl_context& ctx, const string& sni
         NEFORCE_THROW_EXCEPTION(ftp_exception("TLS already active on control channel"));
     }
 
-    ssl_ctx_ = &ctx;
+    expect_code(static_cast<int>(ftp_reply_code::security_mechanism_accepted), "AUTH TLS");
     sni_host_ = sni_hostname;
-
-    expect_code(234, "AUTH TLS");
-    do_ctrl_tls_handshake();
+    do_ctrl_tls_handshake(ctx);
     tls_mode_ = tls_mode::explicit_;
-
-    tls_info info;
-    info.active = true;
-    info.cipher_name = ctrl_ssl_.cipher_name();
-    info.tls_version = ctrl_ssl_.version();
-    info.peer_verified = ctrl_ssl_.verify_peer();
-    info.data_channel = data_tls_;
-    return info;
+    clear_buffer();
+    return get_tls_info();
 }
 
 void ftp_client::disconnect() {
     if (is_open()) {
-        ignore = send_command("QUIT");
+        try {
+            ignore = send_command("QUIT");
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception&) {
+            // ignore
+        }
     }
     connected_ = false;
-    tls_active_ = false;
-    data_tls_ = false;
-    ssl_ctx_ = nullptr;
-
-    if (ctrl_ssl_.is_valid()) {
-        ctrl_ssl_.close();
-    }
-
+    reset_state();
     close();
 }
 
-void ftp_client::login(const string& username, const string& password) {
+void ftp_client::login(const string& username, const string& password, const string& account) {
     if (!is_connected()) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Not connected to FTP server"));
     }
 
-    const auto user_resp = send_command("USER " + username);
-    if (user_resp.code == 331) {
-        const auto resp = send_command("PASS " + password);
-        if (resp.code != 230) {
-            NEFORCE_THROW_EXCEPTION(ftp_exception("FTP login failed"));
+    account_ = account;
+    const auto user_resp = send_command_once("USER " + username);
+    int code = user_resp.code;
+    auto last_message = user_resp.message;
+
+    if (code == static_cast<int>(ftp_reply_code::need_password)) {
+        const auto pass_resp = send_command_once("PASS " + password);
+        code = pass_resp.code;
+        last_message = pass_resp.message;
+    }
+
+    if (code == static_cast<int>(ftp_reply_code::need_account)) {
+        if (account.empty()) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("FTP server requires an account, but none was provided"));
         }
-    } else if (user_resp.code != 230) {
-        const string err =
-                "FTP USER command failed [" + username + "] got=" + to_string(user_resp.code) + " " + user_resp.message;
+        const auto acct_resp = send_command_once("ACCT " + account);
+        code = acct_resp.code;
+        last_message = acct_resp.message;
+    }
+
+    if (code != static_cast<int>(ftp_reply_code::user_logged_in) &&
+        code != static_cast<int>(ftp_reply_code::command_not_implemented)) {
+        const string err = "FTP login failed, server replied " + to_string(code) + " " + last_message;
         NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
     }
 
@@ -579,158 +272,1119 @@ void ftp_client::login(const string& username, const string& password) {
 void ftp_client::login_anonymous() { login("anonymous", "anonymous@"); }
 
 void ftp_client::set_transfer_mode(const transfer_mode mode) {
+    if (mode == transfer_mode::ebcdic) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("EBCDIC transfer mode is not implemented"));
+    }
+    const char* command = mode == transfer_mode::binary ? "TYPE I" : "TYPE A";
+    expect_code(static_cast<int>(ftp_reply_code::command_ok), command);
     transfer_mode_ = mode;
-    expect_code(200, mode == transfer_mode::binary ? "TYPE I" : "TYPE A");
 }
 
-void ftp_client::set_data_protection(const bool protect) {
+void ftp_client::set_data_connection_mode(data_connection_mode mode) noexcept { data_mode_ = mode; }
+
+void ftp_client::set_data_protection(const data_protection level) {
+    if (!tls_established_ || ssl_ctx_ == nullptr) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("TLS is not configured"));
+    }
+    expect_code(static_cast<int>(ftp_reply_code::command_ok), "PBSZ 0");
+    expect_code(static_cast<int>(ftp_reply_code::command_ok), level == data_protection::private_ ? "PROT P" : "PROT C");
+    data_tls_ = level == data_protection::private_;
+}
+
+void ftp_client::set_utf8(const bool enable) {
+    expect_code(static_cast<int>(ftp_reply_code::command_ok), enable ? "OPTS UTF8 ON" : "OPTS UTF8 OFF");
+}
+
+void ftp_client::clear_command_channel() {
+    if (!is_connected()) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("Not connected to FTP server"));
+    }
     if (!tls_active_) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("TLS not active on control channel"));
     }
-    expect_code(200, "PBSZ 0");
-    expect_code(200, protect ? "PROT P" : "PROT C");
-    data_tls_ = protect;
+
+    expect_code(static_cast<int>(ftp_reply_code::command_ok), "CCC");
+    drop_control_tls();
+    tls_mode_ = tls_mode::none;
+}
+
+vector<string> ftp_client::feat() {
+    const auto resp = send_command("FEAT");
+    features_.clear();
+    features_known_ = true;
+
+    if (resp.code == static_cast<int>(ftp_reply_code::system_status)) {
+        for (const auto& raw_line: resp.message.split_line()) {
+            auto line = raw_line;
+            line.trim_left();
+            while (!line.empty() && (line.back() == ' ' || line.back() == '\t')) {
+                line = line.head(line.size() - 1);
+            }
+            if (line.empty()) {
+                continue;
+            }
+            if (line.compare_ignore_case("Features:") == 0 || line.compare_ignore_case("End") == 0) {
+                continue;
+            }
+            features_.push_back(string{line});
+        }
+    } else if (resp.code != static_cast<int>(ftp_reply_code::syntax_error) &&
+               resp.code != static_cast<int>(ftp_reply_code::command_not_implemented_site)) {
+        features_known_ = false;
+        const string err = response_error("FEAT", resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+
+    return features_;
+}
+
+const vector<string>& ftp_client::features() const noexcept { return features_; }
+
+bool ftp_client::supports_feature(const string_view name) const noexcept {
+    if (!features_known_) {
+        return false;
+    }
+    for (const auto& line: features_) {
+        const auto view = line.view();
+        const size_t space = view.find(' ');
+        const auto feature_name = space == string_view::npos ? view : view.view(0, space);
+        if (feature_name.compare_ignore_case(name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+string ftp_client::syst() {
+    const auto resp = send_command("SYST");
+    if (resp.code != static_cast<int>(ftp_reply_code::system_type)) {
+        const string err = response_error("SYST", resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+    return resp.message;
+}
+
+ftp_client::data_setup ftp_client::prepare_data_setup() {
+    data_setup setup;
+    const bool ipv6 = address_family() == ip_family::inet6;
+
+    if (data_mode_ == data_connection_mode::passive) {
+        optional<ports> data_port;
+        if (ipv6) {
+            const auto resp = send_command("EPSV");
+            if (resp.code == static_cast<int>(ftp_reply_code::entering_extended_passive_mode)) {
+                data_port = parse_epsv_port(resp.message.view());
+            }
+        } else {
+            const auto resp = send_command("PASV");
+            if (resp.code == static_cast<int>(ftp_reply_code::entering_passive_mode)) {
+                data_port = parse_pasv_port(resp.message.view());
+            }
+            if (!data_port) {
+                const auto epsv = send_command("EPSV");
+                if (epsv.code == static_cast<int>(ftp_reply_code::entering_extended_passive_mode)) {
+                    data_port = parse_epsv_port(epsv.message.view());
+                }
+            }
+        }
+        if (!data_port) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("FTP server did not provide a valid passive-mode port"));
+        }
+
+        const auto remote = remote_endpoint();
+        if (!remote) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to obtain FTP control connection peer address"));
+        }
+        const auto data_addr = ip_address::parse(remote->to_ip_string(), *data_port);
+        if (!data_addr) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("Invalid passive-mode data address"));
+        }
+
+        tcp_socket sock;
+        sock.open(remote->address_family());
+        sock.set_receive_timeout(config_.data_timeout);
+        sock.set_send_timeout(config_.data_timeout);
+        if (!sock.connect(*data_addr, config_.connect_timeout)) {
+            NEFORCE_THROW_EXCEPTION(socket_exception("Failed to open passive FTP data connection"));
+        }
+        setup.channel = ftp_data_channel(move(sock));
+        return setup;
+    }
+
+    setup.listener.open(address_family());
+    const auto local = local_endpoint();
+    if (!local) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to obtain FTP control connection local address"));
+    }
+    const ports data_port = setup.listener.local_port();
+    if (data_port.value() == 0) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("Failed to obtain active-mode listening port"));
+    }
+
+    const auto eprt = send_command("EPRT " + format_eprt_argument(*local, data_port));
+    if (eprt.code != static_cast<int>(ftp_reply_code::command_ok) && !ipv6) {
+        const auto port_resp = send_command("PORT " + format_port_argument(*local, data_port));
+        if (port_resp.code != static_cast<int>(ftp_reply_code::command_ok)) {
+            const string err = response_error("PORT/EPRT", port_resp);
+            NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+        }
+    } else if (eprt.code != static_cast<int>(ftp_reply_code::command_ok)) {
+        const string err = response_error("EPRT", eprt);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+
+    setup.listen = true;
+    return setup;
+}
+
+ftp_data_channel ftp_client::begin_transfer(const string& command) {
+    data_setup setup;
+    try {
+        setup = prepare_data_setup();
+        const auto resp = send_command(command);
+        if (resp.code != static_cast<int>(ftp_reply_code::data_connection_open) &&
+            resp.code != static_cast<int>(ftp_reply_code::file_status_ok)) {
+            const string err = response_error(command.data(), resp);
+            NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+        }
+    } catch (...) {
+        setup.channel.close();
+        setup.listener.close();
+        throw;
+    }
+
+    ftp_data_channel channel;
+    if (setup.listen) {
+        auto accepted = setup.listener.accept(config_.data_timeout);
+        if (!accepted) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("Timed out waiting for active-mode FTP data connection"));
+        }
+        channel = move(*accepted);
+    } else {
+        channel = move(setup.channel);
+    }
+
+    if (data_tls_) {
+        start_data_tls(channel);
+    }
+    return channel;
+}
+
+void ftp_client::start_data_tls(ftp_data_channel& channel) {
+    if (ssl_ctx_ == nullptr) {
+        NEFORCE_THROW_EXCEPTION(value_exception("ssl_context required for data channel TLS"));
+    }
+
+    try {
+        channel.start_tls_client(*ssl_ctx_, sni_host_, ctrl_session_.value);
+    } catch (...) {
+        channel.close();
+        throw;
+    }
+
+    last_data_session_reused_ = channel.session_reused();
+    if (config_.require_tls_session_reuse && !last_data_session_reused_) {
+        channel.close();
+        NEFORCE_THROW_EXCEPTION(ftp_exception("FTP data channel did not reuse the control TLS session"));
+    }
+}
+
+void ftp_client::finish_transfer(const string& command) {
+    const auto resp = read_response();
+    if (resp.code == static_cast<int>(ftp_reply_code::closing_data_connection) ||
+        resp.code == static_cast<int>(ftp_reply_code::file_action_ok)) {
+        return;
+    }
+    const string err = response_error(command.data(), resp);
+    NEFORCE_THROW_EXCEPTION(ftp_exception(err));
 }
 
 string ftp_client::pwd() {
     const auto resp = send_command("PWD");
-    if (resp.code != 257) {
-        NEFORCE_THROW_EXCEPTION(ftp_exception("PWD failed"));
+    if (resp.code != static_cast<int>(ftp_reply_code::pathname_created)) {
+        const string err = response_error("PWD", resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err));
     }
-    const auto& msg = resp.message;
-    const size_t q1 = msg.find('"');
-    const size_t q2 = msg.rfind('"');
-    if (q1 != string::npos && q2 != q1) {
-        return msg.substr(q1 + 1, q2 - q1 - 1);
-    }
-    return msg;
+    return parse_pwd_path(resp.message.view());
 }
 
-void ftp_client::cwd(const string& path) { expect_code(250, "CWD " + path); }
+void ftp_client::cwd(const string& path) {
+    expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CWD " + path);
+}
 
-void ftp_client::cdup() { expect_code(250, "CDUP"); }
+void ftp_client::cdup() { expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CDUP"); }
 
-void ftp_client::mkdir(const string& path) { expect_codes({257}, "MKD " + path); }
+void ftp_client::mkdir(const string& path) {
+    expect_code(static_cast<int>(ftp_reply_code::pathname_created), "MKD " + path);
+}
 
-void ftp_client::rmdir(const string& path) { expect_code(250, "RMD " + path); }
+void ftp_client::rmdir(const string& path) {
+    expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "RMD " + path);
+}
 
 vector<ftp_client::entry> ftp_client::list(const string& path) {
-    auto data_sock = open_data_channel();
+    const string command = path.empty() ? "LIST" : "LIST " + path;
+    auto channel = begin_transfer(command);
+    const auto raw = channel.read_all(config_.max_download_size);
+    channel.close();
+    finish_transfer("LIST");
 
-    const string cmd = path.empty() ? "LIST" : "LIST " + path;
-    expect_codes({125, 150}, cmd);
+    const string_view data = raw.empty() ? string_view{} : string_view(raw.data(), raw.size());
+    return parse_list(data);
+}
 
-    vector<char> raw;
-    if (tls_active_ && data_tls_) {
-        auto data_ssl = wrap_data_channel(move(data_sock));
-        raw = read_data_channel_tls(data_ssl);
-    } else {
-        raw = read_data_channel(data_sock);
-        data_sock.close();
-    }
+vector<string> ftp_client::nlst(const string& path) {
+    const string command = path.empty() ? "NLST" : "NLST " + path;
+    auto channel = begin_transfer(command);
+    const auto raw = channel.read_all(config_.max_download_size);
+    channel.close();
+    finish_transfer("NLST");
 
-    ignore = read_response();
+    const string_view data = raw.empty() ? string_view{} : string_view(raw.data(), raw.size());
+    return parse_nlst(data);
+}
+
+vector<ftp_client::entry> ftp_client::mlsd(const string& path) {
+    const string command = path.empty() ? "MLSD" : "MLSD " + path;
+    auto channel = begin_transfer(command);
+    const auto raw = channel.read_all(config_.max_download_size);
+    channel.close();
+    finish_transfer("MLSD");
 
     vector<entry> entries;
-    string line;
-    for (size_t i = 0; i <= raw.size(); ++i) {
-        if (i == raw.size() || raw[i] == '\n') {
-            if (!line.empty() && line.back() == '\r') {
-                line.pop_back();
-            }
-            if (!line.empty()) {
-                entries.push_back(parse_list_entry(line));
-            }
-            line.clear();
-        } else {
-            line += raw[i];
+    const string data = raw.empty() ? string{} : string(raw.data(), raw.size());
+    for (const auto& line: data.split_line()) {
+        if (line.empty()) {
+            continue;
+        }
+        auto entry = parse_mlsx_line(line.view());
+        if (!entry.name.empty()) {
+            entries.push_back(move(entry));
         }
     }
     return entries;
 }
 
-vector<string> ftp_client::nlst(const string& path) {
-    auto data_sock = open_data_channel();
-
-    const string cmd = path.empty() ? "NLST" : "NLST " + path;
-    expect_codes({125, 150}, cmd);
-
-    vector<char> raw;
-    if (tls_active_ && data_tls_) {
-        auto data_ssl = wrap_data_channel(move(data_sock));
-        raw = read_data_channel_tls(data_ssl);
-    } else {
-        raw = read_data_channel(data_sock);
-        data_sock.close();
+ftp_client::entry ftp_client::mlst(const string& path) {
+    const auto resp = send_command("MLST " + path);
+    if (resp.code != static_cast<int>(ftp_reply_code::file_action_ok)) {
+        const string err = response_error("MLST", resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
     }
-
-    ignore = read_response();
-
-    vector<string> names;
-    string line;
-    for (size_t i = 0; i <= raw.size(); ++i) {
-        if (i == raw.size() || raw[i] == '\n') {
-            if (!line.empty() && line.back() == '\r') {
-                line.pop_back();
-            }
-            if (!line.empty()) {
-                names.push_back(move(line));
-            }
-            line.clear();
-        } else {
-            line += raw[i];
-        }
+    const auto entry = parse_mlst_response(resp);
+    if (entry.name.empty()) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("MLST response did not contain a fact line"));
     }
-    return names;
+    return entry;
 }
 
 uint64_t ftp_client::file_size(const string& remote_path) {
-    const auto resp = send_command("SIZE " + remote_path);
-    if (resp.code != 213) {
-        NEFORCE_THROW_EXCEPTION(ftp_exception("SIZE command failed"));
+    if (is_ascii()) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("SIZE requires binary transfer mode (TYPE I)"));
     }
-    return static_cast<uint64_t>(to_int64(resp.message.view()));
+    const auto resp = send_command("SIZE " + remote_path);
+    if (resp.code != static_cast<int>(ftp_reply_code::file_status)) {
+        const string err = response_error("SIZE", resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+    uint64_t size = 0;
+    try {
+        size = to_uint64(resp.message.view());
+    } catch (...) {
+        NEFORCE_THROW_EXCEPTION(ftp_exception("SIZE response is not a valid byte count"));
+    }
+    return size;
+}
+
+string ftp_client::modified_time(const string& remote_path) {
+    const auto resp = send_command("MDTM " + remote_path);
+    if (resp.code != static_cast<int>(ftp_reply_code::file_status)) {
+        const string err = response_error("MDTM", resp);
+        NEFORCE_THROW_EXCEPTION(ftp_exception(err.data()));
+    }
+    return resp.message;
 }
 
 void ftp_client::rename(const string& from, const string& to) {
-    expect_code(350, "RNFR " + from);
-    expect_code(250, "RNTO " + to);
+    expect_code(static_cast<int>(ftp_reply_code::need_file_action_info), "RNFR " + from);
+    expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "RNTO " + to);
 }
 
-void ftp_client::remove(const string& remote_path) { expect_code(250, "DELE " + remote_path); }
+void ftp_client::remove(const string& remote_path) {
+    expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "DELE " + remote_path);
+}
 
-vector<char> ftp_client::download(const string& remote_path) {
-    auto data_sock = open_data_channel();
-    return download_impl(remote_path, data_sock, 0);
+vector<char> ftp_client::download(const string& remote_path) { return download_impl(remote_path, 0); }
+
+vector<char> ftp_client::download_resume(const string& remote_path, const uint64_t offset) {
+    return download_impl(remote_path, offset);
 }
 
 void ftp_client::upload(const string& remote_path, const char* data, const size_t len) {
-    auto data_sock = open_data_channel();
-    upload_impl(remote_path, data_sock, data, len, 0);
-}
-
-vector<char> ftp_client::download_resume(const string& remote_path, const uint64_t offset) {
-    auto data_sock = open_data_channel();
-    return download_impl(remote_path, data_sock, offset);
+    upload_impl(remote_path, data, len, 0, false);
 }
 
 void ftp_client::upload_resume(const string& remote_path, const char* data, const size_t len, const uint64_t offset) {
-    auto data_sock = open_data_channel();
-    upload_impl(remote_path, data_sock, data, len, offset);
+    upload_impl(remote_path, data, len, offset, false);
 }
 
-void ftp_client::noop() { expect_code(200, "NOOP"); }
+void ftp_client::append(const string& remote_path, const char* data, const size_t len) {
+    upload_impl(remote_path, data, len, 0, true);
+}
 
-ftp_client::tls_info ftp_client::get_tls_info() const noexcept {
-    tls_info info;
-    info.active = tls_active_;
-    if (tls_active_) {
-        info.cipher_name = ctrl_ssl_.cipher_name();
-        info.tls_version = ctrl_ssl_.version();
-        info.peer_verified = ctrl_ssl_.verify_peer();
-        info.data_channel = data_tls_;
+vector<char> ftp_client::download_impl(const string& remote_path, const uint64_t offset) {
+    if (offset > 0) {
+        if (is_ascii()) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("REST is only supported in binary transfer mode"));
+        }
+        expect_code(static_cast<int>(ftp_reply_code::need_file_action_info), "REST " + to_string(offset));
     }
+
+    auto channel = begin_transfer("RETR " + remote_path);
+    auto raw = channel.read_all(config_.max_download_size);
+    channel.close();
+    finish_transfer("RETR");
+
+    if (!is_ascii()) {
+        return raw;
+    }
+
+    const string_view data = raw.empty() ? string_view{} : string_view(raw.data(), raw.size());
+    const string converted = netascii_to_local(data, native_newline_is_crlf);
+    vector<char> result;
+    result.reserve(converted.size());
+    for (const char ch: converted) {
+        result.push_back(ch);
+    }
+    return result;
+}
+
+void ftp_client::upload_impl(const string& remote_path, const char* data, const size_t len, const uint64_t offset,
+                             const bool append_mode) {
+    if (offset > 0) {
+        if (is_ascii()) {
+            NEFORCE_THROW_EXCEPTION(ftp_exception("REST is only supported in binary transfer mode"));
+        }
+        expect_code(static_cast<int>(ftp_reply_code::need_file_action_info), "REST " + to_string(offset));
+    }
+
+    const string converted = is_ascii() ? local_to_netascii(string_view(data, len), native_newline_is_crlf) : string{};
+    const string_view payload = is_ascii() ? converted.view() : string_view(data, len);
+
+    auto channel = begin_transfer((append_mode ? "APPE " : "STOR ") + remote_path);
+    channel.write_all(payload);
+    channel.close();
+    finish_transfer(append_mode ? "APPE" : "STOR");
+}
+
+void ftp_client::noop() { expect_code(static_cast<int>(ftp_reply_code::command_ok), "NOOP"); }
+
+bool ftp_client::is_connected() const noexcept { return connected_ && is_open(); }
+
+ftp_client::tls_info ftp_client::get_tls_info() const {
+    ftp_tls_info info = ftp_socket::get_tls_info();
+    info.data_channel = data_tls_;
+    info.data_session_reused = last_data_session_reused_;
     return info;
 }
 
+#ifdef NEFORCE_STANDARD_20
+
+task<result<void>> ftp_client::async_do_ctrl_tls_handshake(const ssl_context& ctx, cancellation_slot slot) {
+    auto* reactor_ctx = co_await _NEFORCE inner::current_reactor{};
+    if (reactor_ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+    try {
+        prepare_client_tls(ctx, sni_host_);
+        ctrl_ssl_.bind_reactor(*reactor_ctx);
+        ::SSL_set_connect_state(static_cast<::SSL*>(ctrl_ssl_.native_handle()));
+    } catch (const exception&) {
+        reset_tls();
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    const auto handshake = co_await ctrl_ssl_.async_handshake(slot);
+    if (!handshake) {
+        reset_tls();
+        co_return unexpected(handshake.error());
+    }
+    tls_active_ = true;
+    tls_established_ = true;
+    ctrl_session_.reset(export_tls_session());
+    co_return result<void>{};
+}
+
+task<result<void>> ftp_client::async_do_post_connect(cancellation_slot slot) {
+    const auto greeting = co_await async_read_response(slot);
+    if (!greeting) {
+        co_return unexpected(greeting.error());
+    }
+    if (greeting->code != 220) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    connected_ = true;
+    co_return result<void>{};
+}
+
+task<result<void>> ftp_client::async_connect(const ip_address& addr, const tls_mode mode, ssl_context* ctx,
+                                             const string& sni_hostname, cancellation_slot slot) {
+    if (!addr.is_valid()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    if (mode != tls_mode::none && ctx == nullptr) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+
+    reset_state();
+    close();
+    tls_mode_ = mode;
+    sni_host_ = sni_hostname;
+    ssl_ctx_ = ctx;
+
+    try {
+        open(addr.address_family());
+        set_nonblocking(true);
+    } catch (const system_exception& e) {
+        reset_state();
+        close();
+        co_return unexpected(e.code());
+    } catch (const exception&) {
+        reset_state();
+        close();
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+
+    const auto connected = co_await tcp_socket::async_connect(addr, slot);
+    if (!connected) {
+        reset_state();
+        close();
+        co_return unexpected(connected.error());
+    }
+
+    if (mode == tls_mode::implicit) {
+        const auto handshake = co_await async_do_ctrl_tls_handshake(*ctx, slot);
+        if (!handshake) {
+            reset_state();
+            close();
+            co_return unexpected(handshake.error());
+        }
+        clear_buffer();
+    }
+
+    const auto greeting = co_await async_do_post_connect(slot);
+    if (!greeting) {
+        reset_state();
+        close();
+        co_return unexpected(greeting.error());
+    }
+
+    if (mode == tls_mode::explicit_) {
+        const auto accepted = co_await async_expect_code(static_cast<int>(ftp_reply_code::security_mechanism_accepted),
+                                                         "AUTH TLS", slot);
+        if (!accepted) {
+            reset_state();
+            close();
+            co_return unexpected(accepted.error());
+        }
+        const auto handshake = co_await async_do_ctrl_tls_handshake(*ctx, slot);
+        if (!handshake) {
+            reset_state();
+            close();
+            co_return unexpected(handshake.error());
+        }
+        clear_buffer();
+    }
+
+    co_return result<void>{};
+}
+
+task<result<ftp_response>> ftp_client::async_send_command_once(const string& cmd, cancellation_slot slot) {
+    if (contains_control_character(cmd.view())) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    const string full = cmd + "\r\n";
+    const auto written = co_await async_write_all(full.view(), slot);
+    if (!written) {
+        co_return unexpected(written.error());
+    }
+    co_return co_await async_read_response(slot);
+}
+
+task<result<ftp_response>> ftp_client::async_send_command(const string& cmd, cancellation_slot slot) {
+    auto response = co_await async_send_command_once(cmd, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code == static_cast<int>(ftp_reply_code::need_account) && !account_.empty()) {
+        const auto account_response = co_await async_send_command_once("ACCT " + account_, slot);
+        if (!account_response) {
+            co_return unexpected(account_response.error());
+        }
+        if (account_response->code != static_cast<int>(ftp_reply_code::user_logged_in) &&
+            account_response->code != static_cast<int>(ftp_reply_code::command_not_implemented)) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+        response = co_await async_send_command_once(cmd, slot);
+    }
+    co_return response;
+}
+
+task<result<void>> ftp_client::async_expect_code(const int expected, const string& cmd, cancellation_slot slot) {
+    const auto response = co_await async_send_command(cmd, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != expected) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return result<void>{};
+}
+
+task<result<void>> ftp_client::async_login(const string& username, const string& password, const string& account,
+                                           cancellation_slot slot) {
+    if (!is_connected()) {
+        co_return unexpected(make_error_code(errc::not_connected));
+    }
+    account_ = account;
+
+    auto response = co_await async_send_command_once("USER " + username, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    int code = response->code;
+    if (code == static_cast<int>(ftp_reply_code::need_password)) {
+        response = co_await async_send_command_once("PASS " + password, slot);
+        if (!response) {
+            co_return unexpected(response.error());
+        }
+        code = response->code;
+    }
+    if (code == static_cast<int>(ftp_reply_code::need_account)) {
+        if (account.empty()) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+        response = co_await async_send_command_once("ACCT " + account, slot);
+        if (!response) {
+            co_return unexpected(response.error());
+        }
+        code = response->code;
+    }
+    if (code != static_cast<int>(ftp_reply_code::user_logged_in) &&
+        code != static_cast<int>(ftp_reply_code::command_not_implemented)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return co_await async_set_transfer_mode(transfer_mode::binary, slot);
+}
+
+task<result<void>> ftp_client::async_disconnect(cancellation_slot slot) {
+    if (is_open()) {
+        const auto quit = co_await async_send_command_once("QUIT", slot);
+        (void) quit;
+    }
+    connected_ = false;
+    reset_state();
+    close();
+    co_return result<void>{};
+}
+
+task<result<void>> ftp_client::async_set_transfer_mode(const transfer_mode mode, cancellation_slot slot) {
+    if (mode == transfer_mode::ebcdic) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    const char* command = mode == transfer_mode::binary ? "TYPE I" : "TYPE A";
+    const auto response = co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok), command, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    transfer_mode_ = mode;
+    co_return result<void>{};
+}
+
+task<result<void>> ftp_client::async_set_data_protection(const data_protection level, cancellation_slot slot) {
+    if (!tls_established_ || ssl_ctx_ == nullptr) {
+        co_return unexpected(make_error_code(errc::not_connected));
+    }
+    auto response = co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok), "PBSZ 0", slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    response = co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok),
+                                          level == data_protection::private_ ? "PROT P" : "PROT C", slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    data_tls_ = level == data_protection::private_;
+    co_return result<void>{};
+}
+
+task<result<void>> ftp_client::async_set_utf8(const bool enable, cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok),
+                                         enable ? "OPTS UTF8 ON" : "OPTS UTF8 OFF", slot);
+}
+
+task<result<void>> ftp_client::async_clear_command_channel(cancellation_slot slot) {
+    if (!is_connected()) {
+        co_return unexpected(make_error_code(errc::not_connected));
+    }
+    if (!tls_active_) {
+        co_return unexpected(make_error_code(errc::not_connected));
+    }
+    const auto response = co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok), "CCC", slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    drop_control_tls();
+    tls_mode_ = tls_mode::none;
+    co_return result<void>{};
+}
+
+task<result<vector<string>>> ftp_client::async_feat(cancellation_slot slot) {
+    const auto response = co_await async_send_command("FEAT", slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    features_.clear();
+    features_known_ = true;
+    if (response->code == static_cast<int>(ftp_reply_code::system_status)) {
+        for (const auto& raw_line: response->message.split_line()) {
+            auto line = raw_line;
+            line.trim_left();
+            while (!line.empty() && (line.back() == ' ' || line.back() == '\t')) {
+                line = line.head(line.size() - 1);
+            }
+            if (line.empty() || line.compare_ignore_case("Features:") == 0 || line.compare_ignore_case("End") == 0) {
+                continue;
+            }
+            features_.push_back(string{line});
+        }
+    } else if (response->code != static_cast<int>(ftp_reply_code::syntax_error) &&
+               response->code != static_cast<int>(ftp_reply_code::command_not_implemented_site)) {
+        features_known_ = false;
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return features_;
+}
+
+task<result<string>> ftp_client::async_syst(cancellation_slot slot) {
+    const auto response = co_await async_send_command("SYST", slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::system_type)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return response->message;
+}
+
+task<result<string>> ftp_client::async_pwd(cancellation_slot slot) {
+    const auto response = co_await async_send_command("PWD", slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::pathname_created)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    try {
+        co_return parse_pwd_path(response->message.view());
+    } catch (const exception&) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+}
+
+task<result<void>> ftp_client::async_cwd(const string& path, cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CWD " + path, slot);
+}
+
+task<result<void>> ftp_client::async_cdup(cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CDUP", slot);
+}
+
+task<result<void>> ftp_client::async_mkdir(const string& path, cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::pathname_created), "MKD " + path, slot);
+}
+
+task<result<void>> ftp_client::async_rmdir(const string& path, cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "RMD " + path, slot);
+}
+
+task<result<void>> ftp_client::async_rename(const string& from, const string& to, cancellation_slot slot) {
+    auto response =
+            co_await async_expect_code(static_cast<int>(ftp_reply_code::need_file_action_info), "RNFR " + from, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "RNTO " + to, slot);
+}
+
+task<result<void>> ftp_client::async_remove(const string& remote_path, cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "DELE " + remote_path, slot);
+}
+
+task<result<void>> ftp_client::async_noop(cancellation_slot slot) {
+    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok), "NOOP", slot);
+}
+
+task<result<uint64_t>> ftp_client::async_file_size(const string& remote_path, cancellation_slot slot) {
+    if (is_ascii()) {
+        co_return unexpected(make_error_code(errc::invalid_argument));
+    }
+    const auto response = co_await async_send_command("SIZE " + remote_path, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::file_status)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    uint64_t value = 0;
+    try {
+        value = to_uint64(response->message.view());
+    } catch (...) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return value;
+}
+
+task<result<string>> ftp_client::async_modified_time(const string& remote_path, cancellation_slot slot) {
+    const auto response = co_await async_send_command("MDTM " + remote_path, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::file_status)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return response->message;
+}
+
+task<result<ftp_client::data_setup>> ftp_client::async_prepare_data_setup(cancellation_slot slot) {
+    data_setup setup;
+    const bool ipv6 = address_family() == ip_family::inet6;
+
+    if (data_mode_ == data_connection_mode::passive) {
+        optional<ports> data_port;
+        if (ipv6) {
+            const auto response = co_await async_send_command("EPSV", slot);
+            if (!response) {
+                co_return unexpected(response.error());
+            }
+            if (response->code == static_cast<int>(ftp_reply_code::entering_extended_passive_mode)) {
+                data_port = parse_epsv_port(response->message.view());
+            }
+        } else {
+            const auto response = co_await async_send_command("PASV", slot);
+            if (!response) {
+                co_return unexpected(response.error());
+            }
+            if (response->code == static_cast<int>(ftp_reply_code::entering_passive_mode)) {
+                data_port = parse_pasv_port(response->message.view());
+            }
+            if (!data_port) {
+                const auto epsv = co_await async_send_command("EPSV", slot);
+                if (!epsv) {
+                    co_return unexpected(epsv.error());
+                }
+                if (epsv->code == static_cast<int>(ftp_reply_code::entering_extended_passive_mode)) {
+                    data_port = parse_epsv_port(epsv->message.view());
+                }
+            }
+        }
+        if (!data_port) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+        const auto remote = remote_endpoint();
+        if (!remote) {
+            co_return unexpected(make_error_code(errc::not_connected));
+        }
+        const auto data_addr = ip_address::parse(remote->to_ip_string(), *data_port);
+        if (!data_addr) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+        tcp_socket sock;
+        sock.open(remote->address_family());
+        sock.set_nonblocking(true);
+        const auto connected = co_await sock.async_connect(*data_addr, slot);
+        if (!connected) {
+            co_return unexpected(connected.error());
+        }
+        setup.channel = ftp_data_channel(move(sock));
+        co_return move(setup);
+    }
+
+    setup.listener.open(address_family());
+    const auto local = local_endpoint();
+    if (!local) {
+        co_return unexpected(make_error_code(errc::not_connected));
+    }
+    const ports data_port = setup.listener.local_port();
+    if (data_port.value() == 0) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    const auto eprt = co_await async_send_command("EPRT " + format_eprt_argument(*local, data_port), slot);
+    if (!eprt) {
+        co_return unexpected(eprt.error());
+    }
+    if (eprt->code != static_cast<int>(ftp_reply_code::command_ok) && !ipv6) {
+        const auto port_response = co_await async_send_command("PORT " + format_port_argument(*local, data_port), slot);
+        if (!port_response) {
+            co_return unexpected(port_response.error());
+        }
+        if (port_response->code != static_cast<int>(ftp_reply_code::command_ok)) {
+            co_return unexpected(make_error_code(errc::protocol_error));
+        }
+    } else if (eprt->code != static_cast<int>(ftp_reply_code::command_ok)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    setup.listen = true;
+    co_return move(setup);
+}
+
+task<result<void>> ftp_client::async_start_data_tls(ftp_data_channel& channel, cancellation_slot slot) {
+    if (ssl_ctx_ == nullptr) {
+        co_return unexpected(make_error_code(errc::not_connected));
+    }
+    const auto handshake = co_await channel.async_start_tls_client(*ssl_ctx_, sni_host_, ctrl_session_.value, slot);
+    if (!handshake) {
+        channel.close();
+        co_return unexpected(handshake.error());
+    }
+    last_data_session_reused_ = channel.session_reused();
+    if (config_.require_tls_session_reuse && !last_data_session_reused_) {
+        channel.close();
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return result<void>{};
+}
+
+task<result<ftp_data_channel>> ftp_client::async_begin_transfer(const string& command, cancellation_slot slot) {
+    auto prepared = co_await async_prepare_data_setup(slot);
+    if (!prepared) {
+        co_return unexpected(prepared.error());
+    }
+    data_setup setup = move(*prepared);
+
+    const auto response = co_await async_send_command(command, slot);
+    if (!response) {
+        setup.channel.close();
+        setup.listener.close();
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::data_connection_open) &&
+        response->code != static_cast<int>(ftp_reply_code::file_status_ok)) {
+        setup.channel.close();
+        setup.listener.close();
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+
+    ftp_data_channel channel;
+    if (setup.listen) {
+        auto accepted = co_await setup.listener.async_accept(slot);
+        if (!accepted) {
+            co_return unexpected(accepted.error());
+        }
+        channel = move(*accepted);
+    } else {
+        channel = move(setup.channel);
+    }
+
+    if (data_tls_) {
+        const auto tls = co_await async_start_data_tls(channel, slot);
+        if (!tls) {
+            channel.close();
+            co_return unexpected(tls.error());
+        }
+    }
+    co_return move(channel);
+}
+
+task<result<void>> ftp_client::async_finish_transfer(cancellation_slot slot) {
+    const auto response = co_await async_read_response(slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::closing_data_connection) &&
+        response->code != static_cast<int>(ftp_reply_code::file_action_ok)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return result<void>{};
+}
+
+task<result<vector<char>>> ftp_client::async_download_impl(const string& remote_path, const uint64_t offset,
+                                                           cancellation_slot slot) {
+    if (offset > 0) {
+        if (is_ascii()) {
+            co_return unexpected(make_error_code(errc::invalid_argument));
+        }
+        const auto rest = co_await async_expect_code(static_cast<int>(ftp_reply_code::need_file_action_info),
+                                                     "REST " + to_string(offset), slot);
+        if (!rest) {
+            co_return unexpected(rest.error());
+        }
+    }
+
+    auto channel = co_await async_begin_transfer("RETR " + remote_path, slot);
+    if (!channel) {
+        co_return unexpected(channel.error());
+    }
+    const auto raw = co_await channel->async_read_all(config_.max_download_size.bytes(), slot);
+    channel->close();
+    if (!raw) {
+        co_return unexpected(raw.error());
+    }
+    const auto finished = co_await async_finish_transfer(slot);
+    if (!finished) {
+        co_return unexpected(finished.error());
+    }
+    if (!is_ascii()) {
+        co_return *raw;
+    }
+    const string_view data = raw->empty() ? string_view{} : string_view(raw->data(), raw->size());
+    const string converted = netascii_to_local(data, native_newline_is_crlf);
+    vector<char> result;
+    result.reserve(converted.size());
+    for (const char ch: converted) {
+        result.push_back(ch);
+    }
+    co_return result;
+}
+
+task<result<void>> ftp_client::async_upload_impl(const string& remote_path, const char* data, const size_t len,
+                                                 const uint64_t offset, const bool append_mode,
+                                                 cancellation_slot slot) {
+    if (offset > 0) {
+        if (is_ascii()) {
+            co_return unexpected(make_error_code(errc::invalid_argument));
+        }
+        const auto rest = co_await async_expect_code(static_cast<int>(ftp_reply_code::need_file_action_info),
+                                                     "REST " + to_string(offset), slot);
+        if (!rest) {
+            co_return unexpected(rest.error());
+        }
+    }
+
+    const string converted = is_ascii() ? local_to_netascii(string_view(data, len), native_newline_is_crlf) : string{};
+    const string_view payload = is_ascii() ? converted.view() : string_view(data, len);
+
+    auto channel = co_await async_begin_transfer((append_mode ? "APPE " : "STOR ") + remote_path, slot);
+    if (!channel) {
+        co_return unexpected(channel.error());
+    }
+    const auto written = co_await channel->async_write_all(payload, slot);
+    channel->close();
+    if (!written) {
+        co_return unexpected(written.error());
+    }
+    co_return co_await async_finish_transfer(slot);
+}
+
+bool ftp_client::is_ascii() const noexcept { return transfer_mode_ == transfer_mode::ascii; }
+
+task<result<vector<ftp_client::entry>>> ftp_client::async_list(const string& path, cancellation_slot slot) {
+    const string command = path.empty() ? "LIST" : "LIST " + path;
+    auto channel = co_await async_begin_transfer(command, slot);
+    if (!channel) {
+        co_return unexpected(channel.error());
+    }
+    const auto raw = co_await channel->async_read_all(config_.max_download_size.bytes(), slot);
+    channel->close();
+    if (!raw) {
+        co_return unexpected(raw.error());
+    }
+    const auto finished = co_await async_finish_transfer(slot);
+    if (!finished) {
+        co_return unexpected(finished.error());
+    }
+    const string_view data = raw->empty() ? string_view{} : string_view(raw->data(), raw->size());
+    co_return parse_list(data);
+}
+
+task<result<vector<string>>> ftp_client::async_nlst(const string& path, cancellation_slot slot) {
+    const string command = path.empty() ? "NLST" : "NLST " + path;
+    auto channel = co_await async_begin_transfer(command, slot);
+    if (!channel) {
+        co_return unexpected(channel.error());
+    }
+    const auto raw = co_await channel->async_read_all(config_.max_download_size.bytes(), slot);
+    channel->close();
+    if (!raw) {
+        co_return unexpected(raw.error());
+    }
+    const auto finished = co_await async_finish_transfer(slot);
+    if (!finished) {
+        co_return unexpected(finished.error());
+    }
+    const string_view data = raw->empty() ? string_view{} : string_view(raw->data(), raw->size());
+    co_return parse_nlst(data);
+}
+
+task<result<vector<ftp_client::entry>>> ftp_client::async_mlsd(const string& path, cancellation_slot slot) {
+    const string command = path.empty() ? "MLSD" : "MLSD " + path;
+    auto channel = co_await async_begin_transfer(command, slot);
+    if (!channel) {
+        co_return unexpected(channel.error());
+    }
+    const auto raw = co_await channel->async_read_all(config_.max_download_size.bytes(), slot);
+    channel->close();
+    if (!raw) {
+        co_return unexpected(raw.error());
+    }
+    const auto finished = co_await async_finish_transfer(slot);
+    if (!finished) {
+        co_return unexpected(finished.error());
+    }
+
+    vector<entry> entries;
+    const string data = raw->empty() ? string{} : string(raw->data(), raw->size());
+    for (const auto& line: data.split_line()) {
+        if (line.empty()) {
+            continue;
+        }
+        auto item = parse_mlsx_line(line.view());
+        if (!item.name.empty()) {
+            entries.push_back(move(item));
+        }
+    }
+    co_return entries;
+}
+
+task<result<ftp_client::entry>> ftp_client::async_mlst(const string& path, cancellation_slot slot) {
+    const auto response = co_await async_send_command("MLST " + path, slot);
+    if (!response) {
+        co_return unexpected(response.error());
+    }
+    if (response->code != static_cast<int>(ftp_reply_code::file_action_ok)) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    auto item = parse_mlst_response(*response);
+    if (item.name.empty()) {
+        co_return unexpected(make_error_code(errc::protocol_error));
+    }
+    co_return item;
+}
+
+task<result<vector<char>>> ftp_client::async_download(const string& remote_path, cancellation_slot slot) {
+    co_return co_await async_download_impl(remote_path, 0, slot);
+}
+
+task<result<vector<char>>> ftp_client::async_download_resume(const string& remote_path, const uint64_t offset,
+                                                             cancellation_slot slot) {
+    co_return co_await async_download_impl(remote_path, offset, slot);
+}
+
+task<result<void>> ftp_client::async_upload(const string& remote_path, const char* data, const size_t len,
+                                            cancellation_slot slot) {
+    co_return co_await async_upload_impl(remote_path, data, len, 0, false, slot);
+}
+
+task<result<void>> ftp_client::async_upload_resume(const string& remote_path, const char* data, const size_t len,
+                                                   const uint64_t offset, cancellation_slot slot) {
+    co_return co_await async_upload_impl(remote_path, data, len, offset, false, slot);
+}
+
+task<result<void>> ftp_client::async_append(const string& remote_path, const char* data, const size_t len,
+                                            cancellation_slot slot) {
+    co_return co_await async_upload_impl(remote_path, data, len, 0, true, slot);
+}
+
+#endif
+
+NEFORCE_END_FTP__
 NEFORCE_END_NAMESPACE__

@@ -414,7 +414,8 @@ message(STATUS "")
 message(STATUS "  NEXUSFORCE_ENABLE_ASAN:         ${NEXUSFORCE_ENABLE_ASAN}")
 message(STATUS "  NEXUSFORCE_ENABLE_UBSAN:        ${NEXUSFORCE_ENABLE_UBSAN}")
 message(STATUS "  NEXUSFORCE_ENABLE_TSAN:         ${NEXUSFORCE_ENABLE_TSAN}")
-message(STATUS "  Sanitizers active:             ${NEXUSFORCE_SANITIZER_SUMMARY}")
+message(STATUS "")
+message(STATUS "  NexusForce enable Sanitizers active:     ${NEXUSFORCE_SANITIZER_SUMMARY}")
 message(STATUS "")
 
 

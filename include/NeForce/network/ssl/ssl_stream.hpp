@@ -95,6 +95,12 @@ public:
     void close() noexcept;
 
     /**
+     * @brief 优雅关闭 TLS，交换 close_notify 后释放 SSL 对象
+     * @note 可能阻塞等待对端 close_notify
+     */
+    void shutdown() noexcept;
+
+    /**
      * @brief 读取加密数据
      * @param buffer 接收缓冲区
      * @param size 要读取的字节数

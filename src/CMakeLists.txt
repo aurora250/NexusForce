@@ -154,8 +154,12 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dns_zone_transfer.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/dns/dnssec.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_client.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_data_channel.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_list_parser.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_protocol.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_server.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_session.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_socket.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/csrf_filter.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/grpc.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/health_check.cpp

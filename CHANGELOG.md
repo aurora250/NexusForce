@@ -258,9 +258,12 @@
 - 新增构建配置项 `isa.<arch>.vector-bytes`
 - 新增指令集检测：`NEFORCE_SIMD_SVE` / `SVE2`、`NEFORCE_SIMD_RVV`、`NEFORCE_SIMD_LSX` / `LASX`
 - 新增内置正则引擎：递归下降解析器、字节码编译器与显式栈回溯虚拟机，支持惰性/占有量词、原子组、前向与后向断言、反向引用、递归 `(?R)`/`(?N)`、`(?|)` 分支重置、内联选项、`\p{...}` 与 `\X`；编译错误以 `regex_exception` 报告并按 `match_limit` 语义限制回溯步数
+- FTP 客户端新增 `set_utf8()`/`async_set_utf8()`（`OPTS UTF8 ON/OFF`）
+- FTP 新增基于 `task<result<...>>` 的异步 API：客户端 connect/login/目录/文件/传输/FTPS/CCC/ACCT，服务端 async_accept 与原语
 
 ### 🔧 Improvements
 
+- FTP 回复解析严格校验三位码/`SP`/`-`、多行结束与行长行数上限；PASV 仅取端口并按控制连接对端重建数据地址，服务端 PORT/EPRT 增加防反弹校验；EPSV 严格校验分隔符；SIZE/REST 限定二进制模式；传输结束码收敛为 226/250；控制命令拒绝 CR/LF
 - HTTP/1.1 客户端修复 chunked 响应 CL 冲突、`Content-Length: 0` 流式完成、1xx 跳过、重定向、chunked CRLF/大小写与 async trailer readiness
 - HTTP/2 客户端新增 `http2_client`，支持 h2c Upgrade、TLS ALPN、HPACK、流控、trailers、GOAWAY/RST 与连接复用
 - WebSocket 客户端新增 `websocket_client`，支持 ws/wss、握手/子协议、MASK/分片/UTF-8/关闭码、ping/pong、permessage-deflate

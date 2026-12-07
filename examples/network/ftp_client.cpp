@@ -17,6 +17,7 @@
 #include <NeForce/network/ftp/ftp_client.hpp>
 
 using namespace neforce;
+using namespace neforce::ftp;
 
 int main() {
     println("=== FTP Client Example ===\n");
@@ -66,7 +67,7 @@ int main() {
         {
             auto entries = ftp.list();
             for (const auto& entry: entries) {
-                printfln("  {}  {:>10}  {}", entry.is_directory ? "d" : "-", entry.size, entry.name);
+                printfln("  {}  {:>10}  {}", entry.is_directory ? "d" : "-", entry.size.bytes(), entry.name);
             }
         }
 

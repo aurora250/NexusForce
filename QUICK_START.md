@@ -389,6 +389,12 @@ echo "你的QQ邮箱授权码" > tests/resource/authcode
 FTP_HOST=ftp.example.com FTP_USER=myuser FTP_PASS=mypass ./build/bin/NexusForceFtpClientExample
 ```
 
+**配套服务端示例：** 支持匿名登录与 `demo/demo`，默认端口 2121。
+
+```bash
+FTP_PORT=2121 FTP_ROOT=/tmp/nexusforce-ftp ./build/bin/NexusForceFtpServerExample
+```
+
 ---
 
 ### 12. gRPC Server（grpc_server）
@@ -1028,7 +1034,7 @@ expression.replace_all(text, "[$2]");
 | DNS Resolver           | `examples/network/dns_resolver.cpp`                              |
 | ICMP Ping              | `examples/network/ping.cpp`                                      |
 | SMTP Mail              | `examples/network/smtp_mail.cpp`                                 |
-| FTP Client             | `examples/network/ftp_client.cpp`                                |
+| FTP Client/Server      | `examples/network/ftp_client.cpp` / `ftp_server.cpp`              |
 | gRPC Server            | `examples/network/grpc_server.cpp`                               |
 | Health Check           | `examples/network/health_check.cpp`                              |
 | HTTP/2 Server          | `examples/network/http2_server.cpp`                              |

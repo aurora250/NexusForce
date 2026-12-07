@@ -33,6 +33,42 @@ nexusforce_compiler_options(NexusForceHttpInteropTest)
 add_test(NAME NexusForceHttpInteropTest COMMAND NexusForceHttpInteropTest)
 set_target_properties(NexusForceHttpInteropTest PROPERTIES FOLDER "tests")
 
+add_executable(NexusForceFtpInteropTest
+        main.cpp
+        test_ftp_process.cpp
+)
+target_link_libraries(NexusForceFtpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+nexusforce_compiler_options(NexusForceFtpInteropTest)
+add_test(NAME NexusForceFtpInteropTest COMMAND NexusForceFtpInteropTest)
+set_target_properties(NexusForceFtpInteropTest PROPERTIES FOLDER "tests")
+
+add_executable(NexusForceFtpServerTest
+        main.cpp
+        test_ftp_server.cpp
+)
+target_link_libraries(NexusForceFtpServerTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+nexusforce_compiler_options(NexusForceFtpServerTest)
+add_test(NAME NexusForceFtpServerTest COMMAND NexusForceFtpServerTest)
+set_target_properties(NexusForceFtpServerTest PROPERTIES FOLDER "tests")
+
+add_executable(NexusForceFtpExternalTest
+        main.cpp
+        test_ftp_external.cpp
+)
+target_link_libraries(NexusForceFtpExternalTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+nexusforce_compiler_options(NexusForceFtpExternalTest)
+add_test(NAME NexusForceFtpExternalTest COMMAND NexusForceFtpExternalTest)
+set_target_properties(NexusForceFtpExternalTest PROPERTIES FOLDER "tests")
+
+add_executable(NexusForceFtpAsyncTest
+        main.cpp
+        test_ftp_async.cpp
+)
+target_link_libraries(NexusForceFtpAsyncTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+nexusforce_compiler_options(NexusForceFtpAsyncTest)
+add_test(NAME NexusForceFtpAsyncTest COMMAND NexusForceFtpAsyncTest)
+set_target_properties(NexusForceFtpAsyncTest PROPERTIES FOLDER "tests")
+
 if(NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE)
     set(_nexusforce_override_test_ready ON)
     if(NEXUSFORCE_GTEST_IS_SHARED AND WIN32 AND NOT NEXUSFORCE_OVERRIDE_TEST_WITH_SHARED_GTEST)

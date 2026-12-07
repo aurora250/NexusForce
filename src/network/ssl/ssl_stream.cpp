@@ -171,6 +171,29 @@ void ssl_stream::close() noexcept {
     last_error_.clear();
 }
 
+void ssl_stream::shutdown() noexcept {
+    auto* ssl = static_cast<::SSL*>(ssl_);
+    if (ssl == nullptr) {
+        return;
+    }
+    for (int attempt = 0; attempt < 4; ++attempt) {
+        const int ret = ::SSL_shutdown(ssl);
+        if (ret == 1) {
+            break;
+        }
+        if (ret == 0) {
+            continue;
+        }
+        const int error = ::SSL_get_error(ssl, ret);
+        if (error == SSL_ERROR_WANT_READ || error == SSL_ERROR_WANT_WRITE) {
+            continue;
+        }
+        break;
+    }
+    free_ssl();
+    last_error_.clear();
+}
+
 void* ssl_stream::export_session() const noexcept {
     if (ssl_ == nullptr) {
         return nullptr;
@@ -186,7 +209,7 @@ bool ssl_stream::session_resumable() const noexcept {
     if (ssl_ == nullptr) {
         return false;
     }
-    ::SSL_SESSION* session = ::SSL_get_session(static_cast<::SSL*>(ssl_));
+    const ::SSL_SESSION* session = ::SSL_get_session(static_cast<::SSL*>(ssl_));
     return session != nullptr && ::SSL_SESSION_is_resumable(session) == 1;
 }
 
@@ -545,7 +568,7 @@ task<result<size_t>> ssl_stream::async_read_some(memory_view<char> buffer, cance
             continue;
         }
         if (error == SSL_ERROR_ZERO_RETURN) {
-            co_return unexpected(make_error_code(errc::connection_reset));
+            co_return 0;
         }
         co_return unexpected(error_code(error, ssl_category()));
     }

@@ -162,9 +162,8 @@ namespace {
         byte_t chunk[4096];
         while (true) {
             http::inner::ws_frame_header_info header;
-            const auto error =
-                    http::inner::parse_frame_header(buffer.data(), buffer.size(), expect_masked, permessage_deflate,
-                                                    test_max_message_size, header);
+            const auto error = http::inner::parse_frame_header(buffer.data(), buffer.size(), expect_masked,
+                                                               permessage_deflate, test_max_message_size, header);
             if (error == http::inner::ws_frame_error::none) {
                 const size_t payload_length = static_cast<size_t>(header.payload_length);
                 const size_t total = header.header_length + payload_length;

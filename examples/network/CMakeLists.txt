@@ -48,6 +48,11 @@ add_nexusforce_example(NexusForceFtpClientExample network
     ftp_client.cpp
 )
 
+# ---- FTP Server ----
+add_nexusforce_example(NexusForceFtpServerExample network
+    ftp_server.cpp
+)
+
 # ---- UDP Echo ----
 add_nexusforce_example(NexusForceUdpEchoExample network
     udp_echo.cpp
