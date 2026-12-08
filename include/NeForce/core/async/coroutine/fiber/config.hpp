@@ -34,7 +34,7 @@ constexpr size_t default_stack_size = static_cast<size_t>(NEFORCE_ASYNC_STACK_SI
 /**
  * @brief 有栈协程最小栈大小
  */
-constexpr size_t minimum_stack_size = 16UL * 1024UL;
+constexpr size_t minimum_stack_size = static_cast<size_t>(16UL) * static_cast<size_t>(1024UL);
 
 /** @} */ // Coroutine
 

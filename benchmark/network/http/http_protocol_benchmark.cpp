@@ -8,12 +8,12 @@
 // Run: NexusForceHttpProtocolBenchmark --benchmark_min_time=1s
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/time/clocks.hpp>
-#include <NeForce/network/http/grpc.hpp>
-#include <NeForce/network/http/http2_connection.hpp>
-#include <NeForce/network/http/http2_protocol.hpp>
+#include <NeForce/network/http/http2/http2_connection.hpp>
+#include <NeForce/network/http/http2/http2_protocol.hpp>
+#include <NeForce/network/http/grpc/grpc.hpp>
+#include <NeForce/network/http/websocket/websocket.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/http/http_server.hpp>
-#include <NeForce/network/http/websocket.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>

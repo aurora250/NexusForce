@@ -12,7 +12,7 @@
 #include "NeForce/core/container/unordered_map.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/string/regex.hpp"
-#include "NeForce/network/http/http_filter.hpp"
+#include "NeForce/network/http/filter/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 

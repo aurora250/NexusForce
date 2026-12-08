@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <NeForce/network/http/http2_connection.hpp>
+#include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/http/http_router.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/http/http_server_message.hpp>

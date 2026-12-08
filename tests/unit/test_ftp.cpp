@@ -131,12 +131,12 @@ TEST(FtpProtocol, CommandParsing) {
     EXPECT_FALSE(no_argument.is("noop "));
     EXPECT_EQ(no_argument.to_string(), "NOOP\r\n");
 
-    EXPECT_THROW(ftp_command::parse(""), ftp_exception);
-    EXPECT_THROW(ftp_command::parse(" USER alice"), ftp_exception);
-    EXPECT_THROW(ftp_command::parse("TOOLONG x"), ftp_exception);
-    EXPECT_THROW(ftp_command::parse("12 x"), ftp_exception);
-    EXPECT_THROW(ftp_command::parse(string_view("USER a\0b", 8)), ftp_exception);
-    EXPECT_THROW(ftp_command::parse(string_view("USER a\rb", 8)), ftp_exception);
+    EXPECT_THROW(static_cast<void>(ftp_command::parse("")), ftp_exception);
+    EXPECT_THROW(static_cast<void>(ftp_command::parse(" USER alice")), ftp_exception);
+    EXPECT_THROW(static_cast<void>(ftp_command::parse("TOOLONG x")), ftp_exception);
+    EXPECT_THROW(static_cast<void>(ftp_command::parse("12 x")), ftp_exception);
+    EXPECT_THROW(static_cast<void>(ftp_command::parse(string_view("USER a\0b", 8))), ftp_exception);
+    EXPECT_THROW(static_cast<void>(ftp_command::parse(string_view("USER a\rb", 8))), ftp_exception);
 }
 
 TEST(FtpProtocol, Utf8Validation) {
@@ -154,7 +154,7 @@ TEST(FtpProtocol, PwdPathUnquoting) {
     EXPECT_EQ(parse_pwd_path("\"/pub\""), "/pub");
     EXPECT_EQ(parse_pwd_path("\"/a\"\"b\""), "/a\"b");
     EXPECT_EQ(parse_pwd_path("/already/unquoted"), "/already/unquoted");
-    EXPECT_THROW(parse_pwd_path(string_view("\"/bad\rname\"", 11)), ftp_exception);
+    EXPECT_THROW(static_cast<void>(parse_pwd_path(string_view("\"/bad\rname\"", 11))), ftp_exception);
 }
 
 TEST(FtpProtocol, NetasciiConversion) {
@@ -327,5 +327,5 @@ TEST(FtpSession, RejectsSpoofedActiveModeAddress) {
     const auto spoofed = ip_address::parse("10.0.0.1", ports{2580});
     ASSERT_TRUE(spoofed.has_value());
     const string argument = format_port_argument(*spoofed, ports{2580});
-    EXPECT_THROW(session.open_active(argument.view(), false), ftp_exception);
+    EXPECT_THROW(static_cast<void>(session.open_active(argument.view(), false)), ftp_exception);
 }

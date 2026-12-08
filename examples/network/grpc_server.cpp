@@ -19,7 +19,7 @@
 
 #include <NeForce/core/file/json/json_builder.hpp>
 #include <NeForce/core/system/console.hpp>
-#include <NeForce/network/http/grpc.hpp>
+#include <NeForce/network/http/grpc/grpc.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 using namespace neforce;

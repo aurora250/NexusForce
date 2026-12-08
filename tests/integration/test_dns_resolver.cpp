@@ -6,7 +6,7 @@
 #include <NeForce/core/memory/memory_view.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
-#include <NeForce/network/http/http2_protocol.hpp>
+#include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>

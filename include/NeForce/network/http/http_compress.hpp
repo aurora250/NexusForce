@@ -9,7 +9,7 @@
 #ifdef NEFORCE_SUPPORT_ZLIB
 #    include "NeForce/compress/zlib_compress.hpp"
 #    include "NeForce/core/utility/byte_size.hpp"
-#    include "NeForce/network/http/http_filter.hpp"
+#    include "NeForce/network/http/filter/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 

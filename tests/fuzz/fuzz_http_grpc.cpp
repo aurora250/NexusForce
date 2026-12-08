@@ -1,5 +1,5 @@
 #include <cstdint>
-#include <NeForce/network/http/grpc.hpp>
+#include <NeForce/network/http/grpc/grpc.hpp>
 
 NEFORCE_C_API int LLVMFuzzerTestOneInput(const std::uint8_t* data, const std::size_t size) {
     if (size > 1u << 20) {

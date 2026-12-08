@@ -1,15 +1,15 @@
 #include <gtest/gtest.h>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/network/http/async_filter.hpp>
-#include <NeForce/network/http/csrf_filter.hpp>
-#include <NeForce/network/http/health_check.hpp>
+#include <NeForce/network/http/filter/csrf_filter.hpp>
+#include <NeForce/network/http/filter/health_check.hpp>
 #include <NeForce/network/http/http_cache.hpp>
 #include <NeForce/network/http/http_constants.hpp>
-#include <NeForce/network/http/http_filter.hpp>
+#include <NeForce/network/http/filter/http_filter.hpp>
 #include <NeForce/network/http/http_router.hpp>
-#include <NeForce/network/http/http_security.hpp>
-#include <NeForce/network/http/load_balancer.hpp>
-#include <NeForce/network/http/rate_limiter.hpp>
+#include <NeForce/network/http/filter/http_security.hpp>
+#include <NeForce/network/http/proxy/load_balancer.hpp>
+#include <NeForce/network/http/filter/rate_limiter.hpp>
 
 using namespace neforce;
 using namespace neforce::http;

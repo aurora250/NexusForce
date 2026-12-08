@@ -1,0 +1,148 @@
+#ifndef NEFORCE_NETWORK_HTTP_DETAIL_HUFFMAN_HPP__
+#define NEFORCE_NETWORK_HTTP_DETAIL_HUFFMAN_HPP__
+#include "NeForce/core/container/flat_unordered_map.hpp"
+#include "NeForce/core/string/string.hpp"
+NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_HTTP__
+
+struct huffman_code {
+    uint32_t code;
+    uint8_t bits;
+};
+
+static constexpr huffman_code huffman_table[256] = {
+        {0x1FF8, 13},    {0x7FFFD8, 23},   {0xFFFFFE2, 28}, {0xFFFFFE3, 28}, {0xFFFFFE4, 28},  {0xFFFFFE5, 28},
+        {0xFFFFFE6, 28}, {0xFFFFFE7, 28},  {0xFFFFFE8, 28}, {0xFFFFEA, 24},  {0x3FFFFFFC, 30}, {0xFFFFFE9, 28},
+        {0xFFFFFEA, 28}, {0x3FFFFFFD, 30}, {0xFFFFFEB, 28}, {0xFFFFFEC, 28}, {0xFFFFFED, 28},  {0xFFFFFEE, 28},
+        {0xFFFFFEF, 28}, {0xFFFFFF0, 28},  {0xFFFFFF1, 28}, {0xFFFFFF2, 28}, {0x3FFFFFFE, 30}, {0xFFFFFF3, 28},
+        {0xFFFFFF4, 28}, {0xFFFFFF5, 28},  {0xFFFFFF6, 28}, {0xFFFFFF7, 28}, {0xFFFFFF8, 28},  {0xFFFFFF9, 28},
+        {0xFFFFFFA, 28}, {0xFFFFFFB, 28},  {0x14, 6},       {0x3F8, 10},     {0x3F9, 10},      {0xFFA, 12},
+        {0x1FF9, 13},    {0x15, 6},        {0xF8, 8},       {0x7FA, 11},     {0x3FA, 10},      {0x3FB, 10},
+        {0xF9, 8},       {0x7FB, 11},      {0xFA, 8},       {0x16, 6},       {0x17, 6},        {0x18, 6},
+        {0x0, 5},        {0x1, 5},         {0x2, 5},        {0x19, 6},       {0x1A, 6},        {0x1B, 6},
+        {0x1C, 6},       {0x1D, 6},        {0x1E, 6},       {0x1F, 6},       {0x5C, 7},        {0xFB, 8},
+        {0x7FFC, 15},    {0x20, 6},        {0xFFB, 12},     {0x3FC, 10},     {0x1FFA, 13},     {0x21, 6},
+        {0x5D, 7},       {0x5E, 7},        {0x5F, 7},       {0x60, 7},       {0x61, 7},        {0x62, 7},
+        {0x63, 7},       {0x64, 7},        {0x65, 7},       {0x66, 7},       {0x67, 7},        {0x68, 7},
+        {0x69, 7},       {0x6A, 7},        {0x6B, 7},       {0x6C, 7},       {0x6D, 7},        {0x6E, 7},
+        {0x6F, 7},       {0x70, 7},        {0x71, 7},       {0x72, 7},       {0xFC, 8},        {0x73, 7},
+        {0xFD, 8},       {0x1FFB, 13},     {0x7FFF0, 19},   {0x1FFC, 13},    {0x3FFC, 14},     {0x22, 6},
+        {0x7FFD, 15},    {0x3, 5},         {0x23, 6},       {0x4, 5},        {0x24, 6},        {0x5, 5},
+        {0x25, 6},       {0x26, 6},        {0x27, 6},       {0x6, 5},        {0x74, 7},        {0x75, 7},
+        {0x28, 6},       {0x29, 6},        {0x2A, 6},       {0x7, 5},        {0x2B, 6},        {0x76, 7},
+        {0x2C, 6},       {0x8, 5},         {0x9, 5},        {0x2D, 6},       {0x77, 7},        {0x78, 7},
+        {0x79, 7},       {0x7A, 7},        {0x7B, 7},       {0x7FFE, 15},    {0x7FC, 11},      {0x3FFD, 14},
+        {0x1FFD, 13},    {0xFFFFFFC, 28},  {0xFFFE6, 20},   {0x3FFFD2, 22},  {0xFFFE7, 20},    {0xFFFE8, 20},
+        {0x3FFFD3, 22},  {0x3FFFD4, 22},   {0x3FFFD5, 22},  {0x7FFFD9, 23},  {0x3FFFD6, 22},   {0x7FFFDA, 23},
+        {0x7FFFDB, 23},  {0x7FFFDC, 23},   {0x7FFFDD, 23},  {0x7FFFDE, 23},  {0xFFFFEB, 24},   {0x7FFFDF, 23},
+        {0xFFFFEC, 24},  {0xFFFFED, 24},   {0x3FFFD7, 22},  {0x7FFFE0, 23},  {0xFFFFEE, 24},   {0x7FFFE1, 23},
+        {0x7FFFE2, 23},  {0x7FFFE3, 23},   {0x7FFFE4, 23},  {0x1FFFDC, 21},  {0x3FFFD8, 22},   {0x7FFFE5, 23},
+        {0x3FFFD9, 22},  {0x7FFFE6, 23},   {0x7FFFE7, 23},  {0xFFFFEF, 24},  {0x3FFFDA, 22},   {0x1FFFDD, 21},
+        {0xFFFE9, 20},   {0x3FFFDB, 22},   {0x3FFFDC, 22},  {0x7FFFE8, 23},  {0x7FFFE9, 23},   {0x1FFFDE, 21},
+        {0x7FFFEA, 23},  {0x3FFFDD, 22},   {0x3FFFDE, 22},  {0xFFFFF0, 24},  {0x1FFFDF, 21},   {0x3FFFDF, 22},
+        {0x7FFFEB, 23},  {0x7FFFEC, 23},   {0x1FFFE0, 21},  {0x1FFFE1, 21},  {0x3FFFE0, 22},   {0x1FFFE2, 21},
+        {0x7FFFED, 23},  {0x3FFFE1, 22},   {0x7FFFEE, 23},  {0x7FFFEF, 23},  {0xFFFEA, 20},    {0x3FFFE2, 22},
+        {0x3FFFE3, 22},  {0x3FFFE4, 22},   {0x7FFFF0, 23},  {0x3FFFE5, 22},  {0x3FFFE6, 22},   {0x7FFFF1, 23},
+        {0x3FFFFE0, 26}, {0x3FFFFE1, 26},  {0xFFFEB, 20},   {0x7FFF1, 19},   {0x3FFFE7, 22},   {0x7FFFF2, 23},
+        {0x3FFFE8, 22},  {0x1FFFFEC, 25},  {0x3FFFFE2, 26}, {0x3FFFFE3, 26}, {0x3FFFFE4, 26},  {0x7FFFFDE, 27},
+        {0x7FFFFDF, 27}, {0x3FFFFE5, 26},  {0xFFFFF1, 24},  {0x1FFFFED, 25}, {0x7FFF2, 19},    {0x1FFFE3, 21},
+        {0x3FFFFE6, 26}, {0x7FFFFE0, 27},  {0x7FFFFE1, 27}, {0x3FFFFE7, 26}, {0x7FFFFE2, 27},  {0xFFFFF2, 24},
+        {0x1FFFE4, 21},  {0x1FFFE5, 21},   {0x3FFFFE8, 26}, {0x3FFFFE9, 26}, {0xFFFFFFD, 28},  {0x7FFFFE3, 27},
+        {0x7FFFFE4, 27}, {0x7FFFFE5, 27},  {0xFFFEC, 20},   {0xFFFFF3, 24},  {0xFFFED, 20},    {0x1FFFE6, 21},
+        {0x3FFFE9, 22},  {0x1FFFE7, 21},   {0x1FFFE8, 21},  {0x7FFFF3, 23},  {0x3FFFEA, 22},   {0x3FFFEB, 22},
+        {0x1FFFFEE, 25}, {0x1FFFFEF, 25},  {0xFFFFF4, 24},  {0xFFFFF5, 24},  {0x3FFFFEA, 26},  {0x7FFFF4, 23},
+        {0x3FFFFEB, 26}, {0x7FFFFE6, 27},  {0x3FFFFEC, 26}, {0x3FFFFED, 26}, {0x7FFFFE7, 27},  {0x7FFFFE8, 27},
+        {0x7FFFFE9, 27}, {0x7FFFFEA, 27},  {0x7FFFFEB, 27}, {0xFFFFFFE, 28}, {0x7FFFFEC, 27},  {0x7FFFFED, 27},
+        {0x7FFFFEE, 27}, {0x7FFFFEF, 27},  {0x7FFFFF0, 27}, {0x3FFFFEE, 26},
+};
+
+enum class huffman_error : uint8_t {
+    none = 0,
+    invalid = 1,
+    eos = 2,
+    padding = 3
+};
+
+inline const flat_unordered_map<uint64_t, uint16_t>& huffman_symbols() {
+    static const flat_unordered_map<uint64_t, uint16_t> symbols = [] {
+        flat_unordered_map<uint64_t, uint16_t> table;
+        table.reserve(257);
+        for (size_t c = 0; c < 256; ++c) {
+            const auto& hc = huffman_table[c];
+            table[(static_cast<uint64_t>(hc.bits) << 32) | static_cast<uint64_t>(hc.code)] = static_cast<uint16_t>(c);
+        }
+        return table;
+    }();
+    return symbols;
+}
+
+inline void huffman_encode(const byte_t* data, const size_t len, byte_vector& output) {
+    size_t total_bits = 0;
+    for (size_t i = 0; i < len; ++i) {
+        total_bits += huffman_table[data[i]].bits;
+    }
+
+    uint64_t bit_buf = 0;
+    size_t bits_in_buf = 0;
+    for (size_t i = 0; i < len; ++i) {
+        const auto& hc = huffman_table[data[i]];
+        bit_buf = (bit_buf << hc.bits) | hc.code;
+        bits_in_buf += hc.bits;
+        while (bits_in_buf >= 8) {
+            bits_in_buf -= 8;
+            output.push_back(static_cast<byte_t>((bit_buf >> bits_in_buf) & 0xFF));
+        }
+    }
+    if (bits_in_buf > 0) {
+        const auto padding = static_cast<uint8_t>((1U << (8 - bits_in_buf)) - 1);
+        output.push_back(static_cast<byte_t>(((bit_buf << (8 - bits_in_buf)) & 0xFF) | padding));
+    }
+}
+
+inline bool huffman_decode(const const_byte_view input, string& output, huffman_error& error) {
+    constexpr uint64_t eos_code = 0x3FFFFFFFULL;
+    const auto& symbols = huffman_symbols();
+    output.clear();
+    output.reserve(input.size() * 2);
+
+    uint64_t code = 0;
+    uint32_t bits = 0;
+    for (size_t i = 0; i < input.size(); ++i) {
+        const byte_t byte = input[i];
+        for (int bit = 7; bit >= 0; --bit) {
+            code = (code << 1) | static_cast<uint64_t>((byte >> bit) & 0x01);
+            ++bits;
+            if (bits == 30 && code == eos_code) {
+                error = huffman_error::eos;
+                return false;
+            }
+            if (bits > 30) {
+                error = huffman_error::invalid;
+                return false;
+            }
+            const auto it = symbols.find((static_cast<uint64_t>(bits) << 32) | code);
+            if (it != symbols.end()) {
+                output.push_back(static_cast<char>(it->second));
+                code = 0;
+                bits = 0;
+            }
+        }
+    }
+    if (bits > 7) {
+        error = huffman_error::padding;
+        return false;
+    }
+    if (bits > 0) {
+        const uint64_t mask = (1ULL << bits) - 1;
+        if (code != mask) {
+            error = huffman_error::padding;
+            return false;
+        }
+    }
+    error = huffman_error::none;
+    return true;
+}
+
+NEFORCE_END_HTTP__
+NEFORCE_END_NAMESPACE__
+#endif

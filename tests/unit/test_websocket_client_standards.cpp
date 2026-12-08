@@ -1,8 +1,8 @@
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/thread/thread.hpp>
-#include <NeForce/network/http/websocket.hpp>
-#include <NeForce/network/http/websocket_client.hpp>
+#include <NeForce/network/http/websocket/websocket.hpp>
+#include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>

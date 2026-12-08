@@ -1,7 +1,7 @@
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/thread/thread.hpp>
-#include <NeForce/network/http/http2_client.hpp>
+#include <NeForce/network/http/http2/http2_client.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>

@@ -9,7 +9,7 @@
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/dns/dnssec.hpp>
-#include <NeForce/network/http/http2_protocol.hpp>
+#include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/core/async/coroutine/pool.hpp>
 #include <NeForce/core/async/coroutine/timer.hpp>

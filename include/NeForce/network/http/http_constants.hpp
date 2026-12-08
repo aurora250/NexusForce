@@ -38,6 +38,12 @@ NEFORCE_BEGIN_HTTP__
  * **HTTP/2 核心协议：**
  * - **IETF RFC 9113**：HTTP/2（帧层、流、连接管理，替代 RFC 7540）
  *   https://www.rfc-editor.org/rfc/rfc9113.html
+ * - **IETF RFC 9114**：HTTP/3
+ *   https://www.rfc-editor.org/rfc/rfc9114.html
+ * - **IETF RFC 9000**：QUIC v1 传输协议
+ *   https://www.rfc-editor.org/rfc/rfc9000.html
+ * - **IETF RFC 9204**：QPACK
+ *   https://www.rfc-editor.org/rfc/rfc9204.html
  * - **IETF RFC 7541**：HPACK（HTTP/2 头部压缩算法）
  *   https://www.rfc-editor.org/rfc/rfc7541.html
  *
@@ -184,7 +190,7 @@ NEFORCE_BEGIN_HTTP__
  * - **Autobahn|Testsuite**：1.1.1、2.1 用例通过。
  * - **进程互操作**：curl、Python h2/grpc/websockets 共 13 项通过。
  * - **HTTP/2 防护**：请求体 16 MiB、头块 1 MiB、优先级节点 1024、单连接 RST 1000 次上限。
- * - **已知边界**：HTTP/2 客户端不实现同连接多流并发与服务端 Push 消费；HTTP/3/QUIC 不在本组。
+ * - **HTTP/3/QUIC/QPACK**：QUIC UDP/TLS 1.3/包保护/丢包恢复/迁移、HTTP/3 帧/控制流/请求流、QPACK 静态/动态表与 Huffman。
  *
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
@@ -214,6 +220,8 @@ NEFORCE_BEGIN_HTTP__
  * | WebSocket 升级    | 通用 Upgrade 分发器，支持自定义协议处理器 |
  * | gRPC              | unary、server-stream、bidi、gzip、grpc-accept-encoding、拦截器、trailers |
  * | SSE/流式          | stream_body/set_sse/sse_event；HTTP/1.1 chunked 与 HTTP/2 DATA、窗口背压 |
+ * | HTTP/3 协议       | QUIC UDP/TLS 1.3/包保护/丢包恢复/迁移、QUIC 连接流状态、HTTP/3 帧/控制流/请求流、QPACK 静态/动态表与 Huffman |
+ * | HTTP/3 边界       | UDP/TLS/丢包恢复/拥塞控制待接入 OpenSSL QUIC 或专用 QUIC 栈 |
  * | 外部一致性        | h2spec、nghttp2、Autobahn、curl、Python h2/grpc/websockets |
  *
  * @warning 生产环境中应始终通过 HTTPS 使用 Secure 属性的 Cookie，

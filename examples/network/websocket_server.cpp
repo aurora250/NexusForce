@@ -21,8 +21,8 @@
  */
 
 #include <NeForce/core/system/console.hpp>
+#include <NeForce/network/http/websocket/websocket_deflate.hpp>
 #include <NeForce/network/http/http_server.hpp>
-#include <NeForce/network/http/websocket_deflate.hpp>
 
 using namespace neforce;
 using namespace neforce::http;

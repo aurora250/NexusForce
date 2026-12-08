@@ -1,5 +1,5 @@
 #include <cstdint>
-#include <NeForce/network/http/http2_protocol.hpp>
+#include <NeForce/network/http/http2/http2_protocol.hpp>
 
 NEFORCE_C_API int LLVMFuzzerTestOneInput(const std::uint8_t* data, const std::size_t size) {
     if (size == 0 || size > 1u << 20) {

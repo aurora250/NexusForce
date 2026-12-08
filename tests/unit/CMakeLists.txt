@@ -35,6 +35,17 @@ add_executable(NexusForceUnitTests
         test_http2_standards.cpp
         test_http2_client_standards.cpp
         test_http2_push_priority.cpp
+        test_quic_protocol_standards.cpp
+        test_quic_connection_standards.cpp
+        test_quic_crypto_standards.cpp
+        test_quic_tls13_standards.cpp
+        test_quic_packet_protection.cpp
+        test_quic_recovery_standards.cpp
+        test_quic_udp_handshake.cpp
+        test_quic_udp_http3.cpp
+        test_qpack_standards.cpp
+        test_http3_standards.cpp
+        test_http3_client_server.cpp
         test_grpc_p1_standards.cpp
         test_http_sse_streaming.cpp
         test_websocket_standards.cpp
