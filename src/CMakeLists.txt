@@ -69,7 +69,19 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base32.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/base64.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encoding/percent.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/asn1.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/bigint.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/curve25519.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/digest.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/ecc.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/key.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/pem.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/rsa.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/signature.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/x509.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/x509_store.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/aes256.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/aes_gcm.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/chacha20_poly1305.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/exception/crash_dump.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/exception/crash_dump_elf.cpp
@@ -117,6 +129,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/murmur.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha1.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha256.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha384.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha512.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/wyhash.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/xxhash.cpp

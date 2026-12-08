@@ -4,6 +4,13 @@
 
 ### 🚀 New Features
 
+- 新增 `core/crypto` 密码学基础设施，`bigint`（常数时间 Montgomery 模幂/模逆、带余除法）、`asn1`（DER 读写，支持 context/application/private 标签与深度/长度上限）、`pem`、`key`（SPKI/PKCS#8 统一公私钥）
+- 新增 `rsa`，PKCS#1 v1.5 / RSASSA-PSS 签名验签、PKCS#1 与 PKCS#8 解析、CRT 加速、RSA blinding、Miller-Rabin 密钥生成
+- 新增 `ecc`，P-256/P-384/P-521 曲线、RFC 6979 确定性 ECDSA、ECDH、SEC1/PKCS#8 私钥与压缩/未压缩点解析
+- 新增 `curve25519`，X25519 密钥交换与 Ed25519 签名（RFC 7748 / RFC 8032）
+- 新增 `x509` / `x509_store`，证书解析、SAN/CN 主机名校验、证书链验证、系统根证书加载
+- 新增 `aes_gcm`，AES-128/192/256-GCM，x86_64 走 AES-NI + PCLMUL（可选 VAES），aarch64 走 ARMv8 Crypto Extensions，其余架构使用常数时间标量实现
+- 新增 `SHA384` 与 `HKDF_SHA384`（RFC 5869），补齐 TLS 1.2/1.3 所需的 SHA-384 摘要与 HKDF 派生
 - HTTP/3 客户端/服务端，基于 `http3_transport` 的请求/响应、路由、控制流、QPACK 编解码与内存回环测试
 - HTTP/3 协议核心，RFC 9114 帧、SETTINGS、控制流、请求流、请求/响应字段段与会话
 - QUIC 连接组件，流 ID/状态机、双向/单向流重组、连接级与流级流控、MAX_DATA/MAX_STREAMS、包号空间 ACK、Version Negotiation

@@ -115,6 +115,41 @@ struct NEFORCE_API HKDF_SHA512 {
 };
 
 /**
+ * @struct HKDF_SHA384
+ * @brief 基于 HMAC-SHA384 的密钥派生函数
+ */
+struct NEFORCE_API HKDF_SHA384 {
+    /**
+     * @brief HKDF-Extract 从输入密钥材料提取伪随机密钥
+     * @param salt 盐值，可为空
+     * @param ikm 输入密钥材料
+     * @return 48 字节的伪随机密钥 PRK
+     */
+    static byte_vector extract(const_byte_view salt, const_byte_view ikm);
+
+    /**
+     * @brief HKDF-Expand 将伪随机密钥扩展为指定长度的输出
+     * @param prk 伪随机密钥
+     * @param info 上下文与应用特定信息，可为空
+     * @param length 期望的输出字节数
+     * @return 派生出的密钥材料
+     * @throws value_exception 当 length 超过 255 × 48 字节时抛出
+     */
+    static byte_vector expand(const_byte_view prk, const_byte_view info, size_t length);
+
+    /**
+     * @brief 组合执行 Extract 与 Expand
+     * @param ikm 输入密钥材料
+     * @param salt 盐值，可为空
+     * @param info 上下文与应用特定信息，可为空
+     * @param length 期望的输出字节数
+     * @return 派生出的密钥材料
+     * @throws value_exception 当 length 超过 255 × 48 字节时抛出
+     */
+    static byte_vector derive(const_byte_view ikm, const_byte_view salt, const_byte_view info, size_t length);
+};
+
+/**
  * @brief HKDF-SHA256 派生便捷函数
  * @param ikm 输入密钥材料
  * @param salt 盐值，可为空
@@ -140,6 +175,20 @@ NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha256(const const_byte_view ikm, 
 NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha512(const const_byte_view ikm, const const_byte_view salt,
                                                      const const_byte_view info, const size_t length) {
     return HKDF_SHA512::derive(ikm, salt, info, length);
+}
+
+/**
+ * @brief HKDF-SHA384 派生便捷函数
+ * @param ikm 输入密钥材料
+ * @param salt 盐值，可为空
+ * @param info 上下文信息，可为空
+ * @param length 期望的输出字节数
+ * @return 派生出的密钥材料
+ * @throws value_exception 当 length 超过 255 × 48 字节时抛出
+ */
+NEFORCE_ALWAYS_INLINE_INLINE byte_vector hkdf_sha384(const const_byte_view ikm, const const_byte_view salt,
+                                                     const const_byte_view info, const size_t length) {
+    return HKDF_SHA384::derive(ikm, salt, info, length);
 }
 
 /** @} */ // HKDF

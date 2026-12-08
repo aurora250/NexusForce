@@ -653,9 +653,11 @@
 #ifdef NEFORCE_STANDARD_17
 #    define NEFORCE_CONSTEXPR17 constexpr
 #    define NEFORCE_INLINE17 inline
+#    define NEFORCE_NOEXCEPT17 noexcept
 #else
 #    define NEFORCE_CONSTEXPR17 inline
 #    define NEFORCE_INLINE17
+#    define NEFORCE_NOEXCEPT17
 #endif // NEFORCE_STANDARD_17
 
 #ifdef NEFORCE_STANDARD_20

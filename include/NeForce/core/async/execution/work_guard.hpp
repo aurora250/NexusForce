@@ -30,7 +30,7 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class work_handle {
 public:
-    using release_handle = void (*)(void*) noexcept;
+    using release_handle = void (*)(void*) NEFORCE_NOEXCEPT17;
 
     /**
      * @brief 构造空句柄
