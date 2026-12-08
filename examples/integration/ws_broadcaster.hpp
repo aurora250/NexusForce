@@ -4,12 +4,10 @@
 
 #ifndef INTEGRATION_WS_BROADCASTER_HPP__
 #define INTEGRATION_WS_BROADCASTER_HPP__
-
-#include "task.hpp"
-
 #include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/container/vector.hpp>
-#include <NeForce/network/http/websocket.hpp>
+#include <NeForce/network/http/websocket/websocket.hpp>
+#include "task.hpp"
 
 class WsBroadcaster {
 public:

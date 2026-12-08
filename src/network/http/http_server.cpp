@@ -7,7 +7,7 @@
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
-#include <NeForce/network/http/http2_connection.hpp>
+#include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/http/multipart_parser.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>

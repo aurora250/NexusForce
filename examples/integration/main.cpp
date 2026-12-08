@@ -22,13 +22,13 @@
 #include <NeForce/db/scope_transaction.hpp>
 #include <NeForce/logging/file_sink.hpp>
 #include <NeForce/logging/logger.hpp>
-#include <NeForce/network/http/csrf_filter.hpp>
-#include <NeForce/network/http/health_check.hpp>
+#include <NeForce/network/http/filter/csrf_filter.hpp>
+#include <NeForce/network/http/filter/health_check.hpp>
+#include <NeForce/network/http/filter/http_filter.hpp>
+#include <NeForce/network/http/filter/rate_limiter.hpp>
+#include <NeForce/network/http/websocket/websocket.hpp>
 #include <NeForce/network/http/http_compress.hpp>
-#include <NeForce/network/http/http_filter.hpp>
 #include <NeForce/network/http/http_server.hpp>
-#include <NeForce/network/http/rate_limiter.hpp>
-#include <NeForce/network/http/websocket.hpp>
 
 using namespace neforce;
 using namespace neforce::http;

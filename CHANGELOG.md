@@ -4,6 +4,13 @@
 
 ### 🚀 New Features
 
+- HTTP/3 客户端/服务端，基于 `http3_transport` 的请求/响应、路由、控制流、QPACK 编解码与内存回环测试
+- HTTP/3 协议核心，RFC 9114 帧、SETTINGS、控制流、请求流、请求/响应字段段与会话
+- QUIC 连接组件，流 ID/状态机、双向/单向流重组、连接级与流级流控、MAX_DATA/MAX_STREAMS、包号空间 ACK、Version Negotiation
+- QUIC，TLS 1.3 握手状态机、X25519 密钥交换、QUIC 包保护、UDP 传输、RTT/PTO/NewReno 丢包恢复、路径验证与连接迁移
+- HPACK/QPACK 共用 Huffman 组件，QPACK 编码器支持可选 Huffman 压缩
+- QUIC v1 线格式，RFC 9000 varint、长/短首部、包号、标准帧、ACK ranges、传输参数
+- QPACK，RFC 9204 静态表/动态表、编码器/解码器指令、字段段、阻塞流
 - `stacktrace` 的 Linux/FreeBSD/macOS 符号解析改为进程内 ELF/Mach-O DWARF 解析器，支持 CU/DIE、DWARF v2–v5 行表、`.debug_rnglists`、内联函数名、ELF/Mach-O 符号表回退，并自动查找 macOS `.dSYM`
 - `url` 新增 path 风格 `operator/`、`operator/=`、RFC 3986 §5 `resolve()` 与 `lexically_normal()`
 - 新增 `network/util/mail_address` bare addr-spec 解析、域名小写规范化、dot-atom/quoted-string 校验

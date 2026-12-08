@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include <NeForce/network/http/websocket.hpp>
-#include <NeForce/network/http/websocket_deflate.hpp>
+#include <NeForce/network/http/websocket/websocket.hpp>
+#include <NeForce/network/http/websocket/websocket_deflate.hpp>
 #include <initializer_list>
 
 using namespace neforce;

@@ -354,6 +354,19 @@ NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const int3
     return byte_size{lhs.bytes() + rhs};
 }
 
+NEFORCE_NODISCARD constexpr byte_size operator-(const uint64_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs - rhs.bytes()};
+}
+NEFORCE_NODISCARD constexpr byte_size operator-(const int64_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs - rhs.bytes()};
+}
+NEFORCE_NODISCARD constexpr byte_size operator-(const uint32_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs - rhs.bytes()};
+}
+NEFORCE_NODISCARD constexpr byte_size operator-(const int32_t& lhs, const byte_size& rhs) noexcept {
+    return byte_size{lhs - rhs.bytes()};
+}
+
 NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const uint64_t& rhs) noexcept {
     return byte_size{lhs.bytes() - rhs};
 }

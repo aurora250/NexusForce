@@ -242,9 +242,9 @@ TEST_F(FtpServerTest, ClientRoundTrip) {
     client.remove(chinese_name);
 
     const path outside = filesystem::temp_directory() / path{"nexusforce_ftp_outside.txt"};
-    filesystem::create_and_write(outside, "outside");
-    EXPECT_THROW(client.file_size("../nexusforce_ftp_outside.txt"), ftp_exception);
-    filesystem::remove(outside);
+    static_cast<void>(filesystem::create_and_write(outside, "outside"));
+    EXPECT_THROW(static_cast<void>(client.file_size("../nexusforce_ftp_outside.txt")), ftp_exception);
+    static_cast<void>(filesystem::remove(outside));
 
     client.set_transfer_mode(transfer_mode::ascii);
     EXPECT_EQ(as_text(client.download("text.txt")), "a\nb");

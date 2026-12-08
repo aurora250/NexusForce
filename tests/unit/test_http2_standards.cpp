@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include <NeForce/network/http/grpc.hpp>
-#include <NeForce/network/http/http2_connection.hpp>
-#include <NeForce/network/http/http2_protocol.hpp>
+#include <NeForce/network/http/grpc/grpc.hpp>
+#include <NeForce/network/http/http2/http2_connection.hpp>
+#include <NeForce/network/http/http2/http2_protocol.hpp>
 
 using namespace neforce;
 using namespace neforce::http;

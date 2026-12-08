@@ -208,33 +208,45 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_server.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_session.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ftp/ftp_socket.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/csrf_filter.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/grpc.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/health_check.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2_client.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2_connection.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2_protocol.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/csrf_filter.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/health_check.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/http_filter.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/http_security.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/rate_limiter.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/grpc/grpc.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2/http2_client.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2/http2_connection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2/http2_protocol.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/http3_client.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/http3_protocol.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/http3_server.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/http3_transport.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/qpack.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_connection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_crypto.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_packet_protection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_protocol.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_recovery.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_tls13.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_udp_transport.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_cache.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_client_message.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_compress.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_constants.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_filter.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_range.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_router.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_security.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_server.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_server_message.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_session.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/load_balancer.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/multipart_parser.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/rate_limiter.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/reverse_proxy.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/proxy/load_balancer.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/proxy/reverse_proxy.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/session_store.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/session_store_redis.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket_client.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket_deflate.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket/websocket.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket/websocket_client.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket/websocket_deflate.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/icmp/icmp_message.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/icmp/icmp_ping.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/icmp/icmp_socket.cpp

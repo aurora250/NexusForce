@@ -1,5 +1,6 @@
 #include <NeForce/core/async/future/future.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
@@ -807,11 +808,11 @@ bool http_client::establish_proxy_tunnel(const string& host, const ports port) {
 
     string response;
     char buffer[1024];
-    constexpr size_t max_header = 16UL * 1024UL;
+    constexpr auto max_header = 16_KB;
 
     try {
         while (!response.contains(http_split2)) {
-            if (response.size() > max_header) {
+            if (response.size() > max_header.bytes()) {
                 return false;
             }
             const ssize_t n = client_.receive(buffer, sizeof(buffer));

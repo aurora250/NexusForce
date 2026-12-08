@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <NeForce/network/http/multipart_parser.hpp>
-#include <NeForce/network/http/reverse_proxy.hpp>
+#include <NeForce/network/http/proxy/reverse_proxy.hpp>
 
 using namespace neforce;
 using namespace neforce::http;

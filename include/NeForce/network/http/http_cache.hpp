@@ -7,7 +7,7 @@
  */
 
 #include "NeForce/core/sync/shared_mutex.hpp"
-#include "NeForce/network/http/http_filter.hpp"
+#include "NeForce/network/http/filter/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 

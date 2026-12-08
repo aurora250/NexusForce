@@ -9,7 +9,7 @@
     python generate_api_index.py <xml_dir> <output_file>
 """
 
-import json
+import json as _json
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -257,7 +257,7 @@ def main() -> int:
 
     with builtins.open(output_file, "w", encoding="utf-8") as f:
         for entry in entries:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            f.write(_json.dumps(entry, ensure_ascii=False) + "\n")
 
     builtins.print(f"{builtins.len(entries)} 条记录已写入 {output_file}")
     return 0

@@ -97,7 +97,7 @@ private:
     vector<string> features_;
     bool features_known_{false};
     bool last_data_session_reused_{false};
-    control_session ctrl_session_{};
+    control_session ctrl_session_;
 
     ftp_response send_command_once(const string& cmd);
     ftp_response send_command(const string& cmd);

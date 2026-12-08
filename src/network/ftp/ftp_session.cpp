@@ -1120,8 +1120,8 @@ path ftp_session::resolve_any_existing(const string_view argument) const {
     return target;
 }
 
-string ftp_session::parent_virtual(const string_view value) const {
-    const string normalized = virtual_path(value);
+string ftp_session::parent_virtual(const string_view path) const {
+    const string normalized = virtual_path(path);
     if (normalized == "/") {
         return "/";
     }

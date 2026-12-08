@@ -1,5 +1,5 @@
 #include <cstdint>
-#include <NeForce/network/http/websocket.hpp>
+#include <NeForce/network/http/websocket/websocket.hpp>
 
 namespace {
     constexpr std::size_t max_fuzz_payload = 1u << 20;

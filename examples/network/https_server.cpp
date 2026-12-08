@@ -20,8 +20,8 @@
 
 #include <NeForce/core/file/json/json_builder.hpp>
 #include <NeForce/core/system/console.hpp>
+#include <NeForce/network/http/filter/http_filter.hpp>
 #include <NeForce/network/http/http_compress.hpp>
-#include <NeForce/network/http/http_filter.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 

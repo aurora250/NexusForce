@@ -6,7 +6,7 @@
  * @brief 异步过滤器基类
  */
 
-#include "NeForce/network/http/http_filter.hpp"
+#include "NeForce/network/http/filter/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 

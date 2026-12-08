@@ -16,10 +16,10 @@
 
 #include <NeForce/core/file/json/json_builder.hpp>
 #include <NeForce/core/system/console.hpp>
-#include <NeForce/network/http/csrf_filter.hpp>
+#include <NeForce/network/http/filter/csrf_filter.hpp>
+#include <NeForce/network/http/filter/rate_limiter.hpp>
 #include <NeForce/network/http/http_compress.hpp>
 #include <NeForce/network/http/http_server.hpp>
-#include <NeForce/network/http/rate_limiter.hpp>
 
 using namespace neforce;
 using namespace neforce::http;
