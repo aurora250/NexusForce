@@ -22,7 +22,7 @@ namespace {
 
 TEST(Http3FrameTest, DataFrameRoundTrips) {
     const auto encoded = http3_frame_codec::encode_data("hello");
-    byte_cursor cursor(encoded.data(), encoded.size());
+    byte_reader cursor(encoded.data(), encoded.size());
     http3_frame frame;
     http3_error error = http3_error::no_error;
     ASSERT_TRUE(http3_frame_codec::decode(cursor, frame, error));
@@ -33,7 +33,7 @@ TEST(Http3FrameTest, DataFrameRoundTrips) {
 
 TEST(Http3FrameTest, GoawayAndMaxPushIdRoundTrip) {
     for (const auto& encoded: {http3_frame_codec::encode_goaway(123), http3_frame_codec::encode_max_push_id(7)}) {
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         http3_frame frame;
         http3_error error = http3_error::no_error;
         ASSERT_TRUE(http3_frame_codec::decode(cursor, frame, error));
@@ -43,7 +43,7 @@ TEST(Http3FrameTest, GoawayAndMaxPushIdRoundTrip) {
 
 TEST(Http3FrameTest, TruncatedFrameIsNotConsumed) {
     const auto encoded = http3_frame_codec::encode_data("payload");
-    byte_cursor cursor(encoded.data(), encoded.size() - 1);
+    byte_reader cursor(encoded.data(), encoded.size() - 1);
     http3_frame frame;
     http3_error error = http3_error::no_error;
     EXPECT_FALSE(http3_frame_codec::decode(cursor, frame, error));
@@ -52,7 +52,7 @@ TEST(Http3FrameTest, TruncatedFrameIsNotConsumed) {
 TEST(Http3FrameTest, ReservedFrameTypeIsRejected) {
     byte_vector bytes = quic_varint_encode(0x02);
     quic_varint_encode(bytes, 0);
-    byte_cursor cursor(bytes.data(), bytes.size());
+    byte_reader cursor(bytes.data(), bytes.size());
     http3_frame frame;
     http3_error error = http3_error::no_error;
     EXPECT_FALSE(http3_frame_codec::decode(cursor, frame, error));
@@ -67,7 +67,7 @@ TEST(Http3FrameTest, UnknownFrameTypeIsPreserved) {
     complete.push_back('y');
     complete.push_back('z');
 
-    byte_cursor cursor(complete.data(), complete.size());
+    byte_reader cursor(complete.data(), complete.size());
     http3_frame frame;
     http3_error error = http3_error::no_error;
     ASSERT_TRUE(http3_frame_codec::decode(cursor, frame, error));
@@ -84,7 +84,7 @@ TEST(Http3SettingsTest, SettingsRoundTrip) {
     settings.h3_datagram = true;
 
     const auto frame = http3_frame_codec::encode_settings(settings);
-    byte_cursor cursor(frame.data(), frame.size());
+    byte_reader cursor(frame.data(), frame.size());
     http3_frame decoded_frame;
     http3_error error = http3_error::no_error;
     ASSERT_TRUE(http3_frame_codec::decode(cursor, decoded_frame, error));

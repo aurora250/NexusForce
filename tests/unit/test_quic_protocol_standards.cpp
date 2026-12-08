@@ -82,19 +82,19 @@ namespace {
 
     quic_frame roundtrip_frame(const quic_frame& frame) {
         const byte_vector encoded = quic_encode_frame(frame);
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         quic_frame decoded = quic_decode_frame(cursor);
         EXPECT_TRUE(cursor.exhausted());
         return decoded;
     }
 
     void expect_decode_frame_throws(const byte_vector& bytes) {
-        byte_cursor cursor(bytes.data(), bytes.size());
+        byte_reader cursor(bytes.data(), bytes.size());
         QUIC_EXPECT_THROW(quic_decode_frame(cursor), quic_protocol_exception);
     }
 
     quic_frame decode_frame_bytes(const byte_vector& bytes) {
-        byte_cursor cursor(bytes.data(), bytes.size());
+        byte_reader cursor(bytes.data(), bytes.size());
         return quic_decode_frame(cursor);
     }
 } // namespace
@@ -131,7 +131,7 @@ TEST(QuicVarint, RoundtripBoundaryValues) {
         quic_varint_encode(encoded, value);
         EXPECT_EQ(encoded.size(), quic_varint_encoded_size(value));
 
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         const auto decoded = quic_varint_decode(cursor);
         ASSERT_TRUE(decoded.has_value());
         EXPECT_EQ(*decoded, value);
@@ -148,7 +148,7 @@ TEST(QuicVarint, RoundtripBoundaryValues) {
 
 TEST(QuicVarint, DecodesNonMinimalEncoding) {
     const byte_vector encoded = bytes_of({0x40, 0x01});
-    byte_cursor cursor(encoded.data(), encoded.size());
+    byte_reader cursor(encoded.data(), encoded.size());
     const auto decoded = quic_varint_decode(cursor);
     ASSERT_TRUE(decoded.has_value());
     EXPECT_EQ(*decoded, 1u);
@@ -163,19 +163,19 @@ TEST(QuicVarint, RejectsOutOfRangeValues) {
 TEST(QuicVarint, TruncatedInputReturnsNone) {
     {
         const byte_vector encoded = bytes_of({0x40});
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         EXPECT_FALSE(quic_varint_decode(cursor).has_value());
-        EXPECT_EQ(cursor.consumed_bytes(), 0u);
+        EXPECT_EQ(cursor.position(), 0u);
     }
     {
         const byte_vector encoded = bytes_of({0x80, 0x00, 0x01});
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         EXPECT_FALSE(quic_varint_decode(cursor).has_value());
-        EXPECT_EQ(cursor.consumed_bytes(), 0u);
+        EXPECT_EQ(cursor.position(), 0u);
     }
     {
         const byte_vector encoded = bytes_of({0xC0, 0x00, 0x00, 0x00, 0x00, 0x01});
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         EXPECT_FALSE(quic_varint_decode(cursor).has_value());
     }
     {
@@ -256,7 +256,7 @@ TEST(QuicLongHeader, InitialRoundtrip) {
     byte_vector packet = encoded;
     const byte_vector payload = bytes_repeat(0xAA, 5);
     packet.insert(packet.end(), payload.begin(), payload.end());
-    byte_cursor cursor(packet.data(), packet.size());
+    byte_reader cursor(packet.data(), packet.size());
     const quic_long_header decoded = quic_decode_long_header(cursor);
     EXPECT_TRUE(decoded.type == quic_long_packet_type::initial);
     EXPECT_EQ(decoded.version, quic_version_1);
@@ -269,7 +269,7 @@ TEST(QuicLongHeader, InitialRoundtrip) {
     EXPECT_TRUE(decoded.fixed_bit);
     EXPECT_EQ(decoded.reserved_bits, 0u);
     ASSERT_EQ(cursor.remaining(), 5u);
-    EXPECT_TRUE(same_bytes(bytes_of({cursor.data()[cursor.consumed_bytes()]}), bytes_of({0xAA})));
+    EXPECT_TRUE(same_bytes(bytes_of({cursor.data()[cursor.position()]}), bytes_of({0xAA})));
 }
 
 TEST(QuicLongHeader, ZeroRttAndHandshakeRoundtrip) {
@@ -285,7 +285,7 @@ TEST(QuicLongHeader, ZeroRttAndHandshakeRoundtrip) {
         header.fixed_bit = type == quic_long_packet_type::handshake;
         header.reserved_bits = 0;
         const byte_vector encoded = quic_encode_long_header(header, 0);
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         const quic_long_header decoded = quic_decode_long_header(cursor);
         EXPECT_TRUE(decoded.type == type);
         EXPECT_EQ(decoded.version, quic_version_1);
@@ -309,7 +309,7 @@ TEST(QuicLongHeader, RetryRoundtrip) {
     header.retry_integrity_tag = bytes_of({0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15});
 
     const byte_vector encoded = quic_encode_long_header(header, 0);
-    byte_cursor cursor(encoded.data(), encoded.size());
+    byte_reader cursor(encoded.data(), encoded.size());
     const quic_long_header decoded = quic_decode_long_header(cursor);
     EXPECT_TRUE(decoded.type == quic_long_packet_type::retry);
     EXPECT_TRUE(same_bytes(decoded.destination_connection_id, header.destination_connection_id));
@@ -331,7 +331,7 @@ TEST(QuicLongHeader, EncodesEmptyRetryIntegrityTagAsZeros) {
     const byte_vector second = quic_encode_long_header(header, 0);
     EXPECT_TRUE(same_bytes(first, second));
 
-    byte_cursor cursor(first.data(), first.size());
+    byte_reader cursor(first.data(), first.size());
     const quic_long_header decoded = quic_decode_long_header(cursor);
     EXPECT_EQ(decoded.retry_integrity_tag.size(), quic_retry_integrity_tag_size);
     EXPECT_TRUE(same_bytes(decoded.retry_integrity_tag, bytes_repeat(0x00, quic_retry_integrity_tag_size)));
@@ -347,7 +347,7 @@ TEST(QuicLongHeader, RejectsInvalidConnectionIds) {
     QUIC_EXPECT_THROW(quic_encode_long_header(header, 0), quic_protocol_exception);
 
     const byte_vector encoded = bytes_of({0xC0, 0x00, 0x00, 0x00, 0x01, 21});
-    byte_cursor cursor(encoded.data(), encoded.size());
+    byte_reader cursor(encoded.data(), encoded.size());
     QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
 }
 
@@ -368,17 +368,17 @@ TEST(QuicLongHeader, RejectsInvalidPacketNumberLength) {
 TEST(QuicLongHeader, RejectsTruncatedPackets) {
     {
         byte_vector empty;
-        byte_cursor cursor(empty.data(), empty.size());
+        byte_reader cursor(empty.data(), empty.size());
         QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
     }
     {
         const byte_vector encoded = bytes_of({0xC0});
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
     }
     {
         const byte_vector encoded = bytes_of({0xC0, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00});
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
     }
     {
@@ -386,20 +386,20 @@ TEST(QuicLongHeader, RejectsTruncatedPackets) {
         header.packet_number_length = 2;
         header.packet_number = 0x1234;
         const byte_vector encoded = quic_encode_long_header(header, 5);
-        byte_cursor cursor(encoded.data(), encoded.size());
+        byte_reader cursor(encoded.data(), encoded.size());
         QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
     }
 }
 
 TEST(QuicLongHeader, RejectsWrongHeaderForm) {
     const byte_vector encoded = bytes_of({0x40, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00});
-    byte_cursor cursor(encoded.data(), encoded.size());
+    byte_reader cursor(encoded.data(), encoded.size());
     QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
 
     quic_short_header short_header;
     short_header.destination_connection_id = bytes_of({1, 2, 3, 4});
     const byte_vector short_encoded = quic_encode_short_header(short_header);
-    byte_cursor short_cursor(short_encoded.data(), short_encoded.size());
+    byte_reader short_cursor(short_encoded.data(), short_encoded.size());
     QUIC_EXPECT_THROW(quic_decode_long_header(short_cursor), quic_protocol_exception);
 }
 
@@ -419,7 +419,7 @@ TEST(QuicShortHeader, Roundtrip) {
 
     byte_vector packet = encoded;
     packet.push_back(0xAA);
-    byte_cursor cursor(packet.data(), packet.size());
+    byte_reader cursor(packet.data(), packet.size());
     const quic_short_header decoded = quic_decode_short_header(cursor, 8);
     EXPECT_TRUE(decoded.fixed_bit);
     EXPECT_TRUE(decoded.spin_bit);
@@ -429,7 +429,7 @@ TEST(QuicShortHeader, Roundtrip) {
     EXPECT_EQ(decoded.packet_number, 0x12345678u);
     EXPECT_TRUE(same_bytes(decoded.destination_connection_id, header.destination_connection_id));
     ASSERT_EQ(cursor.remaining(), 1u);
-    EXPECT_EQ(cursor.data()[cursor.consumed_bytes()], 0xAA);
+    EXPECT_EQ(cursor.data()[cursor.position()], 0xAA);
 }
 
 TEST(QuicShortHeader, RejectsInvalidInput) {
@@ -438,15 +438,15 @@ TEST(QuicShortHeader, RejectsInvalidInput) {
     QUIC_EXPECT_THROW(quic_encode_short_header(header), quic_protocol_exception);
 
     const byte_vector bytes = bytes_of({0x00, 1, 2, 3, 4, 5, 6, 7, 8});
-    byte_cursor cursor(bytes.data(), bytes.size());
+    byte_reader cursor(bytes.data(), bytes.size());
     QUIC_EXPECT_THROW(quic_decode_short_header(cursor, 21), quic_protocol_exception);
 
     const byte_vector long_header = bytes_of({0xC0, 0x00, 0x00, 0x00, 0x01});
-    byte_cursor long_cursor(long_header.data(), long_header.size());
+    byte_reader long_cursor(long_header.data(), long_header.size());
     QUIC_EXPECT_THROW(quic_decode_short_header(long_cursor, 0), quic_protocol_exception);
 
     const byte_vector truncated = bytes_of({0x00, 1, 2, 3});
-    byte_cursor truncated_cursor(truncated.data(), truncated.size());
+    byte_reader truncated_cursor(truncated.data(), truncated.size());
     QUIC_EXPECT_THROW(quic_decode_short_header(truncated_cursor, 8), quic_protocol_exception);
 }
 

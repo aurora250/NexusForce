@@ -10,6 +10,7 @@
 
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/memory/byte_reader.hpp"
 #include "NeForce/network/http/http3/qpack.hpp"
 #include "NeForce/network/http/http3/quic_protocol.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -122,13 +123,13 @@ public:
     static byte_vector encode(http3_frame_type type, string_view payload);
 
     /**
-     * @brief 从字节游标解码一个帧
-     * @param cursor 输入游标
+     * @brief 从字节读取器解码一个帧
+     * @param cursor 输入读取器
      * @param frame 输出帧
      * @param error 输出错误码
      * @return 成功返回 true，数据不足返回 false，格式错误返回 false 并设置错误
      */
-    static bool decode(byte_cursor& cursor, http3_frame& frame, http3_error& error);
+    static bool decode(byte_reader& cursor, http3_frame& frame, http3_error& error);
 
     /**
      * @brief 编码 SETTINGS 帧

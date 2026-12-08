@@ -290,7 +290,6 @@ HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](benchm
 - **`dns_resolver`** - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API
 - **`reactor`** - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型
 - **`async_filter`** - 异步 pre/post 过滤链框架
-- **`byte_cursor`** - 无拷贝字节级协议解析游标，带边界检查与位级缓冲
 - **`load_balancer`** - 连接池 + 轮询负载均衡
 - **FTP** - FTP 服务器与客户端
 - **ICMP/SMTP** - ICMP 和 SMTP 协议操作
@@ -418,6 +417,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 - **`trace_allocator` ** - 调试用内存监控
 - **`standard_allocator`** - 基于编译器特性的策略特化分配器
 - **`memory_pool` / `pool_allocator`** - 高性能内存池：零块头 span + 尺寸类 + 线程本地缓存，大对象直接映射操作系统内存，性能测试详见 [内存池性能测试记录](benchmark/memory/PERFORMANCE.md)
+- **`byte_reader` / `byte_writer`** - 对称的字节读写，带边界检查、端序转换、字节视图与位级缓冲
 
 #### 分配器模型
 

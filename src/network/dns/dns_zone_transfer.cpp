@@ -1,3 +1,4 @@
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
@@ -32,27 +33,6 @@ namespace {
         return endian::read_be16(data.data() + offset);
     }
 
-    void append_u16(byte_vector& data, const uint16_t value) {
-        const size_t offset = data.size();
-        data.resize(offset + 2);
-        endian::write_be16(data.data() + offset, value);
-    }
-
-    void append_u32(byte_vector& data, const uint32_t value) {
-        const size_t offset = data.size();
-        data.resize(offset + 4);
-        endian::write_be32(data.data() + offset, value);
-    }
-
-    void append_u48(byte_vector& data, const uint64_t value) {
-        append_u16(data, static_cast<uint16_t>((value >> 32) & 0xFFFFU));
-        append_u32(data, static_cast<uint32_t>(value & 0xFFFFFFFFU));
-    }
-
-    void append_bytes(byte_vector& data, const byte_vector& source) {
-        data.insert(data.end(), source.begin(), source.end());
-    }
-
     byte_vector encode_name(const string_view name) {
         if (name == ".") {
             return byte_vector{0};
@@ -68,6 +48,7 @@ namespace {
 
         byte_vector encoded;
         encoded.reserve(value.length() + 2);
+        byte_writer writer(encoded);
         size_t start = 0;
         size_t position = 0;
         while ((position = value.find('.', start)) != string::npos) {
@@ -75,8 +56,8 @@ namespace {
             if (length == 0 || length > 63) {
                 NEFORCE_THROW_EXCEPTION(dns_exception("Invalid label length in zone name"));
             }
-            encoded.push_back(static_cast<byte_t>(length));
-            encoded.insert(encoded.end(), value.begin() + start, value.begin() + position);
+            writer.write_u8(static_cast<uint8_t>(length));
+            writer.write_bytes(reinterpret_cast<const byte_t*>(value.data() + start), length);
             start = position + 1;
         }
         if (start < value.length()) {
@@ -84,10 +65,10 @@ namespace {
             if (length > 63) {
                 NEFORCE_THROW_EXCEPTION(dns_exception("Invalid label length in zone name"));
             }
-            encoded.push_back(static_cast<byte_t>(length));
-            encoded.insert(encoded.end(), value.begin() + start, value.end());
+            writer.write_u8(static_cast<uint8_t>(length));
+            writer.write_bytes(reinterpret_cast<const byte_t*>(value.data() + start), length);
         }
-        encoded.push_back(0);
+        writer.write_u8(0);
         return encoded;
     }
 
@@ -352,14 +333,15 @@ namespace {
     byte_vector tsig_variables(const string_view key_name, const string_view algorithm_name, const uint64_t time_signed,
                                const uint16_t fudge, const uint16_t error, const byte_vector& other) {
         byte_vector data = encode_canonical_name(key_name);
-        append_u16(data, tsig_class_any);
-        append_u32(data, 0); // TTL
-        append_bytes(data, encode_canonical_name(algorithm_name));
-        append_u48(data, time_signed);
-        append_u16(data, fudge);
-        append_u16(data, error);
-        append_u16(data, static_cast<uint16_t>(other.size()));
-        append_bytes(data, other);
+        byte_writer writer(data);
+        writer.write_be16(tsig_class_any);
+        writer.write_be32(0); // TTL
+        writer.write_bytes(encode_canonical_name(algorithm_name));
+        writer.write_be48(time_signed);
+        writer.write_be16(fudge);
+        writer.write_be16(error);
+        writer.write_be16(static_cast<uint16_t>(other.size()));
+        writer.write_bytes(other);
         return data;
     }
 
@@ -378,27 +360,28 @@ namespace {
     void append_tsig_record(byte_vector& message, const string_view key_name, const string_view algorithm_name,
                             const uint64_t time_signed, const uint16_t fudge, const byte_vector& mac,
                             const uint16_t original_id, const uint16_t error, const byte_vector& other) {
-        append_bytes(message, encode_name(key_name));
-        append_u16(message, tsig_record_type);
-        append_u16(message, tsig_class_any);
-        append_u32(message, 0); // TTL must be zero
+        byte_writer writer(message);
+        writer.write_bytes(encode_name(key_name));
+        writer.write_be16(tsig_record_type);
+        writer.write_be16(tsig_class_any);
+        writer.write_be32(0); // TTL must be zero
 
         const size_t rdlength_offset = message.size();
-        append_u16(message, 0);
+        writer.write_be16(0);
         const size_t rdata_begin = message.size();
-        append_bytes(message, encode_name(algorithm_name));
-        append_u48(message, time_signed);
-        append_u16(message, fudge);
-        append_u16(message, static_cast<uint16_t>(mac.size()));
-        append_bytes(message, mac);
-        append_u16(message, original_id);
-        append_u16(message, error);
-        append_u16(message, static_cast<uint16_t>(other.size()));
-        append_bytes(message, other);
-        endian::write_be16(message.data() + rdlength_offset, static_cast<uint16_t>(message.size() - rdata_begin));
+        writer.write_bytes(encode_name(algorithm_name));
+        writer.write_be48(time_signed);
+        writer.write_be16(fudge);
+        writer.write_be16(static_cast<uint16_t>(mac.size()));
+        writer.write_bytes(mac);
+        writer.write_be16(original_id);
+        writer.write_be16(error);
+        writer.write_be16(static_cast<uint16_t>(other.size()));
+        writer.write_bytes(other);
+        writer.patch_be16(rdlength_offset, static_cast<uint16_t>(message.size() - rdata_begin));
 
         const uint16_t arcount = read_u16(message, 10);
-        endian::write_be16(message.data() + 10, static_cast<uint16_t>(arcount + 1));
+        writer.patch_be16(10, static_cast<uint16_t>(arcount + 1));
     }
 
     // Walks the message and parses the TSIG RR when it is the last additional record.
@@ -504,8 +487,9 @@ namespace {
             NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("TSIG present but ARCOUNT is zero"));
         }
         byte_vector payload(message.begin(), message.begin() + static_cast<ptrdiff_t>(record.offset));
-        endian::write_be16(payload.data() + 10, static_cast<uint16_t>(arcount - 1));
-        endian::write_be16(payload.data(), record.original_id);
+        byte_writer writer(payload);
+        writer.patch_be16(10, static_cast<uint16_t>(arcount - 1));
+        writer.patch_be16(0, record.original_id);
         return payload;
     }
 
@@ -543,8 +527,9 @@ namespace {
             request_id_ = read_u16(message, 0);
             const uint64_t now = tsig_time_now();
             byte_vector data = message;
-            append_bytes(data,
-                         tsig_variables(tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge, 0, {}));
+            byte_writer data_writer(data);
+            data_writer.write_bytes(
+                    tsig_variables(tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge, 0, {}));
             request_mac_ = hmac_compute(tsig_.digest, tsig_.secret, data);
             append_tsig_record(message, tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge,
                                request_mac_, request_id_, 0, {});
@@ -596,20 +581,21 @@ namespace {
 
             byte_vector stripped = tsig_message_payload(message, record);
             byte_vector data;
+            byte_writer writer(data);
             const byte_vector& previous = first_message_ ? request_mac_ : prior_mac_;
-            append_u16(data, static_cast<uint16_t>(previous.size()));
-            append_bytes(data, previous);
+            writer.write_be16(static_cast<uint16_t>(previous.size()));
+            writer.write_bytes(previous);
             if (!first_message_) {
-                append_bytes(data, pending_);
+                writer.write_bytes(pending_);
             }
-            append_bytes(data, stripped);
+            writer.write_bytes(stripped);
             if (first_message_) {
-                append_bytes(data, tsig_variables(record.key_name.view(), record.algorithm_name.view(),
+                writer.write_bytes(tsig_variables(record.key_name.view(), record.algorithm_name.view(),
                                                   record.time_signed, record.fudge, record.error, record.other));
             } else {
                 // RFC 8945 §5.3.1: later messages digest only the TSIG timers.
-                append_u48(data, record.time_signed);
-                append_u16(data, record.fudge);
+                writer.write_be48(record.time_signed);
+                writer.write_be16(record.fudge);
             }
 
             const auto expected = hmac_compute(tsig_.digest, tsig_.secret, data);
@@ -724,8 +710,9 @@ namespace {
             socket_->set_send_timeout(deadline_->budget(io_timeout_));
             byte_vector framed;
             framed.reserve(query.size() + 2);
-            append_u16(framed, static_cast<uint16_t>(query.size()));
-            framed.insert(framed.end(), query.begin(), query.end());
+            byte_writer writer(framed);
+            writer.write_be16(static_cast<uint16_t>(query.size()));
+            writer.write_bytes(query);
             socket_->send_all(memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
         } catch (const dns_exception&) {
             throw;
@@ -961,26 +948,27 @@ namespace {
         if (query.size() < sizeof(dns_header)) {
             NEFORCE_THROW_EXCEPTION(dns_exception("Failed to build the IXFR query"));
         }
-        endian::write_be16(query.data() + 8, 1);
+        byte_writer writer(query);
+        writer.patch_be16(8, 1);
 
         const auto encoded = encode_name(zone);
-        append_bytes(query, encoded);
-        append_u16(query, static_cast<uint16_t>(dns_record::SOA));
-        append_u16(query, static_cast<uint16_t>(dns_class::internet));
-        append_u32(query, 0); // ttl
+        writer.write_bytes(encoded);
+        writer.write_be16(static_cast<uint16_t>(dns_record::SOA));
+        writer.write_be16(static_cast<uint16_t>(dns_class::internet));
+        writer.write_be32(0); // ttl
 
         const size_t rdlength_offset = query.size();
-        append_u16(query, 0); // rdlength placeholder
+        writer.write_be16(0); // rdlength placeholder
         const size_t rdata_begin = query.size();
-        append_bytes(query, encoded); // mname
-        append_bytes(query, encoded); // rname
-        append_u32(query, serial);
-        append_u32(query, 0); // refresh
-        append_u32(query, 0); // retry
-        append_u32(query, 0); // expire
-        append_u32(query, 0); // minimum
+        writer.write_bytes(encoded); // mname
+        writer.write_bytes(encoded); // rname
+        writer.write_be32(serial);
+        writer.write_be32(0); // refresh
+        writer.write_be32(0); // retry
+        writer.write_be32(0); // expire
+        writer.write_be32(0); // minimum
 
-        endian::write_be16(query.data() + rdlength_offset, static_cast<uint16_t>(query.size() - rdata_begin));
+        writer.patch_be16(rdlength_offset, static_cast<uint16_t>(query.size() - rdata_begin));
         return query;
     }
 

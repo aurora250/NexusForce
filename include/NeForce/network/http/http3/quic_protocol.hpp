@@ -9,7 +9,7 @@
  */
 
 #include "NeForce/core/container/vector.hpp"
-#include "NeForce/core/memory/byte_cursor.hpp"
+#include "NeForce/core/memory/byte_reader.hpp"
 #include "NeForce/core/string/string_view.hpp"
 #include "NeForce/core/time/duration.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
@@ -322,11 +322,11 @@ NEFORCE_NODISCARD NEFORCE_API byte_vector quic_varint_encode(uint64_t value);
 NEFORCE_API void quic_varint_encode(byte_vector& out, uint64_t value);
 
 /**
- * @brief 从字节游标读取一个变量长度整数
- * @param cursor 字节游标，成功时前进相应字节数
+ * @brief 从字节读取器读取一个变量长度整数
+ * @param cursor 字节读取器，成功时前进相应字节数
  * @return 成功返回整数值，剩余字节不足一个完整 varint 时返回 none
  */
-NEFORCE_NODISCARD NEFORCE_API optional<uint64_t> quic_varint_decode(byte_cursor& cursor);
+NEFORCE_NODISCARD NEFORCE_API optional<uint64_t> quic_varint_decode(byte_reader& cursor);
 
 /**
  * @brief 从字节视图的指定偏移读取一个变量长度整数
@@ -398,21 +398,21 @@ NEFORCE_NODISCARD NEFORCE_API byte_vector quic_encode_short_header(const quic_sh
 
 /**
  * @brief 解码 QUIC 长首部
- * @param cursor 指向数据报起始位置的字节游标，成功时停在负载起始位置
+ * @param cursor 指向数据报起始位置的字节读取器，成功时停在负载起始位置
  * @return 解码后的长首部
  * @throws quic_protocol_exception 首字节不是长首部、连接 ID 超过 20 字节、
  *         Length 字段小于包号长度或数据被截断时抛出
  */
-NEFORCE_NODISCARD NEFORCE_API quic_long_header quic_decode_long_header(byte_cursor& cursor);
+NEFORCE_NODISCARD NEFORCE_API quic_long_header quic_decode_long_header(byte_reader& cursor);
 
 /**
  * @brief 解码 QUIC 短首部
- * @param cursor 指向数据报起始位置的字节游标，成功时停在负载起始位置
+ * @param cursor 指向数据报起始位置的字节读取器，成功时停在负载起始位置
  * @param destination_connection_id_length 目标连接 ID 长度
  * @return 解码后的短首部
  * @throws quic_protocol_exception 首字节是长首部、连接 ID 超过 20 字节或数据被截断时抛出
  */
-NEFORCE_NODISCARD NEFORCE_API quic_short_header quic_decode_short_header(byte_cursor& cursor,
+NEFORCE_NODISCARD NEFORCE_API quic_short_header quic_decode_short_header(byte_reader& cursor,
                                                                          size_t destination_connection_id_length = 8);
 
 /**
@@ -432,12 +432,12 @@ NEFORCE_NODISCARD NEFORCE_API byte_vector quic_encode_frame(const quic_frame& fr
 NEFORCE_API void quic_encode_frame(byte_vector& out, const quic_frame& frame);
 
 /**
- * @brief 从字节游标解码一个 QUIC 帧
- * @param cursor 字节游标，成功时前进到该帧之后
+ * @brief 从字节读取器解码一个 QUIC 帧
+ * @param cursor 字节读取器，成功时前进到该帧之后
  * @return 解码后的帧
  * @throws quic_protocol_exception 帧字段非法或数据被截断时抛出
  */
-NEFORCE_NODISCARD NEFORCE_API quic_frame quic_decode_frame(byte_cursor& cursor);
+NEFORCE_NODISCARD NEFORCE_API quic_frame quic_decode_frame(byte_reader& cursor);
 
 /**
  * @brief 解码一段连续帧

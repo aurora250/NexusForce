@@ -1,4 +1,4 @@
-#include <NeForce/core/memory/byte_cursor.hpp>
+#include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
@@ -550,9 +550,9 @@ void http2_connection::handle_priority_frame(uint32_t stream_id, const byte_t* p
         send_rst_stream(stream_id, http2_error::frame_size_error);
         return;
     }
-    byte_cursor cur(payload, len);
-    auto dependency_opt = cur.try_read_be32();
-    auto weight_opt = cur.try_read_byte();
+    byte_reader cur(payload, len);
+    auto dependency_opt = cur.read_be32();
+    auto weight_opt = cur.read_u8();
     if (!dependency_opt || !weight_opt) {
         return;
     }
@@ -582,11 +582,11 @@ void http2_connection::handle_settings_frame(http2_flag flags, const byte_t* pay
         return;
     }
 
-    byte_cursor cur(payload, len);
+    byte_reader cur(payload, len);
     http2_settings_frame settings;
     while (cur.remaining() >= 6) {
-        auto id_opt = cur.try_read_be16();
-        auto value_opt = cur.try_read_be32();
+        auto id_opt = cur.read_be16();
+        auto value_opt = cur.read_be32();
         if (!id_opt || !value_opt) {
             break;
         }
@@ -625,8 +625,8 @@ void http2_connection::handle_ping_frame(http2_flag flags, const byte_t* payload
         connection_error(http2_error::frame_size_error, "PING length is not 8");
         return;
     }
-    byte_cursor cur(payload, len);
-    auto data_opt = cur.try_read_be64();
+    byte_reader cur(payload, len);
+    auto data_opt = cur.read_be64();
     if (!data_opt) {
         return;
     }
@@ -641,9 +641,9 @@ void http2_connection::handle_goaway_frame(const byte_t* payload, size_t len) {
         connection_error(http2_error::frame_size_error, "GOAWAY length is less than 8");
         return;
     }
-    byte_cursor cur(payload, len);
-    auto stream_opt = cur.try_read_be32();
-    const auto code_opt = cur.try_read_be32();
+    byte_reader cur(payload, len);
+    auto stream_opt = cur.read_be32();
+    const auto code_opt = cur.read_be32();
     if (!stream_opt || !code_opt) {
         return;
     }
@@ -696,8 +696,8 @@ void http2_connection::handle_window_update_frame(uint32_t stream_id, const byte
         connection_error(http2_error::frame_size_error, "WINDOW_UPDATE length is not 4");
         return;
     }
-    byte_cursor cur(payload, len);
-    auto increment_opt = cur.try_read_be32();
+    byte_reader cur(payload, len);
+    auto increment_opt = cur.read_be32();
     if (!increment_opt) {
         return;
     }

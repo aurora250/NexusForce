@@ -1,5 +1,6 @@
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/http/websocket/websocket.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
@@ -90,6 +91,7 @@ byte_vector encode_frame(const websocket_opcode opcode, const string_view payloa
     const size_t length = payload.size();
     byte_vector frame;
     frame.reserve(length + 10);
+    byte_writer writer(frame);
 
     auto first = static_cast<byte_t>(static_cast<uint8_t>(opcode) & 0x0F);
     if (rsv1) {
@@ -98,25 +100,18 @@ byte_vector encode_frame(const websocket_opcode opcode, const string_view payloa
     if (fin) {
         first = static_cast<byte_t>(first | 0x80);
     }
-    frame.push_back(first);
+    writer.write_u8(first);
 
     if (length < 126) {
-        frame.push_back(static_cast<byte_t>(length));
+        writer.write_u8(static_cast<uint8_t>(length));
     } else if (length <= 0xFFFF) {
-        frame.push_back(126);
-        frame.push_back(static_cast<byte_t>((length >> 8) & 0xFF));
-        frame.push_back(static_cast<byte_t>(length & 0xFF));
+        writer.write_u8(126);
+        writer.write_be16(static_cast<uint16_t>(length));
     } else {
-        frame.push_back(127);
-        const uint64_t net_length = endian::host_to_network(static_cast<uint64_t>(length));
-        const auto* bytes = reinterpret_cast<const byte_t*>(&net_length);
-        frame.insert(frame.end(), bytes, bytes + 8);
+        writer.write_u8(127);
+        writer.write_be64(static_cast<uint64_t>(length));
     }
-
-    if (length > 0) {
-        const auto* bytes = reinterpret_cast<const byte_t*>(payload.data());
-        frame.insert(frame.end(), bytes, bytes + length);
-    }
+    writer.write_bytes(reinterpret_cast<const byte_t*>(payload.data()), length);
     return frame;
 }
 

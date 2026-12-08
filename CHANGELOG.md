@@ -4,6 +4,7 @@
 
 ### 🚀 New Features
 
+- 新增 `byte_reader` / `byte_writer` 对称字节级读写组件，大/小端 8–64 位整数、字节块、字符串、位流与越界补丁
 - HTTP/3 客户端/服务端，基于 `http3_transport` 的请求/响应、路由、控制流、QPACK 编解码与内存回环测试
 - HTTP/3 协议核心，RFC 9114 帧、SETTINGS、控制流、请求流、请求/响应字段段与会话
 - QUIC 连接组件，流 ID/状态机、双向/单向流重组、连接级与流级流控、MAX_DATA/MAX_STREAMS、包号空间 ACK、Version Negotiation

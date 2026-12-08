@@ -1,3 +1,4 @@
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/network/http/http3/quic_protocol.hpp>
 NEFORCE_BEGIN_NAMESPACE__
@@ -8,45 +9,23 @@ namespace {
         NEFORCE_THROW_EXCEPTION(quic_protocol_exception(message));
     }
 
-    void append_bytes(byte_vector& out, const byte_t* data, size_t size) {
-        for (size_t i = 0; i < size; ++i) {
-            out.push_back(data[i]);
-        }
-    }
-
-    void append_vector(byte_vector& out, const byte_vector& data) { append_bytes(out, data.data(), data.size()); }
-
-    void append_view(byte_vector& out, const_byte_view data) { append_bytes(out, data.data(), data.size()); }
-
-    void append_be16(byte_vector& out, uint16_t value) {
-        byte_t buffer[2];
-        endian::write_be16(buffer, value);
-        append_bytes(out, buffer, 2);
-    }
-
-    void append_be32(byte_vector& out, uint32_t value) {
-        byte_t buffer[4];
-        endian::write_be32(buffer, value);
-        append_bytes(out, buffer, 4);
-    }
-
-    byte_t read_byte_value(byte_cursor& cursor, const char* message) {
-        const auto value = cursor.try_read_byte();
+    byte_t read_byte_value(byte_reader& cursor, const char* message) {
+        const auto value = cursor.read_u8();
         if (!value) {
             throw_protocol_error(message);
         }
         return *value;
     }
 
-    uint32_t read_be32_value(byte_cursor& cursor, const char* message) {
-        const auto value = cursor.try_read_be32();
+    uint32_t read_be32_value(byte_reader& cursor, const char* message) {
+        const auto value = cursor.read_be32();
         if (!value) {
             throw_protocol_error(message);
         }
         return *value;
     }
 
-    uint64_t read_varint_value(byte_cursor& cursor, const char* message) {
+    uint64_t read_varint_value(byte_reader& cursor, const char* message) {
         const auto value = quic_varint_decode(cursor);
         if (!value) {
             throw_protocol_error(message);
@@ -54,15 +33,15 @@ namespace {
         return *value;
     }
 
-    const_byte_view read_view_value(byte_cursor& cursor, size_t count, const char* message) {
-        const auto value = cursor.try_read_bytes(count);
+    const_byte_view read_view_value(byte_reader& cursor, size_t count, const char* message) {
+        const auto value = cursor.read_bytes(count);
         if (!value) {
             throw_protocol_error(message);
         }
         return *value;
     }
 
-    byte_vector read_vector_value(byte_cursor& cursor, size_t count, const char* message) {
+    byte_vector read_vector_value(byte_reader& cursor, size_t count, const char* message) {
         const const_byte_view view = read_view_value(cursor, count, message);
         byte_vector result;
         result.reserve(count);
@@ -72,11 +51,11 @@ namespace {
         return result;
     }
 
-    byte_vector read_remaining_value(byte_cursor& cursor) {
+    byte_vector read_remaining_value(byte_reader& cursor) {
         return read_vector_value(cursor, cursor.remaining(), "QUIC frame payload truncated");
     }
 
-    byte_vector read_length_prefixed_value(byte_cursor& cursor, const char* message) {
+    byte_vector read_length_prefixed_value(byte_reader& cursor, const char* message) {
         const uint64_t length = read_varint_value(cursor, message);
         if (length > cursor.remaining()) {
             throw_protocol_error(message);
@@ -96,15 +75,15 @@ namespace {
         }
     }
 
-    void append_packet_number(byte_vector& out, uint64_t packet_number, size_t packet_number_length) {
+    void write_packet_number(byte_writer& writer, uint64_t packet_number, size_t packet_number_length) {
         validate_packet_number_length(packet_number_length);
         for (size_t i = 0; i < packet_number_length; ++i) {
             const size_t shift = 8 * (packet_number_length - 1 - i);
-            out.push_back(static_cast<byte_t>((packet_number >> shift) & 0xFF));
+            writer.write_u8(static_cast<uint8_t>((packet_number >> shift) & 0xFF));
         }
     }
 
-    uint64_t read_packet_number_value(byte_cursor& cursor, size_t packet_number_length) {
+    uint64_t read_packet_number_value(byte_reader& cursor, size_t packet_number_length) {
         validate_packet_number_length(packet_number_length);
         uint64_t value = 0;
         for (size_t i = 0; i < packet_number_length; ++i) {
@@ -125,7 +104,7 @@ namespace {
     void append_transport_parameter(byte_vector& out, uint64_t id, const_byte_view value) {
         quic_varint_encode(out, id);
         quic_varint_encode(out, static_cast<uint64_t>(value.size()));
-        append_view(out, value);
+        byte_writer(out).write_bytes(value);
     }
 
     void append_transport_parameter_varint(byte_vector& out, uint64_t id, uint64_t value) {
@@ -135,6 +114,7 @@ namespace {
 
     byte_vector encode_preferred_address(const quic_preferred_address& address) {
         byte_vector out;
+        byte_writer writer(out);
         if (address.ipv4_address.empty()) {
             for (size_t i = 0; i < 4; ++i) {
                 out.push_back(0);
@@ -143,9 +123,9 @@ namespace {
             if (address.ipv4_address.size() != 4) {
                 throw_protocol_error("QUIC preferred address IPv4 address must be 4 bytes");
             }
-            append_vector(out, address.ipv4_address);
+            writer.write_bytes(address.ipv4_address);
         }
-        append_be16(out, address.ipv4_port);
+        writer.write_be16(address.ipv4_port);
         if (address.ipv6_address.empty()) {
             for (size_t i = 0; i < 16; ++i) {
                 out.push_back(0);
@@ -154,18 +134,18 @@ namespace {
             if (address.ipv6_address.size() != 16) {
                 throw_protocol_error("QUIC preferred address IPv6 address must be 16 bytes");
             }
-            append_vector(out, address.ipv6_address);
+            writer.write_bytes(address.ipv6_address);
         }
-        append_be16(out, address.ipv6_port);
+        writer.write_be16(address.ipv6_port);
         if (address.connection_id.empty() || address.connection_id.size() > quic_max_connection_id_length) {
             throw_protocol_error("QUIC preferred address connection ID must be in 1..20 bytes");
         }
         out.push_back(static_cast<byte_t>(address.connection_id.size()));
-        append_vector(out, address.connection_id);
+        writer.write_bytes(address.connection_id);
         if (address.stateless_reset_token.size() != quic_stateless_reset_token_size) {
             throw_protocol_error("QUIC preferred address stateless reset token must be 16 bytes");
         }
-        append_vector(out, address.stateless_reset_token);
+        writer.write_bytes(address.stateless_reset_token);
         return out;
     }
 
@@ -250,7 +230,7 @@ namespace {
         }
     }
 
-    quic_frame decode_ack_frame(uint64_t raw_type, byte_cursor& cursor) {
+    quic_frame decode_ack_frame(uint64_t raw_type, byte_reader& cursor) {
         quic_frame frame;
         frame.type = raw_type == 0x03 ? quic_frame_type::ack_ecn : quic_frame_type::ack;
         frame.raw_type = raw_type;
@@ -291,6 +271,7 @@ namespace {
     }
 
     void encode_stream_frame(byte_vector& out, const quic_frame& frame) {
+        byte_writer writer(out);
         uint64_t wire_type = 0x08;
         if (frame.has_offset) {
             wire_type |= 0x04;
@@ -309,10 +290,10 @@ namespace {
         if (frame.has_length) {
             quic_varint_encode(out, static_cast<uint64_t>(frame.data.size()));
         }
-        append_vector(out, frame.data);
+        writer.write_bytes(frame.data);
     }
 
-    quic_frame decode_stream_frame(uint64_t raw_type, byte_cursor& cursor) {
+    quic_frame decode_stream_frame(uint64_t raw_type, byte_reader& cursor) {
         quic_frame frame;
         frame.type = quic_frame_type::stream;
         frame.raw_type = raw_type;
@@ -384,12 +365,12 @@ byte_vector quic_varint_encode(uint64_t value) {
     return out;
 }
 
-optional<uint64_t> quic_varint_decode(byte_cursor& cursor) {
+optional<uint64_t> quic_varint_decode(byte_reader& cursor) {
     const size_t remaining = cursor.remaining();
     if (remaining == 0) {
         return none;
     }
-    const auto* data = cursor.data() + cursor.consumed_bytes();
+    const auto* data = cursor.data() + cursor.position();
     const auto length = static_cast<size_t>(1) << (data[0] >> 6);
     if (remaining < length) {
         return none;
@@ -472,12 +453,14 @@ uint64_t quic_decode_packet_number(uint64_t largest_acknowledged, uint64_t trunc
 }
 
 void quic_encode_packet_number(byte_vector& out, uint64_t packet_number, size_t packet_number_length) {
-    append_packet_number(out, packet_number, packet_number_length);
+    byte_writer writer(out);
+    write_packet_number(writer, packet_number, packet_number_length);
 }
 
 byte_vector quic_encode_packet_number(uint64_t packet_number, size_t packet_number_length) {
     byte_vector out;
-    append_packet_number(out, packet_number, packet_number_length);
+    byte_writer writer(out);
+    write_packet_number(writer, packet_number, packet_number_length);
     return out;
 }
 
@@ -500,22 +483,23 @@ byte_vector quic_encode_long_header(const quic_long_header& header, size_t paylo
         length_field = packet_number_length + payload;
     }
     byte_vector out;
+    byte_writer writer(out);
     const auto first =
             static_cast<byte_t>(0x80 | (header.fixed_bit ? 0x40 : 0x00) | (static_cast<uint8_t>(header.type) << 4) |
                                 (static_cast<uint8_t>(header.reserved_bits & 0x03) << 2) |
                                 static_cast<uint8_t>(header.packet_number_length - 1));
     out.push_back(first);
-    append_be32(out, header.version);
+    writer.write_be32(header.version);
     out.push_back(static_cast<byte_t>(header.destination_connection_id.size()));
-    append_vector(out, header.destination_connection_id);
+    writer.write_bytes(header.destination_connection_id);
     out.push_back(static_cast<byte_t>(header.source_connection_id.size()));
-    append_vector(out, header.source_connection_id);
+    writer.write_bytes(header.source_connection_id);
     if (header.type == quic_long_packet_type::initial) {
         quic_varint_encode(out, static_cast<uint64_t>(header.token.size()));
-        append_vector(out, header.token);
+        writer.write_bytes(header.token);
     }
     if (is_retry) {
-        append_vector(out, header.retry_token);
+        writer.write_bytes(header.retry_token);
         if (header.retry_integrity_tag.empty()) {
             for (size_t i = 0; i < quic_retry_integrity_tag_size; ++i) {
                 out.push_back(0);
@@ -524,16 +508,16 @@ byte_vector quic_encode_long_header(const quic_long_header& header, size_t paylo
             if (header.retry_integrity_tag.size() != quic_retry_integrity_tag_size) {
                 throw_protocol_error("QUIC Retry integrity tag must be 16 bytes");
             }
-            append_vector(out, header.retry_integrity_tag);
+            writer.write_bytes(header.retry_integrity_tag);
         }
     } else {
         quic_varint_encode(out, length_field);
-        append_packet_number(out, header.packet_number, header.packet_number_length);
+        write_packet_number(writer, header.packet_number, header.packet_number_length);
     }
     return out;
 }
 
-quic_long_header quic_decode_long_header(byte_cursor& cursor) {
+quic_long_header quic_decode_long_header(byte_reader& cursor) {
     const byte_t first = read_byte_value(cursor, "QUIC long header truncated");
     if ((first & 0x80) == 0) {
         throw_protocol_error("QUIC packet does not have a long header");
@@ -585,17 +569,18 @@ byte_vector quic_encode_short_header(const quic_short_header& header) {
                                 "QUIC destination connection ID exceeds 20 bytes");
     validate_packet_number_length(header.packet_number_length);
     byte_vector out;
+    byte_writer writer(out);
     const auto first = static_cast<byte_t>((header.fixed_bit ? 0x40 : 0x00) | (header.spin_bit ? 0x20 : 0x00) |
                                            (static_cast<uint8_t>(header.reserved_bits & 0x03) << 3) |
                                            (header.key_phase ? 0x04 : 0x00) |
                                            static_cast<uint8_t>(header.packet_number_length - 1));
     out.push_back(first);
-    append_vector(out, header.destination_connection_id);
-    append_packet_number(out, header.packet_number, header.packet_number_length);
+    writer.write_bytes(header.destination_connection_id);
+    write_packet_number(writer, header.packet_number, header.packet_number_length);
     return out;
 }
 
-quic_short_header quic_decode_short_header(byte_cursor& cursor, size_t destination_connection_id_length) {
+quic_short_header quic_decode_short_header(byte_reader& cursor, size_t destination_connection_id_length) {
     validate_connection_id_size(destination_connection_id_length, "QUIC destination connection ID exceeds 20 bytes");
     const byte_t first = read_byte_value(cursor, "QUIC short header truncated");
     if ((first & 0x80) != 0) {
@@ -614,6 +599,7 @@ quic_short_header quic_decode_short_header(byte_cursor& cursor, size_t destinati
 }
 
 void quic_encode_frame(byte_vector& out, const quic_frame& frame) {
+    byte_writer writer(out);
     switch (frame.type) {
         case quic_frame_type::padding: {
             if (frame.padding_count == 0) {
@@ -649,12 +635,12 @@ void quic_encode_frame(byte_vector& out, const quic_frame& frame) {
             out.push_back(0x06);
             quic_varint_encode(out, frame.offset.bytes());
             quic_varint_encode(out, static_cast<uint64_t>(frame.data.size()));
-            append_vector(out, frame.data);
+            writer.write_bytes(frame.data);
             break;
         case quic_frame_type::new_token:
             out.push_back(0x07);
             quic_varint_encode(out, static_cast<uint64_t>(frame.data.size()));
-            append_vector(out, frame.data);
+            writer.write_bytes(frame.data);
             break;
         case quic_frame_type::stream:
             encode_stream_frame(out, frame);
@@ -707,8 +693,8 @@ void quic_encode_frame(byte_vector& out, const quic_frame& frame) {
             quic_varint_encode(out, frame.sequence_number);
             quic_varint_encode(out, frame.retire_prior_to);
             out.push_back(static_cast<byte_t>(frame.connection_id.size()));
-            append_vector(out, frame.connection_id);
-            append_vector(out, frame.stateless_reset_token);
+            writer.write_bytes(frame.connection_id);
+            writer.write_bytes(frame.stateless_reset_token);
             break;
         case quic_frame_type::retire_connection_id:
             out.push_back(0x19);
@@ -720,36 +706,36 @@ void quic_encode_frame(byte_vector& out, const quic_frame& frame) {
                 throw_protocol_error("QUIC path validation frame payload must be 8 bytes");
             }
             out.push_back(frame.type == quic_frame_type::path_challenge ? 0x1a : 0x1b);
-            append_vector(out, frame.data);
+            writer.write_bytes(frame.data);
             break;
         case quic_frame_type::connection_close_transport:
             out.push_back(0x1c);
             quic_varint_encode(out, frame.error_code);
             quic_varint_encode(out, frame.closing_frame_type);
             quic_varint_encode(out, static_cast<uint64_t>(frame.reason_phrase.size()));
-            append_vector(out, frame.reason_phrase);
+            writer.write_bytes(frame.reason_phrase);
             break;
         case quic_frame_type::connection_close_application:
             out.push_back(0x1d);
             quic_varint_encode(out, frame.error_code);
             quic_varint_encode(out, static_cast<uint64_t>(frame.reason_phrase.size()));
-            append_vector(out, frame.reason_phrase);
+            writer.write_bytes(frame.reason_phrase);
             break;
         case quic_frame_type::handshake_done:
             out.push_back(0x1e);
             break;
         case quic_frame_type::datagram:
             out.push_back(0x30);
-            append_vector(out, frame.data);
+            writer.write_bytes(frame.data);
             break;
         case quic_frame_type::datagram_with_length:
             out.push_back(0x31);
             quic_varint_encode(out, static_cast<uint64_t>(frame.data.size()));
-            append_vector(out, frame.data);
+            writer.write_bytes(frame.data);
             break;
         case quic_frame_type::unknown:
             quic_varint_encode(out, frame.raw_type);
-            append_vector(out, frame.data);
+            writer.write_bytes(frame.data);
             break;
         default:
             throw_protocol_error("QUIC frame type cannot be encoded");
@@ -762,7 +748,7 @@ byte_vector quic_encode_frame(const quic_frame& frame) {
     return out;
 }
 
-quic_frame quic_decode_frame(byte_cursor& cursor) {
+quic_frame quic_decode_frame(byte_reader& cursor) {
     const uint64_t raw_type = read_varint_value(cursor, "QUIC frame type truncated");
     if (raw_type == 0x00) {
         quic_frame frame;
@@ -955,7 +941,7 @@ quic_frame quic_decode_frame(byte_cursor& cursor) {
 
 vector<quic_frame> quic_decode_frames(const_byte_view payload) {
     vector<quic_frame> frames;
-    byte_cursor cursor(payload);
+    byte_reader cursor(payload);
     while (!cursor.exhausted()) {
         frames.push_back(quic_decode_frame(cursor));
     }
@@ -1128,7 +1114,7 @@ byte_vector quic_encode_transport_parameters(const quic_transport_parameters& pa
 
 quic_transport_parameters quic_decode_transport_parameters(const_byte_view data) {
     quic_transport_parameters parameters;
-    byte_cursor cursor(data);
+    byte_reader cursor(data);
     bool seen_known[0x11] = {};
     vector<uint64_t> seen_extensions;
     while (!cursor.exhausted()) {
@@ -1278,24 +1264,25 @@ byte_vector quic_encode_version_negotiation(const quic_version_negotiation_packe
         throw_protocol_error("QUIC Version Negotiation requires at least one version");
     }
     byte_vector output;
+    byte_writer writer(output);
     output.push_back(0x80);
-    append_be32(output, quic_version_negotiation);
+    writer.write_be32(quic_version_negotiation);
     output.push_back(static_cast<byte_t>(packet.destination_connection_id.size()));
-    output.insert(output.end(), packet.destination_connection_id.begin(), packet.destination_connection_id.end());
+    writer.write_bytes(packet.destination_connection_id);
     output.push_back(static_cast<byte_t>(packet.source_connection_id.size()));
-    output.insert(output.end(), packet.source_connection_id.begin(), packet.source_connection_id.end());
+    writer.write_bytes(packet.source_connection_id);
     for (const uint32_t version: packet.supported_versions) {
         if (version == 0) {
             throw_protocol_error("QUIC Version Negotiation must not advertise version 0");
         }
-        append_be32(output, version);
+        writer.write_be32(version);
     }
     return output;
 }
 
 quic_version_negotiation_packet quic_decode_version_negotiation(const_byte_view data) {
-    byte_cursor cursor(data.data(), data.size());
-    const auto first = cursor.try_read_byte();
+    byte_reader cursor(data.data(), data.size());
+    const auto first = cursor.read_u8();
     if (!first || (*first & 0x80U) == 0) {
         throw_protocol_error("QUIC Version Negotiation has invalid first byte");
     }
@@ -1304,14 +1291,14 @@ quic_version_negotiation_packet quic_decode_version_negotiation(const_byte_view 
         throw_protocol_error("QUIC Version Negotiation version must be zero");
     }
     const auto read_cid = [&cursor](const char* message) {
-        const auto length = cursor.try_read_byte();
+        const auto length = cursor.read_u8();
         if (!length || *length > quic_max_connection_id_length || static_cast<size_t>(*length) > cursor.remaining()) {
             throw_protocol_error(message);
         }
         byte_vector cid;
         cid.reserve(*length);
         for (size_t i = 0; i < static_cast<size_t>(*length); ++i) {
-            cid.push_back(*cursor.try_read_byte());
+            cid.push_back(*cursor.read_u8());
         }
         return cid;
     };

@@ -3,7 +3,7 @@
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/file/file.hpp"
 #include "NeForce/core/file/path.hpp"
-#include "NeForce/core/memory/byte_cursor.hpp"
+#include "NeForce/core/memory/byte_reader.hpp"
 #include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/utility/packages.hpp"
 #ifdef NEFORCE_PLATFORM_POSIX
@@ -18,7 +18,7 @@ namespace {
 
     class dwarf_reader {
     private:
-        http::byte_cursor cursor_;
+        byte_reader cursor_;
         size_t base_{0};
         bool little_{true};
         bool ok_{true};
@@ -30,7 +30,7 @@ namespace {
         little_(little),
         ok_(offset <= size) {}
 
-        NEFORCE_NODISCARD size_t position() const noexcept { return base_ + cursor_.consumed_bytes(); }
+        NEFORCE_NODISCARD size_t position() const noexcept { return base_ + cursor_.position(); }
 
         NEFORCE_NODISCARD size_t size() const noexcept { return base_ + cursor_.size(); }
 
@@ -65,7 +65,7 @@ namespace {
         }
 
         bool read_u8(uint8_t& value) noexcept {
-            const auto byte = cursor_.try_read_byte();
+            const auto byte = cursor_.read_u8();
             if (!byte) {
                 ok_ = false;
                 return false;
@@ -102,7 +102,7 @@ namespace {
                 return true;
             }
             if (width == 2) {
-                const auto number = little_ ? cursor_.try_read_le16() : cursor_.try_read_be16();
+                const auto number = little_ ? cursor_.read_le16() : cursor_.read_be16();
                 if (!number) {
                     ok_ = false;
                     return false;
@@ -111,7 +111,7 @@ namespace {
                 return true;
             }
             if (width == 4) {
-                const auto number = little_ ? cursor_.try_read_le32() : cursor_.try_read_be32();
+                const auto number = little_ ? cursor_.read_le32() : cursor_.read_be32();
                 if (!number) {
                     ok_ = false;
                     return false;
@@ -120,7 +120,7 @@ namespace {
                 return true;
             }
             if (width == 8) {
-                const auto number = little_ ? cursor_.try_read_le64() : cursor_.try_read_be64();
+                const auto number = little_ ? cursor_.read_le64() : cursor_.read_be64();
                 if (!number) {
                     ok_ = false;
                     return false;
@@ -128,7 +128,7 @@ namespace {
                 value = *number;
                 return true;
             }
-            const auto bytes = cursor_.try_read_bytes(width);
+            const auto bytes = cursor_.read_bytes(width);
             if (!bytes) {
                 ok_ = false;
                 return false;
@@ -149,7 +149,7 @@ namespace {
         bool read_uleb(uint64_t& value) noexcept {
             value = 0;
             unsigned shift = 0;
-            while (const auto byte = cursor_.try_read_byte()) {
+            while (const auto byte = cursor_.read_u8()) {
                 if (shift < 64) {
                     value |= static_cast<uint64_t>(*byte & 0x7FU) << shift;
                 }
@@ -169,7 +169,7 @@ namespace {
             uint64_t raw = 0;
             unsigned shift = 0;
             uint8_t byte = 0;
-            while (const auto next = cursor_.try_read_byte()) {
+            while (const auto next = cursor_.read_u8()) {
                 byte = *next;
                 if (shift < 64) {
                     raw |= static_cast<uint64_t>(byte & 0x7FU) << shift;
@@ -192,7 +192,7 @@ namespace {
 
         bool read_string(string& value) {
             value.clear();
-            while (const auto byte = cursor_.try_read_byte()) {
+            while (const auto byte = cursor_.read_u8()) {
                 if (*byte == 0) {
                     return true;
                 }

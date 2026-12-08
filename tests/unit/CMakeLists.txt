@@ -58,6 +58,7 @@ add_executable(NexusForceUnitTests
         test_logging.cpp
         test_md.cpp
         test_memory.cpp
+        test_byte_io.cpp
         test_memory_pool.cpp
         test_network.cpp
         test_smtp_security.cpp

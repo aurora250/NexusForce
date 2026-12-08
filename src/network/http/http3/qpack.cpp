@@ -1,5 +1,6 @@
 #include <NeForce/core/container/flat_unordered_map.hpp>
-#include <NeForce/core/memory/byte_cursor.hpp>
+#include <NeForce/core/memory/byte_reader.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/http/http3/qpack.hpp>
 #include "../huffman.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -27,7 +28,7 @@ namespace {
         return true;
     }
 
-    bool decode_string(byte_cursor& cursor, uint8_t prefix_bits, string& output, qpack_error& error) {
+    bool decode_string(byte_reader& cursor, uint8_t prefix_bits, string& output, qpack_error& error) {
         if (prefix_bits < 2 || prefix_bits > 8) {
             error = qpack_error::invalid_encoder_instruction;
             return false;
@@ -42,7 +43,7 @@ namespace {
         if (!qpack_decode_integer(cursor, static_cast<uint8_t>(prefix_bits - 1), length, error)) {
             return false;
         }
-        auto bytes = cursor.try_read_bytes(static_cast<size_t>(length));
+        auto bytes = cursor.read_bytes(static_cast<size_t>(length));
         if (!bytes) {
             error = qpack_error::truncated;
             return false;
@@ -54,16 +55,10 @@ namespace {
         return true;
     }
 
-    void append_bytes(const byte_t* data, size_t len, byte_vector& output) {
-        for (size_t i = 0; i < len; ++i) {
-            output.push_back(data[i]);
-        }
-    }
-
     void encode_string(string_view value, uint8_t prefix_bits, byte_vector& output, bool huffman_enabled) {
         if (!huffman_enabled) {
             qpack_encode_integer(value.size(), static_cast<uint8_t>(prefix_bits - 1), 0, output);
-            append_bytes(reinterpret_cast<const byte_t*>(value.data()), value.size(), output);
+            byte_writer(output).write_bytes(reinterpret_cast<const byte_t*>(value.data()), value.size());
             return;
         }
         byte_vector huffman;
@@ -74,11 +69,11 @@ namespace {
             return;
         }
         qpack_encode_integer(value.size(), static_cast<uint8_t>(prefix_bits - 1), 0, output);
-        append_bytes(reinterpret_cast<const byte_t*>(value.data()), value.size(), output);
+        byte_writer(output).write_bytes(reinterpret_cast<const byte_t*>(value.data()), value.size());
     }
 
     void append_string(string_view value, byte_vector& output) {
-        append_bytes(reinterpret_cast<const byte_t*>(value.data()), value.size(), output);
+        byte_writer(output).write_bytes(reinterpret_cast<const byte_t*>(value.data()), value.size());
     }
 } // namespace
 
@@ -229,13 +224,13 @@ void qpack_encode_integer(uint64_t value, uint8_t prefix_bits, uint8_t flags, by
     output.push_back(static_cast<byte_t>(value));
 }
 
-bool qpack_decode_integer(byte_cursor& cursor, uint8_t prefix_bits, uint64_t& value, qpack_error& error) {
+bool qpack_decode_integer(byte_reader& cursor, uint8_t prefix_bits, uint64_t& value, qpack_error& error) {
     if (prefix_bits < 1 || prefix_bits > 8) {
         error = qpack_error::integer_overflow;
         return false;
     }
 
-    auto first = cursor.try_read_byte();
+    auto first = cursor.read_u8();
     if (!first) {
         error = qpack_error::truncated;
         return false;
@@ -250,7 +245,7 @@ bool qpack_decode_integer(byte_cursor& cursor, uint8_t prefix_bits, uint64_t& va
 
     uint32_t shift = 0;
     for (;;) {
-        auto byte_opt = cursor.try_read_byte();
+        auto byte_opt = cursor.read_u8();
         if (!byte_opt) {
             error = qpack_error::truncated;
             return false;
@@ -650,7 +645,7 @@ qpack_encoded_section qpack_encoder::encode(const vector<qpack_field>& fields, u
                 }
 
                 if (inserted) {
-                    append_bytes(instruction.data(), instruction.size(), result.encoder_stream);
+                    byte_writer(result.encoder_stream).write_bytes(instruction);
                     const uint64_t inserted_index = insert_count_ - 1;
                     qpack_encode_integer(inserted_index - base, 4, 0x10, lines);
                     add_reference(inserted_index);
@@ -695,13 +690,13 @@ qpack_encoded_section qpack_encoder::encode(const vector<qpack_field>& fields, u
             qpack_encode_integer(required_insert_count - base - 1, 7, 0x80, result.field_section);
         }
     }
-    append_bytes(lines.data(), lines.size(), result.field_section);
+    byte_writer(result.field_section).write_bytes(lines);
 
     record_section(stream_id, required_insert_count, references);
     return result;
 }
 
-bool qpack_encoder::process_decoder_instruction(byte_cursor& cursor, qpack_error& error) {
+bool qpack_encoder::process_decoder_instruction(byte_reader& cursor, qpack_error& error) {
     auto first = cursor.peek_byte();
     if (!first) {
         error = qpack_error::truncated;
@@ -766,12 +761,12 @@ bool qpack_encoder::process_decoder_instruction(byte_cursor& cursor, qpack_error
 bool qpack_encoder::feed_decoder_stream(const byte_t* data, size_t len, qpack_error& error) {
     error = qpack_error::none;
     if (data != nullptr && len > 0) {
-        append_bytes(data, len, decoder_buffer_);
+        byte_writer(decoder_buffer_).write_bytes(data, len);
     }
 
     size_t handled = 0;
     while (handled < decoder_buffer_.size()) {
-        byte_cursor cursor(decoder_buffer_.data() + handled, decoder_buffer_.size() - handled);
+        byte_reader cursor(decoder_buffer_.data() + handled, decoder_buffer_.size() - handled);
         auto instruction_error = qpack_error::none;
         if (!process_decoder_instruction(cursor, instruction_error)) {
             if (instruction_error == qpack_error::truncated) {
@@ -785,7 +780,7 @@ bool qpack_encoder::feed_decoder_stream(const byte_t* data, size_t len, qpack_er
             error = instruction_error;
             return false;
         }
-        handled += cursor.consumed_bytes();
+        handled += cursor.position();
     }
 
     if (handled > 0) {
@@ -845,7 +840,7 @@ bool qpack_decoder::insert_entry(const string& name, const string& value, qpack_
     return true;
 }
 
-bool qpack_decoder::decode_encoder_instruction(byte_cursor& cursor, qpack_error& error) {
+bool qpack_decoder::decode_encoder_instruction(byte_reader& cursor, qpack_error& error) {
     auto first = cursor.peek_byte();
     if (!first) {
         error = qpack_error::truncated;
@@ -972,12 +967,12 @@ void qpack_decoder::reset_error() noexcept { error_ = qpack_error::none; }
 bool qpack_decoder::feed_encoder_stream(const byte_t* data, size_t len, qpack_error& error) {
     error = qpack_error::none;
     if (data != nullptr && len > 0) {
-        append_bytes(data, len, encoder_buffer_);
+        byte_writer(encoder_buffer_).write_bytes(data, len);
     }
 
     size_t handled = 0;
     while (handled < encoder_buffer_.size()) {
-        byte_cursor cursor(encoder_buffer_.data() + handled, encoder_buffer_.size() - handled);
+        byte_reader cursor(encoder_buffer_.data() + handled, encoder_buffer_.size() - handled);
         auto instruction_error = qpack_error::none;
         if (!decode_encoder_instruction(cursor, instruction_error)) {
             if (instruction_error == qpack_error::truncated) {
@@ -992,7 +987,7 @@ bool qpack_decoder::feed_encoder_stream(const byte_t* data, size_t len, qpack_er
             error_ = instruction_error;
             return false;
         }
-        handled += cursor.consumed_bytes();
+        handled += cursor.position();
     }
 
     if (handled > 0) {
@@ -1011,7 +1006,7 @@ bool qpack_decoder::decode_field_section(uint64_t stream_id, const byte_t* data,
         return false;
     }
 
-    byte_cursor cursor(data, len);
+    byte_reader cursor(data, len);
     uint64_t encoded_insert_count = 0;
     if (!qpack_decode_integer(cursor, 8, encoded_insert_count, error)) {
         error_ = error;

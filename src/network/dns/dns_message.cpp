@@ -1,5 +1,6 @@
 #include <NeForce/network/dns/dns_message.hpp>
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
@@ -180,18 +181,6 @@ namespace {
         return value;
     }
 
-    void append_u16(byte_vector& out, const uint16_t value) {
-        byte_t buffer[2];
-        endian::write_be16(buffer, value);
-        out.insert(out.end(), buffer, buffer + 2);
-    }
-
-    void append_u32(byte_vector& out, const uint32_t value) {
-        byte_t buffer[4];
-        endian::write_be32(buffer, value);
-        out.insert(out.end(), buffer, buffer + 4);
-    }
-
     string to_hex_from(const byte_vector& data, const size_t begin) {
         if (begin >= data.size()) {
             return {};
@@ -280,12 +269,12 @@ namespace {
         }
     }
 
-    void append_char_string(byte_vector& out, const string_view text) {
+    void write_char_string(byte_writer& writer, const string_view text) {
         if (text.size() > 255) {
             fail_dns("Character string exceeds 255 bytes");
         }
-        out.push_back(static_cast<byte_t>(text.size()));
-        out.insert(out.end(), text.begin(), text.end());
+        writer.write_u8(static_cast<uint8_t>(text.size()));
+        writer.write_string(text);
     }
 
     void validate_svcb_parameters(const byte_t* data, const size_t begin, const size_t end) {
@@ -714,16 +703,17 @@ namespace {
                     fail_dns("HINFO data must contain CPU and OS");
                 }
                 byte_vector rdata;
-                append_char_string(rdata, tokens[0].view());
-                append_char_string(rdata, tokens[1].view());
+                byte_writer writer(rdata);
+                write_char_string(writer, tokens[0].view());
+                write_char_string(writer, tokens[1].view());
                 return rdata;
             }
             case dns_record::MX: {
                 require_token_count(tokens, 2, "MX data must contain preference and exchange");
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid MX preference")));
-                const auto exchange = encode_domain_name(tokens[1].view());
-                rdata.insert(rdata.end(), exchange.begin(), exchange.end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid MX preference")));
+                writer.write_bytes(encode_domain_name(tokens[1].view()));
                 return rdata;
             }
             case dns_record::TXT: {
@@ -732,12 +722,12 @@ namespace {
                 if (text.empty()) {
                     return rdata;
                 }
+                byte_writer writer(rdata);
                 size_t offset = 0;
                 while (offset < text.size()) {
                     const size_t chunk = text.size() - offset > 255 ? 255 : text.size() - offset;
-                    rdata.push_back(static_cast<byte_t>(chunk));
-                    rdata.insert(rdata.end(), text.begin() + static_cast<ptrdiff_t>(offset),
-                                 text.begin() + static_cast<ptrdiff_t>(offset + chunk));
+                    writer.write_u8(static_cast<uint8_t>(chunk));
+                    writer.write_bytes(const_byte_view(reinterpret_cast<const byte_t*>(text.data() + offset), chunk));
                     offset += chunk;
                 }
                 return rdata;
@@ -745,61 +735,59 @@ namespace {
             case dns_record::SRV: {
                 require_token_count(tokens, 4, "SRV data must contain priority, weight, port and target");
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid SRV priority")));
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[1], 65535, "Invalid SRV weight")));
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[2], 65535, "Invalid SRV port")));
-                const auto target = encode_domain_name(tokens[3].view());
-                rdata.insert(rdata.end(), target.begin(), target.end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid SRV priority")));
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[1], 65535, "Invalid SRV weight")));
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[2], 65535, "Invalid SRV port")));
+                writer.write_bytes(encode_domain_name(tokens[3].view()));
                 return rdata;
             }
             case dns_record::SOA: {
                 require_token_count(tokens, 7, "SOA data must contain seven fields");
                 byte_vector rdata;
-                const auto mname = encode_domain_name(tokens[0].view());
-                const auto rname = encode_domain_name(tokens[1].view());
-                rdata.insert(rdata.end(), mname.begin(), mname.end());
-                rdata.insert(rdata.end(), rname.begin(), rname.end());
+                byte_writer writer(rdata);
+                writer.write_bytes(encode_domain_name(tokens[0].view()));
+                writer.write_bytes(encode_domain_name(tokens[1].view()));
                 for (size_t i = 2; i < 7; ++i) {
-                    append_u32(rdata, parse_uint_token(tokens[i], 0xFFFFFFFF, "Invalid SOA numeric field"));
+                    writer.write_be32(parse_uint_token(tokens[i], 0xFFFFFFFF, "Invalid SOA numeric field"));
                 }
                 return rdata;
             }
             case dns_record::DNSKEY: {
                 require_token_count(tokens, 4, "DNSKEY data must contain four fields");
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid DNSKEY flags")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[1], 255, "Invalid DNSKEY protocol")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[2], 255, "Invalid DNSKEY algorithm")));
-                const auto key = decode_base64(tokens[3], "Invalid DNSKEY public key");
-                rdata.insert(rdata.end(), key.begin(), key.end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid DNSKEY flags")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[1], 255, "Invalid DNSKEY protocol")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[2], 255, "Invalid DNSKEY algorithm")));
+                writer.write_bytes(decode_base64(tokens[3], "Invalid DNSKEY public key"));
                 return rdata;
             }
             case dns_record::DS: {
                 require_token_count(tokens, 4, "DS data must contain four fields");
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid DS key tag")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[1], 255, "Invalid DS algorithm")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[2], 255, "Invalid DS digest type")));
-                const auto digest = decode_hex(tokens[3], "Invalid DS digest");
-                rdata.insert(rdata.end(), digest.begin(), digest.end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid DS key tag")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[1], 255, "Invalid DS algorithm")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[2], 255, "Invalid DS digest type")));
+                writer.write_bytes(decode_hex(tokens[3], "Invalid DS digest"));
                 return rdata;
             }
             case dns_record::SIG:
             case dns_record::RRSIG: {
                 require_token_count(tokens, 9, "SIG data must contain nine fields");
                 byte_vector rdata;
-                append_u16(rdata,
-                           static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid SIG type covered")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[1], 255, "Invalid SIG algorithm")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[2], 255, "Invalid SIG labels")));
-                append_u32(rdata, parse_uint_token(tokens[3], 0xFFFFFFFF, "Invalid SIG original TTL"));
-                append_u32(rdata, parse_uint_token(tokens[4], 0xFFFFFFFF, "Invalid SIG expiration"));
-                append_u32(rdata, parse_uint_token(tokens[5], 0xFFFFFFFF, "Invalid SIG inception"));
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[6], 65535, "Invalid SIG key tag")));
-                const auto signer = encode_domain_name(tokens[7].view());
-                rdata.insert(rdata.end(), signer.begin(), signer.end());
-                const auto signature = decode_base64(tokens[8], "Invalid SIG signature");
-                rdata.insert(rdata.end(), signature.begin(), signature.end());
+                byte_writer writer(rdata);
+                writer.write_be16(
+                        static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid SIG type covered")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[1], 255, "Invalid SIG algorithm")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[2], 255, "Invalid SIG labels")));
+                writer.write_be32(parse_uint_token(tokens[3], 0xFFFFFFFF, "Invalid SIG original TTL"));
+                writer.write_be32(parse_uint_token(tokens[4], 0xFFFFFFFF, "Invalid SIG expiration"));
+                writer.write_be32(parse_uint_token(tokens[5], 0xFFFFFFFF, "Invalid SIG inception"));
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[6], 65535, "Invalid SIG key tag")));
+                writer.write_bytes(encode_domain_name(tokens[7].view()));
+                writer.write_bytes(decode_base64(tokens[8], "Invalid SIG signature"));
                 return rdata;
             }
             case dns_record::NSEC: {
@@ -832,14 +820,14 @@ namespace {
             case dns_record::NAPTR: {
                 require_token_count(tokens, 6, "NAPTR data must contain six fields");
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid NAPTR order")));
-                append_u16(rdata,
-                           static_cast<uint16_t>(parse_uint_token(tokens[1], 65535, "Invalid NAPTR preference")));
-                append_char_string(rdata, tokens[2].view());
-                append_char_string(rdata, tokens[3].view());
-                append_char_string(rdata, tokens[4].view());
-                const auto replacement = encode_domain_name(tokens[5].view());
-                rdata.insert(rdata.end(), replacement.begin(), replacement.end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid NAPTR order")));
+                writer.write_be16(
+                        static_cast<uint16_t>(parse_uint_token(tokens[1], 65535, "Invalid NAPTR preference")));
+                write_char_string(writer, tokens[2].view());
+                write_char_string(writer, tokens[3].view());
+                write_char_string(writer, tokens[4].view());
+                writer.write_bytes(encode_domain_name(tokens[5].view()));
                 return rdata;
             }
             case dns_record::TLSA: {
@@ -858,11 +846,10 @@ namespace {
                     fail_dns("SVCB data must contain priority, target and parameters");
                 }
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid SVCB priority")));
-                const auto target = encode_domain_name(tokens[1].view());
-                rdata.insert(rdata.end(), target.begin(), target.end());
-                const auto params = decode_hex_or_empty(tokens[2], "Invalid SVCB parameters");
-                rdata.insert(rdata.end(), params.begin(), params.end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid SVCB priority")));
+                writer.write_bytes(encode_domain_name(tokens[1].view()));
+                writer.write_bytes(decode_hex_or_empty(tokens[2], "Invalid SVCB parameters"));
                 return rdata;
             }
             case dns_record::SSHFP: {
@@ -878,48 +865,50 @@ namespace {
             case dns_record::URI: {
                 require_token_count(tokens, 3, "URI data must contain priority, weight and target");
                 byte_vector rdata;
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid URI priority")));
-                append_u16(rdata, static_cast<uint16_t>(parse_uint_token(tokens[1], 65535, "Invalid URI weight")));
-                rdata.insert(rdata.end(), tokens[2].begin(), tokens[2].end());
+                byte_writer writer(rdata);
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[0], 65535, "Invalid URI priority")));
+                writer.write_be16(static_cast<uint16_t>(parse_uint_token(tokens[1], 65535, "Invalid URI weight")));
+                writer.write_string(tokens[2].view());
                 return rdata;
             }
             case dns_record::NSEC3: {
                 require_token_count(tokens, 6, "NSEC3 data must contain six fields");
                 byte_vector rdata;
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[0], 255, "Invalid NSEC3 hash algorithm")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[1], 255, "Invalid NSEC3 flags")));
-                append_u16(rdata,
-                           static_cast<uint16_t>(parse_uint_token(tokens[2], 65535, "Invalid NSEC3 iterations")));
+                byte_writer writer(rdata);
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[0], 255, "Invalid NSEC3 hash algorithm")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[1], 255, "Invalid NSEC3 flags")));
+                writer.write_be16(
+                        static_cast<uint16_t>(parse_uint_token(tokens[2], 65535, "Invalid NSEC3 iterations")));
                 const auto salt = decode_hex_or_empty(tokens[3], "Invalid NSEC3 salt");
                 if (salt.size() > 255) {
                     fail_dns("NSEC3 salt exceeds 255 bytes");
                 }
-                rdata.push_back(static_cast<byte_t>(salt.size()));
-                rdata.insert(rdata.end(), salt.begin(), salt.end());
+                writer.write_u8(static_cast<uint8_t>(salt.size()));
+                writer.write_bytes(salt);
                 const auto next = decode_hex_or_empty(tokens[4], "Invalid NSEC3 next hash");
                 if (next.size() > 255) {
                     fail_dns("NSEC3 next hash exceeds 255 bytes");
                 }
-                rdata.push_back(static_cast<byte_t>(next.size()));
-                rdata.insert(rdata.end(), next.begin(), next.end());
-                const auto bitmap = decode_hex_or_empty(tokens[5], "Invalid NSEC3 type bitmap");
-                rdata.insert(rdata.end(), bitmap.begin(), bitmap.end());
+                writer.write_u8(static_cast<uint8_t>(next.size()));
+                writer.write_bytes(next);
+                writer.write_bytes(decode_hex_or_empty(tokens[5], "Invalid NSEC3 type bitmap"));
                 return rdata;
             }
             case dns_record::NSEC3PARAM: {
                 require_token_count(tokens, 4, "NSEC3PARAM data must contain four fields");
                 byte_vector rdata;
-                rdata.push_back(
-                        static_cast<byte_t>(parse_uint_token(tokens[0], 255, "Invalid NSEC3PARAM hash algorithm")));
-                rdata.push_back(static_cast<byte_t>(parse_uint_token(tokens[1], 255, "Invalid NSEC3PARAM flags")));
-                append_u16(rdata,
-                           static_cast<uint16_t>(parse_uint_token(tokens[2], 65535, "Invalid NSEC3PARAM iterations")));
+                byte_writer writer(rdata);
+                writer.write_u8(
+                        static_cast<uint8_t>(parse_uint_token(tokens[0], 255, "Invalid NSEC3PARAM hash algorithm")));
+                writer.write_u8(static_cast<uint8_t>(parse_uint_token(tokens[1], 255, "Invalid NSEC3PARAM flags")));
+                writer.write_be16(
+                        static_cast<uint16_t>(parse_uint_token(tokens[2], 65535, "Invalid NSEC3PARAM iterations")));
                 const auto salt = decode_hex_or_empty(tokens[3], "Invalid NSEC3PARAM salt");
                 if (salt.size() > 255) {
                     fail_dns("NSEC3PARAM salt exceeds 255 bytes");
                 }
-                rdata.push_back(static_cast<byte_t>(salt.size()));
-                rdata.insert(rdata.end(), salt.begin(), salt.end());
+                writer.write_u8(static_cast<uint8_t>(salt.size()));
+                writer.write_bytes(salt);
                 return rdata;
             }
             default:
@@ -1145,16 +1134,17 @@ byte_vector dns_record::serialize_record(const dns_record& record) {
 
     byte_vector out;
     out.reserve(name.size() + 10 + rdata.size());
-    out.insert(out.end(), name.begin(), name.end());
-    append_u16(out, record.effective_type());
-    append_u16(out, static_cast<uint16_t>(record.class_type));
+    byte_writer writer(out);
+    writer.write_bytes(name);
+    writer.write_be16(record.effective_type());
+    writer.write_be16(static_cast<uint16_t>(record.class_type));
     const int64_t ttl_value = record.ttl.count();
     if (ttl_value < 0 || ttl_value > 0xFFFFFFFFLL) {
         fail_dns("Record TTL is out of range");
     }
-    append_u32(out, static_cast<uint32_t>(ttl_value));
-    append_u16(out, static_cast<uint16_t>(rdata.size()));
-    out.insert(out.end(), rdata.begin(), rdata.end());
+    writer.write_be32(static_cast<uint32_t>(ttl_value));
+    writer.write_be16(static_cast<uint16_t>(rdata.size()));
+    writer.write_bytes(rdata);
     return out;
 }
 
@@ -1219,10 +1209,11 @@ optional<dns_record> dns_message::find_opt() const {
     const uint32_t ttl = static_cast<uint32_t>(extended_rcode) << edns::ext_rcode_shift |
                          static_cast<uint32_t>(edns_version) << edns::version_shift | (edns_do ? edns::do_bit : 0);
     record.ttl = seconds{ttl};
+    byte_writer option_writer(record.rdata);
     for (const auto& option: edns_options) {
-        append_u16(record.rdata, option.code);
-        append_u16(record.rdata, static_cast<uint16_t>(option.data.size()));
-        record.rdata.insert(record.rdata.end(), option.data.begin(), option.data.end());
+        option_writer.write_be16(option.code);
+        option_writer.write_be16(static_cast<uint16_t>(option.data.size()));
+        option_writer.write_bytes(option.data);
     }
     record.data = to_hex(record.rdata);
     return optional<dns_record>{move(record)};
@@ -1387,24 +1378,23 @@ byte_vector dns_message::serialize() const {
 
     byte_vector out;
     out.resize(sizeof(dns_header));
-    endian::write_be16(out.data(), id);
-    endian::write_be16(out.data() + 2, flags);
-    endian::write_be16(out.data() + 4, static_cast<uint16_t>(questions.size()));
-    endian::write_be16(out.data() + 6, static_cast<uint16_t>(answers.size()));
-    endian::write_be16(out.data() + 8, static_cast<uint16_t>(authorities.size()));
-    endian::write_be16(out.data() + 10, static_cast<uint16_t>(arcount));
+    byte_writer writer(out);
+    writer.patch_be16(0, id);
+    writer.patch_be16(2, flags);
+    writer.patch_be16(4, static_cast<uint16_t>(questions.size()));
+    writer.patch_be16(6, static_cast<uint16_t>(answers.size()));
+    writer.patch_be16(8, static_cast<uint16_t>(authorities.size()));
+    writer.patch_be16(10, static_cast<uint16_t>(arcount));
 
     for (const auto& question: questions) {
-        const auto encoded = encode_domain_name(question.name.view());
-        out.insert(out.end(), encoded.begin(), encoded.end());
-        append_u16(out, static_cast<uint16_t>(question.type));
-        append_u16(out, static_cast<uint16_t>(question.qclass));
+        writer.write_bytes(encode_domain_name(question.name.view()));
+        writer.write_be16(static_cast<uint16_t>(question.type));
+        writer.write_be16(static_cast<uint16_t>(question.qclass));
     }
 
-    const auto append_section = [&out](const vector<dns_record>& section) {
+    const auto append_section = [&writer](const vector<dns_record>& section) {
         for (const auto& record: section) {
-            const auto encoded = dns_record::serialize_record(record);
-            out.insert(out.end(), encoded.begin(), encoded.end());
+            writer.write_bytes(dns_record::serialize_record(record));
         }
     };
     append_section(answers);
@@ -1413,8 +1403,7 @@ byte_vector dns_message::serialize() const {
         if (edns_present && record.effective_type() == edns::opt_type) {
             continue;
         }
-        const auto encoded = dns_record::serialize_record(record);
-        out.insert(out.end(), encoded.begin(), encoded.end());
+        writer.write_bytes(dns_record::serialize_record(record));
     }
 
     if (edns_present) {
@@ -1431,17 +1420,17 @@ byte_vector dns_message::serialize() const {
         } else if (payload > edns::max_udp_payload) {
             payload = edns::max_udp_payload;
         }
-        out.push_back(0);
-        append_u16(out, edns::opt_type);
-        append_u16(out, payload);
+        writer.write_u8(0);
+        writer.write_be16(edns::opt_type);
+        writer.write_be16(payload);
         const uint32_t ttl = static_cast<uint32_t>(extended_rcode) << edns::ext_rcode_shift |
                              static_cast<uint32_t>(edns_version) << edns::version_shift | (edns_do ? edns::do_bit : 0);
-        append_u32(out, ttl);
-        append_u16(out, static_cast<uint16_t>(option_bytes));
+        writer.write_be32(ttl);
+        writer.write_be16(static_cast<uint16_t>(option_bytes));
         for (const auto& option: edns_options) {
-            append_u16(out, option.code);
-            append_u16(out, static_cast<uint16_t>(option.data.size()));
-            out.insert(out.end(), option.data.begin(), option.data.end());
+            writer.write_be16(option.code);
+            writer.write_be16(static_cast<uint16_t>(option.data.size()));
+            writer.write_bytes(option.data);
         }
     }
     return out;

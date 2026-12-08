@@ -1,3 +1,4 @@
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/icmp/icmp_message.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_ICMP__
@@ -39,23 +40,6 @@ namespace {
         return endian::read_be32(data.data() + offset);
     }
 
-    void write_u16(byte_vector& data, const size_t offset, const uint16_t value) noexcept {
-        endian::write_be16(data.data() + offset, value);
-    }
-
-    void write_u32(byte_vector& data, const size_t offset, const uint32_t value) noexcept {
-        endian::write_be32(data.data() + offset, value);
-    }
-
-    void append_bytes(byte_vector& out, const memory_view<const byte_t> data) {
-        if (data.empty()) {
-            return;
-        }
-        const size_t old_size = out.size();
-        out.resize(old_size + data.size());
-        memory_copy(out.data() + old_size, data.data(), data.size());
-    }
-
     NEFORCE_NODISCARD icmp_message make_base(const icmp_type type, const uint8_t code) {
         byte_vector raw(icmp_header_size, byte_t{0});
         raw[0] = static_cast<byte_t>(type);
@@ -68,9 +52,10 @@ namespace {
         require(data.size() <= 65507, "ICMP Echo payload is larger than the IPv4 maximum");
         icmp_message message = make_base(type, 0);
         byte_vector raw = message.serialize();
-        write_u16(raw, 4, identifier);
-        write_u16(raw, 6, sequence);
-        append_bytes(raw, data);
+        byte_writer writer(raw);
+        writer.patch_be16(4, identifier);
+        writer.patch_be16(6, sequence);
+        writer.write_bytes(data.data(), data.size());
         message = icmp_message::parse(memory_view<const byte_t>(raw.data(), raw.size()));
         message.update_checksum();
         return message;
@@ -94,7 +79,7 @@ namespace {
             const auto* address = reinterpret_cast<const ::sockaddr_in*>(gateway->data());
             memory_copy(raw.data() + 4, &address->sin_addr, 4);
         } else if (type == icmp_type::destination_unreachable) {
-            write_u16(raw, 6, next_hop_mtu);
+            byte_writer(raw).patch_be16(6, next_hop_mtu);
         }
         memory_copy(raw.data() + original_offset, original.data(), original.size());
         icmp_message message = icmp_message::parse(memory_view<const byte_t>(raw.data(), raw.size()));
@@ -211,9 +196,10 @@ icmp_message icmp_message::make_timestamp_request(const uint16_t identifier, con
     icmp_message message = make_base(icmp_type::timestamp, 0);
     byte_vector raw = message.serialize();
     raw.resize(icmp_header_size + 12, byte_t{0});
-    write_u16(raw, 4, identifier);
-    write_u16(raw, 6, sequence);
-    write_u32(raw, 8, originate);
+    byte_writer writer(raw);
+    writer.patch_be16(4, identifier);
+    writer.patch_be16(6, sequence);
+    writer.patch_be32(8, originate);
     message = icmp_message::parse(raw.view());
     message.update_checksum();
     return message;
@@ -225,8 +211,9 @@ icmp_message icmp_message::make_timestamp_reply(const uint16_t identifier, const
     icmp_message message = make_timestamp_request(identifier, sequence, originate);
     byte_vector raw = message.serialize();
     raw[0] = static_cast<byte_t>(icmp_type::timestamp_reply);
-    write_u32(raw, 12, receive);
-    write_u32(raw, 16, transmit);
+    byte_writer writer(raw);
+    writer.patch_be32(12, receive);
+    writer.patch_be32(16, transmit);
     message = icmp_message::parse(raw.view());
     message.update_checksum();
     return message;
@@ -239,9 +226,10 @@ icmp_message icmp_message::make_address_mask(const icmp_type type, const uint16_
     icmp_message message = make_base(type, 0);
     byte_vector raw = message.serialize();
     raw.resize(icmp_header_size + 4, byte_t{0});
-    write_u16(raw, 4, identifier);
-    write_u16(raw, 6, sequence);
-    write_u32(raw, 8, mask);
+    byte_writer writer(raw);
+    writer.patch_be16(4, identifier);
+    writer.patch_be16(6, sequence);
+    writer.patch_be32(8, mask);
     message = icmp_message::parse(raw.view());
     message.update_checksum();
     return message;
@@ -394,8 +382,9 @@ void icmp_message::update_checksum() noexcept {
     if (raw_.size() < icmp_header_size) {
         return;
     }
-    write_u16(raw_, 2, 0);
-    write_u16(raw_, 2, internet_checksum(raw_.view()));
+    byte_writer writer(raw_);
+    writer.patch_be16(2, 0);
+    writer.patch_be16(2, internet_checksum(raw_.view()));
 }
 
 optional<icmp_echo> icmp_message::echo() const {

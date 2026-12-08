@@ -129,13 +129,13 @@ TEST(qpack_standard, prefixed_integer_roundtrip) {
             qpack_encode_integer(value, bits, 0x00, encoded);
             ASSERT_FALSE(encoded.empty());
 
-            byte_cursor cursor(encoded.data(), encoded.size());
+            byte_reader cursor(encoded.data(), encoded.size());
             uint64_t decoded = 0;
             qpack_error error = qpack_error::none;
             ASSERT_TRUE(qpack_decode_integer(cursor, bits, decoded, error));
             EXPECT_EQ(error, qpack_error::none);
             EXPECT_EQ(decoded, value);
-            EXPECT_EQ(cursor.consumed_bytes(), encoded.size());
+            EXPECT_EQ(cursor.position(), encoded.size());
         }
     }
 
@@ -152,14 +152,14 @@ TEST(qpack_standard, prefixed_integer_roundtrip) {
 
 TEST(qpack_standard, prefixed_integer_rejects_overflow_and_truncation) {
     byte_vector overflow = bytes({0x1F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF});
-    byte_cursor overflow_cursor(overflow.data(), overflow.size());
+    byte_reader overflow_cursor(overflow.data(), overflow.size());
     uint64_t value = 0;
     qpack_error error = qpack_error::none;
     EXPECT_FALSE(qpack_decode_integer(overflow_cursor, 5, value, error));
     EXPECT_EQ(error, qpack_error::integer_overflow);
 
     byte_vector truncated = bytes({0x1F, 0x80});
-    byte_cursor truncated_cursor(truncated.data(), truncated.size());
+    byte_reader truncated_cursor(truncated.data(), truncated.size());
     error = qpack_error::none;
     EXPECT_FALSE(qpack_decode_integer(truncated_cursor, 5, value, error));
     EXPECT_EQ(error, qpack_error::truncated);
