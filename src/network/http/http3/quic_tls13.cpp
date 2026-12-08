@@ -1,3 +1,4 @@
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/http/http3/quic_tls13.hpp>
 #include <openssl/rand.h>
 NEFORCE_BEGIN_NAMESPACE__
@@ -20,23 +21,6 @@ namespace {
     constexpr uint16_t extension_quic_transport_parameters = 0x0039;
     constexpr uint16_t group_x25519 = 0x001d;
 
-    void put_u8(byte_vector& output, const uint8_t value) { output.push_back(value); }
-
-    void put_u16(byte_vector& output, const uint16_t value) {
-        output.push_back(static_cast<byte_t>(value >> 8));
-        output.push_back(static_cast<byte_t>(value & 0xFF));
-    }
-
-    void put_u24(byte_vector& output, const uint32_t value) {
-        output.push_back(static_cast<byte_t>((value >> 16) & 0xFF));
-        output.push_back(static_cast<byte_t>((value >> 8) & 0xFF));
-        output.push_back(static_cast<byte_t>(value & 0xFF));
-    }
-
-    void put_bytes(byte_vector& output, const byte_vector& data) {
-        output.insert(output.end(), data.begin(), data.end());
-    }
-
     uint16_t read_u16(const byte_t* data) { return static_cast<uint16_t>((data[0] << 8) | data[1]); }
 
     uint32_t read_u24(const byte_t* data) {
@@ -52,23 +36,26 @@ namespace {
 
     byte_vector handshake_message(const byte_t type, const byte_vector& body) {
         byte_vector output;
-        put_u8(output, type);
-        put_u24(output, static_cast<uint32_t>(body.size()));
-        put_bytes(output, body);
+        byte_writer writer(output);
+        writer.write_u8(type);
+        writer.write_be24(static_cast<uint32_t>(body.size()));
+        writer.write_bytes(body);
         return output;
     }
 
     void extension(byte_vector& extensions, const uint16_t type, const byte_vector& data) {
-        put_u16(extensions, type);
-        put_u16(extensions, static_cast<uint16_t>(data.size()));
-        put_bytes(extensions, data);
+        byte_writer writer(extensions);
+        writer.write_be16(type);
+        writer.write_be16(static_cast<uint16_t>(data.size()));
+        writer.write_bytes(data);
     }
 
     byte_vector make_alpn(const string& protocol) {
         byte_vector data;
-        put_u16(data, static_cast<uint16_t>(protocol.size() + 1));
-        put_u8(data, static_cast<uint8_t>(protocol.size()));
-        data.insert(data.end(), protocol.begin(), protocol.end());
+        byte_writer writer(data);
+        writer.write_be16(static_cast<uint16_t>(protocol.size() + 1));
+        writer.write_u8(static_cast<uint8_t>(protocol.size()));
+        writer.write_string(protocol.view());
         return data;
     }
 
@@ -224,64 +211,70 @@ config_(move(config)) {}
 
 byte_vector quic_tls13_client::make_client_hello() {
     byte_vector body;
-    put_u16(body, 0x0303);
+    byte_writer body_writer(body);
+    body_writer.write_be16(0x0303);
     byte_vector random;
     random_bytes(random, 32);
-    put_bytes(body, random);
+    body_writer.write_bytes(random);
 
     byte_vector session_id;
     random_bytes(session_id, 32);
-    put_u8(body, static_cast<uint8_t>(session_id.size()));
-    put_bytes(body, session_id);
+    body_writer.write_u8(static_cast<uint8_t>(session_id.size()));
+    body_writer.write_bytes(session_id);
 
-    put_u16(body, 2);
-    put_u16(body, 0x1301);
-    put_u8(body, 1);
-    put_u8(body, 0);
+    body_writer.write_be16(2);
+    body_writer.write_be16(0x1301);
+    body_writer.write_u8(1);
+    body_writer.write_u8(0);
 
     byte_vector extensions;
     byte_vector server_name;
-    put_u16(server_name, 1 + 2 + 9);
-    put_u8(server_name, 0);
-    put_u16(server_name, 9);
+    byte_writer server_name_writer(server_name);
+    server_name_writer.write_be16(1 + 2 + 9);
+    server_name_writer.write_u8(0);
+    server_name_writer.write_be16(9);
     constexpr string_view host = "localhost";
-    server_name.insert(server_name.end(), host.data(), host.data() + host.size());
+    server_name_writer.write_string(host);
     extension(extensions, extension_server_name, server_name);
 
     byte_vector groups;
-    put_u16(groups, 2);
-    put_u16(groups, group_x25519);
+    byte_writer groups_writer(groups);
+    groups_writer.write_be16(2);
+    groups_writer.write_be16(group_x25519);
     extension(extensions, extension_supported_groups, groups);
 
     byte_vector signature_algorithms;
-    put_u16(signature_algorithms, 4);
-    put_u16(signature_algorithms, 0x0804);
-    put_u16(signature_algorithms, 0x0403);
+    byte_writer signature_algorithms_writer(signature_algorithms);
+    signature_algorithms_writer.write_be16(4);
+    signature_algorithms_writer.write_be16(0x0804);
+    signature_algorithms_writer.write_be16(0x0403);
     extension(extensions, extension_signature_algorithms, signature_algorithms);
 
     extension(extensions, extension_alpn, make_alpn(config_.alpn));
 
     byte_vector versions;
-    put_u8(versions, 2);
-    put_u16(versions, 0x0304);
+    byte_writer versions_writer(versions);
+    versions_writer.write_u8(2);
+    versions_writer.write_be16(0x0304);
     extension(extensions, extension_supported_versions, versions);
 
     if (!quic_x25519_keypair(private_key_, public_key_)) {
         NEFORCE_THROW_EXCEPTION(quic_tls13_exception("X25519 key generation failed"));
     }
     byte_vector key_share;
-    put_u16(key_share, 36);
-    put_u16(key_share, group_x25519);
-    put_u16(key_share, 32);
-    put_bytes(key_share, public_key_);
+    byte_writer key_share_writer(key_share);
+    key_share_writer.write_be16(36);
+    key_share_writer.write_be16(group_x25519);
+    key_share_writer.write_be16(32);
+    key_share_writer.write_bytes(public_key_);
     extension(extensions, extension_key_share, key_share);
 
     if (!config_.transport_parameters.empty()) {
         extension(extensions, extension_quic_transport_parameters, config_.transport_parameters);
     }
 
-    put_u16(body, static_cast<uint16_t>(extensions.size()));
-    put_bytes(body, extensions);
+    body_writer.write_be16(static_cast<uint16_t>(extensions.size()));
+    body_writer.write_bytes(extensions);
     client_hello_ = handshake_message(handshake_client_hello, body);
     transcript_ = client_hello_;
     return client_hello_;
@@ -412,27 +405,30 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
 
     // ServerHello
     byte_vector hello_body;
-    put_u16(hello_body, 0x0303);
+    byte_writer hello_body_writer(hello_body);
+    hello_body_writer.write_be16(0x0303);
     byte_vector random;
     random_bytes(random, 32);
-    put_bytes(hello_body, random);
+    hello_body_writer.write_bytes(random);
     const auto session_length = static_cast<uint8_t>(client_hello[38]);
-    put_u8(hello_body, session_length);
-    hello_body.insert(hello_body.end(), client_hello.begin() + 39, client_hello.begin() + 39 + session_length);
-    put_u16(hello_body, 0x1301);
-    put_u8(hello_body, 0);
+    hello_body_writer.write_u8(session_length);
+    hello_body_writer.write_bytes(reinterpret_cast<const byte_t*>(client_hello.data()) + 39, session_length);
+    hello_body_writer.write_be16(0x1301);
+    hello_body_writer.write_u8(0);
 
     byte_vector hello_extensions;
     byte_vector versions;
-    put_u16(versions, 0x0304);
+    byte_writer versions_writer(versions);
+    versions_writer.write_be16(0x0304);
     extension(hello_extensions, extension_supported_versions, versions);
     byte_vector key_share;
-    put_u16(key_share, group_x25519);
-    put_u16(key_share, 32);
-    put_bytes(key_share, public_key_);
+    byte_writer key_share_writer(key_share);
+    key_share_writer.write_be16(group_x25519);
+    key_share_writer.write_be16(32);
+    key_share_writer.write_bytes(public_key_);
     extension(hello_extensions, extension_key_share, key_share);
-    put_u16(hello_body, static_cast<uint16_t>(hello_extensions.size()));
-    put_bytes(hello_body, hello_extensions);
+    hello_body_writer.write_be16(static_cast<uint16_t>(hello_extensions.size()));
+    hello_body_writer.write_bytes(hello_extensions);
     server_hello = handshake_message(handshake_server_hello, hello_body);
     transcript_.insert(transcript_.end(), server_hello.begin(), server_hello.end());
     const byte_vector hello_hash = quic_sha256(transcript_);
@@ -449,8 +445,9 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
         extension(ee_extensions, extension_quic_transport_parameters, config_.transport_parameters);
     }
     byte_vector ee_body;
-    put_u16(ee_body, static_cast<uint16_t>(ee_extensions.size()));
-    put_bytes(ee_body, ee_extensions);
+    byte_writer ee_body_writer(ee_body);
+    ee_body_writer.write_be16(static_cast<uint16_t>(ee_extensions.size()));
+    ee_body_writer.write_bytes(ee_extensions);
     const byte_vector ee = handshake_message(handshake_encrypted_extensions, ee_body);
     transcript_.insert(transcript_.end(), ee.begin(), ee.end());
 
@@ -460,10 +457,11 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
         return false;
     }
     byte_vector certificate_body;
-    put_u16(certificate_body, 0);
-    put_u24(certificate_body, static_cast<uint32_t>(certificate_der.size() + 3));
-    put_u24(certificate_body, static_cast<uint32_t>(certificate_der.size()));
-    put_bytes(certificate_body, certificate_der);
+    byte_writer certificate_body_writer(certificate_body);
+    certificate_body_writer.write_be16(0);
+    certificate_body_writer.write_be24(static_cast<uint32_t>(certificate_der.size() + 3));
+    certificate_body_writer.write_be24(static_cast<uint32_t>(certificate_der.size()));
+    certificate_body_writer.write_bytes(certificate_der);
     const byte_vector certificate = handshake_message(handshake_certificate, certificate_body);
     transcript_.insert(transcript_.end(), certificate.begin(), certificate.end());
 
@@ -475,9 +473,10 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
         return false;
     }
     byte_vector cv_body;
-    put_u16(cv_body, scheme);
-    put_u16(cv_body, static_cast<uint16_t>(signature.size()));
-    put_bytes(cv_body, signature);
+    byte_writer cv_body_writer(cv_body);
+    cv_body_writer.write_be16(scheme);
+    cv_body_writer.write_be16(static_cast<uint16_t>(signature.size()));
+    cv_body_writer.write_bytes(signature);
     const byte_vector certificate_verify = handshake_message(handshake_certificate_verify, cv_body);
     transcript_.insert(transcript_.end(), certificate_verify.begin(), certificate_verify.end());
 
@@ -493,9 +492,10 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
     schedule_.server_ap_secret = quic_hkdf_expand_label(schedule_.master_secret, "s ap traffic", finished_hash, 32);
     schedule_.exporter_secret = quic_hkdf_expand_label(schedule_.master_secret, "exp master", finished_hash, 32);
     server_flight = ee;
-    put_bytes(server_flight, certificate);
-    put_bytes(server_flight, certificate_verify);
-    put_bytes(server_flight, finished);
+    byte_writer server_flight_writer(server_flight);
+    server_flight_writer.write_bytes(certificate);
+    server_flight_writer.write_bytes(certificate_verify);
+    server_flight_writer.write_bytes(finished);
     return true;
 }
 

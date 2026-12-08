@@ -1,4 +1,5 @@
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/http2/http2_client.hpp>
 #include <NeForce/network/http/http_constants.hpp>
@@ -79,13 +80,6 @@ namespace {
             default:
                 return "UNKNOWN_ERROR";
         }
-    }
-
-    void append_be32(byte_vector& out, const uint32_t value) {
-        out.push_back(static_cast<byte_t>((value >> 24) & 0xFF));
-        out.push_back(static_cast<byte_t>((value >> 16) & 0xFF));
-        out.push_back(static_cast<byte_t>((value >> 8) & 0xFF));
-        out.push_back(static_cast<byte_t>(value & 0xFF));
     }
 
     http_client_request parse_request_url(const string& url_str) {
@@ -1103,10 +1097,10 @@ void http2_client::send_h2c_upgrade_request(const http_client_request& req, cons
     settings.entries = local_settings_entries();
     byte_vector settings_payload;
     settings_payload.reserve(settings.entries.size() * 6);
+    byte_writer settings_writer(settings_payload);
     for (const auto& entry: settings.entries) {
-        settings_payload.push_back(static_cast<byte_t>((static_cast<uint16_t>(entry.id) >> 8) & 0xFF));
-        settings_payload.push_back(static_cast<byte_t>(static_cast<uint16_t>(entry.id) & 0xFF));
-        append_be32(settings_payload, entry.value);
+        settings_writer.write_be16(static_cast<uint16_t>(entry.id));
+        settings_writer.write_be32(entry.value);
     }
     // RFC 7540 §3.2.1: HTTP2-Settings is base64url without padding.
     const string settings_b64 = base64::encode_url(settings_payload.view(), false);

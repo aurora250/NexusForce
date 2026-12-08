@@ -2,6 +2,7 @@
 #include <NeForce/core/container/map.hpp>
 #include <NeForce/core/encoding/base32.hpp>
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/time/clocks.hpp>
@@ -37,18 +38,6 @@ namespace {
         value = (static_cast<uint32_t>(data[offset]) << 24) | (static_cast<uint32_t>(data[offset + 1]) << 16) |
                 (static_cast<uint32_t>(data[offset + 2]) << 8) | static_cast<uint32_t>(data[offset + 3]);
         return true;
-    }
-
-    void append_u16(byte_vector& data, const uint16_t value) {
-        data.push_back(static_cast<byte_t>((value >> 8) & 0xFF));
-        data.push_back(static_cast<byte_t>(value & 0xFF));
-    }
-
-    void append_u32(byte_vector& data, const uint32_t value) {
-        data.push_back(static_cast<byte_t>((value >> 24) & 0xFF));
-        data.push_back(static_cast<byte_t>((value >> 16) & 0xFF));
-        data.push_back(static_cast<byte_t>((value >> 8) & 0xFF));
-        data.push_back(static_cast<byte_t>(value & 0xFF));
     }
 
     string normalize_name(const string_view name) {
@@ -113,8 +102,9 @@ namespace {
     }
 
     bool append_name(byte_vector& data, const string_view name) {
+        byte_writer writer(data);
         if (name.empty()) {
-            data.push_back(0);
+            writer.write_u8(0);
             return true;
         }
         size_t start = 0;
@@ -124,20 +114,20 @@ namespace {
             if (end == start || end - start > 63) {
                 return false;
             }
-            data.push_back(static_cast<byte_t>(end - start));
+            writer.write_u8(static_cast<uint8_t>(end - start));
             for (size_t i = start; i < end; ++i) {
                 char chr = name[i];
                 if (chr >= 'A' && chr <= 'Z') {
                     chr = static_cast<char>(chr - 'A' + 'a');
                 }
-                data.push_back(static_cast<byte_t>(chr));
+                writer.write_u8(static_cast<uint8_t>(chr));
             }
             if (dot == string_view::npos) {
                 break;
             }
             start = dot + 1;
         }
-        data.push_back(0);
+        writer.write_u8(0);
         return true;
     }
 
@@ -551,10 +541,11 @@ namespace {
             return false;
         }
         byte_vector rdata;
-        append_u16(rdata, static_cast<uint16_t>(flags));
-        rdata.push_back(static_cast<byte_t>(protocol));
-        rdata.push_back(static_cast<byte_t>(algorithm));
-        rdata.insert(rdata.end(), public_key.begin(), public_key.end());
+        byte_writer writer(rdata);
+        writer.write_be16(static_cast<uint16_t>(flags));
+        writer.write_u8(static_cast<uint8_t>(protocol));
+        writer.write_u8(static_cast<uint8_t>(algorithm));
+        writer.write_bytes(public_key);
         dnssec_dnskey parsed;
         byte_vector built;
         if (!parse_dnskey_rdata(rdata, parsed, built)) {
@@ -604,10 +595,11 @@ namespace {
             return false;
         }
         byte_vector rdata;
-        append_u16(rdata, static_cast<uint16_t>(key_tag_value));
-        rdata.push_back(static_cast<byte_t>(algorithm));
-        rdata.push_back(static_cast<byte_t>(digest_type));
-        rdata.insert(rdata.end(), digest.begin(), digest.end());
+        byte_writer writer(rdata);
+        writer.write_be16(static_cast<uint16_t>(key_tag_value));
+        writer.write_u8(static_cast<uint8_t>(algorithm));
+        writer.write_u8(static_cast<uint8_t>(digest_type));
+        writer.write_bytes(digest);
         dnssec_ds parsed;
         byte_vector built;
         if (!parse_ds_rdata(rdata, parsed, built)) {
@@ -687,17 +679,18 @@ namespace {
             return false;
         }
         byte_vector rdata;
-        append_u16(rdata, static_cast<uint16_t>(type_covered));
-        rdata.push_back(static_cast<byte_t>(algorithm));
-        rdata.push_back(static_cast<byte_t>(labels));
-        append_u32(rdata, static_cast<uint32_t>(original_ttl));
-        append_u32(rdata, static_cast<uint32_t>(expiration));
-        append_u32(rdata, static_cast<uint32_t>(inception));
-        append_u16(rdata, static_cast<uint16_t>(key_tag_value));
+        byte_writer writer(rdata);
+        writer.write_be16(static_cast<uint16_t>(type_covered));
+        writer.write_u8(static_cast<uint8_t>(algorithm));
+        writer.write_u8(static_cast<uint8_t>(labels));
+        writer.write_be32(static_cast<uint32_t>(original_ttl));
+        writer.write_be32(static_cast<uint32_t>(expiration));
+        writer.write_be32(static_cast<uint32_t>(inception));
+        writer.write_be16(static_cast<uint16_t>(key_tag_value));
         if (!append_name(rdata, signer_view)) {
             return false;
         }
-        rdata.insert(rdata.end(), signature.begin(), signature.end());
+        writer.write_bytes(signature);
         dnssec_rrsig parsed;
         if (!parse_rrsig_rdata(rdata, parsed)) {
             return false;
@@ -1095,10 +1088,11 @@ struct dns_trust_anchor_store::impl {
         record.type = dns_record::DS;
         record.class_type = dns_class::internet;
         record.ttl = key.record.ttl;
-        append_u16(record.rdata, parsed.key_tag);
-        record.rdata.push_back(parsed.algorithm);
-        record.rdata.push_back(2);
-        record.rdata.insert(record.rdata.end(), digest, digest + length);
+        byte_writer writer(record.rdata);
+        writer.write_be16(parsed.key_tag);
+        writer.write_u8(parsed.algorithm);
+        writer.write_u8(2);
+        writer.write_bytes(digest, length);
         return record;
     }
 };
@@ -2273,13 +2267,14 @@ bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_r
 
     byte_vector signed_data;
     signed_data.reserve(64 + rdatas.size() * 64);
-    append_u16(signed_data, signature->type_covered);
-    signed_data.push_back(signature->algorithm);
-    signed_data.push_back(signature->labels);
-    append_u32(signed_data, signature->original_ttl.value());
-    append_u32(signed_data, signature->expiration.value());
-    append_u32(signed_data, signature->inception.value());
-    append_u16(signed_data, signature->key_tag);
+    byte_writer writer(signed_data);
+    writer.write_be16(signature->type_covered);
+    writer.write_u8(signature->algorithm);
+    writer.write_u8(signature->labels);
+    writer.write_be32(signature->original_ttl.value());
+    writer.write_be32(signature->expiration.value());
+    writer.write_be32(signature->inception.value());
+    writer.write_be16(signature->key_tag);
     if (!append_name(signed_data, signer.view())) {
         return set_error(error, "invalid signer name");
     }
@@ -2287,14 +2282,14 @@ bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_r
         if (!append_name(signed_data, signed_owner.view())) {
             return set_error(error, "invalid owner name");
         }
-        append_u16(signed_data, static_cast<uint16_t>(expected_type));
-        append_u16(signed_data, static_cast<uint16_t>(expected_class));
-        append_u32(signed_data, signature->original_ttl.value());
+        writer.write_be16(static_cast<uint16_t>(expected_type));
+        writer.write_be16(static_cast<uint16_t>(expected_class));
+        writer.write_be32(signature->original_ttl.value());
         if (rdata.size() > 0xFFFF) {
             return set_error(error, "RDATA exceeds the maximum wire length");
         }
-        append_u16(signed_data, static_cast<uint16_t>(rdata.size()));
-        signed_data.insert(signed_data.end(), rdata.begin(), rdata.end());
+        writer.write_be16(static_cast<uint16_t>(rdata.size()));
+        writer.write_bytes(rdata);
     }
 
     return verify_signature(signature->algorithm, key->public_key, signature->signature, signed_data, error);

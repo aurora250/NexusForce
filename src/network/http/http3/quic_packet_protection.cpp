@@ -1,3 +1,4 @@
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/http/http3/quic_packet_protection.hpp>
 #include <NeForce/network/http/http3/quic_protocol.hpp>
 NEFORCE_BEGIN_NAMESPACE__
@@ -5,12 +6,6 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     constexpr size_t pn_length = 2;
-
-    void append_pn(byte_vector& output, const uint64_t packet_number) {
-        for (size_t i = 0; i < pn_length; ++i) {
-            output.push_back(static_cast<byte_t>((packet_number >> ((pn_length - 1 - i) * 8)) & 0xFF));
-        }
-    }
 
     uint64_t read_pn(const byte_t* data) {
         uint64_t value = 0;
@@ -43,7 +38,7 @@ byte_vector quic_protect_packet(const quic_packet_keys& keys, const bool long_he
         header.insert(header.end(), dcid.begin(), dcid.end());
     }
     const size_t pn_offset = header.size();
-    append_pn(header, packet_number);
+    byte_writer(header).write_be16(static_cast<uint16_t>(packet_number));
 
     byte_t nonce[12] = {};
     quic_make_nonce(keys.iv, packet_number, nonce);
@@ -98,12 +93,12 @@ bool quic_unprotect_packet(const quic_packet_keys& keys, const_byte_view packet,
         }
         scid.assign(buffer.begin() + offset, buffer.begin() + offset + scid_length);
         offset += scid_length;
-        byte_cursor cursor(buffer.data() + offset, buffer.size() - offset);
+        byte_reader cursor(buffer.data() + offset, buffer.size() - offset);
         const auto length = quic_varint_decode(cursor);
         if (!length || *length > cursor.remaining()) {
             return false;
         }
-        offset += cursor.consumed_bytes();
+        offset += cursor.position();
         pn_offset = offset;
         if (pn_offset + 4 + 16 > buffer.size()) {
             return false;

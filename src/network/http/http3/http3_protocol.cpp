@@ -41,7 +41,7 @@ byte_vector http3_frame_codec::encode(const http3_frame_type type, const string_
     return output;
 }
 
-bool http3_frame_codec::decode(byte_cursor& cursor, http3_frame& frame, http3_error& error) {
+bool http3_frame_codec::decode(byte_reader& cursor, http3_frame& frame, http3_error& error) {
     error = http3_error::no_error;
     const auto type = quic_varint_decode(cursor);
     if (!type) {
@@ -66,10 +66,10 @@ bool http3_frame_codec::decode(byte_cursor& cursor, http3_frame& frame, http3_er
         return false;
     }
     frame.type = static_cast<http3_frame_type>(raw_type);
-    frame.payload.assign(cursor.data() + cursor.consumed_bytes(),
-                         cursor.data() + cursor.consumed_bytes() + static_cast<size_t>(*length));
+    frame.payload.assign(cursor.data() + cursor.position(),
+                         cursor.data() + cursor.position() + static_cast<size_t>(*length));
     for (size_t i = 0; i < static_cast<size_t>(*length); ++i) {
-        static_cast<void>(cursor.try_read_byte());
+        static_cast<void>(cursor.read_u8());
     }
     return true;
 }
@@ -97,7 +97,7 @@ byte_vector http3_frame_codec::encode_settings(const http3_settings& settings) {
 bool http3_frame_codec::decode_settings(const string_view payload, http3_settings& settings, http3_error& error) {
     error = http3_error::no_error;
     settings = http3_settings{};
-    byte_cursor cursor(reinterpret_cast<const byte_t*>(payload.data()), payload.size());
+    byte_reader cursor(reinterpret_cast<const byte_t*>(payload.data()), payload.size());
     flat_unordered_map<uint64_t, bool> seen;
     while (!cursor.exhausted()) {
         const auto id = quic_varint_decode(cursor);
@@ -362,11 +362,11 @@ void http3_stream_assembler::feed(const byte_t* data, const size_t len) {
 
 bool http3_stream_assembler::next(http3_frame& frame, http3_error& error) {
     error = http3_error::no_error;
-    byte_cursor cursor(buffer_.data(), buffer_.size());
+    byte_reader cursor(buffer_.data(), buffer_.size());
     if (!http3_frame_codec::decode(cursor, frame, error)) {
         return false;
     }
-    buffer_.erase(buffer_.begin(), buffer_.begin() + static_cast<ptrdiff_t>(cursor.consumed_bytes()));
+    buffer_.erase(buffer_.begin(), buffer_.begin() + static_cast<ptrdiff_t>(cursor.position()));
     return true;
 }
 
@@ -396,14 +396,14 @@ bool http3_session::feed_stream(const uint64_t stream_id, const byte_t* data, co
                                 const bool unidirectional, http3_error& error) {
     error = http3_error::no_error;
     if (unidirectional) {
-        byte_cursor cursor(data, len);
+        byte_reader cursor(data, len);
         const auto type = quic_varint_decode(cursor);
         if (!type) {
             return true;
         }
         const auto stream_type = static_cast<http3_stream_type>(*type);
-        const byte_t* payload = data + cursor.consumed_bytes();
-        const size_t payload_len = len - cursor.consumed_bytes();
+        const byte_t* payload = data + cursor.position();
+        const size_t payload_len = len - cursor.position();
         if (stream_type == http3_stream_type::qpack_encoder) {
             return message_codec_.feed_encoder_stream(payload, payload_len, error);
         }

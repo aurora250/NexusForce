@@ -1,5 +1,6 @@
 #include <NeForce/core/algorithm/remove.hpp>
-#include <NeForce/core/memory/byte_cursor.hpp>
+#include <NeForce/core/memory/byte_reader.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/http/http2/http2_protocol.hpp>
 #include "../huffman.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -93,9 +94,10 @@ namespace {
     void encode_huffman(const byte_t* data, size_t len, byte_vector& output) {
         byte_vector encoded;
         neforce::http::huffman_encode(data, len, encoded);
-        output.push_back(0x80);
+        byte_writer writer(output);
+        writer.write_u8(0x80);
         encode_integer(static_cast<uint32_t>(encoded.size()), 7, output);
-        output.insert(output.end(), encoded.begin(), encoded.end());
+        writer.write_bytes(encoded);
     }
 
     void encode_string(const string& str, byte_vector& output) {
@@ -121,8 +123,8 @@ namespace {
         return true;
     }
 
-    bool decode_integer(byte_cursor& cur, uint8_t prefix_bits, uint32_t& value, hpack_error& error) {
-        auto first_opt = cur.try_read_byte();
+    bool decode_integer(byte_reader& cur, uint8_t prefix_bits, uint32_t& value, hpack_error& error) {
+        auto first_opt = cur.read_u8();
         if (!first_opt) {
             error = hpack_error::truncated;
             return false;
@@ -136,7 +138,7 @@ namespace {
 
         uint32_t shift = 0;
         for (int i = 0; i < 5; ++i) {
-            auto byte_opt = cur.try_read_byte();
+            auto byte_opt = cur.read_u8();
             if (!byte_opt) {
                 error = hpack_error::truncated;
                 return false;
@@ -157,7 +159,7 @@ namespace {
         return false;
     }
 
-    bool decode_string(byte_cursor& cur, string& output, hpack_error& error) {
+    bool decode_string(byte_reader& cur, string& output, hpack_error& error) {
         auto first = cur.peek_byte();
         if (!first) {
             error = hpack_error::truncated;
@@ -170,7 +172,7 @@ namespace {
             return false;
         }
 
-        auto bytes = cur.try_read_bytes(length);
+        auto bytes = cur.read_bytes(length);
         if (!bytes) {
             error = hpack_error::truncated;
             return false;
@@ -217,16 +219,13 @@ namespace {
     }
 
     byte_vector build_frame_header(http2_frame_type type, http2_flag flags, uint32_t stream_id, size_t payload_len) {
-        byte_vector hdr(9);
-        hdr[0] = static_cast<byte_t>((payload_len >> 16) & 0xFF);
-        hdr[1] = static_cast<byte_t>((payload_len >> 8) & 0xFF);
-        hdr[2] = static_cast<byte_t>(payload_len & 0xFF);
-        hdr[3] = static_cast<uint8_t>(type);
-        hdr[4] = static_cast<uint8_t>(flags);
-        hdr[5] = static_cast<byte_t>((stream_id >> 24) & 0x7F);
-        hdr[6] = static_cast<byte_t>((stream_id >> 16) & 0xFF);
-        hdr[7] = static_cast<byte_t>((stream_id >> 8) & 0xFF);
-        hdr[8] = static_cast<byte_t>(stream_id & 0xFF);
+        byte_vector hdr;
+        hdr.reserve(9);
+        byte_writer writer(hdr);
+        writer.write_be24(static_cast<uint32_t>(payload_len & 0xFFFFFF));
+        writer.write_u8(static_cast<uint8_t>(type));
+        writer.write_u8(static_cast<uint8_t>(flags));
+        writer.write_be32(stream_id & 0x7FFFFFFF);
         return hdr;
     }
 
@@ -667,7 +666,7 @@ bool hpack_decoder::resolve_index(uint32_t index, string& name, string& value) {
     return true;
 }
 
-bool hpack_decoder::decode_impl(byte_cursor& cur, vector<hpack_header_field>* fields, const header_callback* cb) {
+bool hpack_decoder::decode_impl(byte_reader& cur, vector<hpack_header_field>* fields, const header_callback* cb) {
     uint32_t field_count = 0;
 
     const auto emit = [fields, cb](const string& name, const string& value) {
@@ -783,7 +782,7 @@ bool hpack_decoder::decode(const byte_t* data, size_t len, vector<hpack_header_f
     out.clear();
     error_ = hpack_error::none;
 
-    byte_cursor cur(data, len);
+    byte_reader cur(data, len);
     const bool ok = decode_impl(cur, &out, nullptr);
 
     error = error_;
@@ -802,10 +801,11 @@ byte_vector http2_framer::encode_data_frame(const http2_data_frame& frame) {
     }
 
     byte_vector result = build_frame_header(http2_frame_type::data, flags, frame.stream_id, payload_len);
+    byte_writer writer(result);
     if (frame.pad_length > 0) {
-        result.push_back(frame.pad_length);
+        writer.write_u8(frame.pad_length);
     }
-    result.insert(result.end(), frame.data.begin(), frame.data.end());
+    writer.write_bytes(frame.data.data(), frame.data.size());
     if (frame.pad_length > 0) {
         result.resize(result.size() + frame.pad_length, 0);
     }
@@ -831,18 +831,19 @@ byte_vector http2_framer::encode_headers_frame(const http2_headers_frame& frame)
     }
 
     byte_vector result = build_frame_header(http2_frame_type::headers, flags, frame.stream_id, payload_len);
+    byte_writer writer(result);
     if (frame.pad_length > 0) {
-        result.push_back(frame.pad_length);
+        writer.write_u8(frame.pad_length);
     }
     if (frame.has_priority) {
         const uint32_t dependency = frame.priority.stream_dependency & 0x7FFFFFFF;
-        result.push_back(static_cast<byte_t>(((dependency >> 24) & 0x7F) | (frame.priority.exclusive ? 0x80 : 0)));
-        result.push_back(static_cast<byte_t>((dependency >> 16) & 0xFF));
-        result.push_back(static_cast<byte_t>((dependency >> 8) & 0xFF));
-        result.push_back(static_cast<byte_t>(dependency & 0xFF));
-        result.push_back(frame.priority.weight);
+        writer.write_u8(static_cast<uint8_t>(((dependency >> 24) & 0x7F) | (frame.priority.exclusive ? 0x80 : 0)));
+        writer.write_u8(static_cast<uint8_t>((dependency >> 16) & 0xFF));
+        writer.write_u8(static_cast<uint8_t>((dependency >> 8) & 0xFF));
+        writer.write_u8(static_cast<uint8_t>(dependency & 0xFF));
+        writer.write_u8(frame.priority.weight);
     }
-    result.insert(result.end(), frame.header_block.begin(), frame.header_block.end());
+    writer.write_bytes(frame.header_block.data(), frame.header_block.size());
     if (frame.pad_length > 0) {
         result.resize(result.size() + frame.pad_length, 0);
     }
@@ -854,12 +855,13 @@ byte_vector http2_framer::encode_priority_frame(const uint32_t stream_id, const 
         return {};
     }
     byte_vector result = build_frame_header(http2_frame_type::priority, http2_flag::none, stream_id, 5);
+    byte_writer writer(result);
     const uint32_t dependency = priority.stream_dependency & 0x7FFFFFFF;
-    result.push_back(static_cast<byte_t>(((dependency >> 24) & 0x7F) | (priority.exclusive ? 0x80 : 0)));
-    result.push_back(static_cast<byte_t>((dependency >> 16) & 0xFF));
-    result.push_back(static_cast<byte_t>((dependency >> 8) & 0xFF));
-    result.push_back(static_cast<byte_t>(dependency & 0xFF));
-    result.push_back(priority.weight);
+    writer.write_u8(static_cast<uint8_t>(((dependency >> 24) & 0x7F) | (priority.exclusive ? 0x80 : 0)));
+    writer.write_u8(static_cast<uint8_t>((dependency >> 16) & 0xFF));
+    writer.write_u8(static_cast<uint8_t>((dependency >> 8) & 0xFF));
+    writer.write_u8(static_cast<uint8_t>(dependency & 0xFF));
+    writer.write_u8(priority.weight);
     return result;
 }
 
@@ -875,17 +877,14 @@ byte_vector http2_framer::encode_push_promise_frame(const http2_push_promise_fra
     }
 
     byte_vector result = build_frame_header(http2_frame_type::push_promise, flags, frame.stream_id, payload_len);
+    byte_writer writer(result);
     if (frame.pad_length > 0) {
-        result.push_back(frame.pad_length);
+        writer.write_u8(frame.pad_length);
     }
     // Promised Stream ID (31-bit)
-    const uint32_t psid = frame.promised_stream_id & 0x7FFFFFFF;
-    result.push_back(static_cast<byte_t>((psid >> 24) & 0xFF));
-    result.push_back(static_cast<byte_t>((psid >> 16) & 0xFF));
-    result.push_back(static_cast<byte_t>((psid >> 8) & 0xFF));
-    result.push_back(static_cast<byte_t>(psid & 0xFF));
+    writer.write_be32(frame.promised_stream_id & 0x7FFFFFFF);
     // Header block fragment
-    result.insert(result.end(), frame.header_block.begin(), frame.header_block.end());
+    writer.write_bytes(frame.header_block.data(), frame.header_block.size());
     if (frame.pad_length > 0) {
         result.resize(result.size() + frame.pad_length, 0);
     }
@@ -894,11 +893,7 @@ byte_vector http2_framer::encode_push_promise_frame(const http2_push_promise_fra
 
 byte_vector http2_framer::encode_rst_stream_frame(const http2_rst_stream_frame& frame) {
     byte_vector result = build_frame_header(http2_frame_type::rst_stream, http2_flag::none, frame.stream_id, 4);
-    const auto code = static_cast<uint32_t>(frame.error_code);
-    result.push_back(static_cast<byte_t>((code >> 24) & 0xFF));
-    result.push_back(static_cast<byte_t>((code >> 16) & 0xFF));
-    result.push_back(static_cast<byte_t>((code >> 8) & 0xFF));
-    result.push_back(static_cast<byte_t>(code & 0xFF));
+    byte_writer(result).write_be32(static_cast<uint32_t>(frame.error_code));
     return result;
 }
 
@@ -907,14 +902,10 @@ byte_vector http2_framer::encode_settings_frame(const http2_settings_frame& fram
     const size_t payload_len = frame.entries.size() * 6;
 
     byte_vector result = build_frame_header(http2_frame_type::settings, flags, 0, payload_len);
+    byte_writer writer(result);
     for (const auto& entry: frame.entries) {
-        const auto id = static_cast<uint16_t>(entry.id);
-        result.push_back(static_cast<byte_t>((id >> 8) & 0xFF));
-        result.push_back(static_cast<byte_t>(id & 0xFF));
-        result.push_back(static_cast<byte_t>((entry.value >> 24) & 0xFF));
-        result.push_back(static_cast<byte_t>((entry.value >> 16) & 0xFF));
-        result.push_back(static_cast<byte_t>((entry.value >> 8) & 0xFF));
-        result.push_back(static_cast<byte_t>(entry.value & 0xFF));
+        writer.write_be16(static_cast<uint16_t>(entry.id));
+        writer.write_be32(entry.value);
     }
     return result;
 }
@@ -922,40 +913,23 @@ byte_vector http2_framer::encode_settings_frame(const http2_settings_frame& fram
 byte_vector http2_framer::encode_ping_frame(const http2_ping_frame& frame) {
     const http2_flag flags{static_cast<uint8_t>(frame.ack)};
     byte_vector result = build_frame_header(http2_frame_type::ping, flags, 0, 8);
-    const uint64_t data = frame.opaque_data;
-    for (int i = 7; i >= 0; --i) {
-        result.push_back(static_cast<byte_t>((data >> (i * 8)) & 0xFF));
-    }
+    byte_writer(result).write_be64(frame.opaque_data);
     return result;
 }
 
 byte_vector http2_framer::encode_goaway_frame(const http2_goaway_frame& frame) {
     const size_t payload_len = 8 + frame.debug_data.size();
     byte_vector result = build_frame_header(http2_frame_type::goaway, http2_flag::none, 0, payload_len);
-
-    const uint32_t id = frame.last_stream_id;
-    result.push_back(static_cast<byte_t>((id >> 24) & 0x7F));
-    result.push_back(static_cast<byte_t>((id >> 16) & 0xFF));
-    result.push_back(static_cast<byte_t>((id >> 8) & 0xFF));
-    result.push_back(static_cast<byte_t>(id & 0xFF));
-
-    const auto code = static_cast<uint32_t>(frame.error_code);
-    result.push_back(static_cast<byte_t>((code >> 24) & 0xFF));
-    result.push_back(static_cast<byte_t>((code >> 16) & 0xFF));
-    result.push_back(static_cast<byte_t>((code >> 8) & 0xFF));
-    result.push_back(static_cast<byte_t>(code & 0xFF));
-
-    result.insert(result.end(), frame.debug_data.begin(), frame.debug_data.end());
+    byte_writer writer(result);
+    writer.write_be32(frame.last_stream_id & 0x7FFFFFFF);
+    writer.write_be32(static_cast<uint32_t>(frame.error_code));
+    writer.write_bytes(frame.debug_data.data(), frame.debug_data.size());
     return result;
 }
 
 byte_vector http2_framer::encode_window_update_frame(const http2_window_update_frame& frame) {
     byte_vector result = build_frame_header(http2_frame_type::window_update, http2_flag::none, frame.stream_id, 4);
-    const uint32_t inc = frame.window_size_increment.bytes() & 0x7FFFFFFF;
-    result.push_back(static_cast<byte_t>((inc >> 24) & 0xFF));
-    result.push_back(static_cast<byte_t>((inc >> 16) & 0xFF));
-    result.push_back(static_cast<byte_t>((inc >> 8) & 0xFF));
-    result.push_back(static_cast<byte_t>(inc & 0xFF));
+    byte_writer(result).write_be32(frame.window_size_increment.bytes() & 0x7FFFFFFF);
     return result;
 }
 
@@ -963,7 +937,7 @@ byte_vector http2_framer::encode_continuation_frame(const http2_continuation_fra
     const http2_flag flags = frame.end_headers ? http2_flag::end_headers : http2_flag::none;
     byte_vector result =
             build_frame_header(http2_frame_type::continuation, flags, frame.stream_id, frame.header_block.size());
-    result.insert(result.end(), frame.header_block.begin(), frame.header_block.end());
+    byte_writer(result).write_bytes(frame.header_block.data(), frame.header_block.size());
     return result;
 }
 

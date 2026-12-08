@@ -10,7 +10,7 @@
 
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
-#include "NeForce/core/memory/byte_cursor.hpp"
+#include "NeForce/core/memory/byte_reader.hpp"
 #include "NeForce/core/string/string.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -554,7 +554,7 @@ private:
     void add_to_dynamic_table(const string& name, const string& value);
     void evict_for_size(byte_size needed);
     NEFORCE_NODISCARD bool resolve_index(uint32_t index, string& name, string& value);
-    bool decode_impl(byte_cursor& cur, vector<hpack_header_field>* fields, const header_callback* cb);
+    bool decode_impl(byte_reader& cur, vector<hpack_header_field>* fields, const header_callback* cb);
 
 public:
     explicit hpack_decoder(byte_size max_table_size = http2_default_header_table_size);

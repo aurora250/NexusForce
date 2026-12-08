@@ -8,7 +8,7 @@
  * 实现 QPACK 静态表、动态表状态机、编码器与解码器指令、字段行和字段段的编码/解码。
  */
 
-#include "NeForce/core/memory/byte_cursor.hpp"
+#include "NeForce/core/memory/byte_reader.hpp"
 #include "NeForce/core/string/string.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -151,13 +151,13 @@ NEFORCE_API void qpack_encode_integer(uint64_t value, uint8_t prefix_bits, uint8
 
 /**
  * @brief 解码 QPACK 前缀整数
- * @param cursor 输入游标，函数会读取并消费首字节及后续字节
+ * @param cursor 输入读取器，函数会读取并消费首字节及后续字节
  * @param prefix_bits 前缀位数，取值范围 1~8
  * @param value 输出解码结果
  * @param error 输出错误码
  * @return 成功返回 true，数据不足返回 truncated，超出 62 位返回 integer_overflow
  */
-NEFORCE_API bool qpack_decode_integer(byte_cursor& cursor, uint8_t prefix_bits, uint64_t& value, qpack_error& error);
+NEFORCE_API bool qpack_decode_integer(byte_reader& cursor, uint8_t prefix_bits, uint64_t& value, qpack_error& error);
 
 
 /**
@@ -209,7 +209,7 @@ private:
     NEFORCE_NODISCARD bool is_stream_blocked(uint64_t stream_id) const noexcept;
     void record_section(uint64_t stream_id, uint64_t required_insert_count, const vector<uint64_t>& references);
     void release_section(section_record& section) noexcept;
-    bool process_decoder_instruction(byte_cursor& cursor, qpack_error& error);
+    bool process_decoder_instruction(byte_reader& cursor, qpack_error& error);
     void encode_dynamic_reference(uint64_t absolute_index, uint64_t base, byte_vector& output);
     int32_t encode_literal_name_reference(string_view name, string_view value, bool never_index, uint64_t base,
                                           byte_vector& output);
@@ -383,7 +383,7 @@ private:
     NEFORCE_NODISCARD static byte_size entry_size(size_t name_length, size_t value_length) noexcept;
     NEFORCE_NODISCARD const dynamic_entry* find_dynamic(uint64_t absolute_index) const noexcept;
     bool insert_entry(const string& name, const string& value, qpack_error& error);
-    bool decode_encoder_instruction(byte_cursor& cursor, qpack_error& error);
+    bool decode_encoder_instruction(byte_reader& cursor, qpack_error& error);
     void block_stream(uint64_t stream_id, uint64_t required_insert_count);
     void unblock_stream(uint64_t stream_id);
 

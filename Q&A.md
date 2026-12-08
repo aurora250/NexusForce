@@ -147,7 +147,7 @@ NexusForce 选择自研 HTTP 协议栈的原因：
 
 4. **`io_context` 深度定制**：Linux epoll 边缘触发、FreeBSD poll、Windows IOCP 三套后端，定时器由 `heap_timer` 承担，可根据自身需求做针对性优化。
 
-5. **统一的内存管理**：使用 NexusForce 自己的 `shared_ptr`、`buffer_chain`（零拷贝链式缓冲区）、`byte_cursor`（无拷贝帧解析），与框架内存管理策略完全一致。
+5. **统一的内存管理**：使用 NexusForce 自己的 `shared_ptr`、`buffer_chain`（零拷贝链式缓冲区）、`byte_reader` / `byte_writer`（对称的零拷贝字节级编解码），与框架内存管理策略完全一致。
 
 ---
 

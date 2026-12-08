@@ -1,6 +1,7 @@
 #include <NeForce/network/http/grpc/grpc.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/core/exception/exception.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
@@ -351,15 +352,11 @@ grpc_message grpc_handler::decompress_message(const grpc_message& message, const
 }
 byte_vector grpc_framer::encode(const grpc_message& msg) {
     byte_vector frame;
-    frame.push_back(msg.compressed ? 1 : 0);
-
-    const auto len = static_cast<uint32_t>(msg.payload.size());
-    frame.push_back(static_cast<byte_t>((len >> 24) & 0xFF));
-    frame.push_back(static_cast<byte_t>((len >> 16) & 0xFF));
-    frame.push_back(static_cast<byte_t>((len >> 8) & 0xFF));
-    frame.push_back(static_cast<byte_t>(len & 0xFF));
-
-    frame.insert(frame.end(), msg.payload.begin(), msg.payload.end());
+    frame.reserve(5 + msg.payload.size());
+    byte_writer writer(frame);
+    writer.write_u8(msg.compressed ? 1 : 0);
+    writer.write_be32(static_cast<uint32_t>(msg.payload.size()));
+    writer.write_bytes(msg.payload);
     return frame;
 }
 

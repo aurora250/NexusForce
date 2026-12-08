@@ -4,6 +4,7 @@
 
 ### 🚀 New Features
 
+- 新增 `byte_reader` / `byte_writer` 对称字节级读写组件，大/小端 8–64 位整数、字节块、字符串、位流与越界补丁
 - 新增 `core/crypto` 密码学基础设施，`bigint`（常数时间 Montgomery 模幂/模逆、带余除法）、`asn1`（DER 读写，支持 context/application/private 标签与深度/长度上限）、`pem`、`key`（SPKI/PKCS#8 统一公私钥）
 - 新增 `rsa`，PKCS#1 v1.5 / RSASSA-PSS 签名验签、PKCS#1 与 PKCS#8 解析、CRT 加速、RSA blinding、Miller-Rabin 密钥生成
 - 新增 `ecc`，P-256/P-384/P-521 曲线、RFC 6979 确定性 ECDSA、ECDH、SEC1/PKCS#8 私钥与压缩/未压缩点解析
