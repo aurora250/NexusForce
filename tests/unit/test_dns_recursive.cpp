@@ -8,11 +8,6 @@
 #include <NeForce/network/util/ip_address.hpp>
 #include <gtest/gtest.h>
 #include "../helper/async.hpp"
-#ifdef NEFORCE_PLATFORM_WINDOWS
-#    include <ws2tcpip.h>
-#else
-#    include <arpa/inet.h>
-#endif
 using namespace neforce;
 using namespace neforce::dns;
 
@@ -112,9 +107,9 @@ namespace {
     }
 
     byte_vector ipv4_rdata(const string_view address) {
-        byte_vector rdata(4);
-        static_cast<void>(::inet_pton(AF_INET, string(address).data(), rdata.data()));
-        return rdata;
+        const auto parsed = ip_address::parse(string(address));
+        const auto* bytes = reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
+        return byte_vector(bytes, bytes + 4);
     }
 
     byte_vector make_referral(const byte_vector& query, const string_view zone, const string_view ns,

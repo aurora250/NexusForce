@@ -4,6 +4,7 @@
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/iterator/insert_iterator.hpp>
+#include <NeForce/core/numeric/random.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
@@ -1103,8 +1104,9 @@ TEST(HeapTest, NegativeValues) {
 }
 
 TEST(HeapTest, LargeRandomSequence) {
+    random_lcd rng(20240607u);
     vector<int> v(1000);
-    generate(v.begin(), v.end(), []() { return rand() % 10000; });
+    generate(v.begin(), v.end(), [&rng]() { return rng.next_int(10000); });
     auto std_v = v;
 
     make_heap(v.begin(), v.end());
@@ -1113,7 +1115,7 @@ TEST(HeapTest, LargeRandomSequence) {
     EXPECT_TRUE(is_heap(v.begin(), v.end()));
 
     for (int i = 0; i < 100; ++i) {
-        int val = rand() % 10000;
+        int val = rng.next_int(10000);
         v.push_back(val);
         std_v.push_back(val);
         push_heap(v.begin(), v.end());

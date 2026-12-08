@@ -1,4 +1,5 @@
 #include <NeForce/core/memory/memory_pool.hpp>
+#include <NeForce/core/memory/standard_allocator.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/container/map.hpp>
@@ -482,10 +483,10 @@ TEST(MemoryPool, OwnershipQueriesRejectForeignPointers) {
     int stack_value = 0;
     EXPECT_FALSE(pool.owns(&stack_value));
     EXPECT_EQ(pool.usable_size(&stack_value), 0U);
-    void* heap = malloc(64);
+    char* heap = standard_allocator<char>::allocate(64);
     ASSERT_NE(heap, nullptr);
     EXPECT_FALSE(pool.owns(heap));
-    free(heap);
+    standard_allocator<char>::deallocate(heap, 64);
     EXPECT_EQ(pool.usable_size(nullptr), 0U);
 }
 

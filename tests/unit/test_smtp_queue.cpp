@@ -13,11 +13,6 @@
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include <gtest/gtest.h>
-#ifdef NEFORCE_PLATFORM_WINDOWS
-#    include <ws2tcpip.h>
-#else
-#    include <arpa/inet.h>
-#endif
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;
@@ -137,8 +132,8 @@ namespace {
         put_u16(message, 1);
         put_u32(message, 60);
         put_u16(message, 4);
-        byte_t bytes[4]{};
-        static_cast<void>(::inet_pton(AF_INET, string(address).data(), bytes));
+        const auto parsed = ip_address::parse(string(address));
+        const auto* bytes = reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
         message.insert(message.end(), bytes, bytes + 4);
     }
 

@@ -16,11 +16,6 @@
 #include "../helper/async.hpp"
 #include "../helper/utils.hpp"
 #include <gtest/gtest.h>
-#ifdef NEFORCE_PLATFORM_WINDOWS
-#    include <ws2tcpip.h>
-#else
-#    include <arpa/inet.h>
-#endif
 using namespace neforce;
 using namespace neforce::dns;
 
@@ -78,9 +73,10 @@ namespace {
             const uint32_t nttl = endian::host_to_network(ttl);
             resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
             put_u16_be(resp, 4);
-            in_addr addr{};
-            ::inet_pton(AF_INET, ip, &addr);
-            resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&addr), reinterpret_cast<const byte_t*>(&addr) + 4);
+            const auto parsed = ip_address::parse(ip);
+            const auto* address_bytes =
+                    reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
+            resp.insert(resp.end(), address_bytes, address_bytes + 4);
         }
         return resp;
     }

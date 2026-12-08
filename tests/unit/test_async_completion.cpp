@@ -7,8 +7,6 @@
 #include "../helper/async.hpp"
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
-#    include <arpa/inet.h>
-#    include <netinet/in.h>
 #    include <sys/socket.h>
 #    include <unistd.h>
 #endif
@@ -177,30 +175,23 @@ TEST(CompletionBackend, CancelPendingReadCompletesOnce) {
 }
 
 TEST(CompletionBackend, AcceptCompletesFromAnotherThread) {
-    const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
-    ASSERT_GE(listener, 0);
-    int reuse = 1;
-    ::setsockopt(listener, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse));
-    ::sockaddr_in address{};
-    address.sin_family = AF_INET;
-    address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-    address.sin_port = 0;
-    ASSERT_EQ(::bind(listener, reinterpret_cast<sockaddr*>(&address), sizeof(address)), 0);
-    ASSERT_EQ(::listen(listener, 4), 0);
-    socklen_t length = sizeof(address);
-    ASSERT_EQ(::getsockname(listener, reinterpret_cast<sockaddr*>(&address), &length), 0);
+    tcp_acceptor listener;
+    listener.open(ip_address::loopback());
+    const auto bound = listener.local_endpoint();
+    ASSERT_TRUE(bound.has_value());
+    const auto listener_handle = listener.native_handle();
 
     reactor ctx(completion_options());
     if (ctx.kind() != reactor::backend::completion) {
-        ::close(listener);
+        listener.close();
         GTEST_SKIP() << "io_uring is unavailable";
     }
 
     long accepted = -1;
-    auto acceptor = make_task([&]() -> task<void> {
+    auto accept_task = make_task([&]() -> task<void> {
         io_request request{};
         request.type = io_request::kind::accept;
-        request.handle = listener;
+        request.handle = listener_handle;
         const auto outcome = co_await ctx.async_submit(request, cancellation_slot{});
         if (outcome) {
             accepted = static_cast<long>(*outcome);
@@ -209,23 +200,25 @@ TEST(CompletionBackend, AcceptCompletesFromAnotherThread) {
 
     thread client([&] {
         this_thread::sleep_for(milliseconds(20));
-        const int client_fd = ::socket(AF_INET, SOCK_STREAM, 0);
-        static_cast<void>(::connect(client_fd, reinterpret_cast<sockaddr*>(&address), sizeof(address)));
+        tcp_socket socket;
+        socket.open();
+        static_cast<void>(socket.connect(*bound, milliseconds(2000)));
         this_thread::sleep_for(milliseconds(50));
-        ::close(client_fd);
+        socket.close();
     });
 
-    detach(spawn(any_executor(ctx.get_executor()), _NEFORCE move(acceptor)));
+    detach(spawn(any_executor(ctx.get_executor()), _NEFORCE move(accept_task)));
     const auto deadline = steady_clock::now() + seconds(3);
     while (accepted < 0 && steady_clock::now() < deadline) {
         ctx.run_one(20);
     }
     EXPECT_GE(accepted, 0);
     if (accepted >= 0) {
-        ::close(static_cast<int>(accepted));
+        tcp_socket peer(static_cast<native_socket_type>(accepted));
+        peer.close();
     }
     client.join();
-    ::close(listener);
+    listener.close();
 }
 
 TEST(CompletionBackend, TcpAcceptorAndSocketRoundTrip) {

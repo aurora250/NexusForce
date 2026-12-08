@@ -1,11 +1,7 @@
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
+#include <NeForce/network/util/ip_address.hpp>
 #include <gtest/gtest.h>
-#ifdef NEFORCE_PLATFORM_WINDOWS
-#    include <ws2tcpip.h>
-#else
-#    include <arpa/inet.h>
-#endif
 using namespace neforce;
 using namespace neforce::dns;
 
@@ -63,9 +59,10 @@ namespace {
         v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
         const uint16_t nrdlen = endian::host_to_network<uint16_t>(4);
         v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        in_addr addr;
-        ::inet_pton(AF_INET, ip.data(), &addr);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&addr), reinterpret_cast<const byte_t*>(&addr) + 4);
+        const auto parsed = ip_address::parse(ip);
+        const auto* address_bytes =
+                reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
+        v.insert(v.end(), address_bytes, address_bytes + 4);
     }
 
     void append_aaaa_record(byte_vector& v, const string& name, const uint32_t ttl, const string& ip) {
@@ -79,9 +76,10 @@ namespace {
         v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
         const uint16_t nrdlen = endian::host_to_network<uint16_t>(16);
         v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        in6_addr addr;
-        ::inet_pton(AF_INET6, ip.data(), &addr);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&addr), reinterpret_cast<const byte_t*>(&addr) + 16);
+        const auto parsed = ip_address::parse(ip);
+        const auto* address_bytes =
+                reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in6>().sin6_addr);
+        v.insert(v.end(), address_bytes, address_bytes + 16);
     }
 
     void append_domain_name_record(byte_vector& v, const string& name, const uint16_t rtype, const uint32_t ttl,
@@ -652,9 +650,9 @@ TEST(DomainNameCompression, SimplePointer) {
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
     const uint16_t nrdlen = endian::host_to_network<uint16_t>(4);
     resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    in_addr addr2;
-    ::inet_pton(AF_INET, "1.2.3.4", &addr2);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&addr2), reinterpret_cast<const byte_t*>(&addr2) + 4);
+    const auto parsed = ip_address::parse("1.2.3.4");
+    const auto* address_bytes = reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
+    resp.insert(resp.end(), address_bytes, address_bytes + 4);
 
     auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 2);

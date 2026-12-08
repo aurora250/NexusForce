@@ -1625,8 +1625,8 @@ TEST_F(SimdUtilTest, NeonAddI8MatchesIntrinsic) {
 #if defined(NEFORCE_PLATFORM_LINUX) && !defined(NEFORCE_SANITIZED_SCAN)
 
 #    include <NeForce/core/string/string.hpp>
+#    include <NeForce/core/system/sysinfo.hpp>
 #    include <sys/mman.h>
-#    include <unistd.h>
 
 namespace {
     // A NUL-terminated string that ends flush against an unmapped page. Any block
@@ -1636,7 +1636,7 @@ namespace {
     class guard_page_string {
     public:
         explicit guard_page_string(const size_t length) {
-            page_size_ = static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+            page_size_ = static_cast<size_t>(sysinfo::instance().get_system_info().page_size);
             const size_t total = page_size_ * 2;
             mapping_ = ::mmap(nullptr, total, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
             if (mapping_ == MAP_FAILED) {

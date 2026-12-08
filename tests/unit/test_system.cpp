@@ -1,4 +1,7 @@
 #include <NeForce/core/sync/named_mutex.hpp>
+#include <NeForce/core/file/file.hpp>
+#include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/file/path.hpp>
 #include <NeForce/core/system/cmdline.hpp>
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/core/system/daemon.hpp>
@@ -24,7 +27,6 @@
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <Windows.h>
 #else
-#    include <cstdlib>
 #    include <unistd.h>
 #    include <fcntl.h>
 #endif
@@ -35,25 +37,13 @@
 using namespace neforce;
 
 #if defined(NEFORCE_PLATFORM_LINUX) && defined(NEFORCE_ARCH_LOONGARCH)
-#    include <cstdio>
-#    include <cstring>
-
 namespace {
     bool cpuinfo_has_loongarch_fields() {
-        ::FILE* file = ::fopen("/proc/cpuinfo", "r");
-        if (file == nullptr) {
+        file cpuinfo(path("/proc/cpuinfo"), false, file_access::read, file_shared::share_read_write);
+        if (!cpuinfo.is_opened()) {
             return false;
         }
-        char line[4096];
-        bool found = false;
-        while (::fgets(line, sizeof(line), file) != nullptr) {
-            if (::strstr(line, "CPU Family") != nullptr) {
-                found = true;
-                break;
-            }
-        }
-        ::fclose(file);
-        return found;
+        return cpuinfo.read().contains("CPU Family");
     }
 } // namespace
 #endif
@@ -7397,16 +7387,15 @@ TEST_F(SignalManagerTest, LongRunningMonitoring_Success) {
 class DaemonTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        const char* socket = ::getenv("NOTIFY_SOCKET");
-        if (socket != nullptr) {
-            original_socket_value_ = socket;
+        if (environment::exists("NOTIFY_SOCKET")) {
+            original_socket_value_ = environment::get("NOTIFY_SOCKET");
         }
-        ::unsetenv("NOTIFY_SOCKET");
+        environment::unset("NOTIFY_SOCKET");
     }
 
     void TearDown() override {
         if (!original_socket_value_.empty()) {
-            ::setenv("NOTIFY_SOCKET", original_socket_value_.data(), 1);
+            environment::set("NOTIFY_SOCKET", original_socket_value_);
         }
     }
 
@@ -8140,7 +8129,7 @@ TEST_F(NamedPipeTest, CreateServerPipe) {
     string fifo_path = "/tmp/" + pipe_name_ + ".fifo";
     EXPECT_NO_THROW(np.create(fifo_path));
     EXPECT_TRUE(np.is_valid());
-    ::unlink(fifo_path.data());
+    named_pipe::remove(fifo_path);
 #endif
 }
 
@@ -8156,7 +8145,7 @@ TEST_F(NamedPipeTest, ClosePipe) {
     np.close();
     EXPECT_FALSE(np.is_valid());
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    ::unlink(fifo_path.data());
+    named_pipe::remove(fifo_path);
 #endif
 }
 
@@ -8174,7 +8163,7 @@ TEST_F(NamedPipeTest, MoveConstructor) {
     EXPECT_FALSE(np.is_valid());
     np2.close();
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    ::unlink(fifo_path.data());
+    named_pipe::remove(fifo_path);
 #endif
 }
 
@@ -8192,7 +8181,7 @@ TEST_F(NamedPipeTest, MoveAssignment) {
     EXPECT_FALSE(np.is_valid());
     np2.close();
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    ::unlink(fifo_path.data());
+    named_pipe::remove(fifo_path);
 #endif
 }
 
@@ -8205,7 +8194,7 @@ TEST_F(NamedPipeTest, NameProperty) {
     string fifo_path = "/tmp/" + pipe_name_ + ".fifo";
     np.create(fifo_path);
     EXPECT_EQ(np.name(), fifo_path);
-    ::unlink(fifo_path.data());
+    named_pipe::remove(fifo_path);
 #endif
 }
 
@@ -8643,20 +8632,23 @@ namespace {
 class LinuxIoQueueTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        char name[] = "/tmp/nf_linux_io_queue_XXXXXX";
-        fd_ = ::mkstemp(name);
-        ASSERT_GE(fd_, 0);
+        path_ = filesystem::temp_directory() / path("nf_linux_io_queue_" + to_string(process::current_id()) + ".tmp");
+        ASSERT_TRUE(files_.open(path_, false, file_access::read_write, file_shared::share_read_write,
+                                file_creation::create_force));
         const string content = "abcdefghijklmnopqrstuvwxyz";
-        ASSERT_EQ(::write(fd_, content.data(), content.size()), static_cast<::ssize_t>(content.size()));
+        ASSERT_EQ(files_.write(content), content.size());
+        ASSERT_TRUE(files_.flush());
+        fd_ = files_.native_handle();
+        ASSERT_GE(fd_, 0);
     }
 
     void TearDown() override {
-        if (fd_ >= 0) {
-            ::close(fd_);
-            fd_ = -1;
-        }
+        files_.close();
+        filesystem::remove(path_);
     }
 
+    file files_;
+    path path_;
     int fd_{-1};
 };
 
@@ -8717,7 +8709,8 @@ TEST_F(LinuxIoQueueTest, WriteCompletesOnDrain) {
     EXPECT_EQ(bytes, 3u);
 
     char check[4]{};
-    EXPECT_EQ(::pread(fd_, check, 3, 0), 3);
+    ASSERT_TRUE(files_.seek(0, file_pointer::begin));
+    EXPECT_EQ(files_.read(check, 3), 3u);
     EXPECT_EQ(string(check), "XYZ");
 }
 
@@ -8775,8 +8768,7 @@ TEST_F(LinuxIoQueueTest, CancelInFlightReadReportsAborted) {
         GTEST_SKIP();
     }
 
-    int fds[2]{};
-    ASSERT_EQ(::pipe(fds), 0);
+    pipe source(false);
 
     io_queue queue;
     ASSERT_TRUE(queue.is_open());
@@ -8785,12 +8777,12 @@ TEST_F(LinuxIoQueueTest, CancelInFlightReadReportsAborted) {
     int calls = 0;
     error_code ec;
     size_t bytes = 99;
-    const auto token =
-            queue.submit_read(fds[0], buffer, sizeof(buffer), 0, [&](const error_code error, const size_t count) {
-                ++calls;
-                ec = error;
-                bytes = count;
-            });
+    const auto token = queue.submit_read(source.native_read_handle(), buffer, sizeof(buffer), 0,
+                                         [&](const error_code error, const size_t count) {
+                                             ++calls;
+                                             ec = error;
+                                             bytes = count;
+                                         });
     ASSERT_NE(token, 0u);
     EXPECT_TRUE(queue.cancel(token));
     for (int i = 0; i < 50 && calls == 0; ++i) {
@@ -8799,9 +8791,6 @@ TEST_F(LinuxIoQueueTest, CancelInFlightReadReportsAborted) {
     EXPECT_EQ(calls, 1);
     EXPECT_EQ(ec.value(), static_cast<int>(errc::operation_canceled));
     EXPECT_EQ(bytes, 0u);
-
-    ::close(fds[0]);
-    ::close(fds[1]);
 }
 
 TEST_F(LinuxIoQueueTest, CloseDropsPendingWork) {

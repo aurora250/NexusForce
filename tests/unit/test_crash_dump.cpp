@@ -3,6 +3,7 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/string/string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <csignal>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
@@ -201,7 +202,7 @@ TEST_F(CrashDumpTest, ManualDumpUsesFreebsdNotes) {
     ASSERT_EQ(input.read_binary(&info, sizeof(info)), sizeof(info));
     EXPECT_EQ(info.pr_version, PRPSINFO_VERSION);
     EXPECT_EQ(info.pr_psinfosz, sizeof(prpsinfo_t));
-    EXPECT_EQ(info.pr_pid, ::getpid());
+    EXPECT_EQ(info.pr_pid, process::current_id());
     EXPECT_GT(string_length(info.pr_fname), 0U);
 
     const auto note_prefix = static_cast<int64_t>(sizeof(Elf64_Nhdr) + sizeof("FreeBSD"));

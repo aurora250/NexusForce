@@ -253,7 +253,7 @@ TEST(MemoryCopy, Basic) {
     char src[] = "hello";
     char dest[10] = {};
     EXPECT_EQ(_NEFORCE memory_copy(dest, src, 5), dest);
-    EXPECT_EQ(memcmp(dest, src, 5), 0);
+    EXPECT_EQ(memory_compare(dest, src, 5), 0);
 }
 
 TEST(MemoryCopy, Nullptr) {
@@ -278,7 +278,7 @@ TEST(MemoryCopyOffset, Basic) {
     char src[] = "world", dest[10];
     void* end = _NEFORCE memory_copy_offset(dest, src, 5);
     EXPECT_EQ(end, dest + 5);
-    EXPECT_EQ(memcmp(dest, src, 5), 0);
+    EXPECT_EQ(memory_compare(dest, src, 5), 0);
 }
 
 TEST(MemoryCopyOffset, Nullptr) {
@@ -349,13 +349,13 @@ TEST(MemoryMove, NoOverlap) {
 TEST(MemoryMove, OverlapDestBeforeSrc) {
     char buf[] = "abcdef";
     _NEFORCE memory_move(buf, buf + 2, 4);
-    EXPECT_EQ(memcmp(buf, "cdefef", 6), 0);
+    EXPECT_EQ(memory_compare(buf, "cdefef", 6), 0);
 }
 
 TEST(MemoryMove, OverlapDestAfterSrc) {
     char buf[] = "abcdef";
     _NEFORCE memory_move(buf + 2, buf, 4);
-    EXPECT_EQ(memcmp(buf, "ababcd", 6), 0);
+    EXPECT_EQ(memory_compare(buf, "ababcd", 6), 0);
 }
 
 TEST(MemoryMove, Nullptr) {
@@ -620,7 +620,7 @@ TEST(StringCopy, WithCount) {
     const char src[] = "hello";
     char dest[10] = {};
     _NEFORCE string_copy(dest, src, 3);
-    EXPECT_EQ(memcmp(dest, "hel", 3), 0);
+    EXPECT_EQ(memory_compare(dest, "hel", 3), 0);
     for (int i = 3; i < 10; ++i) {
         EXPECT_EQ(dest[i], '\0');
     }

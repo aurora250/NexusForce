@@ -3,6 +3,7 @@
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/system/console.hpp>
 #include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/network/http/grpc/grpc.hpp>
@@ -242,7 +243,7 @@ TEST_F(HttpProcessInteropTest, Nghttp2TlsClientConformance) {
         server.stop();
         GTEST_SKIP();
     }
-    std::fprintf(stderr, "NGHTTP2-OUT:%s\nNGHTTP2-ERR:%s\n", result.output.data(), result.error.data());
+    eprintln("NGHTTP2-OUT:", result.output, "\nNGHTTP2-ERR:", result.error);
     EXPECT_EQ(result.exit_code, 0) << result.error.data();
     EXPECT_TRUE(result.output.contains(":status: 200"));
     EXPECT_TRUE(result.output.contains("recv DATA frame"));

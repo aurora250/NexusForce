@@ -15,6 +15,7 @@
 #include <NeForce/core/sync/latch.hpp>
 #include <NeForce/core/container/lock_free_queue.hpp>
 #include <NeForce/core/sync/notification.hpp>
+#include <NeForce/core/system/pipe.hpp>
 #include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/core/functional/signals.hpp>
 #include <NeForce/core/async/execution/serial_executor.hpp>
@@ -3221,29 +3222,28 @@ TEST(IoContextTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
     // and was dropped, leaving the kernel watching the first direction. Components
     // re-register the same fd once per direction (connect waits for writability, the
     // following read waits for readability), so the read callback never fired.
-    native_socket_type fds[2] = {-1, -1};
-    ASSERT_EQ(::pipe(fds), 0);
+    pipe channel(false);
 
     reactor ctx;
     int write_ready_calls = 0;
     int read_ready_calls = 0;
 
     // A pipe's read end is never writable, so the first direction is registered but inert.
-    ctx.add_fd(fds[0], epoll_event::out, [&](native_socket_type, epoll_event, error_code) { ++write_ready_calls; });
+    ctx.add_fd(channel.native_read_handle(), epoll_event::out,
+               [&](native_socket_type, epoll_event, error_code) { ++write_ready_calls; });
 
     const char payload = 'x';
-    ASSERT_EQ(::write(fds[1], &payload, 1), 1);
+    ASSERT_EQ(channel.write(&payload, 1), 1);
 
     // Re-register the same fd for readability while a byte is already buffered.
-    ctx.add_fd(fds[0], epoll_event::in, [&](native_socket_type, epoll_event, error_code) { ++read_ready_calls; });
+    ctx.add_fd(channel.native_read_handle(), epoll_event::in,
+               [&](native_socket_type, epoll_event, error_code) { ++read_ready_calls; });
 
     for (int i = 0; i < 10 && read_ready_calls == 0; ++i) {
         ctx.run_one(50);
     }
 
     EXPECT_EQ(read_ready_calls, 1);
-    ::close(fds[0]);
-    ::close(fds[1]);
 }
 
 #endif

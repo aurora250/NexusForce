@@ -1,13 +1,12 @@
+#include <NeForce/core/memory/memory.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <NeForce/network/util/arp.hpp>
 #include <NeForce/network/util/mail_address.hpp>
 #include <NeForce/network/util/url.hpp>
 #include <NeForce/network/util/mac_address.hpp>
 #include <NeForce/network/util/network_exception.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
-#ifdef NEFORCE_PLATFORM_POSIX
-#    include <arpa/inet.h>
-#    include <unistd.h>
-#endif
 using namespace neforce;
 
 class PortsTest : public ::testing::Test {
@@ -1266,10 +1265,10 @@ TEST_F(IpAddressTest, DefaultConstructor) {
 }
 
 TEST_F(IpAddressTest, ConstructorFromSockaddrIn) {
+    const auto parsed = ip_address::parse("192.168.1.1", ports(8080u));
+    ASSERT_TRUE(parsed.has_value());
     ::sockaddr_in a4{};
-    a4.sin_family = AF_INET;
-    a4.sin_port = htons(8080);
-    ::inet_pton(AF_INET, "192.168.1.1", &a4.sin_addr);
+    memory_copy(&a4, parsed->data(), sizeof(a4));
 
     ip_address addr(a4);
     EXPECT_TRUE(addr.is_valid());
@@ -1280,10 +1279,10 @@ TEST_F(IpAddressTest, ConstructorFromSockaddrIn) {
 }
 
 TEST_F(IpAddressTest, ConstructorFromSockaddrIn6) {
+    const auto parsed = ip_address::parse("::1", ports(443u));
+    ASSERT_TRUE(parsed.has_value());
     ::sockaddr_in6 a6{};
-    a6.sin6_family = AF_INET6;
-    a6.sin6_port = htons(443);
-    ::inet_pton(AF_INET6, "::1", &a6.sin6_addr);
+    memory_copy(&a6, parsed->data(), sizeof(a6));
 
     ip_address addr(a6);
     EXPECT_TRUE(addr.is_valid());
@@ -1294,10 +1293,10 @@ TEST_F(IpAddressTest, ConstructorFromSockaddrIn6) {
 }
 
 TEST_F(IpAddressTest, CopyConstructor) {
+    const auto parsed = ip_address::parse("10.0.0.1", ports(80u));
+    ASSERT_TRUE(parsed.has_value());
     ::sockaddr_in a4{};
-    a4.sin_family = AF_INET;
-    a4.sin_port = htons(80);
-    ::inet_pton(AF_INET, "10.0.0.1", &a4.sin_addr);
+    memory_copy(&a4, parsed->data(), sizeof(a4));
 
     ip_address addr1(a4);
     ip_address addr2(addr1);
@@ -1310,10 +1309,10 @@ TEST_F(IpAddressTest, CopyConstructor) {
 }
 
 TEST_F(IpAddressTest, CopyAssignment) {
+    const auto parsed = ip_address::parse("10.0.0.1", ports(80u));
+    ASSERT_TRUE(parsed.has_value());
     ::sockaddr_in a4{};
-    a4.sin_family = AF_INET;
-    a4.sin_port = htons(80);
-    ::inet_pton(AF_INET, "10.0.0.1", &a4.sin_addr);
+    memory_copy(&a4, parsed->data(), sizeof(a4));
 
     ip_address addr1(a4);
     ip_address addr2;
@@ -1325,10 +1324,10 @@ TEST_F(IpAddressTest, CopyAssignment) {
 }
 
 TEST_F(IpAddressTest, MoveConstructor) {
+    const auto parsed = ip_address::parse("10.0.0.1", ports(80u));
+    ASSERT_TRUE(parsed.has_value());
     ::sockaddr_in a4{};
-    a4.sin_family = AF_INET;
-    a4.sin_port = htons(80);
-    ::inet_pton(AF_INET, "10.0.0.1", &a4.sin_addr);
+    memory_copy(&a4, parsed->data(), sizeof(a4));
 
     ip_address addr1(a4);
     ip_address addr2(move(addr1));
@@ -1338,10 +1337,10 @@ TEST_F(IpAddressTest, MoveConstructor) {
 }
 
 TEST_F(IpAddressTest, MoveAssignment) {
+    const auto parsed = ip_address::parse("10.0.0.1", ports(80u));
+    ASSERT_TRUE(parsed.has_value());
     ::sockaddr_in a4{};
-    a4.sin_family = AF_INET;
-    a4.sin_port = htons(80);
-    ::inet_pton(AF_INET, "10.0.0.1", &a4.sin_addr);
+    memory_copy(&a4, parsed->data(), sizeof(a4));
 
     ip_address addr1(a4);
     ip_address addr2;
@@ -2133,13 +2132,7 @@ protected:
     void SetUp() override {}
     void TearDown() override {}
 
-    bool has_privileges() {
-#ifdef NEFORCE_PLATFORM_LINUX
-        return ::geteuid() == 0;
-#else
-        return true;
-#endif
-    }
+    bool has_privileges() { return process::current_privilege_level() == process::privilege_level::privileged; }
 };
 
 TEST_F(ArpTest, DefaultConstructor) {

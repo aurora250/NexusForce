@@ -8,6 +8,7 @@
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/core/async/io/registered_buffer.hpp>
+#include <NeForce/core/system/pipe.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #ifndef NEFORCE_PLATFORM_WINDOWS
@@ -424,23 +425,21 @@ namespace {
 } // namespace
 
 TEST(ReactorCoroutine, AsyncWaitReadsPipe) {
-    int fds[2]{-1, -1};
-    ASSERT_EQ(::pipe(fds), 0);
-    ASSERT_EQ(::write(fds[1], "hi", 2), 2);
+    pipe channel(false);
+    ASSERT_EQ(channel.write("hi", 2), 2);
 
     reactor ctx;
     char buffer[4]{};
     auto body = [&]() -> task<size_t> {
-        auto ready = co_await ctx.async_wait(fds[0], io_event::readable, cancellation_slot{});
+        auto ready =
+                co_await ctx.async_wait(channel.native_read_handle(), io_event::readable, cancellation_slot{});
         EXPECT_TRUE(ready.has_value());
-        co_return static_cast<size_t>(::read(fds[0], buffer, sizeof(buffer)));
+        co_return static_cast<size_t>(channel.read(buffer, sizeof(buffer)));
     };
     auto hot = spawn(any_executor(ctx.get_executor()), body());
     ASSERT_TRUE(drive_until(ctx, hot));
     EXPECT_EQ(sync_wait(_NEFORCE move(hot)), 2u);
     EXPECT_EQ(buffer[0], 'h');
-    ::close(fds[0]);
-    ::close(fds[1]);
 }
 
 TEST(ReactorCoroutine, AsyncSubmitSocketPair) {
