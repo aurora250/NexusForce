@@ -58,6 +58,9 @@ public:
     file_locker(const file_locker&) = delete;
     file_locker& operator=(const file_locker&) = delete;
 
+    file_locker(file_locker&& other) noexcept = default;
+    file_locker& operator=(file_locker&& other) noexcept = default;
+
     /**
      * @brief 锁定文件区域
      * @param offset 起始偏移量（字节）

@@ -1,5 +1,6 @@
 #include <NeForce/core/kdf/hkdf.hpp>
 #include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -11,6 +12,12 @@ namespace {
     struct hmac_traits<SHA256> {
         static constexpr size_t block_size = 64;
         static constexpr size_t digest_size = 32;
+    };
+
+    template <>
+    struct hmac_traits<SHA384> {
+        static constexpr size_t block_size = 128;
+        static constexpr size_t digest_size = 48;
     };
 
     template <>
@@ -141,6 +148,19 @@ byte_vector HKDF_SHA512::expand(const const_byte_view prk, const const_byte_view
 byte_vector HKDF_SHA512::derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
                                 const size_t length) {
     return hkdf_derive<SHA512>(ikm, salt, info, length);
+}
+
+byte_vector HKDF_SHA384::extract(const const_byte_view salt, const const_byte_view ikm) {
+    return hkdf_extract<SHA384>(salt, ikm);
+}
+
+byte_vector HKDF_SHA384::expand(const const_byte_view prk, const const_byte_view info, const size_t length) {
+    return hkdf_expand<SHA384>(prk, info, length);
+}
+
+byte_vector HKDF_SHA384::derive(const const_byte_view ikm, const const_byte_view salt, const const_byte_view info,
+                                const size_t length) {
+    return hkdf_derive<SHA384>(ikm, salt, info, length);
 }
 
 NEFORCE_END_NAMESPACE__

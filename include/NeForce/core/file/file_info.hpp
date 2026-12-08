@@ -48,6 +48,9 @@ public:
     file_info(const file_info&) = delete;
     file_info& operator=(const file_info&) = delete;
 
+    file_info(file_info&& other) noexcept = default;
+    file_info& operator=(file_info&& other) noexcept = default;
+
     /**
      * @brief 获取文件属性
      * @return 文件属性标志

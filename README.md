@@ -155,12 +155,19 @@ The core components of NexusForce strictly adhere to relevant international stan
 | Component                  | Standards Followed                                                                                                                           | Description                                                                                                                                                                             |
 |----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **AES-256 Encryption**     | [NIST FIPS 197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf), [ISO/IEC 18033-3](https://www.iso.org/standard/54531.html)   | Advanced Encryption Standard, supports ECB/CBC/GCM modes ([NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) / [SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final)) |
+| **AES-128/192/256-GCM**    | [NIST FIPS 197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf), [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) | AEAD for TLS records; AES-NI + PCLMUL on x86_64, ARMv8 Crypto Extensions on aarch64, constant-time scalar fallback elsewhere                                                             |
 | **ChaCha20-Poly1305 AEAD** | [IETF RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html)                                                                                 | ChaCha20 stream cipher + Poly1305 authenticator, AEAD with associated data (AAD) support                                                                                                |
 | **SHA-256 Hashing**        | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)            | Secure Hash Algorithm (SHA-2 family), 256-bit output                                                                                                                                    |
+| **SHA-384 Hashing**        | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)            | Secure Hash Algorithm (SHA-2 family), 384-bit output used by TLS 1.2/1.3 suites                                                                                                          |
 | **SHA-512 Hashing**        | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)            | Secure Hash Algorithm (SHA-2 family), 512-bit output for 64-bit platforms                                                                                                               |
 | **BLAKE2b / BLAKE2s**      | [IETF RFC 7693](https://www.rfc-editor.org/rfc/rfc7693.html)                                                                                 | Variable-length output (1-64 / 1-32 bytes), keyed hashing, 12 / 10 rounds                                                                                                               |
 | **BLAKE3**                 | [BLAKE3 Specification](https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf)                                                   | Merkle-tree hashing, XOF, keyed hashing and derive-key mode; AVX2 8-way chunk compression                                                                                               |
-| **HKDF**                   | [IETF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)                                                                                 | HMAC-based extract-and-expand key derivation over SHA-256 / SHA-512                                                                                                                     |
+| **HKDF**                   | [IETF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)                                                                                 | HMAC-based extract-and-expand key derivation over SHA-256 / SHA-384 / SHA-512                                                                                                            |
+| **RSA**                    | [IETF RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html)                                                                                 | RSASSA-PKCS1-v1_5 / RSASSA-PSS signing, CRT acceleration and RSA blinding, PKCS#1 / PKCS#8 parsing, Miller-Rabin key generation                                                          |
+| **ECDSA / ECDH**           | [SEC 2](https://www.secg.org/sec2-v2.pdf), [IETF RFC 6979](https://www.rfc-editor.org/rfc/rfc6979.html)                                      | P-256 / P-384 / P-521, deterministic ECDSA nonces, ECDH shared secrets and compressed point parsing                                                                                     |
+| **Ed25519 / X25519**       | [IETF RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html), [IETF RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)                   | Edwards-curve signatures and Montgomery-curve key exchange                                                                                                                              |
+| **X.509**                  | [IETF RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), [IETF RFC 6125](https://www.rfc-editor.org/rfc/rfc6125.html)                   | Certificate parsing, SAN/CN hostname matching, chain validation and system root stores                                                                                                  |
+| **ASN.1 DER / PEM**        | [ITU-T X.690](https://www.itu.int/rec/T-REC-X.690), [IETF RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)                             | Strict DER reader/writer with context tags and depth/length limits, PEM encoding and decoding                                                                                            |
 | **bcrypt**                 | [Provos & Mazières (1999)](https://www.usenix.org/legacy/events/usenix99/provos/provos_html/)                                                | Adaptive password hashing with `$2b$` format, cost 4-31 and constant-time verification                                                                                                  |
 | **SHA-1 Hashing**          | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) (historical compatibility)                                     | ⚠️ Marked with security warning ([SHAttered](https://shattered.io/) collision attack)                                                                                                   |
 | **MD5 Hashing**            | [RFC 1321](https://www.rfc-editor.org/rfc/rfc1321) (historical compatibility)                                                                | ⚠️ Marked with security warning, for non-cryptographic checksum scenarios only                                                                                                          |
@@ -244,18 +251,24 @@ The core components of NexusForce strictly adhere to relevant international stan
 
 ### 🔐 Encryption & Security
 - **`AES256`** - Advanced Encryption Standard implementation
+- **`AES_GCM`** - AES-128/192/256-GCM with AES-NI / PCLMUL / ARMv8 Crypto Extensions and a constant-time scalar path
 - **`ChaCha20Poly1305`** - ChaCha20-Poly1305 AEAD authenticated encryption with AAD support
+- **`RSA`** - PKCS#1 v1.5 / PSS signing, CRT + blinding, key generation
+- **`EC`** - P-256/384/521 ECDSA (RFC 6979) and ECDH
+- **`Ed25519` / `X25519`** - Edwards signatures and Montgomery key exchange
+- **`X509`** - Certificate parsing, hostname matching and chain validation
+- **`Bigint`** - Constant-time Montgomery modular arithmetic
 
 ### 🧮 Hashing
 - **`hash` / `hash_combine`** - Container-facing hash function objects, combination helpers and hashability traits
 - **`FNV-1a` / `DJB2` / `MurmurHash3` / `XXH32` / `XXH64` / `XXH3` / `wyhash` / `CityHash64`** - Non-cryptographic hash algorithms
-- **`SHA1` / `SHA256` / `SHA512`** - Cryptographic digests
+- **`SHA1` / `SHA256` / `SHA384` / `SHA512`** - Cryptographic digests
 - **`BLAKE2b` / `BLAKE2s`** - RFC 7693 BLAKE2 with variable-length output and keyed hashing
 - **`BLAKE3`** - Merkle-tree hash with XOF, keyed hashing and derive-key mode; AVX2 8-way chunk compression
 - **`MD5`** - Message digest algorithm (legacy, non-security use only)
 
 ### 🔑 Key Derivation
-- **`HKDF` / `HKDF_SHA512`** - RFC 5869 extract-and-expand key derivation
+- **`HKDF` / `HKDF_SHA384` / `HKDF_SHA512`** - RFC 5869 extract-and-expand key derivation
 - **`bcrypt`** - Adaptive password hashing with `$2b$` output and constant-time verification
 
 ### 🔤 Encoding
@@ -546,6 +559,8 @@ Every key is read during configure and turned into a CMake cache variable.
 | loongarch64   | `BASELINE` | —                                                     | —                                  | `scalar`                      |
 | loongarch64   | `LSX`    | `-mlsx`                                                 | `LSX`                              | `arch/loongarch`              |
 | loongarch64   | `LASX`   | `-mlasx`                                                | `LSX` + `LASX`                     | `arch/loongarch` (+ 256-bit)  |
+
+AES-GCM follows the same ISA matrix: AES-NI + PCLMUL on x86_64 (VAES when enabled), ARMv8 Crypto Extensions on aarch64, and a constant-time scalar implementation on every other target.
 
 #### 🪟 Windows
 

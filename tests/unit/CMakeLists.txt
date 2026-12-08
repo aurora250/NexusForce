@@ -10,6 +10,16 @@ add_executable(NexusForceUnitTests
         test_fiber.cpp
         test_compress.cpp
         test_crash_dump.cpp
+        test_crypto_aes_gcm.cpp
+        test_crypto_asn1.cpp
+        test_crypto_bigint.cpp
+        test_crypto_curve25519.cpp
+        test_crypto_ecc.cpp
+        test_crypto_key.cpp
+        test_crypto_rsa.cpp
+        test_crypto_sha384.cpp
+        test_crypto_x509.cpp
+        test_crypto_x509_store.cpp
         test_db.cpp
         test_dns.cpp
         test_dns_cache.cpp

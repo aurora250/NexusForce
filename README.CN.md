@@ -153,12 +153,19 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 | 组件                       | 遵循标准                                                                                                                                   | 说明                                                                                                                                                                |
 |----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **AES-256 加密**           | [NIST FIPS 197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf), [ISO/IEC 18033-3](https://www.iso.org/standard/54531.html) | 高级加密标准，支持 ECB/CBC/GCM 模式（[NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) / [SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final)） |
+| **AES-128/192/256-GCM**    | [NIST FIPS 197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf), [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) | 面向 TLS 记录的 AEAD；x86_64 使用 AES-NI + PCLMUL，aarch64 使用 ARMv8 Crypto Extensions，其余架构使用常数时间标量实现 |
 | **ChaCha20-Poly1305 AEAD** | [IETF RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html)                                                                               | ChaCha20 流密码 + Poly1305 认证器，AEAD 认证加密，支持关联数据（AAD）                                                                                               |
 | **SHA-256 哈希**           | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)          | 安全哈希算法（SHA-2 家族），256 位输出                                                                                                                              |
+| **SHA-384 哈希**           | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)          | 安全哈希算法（SHA-2 家族），384 位输出，供 TLS 1.2/1.3 套件使用                                                                                                     |
 | **SHA-512 哈希**           | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)          | 安全哈希算法（SHA-2 家族），512 位输出，面向 64 位平台                                                                                                              |
 | **BLAKE2b / BLAKE2s**      | [IETF RFC 7693](https://www.rfc-editor.org/rfc/rfc7693.html)                                                                               | 可变长度输出（1-64 / 1-32 字节），支持密钥化，12 / 10 轮                                                                                                            |
 | **BLAKE3**                 | [BLAKE3 规范](https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf)                                                          | Merkle 树哈希、可扩展输出、密钥化与密钥派生模式，AVX2 八路并行压缩                                                                                                 |
-| **HKDF**                   | [IETF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)                                                                               | 基于 HMAC-SHA256 / SHA-512 的提取-扩展密钥派生                                                                                                                      |
+| **HKDF**                   | [IETF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)                                                                               | 基于 HMAC-SHA256 / SHA-384 / SHA-512 的提取-扩展密钥派生                                                                                                            |
+| **RSA**                    | [IETF RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html)                                                                               | RSASSA-PKCS1-v1_5 / RSASSA-PSS 签名验签、CRT 加速与 RSA blinding、PKCS#1 / PKCS#8 解析、Miller-Rabin 密钥生成                                                       |
+| **ECDSA / ECDH**           | [SEC 2](https://www.secg.org/sec2-v2.pdf), [IETF RFC 6979](https://www.rfc-editor.org/rfc/rfc6979.html)                                    | P-256 / P-384 / P-521、RFC 6979 确定性 ECDSA、ECDH 共享密钥与压缩点解析                                                                                              |
+| **Ed25519 / X25519**       | [IETF RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html), [IETF RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)                 | 爱德华兹曲线签名与蒙哥马利曲线密钥交换                                                                                                                              |
+| **X.509**                  | [IETF RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), [IETF RFC 6125](https://www.rfc-editor.org/rfc/rfc6125.html)                 | 证书解析、SAN/CN 主机名校验、证书链验证与系统根证书                                                                                                                 |
+| **ASN.1 DER / PEM**        | [ITU-T X.690](https://www.itu.int/rec/T-REC-X.690), [IETF RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)                           | 严格 DER 读写（context 标签、深度/长度上限）与 PEM 编解码                                                                                                           |
 | **bcrypt**                 | [Provos & Mazières (1999)](https://www.usenix.org/legacy/events/usenix99/provos/provos_html/)                                              | 自适应口令哈希，`$2b$` 格式，cost 4-31，常数时间校验                                                                                                                |
 | **SHA-1 哈希**             | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) (历史兼容)                                                   | ⚠️ 已标注安全警告（[SHAttered](https://shattered.io/) 碰撞攻击）                                                                                                    |
 | **MD5 哈希**               | [RFC 1321](https://www.rfc-editor.org/rfc/rfc1321) (历史兼容)                                                                              | ⚠️ 已标注安全警告，仅用于非安全校验场景                                                                                                                             |
@@ -240,18 +247,24 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 
 ### 🔐 加密与安全 (Encrypt)
 - **`AES256`** - 高级加密标准实现
+- **`AES_GCM`** - AES-128/192/256-GCM，x86_64 AES-NI/PCLMUL、aarch64 ARMv8 Crypto Extensions 与常数时间标量路径
 - **`ChaCha20Poly1305`** - ChaCha20-Poly1305 AEAD 认证加密，支持 AAD
+- **`RSA`** - PKCS#1 v1.5 / PSS 签名，CRT + blinding，密钥生成
+- **`EC`** - P-256/384/521 ECDSA（RFC 6979）与 ECDH
+- **`Ed25519`/`X25519`** - 爱德华兹签名与蒙哥马利密钥交换
+- **`X509`** - 证书解析、主机名匹配与证书链验证
+- **`Bigint`** - 常数时间 Montgomery 模运算
 
 ### 🧮 哈希 (Hash)
 - **`hash`/`hash_combine`** - 面向容器的哈希函数对象、组合工具与可哈希性 traits
 - **`FNV-1a`/`DJB2`/`MurmurHash3`/`XXH32`/`XXH64`/`XXH3`/`wyhash`/`CityHash64`** - 非加密哈希算法
-- **`SHA1`/`SHA256`/`SHA512`** - 密码学摘要
+- **`SHA1`/`SHA256`/`SHA384`/`SHA512`** - 密码学摘要
 - **`BLAKE2b`/`BLAKE2s`** - RFC 7693 BLAKE2，可变长度输出与密钥化哈希
 - **`BLAKE3`** - Merkle 树哈希，支持 XOF、密钥化与密钥派生；AVX2 八路分块压缩
 - **`MD5`** - 消息摘要算法（历史兼容，仅限非安全场景）
 
 ### 🔑 密钥派生 (KDF)
-- **`HKDF`/`HKDF_SHA512`** - RFC 5869 提取-扩展密钥派生
+- **`HKDF`/`HKDF_SHA384`/`HKDF_SHA512`** - RFC 5869 提取-扩展密钥派生
 - **`bcrypt`** - 自适应口令哈希，`$2b$` 输出与常数时间校验
 
 ### 🔤 编码 (Encoding)
@@ -541,6 +554,8 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 | loongarch64   | `BASELINE` | —                                                      | —                                   | `scalar`                       |
 | loongarch64   | `LSX`    | `-mlsx`                                                  | `LSX`                               | `arch/loongarch`               |
 | loongarch64   | `LASX`   | `-mlasx`                                                 | `LSX` + `LASX`                       | `arch/loongarch`（+ 256 位）   |
+
+AES-GCM 遵循同一 ISA 矩阵：x86_64 使用 AES-NI + PCLMUL（启用 VAES 时使用 VAES），aarch64 使用 ARMv8 Crypto Extensions，其余目标使用常数时间标量实现。
 
 > 工具链不支持所请求的等级时构建会自动回退
 
