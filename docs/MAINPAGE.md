@@ -1,7 +1,7 @@
 # NexusForce
 
 [![vcpkg](https://img.shields.io/badge/vcpkg-Enabled-0A7FAA?style=flat-square&logo=vcpkg&logoColor=white)](https://vcpkg.io)
-[![CMake](https://img.shields.io/badge/CMake-3.19+-064C8B?style=flat-square&logo=cmake&logoColor=white)](https://cmake.org)
+[![CMake](https://img.shields.io/badge/CMake-3.21+-064C8B?style=flat-square&logo=cmake&logoColor=white)](https://cmake.org)
 [![C++](https://img.shields.io/badge/C++-14/17/20-00599C?style=flat-square&logo=cplusplus&logoColor=white)](https://isocpp.org)
 [![CodeQL](https://github.com/aurora250/NexusForce/workflows/CodeQL%20Analysis/badge.svg)](https://github.com/aurora250/NexusForce/actions/workflows/codeql.yml)
 [![Clang Format](https://img.shields.io/badge/Clang--Format-19.0-blue?style=flat-square&logo=llvm&logoColor=white)](https://clang.llvm.org/docs/ClangFormat.html)
@@ -19,17 +19,59 @@
 本项目旨在建立**功能健全、风格统一、可读性强、社区共建、跨平台兼容**的工业级现代 C++ 开发库。通过清晰的架构设计、规范的代码实现、丰富的设计模式应用，
 为项目开发提供实用的工具集，同时也为学习者提供理解底层原理的实践载体，建立从学习到生产的连接点。
 
+v1.0.0 开始承诺：**次版本号更新保持 API 兼容，主版本号更新包含不兼容变更**
+
 ---
 
 ## 🖥️ 支持环境
 
-| 项目     | 详情                                                                      |
-|----------|---------------------------------------------------------------------------|
-| 操作系统 | 🪟 WINDOWS / 🐧 LINUX                                                     |
-| 架构     | X86 / ARM / RISC-V (LINUX) / LOONGARCH (LINUX)                            |
-| 位宽     | 64位                                                                      |
-| 编译器   | MSVC (Windows) / ClangCL (Windows) / Clang (Windows, Linux) / GCC (Linux) |
-| C++ 标准 | 14 / 17 / 20                                                              |
+所有支持组合均为 **64 位**，支持 **C++14 / 17 / 20**。
+
+> 建议使用 C++17 及以上获得最佳的性能体验；使用 C++ 20 体验 NexusForce 高度集成的高性能协程架构。
+
+| 操作系统    | MSVC           | Clang                               | GCC                                 |
+|-------------|----------------|-------------------------------------|-------------------------------------|
+| **Windows** | x86_64 · ARM64 | x86_64 · ARM64                      | —                                   |
+| **Linux**   | —              | x86_64 · ARM64 · RISC-V · LoongArch | x86_64 · ARM64 · RISC-V · LoongArch |
+| **macOS**   | —              | x86_64 · ARM64                      | —                                   |
+| **FreeBSD** | —              | x86_64 · ARM64                      | x86_64 · ARM64                      |
+
+### 组合清单
+
+| #  | 操作系统 | 编译器 | 架构      | Target Triple                   | 支持等级 |
+|----|----------|--------|-----------|---------------------------------|----------|
+| 1  | Windows  | MSVC   | x86_64    | `x86_64-pc-windows-msvc`        | Tier 1   |
+| 2  | Windows  | MSVC   | ARM64     | `aarch64-pc-windows-msvc`       | Tier 1   |
+| 3  | Windows  | Clang  | x86_64    | `x86_64-pc-windows-msvc`        | Tier 1   |
+| 4  | Windows  | Clang  | ARM64     | `aarch64-pc-windows-msvc`       | Tier 1   |
+| 5  | Linux    | Clang  | x86_64    | `x86_64-unknown-linux-gnu`      | Tier 1   |
+| 6  | Linux    | Clang  | ARM64     | `aarch64-unknown-linux-gnu`     | Tier 1   |
+| 7  | Linux    | Clang  | RISC-V    | `riscv64-unknown-linux-gnu`     | Tier 1   |
+| 8  | Linux    | Clang  | LoongArch | `loongarch64-unknown-linux-gnu` | Tier 1   |
+| 9  | Linux    | GCC    | x86_64    | `x86_64-unknown-linux-gnu`      | Tier 1   |
+| 10 | Linux    | GCC    | ARM64     | `aarch64-unknown-linux-gnu`     | Tier 1   |
+| 11 | Linux    | GCC    | RISC-V    | `riscv64-unknown-linux-gnu`     | Tier 1   |
+| 12 | Linux    | GCC    | LoongArch | `loongarch64-unknown-linux-gnu` | Tier 1   |
+| 13 | macOS    | Clang  | ARM64     | `arm64-apple-darwin25.5`        | Tier 1   |
+| 14 | macOS    | Clang  | x86_64    | `x86_64-apple-darwin25.5`       | Tier 1   |
+| 15 | FreeBSD  | Clang  | x86_64    | `x86_64-unknown-freebsd`        | Tier 1   |
+| 16 | FreeBSD  | Clang  | ARM64     | `aarch64-unknown-freebsd`       | Tier 1   |
+| 17 | FreeBSD  | GCC    | x86_64    | `x86_64-unknown-freebsd`        | Tier 1   |
+| 18 | FreeBSD  | GCC    | ARM64     | `aarch64-unknown-freebsd`       | Tier 1   |
+
+> ¹ Windows 上 Clang 指 **ClangCL**。
+> 
+> ² RISC-V / LoongArch 需 GCC ≥ 13 或 Clang ≥ 17；FreeBSD GCC 建议 ≥ 13。
+> 
+> ³ FreeBSD 的 Clang 链接 libc++，GCC 链接 libstdc++，ABI 不通用，不要在同一进程中混用二者的二进制。
+
+### 支持等级
+
+| 等级   | 含义       |
+|--------|------------|
+| Tier 1 | CI 保证    |
+| Tier 2 | 发布前验证 |
+| Tier 3 | 自行编译   |
 
 > 本库欢迎开发者进行更多环境的兼容性开发，欢迎您进行贡献。
 
@@ -39,16 +81,16 @@
 
 NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化检查确保代码健壮性与可读性。
 
-| 指标                         | 状态         | 说明                                                  |
-|------------------------------|--------------|-------------------------------------------------------|
-| 📊 **代码规模**              | 30万+ 行     | 核心库源码与头文件 20万+ 行，测试代码 8万+ 行         |
-| 🔒 **CodeQL 安全分析**       | **0 漏洞**   | 全规则集                                              |
-| 🔍 **Clang-Tidy 静态检查**   | **零警告**   | 全规则集                                              |
-| 🎨 **Clang-Format 代码风格** | **强制统一** | 配置严格，格式统一                                    |
-| 💧 **valgrind 内存检查**     | **0 泄漏**   | 全量测试                                              |
-| 🧪 **Sanitizer 检查**        | **已接入**   | ASan / UBSan / TSan 独立 CI 矩阵，编译与运行双覆盖    |
+| 指标                         | 状态         | 说明                                     |
+|------------------------------|--------------|------------------------------------------|
+| 📊 **代码规模**              | 36万+ 行     | 源码与头文件 26万+ 行，测试代码 10万+ 行 |
+| 🔒 **CodeQL 安全分析**       | **0 漏洞**   | 全规则集                                 |
+| 🔍 **Clang-Tidy 静态检查**   | **零警告**   | 全规则集                                 |
+| 🎨 **Clang-Format 代码风格** | **强制统一** | 配置严格，格式统一                       |
+| 💧 **valgrind 内存检查**     | **0 泄漏**   | 全量测试                                 |
+| 🧪 **Sanitizer 检查**        | **已接入**   | ASan / UBSan / TSan 独立 CI 矩阵         |
 
-> [`.clang-tidy`](.clang-tidy) 包含约 60 项显式豁免，[`.clang-format`](.clang-format) 包含多项风格定制。
+> [`.clang-tidy`](https://github.com/aurora250/NexusForce/blob/dev/.clang-tidy) 包含约 60 项显式豁免，[`.clang-format`](https://github.com/aurora250/NexusForce/blob/dev/.clang-format) 包含多项风格定制。
 > 每一项均针对底层系统编程的固有需求，遵循"默认严格，按需放开"原则。
 
 ---
@@ -84,12 +126,19 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 | 组件                       | 遵循标准                                                                                                                                   | 说明                                                                                                                                                                |
 |----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **AES-256 加密**           | [NIST FIPS 197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf), [ISO/IEC 18033-3](https://www.iso.org/standard/54531.html) | 高级加密标准，支持 ECB/CBC/GCM 模式（[NIST SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final) / [SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final)） |
+| **AES-128/192/256-GCM**    | [NIST FIPS 197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf), [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) | 面向 TLS 记录的 AEAD；x86_64 使用 AES-NI + PCLMUL，aarch64 使用 ARMv8 Crypto Extensions，其余架构使用常数时间标量实现 |
 | **ChaCha20-Poly1305 AEAD** | [IETF RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html)                                                                               | ChaCha20 流密码 + Poly1305 认证器，AEAD 认证加密，支持关联数据（AAD）                                                                                               |
 | **SHA-256 哈希**           | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)          | 安全哈希算法（SHA-2 家族），256 位输出                                                                                                                              |
+| **SHA-384 哈希**           | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)          | 安全哈希算法（SHA-2 家族），384 位输出，供 TLS 1.2/1.3 套件使用                                                                                                     |
 | **SHA-512 哈希**           | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), [RFC 6234](https://www.rfc-editor.org/rfc/rfc6234)          | 安全哈希算法（SHA-2 家族），512 位输出，面向 64 位平台                                                                                                              |
 | **BLAKE2b / BLAKE2s**      | [IETF RFC 7693](https://www.rfc-editor.org/rfc/rfc7693.html)                                                                               | 可变长度输出（1-64 / 1-32 字节），支持密钥化，12 / 10 轮                                                                                                            |
 | **BLAKE3**                 | [BLAKE3 规范](https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf)                                                          | Merkle 树哈希、可扩展输出、密钥化与密钥派生模式，AVX2 八路并行压缩                                                                                                 |
-| **HKDF**                   | [IETF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)                                                                               | 基于 HMAC-SHA256 / SHA-512 的提取-扩展密钥派生                                                                                                                      |
+| **HKDF**                   | [IETF RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)                                                                               | 基于 HMAC-SHA256 / SHA-384 / SHA-512 的提取-扩展密钥派生                                                                                                            |
+| **RSA**                    | [IETF RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html)                                                                               | RSASSA-PKCS1-v1_5 / RSASSA-PSS 签名验签、CRT 加速与 RSA blinding、PKCS#1 / PKCS#8 解析、Miller-Rabin 密钥生成                                                       |
+| **ECDSA / ECDH**           | [SEC 2](https://www.secg.org/sec2-v2.pdf), [IETF RFC 6979](https://www.rfc-editor.org/rfc/rfc6979.html)                                    | P-256 / P-384 / P-521、RFC 6979 确定性 ECDSA、ECDH 共享密钥与压缩点解析                                                                                              |
+| **Ed25519 / X25519**       | [IETF RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html), [IETF RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)                 | 爱德华兹曲线签名与蒙哥马利曲线密钥交换                                                                                                                              |
+| **X.509**                  | [IETF RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), [IETF RFC 6125](https://www.rfc-editor.org/rfc/rfc6125.html)                 | 证书解析、SAN/CN 主机名校验、证书链验证与系统根证书                                                                                                                 |
+| **ASN.1 DER / PEM**        | [ITU-T X.690](https://www.itu.int/rec/T-REC-X.690), [IETF RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)                           | 严格 DER 读写（context 标签、深度/长度上限）与 PEM 编解码                                                                                                           |
 | **bcrypt**                 | [Provos & Mazières (1999)](https://www.usenix.org/legacy/events/usenix99/provos/provos_html/)                                              | 自适应口令哈希，`$2b$` 格式，cost 4-31，常数时间校验                                                                                                                |
 | **SHA-1 哈希**             | [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) (历史兼容)                                                   | ⚠️ 已标注安全警告（[SHAttered](https://shattered.io/) 碰撞攻击）                                                                                                    |
 | **MD5 哈希**               | [RFC 1321](https://www.rfc-editor.org/rfc/rfc1321) (历史兼容)                                                                              | ⚠️ 已标注安全警告，仅用于非安全校验场景                                                                                                                             |
@@ -140,14 +189,15 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 ## 🚀 特性
 
 ### 🔄 并发与异步 (Async)
-- **`thread_pool`** - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 [线程池性能测试记录](benchmark/async/thread_pool/PERFORMANCE.md)
+- **`thread_pool`** - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 [线程池性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/async/thread_pool/PERFORMANCE.md)
 - **`reactor`** - 异步 I/O 执行上下文，支持 readiness/completion 双后端，统一事件循环、定时器与取消模型
 - **`cancellation_slot`** - 可中断的协程 I/O
 - **`heap_timer`** - 最小堆定时器
 - **`stream`** - 完成契约接口，每次 `async_read_some` / `async_write_some` 恰好一次完成，`read_into` 支持注册缓冲零拷贝读
-- **`async_read()` / `async_write()`** - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 `byte_queue` 重载
+- **`async_read()` / `async_write()`** - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 `dynamic_buffer` 重载
 - **`thread_pool_executor`** - 将 `thread_pool::submit_task()` 适配为标准 executor 接口
 - **`generator`/`task`** - 协程原语和任务生成器
+- **`fiber`** - 有栈协程原语 `context` / `virtual_stack_allocator` / `task`
 - **`connection`/`signal`/`signal_base`** - 观察者模式的信号槽，`signal_base` 提供类型擦除基类支持反射驱动的动态连接
 - **`call_once`** - 基于FUTEX的多线程单次调用实现
 - **异步取消** - `cancellation_source`/`cancellation_signal`/`cancellation_slot`/`cancellation_state`，取消沿任务链自动继承
@@ -159,29 +209,35 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 
 ### 📦 容器 (Container)
 - **标准容器** - `array`/`vector`/`list`/`deque`/`map`/`set`/`unordered_map`/`unordered_set`/`sparse_map`/`sparse_set`/`flat_unordered_map`/`flat_unordered_set` 等
-- **`rb_tree`** - 自平衡二叉搜索树实现
+- **`rb_tree`** - 自平衡二叉搜索树，性能测试详见 [红黑树性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/container/rb_tree/PERFORMANCE.md)
 - **`hashtable`** - 链地址法哈希表
-- **`flat_hashtable`** - SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测
+- **`flat_hashtable`** - 高性能 SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测，性能测试详见 [平坦哈希表性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/container/hashtable/PERFORMANCE.md)
 - **`bloom_filter`** - 概率性数据结构
 - **`lru_cache`/`ttl_cache`** - 基于最近最少使用/过期时间的缓存策略
-- **`byte_queue`** - 可增长字节队列，偏移消费、commit 校验与 `max_size`
+- **`buffer_chain`** - 零拷贝链式缓冲区，支持 writev 聚合输出
 - **`sparse_vector`** - 基于排序扁平数组的关联容器，O(log n) 二分查找，O(1) 缓存友好迭代
 - **`bitmap`/`bitset`** - 高效位操作容器
 
 ### 🔐 加密与安全 (Encrypt)
 - **`AES256`** - 高级加密标准实现
+- **`AES_GCM`** - AES-128/192/256-GCM，x86_64 AES-NI/PCLMUL、aarch64 ARMv8 Crypto Extensions 与常数时间标量路径
 - **`ChaCha20Poly1305`** - ChaCha20-Poly1305 AEAD 认证加密，支持 AAD
+- **`RSA`** - PKCS#1 v1.5 / PSS 签名，CRT + blinding，密钥生成
+- **`EC`** - P-256/384/521 ECDSA（RFC 6979）与 ECDH
+- **`Ed25519`/`X25519`** - 爱德华兹签名与蒙哥马利密钥交换
+- **`X509`** - 证书解析、主机名匹配与证书链验证
+- **`Bigint`** - 常数时间 Montgomery 模运算
 
 ### 🧮 哈希 (Hash)
 - **`hash`/`hash_combine`** - 面向容器的哈希函数对象、组合工具与可哈希性 traits
 - **`FNV-1a`/`DJB2`/`MurmurHash3`/`XXH32`/`XXH64`/`XXH3`/`wyhash`/`CityHash64`** - 非加密哈希算法
-- **`SHA1`/`SHA256`/`SHA512`** - 密码学摘要
+- **`SHA1`/`SHA256`/`SHA384`/`SHA512`** - 密码学摘要
 - **`BLAKE2b`/`BLAKE2s`** - RFC 7693 BLAKE2，可变长度输出与密钥化哈希
 - **`BLAKE3`** - Merkle 树哈希，支持 XOF、密钥化与密钥派生；AVX2 八路分块压缩
 - **`MD5`** - 消息摘要算法（历史兼容，仅限非安全场景）
 
 ### 🔑 密钥派生 (KDF)
-- **`HKDF`/`HKDF_SHA512`** - RFC 5869 提取-扩展密钥派生
+- **`HKDF`/`HKDF_SHA384`/`HKDF_SHA512`** - RFC 5869 提取-扩展密钥派生
 - **`bcrypt`** - 自适应口令哈希，`$2b$` 输出与常数时间校验
 
 ### 🔤 编码 (Encoding)
@@ -196,9 +252,17 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **配置文件解析** - JSON/TOML/YAML/INI/ENV 值系统、格式解析与流式构建
 - **`temp_file`** - 安全的临时文件管理
 
-### 🌐 网络库 (Network)
+### 🌐 高性能网络库 (Network)
+
+HTTP/1.1 530.1k QPS、HTTP/2 1.018M QPS / 3.89 GiB/s、64 KiB 大响应 7.39 GiB/s、
+WebSocket 流水线 910k messages/s、gRPC 流式 918k messages/s、TLS 1.3 keep-alive 338.0k QPS、
+反向代理 158k–175k QPS、同进程 direct-backend 达直连 99.3%。
+覆盖 HTTP/1.1、HTTP/2、WebSocket、gRPC、TLS 与反向代理六类真实协议路径的端到端实测。
+
+HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/network/http/PERFORMANCE.md)
+
 - **HTTP/1.1 服务器** - 完整协议实现：`http_server` / `http_router` / `http_filter` 中间件链
-- **HTTP/2 支持** - 帧层与 HPACK 头部压缩（RFC 7540/7541），9 种帧类型，流状态机，流量控制，TLS+ALPN 协商
+- **HTTP/2 支持** - 帧层与 HPACK 头部压缩（RFC 7540/7541），10 种帧类型，流状态机，流量控制，TLS+ALPN 协商
 - **Radix Tree 路由** - 基于压缩前缀树的 O(k) 路由匹配，支持静态路径、:param 参数、* 通配符、正则回退
 - **HTTP 高级特性** - Range 请求（206 单/多范围）、gzip/deflate 响应压缩、Chunked 分块传输、CONNECT 隧道
 - **`multipart_parser` / `chunked_reader`** - 多部分表单解析与分块传输读取
@@ -207,12 +271,11 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **WebSocket** - RFC 6455/7692 全双工通信 `websocket_session` / `websocket_server`，事件驱动零线程模式
 - **WebSocket 压缩** - permessage-deflate（RFC 7692），窗口比特位协商与上下文接管控制
 - **HTTP 客户端** - `http_client` scheme 感知模式（https 自动 SSL），请求/响应处理，连接复用 + 重试退避
-- **TCP/UDP 套接字** - 高性能网络通信 `tcp_socket` / `udp_socket`，提供无上下文参数的协程操作（`async_connect` / `async_read_some` / `async_write_some` / `async_receive_from` / `async_send_to`）
+- **TCP/UDP 套接字** - 高性能网络通信 `tcp_socket` / `udp_socket`，提供无上下文参数的协程操作
 - **SSL/TLS** - 加密网络传输 `ssl_context` / `ssl_stream`，SNI 多证书管理 `sni_manager`，ALPN 协议协商
 - **`dns_resolver`** - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API
 - **`reactor`** - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型
 - **`async_filter`** - 异步 pre/post 过滤链框架
-- **`byte_reader`** - 无拷贝字节级协议解析游标，带边界检查与位级缓冲
 - **`load_balancer`** - 连接池 + 轮询负载均衡
 - **FTP** - FTP 服务器与客户端
 - **ICMP/SMTP** - ICMP 和 SMTP 协议操作
@@ -241,10 +304,8 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 ### 🔤 字符串处理 (String)
 - **正则表达式** - 正则匹配 `regex`/`match_result`/`regex_iterator`/`regex_token_iterator`
 - **Unicode 支持** - UTF 转换系统、码点操作类 `codepoint`、UTF-8 码点迭代器 `utf8_iterator` / `utf8_view`
-- **`formatter`/`format`** - 类型安全的格式化输出，支持位置参数 `{0}` `{1}` 和命名参数 `format_named()`
+- **`formatter`/`format`** - 高性能的类型安全格式化输出，支持位置参数 `{0}` `{1}` 和命名参数 `format_named()`，性能测试详见 [格式化性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/string/format/PERFORMANCE.md)
 - **`string_view`** - 大量使用字符串视图优化操作
-- **数值转换** - 可扩展的字符串与数值互转体系
-- **Boyer-Moore-Horspool** - 窄字符子串搜索加速
 
 ### ⚙️ 系统接口 (System)
 - **`process`** - 进程创建与控制
@@ -259,7 +320,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **`environment`** - 环境变量操作
 - **`system_signal_manager`** - 系统信号控制
 - **`system_event`** - 系统事件管理
-- **`linux_io_queue`** - Linux 原生异步 I/O 提交/完成队列
+- **`io_queue`** - Linux 异步 I/O 队列
 
 ### ⏰ 时间处理 (Time)
 - **`steady_clock` / `system_clock`** - 多种时钟源高精度时钟
@@ -292,9 +353,17 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **JSON 序列化器** - 反射驱动的对象↔JSON 序列化与反序列化，递归处理嵌套类型与容器
 - **二进制序列化器** - 大端格式（Magic "NEBF" + 类型表 + 数据段），属性注解控制序列化行为
 - **类型识别** - 基于 type_name 特化 + 编译器函数签名的 hash-based type_id，非侵入式类型注册
-- **反射宏** - `NEFORCE_REFLECT_OBJ` / `PROP` / `FUNC` / `SIGNAL` / `ENUM` / `ENUM_VAL` 类体内标记，供 NexusRsvp 扫描器识别
+- **反射宏** - `NEFORCE_REFLECT_OBJ` / `NEFORCE_REFLECT_PROP` / `NEFORCE_REFLECT_PROP_ATTR` / `NEFORCE_REFLECT_FUNC` / `NEFORCE_REFLECT_SIGNAL` / `NEFORCE_REFLECT_ENUM` / `NEFORCE_REFLECT_ENUM_VAL` 类体内标记，供 NexusRsvp 扫描器识别
 
-### 🖥️ 终端UI框架 (TUI)
+### 🖥️ 高性能终端UI框架 (TUI)
+
+40 行全帧渲染 ASCII 3.6 µs / CJK 12.6 µs / 富文本 19.3 µs（240×40），
+帧差量空闲 5.3 µs、单行变化仅多 0.1–0.14 µs，布局命中 60 ns、单点脏 65 ns，
+virtual_list 每可见行 0.42 µs 且与数据量无关，
+最重组合约 0.047 ms/帧，相对 60 fps 有约 350 倍余量。
+
+TUI 渲染性能测试详见 [TUI 性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/tui/PERFORMANCE.md)
+
 - **`application`** - 应用入口，Builder 模式配置（主题/FPS/标题），驱动事件循环与动画计时器
 - **`reconciler`** - 声明式渲染引擎，Cell 级终端帧差分与增量 ANSI 输出，焦点链遍历，鼠标命中测试与滚动条交互
 - **`screen`** - 终端帧缓冲，逐 Cell 差分生成最小 ANSI 转义序列
@@ -333,7 +402,8 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **构造/析构工具** - 对象生命周期管理
 - **`trace_allocator` ** - 调试用内存监控
 - **`standard_allocator`** - 基于编译器特性的策略特化分配器
-- **`memory_pool` / `pool_allocator`** - 高性能内存池：零块头 span + 尺寸类 + 线程本地缓存，大对象直接映射操作系统内存，性能测试详见 [内存池性能测试记录](benchmark/memory/PERFORMANCE.md)
+- **`memory_pool` / `pool_allocator`** - 高性能内存池：零块头 span + 尺寸类 + 线程本地缓存，大对象直接映射操作系统内存，性能测试详见 [内存池性能测试记录](https://github.com/aurora250/NexusForce/blob/dev/benchmark/memory/PERFORMANCE.md)
+- **`byte_reader` / `byte_writer`** - 对称的字节读写，带边界检查、端序转换、字节视图与位级缓冲
 
 #### 分配器模型
 
@@ -354,6 +424,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **终止处理** - 多状态程序终止方式与对应回调
 - **异常/错误码系统** - 自定义的异常与错误码体系
 - **断点处理** - 调试断点触发与处理
+- **崩溃转储** - `crash_dump` 崩溃捕获：Windows 写 minidump（`.dmp`），Linux / FreeBSD x86-64 与 AArch64 写 ELF core（`.core`）
 
 ### 📐 算法库 (Algorithm)
 - **标准算法** - 基于迭代器系统的范围迭代算法
@@ -361,7 +432,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **数值算法** - 数值计算与累加
 - **堆算法** - 堆操作与优先级队列
 - **范围操作** - ranges 支持
-- **链式查询** - 惰性链式算子
+- **链式查询 (C++20)** - 由 `ranges::from(container)` 构造 LINQ / Stream 风格惰性链，例如 `ranges::from(container).filter(...).transform(...).take(...).to_vector()`，示例见 [链式查询示例](https://github.com/aurora250/NexusForce/blob/dev/examples/iterator/query_example.cpp)
 - **哈希算法** - 多种哈希函数实现
 
 ### 📊 数学库 (Math)
@@ -370,6 +441,8 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 - **随机数生成** - LC、梅森旋转、PCG、异或移位旋转、位宽适配与硬件噪声算法
 - **随机数分布** - 均匀、伯努利、正态、指数、对数均匀与泊松分布，引擎符合标准库 UniformRandomBitGenerator 概念
 - **128位数学计算** - 128位有符号/无符号数值操作 `int128_t` / `uint128_t`
+
+> AI Agent 请阅读 [AI Agent 文档](https://github.com/aurora250/NexusForce/blob/dev/docs/ai/README.md) 获取快速索引并分析 NexusForce 组件的方案
 
 ---
 
@@ -382,6 +455,9 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 ## ⚖️ 协议
 
 本项目基于 [MIT 开源协议](https://github.com/aurora250/NexusForce/blob/dev/LICENSE) 发布。
+
+本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 [THIRD_PARTY_NOTICES](https://github.com/aurora250/NexusForce/blob/dev/THIRD_PARTY_NOTICES.md)。
+分发二进制形式时请随附该文件：MIT 协议本身不覆盖移植代码与链接库的署名要求。
 
 ---
 

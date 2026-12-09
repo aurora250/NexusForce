@@ -45,15 +45,20 @@ foreach(SOURCE_FILE ${TIDY_SOURCES})
 
     add_custom_command(
             OUTPUT "${STAMP_FILE}"
-            COMMAND ${CLANG_TIDY_EXECUTABLE}
-            "--config-file=${CMAKE_CURRENT_SOURCE_DIR}/.clang-tidy"
-            "--extra-arg=-w"
-            "-p" "${CMAKE_BINARY_DIR}"
-            "${SOURCE_FILE}"
-            COMMAND ${CMAKE_COMMAND} -E touch "${STAMP_FILE}"
+            COMMAND ${CMAKE_COMMAND}
+                "-DCLANG_TIDY_EXECUTABLE=${CLANG_TIDY_EXECUTABLE}"
+                "-DSOURCE_FILE=${SOURCE_FILE}"
+                "-DSTAMP_FILE=${STAMP_FILE}"
+                "-DBINARY_DIR=${CMAKE_BINARY_DIR}"
+                "-DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+                "-DCLANG_TIDY_CONFIG=${CMAKE_CURRENT_SOURCE_DIR}/.clang-tidy"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/NexusForceClangTidyImpl.cmake"
             COMMENT "clang-tidy: ${SOURCE_FILE}"
             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-            DEPENDS "${SOURCE_FILE}"
+            DEPENDS
+                "${SOURCE_FILE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/cmake/NexusForceClangTidyImpl.cmake"
+                "${CMAKE_CURRENT_SOURCE_DIR}/.clang-tidy"
             VERBATIM
     )
 endforeach()

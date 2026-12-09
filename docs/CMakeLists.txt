@@ -47,7 +47,21 @@ add_custom_target(doc
 set_target_properties(doc PROPERTIES FOLDER "utils")
 
 find_package(Python3 QUIET COMPONENTS Interpreter)
+
 if(Python3_FOUND)
+    add_custom_target(update-mainpage
+            COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_SOURCE_DIR}/scripts/update_mainpage.py
+                --readme ${CMAKE_SOURCE_DIR}/README.CN.md
+                --output ${CMAKE_SOURCE_DIR}/docs/MAINPAGE.md
+            DEPENDS
+                ${CMAKE_SOURCE_DIR}/README.CN.md
+                ${CMAKE_SOURCE_DIR}/scripts/update_mainpage.py
+            COMMENT "Updating docs/MAINPAGE.md from README.CN.md"
+            VERBATIM)
+    add_dependencies(doc update-mainpage)
+    set_target_properties(update-mainpage PROPERTIES FOLDER "utils")
+
     add_custom_command(TARGET doc POST_BUILD
         COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/scripts/generate_api_index.py
@@ -56,7 +70,7 @@ if(Python3_FOUND)
         COMMENT "Generating AI agent API index (JSONL)"
     )
 else()
-    message(WARNING "Python3 not found — AI agent API index will not be generated")
+    message(WARNING "Python3 not found — AI agent API index and docs/MAINPAGE.md will not be generated")
 endif()
 
 add_custom_target(doc-clean

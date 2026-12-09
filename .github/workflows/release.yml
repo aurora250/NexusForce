@@ -49,12 +49,17 @@ jobs:
       - name: Extract changelog section
         run: |
           VERSION="${{ steps.meta.outputs.version }}"
-          awk -v ver="$VERSION" '
-            BEGIN { found = 0; pattern = "## [" ver "]" }
-            index($0, pattern) == 1 { found = 1 }
-            found && /^## \[/ && index($0, pattern) != 1 { exit }
-            found { print }
-          ' CHANGELOG.md > /tmp/release_body.md
+          SECTION="docs/changelog/v${VERSION}.md"
+          if [ -f "$SECTION" ]; then
+            cp "$SECTION" /tmp/release_body.md
+          else
+            awk -v ver="$VERSION" '
+              BEGIN { found = 0; pattern = "## [" ver "]" }
+              index($0, pattern) == 1 { found = 1 }
+              found && /^## \[/ && index($0, pattern) != 1 { exit }
+              found { print }
+            ' CHANGELOG.md > /tmp/release_body.md
+          fi
 
           if [ ! -s /tmp/release_body.md ]; then
             echo "::error::No changelog section found for version $VERSION"

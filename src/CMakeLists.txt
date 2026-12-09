@@ -370,20 +370,14 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(ri
             PROPERTIES COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:-O1>")
 endif()
 
-# clang-cl 19 crashes in LLVM's jump-threading pass on the resume function of a
-# coroutine in this translation unit. /O1 does not run that pass; keep /Od for Debug.
-if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC")
+# clang-cl 19 在 jump-threading 遍上对 TCP 客户端的协程 resume 崩溃
+if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
     set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_client.cpp
-            PROPERTIES COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:/O1>")
+            PROPERTIES COMPILE_OPTIONS "$<$<CONFIG:Debug>:/Od>$<$<NOT:$<CONFIG:Debug>>:/O1>")
 endif()
 
 # 按模块拆分源文件
 set(NEXUSFORCE_MODULES core logging db compress network plugin tui)
-
-# clang-cl 19 在 jump-threading 遍上对 TCP 客户端的协程 resume 崩溃，该文件单独关闭优化
-if(MSVC AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_client.cpp PROPERTIES COMPILE_OPTIONS "/Od")
-endif()
 
 set(NEXUSFORCE_SHARED_OBJECT_TARGETS "")
 set(NEXUSFORCE_STATIC_OBJECT_TARGETS "")

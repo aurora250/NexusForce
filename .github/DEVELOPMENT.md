@@ -343,7 +343,7 @@ endif()
 安全漏洞报告：
 1. 通过 GitHub Security Advisory 报告
 2. 报告者获得 90 天协调披露窗口
-3. 修复版本发布后，在 CHANGELOG 中标注 CVE
+3. 修复版本发布后，在对应版本记录（`docs/changelog/vX.Y.Z.md`）中标注 CVE
 4. 致谢报告者
 
 ---
