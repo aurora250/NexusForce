@@ -132,7 +132,7 @@ private:
 
     struct cookie_store {
         flat_unordered_map<string, cookie_state> entries; ///< 上游键到 Cookie 状态
-        mutex mutex;                                      ///< 保护 Cookie 状态
+        mutex mtx;                                        ///< 保护 Cookie 状态
     };
 
     config config_;                             ///< 客户端配置

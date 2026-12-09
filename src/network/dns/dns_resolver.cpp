@@ -3450,7 +3450,7 @@ vector<dns_edns_option> dns_resolver::effective_edns_options(const string& key) 
     }
 
     const auto store = cookies_;
-    lock<mutex> lk(store->mutex);
+    lock<mutex> lk(store->mtx);
     auto& state = store->entries[key];
     const auto now = steady_clock::now();
     if (state.client_cookie.size() != 8 || state.created.since_epoch().count() == 0 ||
@@ -3477,7 +3477,7 @@ void dns_resolver::reset_server_cookie(const string& key) {
         return;
     }
     const auto store = cookies_;
-    lock<mutex> lk(store->mutex);
+    lock<mutex> lk(store->mtx);
     const auto entry = store->entries.find(key);
     if (entry != store->entries.end()) {
         entry->second.server_cookie.clear();
@@ -3512,7 +3512,7 @@ void dns_resolver::update_cookie(const string& key, const dns_query_result& resu
         return;
     }
     const auto store = cookies_;
-    lock<mutex> lk(store->mutex);
+    lock<mutex> lk(store->mtx);
     const auto entry = store->entries.find(key);
     if (entry == store->entries.end() || entry->second.client_cookie.size() != 8) {
         return;

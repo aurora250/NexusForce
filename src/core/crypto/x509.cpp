@@ -385,13 +385,13 @@ bool x509_cert::parse_extension(const asn1_element& extension, x509_cert::impl* 
                         if (i != 0) {
                             address.push_back('.');
                         }
-                        unsigned value = name.value[i];
+                        unsigned octet = name.value[i];
                         char digits_buffer[4];
                         size_t digit_count = 0;
                         do {
-                            digits_buffer[digit_count++] = static_cast<char>('0' + value % 10);
-                            value /= 10;
-                        } while (value != 0);
+                            digits_buffer[digit_count++] = static_cast<char>('0' + octet % 10);
+                            octet /= 10;
+                        } while (octet != 0);
                         while (digit_count > 0) {
                             address.push_back(digits_buffer[--digit_count]);
                         }

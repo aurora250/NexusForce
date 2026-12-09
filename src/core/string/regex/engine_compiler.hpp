@@ -1105,9 +1105,7 @@ private:
         }
 
         if (first < 0x80U && last >= 0x80U) {
-            const uint32_t end = last < 0x7FU ? last : 0x7FU;
-
-            for (uint32_t value = first; value <= end; ++value) {
+            for (uint32_t value = first; value <= 0x7FU; ++value) {
                 set.set(value);
             }
         }
