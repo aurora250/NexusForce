@@ -1,5 +1,7 @@
 #include <NeForce/network/http/http3/qpack.hpp>
 #include <gtest/gtest.h>
+#include <helper/bytes.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
 
@@ -22,26 +24,6 @@ namespace {
         byte_vector output;
         append_text(output, text);
         return output;
-    }
-
-    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector output = lhs;
-        for (const auto value: rhs) {
-            output.push_back(value);
-        }
-        return output;
-    }
-
-    bool same_bytes(const byte_vector& lhs, const byte_vector& rhs) {
-        if (lhs.size() != rhs.size()) {
-            return false;
-        }
-        for (size_t i = 0; i < lhs.size(); ++i) {
-            if (lhs[i] != rhs[i]) {
-                return false;
-            }
-        }
-        return true;
     }
 
     qpack_field make_field(const char* name, const char* value, bool never_index = false) {

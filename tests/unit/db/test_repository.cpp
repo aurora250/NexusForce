@@ -3,67 +3,13 @@
 #include <NeForce/core/reflect/registry.hpp>
 #include <NeForce/db/repository.hpp>
 #include <gtest/gtest.h>
+#include <helper/db.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::reflect;
 
 namespace {
-    struct DbTestUser {
-        int id = 0;
-        string name;
-        string email;
-        int age = 0;
-        bool active = true;
-    };
-
-    once_flag g_db_test_init;
-
-    void ensure_db_test_registered() {
-        call_once(g_db_test_init, [] {
-            reflect::reflect<DbTestUser>("DbTestUser")
-                    .table_name("tbl_users")
-                    .property("id", &DbTestUser::id, PROP_PRIMARY_KEY | PROP_AUTO_INC)
-                    .property("name", &DbTestUser::name, PROP_REQUIRED)
-                    .property("email", &DbTestUser::email, PROP_UNIQUE)
-                    .property("age", &DbTestUser::age)
-                    .property("active", &DbTestUser::active)
-                    .constructor();
-            NEFORCE_REFLECT_RESOLVE_BASES();
-        });
-    }
-
-    struct DbTestProduct {
-        int64_t product_id = 0;
-        string title;
-        double price = 0.0;
-    };
-
-    once_flag g_db_product_init;
-
-    void ensure_db_product_registered() {
-        call_once(g_db_product_init, [] {
-            reflect::reflect<DbTestProduct>("DbTestProduct")
-                    .property("product_id", &DbTestProduct::product_id, PROP_PRIMARY_KEY)
-                    .property("title", &DbTestProduct::title)
-                    .property("price", &DbTestProduct::price)
-                    .constructor();
-            NEFORCE_REFLECT_RESOLVE_BASES();
-        });
-    }
-
-    struct DbTestNoPk {
-        string data;
-    };
-
-    once_flag g_db_nopk_init;
-
-    void ensure_db_nopk_registered() {
-        call_once(g_db_nopk_init, [] {
-            reflect::reflect<DbTestNoPk>("DbTestNoPk").property("data", &DbTestNoPk::data).constructor();
-            NEFORCE_REFLECT_RESOLVE_BASES();
-        });
-    }
-
-    class MockTbConnect : public idb_tb_connect {
+    class mock_tb_connect : public idb_tb_connect {
     public:
         vector<string> sql_history;
         vector<string> results;
@@ -93,8 +39,8 @@ namespace {
         string_view get_error() const override { return ""; }
         uint32_t get_errno() const override { return 0; }
         bool update(const string& sql) const override {
-            const_cast<MockTbConnect*>(this)->sql_history.push_back(sql);
-            return const_cast<MockTbConnect*>(this)->update_result;
+            const_cast<mock_tb_connect*>(this)->sql_history.push_back(sql);
+            return const_cast<mock_tb_connect*>(this)->update_result;
         }
         bool begin() override { return true; }
         bool commit() override { return true; }
@@ -104,14 +50,14 @@ namespace {
         void* native_handle() noexcept override { return nullptr; }
 
         unique_ptr<idb_tb_result> query(const string& sql) const override {
-            const_cast<MockTbConnect*>(this)->sql_history.push_back(sql);
+            const_cast<mock_tb_connect*>(this)->sql_history.push_back(sql);
             return nullptr;
         }
         unique_ptr<idb_prepared_statement> prepare_statement(const string&) const override { return nullptr; }
         size_t batch_insert(const string&, const vector<string>&, const vector<vector<string>>&) override { return 0; }
         bool table_exists(const string& table) const override {
-            const_cast<MockTbConnect*>(this)->sql_history.push_back(table);
-            return const_cast<MockTbConnect*>(this)->table_exists_result;
+            const_cast<mock_tb_connect*>(this)->sql_history.push_back(table);
+            return const_cast<mock_tb_connect*>(this)->table_exists_result;
         }
     };
 } // namespace
@@ -119,8 +65,8 @@ namespace {
 
 class RepositoryTest : public ::testing::Test {
 protected:
-    MockTbConnect conn;
-    repository<DbTestUser, MockTbConnect> repo{conn};
+    mock_tb_connect conn;
+    repository<db_test_user, mock_tb_connect> repo{conn};
 
     void SetUp() override {
         ensure_db_test_registered();
@@ -165,7 +111,7 @@ TEST_F(RepositoryTest, DropTableReturnsFalseOnFailure) {
 }
 
 TEST_F(RepositoryTest, InsertGeneratesSqlWithLiterals) {
-    DbTestUser user;
+    db_test_user user;
     user.id = 0;
     user.name = "Alice";
     user.email = "alice@test.com";
@@ -182,7 +128,7 @@ TEST_F(RepositoryTest, InsertGeneratesSqlWithLiterals) {
 }
 
 TEST_F(RepositoryTest, InsertReturnsFalseOnFailure) {
-    DbTestUser user;
+    db_test_user user;
     user.name = "Bob";
     user.email = "bob@test.com";
     user.age = 25;
@@ -191,7 +137,7 @@ TEST_F(RepositoryTest, InsertReturnsFalseOnFailure) {
 }
 
 TEST_F(RepositoryTest, UpdateGeneratesSqlWithLiterals) {
-    DbTestUser user;
+    db_test_user user;
     user.id = 42;
     user.name = "Updated";
     user.email = "updated@test.com";
@@ -206,7 +152,7 @@ TEST_F(RepositoryTest, UpdateGeneratesSqlWithLiterals) {
 }
 
 TEST_F(RepositoryTest, UpdateReturnsFalseOnFailure) {
-    DbTestUser user;
+    db_test_user user;
     user.id = 1;
     user.name = "X";
     user.email = "x@x.com";
@@ -216,7 +162,7 @@ TEST_F(RepositoryTest, UpdateReturnsFalseOnFailure) {
 }
 
 TEST_F(RepositoryTest, RemoveGeneratesSqlWithPkLiteral) {
-    DbTestUser user;
+    db_test_user user;
     user.id = 99;
 
     EXPECT_TRUE(repo.remove(user));
@@ -226,7 +172,7 @@ TEST_F(RepositoryTest, RemoveGeneratesSqlWithPkLiteral) {
 }
 
 TEST_F(RepositoryTest, RemoveReturnsFalseOnFailure) {
-    DbTestUser user;
+    db_test_user user;
     user.id = 1;
     conn.update_result = false;
     EXPECT_FALSE(repo.remove(user));
@@ -281,8 +227,8 @@ TEST_F(RepositoryTest, TableExistsReturnsFalse) {
 
 class RepositoryProductTest : public ::testing::Test {
 protected:
-    MockTbConnect conn;
-    repository<DbTestProduct, MockTbConnect> repo{conn};
+    mock_tb_connect conn;
+    repository<db_test_product, mock_tb_connect> repo{conn};
 
     void SetUp() override {
         ensure_db_product_registered();
@@ -291,7 +237,7 @@ protected:
 };
 
 TEST_F(RepositoryProductTest, InsertWithInt64Pk) {
-    DbTestProduct prod;
+    db_test_product prod;
     prod.product_id = 0;
     prod.title = "Widget";
     prod.price = 9.99;
@@ -304,7 +250,7 @@ TEST_F(RepositoryProductTest, InsertWithInt64Pk) {
 }
 
 TEST_F(RepositoryProductTest, UpdateWithInt64Pk) {
-    DbTestProduct prod;
+    db_test_product prod;
     prod.product_id = 100;
     prod.title = "Gadget";
     prod.price = 19.95;
@@ -315,7 +261,7 @@ TEST_F(RepositoryProductTest, UpdateWithInt64Pk) {
 }
 
 TEST_F(RepositoryProductTest, RemoveWithInt64Pk) {
-    DbTestProduct prod;
+    db_test_product prod;
     prod.product_id = 200;
 
     EXPECT_TRUE(repo.remove(prod));

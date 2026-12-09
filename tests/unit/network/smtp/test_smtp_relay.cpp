@@ -1,51 +1,27 @@
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/smtp/smtp_relay.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
+#include <helper/smtp.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;
 
 namespace {
-    string make_temp_path() {
-        static atomic<uint64_t> sequence{0};
-        string result = filesystem::temp_directory().str();
-        result += path::preferred_separator;
-        result += "nexusforce-smtp-test-";
-        result += to_string(static_cast<int64_t>(system_clock::now().since_epoch().count()));
-        result += "-";
-        result += to_string(static_cast<int64_t>(++sequence));
-        return result;
-    }
-
-    smtp_message make_test_message() {
-        smtp_message message;
-        message.from = "alice@example.com";
-        message.to = {"bob@example.org", "carol@example.net"};
-        message.cc = {"dave@example.org"};
-        message.bcc = {"eve@example.net"};
-        message.subject = "Hello from NeForce";
-        message.body = "line one\r\nline two\n\n.dot line\r\n.\r\nend";
-        message.is_html = true;
-        message.extra_headers["X-Custom"] = "value%with\ttab";
-        message.extra_headers["X-Newline"] = "line1\nline2";
-        return message;
-    }
-
     void put_u16(byte_vector& out, const uint16_t value) {
-        const uint16_t encoded = endian::host_to_network(value);
-        out.insert(out.end(), reinterpret_cast<const byte_t*>(&encoded), reinterpret_cast<const byte_t*>(&encoded) + 2);
+        byte_writer writer(out);
+        writer.write_be16(value);
     }
 
     void put_u32(byte_vector& out, const uint32_t value) {
-        const uint32_t encoded = endian::host_to_network(value);
-        out.insert(out.end(), reinterpret_cast<const byte_t*>(&encoded), reinterpret_cast<const byte_t*>(&encoded) + 4);
+        byte_writer writer(out);
+        writer.write_be32(value);
     }
 
-    uint16_t read_u16(const byte_vector& data, const size_t offset) {
-        return static_cast<uint16_t>((static_cast<uint16_t>(data[offset]) << 8) | data[offset + 1]);
-    }
+    uint16_t read_u16(const byte_vector& data, const size_t offset) { return endian::read_be16(data.data() + offset); }
 
     byte_vector encode_name(const string_view name) {
         byte_vector encoded;
@@ -791,7 +767,6 @@ TEST(SmtpRelayTls, TlsModeBuildsContext) {
     smtp_relay relay(cfg);
     EXPECT_EQ(relay.get_config().mode, tls_mode::starttls);
 }
-
 
 TEST_F(SmtpRelayTest, SmarthostPlainAuthIsPerformed) {
     smtp_relay::config cfg = relay_config();

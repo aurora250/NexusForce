@@ -2,29 +2,9 @@
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <gtest/gtest.h>
+#include <helper/algorithm.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    struct move_only {
-        int value;
-        explicit move_only(int v = 0) :
-        value(v) {}
-        move_only(const move_only&) = delete;
-        move_only& operator=(const move_only&) = delete;
-        move_only(move_only&& other) noexcept :
-        value(other.value) {
-            other.value = -1;
-        }
-        move_only& operator=(move_only&& other) noexcept {
-            value = other.value;
-            other.value = -1;
-            return *this;
-        }
-        bool operator==(const move_only& other) const { return value == other.value; }
-        bool operator!=(const move_only& other) const { return value != other.value; }
-    };
-} // namespace
-
 
 TEST(RotateTest, BidirectionalList) {
     list<int> l{1, 3, 5, 2, 4, 6};
@@ -32,7 +12,6 @@ TEST(RotateTest, BidirectionalList) {
     rotate(l.begin(), mid, l.end());
     EXPECT_EQ(l, (list<int>{2, 4, 6, 1, 3, 5}));
 }
-
 
 TEST(CopyTest, BasicCopy) {
     vector<int> src = {1, 2, 3, 4, 5};

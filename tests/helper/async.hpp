@@ -5,9 +5,7 @@
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/optional.hpp>
-
 namespace test {
-
     using namespace neforce;
 
     template <typename T>
@@ -43,6 +41,5 @@ namespace test {
         }
         return _NEFORCE move(*state->outcome);
     }
-
 } // namespace test
 #endif // NEFORCE_TESTS_ASYNC_TEST_HELPER_HPP__

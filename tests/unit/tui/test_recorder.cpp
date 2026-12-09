@@ -1,46 +1,11 @@
 #include <NeForce/tui/component/text_area.hpp>
 #include <NeForce/tui/recorder.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-    };
-
-    struct host_root : component<> {
-        element render() override {
-            if (child_count() == 0) {
-                return element::empty();
-            }
-            elements parts;
-            for (size_t i = 0; i < child_count(); ++i) {
-                parts.push_back(child_at(i)->render());
-            }
-            return element::vbox(move(parts));
-        }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-} // namespace
-
 
 TEST(TuiRecorderTest, RoundTripsSessionThroughJson) {
     reactor ctx;

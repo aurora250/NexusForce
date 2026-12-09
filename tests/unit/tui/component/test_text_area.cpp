@@ -1,50 +1,11 @@
 #include <NeForce/tui/component/text_area.hpp>
 #include <NeForce/tui/headless.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    struct host_root : component<> {
-        element render() override {
-            if (child_count() == 0) {
-                return element::empty();
-            }
-            elements parts;
-            for (size_t i = 0; i < child_count(); ++i) {
-                parts.push_back(child_at(i)->render());
-            }
-            return element::vbox(move(parts));
-        }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-
-    key_event make_key(const key_event::type type, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = type;
-        e.mods = mods;
-        return e;
-    }
-
-    key_event make_char(const char32_t ch, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = key_event::type::printable;
-        e.cp = codepoint{ch};
-        e.mods = mods;
-        return e;
-    }
-} // namespace
-
 
 TEST(TuiTextAreaTest, TypingInsertsAndEnterAddsNewline) {
     reactor ctx;
@@ -333,7 +294,6 @@ TEST(TuiTextAreaTest, RenderShowsTextAndScrollsToCaret) {
 
     EXPECT_EQ(app.plaintext(), "l4\nl5");
 }
-
 
 TEST(TuiTextAreaMouseTest, ClickPositionsCaretAndDragSelects) {
     reactor ctx;

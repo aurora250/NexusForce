@@ -3,23 +3,11 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <gtest/gtest.h>
+#include <helper/file.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
-    byte_vector read_file(const string_view relative) {
-        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
-        for (const path& prefix: prefixes) {
-            path candidate = prefix / relative;
-            file input;
-            if (!input.open(move(candidate), false, file_access::read)) {
-                continue;
-            }
-            const string content = input.read_binary();
-            return byte_vector(reinterpret_cast<const byte_t*>(content.data()), content.size());
-        }
-        return {};
-    }
-
     byte_vector length_bytes(size_t length) {
         byte_vector out;
         if (length < 0x80) {
@@ -71,8 +59,8 @@ namespace {
 
 
 TEST(KeyTest, RsaPemKeyMatchesCertificate) {
-    const byte_vector key_pem = read_file("tests/resource/test-server.key");
-    const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
+    const byte_vector key_pem = read_test_resource("tests/resource/test-server.key");
+    const byte_vector cert_pem = read_test_resource("tests/resource/test-server.crt");
     if (key_pem.empty() || cert_pem.empty()) {
         GTEST_SKIP() << "test-server key/cert not found";
     }

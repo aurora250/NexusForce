@@ -1,29 +1,11 @@
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/utility/pair.hpp>
 #include <gtest/gtest.h>
+#include <helper/utility.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
-    struct explicit_default {
-        explicit explicit_default() = default;
-    };
-
-    struct implicit_default {
-        implicit_default() = default;
-    };
-
-    struct implicit_from_int {
-        int val;
-        implicit_from_int(int x) :
-        val(x) {}
-    };
-
-    struct explicit_from_int {
-        int val;
-        explicit explicit_from_int(int x) :
-        val(x) {}
-    };
-
     struct tracked {
         static int copies;
         static int moves;
@@ -88,6 +70,9 @@ TEST(PairTypeTraits, StdTupleSizeAndElement) {
 }
 
 TEST(PairConstruction, DefaultConstructorImplicit) {
+    struct implicit_default {
+        implicit_default() = default;
+    };
     pair<implicit_default, implicit_default> p;
     (void) p;
 }

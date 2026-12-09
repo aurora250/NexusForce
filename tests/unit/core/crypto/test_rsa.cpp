@@ -4,6 +4,8 @@
 #include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <gtest/gtest.h>
+#include <helper/crypto.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
@@ -133,10 +135,6 @@ namespace {
             return byte_vector();
         }
         return *decoded;
-    }
-
-    byte_vector digest_of(const string_view text) {
-        return SHA256::hash(const_byte_view(reinterpret_cast<const byte_t*>(text.data()), text.size()));
     }
 
     byte_vector tampered(const byte_vector& data) {

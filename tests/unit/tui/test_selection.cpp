@@ -6,29 +6,12 @@
 #include <NeForce/tui/events.hpp>
 #include <NeForce/tui/selection.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 
 namespace {
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-    };
-
-    key_event make_char(const char32_t ch, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = key_event::type::printable;
-        e.cp = codepoint{ch};
-        e.mods = mods;
-        return e;
-    }
-
     void put_glyph(screen& frame, const int x, const int y, const char* glyph) {
         frame.fast_cell_at(x, y).character = string(glyph);
     }
@@ -285,7 +268,6 @@ TEST(TuiSelectionTest, OtherKeysDropTheSelection) {
     pipe.dispatch_key(make_char(U'x'));
     EXPECT_FALSE(pipe.selection().active);
 }
-
 
 TEST(TuiSelectionTest, CopyOnSelectWritesOnReleaseAndKeepsHighlight) {
     reactor ctx;

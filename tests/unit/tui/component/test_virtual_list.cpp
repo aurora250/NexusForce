@@ -5,58 +5,11 @@
 #include <NeForce/tui/screen.hpp>
 #include <gtest/gtest.h>
 #include "../tui_snapshot.hpp"
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    struct host_root : component<> {
-        element render() override {
-            if (child_count() == 0) {
-                return element::empty();
-            }
-            elements parts;
-            for (size_t i = 0; i < child_count(); ++i) {
-                parts.push_back(child_at(i)->render());
-            }
-            return element::vbox(move(parts));
-        }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-
-    key_event make_key(const key_event::type type, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = type;
-        e.mods = mods;
-        return e;
-    }
-
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-} // namespace
-
 
 TEST(TuiPanelTest, PanelOccupiesItsOwnRectAndInsetsChild) {
     tui::style st;
@@ -79,7 +32,6 @@ TEST(TuiPanelTest, PanelOccupiesItsOwnRectAndInsetsChild) {
     EXPECT_EQ(scr.fast_cell_at(0, 0).character, "\xe2\x94\x8c");
     EXPECT_EQ(scr.fast_cell_at(1, 1).character, "h");
 }
-
 
 TEST(TuiVirtualListComponentTest, AppendingFollowsBottom) {
     reactor ctx;
@@ -173,7 +125,6 @@ TEST(TuiVirtualListComponentTest, KeyboardScrollsByPage) {
     EXPECT_EQ(list->scroll_offset(), 16);
 }
 
-
 TEST(TuiVariableVirtualListTest, MeasuredHeightsDriveOffsets) {
     reactor ctx;
     serial_executor s{ctx};
@@ -243,7 +194,6 @@ TEST(TuiVariableVirtualListTest, WidthChangeInvalidatesMeasurements) {
     EXPECT_GE(list->measured_height(0), 2);
 }
 
-
 TEST(TuiVirtualListComponentTest, AutoParentMeasuresEstimatedHeight) {
     const auto builder = [](const size_t index) {
         return element::text(to_string(static_cast<int64_t>(index)), style{}, style::wrap_mode::none);
@@ -265,7 +215,6 @@ TEST(TuiVirtualListComponentTest, AutoParentMeasuresEstimatedHeight) {
     ASSERT_EQ(tight_layout.size(), 1U);
     EXPECT_EQ(tight_layout[0].h, 3);
 }
-
 
 TEST(TuiPanelTest, PanelTitleAsciiBorderAndBackground) {
     tui::style st;

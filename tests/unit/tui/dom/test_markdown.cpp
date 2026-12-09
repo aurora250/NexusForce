@@ -4,26 +4,12 @@
 #include <NeForce/tui/headless.hpp>
 #include <gtest/gtest.h>
 #include "../tui_snapshot.hpp"
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 
 namespace {
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-
     struct markdown_root : component<> {
         element content = element::empty();
 
@@ -253,7 +239,6 @@ TEST(TuiMarkdownStreamTest, ResetClearsState) {
     EXPECT_EQ(stream.sealed_blocks(), 0u);
 }
 
-
 TEST(TuiMarkdownMathTest, InlineFormulaRendersUnicode) {
     const string text = render_plaintext("value $x^2$ here", 40, 3);
     EXPECT_TRUE(text.view().find(string_view{"x\xc2\xb2"}) != string_view::npos);
@@ -295,7 +280,6 @@ TEST(TuiMarkdownMathTest, DollarsInsideCodeFenceStayLiteral) {
     EXPECT_TRUE(text.view().find(string_view{"echo $$"}) != string_view::npos);
     EXPECT_TRUE(text.view().find(string_view{"price=$5"}) != string_view::npos);
 }
-
 
 TEST(TuiMarkdownMermaidTest, RendersFlowchartFence) {
     const string source = "```mermaid\n"

@@ -1,6 +1,8 @@
 #include <NeForce/tui/event_dispatcher.hpp>
 #include <NeForce/tui/focus_manager.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 
@@ -36,22 +38,6 @@ namespace {
         bool on_paste(const paste_event& e) override {
             received = e.text;
             return consume;
-        }
-    };
-
-    struct test_component : component<> {
-        int renderCount = 0;
-
-        element render() override {
-            ++renderCount;
-            return element::text("hello");
-        }
-
-        template <typename T>
-        state<T>& createPublicState(serial_executor& s, reactor& c, T initial) {
-            strand_ = &s;
-            ctx_ = &c;
-            return this->create_state<T>(_NEFORCE move(initial));
         }
     };
 } // namespace

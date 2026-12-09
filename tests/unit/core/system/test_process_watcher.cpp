@@ -1,40 +1,10 @@
 #include <NeForce/core/system/process_watcher.hpp>
 #include <gtest/gtest.h>
+#include <helper/common.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
-    string shell_short_echo_command() {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return "echo life";
-#else
-        return "printf 'life\\n'";
-#endif
-    }
-
-    string shell_long_running_command() {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return "ping -n 6 127.0.0.1 >nul";
-#else
-        return "sleep 5";
-#endif
-    }
-
-    string shell_two_echoes_exit_command() {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return "echo alpha&echo beta&exit 7";
-#else
-        return "printf 'alpha'; printf 'beta'; exit 7";
-#endif
-    }
-
-    string shell_tool_output_command() {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return "echo tool-output";
-#else
-        return "printf 'tool-output\\n'; exit 0";
-#endif
-    }
-
     string compact_output(const string_view text) {
         string out;
         for (size_t i = 0; i < text.size(); ++i) {

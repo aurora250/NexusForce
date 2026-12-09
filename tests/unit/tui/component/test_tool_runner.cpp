@@ -1,51 +1,12 @@
 #include <NeForce/tui/component/tool_runner.hpp>
 #include <NeForce/tui/headless.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+#include <helper/common.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    struct host_root : component<> {
-        element render() override {
-            if (child_count() == 0) {
-                return element::empty();
-            }
-            elements parts;
-            for (size_t i = 0; i < child_count(); ++i) {
-                parts.push_back(child_at(i)->render());
-            }
-            return element::vbox(move(parts));
-        }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-
-    string shell_long_running_command() {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return "ping -n 6 127.0.0.1 >nul";
-#else
-        return "sleep 5";
-#endif
-    }
-
-    string shell_tool_output_command() {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return "echo tool-output";
-#else
-        return "printf 'tool-output\\n'; exit 0";
-#endif
-    }
-} // namespace
-
 
 TEST(TuiToolRunnerTest, StreamsToCardAndMarksSuccess) {
 #ifdef NEFORCE_PLATFORM_MACOS

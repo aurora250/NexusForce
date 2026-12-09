@@ -1,14 +1,12 @@
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
+#include <helper/http.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
 
 namespace {
-    void raw_send(tcp_socket& sock, const string_view data) {
-        sock.send_all(memory_view<const char>(data.data(), data.size()));
-    }
-
     string read_request_head(tcp_socket& sock) {
         string request;
         vector<char> buffer(512);

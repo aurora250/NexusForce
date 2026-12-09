@@ -405,6 +405,8 @@ add_executable(NexusForceUnitTests
 )
 
 target_link_libraries(NexusForceUnitTests PRIVATE NexusForce::NexusForce)
+target_include_directories(NexusForceUnitTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_definitions(NexusForceUnitTests PRIVATE NEFORCE_TEST_RESOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../resource")
 
 find_package(OpenSSL REQUIRED)
 target_link_libraries(NexusForceUnitTests PRIVATE OpenSSL::SSL)

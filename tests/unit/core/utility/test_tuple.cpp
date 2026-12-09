@@ -1,25 +1,11 @@
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/utility/tuple.hpp>
 #include <gtest/gtest.h>
+#include <helper/utility.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
-    struct explicit_default {
-        explicit explicit_default() = default;
-    };
-
-    struct implicit_from_int {
-        int val;
-        implicit_from_int(int x) :
-        val(x) {}
-    };
-
-    struct explicit_from_int {
-        int val;
-        explicit explicit_from_int(int x) :
-        val(x) {}
-    };
-
     struct from_tuple {
         int a;
         double b;
@@ -28,10 +14,6 @@ namespace {
         a(a_),
         b(b_),
         c(move(c_)) {}
-    };
-
-    struct no_default {
-        no_default(int) {}
     };
 } // namespace
 
@@ -73,6 +55,10 @@ TEST(TupleEmpty, Swap) {
 }
 
 TEST(TupleMain, DefaultConstruction) {
+    struct no_default {
+        no_default(int) {}
+    };
+
     tuple<int, double> t1;
     EXPECT_EQ(get<0>(t1), 0);
     EXPECT_DOUBLE_EQ(get<1>(t1), 0.0);

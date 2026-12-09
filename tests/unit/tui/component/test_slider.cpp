@@ -1,25 +1,10 @@
 #include <NeForce/tui/component/slider.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    key_event make_key(const key_event::type t, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = t;
-        e.mods = mods;
-        return e;
-    }
-
-    key_event make_printable(const char ch) {
-        key_event e;
-        e.key = key_event::type::printable;
-        e.cp = codepoint(static_cast<uint32_t>(ch));
-        return e;
-    }
-} // namespace
-
 
 TEST(TuiSliderTest, RendersLabelAndBar) {
     int value = 5;

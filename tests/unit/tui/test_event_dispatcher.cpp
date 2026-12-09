@@ -1,26 +1,9 @@
 #include <NeForce/tui/event_dispatcher.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
-
-namespace {
-    struct test_component : component<> {
-        int renderCount = 0;
-
-        element render() override {
-            ++renderCount;
-            return element::text("hello");
-        }
-
-        template <typename T>
-        state<T>& createPublicState(serial_executor& s, reactor& c, T initial) {
-            strand_ = &s;
-            ctx_ = &c;
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-    };
-} // namespace
-
 
 TEST(TuiEventDispatcherTest, DispatchKeyTab) {
     focus_manager fm;

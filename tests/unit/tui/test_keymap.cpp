@@ -1,25 +1,9 @@
 #include <NeForce/tui/keymap.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
-
-namespace {
-    key_event make_key(const key_event::type type, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = type;
-        e.mods = mods;
-        return e;
-    }
-
-    key_event make_char(const char32_t ch, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = key_event::type::printable;
-        e.cp = codepoint{ch};
-        e.mods = mods;
-        return e;
-    }
-} // namespace
-
 
 TEST(TuiKeymapTest, GlobalLayerWinsOverFocusLayer) {
     keymap map;

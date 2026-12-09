@@ -3,28 +3,11 @@
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
+#include <helper/algorithm.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
-    struct move_only {
-        int value;
-        explicit move_only(int v = 0) :
-        value(v) {}
-        move_only(const move_only&) = delete;
-        move_only& operator=(const move_only&) = delete;
-        move_only(move_only&& other) noexcept :
-        value(other.value) {
-            other.value = -1;
-        }
-        move_only& operator=(move_only&& other) noexcept {
-            value = other.value;
-            other.value = -1;
-            return *this;
-        }
-        bool operator==(const move_only& other) const { return value == other.value; }
-        bool operator!=(const move_only& other) const { return value != other.value; }
-    };
-
     struct counting_predicate {
         int* count;
         explicit counting_predicate(int* c) :

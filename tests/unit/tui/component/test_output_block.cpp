@@ -1,18 +1,10 @@
 #include <NeForce/tui/component/output_block.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    key_event make_key(const key_event::type type, const key_modifier mods = key_modifier::none) {
-        key_event e;
-        e.key = type;
-        e.mods = mods;
-        return e;
-    }
-} // namespace
-
 
 TEST(TuiOutputBlockTest, TogglesBetweenCollapsedAndExpanded) {
     output_block_option opt;

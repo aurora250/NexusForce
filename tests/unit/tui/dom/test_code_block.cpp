@@ -3,27 +3,10 @@
 #include <NeForce/tui/headless.hpp>
 #include <gtest/gtest.h>
 #include "../tui_snapshot.hpp"
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
-
-namespace {
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-} // namespace
-
 
 TEST(TuiCodeBlockSnapshotTest, RendersGutterAndHighlighting) {
     code_block_option opt;

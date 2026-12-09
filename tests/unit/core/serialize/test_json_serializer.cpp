@@ -1,43 +1,10 @@
 #include <NeForce/core/sync/call_once.hpp>
 #include <NeForce/core/serialize/json_serializer.hpp>
 #include <gtest/gtest.h>
+#include <helper/serialize.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::serialize;
-
-struct SerializeSimple {
-    int id = 0;
-    string name;
-    double value = 0.0;
-};
-
-struct SerializeNested {
-    int count = 0;
-    SerializeSimple child;
-};
-
-namespace {
-    once_flag g_serialize_init;
-
-    void ensure_serialize_registered() {
-        call_once(g_serialize_init, [] {
-            reflect::reflect<SerializeSimple>("SerializeSimple")
-                    .property("id", &SerializeSimple::id)
-                    .property("name", &SerializeSimple::name)
-                    .property("value", &SerializeSimple::value, reflect::PROP_OPTIONAL)
-                    .constructor()
-                    .enable_clone();
-
-            reflect::reflect<SerializeNested>("SerializeNested")
-                    .property("count", &SerializeNested::count)
-                    .property("child", &SerializeNested::child)
-                    .constructor()
-                    .enable_clone();
-
-            NEFORCE_REFLECT_RESOLVE_BASES();
-        });
-    }
-} // namespace
-
 
 class JsonSerializerTest : public ::testing::Test {
 protected:

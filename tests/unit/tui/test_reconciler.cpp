@@ -1,22 +1,10 @@
 #include <NeForce/tui/headless.hpp>
 #include <NeForce/tui/reconciler.hpp>
 #include <gtest/gtest.h>
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
-
-namespace {
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-    };
-} // namespace
-
 
 TEST(TuiReconcilerTest, IdleFrameProducesNoOutput) {
     fixed_root holder;

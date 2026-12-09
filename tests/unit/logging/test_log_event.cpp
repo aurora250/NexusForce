@@ -3,22 +3,9 @@
 #include <NeForce/logging/log_event.hpp>
 #include <NeForce/logging/logger.hpp>
 #include <gtest/gtest.h>
+#include <helper/logging.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    class mock_sink : public log_sink {
-    public:
-        vector<log_event> events;
-        size_t flush_count = 0;
-
-        void log(const log_event& event) override { events.push_back(event); }
-
-        void flush() override { ++flush_count; }
-    };
-
-    auto root() { return logger_registry::instance().root_logger(); }
-} // namespace
-
 
 TEST(LogLevelTest, ToStringAllValues) {
     EXPECT_EQ(to_string(log_level::TRACE), "TRACE");

@@ -1,23 +1,9 @@
 #include <NeForce/core/numeric/random/pcg.hpp>
 #include <NeForce/core/numeric/random/xoroshiro.hpp>
 #include <gtest/gtest.h>
+#include <helper/random.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    template <typename Generator>
-    int count_random_bits(Generator& rng, const int draws, const int bits_per_draw) {
-        int ones = 0;
-
-        for (int i = 0; i < draws; ++i) {
-            const uint64_t value = rng.next_uint64();
-            for (int j = 0; j < bits_per_draw; ++j) {
-                ones += static_cast<int>((value >> j) & 1u);
-            }
-        }
-        return ones;
-    }
-} // namespace
-
 
 TEST(RandomSeedTest, DistinctCalls) {
     const uint64_t first = random_seed();
@@ -55,7 +41,6 @@ TEST(RandomSeedTest, DefaultConstructedGeneratorsDiffer) {
     EXPECT_NE(first_xoro.next_uint64(), second_xoro.next_uint64());
     EXPECT_NE(first_xoshi.next_uint64(), second_xoshi.next_uint64());
 }
-
 
 class RandomXoroshiro128Test : public ::testing::Test {
 protected:

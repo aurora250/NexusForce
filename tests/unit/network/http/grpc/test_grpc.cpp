@@ -1,6 +1,8 @@
 #include <NeForce/network/http/grpc/grpc.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <gtest/gtest.h>
+#include <helper/http2.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
 
@@ -15,90 +17,6 @@ namespace {
 
     string message_text(const grpc_message& msg) {
         return string(reinterpret_cast<const char*>(msg.payload.data()), msg.payload.size());
-    }
-
-    struct decoded_frame {
-        http2_frame_type type{};
-        http2_flag flags{0};
-        uint32_t stream_id{0};
-        byte_vector payload;
-    };
-
-    byte_vector to_bytes(const string_view view) {
-        byte_vector result;
-        result.reserve(view.size());
-        for (const char c: view) {
-            result.push_back(static_cast<byte_t>(c));
-        }
-        return result;
-    }
-
-    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector result = lhs;
-        result.insert(result.end(), rhs.begin(), rhs.end());
-        return result;
-    }
-
-    vector<decoded_frame> split_frames(const byte_vector& bytes) {
-        vector<decoded_frame> frames;
-        size_t offset = 0;
-        while (offset + 9 <= bytes.size()) {
-            const uint32_t length = (static_cast<uint32_t>(bytes[offset]) << 16) |
-                                    (static_cast<uint32_t>(bytes[offset + 1]) << 8) |
-                                    static_cast<uint32_t>(bytes[offset + 2]);
-            if (offset + 9 + length > bytes.size()) {
-                break;
-            }
-            decoded_frame frame;
-            frame.type = static_cast<http2_frame_type>(bytes[offset + 3]);
-            frame.flags = static_cast<http2_flag>(bytes[offset + 4]);
-            frame.stream_id = (static_cast<uint32_t>(bytes[offset + 5] & 0x7F) << 24) |
-                              (static_cast<uint32_t>(bytes[offset + 6]) << 16) |
-                              (static_cast<uint32_t>(bytes[offset + 7]) << 8) |
-                              static_cast<uint32_t>(bytes[offset + 8]);
-            frame.payload.assign(bytes.begin() + static_cast<ptrdiff_t>(offset + 9),
-                                 bytes.begin() + static_cast<ptrdiff_t>(offset + 9 + length));
-            frames.push_back(move(frame));
-            offset += 9 + length;
-        }
-        return frames;
-    }
-
-    byte_vector handshake() {
-        byte_vector bytes = to_bytes(http2_client_preface);
-        http2_settings_frame settings;
-        return concat(bytes, http2_framer::encode_settings_frame(settings));
-    }
-
-    byte_vector make_headers_frame(const uint32_t stream_id, const vector<hpack_header_field>& headers,
-                                   const bool end_stream, const bool end_headers = true) {
-        http2_headers_frame frame;
-        frame.stream_id = stream_id;
-        hpack_encoder encoder(http2_default_header_table_size);
-        frame.header_block = encoder.encode(headers);
-        frame.end_stream = end_stream;
-        frame.end_headers = end_headers;
-        return http2_framer::encode_headers_frame(frame);
-    }
-
-    byte_vector make_data_frame(const uint32_t stream_id, const string_view data, const bool end_stream) {
-        http2_data_frame frame;
-        frame.stream_id = stream_id;
-        frame.data = to_bytes(data);
-        frame.end_stream = end_stream;
-        return http2_framer::encode_data_frame(frame);
-    }
-
-    vector<hpack_header_field> request_headers(const string_view method, const string_view path) {
-        vector<hpack_header_field> headers;
-        headers.push_back({":method", string(method)});
-        headers.push_back({":scheme", "https"});
-        headers.push_back({":path", string(path)});
-        headers.push_back({":authority", "example.com"});
-        headers.push_back({"content-type", "application/grpc"});
-        headers.push_back({"te", "trailers"});
-        headers.push_back({"grpc-accept-encoding", "identity, gzip"});
-        return headers;
     }
 
     vector<hpack_header_field> decode_header_block(const byte_vector& block) {
@@ -120,12 +38,12 @@ namespace {
         return {};
     }
 
-    struct connection_harness {
+    struct grpc_connection_harness {
         reactor ctx;
         byte_vector output;
         shared_ptr<http2_connection> conn;
 
-        connection_harness() {
+        grpc_connection_harness() {
             conn = make_shared<http2_connection>(ctx);
             conn->set_output_sink([this](const byte_t* data, size_t len) {
                 if (data != nullptr && len > 0) {
@@ -592,7 +510,7 @@ TEST(GrpcInterceptorTest, MetricsCountsSuccessAndFailure) {
 }
 
 TEST(GrpcServerStreamTest, AppliesSettingsAndInterceptors) {
-    connection_harness harness;
+    grpc_connection_harness harness;
     harness.start();
     harness.take_frames();
 
@@ -665,7 +583,7 @@ TEST(GrpcServerStreamTest, AppliesSettingsAndInterceptors) {
 }
 
 TEST(GrpcServerStreamTest, LegacySignatureStreamsUncompressed) {
-    connection_harness harness;
+    grpc_connection_harness harness;
     harness.start();
     harness.take_frames();
 
@@ -694,7 +612,7 @@ TEST(GrpcServerStreamTest, LegacySignatureStreamsUncompressed) {
 }
 
 TEST(GrpcServerStreamTest, InterceptorExceptionMapsToTrailerStatus) {
-    connection_harness harness;
+    grpc_connection_harness harness;
     harness.start();
     harness.take_frames();
 
@@ -754,7 +672,7 @@ TEST(GrpcBidiTest, DecodesIncrementalMessagesAndEndStream) {
 }
 
 TEST(GrpcBidiTest, ConnectsToHttp2DataHandler) {
-    connection_harness harness;
+    grpc_connection_harness harness;
     harness.start();
     harness.feed_handshake();
     harness.take_frames();
@@ -786,7 +704,7 @@ TEST(GrpcBidiTest, ConnectsToHttp2DataHandler) {
 }
 
 TEST(GrpcBidiTest, SendsMessagesAndTrailersThroughConnection) {
-    connection_harness harness;
+    grpc_connection_harness harness;
     harness.start();
     harness.feed_handshake();
     harness.take_frames();
@@ -821,7 +739,7 @@ TEST(GrpcBidiTest, SendsMessagesAndTrailersThroughConnection) {
 
 TEST(GrpcBidiTest, SendsCompressedRepliesWhenConfigured) {
 #ifdef NEFORCE_SUPPORT_ZLIB
-    connection_harness harness;
+    grpc_connection_harness harness;
     harness.start();
     harness.feed_handshake();
     harness.take_frames();
@@ -1067,7 +985,6 @@ TEST(GrpcStandards, UnarySuccessEmitsTrailers) {
     ASSERT_EQ(out.size(), 1u);
     EXPECT_EQ(out[0].payload, message.payload);
 }
-
 
 TEST(GrpcStandards, ParseTimeoutRejectsMalformedValues) {
     uint64_t timeout = 0;

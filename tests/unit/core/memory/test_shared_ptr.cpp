@@ -1,6 +1,8 @@
 #include <NeForce/core/memory/standard_allocator.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <gtest/gtest.h>
+#include <helper/memory.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
@@ -17,42 +19,10 @@ namespace {
         delete p;
     }
 
-    struct complex_type {
-        int x;
-        double y;
-        complex_type(int a, double b) :
-        x(a),
-        y(b) {}
-    };
-
     struct enable_test : enable_shared_from_this<enable_test> {
         int value;
         enable_test(int v = 0) :
         value(v) {}
-    };
-
-    struct base {
-        int value;
-        base(int v) :
-        value(v) {}
-        virtual ~base() = default;
-
-        base& operator++() {
-            ++value;
-            return *this;
-        }
-        base operator++(int) {
-            auto tmp = *this;
-            ++value;
-            return tmp;
-        }
-    };
-
-    struct derived : base {
-        int derived_val;
-        derived(int b = 0, int d = 0) :
-        base(b),
-        derived_val(d) {}
     };
 } // namespace
 
@@ -90,7 +60,6 @@ TEST(PointerCastTest, DynamicCastFail) {
     auto d = dynamic_pointer_cast<derived, default_deleter<derived>>(move(b));
     EXPECT_EQ(d.get(), nullptr);
 }
-
 
 TEST(SharedPtrTest, DefaultConstruct) {
     shared_ptr<int> sp;
@@ -332,6 +301,14 @@ TEST(MakeSharedTest, SingleObject) {
 }
 
 TEST(MakeSharedTest, MultipleArgs) {
+    struct complex_type {
+        int x;
+        double y;
+        complex_type(int a, double b) :
+        x(a),
+        y(b) {}
+    };
+
     auto sp = make_shared<complex_type>(1, 3.14);
     EXPECT_EQ(sp->x, 1);
     EXPECT_DOUBLE_EQ(sp->y, 3.14);
@@ -411,7 +388,6 @@ TEST(PointerCastTest, DynamicSharedCastFailure) {
     EXPECT_FALSE(d);
     EXPECT_EQ(b.use_count(), 1);
 }
-
 
 TEST(AtomicSharedPtrTest, ConstructAndLoad) {
     auto sp = make_shared<int>(100);

@@ -2,20 +2,11 @@
 #include <NeForce/core/algorithm/sort.hpp>
 #include <NeForce/core/numeric/random/mt.hpp>
 #include <gtest/gtest.h>
+#include <helper/algorithm.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
-    struct stable_element {
-        int value{0};
-        int id{0};
-        bool operator==(const stable_element& other) const { return value == other.value; }
-        bool operator<(const stable_element& other) const { return value < other.value; }
-    };
-
-    struct compare_stable {
-        bool operator()(const stable_element& a, const stable_element& b) const { return a.value < b.value; }
-    };
-
     template <typename Iterator>
     class input_iterator_wrapper {
     public:

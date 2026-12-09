@@ -1,15 +1,12 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/network/http/http3/quic_tls13.hpp>
 #include <gtest/gtest.h>
+#include <helper/file.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
 
 namespace {
-    string read_text_file(const path& file) {
-        const neforce::file f(file);
-        return f.read();
-    }
-
     bool resolve_test_certificate(path& cert, path& key) {
         path base = path::current_path();
         for (int depth = 0; depth < 5; ++depth) {

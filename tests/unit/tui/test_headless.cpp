@@ -3,42 +3,11 @@
 #include <NeForce/tui/headless.hpp>
 #include <gtest/gtest.h>
 #include "tui_snapshot.hpp"
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 using namespace neforce::tui::components;
-
-namespace {
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
-
-    struct component_host : component<> {
-        element render() override {
-            if (child_count() == 0) {
-                return element::empty();
-            }
-            return child_at(0)->render();
-        }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-    };
-} // namespace
-
 
 TEST(TuiHeadlessTest, RendersComponentTreeToText) {
     fixed_root holder;
@@ -132,7 +101,6 @@ TEST(TuiHeadlessTest, PasteIsDeliveredAsOneEvent) {
 
     EXPECT_EQ(text.value(), "line1\nline2");
 }
-
 
 TEST(TuiEditorSnapshotTest, RendersMultilineBufferWithSelection) {
     reactor ctx;

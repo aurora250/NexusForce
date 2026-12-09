@@ -3,27 +3,12 @@
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <gtest/gtest.h>
+#include <helper/file.hpp>
+using namespace test;
 using namespace neforce;
 
-namespace {
-    byte_vector read_file(const string_view relative) {
-        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
-        for (const path& prefix: prefixes) {
-            path candidate = prefix / relative;
-            file input;
-            if (!input.open(move(candidate), false, file_access::read)) {
-                continue;
-            }
-            const string content = input.read_binary();
-            return byte_vector(reinterpret_cast<const byte_t*>(content.data()), content.size());
-        }
-        return {};
-    }
-} // namespace
-
-
 TEST(X509Test, ParsesRepositoryCertificate) {
-    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    const byte_vector pem = read_test_resource("tests/resource/test-server.crt");
     if (pem.empty()) {
         GTEST_SKIP() << "tests/resource/test-server.crt not found";
     }
@@ -47,7 +32,7 @@ TEST(X509Test, ParsesRepositoryCertificate) {
 }
 
 TEST(X509Test, TimeValidityIsOrdered) {
-    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    const byte_vector pem = read_test_resource("tests/resource/test-server.crt");
     if (pem.empty()) {
         GTEST_SKIP();
     }
@@ -58,7 +43,7 @@ TEST(X509Test, TimeValidityIsOrdered) {
 }
 
 TEST(X509Test, PemRoundTrip) {
-    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    const byte_vector pem = read_test_resource("tests/resource/test-server.crt");
     if (pem.empty()) {
         GTEST_SKIP();
     }

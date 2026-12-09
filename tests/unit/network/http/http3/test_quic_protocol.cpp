@@ -1,20 +1,13 @@
 #include <NeForce/network/http/http3/quic_protocol.hpp>
 #include <gtest/gtest.h>
+#include <helper/bytes.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
 
 #define QUIC_EXPECT_THROW(statement, exception_type) EXPECT_THROW(static_cast<void>(statement), exception_type)
 
 namespace {
-    byte_vector to_bytes(const string_view text) {
-        byte_vector result;
-        result.reserve(text.size());
-        for (size_t i = 0; i < text.size(); ++i) {
-            result.push_back(static_cast<byte_t>(text[i]));
-        }
-        return result;
-    }
-
     byte_vector bytes_of(std::initializer_list<byte_t> values) {
         byte_vector result;
         for (const byte_t value: values) {
@@ -30,24 +23,6 @@ namespace {
             result.push_back(value);
         }
         return result;
-    }
-
-    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector result = lhs;
-        result.insert(result.end(), rhs.begin(), rhs.end());
-        return result;
-    }
-
-    bool same_bytes(const byte_vector& lhs, const byte_vector& rhs) {
-        if (lhs.size() != rhs.size()) {
-            return false;
-        }
-        for (size_t i = 0; i < lhs.size(); ++i) {
-            if (lhs[i] != rhs[i]) {
-                return false;
-            }
-        }
-        return true;
     }
 
     bool same_text(const string_view view, const char* text) {

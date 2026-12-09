@@ -2,6 +2,8 @@
 #include <NeForce/tui/headless.hpp>
 #include <gtest/gtest.h>
 #include "../tui_snapshot.hpp"
+#include <helper/tui.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::tui;
 
@@ -168,22 +170,6 @@ namespace {
                                   "+new line\n"
                                   " omega\n");
     }
-
-    struct fixed_root : component<> {
-        element content = element::empty();
-
-        element render() override { return content; }
-
-        template <typename T>
-        state<T>& make_state(T initial) {
-            return this->create_state<T>(_NEFORCE move(initial));
-        }
-
-        void bind(serial_executor& s, reactor& c) {
-            strand_ = &s;
-            ctx_ = &c;
-        }
-    };
 } // namespace
 
 
@@ -511,7 +497,6 @@ TEST(TuiDiffTest, ParsesLineNumbersAndKinds) {
     EXPECT_EQ(lines[3].new_number, 6);
     EXPECT_EQ(lines[4].new_number, 7);
 }
-
 
 TEST(TuiDiffGroupedSnapshotTest, GroupsByFileAndCollapses) {
     const string patch = "diff --git a/src/a.cpp b/src/a.cpp\n"

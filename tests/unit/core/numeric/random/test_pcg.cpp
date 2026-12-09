@@ -1,22 +1,8 @@
 #include <NeForce/core/numeric/random/pcg.hpp>
 #include <gtest/gtest.h>
+#include <helper/random.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    template <typename Generator>
-    int count_random_bits(Generator& rng, const int draws, const int bits_per_draw) {
-        int ones = 0;
-
-        for (int i = 0; i < draws; ++i) {
-            const uint64_t value = rng.next_uint64();
-            for (int j = 0; j < bits_per_draw; ++j) {
-                ones += static_cast<int>((value >> j) & 1u);
-            }
-        }
-        return ones;
-    }
-} // namespace
-
 
 class RandomPcg32Test : public ::testing::Test {
 protected:

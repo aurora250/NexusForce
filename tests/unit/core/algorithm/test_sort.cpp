@@ -5,30 +5,9 @@
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <gtest/gtest.h>
+#include <helper/algorithm.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    vector<int> random_vector(size_t n, uint32_t seed = 42) {
-        random_mt mt(seed);
-        vector<int> v(n);
-        for (auto& x: v) {
-            x = mt.next_int(-1000, 1000);
-        }
-        return v;
-    }
-
-    struct stable_element {
-        int value{0};
-        int id{0};
-        bool operator==(const stable_element& other) const { return value == other.value; }
-        bool operator<(const stable_element& other) const { return value < other.value; }
-    };
-
-    struct compare_stable {
-        bool operator()(const stable_element& a, const stable_element& b) const { return a.value < b.value; }
-    };
-} // namespace
-
 
 TEST(InplaceMergeTest, Basic) {
     vector<int> v{1, 3, 5, 2, 4, 6};
@@ -62,7 +41,6 @@ TEST(InplaceMergeTest, Stability) {
     vector<int> expected_ids{11, 12, 22, 33, 34, 55};
     EXPECT_EQ(ids, expected_ids);
 }
-
 
 TEST(InplaceMergeTest, BidirectionalIterator) {
     list<int> l{1, 3, 5, 2, 4, 6};

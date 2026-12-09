@@ -1,34 +1,8 @@
 #include <NeForce/logging/logger.hpp>
 #include <gtest/gtest.h>
+#include <helper/logging.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    class mock_sink : public log_sink {
-    public:
-        vector<log_event> events;
-        size_t flush_count = 0;
-
-        void log(const log_event& event) override { events.push_back(event); }
-
-        void flush() override { ++flush_count; }
-    };
-
-    class relay_sink : public log_sink {
-    public:
-        void log(const log_event& event) override {
-            if (event.message == "relay trigger") {
-                logger_registry::instance()
-                        .get_logger("flush.target")
-                        ->log(log_level::INFO, "relayed", source_location{"test.cpp", "test", 1});
-            }
-        }
-
-        void flush() override {}
-    };
-
-    auto root() { return logger_registry::instance().root_logger(); }
-} // namespace
-
 
 class LoggerTest : public ::testing::Test {
 protected:
@@ -187,7 +161,6 @@ TEST_F(LoggerTest, CompileTimeFilteringDisabled) {
     SUCCEED();
 }
 
-
 TEST(HierarchicalLoggerTest, CreateNamedLogger) {
     auto app = logger_registry::instance().get_logger("app");
     EXPECT_NE(app, nullptr);
@@ -324,6 +297,19 @@ TEST(LoggerRegistryTest, ConcurrentCreationIsStable) {
 }
 
 TEST(LoggerRegistryTest, FlushAllWithCrossLoggerSink) {
+    class relay_sink : public log_sink {
+    public:
+        void log(const log_event& event) override {
+            if (event.message == "relay trigger") {
+                logger_registry::instance()
+                        .get_logger("flush.target")
+                        ->log(log_level::INFO, "relayed", source_location{"test.cpp", "test", 1});
+            }
+        }
+
+        void flush() override {}
+    };
+
     auto& registry = logger_registry::instance();
     auto source = registry.get_logger("flush.source");
     auto target = registry.get_logger("flush.target");

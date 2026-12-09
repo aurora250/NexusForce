@@ -2,6 +2,8 @@
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <gtest/gtest.h>
+#include <helper/crypto.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
@@ -25,10 +27,6 @@ namespace {
             default:
                 return 32;
         }
-    }
-
-    byte_vector digest_of(const string_view text) {
-        return SHA256::hash(const_byte_view(reinterpret_cast<const byte_t*>(text.data()), text.size()));
     }
 } // namespace
 

@@ -2,16 +2,10 @@
 #include <NeForce/network/http/http3/quic_crypto.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <gtest/gtest.h>
+#include <helper/file.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
-
-namespace {
-    string read_text_file(const path& file) {
-        const neforce::file f(file);
-        return f.read();
-    }
-} // namespace
-
 
 TEST(QuicCryptoTest, HkdfMatchesRfc5869CaseOne) {
     const byte_vector ikm = from_hex("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b").value();

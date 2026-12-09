@@ -1,19 +1,9 @@
 #include <NeForce/network/http/filter/rate_limiter.hpp>
 #include <gtest/gtest.h>
+#include <helper/http.hpp>
+using namespace test;
 using namespace neforce;
 using namespace neforce::http;
-
-namespace {
-    http_request make_request(const http_method& method, const string& path, const string& query = {}) {
-        http_request request;
-        request.method = method;
-        request.path = path;
-        request.query = query;
-        request.remote_address = "127.0.0.1";
-        return request;
-    }
-} // namespace
-
 
 class TokenBucketTest : public ::testing::Test {
 protected:

@@ -1,21 +1,10 @@
 #include <NeForce/core/async/coroutine/fiber/fiber_frame.hpp>
 #include <gtest/gtest.h>
+#include <helper/fiber.hpp>
+using namespace test;
 using namespace neforce;
 
-namespace {
-    struct deferred_awaiter {
-        fiber::handle parent{};
-
-        bool await_ready() const noexcept { return false; }
-
-        bool await_suspend(fiber::handle waiter) {
-            parent = waiter;
-            return true;
-        }
-
-        int await_resume() const noexcept { return 21; }
-    };
-
+TEST(FiberTask, ReturnsValueFromNamedBody) {
     struct add_body : fiber::fiber_task_frame<add_body, int> {
         int left;
         int right;
@@ -27,14 +16,6 @@ namespace {
         int operator()() const { return left + right; }
     };
 
-    struct counter_guard {
-        int* count;
-        ~counter_guard() { ++*count; }
-    };
-} // namespace
-
-
-TEST(FiberTask, ReturnsValueFromNamedBody) {
     fiber::task<int> task = fiber::make_fiber_task(add_body{2, 3});
 
     ASSERT_TRUE(task.valid());
@@ -57,6 +38,11 @@ TEST(FiberTask, RunsVoidBody) {
 }
 
 TEST(FiberTask, KeepsStackLocals) {
+    struct counter_guard {
+        int* count;
+        ~counter_guard() { ++*count; }
+    };
+
     int destroyed = 0;
     fiber::task<int> task = fiber::run<int>([&] {
         counter_guard guard{&destroyed};
@@ -73,7 +59,6 @@ TEST(FiberTask, AwaitsNestedTask) {
 
     EXPECT_EQ(fiber::sync_wait(move(outer)), 6);
 }
-
 
 TEST(FiberTask, CancelWhileSuspended) {
     deferred_awaiter awaiter;

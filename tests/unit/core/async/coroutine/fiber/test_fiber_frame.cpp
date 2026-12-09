@@ -1,34 +1,25 @@
 #include <NeForce/core/async/coroutine/fiber/fiber_frame.hpp>
 #include <gtest/gtest.h>
+#include <helper/fiber.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
+    struct inline_awaiter {
+        bool await_ready() const noexcept { return false; }
+        bool await_suspend(fiber::handle) { return false; }
+        int await_resume() const noexcept { return 11; }
+    };
+} // namespace
+
+
+TEST(FiberAwait, ReadyAwaiterReturnsImmediately) {
     struct ready_awaiter {
         bool await_ready() const noexcept { return true; }
         bool await_suspend(fiber::handle) { return true; }
         int await_resume() const noexcept { return 7; }
     };
 
-    struct inline_awaiter {
-        bool await_ready() const noexcept { return false; }
-        bool await_suspend(fiber::handle) { return false; }
-        int await_resume() const noexcept { return 11; }
-    };
-
-    struct deferred_awaiter {
-        fiber::handle parent{};
-
-        bool await_ready() const noexcept { return false; }
-        bool await_suspend(fiber::handle waiter) {
-            parent = waiter;
-            return true;
-        }
-        int await_resume() const noexcept { return 21; }
-    };
-} // namespace
-
-
-TEST(FiberAwait, ReadyAwaiterReturnsImmediately) {
     fiber::task<int> task = fiber::run<int>([] { return fiber::fiber_await(ready_awaiter{}); });
 
     EXPECT_EQ(fiber::sync_wait(move(task)), 7);

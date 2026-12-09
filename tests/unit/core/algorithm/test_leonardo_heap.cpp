@@ -3,19 +3,9 @@
 #include <NeForce/core/numeric/random/mt.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
+#include <helper/algorithm.hpp>
+using namespace test;
 using namespace neforce;
-
-namespace {
-    vector<int> random_vector(size_t n, uint32_t seed = 42) {
-        random_mt mt(seed);
-        vector<int> v(n);
-        for (auto& x: v) {
-            x = mt.next_int(-1000, 1000);
-        }
-        return v;
-    }
-} // namespace
-
 
 TEST(SmoothSortTest, Empty) {
     vector<int> v;

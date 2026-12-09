@@ -1,6 +1,8 @@
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
+#include <helper/memory.hpp>
+using namespace test;
 using namespace neforce;
 
 namespace {
@@ -66,32 +68,6 @@ namespace {
             return non_assignable_deleter<U>(dynamic_cast<U*>(count));
         }
     };
-
-    struct base {
-        int value;
-        base(int v) :
-        value(v) {}
-        virtual ~base() = default;
-
-        base& operator++() {
-            ++value;
-            return *this;
-        }
-        base operator++(int) {
-            auto tmp = *this;
-            ++value;
-            return tmp;
-        }
-    };
-
-    struct derived : base {
-        int derived_val;
-        derived(int b = 0, int d = 0) :
-        base(b),
-        derived_val(d) {}
-    };
-
-    struct other {};
 } // namespace
 
 
@@ -309,6 +285,7 @@ TEST(UniquePtrConversionTest, ConversionWithDeleter) {
 }
 
 TEST(UniquePtrConversionTest, InvalidConversionDisabled) {
+    struct other {};
     static_assert(!is_constructible<unique_ptr<base>, unique_ptr<other>>::value, "cannot convert unrelated pointers");
     static_assert(!is_constructible<unique_ptr<int>, unique_ptr<derived>>::value, "cannot convert unrelated pointers");
 }
@@ -477,7 +454,6 @@ TEST(MakeUniqueTest, UnboundedArray) {
     EXPECT_EQ(p[0], 1);
     EXPECT_EQ(p[4], 2);
 }
-
 
 TEST(UniquePtrHashTest, HashValue) {
     int* raw = new int(42);

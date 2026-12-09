@@ -2,6 +2,8 @@
 #include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
+#include <helper/http.hpp>
+using namespace test;
 using namespace neforce;
 using namespace http;
 
@@ -57,14 +59,6 @@ namespace {
     private:
         thread& target_;
     };
-
-    void raw_send(tcp_socket& sock, const string_view data) {
-        sock.send_all(memory_view<const char>(data.data(), data.size()));
-    }
-
-    void raw_send(tcp_socket& sock, const byte_vector& data) {
-        sock.send_all(memory_view<const char>(reinterpret_cast<const char*>(data.data()), data.size()));
-    }
 
     string read_request_head(tcp_socket& sock) {
         string request;
