@@ -205,8 +205,9 @@ bool x509_store::load_default_paths() {
         ::CertCloseStore(store, 0);
     }
 #else
-    static const path bundle_paths[] = {"/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt",
-                                        "/etc/ssl/cert.pem", "/usr/local/share/certs/ca-root-nss.crt"};
+    static const path bundle_paths[] = {path{"/etc/ssl/certs/ca-certificates.crt"},
+                                        path{"/etc/pki/tls/certs/ca-bundle.crt"}, path{"/etc/ssl/cert.pem"},
+                                        path{"/usr/local/share/certs/ca-root-nss.crt"}};
     for (const path& candidate: bundle_paths) {
         if (load_file(candidate)) {
             ++loaded;

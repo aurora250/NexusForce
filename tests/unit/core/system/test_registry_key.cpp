@@ -2,9 +2,7 @@
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <Windows.h>
-#endif
 using namespace neforce;
-#ifdef NEFORCE_PLATFORM_WINDOWS
 
 class RegistryKeyTest : public ::testing::Test {
 protected:

@@ -1414,7 +1414,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
         if ((request.type == io_request::kind::read || request.type == io_request::kind::write) && request.size == 0) {
             co_return 0;
         }
-        co_return co_await completion_awaiter{impl_.get(), request, move(slot)};
+        co_return co_await reactor::impl::completion_awaiter{impl_.get(), request, move(slot)};
     }
 #    endif
     switch (request.type) {

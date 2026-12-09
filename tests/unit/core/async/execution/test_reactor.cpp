@@ -1,10 +1,13 @@
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/system/pipe.hpp>
+#include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <NeForce/network/tcp/tcp_socket.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
 #    include <unistd.h>
 #endif
+#include "../../../../helper/async.hpp"
 using namespace neforce;
 
 namespace {
@@ -306,7 +309,7 @@ TEST(CompletionBackend, BatchOptionIsExposed) {
 }
 
 TEST(ReactorCoroutine, AsyncWaitReadsPipe) {
-    pipe channel(false);
+    neforce::pipe channel(false);
     ASSERT_EQ(channel.write("hi", 2), 2);
 
     reactor ctx;
@@ -376,7 +379,7 @@ TEST(ReactorCoroutine, CancelledWaitCompletes) {
 }
 
 TEST(ReactorTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
-    pipe channel(false);
+    neforce::pipe channel(false);
 
     reactor ctx;
     int write_ready_calls = 0;

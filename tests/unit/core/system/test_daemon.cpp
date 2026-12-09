@@ -1,4 +1,5 @@
 #include <NeForce/core/system/daemon.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 #ifdef NEFORCE_PLATFORM_LINUX

@@ -20,64 +20,54 @@ protected:
 };
 
 TEST_F(PipeTest, DefaultConstructor_CreatesInvalidPipe) {
-    using neforce::pipe;
-    pipe p;
+    neforce::pipe p;
     EXPECT_FALSE(p.is_valid());
 }
 
 TEST_F(PipeTest, Constructor_NonInheritable_CreatesValidPipe) {
-    using neforce::pipe;
     neforce::pipe p(false);
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, Constructor_Inheritable_CreatesValidPipe) {
-    using neforce::pipe;
     neforce::pipe p(true);
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, Constructor_DefaultParameter_CreatesValidPipe) {
-    using neforce::pipe;
     neforce::pipe p(false);
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, IsValid_AfterDefaultConstruction_ReturnsFalse) {
-    using neforce::pipe;
-    pipe p;
+    neforce::pipe p;
     EXPECT_FALSE(p.is_valid());
 }
 
 TEST_F(PipeTest, IsValid_AfterConstruction_ReturnsTrue) {
-    using neforce::pipe;
     neforce::pipe p(false);
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, IsValid_AfterClose_ReturnsFalse) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close();
     EXPECT_FALSE(p.is_valid());
 }
 
 TEST_F(PipeTest, IsValid_AfterCloseRead_ReturnsTrueIfWriteStillOpen) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, IsValid_AfterCloseWrite_ReturnsTrueIfReadStillOpen) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_write();
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, IsValid_AfterBothClosed_ReturnsFalse) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
     p.close_write();
@@ -85,7 +75,6 @@ TEST_F(PipeTest, IsValid_AfterBothClosed_ReturnsFalse) {
 }
 
 TEST_F(PipeTest, NativeReadHandle_AfterConstruction_ReturnsNonInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
 #ifdef NEFORCE_PLATFORM_WINDOWS
     EXPECT_NE(p.native_read_handle(), nullptr);
@@ -95,7 +84,6 @@ TEST_F(PipeTest, NativeReadHandle_AfterConstruction_ReturnsNonInvalid) {
 }
 
 TEST_F(PipeTest, NativeReadHandle_AfterCloseRead_ReturnsInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -106,7 +94,6 @@ TEST_F(PipeTest, NativeReadHandle_AfterCloseRead_ReturnsInvalid) {
 }
 
 TEST_F(PipeTest, NativeWriteHandle_AfterConstruction_ReturnsNonInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
 #ifdef NEFORCE_PLATFORM_WINDOWS
     EXPECT_NE(p.native_write_handle(), nullptr);
@@ -116,7 +103,6 @@ TEST_F(PipeTest, NativeWriteHandle_AfterConstruction_ReturnsNonInvalid) {
 }
 
 TEST_F(PipeTest, NativeWriteHandle_AfterCloseWrite_ReturnsInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_write();
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -127,7 +113,6 @@ TEST_F(PipeTest, NativeWriteHandle_AfterCloseWrite_ReturnsInvalid) {
 }
 
 TEST_F(PipeTest, Write_SimpleData_ReturnsPositiveCount) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data[] = "hello";
     int written = p.write(data, string_length(data));
@@ -136,14 +121,12 @@ TEST_F(PipeTest, Write_SimpleData_ReturnsPositiveCount) {
 }
 
 TEST_F(PipeTest, Write_NullDataZeroSize_ReturnsPositiveCount) {
-    using neforce::pipe;
     neforce::pipe p(false);
     int written = p.write(nullptr, 0);
     EXPECT_GE(written, 0);
 }
 
 TEST_F(PipeTest, Write_AfterCloseWrite_ReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_write();
     const char data[] = "test";
@@ -152,7 +135,6 @@ TEST_F(PipeTest, Write_AfterCloseWrite_ReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, Write_MultipleWrites_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data1[] = "first ";
     const char data2[] = "second";
@@ -163,7 +145,6 @@ TEST_F(PipeTest, Write_MultipleWrites_Success) {
 }
 
 TEST_F(PipeTest, Write_LargeData_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
     string large_data(65536, 'A');
 
@@ -185,7 +166,6 @@ TEST_F(PipeTest, Write_LargeData_Success) {
 }
 
 TEST_F(PipeTest, Read_AfterWrite_ReturnsSameData) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char sent[] = "hello pipe";
     p.write(sent, string_length(sent));
@@ -197,7 +177,6 @@ TEST_F(PipeTest, Read_AfterWrite_ReturnsSameData) {
 }
 
 TEST_F(PipeTest, Read_AfterCloseRead_ReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
     char buffer[64];
@@ -206,7 +185,6 @@ TEST_F(PipeTest, Read_AfterCloseRead_ReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, Read_MultipleReads_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char sent[] = "multiple reads test";
     size_t total_written = 0;
@@ -230,14 +208,12 @@ TEST_F(PipeTest, Read_MultipleReads_Success) {
 }
 
 TEST_F(PipeTest, Read_EmptyBuffer_ReturnsZero) {
-    using neforce::pipe;
     neforce::pipe p(false);
     int bytes_read = p.read(nullptr, 0);
     EXPECT_EQ(bytes_read, 0);
 }
 
 TEST_F(PipeTest, WriteRead_MultipleIterations_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
     for (int i = 0; i < 10; ++i) {
         string msg = "message_" + to_string(i);
@@ -252,7 +228,6 @@ TEST_F(PipeTest, WriteRead_MultipleIterations_Success) {
 }
 
 TEST_F(PipeTest, ReadAvailable_AfterWrite_ReturnsAllData) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const string sent = "read available test data";
     p.write(sent.data(), sent.size());
@@ -263,14 +238,12 @@ TEST_F(PipeTest, ReadAvailable_AfterWrite_ReturnsAllData) {
 }
 
 TEST_F(PipeTest, ReadAvailable_NoData_ReturnsEmpty) {
-    using neforce::pipe;
     neforce::pipe p(false);
     string data = p.read_available();
     EXPECT_TRUE(data.empty());
 }
 
 TEST_F(PipeTest, ReadAvailable_AfterCloseRead_ReturnsEmpty) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
     string data = p.read_available();
@@ -278,7 +251,6 @@ TEST_F(PipeTest, ReadAvailable_AfterCloseRead_ReturnsEmpty) {
 }
 
 TEST_F(PipeTest, ReadAvailable_MultipleWritesBeforeRead_ReturnsConcatenated) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.write("Hello ", 6);
     p.write("World", 5);
@@ -289,7 +261,6 @@ TEST_F(PipeTest, ReadAvailable_MultipleWritesBeforeRead_ReturnsConcatenated) {
 }
 
 TEST_F(PipeTest, ReadAvailable_LargeData_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
     string large_data(100000, 'X');
     string received;
@@ -315,7 +286,6 @@ TEST_F(PipeTest, ReadAvailable_LargeData_Success) {
 }
 
 TEST_F(PipeTest, ReadAvailable_SmallData_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
     string small_data(4096, 'X');
     p.write(small_data.data(), small_data.size());
@@ -326,7 +296,6 @@ TEST_F(PipeTest, ReadAvailable_SmallData_Success) {
 }
 
 TEST_F(PipeTest, CloseRead_AfterWrite_ReadReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data[] = "test";
     p.write(data, string_length(data));
@@ -338,7 +307,6 @@ TEST_F(PipeTest, CloseRead_AfterWrite_ReadReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, CloseWrite_ThenRead_ReturnsAvailableData) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data[] = "close write test";
     p.write(data, string_length(data));
@@ -351,28 +319,24 @@ TEST_F(PipeTest, CloseWrite_ThenRead_ReturnsAvailableData) {
 }
 
 TEST_F(PipeTest, CloseWrite_CalledTwice_NoThrow) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_write();
     EXPECT_NO_THROW(p.close_write());
 }
 
 TEST_F(PipeTest, CloseRead_CalledTwice_NoThrow) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
     EXPECT_NO_THROW(p.close_read());
 }
 
 TEST_F(PipeTest, Close_CalledTwice_NoThrow) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close();
     EXPECT_NO_THROW(p.close());
 }
 
 TEST_F(PipeTest, Close_ThenWrite_ReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close();
     const char data[] = "test";
@@ -381,7 +345,6 @@ TEST_F(PipeTest, Close_ThenWrite_ReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, Close_ThenRead_ReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close();
     char buffer[64];
@@ -390,13 +353,11 @@ TEST_F(PipeTest, Close_ThenRead_ReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, Close_DefaultConstructedPipe_NoThrow) {
-    using neforce::pipe;
-    pipe p;
+    neforce::pipe p;
     EXPECT_NO_THROW(p.close());
 }
 
 TEST_F(PipeTest, MoveConstructor_TransfersOwnership) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     EXPECT_TRUE(p1.is_valid());
 
@@ -412,8 +373,7 @@ TEST_F(PipeTest, MoveConstructor_TransfersOwnership) {
 }
 
 TEST_F(PipeTest, MoveConstructor_FromDefaultConstructed_Success) {
-    using neforce::pipe;
-    pipe p1;
+    neforce::pipe p1;
     EXPECT_FALSE(p1.is_valid());
 
     neforce::pipe p2(move(p1));
@@ -423,7 +383,6 @@ TEST_F(PipeTest, MoveConstructor_FromDefaultConstructed_Success) {
 }
 
 TEST_F(PipeTest, MoveAssignment_TransfersOwnership) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     neforce::pipe p2(false);
 
@@ -439,7 +398,6 @@ TEST_F(PipeTest, MoveAssignment_TransfersOwnership) {
 }
 
 TEST_F(PipeTest, MoveAssignment_SelfAssignment_NoEffect) {
-    using neforce::pipe;
     neforce::pipe p(false);
     auto read_handle = p.native_read_handle();
     auto write_handle = p.native_write_handle();
@@ -452,7 +410,6 @@ TEST_F(PipeTest, MoveAssignment_SelfAssignment_NoEffect) {
 }
 
 TEST_F(PipeTest, MoveAssignment_ClosesPreviousHandle) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     neforce::pipe p2(false);
 
@@ -460,7 +417,6 @@ TEST_F(PipeTest, MoveAssignment_ClosesPreviousHandle) {
 }
 
 TEST_F(PipeTest, DetachReadHandle_ReturnsValidAndMakesInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
 #ifdef NEFORCE_PLATFORM_WINDOWS
     auto handle = p.detach_read_handle();
@@ -476,7 +432,6 @@ TEST_F(PipeTest, DetachReadHandle_ReturnsValidAndMakesInvalid) {
 }
 
 TEST_F(PipeTest, DetachReadHandle_AfterClose_ReturnsInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -489,8 +444,7 @@ TEST_F(PipeTest, DetachReadHandle_AfterClose_ReturnsInvalid) {
 }
 
 TEST_F(PipeTest, DetachReadHandle_DefaultConstructed_ReturnsInvalid) {
-    using neforce::pipe;
-    pipe p;
+    neforce::pipe p;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     auto handle = p.detach_read_handle();
     EXPECT_EQ(handle, nullptr);
@@ -501,7 +455,6 @@ TEST_F(PipeTest, DetachReadHandle_DefaultConstructed_ReturnsInvalid) {
 }
 
 TEST_F(PipeTest, DetachWriteHandle_ReturnsValidAndMakesInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
 #ifdef NEFORCE_PLATFORM_WINDOWS
     auto handle = p.detach_write_handle();
@@ -517,7 +470,6 @@ TEST_F(PipeTest, DetachWriteHandle_ReturnsValidAndMakesInvalid) {
 }
 
 TEST_F(PipeTest, DetachWriteHandle_AfterClose_ReturnsInvalid) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_write();
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -530,8 +482,7 @@ TEST_F(PipeTest, DetachWriteHandle_AfterClose_ReturnsInvalid) {
 }
 
 TEST_F(PipeTest, DetachWriteHandle_DefaultConstructed_ReturnsInvalid) {
-    using neforce::pipe;
-    pipe p;
+    neforce::pipe p;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     auto handle = p.detach_write_handle();
     EXPECT_EQ(handle, nullptr);
@@ -542,7 +493,6 @@ TEST_F(PipeTest, DetachWriteHandle_DefaultConstructed_ReturnsInvalid) {
 }
 
 TEST_F(PipeTest, DetachReadHandle_CallerResponsibleForClose) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data[] = "detach test";
     p.write(data, string_length(data));
@@ -574,7 +524,6 @@ TEST_F(PipeTest, DetachReadHandle_CallerResponsibleForClose) {
 }
 
 TEST_F(PipeTest, DetachWriteHandle_CallerResponsibleForClose) {
-    using neforce::pipe;
     neforce::pipe p(false);
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -607,7 +556,6 @@ TEST_F(PipeTest, DetachWriteHandle_CallerResponsibleForClose) {
 }
 
 TEST_F(PipeTest, ThreadedWriteRead_Success) {
-    using neforce::pipe;
     neforce::pipe p(false);
 
     const string sent = "threaded pipe test message";
@@ -639,7 +587,6 @@ TEST_F(PipeTest, ThreadedWriteRead_Success) {
 }
 
 TEST_F(PipeTest, Destructor_ClosesHandles) {
-    using neforce::pipe;
     pipe::native_handle_type read_h;
     pipe::native_handle_type write_h;
 
@@ -668,28 +615,15 @@ TEST_F(PipeTest, Destructor_ClosesHandles) {
 #endif
 }
 
-TEST_F(PipeTest, CopyConstructor_IsDeleted) {
-    using neforce::pipe;
-    EXPECT_FALSE(is_copy_constructible<pipe>::value);
-}
+TEST_F(PipeTest, CopyConstructor_IsDeleted) { EXPECT_FALSE(is_copy_constructible<neforce::pipe>::value); }
 
-TEST_F(PipeTest, CopyAssignment_IsDeleted) {
-    using neforce::pipe;
-    EXPECT_FALSE(is_copy_assignable<pipe>::value);
-}
+TEST_F(PipeTest, CopyAssignment_IsDeleted) { EXPECT_FALSE(is_copy_assignable<neforce::pipe>::value); }
 
-TEST_F(PipeTest, MoveConstructor_IsNoexcept) {
-    using neforce::pipe;
-    EXPECT_TRUE(is_nothrow_move_constructible<pipe>::value);
-}
+TEST_F(PipeTest, MoveConstructor_IsNoexcept) { EXPECT_TRUE(is_nothrow_move_constructible<neforce::pipe>::value); }
 
-TEST_F(PipeTest, MoveAssignment_IsNoexcept) {
-    using neforce::pipe;
-    EXPECT_TRUE(is_nothrow_move_assignable<pipe>::value);
-}
+TEST_F(PipeTest, MoveAssignment_IsNoexcept) { EXPECT_TRUE(is_nothrow_move_assignable<neforce::pipe>::value); }
 
 TEST_F(PipeTest, ReadAvailable_MultiplePipes_Independent) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     neforce::pipe p2(false);
 
@@ -706,14 +640,12 @@ TEST_F(PipeTest, ReadAvailable_MultiplePipes_Independent) {
 }
 
 TEST_F(PipeTest, Write_NullData_WithPositiveSize_Safe) {
-    using neforce::pipe;
     neforce::pipe p(false);
     int written = p.write(nullptr, 0);
     EXPECT_EQ(written, 0);
 }
 
 TEST_F(PipeTest, Read_ZeroSizeBuffer_ReturnsZero) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data[] = "test";
     p.write(data, string_length(data));
@@ -724,7 +656,6 @@ TEST_F(PipeTest, Read_ZeroSizeBuffer_ReturnsZero) {
 }
 
 TEST_F(PipeTest, WriteFailsWhenReadEndClosed) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
 
@@ -734,7 +665,6 @@ TEST_F(PipeTest, WriteFailsWhenReadEndClosed) {
 }
 
 TEST_F(PipeTest, CloseWrite_DoesNotAffectRead) {
-    using neforce::pipe;
     neforce::pipe p(false);
     const char data[] = "read after close write";
     p.write(data, string_length(data));
@@ -747,7 +677,6 @@ TEST_F(PipeTest, CloseWrite_DoesNotAffectRead) {
 }
 
 TEST_F(PipeTest, MoveConstructedPipe_CanReadWrite) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     const char sent[] = "moved pipe test";
     p1.write(sent, string_length(sent));
@@ -762,7 +691,6 @@ TEST_F(PipeTest, MoveConstructedPipe_CanReadWrite) {
 }
 
 TEST_F(PipeTest, MoveAssignedPipe_CanReadWrite) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     neforce::pipe p2(false);
 
@@ -779,7 +707,6 @@ TEST_F(PipeTest, MoveAssignedPipe_CanReadWrite) {
 }
 
 TEST_F(PipeTest, Exception_What_ContainsErrorInfo) {
-    using neforce::pipe;
     try {
         neforce::pipe p(false);
         p.close();
@@ -790,14 +717,12 @@ TEST_F(PipeTest, Exception_What_ContainsErrorInfo) {
 }
 
 TEST_F(PipeTest, IsValid_AfterPartialClose_ReturnsTrue) {
-    using neforce::pipe;
     neforce::pipe p(false);
     p.close_read();
     EXPECT_TRUE(p.is_valid());
 }
 
 TEST_F(PipeTest, ReadAfterMove_SourcePipe_ReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p1(false);
     const char data[] = "test";
     p1.write(data, string_length(data));
@@ -810,7 +735,6 @@ TEST_F(PipeTest, ReadAfterMove_SourcePipe_ReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, WriteAfterMove_SourcePipe_ReturnsMinusOne) {
-    using neforce::pipe;
     neforce::pipe p1(false);
 
     neforce::pipe p2(move(p1));
@@ -821,35 +745,30 @@ TEST_F(PipeTest, WriteAfterMove_SourcePipe_ReturnsMinusOne) {
 }
 
 TEST_F(PipeTest, Constructor_Nonblocking_CreatesValidPipe) {
-    using neforce::pipe;
     neforce::pipe p(false, true);
     EXPECT_TRUE(p.is_valid());
     EXPECT_TRUE(p.is_nonblocking());
 }
 
 TEST_F(PipeTest, Constructor_NonblockingInheritable_CreatesValidPipe) {
-    using neforce::pipe;
     neforce::pipe p(true, true);
     EXPECT_TRUE(p.is_valid());
     EXPECT_TRUE(p.is_nonblocking());
 }
 
 TEST_F(PipeTest, Constructor_DefaultCreatesBlockingPipe) {
-    using neforce::pipe;
     neforce::pipe p(false);
     EXPECT_TRUE(p.is_valid());
     EXPECT_FALSE(p.is_nonblocking());
 }
 
 TEST_F(PipeTest, SetNonblocking_True_SetsFlag) {
-    using neforce::pipe;
     neforce::pipe p(false);
     EXPECT_TRUE(p.set_nonblocking(true));
     EXPECT_TRUE(p.is_nonblocking());
 }
 
 TEST_F(PipeTest, SetNonblocking_False_AfterTrue_SetsFlag) {
-    using neforce::pipe;
     neforce::pipe p(false, true);
     EXPECT_TRUE(p.is_nonblocking());
     EXPECT_TRUE(p.set_nonblocking(false));
@@ -857,15 +776,13 @@ TEST_F(PipeTest, SetNonblocking_False_AfterTrue_SetsFlag) {
 }
 
 TEST_F(PipeTest, SetNonblocking_OnInvalidPipe_ReturnsFalse) {
-    using neforce::pipe;
-    pipe p;
+    neforce::pipe p;
     EXPECT_FALSE(p.is_valid());
     p.set_nonblocking(true);
     SUCCEED();
 }
 
 TEST_F(PipeTest, Read_NonblockingNoData_ReturnsZero) {
-    using neforce::pipe;
     neforce::pipe p(false, true);
     char buf[64];
     int n = p.read(buf, sizeof(buf));
@@ -873,7 +790,6 @@ TEST_F(PipeTest, Read_NonblockingNoData_ReturnsZero) {
 }
 
 TEST_F(PipeTest, Read_NonblockingThenWrite_ReturnsData) {
-    using neforce::pipe;
     neforce::pipe p(false, true);
     const char* msg = "hello";
     p.write(msg, string_length(msg));

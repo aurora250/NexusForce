@@ -36,7 +36,7 @@ TEST(AllocatorTraitsExtractorTest, DifferenceTypePrefersNestedAlias) {
 }
 
 TEST(AllocatorTraitsExtractorTest, SizeTypePrefersNestedAlias) {
-    static_assert(is_same_v<get_size_type<widening_allocator>::type, unsigned long long>, "nested size_type wins");
+    static_assert(is_same_v<get_size_type<widening_allocator>::type, size_t>, "nested size_type wins");
     static_assert(is_same_v<get_size_type<standard_allocator<int>>::type, standard_allocator<int>::size_type>,
                   "standard_allocator size type");
 }

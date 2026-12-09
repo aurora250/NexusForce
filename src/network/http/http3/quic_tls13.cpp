@@ -113,7 +113,7 @@ namespace {
         const uint16_t extensions_length = read_u16(data + offset);
         offset += 2;
         byte_vector key_share;
-        if (!parse_extensions(data + offset, std::min<size_t>(extensions_length, message.size() - offset),
+        if (!parse_extensions(data + offset, min<size_t>(extensions_length, message.size() - offset),
                               extension_key_share, key_share)) {
             return false;
         }
@@ -152,7 +152,7 @@ namespace {
         const uint16_t extensions_length = read_u16(data + offset);
         offset += 2;
         const byte_t* extensions = data + offset;
-        const size_t available = std::min<size_t>(extensions_length, message.size() - offset);
+        const size_t available = min<size_t>(extensions_length, message.size() - offset);
 
         byte_vector key_share;
         if (!parse_extensions(extensions, available, extension_key_share, key_share) || key_share.size() < 4) {

@@ -1,5 +1,6 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/file/path_tree.hpp>
 #include <gtest/gtest.h>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <unistd.h>

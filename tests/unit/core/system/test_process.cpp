@@ -1,5 +1,6 @@
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/core/system/signal.hpp>
+#include <NeForce/network/socket_base.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <Windows.h>

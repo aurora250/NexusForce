@@ -5,6 +5,7 @@
 #include <NeForce/core/simd/compare.hpp>
 #include <NeForce/core/simd/block.hpp>
 #include <NeForce/core/memory/memory.hpp>
+#include <NeForce/core/system/sysinfo.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
