@@ -1,3 +1,7 @@
+#include <NeForce/core/hash/md5.hpp>
+#include <NeForce/core/hash/sha1.hpp>
+#include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
@@ -6,8 +10,6 @@
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/dns/dns_zone_transfer.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
-#include <openssl/evp.h>
-#include <openssl/hmac.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__
 
@@ -222,18 +224,22 @@ namespace {
         steady_clock::time_point expires_at_;
     };
 
+    using digest_function = byte_vector (*)(const_byte_view);
+
     struct tsig_algorithm_spec {
         const char* name;
         const char* wire_name;
-        const EVP_MD* (*digest)();
+        digest_function function;
+        size_t block_size;
+        size_t digest_size;
     };
 
     const tsig_algorithm_spec tsig_algorithms[] = {
-            {"hmac-md5", "hmac-md5.sig-alg.reg.int", EVP_md5},
-            {"hmac-md5.sig-alg.reg.int", "hmac-md5.sig-alg.reg.int", EVP_md5},
-            {"hmac-sha1", "hmac-sha1", EVP_sha1},
-            {"hmac-sha256", "hmac-sha256", EVP_sha256},
-            {"hmac-sha512", "hmac-sha512", EVP_sha512},
+            {"hmac-md5", "hmac-md5.sig-alg.reg.int", MD5::hash, 64, 16},
+            {"hmac-md5.sig-alg.reg.int", "hmac-md5.sig-alg.reg.int", MD5::hash, 64, 16},
+            {"hmac-sha1", "hmac-sha1", SHA1::hash, 64, 20},
+            {"hmac-sha256", "hmac-sha256", SHA256::hash, 64, 32},
+            {"hmac-sha512", "hmac-sha512", SHA512::hash, 128, 64},
     };
 
     string normalize_algorithm_name(const string_view name) {
@@ -252,23 +258,23 @@ namespace {
         return seconds_since_epoch > 0 ? static_cast<uint64_t>(seconds_since_epoch) : 0;
     }
 
-    byte_vector hmac_compute(const EVP_MD* digest, const byte_vector& secret, const byte_vector& data) {
-        if (digest == nullptr) {
-            NEFORCE_THROW_EXCEPTION(dns_exception("TSIG digest is not configured"));
+    byte_vector hmac_compute(const tsig_algorithm_spec& algorithm, const byte_vector& secret, const byte_vector& data) {
+        byte_vector key = secret;
+        if (key.size() > algorithm.block_size) {
+            key = algorithm.function({key.data(), key.size()});
         }
-        if (secret.size() > 0x7FFFFFFFU) {
-            NEFORCE_THROW_EXCEPTION(dns_exception("TSIG secret is too long"));
+        byte_vector inner_pad(algorithm.block_size, 0x36);
+        byte_vector outer_pad(algorithm.block_size, 0x5c);
+        for (size_t index = 0; index < key.size(); ++index) {
+            inner_pad[index] = static_cast<byte_t>(inner_pad[index] ^ key[index]);
+            outer_pad[index] = static_cast<byte_t>(outer_pad[index] ^ key[index]);
         }
-        byte_vector output(EVP_MAX_MD_SIZE);
-        unsigned int length = 0;
-        constexpr byte_t empty = 0;
-        const byte_t* content = data.empty() ? &empty : data.data();
-        if (::HMAC(digest, secret.data(), static_cast<int>(secret.size()), content, data.size(), output.data(),
-                   &length) == nullptr) {
-            NEFORCE_THROW_EXCEPTION(dns_exception("Failed to compute the TSIG MAC"));
-        }
-        output.resize(length);
-        return output;
+        byte_vector inner_input = inner_pad;
+        inner_input.insert(inner_input.end(), data.begin(), data.end());
+        const byte_vector inner = algorithm.function({inner_input.data(), inner_input.size()});
+        byte_vector outer_input = outer_pad;
+        outer_input.insert(outer_input.end(), inner.begin(), inner.end());
+        return algorithm.function({outer_input.data(), outer_input.size()});
     }
 
     // Constant-time comparison to avoid leaking how many MAC bytes matched.
@@ -287,7 +293,7 @@ namespace {
         bool enabled{false};
         string key_name;
         string algorithm_name;
-        const EVP_MD* digest{nullptr};
+        const tsig_algorithm_spec* algorithm{nullptr};
         byte_vector secret;
         uint16_t fudge{300};
         size_t mac_length{0};
@@ -309,12 +315,12 @@ namespace {
                                                                                         : source.tsig_algorithm.view());
         for (const auto& spec: tsig_algorithms) {
             if (requested == spec.name) {
-                result.digest = spec.digest();
+                result.algorithm = &spec;
                 result.algorithm_name = spec.wire_name;
                 break;
             }
         }
-        if (result.digest == nullptr) {
+        if (result.algorithm == nullptr) {
             NEFORCE_THROW_EXCEPTION(dns_exception("Unsupported TSIG algorithm: " + source.tsig_algorithm));
         }
 
@@ -322,7 +328,7 @@ namespace {
         result.key_name = source.tsig_key_name;
         result.secret = source.tsig_secret;
         result.fudge = static_cast<uint16_t>(source.tsig_fudge.count());
-        result.mac_length = static_cast<size_t>(EVP_MD_size(result.digest));
+        result.mac_length = result.algorithm->digest_size;
         if (result.mac_length == 0) {
             NEFORCE_THROW_EXCEPTION(dns_exception("Unsupported TSIG algorithm: " + source.tsig_algorithm));
         }
@@ -530,7 +536,7 @@ namespace {
             byte_writer data_writer(data);
             data_writer.write_bytes(
                     tsig_variables(tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge, 0, {}));
-            request_mac_ = hmac_compute(tsig_.digest, tsig_.secret, data);
+            request_mac_ = hmac_compute(*tsig_.algorithm, tsig_.secret, data);
             append_tsig_record(message, tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge,
                                request_mac_, request_id_, 0, {});
         }
@@ -598,7 +604,7 @@ namespace {
                 writer.write_be16(record.fudge);
             }
 
-            const auto expected = hmac_compute(tsig_.digest, tsig_.secret, data);
+            const auto expected = hmac_compute(*tsig_.algorithm, tsig_.secret, data);
             if (!mac_equal(expected, record.mac)) {
                 NEFORCE_THROW_EXCEPTION(dns_exception("TSIG MAC verification failed"));
             }

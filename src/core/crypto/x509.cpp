@@ -307,6 +307,7 @@ struct x509_cert::impl {
     system_clock::time_point not_before_time;
     system_clock::time_point not_after_time;
     public_key spki;
+    byte_vector spki_der;
     vector<string> dns;
     vector<string> ips;
     bool is_ca{false};
@@ -493,6 +494,7 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
         !parse_name(subject.raw, data.subject_name) || !tbs_reader.next(spki) || spki.tag != asn1_tag::sequence) {
         return {};
     }
+    data.spki_der.assign(spki.raw.begin(), spki.raw.end());
     const optional<public_key> key = public_key::parse(spki.raw);
     if (key) {
         data.spki = *key;
@@ -593,6 +595,8 @@ system_clock::time_point x509_cert::not_after() const {
 }
 
 public_key x509_cert::subject_public_key() const { return impl_ ? impl_->spki : public_key(); }
+
+byte_vector x509_cert::subject_public_key_info() const { return impl_ ? impl_->spki_der : byte_vector(); }
 
 vector<string> x509_cert::dns_names() const { return impl_ ? impl_->dns : vector<string>(); }
 

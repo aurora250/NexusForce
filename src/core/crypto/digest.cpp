@@ -9,6 +9,8 @@ size_t digest_size(const digest_algorithm algorithm) noexcept {
             return 48;
         case digest_algorithm::sha512:
             return 64;
+        case digest_algorithm::sha1:
+            return 20;
         default:
             return 0;
     }
@@ -22,6 +24,8 @@ string_view digest_name(const digest_algorithm algorithm) noexcept {
             return "sha384";
         case digest_algorithm::sha512:
             return "sha512";
+        case digest_algorithm::sha1:
+            return "sha1";
         default:
             return "unknown";
     }

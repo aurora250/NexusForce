@@ -1,12 +1,12 @@
 #include <NeForce/network/smtp/smtp_transport_policy.hpp>
 #include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/crypto/x509.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/util/url.hpp>
-#include <openssl/x509.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
 
@@ -76,27 +76,15 @@ namespace {
         if (certificate_der.empty()) {
             return none;
         }
-        const unsigned char* cursor = certificate_der.data();
-        X509* certificate = d2i_X509(nullptr, &cursor, static_cast<long>(certificate_der.size()));
-        if (certificate == nullptr) {
+        const optional<x509_cert> certificate = x509_cert::parse(certificate_der.view());
+        if (!certificate) {
             return none;
         }
-        EVP_PKEY* public_key = X509_get0_pubkey(certificate);
-        if (public_key == nullptr) {
-            X509_free(certificate);
+        byte_vector spki = certificate->subject_public_key_info();
+        if (spki.empty()) {
             return none;
         }
-        unsigned char* raw = nullptr;
-        const int length = i2d_PUBKEY(public_key, &raw);
-        optional<byte_vector> result;
-        if (length > 0 && raw != nullptr) {
-            byte_vector spki;
-            spki.assign(raw, raw + length);
-            result.emplace(move(spki));
-        }
-        OPENSSL_free(raw);
-        X509_free(certificate);
-        return result;
+        return spki;
     }
 
     bool tlsa_data_matches(const dane_tlsa_record& record, const byte_vector& candidate) {
@@ -762,18 +750,14 @@ dane_policy dane_checker::check_certificate(const string_view host, const uint16
         result.reason = "invalid X.509 certificate";
         return result;
     }
-    unsigned char* raw = nullptr;
-    const int length = i2d_X509(static_cast<X509*>(certificate.native_handle()), &raw);
-    if (length <= 0 || raw == nullptr) {
-        OPENSSL_free(raw);
+    const string pem = certificate.to_pem();
+    const optional<x509_cert> parsed = x509_cert::parse_pem(pem.view());
+    if (!parsed) {
         result.status = dane_status::invalid;
         result.reason = "failed to encode certificate as DER";
         return result;
     }
-    byte_vector der;
-    der.assign(raw, raw + length);
-    OPENSSL_free(raw);
-    return check(host, port, der);
+    return check(host, port, parsed->der());
 }
 
 NEFORCE_END_SMTP__
