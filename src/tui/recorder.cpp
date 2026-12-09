@@ -138,7 +138,8 @@ replay_report recorder::replay(const string_view text, headless& app, const size
         return report;
     }
 
-    if (const auto* records = object->get_member("records"); records != nullptr) {
+    const auto* records = object->get_member("records");
+    if (records != nullptr) {
         const json_array array = records->as_array();
         if (array.empty()) {
             ++report.mismatches;

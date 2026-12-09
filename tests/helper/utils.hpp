@@ -22,11 +22,7 @@ inline bool network_available() {
 inline bool has_root() noexcept {
     using namespace neforce;
 
-#ifdef NEFORCE_PLATFORM_POSIX
     return process::privilege_level::privileged == process::current_privilege_level();
-#else
-    return true;
-#endif
 }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS

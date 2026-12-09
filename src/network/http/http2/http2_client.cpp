@@ -957,7 +957,7 @@ void http2_client::send_headers_block(const uint32_t stream_id, const byte_vecto
     bool first = true;
     while (offset < header_block.size()) {
         size_t chunk = header_block.size() - offset;
-        chunk = min(chunk, max_frame.bytes());
+        chunk = min(chunk, static_cast<size_t>(max_frame.bytes()));
         const bool last = offset + chunk >= header_block.size();
         if (first) {
             http2_headers_frame frame;

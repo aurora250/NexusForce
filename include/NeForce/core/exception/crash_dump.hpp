@@ -100,7 +100,7 @@ public:
      * @note 必须是 noexcept 函数
      * @note 回调在崩溃现场被调用，此时进程状态已不可信，不得长时间阻塞、不得分配大块内存，也不得再次触发崩溃转储
      */
-    using callback = void (*)(const crash_dump::report& report, void* user_data) noexcept;
+    using callback = void (*)(const crash_dump::report& report, void* user_data) NEFORCE_NOEXCEPT17;
 
     /**
      * @struct options

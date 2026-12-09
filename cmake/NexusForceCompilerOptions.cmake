@@ -271,7 +271,7 @@ function(nexusforce_compiler_options target)
     if(USE_MSVC_STYLE)
         target_compile_options(${target} PRIVATE
                 $<$<COMPILE_LANGUAGE:CXX>:
-                /utf-8 /wd4819
+                /utf-8 /wd4819 /wd4141
                 ${SIMD_FLAGS}
                 $<$<CONFIG:Debug>:/WX /Od /Zi /MDd /bigobj>
                 $<$<CONFIG:Release>:/O2 /Zc:__cplusplus /MD>

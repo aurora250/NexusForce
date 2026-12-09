@@ -1630,7 +1630,6 @@ constexpr size_t memory_pool::class_count;
 constexpr size_t memory_pool::small_max;
 constexpr size_t memory_pool::min_align;
 constexpr size_t memory_pool::region_cache_slots;
-constexpr size_t memory_pool::region_cache_buckets;
 #endif
 
 NEFORCE_END_NAMESPACE__

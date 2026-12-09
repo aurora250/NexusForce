@@ -17,10 +17,12 @@ namespace {
 
     void pool_release(void* ptr) noexcept { _NEFORCE system_memory_pool().deallocate(ptr); }
 
+#    ifdef NEFORCE_STANDARD_17
     _NEFORCE size_t aligned_size(const std::align_val_t alignment) noexcept {
         const auto value = static_cast<_NEFORCE size_t>(alignment);
         return value < 16 ? 16 : value;
     }
+#    endif
 
     _NEFORCE size_t aligned_size(const _NEFORCE align_t alignment) noexcept {
         const auto value = static_cast<_NEFORCE size_t>(alignment);
@@ -82,6 +84,8 @@ void operator delete[](void* ptr, const std::nothrow_t& tag) noexcept {
     static_cast<void>(tag);
     pool_release(ptr);
 }
+
+#    ifdef NEFORCE_STANDARD_17
 
 // NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)
 void* operator new(const _NEFORCE size_t size, const std::align_val_t align) {
@@ -162,6 +166,8 @@ void operator delete[](void* ptr, const _NEFORCE size_t size, const std::align_v
     static_cast<void>(tag);
     pool_release(ptr);
 }
+
+#    endif
 
 void* operator new(const _NEFORCE size_t size, const _NEFORCE nothrow_t& tag) noexcept {
     static_cast<void>(tag);

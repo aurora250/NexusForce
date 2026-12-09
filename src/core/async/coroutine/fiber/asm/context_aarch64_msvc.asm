@@ -28,20 +28,11 @@ coro_context_jump PROC
     mov x0, sp
     mov sp, x10
     ldr x8, [sp, #88]
-    mrs x9, fpcr
     ldr x10, [sp, #160]
-    cmp x9, x10
-    beq 1f
     msr fpcr, x10
-1:
-    mrs x9, fpsr
-    and x9, x9, #0xffffffffffffff00
     ldr x10, [sp, #168]
     and x10, x10, #0xffffffffffffff00
-    cmp x9, x10
-    beq 2f
     msr fpsr, x10
-2:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
     ldp x23, x24, [sp, #32]

@@ -18,7 +18,7 @@ NEFORCE_BEGIN_SIMD__
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_and(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vandq_u8(a, b);
+    return vandq_u8(a, b);
 #    else
     return scalar::bit_and(a, b);
 #    endif
@@ -32,7 +32,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_and(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_or(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vorrq_u8(a, b);
+    return vorrq_u8(a, b);
 #    else
     return scalar::bit_or(a, b);
 #    endif
@@ -46,7 +46,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_or(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_xor(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::veorq_u8(a, b);
+    return veorq_u8(a, b);
 #    else
     return scalar::bit_xor(a, b);
 #    endif
@@ -59,7 +59,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_xor(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_not(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vmvnq_u8(v);
+    return vmvnq_u8(v);
 #    else
     return scalar::bit_not(v);
 #    endif
@@ -73,7 +73,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_not(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t bit_andnot(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vbicq_u8(a, b);
+    return vbicq_u8(a, b);
 #    else
     return scalar::bit_andnot(a, b);
 #    endif
@@ -173,7 +173,7 @@ template <int Bytes>
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t shift_left_bytes(vec128_t v) noexcept {
     static_assert(Bytes >= 0 && Bytes <= 16, "shift_left_bytes: Bytes must be in [0, 16]");
 #    if defined(NEFORCE_SIMD_NEON)
-    return vextq_u8(::vdupq_n_u8(0), v, static_cast<int>(16 - Bytes));
+    return vextq_u8(vdupq_n_u8(0), v, static_cast<int>(16 - Bytes));
 #    else
     return scalar::shift_left_bytes(v);
 #    endif
@@ -194,7 +194,7 @@ template <int Bytes>
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t shift_right_bytes(vec128_t v) noexcept {
     static_assert(Bytes >= 0 && Bytes <= 16, "shift_right_bytes: Bytes must be in [0, 16]");
 #    if defined(NEFORCE_SIMD_NEON)
-    return vextq_u8(v, ::vdupq_n_u8(0), static_cast<int>(Bytes));
+    return vextq_u8(v, vdupq_n_u8(0), static_cast<int>(Bytes));
 #    else
     return scalar::shift_right_bytes(v);
 #    endif
@@ -209,7 +209,7 @@ template <>
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t shift_right_bytes<16>(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
     (void) v;
-    return ::vdupq_n_u8(0);
+    return vdupq_n_u8(0);
 #    else
     return scalar::shift_right_bytes<16>(v);
 #    endif
@@ -222,12 +222,12 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t shift_right_bytes<16>(vec128_t v) noexcept
  */
 NEFORCE_ALWAYS_INLINE_INLINE int popcount(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint8x16_t low_nibble = ::vandq_u8(v, ::vdupq_n_u8(0x0F));
+    const ::uint8x16_t low_nibble = vandq_u8(v, vdupq_n_u8(0x0F));
     const ::uint8x16_t high_nibble = vshrq_n_u8(v, 4);
     const ::uint8x16_t lookup = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
-    ::uint8x16_t pop = ::vaddq_u8(::vqtbl1q_u8(lookup, low_nibble), ::vqtbl1q_u8(lookup, high_nibble));
+    ::uint8x16_t pop = vaddq_u8(vqtbl1q_u8(lookup, low_nibble), vqtbl1q_u8(lookup, high_nibble));
 #        ifdef NEFORCE_ARCH_ARM
-    return static_cast<int>(::vaddvq_u8(pop));
+    return static_cast<int>(vaddvq_u8(pop));
 #        else
     int total = 0;
     const auto* bytes = reinterpret_cast<const byte_t*>(&pop);

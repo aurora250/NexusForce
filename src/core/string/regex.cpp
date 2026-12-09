@@ -223,7 +223,8 @@ match_result regex::do_match_borrowed(const void* subject, const size_t length, 
     if (match_data == nullptr) {
         NEFORCE_THROW_EXCEPTION(regex_exception("Failed to create match data"));
     }
-    const scope_exit match_data_guard([match_data]() noexcept { regex_match_free(match_data); });
+    auto match_data_deleter = [match_data]() noexcept { regex_match_free(match_data); };
+    const scope_exit<decltype(match_data_deleter)> match_data_guard(match_data_deleter);
 
     const int rc = regex_exec(static_cast<const regex_program*>(code_), subject_bytes, length, start_offset, options,
                               match_data);
@@ -355,7 +356,8 @@ vector<match_result> regex::find_all(const string& str) const {
         NEFORCE_THROW_EXCEPTION(regex_exception("Failed to create match data"));
     }
 
-    const scope_exit match_data_guard([match_data]() noexcept { regex_match_free(match_data); });
+    auto match_data_deleter = [match_data]() noexcept { regex_match_free(match_data); };
+    const scope_exit<decltype(match_data_deleter)> match_data_guard(match_data_deleter);
 
     // Reserve for a typical match density so that dense subjects avoid a reallocation copy, while the cap keeps
     // large subjects from reserving address space they never touch.

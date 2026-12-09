@@ -818,7 +818,8 @@ public:
         this->connect([cb = _NEFORCE move(callback)](Types... args) {
             vector<reflect::meta_any> wrapped;
             wrapped.reserve(sizeof...(Types));
-            (wrapped.emplace_back(_NEFORCE forward<Types>(args)), ...);
+            const int expand[] = {0, (wrapped.emplace_back(_NEFORCE forward<Types>(args)), 0)...};
+            static_cast<void>(expand);
             cb(wrapped);
             return callback_result::keep;
         });

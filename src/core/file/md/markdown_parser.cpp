@@ -718,7 +718,7 @@ namespace {
 
         const string_view name = text.substr(name_begin, cursor - name_begin);
 
-        static constexpr pair<string_view, string_view> entities[] = {
+        static const pair<string_view, string_view> entities[] = {
                 {"amp", "&"},     {"lt", "<"},       {"gt", ">"},      {"quot", "\""},   {"apos", "'"},
                 {"nbsp", " "},    {"copy", "c"},     {"reg", "R"},     {"trade", "TM"},  {"hellip", "..."},
                 {"mdash", "-"},   {"ndash", "-"},    {"laquo", "<<"},  {"raquo", ">>"},  {"ldquo", "\""},

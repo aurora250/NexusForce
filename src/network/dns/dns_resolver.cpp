@@ -1490,6 +1490,7 @@ namespace {
         return key;
     }
 
+#ifdef NEFORCE_STANDARD_20
     struct current_cancellation_slot {
         cancellation_slot slot_;
 
@@ -1503,6 +1504,7 @@ namespace {
 
         NEFORCE_NODISCARD cancellation_slot await_resume() { return move(slot_); }
     };
+#endif
 
     string iterative_normalize(const string_view name) {
         string value(name);
@@ -1851,6 +1853,7 @@ namespace {
         }
         co_return written;
     }
+#endif
 
     optional<byte_vector> extract_doh_http1_body(const string_view response, string* error) {
         const size_t header_end = response.find("\r\n\r\n");
@@ -1940,6 +1943,7 @@ namespace {
         }
         return optional<byte_vector>{move(body)};
     }
+#ifdef NEFORCE_STANDARD_20
 #endif
 } // namespace
 

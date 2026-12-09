@@ -231,7 +231,8 @@ void env_document::set_variable_impl(const string_view name, const string_view v
         index_ = slots;
         index_capacity_ = static_cast<uint32_t>(capacity);
     }
-    if (env_member* existing = find_member(name); existing != nullptr) {
+    env_member* existing = find_member(name);
+    if (existing != nullptr) {
         existing->value = variable;
         return;
     }

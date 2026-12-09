@@ -816,7 +816,7 @@ io_result<size_t> pseudo_terminal::read_some(const byte_view buffer, io_deadline
     }
     const int result = read(buffer.data(), buffer.size());
     if (result < 0) {
-        return unexpected(make_error_code(io_errc::would_block));
+        return unexpected<error_code>(make_error_code(io_errc::would_block));
     }
     return static_cast<size_t>(result);
 }
@@ -827,7 +827,7 @@ io_result<size_t> pseudo_terminal::write_some(const const_byte_view buffer, io_d
     }
     const int result = write(string_view(reinterpret_cast<const char*>(buffer.data()), buffer.size()));
     if (result < 0) {
-        return unexpected(make_error_code(io_errc::broken_pipe));
+        return unexpected<error_code>(make_error_code(io_errc::broken_pipe));
     }
     return static_cast<size_t>(result);
 }

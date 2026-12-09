@@ -18,7 +18,7 @@ NEFORCE_BEGIN_SIMD__
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vaddq_s8(::vreinterpretq_s8_u8(a), ::vreinterpretq_s8_u8(b)));
+    return vreinterpretq_u8_s8(vaddq_s8(vreinterpretq_s8_u8(a), vreinterpretq_s8_u8(b)));
 #    else
     return scalar::add_i8(a, b);
 #    endif
@@ -32,7 +32,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vaddq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vaddq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::add_i16(a, b);
 #    endif
@@ -46,7 +46,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i16(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s32(::vaddq_s32(::vreinterpretq_s32_u8(a), ::vreinterpretq_s32_u8(b)));
+    return vreinterpretq_u8_s32(vaddq_s32(vreinterpretq_s32_u8(a), vreinterpretq_s32_u8(b)));
 #    else
     return scalar::add_i32(a, b);
 #    endif
@@ -60,7 +60,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i32(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i64(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s64(::vaddq_s64(::vreinterpretq_s64_u8(a), ::vreinterpretq_s64_u8(b)));
+    return vreinterpretq_u8_s64(vaddq_s64(vreinterpretq_s64_u8(a), vreinterpretq_s64_u8(b)));
 #    else
     return scalar::add_i64(a, b);
 #    endif
@@ -74,7 +74,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t add_i64(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vsubq_s8(::vreinterpretq_s8_u8(a), ::vreinterpretq_s8_u8(b)));
+    return vreinterpretq_u8_s8(vsubq_s8(vreinterpretq_s8_u8(a), vreinterpretq_s8_u8(b)));
 #    else
     return scalar::sub_i8(a, b);
 #    endif
@@ -88,7 +88,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vsubq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vsubq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::sub_i16(a, b);
 #    endif
@@ -102,7 +102,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i16(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s32(::vsubq_s32(::vreinterpretq_s32_u8(a), ::vreinterpretq_s32_u8(b)));
+    return vreinterpretq_u8_s32(vsubq_s32(vreinterpretq_s32_u8(a), vreinterpretq_s32_u8(b)));
 #    else
     return scalar::sub_i32(a, b);
 #    endif
@@ -116,7 +116,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i32(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i64(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s64(::vsubq_s64(::vreinterpretq_s64_u8(a), ::vreinterpretq_s64_u8(b)));
+    return vreinterpretq_u8_s64(vsubq_s64(vreinterpretq_s64_u8(a), vreinterpretq_s64_u8(b)));
 #    else
     return scalar::sub_i64(a, b);
 #    endif
@@ -130,7 +130,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t sub_i64(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t mullo_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vmulq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vmulq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::mullo_i16(a, b);
 #    endif
@@ -144,7 +144,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t mullo_i16(vec128_t a, vec128_t b) noexcept
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t mullo_i32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s32(::vmulq_s32(::vreinterpretq_s32_u8(a), ::vreinterpretq_s32_u8(b)));
+    return vreinterpretq_u8_s32(vmulq_s32(vreinterpretq_s32_u8(a), vreinterpretq_s32_u8(b)));
 #    else
     return scalar::mullo_i32(a, b);
 #    endif
@@ -158,17 +158,17 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t mullo_i32(vec128_t a, vec128_t b) noexcept
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t mulhi_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::int16x8_t sa = ::vreinterpretq_s16_u8(a);
-    const ::int16x8_t sb = ::vreinterpretq_s16_u8(b);
-    const ::int16x4_t a_lo = ::vget_low_s16(sa);
-    const ::int16x4_t b_lo = ::vget_low_s16(sb);
-    const ::int16x4_t a_hi = ::vget_high_s16(sa);
-    const ::int16x4_t b_hi = ::vget_high_s16(sb);
-    const ::int32x4_t prod_lo = ::vmull_s16(a_lo, b_lo);
-    const ::int32x4_t prod_hi = ::vmull_s16(a_hi, b_hi);
+    const ::int16x8_t sa = vreinterpretq_s16_u8(a);
+    const ::int16x8_t sb = vreinterpretq_s16_u8(b);
+    const ::int16x4_t a_lo = vget_low_s16(sa);
+    const ::int16x4_t b_lo = vget_low_s16(sb);
+    const ::int16x4_t a_hi = vget_high_s16(sa);
+    const ::int16x4_t b_hi = vget_high_s16(sb);
+    const ::int32x4_t prod_lo = vmull_s16(a_lo, b_lo);
+    const ::int32x4_t prod_hi = vmull_s16(a_hi, b_hi);
     const ::int16x4_t hi_lo = vshrn_n_s32(prod_lo, 16);
     const ::int16x4_t hi_hi = vshrn_n_s32(prod_hi, 16);
-    return ::vreinterpretq_u8_s16(::vcombine_s16(hi_lo, hi_hi));
+    return vreinterpretq_u8_s16(vcombine_s16(hi_lo, hi_hi));
 #    else
     return scalar::mulhi_i16(a, b);
 #    endif
@@ -182,11 +182,11 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t mulhi_i16(vec128_t a, vec128_t b) noexcept
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t madds_i8x16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::int8x16_t sa = ::vreinterpretq_s8_u8(a);
-    const ::int8x16_t sb = ::vreinterpretq_s8_u8(b);
-    const ::int16x8_t prod = ::vmull_s8(::vget_low_s8(sa), ::vget_low_s8(sb));
-    const ::int16x8_t prod_hi = ::vmull_s8(::vget_high_s8(sa), ::vget_high_s8(sb));
-    return ::vreinterpretq_u8_s16(::vpaddq_s16(prod, prod_hi));
+    const ::int8x16_t sa = vreinterpretq_s8_u8(a);
+    const ::int8x16_t sb = vreinterpretq_s8_u8(b);
+    const ::int16x8_t prod = vmull_s8(vget_low_s8(sa), vget_low_s8(sb));
+    const ::int16x8_t prod_hi = vmull_s8(vget_high_s8(sa), vget_high_s8(sb));
+    return vreinterpretq_u8_s16(vpaddq_s16(prod, prod_hi));
 #    else
     return scalar::madds_i8x16(a, b);
 #    endif
@@ -200,7 +200,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t madds_i8x16(vec128_t a, vec128_t b) noexce
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_i8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vqaddq_s8(::vreinterpretq_s8_u8(a), ::vreinterpretq_s8_u8(b)));
+    return vreinterpretq_u8_s8(vqaddq_s8(vreinterpretq_s8_u8(a), vreinterpretq_s8_u8(b)));
 #    else
     return scalar::saturated_add_i8(a, b);
 #    endif
@@ -214,7 +214,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_i8(vec128_t a, vec128_t b) n
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vqaddq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vqaddq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::saturated_add_i16(a, b);
 #    endif
@@ -228,7 +228,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_i16(vec128_t a, vec128_t b) 
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_u8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vqaddq_u8(a, b);
+    return vqaddq_u8(a, b);
 #    else
     return scalar::saturated_add_u8(a, b);
 #    endif
@@ -242,7 +242,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_u8(vec128_t a, vec128_t b) n
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_u16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u16(::vqaddq_u16(::vreinterpretq_u16_u8(a), ::vreinterpretq_u16_u8(b)));
+    return vreinterpretq_u8_u16(vqaddq_u16(vreinterpretq_u16_u8(a), vreinterpretq_u16_u8(b)));
 #    else
     return scalar::saturated_add_u16(a, b);
 #    endif
@@ -256,7 +256,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_add_u16(vec128_t a, vec128_t b) 
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_i8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vqsubq_s8(::vreinterpretq_s8_u8(a), ::vreinterpretq_s8_u8(b)));
+    return vreinterpretq_u8_s8(vqsubq_s8(vreinterpretq_s8_u8(a), vreinterpretq_s8_u8(b)));
 #    else
     return scalar::saturated_sub_i8(a, b);
 #    endif
@@ -270,7 +270,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_i8(vec128_t a, vec128_t b) n
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vqsubq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vqsubq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::saturated_sub_i16(a, b);
 #    endif
@@ -284,7 +284,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_i16(vec128_t a, vec128_t b) 
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_u8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vqsubq_u8(a, b);
+    return vqsubq_u8(a, b);
 #    else
     return scalar::saturated_sub_u8(a, b);
 #    endif
@@ -298,7 +298,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_u8(vec128_t a, vec128_t b) n
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_u16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u16(::vqsubq_u16(::vreinterpretq_u16_u8(a), ::vreinterpretq_u16_u8(b)));
+    return vreinterpretq_u8_u16(vqsubq_u16(vreinterpretq_u16_u8(a), vreinterpretq_u16_u8(b)));
 #    else
     return scalar::saturated_sub_u16(a, b);
 #    endif
@@ -312,7 +312,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t saturated_sub_u16(vec128_t a, vec128_t b) 
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t abs_i8(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vabsq_s8(::vreinterpretq_s8_u8(v)));
+    return vreinterpretq_u8_s8(vabsq_s8(vreinterpretq_s8_u8(v)));
 #    else
     return scalar::abs_i8(v);
 #    endif
@@ -326,7 +326,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t abs_i8(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t abs_i16(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vabsq_s16(::vreinterpretq_s16_u8(v)));
+    return vreinterpretq_u8_s16(vabsq_s16(vreinterpretq_s16_u8(v)));
 #    else
     return scalar::abs_i16(v);
 #    endif
@@ -340,7 +340,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t abs_i16(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t abs_i32(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s32(::vabsq_s32(::vreinterpretq_s32_u8(v)));
+    return vreinterpretq_u8_s32(vabsq_s32(vreinterpretq_s32_u8(v)));
 #    else
     return scalar::abs_i32(v);
 #    endif
@@ -354,7 +354,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t abs_i32(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_i8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vminq_s8(::vreinterpretq_s8_u8(a), ::vreinterpretq_s8_u8(b)));
+    return vreinterpretq_u8_s8(vminq_s8(vreinterpretq_s8_u8(a), vreinterpretq_s8_u8(b)));
 #    else
     return scalar::min_i8(a, b);
 #    endif
@@ -368,7 +368,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_i8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vminq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vminq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::min_i16(a, b);
 #    endif
@@ -382,7 +382,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_i16(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_i32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s32(::vminq_s32(::vreinterpretq_s32_u8(a), ::vreinterpretq_s32_u8(b)));
+    return vreinterpretq_u8_s32(vminq_s32(vreinterpretq_s32_u8(a), vreinterpretq_s32_u8(b)));
 #    else
     return scalar::min_i32(a, b);
 #    endif
@@ -396,7 +396,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_i32(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_u8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vminq_u8(a, b);
+    return vminq_u8(a, b);
 #    else
     return scalar::min_u8(a, b);
 #    endif
@@ -410,7 +410,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_u8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_u16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u16(::vminq_u16(::vreinterpretq_u16_u8(a), ::vreinterpretq_u16_u8(b)));
+    return vreinterpretq_u8_u16(vminq_u16(vreinterpretq_u16_u8(a), vreinterpretq_u16_u8(b)));
 #    else
     return scalar::min_u16(a, b);
 #    endif
@@ -424,7 +424,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_u16(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_u32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u32(::vminq_u32(::vreinterpretq_u32_u8(a), ::vreinterpretq_u32_u8(b)));
+    return vreinterpretq_u8_u32(vminq_u32(vreinterpretq_u32_u8(a), vreinterpretq_u32_u8(b)));
 #    else
     return scalar::min_u32(a, b);
 #    endif
@@ -438,7 +438,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t min_u32(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_i8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s8(::vmaxq_s8(::vreinterpretq_s8_u8(a), ::vreinterpretq_s8_u8(b)));
+    return vreinterpretq_u8_s8(vmaxq_s8(vreinterpretq_s8_u8(a), vreinterpretq_s8_u8(b)));
 #    else
     return scalar::max_i8(a, b);
 #    endif
@@ -452,7 +452,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_i8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_i16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s16(::vmaxq_s16(::vreinterpretq_s16_u8(a), ::vreinterpretq_s16_u8(b)));
+    return vreinterpretq_u8_s16(vmaxq_s16(vreinterpretq_s16_u8(a), vreinterpretq_s16_u8(b)));
 #    else
     return scalar::max_i16(a, b);
 #    endif
@@ -466,7 +466,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_i16(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_i32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_s32(::vmaxq_s32(::vreinterpretq_s32_u8(a), ::vreinterpretq_s32_u8(b)));
+    return vreinterpretq_u8_s32(vmaxq_s32(vreinterpretq_s32_u8(a), vreinterpretq_s32_u8(b)));
 #    else
     return scalar::max_i32(a, b);
 #    endif
@@ -480,7 +480,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_i32(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_u8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vmaxq_u8(a, b);
+    return vmaxq_u8(a, b);
 #    else
     return scalar::max_u8(a, b);
 #    endif
@@ -494,7 +494,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_u8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_u16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u16(::vmaxq_u16(::vreinterpretq_u16_u8(a), ::vreinterpretq_u16_u8(b)));
+    return vreinterpretq_u8_u16(vmaxq_u16(vreinterpretq_u16_u8(a), vreinterpretq_u16_u8(b)));
 #    else
     return scalar::max_u16(a, b);
 #    endif
@@ -508,7 +508,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_u16(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_u32(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u32(::vmaxq_u32(::vreinterpretq_u32_u8(a), ::vreinterpretq_u32_u8(b)));
+    return vreinterpretq_u8_u32(vmaxq_u32(vreinterpretq_u32_u8(a), vreinterpretq_u32_u8(b)));
 #    else
     return scalar::max_u32(a, b);
 #    endif
@@ -522,7 +522,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t max_u32(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t avg_u8(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vrhaddq_u8(a, b);
+    return vrhaddq_u8(a, b);
 #    else
     return scalar::avg_u8(a, b);
 #    endif
@@ -536,7 +536,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t avg_u8(vec128_t a, vec128_t b) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t avg_u16(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u16(::vrhaddq_u16(::vreinterpretq_u16_u8(a), ::vreinterpretq_u16_u8(b)));
+    return vreinterpretq_u8_u16(vrhaddq_u16(vreinterpretq_u16_u8(a), vreinterpretq_u16_u8(b)));
 #    else
     return scalar::avg_u16(a, b);
 #    endif

@@ -353,7 +353,8 @@ namespace {
             return none;
         }
         // RFC 3986 §4.2: fragments are never sent to the server.
-        if (const size_t hash = location.find('#'); hash != string_view::npos) {
+        const size_t hash = location.find('#');
+        if (hash != string_view::npos) {
             location = location.head(hash);
         }
         if (location.empty()) {

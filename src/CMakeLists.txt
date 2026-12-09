@@ -362,6 +362,21 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/tui/terminal_protocol.cpp
 )
 
+# GCC 13's RISC-V vector pass (config/riscv/riscv-vsetvl.cc) crashes with an
+# internal compiler error while compiling this file at -O2/-O3 with RVV enabled.
+# -O1 avoids the failing pass; the file is not performance critical.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(riscv64|rv64)")
+    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/core/system/sysinfo.cpp
+            PROPERTIES COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:-O1>")
+endif()
+
+# clang-cl 19 crashes in LLVM's jump-threading pass on the resume function of a
+# coroutine in this translation unit. /O1 does not run that pass; keep /Od for Debug.
+if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC")
+    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_client.cpp
+            PROPERTIES COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:/O1>")
+endif()
+
 # 按模块拆分源文件
 set(NEXUSFORCE_MODULES core logging db compress network plugin tui)
 set(NEXUSFORCE_SHARED_OBJECT_TARGETS "")

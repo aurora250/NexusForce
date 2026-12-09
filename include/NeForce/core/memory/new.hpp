@@ -100,6 +100,8 @@ void operator delete(void* ptr, const std::nothrow_t& tag) noexcept;
 // NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)
 void operator delete[](void* ptr, const std::nothrow_t& tag) noexcept;
 
+#    ifdef NEFORCE_STANDARD_17
+
 /**
  * @brief 全局对齐分配函数
  * @param size 请求字节数
@@ -209,6 +211,8 @@ void operator delete(void* ptr, _NEFORCE size_t size, std::align_val_t align, co
  * @param tag 不抛出标记
  */
 void operator delete[](void* ptr, _NEFORCE size_t size, std::align_val_t align, const std::nothrow_t& tag) noexcept;
+
+#    endif
 
 
 /**

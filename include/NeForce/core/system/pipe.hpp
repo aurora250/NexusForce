@@ -130,6 +130,7 @@ public:
      * @param data 要写入的数据
      * @param size 数据大小
      * @return 实际写入的字节数，-1表示错误
+     * @note 阻塞模式下写完全部数据，非阻塞模式下返回本次能写入的字节数
      */
     int write(const void* data, size_t size) noexcept;
 

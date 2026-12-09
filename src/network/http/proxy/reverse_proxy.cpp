@@ -569,6 +569,7 @@ namespace {
 
         void connect(const ip_address& endpoint, const options& opts, const shared_ptr<ssl_context>& client_ssl_context,
                      function<void(error_code)> handler) {
+#ifdef NEFORCE_STANDARD_20
             opts_ = opts;
             try {
                 if (backend_.scheme == "https") {
@@ -603,6 +604,12 @@ namespace {
                                                }
                                                handler(error_code{});
                                            });
+#else
+            static_cast<void>(endpoint);
+            static_cast<void>(opts);
+            static_cast<void>(client_ssl_context);
+            handler(make_error_code(errc::not_supported));
+#endif
         }
 
         void start_request(string data, const bool head,
@@ -674,6 +681,7 @@ namespace {
         }
 
         void write_next() {
+#ifdef NEFORCE_STANDARD_20
             if (completed_) {
                 return;
             }
@@ -710,9 +718,13 @@ namespace {
                             self->read_next();
                         }
                     });
+#else
+            fail(make_error_code(errc::not_supported));
+#endif
         }
 
         void read_next() {
+#ifdef NEFORCE_STANDARD_20
             if (completed_) {
                 return;
             }
@@ -754,6 +766,9 @@ namespace {
                         }
                         self->process();
                     });
+#else
+            fail(make_error_code(errc::not_supported));
+#endif
         }
 
         void process() {

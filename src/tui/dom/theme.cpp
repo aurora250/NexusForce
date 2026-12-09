@@ -507,10 +507,11 @@ bool theme_catalog::register_theme(const string_view json) {
     }
 
     string name;
-    if (const auto* name_value = root->get_member(string{"name"}); name_value != nullptr && name_value->is_string()) {
+    const auto* name_value = root->get_member(string{"name"});
+    const auto* display = root->get_member(string{"displayName"});
+    if (name_value != nullptr && name_value->is_string()) {
         name = name_value->as_string().get_value();
-    } else if (const auto* display = root->get_member(string{"displayName"});
-               display != nullptr && display->is_string()) {
+    } else if (display != nullptr && display->is_string()) {
         name = to_lower(display->as_string().get_value());
         for (char& c: name) {
             if (c == ' ') {
@@ -522,7 +523,8 @@ bool theme_catalog::register_theme(const string_view json) {
         return false;
     }
 
-    if (const auto* colors = root->get_member(string{"colors"}); colors != nullptr) {
+    const auto* colors = root->get_member(string{"colors"});
+    if (colors != nullptr) {
         const json_object color_object = colors->as_object();
         {
             for (const auto& entry: color_object.get_members()) {

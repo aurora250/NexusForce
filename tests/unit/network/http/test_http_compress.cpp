@@ -1,8 +1,8 @@
-#include <NeForce/network/http/http_compress.hpp>
-#include <gtest/gtest.h>
+#ifdef NEFORCE_SUPPORT_ZLIB
+#    include <NeForce/network/http/http_compress.hpp>
+#    include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
-#ifdef NEFORCE_SUPPORT_ZLIB
 
 class HttpCompressFilterTest : public ::testing::Test {
 protected:

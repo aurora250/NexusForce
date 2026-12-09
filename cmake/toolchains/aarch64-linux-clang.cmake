@@ -8,6 +8,9 @@ set(CMAKE_C_COMPILER clang)
 set(CMAKE_CXX_COMPILER clang++)
 set(CMAKE_C_COMPILER_TARGET aarch64-linux-gnu)
 set(CMAKE_CXX_COMPILER_TARGET aarch64-linux-gnu)
+# Assembly files are assembled by the same clang driver, which needs the target
+# as well; without it the host x86 assembler rejects every AArch64 mnemonic.
+set(CMAKE_ASM_COMPILER_TARGET aarch64-linux-gnu)
 
 set(CMAKE_LINKER lld)
 set(CMAKE_EXE_LINKER_FLAGS_INIT "-fuse-ld=lld")

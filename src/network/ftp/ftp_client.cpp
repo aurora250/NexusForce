@@ -688,6 +688,8 @@ ftp_client::tls_info ftp_client::get_tls_info() const {
     return info;
 }
 
+bool ftp_client::is_ascii() const noexcept { return transfer_mode_ == transfer_mode::ascii; }
+
 #ifdef NEFORCE_STANDARD_20
 
 task<result<void>> ftp_client::async_do_ctrl_tls_handshake(const ssl_context& ctx, cancellation_slot slot) {
@@ -1275,7 +1277,6 @@ task<result<void>> ftp_client::async_upload_impl(const string& remote_path, cons
     co_return co_await async_finish_transfer(slot);
 }
 
-bool ftp_client::is_ascii() const noexcept { return transfer_mode_ == transfer_mode::ascii; }
 
 task<result<vector<ftp_client::entry>>> ftp_client::async_list(const string& path, cancellation_slot slot) {
     const string command = path.empty() ? "LIST" : "LIST " + path;

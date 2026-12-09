@@ -85,6 +85,7 @@ namespace {
     }
 #endif
 
+#ifdef NEFORCE_STANDARD_20
     struct current_cancellation_slot {
         cancellation_slot slot_;
 
@@ -98,6 +99,7 @@ namespace {
 
         NEFORCE_NODISCARD cancellation_slot await_resume() { return move(slot_); }
     };
+#endif
 } // namespace
 
 

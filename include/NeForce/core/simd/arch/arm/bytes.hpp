@@ -17,7 +17,7 @@ NEFORCE_BEGIN_SIMD__
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t fill_i8(uint8_t c) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vdupq_n_u8(c);
+    return vdupq_n_u8(c);
 #    else
     return scalar::fill_i8(c);
 #    endif
@@ -30,7 +30,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t fill_i8(uint8_t c) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t fill_i16(const uint16_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u16(::vdupq_n_u16(v));
+    return vreinterpretq_u8_u16(vdupq_n_u16(v));
 #    else
     return scalar::fill_i16(v);
 #    endif
@@ -43,7 +43,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t fill_i16(const uint16_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t fill_i32(const uint32_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vreinterpretq_u8_u32(::vdupq_n_u32(v));
+    return vreinterpretq_u8_u32(vdupq_n_u32(v));
 #    else
     return scalar::fill_i32(v);
 #    endif
@@ -85,7 +85,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t load_unaligned(const void* ptr) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t match_bytes(vec128_t a, vec128_t b) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vceqq_u8(a, b);
+    return vceqq_u8(a, b);
 #    else
     return scalar::match_bytes(a, b);
 #    endif
@@ -119,7 +119,7 @@ NEFORCE_ALWAYS_INLINE_INLINE int to_bitmask(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE bool contains_byte(vec128_t v, byte_t c) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint8x16_t match = ::vceqq_u8(v, ::vdupq_n_u8(c));
+    const ::uint8x16_t match = vceqq_u8(v, vdupq_n_u8(c));
     const auto* bytes = reinterpret_cast<const byte_t*>(&match);
     for (int i = 0; i < 16; ++i) {
         if (bytes[i] != 0) {
@@ -140,7 +140,7 @@ NEFORCE_ALWAYS_INLINE_INLINE bool contains_byte(vec128_t v, byte_t c) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE int find_first_byte(vec128_t v, byte_t c) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint8x16_t match = ::vceqq_u8(v, ::vdupq_n_u8(c));
+    const ::uint8x16_t match = vceqq_u8(v, vdupq_n_u8(c));
     const auto* bytes = reinterpret_cast<const byte_t*>(&match);
     for (int i = 0; i < 16; ++i) {
         if (bytes[i] != 0) {
@@ -161,7 +161,7 @@ NEFORCE_ALWAYS_INLINE_INLINE int find_first_byte(vec128_t v, byte_t c) noexcept 
  */
 NEFORCE_ALWAYS_INLINE_INLINE int find_last_byte(vec128_t v, byte_t c) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint8x16_t match = ::vceqq_u8(v, ::vdupq_n_u8(c));
+    const ::uint8x16_t match = vceqq_u8(v, vdupq_n_u8(c));
     const auto* bytes = reinterpret_cast<const byte_t*>(&match);
     for (int i = 15; i >= 0; --i) {
         if (bytes[i] != 0) {
@@ -182,10 +182,10 @@ NEFORCE_ALWAYS_INLINE_INLINE int find_last_byte(vec128_t v, byte_t c) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE int count_byte(vec128_t v, byte_t c) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint8x16_t match = ::vceqq_u8(v, ::vdupq_n_u8(c));
-    const ::uint8x16_t ones = ::vandq_u8(match, ::vdupq_n_u8(1));
+    const ::uint8x16_t match = vceqq_u8(v, vdupq_n_u8(c));
+    const ::uint8x16_t ones = vandq_u8(match, vdupq_n_u8(1));
 #        ifdef NEFORCE_ARCH_AARCH64
-    return static_cast<int>(::vaddvq_u8(ones));
+    return static_cast<int>(vaddvq_u8(ones));
 #        else
     int count = 0;
     const auto* bytes = reinterpret_cast<const byte_t*>(&ones);
@@ -206,7 +206,7 @@ NEFORCE_ALWAYS_INLINE_INLINE int count_byte(vec128_t v, byte_t c) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE bool is_all_zero(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint64x2_t v64 = ::vreinterpretq_u64_u8(v);
+    const ::uint64x2_t v64 = vreinterpretq_u64_u8(v);
     return (vgetq_lane_u64(v64, 0) | vgetq_lane_u64(v64, 1)) == 0;
 #    else
     return scalar::is_all_zero(v);
@@ -220,8 +220,8 @@ NEFORCE_ALWAYS_INLINE_INLINE bool is_all_zero(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE bool has_any_zero(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::uint8x16_t match = ::vceqq_u8(v, ::vdupq_n_u8(0));
-    const ::uint64x2_t v64 = ::vreinterpretq_u64_u8(match);
+    const ::uint8x16_t match = vceqq_u8(v, vdupq_n_u8(0));
+    const ::uint64x2_t v64 = vreinterpretq_u64_u8(match);
     return (vgetq_lane_u64(v64, 0) | vgetq_lane_u64(v64, 1)) != 0;
 #    else
     return scalar::has_any_zero(v);
@@ -235,9 +235,9 @@ NEFORCE_ALWAYS_INLINE_INLINE bool has_any_zero(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t reverse_bytes(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const auto lo = ::vrev64_u8(::vget_low_u8(v));
-    const auto hi = ::vrev64_u8(::vget_high_u8(v));
-    return ::vcombine_u8(hi, lo);
+    const auto lo = vrev64_u8(vget_low_u8(v));
+    const auto hi = vrev64_u8(vget_high_u8(v));
+    return vcombine_u8(hi, lo);
 #    else
     return scalar::reverse_bytes(v);
 #    endif
@@ -252,7 +252,7 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t reverse_bytes(vec128_t v) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t shuffle_bytes(vec128_t v, vec128_t indices) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    return ::vqtbl1q_u8(v, ::vandq_u8(indices, ::vdupq_n_u8(0x0F)));
+    return vqtbl1q_u8(v, vandq_u8(indices, vdupq_n_u8(0x0F)));
 #    else
     return scalar::shuffle_bytes(v, indices);
 #    endif
@@ -267,8 +267,8 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t shuffle_bytes(vec128_t v, vec128_t indices
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t blend_bytes(vec128_t a, vec128_t b, vec128_t mask) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
-    const ::int8x16_t sel = vshrq_n_s8(::vreinterpretq_s8_u8(mask), 7);
-    return ::vbslq_u8(::vreinterpretq_u8_s8(sel), b, a);
+    const ::int8x16_t sel = vshrq_n_s8(vreinterpretq_s8_u8(mask), 7);
+    return vbslq_u8(vreinterpretq_u8_s8(sel), b, a);
 #    else
     return scalar::blend_bytes(a, b, mask);
 #    endif

@@ -898,7 +898,7 @@ byte_vector http2_framer::encode_rst_stream_frame(const http2_rst_stream_frame& 
 }
 
 byte_vector http2_framer::encode_settings_frame(const http2_settings_frame& frame) {
-    const http2_flag flags{static_cast<uint8_t>(frame.ack)};
+    const auto flags = static_cast<http2_flag>(static_cast<uint8_t>(frame.ack));
     const size_t payload_len = frame.entries.size() * 6;
 
     byte_vector result = build_frame_header(http2_frame_type::settings, flags, 0, payload_len);
@@ -911,7 +911,7 @@ byte_vector http2_framer::encode_settings_frame(const http2_settings_frame& fram
 }
 
 byte_vector http2_framer::encode_ping_frame(const http2_ping_frame& frame) {
-    const http2_flag flags{static_cast<uint8_t>(frame.ack)};
+    const auto flags = static_cast<http2_flag>(static_cast<uint8_t>(frame.ack));
     byte_vector result = build_frame_header(http2_frame_type::ping, flags, 0, 8);
     byte_writer(result).write_be64(frame.opaque_data);
     return result;
@@ -1038,7 +1038,7 @@ void http2_framer::decode_frames(const byte_t* data, size_t len, frame_callback 
         const uint32_t length = (static_cast<uint32_t>(header[0]) << 16) | (static_cast<uint32_t>(header[1]) << 8) |
                                 static_cast<uint32_t>(header[2]);
         const uint8_t type = header[3];
-        const http2_flag flags{header[4]};
+        const auto flags = static_cast<http2_flag>(header[4]);
         const uint32_t stream_id = (static_cast<uint32_t>(header[5] & 0x7F) << 24) |
                                    (static_cast<uint32_t>(header[6]) << 16) | (static_cast<uint32_t>(header[7]) << 8) |
                                    static_cast<uint32_t>(header[8]);

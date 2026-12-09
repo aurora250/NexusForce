@@ -106,14 +106,14 @@ io_result<size_t> read_exact(Source& source, const byte_view buffer, const io_de
     size_t total = 0;
     while (total < buffer.size()) {
         if (deadline_expired(deadline)) {
-            return unexpected(make_error_code(io_errc::timed_out));
+            return unexpected<error_code>(make_error_code(io_errc::timed_out));
         }
         auto result = source.read_some(byte_view(buffer.data() + total, buffer.size() - total), deadline);
         if (!result) {
-            return unexpected(result.error());
+            return unexpected<error_code>(result.error());
         }
         if (*result == 0) {
-            return unexpected(make_error_code(io_errc::unexpected_eof));
+            return unexpected<error_code>(make_error_code(io_errc::unexpected_eof));
         }
         total += *result;
     }
@@ -132,14 +132,14 @@ io_result<size_t> write_all(Sink& sink, const const_byte_view buffer, const io_d
     size_t total = 0;
     while (total < buffer.size()) {
         if (deadline_expired(deadline)) {
-            return unexpected(make_error_code(io_errc::timed_out));
+            return unexpected<error_code>(make_error_code(io_errc::timed_out));
         }
         auto result = sink.write_some(const_byte_view(buffer.data() + total, buffer.size() - total), deadline);
         if (!result) {
-            return unexpected(result.error());
+            return unexpected<error_code>(result.error());
         }
         if (*result == 0) {
-            return unexpected(make_error_code(io_errc::no_progress));
+            return unexpected<error_code>(make_error_code(io_errc::no_progress));
         }
         total += *result;
     }
@@ -195,10 +195,10 @@ task<io_result<size_t>> async_read_exact(Source& source, const byte_view buffer,
     while (total < buffer.size()) {
         auto result = co_await source.async_read_some(byte_view(buffer.data() + total, buffer.size() - total), slot);
         if (!result) {
-            co_return unexpected(result.error());
+            co_return unexpected<error_code>(result.error());
         }
         if (*result == 0) {
-            co_return unexpected(make_error_code(io_errc::unexpected_eof));
+            co_return unexpected<error_code>(make_error_code(io_errc::unexpected_eof));
         }
         total += *result;
     }
@@ -219,10 +219,10 @@ task<io_result<size_t>> async_write_all(Sink& sink, const const_byte_view buffer
         auto result =
                 co_await sink.async_write_some(const_byte_view(buffer.data() + total, buffer.size() - total), slot);
         if (!result) {
-            co_return unexpected(result.error());
+            co_return unexpected<error_code>(result.error());
         }
         if (*result == 0) {
-            co_return unexpected(make_error_code(io_errc::no_progress));
+            co_return unexpected<error_code>(make_error_code(io_errc::no_progress));
         }
         total += *result;
     }

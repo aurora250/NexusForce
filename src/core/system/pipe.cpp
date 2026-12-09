@@ -240,22 +240,38 @@ int pipe::write(const void* data, size_t size) noexcept {
         return -1;
     }
 
+    const auto* bytes = static_cast<const char*>(data);
+    size_t written = 0;
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    ::DWORD result = 0;
-    if (::WriteFile(handles_[1], data, static_cast<::DWORD>(size), &result, nullptr) == FALSE) {
-        return -1;
+    while (written < size) {
+        const size_t remaining = size - written;
+        const auto request = static_cast<::DWORD>(remaining > 0xFFFFFFFFUL ? 0xFFFFFFFFUL : remaining);
+        ::DWORD chunk = 0;
+        if (::WriteFile(handles_[1], bytes + written, request, &chunk, nullptr) == FALSE || chunk == 0) {
+            break;
+        }
+        written += static_cast<size_t>(chunk);
     }
 #else
-    const ssize_t result = ::write(handles_[1], data, size);
-    if (result < 0) {
-        if (nonblocking_ && (errno == EAGAIN || errno == EWOULDBLOCK)) {
-            return 0;
+    while (written < size) {
+        const ssize_t result = ::write(handles_[1], bytes + written, size - written);
+        if (result < 0) {
+            if (errno == EINTR) {
+                continue;
+            }
+            if (nonblocking_ && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                break;
+            }
+            return written > 0 ? static_cast<int>(written) : -1;
         }
-        return -1;
+        if (result == 0) {
+            break;
+        }
+        written += static_cast<size_t>(result);
     }
 #endif
 
-    return static_cast<int>(result);
+    return static_cast<int>(written);
 }
 
 void pipe::close_read() noexcept {
@@ -466,22 +482,38 @@ int named_pipe::write(const void* data, size_t size) noexcept {
         return -1;
     }
 
+    const auto* bytes = static_cast<const char*>(data);
+    size_t written = 0;
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    ::DWORD result = 0;
-    if (::WriteFile(impl_->handle_, data, static_cast<::DWORD>(size), &result, nullptr) == FALSE) {
-        return -1;
+    while (written < size) {
+        const size_t remaining = size - written;
+        const auto request = static_cast<::DWORD>(remaining > 0xFFFFFFFFUL ? 0xFFFFFFFFUL : remaining);
+        ::DWORD chunk = 0;
+        if (::WriteFile(impl_->handle_, bytes + written, request, &chunk, nullptr) == FALSE || chunk == 0) {
+            break;
+        }
+        written += static_cast<size_t>(chunk);
     }
 #else
-    const ssize_t result = ::write(impl_->handle_, data, size);
-    if (result < 0) {
-        if (impl_->nonblocking_ && (errno == EAGAIN || errno == EWOULDBLOCK)) {
-            return 0;
+    while (written < size) {
+        const ssize_t result = ::write(impl_->handle_, bytes + written, size - written);
+        if (result < 0) {
+            if (errno == EINTR) {
+                continue;
+            }
+            if (impl_->nonblocking_ && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                break;
+            }
+            return written > 0 ? static_cast<int>(written) : -1;
         }
-        return -1;
+        if (result == 0) {
+            break;
+        }
+        written += static_cast<size_t>(result);
     }
 #endif
 
-    return static_cast<int>(result);
+    return static_cast<int>(written);
 }
 
 void named_pipe::close() noexcept {

@@ -293,6 +293,25 @@ option(NEXUSFORCE_BUILD_EXAMPLES    "Build example programs"             ${CONFI
 option(NEXUSFORCE_BUILD_BENCHMARKS  "Build benchmark programs"           ${CONFIG_BUILD_BENCHMARKS})
 option(NEXUSFORCE_BUILD_DOCS        "Build documentation with Doxygen"   ${CONFIG_BUILD_DOCS})
 
+if(CMAKE_CXX_STANDARD LESS 17)
+    if(NEXUSFORCE_ENABLE_ICU)
+        message(STATUS "C++${CMAKE_CXX_STANDARD}: ICU 78 requires C++17, disabling ICU (locale uses built-in tables)")
+        set(NEXUSFORCE_ENABLE_ICU OFF)
+    endif()
+    if(NEXUSFORCE_BUILD_TESTS)
+        message(STATUS "C++${CMAKE_CXX_STANDARD}: GTest requires C++17, disabling tests")
+        set(NEXUSFORCE_BUILD_TESTS OFF)
+    endif()
+    if(NEXUSFORCE_BUILD_EXAMPLES)
+        message(STATUS "C++${CMAKE_CXX_STANDARD}: examples use the coroutine API, disabling examples")
+        set(NEXUSFORCE_BUILD_EXAMPLES OFF)
+    endif()
+    if(NEXUSFORCE_BUILD_BENCHMARKS)
+        message(STATUS "C++${CMAKE_CXX_STANDARD}: benchmarks use the coroutine API, disabling benchmarks")
+        set(NEXUSFORCE_BUILD_BENCHMARKS OFF)
+    endif()
+endif()
+
 option(NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE
         "Replace the process wide operator new / delete with the memory pool" ${CONFIG_MEMORY_POOL_OVERRIDE})
 

@@ -64,7 +64,8 @@ namespace {
             }
             const string_view tex = raw.substr(index + 1, close - index - 1);
             bool rendered_ok = false;
-            if (const auto layout = render_latex(tex, false); layout.has_value() && layout->lines.size() == 1) {
+            const auto layout = render_latex(tex, false);
+            if (layout.has_value() && layout->lines.size() == 1) {
                 if (!plain.empty()) {
                     append_span(out, plain, base);
                     plain.clear();

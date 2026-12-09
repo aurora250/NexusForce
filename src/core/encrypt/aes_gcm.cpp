@@ -173,15 +173,15 @@ namespace {
 #elif defined(NEFORCE_AES_GCM_AES_ARM)
         // AESE adds the round key before SubBytes, so the standard key schedule is used
         // shifted by one position and the last round key is XORed separately.
-        uint8x16_t state = ::vld1q_u8(in);
+        uint8x16_t state = vld1q_u8(in);
         for (uint32_t round = 0; round < rounds; ++round) {
-            state = ::vaeseq_u8(state, ::vld1q_u8(round_keys + static_cast<ptrdiff_t>(round * 16)));
+            state = vaeseq_u8(state, vld1q_u8(round_keys + static_cast<ptrdiff_t>(round * 16)));
             if (round + 1 < rounds) {
-                state = ::vaesmcq_u8(state);
+                state = vaesmcq_u8(state);
             }
         }
-        state = ::veorq_u8(state, ::vld1q_u8(round_keys + static_cast<ptrdiff_t>(rounds * 16)));
-        ::vst1q_u8(out, state);
+        state = veorq_u8(state, vld1q_u8(round_keys + static_cast<ptrdiff_t>(rounds * 16)));
+        vst1q_u8(out, state);
 #else
         byte_t block[16];
         memory_copy(block, in, 16);
@@ -304,20 +304,20 @@ namespace {
     }
 
     void aes_gcm_block_to_words(const byte_t* block, uint64_t words[2]) noexcept {
-        const uint8x16_t value = aes_gcm_bitrev_bytes(::vld1q_u8(block));
-        ::vst1q_u8(reinterpret_cast<uint8_t*>(words), value);
+        const uint8x16_t value = aes_gcm_bitrev_bytes(vld1q_u8(block));
+        vst1q_u8(reinterpret_cast<uint8_t*>(words), value);
     }
 
     void aes_gcm_words_to_block(const uint64_t words[2], byte_t block[16]) noexcept {
-        const uint8x16_t value = aes_gcm_bitrev_bytes(::vld1q_u8(reinterpret_cast<const uint8_t*>(words)));
-        ::vst1q_u8(block, value);
+        const uint8x16_t value = aes_gcm_bitrev_bytes(vld1q_u8(reinterpret_cast<const uint8_t*>(words)));
+        vst1q_u8(block, value);
     }
 
     void aes_gcm_ghash_multiply(uint64_t& y0, uint64_t& y1, const uint64_t h0, const uint64_t h1) noexcept {
-        const poly128_t p00 = ::vmull_p64(static_cast<poly64_t>(y0), static_cast<poly64_t>(h0));
-        const poly128_t p11 = ::vmull_p64(static_cast<poly64_t>(y1), static_cast<poly64_t>(h1));
-        const poly128_t p01 = ::vmull_p64(static_cast<poly64_t>(y0), static_cast<poly64_t>(h1));
-        const poly128_t p10 = ::vmull_p64(static_cast<poly64_t>(y1), static_cast<poly64_t>(h0));
+        const poly128_t p00 = vmull_p64(static_cast<poly64_t>(y0), static_cast<poly64_t>(h0));
+        const poly128_t p11 = vmull_p64(static_cast<poly64_t>(y1), static_cast<poly64_t>(h1));
+        const poly128_t p01 = vmull_p64(static_cast<poly64_t>(y0), static_cast<poly64_t>(h1));
+        const poly128_t p10 = vmull_p64(static_cast<poly64_t>(y1), static_cast<poly64_t>(h0));
         const poly128_t middle = p01 ^ p10;
 
         const uint64_t low0 = static_cast<uint64_t>(p00);

@@ -428,7 +428,9 @@ void reactor::impl::unregister_file_completion(native_socket_type key) noexcept 
 
 #ifdef NEFORCE_PLATFORM_LINUX
 struct reactor::impl::completion_state {
+#    ifdef NEFORCE_STANDARD_20
     coroutine_handle<> continuation;
+#    endif
     atomic<int> phase{0}; ///< 0 等待，1 已挂起，2 已完成，3 已放弃
     error_code error;
     size_t value{0};
@@ -446,9 +448,11 @@ struct reactor::impl::completion_state {
         if (phase.compare_exchange_strong(expected, 2, memory_order_acq_rel)) {
             error = ec;
             value = result;
+#    ifdef NEFORCE_STANDARD_20
             if (continuation) {
                 continuation.resume();
             }
+#    endif
         }
     }
 
@@ -464,6 +468,7 @@ struct reactor::impl::completion_state {
     }
 };
 
+#    ifdef NEFORCE_STANDARD_20
 struct reactor::impl::completion_awaiter {
     impl* ctx{nullptr};
     io_request request;
@@ -516,6 +521,7 @@ struct reactor::impl::completion_awaiter {
         return state->value;
     }
 };
+#    endif
 #endif
 
 struct reactor::impl::buffer_pool_state {

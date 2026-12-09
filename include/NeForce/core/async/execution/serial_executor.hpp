@@ -136,7 +136,7 @@ private:
  * @param base 底层执行器
  * @return 新的串行执行器
  */
-NEFORCE_INLINE17 serial_executor strand(any_executor base) { return serial_executor(_NEFORCE move(base)); }
+inline serial_executor strand(any_executor base) { return serial_executor(_NEFORCE move(base)); }
 
 /** @} */ // SerialExecutor
 

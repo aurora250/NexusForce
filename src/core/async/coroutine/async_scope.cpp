@@ -1,4 +1,5 @@
 #include <NeForce/core/async/coroutine/async_scope.hpp>
+#ifdef NEFORCE_STANDARD_20
 NEFORCE_BEGIN_NAMESPACE__
 
 struct async_scope::scope_state {
@@ -120,3 +121,4 @@ async_scope::~async_scope() {
 }
 
 NEFORCE_END_NAMESPACE__
+#endif

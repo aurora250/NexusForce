@@ -29,6 +29,20 @@ NEFORCE_BEGIN_NAMESPACE__
 /// @cond
 NEFORCE_BEGIN_INNER__
 
+template <typename Iterator1, typename Iterator2>
+constexpr enable_if_t<is_copy_assignable_v<iter_value_t<Iterator2>>> __copy_assign_element(
+        Iterator1& source,
+        Iterator2& target) noexcept(is_nothrow_assignable_v<iter_value_t<Iterator2>, iter_value_t<Iterator1>>) {
+    *target = *source;
+}
+
+template <typename Iterator1, typename Iterator2>
+constexpr enable_if_t<!is_copy_assignable_v<iter_value_t<Iterator2>>> __copy_assign_element(
+        Iterator1& source,
+        Iterator2& target) noexcept(is_nothrow_assignable_v<iter_value_t<Iterator2>, iter_value_t<Iterator1>&&>) {
+    *target = _NEFORCE move(*source);
+}
+
 /**
  * @brief 复制辅助函数（非连续迭代器版本）
  * @tparam Iterator1 输入迭代器类型
@@ -49,10 +63,7 @@ __copy_aux(Iterator1 first, Iterator1 last,
            Iterator2 result) noexcept(is_nothrow_assignable_v<iter_value_t<Iterator2>, iter_value_t<Iterator1>>) {
     auto n = _NEFORCE distance(first, last);
     for (; n > 0; --n, ++first, ++result) {
-        NEFORCE_IF_CONSTEXPR(is_copy_assignable_v<iter_value_t<Iterator2>>) { *result = *first; }
-        else {
-            *result = _NEFORCE move(*first);
-        }
+        inner::__copy_assign_element(first, result);
     }
     return result;
 }

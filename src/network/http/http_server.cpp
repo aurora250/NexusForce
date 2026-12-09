@@ -649,11 +649,12 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
         client_socket->set_receive_timeout(body_read_timeout);
     }
 
-    scope_exit restore_timeout([&] {
+    auto restore_timeout_func = [&] {
         if (original_timeout.has_value()) {
             client_socket->set_receive_timeout(original_timeout.value());
         }
-    });
+    };
+    scope_exit<decltype(restore_timeout_func)> restore_timeout(restore_timeout_func);
 
     char buffer[8192];
 
@@ -841,7 +842,8 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
             http::session_store* const store_ptr = store;
             request.set_shared_session_resolver([store_ptr, id = string(session_id)]() -> shared_ptr<http_session> {
                 if (!id.empty()) {
-                    if (auto loaded = store_ptr->load(id); loaded && loaded->is_valid()) {
+                    auto loaded = store_ptr->load(id);
+                    if (loaded && loaded->is_valid()) {
                         return make_shared<http_session>(_NEFORCE move(*loaded));
                     }
                 }
@@ -866,6 +868,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
     }
 }
 
+#ifdef NEFORCE_STANDARD_20
 struct http_server::async_http1_session final : enable_shared_from_this<async_http1_session> {
 public:
     async_http1_session(http_server& server, unique_ptr<tcp_socket> socket, reactor& ctx) :
@@ -1221,6 +1224,8 @@ public:
     bool dispatching_{false};
 };
 
+#endif
+
 void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
     // Opportunistically reap WebSocket sessions whose close handshake has completed;
     // avoids retaining weak references until the next upgrade.
@@ -1239,7 +1244,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
         }
     }
 
-    auto ip_cleanup = scope_exit([&]() noexcept {
+    auto ip_cleanup_func = [&]() noexcept {
         if (client_ip.empty()) {
             return;
         }
@@ -1248,7 +1253,8 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
         if (it != conn_per_ip_.end() && --it->second == 0) {
             conn_per_ip_.erase(it);
         }
-    });
+    };
+    scope_exit<decltype(ip_cleanup_func)> ip_cleanup(ip_cleanup_func);
 
     // ALPN h2 detection: If the TLS handshake is agreed to h2, the HTTP/2 connection is directly initiated
     if (client_socket->is_ssl()) {
@@ -1277,10 +1283,12 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
         }
     }
 
+#ifdef NEFORCE_STANDARD_20
     if (enable_async_http1 && max_connections_per_ip == 0 && !client_socket->is_ssl()) {
         handle_client_async(unique_ptr<tcp_socket>(client_socket.release()));
         return;
     }
+#endif
 
     bool keep_alive = true;
     string pending;
@@ -1653,6 +1661,7 @@ void http_server::handle_connect(const unique_ptr<tcp_socket>& client_socket, ht
     }
 }
 
+#ifdef NEFORCE_STANDARD_20
 struct http_server::async_forward_state : enable_shared_from_this<http_server::async_forward_state> {
     http_server* server{nullptr};
     shared_ptr<http_request> request;
@@ -1704,6 +1713,8 @@ void http_server::handle_request_with_forward_async(http_request request,
     state->callback = move(cb);
     state->run();
 }
+
+#endif
 
 http_response http_server::handle_request_with_forward(http_request& request) {
     request.trust_forwarded_headers = trust_proxy_headers;
@@ -1841,7 +1852,8 @@ http_session* http_server::get_session(http_request& request, const bool create)
         // Pluggable backend (memory/Redis/...).
         // A stale or unknown ID must never be adopted verbatim (Session Fixation defense).
         if (!session_id.empty()) {
-            if (auto loaded = session_store_->load(session_id); loaded && loaded->is_valid()) {
+            auto loaded = session_store_->load(session_id);
+            if (loaded && loaded->is_valid()) {
                 request.session.set_session(make_shared<http_session>(move(*loaded)));
                 return request.session.materialized();
             }

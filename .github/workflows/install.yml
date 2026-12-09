@@ -227,12 +227,12 @@ jobs:
           require "$NF_PREFIX/lib/cmake/NexusForce/NexusForceReflectScanner.cmake"
           require "$NF_PREFIX/lib/cmake/NexusForce/NexusForceRuntime.cmake"
 
-          if ! grep -q 'NEFORCE_USING_MEMORY_POOL' "$NF_PREFIX/lib/cmake/NexusForce/NexusForceTargets.cmake"; then
-            echo "::error::the exported targets do not forward NEFORCE_USING_MEMORY_POOL to consumers"
+          if ! grep -q 'NEFORCE_USING_MEMORY_POOL_OVERRIDE' "$NF_PREFIX/lib/cmake/NexusForce/NexusForceTargets.cmake"; then
+            echo "::error::the exported targets do not forward NEFORCE_USING_MEMORY_POOL_OVERRIDE to consumers"
             status=1
           fi
 
-          for variable in NEXUSFORCE_USING_MEMORY_POOL NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE; do
+          for variable in NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE; do
             if ! grep -q "$variable" "$NF_PREFIX/lib/cmake/NexusForce/NexusForceConfig.cmake"; then
               echo "::error::the installed package config does not report $variable"
               status=1

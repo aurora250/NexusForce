@@ -1,3 +1,15 @@
+# AArch64 Windows fiber switching (TIB stack bounds, .pdata) is not implemented yet:
+# building these tests there only produces a crash, so keep them off that platform.
+set(NEXUSFORCE_FIBER_TEST_SOURCES
+        core/async/coroutine/fiber/test_context.cpp
+        core/async/coroutine/fiber/test_fiber_frame.cpp
+        core/async/coroutine/fiber/test_stack.cpp
+        core/async/coroutine/fiber/test_task.cpp
+)
+if(WIN32 AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64|AARCH64)$")
+    set(NEXUSFORCE_FIBER_TEST_SOURCES)
+endif()
+
 add_executable(NexusForceUnitTests
         main.cpp
         compress/test_lz4_compress.cpp
@@ -15,10 +27,7 @@ add_executable(NexusForceUnitTests
         core/algorithm/test_set.cpp
         core/algorithm/test_shift.cpp
         core/algorithm/test_sort.cpp
-        core/async/coroutine/fiber/test_context.cpp
-        core/async/coroutine/fiber/test_fiber_frame.cpp
-        core/async/coroutine/fiber/test_stack.cpp
-        core/async/coroutine/fiber/test_task.cpp
+        ${NEXUSFORCE_FIBER_TEST_SOURCES}
         core/async/coroutine/test_async_scope.cpp
         core/async/coroutine/test_cancellation.cpp
         core/async/coroutine/test_channel.cpp

@@ -681,8 +681,8 @@ sql_builder& sql_builder::select_last_value(string field, string alias, const ve
 
 string sql_builder::make_case_simple(string field, vector<pair<string, string>> when_then, string else_val) {
     string result = "CASE " + move(field);
-    for (auto& [when_val, then_val]: when_then) {
-        result += " WHEN " + move(when_val) + " THEN " + move(then_val);
+    for (auto& when_then_pair: when_then) {
+        result += " WHEN " + move(when_then_pair.first) + " THEN " + move(when_then_pair.second);
     }
     if (!else_val.empty()) {
         result += " ELSE " + move(else_val);
@@ -693,8 +693,8 @@ string sql_builder::make_case_simple(string field, vector<pair<string, string>> 
 
 string sql_builder::make_case_searched(vector<pair<string, string>> when_then, string else_val) {
     string result = "CASE";
-    for (auto& [condition, then_val]: when_then) {
-        result += " WHEN " + move(condition) + " THEN " + move(then_val);
+    for (auto& when_then_pair: when_then) {
+        result += " WHEN " + move(when_then_pair.first) + " THEN " + move(when_then_pair.second);
     }
     if (!else_val.empty()) {
         result += " ELSE " + move(else_val);

@@ -1,4 +1,5 @@
 #include <NeForce/core/async/coroutine/task.hpp>
+#ifdef NEFORCE_STANDARD_20
 NEFORCE_BEGIN_NAMESPACE__
 
 string async_error_category::message(const int32_t ev) const {
@@ -18,3 +19,4 @@ const error_category& async_category() noexcept {
 }
 
 NEFORCE_END_NAMESPACE__
+#endif
