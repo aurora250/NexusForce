@@ -1,0 +1,521 @@
+#include <NeForce/core/utility/packages.hpp>
+#include <NeForce/core/utility/optional.hpp>
+#include <gtest/gtest.h>
+using namespace neforce;
+
+TEST(OptionalTest, DefaultConstruct) {
+    optional<int> op;
+    EXPECT_FALSE(op.has_value());
+    EXPECT_FALSE(op);
+    EXPECT_TRUE(op == none);
+    EXPECT_TRUE(none == op);
+}
+
+TEST(OptionalTest, ValueConstruct) {
+    optional<int> op(42);
+    EXPECT_TRUE(op.has_value());
+    EXPECT_TRUE(op);
+    EXPECT_EQ(op.value(), 42);
+    EXPECT_EQ(*op, 42);
+}
+
+TEST(OptionalTest, CopyConstruct) {
+    optional<string> op1("hello");
+    optional<string> op2(op1);
+    EXPECT_EQ(op2.value(), "hello");
+}
+
+TEST(OptionalTest, MoveConstruct) {
+    optional<string> op1("world");
+    optional<string> op2(move(op1));
+    EXPECT_EQ(op2.value(), "world");
+    EXPECT_FALSE(op1.has_value());
+}
+
+TEST(OptionalTest, CopyAssignment) {
+    optional<int> op1(10);
+    optional<int> op2;
+    op2 = op1;
+    EXPECT_EQ(op2.value(), 10);
+    op2 = op2;
+    EXPECT_EQ(op2.value(), 10);
+}
+
+TEST(OptionalTest, MoveAssignment) {
+    optional<int> op1(20);
+    optional<int> op2;
+    op2 = move(op1);
+    EXPECT_EQ(op2.value(), 20);
+    EXPECT_FALSE(op1.has_value());
+    op2 = move(op2);
+    EXPECT_EQ(op2.value(), 20);
+}
+
+TEST(OptionalTest, ValueAssignment) {
+    optional<int> op;
+    op = 5;
+    EXPECT_EQ(op.value(), 5);
+    op = 10;
+    EXPECT_EQ(op.value(), 10);
+    op = none;
+    EXPECT_FALSE(op.has_value());
+}
+
+TEST(OptionalTest, ConvertibleValueConstruct) {
+    optional<string> op("literal");
+    EXPECT_EQ(op.value(), "literal");
+}
+
+TEST(OptionalTest, ExplicitConvertibleConstruct) {
+    optional<double> op(3);
+    EXPECT_DOUBLE_EQ(op.value(), 3.0);
+}
+
+TEST(OptionalTest, OptionalFromOptional) {
+    optional<int> op1(1);
+    optional<double> op2(op1);
+    EXPECT_DOUBLE_EQ(op2.value(), 1.0);
+    optional<int> empty;
+    optional<double> op3(empty);
+    EXPECT_FALSE(op3.has_value());
+}
+
+TEST(OptionalTest, OptionalAssignFromOptional) {
+    optional<int> op1(1);
+    optional<double> op2;
+    op2 = op1;
+    EXPECT_DOUBLE_EQ(op2.value(), 1.0);
+    op2 = optional<int>();
+    EXPECT_FALSE(op2.has_value());
+}
+
+TEST(OptionalTest, InPlaceConstruct) {
+    optional<vector<int>> op(inplace_construct_tag{}, 3, 2);
+    EXPECT_EQ(op.value(), (vector<int>{2, 2, 2}));
+}
+
+TEST(OptionalTest, InPlaceConstructInitList) {
+    optional<vector<int>> op(inplace_construct_tag{}, std::initializer_list<int>{1, 2, 3});
+    EXPECT_EQ(op.value(), (vector<int>{1, 2, 3}));
+}
+
+TEST(OptionalTest, Emplace) {
+    optional<string> op;
+    op.emplace("hello");
+    EXPECT_EQ(op.value(), "hello");
+    op.emplace(5, 'a');
+    EXPECT_EQ(op.value(), "aaaaa");
+}
+
+TEST(OptionalTest, Reset) {
+    optional<int> op(42);
+    EXPECT_TRUE(op.has_value());
+    op.reset();
+    EXPECT_FALSE(op.has_value());
+    op.reset();
+    EXPECT_FALSE(op.has_value());
+}
+
+TEST(OptionalTest, ValueLvalue) {
+    optional<int> op(10);
+    EXPECT_EQ(op.value(), 10);
+    op.value() = 20;
+    EXPECT_EQ(op.value(), 20);
+}
+
+TEST(OptionalTest, ValueConstLvalue) {
+    const optional<int> op(30);
+    EXPECT_EQ(op.value(), 30);
+}
+
+TEST(OptionalTest, ValueRvalue) {
+    optional<string> op("rvalue");
+    string s = move(op).value();
+    EXPECT_EQ(s, "rvalue");
+}
+
+TEST(OptionalTest, ValueOnEmpty) {
+    optional<int> op;
+    EXPECT_THROW(op.value(), optional_exception);
+    const optional<int> cop;
+    EXPECT_THROW(cop.value(), optional_exception);
+    EXPECT_THROW(move(op).value(), optional_exception);
+}
+
+TEST(OptionalTest, ValueOrLvalue) {
+    optional<int> op;
+    EXPECT_EQ(op.value_or(100), 100);
+    op = 42;
+    EXPECT_EQ(op.value_or(100), 42);
+}
+
+TEST(OptionalTest, ValueOrRvalue) {
+    optional<string> op;
+    string def = "default";
+    EXPECT_EQ(move(op).value_or(def), def);
+    op = "value";
+    string s = move(op).value_or(def);
+    EXPECT_EQ(s, "value");
+}
+
+TEST(OptionalTest, OperatorArrow) {
+    optional<string> op("arrow");
+    EXPECT_EQ(op->size(), 5u);
+    op->clear();
+    EXPECT_EQ(op->size(), 0u);
+}
+
+TEST(OptionalTest, OperatorDeref) {
+    optional<int> op(7);
+    EXPECT_EQ(*op, 7);
+    *op = 8;
+    EXPECT_EQ(*op, 8);
+    const optional<int> cop(9);
+    EXPECT_EQ(*cop, 9);
+    optional<string> movable("move");
+    string moved = *move(movable);
+    EXPECT_EQ(moved, "move");
+}
+
+TEST(OptionalTest, OrElseLvalue) {
+    optional<int> op;
+    auto res = op.or_else([] { return optional<int>(10); });
+    EXPECT_EQ(res.value(), 10);
+    op = 5;
+    auto res2 = op.or_else([] { return optional<int>(0); });
+    EXPECT_EQ(res2.value(), 5);
+}
+
+TEST(OptionalTest, OrElseRvalue) {
+    optional<string> op;
+    auto res = move(op).or_else([] { return optional<string>("fallback"); });
+    EXPECT_EQ(res.value(), "fallback");
+    op = "keep";
+    auto res2 = move(op).or_else([] { return optional<string>("ignored"); });
+    EXPECT_EQ(res2.value(), "keep");
+}
+
+TEST(OptionalTest, AndThenLvalue) {
+    optional<int> op(2);
+    auto res = op.and_then([](int& x) { return to_string(x * 2); });
+    EXPECT_EQ(res, "4");
+    optional<int> empty;
+    auto res2 = empty.and_then([](int&) { return string("nope"); });
+    EXPECT_EQ(res2, string{});
+}
+
+TEST(OptionalTest, AndThenConstLvalue) {
+    const optional<int> op(3);
+    auto res = op.and_then([](const int& x) { return x * 3; });
+    EXPECT_EQ(res, 9);
+}
+
+TEST(OptionalTest, AndThenRvalue) {
+    optional<string> op("hello");
+    auto res = move(op).and_then([](string&& s) { return s + " world"; });
+    EXPECT_EQ(res, "hello world");
+}
+
+TEST(OptionalTest, TransformLvalue) {
+    optional<int> op(2);
+    auto res = op.transform([](int& x) { return x * 10; });
+    ASSERT_TRUE(res.has_value());
+    EXPECT_EQ(res.value(), 20);
+}
+
+TEST(OptionalTest, TransformConstLvalue) {
+    const optional<int> op(5);
+    auto res = op.transform([](const int& x) { return static_cast<double>(x) / 2.0; });
+    ASSERT_TRUE(res.has_value());
+    EXPECT_DOUBLE_EQ(res.value(), 2.5);
+}
+
+TEST(OptionalTest, TransformRvalue) {
+    optional<string> op("test");
+    auto res = move(op).transform([](string&& s) { return s.size(); });
+    ASSERT_TRUE(res.has_value());
+    EXPECT_EQ(res.value(), 4u);
+}
+
+TEST(OptionalTest, TransformEmpty) {
+    optional<int> op;
+    auto res = op.transform([](int&) { return 1; });
+    EXPECT_FALSE(res.has_value());
+}
+
+TEST(OptionalTest, CompareEqual) {
+    optional<int> a(1);
+    optional<int> b(1);
+    optional<int> c(2);
+    optional<int> n;
+    EXPECT_TRUE(a == b);
+    EXPECT_FALSE(a != b);
+    EXPECT_FALSE(a == c);
+    EXPECT_TRUE(a != c);
+    EXPECT_FALSE(a == n);
+    EXPECT_TRUE(a != n);
+    EXPECT_TRUE(n == n);
+}
+
+TEST(OptionalTest, CompareLess) {
+    optional<int> a(1), b(2), n;
+    EXPECT_TRUE(a < b);
+    EXPECT_FALSE(a < n);
+    EXPECT_FALSE(n < a);
+    EXPECT_FALSE(n < n);
+}
+
+TEST(OptionalTest, CompareWithNone) {
+    optional<int> a;
+    optional<int> b(1);
+    EXPECT_TRUE(a == none);
+    EXPECT_TRUE(none == a);
+    EXPECT_FALSE(a != none);
+    EXPECT_FALSE(a > none);
+    EXPECT_FALSE(a < none);
+    EXPECT_TRUE(a <= none);
+    EXPECT_TRUE(a >= none);
+    EXPECT_TRUE(none <= a);
+    EXPECT_TRUE(none >= a);
+    EXPECT_FALSE(b == none);
+    EXPECT_TRUE(b != none);
+    EXPECT_TRUE(b > none);
+    EXPECT_TRUE(none < b);
+    EXPECT_TRUE(b >= none);
+    EXPECT_TRUE(none < b);
+}
+
+TEST(OptionalTest, Hash) {
+    optional<int> a(42), b(42), c(43), n;
+    EXPECT_EQ(a.to_hash(), b.to_hash());
+    EXPECT_NE(a.to_hash(), c.to_hash());
+    EXPECT_NE(a.to_hash(), n.to_hash());
+}
+
+TEST(OptionalTest, Swap) {
+    optional<int> a(1), b(2);
+    a.swap(b);
+    EXPECT_EQ(a.value(), 2);
+    EXPECT_EQ(b.value(), 1);
+    optional<int> c;
+    a.swap(c);
+    EXPECT_FALSE(a.has_value());
+    EXPECT_EQ(c.value(), 2);
+    a.swap(a);
+    EXPECT_FALSE(a.has_value());
+}
+
+TEST(OptionalTest, MakeOptionalValue) {
+    auto op = make_optional<int>(42);
+    static_assert(is_same_v<decltype(op), optional<int>>);
+    EXPECT_EQ(op.value(), 42);
+}
+
+TEST(OptionalTest, MakeOptionalInPlace) {
+    auto op = make_optional<string>(3, 'x');
+    static_assert(is_same_v<decltype(op), optional<string>>);
+    EXPECT_EQ(op.value(), "xxx");
+}
+
+TEST(OptionalTest, MakeOptionalInitList) {
+    auto op = make_optional<vector<int>>({1, 2, 3});
+    EXPECT_EQ(op.value(), (vector<int>{1, 2, 3}));
+}
+
+TEST(OptionalTest, ExternalGet) {
+    optional<int> op(5);
+    EXPECT_EQ(get(op), 5);
+    get(op) = 10;
+    EXPECT_EQ(get(op), 10);
+    const optional<int> cop(7);
+    EXPECT_EQ(get(cop), 7);
+    EXPECT_EQ(get(optional<int>(3)), 3);
+}
+
+TEST(OptionalRefTest, DefaultConstruct) {
+    optional<int&> ref;
+    EXPECT_FALSE(ref.has_value());
+}
+
+TEST(OptionalRefTest, BindLvalue) {
+    int x = 5;
+    optional<int&> ref(x);
+    EXPECT_TRUE(ref.has_value());
+    EXPECT_EQ(ref.value(), 5);
+    ref.value() = 10;
+    EXPECT_EQ(x, 10);
+}
+
+TEST(OptionalRefTest, CopyConstruct) {
+    int x = 3;
+    optional<int&> a(x);
+    optional<int&> b(a);
+    EXPECT_EQ(b.value(), 3);
+}
+
+TEST(OptionalRefTest, MoveConstruct) {
+    int x = 4;
+    optional<int&> a(x);
+    optional<int&> b(move(a));
+    EXPECT_EQ(b.value(), 4);
+}
+
+TEST(OptionalRefTest, AssignCopy) {
+    int x = 1, y = 2;
+    optional<int&> a(x), b(y);
+    a = b;
+    EXPECT_EQ(a.value(), 2);
+    a.value() = 5;
+    EXPECT_EQ(y, 5);
+}
+
+TEST(OptionalRefTest, AssignValue) {
+    int x = 0, y = 1;
+    optional<int&> ref(x);
+    ref = y;
+    EXPECT_EQ(ref.value(), 1);
+    ref.value() = 99;
+    EXPECT_EQ(y, 99);
+    EXPECT_EQ(x, 0);
+}
+
+TEST(OptionalRefTest, AssignNone) {
+    int x = 10;
+    optional<int&> ref(x);
+    ref = none;
+    EXPECT_FALSE(ref.has_value());
+}
+
+TEST(OptionalRefTest, Emplace) {
+    int x = 7, y = 8;
+    optional<int&> ref(x);
+    ref.emplace(y);
+    EXPECT_EQ(ref.value(), 8);
+    ref.value() = 42;
+    EXPECT_EQ(y, 42);
+}
+
+TEST(OptionalRefTest, Reset) {
+    int x = 1;
+    optional<int&> ref(x);
+    ref.reset();
+    EXPECT_FALSE(ref.has_value());
+}
+
+TEST(OptionalRefTest, ValueAccess) {
+    int x = 100;
+    optional<int&> ref(x);
+    EXPECT_EQ(ref.value(), 100);
+    ref.value() = 200;
+    EXPECT_EQ(x, 200);
+    const optional<int&> cref(x);
+    EXPECT_EQ(cref.value(), 200);
+}
+
+TEST(OptionalRefTest, ValueOr) {
+    int x = 50;
+    optional<int&> ref(x);
+    EXPECT_EQ(ref.value_or(0), 50);
+    optional<int&> empty;
+    EXPECT_EQ(empty.value_or(0), 0);
+}
+
+TEST(OptionalRefTest, OperatorArrow) {
+    struct A {
+        int val;
+    };
+    A a{42};
+    optional<A&> ref(a);
+    EXPECT_EQ(ref->val, 42);
+    ref->val = 99;
+    EXPECT_EQ(a.val, 99);
+}
+
+TEST(OptionalRefTest, OperatorDeref) {
+    int x = 11;
+    optional<int&> ref(x);
+    EXPECT_EQ(*ref, 11);
+    *ref = 22;
+    EXPECT_EQ(x, 22);
+}
+
+TEST(OptionalRefTest, Compare) {
+    int a = 1, b = 2;
+    optional<int&> r1(a), r2(b), n;
+    EXPECT_FALSE(r1 == r2);
+    EXPECT_TRUE(r1 != r2);
+    EXPECT_FALSE(r1 == n);
+    EXPECT_TRUE(r1 != n);
+    EXPECT_TRUE(n == n);
+    EXPECT_TRUE(r1 < r2);
+    EXPECT_FALSE(r1 < n);
+    EXPECT_FALSE(n < r1);
+}
+
+TEST(OptionalRefTest, CompareNone) {
+    int x = 0;
+    optional<int&> r(x);
+    EXPECT_FALSE(r == none);
+    EXPECT_TRUE(none != r);
+    EXPECT_TRUE(r > none);
+    EXPECT_TRUE(none < r);
+    EXPECT_FALSE(r < none);
+}
+
+TEST(OptionalRefTest, Hash) {
+    int x = 42;
+    optional<int&> r1(x);
+    optional<int&> r2(r1);
+    EXPECT_EQ(r1.to_hash(), r2.to_hash());
+    optional<int&> n;
+    EXPECT_NE(r1.to_hash(), n.to_hash());
+}
+
+TEST(OptionalRefTest, Swap) {
+    int x = 5, y = 10;
+    optional<int&> a(x), b(y);
+    a.swap(b);
+    EXPECT_EQ(a.value(), 10);
+    EXPECT_EQ(b.value(), 5);
+    a.swap(a);
+    EXPECT_EQ(a.value(), 10);
+}
+
+TEST(OptionalRefTest, MonadicOrElse) {
+    int x = 1;
+    optional<int&> r(x);
+    auto res = r.or_else([&x] { return optional<int&>(static_cast<int&>(x)); });
+    EXPECT_TRUE(res.has_value());
+    optional<int&> empty;
+    auto fallback = empty.or_else([&] { return optional<int&>(x); });
+    EXPECT_TRUE(fallback.has_value());
+    EXPECT_EQ(fallback.value(), 1);
+}
+
+TEST(OptionalRefTest, AndThen) {
+    int x = 3;
+    optional<int&> r(x);
+    auto res = r.and_then([](int& v) -> string { return to_string(v); });
+    EXPECT_EQ(res, "3");
+    optional<int&> empty;
+    auto res2 = empty.and_then([](int&) -> string { return "none"; });
+    EXPECT_EQ(res2, string{});
+}
+
+TEST(OptionalRefTest, Transform) {
+    int x = 10;
+    optional<int&> r(x);
+    auto res = r.transform([](int& v) { return v * 2; });
+    ASSERT_TRUE(res.has_value());
+    EXPECT_EQ(res.value(), 20);
+    optional<int&> empty;
+    auto res2 = empty.transform([](int&) { return 1; });
+    EXPECT_FALSE(res2.has_value());
+}
+
+TEST(OptionalTraitsTest, IsOptional) {
+    EXPECT_TRUE(is_optional_v<optional<int>>);
+    EXPECT_TRUE(is_optional_v<optional<int&>>);
+    EXPECT_FALSE(is_optional_v<int>);
+    EXPECT_FALSE(is_optional_v<none_t>);
+}

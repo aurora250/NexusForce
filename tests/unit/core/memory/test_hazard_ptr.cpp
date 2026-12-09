@@ -1,0 +1,236 @@
+#include <NeForce/core/memory/hazard_ptr.hpp>
+#include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/time/duration.hpp>
+#include <gtest/gtest.h>
+using namespace neforce;
+
+namespace {
+    struct test_obj : hazard_pointer_obj_base {
+        atomic<bool>* destroyed;
+        explicit test_obj(atomic<bool>* d) :
+        destroyed(d) {}
+        ~test_obj() override {
+            if (destroyed) {
+                destroyed->store(true);
+            }
+        }
+        void destroy() override {}
+        void* get_ptr() const override { return const_cast<test_obj*>(this); }
+    };
+} // namespace
+
+
+TEST(HazardPointerRecord, AcquireRelease) {
+    hazard_pointer_record rec;
+    EXPECT_TRUE(rec.try_acquire());
+    EXPECT_FALSE(rec.try_acquire());
+    rec.release();
+    EXPECT_TRUE(rec.try_acquire());
+    rec.release();
+}
+
+TEST(HazardPointerRecord, ProtectAndGet) {
+    hazard_pointer_record rec;
+    int x = 42;
+    rec.protect(&x);
+    EXPECT_EQ(rec.get_protected(), &x);
+    rec.release();
+}
+
+TEST(HazardPointerDomain, AcquireRecord) {
+    hazard_pointer_domain domain;
+    auto* rec1 = domain.acquire_record();
+    EXPECT_NE(rec1, nullptr);
+    EXPECT_TRUE(rec1->active.load());
+    auto* rec2 = domain.acquire_record();
+    EXPECT_NE(rec2, nullptr);
+    EXPECT_NE(rec1, rec2);
+    rec1->release();
+    rec2->release();
+}
+
+TEST(HazardPointerDomain, DefaultDomain) {
+    auto& domain = hazard_pointer_domain::default_domain();
+    auto* rec = domain.acquire_record();
+    EXPECT_NE(rec, nullptr);
+    rec->release();
+}
+
+TEST(HazardPointer, BasicLifecycle) {
+    hazard_pointer_domain domain;
+    {
+        hazard_pointer hp(domain);
+        EXPECT_TRUE(static_cast<bool>(hp));
+    }
+    EXPECT_TRUE(true);
+}
+
+TEST(HazardPointer, MoveAssignment) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp1(domain);
+    hazard_pointer hp2;
+    hp2 = move(hp1);
+    EXPECT_FALSE(static_cast<bool>(hp1));
+    EXPECT_TRUE(static_cast<bool>(hp2));
+}
+
+TEST(HazardPointer, ProtectNullSrc) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp(domain);
+    atomic<int*> src{nullptr};
+    int* p = hp.protect(src);
+    EXPECT_EQ(p, nullptr);
+}
+
+TEST(HazardPointer, ProtectValid) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp(domain);
+    int val = 10;
+    atomic<int*> src{&val};
+    int* p = hp.protect(src);
+    EXPECT_EQ(p, &val);
+}
+
+TEST(HazardPointer, ProtectABA) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp(domain);
+    atomic<int*> src{nullptr};
+    int a = 1, b = 2;
+    src.store(&a);
+    thread t([&]() { src.store(&b); });
+    int* p = hp.protect(src);
+    EXPECT_TRUE(p == &a || p == &b);
+    t.join();
+}
+
+TEST(HazardPointer, TryProtect) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp(domain);
+    int val = 20;
+    atomic<int*> src{&val};
+    int* ptr = nullptr;
+    bool ok = hp.try_protect(ptr, src);
+    EXPECT_TRUE(ok);
+    EXPECT_EQ(ptr, &val);
+}
+
+TEST(HazardPointer, TryProtectChanged) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp(domain);
+    int a = 1, b = 2;
+    atomic<int*> src{&a};
+    thread t([&]() { src.store(&b); });
+    int* ptr = nullptr;
+    hp.try_protect(ptr, src);
+    t.join();
+    EXPECT_TRUE(ptr != nullptr);
+}
+
+TEST(HazardPointer, ResetProtection) {
+    hazard_pointer_domain domain;
+    hazard_pointer hp(domain);
+    int val = 5;
+    atomic<int*> src{&val};
+    hp.protect(src);
+    hp.reset_protection();
+}
+
+TEST(HazardPointerHolder, ProtectAndAccess) {
+    hazard_pointer_domain domain;
+    hazard_pointer_holder<int> holder(domain);
+    int val = 30;
+    atomic<int*> src{&val};
+    int* p = holder.protect(src);
+    EXPECT_EQ(holder.get(), &val);
+    EXPECT_EQ(*holder, 30);
+    EXPECT_EQ(holder.operator->(), &val);
+    EXPECT_TRUE(static_cast<bool>(holder));
+}
+
+TEST(HazardPointerHolder, Reset) {
+    hazard_pointer_domain domain;
+    hazard_pointer_holder<int> holder(domain);
+    int val = 40;
+    atomic<int*> src{&val};
+    holder.protect(src);
+    holder.reset();
+    EXPECT_EQ(holder.get(), nullptr);
+    EXPECT_FALSE(static_cast<bool>(holder));
+}
+
+TEST(HazardPointerDomain, RetireAndReclaim) {
+    hazard_pointer_domain domain;
+    atomic<bool> destroyed{false};
+    auto* obj = new test_obj(&destroyed);
+    domain.retire(obj);
+    domain.reclaim();
+    EXPECT_TRUE(destroyed.load());
+}
+
+TEST(HazardPointerDomain, RetireRespectsProtected) {
+    hazard_pointer_domain domain;
+    atomic<bool> destroyed{false};
+    auto* obj = new test_obj(&destroyed);
+    atomic<test_obj*> src{obj};
+    hazard_pointer hp(domain);
+    hp.protect(src);
+    domain.retire(obj);
+    domain.reclaim();
+    EXPECT_FALSE(destroyed.load());
+    hp.reset_protection();
+    domain.reclaim();
+    EXPECT_TRUE(destroyed.load());
+}
+
+TEST(HazardPointerDomain, ThresholdReclaim) {
+    hazard_pointer_domain domain;
+    vector<test_obj*> objs;
+    atomic<int> destroyCount{0};
+    for (int i = 0; i < 105; ++i) {
+        auto* obj = new test_obj(nullptr);
+        obj->destroyed = nullptr;
+        domain.retire(obj);
+    }
+    domain.reclaim();
+}
+
+TEST(HazardPointer, MultiThreadProtect) {
+    hazard_pointer_domain domain;
+    atomic<test_obj*> src{nullptr};
+    atomic<bool> destroyed{false};
+    test_obj* obj = new test_obj(&destroyed);
+    src.store(obj);
+    vector<thread> threads;
+    atomic<int> readers{0};
+    for (int i = 0; i < 4; ++i) {
+        threads.emplace_back([&]() {
+            hazard_pointer hp(domain);
+            test_obj* p = hp.protect(src);
+            if (p) {
+                readers.fetch_add(1);
+                this_thread::sleep_for(milliseconds(10));
+            }
+        });
+    }
+    this_thread::sleep_for(milliseconds(5));
+    domain.retire(obj);
+    src.store(nullptr);
+    domain.reclaim();
+    domain.reclaim();
+    for (auto& t: threads) {
+        t.join();
+    }
+    domain.reclaim();
+    EXPECT_TRUE(destroyed.load());
+}
+
+TEST(HazardPointer, MakeHazardPointer) {
+    auto hp = make_hazard_pointer();
+    EXPECT_TRUE(static_cast<bool>(hp));
+}
+
+TEST(HazardPointerDomain, DestructorCleansRecords) {
+    auto* domain = new hazard_pointer_domain();
+    domain->acquire_record();
+    delete domain;
+}

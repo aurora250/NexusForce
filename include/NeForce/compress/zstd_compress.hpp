@@ -9,8 +9,8 @@
  * 每次压缩生成一个带校验和的独立帧。解压支持多个连续帧，并提供保留完整前缀的流式恢复接口。
  */
 
+#include "NeForce/core/string/string.hpp"
 #ifdef NEFORCE_SUPPORT_ZSTD
-#    include "NeForce/core/string/string.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**

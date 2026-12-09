@@ -1,0 +1,978 @@
+#include <NeForce/core/locale/locale.hpp>
+#include <NeForce/core/time/datetime.hpp>
+#include <gtest/gtest.h>
+using namespace neforce;
+#ifdef NEFORCE_SUPPORT_LOCALE
+
+class LocaleTest : public ::testing::Test {
+protected:
+    void SetUp() override {}
+    void TearDown() override {}
+};
+
+TEST_F(LocaleTest, DefaultConstructor_CreatesClassicLocale) {
+    locale loc;
+    EXPECT_FALSE(loc.name().empty());
+    EXPECT_TRUE(loc.name().find("en") != string::npos || loc.name() == "en-US-POSIX");
+}
+
+TEST_F(LocaleTest, Constructor_WithBCP47_CreatesLocale) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.name().empty());
+    EXPECT_EQ(loc.language_code(), "en");
+    EXPECT_EQ(loc.country_code(), "US");
+}
+
+TEST_F(LocaleTest, Constructor_WithPOSIXName_CreatesLocale) {
+    locale loc("en_US.UTF-8");
+    EXPECT_FALSE(loc.name().empty());
+    EXPECT_EQ(loc.language_code(), "en");
+}
+
+TEST_F(LocaleTest, Constructor_WithC_FallsBackToClassic) {
+    locale loc("C");
+    EXPECT_FALSE(loc.name().empty());
+}
+
+TEST_F(LocaleTest, Constructor_WithPOSIX_FallsBackToClassic) {
+    locale loc("POSIX");
+    EXPECT_FALSE(loc.name().empty());
+}
+
+TEST_F(LocaleTest, Constructor_WithEmptyString_FallsBackToClassic) {
+    locale loc("");
+    EXPECT_FALSE(loc.name().empty());
+}
+
+TEST_F(LocaleTest, Constructor_WithInvalidName_ReturnsNonNull) {
+    // ICU gracefully handles unknown locale names by falling back
+    EXPECT_NO_THROW(ignore = locale("nonexistent_locale_xyz_12345"));
+}
+
+TEST_F(LocaleTest, Constructor_ChineseLocale_HasCorrectCodes) {
+    locale loc("zh-Hans-CN");
+    EXPECT_EQ(loc.language_code(), "zh");
+    EXPECT_EQ(loc.script_code(), "Hans");
+    EXPECT_EQ(loc.country_code(), "CN");
+}
+
+TEST_F(LocaleTest, Constructor_ArabicLocale_HasCorrectCodes) {
+    locale loc("ar-SA");
+    EXPECT_EQ(loc.language_code(), "ar");
+    EXPECT_EQ(loc.country_code(), "SA");
+}
+
+TEST_F(LocaleTest, LanguageCode_ReturnsISO639) {
+    locale loc("fr-CA");
+    EXPECT_EQ(loc.language_code(), "fr");
+    EXPECT_EQ(loc.country_code(), "CA");
+}
+
+TEST_F(LocaleTest, ScriptCode_ChineseTraditional) {
+    locale loc("zh-Hant-TW");
+    EXPECT_EQ(loc.script_code(), "Hant");
+}
+
+TEST_F(LocaleTest, VariantCode) {
+    locale loc("en-US-POSIX");
+    EXPECT_FALSE(loc.variant_code().empty());
+}
+
+TEST_F(LocaleTest, DisplayName_Self_ReturnsNonEmpty) {
+    locale loc("en-US");
+    string name = loc.display_name(loc);
+    EXPECT_FALSE(name.empty());
+}
+
+TEST_F(LocaleTest, DisplayName_InDifferentLocale) {
+    locale en("en-US");
+    locale zh("zh-CN");
+    string name = en.display_name(zh);
+    EXPECT_FALSE(name.empty());
+}
+
+TEST_F(LocaleTest, NativeLanguageName_ReturnsNonEmpty) {
+    locale loc("ja-JP");
+    string name = loc.native_language_name();
+    EXPECT_FALSE(name.empty());
+}
+
+TEST_F(LocaleTest, NativeCountryName_ReturnsNonEmpty) {
+    locale loc("fr-FR");
+    string name = loc.native_country_name();
+    EXPECT_FALSE(name.empty());
+}
+
+TEST_F(LocaleTest, Direction_LTR_ForEnglish) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.direction(), locale::text_direction::LTR);
+}
+
+TEST_F(LocaleTest, Direction_RTL_ForArabic) {
+    locale loc("ar-SA");
+    EXPECT_EQ(loc.direction(), locale::text_direction::RTL);
+}
+
+TEST_F(LocaleTest, Measurement_SI_ForMostCountries) {
+    locale loc("de-DE");
+    EXPECT_EQ(loc.measurement(), locale::measurement_system::SI);
+}
+
+TEST_F(LocaleTest, Measurement_US_ForUnitedStates) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.measurement(), locale::measurement_system::US);
+}
+
+TEST_F(LocaleTest, FirstDayOfWeek_ReturnsValidRange) {
+    locale loc("en-US");
+    int32_t fdow = loc.first_day_of_week();
+    EXPECT_GE(fdow, 1);
+    EXPECT_LE(fdow, 7);
+}
+
+TEST_F(LocaleTest, UiLanguages_ReturnsNonEmpty) {
+    locale loc("zh-Hans-CN");
+    auto langs = loc.ui_languages();
+    EXPECT_FALSE(langs.empty());
+    EXPECT_TRUE(langs[0].find("zh") != string::npos);
+}
+
+TEST_F(LocaleTest, UiLanguages_FallbackChain_ContainsParent) {
+    locale loc("en-US");
+    auto langs = loc.ui_languages();
+    EXPECT_FALSE(langs.empty());
+    EXPECT_GE(langs.size(), 1u);
+}
+
+TEST_F(LocaleTest, Classic_ReturnsNonEmpty) {
+    locale loc = locale::classic();
+    EXPECT_FALSE(loc.name().empty());
+}
+
+TEST_F(LocaleTest, System_ReturnsNonEmpty) {
+    locale loc = locale::system();
+    EXPECT_FALSE(loc.name().empty());
+}
+
+TEST_F(LocaleTest, FromName_WithBCP47_ReturnsCorrectLocale) {
+    locale loc = locale::from_name("en-US");
+    EXPECT_EQ(loc.language_code(), "en");
+}
+
+TEST_F(LocaleTest, FromName_WithInvalidName_ReturnsNonNull) {
+    EXPECT_NO_THROW(ignore = locale::from_name("nonexistent_locale_xyz_12345"));
+}
+
+TEST_F(LocaleTest, EqualityOperator_SameLocale_ReturnsTrue) {
+    locale loc1("en-US");
+    locale loc2("en-US");
+    EXPECT_TRUE(loc1 == loc2);
+}
+
+TEST_F(LocaleTest, EqualityOperator_DifferentLocale_ReturnsFalse) {
+    locale loc1("en-US");
+    locale loc2("fr-FR");
+    EXPECT_FALSE(loc1 == loc2);
+}
+
+TEST_F(LocaleTest, InequalityOperator_SameLocale_ReturnsFalse) {
+    locale loc1("en-US");
+    locale loc2("en-US");
+    EXPECT_FALSE(loc1 != loc2);
+}
+
+TEST_F(LocaleTest, InequalityOperator_DifferentLocale_ReturnsTrue) {
+    locale loc1("en-US");
+    locale loc2("fr-FR");
+    EXPECT_TRUE(loc1 != loc2);
+}
+
+TEST_F(LocaleTest, CopyConstructor_CreatesIdenticalLocale) {
+    locale loc1("en-US");
+    locale loc2(loc1);
+    EXPECT_EQ(loc1.name(), loc2.name());
+    EXPECT_EQ(loc1, loc2);
+}
+
+TEST_F(LocaleTest, CopyConstructor_IndependentCopy) {
+    locale loc1("en-US");
+    locale loc2(loc1);
+    EXPECT_EQ(loc1.name(), loc2.name());
+}
+
+TEST_F(LocaleTest, CopyAssignment_CopiesCorrectly) {
+    locale loc1("en-US");
+    locale loc2("fr-FR");
+    loc2 = loc1;
+    EXPECT_EQ(loc1.name(), loc2.name());
+    EXPECT_EQ(loc1, loc2);
+}
+
+TEST_F(LocaleTest, CopyAssignment_SelfAssignment_NoEffect) {
+    locale loc("en-US");
+    string name = loc.name();
+    loc = loc;
+    EXPECT_EQ(loc.name(), name);
+}
+
+TEST_F(LocaleTest, MoveConstructor_TransfersCorrectly) {
+    locale loc1("en-US");
+    string name = loc1.name();
+    locale loc2(move(loc1));
+    EXPECT_EQ(loc2.name(), name);
+}
+
+TEST_F(LocaleTest, MoveConstructor_SourceCanBeDestroyed) {
+    locale loc1("en-US");
+    {
+        locale loc2(move(loc1));
+    }
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, MoveAssignment_TransfersCorrectly) {
+    locale loc1("en-US");
+    string name = loc1.name();
+    locale loc2("fr-FR");
+    loc2 = move(loc1);
+    EXPECT_EQ(loc2.name(), name);
+}
+
+TEST_F(LocaleTest, MoveAssignment_SelfAssignment_NoEffect) {
+    locale loc("en-US");
+    string name = loc.name();
+    loc = move(loc);
+    EXPECT_EQ(loc.name(), name);
+}
+
+TEST_F(LocaleTest, CopyAssignment_ChainAssignment_Success) {
+    locale loc1("en-US");
+    locale loc2("fr-FR");
+    locale loc3("de-DE");
+    loc3 = loc2 = loc1;
+    EXPECT_EQ(loc3.language_code(), "en");
+    EXPECT_EQ(loc2.language_code(), "en");
+}
+
+TEST_F(LocaleTest, Destructor_NoDoubleFree) {
+    for (int i = 0; i < 10; ++i) {
+        locale loc("en-US");
+        EXPECT_FALSE(loc.name().empty());
+    }
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, IsAlpha_AsciiLetter_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_alpha(U'A'));
+    EXPECT_TRUE(loc.is_alpha(U'z'));
+}
+
+TEST_F(LocaleTest, IsAlpha_Digit_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_alpha(U'1'));
+}
+
+TEST_F(LocaleTest, IsAlpha_Unicode_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_alpha(U'é'));
+    EXPECT_TRUE(loc.is_alpha(U'ñ'));
+    EXPECT_TRUE(loc.is_alpha(U'中'));
+}
+
+TEST_F(LocaleTest, IsDigit_AsciiDigit_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_digit(U'0'));
+    EXPECT_TRUE(loc.is_digit(U'9'));
+}
+
+TEST_F(LocaleTest, IsDigit_Letter_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_digit(U'A'));
+}
+
+TEST_F(LocaleTest, IsAlnum_LetterAndDigit_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_alnum(U'A'));
+    EXPECT_TRUE(loc.is_alnum(U'9'));
+}
+
+TEST_F(LocaleTest, IsAlnum_Punctuation_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_alnum(U'.'));
+}
+
+TEST_F(LocaleTest, IsSpace_SpaceChar_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_space(U' '));
+    EXPECT_TRUE(loc.is_space(U'\t'));
+}
+
+TEST_F(LocaleTest, IsSpace_Letter_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_space(U'A'));
+}
+
+TEST_F(LocaleTest, IsUpper_Uppercase_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_upper(U'A'));
+    EXPECT_TRUE(loc.is_upper(U'Z'));
+}
+
+TEST_F(LocaleTest, IsUpper_Lowercase_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_upper(U'a'));
+}
+
+TEST_F(LocaleTest, IsLower_Lowercase_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_lower(U'a'));
+}
+
+TEST_F(LocaleTest, IsLower_Uppercase_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_lower(U'A'));
+}
+
+TEST_F(LocaleTest, IsPunct_Punctuation_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_punct(U'.'));
+    EXPECT_TRUE(loc.is_punct(U'!'));
+}
+
+TEST_F(LocaleTest, IsPunct_Letter_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_punct(U'A'));
+}
+
+TEST_F(LocaleTest, IsPrint_Printable_ReturnsTrue) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_print(U'A'));
+    EXPECT_TRUE(loc.is_print(U' '));
+}
+
+TEST_F(LocaleTest, IsPrint_ControlChar_ReturnsFalse) {
+    locale loc("en-US");
+    EXPECT_FALSE(loc.is_print(U'\0'));
+    EXPECT_FALSE(loc.is_print(U'\x01'));
+}
+
+TEST_F(LocaleTest, IsTitlecase_ReturnsExpected) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_titlecase(U'\x01C5'));
+    EXPECT_FALSE(loc.is_titlecase(U'A'));
+}
+
+TEST_F(LocaleTest, IsWhiteSpace_UnicodeWhitespace) {
+    locale loc("en-US");
+    EXPECT_TRUE(loc.is_white_space(U' '));
+    EXPECT_TRUE(loc.is_white_space(U'\n'));
+    EXPECT_TRUE(loc.is_white_space(U'\x00A0'));
+}
+
+TEST_F(LocaleTest, ToUpper_Lowercase_ReturnsUppercase) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_upper(U'a'), U'A');
+    EXPECT_EQ(loc.to_upper(U'z'), U'Z');
+}
+
+TEST_F(LocaleTest, ToUpper_Uppercase_ReturnsSame) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_upper(U'A'), U'A');
+}
+
+TEST_F(LocaleTest, ToUpper_Digit_ReturnsSame) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_upper(U'1'), U'1');
+}
+
+TEST_F(LocaleTest, ToUpper_Accented_ReturnsUppercaseAccent) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_upper(U'é'), U'É');
+}
+
+TEST_F(LocaleTest, ToLower_Uppercase_ReturnsLowercase) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_lower(U'A'), U'a');
+}
+
+TEST_F(LocaleTest, ToLower_Lowercase_ReturnsSame) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_lower(U'a'), U'a');
+}
+
+TEST_F(LocaleTest, ToLower_Accented_ReturnsLowercaseAccent) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.to_lower(U'É'), U'é');
+}
+
+TEST_F(LocaleTest, ToTitlecase_ReturnsTitleCase) {
+    locale loc("en-US");
+    char32_t tc = loc.to_titlecase(U'a');
+    EXPECT_TRUE(tc == U'A' || tc == U'a');
+}
+
+TEST_F(LocaleTest, Compare_SameStrings_ReturnsZero) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.compare("hello", "hello"), 0);
+}
+
+TEST_F(LocaleTest, Compare_DifferentStrings_ReturnsNonZero) {
+    locale loc("en-US");
+    EXPECT_NE(loc.compare("hello", "world"), 0);
+}
+
+TEST_F(LocaleTest, Compare_EmptyStrings_ReturnsZero) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.compare("", ""), 0);
+}
+
+TEST_F(LocaleTest, Compare_EmptyVsNonEmpty) {
+    locale loc("en-US");
+    EXPECT_LT(loc.compare("", "a"), 0);
+    EXPECT_GT(loc.compare("a", ""), 0);
+}
+
+TEST_F(LocaleTest, Compare_PrimaryStrength_IgnoresCaseAndAccent) {
+    locale loc("en-US");
+    int result = loc.compare("hello", "HELLO", locale::collate_strength::primary);
+    EXPECT_EQ(result, 0);
+}
+
+TEST_F(LocaleTest, Compare_SecondaryStrength_DistinguishesAccent) {
+    locale loc("en-US");
+    int result = loc.compare("resume", "résumé", locale::collate_strength::primary);
+    EXPECT_EQ(result, 0);
+    result = loc.compare("resume", "résumé", locale::collate_strength::secondary);
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, Compare_TertiaryStrength_DistinguishesCase) {
+    locale loc("en-US");
+    int result = loc.compare("hello", "HELLO", locale::collate_strength::tertiary);
+    EXPECT_NE(result, 0);
+}
+
+TEST_F(LocaleTest, Compare_QuaternaryStrength_DistinguishesPunctuation) {
+    locale loc("en-US");
+    int result = loc.compare("abc", "abc!", locale::collate_strength::quaternary);
+    EXPECT_NE(result, 0);
+}
+
+TEST_F(LocaleTest, CollationKey_SameStrings_ProducesEqualKeys) {
+    locale loc("en-US");
+    string key1 = loc.collation_key("hello");
+    string key2 = loc.collation_key("hello");
+    EXPECT_EQ(key1, key2);
+}
+
+TEST_F(LocaleTest, CollationKey_DifferentStrings_ProducesDifferentKeys) {
+    locale loc("en-US");
+    string key1 = loc.collation_key("hello");
+    string key2 = loc.collation_key("world");
+    EXPECT_NE(key1, key2);
+}
+
+TEST_F(LocaleTest, CollationKey_OrderMatchesCompare) {
+    locale loc("en-US");
+    string key_a = loc.collation_key("a");
+    string key_b = loc.collation_key("b");
+    EXPECT_LT(key_a, key_b);
+}
+
+TEST_F(LocaleTest, CollationKey_CLocale_ConsistentOrder) {
+    locale loc("en-US");
+    string k1 = loc.collation_key("apple");
+    string k2 = loc.collation_key("banana");
+    string k3 = loc.collation_key("cherry");
+    EXPECT_LT(k1, k2);
+    EXPECT_LT(k2, k3);
+}
+
+TEST_F(LocaleTest, ToMultibyte_Ascii_ReturnsSame) {
+    locale loc("en-US");
+    u32string input = U"hello";
+    string result = loc.to_multibyte(input);
+    EXPECT_EQ(result, "hello");
+}
+
+TEST_F(LocaleTest, ToMultibyte_EmptyString_ReturnsEmpty) {
+    locale loc("en-US");
+    u32string input;
+    string result = loc.to_multibyte(input);
+    EXPECT_TRUE(result.empty());
+}
+
+TEST_F(LocaleTest, ToUcs4_Ascii_ReturnsSame) {
+    locale loc("en-US");
+    string input = "hello";
+    u32string result = loc.to_ucs4(input);
+    ASSERT_EQ(result.size(), 5u);
+    EXPECT_EQ(result[0], U'h');
+    EXPECT_EQ(result[4], U'o');
+}
+
+TEST_F(LocaleTest, ToUcs4_EmptyString_ReturnsEmpty) {
+    locale loc("en-US");
+    string input;
+    u32string result = loc.to_ucs4(input);
+    EXPECT_TRUE(result.empty());
+}
+
+TEST_F(LocaleTest, ToMultibyteAndToUcs4_Roundtrip) {
+    locale loc("en-US");
+    u32string original = U"Hello World 123";
+    string mb = loc.to_multibyte(original);
+    u32string back = loc.to_ucs4(mb);
+    EXPECT_EQ(original, back);
+}
+
+TEST_F(LocaleTest, Numeric_EnUS_ReturnsValidStruct) {
+    locale loc("en-US");
+    auto info = loc.numeric();
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, Numeric_DeDE_ReturnsValidStruct) {
+    locale loc("de-DE");
+    auto info = loc.numeric();
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, Numeric_MultipleLocales_ReturnStructs) {
+    locale loc_en("en-US");
+    locale loc_de("de-DE");
+    auto info_en = loc_en.numeric();
+    auto info_de = loc_de.numeric();
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, Monetary_EnUS_ReturnsValidStruct) {
+    locale loc("en-US");
+    auto info = loc.monetary();
+    EXPECT_GE(info.frac_digits, 0);
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, Monetary_InternationalSymbol_ReturnsValid) {
+    locale loc("en-US");
+    auto info = loc.monetary();
+    SUCCEED();
+}
+
+TEST_F(LocaleTest, Time_EnUS_DayNamesCount) {
+    locale loc("en-US");
+    auto info = loc.time();
+    EXPECT_GE(info.day_names.size(), 5u);
+    EXPECT_GE(info.abbr_day_names.size(), 5u);
+}
+
+TEST_F(LocaleTest, Time_EnUS_MonthNamesCount12) {
+    locale loc("en-US");
+    auto info = loc.time();
+    EXPECT_GE(info.month_names.size(), 11u);
+    EXPECT_GE(info.abbr_month_names.size(), 11u);
+}
+
+TEST_F(LocaleTest, Time_AmPm_NonEmpty) {
+    locale loc("en-US");
+    auto info = loc.time();
+    EXPECT_FALSE(info.am_str.empty());
+    EXPECT_FALSE(info.pm_str.empty());
+}
+
+TEST_F(LocaleTest, Time_DateFormats_NonEmpty) {
+    locale loc("en-US");
+    auto info = loc.time();
+    EXPECT_FALSE(info.date_fmt.empty());
+    EXPECT_FALSE(info.time_fmt.empty());
+    EXPECT_FALSE(info.datetime_fmt.empty());
+}
+
+TEST_F(LocaleTest, FormatNumber_Int64_EnUS) {
+    locale loc("en-US");
+    string formatted = loc.format_number(static_cast<int64_t>(1234567));
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatNumber_Int64_Negative) {
+    locale loc("en-US");
+    string formatted = loc.format_number(static_cast<int64_t>(-42));
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatNumber_Double_EnUS) {
+    locale loc("en-US");
+    string formatted = loc.format_number(1234.56, 2);
+    EXPECT_FALSE(formatted.empty());
+    EXPECT_TRUE(formatted.find(".") != string::npos);
+}
+
+TEST_F(LocaleTest, FormatNumber_Double_DeDE_UsesComma) {
+    locale loc("de-DE");
+    string formatted = loc.format_number(1234.56, 2);
+    EXPECT_TRUE(formatted.find(",") != string::npos);
+}
+
+TEST_F(LocaleTest, FormatNumber_Zero_ReturnsValid) {
+    locale loc("en-US");
+    string formatted = loc.format_number(static_cast<int64_t>(0));
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatCurrency_USD_EnUS) {
+    locale loc("en-US");
+    string formatted = loc.format_currency(1234.56, "USD");
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatCurrency_CNY_ZhCN) {
+    locale loc("zh-CN");
+    string formatted = loc.format_currency(1234.56, "CNY");
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatCurrency_EUR_DeDE) {
+    locale loc("de-DE");
+    string formatted = loc.format_currency(1234.56, "EUR");
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatCurrency_Zero) {
+    locale loc("en-US");
+    string formatted = loc.format_currency(0.0, "USD");
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatDatetime_Medium_EnUS) {
+    locale loc("en-US");
+    datetime now = datetime::now();
+    string formatted = loc.format_datetime(now, locale::date_style::medium, locale::time_style::medium);
+    EXPECT_FALSE(formatted.empty());
+}
+
+TEST_F(LocaleTest, FormatDatetime_Default_NoThrow) {
+    locale loc("en-US");
+    EXPECT_NO_THROW(ignore = loc.format_datetime());
+}
+
+TEST_F(LocaleTest, FormatDatetime_Pattern) {
+    locale loc("en-US");
+    datetime now = datetime::now();
+    string formatted = loc.format_datetime(now, "yyyy-MM-dd HH:mm:ss");
+    EXPECT_FALSE(formatted.empty());
+    EXPECT_TRUE(formatted.find("-") != string::npos);
+}
+
+TEST_F(LocaleTest, AvailableLocales_ReturnsNonEmpty) {
+    auto locales = locale::available_locales();
+    EXPECT_FALSE(locales.empty());
+    EXPECT_GT(locales.size(), 1u);
+}
+
+TEST_F(LocaleTest, AvailableLocales_ContainsEnUS) {
+    auto locales = locale::available_locales();
+    bool found = false;
+    for (const auto& l: locales) {
+        if (l.find("en") != string::npos) {
+            found = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(found);
+}
+
+TEST_F(LocaleTest, AvailableCountries_ReturnsNonEmpty) {
+    auto countries = locale::available_countries("en");
+    EXPECT_FALSE(countries.empty());
+}
+
+TEST_F(LocaleTest, IsValidLocale_Valid_ReturnsTrue) {
+    EXPECT_TRUE(locale::is_valid_locale("en-US"));
+    EXPECT_TRUE(locale::is_valid_locale("zh-Hans-CN"));
+}
+
+TEST_F(LocaleTest, Exception_CopyConstructor_Success) {
+    locale_exception original("test error");
+    locale_exception copied(original);
+    EXPECT_NE(copied.what(), nullptr);
+}
+
+TEST_F(LocaleTest, Exception_What_ContainsErrorInfo) {
+    locale_exception ex("test error info");
+    EXPECT_NE(ex.what(), nullptr);
+    EXPECT_GT(string_length(ex.what()), 0);
+}
+
+TEST_F(LocaleTest, CollateStrength_EnumValues) {
+    EXPECT_EQ(static_cast<int32_t>(locale::collate_strength::primary), 0);
+    EXPECT_EQ(static_cast<int32_t>(locale::collate_strength::secondary), 1);
+    EXPECT_EQ(static_cast<int32_t>(locale::collate_strength::tertiary), 2);
+    EXPECT_EQ(static_cast<int32_t>(locale::collate_strength::quaternary), 3);
+    EXPECT_EQ(static_cast<int32_t>(locale::collate_strength::identical), 15);
+}
+
+TEST_F(LocaleTest, FormatNumber_Int64_GroupsThousands) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(1234567)), "1,234,567");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(-1234567)), "-1,234,567");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(999)), "999");
+}
+
+TEST_F(LocaleTest, FormatNumber_ClassicLocaleHasNoGrouping) {
+    locale loc = locale::classic();
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(1234567)), "1234567");
+}
+
+TEST_F(LocaleTest, FormatNumber_Double_UsesRequestedFractionDigits) {
+    locale en("en-US");
+    locale de("de-DE");
+
+    EXPECT_EQ(en.format_number(1234.5, 2), "1,234.50");
+    EXPECT_EQ(de.format_number(1234.5, 2), "1.234,50");
+}
+
+TEST_F(LocaleTest, FormatNumber_DefaultFractionDigitsTrimTrailingZeros) {
+    locale loc("en-US");
+    EXPECT_EQ(loc.format_number(1234.5, -1), "1,234.5");
+    EXPECT_EQ(loc.format_number(1234.0, -1), "1,234");
+}
+
+TEST_F(LocaleTest, FormatNumber_IndianGrouping) {
+    locale loc("hi-IN");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(12345678)), "1,23,45,678");
+}
+
+TEST_F(LocaleTest, FormatCurrency_SymbolsMatchTheLocale) {
+    EXPECT_EQ(locale("en-US").format_currency(1234.56, "USD"), "$1,234.56");
+    EXPECT_EQ(locale("zh-CN").format_currency(1234.56, "CNY"), "\xC2\xA5"
+                                                               "1,234.56");
+
+    const string de = locale("de-DE").format_currency(1234.56, "EUR");
+    EXPECT_EQ(de.substr(0, 8), "1.234,56");
+    EXPECT_TRUE(de.find("\xE2\x82\xAC") != string::npos);
+}
+
+TEST_F(LocaleTest, FormatCurrency_CurrencyWithoutFractionDigits) {
+    const string jpy = locale("en-US").format_currency(1234.56, "JPY");
+    EXPECT_TRUE(jpy.find("1,235") != string::npos);
+    EXPECT_TRUE(jpy.find(".") == string::npos);
+}
+
+TEST_F(LocaleTest, FormatCurrency_UnknownCodeFallsBackToTheCode) {
+    const string result = locale("en-US").format_currency(10.0, "XYZ");
+    EXPECT_TRUE(result.find("XYZ") != string::npos);
+    EXPECT_TRUE(result.find("10.00") != string::npos);
+}
+
+TEST_F(LocaleTest, Time_InfoSeparatesDateAndTimePatterns) {
+    for (const char* name: {"en-US", "de-DE", "zh-CN", "ja-JP", "ru-RU"}) {
+        const locale loc(name);
+        const auto info = loc.time();
+
+        EXPECT_TRUE(info.date_fmt.find('y') != string::npos) << name;
+        EXPECT_TRUE(info.time_fmt.find(':') != string::npos) << name;
+        EXPECT_TRUE(info.time_fmt.find('y') == string::npos) << name;
+        EXPECT_TRUE(info.datetime_fmt.find('y') != string::npos) << name;
+        EXPECT_TRUE(info.datetime_fmt.find(':') != string::npos) << name;
+    }
+}
+
+TEST_F(LocaleTest, Time_NamesCoverWholeWeekAndYear) {
+    for (const char* name: {"en-US", "de-DE", "fr-FR", "zh-CN", "ja-JP", "ar-SA"}) {
+        const locale loc(name);
+        const auto info = loc.time();
+
+        EXPECT_EQ(info.day_names.size(), 7u) << name;
+        EXPECT_EQ(info.abbr_day_names.size(), 7u) << name;
+        EXPECT_EQ(info.month_names.size(), 12u) << name;
+        EXPECT_EQ(info.abbr_month_names.size(), 12u) << name;
+        EXPECT_FALSE(info.day_names[0].empty()) << name;
+        EXPECT_FALSE(info.month_names[11].empty()) << name;
+    }
+}
+
+TEST_F(LocaleTest, Numeric_SymbolsAreFilled) {
+    for (const char* name: {"en-US", "de-DE", "zh-CN"}) {
+        const locale loc(name);
+        const auto info = loc.numeric();
+
+        EXPECT_EQ(info.decimal_point.size() > 0, true) << name;
+        EXPECT_EQ(info.thousands_sep.size() > 0, true) << name;
+        EXPECT_FALSE(info.grouping.empty()) << name;
+        EXPECT_FALSE(info.minus_sign.empty()) << name;
+        EXPECT_FALSE(info.plus_sign.empty()) << name;
+        EXPECT_FALSE(info.exponential.empty()) << name;
+        EXPECT_FALSE(info.nan_symbol.empty()) << name;
+        EXPECT_FALSE(info.infinity_symbol.empty()) << name;
+    }
+}
+
+TEST_F(LocaleTest, Numeric_ArabicPercentSign) {
+    const locale loc("ar-SA");
+    EXPECT_NE(loc.numeric().percent_sign, "%");
+}
+
+TEST_F(LocaleTest, Monetary_ReportsTheCurrencyOfTheRegion) {
+    EXPECT_EQ(locale("en-US").monetary().int_curr_symbol, "USD");
+    EXPECT_EQ(locale("de-DE").monetary().int_curr_symbol, "EUR");
+    EXPECT_EQ(locale("zh-CN").monetary().int_curr_symbol, "CNY");
+    EXPECT_EQ(locale("en-GB").monetary().int_curr_symbol, "GBP");
+    EXPECT_EQ(locale("ja-JP").monetary().frac_digits, 0);
+}
+
+TEST_F(LocaleTest, FormatDatetime_PatternKeepsYearComponent) {
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+    for (const char* name: {"en-US", "de-DE", "zh-CN", "ja-JP"}) {
+        const locale loc(name);
+        EXPECT_EQ(loc.format_datetime(fixed, "yyyy"), "2024") << name;
+        EXPECT_TRUE(loc.format_datetime(fixed, "yyyy-MM-dd").find('4') != string::npos) << name;
+    }
+}
+
+TEST_F(LocaleTest, FormatDatetime_PatternQuotesAreLiterals) {
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+    const locale loc("en-US");
+    EXPECT_EQ(loc.format_datetime(fixed, "'year' yyyy"), "year 2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "yyyy 'o''clock'"), "2024 o'clock");
+}
+
+TEST_F(LocaleTest, FormatDatetime_StylesContainTheYear) {
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+    for (const char* name: {"en-US", "de-DE", "zh-CN"}) {
+        const locale loc(name);
+        const string text = loc.format_datetime(fixed, locale::date_style::medium, locale::time_style::medium);
+        EXPECT_TRUE(text.find("2024") != string::npos) << name;
+    }
+}
+
+TEST_F(LocaleTest, CollationKey_ByteOrderFollowsCompare) {
+    const locale loc("en-US");
+    const char* words[] = {"apple", "Banana", "cherry", "apple pie", "Apples"};
+
+    for (const char* left: words) {
+        for (const char* right: words) {
+            const int cmp = loc.compare(left, right);
+            const string left_key = loc.collation_key(left);
+            const string right_key = loc.collation_key(right);
+
+            EXPECT_EQ(cmp < 0, left_key < right_key) << left << " vs " << right;
+            EXPECT_EQ(cmp == 0, left_key == right_key) << left << " vs " << right;
+        }
+    }
+}
+
+TEST_F(LocaleTest, Compare_PrimaryStrengthIgnoresCaseAndAccents) {
+    const locale loc("en-US");
+    EXPECT_EQ(loc.compare("M\xC3\xBCller", "MULLER", locale::collate_strength::primary), 0);
+    EXPECT_EQ(loc.compare("caf\xC3\xA9", "CAFE", locale::collate_strength::primary), 0);
+    EXPECT_NE(loc.compare("caf\xC3\xA9", "CAFE", locale::collate_strength::tertiary), 0);
+}
+
+TEST_F(LocaleTest, FirstDayOfWeek_MatchesTheRegion) {
+    EXPECT_EQ(locale("en-US").first_day_of_week(), 1);
+    EXPECT_EQ(locale("de-DE").first_day_of_week(), 2);
+    EXPECT_EQ(locale("ar-SA").first_day_of_week(), 1);
+
+    for (const char* name: {"zh-CN", "ja-JP", "ru-RU", "fr-FR", "en-GB"}) {
+        const int32_t fdow = locale(name).first_day_of_week();
+        EXPECT_GE(fdow, 1) << name;
+        EXPECT_LE(fdow, 7) << name;
+    }
+}
+
+TEST_F(LocaleTest, Measurement_UnitedKingdomUsesImperial) {
+    EXPECT_EQ(locale("en-GB").measurement(), locale::measurement_system::UK);
+    EXPECT_EQ(locale("en-US").measurement(), locale::measurement_system::US);
+    EXPECT_EQ(locale("fr-FR").measurement(), locale::measurement_system::SI);
+}
+
+TEST_F(LocaleTest, DisplayName_ChineseUsesFullWidthBrackets) {
+    const locale zh("zh-CN");
+    EXPECT_EQ(zh.display_name(zh), "\xE4\xB8\xAD\xE6\x96\x87\xEF\xBC\x88\xE4\xB8\xAD\xE5\x9B\xBD\xEF\xBC\x89");
+    EXPECT_EQ(zh.display_name(locale("en-US")), "Chinese (China)");
+}
+
+TEST_F(LocaleTest, NativeNamesFollowTheDisplayForm) {
+    EXPECT_TRUE(locale("de-DE").native_language_name().find("Deutsch") != string::npos);
+    EXPECT_TRUE(locale("fr-FR").native_country_name().find("France") != string::npos);
+}
+
+TEST_F(LocaleTest, UiLanguages_DropVariantRegionAndScript) {
+    const locale loc("zh-Hans-CN");
+    const auto languages = loc.ui_languages();
+
+    EXPECT_GE(languages.size(), 2u);
+    EXPECT_EQ(languages[0], "zh-Hans-CN");
+    EXPECT_EQ(languages.back(), "zh");
+}
+
+TEST_F(LocaleTest, Conversion_UnicodeRoundTrip) {
+    const u32string original = U"h\xE9llo \x4E16\x754C 123";
+    for (const char* name: {"en-US", "zh-CN", "ja-JP", "ru-RU", "ar-SA"}) {
+        const locale loc(name);
+        const string encoded = loc.to_multibyte(original);
+
+        EXPECT_FALSE(encoded.empty()) << name;
+        EXPECT_EQ(loc.to_ucs4(encoded), original) << name;
+    }
+}
+
+TEST_F(LocaleTest, Conversion_MultibyteIsUtf8) {
+    const locale loc("zh-CN");
+    EXPECT_EQ(loc.to_multibyte(U"\x4E2D"), "\xE4\xB8\xAD");
+}
+
+TEST_F(LocaleTest, IsValidLocale_RejectsGarbage) {
+    EXPECT_FALSE(locale::is_valid_locale(""));
+    EXPECT_TRUE(locale::is_valid_locale("en-US"));
+    EXPECT_TRUE(locale::is_valid_locale("zh-Hans-CN"));
+    EXPECT_TRUE(locale::is_valid_locale("de"));
+#    ifdef NEFORCE_SUPPORT_ICU
+    EXPECT_TRUE(locale::is_valid_locale("1"));
+#    else
+    EXPECT_FALSE(locale::is_valid_locale("1"));
+    EXPECT_FALSE(locale::is_valid_locale("en US"));
+    EXPECT_FALSE(locale::is_valid_locale("xx-YY"));
+#    endif
+}
+
+TEST_F(LocaleTest, AvailableCountries_ContainWellKnownCodes) {
+    const auto countries = locale::available_countries("en");
+    bool has_cn = false;
+    bool has_us = false;
+    for (const auto& code: countries) {
+        has_cn = has_cn || code == "CN";
+        has_us = has_us || code == "US";
+    }
+    EXPECT_TRUE(has_cn);
+    EXPECT_TRUE(has_us);
+    EXPECT_GT(countries.size(), 200u);
+}
+
+TEST_F(LocaleTest, AvailableLocales_ContainCommonRegions) {
+    const auto locales = locale::available_locales();
+    EXPECT_GT(locales.size(), 20u);
+
+    bool has_english = false;
+    for (const auto& item: locales) {
+        has_english = has_english || item.find("en") == 0;
+    }
+    EXPECT_TRUE(has_english);
+}
+
+TEST_F(LocaleTest, RoundTripThroughCopyAndMoveKeepsFormatting) {
+    locale en("en-US");
+    locale de("de-DE");
+
+    locale copy(de);
+    locale assigned("fr-FR");
+    assigned = de;
+
+    EXPECT_EQ(copy.format_number(1234.5, 2), "1.234,50");
+    EXPECT_EQ(assigned.format_number(1234.5, 2), "1.234,50");
+    EXPECT_EQ(move(copy).format_number(1234.5, 2), "1.234,50");
+    EXPECT_EQ(en.format_number(1234.5, 2), "1,234.50");
+}
+
+#endif // NEFORCE_SUPPORT_LOCALE

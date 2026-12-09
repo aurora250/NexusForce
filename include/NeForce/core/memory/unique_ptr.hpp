@@ -9,6 +9,7 @@
  * 用于管理动态分配对象的生命周期，确保资源的唯一所有权和自动释放。
  */
 
+#include "NeForce/core/exception/debug.hpp"
 #include "NeForce/core/functional/functor.hpp"
 #include "NeForce/core/functional/invoke.hpp"
 #include "NeForce/core/utility/compressed_pair.hpp"

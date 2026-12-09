@@ -1,0 +1,167 @@
+#include <NeForce/network/http/filter/http_security.hpp>
+#include <gtest/gtest.h>
+using namespace neforce;
+using namespace neforce::http;
+
+namespace {
+    http_request make_request(const http_method& method, const string& path, const string& query = {}) {
+        http_request request;
+        request.method = method;
+        request.path = path;
+        request.query = query;
+        request.remote_address = "127.0.0.1";
+        return request;
+    }
+} // namespace
+
+
+class SecurityHeadersFilterTest : public ::testing::Test {
+protected:
+    void SetUp() override {}
+    void TearDown() override {}
+};
+
+TEST_F(SecurityHeadersFilterTest, AllHeadersInjectedByDefault) {
+    security_headers_filter filter;
+    http_request req;
+    req.secure_transport = true;
+    http_response resp;
+
+    filter.post_filter(req, resp);
+
+    EXPECT_EQ(resp.header("Strict-Transport-Security"), "max-age=31536000; includeSubDomains");
+    EXPECT_EQ(resp.header("X-Frame-Options"), "DENY");
+    EXPECT_EQ(resp.header("X-Content-Type-Options"), "nosniff");
+    EXPECT_EQ(resp.header("Content-Security-Policy"), "default-src 'self'");
+    EXPECT_TRUE(resp.header("X-XSS-Protection").empty());
+    EXPECT_EQ(resp.header("Referrer-Policy"), "strict-origin-when-cross-origin");
+    EXPECT_EQ(resp.header("Permissions-Policy"), "geolocation=(), microphone=(), camera=()");
+}
+
+TEST_F(SecurityHeadersFilterTest, DisabledHeaderNotInjected) {
+    security_headers_filter filter;
+    filter.enable_hsts = false;
+    filter.enable_frame_options = false;
+    filter.enable_csp = false;
+
+    http_request req;
+    http_response resp;
+
+    filter.post_filter(req, resp);
+
+    EXPECT_TRUE(resp.header("Strict-Transport-Security").empty());
+    EXPECT_TRUE(resp.header("X-Frame-Options").empty());
+    EXPECT_TRUE(resp.header("Content-Security-Policy").empty());
+    EXPECT_EQ(resp.header("X-Content-Type-Options"), "nosniff");
+}
+
+TEST_F(SecurityHeadersFilterTest, HstsPreloadEnabled) {
+    security_headers_filter filter;
+    filter.hsts_preload = true;
+    filter.hsts_max_age = seconds{63072000};
+
+    http_request req;
+    req.secure_transport = true;
+    http_response resp;
+
+    filter.post_filter(req, resp);
+
+    EXPECT_TRUE(resp.header("Strict-Transport-Security").contains("preload"));
+    EXPECT_TRUE(resp.header("Strict-Transport-Security").contains("63072000"));
+}
+
+TEST_F(SecurityHeadersFilterTest, CustomCspValue) {
+    security_headers_filter filter;
+    filter.csp_value = "default-src 'self'; script-src 'self' cdn.example.com";
+
+    http_request req;
+    http_response resp;
+
+    filter.post_filter(req, resp);
+
+    EXPECT_EQ(resp.header("Content-Security-Policy"), "default-src 'self'; script-src 'self' cdn.example.com");
+}
+
+TEST_F(SecurityHeadersFilterTest, XssProtectionDisabledByDefault) {
+    security_headers_filter filter;
+    http_request req;
+    http_response resp;
+
+    filter.post_filter(req, resp);
+
+    EXPECT_TRUE(resp.header(http_key::X_XSS_Protection()).empty());
+    EXPECT_TRUE(resp.header("X-XSS-Protection").empty());
+}
+
+TEST_F(SecurityHeadersFilterTest, HeaderKeysMatchHttpKeyConstants) {
+    security_headers_filter filter;
+    filter.enable_xss_protection = true;
+    http_request req;
+    req.secure_transport = true;
+    http_response resp;
+
+    filter.post_filter(req, resp);
+
+    EXPECT_FALSE(resp.header(http_key::Strict_Transport_Security()).empty());
+    EXPECT_FALSE(resp.header(http_key::X_Frame_Options()).empty());
+    EXPECT_FALSE(resp.header(http_key::X_Content_Type_Options()).empty());
+    EXPECT_FALSE(resp.header(http_key::Content_Security_Policy()).empty());
+    EXPECT_FALSE(resp.header(http_key::X_XSS_Protection()).empty());
+    EXPECT_FALSE(resp.header(http_key::Referrer_Policy()).empty());
+    EXPECT_FALSE(resp.header(http_key::Permissions_Policy()).empty());
+}
+
+TEST(HstsStandards, NotEmittedOverPlainHttp) {
+    security_headers_filter filter;
+    auto request = make_request(http_method::GET(), "/");
+    request.secure_transport = false;
+    http_response response;
+    filter.post_filter(request, response);
+    EXPECT_TRUE(response.header("Strict-Transport-Security").empty());
+}
+
+TEST(HstsStandards, EmittedOverHttpsWithValidMaxAge) {
+    security_headers_filter filter;
+    auto request = make_request(http_method::GET(), "/");
+    request.secure_transport = true;
+    http_response response;
+    filter.post_filter(request, response);
+    EXPECT_TRUE(response.header("Strict-Transport-Security").contains("max-age=31536000"));
+}
+
+TEST(HstsStandards, PreloadRequiresLongMaxAgeAndSubdomains) {
+    security_headers_filter filter;
+    filter.hsts_preload = true;
+    filter.hsts_max_age = seconds{31536000};
+    filter.hsts_include_subdomains = true;
+    auto request = make_request(http_method::GET(), "/");
+    request.secure_transport = true;
+    http_response response;
+    filter.post_filter(request, response);
+    EXPECT_TRUE(response.header("Strict-Transport-Security").contains("preload"));
+
+    security_headers_filter short_lived;
+    short_lived.hsts_preload = true;
+    short_lived.hsts_max_age = seconds{600};
+    http_response short_response;
+    short_lived.post_filter(request, short_response);
+    EXPECT_FALSE(short_response.header("Strict-Transport-Security").contains("preload"));
+
+    security_headers_filter no_subdomains;
+    no_subdomains.hsts_preload = true;
+    no_subdomains.hsts_include_subdomains = false;
+    no_subdomains.hsts_max_age = seconds{31536000};
+    http_response no_subdomain_response;
+    no_subdomains.post_filter(request, no_subdomain_response);
+    EXPECT_FALSE(no_subdomain_response.header("Strict-Transport-Security").contains("preload"));
+}
+
+TEST(HstsStandards, NegativeMaxAgeSuppressesHeader) {
+    security_headers_filter filter;
+    filter.hsts_max_age = seconds{-1};
+    auto request = make_request(http_method::GET(), "/");
+    request.secure_transport = true;
+    http_response response;
+    filter.post_filter(request, response);
+    EXPECT_TRUE(response.header("Strict-Transport-Security").empty());
+}

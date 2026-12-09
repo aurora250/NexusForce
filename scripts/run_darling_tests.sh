@@ -78,8 +78,8 @@ RELATIVE_LIB="$(realpath --relative-to="$(dirname "${PATCHED}")" "$(dirname "${D
 
 # Tests resolve these paths through the compile-time absolute path; inside
 # Darling the host root is mounted at /Volumes/SystemRoot, so expose overrides.
-if [ -z "${NEFORCE_SNAPSHOT_DIR:-}" ] && [ -d "${ROOT}/tests/unit/snapshots" ]; then
-    export NEFORCE_SNAPSHOT_DIR="/Volumes/SystemRoot${ROOT}/tests/unit/snapshots"
+if [ -z "${NEFORCE_SNAPSHOT_DIR:-}" ] && [ -d "${ROOT}/tests/unit/tui/snapshots" ]; then
+    export NEFORCE_SNAPSHOT_DIR="/Volumes/SystemRoot${ROOT}/tests/unit/tui/snapshots"
 fi
 
 PLUGIN="$(find "${BUILD}/lib" -type f -path '*/plugins/*' 2>/dev/null | head -1)"

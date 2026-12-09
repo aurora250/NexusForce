@@ -865,7 +865,7 @@ jobs:
           "${SCP[@]}" "$TEST_BIN" tester@127.0.0.1:/tmp/nf/bin/
           "${SCP[@]}" "$LIB" tester@127.0.0.1:/tmp/nf/lib/libNexusForce.so.2
           "${SCP[@]}" "$PLUGIN" tester@127.0.0.1:/tmp/nf/NexusForceTestPlugin.so
-          "${SCP[@]}" -r tests/unit/snapshots/. tester@127.0.0.1:/tmp/nf/snapshots/
+          "${SCP[@]}" -r tests/unit/tui/snapshots/. tester@127.0.0.1:/tmp/nf/snapshots/
           "${SSH[@]}" root@127.0.0.1 "cp /tmp/nf/NexusForceTestPlugin.so '$PLUGIN_DST' && chmod 644 '$PLUGIN_DST'"
 
       - name: Run FreeBSD unit tests under QEMU
