@@ -1,4 +1,8 @@
 #include <NeForce/core/container/map.hpp>
+#include <NeForce/core/crypto/curve25519.hpp>
+#include <NeForce/core/crypto/digest.hpp>
+#include <NeForce/core/crypto/key.hpp>
+#include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/hash/sha256.hpp>
@@ -8,10 +12,6 @@
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/smtp/smtp_security.hpp>
 #include <NeForce/network/util/ip_address.hpp>
-#include <openssl/bio.h>
-#include <openssl/evp.h>
-#include <openssl/pem.h>
-#include <openssl/x509.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
 
@@ -166,59 +166,17 @@ namespace {
 
     string normalize_crlf(const string& text) { return normalize_crlf(text.view()); }
 
-    // TODO: using struct base64 instead
-    unsigned char base64_value(const char chr) noexcept {
-        if (chr >= 'A' && chr <= 'Z') {
-            return static_cast<unsigned char>(chr - 'A');
+    bool decode_base64(const string_view text, byte_vector& output) noexcept {
+        try {
+            output = base64::decode(text);
+            return true;
+        } catch (...) {
+            output.clear();
+            return false;
         }
-        if (chr >= 'a' && chr <= 'z') {
-            return static_cast<unsigned char>(chr - 'a' + 26);
-        }
-        if (chr >= '0' && chr <= '9') {
-            return static_cast<unsigned char>(chr - '0' + 52);
-        }
-        if (chr == '+' || chr == '-') {
-            return 62;
-        }
-        if (chr == '/' || chr == '_') {
-            return 63;
-        }
-        return 0xFF;
     }
 
-    bool base64_decode_loose(const string_view text, byte_vector& output) {
-        output.clear();
-        uint32_t accumulator = 0;
-        int bits = -8;
-        bool padding_seen = false;
-        for (const char chr: text) {
-            if (is_space(chr)) {
-                continue;
-            }
-            if (chr == '=') {
-                padding_seen = true;
-                continue;
-            }
-            if (padding_seen) {
-                return false;
-            }
-            const unsigned char value = base64_value(chr);
-            if (value == 0xFF) {
-                return false;
-            }
-            accumulator = ((accumulator << 6) | value) & 0x00FFFFFFU;
-            bits += 6;
-            if (bits >= 0) {
-                output.push_back(static_cast<byte_t>((accumulator >> bits) & 0xFFU));
-                bits -= 8;
-            }
-        }
-        return true;
-    }
-
-    bool base64_decode_loose(const string& text, byte_vector& output) {
-        return base64_decode_loose(text.view(), output);
-    }
+    bool decode_base64(const string& text, byte_vector& output) { return decode_base64(text.view(), output); }
 
     bool parse_uint(const string_view text, uint64_t& value) {
         const string_view trimmed = text.trim();
@@ -745,43 +703,27 @@ namespace {
         return raw.substr(0, colon + 1) + value;
     }
 
-    struct pkey_deleter {
-        void operator()(::EVP_PKEY* pointer) const noexcept { ::EVP_PKEY_free(pointer); }
-    };
-
-    struct md_ctx_deleter {
-        void operator()(::EVP_MD_CTX* pointer) const noexcept { ::EVP_MD_CTX_free(pointer); }
-    };
-
-    bool verify_rsa_signature(const byte_vector& public_key, const ::EVP_MD* digest, const byte_vector& signature,
-                              const string_view data) {
-        const unsigned char* cursor = public_key.data();
-        ::EVP_PKEY* raw_key = ::d2i_PUBKEY(nullptr, &cursor, static_cast<long>(public_key.size()));
-        if (raw_key == nullptr || cursor != public_key.data() + public_key.size()) {
-            if (raw_key != nullptr) {
-                ::EVP_PKEY_free(raw_key);
-            }
-            return false;
-        }
-        unique_ptr<::EVP_PKEY, pkey_deleter> key(raw_key);
-        unique_ptr<::EVP_MD_CTX, md_ctx_deleter> context(EVP_MD_CTX_new());
-        if (!context) {
-            return false;
-        }
-        if (::EVP_DigestVerifyInit(context.get(), nullptr, digest, nullptr, key.get()) != 1) {
-            return false;
-        }
-        const int result = ::EVP_DigestVerify(context.get(), signature.data(), signature.size(),
-                                              reinterpret_cast<const unsigned char*>(data.data()), data.size());
-        return result == 1;
+    byte_vector dkim_digest(const digest_algorithm algorithm, const string_view data) {
+        const const_byte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
+        return algorithm == digest_algorithm::sha1 ? SHA1::hash(view) : SHA256::hash(view);
     }
 
-    bool verify_rsa_signature(const byte_vector& public_key, const ::EVP_MD* digest, const byte_vector& signature,
-                              const string& data) {
-        return verify_rsa_signature(public_key, digest, signature, data.view());
+    bool verify_rsa_signature(const byte_vector& public_key, const digest_algorithm algorithm,
+                              const byte_vector& signature, const string_view data) {
+        const optional<rsa_public_key> key = rsa_public_key::parse({public_key.data(), public_key.size()});
+        if (!key) {
+            return false;
+        }
+        const byte_vector digest = dkim_digest(algorithm, data);
+        return key->verify_pkcs1(algorithm, digest.view(), signature.view());
     }
 
-    bool verify_ed25519_signature(const byte_vector& public_key, const byte_vector& signature, string_view data);
+    bool verify_rsa_signature(const byte_vector& public_key, const digest_algorithm algorithm,
+                              const byte_vector& signature, const string& data) {
+        return verify_rsa_signature(public_key, algorithm, signature, data.view());
+    }
+
+    bool verify_ed25519_signature(const byte_vector& key_vector, const byte_vector& signature, string_view data);
 
     using dkim_lookup = function<optional<string>(string_view)>;
 
@@ -822,11 +764,11 @@ namespace {
         const string algorithm = tag_value(tags, "a").lowercase();
         bool use_sha1 = false;
         bool use_ed25519 = false;
-        const ::EVP_MD* digest = nullptr;
+        auto digest = digest_algorithm::sha256;
         if (algorithm == "rsa-sha256") {
-            digest = EVP_sha256();
+            digest = digest_algorithm::sha256;
         } else if (algorithm == "rsa-sha1") {
-            digest = EVP_sha1();
+            digest = digest_algorithm::sha1;
             use_sha1 = true;
         } else if (algorithm == "ed25519-sha256") {
             use_ed25519 = true;
@@ -910,11 +852,11 @@ namespace {
         }
 
         byte_vector body_hash;
-        if (!tag_present(tags, "bh") || !base64_decode_loose(tag_value(tags, "bh"), body_hash)) {
+        if (!tag_present(tags, "bh") || !decode_base64(tag_value(tags, "bh"), body_hash)) {
             return dkim_error(dkim_status::permerror, domain, selector, "invalid bh= tag");
         }
         byte_vector signature_value;
-        if (!base64_decode_loose(tag_value(tags, "b"), signature_value)) {
+        if (!decode_base64(tag_value(tags, "b"), signature_value)) {
             return dkim_error(dkim_status::permerror, domain, selector, "invalid b= tag");
         }
         if (signature_value.empty()) {
@@ -1007,7 +949,7 @@ namespace {
         }
 
         byte_vector public_key;
-        if (!base64_decode_loose(tag_value(key_tags, "p"), public_key)) {
+        if (!decode_base64(tag_value(key_tags, "p"), public_key)) {
             return dkim_error(dkim_status::permerror, domain, selector, "invalid p= public key");
         }
         if (public_key.empty()) {
@@ -1885,116 +1827,47 @@ namespace {
         xml += ">\n";
     }
 
-    unique_ptr<::EVP_PKEY, pkey_deleter> load_dkim_private_key(const string_view pem) {
+    optional<private_key> load_dkim_private_key(const string_view pem) {
         if (pem.empty()) {
-            return unique_ptr<::EVP_PKEY, pkey_deleter>();
+            return none;
         }
-        ::BIO* bio = ::BIO_new_mem_buf(pem.data(), static_cast<int>(pem.size()));
-        if (bio == nullptr) {
-            return unique_ptr<::EVP_PKEY, pkey_deleter>();
+        optional<private_key> key = private_key::parse_pem(pem);
+        if (!key) {
+            return none;
         }
-        ::EVP_PKEY* raw = ::PEM_read_bio_PrivateKey(bio, nullptr, nullptr, nullptr);
-        ::BIO_free(bio);
-        if (raw == nullptr) {
-            return unique_ptr<::EVP_PKEY, pkey_deleter>();
-        }
-        unique_ptr<::EVP_PKEY, pkey_deleter> key(raw);
-        const int type = ::EVP_PKEY_base_id(key.get());
-        if (type != EVP_PKEY_RSA) {
-#if OPENSSL_VERSION_NUMBER >= 0x10101000L
-            if (type == EVP_PKEY_ED25519) {
-                return key;
-            }
-#endif
-            return unique_ptr<::EVP_PKEY, pkey_deleter>();
+        if (key->type() != public_key::algorithm::rsa && key->type() != public_key::algorithm::ed25519) {
+            return none;
         }
         return key;
     }
 
-    bool is_ed25519_key(const ::EVP_PKEY* key) noexcept {
-#if OPENSSL_VERSION_NUMBER >= 0x10101000L
-        return key != nullptr && ::EVP_PKEY_base_id(key) == EVP_PKEY_ED25519;
-#else
-        (void) key;
-        return false;
-#endif
-    }
-
-    byte_vector sign_dkim_data(const ::EVP_PKEY* key, const bool ed25519, const string_view data) {
-        unique_ptr<::EVP_MD_CTX, md_ctx_deleter> context(::EVP_MD_CTX_new());
-        if (!context) {
-            return {};
-        }
-        auto* mutable_key = const_cast<::EVP_PKEY*>(key);
-        byte_vector digest;
-        const auto* input = reinterpret_cast<const byte_t*>(data.data());
-        size_t input_size = data.size();
+    byte_vector sign_dkim_data(const private_key& key, const bool ed25519, const string_view data) {
         if (ed25519) {
-            const const_byte_view view{input, input_size};
-            digest = SHA256::hash(view);
-            if (::EVP_DigestSignInit(context.get(), nullptr, nullptr, nullptr, mutable_key) != 1) {
-                return {};
-            }
-            input = digest.data();
-            input_size = digest.size();
-        } else {
-            if (::EVP_DigestSignInit(context.get(), nullptr, ::EVP_sha256(), nullptr, mutable_key) != 1) {
-                return {};
-            }
-        }
-        byte_vector signature(static_cast<size_t>(::EVP_PKEY_size(mutable_key)));
-        if (signature.empty()) {
-            return {};
-        }
-        size_t length = signature.size();
-        if (::EVP_DigestSign(context.get(), signature.data(), &length, input, input_size) != 1) {
-            return {};
-        }
-        signature.resize(length);
-        return signature;
-    }
-
-    bool verify_ed25519_signature(const byte_vector& public_key, const byte_vector& signature, const string_view data) {
-#if OPENSSL_VERSION_NUMBER >= 0x10101000L
-        if (public_key.empty() || signature.size() != 64) {
-            return false;
-        }
-        unique_ptr<::EVP_PKEY, pkey_deleter> key;
-        if (public_key.size() == 32) {
-            key = unique_ptr<::EVP_PKEY, pkey_deleter>(
-                    ::EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, nullptr, public_key.data(), public_key.size()));
-        }
-        if (!key) {
-            const unsigned char* cursor = public_key.data();
-            ::EVP_PKEY* decoded = ::d2i_PUBKEY(nullptr, &cursor, static_cast<long>(public_key.size()));
-            if (decoded == nullptr || cursor != public_key.data() + public_key.size()) {
-                if (decoded != nullptr) {
-                    ::EVP_PKEY_free(decoded);
-                }
-                return false;
-            }
-            if (::EVP_PKEY_base_id(decoded) != EVP_PKEY_ED25519) {
-                ::EVP_PKEY_free(decoded);
-                return false;
-            }
-            key = unique_ptr<::EVP_PKEY, pkey_deleter>(decoded);
+            const byte_vector digest = dkim_digest(digest_algorithm::sha256, data);
+            return key.sign(signature_algorithm::ed25519, digest.view());
         }
         const const_byte_view view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
-        const byte_vector digest = SHA256::hash(view);
-        unique_ptr<::EVP_MD_CTX, md_ctx_deleter> context(::EVP_MD_CTX_new());
-        if (!context) {
+        return key.sign(signature_algorithm::rsa_pkcs1_sha256, view);
+    }
+
+    bool verify_ed25519_signature(const byte_vector& key_vector, const byte_vector& signature, const string_view data) {
+        if (signature.size() != 64) {
             return false;
         }
-        if (::EVP_DigestVerifyInit(context.get(), nullptr, nullptr, nullptr, key.get()) != 1) {
-            return false;
+        ed25519_public_key key{};
+        if (key_vector.size() == 32) {
+            for (size_t i = 0; i < 32; ++i) {
+                key[i] = key_vector[i];
+            }
+        } else {
+            const optional<public_key> parsed = public_key::parse(key_vector.view());
+            if (!parsed || !parsed->as_ed25519()) {
+                return false;
+            }
+            key = *parsed->as_ed25519();
         }
-        return ::EVP_DigestVerify(context.get(), signature.data(), signature.size(), digest.data(), digest.size()) == 1;
-#else
-        (void) public_key;
-        (void) signature;
-        (void) data;
-        return false;
-#endif
+        const byte_vector digest = dkim_digest(digest_algorithm::sha256, data);
+        return ed25519::verify(key, digest.view(), signature.view());
     }
 
     vector<string> default_signed_headers() {
@@ -2685,7 +2558,7 @@ dkim_result verify_dkim(const string_view raw_message, dns::dns_resolver& resolv
 
 
 struct dkim_signer::impl {
-    unique_ptr<::EVP_PKEY, pkey_deleter> key;
+    optional<private_key> key;
     bool ed25519{false};
 };
 
@@ -2695,7 +2568,7 @@ impl_(new impl()) {
     if (!impl_->key) {
         NEFORCE_THROW_EXCEPTION(value_exception("DKIM private key is not a usable PEM RSA or Ed25519 key"));
     }
-    impl_->ed25519 = is_ed25519_key(impl_->key.get());
+    impl_->ed25519 = impl_->key->type() == public_key::algorithm::ed25519;
 }
 
 dkim_signer::~dkim_signer() = default;
@@ -2704,7 +2577,7 @@ dkim_signer::dkim_signer(dkim_signer&& other) noexcept = default;
 
 dkim_signer& dkim_signer::operator=(dkim_signer&& other) noexcept = default;
 
-bool dkim_signer::valid() const noexcept { return impl_ && impl_->key; }
+bool dkim_signer::valid() const noexcept { return impl_ && impl_->key.has_value(); }
 
 string dkim_signer::algorithm() const { return impl_ && impl_->ed25519 ? "ed25519-sha256" : "rsa-sha256"; }
 
@@ -2819,7 +2692,7 @@ string dkim_signer::sign_header(const string_view raw_message, const dkim_signin
     }
     header_data += canonical_signature;
 
-    const byte_vector signature_bytes = sign_dkim_data(impl_->key.get(), impl_->ed25519, header_data.view());
+    const byte_vector signature_bytes = sign_dkim_data(*impl_->key, impl_->ed25519, header_data.view());
     if (signature_bytes.empty()) {
         NEFORCE_THROW_EXCEPTION(value_exception("DKIM signature computation failed"));
     }

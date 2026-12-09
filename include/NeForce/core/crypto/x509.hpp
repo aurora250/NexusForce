@@ -117,6 +117,12 @@ public:
     NEFORCE_NODISCARD public_key subject_public_key() const;
 
     /**
+     * @brief 获取 SubjectPublicKeyInfo 的 DER 编码
+     * @return 公钥信息的完整 DER 编码
+     */
+    NEFORCE_NODISCARD byte_vector subject_public_key_info() const;
+
+    /**
      * @brief 获取 subjectAltName 中的 DNS 名称
      */
     NEFORCE_NODISCARD vector<string> dns_names() const;

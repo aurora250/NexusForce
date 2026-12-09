@@ -23,7 +23,8 @@ NEFORCE_BEGIN_NAMESPACE__
 enum class digest_algorithm : uint8_t {
     sha256, ///< SHA-256，输出 32 字节
     sha384, ///< SHA-384，输出 48 字节
-    sha512  ///< SHA-512，输出 64 字节
+    sha512, ///< SHA-512，输出 64 字节
+    sha1    ///< SHA-1，输出 20 字节
 };
 
 /**

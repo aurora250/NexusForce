@@ -1,6 +1,7 @@
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/pem.hpp>
+#include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
@@ -41,6 +42,8 @@ namespace {
 
     byte_vector digest_message(const digest_algorithm algorithm, const_byte_view message) {
         switch (algorithm) {
+            case digest_algorithm::sha1:
+                return SHA1::hash(message);
             case digest_algorithm::sha384:
                 return SHA384::hash(message);
             case digest_algorithm::sha512:
@@ -237,12 +240,19 @@ namespace {
                 return none;
             }
             asn1_element inner;
-            if (!reader.next(inner) || inner.tag != asn1_tag::octet_string || inner.value.size() != 32) {
+            if (!reader.next(inner) || inner.tag != asn1_tag::octet_string) {
+                return none;
+            }
+            const_byte_view raw = inner.value;
+            if (raw.size() == 34 && raw[0] == 0x04 && raw[1] == 0x20) {
+                raw = const_byte_view(raw.data() + 2, 32);
+            }
+            if (raw.size() != 32) {
                 return none;
             }
             ed25519_private_key seed;
             for (size_t i = 0; i < 32; ++i) {
-                seed[i] = inner.value[i];
+                seed[i] = raw[i];
             }
             return private_material{public_key::algorithm::ed25519, none, none, seed};
         }

@@ -1,5 +1,6 @@
 #include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
+#include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
@@ -14,6 +15,8 @@ namespace {
 
     const byte_t rsa_oid_value[] = {0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01};
 
+    const byte_t digest_info_prefix_sha1[] = {0x30, 0x21, 0x30, 0x09, 0x06, 0x05, 0x2B, 0x0E,
+                                              0x03, 0x02, 0x1A, 0x05, 0x00, 0x04, 0x14};
     const byte_t digest_info_prefix_sha256[] = {0x30, 0x31, 0x30, 0x0D, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01,
                                                 0x65, 0x03, 0x04, 0x02, 0x01, 0x05, 0x00, 0x04, 0x20};
     const byte_t digest_info_prefix_sha384[] = {0x30, 0x41, 0x30, 0x0D, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01,
@@ -34,6 +37,8 @@ namespace {
 
     const_byte_view digest_info_prefix(const digest_algorithm algorithm) noexcept {
         switch (algorithm) {
+            case digest_algorithm::sha1:
+                return {digest_info_prefix_sha1, sizeof(digest_info_prefix_sha1)};
             case digest_algorithm::sha256:
                 return {digest_info_prefix_sha256, sizeof(digest_info_prefix_sha256)};
             case digest_algorithm::sha384:
@@ -47,6 +52,8 @@ namespace {
 
     byte_vector hash_bytes(const digest_algorithm algorithm, const const_byte_view data) {
         switch (algorithm) {
+            case digest_algorithm::sha1:
+                return SHA1::hash(data);
             case digest_algorithm::sha256:
                 return SHA256::hash(data);
             case digest_algorithm::sha384:

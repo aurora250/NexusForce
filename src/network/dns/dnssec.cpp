@@ -1,7 +1,17 @@
 #include <NeForce/core/algorithm/sort.hpp>
 #include <NeForce/core/container/map.hpp>
+#include <NeForce/core/crypto/asn1.hpp>
+#include <NeForce/core/crypto/bigint.hpp>
+#include <NeForce/core/crypto/curve25519.hpp>
+#include <NeForce/core/crypto/digest.hpp>
+#include <NeForce/core/crypto/ecc.hpp>
+#include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/encoding/base32.hpp>
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/hash/sha1.hpp>
+#include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/hash/sha384.hpp>
+#include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/to_string.hpp>
@@ -9,12 +19,7 @@
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/dns/dnssec.hpp>
-#include <openssl/bn.h>
-#include <openssl/core_names.h>
-#include <openssl/ec.h>
 #include <openssl/evp.h>
-#include <openssl/param_build.h>
-#include <openssl/params.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__
 
@@ -226,64 +231,6 @@ namespace {
         return lhs.size() < rhs.size();
     }
 
-    const ::EVP_MD* digest_md(const uint8_t digest_type) noexcept {
-        switch (digest_type) {
-            case 1:
-                return ::EVP_sha1();
-            case 2:
-                return ::EVP_sha256();
-            case 4:
-                return ::EVP_sha384();
-            default:
-                return nullptr;
-        }
-    }
-
-    const ::EVP_MD* signature_md(const uint8_t algorithm) noexcept {
-        switch (algorithm) {
-            case 5:
-            case 7:
-                return ::EVP_sha1();
-            case 8:
-            case 13:
-                return ::EVP_sha256();
-            case 10:
-                return ::EVP_sha512();
-            case 14:
-                return ::EVP_sha384();
-            default:
-                return nullptr;
-        }
-    }
-
-    struct pkey_deleter {
-        void operator()(::EVP_PKEY* pointer) const noexcept { ::EVP_PKEY_free(pointer); }
-    };
-
-    struct pkey_ctx_deleter {
-        void operator()(::EVP_PKEY_CTX* pointer) const noexcept { ::EVP_PKEY_CTX_free(pointer); }
-    };
-
-    struct md_ctx_deleter {
-        void operator()(::EVP_MD_CTX* pointer) const noexcept { ::EVP_MD_CTX_free(pointer); }
-    };
-
-    struct param_bld_deleter {
-        void operator()(::OSSL_PARAM_BLD* pointer) const noexcept { ::OSSL_PARAM_BLD_free(pointer); }
-    };
-
-    struct params_deleter {
-        void operator()(::OSSL_PARAM* pointer) const noexcept { ::OSSL_PARAM_free(pointer); }
-    };
-
-    struct bn_deleter {
-        void operator()(::BIGNUM* pointer) const noexcept { ::BN_free(pointer); }
-    };
-
-    struct ecdsa_sig_deleter {
-        void operator()(::ECDSA_SIG* pointer) const noexcept { ::ECDSA_SIG_free(pointer); }
-    };
-
     bool set_error(string* error, const string& message) {
         if (error != nullptr) {
             *error = message;
@@ -291,18 +238,55 @@ namespace {
         return false;
     }
 
-    bool digest_verify(::EVP_PKEY* pkey, const ::EVP_MD* md, const byte_vector& signature, const byte_vector& data) {
-        unique_ptr<::EVP_MD_CTX, md_ctx_deleter> context(::EVP_MD_CTX_new());
-        if (!context) {
-            return false;
+    byte_vector hash_data(const digest_algorithm algorithm, const byte_vector& data) {
+        switch (algorithm) {
+            case digest_algorithm::sha1:
+                return SHA1::hash(data.view());
+            case digest_algorithm::sha256:
+                return SHA256::hash(data.view());
+            case digest_algorithm::sha384:
+                return SHA384::hash(data.view());
+            case digest_algorithm::sha512:
+                return SHA512::hash(data.view());
+            default:
+                return {};
         }
-        if (::EVP_DigestVerifyInit(context.get(), nullptr, md, nullptr, pkey) != 1) {
-            return false;
-        }
-        return ::EVP_DigestVerify(context.get(), signature.data(), signature.size(), data.data(), data.size()) == 1;
     }
 
-    bool verify_rsa(const byte_vector& public_key, const ::EVP_MD* md, const byte_vector& signature,
+    bool digest_bytes(const uint8_t digest_type, const byte_vector& data, byte_vector& output) {
+        switch (digest_type) {
+            case 1:
+                output = SHA1::hash(data.view());
+                return true;
+            case 2:
+                output = SHA256::hash(data.view());
+                return true;
+            case 4:
+                output = SHA384::hash(data.view());
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    optional<digest_algorithm> signature_digest(const uint8_t algorithm) noexcept {
+        switch (algorithm) {
+            case 5:
+            case 7:
+                return digest_algorithm::sha1;
+            case 8:
+            case 13:
+                return digest_algorithm::sha256;
+            case 10:
+                return digest_algorithm::sha512;
+            case 14:
+                return digest_algorithm::sha384;
+            default:
+                return none;
+        }
+    }
+
+    bool verify_rsa(const byte_vector& public_key, const digest_algorithm algorithm, const byte_vector& signature,
                     const byte_vector& data, string* error) {
         if (public_key.size() < 3) {
             return set_error(error, "RSA public key is too short");
@@ -320,100 +304,54 @@ namespace {
             return set_error(error, "invalid RSA public key layout");
         }
         const size_t modulus_offset = offset + exponent_length;
-        unique_ptr<::BIGNUM, bn_deleter> exponent(
-                ::BN_bin2bn(public_key.data() + offset, static_cast<int>(exponent_length), nullptr));
-        unique_ptr<::BIGNUM, bn_deleter> modulus(::BN_bin2bn(
-                public_key.data() + modulus_offset, static_cast<int>(public_key.size() - modulus_offset), nullptr));
-        if (!exponent || !modulus) {
-            return set_error(error, "failed to decode RSA public key");
-        }
+        const bigint exponent = bigint::from_bytes({public_key.data() + offset, exponent_length});
+        const bigint modulus =
+                bigint::from_bytes({public_key.data() + modulus_offset, public_key.size() - modulus_offset});
 
-        unique_ptr<::EVP_PKEY_CTX, pkey_ctx_deleter> context(::EVP_PKEY_CTX_new_from_name(nullptr, "RSA", nullptr));
-        unique_ptr<::OSSL_PARAM_BLD, param_bld_deleter> builder(::OSSL_PARAM_BLD_new());
-        if (!context || !builder) {
-            return set_error(error, "failed to create RSA key context");
-        }
-        if (::OSSL_PARAM_BLD_push_BN(builder.get(), OSSL_PKEY_PARAM_RSA_N, modulus.get()) != 1 ||
-            ::OSSL_PARAM_BLD_push_BN(builder.get(), OSSL_PKEY_PARAM_RSA_E, exponent.get()) != 1) {
-            return set_error(error, "failed to build RSA key parameters");
-        }
-        unique_ptr<::OSSL_PARAM, params_deleter> params(::OSSL_PARAM_BLD_to_param(builder.get()));
-        if (!params || ::EVP_PKEY_fromdata_init(context.get()) != 1) {
-            return set_error(error, "failed to initialize RSA public key import");
-        }
-        ::EVP_PKEY* raw_key = nullptr;
-        if (::EVP_PKEY_fromdata(context.get(), &raw_key, EVP_PKEY_PUBLIC_KEY, params.get()) != 1 ||
-            raw_key == nullptr) {
+        der_writer writer;
+        writer.begin_sequence();
+        writer.write_integer(modulus);
+        writer.write_integer(exponent);
+        writer.end_sequence();
+        const optional<rsa_public_key> key = rsa_public_key::parse(writer.finish().view());
+        if (!key) {
             return set_error(error, "failed to import RSA public key");
         }
-        unique_ptr<::EVP_PKEY, pkey_deleter> pkey(raw_key);
-        if (!digest_verify(pkey.get(), md, signature, data)) {
+        const byte_vector digest = hash_data(algorithm, data);
+        if (digest.empty()) {
+            return set_error(error, "unsupported RSA digest");
+        }
+        if (!key->verify_pkcs1(algorithm, digest.view(), signature.view())) {
             return set_error(error, "RSA signature verification failed");
         }
         return true;
     }
 
-    bool verify_ecdsa(const byte_vector& public_key, const char* group, const size_t field_size, const EVP_MD* md,
-                      const byte_vector& signature, const byte_vector& data, string* error) {
+    bool verify_ecdsa(const byte_vector& public_key, const ec_curve curve, const size_t field_size,
+                      const digest_algorithm algorithm, const byte_vector& signature, const byte_vector& data,
+                      string* error) {
         if (public_key.size() != field_size * 2) {
             return set_error(error, "invalid ECDSA public key length");
         }
         if (signature.size() != field_size * 2) {
             return set_error(error, "invalid ECDSA signature length");
         }
-
         byte_vector point;
         point.reserve(public_key.size() + 1);
         point.push_back(0x04);
         point.insert(point.end(), public_key.begin(), public_key.end());
-
-        unique_ptr<::EVP_PKEY_CTX, pkey_ctx_deleter> context(::EVP_PKEY_CTX_new_from_name(nullptr, "EC", nullptr));
-        unique_ptr<::OSSL_PARAM_BLD, param_bld_deleter> builder(::OSSL_PARAM_BLD_new());
-        if (!context || !builder) {
-            return set_error(error, "failed to create EC key context");
-        }
-        if (::OSSL_PARAM_BLD_push_utf8_string(builder.get(), OSSL_PKEY_PARAM_GROUP_NAME, group, 0) != 1 ||
-            ::OSSL_PARAM_BLD_push_octet_string(builder.get(), OSSL_PKEY_PARAM_PUB_KEY, point.data(), point.size()) !=
-                    1) {
-            return set_error(error, "failed to build EC key parameters");
-        }
-        unique_ptr<::OSSL_PARAM, params_deleter> params(::OSSL_PARAM_BLD_to_param(builder.get()));
-        if (!params || ::EVP_PKEY_fromdata_init(context.get()) != 1) {
-            return set_error(error, "failed to initialize EC public key import");
-        }
-        ::EVP_PKEY* raw_key = nullptr;
-        if (::EVP_PKEY_fromdata(context.get(), &raw_key, EVP_PKEY_PUBLIC_KEY, params.get()) != 1 ||
-            raw_key == nullptr) {
+        const optional<ec_public_key> key = ec_public_key::parse(curve, point.view());
+        if (!key) {
             return set_error(error, "failed to import EC public key");
         }
-
-        unique_ptr<::EVP_PKEY, pkey_deleter> pkey(raw_key);
-        unique_ptr<::ECDSA_SIG, ecdsa_sig_deleter> ecdsa(::ECDSA_SIG_new());
-        if (!ecdsa) {
-            return set_error(error, "failed to allocate ECDSA signature");
+        ecdsa_signature decoded;
+        decoded.r = bigint::from_bytes({signature.data(), field_size});
+        decoded.s = bigint::from_bytes({signature.data() + field_size, field_size});
+        const byte_vector digest = hash_data(algorithm, data);
+        if (digest.empty()) {
+            return set_error(error, "unsupported ECDSA digest");
         }
-        ::BIGNUM* r = ::BN_bin2bn(signature.data(), static_cast<int>(field_size), nullptr);
-        ::BIGNUM* s = ::BN_bin2bn(signature.data() + field_size, static_cast<int>(field_size), nullptr);
-        if (r == nullptr || s == nullptr) {
-            ::BN_free(r);
-            ::BN_free(s);
-            return set_error(error, "failed to decode ECDSA signature");
-        }
-        if (::ECDSA_SIG_set0(ecdsa.get(), r, s) != 1) {
-            ::BN_free(r);
-            ::BN_free(s);
-            return set_error(error, "failed to convert ECDSA signature");
-        }
-        const int der_length = ::i2d_ECDSA_SIG(ecdsa.get(), nullptr);
-        if (der_length <= 0) {
-            return set_error(error, "failed to encode ECDSA signature");
-        }
-        byte_vector der(static_cast<size_t>(der_length));
-        unsigned char* cursor = der.data();
-        if (::i2d_ECDSA_SIG(ecdsa.get(), &cursor) != der_length) {
-            return set_error(error, "failed to encode ECDSA signature");
-        }
-        if (!digest_verify(pkey.get(), md, der, data)) {
+        if (!key->verify(digest.view(), decoded)) {
             return set_error(error, "ECDSA signature verification failed");
         }
         return true;
@@ -427,30 +365,23 @@ namespace {
         if (signature.size() != 64) {
             return set_error(error, "invalid Ed25519 signature length");
         }
-        unique_ptr<::EVP_PKEY_CTX, pkey_ctx_deleter> context(::EVP_PKEY_CTX_new_from_name(nullptr, "ED25519", nullptr));
-        unique_ptr<::OSSL_PARAM_BLD, param_bld_deleter> builder(::OSSL_PARAM_BLD_new());
-        if (!context || !builder) {
-            return set_error(error, "failed to create Ed25519 key context");
+        ed25519_public_key key{};
+        for (size_t i = 0; i < 32; ++i) {
+            key[i] = public_key[i];
         }
-        if (::OSSL_PARAM_BLD_push_octet_string(builder.get(), OSSL_PKEY_PARAM_PUB_KEY, public_key.data(),
-                                               public_key.size()) != 1) {
-            return set_error(error, "failed to build Ed25519 key parameters");
-        }
-        unique_ptr<::OSSL_PARAM, params_deleter> params(::OSSL_PARAM_BLD_to_param(builder.get()));
-        if (!params || ::EVP_PKEY_fromdata_init(context.get()) != 1) {
-            return set_error(error, "failed to initialize Ed25519 public key import");
-        }
-        ::EVP_PKEY* raw_key = nullptr;
-        if (::EVP_PKEY_fromdata(context.get(), &raw_key, EVP_PKEY_PUBLIC_KEY, params.get()) != 1 ||
-            raw_key == nullptr) {
-            return set_error(error, "failed to import Ed25519 public key");
-        }
-        unique_ptr<::EVP_PKEY, pkey_deleter> pkey(raw_key);
-        if (!digest_verify(pkey.get(), nullptr, signature, data)) {
+        if (!ed25519::verify(key, {data.data(), data.size()}, {signature.data(), signature.size()})) {
             return set_error(error, "Ed25519 signature verification failed");
         }
         return true;
     }
+
+    struct evp_pkey_deleter {
+        void operator()(::EVP_PKEY* pointer) const noexcept { ::EVP_PKEY_free(pointer); }
+    };
+
+    struct evp_md_ctx_deleter {
+        void operator()(::EVP_MD_CTX* pointer) const noexcept { ::EVP_MD_CTX_free(pointer); }
+    };
 
     bool verify_ed448(const byte_vector& public_key, const byte_vector& signature, const byte_vector& data,
                       string* error) {
@@ -460,12 +391,19 @@ namespace {
         if (signature.size() != 114) {
             return set_error(error, "invalid Ed448 signature length");
         }
-        unique_ptr<::EVP_PKEY, pkey_deleter> pkey(
+        unique_ptr<::EVP_PKEY, evp_pkey_deleter> pkey(
                 ::EVP_PKEY_new_raw_public_key_ex(nullptr, "ED448", nullptr, public_key.data(), public_key.size()));
         if (!pkey) {
             return set_error(error, "failed to import Ed448 public key");
         }
-        if (!digest_verify(pkey.get(), nullptr, signature, data)) {
+        unique_ptr<::EVP_MD_CTX, evp_md_ctx_deleter> context(::EVP_MD_CTX_new());
+        if (!context) {
+            return set_error(error, "failed to create Ed448 verification context");
+        }
+        if (::EVP_DigestVerifyInit(context.get(), nullptr, nullptr, nullptr, pkey.get()) != 1) {
+            return set_error(error, "failed to initialize Ed448 verification");
+        }
+        if (::EVP_DigestVerify(context.get(), signature.data(), signature.size(), data.data(), data.size()) != 1) {
             return set_error(error, "Ed448 signature verification failed");
         }
         return true;
@@ -473,16 +411,22 @@ namespace {
 
     bool verify_signature(const uint8_t algorithm, const byte_vector& public_key, const byte_vector& signature,
                           const byte_vector& data, string* error) {
+        const optional<digest_algorithm> digest = signature_digest(algorithm);
         switch (algorithm) {
             case 5:
             case 7:
             case 8:
             case 10:
-                return verify_rsa(public_key, signature_md(algorithm), signature, data, error);
+                if (!digest) {
+                    return set_error(error, "unsupported DNSSEC algorithm");
+                }
+                return verify_rsa(public_key, *digest, signature, data, error);
             case 13:
-                return verify_ecdsa(public_key, "prime256v1", 32, EVP_sha256(), signature, data, error);
+                return verify_ecdsa(public_key, ec_curve::secp256r1, 32, digest_algorithm::sha256, signature, data,
+                                    error);
             case 14:
-                return verify_ecdsa(public_key, "secp384r1", 48, EVP_sha384(), signature, data, error);
+                return verify_ecdsa(public_key, ec_curve::secp384r1, 48, digest_algorithm::sha384, signature, data,
+                                    error);
             case 15:
                 return verify_ed25519(public_key, signature, data, error);
             case 16:
@@ -981,19 +925,13 @@ namespace {
             return false;
         }
         input.insert(input.end(), salt.begin(), salt.end());
-        unsigned char digest[EVP_MAX_MD_SIZE];
-        unsigned int length = 0;
-        if (::EVP_Digest(input.data(), input.size(), digest, &length, EVP_sha1(), nullptr) != 1) {
-            return false;
-        }
+        byte_vector digest = SHA1::hash(input.view());
         for (uint16_t iteration = 0; iteration < iterations; ++iteration) {
-            input.assign(digest, digest + length);
+            input.assign(digest.begin(), digest.end());
             input.insert(input.end(), salt.begin(), salt.end());
-            if (::EVP_Digest(input.data(), input.size(), digest, &length, EVP_sha1(), nullptr) != 1) {
-                return false;
-            }
+            digest = SHA1::hash(input.view());
         }
-        output.assign(digest, digest + length);
+        output = move(digest);
         return true;
     }
 
@@ -1078,11 +1016,7 @@ struct dns_trust_anchor_store::impl {
         if (!parse_dnskey_impl(key.record, parsed, wire)) {
             return {};
         }
-        unsigned char digest[EVP_MAX_MD_SIZE];
-        unsigned int length = 0;
-        if (EVP_Digest(wire.data(), wire.size(), digest, &length, EVP_sha256(), nullptr) != 1) {
-            return {};
-        }
+        const byte_vector digest = SHA256::hash(wire.view());
         dns_record record;
         record.name = normalize_name(key.record.name.view());
         record.type = dns_record::DS;
@@ -1092,7 +1026,7 @@ struct dns_trust_anchor_store::impl {
         writer.write_be16(parsed.key_tag);
         writer.write_u8(parsed.algorithm);
         writer.write_u8(2);
-        writer.write_bytes(digest, length);
+        writer.write_bytes(digest.data(), digest.size());
         return record;
     }
 };
@@ -2161,16 +2095,11 @@ bool dnssec_validator::verify_ds(const dns_record& ds, const dns_record& dnskey)
     if (parsed_ds.key_tag != parsed_key.key_tag || parsed_ds.algorithm != parsed_key.algorithm) {
         return false;
     }
-    const ::EVP_MD* md = digest_md(parsed_ds.digest_type);
-    if (md == nullptr) {
+    byte_vector digest;
+    if (!digest_bytes(parsed_ds.digest_type, key_wire, digest)) {
         return false;
     }
-    unsigned char digest[EVP_MAX_MD_SIZE];
-    unsigned int digest_length = 0;
-    if (::EVP_Digest(key_wire.data(), key_wire.size(), digest, &digest_length, md, nullptr) != 1) {
-        return false;
-    }
-    if (parsed_ds.digest.size() != digest_length) {
+    if (parsed_ds.digest.size() != digest.size()) {
         return false;
     }
     unsigned char difference = 0;
