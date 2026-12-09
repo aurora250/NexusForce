@@ -7,6 +7,7 @@
 #include "locale_tables.hpp"
 #ifndef NEFORCE_SUPPORT_ICU
 #    ifdef NEFORCE_PLATFORM_WINDOWS
+#        include <windows.h>
 #        include <WinNls.h>
 #    endif
 NEFORCE_BEGIN_NAMESPACE__
@@ -915,7 +916,7 @@ locale locale::system() {
     if (written <= 1) {
         return locale("en-US-POSIX");
     }
-    return locale(wcharacter::to_string({buffer, written}));
+    return locale(wcharacter::to_string({buffer, static_cast<size_t>(written)}));
 #    else
     for (const string_view variable: {"LC_ALL", "LC_CTYPE", "LANG"}) {
         const string value = environment::get(variable);

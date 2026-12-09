@@ -567,8 +567,15 @@ websocket_client::read_result websocket_client::read_more(const milliseconds tim
     byte_t buffer[8192];
     ssize_t received = 0;
     bool failed = false;
+    bool timed_out = false;
     try {
         received = socket->receive(memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)));
+    } catch (const socket_exception& e) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        timed_out = e.code().value() == static_cast<int>(WSAETIMEDOUT);
+#endif
+        error_ = e.what();
+        failed = true;
     } catch (const exception& e) {
         error_ = e.what();
         failed = true;
@@ -597,6 +604,9 @@ websocket_client::read_result websocket_client::read_more(const milliseconds tim
         return read_result::closed;
     }
     if (failed) {
+        if (timed_out) {
+            return read_result::timeout;
+        }
         const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
         if (elapsed >= timeout) {
             // Windows surfaces SO_RCVTIMEO as a generic receive error.

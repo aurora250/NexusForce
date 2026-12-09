@@ -1,6 +1,6 @@
 #ifndef NEXUSFORCE_TESTS_INSTALL_INSTALL_CONSUMER_HPP__
 #define NEXUSFORCE_TESTS_INSTALL_INSTALL_CONSUMER_HPP__
-#include <NeForce/core/async/signals.hpp>
+#include <NeForce/core/functional/signals.hpp>
 #include <NeForce/core/reflect/reflect_macros.hpp>
 #include <NeForce/core/string/string.hpp>
 

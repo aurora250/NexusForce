@@ -243,14 +243,19 @@ int pipe::write(const void* data, size_t size) noexcept {
     const auto* bytes = static_cast<const char*>(data);
     size_t written = 0;
 #ifdef NEFORCE_PLATFORM_WINDOWS
+    bool failed = false;
     while (written < size) {
         const size_t remaining = size - written;
         const auto request = static_cast<::DWORD>(remaining > 0xFFFFFFFFUL ? 0xFFFFFFFFUL : remaining);
         ::DWORD chunk = 0;
         if (::WriteFile(handles_[1], bytes + written, request, &chunk, nullptr) == FALSE || chunk == 0) {
+            failed = true;
             break;
         }
         written += static_cast<size_t>(chunk);
+    }
+    if (failed && written == 0) {
+        return -1;
     }
 #else
     while (written < size) {

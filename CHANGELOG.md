@@ -578,6 +578,13 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `byte_size` 与 `size_t` 等整型混合运算在 macOS 上的重载歧义
+- 修复 JSON 快速路径在 C++14 下 lambda 隐式捕获导致的编译失败
+- 修复 Windows 管道写失败返回 0 而非 -1，与 POSIX 行为不一致
+- 修复 WebSocket 接收超时在 Windows 上被误判为传输错误并关闭连接
+- 修复 clang-cl 19 编译 `tcp_client.cpp` 协程时的 jump-threading 崩溃
+- 修复 MSVC ARM64 编译 SIMD 测试的编译器 ICE、GCC 14 RISC-V 编译 TUI 的 RVV 遍 ICE
+- 修复 stacktrace 首帧测试在 ARM64 上的地址假设
 - 修复有栈协程在 Windows x64 上 `context::make()` 访问违例：初始帧把 bootstrap 入口写到栈映射末尾之外，改为预留 8 字节返回地址槽
 - 修复有栈协程在 Windows 上任何 C++ 异常直接终止进程：切入/切出协程时同步 TEB 的 `StackBase`/`StackLimit`，异常分发与展开按协程栈边界校验
 - 修复 `http2_flow_control::set_initial_window()` 降低初始窗口时在 `noexcept` 函数内因 `byte_size` 无符号减法下溢触发 `value_exception`，最终 `terminate`；流级窗口改为有符号 `int64_t`，允许 RFC 7540 §6.9.2 的负窗口，并校验窗口值不超过 2^31-1；`http2_stream` 的窗口增减改为字节级算术，避免 `noexcept` 路径上的下溢/溢出

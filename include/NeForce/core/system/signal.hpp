@@ -189,7 +189,13 @@ public:
          */
         NEFORCE_NODISCARD constexpr event event_value() const noexcept { return event_; }
 
-        friend constexpr bool operator==(const notification&, const notification&) noexcept = default;
+        friend constexpr bool operator==(const notification& lhs, const notification& rhs) noexcept {
+            return lhs.kind_ == rhs.kind_ && lhs.signal_ == rhs.signal_ && lhs.event_ == rhs.event_;
+        }
+
+        friend constexpr bool operator!=(const notification& lhs, const notification& rhs) noexcept {
+            return !(lhs == rhs);
+        }
     };
 
     /**

@@ -6,7 +6,8 @@
 namespace test {
     using namespace neforce;
 
-    inline markdown_document parse_doc(const string_view text, const markdown_parser::option opt = markdown_parser::option{}) {
+    inline markdown_document parse_doc(const string_view text,
+                                       const markdown_parser::option opt = markdown_parser::option{}) {
         return markdown_parser(string(text), opt).parse();
     }
 
@@ -105,8 +106,8 @@ namespace test {
             }
             case md_block_kind::code_block: {
                 out += pad + "code(fenced=" + to_string(static_cast<int64_t>(block.fenced())) +
-                       ",lang=" + (block.language()) + ",info=" + (block.info()) + ") [" +
-                       escape((block.literal())) + "]\n";
+                       ",lang=" + (block.language()) + ",info=" + (block.info()) + ") [" + escape((block.literal())) +
+                       "]\n";
                 break;
             }
             case md_block_kind::html_block: {

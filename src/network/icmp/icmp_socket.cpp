@@ -301,6 +301,16 @@ namespace {
                     socket_exception("ICMP select failed", error_code(error, error_category::system())));
         }
     }
+
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    thread_pool* icmp_worker_pool() {
+        // The blocking IP Helper calls run on one lazily started worker.
+        // A pool owned by every asynchronous ping would create and join a thread for each probe.
+        static thread_pool pool;
+        static const bool started = pool.start(1);
+        return started ? &pool : nullptr;
+    }
+#endif
 } // namespace
 
 
@@ -467,6 +477,33 @@ ping_result icmp_socket::ping_impl(const ip_address& dest, const ping_options& o
         bind_source(*options.source);
     }
     const auto payload = make_payload(options);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    if (!options.source.has_value()) {
+        // Raw ICMP sockets are not allowed to receive echo replies on Windows;
+        // the IP Helper API is the supported path for loopback and remote targets.
+        const auto reply = windows_send_echo(dest, options.ttl, options.tos, payload, options.timeout);
+        ping_result result;
+        result.destination = dest;
+        result.sequence = options.sequence.value_or(0);
+        if (!reply.responded) {
+            result.status = icmp_status::timeout;
+            result.rtt = options.timeout;
+            return result;
+        }
+        result.responder = reply.sender;
+        result.rtt = reply.rtt;
+        result.reply_size = payload.size();
+        if (reply.reached) {
+            result.success = true;
+            result.status = icmp_status::success;
+        } else if (reply.unreachable) {
+            result.status = icmp_status::unreachable;
+        } else {
+            result.status = icmp_status::error;
+        }
+        return result;
+    }
+#endif
     const auto token = next_probe_token();
     const auto identifier = static_cast<uint16_t>(token == 0 ? 1 : (token & 0xFFFFU));
     const auto actual_sequence =
@@ -757,6 +794,14 @@ task<result<ping_result>> icmp_socket::async_ping(ip_address dest, ping_options 
     if (!dest.is_valid() || !dest.is_ipv4() || options.timeout <= milliseconds(0) || options.ttl == 0) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+    // The blocking IP Helper call runs on the shared ICMP worker.
+    thread_pool* api_pool = icmp_worker_pool();
+    if (api_pool == nullptr) {
+        co_return unexpected(make_error_code(errc::resource_unavailable_try_again));
+    }
+    co_return co_await on_pool(*api_pool, [this, dest, options]() mutable { return ping_impl(dest, options); });
+#    else
     if (options.source.has_value()) {
         try {
             bind_source(*options.source);
@@ -797,6 +842,7 @@ task<result<ping_result>> icmp_socket::async_ping(ip_address dest, ping_options 
     }
     const auto elapsed = time_cast<milliseconds>(steady_clock::now() - started);
     co_return make_ping_result(dest, actual_sequence, *outcome, elapsed);
+#    endif
 }
 
 task<result<vector<traceroute_hop>>> icmp_socket::async_traceroute(ip_address dest, traceroute_options options,
@@ -812,14 +858,11 @@ task<result<vector<traceroute_hop>>> icmp_socket::async_traceroute(ip_address de
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 #    ifdef NEFORCE_PLATFORM_WINDOWS
-    thread_pool api_pool;
-    if (!api_pool.start(1)) {
+    thread_pool* api_pool = icmp_worker_pool();
+    if (api_pool == nullptr) {
         co_return unexpected(make_error_code(errc::resource_unavailable_try_again));
     }
-    auto api_result = co_await on_pool(api_pool, [this, dest, options]() mutable { return traceroute(dest, options); });
-    co_await sleep_for(milliseconds(1));
-    (void) api_pool.stop();
-    co_return api_result;
+    co_return co_await on_pool(*api_pool, [this, dest, options]() mutable { return traceroute(dest, options); });
 #    else
     if (options.source.has_value()) {
         try {

@@ -703,6 +703,12 @@ const ssl_socket& ssl_client::get_ssl_socket() const {
 }
 
 #ifdef NEFORCE_STANDARD_20
+
+#    ifdef NEFORCE_COMPILER_CLANG_CL
+// clang-cl 19 crashes in the jump-threading pass on this coroutine's resume function.
+#        pragma clang optimize off
+#    endif
+
 task<result<void>> tcp_client_base::async_connect(ip_address endpoint, cancellation_slot slot) {
     if (!endpoint.is_valid()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
@@ -736,6 +742,10 @@ task<result<void>> tcp_client_base::async_connect(ip_address endpoint, cancellat
     connected_port_ = endpoint.port();
     co_return result<void>{};
 }
+
+#    ifdef NEFORCE_COMPILER_CLANG_CL
+#        pragma clang optimize on
+#    endif
 
 task<result<size_t>> tcp_client_base::async_read_some(memory_view<char> buffer, cancellation_slot slot) {
     if (!socket_) {

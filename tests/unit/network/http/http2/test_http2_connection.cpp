@@ -35,9 +35,7 @@ namespace {
         return total;
     }
 
-    uint32_t read_be32(const byte_vector& data, const size_t offset) {
-        return endian::read_be32(data.data() + offset);
-    }
+    uint32_t read_be32(const byte_vector& data, const size_t offset) { return endian::read_be32(data.data() + offset); }
 
     vector<http2_settings_entry> parse_settings(const byte_vector& payload) {
         vector<http2_settings_entry> entries;

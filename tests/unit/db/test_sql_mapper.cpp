@@ -90,7 +90,9 @@ protected:
     }
 };
 
-TEST_F(SqlMapperTest, TableNameFromAnnotation) { EXPECT_EQ(sql_mapper<db_test_user>::table_name(), string("tbl_users")); }
+TEST_F(SqlMapperTest, TableNameFromAnnotation) {
+    EXPECT_EQ(sql_mapper<db_test_user>::table_name(), string("tbl_users"));
+}
 
 TEST_F(SqlMapperTest, TableNameFallbackToTypeName) {
     EXPECT_EQ(sql_mapper<db_test_product>::table_name(), string("DbTestProduct"));

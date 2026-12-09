@@ -11,6 +11,8 @@
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <arpa/inet.h>
 #    include <cerrno>
+#    include <netinet/in.h>
+#    include <sys/socket.h>
 #endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__

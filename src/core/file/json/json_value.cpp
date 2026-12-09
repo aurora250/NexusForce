@@ -175,7 +175,7 @@ namespace {
         constexpr uint64_t highs = 0x8080808080808080ULL;
         constexpr uint64_t quotes = 0x2222222222222222ULL;
         constexpr uint64_t slashes = 0x5C5C5C5C5C5C5C5CULL;
-        const auto has_zero = [](const uint64_t value) { return (value - ones) & ~value & highs; };
+        const auto has_zero = [=](const uint64_t value) { return (value - ones) & ~value & highs; };
         const uint64_t control = (word - (0x20ULL * ones)) & ~word & highs;
         return (control | has_zero(word ^ quotes) | has_zero(word ^ slashes)) != 0;
     }

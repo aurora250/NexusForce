@@ -328,56 +328,21 @@ public:
     NEFORCE_NODISCARD constexpr size_t to_hash() const noexcept { return hash<uint64_t>()(bytes_); }
 };
 
-NEFORCE_NODISCARD constexpr byte_size operator+(const uint64_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs + rhs.bytes()};
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, T rhs) noexcept {
+    return byte_size{lhs.bytes() + static_cast<uint64_t>(rhs)};
 }
-NEFORCE_NODISCARD constexpr byte_size operator+(const int64_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs + rhs.bytes()};
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr byte_size operator+(T lhs, const byte_size& rhs) noexcept {
+    return byte_size{static_cast<uint64_t>(lhs) + rhs.bytes()};
 }
-NEFORCE_NODISCARD constexpr byte_size operator+(const uint32_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs + rhs.bytes()};
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, T rhs) noexcept {
+    return byte_size{lhs.bytes() - static_cast<uint64_t>(rhs)};
 }
-NEFORCE_NODISCARD constexpr byte_size operator+(const int32_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs + rhs.bytes()};
-}
-
-NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const uint64_t& rhs) noexcept {
-    return byte_size{lhs.bytes() + rhs};
-}
-NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const int64_t& rhs) noexcept {
-    return byte_size{lhs.bytes() + rhs};
-}
-NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const uint32_t& rhs) noexcept {
-    return byte_size{lhs.bytes() + rhs};
-}
-NEFORCE_NODISCARD constexpr byte_size operator+(const byte_size& lhs, const int32_t& rhs) noexcept {
-    return byte_size{lhs.bytes() + rhs};
-}
-
-NEFORCE_NODISCARD constexpr byte_size operator-(const uint64_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs - rhs.bytes()};
-}
-NEFORCE_NODISCARD constexpr byte_size operator-(const int64_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs - rhs.bytes()};
-}
-NEFORCE_NODISCARD constexpr byte_size operator-(const uint32_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs - rhs.bytes()};
-}
-NEFORCE_NODISCARD constexpr byte_size operator-(const int32_t& lhs, const byte_size& rhs) noexcept {
-    return byte_size{lhs - rhs.bytes()};
-}
-
-NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const uint64_t& rhs) noexcept {
-    return byte_size{lhs.bytes() - rhs};
-}
-NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const int64_t& rhs) noexcept {
-    return byte_size{lhs.bytes() - rhs};
-}
-NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const uint32_t& rhs) noexcept {
-    return byte_size{lhs.bytes() - rhs};
-}
-NEFORCE_NODISCARD constexpr byte_size operator-(const byte_size& lhs, const int32_t& rhs) noexcept {
-    return byte_size{lhs.bytes() - rhs};
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr byte_size operator-(T lhs, const byte_size& rhs) noexcept {
+    return byte_size{static_cast<uint64_t>(lhs) - rhs.bytes()};
 }
 
 

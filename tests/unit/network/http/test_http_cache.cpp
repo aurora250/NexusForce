@@ -7,7 +7,7 @@ using namespace neforce::http;
 
 namespace {
     void store_cached(cache_filter& filter, http_request& request, const string& body,
-                             const string& cache_control = "max-age=60") {
+                      const string& cache_control = "max-age=60") {
         http_response response;
         response.status = http_status::ok;
         response.status_message = "OK";

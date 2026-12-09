@@ -379,6 +379,12 @@ endif()
 
 # 按模块拆分源文件
 set(NEXUSFORCE_MODULES core logging db compress network plugin tui)
+
+# clang-cl 19 在 jump-threading 遍上对 TCP 客户端的协程 resume 崩溃，该文件单独关闭优化
+if(MSVC AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_client.cpp PROPERTIES COMPILE_OPTIONS "/Od")
+endif()
+
 set(NEXUSFORCE_SHARED_OBJECT_TARGETS "")
 set(NEXUSFORCE_STATIC_OBJECT_TARGETS "")
 set(NEXUSFORCE_SHARED_OBJECTS "")
@@ -408,6 +414,17 @@ foreach(_module IN LISTS NEXUSFORCE_MODULES)
     add_library(NexusForce${_name}StaticObjects OBJECT ${_module_sources})
     set_target_properties(NexusForce${_name}SharedObjects PROPERTIES FOLDER "src/shared")
     set_target_properties(NexusForce${_name}StaticObjects PROPERTIES FOLDER "src/static")
+
+    if(_module STREQUAL "tui" AND CMAKE_SYSTEM_PROCESSOR MATCHES "riscv64" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        # GCC 14 的 RVV vsetvl 遍在 chart.cpp 上触发 ICE，TUI 无向量热点，直接关闭向量代码生成
+        include(CheckCXXCompilerFlag)
+        check_cxx_compiler_flag("-mno-vector" _nexusforce_has_mno_vector)
+        if(_nexusforce_has_mno_vector)
+            target_compile_options(NexusForce${_name}SharedObjects PRIVATE -mno-vector)
+            target_compile_options(NexusForce${_name}StaticObjects PRIVATE -mno-vector)
+        endif()
+    endif()
+
     list(APPEND NEXUSFORCE_SHARED_OBJECT_TARGETS NexusForce${_name}SharedObjects)
     list(APPEND NEXUSFORCE_STATIC_OBJECT_TARGETS NexusForce${_name}StaticObjects)
     list(APPEND NEXUSFORCE_SHARED_OBJECTS $<TARGET_OBJECTS:NexusForce${_name}SharedObjects>)

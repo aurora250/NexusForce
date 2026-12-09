@@ -360,8 +360,9 @@ task<result<T>> timeout(task<T> t, const milliseconds duration) {
 
     auto state = make_shared<inner::timeout_state<T>>();
     cancellation_source source;
-    t.set_cancellation_slot(source.signal().slot());
-    _NEFORCE detach(_NEFORCE spawn(executor, inner::timeout_task_runner(_NEFORCE move(t), state)));
+    auto runner = inner::timeout_task_runner(_NEFORCE move(t), state);
+    runner.set_cancellation_slot(source.signal().slot());
+    _NEFORCE detach(_NEFORCE spawn(executor, move(runner)));
     _NEFORCE detach(_NEFORCE spawn(executor, inner::timeout_sleep_runner<T>(duration, state, source)));
 
     co_await state->event_;

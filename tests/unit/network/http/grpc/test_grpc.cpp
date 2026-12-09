@@ -400,6 +400,8 @@ TEST(GrpcInterceptorTest, MapsTerminalExceptionToStatus) {
               grpc_status::not_found);
 }
 
+#ifdef NEFORCE_SUPPORT_ZLIB
+
 TEST(GrpcInterceptorTest, UnaryHandlerDecompressesAndInvokesChain) {
     const grpc_message compressed = grpc_handler::compress_message(make_message("hello"), grpc_compression::gzip);
     http_request request = make_unary_request(compressed, "identity, gzip", "gzip");
@@ -422,6 +424,8 @@ TEST(GrpcInterceptorTest, UnaryHandlerDecompressesAndInvokesChain) {
     EXPECT_EQ(response.trailers["grpc-status"], "0");
     EXPECT_EQ(message_text(decode_body(response.body).front()), "echo:hello");
 }
+
+#endif
 
 TEST(GrpcInterceptorTest, UnaryMapsInterceptorExceptionToTrailerStatus) {
     http_request request = make_unary_request(make_message("hello"));
@@ -889,7 +893,11 @@ TEST(GrpcStandards, CompressedFlagWithoutEncodingRejected) {
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::internal);
 
     request.set_header("grpc-encoding", "gzip");
+#ifdef NEFORCE_SUPPORT_ZLIB
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::ok);
+#else
+    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
+#endif
     request.set_header("grpc-encoding", "br");
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
 

@@ -59,6 +59,7 @@ endif()
 set(FREEBSD_TARGET_TRIPLE "x86_64-unknown-freebsd${FREEBSD_TARGET_VERSION}")
 set(CMAKE_C_COMPILER_TARGET "${FREEBSD_TARGET_TRIPLE}")
 set(CMAKE_CXX_COMPILER_TARGET "${FREEBSD_TARGET_TRIPLE}")
+set(CMAKE_ASM_COMPILER_TARGET "${FREEBSD_TARGET_TRIPLE}")
 
 set(CMAKE_SYSROOT "${FREEBSD_SYSROOT}")
 # vcpkg manages CMAKE_FIND_ROOT_PATH itself and appends its installed tree to it;
@@ -73,6 +74,7 @@ endif()
 # -fPIC: the project links its static vcpkg dependencies into libNexusForce.so.
 set(CMAKE_C_FLAGS_INIT "--target=${FREEBSD_TARGET_TRIPLE} --sysroot=${FREEBSD_SYSROOT} -fPIC")
 set(CMAKE_CXX_FLAGS_INIT "--target=${FREEBSD_TARGET_TRIPLE} --sysroot=${FREEBSD_SYSROOT} -fPIC")
+set(CMAKE_ASM_FLAGS_INIT "--target=${FREEBSD_TARGET_TRIPLE} --sysroot=${FREEBSD_SYSROOT} -fPIC")
 
 set(CMAKE_EXE_LINKER_FLAGS_INIT "-fuse-ld=lld")
 set(CMAKE_SHARED_LINKER_FLAGS_INIT "-fuse-ld=lld")
