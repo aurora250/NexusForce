@@ -344,15 +344,13 @@ public:
      * @return 自身引用
      */
     byte_writer& write_bits(uint64_t value, uint8_t count) {
-        if (count > 64) {
-            count = 64;
-        }
+        count = min<int>(count, 64);
         size_t remaining_bits = count;
         while (remaining_bits > 0) {
             const size_t take = (8 - bits_in_buf_) < remaining_bits ? (8 - bits_in_buf_) : remaining_bits;
             remaining_bits -= take;
-            const uint64_t chunk = (value >> remaining_bits) & ((1ULL << take) - 1ULL);
-            bit_buf_ = (bit_buf_ << take) | chunk;
+            const uint64_t chunk = (value >> remaining_bits) & (take == 64 ? ~0ULL : ((1ULL << take) - 1ULL));
+            bit_buf_ = (bit_buf_ << (take & 63)) | chunk;
             bits_in_buf_ += take;
             if (bits_in_buf_ == 8) {
                 storage().push_back(static_cast<byte_t>(bit_buf_));
@@ -366,7 +364,7 @@ public:
     /**
      * @brief 以零填充对齐并写出尚未写满的位流
      */
-    void flush_bits() noexcept {
+    void flush_bits() {
         if (bits_in_buf_ == 0) {
             return;
         }

@@ -19,7 +19,10 @@ namespace {
         co_return va + vb;
     }
 
-    task<int> task_throw() { throw value_exception("task error"); }
+    task<int> task_throw() {
+        throw value_exception("task error");
+        co_return 0;
+    }
 
     task<int> task_rethrow() {
         int val = co_await task_throw();

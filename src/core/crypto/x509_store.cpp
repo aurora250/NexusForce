@@ -222,7 +222,7 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
         return make_result(x509_verify_error::invalid_chain, "certificate chain is empty");
     }
     const system_clock::time_point now = system_clock::now();
-    const x509_cert* current = &chain[0];
+    const x509_cert* current = chain.data();
     for (size_t depth = 0; depth <= 8; ++depth) {
         if (now < current->not_before()) {
             return make_result(x509_verify_error::not_yet_valid, "certificate is not valid yet");

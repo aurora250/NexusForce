@@ -26,7 +26,7 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class byte_reader {
 private:
-    const_byte_view view_{}; ///< 底层字节视图
+    const_byte_view view_;   ///< 底层字节视图
     size_t pos_ = 0;         ///< 当前读取位置
     uint64_t bit_buf_ = 0;   ///< 位读取缓冲区
     size_t bits_in_buf_ = 0; ///< 位缓冲区中缓存的位数
@@ -243,7 +243,7 @@ public:
         if (remaining() < count) {
             return none;
         }
-        const const_byte_view view(view_.data() + pos_, count);
+        const_byte_view view(view_.data() + pos_, count);
         pos_ += count;
         return view;
     }

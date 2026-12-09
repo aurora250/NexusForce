@@ -208,7 +208,8 @@ namespace {
             return none;
         }
         const int64_t epoch = days_from_civil(year, static_cast<unsigned>(month), static_cast<unsigned>(day)) * 86400 +
-                              hour * 3600 + minute * 60 + second;
+                              static_cast<int64_t>(hour) * 3600L + static_cast<int64_t>(minute) * 60L +
+                              static_cast<int64_t>(second);
         return system_clock::time_point(time_cast<system_clock::duration>(seconds(epoch)));
     }
 
