@@ -351,7 +351,7 @@ public:
      * @brief 释放所有权
      * @warning 调用方需管理指针生命周期，否则可能造成内存泄漏
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_CONSTEXPR20 pointer release() noexcept { return data_.release(); }
+    NEFORCE_LEAK_NODISCARD NEFORCE_CONSTEXPR20 pointer release() noexcept { return data_.release(); }
 
     /**
      * @brief 重置管理的指针

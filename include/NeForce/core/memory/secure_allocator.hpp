@@ -34,7 +34,7 @@ public:
      * @return 指向分配内存的指针
      * @throws allocate_exception 分配失败时抛出
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate(const size_type n) {
+    NEFORCE_LEAK_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate(const size_type n) {
         return standard_allocator<T>::allocate(n);
     }
 
@@ -43,9 +43,7 @@ public:
      * @return 指向分配内存的指针
      * @throws allocate_exception 分配失败时抛出
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate() {
-        return standard_allocator<T>::allocate(1);
-    }
+    NEFORCE_LEAK_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate() { return standard_allocator<T>::allocate(1); }
 
     /**
      * @brief 清零后释放内存
@@ -61,9 +59,7 @@ public:
      * @brief 获取可分配的最大元素数量
      * @return 最大元素数量
      */
-    NEFORCE_NODISCARD static constexpr size_type max_size() noexcept {
-        return standard_allocator<T>::max_size();
-    }
+    NEFORCE_NODISCARD static constexpr size_type max_size() noexcept { return standard_allocator<T>::max_size(); }
 
     /**
      * @brief 复制容器时选择分配器

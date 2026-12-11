@@ -32,8 +32,10 @@ namespace {
         EXPECT_EQ(session.extended_master_secret(), item.flag("ems")) << item.name.data();
         EXPECT_EQ(static_cast<uint64_t>(session.age_add()), item.number("age_add")) << item.name.data();
         const const_byte_view fingerprint = session.client_certificate_fingerprint();
-        EXPECT_EQ(to_hex(byte_vector(fingerprint.begin(), fingerprint.end())), item.raw("fingerprint")) << item.name.data();
-        EXPECT_EQ(system_clock::to_seconds(session.created()).count(), item.signed_number("created")) << item.name.data();
+        EXPECT_EQ(to_hex(byte_vector(fingerprint.begin(), fingerprint.end())), item.raw("fingerprint"))
+                << item.name.data();
+        EXPECT_EQ(system_clock::to_seconds(session.created()).count(), item.signed_number("created"))
+                << item.name.data();
         EXPECT_EQ(session.lifetime().count(), item.signed_number("lifetime")) << item.name.data();
     }
 } // namespace

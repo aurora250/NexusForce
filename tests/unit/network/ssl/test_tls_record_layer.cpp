@@ -28,8 +28,7 @@ namespace {
         const byte_vector sealed = sender.seal(tls_content_type::application_data, plaintext.view());
         ASSERT_FALSE(sealed.empty());
         tls_content_type inner{};
-        const optional<byte_vector> opened =
-                receiver.open(tls_content_type::application_data, inner, sealed.view());
+        const optional<byte_vector> opened = receiver.open(tls_content_type::application_data, inner, sealed.view());
         ASSERT_TRUE(opened.has_value());
         EXPECT_EQ(inner, tls_content_type::application_data);
         EXPECT_EQ(*opened, plaintext);
@@ -81,10 +80,8 @@ TEST(TlsRecordLayerTest, SequenceNumbersAreSynchronized) {
 
 TEST(TlsRecordLayerTest, HkdfExpandLabelIsDeterministicAndLengthBound) {
     const byte_vector secret(32, 0x33);
-    const byte_vector first =
-            tls_hkdf_expand_label(tls_hash::sha256, secret.view(), "key", const_byte_view(), 16);
-    const byte_vector second =
-            tls_hkdf_expand_label(tls_hash::sha256, secret.view(), "key", const_byte_view(), 16);
+    const byte_vector first = tls_hkdf_expand_label(tls_hash::sha256, secret.view(), "key", const_byte_view(), 16);
+    const byte_vector second = tls_hkdf_expand_label(tls_hash::sha256, secret.view(), "key", const_byte_view(), 16);
     EXPECT_EQ(first, second);
     EXPECT_EQ(first.size(), 16u);
     const byte_vector iv = tls_hkdf_expand_label(tls_hash::sha256, secret.view(), "iv", const_byte_view(), 12);
@@ -95,11 +92,9 @@ TEST(TlsRecordLayerTest, HkdfExpandLabelIsDeterministicAndLengthBound) {
 TEST(TlsRecordLayerTest, Tls12PrfProducesRequestedLength) {
     const byte_vector secret(48, 0x44);
     const byte_vector seed = text_bytes("client random server random");
-    const byte_vector master =
-            tls12_prf(tls_hash::sha256, secret.view(), "master secret", seed.view(), 48);
+    const byte_vector master = tls12_prf(tls_hash::sha256, secret.view(), "master secret", seed.view(), 48);
     EXPECT_EQ(master.size(), 48u);
-    const byte_vector block =
-            tls12_prf(tls_hash::sha256, master.view(), "key expansion", seed.view(), 40);
+    const byte_vector block = tls12_prf(tls_hash::sha256, master.view(), "key expansion", seed.view(), 40);
     EXPECT_EQ(block.size(), 40u);
     EXPECT_NE(master, block);
 }

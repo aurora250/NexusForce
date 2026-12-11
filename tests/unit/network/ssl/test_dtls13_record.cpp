@@ -14,8 +14,7 @@ namespace {
         const tls_hash hash = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? tls_hash::sha384 : tls_hash::sha256;
         const size_t key_length = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? 32 : 16;
         byte_vector secret(tls_hash_size(hash), 0x11);
-        const byte_vector key =
-                tls_hkdf_expand_label(hash, secret.view(), "key", const_byte_view(), key_length);
+        const byte_vector key = tls_hkdf_expand_label(hash, secret.view(), "key", const_byte_view(), key_length);
         const byte_vector iv = tls_hkdf_expand_label(hash, secret.view(), "iv", const_byte_view(), 12);
         dtls13_record_layer layer;
         layer.init(epoch, suite, secret.view(), key.view(), iv.view());

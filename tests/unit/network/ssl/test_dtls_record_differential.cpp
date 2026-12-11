@@ -88,7 +88,8 @@ TEST(DtlsRecordDifferentialTest, AeadSealMatchesReferenceOutput) {
         SCOPED_TRACE(item.name);
         dtls_record_layer layer = make_layer(item);
         advance_sequence(layer, item.number("seq"));
-        const byte_vector sealed = layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
+        const byte_vector sealed =
+                layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
         ASSERT_FALSE(sealed.empty()) << item.name.data();
         if (item.has("record")) {
             EXPECT_EQ(to_hex(sealed), item.raw("record")) << item.name.data();
@@ -197,7 +198,8 @@ TEST(DtlsRecordDifferentialTest, ReassemblerMatchesReferenceModel) {
                 EXPECT_EQ(static_cast<uint64_t>(message->sequence),
                           to_uint64(expected_out.view(first + 1, second - first - 1), nullptr, 16))
                         << item.name.data() << " step " << step;
-                EXPECT_EQ(to_hex(message->body), expected_out.substr(second + 1)) << item.name.data() << " step " << step;
+                EXPECT_EQ(to_hex(message->body), expected_out.substr(second + 1))
+                        << item.name.data() << " step " << step;
             }
         }
         ++traces;

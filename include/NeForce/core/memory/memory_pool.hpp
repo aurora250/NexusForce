@@ -526,7 +526,7 @@ public:
      * @return 指向分配内存的指针
      * @throws allocate_exception 当内存分配失败时抛出
      */
-    NEFORCE_ALLOC_NODISCARD pointer allocate() {
+    NEFORCE_LEAK_NODISCARD pointer allocate() {
         return static_cast<pointer>(pool_->allocate(sizeof(value_type), alignof(value_type)));
     }
 
@@ -536,7 +536,7 @@ public:
      * @return 指向分配内存的指针
      * @throws allocate_exception 当内存分配失败时抛出
      */
-    NEFORCE_ALLOC_NODISCARD pointer allocate(size_type n) {
+    NEFORCE_LEAK_NODISCARD pointer allocate(size_type n) {
         if (n > max_size()) {
             NEFORCE_THROW_EXCEPTION(allocate_exception("pool_allocator: n exceeds max_size"));
         }

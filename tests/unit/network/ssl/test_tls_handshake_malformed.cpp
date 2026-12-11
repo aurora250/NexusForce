@@ -255,8 +255,7 @@ TEST(TlsHandshakeMalformedTest, ServerRejectsMalformedClientHello) {
         cases.push_back({"bogus_psk_binder", wrap_record(tls_content_type::handshake, builder.build())});
     }
     cases.push_back({"garbage_record", wrap_record(tls_content_type::handshake, byte_vector(64, 0xAB))});
-    cases.push_back(
-            {"application_data_first", wrap_record(tls_content_type::application_data, byte_vector(32, 0xCD))});
+    cases.push_back({"application_data_first", wrap_record(tls_content_type::application_data, byte_vector(32, 0xCD))});
     cases.push_back({"alert_instead_of_hello", wrap_record(tls_content_type::alert, byte_vector{0x02, 0x28})});
     cases.push_back({"record_overflow_length", []() {
                          byte_vector record{22, 0x03, 0x01, 0xFF, 0xFF};

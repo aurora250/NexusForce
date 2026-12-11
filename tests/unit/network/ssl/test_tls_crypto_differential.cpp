@@ -73,8 +73,7 @@ TEST(TlsCryptoDifferentialTest, KdfVectorsMatchReferenceImplementations) {
             EXPECT_EQ(to_hex(tls_hash_digest(hash, item.bytes("input").view())), item.raw("expect"));
             ++verified;
         } else if (kind == "hmac") {
-            EXPECT_EQ(to_hex(tls_hmac(hash, item.bytes("key").view(), item.bytes("data").view())),
-                      item.raw("expect"));
+            EXPECT_EQ(to_hex(tls_hmac(hash, item.bytes("key").view(), item.bytes("data").view())), item.raw("expect"));
             ++verified;
         } else if (kind == "hkdf_extract") {
             EXPECT_EQ(to_hex(tls_hkdf_extract(hash, item.bytes("salt").view(), item.bytes("ikm").view())),
@@ -87,17 +86,15 @@ TEST(TlsCryptoDifferentialTest, KdfVectorsMatchReferenceImplementations) {
                                                                item.bytes("info").view(), length)),
                              exception);
             } else {
-                EXPECT_EQ(
-                        to_hex(tls_hkdf_expand(hash, item.bytes("prk").view(), item.bytes("info").view(), length)),
-                        item.raw("expect"));
+                EXPECT_EQ(to_hex(tls_hkdf_expand(hash, item.bytes("prk").view(), item.bytes("info").view(), length)),
+                          item.raw("expect"));
                 ++verified;
             }
         } else if (kind == "expand_label") {
             const size_t length = static_cast<size_t>(item.number("length"));
             const string label = item.text("label");
             if (item.flag("expect_error")) {
-                EXPECT_THROW(static_cast<void>(tls_hkdf_expand_label(hash, item.bytes("secret").view(),
-                                                                     label.view(),
+                EXPECT_THROW(static_cast<void>(tls_hkdf_expand_label(hash, item.bytes("secret").view(), label.view(),
                                                                      item.bytes("context").view(), length)),
                              exception);
             } else {
@@ -114,8 +111,8 @@ TEST(TlsCryptoDifferentialTest, KdfVectorsMatchReferenceImplementations) {
             ++verified;
         } else if (kind == "prf") {
             const string prf_label = item.text("label");
-            EXPECT_EQ(to_hex(tls12_prf(hash, item.bytes("secret").view(), prf_label.view(),
-                                       item.bytes("seed").view(), static_cast<size_t>(item.number("length")))),
+            EXPECT_EQ(to_hex(tls12_prf(hash, item.bytes("secret").view(), prf_label.view(), item.bytes("seed").view(),
+                                       static_cast<size_t>(item.number("length")))),
                       item.raw("expect"));
             ++verified;
         } else {
@@ -142,8 +139,7 @@ TEST(TlsCryptoDifferentialTest, Rfc8448KeyScheduleAndRecords) {
             ++verified;
         } else if (kind == "hmac") {
             const tls_hash hash = parse_hash(item.raw("hash"));
-            EXPECT_EQ(to_hex(tls_hmac(hash, item.bytes("key").view(), item.bytes("data").view())),
-                      item.raw("expect"));
+            EXPECT_EQ(to_hex(tls_hmac(hash, item.bytes("key").view(), item.bytes("data").view())), item.raw("expect"));
             ++verified;
         } else if (kind == "hkdf_extract") {
             const tls_hash hash = parse_hash(item.raw("hash"));
@@ -154,8 +150,8 @@ TEST(TlsCryptoDifferentialTest, Rfc8448KeyScheduleAndRecords) {
             tls_record_layer layer = make_layer(item);
             advance_sequence(layer, item.number("seq"));
             tls_content_type inner{};
-            const optional<byte_vector> opened =
-                    layer.open(static_cast<tls_content_type>(item.number("outer")), inner, item.bytes("payload").view());
+            const optional<byte_vector> opened = layer.open(static_cast<tls_content_type>(item.number("outer")), inner,
+                                                            item.bytes("payload").view());
             ASSERT_TRUE(opened.has_value()) << item.name.data();
             EXPECT_EQ(to_hex(*opened), item.raw("expect_plaintext"));
             EXPECT_EQ(static_cast<uint64_t>(inner), item.number("expect_inner"));
@@ -163,7 +159,8 @@ TEST(TlsCryptoDifferentialTest, Rfc8448KeyScheduleAndRecords) {
         } else if (kind == "record_seal") {
             tls_record_layer layer = make_layer(item);
             advance_sequence(layer, item.number("seq"));
-            const byte_vector sealed = layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
+            const byte_vector sealed =
+                    layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
             expect_record_matches(item, sealed);
             ++verified;
         } else {
@@ -185,7 +182,8 @@ TEST(TlsCryptoDifferentialTest, RecordLayerMatchesReferenceAeadOutput) {
         if (kind == "record_seal") {
             tls_record_layer layer = make_layer(item);
             advance_sequence(layer, item.number("seq"));
-            const byte_vector sealed = layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
+            const byte_vector sealed =
+                    layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
             ASSERT_FALSE(sealed.empty());
             expect_record_matches(item, sealed);
             ++seals;
@@ -193,8 +191,8 @@ TEST(TlsCryptoDifferentialTest, RecordLayerMatchesReferenceAeadOutput) {
             tls_record_layer layer = make_layer(item);
             advance_sequence(layer, item.number("seq"));
             tls_content_type inner{};
-            const optional<byte_vector> opened =
-                    layer.open(static_cast<tls_content_type>(item.number("outer")), inner, item.bytes("payload").view());
+            const optional<byte_vector> opened = layer.open(static_cast<tls_content_type>(item.number("outer")), inner,
+                                                            item.bytes("payload").view());
             if (item.flag("expect_ok")) {
                 ASSERT_TRUE(opened.has_value()) << item.name.data();
                 EXPECT_EQ(to_hex(*opened), item.raw("expect_plaintext")) << item.name.data();
