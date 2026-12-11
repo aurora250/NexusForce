@@ -34,21 +34,18 @@ namespace {
     }
 
     bool load_store_file(x509_store& store, const string& relative) {
-        const string text = string(base) + relative;
-        const path candidate(text);
-        return store.load_file(candidate);
+        const optional<path> candidate = veccrypto::resource_path(string(base) + relative);
+        return candidate && store.load_file(*candidate);
     }
 
     bool load_store_crl(x509_store& store, const string& relative) {
-        const string text = string(base) + relative;
-        const path candidate(text);
-        return store.load_crl_file(candidate);
+        const optional<path> candidate = veccrypto::resource_path(string(base) + relative);
+        return candidate && store.load_crl_file(*candidate);
     }
 
     bool load_store_ocsp(x509_store& store, const string& relative) {
-        const string text = string(base) + relative;
-        const path candidate(text);
-        return store.load_ocsp_response_file(candidate);
+        const optional<path> candidate = veccrypto::resource_path(string(base) + relative);
+        return candidate && store.load_ocsp_response_file(*candidate);
     }
 
     x509_purpose parse_purpose(const string& name) {

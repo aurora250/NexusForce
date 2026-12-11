@@ -1,6 +1,6 @@
 // #include <NeForce/ ... >  // 引入 NeForce 头文件
-// #include <gtest/gtest.h>  // 引入单元测试套件
 // #include <helper/ ... >   // 引入测试用公共辅助函数文件
+// #include <gtest/gtest.h>  // 引入单元测试套件
 // #include <Windows.h> / <unistd.h>  // 引入操作系统头文件
 // using namespace xxx;      // 使用命名空间
 //                           // 空一行

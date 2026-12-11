@@ -503,10 +503,15 @@ namespace {
                     socket.send_all(
                             memory_view<const char>(reinterpret_cast<const char*>(pending.data()), pending.size()));
                 } catch (...) {
-                    if (error != nullptr) {
-                        *error = "HTTP/2 control frame send failed";
+                    // The response may already be complete when the peer closes the connection
+                    // after replying; a failure to flush trailing control frames must not discard it.
+                    if (!exchange.complete()) {
+                        if (error != nullptr) {
+                            *error = "HTTP/2 control frame send failed";
+                        }
+                        return none;
                     }
-                    return none;
+                    socket.close();
                 }
             }
         }
@@ -2683,32 +2688,34 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
         auto exchanged =
                 co_await async_doh_h2_exchange(*pooled->socket, host_header, path, query, stream_id,
                                                !pooled->preface_sent, *pooled->encoder, *pooled->decoder, slot);
-        if (!exchanged) {
-            pooled->socket->close();
-            co_return unexpected(exchanged.error());
-        }
-        pooled->preface_sent = true;
-        try {
-            auto result = parse_response(*exchanged, query_id, case_pattern.view());
-            if (require_dnssec_ && !result.authenticated_data) {
-                pooled->socket->close();
-                co_return unexpected(make_error_code(errc::permission_denied));
-            }
-            update_cookie(cookie_key(), result);
-            update_cache(create_cache_key(domain.view(), type, qclass, &edns_options_), result);
-            {
-                lock<mutex> lk(async_doh_h2_mutex_);
-                if (async_doh_h2_idle_.size() < 2) {
-                    async_doh_h2_idle_.push_back(move(pooled));
-                } else {
+        if (exchanged) {
+            pooled->preface_sent = true;
+            try {
+                auto result = parse_response(*exchanged, query_id, case_pattern.view());
+                if (require_dnssec_ && !result.authenticated_data) {
                     pooled->socket->close();
+                    co_return unexpected(make_error_code(errc::permission_denied));
                 }
+                update_cookie(cookie_key(), result);
+                update_cache(create_cache_key(domain.view(), type, qclass, &edns_options_), result);
+                {
+                    lock<mutex> lk(async_doh_h2_mutex_);
+                    if (pooled->socket->is_open() && async_doh_h2_idle_.size() < 2) {
+                        async_doh_h2_idle_.push_back(move(pooled));
+                    } else {
+                        pooled->socket->close();
+                    }
+                }
+                co_return result;
+            } catch (...) {
+                pooled->socket->close();
+                co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
             }
-            co_return result;
-        } catch (...) {
-            pooled->socket->close();
-            co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
         }
+        // The idle HTTP/2 connection was closed or reset by the peer (common for pooled DoH connections).
+        // Drop it and reconnect once instead of failing the query.
+        pooled->socket->close();
+        pooled.reset();
     }
 
     auto socket_owner = make_shared<ssl_socket>();
@@ -2769,7 +2776,7 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
         body = move(*exchanged);
         {
             lock<mutex> lk(async_doh_h2_mutex_);
-            if (async_doh_h2_idle_.size() < 2) {
+            if (connection->socket->is_open() && async_doh_h2_idle_.size() < 2) {
                 async_doh_h2_idle_.push_back(move(connection));
             } else {
                 connection->socket->close();
@@ -2865,8 +2872,14 @@ task<result<byte_vector>> dns_resolver::async_doh_h2_exchange(ssl_socket& socket
             auto sent = co_await async_write_all(
                     socket, memory_view<const char>(reinterpret_cast<const char*>(pending.data()), pending.size()),
                     slot);
-            if (!sent) {
+            if (!sent && !exchange.complete()) {
                 co_return unexpected(sent.error());
+            }
+            if (!sent) {
+                // The response is already complete but the peer closed the connection before the
+                // trailing SETTINGS/WINDOW_UPDATE frames could be flushed;
+                // keep the body and make sure this socket is not returned to the idle pool as usable.
+                socket.close();
             }
         }
     }

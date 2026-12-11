@@ -172,6 +172,7 @@ struct reactor::impl::monitor {
     native_handle_type wake_event_ = nullptr;
     thread monitor_thread_;
     atomic<bool> monitor_running_{false};
+    mutex monitor_lifecycle_mutex_;
 
     flat_unordered_map<native_socket_type, native_handle_type> fd_events_;
     vector<native_handle_type> pending_close_;
@@ -183,18 +184,7 @@ struct reactor::impl::monitor {
     }
 
     ~monitor() {
-        bool expected = true;
-        if (monitor_running_.compare_exchange_strong(expected, false, memory_order_acq_rel)) {
-            ::SetEvent(wake_event_);
-            if (monitor_thread_.joinable()) {
-                try {
-                    monitor_thread_.join();
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception& e) {
-                    NEFORCE_REPORT_EXCEPTION(e);
-                }
-            }
-        }
+        stop_running();
 
         if (iocp_handle_ != nullptr) {
             ::CloseHandle(iocp_handle_);
@@ -214,6 +204,40 @@ struct reactor::impl::monitor {
     }
 
     void monitor_loop();
+
+    // The reactor pool has several threads;
+    // all of them run()/run_one() and may start or stop the monitor.
+    // Starting or joining the same thread object from two of them used to leave the monitor thread joinable,
+    // which made ~thread() terminate the process at reactor destruction.
+    void ensure_running() {
+        if (monitor_running_.load(memory_order_acquire)) {
+            return;
+        }
+        lock<mutex> lk(monitor_lifecycle_mutex_);
+        if (monitor_running_.load(memory_order_acquire)) {
+            return;
+        }
+        try {
+            monitor_thread_.start(&monitor::monitor_loop, this);
+            monitor_running_.store(true, memory_order_release);
+        } catch (...) {
+            monitor_running_.store(false, memory_order_release);
+        }
+    }
+
+    void stop_running() {
+        lock<mutex> lk(monitor_lifecycle_mutex_);
+        monitor_running_.store(false, memory_order_release);
+        ::SetEvent(wake_event_);
+        if (monitor_thread_.joinable()) {
+            try {
+                monitor_thread_.join();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (const exception& e) {
+                NEFORCE_REPORT_EXCEPTION(e);
+            }
+        }
+    }
 
     void register_file_completion(native_socket_type key, file_completion_callback cb) {
         file_completions_[key] = move(cb);
@@ -915,14 +939,7 @@ size_t reactor::impl::run() {
     }
 
 #else
-    bool expected_monitor = false;
-    if (monitor_->monitor_running_.compare_exchange_strong(expected_monitor, true, memory_order_acq_rel)) {
-        try {
-            monitor_->monitor_thread_.start(&monitor::monitor_loop, monitor_.get());
-        } catch (...) {
-            monitor_->monitor_running_.store(false, memory_order_release);
-        }
-    }
+    monitor_->ensure_running();
 
     while (!stopped_.load(memory_order_acquire)) {
         const uint64_t deadline = next_timer_deadline();
@@ -945,18 +962,7 @@ size_t reactor::impl::run() {
         total += run_one(static_cast<int>(timeout));
     }
 
-    expected_monitor = true;
-    if (monitor_->monitor_running_.compare_exchange_strong(expected_monitor, false, memory_order_acq_rel)) {
-        ::SetEvent(monitor_->wake_event_);
-        try {
-            if (monitor_->monitor_thread_.joinable()) {
-                monitor_->monitor_thread_.join();
-            }
-            // NOLINTNEXTLINE(bugprone-empty-catch)
-        } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
-        }
-    }
+    monitor_->stop_running();
 #endif
 
     running_.fetch_sub(1, memory_order_relaxed);
@@ -970,14 +976,7 @@ size_t reactor::impl::run_one(int timeout_ms) {
     // Ensure monitor thread is running to translate WSA events -> IOCP completions.
     // run() starts the monitor internally, but direct run_one() callers (e.g. dns_resolver)
     // also need it — start it lazily on first use.
-    bool expected_monitor = false;
-    if (monitor_->monitor_running_.compare_exchange_strong(expected_monitor, true, memory_order_acq_rel)) {
-        try {
-            monitor_->monitor_thread_.start(&monitor::monitor_loop, monitor_.get());
-        } catch (...) {
-            monitor_->monitor_running_.store(false, memory_order_release);
-        }
-    }
+    monitor_->ensure_running();
 #endif
 
     const uint64_t begin_ms = now_ms();

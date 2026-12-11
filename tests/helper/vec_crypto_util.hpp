@@ -20,20 +20,34 @@ namespace veccrypto {
 
     // Resolves a repository-relative fixture path from the current working directory
     // (ctest runs from the build tree, so the source root is a few levels up).
-    inline bool read_binary(const string& relative, byte_vector& output) {
+    inline optional<path> resource_path(const string& relative) {
         static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}, path{"../../../.."}};
         for (const path& prefix: prefixes) {
+            const path candidate = prefix / relative.view();
             file input;
-            if (!input.open(prefix / relative.view(), false, file_access::read)) {
-                continue;
+            if (input.open(candidate, false, file_access::read)) {
+                input.close();
+                return candidate;
             }
-            const string content = input.read_binary();
-            output.assign(reinterpret_cast<const byte_t*>(content.data()),
-                          reinterpret_cast<const byte_t*>(content.data()) + content.size());
-            return true;
         }
-        output.clear();
-        return false;
+        return none;
+    }
+
+    inline bool read_binary(const string& relative, byte_vector& output) {
+        const optional<path> resolved = resource_path(relative);
+        if (!resolved) {
+            output.clear();
+            return false;
+        }
+        file input;
+        if (!input.open(*resolved, false, file_access::read)) {
+            output.clear();
+            return false;
+        }
+        const string content = input.read_binary();
+        output.assign(reinterpret_cast<const byte_t*>(content.data()),
+                      reinterpret_cast<const byte_t*>(content.data()) + content.size());
+        return true;
     }
 
     inline bool read_text(const string& relative, string& output) {

@@ -2119,9 +2119,9 @@ TEST(DnsResolverIntegration, AsyncDohHttp2ReusesConnection) {
     dns_resolver client(cfg, ioc);
 
     const auto first = test::run(ioc, client.async_query("reuse1.example", dns_record::A), seconds(5));
-    ASSERT_TRUE(first);
+    ASSERT_TRUE(first) << "error=" << first.error().value() << " " << first.error().message().data();
     const auto second = test::run(ioc, client.async_query("reuse2.example", dns_record::A), seconds(5));
-    ASSERT_TRUE(second);
+    ASSERT_TRUE(second) << "error=" << second.error().value() << " " << second.error().message().data();
     EXPECT_EQ(first->answers[0].data, "9.9.9.8");
     EXPECT_EQ(second->answers[0].data, "9.9.9.8");
     EXPECT_EQ(connections.load(), 1);
