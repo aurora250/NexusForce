@@ -130,15 +130,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t cmpgt_i64(vec128_t a, vec128_t b) noexcept
  * @return a == b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpeq_f32(vec128f_t a, vec128f_t b) noexcept {
-    const auto* sa = lane_view<float>(a);
-    const auto* sb = lane_view<float>(b);
     vec128f_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 4; ++i) {
-        const byte_t mask = (sa[i] == sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 4; ++k) {
-            rd[(i * 4) + k] = mask;
-        }
+        lane_set<uint32_t>(result, i, (lane_get<float>(a, i) == lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
 }
@@ -150,15 +144,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpeq_f32(vec128f_t a, vec128f_t b) noexc
  * @return a > b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpgt_f32(vec128f_t a, vec128f_t b) noexcept {
-    const auto* sa = lane_view<float>(a);
-    const auto* sb = lane_view<float>(b);
     vec128f_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 4; ++i) {
-        const byte_t mask = (sa[i] > sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 4; ++k) {
-            rd[(i * 4) + k] = mask;
-        }
+        lane_set<uint32_t>(result, i, (lane_get<float>(a, i) > lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
 }
@@ -170,15 +158,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpgt_f32(vec128f_t a, vec128f_t b) noexc
  * @return a >= b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpge_f32(vec128f_t a, vec128f_t b) noexcept {
-    const auto* sa = lane_view<float>(a);
-    const auto* sb = lane_view<float>(b);
     vec128f_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 4; ++i) {
-        const byte_t mask = (sa[i] >= sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 4; ++k) {
-            rd[(i * 4) + k] = mask;
-        }
+        lane_set<uint32_t>(result, i, (lane_get<float>(a, i) >= lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
 }
@@ -190,15 +172,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpge_f32(vec128f_t a, vec128f_t b) noexc
  * @return a < b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmplt_f32(vec128f_t a, vec128f_t b) noexcept {
-    const auto* sa = lane_view<float>(a);
-    const auto* sb = lane_view<float>(b);
     vec128f_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 4; ++i) {
-        const byte_t mask = (sa[i] < sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 4; ++k) {
-            rd[(i * 4) + k] = mask;
-        }
+        lane_set<uint32_t>(result, i, (lane_get<float>(a, i) < lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
 }
@@ -210,15 +186,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmplt_f32(vec128f_t a, vec128f_t b) noexc
  * @return a <= b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmple_f32(vec128f_t a, vec128f_t b) noexcept {
-    const auto* sa = lane_view<float>(a);
-    const auto* sb = lane_view<float>(b);
     vec128f_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 4; ++i) {
-        const byte_t mask = (sa[i] <= sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 4; ++k) {
-            rd[(i * 4) + k] = mask;
-        }
+        lane_set<uint32_t>(result, i, (lane_get<float>(a, i) <= lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
 }
@@ -230,15 +200,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmple_f32(vec128f_t a, vec128f_t b) noexc
  * @return a == b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmpeq_f64(vec128d_t a, vec128d_t b) noexcept {
-    const auto* sa = lane_view<double>(a);
-    const auto* sb = lane_view<double>(b);
     vec128d_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 2; ++i) {
-        const byte_t mask = (sa[i] == sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 8; ++k) {
-            rd[(i * 8) + k] = mask;
-        }
+        lane_set<uint64_t>(result, i,
+                           (lane_get<double>(a, i) == lane_get<double>(b, i)) ? 0xFFFFFFFFFFFFFFFFULL : 0ULL);
     }
     return result;
 }
@@ -250,15 +215,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmpeq_f64(vec128d_t a, vec128d_t b) noexc
  * @return a > b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmpgt_f64(vec128d_t a, vec128d_t b) noexcept {
-    const auto* sa = lane_view<double>(a);
-    const auto* sb = lane_view<double>(b);
     vec128d_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 2; ++i) {
-        const byte_t mask = (sa[i] > sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 8; ++k) {
-            rd[(i * 8) + k] = mask;
-        }
+        lane_set<uint64_t>(result, i, (lane_get<double>(a, i) > lane_get<double>(b, i)) ? 0xFFFFFFFFFFFFFFFFULL : 0ULL);
     }
     return result;
 }
@@ -270,15 +229,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmpgt_f64(vec128d_t a, vec128d_t b) noexc
  * @return a >= b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmpge_f64(vec128d_t a, vec128d_t b) noexcept {
-    const auto* sa = lane_view<double>(a);
-    const auto* sb = lane_view<double>(b);
     vec128d_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 2; ++i) {
-        const byte_t mask = (sa[i] >= sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 8; ++k) {
-            rd[(i * 8) + k] = mask;
-        }
+        lane_set<uint64_t>(result, i,
+                           (lane_get<double>(a, i) >= lane_get<double>(b, i)) ? 0xFFFFFFFFFFFFFFFFULL : 0ULL);
     }
     return result;
 }
@@ -290,15 +244,9 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmpge_f64(vec128d_t a, vec128d_t b) noexc
  * @return a < b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmplt_f64(vec128d_t a, vec128d_t b) noexcept {
-    const auto* sa = lane_view<double>(a);
-    const auto* sb = lane_view<double>(b);
     vec128d_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 2; ++i) {
-        const byte_t mask = (sa[i] < sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 8; ++k) {
-            rd[(i * 8) + k] = mask;
-        }
+        lane_set<uint64_t>(result, i, (lane_get<double>(a, i) < lane_get<double>(b, i)) ? 0xFFFFFFFFFFFFFFFFULL : 0ULL);
     }
     return result;
 }
@@ -310,15 +258,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmplt_f64(vec128d_t a, vec128d_t b) noexc
  * @return a <= b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128d_t cmple_f64(vec128d_t a, vec128d_t b) noexcept {
-    const auto* sa = lane_view<double>(a);
-    const auto* sb = lane_view<double>(b);
     vec128d_t result;
-    auto* rd = lane_bytes(result);
     for (int i = 0; i < 2; ++i) {
-        const byte_t mask = (sa[i] <= sb[i]) ? static_cast<byte_t>(0xFF) : static_cast<byte_t>(0);
-        for (int k = 0; k < 8; ++k) {
-            rd[(i * 8) + k] = mask;
-        }
+        lane_set<uint64_t>(result, i,
+                           (lane_get<double>(a, i) <= lane_get<double>(b, i)) ? 0xFFFFFFFFFFFFFFFFULL : 0ULL);
     }
     return result;
 }

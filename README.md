@@ -113,7 +113,7 @@ NexusForce strictly adheres to modern C++ engineering best practices, ensuring c
 
 | Metric                            | Status                | Description                                                         |
 |-----------------------------------|-----------------------|---------------------------------------------------------------------|
-| 📊 **Codebase Size**              | 360k+ Lines           | Source and headers 260k+ lines, test code 100k+ lines               |
+| 📊 **Codebase Size**              | 380k+ Lines           | Source and headers 250k+ lines, test code 130k+ lines               |
 | 🔒 **CodeQL Security Analysis**   | **0 Vulnerabilities** | Full ruleset                                                        |
 | 🔍 **Clang-Tidy Static Analysis** | **Zero Warnings**     | Full ruleset                                                        |
 | 🎨 **Clang-Format Code Style**    | **Strictly Enforced** | Strict configuration, uniform formatting                            |
@@ -487,7 +487,6 @@ See [TUI performance test records](benchmark/tui/PERFORMANCE.md) for TUI renderi
 | 📦 Package Manager                | [vcpkg](https://github.com/microsoft/vcpkg)                         | Latest              |
 | 🎨 Code Formatter                 | [clang-format](https://clang.llvm.org/docs/ClangFormat.html)        | 19.0                |
 | 🔍 Static Analyzer                | [clang-tidy](https://clang.llvm.org/extra/clang-tidy/)              | 19.0                |
-| ⚠️ Mandatory Dependencies (vcpkg) | [OpenSSL](https://www.openssl.org/)                                 | 3.0.0               |
 | 📦 Optional Dependencies (vcpkg)  | [libpq](https://www.postgresql.org/)                                | 16.0                |
 |                                   | [libmysql](https://www.mysql.com/)                                  | 8.0                 |
 |                                   | [sqlite3](https://sqlite.org/index.html)                            | 3.0                 |

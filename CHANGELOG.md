@@ -917,6 +917,7 @@
 - 修复 `timeout()` 在子任务先于超时完成时未取消休眠协程，导致协程帧与定时器状态在 reactor 销毁时泄漏
 - 修复 DoH HTTP/2 连接复用，响应已完成时刷出尾部 SETTINGS/WINDOW_UPDATE 失败不再丢弃结果，复用的空闲连接被对端关闭时自动丢弃并重连一次
 - 修复 `reactor` 的 Windows 监控线程并发启停竞争，多个 pool 线程同时 `run()`/`run_one()` 时可能重复启动或提前 join 监控线程，留下 joinable 的 `thread` 在析构时触发 `terminate()`，启动与 join 现由同一把生命周期锁串行化，析构时无条件 join
+- 修复 SIMD 标量浮点比较在 MSVC ARM64 上被错误编译，改为 `lane_get`/`lane_set` 按字节读写
 
 ### 📚 Documentation
 

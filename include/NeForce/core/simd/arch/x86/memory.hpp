@@ -684,17 +684,11 @@ NEFORCE_PURE_FUNCTION NEFORCE_ALWAYS_INLINE_INLINE int memory_compare(const void
         const int joined =
                 inner::to_bitmask256(::_mm256_and_si256(::_mm256_and_si256(a0, a1), ::_mm256_and_si256(a2, a3)));
         if (joined != -1) {
-            size_t delta = 0;
-            if (inner::to_bitmask256(a0) != -1) {
-                delta = inner::first_match_offset(~inner::to_bitmask256(a0), 0);
-            } else if (inner::to_bitmask256(a1) != -1) {
-                delta = inner::first_match_offset(~inner::to_bitmask256(a1), 32);
-            } else if (inner::to_bitmask256(a2) != -1) {
-                delta = inner::first_match_offset(~inner::to_bitmask256(a2), 64);
-            } else {
-                delta = inner::first_match_offset(~inner::to_bitmask256(a3), 96);
+            for (size_t i = 0; i < 128; ++i) {
+                if (l[i] != r[i]) {
+                    return static_cast<int>(l[i]) - static_cast<int>(r[i]);
+                }
             }
-            return static_cast<int>(l[delta]) - static_cast<int>(r[delta]);
         }
         l += 128;
         r += 128;
@@ -703,8 +697,11 @@ NEFORCE_PURE_FUNCTION NEFORCE_ALWAYS_INLINE_INLINE int memory_compare(const void
     while (count >= 32) {
         const int mask = inner::to_bitmask256(::_mm256_cmpeq_epi8(loadu_si256(l), loadu_si256(r)));
         if (mask != -1) {
-            const size_t delta = inner::first_match_offset(~mask, 0);
-            return static_cast<int>(l[delta]) - static_cast<int>(r[delta]);
+            for (size_t i = 0; i < 32; ++i) {
+                if (l[i] != r[i]) {
+                    return static_cast<int>(l[i]) - static_cast<int>(r[i]);
+                }
+            }
         }
         l += 32;
         r += 32;

@@ -1510,12 +1510,12 @@ bool ssl_context::tls_connection::handshake13_client() {
         peer_key[i] = (*peer_public)[i];
     }
     const x25519_public_key shared_array = x25519::exchange(client_private, peer_key);
-    const byte_vector shared(shared_array);
+    const byte_vector shared(shared_array.begin(), shared_array.end());
 
     const tls_hash hash = hash_for_suite(suite_);
     const byte_vector zeros(tls_hash_size(hash), 0);
-    const byte_vector early_secret =
-            tls_hkdf_extract(hash, zeros.view(), psk_accepted_ ? pre_shared_key_.view() : zeros.view());
+    const byte_vector early_secret = tls_hkdf_extract(
+            hash, zeros.view(), psk_accepted_ ? const_byte_view(pre_shared_key_.view()) : zeros.view());
     const byte_vector derived = tls13_derive_secret(hash, early_secret.view(), "derived", const_byte_view());
     const byte_vector handshake_secret = tls_hkdf_extract(hash, derived.view(), shared.view());
     const byte_vector client_hs =
@@ -2103,7 +2103,7 @@ bool ssl_context::tls_connection::handshake13_server() {
     const x25519_private_key server_private = x25519::generate_private();
     const x25519_public_key server_public = x25519::public_from_private(server_private);
     const x25519_public_key shared_array = x25519::exchange(server_private, peer_key);
-    const byte_vector shared(shared_array);
+    const byte_vector shared(shared_array.begin(), shared_array.end());
 
     if (config_->certificate_chain.empty() || !config_->certificate_key.is_valid()) {
         return fail("server certificate is not configured");
@@ -2150,8 +2150,8 @@ bool ssl_context::tls_connection::handshake13_server() {
     }
 
     const byte_vector zeros(tls_hash_size(hash), 0);
-    const byte_vector early_secret =
-            tls_hkdf_extract(hash, zeros.view(), psk_accepted_ ? pre_shared_key_.view() : zeros.view());
+    const byte_vector early_secret = tls_hkdf_extract(
+            hash, zeros.view(), psk_accepted_ ? const_byte_view(pre_shared_key_.view()) : zeros.view());
     const byte_vector derived = tls13_derive_secret(hash, early_secret.view(), "derived", const_byte_view());
     const byte_vector handshake_secret = tls_hkdf_extract(hash, derived.view(), shared.view());
     const byte_vector client_hs =
@@ -2880,7 +2880,7 @@ bool ssl_context::tls_connection::handshake12_client_flight(const x25519_private
         peer_key[i] = (*server_public)[i];
     }
     const x25519_public_key shared_array = x25519::exchange(client_private, peer_key);
-    const byte_vector pre_master(shared_array);
+    const byte_vector pre_master(shared_array.begin(), shared_array.end());
 
     if (client_cert_requested_) {
         const bool has_certificate = !config_->certificate_chain.empty() && config_->certificate_key.is_valid();
@@ -3440,7 +3440,7 @@ bool ssl_context::tls_connection::handshake12_server() {
         client_public_key[i] = (*client_public_view)[i];
     }
     const x25519_public_key shared_array = x25519::exchange(server_private, client_public_key);
-    const byte_vector pre_master(shared_array);
+    const byte_vector pre_master(shared_array.begin(), shared_array.end());
 
     const tls_hash hash = hash_for_suite(suite_);
     byte_vector master_seed(*client_random);

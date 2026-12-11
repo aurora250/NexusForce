@@ -6,7 +6,8 @@
 #include <NeForce/core/locale/locale.hpp>
 #include <NeForce/core/time/datetime.hpp>
 
-#if !defined(NEXUSFORCE_VERSION) || !defined(NEXUSFORCE_VERSION_MAJOR) || !defined(NEFORCE_SUPPORT_OPENSSL)
+#if !defined(NEXUSFORCE_VERSION) || !defined(NEXUSFORCE_VERSION_MAJOR) || !defined(NEXUSFORCE_VERSION_MINOR) || \
+        !defined(NEXUSFORCE_VERSION_PATCH)
 #    error "the installed NexusForce package did not propagate its interface compile definitions"
 #endif
 

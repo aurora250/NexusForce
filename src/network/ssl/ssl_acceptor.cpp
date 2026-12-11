@@ -98,7 +98,7 @@ namespace {
 
     optional<string> peek_client_hello_server_name(const native_socket_type fd, const bool wait) {
         static constexpr int wait_slices = 50;
-        byte_vector buffer(max_client_hello_size.bytes(), 0);
+        byte_vector buffer(static_cast<size_t>(max_client_hello_size.bytes()), byte_t{0});
         for (int attempt = 0; attempt < (wait ? wait_slices : 1); ++attempt) {
             if (!wait_readable(fd, wait ? 100 : 0)) {
                 continue;

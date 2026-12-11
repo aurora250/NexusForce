@@ -378,7 +378,8 @@ bool ssl_context::dtls13_connection::send_datagram(const byte_vector& datagram) 
     if (datagram.empty()) {
         return fail("empty DTLS datagram");
     }
-    const int sent = ::send(fd_, reinterpret_cast<const char*>(datagram.data()), static_cast<int>(datagram.size()), 0);
+    const int sent = static_cast<int>(
+            ::send(fd_, reinterpret_cast<const char*>(datagram.data()), static_cast<int>(datagram.size()), 0));
     if (sent < 0) {
         return fail("send failed");
     }
@@ -410,7 +411,8 @@ int ssl_context::dtls13_connection::wait_datagram(byte_vector& datagram, const u
         return -1;
     }
     byte_t buffer[dtls_datagram_buffer_size];
-    const int received = ::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0);
+    const int received =
+            static_cast<int>(::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0));
     if (received < 0) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         if (::WSAGetLastError() == WSAEWOULDBLOCK) {

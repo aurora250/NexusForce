@@ -110,7 +110,7 @@ NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化�
 
 | 指标                         | 状态         | 说明                                     |
 |------------------------------|--------------|------------------------------------------|
-| 📊 **代码规模**              | 36万+ 行     | 源码与头文件 26万+ 行，测试代码 10万+ 行 |
+| 📊 **代码规模**              | 38万+ 行     | 源码与头文件 25万+ 行，测试代码 13万+ 行 |
 | 🔒 **CodeQL 安全分析**       | **0 漏洞**   | 全规则集                                 |
 | 🔍 **Clang-Tidy 静态检查**   | **零警告**   | 全规则集                                 |
 | 🎨 **Clang-Format 代码风格** | **强制统一** | 配置严格，格式统一                       |
@@ -483,7 +483,6 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 | 📦 包管理器        | [vcpkg](https://github.com/microsoft/vcpkg)                         | Latest       |
 | 🎨 代码格式化      | [clang-format](https://clang.llvm.org/docs/ClangFormat.html)        | 19.0         |
 | 🔍 静态分析        | [clang-tidy](https://clang.llvm.org/extra/clang-tidy/)              | 19.0         |
-| ⚠️ 必选依赖(vcpkg) | [OpenSSL](https://www.openssl.org/)                                 | 3.0.0        |
 | 📦 可选依赖(vcpkg) | [libpq](https://www.postgresql.org/)                                | 16.0         |
 |                    | [libmysql](https://www.mysql.com/)                                  | 8.0          |
 |                    | [sqlite3](https://sqlite.org/index.html)                            | 3.0          |

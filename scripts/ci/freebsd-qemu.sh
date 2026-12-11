@@ -59,19 +59,21 @@ wait_cloud_init() {
     # The seed's runcmd runs in cloud-init's final stage, which can still be in progress when the
     # first boot answers SSH: its first command installs the root key we probe with. Shutting the
     # VM down that early leaves the run-once marker unwritten, so the next boot runs runcmd again
-    # and its "service sshd restart" drops whatever session is starting the tests. Waiting here
-    # keeps both the saved image and any later boot from racing an sshd restart.
-    local tries=${1:-40}
+    # and its "service sshd restart" drops whatever session is starting the tests. boot-finished is
+    # written only after the final stage (including runcmd) has completed, so waiting for it keeps
+    # both the saved image and any later boot from racing an sshd restart.
+    local tries=${1:-120}
     for ((i = 0; i < tries; i++)); do
         if ssh "${ssh_opts[@]}" -p "$port" root@127.0.0.1 \
-            'command -v cloud-init >/dev/null 2>&1 && timeout 300 cloud-init status --wait >/dev/null 2>&1; exit 0' \
+            'if command -v cloud-init >/dev/null 2>&1; then test -f /var/lib/cloud/instance/boot-finished; else exit 0; fi' \
             2>/dev/null; then
             return 0
         fi
-        sleep 3
+        sleep 5
     done
-    echo "warning: could not confirm cloud-init completion on port $port" >&2
-    return 0
+    echo "cloud-init did not finish boot on port $port" >&2
+    tail -n 120 "$vm_dir/serial.log" >&2 || true
+    return 1
 }
 
 prepare() {
