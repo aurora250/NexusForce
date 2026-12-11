@@ -6,7 +6,7 @@ using namespace neforce;
 
 namespace {
     optional<string> read_hmac_vectors() {
-        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
+        static const path prefixes[] = {path{""}, path{".."}, path{"../.."}, path{"../../.."}};
         for (const path& prefix: prefixes) {
             const path candidate = prefix / "tests/resource/crypto/tsig/hmac_vectors.tsv";
             file input;

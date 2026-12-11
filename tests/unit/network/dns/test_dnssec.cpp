@@ -20,7 +20,7 @@ namespace {
     constexpr uint32_t fixture_expiration = 4102444800;
 
     optional<string> read_fixture_text(const string& relative) {
-        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
+        static const path prefixes[] = {path{""}, path{".."}, path{"../.."}, path{"../../.."}};
         for (const path& prefix: prefixes) {
             const path candidate = prefix / "tests/resource/crypto/dnssec/" / relative.view();
             file input;

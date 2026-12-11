@@ -10,6 +10,14 @@ if(WIN32 AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64|AARCH64)$")
     set(NEXUSFORCE_FIBER_TEST_SOURCES)
 endif()
 
+# MSVC 19.4x for ARM64 ICEs in the backend (C1001) while compiling the scalar SIMD
+# comparison test at /O2; /O1 is enough to keep the test and dodges the compiler bug.
+if(WIN32 AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64|AARCH64)$" AND
+        CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+    set_source_files_properties(core/simd/test_types.cpp
+            PROPERTIES COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:/O1>")
+endif()
+
 add_executable(NexusForceUnitTests
         main.cpp
         compress/test_lz4_compress.cpp

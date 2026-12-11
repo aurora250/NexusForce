@@ -1370,7 +1370,12 @@ byte_vector ocsp_request::der() const {
 
 vector<ocsp_cert_id> ocsp_request::cert_ids() const { return impl_ ? impl_->cert_ids : vector<ocsp_cert_id>(); }
 
-const_byte_view ocsp_request::nonce() const noexcept { return impl_ ? impl_->nonce.view() : const_byte_view(); }
+const_byte_view ocsp_request::nonce() const noexcept {
+    if (!impl_) {
+        return const_byte_view();
+    }
+    return const_byte_view(impl_->nonce.data(), impl_->nonce.size());
+}
 
 bool ocsp_request::has_nonce() const noexcept { return impl_ && impl_->has_nonce; }
 

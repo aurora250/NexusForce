@@ -23,7 +23,7 @@ inline bool network_available() {
 inline neforce::byte_vector read_file(const neforce::string_view relative) {
     using namespace neforce;
 
-    static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
+    static const path prefixes[] = {path{""}, path{".."}, path{"../.."}, path{"../../.."}};
     for (const path& prefix: prefixes) {
         path candidate = prefix / relative;
         file input;
@@ -51,7 +51,7 @@ inline neforce::optional<neforce::byte_vector> fixture_bytes(const neforce::stri
 inline neforce::optional<neforce::path> fixture_path(const neforce::string_view name) {
     using namespace neforce;
 
-    static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
+    static const path prefixes[] = {path{""}, path{".."}, path{"../.."}, path{"../../.."}};
     string relative = "tests/resource/crypto/";
     relative += name;
     for (const path& prefix: prefixes) {

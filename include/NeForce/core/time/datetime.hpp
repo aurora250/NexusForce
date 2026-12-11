@@ -1238,26 +1238,38 @@ public:
         const _NEFORCE date d = date::parse(view.substr(0, 10));
         const _NEFORCE time t = time::parse(view.substr(11, 8));
 
-        if (view.size() == 19) {
+        size_t pos = 19;
+        if (pos < view.size() && view[pos] == '.') {
+            ++pos;
+            const size_t first_digit = pos;
+            while (pos < view.size() && view[pos] >= '0' && view[pos] <= '9') {
+                ++pos;
+            }
+            if (pos == first_digit) {
+                NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 fractional seconds."));
+            }
+        }
+
+        if (pos >= view.size()) {
             NEFORCE_THROW_EXCEPTION(value_exception("RFC3339 requires timezone offset (Z or ±HH:MM)."));
         }
 
-        if (view.size() > 19 && view[19] == 'Z') {
-            if (view.size() != 20) {
+        if (view[pos] == 'Z') {
+            if (pos + 1 != view.size()) {
                 NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 format: trailing characters after 'Z'."));
             }
             return datetime(d, t, 0);
-        } else if (view.size() > 19 && (view[19] == '+' || view[19] == '-')) {
-            if (view.size() != 25) {
+        } else if (view[pos] == '+' || view[pos] == '-') {
+            if (view.size() != pos + 6) {
                 NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 timezone offset format."));
             }
-            if (view[22] != ':') {
+            if (view[pos + 3] != ':') {
                 NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 timezone offset format, expected ':'."));
             }
 
-            const char sign = view[19];
-            const int hours = integer32::parse(view.substr(20, 2)).value();
-            const int minutes = integer32::parse(view.substr(23, 2)).value();
+            const char sign = view[pos];
+            const int hours = integer32::parse(view.substr(pos + 1, 2)).value();
+            const int minutes = integer32::parse(view.substr(pos + 4, 2)).value();
 
             if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
                 NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 timezone offset values."));

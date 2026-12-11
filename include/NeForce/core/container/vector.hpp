@@ -683,7 +683,7 @@ public:
      * @param first 起始迭代器
      * @param n 迭代长度
      */
-    template <typename Iterator>
+    template <typename Iterator, enable_if_t<is_ranges_iter_v<Iterator>, int> = 0>
     NEFORCE_CONSTEXPR20 vector(Iterator first, const size_type n) :
     vector(first, _NEFORCE next(first, n)) {}
 

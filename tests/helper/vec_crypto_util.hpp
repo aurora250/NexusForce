@@ -21,7 +21,7 @@ namespace veccrypto {
     // Resolves a repository-relative fixture path from the current working directory
     // (ctest runs from the build tree, so the source root is a few levels up).
     inline optional<path> resource_path(const string& relative) {
-        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}, path{"../../../.."}};
+        static const path prefixes[] = {path{""}, path{".."}, path{"../.."}, path{"../../.."}, path{"../../../.."}};
         for (const path& prefix: prefixes) {
             const path candidate = prefix / relative.view();
             file input;

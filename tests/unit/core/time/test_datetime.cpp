@@ -1492,6 +1492,39 @@ TEST(DatetimeTest, ToRFC3339WithNegativeOffset) {
     EXPECT_EQ(dt.to_RFC3339(), "2024-06-15T14:30:45-05:00");
 }
 
+TEST(DatetimeTest, ParseRFC3339WithFractionalSeconds) {
+    datetime dt = datetime::parse_RFC3339("2024-06-15T14:30:45.123Z");
+    EXPECT_EQ(dt.year(), 2024);
+    EXPECT_EQ(dt.month(), 6);
+    EXPECT_EQ(dt.day(), 15);
+    EXPECT_EQ(dt.hours(), 14);
+    EXPECT_EQ(dt.minutes(), 30);
+    EXPECT_EQ(dt.seconds(), 45);
+    EXPECT_TRUE(dt.has_timezone());
+    EXPECT_EQ(dt.offset_seconds(), 0);
+}
+
+TEST(DatetimeTest, ParseRFC3339WithFractionalSecondsAndOffset) {
+    datetime dt = datetime::parse_RFC3339("2024-06-15T14:30:45.123456789-05:00");
+    EXPECT_EQ(dt.year(), 2024);
+    EXPECT_EQ(dt.month(), 6);
+    EXPECT_EQ(dt.day(), 15);
+    EXPECT_EQ(dt.hours(), 14);
+    EXPECT_EQ(dt.minutes(), 30);
+    EXPECT_EQ(dt.seconds(), 45);
+    EXPECT_EQ(dt.offset_seconds(), -18000);
+}
+
+TEST(DatetimeTest, ParseRFC3339FractionalSecondsRequireDigits) {
+    EXPECT_THROW(ignore = datetime::parse_RFC3339("2024-06-15T14:30:45.Z"), value_exception);
+}
+
+TEST(DatetimeTest, TryParseRFC3339WithFractionalSeconds) {
+    datetime dt;
+    EXPECT_TRUE(dt.try_parse_RFC3339("2024-06-15T14:30:45.500Z"));
+    EXPECT_EQ(dt.seconds(), 45);
+}
+
 TEST(DatetimeTest, ParseRFC3339WithoutTimezone) {
     datetime dt = datetime::parse_RFC3339("2024-06-15T14:30:45Z");
     EXPECT_EQ(dt.year(), 2024);
