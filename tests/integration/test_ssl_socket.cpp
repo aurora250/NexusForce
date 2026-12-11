@@ -15,7 +15,6 @@
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include "../helper/async.hpp"
 #include <gtest/gtest.h>
-#include <openssl/ssl.h>
 using namespace neforce;
 
 class SslEchoIntegration : public ::testing::Test {

@@ -48,6 +48,21 @@ TEST_F(SniManagerTest, NonMatchingHostnameReturnsDefault) {
     EXPECT_EQ(selected, nullptr);
 }
 
+TEST_F(SniManagerTest, SelectContextReturnsMatchingPointer) {
+    sni_manager sni;
+    sni.add_host("api.example.com", ssl_context{});
+    const ssl_context* selected = sni.select_context("API.example.com");
+    EXPECT_NE(selected, nullptr);
+}
+
+TEST_F(SniManagerTest, WildcardMatchesSingleLabelOnly) {
+    sni_manager sni;
+    sni.add_host("*.example.com", ssl_context{});
+    EXPECT_NE(sni.select_context("www.example.com"), nullptr);
+    EXPECT_EQ(sni.select_context("a.b.example.com"), nullptr);
+    EXPECT_EQ(sni.select_context("example.com"), nullptr);
+}
+
 TEST_F(SniManagerTest, CaseInsensitiveMatch) {
     sni_manager sni;
     sni.add_host("Example.COM", ssl_context{});

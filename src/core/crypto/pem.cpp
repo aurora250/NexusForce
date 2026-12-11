@@ -37,6 +37,13 @@ namespace {
         after = end + dashes.size();
         return true;
     }
+
+    // Skips the malformed block and positions the cursor on the next BEGIN marker so a bad block
+    // cannot hide the blocks that follow it.
+    void skip_failed_block(const string_view text, const size_t begin_pos, string_view& cursor) {
+        const size_t next = text.find(begin_marker, begin_pos + begin_marker.size());
+        cursor = next == string_view::npos ? string_view{} : text.substr(next);
+    }
 } // namespace
 
 
@@ -50,24 +57,24 @@ optional<pem_block> pem_decode_next(string_view& text) {
     string_view label;
     size_t content_start = 0;
     if (!read_label(text, begin_pos + begin_marker.size(), label, content_start)) {
-        text = string_view{};
+        skip_failed_block(text, begin_pos, text);
         return none;
     }
 
     const size_t end_pos = text.find(end_marker, content_start);
     if (end_pos == string_view::npos) {
-        text = string_view{};
+        skip_failed_block(text, begin_pos, text);
         return none;
     }
 
     string_view end_label;
     size_t after_end = 0;
     if (!read_label(text, end_pos + end_marker.size(), end_label, after_end)) {
-        text = string_view{};
+        skip_failed_block(text, begin_pos, text);
         return none;
     }
     if (end_label.compare(label) != 0) {
-        text = string_view{};
+        skip_failed_block(text, begin_pos, text);
         return none;
     }
 
@@ -76,7 +83,7 @@ optional<pem_block> pem_decode_next(string_view& text) {
     try {
         block.der = base64::decode(text.substr(content_start, end_pos - content_start));
     } catch (const exception&) {
-        text = string_view{};
+        skip_failed_block(text, begin_pos, text);
         return none;
     }
 

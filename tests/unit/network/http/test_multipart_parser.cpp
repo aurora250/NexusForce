@@ -1,8 +1,10 @@
 #include <NeForce/network/http/proxy/reverse_proxy.hpp>
+#include "../../../helper/bytes.hpp"
 #include <NeForce/network/http/multipart_parser.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::text_of;
 
 namespace {
     vector<multipart_parser::field> parse_multipart_ok(multipart_parser& parser, string_view body,
@@ -25,8 +27,6 @@ namespace {
         body += "--" + boundary + "--\r\n";
         return body;
     }
-
-    string to_string_of(const byte_vector& data) { return string(data.begin(), data.end()); }
 } // namespace
 
 
@@ -178,7 +178,7 @@ TEST(MultipartStandards, ParsesBoundaryParameterCaseInsensitively) {
     EXPECT_EQ(error, multipart_error::none);
     ASSERT_EQ(fields.size(), 1u);
     EXPECT_EQ(fields[0].name, "a");
-    EXPECT_EQ(to_string_of(fields[0].data), "1");
+    EXPECT_EQ(text_of(fields[0].data.view()), "1");
 }
 
 TEST(MultipartStandards, BoundaryIsOptionalQuoted) {
@@ -268,7 +268,7 @@ TEST(MultipartStandards, OnlyLineStartDelimitersTerminateParts) {
     multipart_error error = multipart_error::none;
     const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
     ASSERT_EQ(fields.size(), 1u);
-    EXPECT_EQ(to_string_of(fields[0].data), "line1\r\n--" + boundary + " inside\r\nline3");
+    EXPECT_EQ(text_of(fields[0].data.view()), "line1\r\n--" + boundary + " inside\r\nline3");
 }
 
 TEST(MultipartStandards, BoundaryPrefixDoesNotMatchLongerLine) {
@@ -280,7 +280,7 @@ TEST(MultipartStandards, BoundaryPrefixDoesNotMatchLongerLine) {
     multipart_error error = multipart_error::none;
     const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
     ASSERT_EQ(fields.size(), 1u);
-    EXPECT_EQ(to_string_of(fields[0].data), "v\r\n--bcx\r\nstill part");
+    EXPECT_EQ(text_of(fields[0].data.view()), "v\r\n--bcx\r\nstill part");
 }
 
 TEST(MultipartStandards, AcceptsTransportPadding) {
@@ -294,7 +294,7 @@ TEST(MultipartStandards, AcceptsTransportPadding) {
     multipart_error error = multipart_error::none;
     const auto fields = parser.parse(body.view(), boundary.view(), error);
     ASSERT_EQ(fields.size(), 1u);
-    EXPECT_EQ(to_string_of(fields[0].data), "v");
+    EXPECT_EQ(text_of(fields[0].data.view()), "v");
 }
 
 TEST(MultipartStandards, MissingNameIsAnExplicitError) {
@@ -402,7 +402,7 @@ TEST(MultipartStandards, KeepsBinaryPayloadIntact) {
     EXPECT_EQ(fields[0].filename, "b.bin");
     EXPECT_EQ(fields[0].content_type, "application/octet-stream");
     ASSERT_EQ(fields[0].data.size(), payload.size());
-    const string decoded = to_string_of(fields[0].data);
+    const string decoded = text_of(fields[0].data.view());
     EXPECT_EQ(decoded, payload);
     EXPECT_EQ(decoded.find('\0'), 1u);
 }
@@ -417,7 +417,7 @@ TEST(MultipartStandards, IgnoresContentTransferEncoding) {
     multipart_error error = multipart_error::none;
     const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
     ASSERT_EQ(fields.size(), 1u);
-    EXPECT_EQ(to_string_of(fields[0].data), "aGVsbG8=");
+    EXPECT_EQ(text_of(fields[0].data.view()), "aGVsbG8=");
 }
 
 TEST(MultipartStandards, KeepsCharsetFieldAsOrdinaryField) {
@@ -429,7 +429,7 @@ TEST(MultipartStandards, KeepsCharsetFieldAsOrdinaryField) {
                          boundary.view(), error);
     ASSERT_EQ(fields.size(), 1u);
     EXPECT_EQ(fields[0].name, "_charset_");
-    EXPECT_EQ(to_string_of(fields[0].data), "UTF-8");
+    EXPECT_EQ(text_of(fields[0].data.view()), "UTF-8");
 }
 
 TEST(MultipartStandards, EmptyBodyAndEmptyBoundaryAreHandledExplicitly) {

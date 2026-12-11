@@ -2,23 +2,15 @@
 #include <NeForce/network/http/http2/http2_client.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <gtest/gtest.h>
+#include "../../../../helper/bytes.hpp"
+#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::resolve_test_certificate;
+using neforce::test::text_bytes;
+using neforce::test::text_of;
 
 namespace {
-    byte_vector to_bytes(const string_view view) {
-        byte_vector bytes;
-        bytes.reserve(view.size());
-        for (const char c: view) {
-            bytes.push_back(static_cast<byte_t>(c));
-        }
-        return bytes;
-    }
-
-    string to_string_of(const byte_vector& bytes) {
-        return string(reinterpret_cast<const char*>(bytes.data()), bytes.size());
-    }
-
     struct decoded_frame {
         http2_frame_type type{http2_frame_type::data};
         http2_flag flags{http2_flag::none};
@@ -242,11 +234,11 @@ namespace {
                 result.error = "upgrade body read failed";
                 return false;
             }
-            body = to_string_of(payload);
+            body = text_of(payload.view());
         }
 
-        static const byte_vector switching = to_bytes("HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\n"
-                                                      "Upgrade: h2c\r\n\r\n");
+        static const byte_vector switching = text_bytes("HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\n"
+                                                        "Upgrade: h2c\r\n\r\n");
         if (!stream.send_bytes(switching)) {
             result.error = "101 send failed";
             return false;
@@ -261,7 +253,7 @@ namespace {
             result.error = "client preface missing";
             return false;
         }
-        result.client_preface_ok = to_string_of(preface) == string(http2_client_preface);
+        result.client_preface_ok = text_of(preface.view()) == string(http2_client_preface);
 
         decoded_frame frame;
         if (!stream.read_frame(frame) || frame.type != http2_frame_type::settings ||
@@ -647,21 +639,6 @@ namespace {
         request.port = port;
         request.path = path;
         return request;
-    }
-
-    bool resolve_test_certificate(path& cert, path& key) {
-        path base = path::current_path();
-        for (int depth = 0; depth < 5; ++depth) {
-            const path cert_candidate = base / "tests/resource/test-server.crt";
-            const path key_candidate = base / "tests/resource/test-server.key";
-            if (cert_candidate.exists() && key_candidate.exists()) {
-                cert = cert_candidate;
-                key = key_candidate;
-                return true;
-            }
-            base = base.parent_path();
-        }
-        return false;
     }
 } // namespace
 

@@ -3,8 +3,7 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <gtest/gtest.h>
-#include <helper/file.hpp>
-using namespace test;
+#include "../../../helper/utils.hpp"
 using namespace neforce;
 
 namespace {
@@ -59,8 +58,8 @@ namespace {
 
 
 TEST(KeyTest, RsaPemKeyMatchesCertificate) {
-    const byte_vector key_pem = read_test_resource("tests/resource/test-server.key");
-    const byte_vector cert_pem = read_test_resource("tests/resource/test-server.crt");
+    const byte_vector key_pem = read_file("tests/resource/test-server.key");
+    const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
     if (key_pem.empty() || cert_pem.empty()) {
         GTEST_SKIP() << "test-server key/cert not found";
     }
@@ -79,6 +78,29 @@ TEST(KeyTest, RsaPemKeyMatchesCertificate) {
                                        signature.view()));
     EXPECT_FALSE(certificate_key.verify(signature_algorithm::rsa_pkcs1_sha256, const_byte_view(message, 6),
                                         signature.view()));
+}
+
+TEST(KeyTest, RejectsSignatureAlgorithmFamilyMismatch) {
+    const byte_vector key_pem = read_file("tests/resource/test-server.key");
+    const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
+    if (key_pem.empty() || cert_pem.empty()) {
+        GTEST_SKIP() << "test-server key/cert not found";
+    }
+    const optional<private_key> key =
+            private_key::parse_pem(string_view(reinterpret_cast<const char*>(key_pem.data()), key_pem.size()));
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(cert_pem.data()), cert_pem.size()));
+    ASSERT_TRUE(key.has_value());
+    ASSERT_TRUE(certificate.has_value());
+    const public_key certificate_key = certificate->subject_public_key();
+    ASSERT_TRUE(certificate_key.is_valid());
+    const byte_t message[] = {'N', 'e', 'F', 'o', 'r', 'c', 'e'};
+    const const_byte_view data(message, 7);
+    const byte_vector signature = key->sign(signature_algorithm::rsa_pkcs1_sha256, data);
+    EXPECT_TRUE(certificate_key.verify(signature_algorithm::rsa_pkcs1_sha256, data, signature.view()));
+    EXPECT_FALSE(certificate_key.verify(signature_algorithm::ecdsa_secp256r1_sha256, data, signature.view()));
+    EXPECT_FALSE(certificate_key.verify(signature_algorithm::ed25519, data, signature.view()));
+    EXPECT_FALSE(certificate_key.verify(signature_algorithm::rsa_pss_rsae_sha256, data, signature.view()));
 }
 
 TEST(KeyTest, Ed25519Pkcs8RoundTrip) {
@@ -150,4 +172,60 @@ TEST(KeyTest, RejectsGarbageAndMismatchedAlgorithm) {
     const optional<private_key> key = private_key::parse(const_byte_view(der.data(), der.size()));
     ASSERT_TRUE(key.has_value());
     EXPECT_THROW(ignore = key->sign(signature_algorithm::rsa_pkcs1_sha256, const_byte_view()), value_exception);
+}
+
+TEST(KeyTest, Ed25519Pkcs8RejectsAlgorithmParameters) {
+    ed25519_private_key seed{};
+    for (size_t i = 0; i < 32; ++i) {
+        seed[i] = byte_t(i + 1);
+    }
+    const byte_vector seed_bytes(seed.data(), seed.size());
+    const byte_vector algorithm = tlv(0x30, concat({tlv(0x06, oid_ed25519()), tlv(0x05, {})}));
+    const byte_vector der =
+            tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), algorithm, tlv(0x04, tlv(0x04, seed_bytes))}));
+    EXPECT_FALSE(private_key::parse(const_byte_view(der.data(), der.size())).has_value());
+}
+
+TEST(KeyTest, Ed25519SpkiRejectsAlgorithmParameters) {
+    ed25519_private_key seed{};
+    for (size_t i = 0; i < 32; ++i) {
+        seed[i] = byte_t(i + 1);
+    }
+    const byte_vector algorithm = tlv(0x30, concat({tlv(0x06, oid_ed25519()), tlv(0x05, {})}));
+    byte_vector bit_string{0x00};
+    for (byte_t b: seed) {
+        bit_string.push_back(b);
+    }
+    const byte_vector der = tlv(0x30, concat({algorithm, tlv(0x03, bit_string)}));
+    EXPECT_FALSE(public_key::parse(const_byte_view(der.data(), der.size())).has_value());
+}
+
+TEST(KeyTest, RejectsAllZeroEd25519PrivateKey) {
+    ed25519_private_key seed{};
+    const byte_vector seed_bytes(seed.data(), seed.size());
+    const byte_vector der = tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), tlv(0x30, tlv(0x06, oid_ed25519())),
+                                              tlv(0x04, tlv(0x04, seed_bytes))}));
+    const optional<private_key> key = private_key::parse(const_byte_view(der.data(), der.size()));
+    ASSERT_TRUE(key.has_value());
+    EXPECT_FALSE(key->is_valid());
+    EXPECT_FALSE(key->corresponding_public_key().is_valid());
+    EXPECT_THROW(ignore = key->sign(signature_algorithm::ed25519, const_byte_view()), value_exception);
+}
+
+TEST(KeyTest, VerifyRejectsUnknownAlgorithmEnumeration) {
+    const byte_vector key_pem = read_file("tests/resource/test-server.key");
+    const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
+    if (key_pem.empty() || cert_pem.empty()) {
+        GTEST_SKIP();
+    }
+    const optional<private_key> key =
+            private_key::parse_pem(string_view(reinterpret_cast<const char*>(key_pem.data()), key_pem.size()));
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(cert_pem.data()), cert_pem.size()));
+    ASSERT_TRUE(key.has_value());
+    ASSERT_TRUE(certificate.has_value());
+    const public_key public_value = certificate->subject_public_key();
+    ASSERT_TRUE(public_value.is_valid());
+    const byte_vector signature = key->sign(signature_algorithm::rsa_pkcs1_sha256, const_byte_view());
+    EXPECT_FALSE(public_value.verify(static_cast<signature_algorithm>(0xFF), const_byte_view(), signature.view()));
 }

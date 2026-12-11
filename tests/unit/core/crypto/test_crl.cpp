@@ -1,0 +1,539 @@
+#include <NeForce/core/crypto/crl.hpp>
+#include <NeForce/core/crypto/pem.hpp>
+#include <NeForce/core/crypto/x509_store.hpp>
+#include <NeForce/core/file/file.hpp>
+#include <gtest/gtest.h>
+#include "../../../helper/utils.hpp"
+using namespace neforce;
+
+namespace {
+    optional<x509_cert> fixture_cert(const string_view name) {
+        const optional<byte_vector> data = fixture_bytes(name);
+        if (!data) {
+            return none;
+        }
+        return x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(data->data()), data->size()));
+    }
+
+    optional<crl> fixture_crl(const string_view name) {
+        const optional<byte_vector> data = fixture_bytes(name);
+        if (!data) {
+            return none;
+        }
+        return crl::parse_pem(string_view(reinterpret_cast<const char*>(data->data()), data->size()));
+    }
+
+    optional<crl> fixture_crl_der(const string_view name) {
+        const optional<byte_vector> data = fixture_bytes(name);
+        if (!data) {
+            return none;
+        }
+        return crl::parse(const_byte_view(data->data(), data->size()));
+    }
+
+    vector<x509_cert> single(const x509_cert& certificate) { return vector<x509_cert>{certificate}; }
+} // namespace
+
+
+TEST(CRLTest, ParsesRsaSha256CertificateList) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> list = fixture_crl("revocation_root.crl");
+    if (!root || !list) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(list->is_valid());
+    EXPECT_EQ(list->version(), 2u);
+    EXPECT_EQ(list->issuer_name(), root->subject().to_string());
+    EXPECT_FALSE(list->issuer_name().empty());
+    EXPECT_GT(list->issuer_der().size(), 0u);
+    EXPECT_TRUE(list->issued_by(*root));
+    EXPECT_FALSE(list->is_revoked("3003"));
+    EXPECT_TRUE(list->is_revoked("2001"));
+    EXPECT_TRUE(list->is_revoked("002001"));
+    EXPECT_FALSE(list->is_revoked("xyz"));
+    EXPECT_FALSE(list->is_revoked(""));
+    EXPECT_EQ(list->revoked_count(), 2u);
+    EXPECT_TRUE(list->has_next_update());
+    EXPECT_LE(list->this_update(), list->next_update());
+    EXPECT_TRUE(list->is_time_valid(system_clock::now()));
+    EXPECT_TRUE(list->verify_signature(*root));
+    EXPECT_FALSE(list->has_unknown_critical_extension());
+
+    bool reason_seen = false;
+    for (const crl_revoked_certificate& entry: list->revoked_certificates()) {
+        if (entry.serial_number != "3004") {
+            continue;
+        }
+        for (const crl_extension& extension: entry.extensions) {
+            if (extension.oid == "2.5.29.21") {
+                reason_seen = true;
+                EXPECT_FALSE(extension.value.empty());
+            }
+        }
+    }
+    EXPECT_TRUE(reason_seen);
+
+    bool crl_number_seen = false;
+    for (const crl_extension& extension: list->extensions()) {
+        if (extension.oid == "2.5.29.20") {
+            crl_number_seen = true;
+        }
+    }
+    EXPECT_TRUE(crl_number_seen);
+}
+
+TEST(CRLTest, RoundTripsDerAndPemEncoding) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> list = fixture_crl("revocation_root.crl");
+    if (!root || !list) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    const optional<crl> reparsed = crl::parse(list->raw());
+    ASSERT_TRUE(reparsed.has_value());
+    EXPECT_EQ(reparsed->version(), list->version());
+    EXPECT_EQ(reparsed->issuer_name(), list->issuer_name());
+    EXPECT_EQ(reparsed->revoked_count(), list->revoked_count());
+    EXPECT_TRUE(reparsed->verify_signature(*root));
+
+    const string pem = pem_encode("X509 CRL", list->raw());
+    const optional<crl> from_pem = crl::parse_pem(pem.view());
+    ASSERT_TRUE(from_pem.has_value());
+    EXPECT_TRUE(from_pem->verify_signature(*root));
+
+    const optional<crl> empty = crl::parse_pem(string_view());
+    EXPECT_FALSE(empty.has_value());
+    EXPECT_FALSE(crl().is_valid());
+}
+
+TEST(CRLTest, VerifiesSupportedSignatureAlgorithms) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> ec_root = fixture_cert("revocation_ec_root.crt");
+    const optional<x509_cert> ed_root = fixture_cert("revocation_ed25519_root.crt");
+    const optional<crl> pss = fixture_crl("revocation_root_pss.crl");
+    const optional<crl> ec = fixture_crl("revocation_ec.crl");
+    const optional<crl> ed = fixture_crl("revocation_ed25519.crl");
+    if (!root || !ec_root || !ed_root || !pss || !ec || !ed) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(pss->verify_signature(*root));
+    EXPECT_FALSE(pss->verify_signature(*ec_root));
+
+    EXPECT_TRUE(ec->verify_signature(*ec_root));
+    EXPECT_FALSE(ec->verify_signature(*root));
+    EXPECT_TRUE(ec->is_revoked("4001"));
+
+    EXPECT_TRUE(ed->verify_signature(*ed_root));
+    EXPECT_FALSE(ed->verify_signature(*root));
+    EXPECT_TRUE(ed->is_revoked("5001"));
+}
+
+TEST(CRLTest, RejectsMalformedEncoding) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> list = fixture_crl("revocation_root.crl");
+    if (!root || !list) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    const byte_vector der = list->der();
+    byte_vector trailing = der;
+    trailing.push_back(0x00);
+    EXPECT_FALSE(crl::parse(const_byte_view(trailing.data(), trailing.size())).has_value());
+    EXPECT_FALSE(crl::parse(const_byte_view(der.data(), der.size() - 1)).has_value());
+    EXPECT_FALSE(crl::parse(const_byte_view()).has_value());
+    EXPECT_FALSE(crl::parse(const_byte_view(der.data(), 0)).has_value());
+
+    const optional<x509_cert> certificate = fixture_cert("revocation_root.crt");
+    ASSERT_TRUE(certificate.has_value());
+    EXPECT_FALSE(crl::parse(certificate->raw()).has_value());
+}
+
+TEST(CRLTest, RejectsTamperedSignature) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> tampered = fixture_crl("revocation_root_badsig.crl");
+    if (!root || !tampered) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(tampered->is_valid());
+    EXPECT_FALSE(tampered->verify_signature(*root));
+    EXPECT_TRUE(tampered->is_revoked("3004"));
+}
+
+TEST(CRLTest, ReportsTimeValidity) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> expired = fixture_crl("revocation_root_expired.crl");
+    if (!root || !expired) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(expired->has_next_update());
+    EXPECT_FALSE(expired->is_time_valid(system_clock::now()));
+    EXPECT_TRUE(expired->is_time_valid(expired->this_update()));
+    EXPECT_TRUE(expired->verify_signature(*root));
+}
+
+TEST(CRLTest, StoreRejectsCertificateRevokedByCrl) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> list = fixture_crl("revocation_root.crl");
+    const optional<x509_cert> revoked_leaf = fixture_cert("revocation_leaf_direct_revoked.crt");
+    const optional<x509_cert> good_leaf = fixture_cert("revocation_leaf_direct.crt");
+    if (!root || !list || !revoked_leaf || !good_leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*list);
+    EXPECT_EQ(store.crl_count(), 1u);
+    EXPECT_EQ(store.verify(single(*revoked_leaf), string_view("direct-revoked.revocation.test")).error,
+              x509_verify_error::revoked);
+    EXPECT_TRUE(store.verify(single(*good_leaf), string_view("direct.revocation.test")));
+}
+
+TEST(CRLTest, StoreRejectsIntermediateRevokedByRootCrl) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> list = fixture_crl("revocation_root.crl");
+    const optional<x509_cert> intermediate = fixture_cert("revocation_intermediate_revoked.crt");
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_under_revoked.crt");
+    if (!root || !list || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*list);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view("under-revoked.revocation.test")).error, x509_verify_error::revoked);
+}
+
+TEST(CRLTest, StoreRejectsLeafRevokedByIntermediateCrl) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> intermediate = fixture_cert("revocation_intermediate.crt");
+    const optional<crl> list = fixture_crl("revocation_intermediate.crl");
+    const optional<x509_cert> revoked_leaf = fixture_cert("revocation_leaf_revoked.crt");
+    if (!root || !intermediate || !list || !revoked_leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*list);
+    const vector<x509_cert> chain{*revoked_leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view("revoked.revocation.test")).error, x509_verify_error::revoked);
+}
+
+TEST(CRLTest, StoreAppliesConfiguredRevocationMode) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_direct.crt");
+    const optional<crl> expired = fixture_crl("revocation_root_expired.crl");
+    const optional<crl> tampered = fixture_crl("revocation_root_badsig.crl");
+    if (!root || !leaf || !expired || !tampered) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*expired);
+    EXPECT_EQ(store.revocation_mode(), x509_revocation_mode::best_effort);
+    EXPECT_TRUE(store.verify(single(*leaf), string_view()));
+    store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(store.verify(single(*leaf), string_view()).error, x509_verify_error::expired);
+
+    x509_store tampered_store;
+    tampered_store.add_certificate(*root);
+    tampered_store.add_crl(*tampered);
+    tampered_store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(tampered_store.verify(single(*leaf), string_view()).error, x509_verify_error::bad_signature);
+}
+
+TEST(CRLTest, StoreIgnoresCrlFromAnotherIssuer) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_direct.crt");
+    const optional<crl> foreign = fixture_crl("revocation_ec.crl");
+    if (!root || !leaf || !foreign) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*foreign);
+    store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_TRUE(store.verify(single(*leaf), string_view("direct.revocation.test")));
+}
+
+TEST(CRLTest, StoreIgnoresInvalidCrlHandle) {
+    x509_store store;
+    store.add_crl(crl());
+    EXPECT_EQ(store.crl_count(), 0u);
+}
+
+TEST(CRLTest, ParsesDeltaCrlMetadata) {
+    const optional<crl> base = fixture_crl_der("revocation_delta_base.crl");
+    const optional<crl> delta = fixture_crl_der("revocation_delta.crl");
+    const optional<crl> bad_base = fixture_crl_der("revocation_delta_bad_base.crl");
+    if (!base || !delta || !bad_base) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_FALSE(base->is_delta());
+    EXPECT_TRUE(base->crl_number().has_value());
+    EXPECT_EQ(*base->crl_number(), 7000u);
+    EXPECT_FALSE(base->base_crl_number().has_value());
+
+    EXPECT_TRUE(delta->is_delta());
+    ASSERT_TRUE(delta->crl_number().has_value());
+    ASSERT_TRUE(delta->base_crl_number().has_value());
+    EXPECT_EQ(*delta->crl_number(), 7001u);
+    EXPECT_EQ(*delta->base_crl_number(), 7000u);
+    EXPECT_TRUE(delta->is_delta_compatible(*base));
+    EXPECT_FALSE(base->is_delta_compatible(*delta));
+    EXPECT_FALSE(bad_base->is_delta_compatible(*base));
+    EXPECT_FALSE(delta->is_delta_compatible(*bad_base));
+
+    bool removed = false;
+    bool superseded = false;
+    for (const crl_revoked_certificate& entry: delta->revoked_certificates()) {
+        if (entry.serial_number == "3004") {
+            removed = entry.has_reason && entry.reason == 8;
+        }
+        if (entry.serial_number == "3003") {
+            superseded = entry.has_reason && entry.reason == 4;
+        }
+    }
+    EXPECT_TRUE(removed);
+    EXPECT_TRUE(superseded);
+}
+
+TEST(CRLTest, MergesBaseAndDelta) {
+    const optional<crl> base = fixture_crl_der("revocation_delta_base.crl");
+    const optional<crl> delta = fixture_crl_der("revocation_delta.crl");
+    const optional<x509_cert> direct = fixture_cert("revocation_leaf_direct.crt");
+    const optional<x509_cert> direct_revoked = fixture_cert("revocation_leaf_direct_revoked.crt");
+    const optional<x509_cert> leaf_good = fixture_cert("revocation_leaf_good.crt");
+    if (!base || !delta || !direct || !direct_revoked || !leaf_good) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(base->is_revoked(*direct_revoked));
+    EXPECT_FALSE(base->is_revoked(*direct));
+
+    const optional<bool> removed = base->is_revoked_with_delta(*direct_revoked, *delta);
+    ASSERT_TRUE(removed.has_value());
+    EXPECT_FALSE(*removed);
+
+    const optional<bool> added = base->is_revoked_with_delta(*direct, *delta);
+    ASSERT_TRUE(added.has_value());
+    EXPECT_TRUE(*added);
+
+    const optional<bool> untouched = base->is_revoked_with_delta(*leaf_good, *delta);
+    ASSERT_TRUE(untouched.has_value());
+    EXPECT_FALSE(*untouched);
+
+    EXPECT_FALSE(delta->is_revoked_with_delta(*direct, *base).has_value());
+}
+
+TEST(CRLTest, StoreAppliesDeltaCrl) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<crl> base = fixture_crl_der("revocation_delta_base.crl");
+    const optional<crl> delta = fixture_crl_der("revocation_delta.crl");
+    const optional<crl> bad_base = fixture_crl_der("revocation_delta_bad_base.crl");
+    const optional<x509_cert> direct = fixture_cert("revocation_leaf_direct.crt");
+    const optional<x509_cert> direct_revoked = fixture_cert("revocation_leaf_direct_revoked.crt");
+    if (!root || !base || !delta || !bad_base || !direct || !direct_revoked) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+
+    x509_store merged;
+    merged.add_certificate(*root);
+    merged.add_crl(*base);
+    merged.add_crl(*delta);
+    EXPECT_EQ(merged.verify(single(*direct), string_view("direct.revocation.test")).error, x509_verify_error::revoked);
+    EXPECT_TRUE(merged.verify(single(*direct_revoked), string_view()));
+
+    x509_store base_only;
+    base_only.add_certificate(*root);
+    base_only.add_crl(*base);
+    base_only.add_crl(*bad_base);
+    EXPECT_EQ(base_only.verify(single(*direct_revoked), string_view()).error, x509_verify_error::revoked);
+    EXPECT_TRUE(base_only.verify(single(*direct), string_view()));
+    base_only.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(base_only.verify(single(*direct), string_view()).error, x509_verify_error::invalid_chain);
+
+    x509_store delta_only;
+    delta_only.add_certificate(*root);
+    delta_only.add_crl(*delta);
+    EXPECT_TRUE(delta_only.verify(single(*direct), string_view()));
+    delta_only.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(delta_only.verify(single(*direct), string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(CRLTest, ParsesIssuingDistributionPointScope) {
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_direct.crt");
+    const optional<x509_cert> intermediate = fixture_cert("revocation_intermediate.crt");
+    const optional<crl> user = fixture_crl_der("revocation_idp_user.crl");
+    const optional<crl> ca = fixture_crl_der("revocation_idp_ca.crl");
+    const optional<crl> reasons = fixture_crl_der("revocation_idp_reasons.crl");
+    if (!leaf || !intermediate || !user || !ca || !reasons) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_TRUE(user->has_issuing_distribution_point());
+    ASSERT_TRUE(user->scope().has_value());
+    EXPECT_TRUE(user->scope()->only_contains_user_certs);
+    EXPECT_FALSE(user->scope()->indirect_crl);
+    EXPECT_TRUE(user->applies_to(*leaf));
+    EXPECT_FALSE(user->applies_to(*intermediate));
+    EXPECT_TRUE(user->covers_all_revocation_reasons());
+
+    ASSERT_TRUE(ca->scope().has_value());
+    EXPECT_TRUE(ca->scope()->only_contains_ca_certs);
+    EXPECT_FALSE(ca->applies_to(*leaf));
+    EXPECT_TRUE(ca->applies_to(*intermediate));
+
+    ASSERT_TRUE(reasons->scope().has_value());
+    EXPECT_TRUE(reasons->scope()->only_some_reasons);
+    EXPECT_EQ(reasons->scope()->reasons & 0x02U, 0x02U);
+    EXPECT_FALSE(reasons->covers_all_revocation_reasons());
+
+    const optional<crl> attribute = fixture_crl_der("revocation_idp_attribute.crl");
+    if (attribute) {
+        ASSERT_TRUE(attribute->scope().has_value());
+        EXPECT_TRUE(attribute->scope()->only_contains_attribute_certs);
+        EXPECT_FALSE(attribute->applies_to(*leaf));
+        EXPECT_FALSE(attribute->applies_to(*intermediate));
+    }
+}
+
+TEST(CRLTest, ParsesFreshestCrlAndCombinationWithIdp) {
+    const optional<crl> freshest = fixture_crl_der("revocation_freshest.crl");
+    const optional<crl> combined = fixture_crl_der("revocation_idp_user_freshest.crl");
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_direct.crt");
+    if (!freshest || !combined || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(freshest->has_freshest_crl());
+    EXPECT_EQ(freshest->freshest_crl_count(), 1u);
+    EXPECT_FALSE(freshest->has_issuing_distribution_point());
+
+    EXPECT_TRUE(combined->has_freshest_crl());
+    EXPECT_EQ(combined->freshest_crl_count(), 1u);
+    ASSERT_TRUE(combined->scope().has_value());
+    EXPECT_TRUE(combined->scope()->only_contains_user_certs);
+    EXPECT_TRUE(combined->applies_to(*leaf));
+}
+
+TEST(CRLTest, StoreHonorsIdpCertificateType) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> intermediate = fixture_cert("revocation_intermediate_revoked.crt");
+    const optional<x509_cert> leaf_under = fixture_cert("revocation_leaf_under_revoked.crt");
+    const optional<x509_cert> direct_revoked = fixture_cert("revocation_leaf_direct_revoked.crt");
+    const optional<crl> user = fixture_crl_der("revocation_idp_user.crl");
+    const optional<crl> ca = fixture_crl_der("revocation_idp_ca.crl");
+    if (!root || !intermediate || !leaf_under || !direct_revoked || !user || !ca) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+
+    x509_store user_scope;
+    user_scope.add_certificate(*root);
+    user_scope.add_crl(*user);
+    user_scope.set_revocation_mode(x509_revocation_mode::strict);
+    const vector<x509_cert> ca_chain{*leaf_under, *intermediate};
+    EXPECT_TRUE(user_scope.verify(ca_chain, string_view()));
+
+    x509_store ca_scope;
+    ca_scope.add_certificate(*root);
+    ca_scope.add_crl(*ca);
+    ca_scope.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_TRUE(ca_scope.verify(single(*direct_revoked), string_view()));
+    EXPECT_EQ(ca_scope.verify(ca_chain, string_view()).error, x509_verify_error::revoked);
+}
+
+TEST(CRLTest, StoreHonorsPartialReasonScope) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> direct = fixture_cert("revocation_leaf_direct.crt");
+    const optional<x509_cert> direct_revoked = fixture_cert("revocation_leaf_direct_revoked.crt");
+    const optional<crl> reasons = fixture_crl_der("revocation_idp_reasons.crl");
+    if (!root || !direct || !direct_revoked || !reasons) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*reasons);
+    EXPECT_EQ(store.verify(single(*direct_revoked), string_view()).error, x509_verify_error::revoked);
+    EXPECT_TRUE(store.verify(single(*direct), string_view()));
+    store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(store.verify(single(*direct), string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(CRLTest, ParsesIndirectCrlEntries) {
+    const optional<x509_cert> intermediate = fixture_cert("revocation_intermediate.crt");
+    const optional<x509_cert> ec_root = fixture_cert("revocation_ec_root.crt");
+    const optional<x509_cert> leaf_revoked = fixture_cert("revocation_leaf_revoked.crt");
+    const optional<x509_cert> direct_revoked = fixture_cert("revocation_leaf_direct_revoked.crt");
+    const optional<crl> indirect = fixture_crl_der("revocation_idp_indirect.crl");
+    const optional<crl> other = fixture_crl_der("revocation_idp_indirect_other.crl");
+    const optional<crl> inherited = fixture_crl_der("revocation_idp_indirect_default.crl");
+    if (!intermediate || !ec_root || !leaf_revoked || !direct_revoked || !indirect || !other || !inherited) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_TRUE(indirect->scope().has_value());
+    EXPECT_TRUE(indirect->scope()->indirect_crl);
+    const vector<crl_revoked_certificate> entries = indirect->revoked_certificates();
+    ASSERT_EQ(entries.size(), 1u);
+    EXPECT_TRUE(entries[0].has_certificate_issuer);
+    EXPECT_EQ(entries[0].certificate_issuer, intermediate->subject().to_string());
+    EXPECT_TRUE(indirect->is_revoked(*leaf_revoked));
+    EXPECT_FALSE(other->is_revoked(*leaf_revoked));
+    EXPECT_TRUE(inherited->is_revoked(*direct_revoked));
+    EXPECT_FALSE(inherited->is_revoked(*leaf_revoked));
+}
+
+TEST(CRLTest, StoreHandlesIndirectCrl) {
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> intermediate = fixture_cert("revocation_intermediate.crt");
+    const optional<x509_cert> leaf_revoked = fixture_cert("revocation_leaf_revoked.crt");
+    const optional<x509_cert> direct_revoked = fixture_cert("revocation_leaf_direct_revoked.crt");
+    const optional<crl> indirect = fixture_crl_der("revocation_idp_indirect.crl");
+    const optional<crl> other = fixture_crl_der("revocation_idp_indirect_other.crl");
+    const optional<crl> inherited = fixture_crl_der("revocation_idp_indirect_default.crl");
+    if (!root || !intermediate || !leaf_revoked || !direct_revoked || !indirect || !other || !inherited) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    const vector<x509_cert> chain{*leaf_revoked, *intermediate};
+
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*indirect);
+    store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(store.verify(chain, string_view("revoked.revocation.test")).error, x509_verify_error::revoked);
+
+    x509_store other_store;
+    other_store.add_certificate(*root);
+    other_store.add_crl(*other);
+    other_store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_TRUE(other_store.verify(chain, string_view("revoked.revocation.test")));
+
+    x509_store inherited_store;
+    inherited_store.add_certificate(*root);
+    inherited_store.add_crl(*inherited);
+    inherited_store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(inherited_store.verify(single(*direct_revoked), string_view()).error, x509_verify_error::revoked);
+}
+
+TEST(CRLTest, DeltaScopeMustMatch) {
+    const optional<crl> idp_base = fixture_crl_der("revocation_delta_idp_base.crl");
+    const optional<crl> idp_delta = fixture_crl_der("revocation_delta_idp.crl");
+    const optional<crl> plain_delta = fixture_crl_der("revocation_delta.crl");
+    const optional<crl> plain_base = fixture_crl_der("revocation_delta_base.crl");
+    if (!idp_base || !idp_delta || !plain_delta || !plain_base) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    const optional<crl> scope_base = fixture_crl_der("revocation_delta_scope_base.crl");
+    if (!scope_base) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_TRUE(idp_delta->is_delta_compatible(*idp_base));
+    EXPECT_FALSE(idp_delta->is_delta_compatible(*scope_base));
+    EXPECT_FALSE(plain_delta->is_delta_compatible(*idp_base));
+    EXPECT_FALSE(idp_delta->is_delta_compatible(*plain_base));
+}
+
+TEST(CRLTest, LoadsCrlFile) {
+    const optional<path> candidate = fixture_path("revocation_root.crl");
+    if (!candidate) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    EXPECT_TRUE(store.load_crl_file(*candidate));
+    EXPECT_EQ(store.crl_count(), 1u);
+    EXPECT_FALSE(store.load_crl_file(path{"tests/resource/crypto/missing.crl"}));
+}

@@ -1,14 +1,9 @@
+#include "../../../helper/bytes.hpp"
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
-
-namespace {
-    byte_vector bytes_of(const char* text) {
-        return byte_vector(reinterpret_cast<const byte_t*>(text), string_length(text));
-    }
-} // namespace
-
+using neforce::test::text_bytes;
 
 TEST(Sha384Test, EmptyInput) {
     EXPECT_EQ(to_hex(SHA384::hash(const_byte_view())),
@@ -17,7 +12,7 @@ TEST(Sha384Test, EmptyInput) {
 }
 
 TEST(Sha384Test, AbcVector) {
-    EXPECT_EQ(SHA384::hash_hex(bytes_of("abc").view()),
+    EXPECT_EQ(SHA384::hash_hex(text_bytes("abc").view()),
               "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7");
 }
 

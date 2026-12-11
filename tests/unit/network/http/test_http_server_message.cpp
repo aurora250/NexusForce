@@ -1,20 +1,48 @@
+#include "../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/http/http_range.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <gtest/gtest.h>
-#include <helper/http2.hpp>
-using namespace test;
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::concat;
+using neforce::test::decoded_frame;
+using neforce::test::handshake;
+using neforce::test::make_headers_frame;
+using neforce::test::make_settings;
+using neforce::test::make_window_update;
+using neforce::test::request_headers;
+using neforce::test::split_frames;
 
 namespace {
     constexpr size_t sv_npos = string_view::npos;
 
-    vector<hpack_header_field> event_stream_headers(const string_view path = "/events") {
-        return {{":method", "GET"}, {":scheme", "https"}, {":path", string(path)}, {":authority", "example.com"}};
-    }
+    struct connection_harness {
+        reactor ctx;
+        byte_vector output;
+        shared_ptr<http2_connection> conn;
+
+        connection_harness() {
+            conn = make_shared<http2_connection>(ctx);
+            conn->set_output_sink([this](const byte_t* data, const size_t len) {
+                if (data != nullptr && len > 0) {
+                    output.insert(output.end(), data, data + len);
+                }
+            });
+        }
+
+        void start() { conn->start(); }
+
+        void feed(const byte_vector& bytes) { conn->process_input(bytes.data(), bytes.size()); }
+
+        vector<decoded_frame> take_frames() {
+            auto frames = split_frames(output);
+            output.clear();
+            return frames;
+        }
+    };
 
     string decode_chunked(const string_view encoded) {
         string decoded;
@@ -723,7 +751,7 @@ TEST(Http2Streaming, SendsHeadersThenDataThenEndStream) {
     harness.feed(handshake());
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_headers_frame(1, event_stream_headers(), true));
+    harness.feed(make_headers_frame(1, request_headers("/events"), true));
 
     const auto frames = harness.take_frames();
     ASSERT_FALSE(frames.empty());
@@ -793,7 +821,7 @@ TEST(Http2Streaming, StopsProducerAtFlowControlBackpressureAndResumesOnWindowUpd
     harness.feed(make_settings({{http2_settings_id::initial_window_size, 8}}));
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_headers_frame(1, event_stream_headers(), true));
+    harness.feed(make_headers_frame(1, request_headers("/events"), true));
 
     auto frames = harness.take_frames();
     size_t data_bytes = 0;
@@ -846,7 +874,7 @@ TEST(Http2Streaming, ProducerExceptionResetsStream) {
     harness.feed(handshake());
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_headers_frame(1, event_stream_headers(), true));
+    harness.feed(make_headers_frame(1, request_headers("/events"), true));
 
     const auto frames = harness.take_frames();
     ASSERT_FALSE(frames.empty());

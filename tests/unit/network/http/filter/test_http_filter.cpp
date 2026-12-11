@@ -3,10 +3,12 @@
 #include <NeForce/network/http/http_cache.hpp>
 #include <NeForce/network/http/http_router.hpp>
 #include <gtest/gtest.h>
-#include <helper/http.hpp>
-using namespace test;
+#include "../../../../helper/http_cache_helpers.hpp"
+#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::make_request;
+using neforce::test::store_cached;
 
 namespace {
     class recording_filter final : public http_filter {

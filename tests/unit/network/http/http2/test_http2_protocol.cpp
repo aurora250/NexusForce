@@ -1,26 +1,34 @@
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <gtest/gtest.h>
-#include <helper/http2.hpp>
-using namespace test;
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::concat;
+using neforce::test::data_bytes;
+using neforce::test::decoded_frame;
+using neforce::test::handshake;
+using neforce::test::make_data_frame;
+using neforce::test::make_headers_frame;
+using neforce::test::make_settings;
+using neforce::test::make_window_update;
+using neforce::test::raw_frame_header;
+using neforce::test::request_headers;
+using neforce::test::split_frames;
 
 namespace {
-    uint32_t read_be32(const byte_vector& data, const size_t offset) {
-        return (static_cast<uint32_t>(data[offset]) << 24) | (static_cast<uint32_t>(data[offset + 1]) << 16) |
-               (static_cast<uint32_t>(data[offset + 2]) << 8) | static_cast<uint32_t>(data[offset + 3]);
-    }
-
     byte_vector raw_frame(const uint32_t length, const http2_frame_type type, const http2_flag flags,
                           const uint32_t stream_id) {
-        byte_vector bytes;
-        byte_writer writer(bytes);
-        writer.write_be24(length);
-        writer.write_u8(static_cast<uint8_t>(type));
-        writer.write_u8(static_cast<uint8_t>(flags));
-        writer.write_be32(stream_id & 0x7FFFFFFFu);
-        bytes.resize(static_cast<size_t>(9) + length, byte_t{0});
+        byte_vector bytes(static_cast<size_t>(9) + length, byte_t{0});
+        bytes[0] = static_cast<byte_t>((length >> 16) & 0xFF);
+        bytes[1] = static_cast<byte_t>((length >> 8) & 0xFF);
+        bytes[2] = static_cast<byte_t>(length & 0xFF);
+        bytes[3] = static_cast<byte_t>(type);
+        bytes[4] = static_cast<byte_t>(flags);
+        bytes[5] = static_cast<byte_t>((stream_id >> 24) & 0x7F);
+        bytes[6] = static_cast<byte_t>((stream_id >> 16) & 0xFF);
+        bytes[7] = static_cast<byte_t>((stream_id >> 8) & 0xFF);
+        bytes[8] = static_cast<byte_t>(stream_id & 0xFF);
         return bytes;
     }
 
@@ -30,16 +38,6 @@ namespace {
 
     vector<hpack_header_field> response_headers() { return {{":status", "200"}, {"content-type", "text/plain"}}; }
 
-    size_t data_bytes(const vector<decoded_frame>& frames, const uint32_t stream_id) {
-        size_t total = 0;
-        for (const auto& frame: frames) {
-            if (frame.type == http2_frame_type::data && frame.stream_id == stream_id) {
-                total += frame.payload.size();
-            }
-        }
-        return total;
-    }
-
     uint32_t first_data_stream(const vector<decoded_frame>& frames) {
         for (const auto& frame: frames) {
             if (frame.type == http2_frame_type::data) {
@@ -48,6 +46,31 @@ namespace {
         }
         return 0;
     }
+
+    struct connection_harness {
+        reactor ctx;
+        byte_vector output;
+        shared_ptr<http2_connection> conn;
+
+        connection_harness() {
+            conn = make_shared<http2_connection>(ctx);
+            conn->set_output_sink([this](const byte_t* data, const size_t len) {
+                if (data != nullptr && len > 0) {
+                    output.insert(output.end(), data, data + len);
+                }
+            });
+        }
+
+        void start() { conn->start(); }
+
+        void feed(const byte_vector& bytes) { conn->process_input(bytes.data(), bytes.size()); }
+
+        vector<decoded_frame> take_frames() {
+            auto frames = split_frames(output);
+            output.clear();
+            return frames;
+        }
+    };
 } // namespace
 
 
@@ -160,8 +183,8 @@ TEST(Http2PriorityFrame, EncodeCarriesExclusiveBitAndWeight) {
     ASSERT_EQ(bytes.size(), 14u);
     EXPECT_EQ(bytes[3], static_cast<byte_t>(http2_frame_type::priority));
     EXPECT_EQ(bytes[4], static_cast<byte_t>(http2_flag::none));
-    EXPECT_EQ(read_be32(bytes, 5), 3u);
-    EXPECT_EQ(read_be32(bytes, 9), 0x80000001u);
+    EXPECT_EQ(endian::read_be32(bytes.data() + 5), 3u);
+    EXPECT_EQ(endian::read_be32(bytes.data() + 9), 0x80000001u);
     EXPECT_EQ(bytes[13], 200u);
 }
 
@@ -220,7 +243,7 @@ TEST(Http2PriorityConnection, PriorityOnStreamZeroIsConnectionError) {
     for (const auto& frame: frames) {
         if (frame.type == http2_frame_type::goaway) {
             saw_goaway = true;
-            EXPECT_EQ(read_be32(frame.payload, 4), static_cast<uint32_t>(http2_error::protocol_error));
+            EXPECT_EQ(endian::read_be32(frame.payload.data() + 4), static_cast<uint32_t>(http2_error::protocol_error));
         }
     }
     EXPECT_TRUE(saw_goaway);
@@ -775,7 +798,7 @@ TEST(Http2HeaderStandards, PseudoHeaderAfterRegularRejected) {
 
 TEST(Http2HeaderStandards, DuplicatePseudoHeaderRejected) {
     vector<hpack_header_field> headers = request_headers();
-    headers.insert(headers.begin(), {":method", "GET"});
+    headers.insert(headers.begin(), hpack_header_field{":method", "GET"});
     http2_request_head_info info;
     EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::duplicate_pseudo_header);
 }
@@ -1350,8 +1373,10 @@ TEST_F(Http2SettingsTest, ApplyRemoteSettings) {
     EXPECT_EQ(local.initial_window_size(), 131072_B);
 }
 
+
 #ifdef NEFORCE_PLATFORM_POSIX
 #endif
+
 
 class Http2PushPromiseTest : public ::testing::Test {
 protected:
@@ -1395,6 +1420,7 @@ TEST_F(Http2PushPromiseTest, DecodePushPromiseFrame) {
                          });
     EXPECT_TRUE(received);
 }
+
 
 class Http2FrameHeaderTest : public ::testing::Test {
 protected:
@@ -1723,6 +1749,7 @@ TEST_F(Http2StreamStateTest, CloseMethodSetsClosed) {
 }
 
 #ifdef NEFORCE_SUPPORT_ZLIB
+
 
 #endif
 

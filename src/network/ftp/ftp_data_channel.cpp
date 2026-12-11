@@ -3,9 +3,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/ftp/ftp_data_channel.hpp>
-#include <openssl/ssl.h>
 NEFORCE_BEGIN_NAMESPACE__
-
 NEFORCE_BEGIN_FTP__
 
 namespace {
@@ -373,7 +371,6 @@ task<result<void>> ftp_data_channel::async_start_tls_client(const ssl_context& c
     if (!sni_hostname.empty()) {
         tls_.set_sni_hostname(sni_hostname);
     }
-    ::SSL_set_connect_state(static_cast<::SSL*>(tls_.native_handle()));
     const auto handshake = co_await tls_.async_handshake(slot);
     if (!handshake) {
         tls_.close();
@@ -403,7 +400,6 @@ task<result<void>> ftp_data_channel::async_start_tls_server(const ssl_context& c
     if (session != nullptr) {
         tls_.import_session(session);
     }
-    ::SSL_set_accept_state(static_cast<::SSL*>(tls_.native_handle()));
     const auto handshake = co_await tls_.async_handshake(slot);
     if (!handshake) {
         tls_.close();

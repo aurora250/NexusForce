@@ -29,10 +29,6 @@ namespace {
              "rsa_pss_rsae_sha512"},
             {signature_algorithm::ed25519, digest_algorithm::sha512, false, false, true, "ed25519"},
     };
-
-    byte_t ascii_lower(const byte_t c) noexcept {
-        return (c >= 'A' && c <= 'Z') ? static_cast<byte_t>(c - 'A' + 'a') : c;
-    }
 } // namespace
 
 
@@ -56,18 +52,7 @@ string_view signature_algorithm_name(const signature_algorithm algorithm) noexce
 
 optional<signature_algorithm> signature_algorithm_from_name(const string_view name) {
     for (const auto& entry: signature_table) {
-        const string_view candidate(entry.name);
-        if (candidate.size() != name.size()) {
-            continue;
-        }
-        bool equal = true;
-        for (size_t i = 0; i < candidate.size(); ++i) {
-            if (ascii_lower(static_cast<byte_t>(candidate[i])) != ascii_lower(static_cast<byte_t>(name[i]))) {
-                equal = false;
-                break;
-            }
-        }
-        if (equal) {
+        if (name.compare_ignore_case(entry.name) == 0) {
             return entry.algorithm;
         }
     }

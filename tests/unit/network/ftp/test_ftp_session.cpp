@@ -1,9 +1,30 @@
+#include "../../../helper/network_helpers.hpp"
 #include <NeForce/network/ftp/ftp_session.hpp>
 #include <gtest/gtest.h>
-#include <helper/ftp.hpp>
-using namespace test;
 using namespace neforce;
+using neforce::test::read_control_line;
 using namespace neforce::ftp;
+
+namespace {
+    struct tcp_pair {
+        tcp_socket client;
+        tcp_socket server;
+    };
+
+    tcp_pair make_tcp_pair() {
+        tcp_acceptor acceptor;
+        acceptor.open(ip_address::loopback(ports{0}));
+        const auto endpoint = acceptor.local_endpoint();
+        EXPECT_TRUE(endpoint.has_value());
+
+        tcp_socket client;
+        client.open();
+        EXPECT_TRUE(client.connect(ip_address::loopback(endpoint->port()), milliseconds{2000}));
+        tcp_socket server = acceptor.accept();
+        return {move(client), move(server)};
+    }
+} // namespace
+
 
 TEST(FtpSession, PassiveModeRoundTrip) {
     auto pair = make_tcp_pair();

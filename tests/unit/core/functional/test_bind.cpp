@@ -5,6 +5,15 @@
 using namespace neforce;
 using namespace neforce::placeholders;
 
+// bind is deprecated on purpose: this suite verifies the deprecated compatibility API still works.
+#if defined(NEFORCE_COMPILER_CLANG)
+#    pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#elif defined(NEFORCE_COMPILER_GCC)
+#    pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#elif defined(NEFORCE_COMPILER_MSVC)
+#    pragma warning(disable : 4996)
+#endif
+
 namespace {
     int free_add(int a, int b) { return a + b; }
     int free_add_three(int a, int b, int c) { return a + b + c; }

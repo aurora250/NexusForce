@@ -1,97 +1,36 @@
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <gtest/gtest.h>
+#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::dns;
+using neforce::test::append_a_record;
+using neforce::test::append_question;
+using neforce::test::encode_name;
+using neforce::test::make_header;
 
 namespace {
-    byte_vector make_header(const uint16_t id, const uint16_t flags, const uint16_t qdcount = 0,
-                            const uint16_t ancount = 0, const uint16_t nscount = 0, const uint16_t arcount = 0) {
-        byte_vector h(12);
-        auto write_u16 = [&](const size_t offset, const uint16_t val) {
-            const uint16_t nv = endian::host_to_network(val);
-            memory_copy(h.data() + offset, &nv, 2);
-        };
-        write_u16(0, id);
-        write_u16(2, flags);
-        write_u16(4, qdcount);
-        write_u16(6, ancount);
-        write_u16(8, nscount);
-        write_u16(10, arcount);
-        return h;
-    }
-
-    byte_vector encode_name(const string& domain) {
-        byte_vector e;
-        size_t start = 0;
-        while (start < domain.size()) {
-            auto pos = domain.find('.', start);
-            if (pos == string::npos) {
-                pos = domain.size();
-            }
-            auto len = pos - start;
-            e.push_back(static_cast<byte_t>(len));
-            e.insert(e.end(), domain.begin() + start, domain.begin() + pos);
-            start = pos + 1;
-        }
-        e.push_back(0x00);
-        return e;
-    }
-
-    void append_question(byte_vector& v, const string& name, const uint16_t qtype, const uint16_t qclass = 1) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network(qtype);
-        const uint16_t nclass = endian::host_to_network(qclass);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-    }
-
-    void append_a_record(byte_vector& v, const string& name, const uint32_t ttl, const string& ip) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(4);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        const auto parsed = ip_address::parse(ip);
-        const auto* address_bytes = reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
-        v.insert(v.end(), address_bytes, address_bytes + 4);
-    }
-
     void append_aaaa_record(byte_vector& v, const string& name, const uint32_t ttl, const string& ip) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network<uint16_t>(28);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(16);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
         const auto parsed = ip_address::parse(ip);
         const auto* address_bytes = reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in6>().sin6_addr);
-        v.insert(v.end(), address_bytes, address_bytes + 16);
+        byte_writer writer(v);
+        writer.write_bytes(encode_name(name))
+                .write_be16(28)
+                .write_be16(1)
+                .write_be32(ttl)
+                .write_be16(16)
+                .write_bytes(address_bytes, 16);
     }
 
     void append_domain_name_record(byte_vector& v, const string& name, const uint16_t rtype, const uint32_t ttl,
                                    const string& target) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network(rtype);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        auto tenc = encode_name(target);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(tenc.size());
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        v.insert(v.end(), tenc.begin(), tenc.end());
+        const auto encoded_target = encode_name(target);
+        byte_writer writer(v);
+        writer.write_bytes(encode_name(name))
+                .write_be16(rtype)
+                .write_be16(1)
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(encoded_target.size()))
+                .write_bytes(encoded_target);
     }
 
     void append_cname_record(byte_vector& v, const string& name, const uint32_t ttl, const string& cname) {
@@ -100,244 +39,115 @@ namespace {
 
     void append_mx_record(byte_vector& v, const string& name, const uint32_t ttl, const uint16_t pref,
                           const string& exchange) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network<uint16_t>(15);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        auto eenc = encode_name(exchange);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(2 + eenc.size());
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        const uint16_t npref = endian::host_to_network(pref);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&npref), reinterpret_cast<const byte_t*>(&npref) + 2);
-        v.insert(v.end(), eenc.begin(), eenc.end());
+        const auto encoded_exchange = encode_name(exchange);
+        byte_writer writer(v);
+        writer.write_bytes(encode_name(name))
+                .write_be16(15)
+                .write_be16(1)
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(2 + encoded_exchange.size()))
+                .write_be16(pref)
+                .write_bytes(encoded_exchange);
     }
 
     void append_txt_record(byte_vector& v, const string& name, const uint32_t ttl, const string& txt) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network<uint16_t>(16);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(1 + txt.size());
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        v.push_back(static_cast<byte_t>(txt.size()));
-        v.insert(v.end(), txt.begin(), txt.end());
+        byte_writer writer(v);
+        writer.write_bytes(encode_name(name))
+                .write_be16(16)
+                .write_be16(1)
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(1 + txt.size()))
+                .write_u8(static_cast<uint8_t>(txt.size()))
+                .write_string(txt.view());
     }
 
     void append_srv_record(byte_vector& v, const string& name, const uint32_t ttl, const uint16_t priority,
                            const uint16_t weight, const uint16_t port, const string& target) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network<uint16_t>(33);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        auto tenc = encode_name(target);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(6 + tenc.size());
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        const uint16_t nprio = endian::host_to_network(priority);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nprio), reinterpret_cast<const byte_t*>(&nprio) + 2);
-        const uint16_t nweight = endian::host_to_network(weight);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nweight), reinterpret_cast<const byte_t*>(&nweight) + 2);
-        const uint16_t nport = endian::host_to_network(port);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nport), reinterpret_cast<const byte_t*>(&nport) + 2);
-        v.insert(v.end(), tenc.begin(), tenc.end());
+        const auto encoded_target = encode_name(target);
+        byte_writer writer(v);
+        writer.write_bytes(encode_name(name))
+                .write_be16(33)
+                .write_be16(1)
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(6 + encoded_target.size()))
+                .write_be16(priority)
+                .write_be16(weight)
+                .write_be16(port)
+                .write_bytes(encoded_target);
     }
 
     void append_soa_record(byte_vector& v, const string& name, const uint32_t ttl, const string& mname,
                            const string& rname, const uint32_t serial, const uint32_t refresh, const uint32_t retry,
                            const uint32_t expire, const uint32_t minimum) {
-        auto enc = encode_name(name);
-        v.insert(v.end(), enc.begin(), enc.end());
-        const uint16_t ntype = endian::host_to_network<uint16_t>(6);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-        const uint32_t nttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-        auto menc = encode_name(mname);
-        auto renc = encode_name(rname);
-        const uint16_t nrdlen = endian::host_to_network<uint16_t>(menc.size() + renc.size() + 20);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-        v.insert(v.end(), menc.begin(), menc.end());
-        v.insert(v.end(), renc.begin(), renc.end());
-        for (const auto val: {serial, refresh, retry, expire, minimum}) {
-            const uint32_t nv = endian::host_to_network(val);
-            v.insert(v.end(), reinterpret_cast<const byte_t*>(&nv), reinterpret_cast<const byte_t*>(&nv) + 4);
-        }
+        const auto encoded_mname = encode_name(mname);
+        const auto encoded_rname = encode_name(rname);
+        byte_writer writer(v);
+        writer.write_bytes(encode_name(name))
+                .write_be16(6)
+                .write_be16(1)
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(encoded_mname.size() + encoded_rname.size() + 20))
+                .write_bytes(encoded_mname)
+                .write_bytes(encoded_rname)
+                .write_be32(serial)
+                .write_be32(refresh)
+                .write_be32(retry)
+                .write_be32(expire)
+                .write_be32(minimum);
     }
 
     void append_opt_record(byte_vector& v, const uint16_t udp_payload, const uint8_t ext_rcode, const uint8_t edns_ver,
                            const bool dnssec_ok) {
-        v.push_back(0x00);
-        const uint16_t ntype = endian::host_to_network<uint16_t>(41);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-        const uint16_t npayload = endian::host_to_network(udp_payload);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&npayload), reinterpret_cast<const byte_t*>(&npayload) + 2);
-        uint32_t ttl = (static_cast<uint32_t>(ext_rcode) << 24) | (static_cast<uint32_t>(edns_ver) << 16) |
-                       (dnssec_ok ? 0x8000 : 0);
-        ttl = endian::host_to_network(ttl);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
-        const uint16_t nrdlen = 0;
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    }
-
-    void put_u16(byte_vector& bytes, const uint16_t value) {
-        const uint16_t encoded = endian::host_to_network(value);
-        bytes.insert(bytes.end(), reinterpret_cast<const byte_t*>(&encoded),
-                     reinterpret_cast<const byte_t*>(&encoded) + 2);
-    }
-
-    void put_u32(byte_vector& bytes, const uint32_t value) {
-        const uint32_t encoded = endian::host_to_network(value);
-        bytes.insert(bytes.end(), reinterpret_cast<const byte_t*>(&encoded),
-                     reinterpret_cast<const byte_t*>(&encoded) + 4);
+        const uint32_t ttl = (static_cast<uint32_t>(ext_rcode) << 24) | (static_cast<uint32_t>(edns_ver) << 16) |
+                             (dnssec_ok ? 0x8000 : 0);
+        byte_writer writer(v);
+        writer.write_u8(0).write_be16(41).write_be16(udp_payload).write_be32(ttl).write_be16(0);
     }
 
     void append_name(byte_vector& bytes, const string& name) {
-        if (name.empty() || name == ".") {
-            bytes.push_back(0);
-            return;
-        }
-        size_t start = 0;
-        for (;;) {
-            const size_t dot = name.find('.', start);
-            const size_t length = (dot == string::npos ? name.size() : dot) - start;
-            bytes.push_back(static_cast<byte_t>(length));
-            bytes.insert(bytes.end(), name.begin() + static_cast<ptrdiff_t>(start),
-                         name.begin() + static_cast<ptrdiff_t>(start + length));
-            if (dot == string::npos) {
-                break;
-            }
-            start = dot + 1;
-        }
-        bytes.push_back(0);
+        const auto encoded = encode_name(name);
+        bytes.insert(bytes.end(), encoded.begin(), encoded.end());
     }
 
     byte_vector make_response(const string& qname, const uint16_t qtype, const byte_vector& rdata,
                               const uint16_t answer_type) {
         byte_vector response;
-        put_u16(response, 0x1234);
-        put_u16(response, 0x8180);
-        put_u16(response, 1);
-        put_u16(response, 1);
-        put_u16(response, 0);
-        put_u16(response, 0);
+        byte_writer writer(response);
+        writer.write_be16(0x1234).write_be16(0x8180).write_be16(1).write_be16(1).write_be16(0).write_be16(0);
         append_name(response, qname);
-        put_u16(response, qtype);
-        put_u16(response, 1);
-
-        response.push_back(0xC0);
-        response.push_back(0x0C);
-        put_u16(response, answer_type);
-        put_u16(response, 1);
-        put_u32(response, 300);
-        put_u16(response, static_cast<uint16_t>(rdata.size()));
-        response.insert(response.end(), rdata.begin(), rdata.end());
+        writer.write_be16(qtype).write_be16(1);
+        writer.write_u8(0xC0).write_u8(0x0C);
+        writer.write_be16(answer_type).write_be16(1).write_be32(300).write_be16(static_cast<uint16_t>(rdata.size()));
+        writer.write_bytes(rdata);
         return response;
     }
 
     byte_vector make_opt_response(const string& qname, const uint16_t option_code, const byte_vector& option_data) {
         byte_vector response;
-        put_u16(response, 0x1234);
-        put_u16(response, 0x8180);
-        put_u16(response, 1);
-        put_u16(response, 0);
-        put_u16(response, 0);
-        put_u16(response, 1);
+        byte_writer writer(response);
+        writer.write_be16(0x1234).write_be16(0x8180).write_be16(1).write_be16(0).write_be16(0).write_be16(1);
         append_name(response, qname);
-        put_u16(response, 1);
-        put_u16(response, 1);
-
-        response.push_back(0);
-        put_u16(response, 41);
-        put_u16(response, 1232);
-        put_u32(response, 0);
-        put_u16(response, static_cast<uint16_t>(4 + option_data.size()));
-        put_u16(response, option_code);
-        put_u16(response, static_cast<uint16_t>(option_data.size()));
-        response.insert(response.end(), option_data.begin(), option_data.end());
+        writer.write_be16(1).write_be16(1);
+        writer.write_u8(0)
+                .write_be16(41)
+                .write_be16(1232)
+                .write_be32(0)
+                .write_be16(static_cast<uint16_t>(4 + option_data.size()))
+                .write_be16(option_code)
+                .write_be16(static_cast<uint16_t>(option_data.size()))
+                .write_bytes(option_data);
         return response;
-    }
-
-    void write_u16(byte_vector& out, const uint16_t value) {
-        byte_t buffer[2];
-        endian::write_be16(buffer, value);
-        out.push_back(buffer[0]);
-        out.push_back(buffer[1]);
-    }
-
-    void write_u32(byte_vector& out, const uint32_t value) {
-        byte_t buffer[4];
-        endian::write_be32(buffer, value);
-        out.push_back(buffer[0]);
-        out.push_back(buffer[1]);
-        out.push_back(buffer[2]);
-        out.push_back(buffer[3]);
-    }
-
-    byte_vector make_header_2(const uint16_t id, const uint16_t flags, const uint16_t qdcount = 0,
-                              const uint16_t ancount = 0, const uint16_t nscount = 0, const uint16_t arcount = 0) {
-        byte_vector header;
-        write_u16(header, id);
-        write_u16(header, flags);
-        write_u16(header, qdcount);
-        write_u16(header, ancount);
-        write_u16(header, nscount);
-        write_u16(header, arcount);
-        return header;
-    }
-
-    byte_vector encode_name_2(const string& name) {
-        byte_vector out;
-        if (name.empty() || name == ".") {
-            out.push_back(0);
-            return out;
-        }
-        size_t start = 0;
-        while (start < name.size()) {
-            const size_t dot = name.find('.', start);
-            const size_t end = dot == string::npos ? name.size() : dot;
-            out.push_back(static_cast<byte_t>(end - start));
-            out.insert(out.end(), name.begin() + static_cast<ptrdiff_t>(start),
-                       name.begin() + static_cast<ptrdiff_t>(end));
-            if (dot == string::npos) {
-                break;
-            }
-            start = dot + 1;
-        }
-        out.push_back(0);
-        return out;
-    }
-
-    void append_name_2(byte_vector& out, const string& name) {
-        const auto encoded = encode_name_2(name);
-        out.insert(out.end(), encoded.begin(), encoded.end());
-    }
-
-    void append_question_2(byte_vector& out, const string& name, const uint16_t type, const uint16_t qclass = 1) {
-        append_name_2(out, name);
-        write_u16(out, type);
-        write_u16(out, qclass);
     }
 
     void append_record(byte_vector& out, const string& name, const uint16_t type, const uint32_t ttl,
                        const byte_vector& rdata, const uint16_t qclass = 1) {
-        append_name_2(out, name);
-        write_u16(out, type);
-        write_u16(out, qclass);
-        write_u32(out, ttl);
-        write_u16(out, static_cast<uint16_t>(rdata.size()));
-        out.insert(out.end(), rdata.begin(), rdata.end());
+        byte_writer writer(out);
+        writer.write_bytes(encode_name(name))
+                .write_be16(type)
+                .write_be16(qclass)
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(rdata.size()))
+                .write_bytes(rdata);
     }
 
     void append_char_string(byte_vector& out, const string& text) {
@@ -807,20 +617,9 @@ TEST(ErrorHandling, UnknownRecordType) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    auto enc = encode_name("example.com");
-    resp.insert(resp.end(), enc.begin(), enc.end());
-    const uint16_t ntype = endian::host_to_network<uint16_t>(100);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-    const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-    const uint32_t nttl = endian::host_to_network<uint32_t>(300);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-    const uint16_t nrdlen = endian::host_to_network<uint16_t>(4);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    resp.push_back(0x01);
-    resp.push_back(0x02);
-    resp.push_back(0x03);
-    resp.push_back(0x04);
+    byte_writer writer(resp);
+    writer.write_bytes(encode_name("example.com")).write_be16(100).write_be16(1).write_be32(300).write_be16(4);
+    writer.write_u8(0x01).write_u8(0x02).write_u8(0x03).write_u8(0x04);
 
     auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
@@ -1139,24 +938,10 @@ TEST(AdvancedParsing, TXTMultiString) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 16);
 
-    auto enc = encode_name("example.com");
-    resp.insert(resp.end(), enc.begin(), enc.end());
-    const uint16_t ntype = endian::host_to_network<uint16_t>(16);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-    const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-    const uint32_t nttl = endian::host_to_network<uint32_t>(300);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-    const uint16_t nrdlen = endian::host_to_network<uint16_t>(8);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    resp.push_back(3);
-    resp.push_back('a');
-    resp.push_back('=');
-    resp.push_back('b');
-    resp.push_back(3);
-    resp.push_back('c');
-    resp.push_back('=');
-    resp.push_back('d');
+    byte_writer writer(resp);
+    writer.write_bytes(encode_name("example.com")).write_be16(16).write_be16(1).write_be32(300).write_be16(8);
+    writer.write_u8(3).write_u8('a').write_u8('=').write_u8('b');
+    writer.write_u8(3).write_u8('c').write_u8('=').write_u8('d');
 
     auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.answers.size(), 1);
@@ -1187,18 +972,14 @@ TEST(AdvancedParsing, ResponseWithCompressedAuthorities) {
     append_question(resp, "example.com", 1);
     append_a_record(resp, "example.com", 300, "1.2.3.4");
 
-    resp.push_back(0xC0);
-    resp.push_back(12);
-    const uint16_t ntype = endian::host_to_network<uint16_t>(2);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-    const uint16_t nclass = endian::host_to_network<uint16_t>(1);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nclass), reinterpret_cast<const byte_t*>(&nclass) + 2);
-    const uint32_t nttl = endian::host_to_network<uint32_t>(86400);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-    auto ns_enc = encode_name("ns1.example.com");
-    const uint16_t nrdlen = endian::host_to_network<uint16_t>(ns_enc.size());
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    resp.insert(resp.end(), ns_enc.begin(), ns_enc.end());
+    byte_writer writer(resp);
+    writer.write_u8(0xC0).write_u8(12);
+    const auto ns_enc = encode_name("ns1.example.com");
+    writer.write_be16(2)
+            .write_be16(1)
+            .write_be32(86400)
+            .write_be16(static_cast<uint16_t>(ns_enc.size()))
+            .write_bytes(ns_enc);
 
     auto result = dns_resolver::parse_response(resp, 1234);
     ASSERT_EQ(result.authorities.size(), 1);
@@ -1211,19 +992,9 @@ TEST(AdvancedParsing, OPTWithRDATA) {
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
 
-    resp.push_back(0x00);
-    const uint16_t ntype = endian::host_to_network<uint16_t>(41);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ntype), reinterpret_cast<const byte_t*>(&ntype) + 2);
-    const uint16_t npayload = endian::host_to_network<uint16_t>(1232);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&npayload), reinterpret_cast<const byte_t*>(&npayload) + 2);
-    const uint32_t nttl = endian::host_to_network<uint32_t>(0x8000);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-    const uint16_t nrdlen = endian::host_to_network<uint16_t>(4);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nrdlen), reinterpret_cast<const byte_t*>(&nrdlen) + 2);
-    resp.push_back(0x00);
-    resp.push_back(0x0C);
-    resp.push_back(0x00);
-    resp.push_back(0x00);
+    byte_writer writer(resp);
+    writer.write_u8(0).write_be16(41).write_be16(1232).write_be32(0x8000).write_be16(4);
+    writer.write_u8(0).write_u8(0x0C).write_u8(0).write_u8(0);
 
     auto result = dns_resolver::parse_response(resp, 1234);
     EXPECT_EQ(result.udp_payload_size, 1232);
@@ -1325,16 +1096,8 @@ TEST(DnsResponseParsing, RejectsOptOutsideAdditionalSection) {
     const auto hdr = make_header(1234, 0x8180, 1, 1, 0, 0);
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 1);
-    const auto name = encode_name("example.com");
-    resp.insert(resp.end(), name.begin(), name.end());
-    const uint16_t type = endian::host_to_network<uint16_t>(41);
-    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
-    const uint32_t ttl = endian::host_to_network<uint32_t>(0);
-    const uint16_t rdlength = 0;
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&type), reinterpret_cast<const byte_t*>(&type) + 2);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&qclass), reinterpret_cast<const byte_t*>(&qclass) + 2);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&rdlength), reinterpret_cast<const byte_t*>(&rdlength) + 2);
+    byte_writer writer(resp);
+    writer.write_bytes(encode_name("example.com")).write_be16(41).write_be16(1).write_be32(0).write_be16(0);
     EXPECT_THROW(static_cast<void>(dns_resolver::parse_response(resp, 1234)), dns_exception);
 }
 
@@ -1354,19 +1117,9 @@ TEST(DnsResponseParsing, RejectsInvalidCaaTag) {
     const auto hdr = make_header(1234, 0x8180, 1, 1, 0, 0);
     resp.insert(resp.end(), hdr.begin(), hdr.end());
     append_question(resp, "example.com", 257);
-    const auto name = encode_name("example.com");
-    resp.insert(resp.end(), name.begin(), name.end());
-    const uint16_t type = endian::host_to_network<uint16_t>(257);
-    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
-    const uint32_t ttl = endian::host_to_network<uint32_t>(60);
-    const uint16_t rdlength = endian::host_to_network<uint16_t>(3);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&type), reinterpret_cast<const byte_t*>(&type) + 2);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&qclass), reinterpret_cast<const byte_t*>(&qclass) + 2);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
-    resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&rdlength), reinterpret_cast<const byte_t*>(&rdlength) + 2);
-    resp.push_back(0);
-    resp.push_back(1);
-    resp.push_back(static_cast<byte_t>('-'));
+    byte_writer writer(resp);
+    writer.write_bytes(encode_name("example.com")).write_be16(257).write_be16(1).write_be32(60).write_be16(3);
+    writer.write_u8(0).write_u8(1).write_u8('-');
     EXPECT_THROW(static_cast<void>(dns_resolver::parse_response(resp, 1234)), dns_exception);
 }
 
@@ -1374,14 +1127,8 @@ TEST(DnsResponseParsing, RejectsForwardCompressionPointer) {
     byte_vector response;
     auto header = make_header(1234, 0x8180, 1, 0, 0, 0);
     response.insert(response.end(), header.begin(), header.end());
-    response.push_back(0xC0);
-    response.push_back(0x0C);
-    const uint16_t qtype = endian::host_to_network<uint16_t>(1);
-    response.insert(response.end(), reinterpret_cast<const byte_t*>(&qtype),
-                    reinterpret_cast<const byte_t*>(&qtype) + 2);
-    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
-    response.insert(response.end(), reinterpret_cast<const byte_t*>(&qclass),
-                    reinterpret_cast<const byte_t*>(&qclass) + 2);
+    byte_writer writer(response);
+    writer.write_u8(0xC0).write_u8(0x0C).write_be16(1).write_be16(1);
     EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
 }
 
@@ -1413,21 +1160,9 @@ TEST(DnsResponseParsing, RejectsRdataNameOverrun) {
     auto header = make_header(1234, 0x8180, 1, 1, 0, 0);
     response.insert(response.end(), header.begin(), header.end());
     append_question(response, "alias.example.com", 5);
-    response.push_back(0xC0);
-    response.push_back(0x0C);
-    const uint16_t type = endian::host_to_network<uint16_t>(5);
-    response.insert(response.end(), reinterpret_cast<const byte_t*>(&type), reinterpret_cast<const byte_t*>(&type) + 2);
-    const uint16_t qclass = endian::host_to_network<uint16_t>(1);
-    response.insert(response.end(), reinterpret_cast<const byte_t*>(&qclass),
-                    reinterpret_cast<const byte_t*>(&qclass) + 2);
-    const uint32_t ttl = endian::host_to_network<uint32_t>(300);
-    response.insert(response.end(), reinterpret_cast<const byte_t*>(&ttl), reinterpret_cast<const byte_t*>(&ttl) + 4);
-    const uint16_t rdlength = endian::host_to_network<uint16_t>(3);
-    response.insert(response.end(), reinterpret_cast<const byte_t*>(&rdlength),
-                    reinterpret_cast<const byte_t*>(&rdlength) + 2);
-    response.push_back(0x03);
-    response.push_back('a');
-    response.push_back('b');
+    byte_writer writer(response);
+    writer.write_u8(0xC0).write_u8(0x0C).write_be16(5).write_be16(1).write_be32(300).write_be16(3);
+    writer.write_u8(3).write_u8('a').write_u8('b');
     EXPECT_THROW(dns_resolver::parse_response(response, 1234), dns_exception);
 }
 
@@ -1539,8 +1274,8 @@ TEST(DnsRecordTypes, ParsesExtendedRecords) {
 
 TEST(DnsRecordTypes, ParsesNaptrAndSvcb) {
     byte_vector naptr;
-    put_u16(naptr, 100);
-    put_u16(naptr, 10);
+    byte_writer naptr_writer(naptr);
+    naptr_writer.write_be16(100).write_be16(10);
     naptr.push_back(1);
     naptr.push_back('S');
     naptr.push_back(7);
@@ -1553,7 +1288,8 @@ TEST(DnsRecordTypes, ParsesNaptrAndSvcb) {
     EXPECT_EQ(result.answers[0].data, "100 10 S SIP+D2U  .");
 
     byte_vector svcb;
-    put_u16(svcb, 1);
+    byte_writer svcb_writer(svcb);
+    svcb_writer.write_be16(1);
     append_name(svcb, ".");
     result = dns_resolver::parse_response(make_response("example.com", dns_record::SVCB, svcb, dns_record::SVCB),
                                           0x1234);
@@ -1562,13 +1298,11 @@ TEST(DnsRecordTypes, ParsesNaptrAndSvcb) {
 
 TEST(DnsRecordTypes, ParsesRrsigAndNsec) {
     byte_vector rrsig;
-    put_u16(rrsig, dns_record::A);
+    byte_writer rrsig_writer(rrsig);
+    rrsig_writer.write_be16(dns_record::A);
     rrsig.push_back(8);
     rrsig.push_back(2);
-    put_u32(rrsig, 300);
-    put_u32(rrsig, 1700000000);
-    put_u32(rrsig, 1690000000);
-    put_u16(rrsig, 1234);
+    rrsig_writer.write_be32(300).write_be32(1700000000).write_be32(1690000000).write_be16(1234);
     append_name(rrsig, "example.com");
     rrsig.push_back(0xAA);
     rrsig.push_back(0xBB);
@@ -1601,7 +1335,7 @@ TEST(DnsMessageWire, SectionsRoundTrip) {
     message.add_record(dns_section::answer, answer);
 
     dns_record authority = dns_record::raw_record("example.com", dns_record::NS, dns_class::internet, seconds{600},
-                                                  encode_name_2("ns1.example.com"));
+                                                  encode_name("ns1.example.com"));
     message.add_record(dns_section::authority, authority);
 
     dns_record additional = dns_record::raw_record("ns1.example.com", dns_record::A, dns_class::internet, seconds{600},
@@ -1635,14 +1369,11 @@ TEST(DnsMessageWire, SectionsRoundTrip) {
 }
 
 TEST(DnsMessageWire, CompressedAnswerName) {
-    byte_vector wire = make_header_2(0x2001, 0x8180, 1, 1);
-    append_question_2(wire, "www.example.com", dns_record::A);
-    wire.push_back(0xC0);
-    wire.push_back(0x0C);
-    write_u16(wire, dns_record::A);
-    write_u16(wire, 1);
-    write_u32(wire, 120);
-    write_u16(wire, 4);
+    byte_vector wire = make_header(0x2001, 0x8180, 1, 1);
+    append_question(wire, "www.example.com", dns_record::A);
+    byte_writer wire_writer(wire);
+    wire_writer.write_u8(0xC0).write_u8(0x0C);
+    wire_writer.write_be16(dns_record::A).write_be16(1).write_be32(120).write_be16(4);
     wire.push_back(203);
     wire.push_back(0);
     wire.push_back(113);
@@ -1660,17 +1391,12 @@ TEST(DnsMessageWire, CompressedAnswerName) {
 }
 
 TEST(DnsMessageWire, CompressedMxAndNestedRdataName) {
-    byte_vector wire = make_header_2(0x2002, 0x8180, 1, 1);
-    append_question_2(wire, "example.com", dns_record::MX);
-    wire.push_back(0xC0);
-    wire.push_back(0x0C);
-    write_u16(wire, dns_record::MX);
-    write_u16(wire, 1);
-    write_u32(wire, 60);
-    write_u16(wire, 4);
-    write_u16(wire, 10);
-    wire.push_back(0xC0);
-    wire.push_back(0x0C);
+    byte_vector wire = make_header(0x2002, 0x8180, 1, 1);
+    append_question(wire, "example.com", dns_record::MX);
+    byte_writer wire_writer(wire);
+    wire_writer.write_u8(0xC0).write_u8(0x0C);
+    wire_writer.write_be16(dns_record::MX).write_be16(1).write_be32(60).write_be16(4).write_be16(10);
+    wire_writer.write_u8(0xC0).write_u8(0x0C);
 
     const dns_message parsed = dns_message::parse(wire);
     ASSERT_EQ(parsed.answers.size(), 1);
@@ -1718,13 +1444,14 @@ TEST(DnsMessageWire, EdnsRoundTrip) {
 }
 
 TEST(DnsMessageWire, EdnsExtendedRcodeFromWire) {
-    byte_vector wire = make_header_2(0x3002, 0x8180, 1, 0, 0, 1);
-    append_question_2(wire, "example.com", dns_record::A);
-    wire.push_back(0);
-    write_u16(wire, edns::opt_type);
-    write_u16(wire, 4096);
-    write_u32(wire, static_cast<uint32_t>(1) << 24 | static_cast<uint32_t>(2) << 16 | edns::do_bit);
-    write_u16(wire, 0);
+    byte_vector wire = make_header(0x3002, 0x8180, 1, 0, 0, 1);
+    append_question(wire, "example.com", dns_record::A);
+    byte_writer wire_writer(wire);
+    wire_writer.write_u8(0)
+            .write_be16(edns::opt_type)
+            .write_be16(4096)
+            .write_be32(static_cast<uint32_t>(1) << 24 | static_cast<uint32_t>(2) << 16 | edns::do_bit)
+            .write_be16(0);
 
     const dns_message parsed = dns_message::parse(wire);
     EXPECT_TRUE(parsed.edns_present);
@@ -1819,8 +1546,8 @@ TEST(DnsTypedRecords, Sshfp) {
 
 TEST(DnsTypedRecords, Uri) {
     byte_vector rdata;
-    write_u16(rdata, 10);
-    write_u16(rdata, 20);
+    byte_writer rdata_writer(rdata);
+    rdata_writer.write_be16(10).write_be16(20);
     append_raw(rdata, "https://example.com/");
     const dns_record record =
             dns_record::raw_record("_http.example", dns_record::URI, dns_class::internet, seconds{30}, rdata);
@@ -1837,9 +1564,8 @@ TEST(DnsTypedRecords, Uri) {
 
 TEST(DnsTypedRecords, Nsec3) {
     byte_vector rdata;
-    rdata.push_back(1);
-    rdata.push_back(1);
-    write_u16(rdata, 10);
+    byte_writer rdata_writer(rdata);
+    rdata_writer.write_u8(1).write_u8(1).write_be16(10);
     rdata.push_back(2);
     rdata.push_back(0xAA);
     rdata.push_back(0xBB);
@@ -1887,14 +1613,12 @@ TEST(DnsTypedRecords, Nsec3Param) {
 
 TEST(DnsTypedRecords, Sig) {
     byte_vector rdata;
-    write_u16(rdata, dns_record::A);
+    byte_writer rdata_writer(rdata);
+    rdata_writer.write_be16(dns_record::A);
     rdata.push_back(8);
     rdata.push_back(2);
-    write_u32(rdata, 3600);
-    write_u32(rdata, 0x60000000);
-    write_u32(rdata, 0x50000000);
-    write_u16(rdata, 12345);
-    const auto signer = encode_name_2("example.com");
+    rdata_writer.write_be32(3600).write_be32(0x60000000).write_be32(0x50000000).write_be16(12345);
+    const auto signer = encode_name("example.com");
     rdata.insert(rdata.end(), signer.begin(), signer.end());
     rdata.push_back(1);
     rdata.push_back(2);
@@ -1940,24 +1664,24 @@ TEST(DnsMessageWire, TypedRecordsThroughMessage) {
 
 TEST(DnsMessageWire, RejectInvalidCompression) {
     {
-        byte_vector wire = make_header_2(1, 0x8000, 1);
+        byte_vector wire = make_header(1, 0x8000, 1);
         wire.push_back(0xC0);
         wire.push_back(0x20);
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
     }
     {
-        byte_vector wire = make_header_2(1, 0x8000, 1);
+        byte_vector wire = make_header(1, 0x8000, 1);
         wire.push_back(0xC0);
         wire.push_back(0x0C);
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
     }
     {
-        byte_vector wire = make_header_2(1, 0x8000, 1);
+        byte_vector wire = make_header(1, 0x8000, 1);
         wire.push_back(0xC0);
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
     }
     {
-        byte_vector wire = make_header_2(1, 0x8000, 1);
+        byte_vector wire = make_header(1, 0x8000, 1);
         wire.push_back(0x40);
         wire.push_back(0);
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
@@ -1968,28 +1692,26 @@ TEST(DnsMessageWire, RejectTruncatedMessage) {
     EXPECT_THROW(dns_message::parse(byte_vector{0, 0, 0, 0, 0}), dns_exception);
     EXPECT_THROW(dns_message::parse(byte_vector{}), dns_exception);
 
-    const byte_vector header_only = make_header_2(1, 0x8000, 1);
+    const byte_vector header_only = make_header(1, 0x8000, 1);
     EXPECT_THROW(dns_message::parse(header_only), dns_exception);
 
-    byte_vector bad_rdata = make_header_2(1, 0x8000, 0, 1);
-    append_name_2(bad_rdata, "example.com");
-    write_u16(bad_rdata, dns_record::A);
-    write_u16(bad_rdata, 1);
-    write_u32(bad_rdata, 60);
-    write_u16(bad_rdata, 4);
+    byte_vector bad_rdata = make_header(1, 0x8000, 0, 1);
+    append_name(bad_rdata, "example.com");
+    byte_writer bad_rdata_writer(bad_rdata);
+    bad_rdata_writer.write_be16(dns_record::A).write_be16(1).write_be32(60).write_be16(4);
     EXPECT_THROW(dns_message::parse(bad_rdata), dns_exception);
 }
 
 TEST(DnsMessageWire, RejectWrongQuestionCount) {
-    byte_vector wire = make_header_2(1, 0x8000, 2);
-    append_question_2(wire, "example.com", dns_record::A);
+    byte_vector wire = make_header(1, 0x8000, 2);
+    append_question(wire, "example.com", dns_record::A);
     EXPECT_THROW(dns_message::parse(wire), dns_exception);
 
     dns_parse_options options;
     options.expected_question = string("example.com");
-    byte_vector two_questions = make_header_2(1, 0x8000, 2);
-    append_question_2(two_questions, "example.com", dns_record::A);
-    append_question_2(two_questions, "example.com", dns_record::AAAA);
+    byte_vector two_questions = make_header(1, 0x8000, 2);
+    append_question(two_questions, "example.com", dns_record::A);
+    append_question(two_questions, "example.com", dns_record::AAAA);
     EXPECT_THROW(dns_message::parse(two_questions, options), dns_exception);
 }
 
@@ -2074,33 +1796,29 @@ TEST(DnsMessageWire, UpdateSectionRecordsPreserved) {
 
 TEST(DnsMessageWire, RejectMalformedOpt) {
     {
-        byte_vector wire = make_header_2(1, 0x8000, 0, 0, 0, 1);
-        append_name_2(wire, "notroot.example");
-        write_u16(wire, edns::opt_type);
-        write_u16(wire, 1232);
-        write_u32(wire, 0);
-        write_u16(wire, 0);
+        byte_vector wire = make_header(1, 0x8000, 0, 0, 0, 1);
+        append_name(wire, "notroot.example");
+        byte_writer wire_writer(wire);
+        wire_writer.write_be16(edns::opt_type).write_be16(1232).write_be32(0).write_be16(0);
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
     }
     {
-        byte_vector wire = make_header_2(1, 0x8000, 0, 0, 0, 2);
+        byte_vector wire = make_header(1, 0x8000, 0, 0, 0, 2);
+        byte_writer wire_writer(wire);
         for (int i = 0; i < 2; ++i) {
-            wire.push_back(0);
-            write_u16(wire, edns::opt_type);
-            write_u16(wire, 1232);
-            write_u32(wire, 0);
-            write_u16(wire, 0);
+            wire_writer.write_u8(0).write_be16(edns::opt_type).write_be16(1232).write_be32(0).write_be16(0);
         }
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
     }
     {
-        byte_vector wire = make_header_2(1, 0x8000, 0, 0, 0, 1);
-        wire.push_back(0);
-        write_u16(wire, edns::opt_type);
-        write_u16(wire, 1232);
-        write_u32(wire, 0);
-        write_u16(wire, 4);
-        write_u16(wire, edns::padding);
+        byte_vector wire = make_header(1, 0x8000, 0, 0, 0, 1);
+        byte_writer wire_writer(wire);
+        wire_writer.write_u8(0)
+                .write_be16(edns::opt_type)
+                .write_be16(1232)
+                .write_be32(0)
+                .write_be16(4)
+                .write_be16(edns::padding);
         EXPECT_THROW(dns_message::parse(wire), dns_exception);
     }
 }
@@ -2129,7 +1847,7 @@ TEST(DnsMessageWire, SerializeRecordFromText) {
     EXPECT_EQ(wire[wire.size() - 2], 113);
     EXPECT_EQ(wire[wire.size() - 1], 7);
 
-    byte_vector full = make_header_2(9, 0x8180, 0, 1);
+    byte_vector full = make_header(9, 0x8180, 0, 1);
     full.insert(full.end(), wire.begin(), wire.end());
     const dns_message message = dns_message::parse(full);
     ASSERT_EQ(message.answers.size(), 1);
@@ -2166,20 +1884,20 @@ TEST(DnsMessageWire, ExtendedRcodeWithoutEdnsRejected) {
 }
 
 TEST(DnsMessageWire, RejectsOptOutsideAdditionalSection) {
-    auto wire = make_header_2(0x1111, 0x8180, 0, 1);
+    auto wire = make_header(0x1111, 0x8180, 0, 1);
     append_record(wire, ".", 41, 0, {});
     EXPECT_THROW(static_cast<void>(dns_message::parse(wire)), dns_exception);
 }
 
 TEST(DnsMessageWire, RejectsMultipleOptRecords) {
-    auto wire = make_header_2(0x1112, 0x8180, 0, 0, 0, 2);
+    auto wire = make_header(0x1112, 0x8180, 0, 0, 0, 2);
     append_record(wire, ".", 41, 0, {});
     append_record(wire, ".", 41, 0, {});
     EXPECT_THROW(static_cast<void>(dns_message::parse(wire)), dns_exception);
 }
 
 TEST(DnsMessageWire, ClampsHighBitTtlToZero) {
-    auto wire = make_header_2(0x2222, 0x8180, 0, 1);
+    auto wire = make_header(0x2222, 0x8180, 0, 1);
     append_record(wire, "example.com", 1, 0x80000000U, byte_vector{192, 0, 2, 1});
     const dns_message parsed = dns_message::parse(wire);
     ASSERT_EQ(parsed.answers.size(), 1U);
@@ -2187,11 +1905,11 @@ TEST(DnsMessageWire, ClampsHighBitTtlToZero) {
 }
 
 TEST(DnsMessageWire, RejectsInvalidCaaTagAndAcceptsEmptyValue) {
-    auto invalid = make_header_2(0x3333, 0x8180, 0, 1);
+    auto invalid = make_header(0x3333, 0x8180, 0, 1);
     append_record(invalid, "example.com", 257, 60, byte_vector{0, 1, static_cast<byte_t>('-')});
     EXPECT_THROW(static_cast<void>(dns_message::parse(invalid)), dns_exception);
 
-    auto empty_value = make_header_2(0x4444, 0x8180, 0, 1);
+    auto empty_value = make_header(0x4444, 0x8180, 0, 1);
     append_record(empty_value, "example.com", 257, 60,
                   byte_vector{0, 5, static_cast<byte_t>('i'), static_cast<byte_t>('s'), static_cast<byte_t>('s'),
                               static_cast<byte_t>('u'), static_cast<byte_t>('e')});
@@ -2202,15 +1920,12 @@ TEST(DnsMessageWire, RejectsInvalidCaaTagAndAcceptsEmptyValue) {
 
 TEST(DnsMessageWire, RejectsUnsortedSvcbParameters) {
     byte_vector rdata;
-    write_u16(rdata, 1);
-    append_name_2(rdata, ".");
-    write_u16(rdata, 3);
-    write_u16(rdata, 2);
-    write_u16(rdata, 443);
-    write_u16(rdata, 1);
-    write_u16(rdata, 1);
+    byte_writer rdata_writer(rdata);
+    rdata_writer.write_be16(1);
+    append_name(rdata, ".");
+    rdata_writer.write_be16(3).write_be16(2).write_be16(443).write_be16(1).write_be16(1);
     append_raw(rdata, "h");
-    auto wire = make_header_2(0x5555, 0x8180, 0, 1);
+    auto wire = make_header(0x5555, 0x8180, 0, 1);
     append_record(wire, "example.com", 64, 60, rdata);
     EXPECT_THROW(static_cast<void>(dns_message::parse(wire)), dns_exception);
 }

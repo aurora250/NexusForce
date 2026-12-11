@@ -743,21 +743,14 @@ dane_policy dane_checker::check(const string_view host, const uint16_t port, con
 }
 
 dane_policy dane_checker::check_certificate(const string_view host, const uint16_t port,
-                                            const x509_certificate& certificate) const {
+                                            const x509_cert& certificate) const {
     dane_policy result;
     if (!certificate.is_valid()) {
         result.status = dane_status::invalid;
         result.reason = "invalid X.509 certificate";
         return result;
     }
-    const string pem = certificate.to_pem();
-    const optional<x509_cert> parsed = x509_cert::parse_pem(pem.view());
-    if (!parsed) {
-        result.status = dane_status::invalid;
-        result.reason = "failed to encode certificate as DER";
-        return result;
-    }
-    return check(host, port, parsed->der());
+    return check(host, port, certificate.der());
 }
 
 NEFORCE_END_SMTP__

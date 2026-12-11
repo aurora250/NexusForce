@@ -6,6 +6,8 @@
  * @brief 信任库与证书链校验
  */
 
+#include "NeForce/core/crypto/crl.hpp"
+#include "NeForce/core/crypto/ocsp.hpp"
 #include "NeForce/core/crypto/x509.hpp"
 #include "NeForce/core/file/path.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -43,6 +45,29 @@ struct x509_verify_result {
     NEFORCE_NODISCARD explicit operator bool() const noexcept { return error == x509_verify_error::ok; }
 };
 
+/**
+ * @enum x509_revocation_mode
+ * @brief 吊销信息不可用时的处理策略
+ */
+enum class x509_revocation_mode : uint8_t {
+    best_effort, ///< 忽略无法验证或已过期的 CRL/OCSP 响应
+    strict ///< 存在适用于该证书的吊销信息但已过期、签名无效、携带不支持的扩展、delta CRL缺少匹配的 base、或 CRL 仅覆盖部分吊销原因时校验失败
+};
+
+/**
+ * @struct x509_load_statistics
+ * @brief 信任库加载统计与容错信息
+ */
+struct x509_load_statistics {
+    size_t certificates_seen{0};  ///< 尝试解析的证书数量
+    size_t loaded{0};             ///< 成功加入信任库的证书数量
+    size_t parse_failures{0};     ///< 解析失败的证书数量
+    size_t enumeration_errors{0}; ///< 枚举证书存储失败次数
+    size_t store_errors{0};       ///< 打开/关闭证书存储失败次数
+    size_t file_errors{0};        ///< 证书文件打开/读取失败次数
+    bool complete{true};          ///< 是否无错误地完成枚举/读取
+};
+
 
 /**
  * @class x509_store
@@ -62,6 +87,8 @@ public:
      * @brief 从文件加载证书
      * @param path 文件路径
      * @return 至少加载一张证书时返回 true
+     *
+     * 格式错误的 PEM 块会被跳过。
      */
     NEFORCE_NODISCARD bool load_file(path path);
 
@@ -74,22 +101,105 @@ public:
 
     /**
      * @brief 加载系统根证书
+     * @param statistics 可选的统计输出，枚举/解析失败会被记录
      * @return 至少加载一张证书时返回 true
      */
-    NEFORCE_NODISCARD bool load_default_paths();
+    NEFORCE_NODISCARD bool load_default_paths(x509_load_statistics* statistics = nullptr);
 
     NEFORCE_NODISCARD size_t size() const noexcept;
 
     /**
+     * @brief 添加吊销列表
+     * @param value CRL
+     */
+    void add_crl(crl value);
+
+    /**
+     * @brief 从文件加载吊销列表
+     * @param path 文件路径
+     * @return 至少加载一张 CRL 时返回 true
+     *
+     * 文件为 PEM 时逐个解析 X509 CRL 分块，否则按 DER 解析。
+     */
+    NEFORCE_NODISCARD bool load_crl_file(path path);
+
+    /**
+     * @brief 添加 OCSP 响应
+     * @param value OCSP 响应
+     */
+    void add_ocsp_response(ocsp_response value);
+
+    /**
+     * @brief 从文件加载 OCSP 响应
+     * @param path 文件路径
+     * @return 成功解析响应时返回 true
+     *
+     * 文件为 PEM 时按 OCSP RESPONSE 分块解析，否则按 DER 解析。
+     */
+    NEFORCE_NODISCARD bool load_ocsp_response_file(path path);
+
+    /**
+     * @brief 设置吊销信息不可用时的处理策略
+     * @param mode 处理策略
+     */
+    void set_revocation_mode(x509_revocation_mode mode) noexcept;
+
+    /**
+     * @brief 获取吊销信息处理策略
+     */
+    NEFORCE_NODISCARD x509_revocation_mode revocation_mode() const noexcept;
+
+    /**
+     * @brief 获取已加载的 CRL 数量
+     */
+    NEFORCE_NODISCARD size_t crl_count() const noexcept;
+
+    /**
+     * @brief 获取已加载的 OCSP 响应数量
+     */
+    NEFORCE_NODISCARD size_t ocsp_response_count() const noexcept;
+
+    /**
+     * @brief 添加受信任的 OCSP responder 证书
+     * @param certificate responder 证书或用于验证 responder 证书链的 CA 证书
+     * @note 用于接受非被查询证书 issuer 签发的 delegated responder，未加入列表的第三方 responder 仍会被拒绝
+     */
+    void add_ocsp_responder_certificate(x509_cert certificate);
+
+    /**
+     * @brief 获取受信任 OCSP responder 证书数量
+     */
+    NEFORCE_NODISCARD size_t ocsp_responder_count() const noexcept;
+
+    /**
+     * @brief 使用信任库与 responder 允许列表验证 OCSP 响应签名
+     * @param response OCSP 响应
+     * @param issuer 被查询证书的颁发者证书
+     * @return 验证结果
+     */
+    NEFORCE_NODISCARD x509_verify_result verify_ocsp_response_signature(const ocsp_response& response,
+                                                                        const x509_cert& issuer) const;
+
+    /**
      * @brief 校验证书链
      * @param chain 叶证书在前，根证书可缺省
-     * @param hostname 期望主机名；为空表示不做名称校验
+     * @param hostname 期望主机名，为空表示不做名称校验
+     * @param max_depth 最大中间证书数量，0 表示只接受信任锚直接签发的叶证书
+     * @param purpose 期望的证书用途，默认 x509_purpose::any 表示不限定用途
      * @return 校验结果
+     *
+     * 显式信任锚豁免 basicConstraints 与 keyUsage 检查，
+     * 但其 pathLenConstraint、nameConstraints 与 extendedKeyUsage 仍作用于其下的证书。
      */
-    NEFORCE_NODISCARD x509_verify_result verify(const vector<x509_cert>& chain, string_view hostname) const;
+    NEFORCE_NODISCARD x509_verify_result verify(const vector<x509_cert>& chain, string_view hostname,
+                                                size_t max_depth = 8, x509_purpose purpose = x509_purpose::any) const;
 
 private:
     vector<x509_cert> certificates_;
+    vector<x509_cert> ocsp_responders_;
+    vector<crl> crls_;
+    vector<ocsp_response> ocsp_responses_;
+    x509_revocation_mode revocation_mode_{x509_revocation_mode::best_effort};
 };
 
 /** @} */ // Crypto

@@ -3,6 +3,15 @@
 #ifdef NEFORCE_SUPPORT_HIREDIS
 using namespace neforce;
 
+// The character-set API is deprecated on purpose: this suite verifies it stays safe to call.
+#    if defined(NEFORCE_COMPILER_CLANG)
+#        pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#    elif defined(NEFORCE_COMPILER_GCC)
+#        pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#    elif defined(NEFORCE_COMPILER_MSVC)
+#        pragma warning(disable : 4996)
+#    endif
+
 class RedisConnectTest : public ::testing::Test {
 protected:
     redis_connect conn;

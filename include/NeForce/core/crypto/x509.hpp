@@ -19,6 +19,16 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
+ * @enum x509_purpose
+ * @brief 证书用途
+ */
+enum class x509_purpose : uint8_t {
+    any,         ///< 不限定用途
+    server_auth, ///< TLS 服务器认证（id-kp-serverAuth）
+    client_auth  ///< TLS 客户端认证（id-kp-clientAuth）
+};
+
+/**
  * @class x509_name
  * @brief 证书名称
  */
@@ -74,7 +84,7 @@ public:
     /**
      * @brief 解析 PEM 编码的证书
      * @param pem PEM 文本
-     * @return 证书，解码失败时返回空
+     * @return 证书，解码失败或分块标签不是 CERTIFICATE 时返回空
      */
     NEFORCE_NODISCARD static optional<x509_cert> parse_pem(string_view pem);
 
@@ -123,14 +133,86 @@ public:
     NEFORCE_NODISCARD byte_vector subject_public_key_info() const;
 
     /**
+     * @brief 是否包含 subjectAltName 扩展
+     * @note 存在 SAN 时按 RFC 6125 不得回退到 CN 匹配
+     */
+    NEFORCE_NODISCARD bool has_subject_alt_name() const;
+
+    /**
+     * @brief 是否包含 keyUsage 扩展
+     */
+    NEFORCE_NODISCARD bool has_key_usage() const;
+
+    /**
+     * @brief keyUsage 是否允许证书签名（keyCertSign）
+     */
+    NEFORCE_NODISCARD bool key_cert_sign() const;
+
+    /**
+     * @brief basicConstraints 是否包含 pathLenConstraint
+     */
+    NEFORCE_NODISCARD bool has_path_len_constraint() const;
+
+    /**
+     * @brief 获取 pathLenConstraint
+     * @return 未设置时返回 0
+     */
+    NEFORCE_NODISCARD uint32_t path_len_constraint() const;
+
+    /**
+     * @brief 是否包含无法识别的 critical 扩展
+     * @note 校验证书链时应拒绝此类证书
+     */
+    NEFORCE_NODISCARD bool has_unknown_critical_extension() const;
+
+    /**
      * @brief 获取 subjectAltName 中的 DNS 名称
      */
     NEFORCE_NODISCARD vector<string> dns_names() const;
 
     /**
      * @brief 获取 subjectAltName 中的 IP 地址
+     * @return 规范化文本形式
      */
     NEFORCE_NODISCARD vector<string> ip_addresses() const;
+
+    /**
+     * @brief 获取 subjectAltName 中的 rfc822Name 邮箱地址
+     */
+    NEFORCE_NODISCARD vector<string> email_addresses() const;
+
+    /**
+     * @brief 获取 subjectAltName 中的 URI
+     */
+    NEFORCE_NODISCARD vector<string> uri_names() const;
+
+    /**
+     * @brief 是否包含 extendedKeyUsage 扩展
+     */
+    NEFORCE_NODISCARD bool has_extended_key_usage() const;
+
+    /**
+     * @brief 判断 extendedKeyUsage 是否允许指定用途
+     * @param purpose 用途
+     * @return 未携带 EKU、包含 anyExtendedKeyUsage 或包含对应用途时返回 true
+     * @note 未携带 EKU 表示不限制用途，anyExtendedKeyUsage 等价于不限制用途
+     */
+    NEFORCE_NODISCARD bool permits_purpose(x509_purpose purpose) const;
+
+    /**
+     * @brief 是否包含 nameConstraints 扩展
+     */
+    NEFORCE_NODISCARD bool has_name_constraints() const;
+
+    /**
+     * @brief 判断本证书的 nameConstraints 是否允许 subordinate 的全部名称
+     * @param subordinate 链中位于本证书之下的证书
+     * @return subordinate 的 SAN 与 CN 回退名称均满足约束时返回 true
+     *
+     * 支持 DNS、IP、rfc822Name 与 URI 约束。
+     * 空的 permittedSubtrees 类型不限制该类型名称，excludedSubtrees 始终生效。
+     */
+    NEFORCE_NODISCARD bool permits_certificate(const x509_cert& subordinate) const;
 
     /**
      * @brief 是否为 CA
@@ -154,7 +236,7 @@ private:
     shared_ptr<const impl> impl_;
 
     static bool parse_extension(const asn1_element& extension, impl* data);
-    static void parse_extensions(const asn1_element& wrapper, impl* data);
+    static bool parse_extensions(const asn1_element& wrapper, impl* data);
     static unique_ptr<x509_cert::impl> parse_certificate(const_byte_view der);
 };
 

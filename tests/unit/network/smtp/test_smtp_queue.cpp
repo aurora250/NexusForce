@@ -1,10 +1,11 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/network/smtp/smtp_queue.hpp>
 #include <gtest/gtest.h>
-#include <helper/smtp.hpp>
-using namespace test;
+#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::smtp;
+using neforce::test::make_temp_path;
+using neforce::test::make_test_message;
 
 class SmtpQueueTest : public ::testing::Test {
 protected:
@@ -153,6 +154,7 @@ TEST_F(SmtpQueueTest, UnconfiguredQueueRejectsOperations) {
     EXPECT_THROW(queue.enqueue(make_test_message()), value_exception);
     EXPECT_THROW(static_cast<void>(queue.list()), value_exception);
 }
+
 
 TEST_F(SmtpQueueTest, DueReturnsEntriesInRetryOrder) {
     smtp_queue queue(queue_config());

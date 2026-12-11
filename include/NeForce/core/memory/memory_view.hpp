@@ -14,6 +14,7 @@
 #include "NeForce/core/exception/debug.hpp"
 #include "NeForce/core/iterator/normal_iterator.hpp"
 #include "NeForce/core/iterator/reverse_iterator.hpp"
+#include "NeForce/core/memory/memory.hpp"
 #include "NeForce/core/numeric/numeric_traits.hpp"
 #include "NeForce/core/utility/compressed_pair.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -471,9 +472,20 @@ using byte_view = memory_view<byte_t>;
 using const_byte_view = memory_view<const byte_t>;
 
 
+/**
+ * @brief 恒定时间比较两个字节视图
+ * @param lhs 左侧视图
+ * @param rhs 右侧视图
+ * @return 大小相同且内容完全一致返回 true
+ */
+NEFORCE_NODISCARD inline bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
+    return lhs.size() == rhs.size() && constant_time_equal(lhs.data(), rhs.data(), lhs.size());
+}
+
+
 template <typename To, typename From, size_t Extent>
-memory_view<To, Extent> dynamic_view_cast(const memory_view<From, Extent>& view) noexcept {
-    return memory_view<To, Extent>{reinterpret_cast<To*>(view.data()), view.size()};
+memory_view<To, Extent> reinterpret_view_cast(const memory_view<From, Extent>& view) noexcept {
+    return memory_view<To, Extent>{reinterpret_cast<To*>(view.data()), view.size() * sizeof(From) / sizeof(To)};
 }
 
 /** @} */ // MemoryView

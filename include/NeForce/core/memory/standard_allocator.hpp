@@ -341,7 +341,7 @@ public:
      *
      * 分配 n 个 T 类型的连续内存空间。
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate(const size_type n) {
+    NEFORCE_LEAK_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate(const size_type n) {
         static_assert(is_allocable_v<T>, "allocator can`t alloc void, reference, function or const type.");
         if (n > max_size()) {
             NEFORCE_THROW_EXCEPTION(allocate_exception("standard allocate failed"));
@@ -362,7 +362,7 @@ public:
      * @return 指向分配内存的指针
      * @throws allocate_exception 如果内存分配失败
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate() { return standard_allocator::allocate(1); }
+    NEFORCE_LEAK_NODISCARD NEFORCE_CONSTEXPR20 static pointer allocate() { return standard_allocator::allocate(1); }
 
     /**
      * @brief 释放先前分配的内存

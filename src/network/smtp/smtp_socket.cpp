@@ -1,11 +1,10 @@
 #include <NeForce/network/smtp/smtp_socket.hpp>
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/encoding/base64.hpp>
-#include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/socket_base.hpp>
-#include <openssl/ssl.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <winsock2.h>
 #else
@@ -143,28 +142,7 @@ bool is_valid_dsn_orcpt(const string_view value) noexcept {
 }
 
 byte_vector hmac_sha256(const const_byte_view key, const const_byte_view data) {
-    constexpr size_t block_size = 64;
-    byte_t normalized[block_size]{};
-    if (key.size() > block_size) {
-        const byte_vector digest = SHA256::hash(key);
-        memory_copy(normalized, digest.data(), digest.size());
-    } else if (!key.empty()) {
-        memory_copy(normalized, key.data(), key.size());
-    }
-    byte_vector inner(block_size + data.size());
-    for (size_t i = 0; i < block_size; ++i) {
-        inner[i] = static_cast<byte_t>(normalized[i] ^ 0x36U);
-    }
-    if (!data.empty()) {
-        memory_copy(inner.data() + block_size, data.data(), data.size());
-    }
-    const byte_vector inner_digest = SHA256::hash(inner.view());
-    byte_vector outer(block_size + inner_digest.size());
-    for (size_t i = 0; i < block_size; ++i) {
-        outer[i] = static_cast<byte_t>(normalized[i] ^ 0x5CU);
-    }
-    memory_copy(outer.data() + block_size, inner_digest.data(), inner_digest.size());
-    return SHA256::hash(outer.view());
+    return HMAC::hash(hmac_algorithm::sha256, key, data);
 }
 
 byte_vector pbkdf2_sha256(const string_view password, const const_byte_view salt, const uint32_t iterations) {
@@ -189,17 +167,6 @@ byte_vector pbkdf2_sha256(const string_view password, const const_byte_view salt
         }
     }
     return output;
-}
-
-bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
-    if (lhs.size() != rhs.size()) {
-        return false;
-    }
-    unsigned char difference = 0;
-    for (size_t i = 0; i < lhs.size(); ++i) {
-        difference |= static_cast<unsigned char>(lhs[i] ^ rhs[i]);
-    }
-    return difference == 0;
 }
 
 string random_nonce(const size_t bytes) {
@@ -631,11 +598,9 @@ task<result<void>> smtp_socket::async_accept_tls(cancellation_slot slot) {
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    auto* ssl = static_cast<::SSL*>(ssl_.native_handle());
-    if (ssl == nullptr) {
+    if (!ssl_.is_valid()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
-    ::SSL_set_accept_state(ssl);
     ssl_.bind_reactor(*ctx);
     const auto handshake = co_await ssl_.async_handshake(slot);
     if (!handshake) {

@@ -5,7 +5,7 @@
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/smtp/smtp_mime.hpp>
-#include <openssl/ssl.h>
+#include <ctime>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
 
@@ -468,7 +468,7 @@ void smtp_client::do_scram_sha256(const string& username, const string& password
         NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server-final message does not contain a verifier"));
     }
     const byte_vector received_signature = decode_auth_bytes(encoded_signature);
-    if (!inner::constant_time_equal(received_signature.view(), server_signature.view())) {
+    if (!constant_time_equal(received_signature.view(), server_signature.view())) {
         NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server signature verification failed"));
     }
 }
@@ -748,7 +748,6 @@ task<result<void>> smtp_client::async_connect(ip_address addr, string domain, co
         }
         try {
             prepare_client_tls(*ssl_ctx, sni_hostname);
-            ::SSL_set_connect_state(static_cast<::SSL*>(ssl_.native_handle()));
         } catch (const system_exception& e) {
             close();
             co_return unexpected(e.code());
@@ -808,7 +807,6 @@ task<result<void>> smtp_client::async_connect(ip_address addr, string domain, co
         }
         try {
             prepare_client_tls(*ssl_ctx, sni_hostname);
-            ::SSL_set_connect_state(static_cast<::SSL*>(ssl_.native_handle()));
         } catch (...) {
             close();
             co_return unexpected(make_error_code(errc::invalid_argument));

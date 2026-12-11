@@ -209,6 +209,13 @@ public:
     NEFORCE_NODISCARD bool is_ssl() const noexcept override;
 
     /**
+     * @brief 检查 SSL 通道是否使用 DTLS
+     * @return 使用 DTLS 返回 true
+     * @note DTLS 通道必须运行在已连接的 UDP socket 上
+     */
+    NEFORCE_NODISCARD bool is_dtls() const noexcept;
+
+    /**
      * @brief 是否暂时无数据
      * @return 需要等待更多 TLS 数据返回 true
      */

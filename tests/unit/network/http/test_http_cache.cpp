@@ -1,23 +1,11 @@
 #include <NeForce/network/http/http_cache.hpp>
 #include <gtest/gtest.h>
-#include <helper/http.hpp>
-using namespace test;
+#include "../../../helper/http_cache_helpers.hpp"
+#include "../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
-
-namespace {
-    void store_cached(cache_filter& filter, http_request& request, const string& body,
-                      const string& cache_control = "max-age=60") {
-        http_response response;
-        response.status = http_status::ok;
-        response.status_message = "OK";
-        response.body = body;
-        response.set_header(http_key::Cache_Control(), cache_control);
-        EXPECT_TRUE(filter.pre_filter(request, response));
-        filter.post_filter(request, response);
-    }
-} // namespace
-
+using neforce::test::make_request;
+using neforce::test::store_cached;
 
 class ResponseCacheTest : public ::testing::Test {
 protected:

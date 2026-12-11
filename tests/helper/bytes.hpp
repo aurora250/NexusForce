@@ -1,22 +1,24 @@
-#ifndef NEFORCE_TESTS_BYTES_HELPER_HPP__
-#define NEFORCE_TESTS_BYTES_HELPER_HPP__
-#include <NeForce/core/memory/endian.hpp>
-#include <NeForce/core/container/vector.hpp>
-#include <NeForce/core/string/string_view.hpp>
-namespace test {
-    using namespace neforce;
-
-    inline byte_vector to_bytes(const string_view view) {
-        return byte_vector(reinterpret_cast<const byte_t*>(view.data()),
-                           reinterpret_cast<const byte_t*>(view.data()) + view.size());
+#ifndef NEFORCE_TESTS_HELPER_BYTES_HPP__
+#define NEFORCE_TESTS_HELPER_BYTES_HPP__
+#include <NeForce/core/string/string.hpp>
+namespace neforce::test {
+    template <typename T>
+    byte_vector bytes(const std::initializer_list<T> values) {
+        byte_vector out;
+        out.reserve(values.size());
+        for (const T value: values) {
+            out.push_back(static_cast<byte_t>(value));
+        }
+        return out;
     }
 
-    inline byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector result = lhs;
-        result.insert(result.end(), rhs.begin(), rhs.end());
-        return result;
+    inline byte_vector text_bytes(const string_view text) {
+        return byte_vector(reinterpret_cast<const byte_t*>(text.data()),
+                           reinterpret_cast<const byte_t*>(text.data()) + text.size());
     }
 
-    inline bool same_bytes(const byte_vector& lhs, const byte_vector& rhs) { return lhs == rhs; }
-} // namespace test
-#endif // NEFORCE_TESTS_BYTES_HELPER_HPP__
+    inline string text_of(const const_byte_view bytes) {
+        return bytes.empty() ? string{} : string(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+    }
+} // namespace neforce::test
+#endif // NEFORCE_TESTS_HELPER_BYTES_HPP__

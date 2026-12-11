@@ -1,10 +1,14 @@
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/grpc/grpc.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <gtest/gtest.h>
-#include <helper/http2.hpp>
-using namespace test;
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::decoded_frame;
+using neforce::test::handshake;
+using neforce::test::make_data_frame;
+using neforce::test::make_headers_frame;
+using neforce::test::split_frames;
 
 namespace {
     grpc_message make_message(const string& text, bool compressed = false) {
@@ -17,6 +21,18 @@ namespace {
 
     string message_text(const grpc_message& msg) {
         return string(reinterpret_cast<const char*>(msg.payload.data()), msg.payload.size());
+    }
+
+    vector<hpack_header_field> request_headers(const string_view method, const string_view path) {
+        vector<hpack_header_field> headers;
+        headers.push_back({":method", string(method)});
+        headers.push_back({":scheme", "https"});
+        headers.push_back({":path", string(path)});
+        headers.push_back({":authority", "example.com"});
+        headers.push_back({"content-type", "application/grpc"});
+        headers.push_back({"te", "trailers"});
+        headers.push_back({"grpc-accept-encoding", "identity, gzip"});
+        return headers;
     }
 
     vector<hpack_header_field> decode_header_block(const byte_vector& block) {
@@ -38,12 +54,12 @@ namespace {
         return {};
     }
 
-    struct grpc_connection_harness {
+    struct connection_harness {
         reactor ctx;
         byte_vector output;
         shared_ptr<http2_connection> conn;
 
-        grpc_connection_harness() {
+        connection_harness() {
             conn = make_shared<http2_connection>(ctx);
             conn->set_output_sink([this](const byte_t* data, size_t len) {
                 if (data != nullptr && len > 0) {
@@ -400,8 +416,6 @@ TEST(GrpcInterceptorTest, MapsTerminalExceptionToStatus) {
               grpc_status::not_found);
 }
 
-#ifdef NEFORCE_SUPPORT_ZLIB
-
 TEST(GrpcInterceptorTest, UnaryHandlerDecompressesAndInvokesChain) {
     const grpc_message compressed = grpc_handler::compress_message(make_message("hello"), grpc_compression::gzip);
     http_request request = make_unary_request(compressed, "identity, gzip", "gzip");
@@ -424,8 +438,6 @@ TEST(GrpcInterceptorTest, UnaryHandlerDecompressesAndInvokesChain) {
     EXPECT_EQ(response.trailers["grpc-status"], "0");
     EXPECT_EQ(message_text(decode_body(response.body).front()), "echo:hello");
 }
-
-#endif
 
 TEST(GrpcInterceptorTest, UnaryMapsInterceptorExceptionToTrailerStatus) {
     http_request request = make_unary_request(make_message("hello"));
@@ -514,7 +526,7 @@ TEST(GrpcInterceptorTest, MetricsCountsSuccessAndFailure) {
 }
 
 TEST(GrpcServerStreamTest, AppliesSettingsAndInterceptors) {
-    grpc_connection_harness harness;
+    connection_harness harness;
     harness.start();
     harness.take_frames();
 
@@ -587,7 +599,7 @@ TEST(GrpcServerStreamTest, AppliesSettingsAndInterceptors) {
 }
 
 TEST(GrpcServerStreamTest, LegacySignatureStreamsUncompressed) {
-    grpc_connection_harness harness;
+    connection_harness harness;
     harness.start();
     harness.take_frames();
 
@@ -616,7 +628,7 @@ TEST(GrpcServerStreamTest, LegacySignatureStreamsUncompressed) {
 }
 
 TEST(GrpcServerStreamTest, InterceptorExceptionMapsToTrailerStatus) {
-    grpc_connection_harness harness;
+    connection_harness harness;
     harness.start();
     harness.take_frames();
 
@@ -676,7 +688,7 @@ TEST(GrpcBidiTest, DecodesIncrementalMessagesAndEndStream) {
 }
 
 TEST(GrpcBidiTest, ConnectsToHttp2DataHandler) {
-    grpc_connection_harness harness;
+    connection_harness harness;
     harness.start();
     harness.feed_handshake();
     harness.take_frames();
@@ -708,7 +720,7 @@ TEST(GrpcBidiTest, ConnectsToHttp2DataHandler) {
 }
 
 TEST(GrpcBidiTest, SendsMessagesAndTrailersThroughConnection) {
-    grpc_connection_harness harness;
+    connection_harness harness;
     harness.start();
     harness.feed_handshake();
     harness.take_frames();
@@ -743,7 +755,7 @@ TEST(GrpcBidiTest, SendsMessagesAndTrailersThroughConnection) {
 
 TEST(GrpcBidiTest, SendsCompressedRepliesWhenConfigured) {
 #ifdef NEFORCE_SUPPORT_ZLIB
-    grpc_connection_harness harness;
+    connection_harness harness;
     harness.start();
     harness.feed_handshake();
     harness.take_frames();
@@ -893,11 +905,7 @@ TEST(GrpcStandards, CompressedFlagWithoutEncodingRejected) {
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::internal);
 
     request.set_header("grpc-encoding", "gzip");
-#ifdef NEFORCE_SUPPORT_ZLIB
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::ok);
-#else
-    EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
-#endif
     request.set_header("grpc-encoding", "br");
     EXPECT_EQ(grpc_handler::validate_message_encoding(request, message), grpc_status::unimplemented);
 
@@ -993,6 +1001,7 @@ TEST(GrpcStandards, UnarySuccessEmitsTrailers) {
     ASSERT_EQ(out.size(), 1u);
     EXPECT_EQ(out[0].payload, message.payload);
 }
+
 
 TEST(GrpcStandards, ParseTimeoutRejectsMalformedValues) {
     uint64_t timeout = 0;

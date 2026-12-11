@@ -1,33 +1,15 @@
 #include <NeForce/network/icmp/icmp_ping.hpp>
 #include <NeForce/network/icmp/icmp_traceroute.hpp>
 #include <gtest/gtest.h>
+#include "../../../helper/network_helpers.hpp"
 #include "../../../helper/async.hpp"
 #include "../../../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::icmp;
+using neforce::test::ipv4_packet;
 
 namespace {
     ip_address loopback4() { return ip_address::loopback(ports::undef, ip_family::inet4); }
-
-    byte_vector ipv4_packet(const icmp_message& message, const uint16_t fragment = 0, const byte_t source_last = 1,
-                            const byte_t destination_last = 1) {
-        const size_t total = 20 + message.raw().size();
-        byte_vector packet(total, byte_t{0});
-        packet[0] = 0x45;
-        endian::write_be16(packet.data() + 2, static_cast<uint16_t>(total));
-        endian::write_be16(packet.data() + 4, 0x1234);
-        endian::write_be16(packet.data() + 6, fragment);
-        packet[8] = 64;
-        packet[9] = 1;
-        packet[12] = 127;
-        packet[15] = source_last;
-        packet[16] = 127;
-        packet[19] = destination_last;
-        const uint16_t header_checksum = internet_checksum(memory_view<const byte_t>(packet.data(), 20));
-        endian::write_be16(packet.data() + 10, header_checksum);
-        memory_copy(packet.data() + 20, message.raw().data(), message.raw().size());
-        return packet;
-    }
 } // namespace
 
 
@@ -76,7 +58,7 @@ TEST(IcmpPingTest, AsyncRunLoopback) {
     options.interval = milliseconds(1);
     options.timeout = milliseconds(500);
     icmp_ping engine(socket);
-    const auto outcome = test::run(ioc, engine.async_run(loopback4(), options), seconds(3));
+    const auto outcome = ::test::run(ioc, engine.async_run(loopback4(), options), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_EQ(outcome->replies.size(), 2u);
     EXPECT_EQ(outcome->statistics.received, 2u);
@@ -95,7 +77,7 @@ TEST(IcmpPingTest, AsyncTracerouteLoopback) {
     options.probe_timeout = milliseconds(500);
     options.interval = milliseconds(1);
     icmp_traceroute tracer(socket);
-    const auto outcome = test::run(ioc, tracer.async_run(loopback4(), options), seconds(3));
+    const auto outcome = ::test::run(ioc, tracer.async_run(loopback4(), options), seconds(3));
     ASSERT_TRUE(outcome);
     ASSERT_FALSE(outcome->hops.empty());
     EXPECT_TRUE(outcome->reached);

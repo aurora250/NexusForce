@@ -34,7 +34,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * | GCM 标签长度    | 4 ~ 16 字节                                           |
  * | nonce 长度      | 任意长度；96 位使用 J0 = nonce || 0x00000001 快速路径 |
  * | J0 派生         | 非 96 位 nonce 按 SP 800-38D 算法 4 使用 GHASH 派生    |
- * | 明文长度        | 任意长度，支持空明文与非 16 字节对齐                   |
+ * | 明文长度        | 单条消息不超过 2^36-32 字节（2^32-2 个分组）           |
+ * | 调用次数        | 同一密钥最多 2^32 次认证加密（SP 800-38D §8.3）        |
  *
  * @see https://csrc.nist.gov/pubs/sp/800/38/d/final
  * @{
@@ -100,7 +101,8 @@ public:
      * @param tag 输出认证标签缓冲区，不能为空，至少可写 tag_length 字节
      * @param tag_length 认证标签长度，取值范围 [4, 16]
      * @return 与明文等长的密文
-     * @throws value_exception 当对象未初始化、nonce 为空、tag 为空指针或 tag_length 越界时抛出
+     * @throws value_exception 当对象未初始化、nonce 为空、tag 为空指针、tag_length 越界、
+     *                         明文超过 2^36-32 字节或同一密钥累计加密超过 2^32 次时抛出
      * @note 同一密钥下 nonce 不得重复使用
      */
     NEFORCE_NODISCARD byte_vector encrypt(const_byte_view plaintext, const_byte_view nonce, const_byte_view aad,
@@ -113,7 +115,8 @@ public:
      * @param aad 附加认证数据，必须与加密时一致
      * @param tag 待验证的认证标签，长度必须在 [4, 16] 范围内
      * @return 与密文等长的明文
-     * @throws value_exception 当对象未初始化、nonce 为空、标签长度越界或认证失败时抛出
+     * @throws value_exception 当对象未初始化、nonce 为空、标签长度越界、密文超过 2^36-32 字节
+     *                         或认证失败时抛出；认证失败时已解密的明文会被清零
      */
     NEFORCE_NODISCARD byte_vector decrypt(const_byte_view ciphertext, const_byte_view nonce, const_byte_view aad,
                                           const_byte_view tag) const;
@@ -123,6 +126,7 @@ private:
     uint32_t rounds_;
     uint32_t key_bytes_;
     bool valid_;
+    mutable uint64_t invocations_;
 };
 
 /** @} */ // AESGCM

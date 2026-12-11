@@ -215,6 +215,24 @@ NEFORCE_PURE_FUNCTION NEFORCE_CONSTEXPR14 int memory_compare(const T& lhs, const
 }
 
 /**
+ * @brief 恒定时间比较两个内存区域
+ * @param lhs 左侧内存指针
+ * @param rhs 右侧内存指针
+ * @param count 要比较的字节数，count 大于 0 时指针不可为空
+ * @return 两个内存区域内容完全相同返回 true
+ * @warning 调用者需保证 count 不大于两个内存区域的实际大小
+ */
+NEFORCE_NODISCARD inline bool constant_time_equal(const void* lhs, const void* rhs, size_t count) noexcept {
+    const auto* left = static_cast<const volatile byte_t*>(lhs);
+    const auto* right = static_cast<const volatile byte_t*>(rhs);
+    byte_t difference = 0;
+    for (size_t index = 0; index < count; ++index) {
+        difference = static_cast<byte_t>(difference | static_cast<byte_t>(left[index] ^ right[index]));
+    }
+    return difference == 0U;
+}
+
+/**
  * @brief 从源内存移动数据到目标内存
  * @param dest 目标内存指针
  * @param src 源内存指针

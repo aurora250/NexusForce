@@ -74,12 +74,16 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/curve25519.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/digest.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/ecc.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/ed448.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/key.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/pem.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/rsa.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/signature.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/x509.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/x509_store.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/crl.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/ocsp.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/aes128.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/aes256.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/aes_gcm.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/encrypt/chacha20_poly1305.cpp
@@ -125,12 +129,14 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/blake2.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/blake3.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/city_hash.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/hmac.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/md5.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/murmur.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha1.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha256.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha384.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha512.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/shake256.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/wyhash.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/xxhash.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/kdf/bcrypt.cpp
@@ -277,12 +283,19 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/socket_base.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/sni_manager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_acceptor.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/tls_connection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/tls_crypto.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/dtls_record.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/dtls_connection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/dtls13_record.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/dtls13_connection.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_context.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_exception.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_session_cache.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_socket.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/ssl_stream.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/x509_certificate.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/tls/tls_session.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/ssl/tls/tls_types.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_acceptor.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/tcp/tcp_server.cpp

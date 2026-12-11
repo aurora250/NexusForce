@@ -684,12 +684,10 @@
 
 #ifdef NEFORCE_STANDARD_17
 #    define NEFORCE_NODISCARD [[nodiscard]]
-
-#    define NEFORCE_ALLOC_NODISCARD [[nodiscard("discard the return of allocators will cause memory leaks.")]]
+#    define NEFORCE_LEAK_NODISCARD [[nodiscard("discard this return value will cause memory leaks.")]]
 #else
 #    define NEFORCE_NODISCARD
-
-#    define NEFORCE_ALLOC_NODISCARD
+#    define NEFORCE_LEAK_NODISCARD
 #endif
 
 #ifdef NEFORCE_STANDARD_14

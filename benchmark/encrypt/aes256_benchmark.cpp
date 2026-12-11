@@ -2,7 +2,6 @@
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/encrypt/aes256.hpp>
 #include <NeForce/core/memory/memory_view.hpp>
-#include <openssl/evp.h>
 
 #ifdef NEFORCE_COMPILER_GCC
 #    pragma GCC diagnostic ignored "-Wstringop-overread"
@@ -72,63 +71,6 @@ namespace {
         return {};
     }
 
-    void require(const bool condition) {
-        if (!condition) {
-            abort();
-        }
-    }
-
-    const EVP_CIPHER* openssl_cipher(const cipher_mode mode) noexcept {
-        switch (mode) {
-            case cipher_mode::ecb:
-                return EVP_aes_256_ecb();
-            case cipher_mode::cbc:
-                return EVP_aes_256_cbc();
-            case cipher_mode::gcm:
-                return EVP_aes_256_gcm();
-        }
-        return nullptr;
-    }
-
-    void openssl_crypt(EVP_CIPHER_CTX* context, const cipher_mode mode, const bool encrypt, const vector<byte_t>& input,
-                       vector<byte_t>& output, byte_t* tag) {
-        const EVP_CIPHER* cipher = openssl_cipher(mode);
-        require(cipher != nullptr);
-        require(EVP_CipherInit_ex(context, cipher, nullptr, nullptr, nullptr, encrypt ? 1 : 0) == 1);
-        if (mode == cipher_mode::gcm) {
-            require(EVP_CIPHER_CTX_ctrl(context, EVP_CTRL_GCM_SET_IVLEN, static_cast<int>(gcm_iv_size), nullptr) == 1);
-        } else {
-            require(EVP_CIPHER_CTX_set_padding(context, 0) == 1);
-        }
-        require(EVP_CipherInit_ex(context, nullptr, nullptr, key, mode == cipher_mode::ecb ? nullptr : iv,
-                                  encrypt ? 1 : 0) == 1);
-        if (mode == cipher_mode::gcm && !encrypt) {
-            require(EVP_CIPHER_CTX_ctrl(context, EVP_CTRL_GCM_SET_TAG, static_cast<int>(gcm_tag_size), tag) == 1);
-        }
-        int output_length = 0;
-        if (mode == cipher_mode::gcm) {
-            int aad_length = 0;
-            require(EVP_CipherUpdate(context, nullptr, &aad_length, aad, static_cast<int>(sizeof(aad))) == 1);
-        }
-        require(EVP_CipherUpdate(context, output.data(), &output_length, input.data(),
-                                 static_cast<int>(input.size())) == 1);
-        int final_length = 0;
-        require(EVP_CipherFinal_ex(context, output.data() + output_length, &final_length) == 1);
-        if (mode == cipher_mode::gcm && encrypt) {
-            require(EVP_CIPHER_CTX_ctrl(context, EVP_CTRL_GCM_GET_TAG, static_cast<int>(gcm_tag_size), tag) == 1);
-        }
-    }
-
-    vector<byte_t> openssl_encrypt(const cipher_mode mode, const vector<byte_t>& plain, byte_t* tag) {
-        EVP_CIPHER_CTX* context = EVP_CIPHER_CTX_new();
-        require(context != nullptr);
-        vector<byte_t> cipher(plain.size() + block_size);
-        openssl_crypt(context, mode, true, plain, cipher, tag);
-        EVP_CIPHER_CTX_free(context);
-        cipher.resize(plain.size());
-        return cipher;
-    }
-
     void run_neforce(benchmark::State& state, const cipher_mode mode, const bool encrypt) {
         const size_t size = static_cast<size_t>(state.range(0));
         vector<byte_t> plain(size);
@@ -156,31 +98,6 @@ namespace {
         state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(size));
     }
 
-    void run_openssl(benchmark::State& state, const cipher_mode mode, const bool encrypt) {
-        const size_t size = static_cast<size_t>(state.range(0));
-        vector<byte_t> plain(size);
-        fill_plain(plain);
-        vector<byte_t> cipher;
-        byte_t tag[gcm_tag_size] = {};
-        if (!encrypt) {
-            cipher = openssl_encrypt(mode, plain, tag);
-        }
-        EVP_CIPHER_CTX* context = EVP_CIPHER_CTX_new();
-        require(context != nullptr);
-        for (auto _: state) {
-            vector<byte_t> output(size + block_size);
-            if (encrypt) {
-                openssl_crypt(context, mode, true, plain, output, tag);
-            } else {
-                openssl_crypt(context, mode, false, cipher, output, tag);
-            }
-            benchmark::DoNotOptimize(output.data());
-            benchmark::DoNotOptimize(output.size());
-        }
-        EVP_CIPHER_CTX_free(context);
-        state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(size));
-    }
-
     void apply_sizes(benchmark::Benchmark* benchmark) {
         for (const int size: {16, 64, 256, 1024, 8192, 65536}) {
             benchmark->Arg(size);
@@ -193,13 +110,6 @@ namespace {
     void BM_NeForceCbcDecrypt(benchmark::State& state) { run_neforce(state, cipher_mode::cbc, false); }
     void BM_NeForceGcmEncrypt(benchmark::State& state) { run_neforce(state, cipher_mode::gcm, true); }
     void BM_NeForceGcmDecrypt(benchmark::State& state) { run_neforce(state, cipher_mode::gcm, false); }
-
-    void BM_OpenSslEcbEncrypt(benchmark::State& state) { run_openssl(state, cipher_mode::ecb, true); }
-    void BM_OpenSslEcbDecrypt(benchmark::State& state) { run_openssl(state, cipher_mode::ecb, false); }
-    void BM_OpenSslCbcEncrypt(benchmark::State& state) { run_openssl(state, cipher_mode::cbc, true); }
-    void BM_OpenSslCbcDecrypt(benchmark::State& state) { run_openssl(state, cipher_mode::cbc, false); }
-    void BM_OpenSslGcmEncrypt(benchmark::State& state) { run_openssl(state, cipher_mode::gcm, true); }
-    void BM_OpenSslGcmDecrypt(benchmark::State& state) { run_openssl(state, cipher_mode::gcm, false); }
 } // namespace
 
 BENCHMARK(BM_NeForceEcbEncrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
@@ -208,12 +118,5 @@ BENCHMARK(BM_NeForceCbcEncrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecon
 BENCHMARK(BM_NeForceCbcDecrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
 BENCHMARK(BM_NeForceGcmEncrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
 BENCHMARK(BM_NeForceGcmDecrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
-
-BENCHMARK(BM_OpenSslEcbEncrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
-BENCHMARK(BM_OpenSslEcbDecrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
-BENCHMARK(BM_OpenSslCbcEncrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
-BENCHMARK(BM_OpenSslCbcDecrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
-BENCHMARK(BM_OpenSslGcmEncrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
-BENCHMARK(BM_OpenSslGcmDecrypt)->Apply(apply_sizes)->Unit(benchmark::kMicrosecond);
 
 BENCHMARK_MAIN();

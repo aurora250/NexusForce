@@ -1,31 +1,10 @@
 #include <NeForce/network/icmp/icmp_socket.hpp>
 #include <NeForce/network/icmp/icmp_message.hpp>
 #include <gtest/gtest.h>
+#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::icmp;
-
-namespace {
-    byte_vector ipv4_packet(const icmp_message& message, const uint16_t fragment = 0, const byte_t source_last = 1,
-                            const byte_t destination_last = 1) {
-        const size_t total = 20 + message.raw().size();
-        byte_vector packet(total, byte_t{0});
-        packet[0] = 0x45;
-        endian::write_be16(packet.data() + 2, static_cast<uint16_t>(total));
-        endian::write_be16(packet.data() + 4, 0x1234);
-        endian::write_be16(packet.data() + 6, fragment);
-        packet[8] = 64;
-        packet[9] = 1;
-        packet[12] = 127;
-        packet[15] = source_last;
-        packet[16] = 127;
-        packet[19] = destination_last;
-        const uint16_t header_checksum = internet_checksum(memory_view<const byte_t>(packet.data(), 20));
-        endian::write_be16(packet.data() + 10, header_checksum);
-        memory_copy(packet.data() + 20, message.raw().data(), message.raw().size());
-        return packet;
-    }
-} // namespace
-
+using neforce::test::ipv4_packet;
 
 TEST(IcmpMessageTest, ChecksumRoundTrip) {
     byte_vector data{0x08, 0x00, 0x00, 0x00, 0x12, 0x34, 0x56, 0x78, 0xAA};

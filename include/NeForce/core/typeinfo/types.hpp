@@ -79,6 +79,18 @@ static constexpr native_socket_type invalid_socket = static_cast<native_socket_t
 
 
 /**
+ * @typedef native_fd_type
+ * @brief 系统文件描述符类型
+ */
+using native_fd_type = int;
+
+/**
+ * @brief 无效套接字
+ */
+static constexpr native_fd_type invalid_fd = static_cast<native_fd_type>(-1);
+
+
+/**
  * @typedef int8_t
  * @brief 8位有符号整数类型
  */

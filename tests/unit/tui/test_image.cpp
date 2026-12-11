@@ -17,10 +17,6 @@ namespace {
         return count;
     }
 
-    string_view view_of(const vector<byte_t>& bytes) {
-        return string_view{reinterpret_cast<const char*>(bytes.data()), bytes.size()};
-    }
-
     int base64_value(const char character) noexcept {
         if (character >= 'A' && character <= 'Z') {
             return character - 'A';
@@ -150,7 +146,9 @@ namespace {
         return make_png_from_idat(width, height, color_type, parts, bit_depth, interlace);
     }
 
-    optional<image_source> decode_png_bytes(const vector<byte_t>& bytes) { return decode_png(view_of(bytes)); }
+    optional<image_source> decode_png_bytes(const vector<byte_t>& bytes) {
+        return decode_png(string_view(reinterpret_cast<const char*>(bytes.data()), bytes.size()));
+    }
 #endif
 } // namespace
 

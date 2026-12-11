@@ -912,7 +912,7 @@ bool smtp_session::scram_finish(const string& client_final_payload, string& succ
     const byte_vector stored_key = SHA256::hash(client_key.view());
     const byte_vector client_signature = inner::hmac_sha256(stored_key.view(), bytes_of(auth_message.view()));
     const byte_vector expected_proof = xor_bytes(client_key.view(), client_signature.view());
-    if (proof.size() != expected_proof.size() || !inner::constant_time_equal(proof.view(), expected_proof.view())) {
+    if (proof.size() != expected_proof.size() || !constant_time_equal(proof.view(), expected_proof.view())) {
         reset_scram();
         notify_auth_failure();
         code = 535;

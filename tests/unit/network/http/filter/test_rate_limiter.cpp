@@ -1,9 +1,9 @@
 #include <NeForce/network/http/filter/rate_limiter.hpp>
 #include <gtest/gtest.h>
-#include <helper/http.hpp>
-using namespace test;
+#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::make_request;
 
 class TokenBucketTest : public ::testing::Test {
 protected:

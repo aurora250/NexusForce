@@ -76,10 +76,23 @@ public:
      * @param signature 签名值，长度必须等于 modulus_size()
      * @param salt_length 盐长度
      * @return 签名有效返回 true，参数非法、盐长度不匹配或编码不匹配返回 false
-     * @note 恢复出的散列值与重新计算的散列值以常数时间比较
      */
     NEFORCE_NODISCARD bool verify_pss(digest_algorithm algorithm, const_byte_view digest, const_byte_view signature,
-                                      size_t salt_length) const;
+                                      size_t salt_length) const noexcept;
+
+    /**
+     * @brief 验证 MGF1 摘要与消息摘要不同的 RSASSA-PSS 签名
+     * @param algorithm 消息摘要算法
+     * @param mgf_algorithm MGF1 使用的摘要算法
+     * @param digest 摘要值，长度必须与 algorithm 的输出长度一致
+     * @param signature 签名值，长度必须等于 modulus_size()
+     * @param salt_length 盐长度
+     * @return 签名有效返回 true，参数非法、盐长度不匹配或编码不匹配返回 false
+     * @note X.509 证书的 PSS 参数允许 MGF1 摘要与 hashAlgorithm 不同
+     */
+    NEFORCE_NODISCARD bool verify_pss(digest_algorithm algorithm, digest_algorithm mgf_algorithm,
+                                      const_byte_view digest, const_byte_view signature,
+                                      size_t salt_length) const noexcept;
 
 private:
     rsa_public_key(bigint modulus, bigint exponent) noexcept;
@@ -106,6 +119,17 @@ public:
      * @brief 构造无效私钥
      */
     rsa_private_key() noexcept;
+
+    /**
+     * @brief 析构函数，清零全部私钥参数
+     */
+    ~rsa_private_key();
+
+    rsa_private_key(const rsa_private_key& other);
+    rsa_private_key& operator=(const rsa_private_key& other);
+
+    rsa_private_key(rsa_private_key&& other) noexcept;
+    rsa_private_key& operator=(rsa_private_key&& other) noexcept;
 
     /**
      * @brief 解析 DER 编码的 RSA 私钥

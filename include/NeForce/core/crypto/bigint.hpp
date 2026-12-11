@@ -3,12 +3,15 @@
 
 /**
  * @file bigint.hpp
- * @brief 无符号大整数与模运算
+ * @brief 无符号大整数与恒定时间模运算
  *
- * 提供任意精度无符号整数、模加/模乘/模幂/模逆。
+ * 提供任意精度无符号整数、模加/模减/模乘/模幂/模逆，
+ * 模运算按模数位宽使用固定长度的 limb 缓冲与掩码选择，避免循环次数或分支依赖私钥标量、私钥指数等秘密输入。
+ * 适用于 ECDSA/ECDH、EdDSA 与 RSA 私钥运算。
  */
 
 #include "NeForce/core/container/vector.hpp"
+#include "NeForce/core/memory/secure_allocator.hpp"
 #include "NeForce/core/utility/optional.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -23,10 +26,14 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class NEFORCE_API bigint {
 public:
+    using allocator_type = secure_allocator<uint32_t>;
+    using limb_vector = vector<uint32_t, allocator_type>;
+
+public:
     /**
      * @brief 构造 0
      */
-    bigint() noexcept;
+    bigint();
 
     /**
      * @brief 从 64 位无符号整数构造
@@ -63,6 +70,12 @@ public:
     NEFORCE_NODISCARD bool is_zero() const noexcept;
     NEFORCE_NODISCARD bool is_odd() const noexcept;
     NEFORCE_NODISCARD size_t bit_length() const noexcept;
+
+    /**
+     * @brief 读取指定位
+     * @param index 位下标
+     * @return 该位是否为 1，越界返回 false
+     */
     NEFORCE_NODISCARD bool bit(size_t index) const noexcept;
 
     /**
@@ -147,6 +160,15 @@ public:
     NEFORCE_NODISCARD bigint mod_exp(const bigint& exponent, const bigint& modulus) const;
 
     /**
+     * @brief 模幂
+     * @param exponent 指数，必须是公开值
+     * @param modulus 模数
+     * @return base^exponent mod modulus
+     * @throws value_exception 模数为 0 时抛出
+     */
+    NEFORCE_NODISCARD bigint mod_exp_public(const bigint& exponent, const bigint& modulus) const;
+
+    /**
      * @brief 模逆
      * @param modulus 模数
      * @return 逆元；不存在时返回空
@@ -158,15 +180,25 @@ public:
      * @brief 常数时间条件赋值
      * @param other 候选值
      * @param condition 为 true 时取 other，否则保持自身
-     * @note 两侧 limb 数不同时会先调整长度，可能分配内存
      */
     void conditional_assign(const bigint& other, bool condition);
 
-private:
-    vector<uint32_t> limbs_; ///< 小端 32 位 limb 序列
+    /**
+     * @brief 清零并清空内部 limb
+     * @note 用于私钥材料等敏感对象的显式销毁
+     */
+    void clear();
 
-    explicit bigint(vector<uint32_t> limbs) noexcept;
-    void trim() noexcept;
+private:
+    limb_vector limbs_;
+
+    explicit bigint(limb_vector limbs);
+    static bigint from_fixed(const uint32_t* source, size_t width);
+
+    void assign_fixed(const uint32_t* source, size_t width);
+    NEFORCE_NODISCARD bigint mod_exp_internal(const bigint& exponent, const bigint& modulus,
+                                              bool public_exponent) const;
+    void trim();
 };
 
 /** @} */ // Crypto

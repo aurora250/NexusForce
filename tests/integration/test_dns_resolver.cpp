@@ -1,3 +1,4 @@
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/string/to_numerics.hpp>
@@ -50,33 +51,23 @@ namespace {
         return byte_vector(query.begin() + 12, query.begin() + offset + 4);
     }
 
-    void put_u16_be(byte_vector& v, const uint16_t val) {
-        const uint16_t nv = endian::host_to_network(val);
-        v.insert(v.end(), reinterpret_cast<const byte_t*>(&nv), reinterpret_cast<const byte_t*>(&nv) + 2);
-    }
-
     byte_vector make_dns_response(const uint16_t id, const uint16_t flags, const byte_vector& question,
                                   const bool with_answer, const uint32_t ttl, const char* ip) {
         byte_vector resp;
-        put_u16_be(resp, id);
-        put_u16_be(resp, flags);
-        put_u16_be(resp, 1);
-        put_u16_be(resp, with_answer ? 1 : 0);
-        put_u16_be(resp, 0);
-        put_u16_be(resp, 0);
-        resp.insert(resp.end(), question.begin(), question.end());
+        byte_writer writer(resp);
+        writer.write_be16(id)
+                .write_be16(flags)
+                .write_be16(1)
+                .write_be16(with_answer ? 1 : 0)
+                .write_be16(0)
+                .write_be16(0);
+        writer.write_bytes(question);
         if (with_answer) {
-            resp.push_back(0xC0);
-            resp.push_back(0x0C);
-            put_u16_be(resp, 1);
-            put_u16_be(resp, 1);
-            const uint32_t nttl = endian::host_to_network(ttl);
-            resp.insert(resp.end(), reinterpret_cast<const byte_t*>(&nttl), reinterpret_cast<const byte_t*>(&nttl) + 4);
-            put_u16_be(resp, 4);
             const auto parsed = ip_address::parse(ip);
             const auto* address_bytes =
                     reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
-            resp.insert(resp.end(), address_bytes, address_bytes + 4);
+            writer.write_u8(0xC0).write_u8(0x0C).write_be16(1).write_be16(1).write_be32(ttl).write_be16(4);
+            writer.write_bytes(address_bytes, 4);
         }
         return resp;
     }
@@ -260,8 +251,8 @@ namespace {
                 const auto question = extract_question(query);
                 const auto resp = make_dns_response(id, 0x8180, question, true, 60, "4.4.4.4");
                 byte_vector framed;
-                put_u16_be(framed, static_cast<uint16_t>(resp.size()));
-                framed.insert(framed.end(), resp.begin(), resp.end());
+                byte_writer writer(framed);
+                writer.write_be16(static_cast<uint16_t>(resp.size())).write_bytes(resp);
                 size_t sent = 0;
                 while (sent < framed.size() && steady_clock::now() < deadline) {
                     const auto n = client->send(memory_view<const char>{
@@ -1559,8 +1550,8 @@ TEST(DnsResolverIntegration, SyncTcpReusesSingleConnection) {
             const uint16_t id = endian::network_to_host(*reinterpret_cast<const uint16_t*>(query.data()));
             const auto response = make_dns_response(id, 0x8180, extract_question(query), true, 60, "4.4.4.4");
             byte_vector framed;
-            put_u16_be(framed, static_cast<uint16_t>(response.size()));
-            framed.insert(framed.end(), response.begin(), response.end());
+            byte_writer writer(framed);
+            writer.write_be16(static_cast<uint16_t>(response.size())).write_bytes(response);
             size_t sent = 0;
             while (sent < framed.size() && steady_clock::now() < deadline) {
                 const auto n = client->send(memory_view<const char>{reinterpret_cast<const char*>(framed.data() + sent),
@@ -1841,8 +1832,8 @@ TEST(DnsResolverIntegration, DotReusesTlsConnection) {
                 const uint16_t id = endian::network_to_host(*reinterpret_cast<const uint16_t*>(query.data()));
                 const auto response = make_dns_response(id, 0x8180, extract_question(query), true, 60, "9.9.9.8");
                 byte_vector framed;
-                put_u16_be(framed, static_cast<uint16_t>(response.size()));
-                framed.insert(framed.end(), response.begin(), response.end());
+                byte_writer writer(framed);
+                writer.write_be16(static_cast<uint16_t>(response.size())).write_bytes(response);
                 sock->send_all(memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
                 ++served;
             }
@@ -1903,8 +1894,8 @@ TEST(DnsResolverIntegration, AsyncDotQueryCompletes) {
             const uint16_t id = endian::network_to_host(*reinterpret_cast<const uint16_t*>(query.data()));
             const auto response = make_dns_response(id, 0x8180, extract_question(query), true, 60, "9.9.9.6");
             byte_vector framed;
-            put_u16_be(framed, static_cast<uint16_t>(response.size()));
-            framed.insert(framed.end(), response.begin(), response.end());
+            byte_writer writer(framed);
+            writer.write_be16(static_cast<uint16_t>(response.size())).write_bytes(response);
             sock->send_all(memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
         } catch (...) {
             // NOLINTNEXTLINE(bugprone-empty-catch)

@@ -185,6 +185,8 @@ public:
     using reverse_iterator = _NEFORCE reverse_iterator<iterator>;             ///< 反向迭代器类型
     using const_reverse_iterator = _NEFORCE reverse_iterator<const_iterator>; ///< 常量反向迭代器类型
     using allocator_type = Alloc;                                             ///< 分配器类型
+    using view_type = memory_view<T>;                                         ///< 视图类型
+    using const_view_type = memory_view<const T>;                             ///< 常量视图类型
 
 private:
     pointer start_ = nullptr;  ///< 指向分配内存的起始位置
@@ -696,7 +698,14 @@ public:
      * @brief 内存视图构造函数
      * @param view 内存视图
      */
-    NEFORCE_CONSTEXPR20 vector(memory_view<T> view) :
+    NEFORCE_CONSTEXPR20 vector(view_type view) :
+    vector(view.begin(), view.end()) {}
+
+    /**
+     * @brief 常量内存视图构造函数
+     * @param view 常量内存视图
+     */
+    NEFORCE_CONSTEXPR20 vector(const_view_type view) :
     vector(view.begin(), view.end()) {}
 
     /**
@@ -828,7 +837,15 @@ public:
      * @param view 内存视图
      * @param alloc 分配器
      */
-    NEFORCE_CONSTEXPR20 vector(memory_view<T> view, const allocator_type& alloc) :
+    NEFORCE_CONSTEXPR20 vector(view_type view, const allocator_type& alloc) :
+    vector(view.begin(), view.end(), alloc) {}
+
+    /**
+     * @brief 常量内存视图构造并指定分配器
+     * @param view 常量内存视图
+     * @param alloc 分配器
+     */
+    NEFORCE_CONSTEXPR20 vector(const_view_type view, const allocator_type& alloc) :
     vector(view.begin(), view.end(), alloc) {}
 
     /**
@@ -966,19 +983,19 @@ public:
      * @brief 获取底层数据的视图
      * @return 指向元素的视图
      */
-    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 memory_view<T> view() noexcept { return {start_, size()}; }
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 view_type view() noexcept { return {start_, size()}; }
 
     /**
      * @brief 获取底层数据的常量视图
      * @return 指向元素的常量视图
      */
-    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 memory_view<const T> view() const noexcept { return {start_, size()}; }
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 const_view_type view() const noexcept { return {start_, size()}; }
 
     /**
      * @brief 获取底层数据的视图
      * @return 指向元素的视图
      */
-    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 memory_view<T> view(const size_type off, size_type count = npos) noexcept {
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 view_type view(const size_type off, size_type count = npos) noexcept {
         count = _NEFORCE min(count, size() - off);
         return {start_ + off, count};
     }
@@ -987,8 +1004,8 @@ public:
      * @brief 获取底层数据的常量视图
      * @return 指向元素的常量视图
      */
-    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 memory_view<const T> view(const size_type off,
-                                                                    size_type count = npos) const noexcept {
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 const_view_type view(const size_type off,
+                                                               size_type count = npos) const noexcept {
         count = _NEFORCE min(count, size() - off);
         return {start_ + off, count};
     }
@@ -1243,6 +1260,24 @@ public:
     }
 
     /**
+     * @brief 内存视图赋值
+     * @param view 内存视图
+     */
+    NEFORCE_CONSTEXPR20 void assign(view_type view) { vector::assign(view.begin(), view.end()); }
+
+    /**
+     * @brief 常量内存视图赋值
+     * @param view 常量内存视图
+     */
+    NEFORCE_CONSTEXPR20 void assign(const_view_type view) { vector::assign(view.begin(), view.end()); }
+
+    /**
+     * @brief 向量赋值
+     * @param other 向量视图
+     */
+    NEFORCE_CONSTEXPR20 void assign(const vector& other) { vector::assign(other.begin(), other.end()); }
+
+    /**
      * @brief 在指定位置拷贝插入元素
      * @param position 插入位置
      * @param value 要插入的值
@@ -1316,6 +1351,33 @@ public:
      */
     NEFORCE_CONSTEXPR20 void insert(iterator position, std::initializer_list<value_type> ilist) {
         vector::insert(position, ilist.begin(), ilist.end());
+    }
+
+    /**
+     * @brief 内存视图插入
+     * @param position 插入位置
+     * @param view 内存视图
+     */
+    NEFORCE_CONSTEXPR20 void insert(iterator position, view_type view) {
+        vector::insert(position, view.begin(), view.end());
+    }
+
+    /**
+     * @brief 常量内存视图插入
+     * @param position 插入位置
+     * @param view 常量内存视图
+     */
+    NEFORCE_CONSTEXPR20 void insert(iterator position, const_view_type view) {
+        vector::insert(position, view.begin(), view.end());
+    }
+
+    /**
+     * @brief 向量插入
+     * @param position 插入位置
+     * @param other 向量
+     */
+    NEFORCE_CONSTEXPR20 void insert(iterator position, const vector& other) {
+        vector::insert(position, other.begin(), other.end());
     }
 
     /**

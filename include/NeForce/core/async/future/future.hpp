@@ -518,7 +518,7 @@ struct __future_base {
             }
             mr->shared_state = _NEFORCE move(self);
             mr->set();
-            mr.release();
+            static_cast<void>(mr.release());
         }
 
         /**

@@ -6,7 +6,7 @@
  * @brief SNI 证书管理器
  *
  * 支持为不同域名配置不同的 SSL 证书。
- * 在 TLS 握手时根据客户端 SNI hostname 自动选择合适的 SSL_CTX。
+ * 在 TLS 握手时根据客户端 SNI hostname 自动选择合适的 ssl_context。
  */
 
 #include "NeForce/core/container/flat_unordered_map.hpp"
@@ -22,8 +22,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * @class sni_manager
  * @brief SNI (Server Name Indication) 证书管理器
  *
- * 支持为不同域名配置不同的SSL证书。
- * 在TLS握手时根据客户端SNI hostname自动选择合适的SSL_CTX。
+ * 支持为不同域名配置不同的 SSL 证书。
+ * 在 TLS 握手时根据客户端 SNI hostname 自动选择合适的 ssl_context。
  *
  * 使用示例：
  * @code
@@ -32,8 +32,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * sni.add_host("api.example.com", ssl_context(cert2, key2));
  * sni.set_default_context(ssl_context(default_cert, default_key));
  *
- * // 在SSL握手回调中使用:
- * SSL_CTX* ctx = sni.select_context(servername);
+ * // 在 SSL 握手回调中使用:
+ * const ssl_context* ctx = sni.select_context(servername);
  * @endcode
  */
 class NEFORCE_API sni_manager {
@@ -66,9 +66,9 @@ public:
     void set_default_context(ssl_context ctx);
 
     /**
-     * @brief 根据 SNI hostname 选择 SSL_CTX
+     * @brief 根据 SNI hostname 选择 ssl_context
      * @param server_name 客户端发送的 SNI hostname
-     * @return 匹配的 SSL_CTX 指针，未找到返回默认上下文或 nullptr
+     * @return 匹配的 ssl_context 指针，未找到返回默认上下文或 nullptr
      *
      * 匹配规则：
      * 1. 精确匹配 hostname
@@ -76,6 +76,14 @@ public:
      * 3. 返回默认上下文
      */
     NEFORCE_NODISCARD void* select_ssl_ctx(const string& server_name) const;
+
+    /**
+     * @brief 根据 SNI hostname 选择上下文
+     * @param server_name 客户端发送的 SNI hostname
+     * @return 匹配的上下文指针，未匹配时返回默认上下文或 nullptr
+     * @note 仅匹配一级标签
+     */
+    NEFORCE_NODISCARD const ssl_context* select_context(const string& server_name) const;
 
     /**
      * @brief 检查是否有指定域名的证书
@@ -86,11 +94,6 @@ public:
      * @brief 获取配置的域名数量
      */
     NEFORCE_NODISCARD size_t host_count() const noexcept { return hosts_.size(); }
-
-    /**
-     * @brief SNI 回调函数
-     */
-    static int sni_callback(void* ssl, int* alert, void* arg);
 };
 
 /** @} */ // SSL/TLS

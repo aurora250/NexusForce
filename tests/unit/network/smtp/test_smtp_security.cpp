@@ -1,14 +1,13 @@
 #include <NeForce/core/container/map.hpp>
+#include <NeForce/core/crypto/key.hpp>
+#include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/file/file.hpp>
 #include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/network/smtp/smtp_security.hpp>
 #include <gtest/gtest.h>
-#include <openssl/bio.h>
-#include <openssl/evp.h>
-#include <openssl/pem.h>
-#include <openssl/rsa.h>
-#include <openssl/x509.h>
+#include "../../../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;
@@ -100,66 +99,25 @@ namespace {
 
     string encode_base64(const byte_vector& data) { return base64::encode(const_byte_view{data.data(), data.size()}); }
 
-    struct rsa_key {
-        EVP_PKEY* key{nullptr};
-
-        ~rsa_key() {
-            if (key != nullptr) {
-                EVP_PKEY_free(key);
-            }
+    byte_vector load_fixture(const string_view name) {
+        optional<byte_vector> data = fixture_bytes(name);
+        if (!data) {
+            return byte_vector();
         }
-    };
-
-    bool generate_rsa_key(rsa_key& holder) {
-        EVP_PKEY_CTX* context = EVP_PKEY_CTX_new_from_name(nullptr, "RSA", nullptr);
-        if (context == nullptr) {
-            return false;
-        }
-        bool success = EVP_PKEY_keygen_init(context) == 1 && EVP_PKEY_CTX_set_rsa_keygen_bits(context, 2048) == 1 &&
-                       EVP_PKEY_keygen(context, &holder.key) == 1;
-        EVP_PKEY_CTX_free(context);
-        return success;
+        return move(*data);
     }
 
-    string public_key_record(EVP_PKEY* key) {
-        const int length = i2d_PUBKEY(key, nullptr);
-        if (length <= 0) {
-            return {};
+    string load_fixture_text(const string_view name) {
+        const byte_vector bytes = load_fixture(name);
+        if (bytes.empty()) {
+            return string();
         }
-        byte_vector der;
-        der.resize(static_cast<size_t>(length));
-        unsigned char* cursor = der.data();
-        if (i2d_PUBKEY(key, &cursor) != length) {
-            return {};
-        }
-        return "v=DKIM1; k=rsa; p=" + encode_base64(der);
+        return string(reinterpret_cast<const char*>(bytes.data()), bytes.size());
     }
 
-    byte_vector sign_data(EVP_PKEY* key, const string& data, const bool sha1) {
-        EVP_MD_CTX* context = EVP_MD_CTX_new();
-        if (context == nullptr) {
-            return {};
-        }
-        if (EVP_DigestSignInit(context, nullptr, sha1 ? EVP_sha1() : EVP_sha256(), nullptr, key) != 1) {
-            EVP_MD_CTX_free(context);
-            return {};
-        }
-        size_t length = 0;
-        if (EVP_DigestSign(context, nullptr, &length, reinterpret_cast<const unsigned char*>(data.data()),
-                           data.size()) != 1) {
-            EVP_MD_CTX_free(context);
-            return {};
-        }
-        byte_vector signature;
-        signature.resize(length);
-        if (EVP_DigestSign(context, signature.data(), &length, reinterpret_cast<const unsigned char*>(data.data()),
-                           data.size()) != 1) {
-            EVP_MD_CTX_free(context);
-            return {};
-        }
-        EVP_MD_CTX_free(context);
-        signature.resize(length);
-        return signature;
+    string public_key_record() {
+        const byte_vector spki = load_fixture("smtp_dkim/rsa-2048-spki.der");
+        return "v=DKIM1; k=rsa; p=" + encode_base64(spki);
     }
 
     struct signed_message {
@@ -187,8 +145,9 @@ namespace {
         return lines;
     }
 
-    signed_message make_signed_message(EVP_PKEY* key, const string& domain, const string& selector, const string& body,
-                                       const bool relaxed, const bool sha1, const bool include_length) {
+    signed_message make_signed_message(const string& case_name, const string& domain, const string& selector,
+                                       const string& body, const bool relaxed, const bool sha1,
+                                       const bool include_length) {
         const vector<string> names = signed_header_names();
         const vector<string> lines = signed_header_lines();
         const string canonicalization = relaxed ? "relaxed/relaxed" : "simple/simple";
@@ -213,7 +172,11 @@ namespace {
         canonical_signature = canonical_signature.substr(0, canonical_signature.size() - 2);
         header_data += canonical_signature;
 
-        const byte_vector signature = sign_data(key, header_data, sha1);
+        const string reference_name = string("smtp_dkim/") + case_name + (sha1 ? ".sha1" : "");
+        const string reference_header = load_fixture_text((reference_name + ".signed.bin").view());
+        EXPECT_EQ(header_data, reference_header);
+
+        const byte_vector signature = load_fixture((reference_name + ".sig.bin").view());
         signed_message result;
         result.signature_header = "DKIM-Signature: " + signature_value + encode_base64(signature);
         result.message = result.signature_header + "\r\n";
@@ -297,57 +260,10 @@ namespace {
                "Hello, this is a normal message.\r\n";
     }
 
-    bool generate_ed25519_key(rsa_key& holder) {
-        EVP_PKEY_CTX* context = EVP_PKEY_CTX_new_from_name(nullptr, "ED25519", nullptr);
-        if (context == nullptr) {
-            return false;
-        }
-        const bool success = EVP_PKEY_keygen_init(context) == 1 && EVP_PKEY_keygen(context, &holder.key) == 1;
-        EVP_PKEY_CTX_free(context);
-        return success;
-    }
-
-    string export_private_key_pem(EVP_PKEY* key) {
-        BIO* bio = BIO_new(BIO_s_mem());
-        if (bio == nullptr) {
-            return {};
-        }
-        if (PEM_write_bio_PrivateKey(bio, key, nullptr, nullptr, 0, nullptr, nullptr) != 1) {
-            BIO_free(bio);
-            return {};
-        }
-        BUF_MEM* buffer = nullptr;
-        BIO_get_mem_ptr(bio, &buffer);
-        string pem;
-        if (buffer != nullptr) {
-            pem = string(buffer->data, buffer->length);
-        }
-        BIO_free(bio);
-        return pem;
-    }
-
-    string ed25519_public_record(EVP_PKEY* key, const bool der) {
-        if (der) {
-            const int length = i2d_PUBKEY(key, nullptr);
-            if (length <= 0) {
-                return {};
-            }
-            byte_vector encoded;
-            encoded.resize(static_cast<size_t>(length));
-            unsigned char* cursor = encoded.data();
-            if (i2d_PUBKEY(key, &cursor) != length) {
-                return {};
-            }
-            return "v=DKIM1; k=ed25519; p=" + encode_base64(encoded);
-        }
-        byte_vector raw;
-        raw.resize(32);
-        size_t length = raw.size();
-        if (EVP_PKEY_get_raw_public_key(key, raw.data(), &length) != 1) {
-            return {};
-        }
-        raw.resize(length);
-        return "v=DKIM1; k=ed25519; p=" + encode_base64(raw);
+    string ed25519_public_record(const bool der) {
+        const byte_vector key =
+                der ? load_fixture("smtp_dkim/ed25519-spki.der") : load_fixture("smtp_dkim/ed25519-public-raw.bin");
+        return "v=DKIM1; k=ed25519; p=" + encode_base64(key);
     }
 
     string plain_message(const string& body) {
@@ -455,34 +371,30 @@ TEST(SmtpSecuritySpf, MultipleRecordsAndLookupLimit) {
 }
 
 TEST(SmtpSecurityDkim, PassRelaxedAndSimple) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("sel._domainkey.example.com", public_key_record(key.key));
+    store.txt("sel._domainkey.example.com", public_key_record());
 
     const signed_message relaxed =
-            make_signed_message(key.key, "example.com", "sel", "Hello world\r\n", true, false, false);
+            make_signed_message("relaxed-hello", "example.com", "sel", "Hello world\r\n", true, true, false);
     const dkim_result relaxed_result = dkim_verifier(resolver, dkim_provider(store)).verify(relaxed.message.view());
     EXPECT_EQ(relaxed_result.status, dkim_status::pass);
     EXPECT_EQ(relaxed_result.domain, "example.com");
     EXPECT_EQ(relaxed_result.selector, "sel");
 
     const signed_message simple =
-            make_signed_message(key.key, "example.com", "sel", "Hello world\r\n", false, false, false);
+            make_signed_message("simple-hello", "example.com", "sel", "Hello world\r\n", false, false, false);
     const dkim_result simple_result = dkim_verifier(resolver, dkim_provider(store)).verify(simple.message.view());
     EXPECT_EQ(simple_result.status, dkim_status::pass);
 }
 
 TEST(SmtpSecurityDkim, TamperedBodyFails) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("sel._domainkey.example.com", public_key_record(key.key));
+    store.txt("sel._domainkey.example.com", public_key_record());
 
     signed_message signed_mail =
-            make_signed_message(key.key, "example.com", "sel", "Hello world\r\n", true, false, false);
+            make_signed_message("relaxed-hello", "example.com", "sel", "Hello world\r\n", true, false, false);
     signed_mail.message += "Tampered line\r\n";
 
     const dkim_result result = dkim_verifier(resolver, dkim_provider(store)).verify(signed_mail.message.view());
@@ -490,14 +402,12 @@ TEST(SmtpSecurityDkim, TamperedBodyFails) {
 }
 
 TEST(SmtpSecurityDkim, TamperedHeaderFails) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("sel._domainkey.example.com", public_key_record(key.key));
+    store.txt("sel._domainkey.example.com", public_key_record());
 
     signed_message signed_mail =
-            make_signed_message(key.key, "example.com", "sel", "Hello world\r\n", true, false, false);
+            make_signed_message("relaxed-hello", "example.com", "sel", "Hello world\r\n", true, false, false);
     const size_t position = signed_mail.message.find("Subject: Quarterly report");
     ASSERT_NE(position, string::npos);
     signed_mail.message = signed_mail.message.substr(0, position) + "Subject: Different subject" +
@@ -515,14 +425,12 @@ TEST(SmtpSecurityDkim, NoSignatureIsNone) {
 }
 
 TEST(SmtpSecurityDkim, MultipleSignaturesAnyPass) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("sel._domainkey.example.com", public_key_record(key.key));
+    store.txt("sel._domainkey.example.com", public_key_record());
 
     const signed_message valid =
-            make_signed_message(key.key, "example.com", "sel", "Hello world\r\n", true, false, false);
+            make_signed_message("relaxed-hello", "example.com", "sel", "Hello world\r\n", true, false, false);
     string broken_header = valid.signature_header;
     const size_t b_position = broken_header.find("b=");
     ASSERT_NE(b_position, string::npos);
@@ -535,14 +443,12 @@ TEST(SmtpSecurityDkim, MultipleSignaturesAnyPass) {
 }
 
 TEST(SmtpSecurityDkim, BodyLengthIsHonored) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("sel._domainkey.example.com", public_key_record(key.key));
+    store.txt("sel._domainkey.example.com", public_key_record());
 
     signed_message signed_mail =
-            make_signed_message(key.key, "example.com", "sel", "Signed body\r\n", true, false, true);
+            make_signed_message("relaxed-length", "example.com", "sel", "Signed body\r\n", true, false, true);
     signed_mail.message += "Appended trailer\r\n";
     EXPECT_EQ(dkim_verifier(resolver, dkim_provider(store)).verify(signed_mail.message.view()).status,
               dkim_status::pass);
@@ -769,13 +675,11 @@ TEST(SmtpSecuritySpf, VoidLookupLimit) {
 }
 
 TEST(SmtpSecurityDkim, SignerRsaRoundTrip) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+    store.txt("rsa._domainkey.example.com", public_key_record());
 
-    const string pem = export_private_key_pem(key.key);
+    const string pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
     ASSERT_FALSE(pem.empty());
     dkim_signer signer(pem.view());
     EXPECT_EQ(signer.algorithm(), "rsa-sha256");
@@ -795,13 +699,11 @@ TEST(SmtpSecurityDkim, SignerRsaRoundTrip) {
 }
 
 TEST(SmtpSecurityDkim, SignerEd25519RoundTrip) {
-    rsa_key key;
-    ASSERT_TRUE(generate_ed25519_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("ed._domainkey.example.com", ed25519_public_record(key.key, false));
+    store.txt("ed._domainkey.example.com", ed25519_public_record(false));
 
-    const string pem = export_private_key_pem(key.key);
+    const string pem = load_fixture_text("smtp_dkim/ed25519-private.pkcs8.txt");
     ASSERT_FALSE(pem.empty());
     dkim_signer signer(pem.view());
     EXPECT_EQ(signer.algorithm(), "ed25519-sha256");
@@ -817,13 +719,11 @@ TEST(SmtpSecurityDkim, SignerEd25519RoundTrip) {
 }
 
 TEST(SmtpSecurityDkim, SignerEd25519DerPublicKey) {
-    rsa_key key;
-    ASSERT_TRUE(generate_ed25519_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("ed._domainkey.example.com", ed25519_public_record(key.key, true));
+    store.txt("ed._domainkey.example.com", ed25519_public_record(true));
 
-    const string pem = export_private_key_pem(key.key);
+    const string pem = load_fixture_text("smtp_dkim/ed25519-private.pkcs8.txt");
     ASSERT_FALSE(pem.empty());
     dkim_signer signer(pem.view());
     const string message =
@@ -832,13 +732,13 @@ TEST(SmtpSecurityDkim, SignerEd25519DerPublicKey) {
 }
 
 TEST(SmtpSecurityDkim, SignerTamperedBodyFails) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+    store.txt("rsa._domainkey.example.com", public_key_record());
 
-    dkim_signer signer(export_private_key_pem(key.key).view());
+    const string pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
+    ASSERT_FALSE(pem.empty());
+    dkim_signer signer(pem.view());
     string message =
             sign_message(signer, plain_message("Hello world\r\n"), make_signing_options("example.com", "rsa", true));
     message += "Tampered line\r\n";
@@ -846,13 +746,13 @@ TEST(SmtpSecurityDkim, SignerTamperedBodyFails) {
 }
 
 TEST(SmtpSecurityDkim, SignerHeaderListControlsCoverage) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+    store.txt("rsa._domainkey.example.com", public_key_record());
 
-    dkim_signer signer(export_private_key_pem(key.key).view());
+    const string pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
+    ASSERT_FALSE(pem.empty());
+    dkim_signer signer(pem.view());
     dkim_signing_options options = make_signing_options("example.com", "rsa", true);
     options.signed_headers.push_back("From");
     options.signed_headers.push_back("Subject");
@@ -873,13 +773,13 @@ TEST(SmtpSecurityDkim, SignerHeaderListControlsCoverage) {
 }
 
 TEST(SmtpSecurityDkim, SignerBodyLength) {
-    rsa_key key;
-    ASSERT_TRUE(generate_rsa_key(key));
     dns_resolver resolver;
     record_store store;
-    store.txt("rsa._domainkey.example.com", public_key_record(key.key));
+    store.txt("rsa._domainkey.example.com", public_key_record());
 
-    dkim_signer signer(export_private_key_pem(key.key).view());
+    const string pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
+    ASSERT_FALSE(pem.empty());
+    dkim_signer signer(pem.view());
     const string body = "Signed body\r\n";
     dkim_signing_options options = make_signing_options("example.com", "rsa", true);
     options.body_length = static_cast<uint64_t>(body.size());
@@ -889,17 +789,17 @@ TEST(SmtpSecurityDkim, SignerBodyLength) {
 }
 
 TEST(SmtpSecurityDkim, MultipleSignaturesRsaAndEd25519) {
-    rsa_key rsa;
-    ASSERT_TRUE(generate_rsa_key(rsa));
-    rsa_key ed;
-    ASSERT_TRUE(generate_ed25519_key(ed));
     dns_resolver resolver;
     record_store store;
-    store.txt("rsa._domainkey.example.com", public_key_record(rsa.key));
-    store.txt("ed._domainkey.example.com", ed25519_public_record(ed.key, false));
+    store.txt("rsa._domainkey.example.com", public_key_record());
+    store.txt("ed._domainkey.example.com", ed25519_public_record(false));
 
-    dkim_signer rsa_signer(export_private_key_pem(rsa.key).view());
-    dkim_signer ed_signer(export_private_key_pem(ed.key).view());
+    const string rsa_pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
+    const string ed_pem = load_fixture_text("smtp_dkim/ed25519-private.pkcs8.txt");
+    ASSERT_FALSE(rsa_pem.empty());
+    ASSERT_FALSE(ed_pem.empty());
+    dkim_signer rsa_signer(rsa_pem.view());
+    dkim_signer ed_signer(ed_pem.view());
     string message = sign_message(rsa_signer, plain_message("Multi signature\r\n"),
                                   make_signing_options("example.com", "rsa", true));
     message = sign_message(ed_signer, message, make_signing_options("example.com", "ed", true));
@@ -909,6 +809,60 @@ TEST(SmtpSecurityDkim, MultipleSignaturesRsaAndEd25519) {
 
     message += "Tampered\r\n";
     EXPECT_EQ(verifier.verify(message.view()).status, dkim_status::fail);
+}
+
+TEST(SmtpSecurityDkim, FixtureKeysMatchPublicRecords) {
+    const string rsa_pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
+    ASSERT_FALSE(rsa_pem.empty());
+    const optional<pem_block> rsa_block = pem_decode(rsa_pem.view());
+    ASSERT_TRUE(rsa_block.has_value());
+    const optional<private_key> rsa_private = private_key::parse({rsa_block->der.data(), rsa_block->der.size()});
+    ASSERT_TRUE(rsa_private.has_value());
+    EXPECT_EQ(rsa_private->type(), public_key::algorithm::rsa);
+
+    const string signed_data = load_fixture_text("smtp_dkim/relaxed-hello.signed.bin");
+    const byte_vector signature = load_fixture("smtp_dkim/relaxed-hello.sig.bin");
+    ASSERT_FALSE(signed_data.empty());
+    ASSERT_FALSE(signature.empty());
+    const const_byte_view message{reinterpret_cast<const byte_t*>(signed_data.data()), signed_data.size()};
+
+    const public_key derived = rsa_private->corresponding_public_key();
+    ASSERT_TRUE(derived.is_valid());
+    EXPECT_TRUE(derived.verify(signature_algorithm::rsa_pkcs1_sha256, message, signature.view()));
+
+    const byte_vector spki = load_fixture("smtp_dkim/rsa-2048-spki.der");
+    const optional<public_key> parsed = public_key::parse(spki.view());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->type(), public_key::algorithm::rsa);
+    EXPECT_TRUE(parsed->verify(signature_algorithm::rsa_pkcs1_sha256, message, signature.view()));
+
+    const string ed_pem = load_fixture_text("smtp_dkim/ed25519-private.pkcs8.txt");
+    ASSERT_FALSE(ed_pem.empty());
+    const optional<private_key> ed_key = private_key::parse_pem(ed_pem.view());
+    ASSERT_TRUE(ed_key.has_value());
+    EXPECT_EQ(ed_key->type(), public_key::algorithm::ed25519);
+    const public_key ed_derived = ed_key->corresponding_public_key();
+    ASSERT_TRUE(ed_derived.is_valid());
+
+    const byte_vector raw = load_fixture("smtp_dkim/ed25519-public-raw.bin");
+    ASSERT_EQ(raw.size(), static_cast<size_t>(32));
+    ed25519_public_key raw_key{};
+    for (size_t i = 0; i < raw.size(); ++i) {
+        raw_key[i] = raw[i];
+    }
+    const byte_vector digest = digest_bytes(signed_data, false);
+    const byte_vector ed_signature = ed_key->sign(signature_algorithm::ed25519, digest.view());
+    EXPECT_TRUE(ed_derived.verify(signature_algorithm::ed25519, digest.view(), ed_signature.view()));
+
+    const optional<public_key> raw_parsed = public_key::from_ed25519(raw_key);
+    ASSERT_TRUE(raw_parsed.has_value());
+    EXPECT_TRUE(raw_parsed->verify(signature_algorithm::ed25519, digest.view(), ed_signature.view()));
+
+    const byte_vector ed_spki = load_fixture("smtp_dkim/ed25519-spki.der");
+    const optional<public_key> ed_parsed = public_key::parse(ed_spki.view());
+    ASSERT_TRUE(ed_parsed.has_value());
+    EXPECT_EQ(ed_parsed->type(), public_key::algorithm::ed25519);
+    EXPECT_TRUE(ed_parsed->verify(signature_algorithm::ed25519, digest.view(), ed_signature.view()));
 }
 
 TEST(SmtpSecurityDkim, SignerRejectsInvalidKey) {

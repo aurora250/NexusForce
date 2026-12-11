@@ -152,7 +152,7 @@ public:
      *
      * 分配n个T类型元素的内存，并记录当前调用栈。
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_ALLOC_OPTIMIZE pointer allocate(const size_type n) {
+    NEFORCE_LEAK_NODISCARD NEFORCE_ALLOC_OPTIMIZE pointer allocate(const size_type n) {
         pointer ptr = traces_.get_base().allocate(n);
         if (ptr != nullptr) {
             try {
@@ -171,7 +171,7 @@ public:
      *
      * 分配一个T类型元素的内存，并记录当前调用栈。
      */
-    NEFORCE_ALLOC_NODISCARD NEFORCE_ALLOC_OPTIMIZE pointer allocate() { return this->allocate(1); }
+    NEFORCE_LEAK_NODISCARD NEFORCE_ALLOC_OPTIMIZE pointer allocate() { return this->allocate(1); }
 
     /**
      * @brief 释放内存

@@ -102,3 +102,73 @@ TEST(BigintTest, ConditionalAssign) {
     target.conditional_assign(bigint(2), true);
     EXPECT_EQ(target.compare(bigint(2)), 0);
 }
+
+TEST(BigintTest, ClearResetsAndAllowsReuse) {
+    bigint value(0x123456789ULL);
+    value.clear();
+    EXPECT_TRUE(value.is_zero());
+    EXPECT_EQ(value.bit_length(), 0u);
+    value = bigint(0xABCDEFULL);
+    EXPECT_FALSE(value.is_zero());
+    EXPECT_EQ(to_hex(value.to_bytes()), "abcdef");
+}
+
+TEST(BigintTest, FixedWidthShapeConsistency) {
+    const bigint modulus = big("1fffffffffffffff");
+    const bigint base(3);
+    const uint64_t exponents[] = {0, 1, 2, 3, 0x0F0F0F0F0F0F0F0FULL, 0x8000000000000001ULL, 0xFFFFFFFFFFFFFFFFULL};
+    for (const uint64_t exponent_value: exponents) {
+        bigint expected(1);
+        bigint power = base.mod(modulus);
+        uint64_t remaining = exponent_value;
+        while (remaining != 0) {
+            if ((remaining & 1U) != 0) {
+                expected = expected.mod_mul(power, modulus);
+            }
+            power = power.mod_mul(power, modulus);
+            remaining >>= 1;
+        }
+        EXPECT_EQ(base.mod_exp(bigint(exponent_value), modulus).compare(expected), 0) << "exponent=" << exponent_value;
+    }
+    for (const size_t shift: {size_t(0), size_t(1), size_t(31), size_t(32), size_t(63), size_t(64), size_t(127),
+                              size_t(128), size_t(255)}) {
+        const bigint value = bigint(0x1234567).shl(shift);
+        EXPECT_EQ(value.bit_length(), bigint(0x1234567).bit_length() + shift);
+        EXPECT_EQ(value.to_bytes(64).size(), 64u);
+        EXPECT_EQ(bigint::from_bytes(value.to_bytes(64).view()).compare(value), 0);
+    }
+    const bigint shapes[] = {bigint(0), bigint(1), bigint(0xFFFFFFFFULL), bigint(1).shl(33), bigint(1).shl(100)};
+    for (const bigint& candidate: shapes) {
+        for (const bool choose: {false, true}) {
+            bigint target(7);
+            target.conditional_assign(candidate, choose);
+            EXPECT_EQ(target.compare(choose ? candidate : bigint(7)), 0);
+        }
+    }
+    EXPECT_TRUE(bigint(0).is_zero());
+    EXPECT_FALSE(bigint(0).is_odd());
+    EXPECT_TRUE(bigint(3).is_odd());
+    EXPECT_EQ(bigint(0).bit_length(), 0u);
+    EXPECT_EQ(bigint(1).bit_length(), 1u);
+    EXPECT_EQ(bigint(1).shl(64).bit_length(), 65u);
+    EXPECT_EQ(bigint(1).shl(64).compare(bigint(1)), 1);
+    EXPECT_EQ(bigint(1).compare(bigint(1).shl(64)), -1);
+    EXPECT_EQ(bigint(1).shl(64).bit(64) ? 1 : 0, 1);
+    EXPECT_EQ(bigint(1).shl(64).bit(63) ? 1 : 0, 0);
+}
+
+TEST(BigintTest, InverseEvenAndOddModuli) {
+    const bigint five(5);
+    const optional<bigint> inverse_six = five.mod_inverse(bigint(6));
+    ASSERT_TRUE(inverse_six.has_value());
+    EXPECT_EQ(inverse_six->compare(bigint(5)), 0);
+    EXPECT_FALSE(bigint(3).mod_inverse(bigint(6)).has_value());
+    const optional<bigint> inverse_ten = bigint(7).mod_inverse(bigint(10));
+    ASSERT_TRUE(inverse_ten.has_value());
+    EXPECT_EQ(inverse_ten->compare(bigint(3)), 0);
+    const optional<bigint> inverse_odd = bigint(3).mod_inverse(bigint(11));
+    ASSERT_TRUE(inverse_odd.has_value());
+    EXPECT_EQ(inverse_odd->compare(bigint(4)), 0);
+    const bigint wide = bigint(1).shl(300).add(bigint(7));
+    EXPECT_EQ(wide.mod(bigint(3)).compare(bigint(2)), 0);
+}

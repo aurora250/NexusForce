@@ -1,23 +1,14 @@
+#include "../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
-#include <helper/http.hpp>
-using namespace test;
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::read_request_head;
 
 namespace {
-    string read_request_head(tcp_socket& sock) {
-        string request;
-        vector<char> buffer(512);
-        while (request.find("\r\n\r\n") == string::npos) {
-            const ssize_t n = sock.receive(memory_view<char>(buffer.data(), buffer.size()));
-            if (n <= 0) {
-                break;
-            }
-            request.append(buffer.data(), static_cast<size_t>(n));
-        }
-        return request;
+    void raw_send(tcp_socket& sock, const string_view data) {
+        sock.send_all(memory_view<const char>(data.data(), data.size()));
     }
 
     class loopback_http_server {

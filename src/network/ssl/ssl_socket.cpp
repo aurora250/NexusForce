@@ -1,6 +1,4 @@
 #include <NeForce/network/ssl/ssl_socket.hpp>
-#include <openssl/ssl.h>
-#include <openssl/x509.h>
 NEFORCE_BEGIN_NAMESPACE__
 
 ssl_socket::ssl_socket() = default;
@@ -27,6 +25,8 @@ bool ssl_socket::close() noexcept {
 
 bool ssl_socket::is_ssl() const noexcept { return ssl_.has_value(); }
 
+bool ssl_socket::is_dtls() const noexcept { return ssl_.has_value() && ssl_->is_dtls(); }
+
 void ssl_socket::prepare_server_ssl(const ssl_context& ctx) {
     if (!is_open()) {
         NEFORCE_THROW_EXCEPTION(value_exception("Socket is not open"));
@@ -37,7 +37,6 @@ void ssl_socket::prepare_server_ssl(const ssl_context& ctx) {
 
     ssl_.emplace(ctx);
     ssl_->set_fd(native_handle());
-    ::SSL_set_accept_state(static_cast<::SSL*>(ssl_->native_handle()));
 }
 
 void ssl_socket::prepare_client_ssl(const ssl_context& ctx, const string& hostname) {
@@ -53,7 +52,6 @@ void ssl_socket::prepare_client_ssl(const ssl_context& ctx, const string& hostna
     if (!hostname.empty()) {
         ssl_->set_sni_hostname(hostname);
     }
-    ::SSL_set_connect_state(static_cast<::SSL*>(ssl_->native_handle()));
 }
 
 void ssl_socket::init_server_ssl(const ssl_context& ctx) {
@@ -98,8 +96,8 @@ string ssl_socket::peer_certificate_info() const {
 
     string result;
 
-    const string subject = cert.subject_name();
-    const string issuer = cert.issuer_name();
+    const string subject = cert.subject().to_string();
+    const string issuer = cert.issuer().to_string();
 
     if (!subject.empty()) {
         result = "Subject: " + move(subject) + "\n";
@@ -122,11 +120,7 @@ void ssl_socket::drain_session_tickets() {
     if (!ssl_ || !ssl_->is_valid()) {
         return;
     }
-    char discard = 0;
-    const bool was_nonblocking = is_nonblocking();
-    set_nonblocking(true);
-    static_cast<void>(ssl_->read(&discard, 1));
-    set_nonblocking(was_nonblocking);
+    ssl_->poll_session_tickets();
 }
 
 ssl_stream& ssl_socket::get_ssl_stream() {
@@ -153,9 +147,7 @@ ssize_t ssl_socket::send(memory_view<const char> data, const int flags) {
     return tcp_socket::send(data, flags);
 }
 
-bool ssl_socket::read_would_block() const noexcept {
-    return ssl_.has_value() && ssl_->last_error() == "SSL_read would block";
-}
+bool ssl_socket::read_would_block() const noexcept { return false; }
 
 bool ssl_socket::session_reused() const noexcept { return ssl_.has_value() && ssl_->session_reused(); }
 

@@ -265,6 +265,7 @@ TEST(Base64Test, DecodeUrlInvalidLengthAutoPadding) {
 
 TEST(Base64Test, DecodeUrlInvalidCharacterThrows) {
     EXPECT_THROW(base64::decode_url("TQ#"), value_exception);
+    EXPECT_THROW(base64::decode_url("+//+"), value_exception);
     EXPECT_THROW(base64::decode_url("T$@"), value_exception);
 }
 

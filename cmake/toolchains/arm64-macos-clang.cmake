@@ -149,7 +149,6 @@ endforeach()
 # only configs/libraries from this prefix and the SDK may satisfy find_package.
 if(NEXUSFORCE_MACOS_DEPS)
     list(APPEND CMAKE_PREFIX_PATH "${NEXUSFORCE_MACOS_DEPS}")
-    set(OPENSSL_ROOT_DIR "${NEXUSFORCE_MACOS_DEPS}" CACHE PATH "target OpenSSL prefix")
 endif()
 
 set(CMAKE_FIND_ROOT_PATH "${NEXUSFORCE_MACOS_DEPS}" "${NEXUSFORCE_MACOS_SDK}")

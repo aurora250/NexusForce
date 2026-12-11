@@ -62,13 +62,15 @@ class NEFORCE_API quic_udp_client {
 public:
     /**
      * @brief 建立 QUIC + TLS 1.3 连接
-     * @param host 服务端地址
+     * @param host 服务端地址，同时用于证书主机名校验
      * @param port 服务端端口
-     * @param verify_peer 是否校验证书签名
+     * @param verify_peer 是否校验证书链与主机名
      * @param timeout 超时
      * @return 传输对象，失败返回空
+     *
+     * 开启校验时使用系统根证书作为信任库，自签名或私有 CA 签发的服务端会在握手阶段失败。
      */
-    static shared_ptr<quic_udp_transport> connect(const string& host, uint16_t port, bool verify_peer = false,
+    static shared_ptr<quic_udp_transport> connect(const string& host, uint16_t port, bool verify_peer = true,
                                                   milliseconds timeout = milliseconds(5000));
 };
 

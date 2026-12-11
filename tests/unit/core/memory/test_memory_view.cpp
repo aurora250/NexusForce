@@ -322,3 +322,24 @@ TEST(MemoryViewTest, ReverseRangeFor) {
     }
     EXPECT_EQ(reversed, (vector<int>{30, 20, 10}));
 }
+
+TEST(MemoryViewConstantTimeEqual, ComparesViews) {
+    const byte_vector lhs = {1, 2, 3, 4};
+    const byte_vector rhs = {1, 2, 3, 4};
+    const byte_vector other = {1, 2, 3, 5};
+    EXPECT_TRUE(constant_time_equal(lhs.view(), rhs.view()));
+    EXPECT_FALSE(constant_time_equal(lhs.view(), other.view()));
+    EXPECT_FALSE(constant_time_equal(lhs.view(), lhs.view().first(3)));
+    EXPECT_TRUE(constant_time_equal(const_byte_view(), const_byte_view()));
+}
+
+TEST(MemoryViewConstantTimeEqual, DetectsEveryDifferingPosition) {
+    byte_vector lhs(16, 0x11);
+    byte_vector rhs(16, 0x11);
+    EXPECT_TRUE(constant_time_equal(lhs.view(), rhs.view()));
+    for (size_t index = 0; index < rhs.size(); ++index) {
+        rhs[index] = 0x22;
+        EXPECT_FALSE(constant_time_equal(lhs.view(), rhs.view())) << index;
+        rhs[index] = 0x11;
+    }
+}

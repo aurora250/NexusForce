@@ -1,18 +1,11 @@
+#include "../../../../helper/bytes.hpp"
 #include <NeForce/network/http/websocket/websocket.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::bytes;
 
 namespace {
-    byte_vector bytes(const std::initializer_list<int> values) {
-        byte_vector out;
-        out.reserve(values.size());
-        for (const int value: values) {
-            out.push_back(static_cast<byte_t>(value));
-        }
-        return out;
-    }
-
     byte_vector client_frame(const websocket_opcode opcode, const string_view payload, const bool fin = true,
                              const bool rsv1 = false, const bool masked = true, const uint32_t mask_key = 0x01020304u) {
         byte_vector frame;

@@ -1,9 +1,9 @@
 #include <NeForce/network/http/filter/csrf_filter.hpp>
 #include <gtest/gtest.h>
-#include <helper/http.hpp>
-using namespace test;
+#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::make_request;
 
 class CsrfFilterTest : public ::testing::Test {
 protected:

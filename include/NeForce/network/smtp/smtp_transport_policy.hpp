@@ -24,8 +24,8 @@
 
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/container/map.hpp"
+#include "NeForce/core/crypto/x509.hpp"
 #include "NeForce/network/dns/dns_resolver.hpp"
-#include "NeForce/network/ssl/x509_certificate.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SMTP__
 
@@ -346,14 +346,14 @@ public:
     NEFORCE_NODISCARD dane_policy check(string_view host, uint16_t port, const byte_vector& certificate_der) const;
 
     /**
-     * @brief 使用 x509_certificate 校验目标主机的 TLSA 记录
+     * @brief 使用 X.509 证书校验目标主机的 TLSA 记录
      * @param host 目标 MX 主机名
      * @param port 目标端口
      * @param certificate 服务器证书
      * @return 校验结果
      */
     NEFORCE_NODISCARD dane_policy check_certificate(string_view host, uint16_t port,
-                                                    const x509_certificate& certificate) const;
+                                                    const x509_cert& certificate) const;
 
     /**
      * @brief 从 TLSA RDATA 解析记录

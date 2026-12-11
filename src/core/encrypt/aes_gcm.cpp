@@ -35,6 +35,10 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    constexpr uint64_t gcm_max_plaintext_bytes = (static_cast<uint64_t>(1) << 36) - 32;
+    constexpr uint64_t gcm_max_blocks = (static_cast<uint64_t>(1) << 32) - 2;
+    constexpr uint64_t gcm_max_invocations = static_cast<uint64_t>(1) << 32;
+
     constexpr byte_t aes_gcm_rcon[10] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36};
 
     NEFORCE_OPTIMIZE("O3") byte_t aes_gcm_gf_mult(byte_t a, byte_t b) noexcept {
@@ -212,7 +216,11 @@ namespace {
     }
 
     void aes_gcm_ctr_xor(byte_t* out, const byte_t* in, const size_t length, byte_t counter[16],
-                         const byte_t* round_keys, const uint32_t rounds) noexcept {
+                         const byte_t* round_keys, const uint32_t rounds) {
+        const uint64_t blocks = (static_cast<uint64_t>(length) + 15) / 16;
+        if (blocks > gcm_max_blocks) {
+            NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM message exceeds the maximum number of blocks"));
+        }
         size_t offset = 0;
         while (offset < length) {
             byte_t keystream[16];
@@ -487,13 +495,15 @@ aes_gcm::aes_gcm() noexcept :
 round_keys_{},
 rounds_(0),
 key_bytes_(0),
-valid_(false) {}
+valid_(false),
+invocations_(0) {}
 
 aes_gcm::aes_gcm(const aes_key_size size, const_byte_view key) :
 round_keys_{},
 rounds_(0),
 key_bytes_(0),
-valid_(false) {
+valid_(false),
+invocations_(0) {
     size_t expected_bytes = 0;
     uint32_t rounds = 0;
     switch (size) {
@@ -527,12 +537,14 @@ aes_gcm::aes_gcm(aes_gcm&& other) noexcept :
 round_keys_{},
 rounds_(0),
 key_bytes_(0),
-valid_(false) {
+valid_(false),
+invocations_(0) {
     if (other.valid_) {
         memory_copy(round_keys_, other.round_keys_, sizeof(round_keys_));
         rounds_ = other.rounds_;
         key_bytes_ = other.key_bytes_;
         valid_ = true;
+        invocations_ = other.invocations_;
     }
     memory_zero(other.round_keys_, sizeof(other.round_keys_));
     other.rounds_ = 0;
@@ -546,16 +558,19 @@ aes_gcm& aes_gcm::operator=(aes_gcm&& other) noexcept {
         rounds_ = 0;
         key_bytes_ = 0;
         valid_ = false;
+        invocations_ = 0;
         if (other.valid_) {
             memory_copy(round_keys_, other.round_keys_, sizeof(round_keys_));
             rounds_ = other.rounds_;
             key_bytes_ = other.key_bytes_;
             valid_ = true;
+            invocations_ = other.invocations_;
         }
         memory_zero(other.round_keys_, sizeof(other.round_keys_));
         other.rounds_ = 0;
         other.key_bytes_ = 0;
         other.valid_ = false;
+        other.invocations_ = 0;
     }
     return *this;
 }
@@ -580,6 +595,12 @@ byte_vector aes_gcm::encrypt(const_byte_view plaintext, const_byte_view nonce, c
     if (tag_length < 4 || tag_length > 16) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM tag length must be between 4 and 16 bytes"));
     }
+    if (static_cast<uint64_t>(plaintext.size()) > gcm_max_plaintext_bytes) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM plaintext exceeds the 2^36-32 byte limit"));
+    }
+    if (invocations_ >= gcm_max_invocations) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM key invocation limit reached"));
+    }
 
     byte_t h[16] = {};
     aes_gcm_encrypt_block(h, h, round_keys_, rounds_);
@@ -597,6 +618,7 @@ byte_vector aes_gcm::encrypt(const_byte_view plaintext, const_byte_view nonce, c
     aes_gcm_compute_tag(full_tag, h, aad, const_byte_view{ciphertext.data(), ciphertext.size()}, j0, round_keys_,
                         rounds_);
     memory_copy(tag, full_tag, tag_length);
+    ++invocations_;
     return ciphertext;
 }
 
@@ -610,6 +632,9 @@ byte_vector aes_gcm::decrypt(const_byte_view ciphertext, const_byte_view nonce, 
     }
     if (tag.size() < 4 || tag.size() > 16) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM tag length must be between 4 and 16 bytes"));
+    }
+    if (static_cast<uint64_t>(ciphertext.size()) > gcm_max_plaintext_bytes) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM ciphertext exceeds the 2^36-32 byte limit"));
     }
 
     byte_t h[16] = {};

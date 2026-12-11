@@ -1,6 +1,5 @@
 #include <NeForce/network/ssl/ssl_stream.hpp>
 #include <gtest/gtest.h>
-#include <openssl/ssl.h>
 using namespace neforce;
 
 class SslStreamTest : public ::testing::Test {
@@ -119,7 +118,7 @@ TEST_F(SslStreamTest, SetSniHostnameEmptyThrows) {
 TEST_F(SslStreamTest, GetPeerCertificateWithoutInitReturnsNull) {
     ssl_stream stream;
     auto cert = stream.peer_certificate();
-    EXPECT_EQ(cert.native_handle(), nullptr);
+    EXPECT_FALSE(cert.is_valid());
 }
 
 TEST_F(SslStreamTest, VerifyPeerWithoutInitReturnsFalse) {
@@ -151,10 +150,9 @@ TEST_F(SslStreamTest, NativeHandleOnValidStreamIsNotNull) {
 TEST_F(SslStreamTest, ReleaseReturnsHandleAndNullifies) {
     ssl_context ctx(ssl_method::tls_client);
     ssl_stream stream(ctx);
-    void* ssl = stream.release();
-    EXPECT_NE(ssl, nullptr);
+    void* state = stream.release();
+    EXPECT_NE(state, nullptr);
     EXPECT_FALSE(stream.is_valid());
-    ::SSL_free(static_cast<::SSL*>(ssl));
 }
 
 TEST_F(SslStreamTest, CloseIsSafeOnDefaultConstructed) {

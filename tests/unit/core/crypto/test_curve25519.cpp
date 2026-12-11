@@ -87,3 +87,10 @@ TEST(Ed25519Test, RejectsTamperedSignatureAndMessage) {
     signature[0] = byte_t(signature[0] ^ 0x01);
     EXPECT_FALSE(ed25519::verify(public_key, const_byte_view(message, 4), const_byte_view(signature.data(), 64)));
 }
+
+TEST(Ed25519Test, RejectsUninitializedSeed) {
+    const ed25519_private_key seed{};
+    EXPECT_FALSE(ed25519::is_valid_private_key(seed));
+    EXPECT_THROW(static_cast<void>(ed25519::public_from_private(seed)), value_exception);
+    EXPECT_THROW(static_cast<void>(ed25519::sign(seed, const_byte_view())), value_exception);
+}
