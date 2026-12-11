@@ -1,4 +1,5 @@
 #include "../../../../helper/bytes.hpp"
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
@@ -10,6 +11,7 @@ using namespace neforce;
 using neforce::test::text_bytes;
 using namespace neforce::http;
 using neforce::test::fixture_path;
+using neforce::test::read_text_file;
 using neforce::test::required_file;
 using neforce::test::resource_path;
 using neforce::test::vector_case;
@@ -19,11 +21,6 @@ namespace {
         vector<byte_t> out;
         out.assign(value.begin(), value.end());
         return out;
-    }
-
-    string read_text(const path& file_path) {
-        const neforce::file handle(file_path);
-        return handle.read();
     }
 
     string_view text_view(const byte_vector& value) {
@@ -72,8 +69,8 @@ namespace {
         if (!certificate.exists() || !key.exists()) {
             return false;
         }
-        fixture.certificate_pem = read_text(certificate);
-        fixture.private_key_pem = read_text(key);
+        fixture.certificate_pem = read_text_file(certificate);
+        fixture.private_key_pem = read_text_file(key);
         quic_tls13_config client_config;
         client_config.alpn = "h3";
         client_config.verify_peer = false;
@@ -305,7 +302,7 @@ TEST(QuicTlsVectorsTest, CertificateChainAndHostnameVerdicts) {
         SCOPED_TRACE(item.name.data());
         const x509_store store = [&item]() {
             x509_store value;
-            const string pem = read_text(fixture_path("quic/certs/" + item.raw("root")));
+            const string pem = read_text_file(fixture_path("quic/certs/" + item.raw("root")));
             const optional<x509_cert> root = x509_cert::parse_pem(pem.view());
             if (root.has_value()) {
                 value.add_certificate(*root);
@@ -317,7 +314,7 @@ TEST(QuicTlsVectorsTest, CertificateChainAndHostnameVerdicts) {
         while (!names.empty()) {
             const size_t comma = names.find(',');
             const string name = names.substr(0, comma);
-            const string pem = read_text(fixture_path("quic/certs/" + name));
+            const string pem = read_text_file(fixture_path("quic/certs/" + name));
             vector<byte_vector> parsed;
             ASSERT_TRUE(quic_certificate_chain_to_der(pem.view(), parsed)) << name.data();
             chain.insert(chain.end(), parsed.begin(), parsed.end());
@@ -343,13 +340,13 @@ TEST(QuicTlsVectorsTest, CertificateChainParsingRejectsGarbage) {
     EXPECT_TRUE(chain.empty());
     const string not_a_certificate = "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n";
     EXPECT_FALSE(quic_certificate_chain_to_der(not_a_certificate.view(), chain));
-    const string leaf_pem = read_text(fixture_path("quic/certs/good.crt.pem"));
+    const string leaf_pem = read_text_file(fixture_path("quic/certs/good.crt.pem"));
     ASSERT_TRUE(quic_certificate_chain_to_der(leaf_pem.view(), chain));
     ASSERT_EQ(chain.size(), 1u);
     byte_vector single;
     ASSERT_TRUE(quic_certificate_to_der(leaf_pem.view(), single));
     EXPECT_EQ(to_hex(single), to_hex(chain.front()));
-    const string doubled = leaf_pem + read_text(fixture_path("quic/certs/ca.crt.pem"));
+    const string doubled = leaf_pem + read_text_file(fixture_path("quic/certs/ca.crt.pem"));
     ASSERT_TRUE(quic_certificate_chain_to_der(doubled.view(), chain));
     EXPECT_EQ(chain.size(), 2u);
 }

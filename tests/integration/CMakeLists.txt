@@ -15,8 +15,6 @@ add_executable(NexusForceIntegrationTest
 
 target_link_libraries(NexusForceIntegrationTest PRIVATE NexusForce::NexusForce)
 
-find_package(OpenSSL REQUIRED)
-target_link_libraries(NexusForceIntegrationTest PRIVATE OpenSSL::SSL)
 nexusforce_compiler_options(NexusForceIntegrationTest)
 target_link_libraries(NexusForceIntegrationTest PRIVATE GTest::gtest)
 
@@ -28,7 +26,7 @@ add_executable(NexusForceHttpInteropTest
         main.cpp
         test_http_process.cpp
 )
-target_link_libraries(NexusForceHttpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+target_link_libraries(NexusForceHttpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest)
 nexusforce_compiler_options(NexusForceHttpInteropTest)
 add_test(NAME NexusForceHttpInteropTest COMMAND NexusForceHttpInteropTest)
 set_target_properties(NexusForceHttpInteropTest PROPERTIES FOLDER "tests")
@@ -37,7 +35,7 @@ add_executable(NexusForceFtpInteropTest
         main.cpp
         test_ftp_process.cpp
 )
-target_link_libraries(NexusForceFtpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+target_link_libraries(NexusForceFtpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest)
 nexusforce_compiler_options(NexusForceFtpInteropTest)
 add_test(NAME NexusForceFtpInteropTest COMMAND NexusForceFtpInteropTest)
 set_target_properties(NexusForceFtpInteropTest PROPERTIES FOLDER "tests")
@@ -46,7 +44,7 @@ add_executable(NexusForceFtpServerTest
         main.cpp
         test_ftp_server.cpp
 )
-target_link_libraries(NexusForceFtpServerTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+target_link_libraries(NexusForceFtpServerTest PRIVATE NexusForce::NexusForce GTest::gtest)
 nexusforce_compiler_options(NexusForceFtpServerTest)
 add_test(NAME NexusForceFtpServerTest COMMAND NexusForceFtpServerTest)
 set_target_properties(NexusForceFtpServerTest PROPERTIES FOLDER "tests")
@@ -55,7 +53,7 @@ add_executable(NexusForceFtpExternalTest
         main.cpp
         test_ftp_external.cpp
 )
-target_link_libraries(NexusForceFtpExternalTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+target_link_libraries(NexusForceFtpExternalTest PRIVATE NexusForce::NexusForce GTest::gtest)
 nexusforce_compiler_options(NexusForceFtpExternalTest)
 add_test(NAME NexusForceFtpExternalTest COMMAND NexusForceFtpExternalTest)
 set_target_properties(NexusForceFtpExternalTest PROPERTIES FOLDER "tests")
@@ -64,7 +62,7 @@ add_executable(NexusForceFtpAsyncTest
         main.cpp
         test_ftp_async.cpp
 )
-target_link_libraries(NexusForceFtpAsyncTest PRIVATE NexusForce::NexusForce GTest::gtest OpenSSL::SSL)
+target_link_libraries(NexusForceFtpAsyncTest PRIVATE NexusForce::NexusForce GTest::gtest)
 nexusforce_compiler_options(NexusForceFtpAsyncTest)
 add_test(NAME NexusForceFtpAsyncTest COMMAND NexusForceFtpAsyncTest)
 set_target_properties(NexusForceFtpAsyncTest PROPERTIES FOLDER "tests")

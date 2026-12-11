@@ -3,32 +3,15 @@
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http3/quic_tls13.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::read_text_file;
+using neforce::test::resolve_test_certificate;
 
 namespace {
-    string read_text_file(const path& file) {
-        const neforce::file f(file);
-        return f.read();
-    }
-
-    bool resolve_test_certificate(path& cert, path& key) {
-        path base = path::current_path();
-        for (int depth = 0; depth < 5; ++depth) {
-            const path cert_candidate = base / "tests/resource/test-server.crt";
-            const path key_candidate = base / "tests/resource/test-server.key";
-            if (cert_candidate.exists() && key_candidate.exists()) {
-                cert = cert_candidate;
-                key = key_candidate;
-                return true;
-            }
-            base = base.parent_path();
-        }
-        return false;
-    }
-
     bool split_messages(const byte_vector& flight, vector<byte_vector>& messages) {
         messages.clear();
         size_t offset = 0;

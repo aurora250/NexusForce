@@ -1,6 +1,8 @@
+#include "../../../helper/network_helpers.hpp"
 #include <NeForce/network/ftp/ftp_session.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::read_control_line;
 using namespace neforce::ftp;
 
 namespace {
@@ -20,24 +22,6 @@ namespace {
         EXPECT_TRUE(client.connect(ip_address::loopback(endpoint->port()), milliseconds{2000}));
         tcp_socket server = acceptor.accept();
         return {move(client), move(server)};
-    }
-
-    string read_control_line(tcp_socket& sock) {
-        string line;
-        char ch = 0;
-        while (true) {
-            const ssize_t received = sock.receive(memory_view<char>(&ch, 1));
-            if (received <= 0) {
-                return line;
-            }
-            if (ch == '\n') {
-                if (!line.empty() && line.back() == '\r') {
-                    line.pop_back();
-                }
-                return line;
-            }
-            line += ch;
-        }
     }
 } // namespace
 

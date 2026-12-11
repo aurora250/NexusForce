@@ -2,8 +2,11 @@
 #include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
+#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace http;
+using neforce::test::read_request_head;
+using neforce::test::resolve_test_certificate;
 
 namespace {
     constexpr auto test_max_message_size = 16_MB;
@@ -64,19 +67,6 @@ namespace {
 
     void raw_send(tcp_socket& sock, const byte_vector& data) {
         sock.send_all(memory_view<const char>(reinterpret_cast<const char*>(data.data()), data.size()));
-    }
-
-    string read_request_head(tcp_socket& sock) {
-        string request;
-        char buffer[512];
-        while (request.find("\r\n\r\n") == string::npos) {
-            const ssize_t received = sock.receive(memory_view<char>(buffer, sizeof(buffer)));
-            if (received <= 0) {
-                break;
-            }
-            request.append(buffer, static_cast<size_t>(received));
-        }
-        return request;
     }
 
     flat_unordered_map<string, string> parse_request_headers(const string& request) {
@@ -215,21 +205,6 @@ namespace {
             error = e.what();
             return false;
         }
-    }
-
-    bool resolve_test_certificate(path& cert, path& key) {
-        path base = path::current_path();
-        for (int depth = 0; depth < 5; ++depth) {
-            const path cert_candidate = base / "tests/resource/test-server.crt";
-            const path key_candidate = base / "tests/resource/test-server.key";
-            if (cert_candidate.exists() && key_candidate.exists()) {
-                cert = cert_candidate;
-                key = key_candidate;
-                return true;
-            }
-            base = base.parent_path();
-        }
-        return false;
     }
 } // namespace
 

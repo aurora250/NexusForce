@@ -1,43 +1,17 @@
-#include "../../../../helper/bytes.hpp"
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http3/qpack.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::bytes;
+using neforce::test::concat;
 using neforce::test::text_bytes;
 using namespace neforce::http;
 
 namespace {
-    byte_vector bytes(std::initializer_list<int> values) {
-        byte_vector output;
-        for (const int value: values) {
-            output.push_back(static_cast<byte_t>(value));
-        }
-        return output;
-    }
-
     void append_text(byte_vector& output, string_view text) {
         for (size_t i = 0; i < text.size(); ++i) {
             output.push_back(static_cast<byte_t>(text[i]));
         }
-    }
-
-    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector output = lhs;
-        for (const auto value: rhs) {
-            output.push_back(value);
-        }
-        return output;
-    }
-
-    bool same_bytes(const byte_vector& lhs, const byte_vector& rhs) {
-        if (lhs.size() != rhs.size()) {
-            return false;
-        }
-        for (size_t i = 0; i < lhs.size(); ++i) {
-            if (lhs[i] != rhs[i]) {
-                return false;
-            }
-        }
-        return true;
     }
 
     qpack_field make_field(const char* name, const char* value, bool never_index = false) {
@@ -296,7 +270,7 @@ TEST(qpack_standard, encoder_emits_rfc9204_instruction_vectors) {
     encoder.set_huffman_enabled(false);
     qpack_error error = qpack_error::none;
 
-    EXPECT_TRUE(same_bytes(encoder.set_dynamic_table_capacity(220_B), bytes({0x3F, 0xBD, 0x01})));
+    EXPECT_TRUE(encoder.set_dynamic_table_capacity(220_B).equal_to(bytes({0x3F, 0xBD, 0x01})));
 
     auto instruction = encoder.insert_with_static_name(0, "www.example.com");
     ASSERT_EQ(instruction.size(), 17U);
@@ -321,7 +295,7 @@ TEST(qpack_standard, encoder_emits_rfc9204_instruction_vectors) {
     ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x01}).data(), 1, error));
     EXPECT_EQ(encoder.known_received_count(), 3U);
 
-    EXPECT_TRUE(same_bytes(encoder.duplicate(2), bytes({0x02})));
+    EXPECT_TRUE(encoder.duplicate(2).equal_to(bytes({0x02})));
     EXPECT_EQ(encoder.insert_count(), 4U);
 
     instruction = encoder.insert_with_dynamic_name(1, "custom-value2");

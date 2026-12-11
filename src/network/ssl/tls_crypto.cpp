@@ -1,4 +1,5 @@
 #include <NeForce/core/encrypt/chacha20_poly1305.hpp>
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/kdf/hkdf.hpp>
@@ -90,22 +91,8 @@ size_t tls_hash_size(const tls_hash hash) noexcept { return hash == tls_hash::sh
 byte_vector tls_hash_digest(const tls_hash hash, const const_byte_view data) { return hash_digest(hash, data); }
 
 byte_vector tls_hmac(const tls_hash hash, const const_byte_view key, const const_byte_view data) {
-    const size_t block_size = hash == tls_hash::sha384 ? 128 : 64;
-    byte_vector normalized(key.begin(), key.end());
-    if (normalized.size() > block_size) {
-        normalized = hash_digest(hash, normalized.view());
-    }
-    normalized.resize(block_size, 0);
-    byte_vector inner(block_size);
-    byte_vector outer(block_size);
-    for (size_t i = 0; i < block_size; ++i) {
-        inner[i] = static_cast<byte_t>(normalized[i] ^ 0x36U);
-        outer[i] = static_cast<byte_t>(normalized[i] ^ 0x5CU);
-    }
-    inner.insert(inner.end(), data.begin(), data.end());
-    const byte_vector inner_hash = hash_digest(hash, inner.view());
-    outer.insert(outer.end(), inner_hash.begin(), inner_hash.end());
-    return hash_digest(hash, outer.view());
+    const hmac_algorithm algorithm = hash == tls_hash::sha384 ? hmac_algorithm::sha384 : hmac_algorithm::sha256;
+    return HMAC::hash(algorithm, key, data);
 }
 
 byte_vector tls_hkdf_extract(const tls_hash hash, const const_byte_view salt, const const_byte_view ikm) {

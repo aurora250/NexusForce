@@ -1,4 +1,5 @@
 #include <NeForce/core/kdf/hkdf.hpp>
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
@@ -10,57 +11,25 @@ namespace {
 
     template <>
     struct hmac_traits<SHA256> {
-        static constexpr size_t block_size = 64;
+        static constexpr auto algorithm = hmac_algorithm::sha256;
         static constexpr size_t digest_size = 32;
     };
 
     template <>
     struct hmac_traits<SHA384> {
-        static constexpr size_t block_size = 128;
+        static constexpr auto algorithm = hmac_algorithm::sha384;
         static constexpr size_t digest_size = 48;
     };
 
     template <>
     struct hmac_traits<SHA512> {
-        static constexpr size_t block_size = 128;
+        static constexpr auto algorithm = hmac_algorithm::sha512;
         static constexpr size_t digest_size = 64;
     };
 
     template <typename Hash>
     byte_vector hmac_hash(const const_byte_view key, const const_byte_view data) {
-        constexpr size_t block_size = hmac_traits<Hash>::block_size;
-
-        byte_vector normalized;
-        if (key.size() > block_size) {
-            normalized = Hash::hash(key);
-        } else {
-            normalized.reserve(key.size());
-            for (size_t i = 0; i < key.size(); ++i) {
-                normalized.push_back(key[i]);
-            }
-        }
-
-        byte_vector inner;
-        inner.reserve(block_size + data.size());
-        for (size_t i = 0; i < block_size; ++i) {
-            const byte_t k = i < normalized.size() ? normalized[i] : static_cast<byte_t>(0);
-            inner.push_back(static_cast<byte_t>(k ^ 0x36));
-        }
-        for (size_t i = 0; i < data.size(); ++i) {
-            inner.push_back(data[i]);
-        }
-        const byte_vector inner_digest = Hash::hash(inner.view());
-
-        byte_vector outer;
-        outer.reserve(block_size + inner_digest.size());
-        for (size_t i = 0; i < block_size; ++i) {
-            const byte_t k = i < normalized.size() ? normalized[i] : static_cast<byte_t>(0);
-            outer.push_back(static_cast<byte_t>(k ^ 0x5c));
-        }
-        for (const byte_t byte: inner_digest) {
-            outer.push_back(byte);
-        }
-        return Hash::hash(outer.view());
+        return HMAC::hash(hmac_traits<Hash>::algorithm, key, data);
     }
 
     template <typename Hash>

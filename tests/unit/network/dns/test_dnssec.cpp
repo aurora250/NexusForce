@@ -1,45 +1,130 @@
 #include <NeForce/core/container/map.hpp>
+#include <NeForce/core/crypto/ed448.hpp>
+#include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/encoding/base32.hpp>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/dns/dnssec.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <gtest/gtest.h>
-#include <openssl/bn.h>
-#include <openssl/core_names.h>
-#include <openssl/ec.h>
-#include <openssl/evp.h>
 using namespace neforce;
 using namespace neforce::dns;
 
 namespace {
-    void put_u16(byte_vector& bytes, const uint16_t value) {
-        const uint16_t encoded = endian::host_to_network(value);
-        bytes.insert(bytes.end(), reinterpret_cast<const byte_t*>(&encoded),
-                     reinterpret_cast<const byte_t*>(&encoded) + 2);
+
+    constexpr uint32_t test_now = 1700000000;
+    constexpr uint32_t fixture_inception = 1600000000;
+    constexpr uint32_t fixture_expiration = 4102444800;
+
+    optional<string> read_fixture_text(const string& relative) {
+        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
+        for (const path& prefix: prefixes) {
+            const path candidate = prefix / "tests/resource/crypto/dnssec/" / relative.view();
+            file input;
+            if (!input.open(candidate, false, file_access::read)) {
+                continue;
+            }
+            return input.read_binary();
+        }
+        return none;
     }
 
-    void put_u32(byte_vector& bytes, const uint32_t value) {
-        const uint32_t encoded = endian::host_to_network(value);
-        bytes.insert(bytes.end(), reinterpret_cast<const byte_t*>(&encoded),
-                     reinterpret_cast<const byte_t*>(&encoded) + 4);
+    optional<byte_vector> read_fixture_bytes(const string& relative) {
+        const optional<string> text = read_fixture_text(relative);
+        if (!text) {
+            return none;
+        }
+        return byte_vector(reinterpret_cast<const byte_t*>(text->data()), text->size());
     }
 
-    const uint32_t test_now = static_cast<uint32_t>(system_clock::now().since_epoch().to_sec().count());
+    vector<string> split_lines(const string& text) {
+        vector<string> lines;
+        size_t start = 0;
+        while (start < text.size()) {
+            size_t end = text.find('\n', start);
+            if (end == string::npos) {
+                end = text.size();
+            }
+            string line = text.substr(start, end - start);
+            if (!line.empty() && line[line.size() - 1] == '\r') {
+                line.resize(line.size() - 1);
+            }
+            if (!line.empty()) {
+                lines.push_back(move(line));
+            }
+            start = end + 1;
+        }
+        return lines;
+    }
+
+    vector<string> split_fields(const string& line, const char separator) {
+        vector<string> fields;
+        size_t start = 0;
+        for (;;) {
+            const size_t position = line.find(separator, start);
+            if (position == string::npos) {
+                fields.push_back(line.substr(start));
+                return fields;
+            }
+            fields.push_back(line.substr(start, position - start));
+            start = position + 1;
+        }
+    }
+
+    struct fixture_data {
+        map<string, byte_vector> signatures;
+        map<string, byte_vector> ds_digests;
+        map<string, byte_vector> nsec3_hashes;
+    };
+
+    void load_fixture_table(const string& relative, map<string, byte_vector>& output) {
+        const optional<string> text = read_fixture_text(relative);
+        if (!text) {
+            return;
+        }
+        for (const string& line: split_lines(*text)) {
+            const vector<string> fields = split_fields(line, '\t');
+            if (fields.size() != 3) {
+                continue;
+            }
+            byte_vector value;
+            if (from_hex(fields[2].view(), value)) {
+                output[fields[0] + "|" + fields[1]] = move(value);
+            }
+        }
+    }
+
+    void load_fixture_nsec3(const string& relative, map<string, byte_vector>& output) {
+        const optional<string> text = read_fixture_text(relative);
+        if (!text) {
+            return;
+        }
+        for (const string& line: split_lines(*text)) {
+            const vector<string> fields = split_fields(line, '\t');
+            if (fields.size() != 4) {
+                continue;
+            }
+            byte_vector value;
+            if (from_hex(fields[3].view(), value)) {
+                output[fields[0] + "|" + fields[1] + "|" + fields[2]] = move(value);
+            }
+        }
+    }
+
+    const fixture_data& fixtures() {
+        static const fixture_data data = [] {
+            fixture_data result;
+            load_fixture_table("signatures.tsv", result.signatures);
+            load_fixture_table("ds_digests.tsv", result.ds_digests);
+            load_fixture_nsec3("nsec3_hashes.tsv", result.nsec3_hashes);
+            return result;
+        }();
+        return data;
+    }
     constexpr dns_record::raw nsec3_type = static_cast<dns_record::raw>(50);
-
-    void put_u16_2(byte_vector& bytes, const uint16_t value) {
-        const uint16_t encoded = endian::host_to_network(value);
-        bytes.insert(bytes.end(), reinterpret_cast<const byte_t*>(&encoded),
-                     reinterpret_cast<const byte_t*>(&encoded) + 2);
-    }
-
-    void put_u32_2(byte_vector& bytes, const uint32_t value) {
-        const uint32_t encoded = endian::host_to_network(value);
-        bytes.insert(bytes.end(), reinterpret_cast<const byte_t*>(&encoded),
-                     reinterpret_cast<const byte_t*>(&encoded) + 4);
-    }
 
     void append_name_2(byte_vector& bytes, const string& name) {
         if (name.empty() || name == ".") {
@@ -136,236 +221,134 @@ namespace {
         return static_cast<uint16_t>(accumulator & 0xFFFF);
     }
 
-    byte_vector digest_bytes(const byte_vector& data, const EVP_MD* md) {
-        unsigned char output[EVP_MAX_MD_SIZE];
-        unsigned int length = 0;
-        if (EVP_Digest(data.data(), data.size(), output, &length, md, nullptr) != 1) {
+    byte_vector digest_bytes(const byte_vector& data, const uint8_t digest_type) {
+        const auto found = fixtures().ds_digests.find(to_hex(data) + "|" + to_string(digest_type));
+        if (found == fixtures().ds_digests.end()) {
             return {};
         }
-        return {output, output + length};
+        return found->second;
     }
 
     struct test_key {
-        EVP_PKEY* key{nullptr};
+        string label;
         uint8_t algorithm{0};
         byte_vector dnskey_rdata;
-
-        test_key() = default;
-        test_key(const test_key&) = delete;
-        test_key& operator=(const test_key&) = delete;
-
-        test_key(test_key&& other) noexcept :
-        key(other.key),
-        algorithm(other.algorithm),
-        dnskey_rdata(_NEFORCE move(other.dnskey_rdata)) {
-            other.key = nullptr;
-        }
-
-        test_key& operator=(test_key&& other) noexcept {
-            if (this != &other) {
-                if (key != nullptr) {
-                    EVP_PKEY_free(key);
-                }
-                key = other.key;
-                other.key = nullptr;
-                algorithm = other.algorithm;
-                dnskey_rdata = _NEFORCE move(other.dnskey_rdata);
-            }
-            return *this;
-        }
-
-        ~test_key() {
-            if (key != nullptr) {
-                EVP_PKEY_free(key);
-            }
-        }
+        bool available{false};
 
         NEFORCE_NODISCARD uint16_t tag() const { return reference_key_tag(dnskey_rdata); }
 
-        NEFORCE_NODISCARD bool valid() const { return key != nullptr && dnskey_rdata.size() > 4; }
+        NEFORCE_NODISCARD bool valid() const { return available; }
     };
 
+    bool check_private_fixture(const string& label, const uint8_t algorithm, const byte_vector& dnskey_rdata) {
+        if (algorithm == 16) {
+            const optional<byte_vector> seed = read_fixture_bytes("keys/" + label + ".seed");
+            const ed448_private_key expected_size{};
+            if (!seed || seed->size() != expected_size.size()) {
+                return false;
+            }
+            ed448_private_key private_seed{};
+            for (size_t i = 0; i < private_seed.size(); ++i) {
+                private_seed[i] = (*seed)[i];
+            }
+            const ed448_public_key public_value = ed448::public_from_private(private_seed);
+            if (dnskey_rdata.size() != 4 + public_value.size()) {
+                return false;
+            }
+            for (size_t i = 0; i < public_value.size(); ++i) {
+                if (public_value[i] != dnskey_rdata[4 + i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        const optional<byte_vector> der = read_fixture_bytes("keys/" + label + ".der");
+        if (!der) {
+            return false;
+        }
+        const optional<private_key> loaded = private_key::parse(const_byte_view(der->data(), der->size()));
+        if (!loaded || !loaded->is_valid()) {
+            return false;
+        }
+        const public_key key = loaded->corresponding_public_key();
+        if (!key.is_valid()) {
+            return false;
+        }
+        if (algorithm == 5 || algorithm == 7 || algorithm == 8 || algorithm == 10) {
+            return key.type() == public_key::algorithm::rsa && key.as_rsa().has_value() && dnskey_rdata.size() > 4;
+        }
+        if (algorithm == 13 || algorithm == 14) {
+            const optional<ec_public_key> ec = key.as_ec();
+            if (!ec) {
+                return false;
+            }
+            const byte_vector point = ec->encode();
+            if (point.empty() || dnskey_rdata.size() != 4 + point.size() - 1) {
+                return false;
+            }
+            for (size_t i = 0; i + 1 < point.size(); ++i) {
+                if (point[i + 1] != dnskey_rdata[4 + i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (algorithm == 15) {
+            const optional<ed25519_public_key> ed = key.as_ed25519();
+            if (!ed || dnskey_rdata.size() != 4 + ed->size()) {
+                return false;
+            }
+            for (size_t i = 0; i < ed->size(); ++i) {
+                if ((*ed)[i] != dnskey_rdata[4 + i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    test_key load_key(const string& label, const uint8_t algorithm) {
+        test_key result;
+        result.label = label;
+        result.algorithm = algorithm;
+        const optional<byte_vector> rdata = read_fixture_bytes("keys/" + label + ".dnskey");
+        if (!rdata) {
+            return result;
+        }
+        result.dnskey_rdata = *rdata;
+        result.available = check_private_fixture(label, algorithm, result.dnskey_rdata);
+        return result;
+    }
+
     test_key make_rsa_key(const uint8_t algorithm) {
-        test_key result;
-        result.algorithm = algorithm;
-        result.key = EVP_PKEY_Q_keygen(nullptr, nullptr, "RSA", static_cast<size_t>(2048));
-        if (result.key == nullptr) {
-            return result;
+        switch (algorithm) {
+            case 5:
+                return load_key("rsa_sha1", algorithm);
+            case 7:
+                return load_key("rsa_sha1_alt", algorithm);
+            case 10:
+                return load_key("rsa_sha512", algorithm);
+            default:
+                return load_key("rsa_sha256", algorithm);
         }
-        BIGNUM* modulus = nullptr;
-        BIGNUM* exponent = nullptr;
-        if (EVP_PKEY_get_bn_param(result.key, OSSL_PKEY_PARAM_RSA_N, &modulus) != 1 ||
-            EVP_PKEY_get_bn_param(result.key, OSSL_PKEY_PARAM_RSA_E, &exponent) != 1) {
-            BN_free(modulus);
-            BN_free(exponent);
-            return result;
-        }
-        const int exponent_length = BN_num_bytes(exponent);
-        const int modulus_length = BN_num_bytes(modulus);
-        if (exponent_length <= 0 || modulus_length <= 0) {
-            BN_free(modulus);
-            BN_free(exponent);
-            return result;
-        }
-        byte_vector public_key;
-        if (exponent_length < 256) {
-            public_key.push_back(static_cast<byte_t>(exponent_length));
-        } else {
-            public_key.push_back(0);
-            put_u16_2(public_key, static_cast<uint16_t>(exponent_length));
-        }
-        const size_t exponent_offset = public_key.size();
-        public_key.resize(exponent_offset + static_cast<size_t>(exponent_length));
-        BN_bn2bin(exponent, public_key.data() + exponent_offset);
-        const size_t modulus_offset = public_key.size();
-        public_key.resize(modulus_offset + static_cast<size_t>(modulus_length));
-        BN_bn2bin(modulus, public_key.data() + modulus_offset);
-        BN_free(modulus);
-        BN_free(exponent);
-
-        byte_vector rdata;
-        put_u16_2(rdata, 257);
-        rdata.push_back(3);
-        rdata.push_back(algorithm);
-        rdata.insert(rdata.end(), public_key.begin(), public_key.end());
-        result.dnskey_rdata = _NEFORCE move(rdata);
-        return result;
     }
 
-    test_key make_ec_key(const uint8_t algorithm, const char* curve) {
-        test_key result;
-        result.algorithm = algorithm;
-        result.key = EVP_PKEY_Q_keygen(nullptr, nullptr, "EC", curve);
-        if (result.key == nullptr) {
-            return result;
-        }
-        size_t length = 0;
-        if (EVP_PKEY_get_octet_string_param(result.key, OSSL_PKEY_PARAM_PUB_KEY, nullptr, 0, &length) != 1 ||
-            length < 2) {
-            return result;
-        }
-        byte_vector point(length);
-        if (EVP_PKEY_get_octet_string_param(result.key, OSSL_PKEY_PARAM_PUB_KEY, point.data(), point.size(), &length) !=
-            1) {
-            return result;
-        }
-        point.resize(length);
-        byte_vector public_key(point.begin() + 1, point.end());
-
-        byte_vector rdata;
-        put_u16_2(rdata, 257);
-        rdata.push_back(3);
-        rdata.push_back(algorithm);
-        rdata.insert(rdata.end(), public_key.begin(), public_key.end());
-        result.dnskey_rdata = _NEFORCE move(rdata);
-        return result;
+    test_key make_ec_key(const uint8_t algorithm, const char*) {
+        return load_key(algorithm == 14 ? string("ec_p384") : string("ec_p256"), algorithm);
     }
 
-    test_key make_ed25519_key() {
-        test_key result;
-        result.algorithm = 15;
-        result.key = EVP_PKEY_Q_keygen(nullptr, nullptr, "ED25519");
-        if (result.key == nullptr) {
-            return result;
-        }
-        size_t length = 0;
-        if (EVP_PKEY_get_octet_string_param(result.key, OSSL_PKEY_PARAM_PUB_KEY, nullptr, 0, &length) != 1 ||
-            length != 32) {
-            return result;
-        }
-        byte_vector public_key(length);
-        if (EVP_PKEY_get_octet_string_param(result.key, OSSL_PKEY_PARAM_PUB_KEY, public_key.data(), public_key.size(),
-                                            &length) != 1) {
-            return result;
-        }
-        byte_vector rdata;
-        put_u16_2(rdata, 257);
-        rdata.push_back(3);
-        rdata.push_back(15);
-        rdata.insert(rdata.end(), public_key.begin(), public_key.end());
-        result.dnskey_rdata = move(rdata);
-        return result;
-    }
+    test_key make_ed25519_key() { return load_key("ed25519", 15); }
 
-    test_key make_ed448_key() {
-        test_key result;
-        result.algorithm = 16;
-        result.key = EVP_PKEY_Q_keygen(nullptr, nullptr, "ED448");
-        if (result.key == nullptr) {
-            return result;
-        }
-        size_t length = 0;
-        if (EVP_PKEY_get_raw_public_key(result.key, nullptr, &length) != 1 || length != 57) {
-            return result;
-        }
-        byte_vector public_key(length);
-        if (EVP_PKEY_get_raw_public_key(result.key, public_key.data(), &length) != 1) {
-            return result;
-        }
-        byte_vector rdata;
-        put_u16_2(rdata, 257);
-        rdata.push_back(3);
-        rdata.push_back(16);
-        rdata.insert(rdata.end(), public_key.begin(), public_key.end());
-        result.dnskey_rdata = move(rdata);
-        return result;
-    }
+    test_key make_ed448_key() { return load_key("ed448", 16); }
 
     byte_vector sign_data(const test_key& key, const byte_vector& data) {
-        const EVP_MD* md = nullptr;
-        switch (key.algorithm) {
-            case 5:
-            case 7:
-                md = EVP_sha1();
-                break;
-            case 8:
-            case 13:
-                md = EVP_sha256();
-                break;
-            case 10:
-                md = EVP_sha512();
-                break;
-            case 14:
-                md = EVP_sha384();
-                break;
-            default:
-                break;
-        }
-        EVP_MD_CTX* context = EVP_MD_CTX_new();
-        if (context == nullptr) {
+        const auto found = fixtures().signatures.find(key.label + "|" + to_hex(data));
+        if (found == fixtures().signatures.end()) {
             return {};
         }
-        if (EVP_DigestSignInit(context, nullptr, md, nullptr, key.key) != 1) {
-            EVP_MD_CTX_free(context);
-            return {};
-        }
-        size_t length = 0;
-        if (EVP_DigestSign(context, nullptr, &length, data.data(), data.size()) != 1) {
-            EVP_MD_CTX_free(context);
-            return {};
-        }
-        byte_vector signature(length);
-        if (EVP_DigestSign(context, signature.data(), &length, data.data(), data.size()) != 1) {
-            EVP_MD_CTX_free(context);
-            return {};
-        }
-        signature.resize(length);
-        EVP_MD_CTX_free(context);
-
-        if (key.algorithm == 13 || key.algorithm == 14) {
-            const size_t field_size = key.algorithm == 13 ? 32 : 48;
-            const unsigned char* cursor = signature.data();
-            ECDSA_SIG* ecdsa = d2i_ECDSA_SIG(nullptr, &cursor, static_cast<long>(signature.size()));
-            if (ecdsa == nullptr) {
-                return {};
-            }
-            byte_vector raw(field_size * 2);
-            BN_bn2binpad(ECDSA_SIG_get0_r(ecdsa), raw.data(), static_cast<int>(field_size));
-            BN_bn2binpad(ECDSA_SIG_get0_s(ecdsa), raw.data() + field_size, static_cast<int>(field_size));
-            ECDSA_SIG_free(ecdsa);
-            return raw;
-        }
-        return signature;
+        return found->second;
     }
 
     dns_record make_dnskey_record(const string& owner, const test_key& key) {
@@ -382,8 +365,7 @@ namespace {
 
     dns_record make_ds_record(const string& owner, const byte_vector& dnskey_rdata, const uint16_t key_tag,
                               const uint8_t algorithm, const uint8_t digest_type, const bool corrupt = false) {
-        const EVP_MD* md = digest_type == 1 ? EVP_sha1() : (digest_type == 2 ? EVP_sha256() : EVP_sha384());
-        byte_vector digest = digest_bytes(dnskey_rdata, md);
+        byte_vector digest = digest_bytes(dnskey_rdata, digest_type);
         if (corrupt && !digest.empty()) {
             digest.front() ^= 0xFF;
         }
@@ -392,10 +374,11 @@ namespace {
         record.type = dns_record::DS;
         record.class_type = dns_class::internet;
         record.ttl = seconds{3600};
-        put_u16_2(record.rdata, key_tag);
+        byte_writer writer(record.rdata);
+        writer.write_be16(key_tag);
         record.rdata.push_back(algorithm);
         record.rdata.push_back(digest_type);
-        record.rdata.insert(record.rdata.end(), digest.begin(), digest.end());
+        writer.write_bytes(digest);
         record.data = to_string(key_tag) + " " + to_string(algorithm) + " " + to_string(digest_type) + " " +
                       hex_encode(digest);
         return record;
@@ -426,15 +409,16 @@ namespace {
         record.type = dns_record::RRSIG;
         record.class_type = params.class_type;
         record.ttl = params.original_ttl;
-        put_u16_2(record.rdata, static_cast<uint16_t>(params.type));
+        byte_writer writer(record.rdata);
+        writer.write_be16(static_cast<uint16_t>(params.type));
         record.rdata.push_back(params.algorithm);
         record.rdata.push_back(params.labels);
-        put_u32_2(record.rdata, params.original_ttl.count());
-        put_u32_2(record.rdata, params.expiration);
-        put_u32_2(record.rdata, params.inception);
-        put_u16_2(record.rdata, params.key_tag);
+        writer.write_be32(params.original_ttl.count())
+                .write_be32(params.expiration)
+                .write_be32(params.inception)
+                .write_be16(params.key_tag);
         append_name_2(record.rdata, params.signer);
-        record.rdata.insert(record.rdata.end(), params.signature.begin(), params.signature.end());
+        writer.write_bytes(params.signature);
         record.data = to_string(static_cast<uint16_t>(params.type)) + " " + to_string(params.algorithm) + " " +
                       to_string(params.labels) + " " + to_string(params.original_ttl.count()) + " " +
                       to_string(params.expiration) + " " + to_string(params.inception) + " " +
@@ -465,13 +449,14 @@ namespace {
 
     byte_vector make_signed_data(const rrsig_params& params, const vector<byte_vector>& rdatas) {
         byte_vector data;
-        put_u16_2(data, static_cast<uint16_t>(params.type));
+        byte_writer writer(data);
+        writer.write_be16(static_cast<uint16_t>(params.type));
         data.push_back(params.algorithm);
         data.push_back(params.labels);
-        put_u32_2(data, params.original_ttl.count());
-        put_u32_2(data, params.expiration);
-        put_u32_2(data, params.inception);
-        put_u16_2(data, params.key_tag);
+        writer.write_be32(params.original_ttl.count())
+                .write_be32(params.expiration)
+                .write_be32(params.inception)
+                .write_be16(params.key_tag);
         append_name_2(data, params.signer);
 
         string signed_owner = params.owner;
@@ -482,11 +467,11 @@ namespace {
         sort_rdatas(sorted);
         for (const auto& rdata: sorted) {
             append_name_2(data, signed_owner);
-            put_u16_2(data, static_cast<uint16_t>(params.type));
-            put_u16_2(data, static_cast<uint16_t>(params.class_type));
-            put_u32_2(data, params.original_ttl.count());
-            put_u16_2(data, static_cast<uint16_t>(rdata.size()));
-            data.insert(data.end(), rdata.begin(), rdata.end());
+            writer.write_be16(static_cast<uint16_t>(params.type))
+                    .write_be16(static_cast<uint16_t>(params.class_type))
+                    .write_be32(params.original_ttl.count())
+                    .write_be16(static_cast<uint16_t>(rdata.size()))
+                    .write_bytes(rdata);
         }
         return data;
     }
@@ -514,8 +499,8 @@ namespace {
     dns_record make_rrsig_for(const string& owner, const string& signer, const test_key& key,
                               const dns_record::raw type, const dns_class class_type, const vector<byte_vector>& rdatas,
                               const uint8_t labels) {
-        return make_rrsig_at(owner, signer, key, key, type, class_type, rdatas, labels, test_now + 86400,
-                             test_now - 3600);
+        return make_rrsig_at(owner, signer, key, key, type, class_type, rdatas, labels, fixture_expiration,
+                             fixture_inception);
     }
 
     dns_record make_record(const string& owner, const dns_record::raw type, const byte_vector& rdata) {
@@ -577,17 +562,12 @@ namespace {
     }
 
     byte_vector nsec3_hash_value(const string& name, const byte_vector& salt, const uint16_t iterations) {
-        byte_vector input = name_wire(name);
-        input.insert(input.end(), salt.begin(), salt.end());
-        unsigned char digest[EVP_MAX_MD_SIZE];
-        unsigned int length = 0;
-        EVP_Digest(input.data(), input.size(), digest, &length, EVP_sha1(), nullptr);
-        for (uint16_t iteration = 0; iteration < iterations; ++iteration) {
-            input.assign(digest, digest + length);
-            input.insert(input.end(), salt.begin(), salt.end());
-            EVP_Digest(input.data(), input.size(), digest, &length, EVP_sha1(), nullptr);
+        const string salt_key = salt.empty() ? string("-") : to_hex(salt);
+        const auto found = fixtures().nsec3_hashes.find(name + "|" + to_string(iterations) + "|" + salt_key);
+        if (found == fixtures().nsec3_hashes.end()) {
+            return {};
         }
-        return {digest, digest + length};
+        return found->second;
     }
 
     string nsec3_label(const byte_vector& hash) {
@@ -609,9 +589,8 @@ namespace {
     dns_record make_nsec3_record(const string& owner, const uint8_t flags, const uint16_t iterations,
                                  const byte_vector& salt, const byte_vector& next_hash, const vector<uint16_t>& types) {
         byte_vector rdata;
-        rdata.push_back(1);
-        rdata.push_back(flags);
-        put_u16_2(rdata, iterations);
+        byte_writer writer(rdata);
+        writer.write_u8(1).write_u8(flags).write_be16(iterations);
         rdata.push_back(static_cast<byte_t>(salt.size()));
         rdata.insert(rdata.end(), salt.begin(), salt.end());
         rdata.push_back(static_cast<byte_t>(next_hash.size()));
@@ -648,9 +627,9 @@ namespace {
         shared_ptr<int> fetch_count;
 
         chain_environment() :
-        root_key(make_rsa_key(8)),
-        com_key(make_rsa_key(8)),
-        example_key(make_rsa_key(8)),
+        root_key(load_key("chain_root", 8)),
+        com_key(load_key("chain_com", 8)),
+        example_key(load_key("chain_example", 8)),
         fetch_count(make_shared<int>(0)) {}
     };
 
@@ -693,9 +672,10 @@ namespace {
     dns_query_result make_answer(chain_environment& env, const chain_options& options) {
         const byte_vector address = {192, 0, 2, 1};
         const dns_record a_record = make_record("www.example.com", dns_record::A, address);
-        const dns_record a_sig = make_rrsig_at("www.example.com", "example.com", env.example_key,
-                                               options.wrong_answer_key ? env.com_key : env.example_key, dns_record::A,
-                                               dns_class::internet, {address}, 3, test_now + 86400, test_now - 3600);
+        const dns_record a_sig =
+                make_rrsig_at("www.example.com", "example.com", env.example_key,
+                              options.wrong_answer_key ? env.com_key : env.example_key, dns_record::A,
+                              dns_class::internet, {address}, 3, fixture_expiration, fixture_inception);
         if (!options.with_cname) {
             return make_result({a_record, a_sig});
         }
@@ -755,12 +735,8 @@ namespace {
 
 TEST(DnsDnssec, ParsesAuthenticatedDataFlag) {
     byte_vector response;
-    put_u16(response, 0x1234);
-    put_u16(response, 0x81A0);
-    put_u16(response, 0);
-    put_u16(response, 0);
-    put_u16(response, 0);
-    put_u16(response, 0);
+    byte_writer writer(response);
+    writer.write_be16(0x1234).write_be16(0x81A0).write_be16(0).write_be16(0).write_be16(0).write_be16(0);
     const auto result = dns_resolver::parse_response(response, 0x1234);
     EXPECT_TRUE(result.authenticated_data);
     EXPECT_TRUE(result.is_success());
@@ -796,10 +772,11 @@ TEST(DnssecKeys, ParsesWireAndPresentationFormats) {
     const byte_vector public_key = {0x03, 0x01, 0x00, 0x01, 0x10, 0x20, 0x30};
     dns_record dnskey;
     dnskey.type = dns_record::DNSKEY;
-    put_u16_2(dnskey.rdata, 257);
+    byte_writer writer(dnskey.rdata);
+    writer.write_be16(257);
     dnskey.rdata.push_back(3);
     dnskey.rdata.push_back(13);
-    dnskey.rdata.insert(dnskey.rdata.end(), public_key.begin(), public_key.end());
+    writer.write_bytes(public_key);
 
     const auto wire_parsed = dnssec_validator::parse_dnskey(dnskey);
     ASSERT_TRUE(wire_parsed.has_value());
@@ -924,7 +901,7 @@ TEST(DnssecAlgorithms, VerifiesEd448) {
 TEST(DnssecAlgorithms, RejectsInvalidEd448Signatures) {
     const test_key key = make_ed448_key();
     ASSERT_TRUE(key.valid());
-    const test_key wrong = make_ed448_key();
+    const test_key wrong = load_key("ed448_wrong", 16);
     ASSERT_TRUE(wrong.valid());
 
     const vector<byte_vector> rdatas = {{192, 0, 2, 16}};
@@ -949,7 +926,7 @@ TEST(DnssecAlgorithms, RejectsInvalidEd448Signatures) {
 TEST(DnssecRrsig, RejectsTamperedDataAndWrongKey) {
     const test_key key = make_rsa_key(8);
     ASSERT_TRUE(key.valid());
-    const test_key wrong = make_rsa_key(8);
+    const test_key wrong = load_key("rsa_wrong", 8);
     ASSERT_TRUE(wrong.valid());
 
     const vector<byte_vector> rdatas = {{192, 0, 2, 1}, {192, 0, 2, 2}};
@@ -1393,8 +1370,8 @@ TEST(DnssecTrustAnchorStore, AcceptsDsAndDnskeyAnchors) {
 }
 
 TEST(DnssecTrustAnchorStore, AddsKeyAfterContinuousHoldDown) {
-    const test_key anchor = make_rsa_key(8);
-    const test_key candidate = make_rsa_key(8);
+    const test_key anchor = load_key("anchor", 8);
+    const test_key candidate = load_key("candidate", 8);
     ASSERT_TRUE(anchor.valid());
     ASSERT_TRUE(candidate.valid());
     dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
@@ -1412,8 +1389,8 @@ TEST(DnssecTrustAnchorStore, AddsKeyAfterContinuousHoldDown) {
 }
 
 TEST(DnssecTrustAnchorStore, ResetsPendingKeyWhenObservationGaps) {
-    const test_key anchor = make_rsa_key(8);
-    const test_key candidate = make_rsa_key(8);
+    const test_key anchor = load_key("anchor", 8);
+    const test_key candidate = load_key("candidate", 8);
     ASSERT_TRUE(anchor.valid());
     ASSERT_TRUE(candidate.valid());
     dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
@@ -1435,7 +1412,7 @@ TEST(DnssecTrustAnchorStore, ResetsPendingKeyWhenObservationGaps) {
 }
 
 TEST(DnssecTrustAnchorStore, RemovesRevokedAnchorAfterHoldDown) {
-    const test_key anchor = make_rsa_key(8);
+    const test_key anchor = load_key("anchor", 8);
     ASSERT_TRUE(anchor.valid());
     dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
     const vector<dns_record> revoked = {make_dnskey_with_flags("", anchor, 257 | 0x0080)};
@@ -1449,7 +1426,7 @@ TEST(DnssecTrustAnchorStore, RemovesRevokedAnchorAfterHoldDown) {
 }
 
 TEST(DnssecTrustAnchorStore, RejectsContradictoryAndRevokedUnknownKeys) {
-    const test_key anchor = make_rsa_key(8);
+    const test_key anchor = load_key("anchor", 8);
     ASSERT_TRUE(anchor.valid());
     dns_trust_anchor_store store(seconds{1000}, {make_ds_record("", anchor)});
 
@@ -1463,7 +1440,7 @@ TEST(DnssecTrustAnchorStore, RejectsContradictoryAndRevokedUnknownKeys) {
     EXPECT_EQ(store.anchors().size(), 1u);
     EXPECT_EQ(store.state_for(anchor.tag(), 8), dns_trust_anchor_store::anchor_state::valid);
 
-    const test_key unknown = make_rsa_key(8);
+    const test_key unknown = load_key("unknown", 8);
     ASSERT_TRUE(unknown.valid());
     store.observe({make_dnskey_with_flags("", anchor, 257), make_dnskey_with_flags("", unknown, 257 | 0x0080)}, 5000);
     EXPECT_EQ(store.anchors().size(), 1u);

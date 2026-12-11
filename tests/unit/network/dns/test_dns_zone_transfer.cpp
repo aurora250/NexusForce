@@ -1,12 +1,13 @@
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/network/dns/dns_zone_transfer.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <gtest/gtest.h>
-#include <openssl/evp.h>
-#include <openssl/hmac.h>
+#include "../../../helper/network_helpers.hpp"
 #include "../../../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::dns;
+using neforce::test::encode_name;
 
 namespace {
     struct mock_query {
@@ -16,34 +17,6 @@ namespace {
     };
 
     using zone_responder = function<vector<byte_vector>(const mock_query&)>;
-
-    void put_u16_be(byte_vector& data, const uint16_t value) {
-        const size_t offset = data.size();
-        data.resize(offset + 2);
-        endian::write_be16(data.data() + offset, value);
-    }
-
-    void put_u32_be(byte_vector& data, const uint32_t value) {
-        const size_t offset = data.size();
-        data.resize(offset + 4);
-        endian::write_be32(data.data() + offset, value);
-    }
-
-    byte_vector encode_name(const string& name) {
-        byte_vector encoded;
-        size_t start = 0;
-        while (start < name.size()) {
-            auto position = name.find('.', start);
-            if (position == string::npos) {
-                position = name.size();
-            }
-            encoded.push_back(static_cast<byte_t>(position - start));
-            encoded.insert(encoded.end(), name.begin() + start, name.begin() + position);
-            start = position + 1;
-        }
-        encoded.push_back(0);
-        return encoded;
-    }
 
     string decode_name(const byte_vector& data, size_t& offset) {
         string name;
@@ -79,29 +52,31 @@ namespace {
     byte_vector make_soa_rdata(const string& mname, const string& rname, const uint32_t serial) {
         byte_vector rdata = encode_name(mname);
         const auto encoded_rname = encode_name(rname);
-        rdata.insert(rdata.end(), encoded_rname.begin(), encoded_rname.end());
-        put_u32_be(rdata, serial);
-        put_u32_be(rdata, 3600);
-        put_u32_be(rdata, 600);
-        put_u32_be(rdata, 86400);
-        put_u32_be(rdata, 300);
+        byte_writer writer(rdata);
+        writer.write_bytes(encoded_rname)
+                .write_be32(serial)
+                .write_be32(3600)
+                .write_be32(600)
+                .write_be32(86400)
+                .write_be32(300);
         return rdata;
     }
 
     byte_vector make_rr(const string& name, const uint16_t type, const byte_vector& rdata, const uint32_t ttl = 3600) {
         byte_vector rr = encode_name(name);
-        put_u16_be(rr, type);
-        put_u16_be(rr, static_cast<uint16_t>(dns_class::internet));
-        put_u32_be(rr, ttl);
-        put_u16_be(rr, static_cast<uint16_t>(rdata.size()));
-        rr.insert(rr.end(), rdata.begin(), rdata.end());
+        byte_writer writer(rr);
+        writer.write_be16(type)
+                .write_be16(static_cast<uint16_t>(dns_class::internet))
+                .write_be32(ttl)
+                .write_be16(static_cast<uint16_t>(rdata.size()))
+                .write_bytes(rdata);
         return rr;
     }
 
     byte_vector make_question(const string& name, const uint16_t type) {
         byte_vector question = encode_name(name);
-        put_u16_be(question, type);
-        put_u16_be(question, static_cast<uint16_t>(dns_class::internet));
+        byte_writer writer(question);
+        writer.write_be16(type).write_be16(static_cast<uint16_t>(dns_class::internet));
         return question;
     }
 
@@ -127,15 +102,16 @@ namespace {
     byte_vector make_message(const uint16_t id, const uint16_t flags, const byte_vector& question,
                              const vector<byte_vector>& answers) {
         byte_vector message;
-        put_u16_be(message, id);
-        put_u16_be(message, flags);
-        put_u16_be(message, question.empty() ? 0 : 1);
-        put_u16_be(message, static_cast<uint16_t>(answers.size()));
-        put_u16_be(message, 0);
-        put_u16_be(message, 0);
-        message.insert(message.end(), question.begin(), question.end());
+        byte_writer writer(message);
+        writer.write_be16(id)
+                .write_be16(flags)
+                .write_be16(question.empty() ? 0 : 1)
+                .write_be16(static_cast<uint16_t>(answers.size()))
+                .write_be16(0)
+                .write_be16(0)
+                .write_bytes(question);
         for (const auto& answer: answers) {
-            message.insert(message.end(), answer.begin(), answer.end());
+            writer.write_bytes(answer);
         }
         return message;
     }
@@ -172,34 +148,21 @@ namespace {
 
     uint64_t test_now_seconds() { return static_cast<uint64_t>(system_clock::to_seconds(system_clock::now()).count()); }
 
-    const EVP_MD* test_digest_for(const string& algorithm) {
+    hmac_algorithm test_hmac_algorithm_for(const string& algorithm) {
         string value(algorithm);
         while (!value.empty() && value.back() == '.') {
             value.pop_back();
         }
         if (value == "hmac-md5" || value == "hmac-md5.sig-alg.reg.int") {
-            return EVP_md5();
+            return hmac_algorithm::md5;
         }
         if (value == "hmac-sha1") {
-            return EVP_sha1();
-        }
-        if (value == "hmac-sha256") {
-            return EVP_sha256();
+            return hmac_algorithm::sha1;
         }
         if (value == "hmac-sha512") {
-            return EVP_sha512();
+            return hmac_algorithm::sha512;
         }
-        return nullptr;
-    }
-
-    byte_vector test_hmac(const test_tsig_key& key, const byte_vector& data) {
-        byte_vector output(EVP_MAX_MD_SIZE);
-        unsigned int length = 0;
-        const byte_t empty = 0;
-        ::HMAC(test_digest_for(key.algorithm), key.secret.data(), static_cast<int>(key.secret.size()),
-               data.empty() ? &empty : data.data(), data.size(), output.data(), &length);
-        output.resize(length);
-        return output;
+        return hmac_algorithm::sha256;
     }
 
     byte_vector test_canonical_name(const string& name) {
@@ -216,22 +179,19 @@ namespace {
     }
 
     void test_append_u48(byte_vector& data, const uint64_t value) {
-        put_u16_be(data, static_cast<uint16_t>((value >> 32) & 0xFFFFU));
-        put_u32_be(data, static_cast<uint32_t>(value & 0xFFFFFFFFU));
+        byte_writer writer(data);
+        writer.write_be16(static_cast<uint16_t>((value >> 32) & 0xFFFFU))
+                .write_be32(static_cast<uint32_t>(value & 0xFFFFFFFFU));
     }
 
     byte_vector test_tsig_variables(const test_tsig_key& key, const uint64_t time_signed, const uint16_t fudge,
                                     const uint16_t error, const byte_vector& other, const string& algorithm_name = {}) {
         byte_vector data = test_canonical_name(key.key_name);
-        put_u16_be(data, 255);
-        put_u32_be(data, 0);
-        const auto algorithm = test_canonical_name(algorithm_name.empty() ? key.algorithm : algorithm_name);
-        data.insert(data.end(), algorithm.begin(), algorithm.end());
+        byte_writer writer(data);
+        writer.write_be16(255).write_be32(0);
+        writer.write_bytes(test_canonical_name(algorithm_name.empty() ? key.algorithm : algorithm_name));
         test_append_u48(data, time_signed);
-        put_u16_be(data, fudge);
-        put_u16_be(data, error);
-        put_u16_be(data, static_cast<uint16_t>(other.size()));
-        data.insert(data.end(), other.begin(), other.end());
+        writer.write_be16(fudge).write_be16(error).write_be16(static_cast<uint16_t>(other.size())).write_bytes(other);
         return data;
     }
 
@@ -239,26 +199,18 @@ namespace {
                                  const uint64_t time_signed, const uint16_t error = 0) {
         const uint16_t original_id = endian::read_be16(message.data());
         byte_vector result = message;
-        const auto owner = encode_name(key.key_name);
-        result.insert(result.end(), owner.begin(), owner.end());
-        put_u16_be(result, 250);
-        put_u16_be(result, 255);
-        put_u32_be(result, 0);
+        byte_writer writer(result);
+        writer.write_bytes(encode_name(key.key_name));
+        writer.write_be16(250).write_be16(255).write_be32(0);
         const size_t rdlength_offset = result.size();
-        put_u16_be(result, 0);
+        writer.write_be16(0);
         const size_t rdata_begin = result.size();
-        const auto algorithm = encode_name(key.algorithm);
-        result.insert(result.end(), algorithm.begin(), algorithm.end());
+        writer.write_bytes(encode_name(key.algorithm));
         test_append_u48(result, time_signed);
-        put_u16_be(result, key.fudge);
-        put_u16_be(result, static_cast<uint16_t>(mac.size()));
-        result.insert(result.end(), mac.begin(), mac.end());
-        put_u16_be(result, original_id);
-        put_u16_be(result, error);
-        put_u16_be(result, 0);
-        endian::write_be16(result.data() + rdlength_offset, static_cast<uint16_t>(result.size() - rdata_begin));
-        const uint16_t arcount = endian::read_be16(result.data() + 10);
-        endian::write_be16(result.data() + 10, static_cast<uint16_t>(arcount + 1));
+        writer.write_be16(key.fudge).write_be16(static_cast<uint16_t>(mac.size())).write_bytes(mac);
+        writer.write_be16(original_id).write_be16(error).write_be16(0);
+        writer.patch_be16(rdlength_offset, static_cast<uint16_t>(result.size() - rdata_begin));
+        writer.patch_be16(10, static_cast<uint16_t>(endian::read_be16(result.data() + 10) + 1));
         return result;
     }
 
@@ -268,18 +220,17 @@ namespace {
                                   const bool first, const uint64_t time_signed, byte_vector& mac_out,
                                   const byte_vector& pending = {}) {
         byte_vector data;
-        put_u16_be(data, static_cast<uint16_t>(prior_mac.size()));
-        data.insert(data.end(), prior_mac.begin(), prior_mac.end());
-        data.insert(data.end(), pending.begin(), pending.end());
-        data.insert(data.end(), message.begin(), message.end());
+        byte_writer writer(data);
+        writer.write_be16(static_cast<uint16_t>(prior_mac.size()));
+        writer.write_bytes(prior_mac).write_bytes(pending).write_bytes(message);
         if (first) {
-            const auto variables = test_tsig_variables(key, time_signed, key.fudge, 0, {});
-            data.insert(data.end(), variables.begin(), variables.end());
+            writer.write_bytes(test_tsig_variables(key, time_signed, key.fudge, 0, {}));
         } else {
             test_append_u48(data, time_signed);
-            put_u16_be(data, key.fudge);
+            writer.write_be16(key.fudge);
         }
-        mac_out = test_hmac(key, data);
+        mac_out = HMAC::hash(test_hmac_algorithm_for(key.algorithm),
+                             const_byte_view(key.secret.data(), key.secret.size()), data.view());
         return test_append_tsig(message, key, mac_out, time_signed);
     }
 
@@ -359,7 +310,8 @@ namespace {
         const auto variables =
                 test_tsig_variables(key, view.time_signed, view.fudge, view.error, view.other, view.algorithm);
         data.insert(data.end(), variables.begin(), variables.end());
-        return test_hmac(key, data) == view.mac;
+        return HMAC::hash(test_hmac_algorithm_for(key.algorithm), const_byte_view(key.secret.data(), key.secret.size()),
+                          data.view()) == view.mac;
     }
 
     void test_wait_for_peer_close(tcp_socket& client, const milliseconds limit) {
@@ -406,8 +358,8 @@ namespace {
             query.question = extract_question(query.raw);
             for (const auto& message: responder(query)) {
                 byte_vector framed;
-                put_u16_be(framed, static_cast<uint16_t>(message.size()));
-                framed.insert(framed.end(), message.begin(), message.end());
+                byte_writer writer(framed);
+                writer.write_be16(static_cast<uint16_t>(message.size())).write_bytes(message);
                 client.send_all(memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
             }
             if (hold > milliseconds(0)) {

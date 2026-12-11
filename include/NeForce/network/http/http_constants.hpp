@@ -221,7 +221,7 @@ NEFORCE_BEGIN_HTTP__
  * | gRPC              | unary、server-stream、bidi、gzip、grpc-accept-encoding、拦截器、trailers |
  * | SSE/流式          | stream_body/set_sse/sse_event；HTTP/1.1 chunked 与 HTTP/2 DATA、窗口背压 |
  * | HTTP/3 协议       | QUIC UDP/TLS 1.3/包保护/丢包恢复/迁移、QUIC 连接流状态、HTTP/3 帧/控制流/请求流、QPACK 静态/动态表与 Huffman |
- * | HTTP/3 边界       | UDP/TLS/丢包恢复/拥塞控制待接入 OpenSSL QUIC 或专用 QUIC 栈 |
+ * | HTTP/3 边界       | UDP/丢包恢复/拥塞控制与 QUIC TLS 1.3 |
  * | 外部一致性        | h2spec、nghttp2、Autobahn、curl、Python h2/grpc/websockets |
  *
  * @warning 生产环境中应始终通过 HTTPS 使用 Secure 属性的 Cookie，

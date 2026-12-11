@@ -129,6 +129,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/blake2.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/blake3.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/city_hash.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/hmac.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/md5.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/murmur.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/hash/sha1.cpp

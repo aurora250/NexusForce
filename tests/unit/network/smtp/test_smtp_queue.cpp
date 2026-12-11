@@ -1,36 +1,11 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/network/smtp/smtp_queue.hpp>
 #include <gtest/gtest.h>
+#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::smtp;
-
-namespace {
-    string make_temp_path() {
-        static atomic<uint64_t> sequence{0};
-        string result = filesystem::temp_directory().str();
-        result += path::preferred_separator;
-        result += "nexusforce-smtp-test-";
-        result += to_string(static_cast<int64_t>(system_clock::now().since_epoch().count()));
-        result += "-";
-        result += to_string(static_cast<int64_t>(++sequence));
-        return result;
-    }
-
-    smtp_message make_test_message() {
-        smtp_message message;
-        message.from = "alice@example.com";
-        message.to = {"bob@example.org", "carol@example.net"};
-        message.cc = {"dave@example.org"};
-        message.bcc = {"eve@example.net"};
-        message.subject = "Hello from NeForce";
-        message.body = "line one\r\nline two\n\n.dot line\r\n.\r\nend";
-        message.is_html = true;
-        message.extra_headers["X-Custom"] = "value%with\ttab";
-        message.extra_headers["X-Newline"] = "line1\nline2";
-        return message;
-    }
-} // namespace
-
+using neforce::test::make_temp_path;
+using neforce::test::make_test_message;
 
 class SmtpQueueTest : public ::testing::Test {
 protected:

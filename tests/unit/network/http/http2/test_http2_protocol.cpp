@@ -1,62 +1,22 @@
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::concat;
+using neforce::test::data_bytes;
+using neforce::test::decoded_frame;
+using neforce::test::handshake;
+using neforce::test::make_data_frame;
+using neforce::test::make_headers_frame;
+using neforce::test::make_settings;
+using neforce::test::make_window_update;
+using neforce::test::raw_frame_header;
+using neforce::test::request_headers;
+using neforce::test::split_frames;
 
 namespace {
-    struct decoded_frame {
-        http2_frame_type type{};
-        http2_flag flags{};
-        uint32_t stream_id{0};
-        byte_vector payload;
-    };
-
-    uint32_t read_be32(const byte_vector& data, const size_t offset) {
-        return (static_cast<uint32_t>(data[offset]) << 24) | (static_cast<uint32_t>(data[offset + 1]) << 16) |
-               (static_cast<uint32_t>(data[offset + 2]) << 8) | static_cast<uint32_t>(data[offset + 3]);
-    }
-
-    byte_vector to_bytes(string_view view) {
-        byte_vector result;
-        result.reserve(view.size());
-        for (const char c: view) {
-            result.push_back(static_cast<byte_t>(c));
-        }
-        return result;
-    }
-
-    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector result = lhs;
-        result.insert(result.end(), rhs.begin(), rhs.end());
-        return result;
-    }
-
-    vector<decoded_frame> split_frames(const byte_vector& bytes) {
-        vector<decoded_frame> frames;
-        size_t offset = 0;
-        while (offset + 9 <= bytes.size()) {
-            const uint32_t length = (static_cast<uint32_t>(bytes[offset]) << 16) |
-                                    (static_cast<uint32_t>(bytes[offset + 1]) << 8) |
-                                    static_cast<uint32_t>(bytes[offset + 2]);
-            if (offset + 9 + length > bytes.size()) {
-                break;
-            }
-            decoded_frame frame;
-            frame.type = static_cast<http2_frame_type>(bytes[offset + 3]);
-            frame.flags = static_cast<http2_flag>(bytes[offset + 4]);
-            frame.stream_id = (static_cast<uint32_t>(bytes[offset + 5] & 0x7F) << 24) |
-                              (static_cast<uint32_t>(bytes[offset + 6]) << 16) |
-                              (static_cast<uint32_t>(bytes[offset + 7]) << 8) |
-                              static_cast<uint32_t>(bytes[offset + 8]);
-            frame.payload.assign(bytes.begin() + static_cast<ptrdiff_t>(offset + 9),
-                                 bytes.begin() + static_cast<ptrdiff_t>(offset + 9 + length));
-            frames.push_back(move(frame));
-            offset += 9 + length;
-        }
-        return frames;
-    }
-
     byte_vector raw_frame(const uint32_t length, const http2_frame_type type, const http2_flag flags,
                           const uint32_t stream_id) {
         byte_vector bytes(static_cast<size_t>(9) + length, byte_t{0});
@@ -72,56 +32,11 @@ namespace {
         return bytes;
     }
 
-    byte_vector make_settings(const vector<http2_settings_entry>& entries) {
-        http2_settings_frame frame;
-        frame.entries = entries;
-        return http2_framer::encode_settings_frame(frame);
-    }
-
-    byte_vector handshake(const vector<http2_settings_entry>& entries = {}) {
-        return concat(to_bytes(http2_client_preface), make_settings(entries));
-    }
-
-    byte_vector make_headers_frame(const uint32_t stream_id, const vector<hpack_header_field>& headers,
-                                   const bool end_stream, const bool has_priority = false,
-                                   const http2_priority& priority = {}) {
-        hpack_encoder encoder;
-        http2_headers_frame frame;
-        frame.stream_id = stream_id;
-        frame.header_block = encoder.encode(headers);
-        frame.end_stream = end_stream;
-        frame.end_headers = true;
-        frame.has_priority = has_priority;
-        frame.priority = priority;
-        return http2_framer::encode_headers_frame(frame);
-    }
-
     byte_vector make_priority_frame(const uint32_t stream_id, const http2_priority& priority) {
         return http2_framer::encode_priority_frame(stream_id, priority);
     }
 
-    byte_vector make_window_update(const uint32_t stream_id, const byte_size increment) {
-        http2_window_update_frame frame;
-        frame.stream_id = stream_id;
-        frame.window_size_increment = increment;
-        return http2_framer::encode_window_update_frame(frame);
-    }
-
-    vector<hpack_header_field> request_headers(string_view path = "/") {
-        return {{":method", "GET"}, {":scheme", "https"}, {":path", string(path)}, {":authority", "example.com"}};
-    }
-
     vector<hpack_header_field> response_headers() { return {{":status", "200"}, {"content-type", "text/plain"}}; }
-
-    size_t data_bytes(const vector<decoded_frame>& frames, const uint32_t stream_id) {
-        size_t total = 0;
-        for (const auto& frame: frames) {
-            if (frame.type == http2_frame_type::data && frame.stream_id == stream_id) {
-                total += frame.payload.size();
-            }
-        }
-        return total;
-    }
 
     uint32_t first_data_stream(const vector<decoded_frame>& frames) {
         for (const auto& frame: frames) {
@@ -156,46 +71,6 @@ namespace {
             return frames;
         }
     };
-
-    byte_vector to_bytes_2(string_view view) {
-        byte_vector result;
-        result.reserve(view.size());
-        for (const char c: view) {
-            result.push_back(static_cast<byte_t>(c));
-        }
-        return result;
-    }
-
-    byte_vector raw_frame_header(uint32_t length, http2_frame_type type, http2_flag flags, uint32_t stream_id) {
-        byte_vector bytes(9);
-        bytes[0] = static_cast<byte_t>((length >> 16) & 0xFF);
-        bytes[1] = static_cast<byte_t>((length >> 8) & 0xFF);
-        bytes[2] = static_cast<byte_t>(length & 0xFF);
-        bytes[3] = static_cast<byte_t>(type);
-        bytes[4] = static_cast<byte_t>(flags);
-        bytes[5] = static_cast<byte_t>((stream_id >> 24) & 0x7F);
-        bytes[6] = static_cast<byte_t>((stream_id >> 16) & 0xFF);
-        bytes[7] = static_cast<byte_t>((stream_id >> 8) & 0xFF);
-        bytes[8] = static_cast<byte_t>(stream_id & 0xFF);
-        return bytes;
-    }
-
-    byte_vector make_data_frame(uint32_t stream_id, string_view data, bool end_stream) {
-        http2_data_frame frame;
-        frame.stream_id = stream_id;
-        frame.data = to_bytes_2(data);
-        frame.end_stream = end_stream;
-        return http2_framer::encode_data_frame(frame);
-    }
-
-    vector<hpack_header_field> request_headers_2(string_view method = "GET", string_view path = "/") {
-        vector<hpack_header_field> headers;
-        headers.push_back({":method", string(method)});
-        headers.push_back({":scheme", "https"});
-        headers.push_back({":path", string(path)});
-        headers.push_back({":authority", "example.com"});
-        return headers;
-    }
 } // namespace
 
 
@@ -308,8 +183,8 @@ TEST(Http2PriorityFrame, EncodeCarriesExclusiveBitAndWeight) {
     ASSERT_EQ(bytes.size(), 14u);
     EXPECT_EQ(bytes[3], static_cast<byte_t>(http2_frame_type::priority));
     EXPECT_EQ(bytes[4], static_cast<byte_t>(http2_flag::none));
-    EXPECT_EQ(read_be32(bytes, 5), 3u);
-    EXPECT_EQ(read_be32(bytes, 9), 0x80000001u);
+    EXPECT_EQ(endian::read_be32(bytes.data() + 5), 3u);
+    EXPECT_EQ(endian::read_be32(bytes.data() + 9), 0x80000001u);
     EXPECT_EQ(bytes[13], 200u);
 }
 
@@ -368,7 +243,7 @@ TEST(Http2PriorityConnection, PriorityOnStreamZeroIsConnectionError) {
     for (const auto& frame: frames) {
         if (frame.type == http2_frame_type::goaway) {
             saw_goaway = true;
-            EXPECT_EQ(read_be32(frame.payload, 4), static_cast<uint32_t>(http2_error::protocol_error));
+            EXPECT_EQ(endian::read_be32(frame.payload.data() + 4), static_cast<uint32_t>(http2_error::protocol_error));
         }
     }
     EXPECT_TRUE(saw_goaway);
@@ -874,7 +749,7 @@ TEST(Http2FlowControlStandards, InitialWindowChangeOverflowRejected) {
 }
 
 TEST(Http2HeaderStandards, ValidRequestAccepted) {
-    vector<hpack_header_field> headers = request_headers_2();
+    vector<hpack_header_field> headers = request_headers();
     headers.push_back({"content-length", "5"});
 
     http2_request_head_info info;
@@ -914,7 +789,7 @@ TEST(Http2HeaderStandards, ConnectRequiresAuthority) {
 }
 
 TEST(Http2HeaderStandards, PseudoHeaderAfterRegularRejected) {
-    vector<hpack_header_field> headers = request_headers_2();
+    vector<hpack_header_field> headers = request_headers();
     headers.push_back({"accept", "*/*"});
     headers.push_back({":authority", "example.com"});
     http2_request_head_info info;
@@ -922,14 +797,14 @@ TEST(Http2HeaderStandards, PseudoHeaderAfterRegularRejected) {
 }
 
 TEST(Http2HeaderStandards, DuplicatePseudoHeaderRejected) {
-    vector<hpack_header_field> headers = request_headers_2();
+    vector<hpack_header_field> headers = request_headers();
     headers.insert(headers.begin(), hpack_header_field{":method", "GET"});
     http2_request_head_info info;
     EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::duplicate_pseudo_header);
 }
 
 TEST(Http2HeaderStandards, UppercaseHeaderNameRejected) {
-    vector<hpack_header_field> headers = request_headers_2();
+    vector<hpack_header_field> headers = request_headers();
     headers.push_back({"Accept", "*/*"});
     http2_request_head_info info;
     EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::uppercase_header_name);
@@ -938,7 +813,7 @@ TEST(Http2HeaderStandards, UppercaseHeaderNameRejected) {
 TEST(Http2HeaderStandards, ConnectionSpecificHeadersRejected) {
     for (const string& name: {string("connection"), string("keep-alive"), string("proxy-connection"),
                               string("transfer-encoding"), string("upgrade")}) {
-        vector<hpack_header_field> headers = request_headers_2();
+        vector<hpack_header_field> headers = request_headers();
         headers.push_back({name, "close"});
         http2_request_head_info info;
         EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::forbidden_connection_header);
@@ -947,7 +822,7 @@ TEST(Http2HeaderStandards, ConnectionSpecificHeadersRejected) {
 
 TEST(Http2HeaderStandards, InvalidContentLengthRejected) {
     for (const string& value: {string("abc"), string("-1"), string(""), string("1 2")}) {
-        vector<hpack_header_field> headers = request_headers_2();
+        vector<hpack_header_field> headers = request_headers();
         headers.push_back({"content-length", value});
         http2_request_head_info info;
         EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::invalid_content_length);

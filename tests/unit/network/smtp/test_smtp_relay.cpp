@@ -3,141 +3,52 @@
 #include <NeForce/network/smtp/smtp_relay.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
+#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;
+using neforce::test::encode_name;
+using neforce::test::make_temp_path;
+using neforce::test::make_test_message;
+using neforce::test::question_end;
+using neforce::test::question_name;
+using neforce::test::question_type;
 
 namespace {
-    string make_temp_path() {
-        static atomic<uint64_t> sequence{0};
-        string result = filesystem::temp_directory().str();
-        result += path::preferred_separator;
-        result += "nexusforce-smtp-test-";
-        result += to_string(static_cast<int64_t>(system_clock::now().since_epoch().count()));
-        result += "-";
-        result += to_string(static_cast<int64_t>(++sequence));
-        return result;
-    }
-
-    smtp_message make_test_message() {
-        smtp_message message;
-        message.from = "alice@example.com";
-        message.to = {"bob@example.org", "carol@example.net"};
-        message.cc = {"dave@example.org"};
-        message.bcc = {"eve@example.net"};
-        message.subject = "Hello from NeForce";
-        message.body = "line one\r\nline two\n\n.dot line\r\n.\r\nend";
-        message.is_html = true;
-        message.extra_headers["X-Custom"] = "value%with\ttab";
-        message.extra_headers["X-Newline"] = "line1\nline2";
-        return message;
-    }
-
-    void put_u16(byte_vector& out, const uint16_t value) {
-        const uint16_t encoded = endian::host_to_network(value);
-        out.insert(out.end(), reinterpret_cast<const byte_t*>(&encoded), reinterpret_cast<const byte_t*>(&encoded) + 2);
-    }
-
-    void put_u32(byte_vector& out, const uint32_t value) {
-        const uint32_t encoded = endian::host_to_network(value);
-        out.insert(out.end(), reinterpret_cast<const byte_t*>(&encoded), reinterpret_cast<const byte_t*>(&encoded) + 4);
-    }
-
-    uint16_t read_u16(const byte_vector& data, const size_t offset) {
-        return static_cast<uint16_t>((static_cast<uint16_t>(data[offset]) << 8) | data[offset + 1]);
-    }
-
-    byte_vector encode_name(const string_view name) {
-        byte_vector encoded;
-        string value(name);
-        while (!value.empty() && value.back() == '.') {
-            value.pop_back();
-        }
-        if (value.empty()) {
-            encoded.push_back(0);
-            return encoded;
-        }
-        size_t start = 0;
-        while (start < value.size()) {
-            const size_t dot = value.find('.', start);
-            const size_t end = dot == string::npos ? value.size() : dot;
-            encoded.push_back(static_cast<byte_t>(end - start));
-            encoded.insert(encoded.end(), value.begin() + static_cast<ptrdiff_t>(start),
-                           value.begin() + static_cast<ptrdiff_t>(end));
-            if (dot == string::npos) {
-                break;
-            }
-            start = dot + 1;
-        }
-        encoded.push_back(0);
-        return encoded;
-    }
-
-    size_t question_end(const byte_vector& query) {
-        size_t offset = 12;
-        while (offset < query.size() && query[offset] != 0) {
-            offset += static_cast<size_t>(query[offset]) + 1;
-        }
-        return offset + 1 + 4;
-    }
-
-    string question_name(const byte_vector& query) {
-        string name;
-        size_t offset = 12;
-        while (offset < query.size() && query[offset] != 0) {
-            const size_t length = query[offset];
-            if (!name.empty()) {
-                name += '.';
-            }
-            name.append(reinterpret_cast<const char*>(&query[offset + 1]), length);
-            offset += length + 1;
-        }
-        for (char& ch: name) {
-            if (ch >= 'A' && ch <= 'Z') {
-                ch = static_cast<char>(ch - 'A' + 'a');
-            }
-        }
-        return name;
-    }
-
-    uint16_t question_type(const byte_vector& query) { return read_u16(query, question_end(query) - 4); }
-
     byte_vector make_header(const byte_vector& query, const uint16_t flags, const uint16_t ancount) {
         byte_vector message;
-        put_u16(message, read_u16(query, 0));
-        put_u16(message, static_cast<uint16_t>(flags | (read_u16(query, 2) & 0x0100)));
-        put_u16(message, 1);
-        put_u16(message, ancount);
-        put_u16(message, 0);
-        put_u16(message, 0);
+        byte_writer writer(message);
+        writer.write_be16(endian::read_be16(query.data()))
+                .write_be16(static_cast<uint16_t>(flags | (endian::read_be16(query.data() + 2) & 0x0100)))
+                .write_be16(1)
+                .write_be16(ancount)
+                .write_be16(0)
+                .write_be16(0);
         const size_t end = question_end(query);
-        message.insert(message.end(), query.begin() + 12, query.begin() + static_cast<ptrdiff_t>(end));
+        writer.write_bytes(query.data() + 12, static_cast<size_t>(end - 12));
         return message;
     }
 
     void add_a_record(byte_vector& message, const string_view owner, const string_view address) {
-        const auto encoded = encode_name(owner);
-        message.insert(message.end(), encoded.begin(), encoded.end());
-        put_u16(message, 1);
-        put_u16(message, 1);
-        put_u32(message, 60);
-        put_u16(message, 4);
         const auto parsed = ip_address::parse(string(address));
         const auto* bytes = reinterpret_cast<const byte_t*>(&parsed->address().get<::sockaddr_in>().sin_addr);
-        message.insert(message.end(), bytes, bytes + 4);
+        byte_writer writer(message);
+        writer.write_bytes(encode_name(owner)).write_be16(1).write_be16(1).write_be32(60).write_be16(4);
+        writer.write_bytes(bytes, 4);
     }
 
     void add_mx_record(byte_vector& message, const string_view owner, const uint16_t preference,
                        const string_view exchange) {
-        const auto encoded = encode_name(owner);
-        message.insert(message.end(), encoded.begin(), encoded.end());
-        put_u16(message, 15);
-        put_u16(message, 1);
-        put_u32(message, 60);
+        const auto encoded_owner = encode_name(owner);
         const auto exchange_encoded = encode_name(exchange);
-        put_u16(message, static_cast<uint16_t>(2 + exchange_encoded.size()));
-        put_u16(message, preference);
-        message.insert(message.end(), exchange_encoded.begin(), exchange_encoded.end());
+        byte_writer writer(message);
+        writer.write_bytes(encoded_owner)
+                .write_be16(15)
+                .write_be16(1)
+                .write_be32(60)
+                .write_be16(static_cast<uint16_t>(2 + exchange_encoded.size()))
+                .write_be16(preference);
+        writer.write_bytes(exchange_encoded);
     }
 
     class mock_dns_server {

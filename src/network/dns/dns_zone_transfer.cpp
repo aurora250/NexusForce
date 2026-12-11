@@ -1,7 +1,4 @@
-#include <NeForce/core/hash/md5.hpp>
-#include <NeForce/core/hash/sha1.hpp>
-#include <NeForce/core/hash/sha256.hpp>
-#include <NeForce/core/hash/sha512.hpp>
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
@@ -224,22 +221,19 @@ namespace {
         steady_clock::time_point expires_at_;
     };
 
-    using digest_function = byte_vector (*)(const_byte_view);
-
     struct tsig_algorithm_spec {
-        const char* name;
-        const char* wire_name;
-        digest_function function;
-        size_t block_size;
+        string_view name;
+        string_view wire_name;
+        hmac_algorithm algorithm;
         size_t digest_size;
     };
 
-    const tsig_algorithm_spec tsig_algorithms[] = {
-            {"hmac-md5", "hmac-md5.sig-alg.reg.int", MD5::hash, 64, 16},
-            {"hmac-md5.sig-alg.reg.int", "hmac-md5.sig-alg.reg.int", MD5::hash, 64, 16},
-            {"hmac-sha1", "hmac-sha1", SHA1::hash, 64, 20},
-            {"hmac-sha256", "hmac-sha256", SHA256::hash, 64, 32},
-            {"hmac-sha512", "hmac-sha512", SHA512::hash, 128, 64},
+    constexpr tsig_algorithm_spec tsig_algorithms[] = {
+            {"hmac-md5", "hmac-md5.sig-alg.reg.int", hmac_algorithm::md5, 16},
+            {"hmac-md5.sig-alg.reg.int", "hmac-md5.sig-alg.reg.int", hmac_algorithm::md5, 16},
+            {"hmac-sha1", "hmac-sha1", hmac_algorithm::sha1, 20},
+            {"hmac-sha256", "hmac-sha256", hmac_algorithm::sha256, 32},
+            {"hmac-sha512", "hmac-sha512", hmac_algorithm::sha512, 64},
     };
 
     string normalize_algorithm_name(const string_view name) {
@@ -258,35 +252,12 @@ namespace {
         return seconds_since_epoch > 0 ? static_cast<uint64_t>(seconds_since_epoch) : 0;
     }
 
-    byte_vector hmac_compute(const tsig_algorithm_spec& algorithm, const byte_vector& secret, const byte_vector& data) {
-        byte_vector key = secret;
-        if (key.size() > algorithm.block_size) {
-            key = algorithm.function({key.data(), key.size()});
-        }
-        byte_vector inner_pad(algorithm.block_size, 0x36);
-        byte_vector outer_pad(algorithm.block_size, 0x5c);
-        for (size_t index = 0; index < key.size(); ++index) {
-            inner_pad[index] = static_cast<byte_t>(inner_pad[index] ^ key[index]);
-            outer_pad[index] = static_cast<byte_t>(outer_pad[index] ^ key[index]);
-        }
-        byte_vector inner_input = inner_pad;
-        inner_input.insert(inner_input.end(), data.begin(), data.end());
-        const byte_vector inner = algorithm.function({inner_input.data(), inner_input.size()});
-        byte_vector outer_input = outer_pad;
-        outer_input.insert(outer_input.end(), inner.begin(), inner.end());
-        return algorithm.function({outer_input.data(), outer_input.size()});
-    }
-
     // Constant-time comparison to avoid leaking how many MAC bytes matched.
     bool mac_equal(const byte_vector& expected, const byte_vector& actual) noexcept {
         if (actual.empty() || actual.size() > expected.size()) {
             return false;
         }
-        uint32_t difference = 0;
-        for (size_t index = 0; index < actual.size(); ++index) {
-            difference |= static_cast<uint32_t>(expected[index] ^ actual[index]);
-        }
-        return difference == 0;
+        return constant_time_equal(expected.view(), actual.view());
     }
 
     struct tsig_config {
@@ -536,7 +507,7 @@ namespace {
             byte_writer data_writer(data);
             data_writer.write_bytes(
                     tsig_variables(tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge, 0, {}));
-            request_mac_ = hmac_compute(*tsig_.algorithm, tsig_.secret, data);
+            request_mac_ = HMAC::hash(tsig_.algorithm->algorithm, tsig_.secret.view(), data.view());
             append_tsig_record(message, tsig_.key_name.view(), tsig_.algorithm_name.view(), now, tsig_.fudge,
                                request_mac_, request_id_, 0, {});
         }
@@ -604,7 +575,7 @@ namespace {
                 writer.write_be16(record.fudge);
             }
 
-            const auto expected = hmac_compute(*tsig_.algorithm, tsig_.secret, data);
+            const auto expected = HMAC::hash(tsig_.algorithm->algorithm, tsig_.secret.view(), data.view());
             if (!mac_equal(expected, record.mac)) {
                 NEFORCE_THROW_EXCEPTION(dns_exception("TSIG MAC verification failed"));
             }

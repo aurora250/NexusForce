@@ -1,38 +1,27 @@
 #include "../../../../src/network/ssl/dtls_record.hpp"
+#include "../../../helper/tls_records.hpp"
 #include "../../../helper/tls_vectors.hpp"
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::inner;
+using neforce::test::advance_sequence;
+using neforce::test::expect_record_matches;
+using neforce::test::keys_of;
 using neforce::test::required_file;
 using neforce::test::vector_case;
 
 namespace {
-    dtls_traffic_keys keys_of(const vector_case& item) {
-        dtls_traffic_keys keys;
-        keys.suite = static_cast<tls_cipher_suite>(item.number("suite"));
-        keys.key = item.bytes("key");
-        keys.iv = item.bytes("iv");
-        return keys;
-    }
-
     dtls_record_layer make_layer(const vector_case& item) {
         dtls_record_layer layer;
         const uint16_t epoch = static_cast<uint16_t>(item.number("epoch"));
         if (epoch == 0) {
             layer.init_plaintext(epoch);
         } else {
-            layer.init(epoch, keys_of(item));
+            layer.init(epoch, keys_of<dtls_traffic_keys>(item));
         }
         return layer;
-    }
-
-    void advance_sequence(dtls_record_layer& layer, const uint64_t count) {
-        for (uint64_t index = 0; index < count; ++index) {
-            const byte_vector discarded = layer.seal(tls_content_type::application_data, const_byte_view());
-            (void) discarded;
-        }
     }
 } // namespace
 
@@ -91,13 +80,7 @@ TEST(DtlsRecordDifferentialTest, AeadSealMatchesReferenceOutput) {
         const byte_vector sealed =
                 layer.seal(static_cast<tls_content_type>(item.number("type")), item.bytes("plaintext").view());
         ASSERT_FALSE(sealed.empty()) << item.name.data();
-        if (item.has("record")) {
-            EXPECT_EQ(to_hex(sealed), item.raw("record")) << item.name.data();
-        } else {
-            ASSERT_TRUE(item.has("record_sha256")) << item.name.data();
-            EXPECT_EQ(sealed.size(), static_cast<size_t>(item.number("record_length"))) << item.name.data();
-            EXPECT_EQ(to_hex(SHA256::hash(sealed.view())), item.raw("record_sha256")) << item.name.data();
-        }
+        expect_record_matches(item, sealed);
         ++verified;
     }
     EXPECT_GT(verified, 90u);

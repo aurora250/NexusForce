@@ -8,6 +8,7 @@
 #include <NeForce/core/encrypt/aes128.hpp>
 #include <NeForce/core/encrypt/aes_gcm.hpp>
 #include <NeForce/core/exception/exception.hpp>
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/kdf/hkdf.hpp>
 #include <NeForce/core/string/string.hpp>
@@ -17,28 +18,6 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     constexpr size_t sha256_size = 32;
-    constexpr size_t sha256_block_size = 64;
-
-    byte_vector hmac_sha256(const const_byte_view key, const const_byte_view data) {
-        byte_t normalized[sha256_block_size] = {};
-        if (key.size() > sha256_block_size) {
-            const byte_vector hashed = SHA256::hash(key);
-            memory_copy(normalized, hashed.data(), hashed.size());
-        } else if (!key.empty()) {
-            memory_copy(normalized, key.data(), key.size());
-        }
-
-        byte_vector inner_input(sha256_block_size, 0);
-        byte_vector outer_input(sha256_block_size, 0);
-        for (size_t i = 0; i < sha256_block_size; ++i) {
-            inner_input[i] = static_cast<byte_t>(normalized[i] ^ 0x36);
-            outer_input[i] = static_cast<byte_t>(normalized[i] ^ 0x5c);
-        }
-        inner_input.insert(inner_input.end(), data.begin(), data.end());
-        const byte_vector inner_digest = SHA256::hash(inner_input.view());
-        outer_input.insert(outer_input.end(), inner_digest.begin(), inner_digest.end());
-        return SHA256::hash(outer_input.view());
-    }
 
     byte_vector expand_label_with_context(const const_byte_view secret, const string_view label,
                                           const const_byte_view context, const size_t length) {
@@ -181,7 +160,7 @@ quic_tls13_key_schedule quic_tls13_derive_secrets(const byte_vector& shared_secr
 
 byte_vector quic_tls13_finished_verify_data(const byte_vector& base_secret, const byte_vector& transcript_hash) {
     const byte_vector finished_key = quic_hkdf_expand_label(base_secret, "finished", {}, 32);
-    return hmac_sha256(finished_key.view(), transcript_hash.view());
+    return HMAC::hash(hmac_algorithm::sha256, finished_key.view(), transcript_hash.view());
 }
 
 bool quic_x25519_keypair(byte_vector& private_key, byte_vector& public_key) {

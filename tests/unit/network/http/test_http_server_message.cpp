@@ -1,3 +1,4 @@
+#include "../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/http/http_range.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
@@ -6,93 +7,17 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::concat;
+using neforce::test::decoded_frame;
+using neforce::test::handshake;
+using neforce::test::make_headers_frame;
+using neforce::test::make_settings;
+using neforce::test::make_window_update;
+using neforce::test::request_headers;
+using neforce::test::split_frames;
 
 namespace {
     constexpr size_t sv_npos = string_view::npos;
-
-    struct decoded_frame {
-        http2_frame_type type{};
-        http2_flag flags{0};
-        uint32_t stream_id{0};
-        byte_vector payload;
-    };
-
-    byte_vector to_bytes(const string_view view) {
-        byte_vector result;
-        result.reserve(view.size());
-        for (const char c: view) {
-            result.push_back(static_cast<byte_t>(c));
-        }
-        return result;
-    }
-
-    byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {
-        byte_vector result = lhs;
-        result.insert(result.end(), rhs.begin(), rhs.end());
-        return result;
-    }
-
-    vector<decoded_frame> split_frames(const byte_vector& bytes) {
-        vector<decoded_frame> frames;
-        size_t offset = 0;
-        while (offset + 9 <= bytes.size()) {
-            const uint32_t length = (static_cast<uint32_t>(bytes[offset]) << 16) |
-                                    (static_cast<uint32_t>(bytes[offset + 1]) << 8) |
-                                    static_cast<uint32_t>(bytes[offset + 2]);
-            if (offset + 9 + length > bytes.size()) {
-                break;
-            }
-            decoded_frame frame;
-            frame.type = static_cast<http2_frame_type>(bytes[offset + 3]);
-            frame.flags = static_cast<http2_flag>(bytes[offset + 4]);
-            frame.stream_id = (static_cast<uint32_t>(bytes[offset + 5] & 0x7F) << 24) |
-                              (static_cast<uint32_t>(bytes[offset + 6]) << 16) |
-                              (static_cast<uint32_t>(bytes[offset + 7]) << 8) |
-                              static_cast<uint32_t>(bytes[offset + 8]);
-            frame.payload.assign(bytes.begin() + static_cast<ptrdiff_t>(offset + 9),
-                                 bytes.begin() + static_cast<ptrdiff_t>(offset + 9 + length));
-            frames.push_back(move(frame));
-            offset += 9 + length;
-        }
-        return frames;
-    }
-
-    byte_vector handshake() {
-        http2_settings_frame settings;
-        return concat(to_bytes(http2_client_preface), http2_framer::encode_settings_frame(settings));
-    }
-
-    byte_vector encode_headers_block(const vector<hpack_header_field>& headers) {
-        hpack_encoder encoder(http2_default_header_table_size);
-        return encoder.encode(headers);
-    }
-
-    byte_vector make_headers_frame(const uint32_t stream_id, const vector<hpack_header_field>& headers,
-                                   const bool end_stream) {
-        http2_headers_frame frame;
-        frame.stream_id = stream_id;
-        frame.header_block = encode_headers_block(headers);
-        frame.end_stream = end_stream;
-        frame.end_headers = true;
-        return http2_framer::encode_headers_frame(frame);
-    }
-
-    byte_vector make_settings(const vector<http2_settings_entry>& entries) {
-        http2_settings_frame frame;
-        frame.entries = entries;
-        return http2_framer::encode_settings_frame(frame);
-    }
-
-    byte_vector make_window_update(const uint32_t stream_id, const byte_size increment) {
-        http2_window_update_frame frame;
-        frame.stream_id = stream_id;
-        frame.window_size_increment = increment;
-        return http2_framer::encode_window_update_frame(frame);
-    }
-
-    vector<hpack_header_field> request_headers(const string_view path = "/events") {
-        return {{":method", "GET"}, {":scheme", "https"}, {":path", string(path)}, {":authority", "example.com"}};
-    }
 
     struct connection_harness {
         reactor ctx;
@@ -826,7 +751,7 @@ TEST(Http2Streaming, SendsHeadersThenDataThenEndStream) {
     harness.feed(handshake());
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_headers_frame(1, request_headers(), true));
+    harness.feed(make_headers_frame(1, request_headers("/events"), true));
 
     const auto frames = harness.take_frames();
     ASSERT_FALSE(frames.empty());
@@ -896,7 +821,7 @@ TEST(Http2Streaming, StopsProducerAtFlowControlBackpressureAndResumesOnWindowUpd
     harness.feed(make_settings({{http2_settings_id::initial_window_size, 8}}));
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_headers_frame(1, request_headers(), true));
+    harness.feed(make_headers_frame(1, request_headers("/events"), true));
 
     auto frames = harness.take_frames();
     size_t data_bytes = 0;
@@ -949,7 +874,7 @@ TEST(Http2Streaming, ProducerExceptionResetsStream) {
     harness.feed(handshake());
     static_cast<void>(harness.take_frames());
 
-    harness.feed(make_headers_frame(1, request_headers(), true));
+    harness.feed(make_headers_frame(1, request_headers("/events"), true));
 
     const auto frames = harness.take_frames();
     ASSERT_FALSE(frames.empty());

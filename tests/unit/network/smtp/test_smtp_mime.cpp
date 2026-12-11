@@ -1,3 +1,4 @@
+#include "../../../helper/bytes.hpp"
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/string/to_string.hpp>
@@ -6,16 +7,9 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::smtp;
+using neforce::test::bytes;
 
 namespace {
-    byte_vector bytes_of(const std::initializer_list<unsigned> values) {
-        byte_vector result;
-        for (const unsigned value: values) {
-            result.push_back(static_cast<byte_t>(value));
-        }
-        return result;
-    }
-
     void expect_crlf_only(const string& text) {
         for (size_t index = 0; index < text.size(); ++index) {
             if (text[index] == '\n') {
@@ -189,7 +183,7 @@ TEST(SmtpMimeTest, AttachmentBase64RoundTrip) {
 TEST(SmtpMimeTest, InlineAttachmentRelated) {
     smtp_mime_message message = make_basic_message();
     message.html_body = "<img src=\"cid:logo\">";
-    smtp_attachment attachment = make_attachment("logo.png", "image/png", bytes_of({1, 2, 3}));
+    smtp_attachment attachment = make_attachment("logo.png", "image/png", bytes({1, 2, 3}));
     attachment.content_id = "logo";
     attachment.inline_content = true;
     message.attachments.push_back(attachment);
@@ -210,11 +204,11 @@ TEST(SmtpMimeTest, MixedInlineAndRegularAttachments) {
     smtp_mime_message message = make_basic_message();
     message.html_body = "<img src=\"cid:inline-logo\">";
 
-    smtp_attachment inline_attachment = make_attachment("inline.png", "image/png", bytes_of({9, 8, 7}));
+    smtp_attachment inline_attachment = make_attachment("inline.png", "image/png", bytes({9, 8, 7}));
     inline_attachment.content_id = "inline-logo";
     inline_attachment.inline_content = true;
     message.attachments.push_back(inline_attachment);
-    message.attachments.push_back(make_attachment("report.pdf", "application/pdf", bytes_of({1, 2, 3, 4})));
+    message.attachments.push_back(make_attachment("report.pdf", "application/pdf", bytes({1, 2, 3, 4})));
 
     const string raw = message.format();
     EXPECT_NE(raw.find("multipart/mixed"), string::npos);
@@ -234,7 +228,7 @@ TEST(SmtpMimeTest, MixedInlineAndRegularAttachments) {
 TEST(SmtpMimeTest, ShortUnicodeFilenameRfc2231) {
     smtp_mime_message message = make_basic_message();
     message.text_body = "body";
-    message.attachments.push_back(make_attachment("报告.pdf", "application/pdf", bytes_of({1, 2})));
+    message.attachments.push_back(make_attachment("报告.pdf", "application/pdf", bytes({1, 2})));
 
     const string raw = message.format();
     EXPECT_NE(raw.find("filename*=UTF-8''"), string::npos);
@@ -437,7 +431,7 @@ TEST(SmtpMimeTest, HeaderInjectionRejected) {
     EXPECT_THROW((void) (message.format()), smtp_mime_exception);
     message.headers.clear();
 
-    message.attachments.push_back(make_attachment("bad\r\nname.txt", "text/plain", bytes_of({1})));
+    message.attachments.push_back(make_attachment("bad\r\nname.txt", "text/plain", bytes({1})));
     EXPECT_THROW((void) (message.format()), smtp_mime_exception);
 
     EXPECT_THROW((void) (encode_rfc2047("a\r\nb")), smtp_mime_exception);
@@ -451,7 +445,7 @@ TEST(SmtpMimeTest, LongFilenameRfc2231) {
     const string long_name = "很长的中文附件文件名_" + string(80, 'x') + ".txt";
     smtp_mime_message message = make_basic_message();
     message.text_body = "body";
-    message.attachments.push_back(make_attachment(long_name, "text/plain", bytes_of({1, 2, 3})));
+    message.attachments.push_back(make_attachment(long_name, "text/plain", bytes({1, 2, 3})));
 
     const string raw = message.format();
     EXPECT_NE(raw.find("filename*0*="), string::npos);

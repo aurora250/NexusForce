@@ -107,21 +107,8 @@ namespace {
     }
 
     bool find_extension_value(const_byte_view extensions, const uint16_t wanted, const_byte_view& value) {
-        size_t offset = 0;
-        while (offset + 4 <= extensions.size()) {
-            const uint16_t type = static_cast<uint16_t>((extensions[offset] << 8) | extensions[offset + 1]);
-            const uint16_t length = static_cast<uint16_t>((extensions[offset + 2] << 8) | extensions[offset + 3]);
-            offset += 4;
-            if (offset + length > extensions.size()) {
-                return false;
-            }
-            if (type == wanted) {
-                value = const_byte_view(extensions.data() + offset, length);
-                return true;
-            }
-            offset += length;
-        }
-        return false;
+        const optional<vector<tls_extension>> parsed = tls_parse_extensions(extensions);
+        return parsed.has_value() && tls_find_extension(*parsed, wanted, value);
     }
 
     struct client_hello_info {

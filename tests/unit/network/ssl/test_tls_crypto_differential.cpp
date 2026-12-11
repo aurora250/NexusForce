@@ -1,4 +1,5 @@
 #include "../../../../src/network/ssl/tls_crypto.hpp"
+#include "../../../helper/tls_records.hpp"
 #include "../../../helper/tls_vectors.hpp"
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/hash/sha256.hpp>
@@ -6,42 +7,19 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::inner;
+using neforce::test::advance_sequence;
+using neforce::test::expect_record_matches;
+using neforce::test::keys_of;
 using neforce::test::required_file;
 using neforce::test::vector_case;
 
 namespace {
     tls_hash parse_hash(const string& name) { return name == "sha384" ? tls_hash::sha384 : tls_hash::sha256; }
 
-    tls_traffic_keys keys_of(const vector_case& item) {
-        tls_traffic_keys keys;
-        keys.suite = static_cast<tls_cipher_suite>(item.number("suite"));
-        keys.key = item.bytes("key");
-        keys.iv = item.bytes("iv");
-        return keys;
-    }
-
     tls_record_layer make_layer(const vector_case& item) {
         tls_record_layer layer;
-        layer.init(static_cast<tls_version>(item.number("version")), keys_of(item), false);
+        layer.init(static_cast<tls_version>(item.number("version")), keys_of<tls_traffic_keys>(item), false);
         return layer;
-    }
-
-    /** Skip the first `count` records so the fixture can describe a non-zero sequence number. */
-    void advance_sequence(tls_record_layer& layer, const uint64_t count) {
-        for (uint64_t index = 0; index < count; ++index) {
-            const byte_vector discarded = layer.seal(tls_content_type::application_data, const_byte_view());
-            (void) discarded;
-        }
-    }
-
-    void expect_record_matches(const vector_case& item, const byte_vector& actual) {
-        if (item.has("record")) {
-            EXPECT_EQ(to_hex(actual), item.raw("record")) << item.name.data();
-            return;
-        }
-        ASSERT_TRUE(item.has("record_sha256")) << item.name.data();
-        EXPECT_EQ(actual.size(), static_cast<size_t>(item.number("record_length"))) << item.name.data();
-        EXPECT_EQ(to_hex(SHA256::hash(actual.view())), item.raw("record_sha256")) << item.name.data();
     }
 
     /** A hardened seal() may reject malformed key material by returning an empty record or by throwing. */

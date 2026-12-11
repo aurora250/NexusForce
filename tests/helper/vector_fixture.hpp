@@ -158,8 +158,5 @@ namespace neforce::test {
     inline void expect_hex(const byte_vector& actual, const string& expected_hex, const string& what) {
         expect_bytes(actual, hex_bytes(expected_hex), what);
     }
-
-    inline const_byte_view view_of(const byte_vector& data) { return data.view(); }
-
 } // namespace neforce::test
 #endif // NEFORCE_TESTS_HELPER_VECTOR_FIXTURE_HPP__

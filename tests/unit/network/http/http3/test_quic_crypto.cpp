@@ -2,18 +2,12 @@
 #include <NeForce/core/kdf/hkdf.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
+#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http3/quic_crypto.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
-
-namespace {
-    string read_text_file(const path& file) {
-        const neforce::file f(file);
-        return f.read();
-    }
-} // namespace
-
+using neforce::test::read_text_file;
 
 TEST(QuicCryptoTest, HkdfMatchesRfc5869CaseOne) {
     const byte_vector ikm = from_hex("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b").value();

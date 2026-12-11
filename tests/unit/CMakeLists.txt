@@ -163,6 +163,7 @@ add_executable(NexusForceUnitTests
         core/hash/test_sha384.cpp
         core/hash/test_sha512.cpp
         core/hash/test_hash_differential.cpp
+        core/hash/test_hmac.cpp
         core/hash/test_shake256.cpp
         core/iterator/test_insert_iterator.cpp
         core/iterator/test_iterator_traits.cpp
@@ -435,8 +436,6 @@ add_executable(NexusForceUnitTests
 
 target_link_libraries(NexusForceUnitTests PRIVATE NexusForce::NexusForce)
 
-find_package(OpenSSL REQUIRED)
-target_link_libraries(NexusForceUnitTests PRIVATE OpenSSL::SSL)
 if(NEXUSFORCE_ENABLE_ZLIB)
     find_package(ZLIB REQUIRED)
     target_link_libraries(NexusForceUnitTests PRIVATE ZLIB::ZLIB)

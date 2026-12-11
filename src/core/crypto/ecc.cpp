@@ -1,4 +1,5 @@
 #include <NeForce/core/crypto/ecc.hpp>
+#include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
 #include "ct_arith.hpp"
 #include "crypto_internal.hpp"
@@ -202,28 +203,18 @@ namespace {
     }
 
     byte_vector hmac_bytes(const digest_algorithm algorithm, const_byte_view key, const_byte_view data) {
-        const size_t block_size = algorithm == digest_algorithm::sha256 ? 64 : 128;
-        byte_vector normalized =
-                key.size() > block_size ? inner::hash_digest(algorithm, key) : byte_vector(key.data(), key.size());
-        normalized.resize(block_size, 0);
-        byte_vector inner;
-        inner.reserve(block_size + data.size());
-        for (const byte_t byte: normalized) {
-            inner.push_back(static_cast<byte_t>(byte ^ 0x36));
+        switch (algorithm) {
+            case digest_algorithm::sha1:
+                return HMAC::hash(hmac_algorithm::sha1, key, data);
+            case digest_algorithm::sha256:
+                return HMAC::hash(hmac_algorithm::sha256, key, data);
+            case digest_algorithm::sha384:
+                return HMAC::hash(hmac_algorithm::sha384, key, data);
+            case digest_algorithm::sha512:
+                return HMAC::hash(hmac_algorithm::sha512, key, data);
+            default:
+                return {};
         }
-        for (size_t i = 0; i < data.size(); ++i) {
-            inner.push_back(data[i]);
-        }
-        const byte_vector inner_hash = inner::hash_digest(algorithm, inner.view());
-        byte_vector outer;
-        outer.reserve(block_size + inner_hash.size());
-        for (const byte_t byte: normalized) {
-            outer.push_back(static_cast<byte_t>(byte ^ 0x5C));
-        }
-        for (const byte_t byte: inner_hash) {
-            outer.push_back(byte);
-        }
-        return inner::hash_digest(algorithm, outer.view());
     }
 
     bigint bits_to_int(const_byte_view data, const size_t bits) {
