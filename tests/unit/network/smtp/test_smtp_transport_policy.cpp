@@ -1,10 +1,11 @@
+#include <NeForce/core/crypto/pem.hpp>
+#include <NeForce/core/crypto/x509.hpp>
+#include <NeForce/core/file/file.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/network/smtp/smtp_transport_policy.hpp>
+#include "../../../helper/tls_vectors.hpp"
 #include <gtest/gtest.h>
-#include <openssl/evp.h>
-#include <openssl/rsa.h>
-#include <openssl/x509.h>
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;
@@ -12,55 +13,27 @@ using namespace neforce::smtp;
 namespace {
     using mta_sts_http_provider = mta_sts_resolver::http_provider;
 
-    struct test_certificate {
-        EVP_PKEY* key{nullptr};
-        X509* cert{nullptr};
-
-        test_certificate() {
-            EVP_PKEY_CTX* context = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, nullptr);
-            if (context == nullptr) {
-                return;
+    const optional<x509_cert>& server_certificate() {
+        static const optional<x509_cert> certificate = []() -> optional<x509_cert> {
+            const path certificate_file = test::resource_path("test-server.crt");
+            if (!certificate_file.exists()) {
+                return none;
             }
-            EVP_PKEY_keygen_init(context);
-            EVP_PKEY_CTX_set_rsa_keygen_bits(context, 2048);
-            EVP_PKEY_keygen(context, &key);
-            EVP_PKEY_CTX_free(context);
-            if (key == nullptr) {
-                return;
+            file input;
+            if (!input.open(certificate_file, false, file_access::read)) {
+                return none;
             }
-            cert = X509_new();
-            if (cert == nullptr) {
-                return;
+            const string pem = input.read_binary();
+            const optional<pem_block> block = pem_decode(pem.view());
+            if (!block.has_value()) {
+                return none;
             }
-            X509_set_version(cert, 2);
-            ASN1_INTEGER_set(X509_get_serialNumber(cert), 1);
-            X509_gmtime_adj(X509_get_notBefore(cert), 0);
-            X509_gmtime_adj(X509_get_notAfter(cert), 3600);
-            X509_set_pubkey(cert, key);
-            X509_NAME* name = X509_get_subject_name(cert);
-            X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC,
-                                       reinterpret_cast<const unsigned char*>("mail.example.com"), -1, -1, 0);
-            X509_set_issuer_name(cert, name);
-            X509_sign(cert, key, EVP_sha256());
-        }
-
-        ~test_certificate() {
-            if (cert != nullptr) {
-                X509_free(cert);
-            }
-            if (key != nullptr) {
-                EVP_PKEY_free(key);
-            }
-        }
-
-        test_certificate(const test_certificate&) = delete;
-        test_certificate& operator=(const test_certificate&) = delete;
-    };
-
-    const test_certificate& shared_certificate() {
-        static test_certificate certificate;
+            return x509_cert::parse(const_byte_view(block->der.data(), block->der.size()));
+        }();
         return certificate;
     }
+
+    bool certificate_available() { return server_certificate().has_value(); }
 
     dns_resolver& shared_resolver() {
         static dns_resolver resolver;
@@ -68,25 +41,13 @@ namespace {
     }
 
     byte_vector certificate_der() {
-        unsigned char* raw = nullptr;
-        const int length = i2d_X509(shared_certificate().cert, &raw);
-        byte_vector result;
-        if (length > 0 && raw != nullptr) {
-            result.assign(raw, raw + length);
-        }
-        OPENSSL_free(raw);
-        return result;
+        const optional<x509_cert>& certificate = server_certificate();
+        return certificate.has_value() ? certificate->der() : byte_vector{};
     }
 
     byte_vector spki_der() {
-        unsigned char* raw = nullptr;
-        const int length = i2d_PUBKEY(shared_certificate().key, &raw);
-        byte_vector result;
-        if (length > 0 && raw != nullptr) {
-            result.assign(raw, raw + length);
-        }
-        OPENSSL_free(raw);
-        return result;
+        const optional<x509_cert>& certificate = server_certificate();
+        return certificate.has_value() ? certificate->subject_public_key_info() : byte_vector{};
     }
 
     byte_vector digest(const byte_vector& data, const bool sha512) {
@@ -313,7 +274,7 @@ TEST(SmtpTransportPolicyMtaSts, FetchNoRecord) {
 TEST(SmtpTransportPolicyMtaSts, FetchDnsError) {
     mta_sts_resolver resolver(
             shared_resolver(),
-            [](string_view name) -> vector<string> { throw std::runtime_error("TXT provider lookup failed"); },
+            [](string_view name) -> vector<string> { throw value_exception("TXT provider lookup failed"); },
             static_body("", make_shared<int>(0)));
     const mta_sts_result result = resolver.fetch("example.com");
     EXPECT_EQ(result.status, mta_sts_status::dns_error);
@@ -497,6 +458,9 @@ TEST(SmtpTransportPolicyDane, QueryName) {
 }
 
 TEST(SmtpTransportPolicyDane, ExactCertificateMatch) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector der = certificate_der();
     const byte_vector record = tlsa_rdata(3, 0, 0, der);
     dane_checker checker(shared_resolver(), [record](string_view name) {
@@ -509,6 +473,9 @@ TEST(SmtpTransportPolicyDane, ExactCertificateMatch) {
 }
 
 TEST(SmtpTransportPolicyDane, CertificateMismatch) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector der = certificate_der();
     byte_vector altered = der;
     altered.back() = static_cast<byte_t>(altered.back() ^ 0xFF);
@@ -519,6 +486,9 @@ TEST(SmtpTransportPolicyDane, CertificateMismatch) {
 }
 
 TEST(SmtpTransportPolicyDane, Sha256CertificateMatch) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector der = certificate_der();
     const byte_vector record = tlsa_rdata(3, 0, 1, digest(der, false));
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
@@ -526,6 +496,9 @@ TEST(SmtpTransportPolicyDane, Sha256CertificateMatch) {
 }
 
 TEST(SmtpTransportPolicyDane, SpkiSha512Match) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector der = certificate_der();
     const byte_vector record = tlsa_rdata(3, 1, 2, digest(spki_der(), true));
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
@@ -533,6 +506,9 @@ TEST(SmtpTransportPolicyDane, SpkiSha512Match) {
 }
 
 TEST(SmtpTransportPolicyDane, SpkiExactMatch) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector der = certificate_der();
     const byte_vector record = tlsa_rdata(3, 1, 0, spki_der());
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
@@ -540,12 +516,18 @@ TEST(SmtpTransportPolicyDane, SpkiExactMatch) {
 }
 
 TEST(SmtpTransportPolicyDane, NoRecords) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     dane_checker checker(shared_resolver(), [](string_view) { return vector<byte_vector>{}; });
     const dane_policy result = checker.check("mail.example.com", 25, certificate_der());
     EXPECT_EQ(result.status, dane_status::none);
 }
 
 TEST(SmtpTransportPolicyDane, UnsupportedUsageIsInsecure) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector der = certificate_der();
     const byte_vector record = tlsa_rdata(2, 0, 0, der);
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
@@ -555,18 +537,27 @@ TEST(SmtpTransportPolicyDane, UnsupportedUsageIsInsecure) {
 }
 
 TEST(SmtpTransportPolicyDane, MalformedRecordIsInvalid) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector record = tlsa_rdata(9, 0, 0, {});
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
     EXPECT_EQ(checker.check("mail.example.com", 25, certificate_der()).status, dane_status::invalid);
 }
 
 TEST(SmtpTransportPolicyDane, ProviderFailureIsTemperror) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     dane_checker checker(shared_resolver(),
-                         [](string_view) -> vector<byte_vector> { throw std::runtime_error("dns server failure"); });
+                         [](string_view) -> vector<byte_vector> { throw value_exception("dns server failure"); });
     EXPECT_EQ(checker.check("mail.example.com", 25, certificate_der()).status, dane_status::temperror);
 }
 
 TEST(SmtpTransportPolicyDane, CheckCertificateOverload) {
+    if (!certificate_available()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
     const byte_vector record = tlsa_rdata(3, 0, 1, digest(certificate_der(), false));
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
     const byte_vector der = certificate_der();

@@ -5,17 +5,10 @@
 #include "../../../helper/tls_vectors.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::append_extension;
 using neforce::test::resource_path;
 
 namespace {
-    void append_extension(byte_vector& extensions, const uint16_t type, const byte_t* data, const size_t size) {
-        extensions.push_back(static_cast<byte_t>((type >> 8) & 0xFF));
-        extensions.push_back(static_cast<byte_t>(type & 0xFF));
-        extensions.push_back(static_cast<byte_t>((size >> 8) & 0xFF));
-        extensions.push_back(static_cast<byte_t>(size & 0xFF));
-        extensions.insert(extensions.end(), data, data + size);
-    }
-
     byte_vector wrap_record(const tls_content_type type, const byte_vector& payload, const uint16_t version = 0x0301) {
         byte_vector record;
         record.push_back(static_cast<byte_t>(type));

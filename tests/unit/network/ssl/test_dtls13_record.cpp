@@ -1,15 +1,12 @@
+#include "../../../helper/bytes.hpp"
 #include "../../../../src/network/ssl/dtls13_record.hpp"
 #include "../../../../src/network/ssl/tls_crypto.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::text_bytes;
 using namespace neforce::inner;
 
 namespace {
-    byte_vector text_bytes(const string_view text) {
-        return byte_vector(reinterpret_cast<const byte_t*>(text.data()),
-                           reinterpret_cast<const byte_t*>(text.data()) + text.size());
-    }
-
     dtls13_record_layer make_layer(const uint64_t epoch, const tls_cipher_suite suite) {
         const tls_hash hash = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? tls_hash::sha384 : tls_hash::sha256;
         const size_t key_length = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? 32 : 16;

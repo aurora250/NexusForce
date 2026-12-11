@@ -892,6 +892,7 @@
 - 修复 `strand` 的 handler 抛异常会让串行化锁永久保持在置位状态，其后所有 `post`/`dispatch` 只入队永不执行：`dispatch()` 现在先复位锁、推进队列，再把异常抛回调用者；`drain_one()` 的投递回调吞掉异常后继续排空
 - 修复 `cmake/toolchains/arm64-windows-msvc.cmake` 在未设置 `VCToolsInstallDir` 时选中目录中排序最旧、不含 ARM64 编译器的 MSVC 工具集：改为在候选工具集里选择含 `bin/Hostx64/arm64/cl.exe` 的最高版本
 - 修复 `crash_dump` Windows 写入器忽略 `max_file_bytes` 与 `max_segments`：内存转储超过字节上限时退化为不附带内存的紧凑转储并标记 `truncated`
+- 修复 OCSP nonce 请求把扩展直接写入 `[2]` 而未再包一层 `Extensions ::= SEQUENCE OF Extension`，导致带 nonce 的 OCSP 请求无法被重新解析
 
 ### 📚 Documentation
 

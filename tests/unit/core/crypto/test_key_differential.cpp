@@ -4,7 +4,7 @@
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/signature.hpp>
 #include <gtest/gtest.h>
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
@@ -112,7 +112,7 @@ TEST(KeyDispatchDifferentialTest, ParsesSubjectPublicKeyInfoAndPrivateKeys) {
             ASSERT_TRUE(ec_key.has_value());
             const optional<ec_public_key> derived_ec = derived.as_ec();
             ASSERT_TRUE(derived_ec.has_value());
-            EXPECT_EQ(veccrypto::to_hex(ec_key->encode()), veccrypto::to_hex(derived_ec->encode()));
+            EXPECT_EQ(to_hex(ec_key->encode()), to_hex(derived_ec->encode()));
             EXPECT_FALSE(public_value->as_rsa().has_value());
         } else {
             const optional<ed25519_public_key> ed_key = public_value->as_ed25519();
@@ -135,7 +135,7 @@ TEST(KeyDispatchDifferentialTest, PemPrivateKeysMatchDer) {
     const byte_t message[] = {1, 2, 3};
     const byte_vector pem_signature = from_pem->sign(signature_algorithm::ed25519, const_byte_view(message, 3));
     const byte_vector der_signature = from_der->sign(signature_algorithm::ed25519, const_byte_view(message, 3));
-    EXPECT_EQ(veccrypto::to_hex(pem_signature), veccrypto::to_hex(der_signature));
+    EXPECT_EQ(to_hex(pem_signature), to_hex(der_signature));
     EXPECT_FALSE(private_key::parse_pem(string_view("garbage")).has_value());
     EXPECT_FALSE(private_key::parse(const_byte_view()).has_value());
     const private_key empty;
@@ -171,7 +171,7 @@ TEST(KeyDispatchDifferentialTest, PythonSignedMessagesVerifyAndDeterministicSign
         EXPECT_EQ(publics[map_key]->verify(*algorithm, message.view(), signature.view()), expect);
         if (row.at(6) == "exact" && expect) {
             const byte_vector produced = privates[map_key]->sign(*algorithm, message.view());
-            EXPECT_EQ(veccrypto::to_hex(produced), veccrypto::to_hex(signature));
+            EXPECT_EQ(to_hex(produced), to_hex(signature));
         }
         if (expect) {
             ++verified;

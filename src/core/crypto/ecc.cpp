@@ -259,15 +259,15 @@ namespace {
             const byte_vector z_bytes = z.to_bytes(rlen_, true);
             byte_vector seed = v_;
             seed.push_back(0x00);
-            inner::append_bytes(seed, const_byte_view(x.data(), x.size()));
-            inner::append_bytes(seed, const_byte_view(z_bytes.data(), z_bytes.size()));
+            seed.insert(seed.end(), const_byte_view(x.data(), x.size()));
+            seed.insert(seed.end(), const_byte_view(z_bytes.data(), z_bytes.size()));
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
             seed = v_;
             seed.push_back(0x01);
-            inner::append_bytes(seed, const_byte_view(x.data(), x.size()));
-            inner::append_bytes(seed, const_byte_view(z_bytes.data(), z_bytes.size()));
+            seed.insert(seed.end(), const_byte_view(x.data(), x.size()));
+            seed.insert(seed.end(), const_byte_view(z_bytes.data(), z_bytes.size()));
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
@@ -279,7 +279,7 @@ namespace {
                 while (candidate.size() < rlen_) {
                     v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                                     const_byte_view(v_.data(), v_.size()));
-                    inner::append_bytes(candidate, const_byte_view(v_.data(), v_.size()));
+                    candidate.insert(candidate.end(), const_byte_view(v_.data(), v_.size()));
                 }
                 const bigint value = bits_to_int(const_byte_view(candidate.data(), rlen_), cp_.n.bit_length());
                 if (!value.is_zero() && value.compare(cp_.n) < 0) {
@@ -482,8 +482,8 @@ byte_vector ec_public_key::encode() const {
     result.push_back(0x04);
     const byte_vector x = x_.to_bytes(cp.field_bytes);
     const byte_vector y = y_.to_bytes(cp.field_bytes);
-    inner::append_bytes(result, x.view());
-    inner::append_bytes(result, y.view());
+    result.insert(result.end(), x.view());
+    result.insert(result.end(), y.view());
     return result;
 }
 

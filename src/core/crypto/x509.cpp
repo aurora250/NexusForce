@@ -38,23 +38,14 @@ namespace {
         if (value.empty()) {
             return false;
         }
-        for (size_t i = 0; i < value.size(); ++i) {
-            const byte_t c = value[i];
-            if (c < (allow_space ? 0x20 : 0x21) || c > 0x7E) {
+        const charset allowed = allow_space ? charset::ascii_print() : charset::ascii_graph();
+        for (const byte_t character: value) {
+            if (!allowed.contains(static_cast<char>(character))) {
                 return false;
             }
         }
         return true;
     }
-
-    string to_text(const_byte_view value) {
-        string result;
-        for (size_t i = 0; i < value.size(); ++i) {
-            result.push_back(static_cast<char>(value[i]));
-        }
-        return result;
-    }
-
     string format_ipv4(const_byte_view value) {
         string result;
         for (size_t i = 0; i < value.size(); ++i) {
@@ -76,7 +67,6 @@ namespace {
     }
 
     string format_ipv6(const_byte_view value) {
-        static constexpr string_view digits = "0123456789abcdef";
         uint16_t groups[8] = {};
         for (size_t i = 0; i < 8; ++i) {
             groups[i] = static_cast<uint16_t>((static_cast<uint16_t>(value[i * 2]) << 8) | value[i * 2 + 1]);
@@ -116,7 +106,7 @@ namespace {
             size_t count = 0;
             uint16_t group = groups[i];
             do {
-                buffer[count++] = digits[group & 0x0F];
+                buffer[count++] = hex_char(static_cast<uint8_t>(group & 0x0F));
                 group >>= 4;
             } while (group != 0);
             while (count > 0) {
@@ -254,21 +244,21 @@ namespace {
                 if (!is_printable_ia5(name.value, false)) {
                     return false;
                 }
-                emails.push_back(to_text(name.value));
+                emails.push_back(string(reinterpret_cast<const char*>(name.value.data()), name.value.size()));
                 return true;
             }
             case GENERAL_NAME_DNS: {
                 if (!is_printable_ia5(name.value, false)) {
                     return false;
                 }
-                dns.push_back(to_text(name.value));
+                dns.push_back(string(reinterpret_cast<const char*>(name.value.data()), name.value.size()));
                 return true;
             }
             case GENERAL_NAME_URI: {
                 if (!is_printable_ia5(name.value, false)) {
                     return false;
                 }
-                uris.push_back(to_text(name.value));
+                uris.push_back(string(reinterpret_cast<const char*>(name.value.data()), name.value.size()));
                 return true;
             }
             case GENERAL_NAME_IP: {
@@ -329,7 +319,7 @@ namespace {
                     if (base.constructed || !is_printable_ia5(base.value, false)) {
                         return false;
                     }
-                    entry.text = to_text(base.value);
+                    entry.text = string(reinterpret_cast<const char*>(base.value.data()), base.value.size());
                     break;
                 case GENERAL_NAME_IP:
                     if (base.constructed || (base.value.size() != 8 && base.value.size() != 32)) {

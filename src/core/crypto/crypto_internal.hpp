@@ -10,7 +10,9 @@
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
+#include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/time/datetime.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_INNER__
@@ -66,30 +68,6 @@ NEFORCE_ALWAYS_INLINE_INLINE bool bytes_equal(const const_byte_view lhs, const c
 
 NEFORCE_ALWAYS_INLINE_INLINE bool bytes_equal(const byte_vector& lhs, const const_byte_view rhs) noexcept {
     return bytes_equal(const_byte_view(lhs.data(), lhs.size()), rhs);
-}
-
-NEFORCE_ALWAYS_INLINE_INLINE bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
-    if (lhs.size() != rhs.size()) {
-        return false;
-    }
-    volatile byte_t difference = 0;
-    for (size_t index = 0; index < lhs.size(); ++index) {
-        difference = static_cast<byte_t>(difference | (lhs[index] ^ rhs[index]));
-    }
-    return difference == 0;
-}
-
-NEFORCE_ALWAYS_INLINE_INLINE bool constant_time_equal(const byte_t* lhs, const byte_t* rhs,
-                                                      const size_t size) noexcept {
-    volatile byte_t difference = 0;
-    for (size_t index = 0; index < size; ++index) {
-        difference = static_cast<byte_t>(difference | (lhs[index] ^ rhs[index]));
-    }
-    return difference == 0;
-}
-
-NEFORCE_ALWAYS_INLINE_INLINE void append_bytes(byte_vector& target, const const_byte_view data) {
-    target.insert(target.end(), data.begin(), data.end());
 }
 
 NEFORCE_ALWAYS_INLINE_INLINE string_view trim_trailing_dot(const string_view value) noexcept {
@@ -309,38 +287,18 @@ inline bool format_distinguished_name(const const_byte_view der, string& text, s
     return true;
 }
 
-inline int64_t days_from_civil(int year, const unsigned month, const unsigned day) noexcept {
-    year -= month <= 2 ? 1 : 0;
-    const int era = (year >= 0 ? year : year - 399) / 400;
-    const auto year_of_era = static_cast<unsigned>(year - era * 400);
-    const auto day_of_year = (153 * (month > 2 ? month - 3 : month + 9) + 2) / 5 + day - 1;
-    const auto day_of_era = year_of_era * 365 + year_of_era / 4 - year_of_era / 100 + day_of_year;
-    return static_cast<int64_t>(era) * 146097 + static_cast<int64_t>(day_of_era) - 719468;
-}
-
-inline bool parse_digits(const const_byte_view data, const size_t offset, const size_t count, int& value) {
-    if (offset + count > data.size()) {
+inline bool read_decimal(const const_byte_view data, const size_t offset, const size_t count, int32_t& value) {
+    if (offset + count > data.size() || count == 0) {
         return false;
     }
-    value = 0;
-    for (size_t index = 0; index < count; ++index) {
-        const char character = static_cast<char>(data[offset + index]);
-        if (character < '0' || character > '9') {
-            return false;
-        }
-        value = value * 10 + (character - '0');
+    const char first = static_cast<char>(data[offset]);
+    if (first < '0' || first > '9') {
+        return false;
     }
-    return true;
-}
-
-inline bool is_leap_year(const int year) noexcept { return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0; }
-
-inline int days_in_month(const int year, const int month) noexcept {
-    static constexpr int days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    if (month == 2 && is_leap_year(year)) {
-        return 29;
-    }
-    return month >= 1 && month <= 12 ? days[month - 1] : 0;
+    size_t consumed = 0;
+    const string_view text(reinterpret_cast<const char*>(data.data()) + offset, count);
+    value = to_int32(text, &consumed);
+    return consumed == count;
 }
 
 inline optional<system_clock::time_point> parse_time(const asn1_element& element) {
@@ -352,46 +310,39 @@ inline optional<system_clock::time_point> parse_time(const asn1_element& element
         return none;
     }
     const bool generalized = element.tag == asn1_tag::generalized_time;
-    const size_t expected = generalized ? 15 : 13;
-    if (data.size() != expected && !(data.size() == expected - 2)) {
+    const size_t year_digits = generalized ? 4 : 2;
+    const size_t expected = year_digits + 11;
+    if (data.size() != expected && data.size() != expected - 2) {
         return none;
     }
-    size_t offset = 0;
-    int year = 0;
-    if (generalized) {
-        if (!parse_digits(data, 0, 4, year)) {
-            return none;
-        }
-        offset = 4;
-    } else {
-        int short_year = 0;
-        if (!parse_digits(data, 0, 2, short_year)) {
-            return none;
-        }
-        year = short_year >= 50 ? 1900 + short_year : 2000 + short_year;
-        offset = 2;
-    }
-    int month = 0;
-    int day = 0;
-    int hour = 0;
-    int minute = 0;
-    int second = 0;
-    if (!parse_digits(data, offset, 2, month) || !parse_digits(data, offset + 2, 2, day) ||
-        !parse_digits(data, offset + 4, 2, hour) || !parse_digits(data, offset + 6, 2, minute)) {
+    int32_t year = 0;
+    if (!read_decimal(data, 0, year_digits, year)) {
         return none;
     }
-    const bool has_seconds = data.size() >= offset + 10;
-    if (has_seconds && !parse_digits(data, offset + 8, 2, second)) {
+    if (!generalized) {
+        year = year >= 50 ? 1900 + year : 2000 + year;
+    }
+    int32_t month = 0;
+    int32_t day = 0;
+    int32_t hour = 0;
+    int32_t minute = 0;
+    int32_t second = 0;
+    const size_t offset = year_digits;
+    if (!read_decimal(data, offset, 2, month) || !read_decimal(data, offset + 2, 2, day) ||
+        !read_decimal(data, offset + 4, 2, hour) || !read_decimal(data, offset + 6, 2, minute)) {
         return none;
     }
-    if (month < 1 || month > 12 || day < 1 || day > days_in_month(year, month) || hour > 23 || minute > 59 ||
-        second > 59) {
+    if (data.size() == expected && !read_decimal(data, offset + 8, 2, second)) {
         return none;
     }
-    const int64_t epoch = days_from_civil(year, static_cast<unsigned>(month), static_cast<unsigned>(day)) * 86400 +
-                          static_cast<int64_t>(hour) * 3600L + static_cast<int64_t>(minute) * 60L +
-                          static_cast<int64_t>(second);
-    return system_clock::time_point(time_cast<system_clock::duration>(seconds(epoch)));
+    if (!date::is_valid(year, month, day) || !time::is_valid(hour, minute, second)) {
+        return none;
+    }
+    const date parsed_date(year, month, day);
+    const time parsed_time(hour, minute, second);
+    constexpr int64_t epoch_julian_day = 2440588;
+    const int64_t epoch = (parsed_date.to_julian_day() - epoch_julian_day) * 86400 + parsed_time.to_seconds();
+    return system_clock::from_seconds(seconds(epoch));
 }
 
 struct signature_parameters {

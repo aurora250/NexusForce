@@ -3,7 +3,7 @@
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <gtest/gtest.h>
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
@@ -15,14 +15,6 @@ namespace {
             return none;
         }
         return data;
-    }
-
-    optional<x509_cert> load_cert(const string& name) {
-        const optional<byte_vector> data = read_fixture("certs/" + name + ".der");
-        if (!data) {
-            return none;
-        }
-        return x509_cert::parse(data->view());
     }
 
     optional<crl> load_crl(const string& name) {
@@ -70,14 +62,14 @@ namespace {
     }
 
     void add_chain_certificate(x509_store& store, const string& name, vector<x509_cert>& chain) {
-        const optional<x509_cert> cert = load_cert(name);
+        const optional<x509_cert> cert = veccrypto::load_cert(name);
         ASSERT_TRUE(cert.has_value()) << name.data();
         chain.push_back(*cert);
     }
 
     x509_verify_error run_case(const veccrypto::table_row& row) {
         x509_store store;
-        const optional<x509_cert> root = load_cert(row.at(1));
+        const optional<x509_cert> root = veccrypto::load_cert(row.at(1));
         EXPECT_TRUE(root.has_value()) << row.at(1).data();
         if (!root) {
             return x509_verify_error::untrusted_root;
@@ -192,7 +184,7 @@ TEST(X509StoreDifferentialTest, DocumentedOcspGoodPrecedenceOverCrl) {
 
 TEST(X509StoreDifferentialTest, LoadsCertificateCrlAndOcspFiles) {
     x509_store store;
-    const optional<x509_cert> root = load_cert("root_rsa");
+    const optional<x509_cert> root = veccrypto::load_cert("root_rsa");
     ASSERT_TRUE(root.has_value());
     store.add_certificate(*root);
     EXPECT_EQ(store.size(), 1U);
@@ -217,7 +209,7 @@ TEST(CrlDifferentialTest, PythonGeneratedCertificateLists) {
         const optional<crl> list = load_crl(row.at(0));
         ASSERT_TRUE(list.has_value());
         EXPECT_TRUE(list->is_valid());
-        const optional<x509_cert> issuer = load_cert(row.at(1));
+        const optional<x509_cert> issuer = veccrypto::load_cert(row.at(1));
         ASSERT_TRUE(issuer.has_value());
         EXPECT_TRUE(list->issued_by(*issuer));
         EXPECT_EQ(list->has_unknown_critical_extension(), row.at(3) == "1");
@@ -235,7 +227,7 @@ TEST(CrlDifferentialTest, PythonGeneratedCertificateLists) {
         const string pem = pem_encode(string_view("X509 CRL"), der.view());
         const optional<crl> from_pem = crl::parse_pem(string_view(pem.data(), pem.size()));
         ASSERT_TRUE(from_pem.has_value());
-        EXPECT_EQ(veccrypto::to_hex(from_pem->der()), veccrypto::to_hex(der));
+        EXPECT_EQ(to_hex(from_pem->der()), to_hex(der));
         const optional<byte_vector> data = read_fixture("crl/" + row.at(0) + ".der");
         ASSERT_TRUE(data.has_value());
         EXPECT_FALSE(crl::parse(const_byte_view(data->data(), data->size() - 5)).has_value());
@@ -248,8 +240,8 @@ TEST(CrlDifferentialTest, PythonGeneratedCertificateLists) {
 TEST(OcspDifferentialTest, PythonGeneratedResponses) {
     const vector<veccrypto::table_row> rows = veccrypto::load_table("tests/resource/vectors/x509/ocsp/responses.tsv");
     ASSERT_FALSE(rows.empty());
-    const optional<x509_cert> leaf = load_cert("leaf_ok");
-    const optional<x509_cert> issuer = load_cert("inter_a");
+    const optional<x509_cert> leaf = veccrypto::load_cert("leaf_ok");
+    const optional<x509_cert> issuer = veccrypto::load_cert("inter_a");
     ASSERT_TRUE(leaf && issuer);
     size_t matched = 0;
     for (const veccrypto::table_row& row: rows) {
@@ -279,7 +271,7 @@ TEST(OcspDifferentialTest, PythonGeneratedResponses) {
         const string pem = pem_encode(string_view("OCSP RESPONSE"), der.view());
         const optional<ocsp_response> from_pem = ocsp_response::parse_pem(string_view(pem.data(), pem.size()));
         ASSERT_TRUE(from_pem.has_value());
-        EXPECT_EQ(veccrypto::to_hex(from_pem->der()), veccrypto::to_hex(der));
+        EXPECT_EQ(to_hex(from_pem->der()), to_hex(der));
         EXPECT_FALSE(ocsp_response::parse(const_byte_view(der.data(), der.size() - 3)).has_value());
         byte_vector trailing = der;
         trailing.push_back(0x00);

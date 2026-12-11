@@ -242,7 +242,7 @@ TEST(X509Test, RejectsMalformedTimes) {
     };
     for (const string_view value: invalid) {
         const byte_t tag = value.size() >= 15 ? 0x18 : 0x17;
-        EXPECT_FALSE(parse_with_times(tag, value, value).has_value()) << std::string(value.data(), value.size());
+        EXPECT_FALSE(parse_with_times(tag, value, value).has_value()) << string(value.data(), value.size()).data();
     }
 }
 

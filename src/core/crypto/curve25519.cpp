@@ -369,7 +369,7 @@ x25519_public_key x25519::exchange(const x25519_private_key& private_key, const 
     x25519_public_key output{};
     pack25519(output.data(), result);
     constexpr byte_t zero[32] = {0};
-    if (inner::constant_time_equal(output.data(), zero, 32)) {
+    if (constant_time_equal(output.data(), zero, 32)) {
         NEFORCE_THROW_EXCEPTION(value_exception("X25519 produced an all-zero shared secret"));
     }
     return output;
@@ -432,8 +432,8 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
 
     byte_vector nonce_input;
     nonce_input.reserve(32 + message.size());
-    inner::append_bytes(nonce_input, {prefix, 32});
-    inner::append_bytes(nonce_input, message);
+    nonce_input.insert(nonce_input.end(), const_byte_view{prefix, 32});
+    nonce_input.insert(nonce_input.end(), message);
     byte_t nonce_hash[64];
     hash_sha512(nonce_hash, nonce_input.view());
     byte_t nonce[32];
@@ -446,9 +446,9 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
 
     byte_vector challenge_input;
     challenge_input.reserve(64 + 32 + message.size());
-    inner::append_bytes(challenge_input, {r_bytes, 32});
-    inner::append_bytes(challenge_input, {public_key.data(), 32});
-    inner::append_bytes(challenge_input, message);
+    challenge_input.insert(challenge_input.end(), const_byte_view{r_bytes, 32});
+    challenge_input.insert(challenge_input.end(), const_byte_view{public_key.data(), 32});
+    challenge_input.insert(challenge_input.end(), message);
     byte_t challenge_hash[64];
     hash_sha512(challenge_hash, challenge_input.view());
     byte_t challenge[32];
@@ -486,9 +486,9 @@ bool ed25519::verify(const ed25519_public_key& public_key, const_byte_view messa
 
     byte_vector challenge_input;
     challenge_input.reserve(64 + 32 + message.size());
-    inner::append_bytes(challenge_input, {signature.data(), 32});
-    inner::append_bytes(challenge_input, {public_key.data(), 32});
-    inner::append_bytes(challenge_input, message);
+    challenge_input.insert(challenge_input.end(), const_byte_view{signature.data(), 32});
+    challenge_input.insert(challenge_input.end(), const_byte_view{public_key.data(), 32});
+    challenge_input.insert(challenge_input.end(), message);
     byte_t challenge_hash[64];
     hash_sha512(challenge_hash, challenge_input.view());
     byte_t challenge[32];
@@ -505,7 +505,7 @@ bool ed25519::verify(const ed25519_public_key& public_key, const_byte_view messa
 
     byte_t encoded[32];
     point_pack(encoded, result);
-    return inner::constant_time_equal(encoded, signature.data(), 32);
+    return constant_time_equal(encoded, signature.data(), 32);
 }
 
 NEFORCE_END_NAMESPACE__

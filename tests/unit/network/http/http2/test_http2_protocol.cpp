@@ -923,7 +923,7 @@ TEST(Http2HeaderStandards, PseudoHeaderAfterRegularRejected) {
 
 TEST(Http2HeaderStandards, DuplicatePseudoHeaderRejected) {
     vector<hpack_header_field> headers = request_headers_2();
-    headers.insert(headers.begin(), {":method", "GET"});
+    headers.insert(headers.begin(), hpack_header_field{":method", "GET"});
     http2_request_head_info info;
     EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::duplicate_pseudo_header);
 }

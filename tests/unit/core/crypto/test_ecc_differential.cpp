@@ -2,7 +2,7 @@
 #include <NeForce/core/crypto/ecc.hpp>
 #include <NeForce/core/crypto/key.hpp>
 #include <gtest/gtest.h>
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
@@ -35,7 +35,7 @@ namespace {
         }
     }
 
-    string canonical(bigint value, const size_t bytes) { return veccrypto::to_hex(value.to_bytes(bytes)); }
+    string canonical(bigint value, const size_t bytes) { return to_hex(value.to_bytes(bytes)); }
 } // namespace
 
 
@@ -55,11 +55,11 @@ TEST(EccKeyDifferentialTest, ParsesGeneratedKeyEncodings) {
         EXPECT_EQ(pkcs8->type(), public_key::algorithm::ec);
         const optional<ec_public_key> pkcs8_public = pkcs8->corresponding_public_key().as_ec();
         ASSERT_TRUE(pkcs8_public.has_value());
-        EXPECT_EQ(veccrypto::to_hex(pkcs8_public->encode()), row.at(6));
-        EXPECT_EQ(veccrypto::to_hex(sec1->public_key().encode()), row.at(6));
+        EXPECT_EQ(to_hex(pkcs8_public->encode()), row.at(6));
+        EXPECT_EQ(to_hex(sec1->public_key().encode()), row.at(6));
         const optional<ec_private_key> no_params = ec_private_key::parse(veccrypto::hex(row.at(3)).view(), *curve);
         ASSERT_TRUE(no_params.has_value());
-        EXPECT_EQ(veccrypto::to_hex(no_params->public_key().encode()), row.at(6));
+        EXPECT_EQ(to_hex(no_params->public_key().encode()), row.at(6));
         EXPECT_FALSE(ec_private_key::parse(veccrypto::hex(row.at(3)).view()).has_value());
         const byte_vector spki = veccrypto::hex(row.at(5));
         const optional<public_key> unified = public_key::parse(spki.view());
@@ -67,10 +67,10 @@ TEST(EccKeyDifferentialTest, ParsesGeneratedKeyEncodings) {
         EXPECT_EQ(unified->type(), public_key::algorithm::ec);
         const optional<ec_public_key> parsed = unified->as_ec();
         ASSERT_TRUE(parsed.has_value());
-        EXPECT_EQ(veccrypto::to_hex(parsed->encode()), row.at(6));
+        EXPECT_EQ(to_hex(parsed->encode()), row.at(6));
         const optional<ec_public_key> compressed = ec_public_key::parse(*curve, veccrypto::hex(row.at(7)).view());
         ASSERT_TRUE(compressed.has_value());
-        EXPECT_EQ(veccrypto::to_hex(compressed->encode()), row.at(6));
+        EXPECT_EQ(to_hex(compressed->encode()), row.at(6));
     }
 }
 
@@ -158,7 +158,7 @@ TEST(EccEcdhDifferentialTest, MatchesIndependentPythonSharedSecret) {
         const optional<ec_public_key> peer = ec_public_key::parse(*curve, veccrypto::hex(row.at(2)).view());
         ASSERT_TRUE(peer.has_value());
         const byte_vector shared = key->exchange(*peer);
-        EXPECT_EQ(veccrypto::to_hex(shared), row.at(3));
+        EXPECT_EQ(to_hex(shared), row.at(3));
         EXPECT_EQ(shared.size(), field_bytes(*curve));
     }
 }
@@ -177,7 +177,7 @@ TEST(EccPointDifferentialTest, RejectsMalformedAndInvalidPoints) {
         if (row.at(2) == "1") {
             ASSERT_TRUE(parsed.has_value());
             EXPECT_TRUE(parsed->is_valid());
-            EXPECT_EQ(veccrypto::to_hex(parsed->encode()), row.at(3));
+            EXPECT_EQ(to_hex(parsed->encode()), row.at(3));
             ++accepted;
         } else {
             EXPECT_FALSE(parsed.has_value());

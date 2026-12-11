@@ -137,7 +137,7 @@ void ssl_context::load_certificate_memory(const string& cert_pem, const string& 
         if (block->label != "CERTIFICATE") {
             continue;
         }
-        const optional<x509_cert> certificate = x509_cert::parse(const_byte_view(block->der.data(), block->der.size()));
+        const optional<x509_cert> certificate = x509_cert::parse(block->der.view());
         if (!certificate) {
             NEFORCE_THROW_EXCEPTION(ssl_exception("Failed to parse PEM certificate"));
         }

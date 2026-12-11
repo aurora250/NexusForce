@@ -27,13 +27,13 @@ void ssl_stream::reset(const ssl_context& ctx) {
     if (is_dtls_) {
         connection_.reset();
         if (is_dtls13_) {
-            dtls_.reset(new dtls13_connection(config_, -1));
+            dtls_.reset(new ssl_context::dtls13_connection(config_, -1));
         } else {
-            dtls_.reset(new dtls_connection(config_, -1));
+            dtls_.reset(new ssl_context::dtls_connection(config_, -1));
         }
     } else {
         dtls_.reset();
-        connection_.reset(new tls_connection(config_, -1));
+        connection_.reset(new ssl_context::tls_connection(config_, -1));
     }
     last_error_.clear();
 }
@@ -48,13 +48,13 @@ void ssl_stream::set_fd(const native_socket_type fd) {
     if (is_dtls_) {
         connection_.reset();
         if (is_dtls13_) {
-            dtls_.reset(new dtls13_connection(config_, static_cast<int>(fd)));
+            dtls_.reset(new ssl_context::dtls13_connection(config_, static_cast<int>(fd)));
         } else {
-            dtls_.reset(new dtls_connection(config_, static_cast<int>(fd)));
+            dtls_.reset(new ssl_context::dtls_connection(config_, static_cast<int>(fd)));
         }
     } else {
         dtls_.reset();
-        connection_.reset(new tls_connection(config_, static_cast<int>(fd)));
+        connection_.reset(new ssl_context::tls_connection(config_, static_cast<int>(fd)));
     }
     last_error_.clear();
 }

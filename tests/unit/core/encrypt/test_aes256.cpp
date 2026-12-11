@@ -842,7 +842,7 @@ TEST_F(AES256Test, EncryptGcmRejectsOverLimitData) {
                          AES256::encrypt_gcm(huge, key.view(), iv.view(), const_byte_view(), tag.data(), tag.size())),
                  value_exception);
     EXPECT_THROW(static_cast<void>(
-                         AES256::decrypt_gcm(huge, key.view(), iv.view(), const_byte_view(), tag.view, tag.size())),
+                         AES256::decrypt_gcm(huge, key.view(), iv.view(), const_byte_view(), tag.view(), tag.size())),
                  value_exception);
 }
 

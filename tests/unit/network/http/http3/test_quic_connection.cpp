@@ -1,6 +1,8 @@
+#include "../../../../helper/bytes.hpp"
 #include <NeForce/network/http/http3/quic_connection.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::text_bytes;
 using namespace neforce::http;
 
 namespace {
@@ -17,10 +19,6 @@ namespace {
         return frame;
     }
 
-    byte_vector bytes_of(const string& value) {
-        return byte_vector(reinterpret_cast<const byte_t*>(value.data()),
-                           reinterpret_cast<const byte_t*>(value.data()) + value.size());
-    }
 } // namespace
 
 
@@ -65,7 +63,7 @@ TEST(QuicConnectionTest, BidirectionalStreamCarriesDataAndFin) {
 
     quic_frame frame;
     const string request = "hello";
-    ASSERT_TRUE(client.send_stream(id, bytes_of(request).data(), request.size(), true, frame, error));
+    ASSERT_TRUE(client.send_stream(id, text_bytes((request).view()).data(), request.size(), true, frame, error));
     EXPECT_EQ(frame.offset, 0_B);
     EXPECT_TRUE(frame.fin);
     ASSERT_TRUE(server.receive_stream(frame, error));
@@ -78,7 +76,7 @@ TEST(QuicConnectionTest, BidirectionalStreamCarriesDataAndFin) {
     EXPECT_EQ(server.find_stream(id)->state, quic_stream_state::half_closed_remote);
 
     const string response = "world";
-    ASSERT_TRUE(server.send_stream(id, bytes_of(response).data(), response.size(), true, frame, error));
+    ASSERT_TRUE(server.send_stream(id, text_bytes((response).view()).data(), response.size(), true, frame, error));
     ASSERT_TRUE(client.receive_stream(frame, error));
     data.clear();
     ASSERT_TRUE(client.read_stream(id, data, fin, error));
@@ -111,7 +109,7 @@ TEST(QuicConnectionTest, StreamFlowControlIsEnforced) {
     ASSERT_TRUE(client.open_stream(true, id, error));
     quic_frame frame;
     const string value = "12345";
-    EXPECT_FALSE(client.send_stream(id, bytes_of(value).data(), value.size(), false, frame, error));
+    EXPECT_FALSE(client.send_stream(id, text_bytes((value).view()).data(), value.size(), false, frame, error));
     EXPECT_EQ(error, quic_connection_error::stream_flow_control);
 }
 
@@ -122,7 +120,7 @@ TEST(QuicConnectionTest, ConnectionFlowControlIsEnforced) {
     ASSERT_TRUE(client.open_stream(true, id, error));
     quic_frame frame;
     const string value = "123456789";
-    EXPECT_FALSE(client.send_stream(id, bytes_of(value).data(), value.size(), false, frame, error));
+    EXPECT_FALSE(client.send_stream(id, text_bytes((value).view()).data(), value.size(), false, frame, error));
     EXPECT_EQ(error, quic_connection_error::connection_flow_control);
 }
 
@@ -135,7 +133,7 @@ TEST(QuicConnectionTest, MaxDataAndMaxStreamDataRaiseLimits) {
     ASSERT_TRUE(client.receive_max_stream_data(id, 100_B, error));
     quic_frame frame;
     const string value = "1234567890";
-    ASSERT_TRUE((client.send_stream(id, bytes_of(value).data(), value.size(), false, frame, error)));
+    ASSERT_TRUE((client.send_stream(id, text_bytes((value).view()).data(), value.size(), false, frame, error)));
     EXPECT_EQ(frame.offset, 0_B);
 }
 

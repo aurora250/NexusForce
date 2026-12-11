@@ -7,7 +7,7 @@
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/hash/shake256.hpp>
-#include "../test_vector_fixture.hpp"
+#include "../../../helper/vector_fixture.hpp"
 using namespace neforce;
 
 namespace {

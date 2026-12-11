@@ -2,7 +2,7 @@
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
 #include <gtest/gtest.h>
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
@@ -133,7 +133,7 @@ TEST(RsaSignatureDifferentialTest, OpenSslAndPythonInterop) {
                 const optional<rsa_private_key>& private_key = privates[key_name];
                 ASSERT_TRUE(private_key.has_value());
                 const byte_vector produced = private_key->sign_pkcs1(*algorithm, digest.view());
-                EXPECT_EQ(veccrypto::to_hex(produced), veccrypto::to_hex(signature));
+                EXPECT_EQ(to_hex(produced), to_hex(signature));
                 EXPECT_TRUE(public_key->verify_pkcs1(*algorithm, digest.view(), produced.view()));
                 ++verified;
             }
@@ -190,7 +190,7 @@ TEST(RsaCrtTamperTest, InconsistentCrtInputsAreRejectedBySelfCheck) {
     ASSERT_FALSE(rows.empty());
     const byte_vector digest(32, 0x11);
     for (const veccrypto::table_row& row: rows) {
-        SCOPED_TRACE(row.text.substr(0, 80));
+        SCOPED_TRACE(row.text.substr(0, 80).data());
         const bool sign_ok = row.at(0) == "1";
         const byte_vector der = veccrypto::hex(row.at(1));
         const optional<rsa_private_key> key = rsa_private_key::parse(der.view());
@@ -212,7 +212,7 @@ TEST(RsaKeyFormatDifferentialTest, FormatsExposeMatchingParameters) {
         const string& key_name = row.at(0);
         const size_t bits = parse_size(row.at(1));
         const size_t modulus_size = parse_size(row.at(2));
-        SCOPED_TRACE(key_name);
+        SCOPED_TRACE(key_name.data());
         const optional<rsa_public_key> pkcs1_public = [&]() -> optional<rsa_public_key> {
             const optional<byte_vector> data = read_fixture(key_name + "_pkcs1pub.der");
             if (!data) {
@@ -238,7 +238,7 @@ TEST(RsaKeyFormatDifferentialTest, FormatsExposeMatchingParameters) {
                                             : byte_vector();
         if (pkcs8->bit_length() >= 2048) {
             const byte_vector pkcs1_sign = pkcs1->sign_pkcs1(digest_algorithm::sha256, byte_vector(32, 0x3C).view());
-            EXPECT_EQ(veccrypto::to_hex(pkcs8_sign), veccrypto::to_hex(pkcs1_sign));
+            EXPECT_EQ(to_hex(pkcs8_sign), to_hex(pkcs1_sign));
             EXPECT_TRUE(spki->verify_pkcs1(digest_algorithm::sha256, byte_vector(32, 0x3C).view(), pkcs8_sign.view()));
         }
     }

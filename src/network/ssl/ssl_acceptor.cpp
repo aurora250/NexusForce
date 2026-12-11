@@ -1,6 +1,9 @@
 #include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <NeForce/core/container/vector.hpp>
+#include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/utility/optional.hpp>
+#include "ssl_internal.hpp"
+#include "tls_crypto.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <winsock2.h>
 #else
@@ -11,11 +14,12 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    using inner::extension_server_name;
+    using inner::handshake_client_hello;
+    using inner::max_record_size;
+
     constexpr size_t max_client_hello_size = 16 * 1024;
-    constexpr size_t max_record_size = 18432;
-    constexpr uint8_t tls_content_type_handshake = 22;
-    constexpr uint8_t tls_handshake_client_hello = 1;
-    constexpr uint16_t tls_measurement_extension_server_name = 0x0000;
+    constexpr auto tls_content_type_handshake = static_cast<uint8_t>(tls_content_type::handshake);
 
     bool wait_readable(const native_socket_type fd, const int milliseconds) {
         ::fd_set set;
@@ -45,61 +49,48 @@ namespace {
     }
 
     bool parse_client_hello_server_name(const const_byte_view body, string& name) {
-        if (body.size() < 2 + 32 + 1) {
+        byte_reader reader(body);
+        const optional<uint16_t> version = reader.read_be16();
+        const optional<const_byte_view> random = reader.read_bytes(32);
+        const optional<uint8_t> session_length = reader.read_u8();
+        if (!version || !random || !session_length) {
             return false;
         }
-        size_t offset = 2 + 32;
-        const uint8_t session_length = body[offset++];
-        if (offset + session_length > body.size()) {
+        const optional<const_byte_view> session = reader.read_bytes(*session_length);
+        const optional<uint16_t> suites_length = reader.read_be16();
+        if (!session || !suites_length) {
             return false;
         }
-        offset += session_length;
-        if (offset + 2 > body.size()) {
+        const optional<const_byte_view> suites = reader.read_bytes(*suites_length);
+        const optional<uint8_t> compression_length = reader.read_u8();
+        if (!suites || !compression_length) {
             return false;
         }
-        const auto suites_length = static_cast<uint16_t>((body[offset] << 8) | body[offset + 1]);
-        offset += 2;
-        if (offset + suites_length > body.size()) {
+        const optional<const_byte_view> compression = reader.read_bytes(*compression_length);
+        const optional<uint16_t> extensions_length = reader.read_be16();
+        if (!compression || !extensions_length) {
             return false;
         }
-        offset += suites_length;
-        if (offset + 1 > body.size()) {
+        const optional<const_byte_view> extensions = reader.read_bytes(*extensions_length);
+        if (!extensions || !reader.exhausted()) {
             return false;
         }
-        const uint8_t compression_length = body[offset++];
-        if (offset + compression_length > body.size()) {
+        const optional<vector<tls_extension>> parsed = tls_parse_extensions(*extensions);
+        if (!parsed) {
             return false;
         }
-        offset += compression_length;
-        if (offset + 2 > body.size()) {
-            return false;
+        const_byte_view value{};
+        if (!tls_find_extension(*parsed, extension_server_name, value) || value.size() < 2) {
+            return true;
         }
-        const auto extensions_length = static_cast<uint16_t>((body[offset] << 8) | body[offset + 1]);
-        offset += 2;
-        if (offset + extensions_length != body.size()) {
-            return false;
+        const auto list_length = static_cast<uint16_t>((value[0] << 8) | value[1]);
+        if (list_length + 2U > value.size() || list_length < 3) {
+            return true;
         }
-        const size_t end = offset + extensions_length;
-        while (offset + 4 <= end) {
-            const auto type = static_cast<uint16_t>((body[offset] << 8) | body[offset + 1]);
-            const auto length = static_cast<uint16_t>((body[offset + 2] << 8) | body[offset + 3]);
-            offset += 4;
-            if (offset + length > end) {
-                return false;
-            }
-            if (type == tls_measurement_extension_server_name && length >= 2) {
-                const auto extension_end = offset + length;
-                const auto list_length = static_cast<uint16_t>((body[offset] << 8) | body[offset + 1]);
-                const auto list_begin = offset + 2;
-                if (list_begin + list_length <= extension_end && list_length >= 3) {
-                    const auto name_type = body[list_begin];
-                    const auto name_length = static_cast<uint16_t>((body[list_begin + 1] << 8) | body[list_begin + 2]);
-                    if (name_type == 0 && list_begin + 3 + name_length <= extension_end) {
-                        name = string(reinterpret_cast<const char*>(body.data() + list_begin + 3), name_length);
-                    }
-                }
-            }
-            offset += length;
+        const byte_t name_type = value[2];
+        const auto name_length = static_cast<uint16_t>((value[3] << 8) | value[4]);
+        if (name_type == 0 && 5U + name_length <= value.size()) {
+            name = string(reinterpret_cast<const char*>(value.data() + 5), name_length);
         }
         return true;
     }
@@ -141,7 +132,7 @@ namespace {
                         return none;
                     }
                     if (handshake.size() >= 4 + message_length) {
-                        if (handshake[0] != tls_handshake_client_hello) {
+                        if (handshake[0] != handshake_client_hello) {
                             return none;
                         }
                         string name;

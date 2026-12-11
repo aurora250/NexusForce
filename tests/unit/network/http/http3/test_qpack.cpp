@@ -1,6 +1,8 @@
+#include "../../../../helper/bytes.hpp"
 #include <NeForce/network/http/http3/qpack.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::text_bytes;
 using namespace neforce::http;
 
 namespace {
@@ -16,12 +18,6 @@ namespace {
         for (size_t i = 0; i < text.size(); ++i) {
             output.push_back(static_cast<byte_t>(text[i]));
         }
-    }
-
-    byte_vector text_bytes(string_view text) {
-        byte_vector output;
-        append_text(output, text);
-        return output;
     }
 
     byte_vector concat(const byte_vector& lhs, const byte_vector& rhs) {

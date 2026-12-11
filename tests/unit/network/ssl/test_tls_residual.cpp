@@ -1,3 +1,5 @@
+#include "../../../helper/bytes.hpp"
+#include "../../../helper/tls_vectors.hpp"
 #include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
@@ -10,22 +12,17 @@
 #include "../../../../src/network/ssl/tls_crypto.hpp"
 #include "../../../helper/utils.hpp"
 using namespace neforce;
+using neforce::test::append_extension;
+using neforce::test::text_bytes;
 using namespace neforce::inner;
 
 namespace {
-    byte_vector bytes_of(const string_view text) {
-        byte_vector result;
-        result.assign(reinterpret_cast<const byte_t*>(text.data()),
-                      reinterpret_cast<const byte_t*>(text.data()) + text.size());
-        return result;
-    }
-
     optional<tls_session> make_session(const tls_version version = tls_version::tls_1_3,
                                        const tls_cipher_suite suite = tls_cipher_suite::tls_aes_128_gcm_sha256,
                                        const uint32_t age_add = 0, const bool with_fingerprint = false) {
-        const byte_vector id = bytes_of("session-id");
+        const byte_vector id = text_bytes("session-id");
         const byte_vector secret = byte_vector(32, 0x5a);
-        const byte_vector ticket = bytes_of("ticket");
+        const byte_vector ticket = text_bytes("ticket");
         const byte_vector fingerprint = with_fingerprint ? byte_vector(32, 0x7c) : byte_vector();
         return tls_session::create(version, suite, const_byte_view(id.data(), id.size()),
                                    const_byte_view(secret.data(), secret.size()),
@@ -59,14 +56,6 @@ namespace {
         record = header;
         record.insert(record.end(), payload.begin(), payload.end());
         return true;
-    }
-
-    void append_extension(byte_vector& extensions, const uint16_t type, const byte_t* data, const size_t size) {
-        extensions.push_back(static_cast<byte_t>((type >> 8) & 0xFF));
-        extensions.push_back(static_cast<byte_t>(type & 0xFF));
-        extensions.push_back(static_cast<byte_t>((size >> 8) & 0xFF));
-        extensions.push_back(static_cast<byte_t>(size & 0xFF));
-        extensions.insert(extensions.end(), data, data + size);
     }
 
     byte_vector make_client_hello_without_key_share() {
@@ -747,7 +736,7 @@ TEST(TlsResidualTest, Tls13ClientAnswersHelloRetryRequest) {
     acceptor.set_nonblocking(true);
     const optional<ip_address> endpoint = acceptor.local_endpoint();
     ASSERT_TRUE(endpoint.has_value());
-    const byte_vector cookie = bytes_of("hrr-cookie-value");
+    const byte_vector cookie = text_bytes("hrr-cookie-value");
     bool cookie_echoed = false;
     bool key_share_resent = false;
     bool fields_preserved = false;

@@ -1,6 +1,6 @@
 #include <NeForce/core/crypto/bigint.hpp>
 #include <gtest/gtest.h>
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
@@ -12,7 +12,7 @@ namespace {
     void expect_bytes(const bigint& value, const string& expected, const bool big_endian = true) {
         const byte_vector actual = value.to_bytes(0, big_endian);
         const byte_vector reference = veccrypto::hex(expected);
-        EXPECT_EQ(veccrypto::to_hex(actual), veccrypto::to_hex(reference));
+        EXPECT_EQ(to_hex(actual), to_hex(reference));
     }
 
     void run_case_impl(const veccrypto::table_row& row) {
@@ -140,7 +140,7 @@ namespace {
                 EXPECT_THROW(static_cast<void>(value.to_bytes(length, big_endian)), value_exception);
             } else {
                 const byte_vector actual = value.to_bytes(length, big_endian);
-                EXPECT_EQ(veccrypto::to_hex(actual), out1);
+                EXPECT_EQ(to_hex(actual), out1);
                 const bigint restored = bigint::from_bytes(actual.view(), big_endian);
                 EXPECT_EQ(restored.compare(value), 0);
             }

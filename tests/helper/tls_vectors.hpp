@@ -2,8 +2,11 @@
 #define NEFORCE_TESTS_HELPER_TLS_VECTORS_HPP__
 #include <NeForce/core/container/map.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/system/environment.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
+#include <NeForce/core/utility/optional.hpp>
 namespace neforce::test {
     inline byte_vector expand_pattern(const size_t length, const uint64_t seed_value) {
         uint64_t state = seed_value != 0 ? seed_value : 0x9E3779B97F4A7C15ULL;
@@ -16,37 +19,6 @@ namespace neforce::test {
             out.push_back(static_cast<byte_t>(((state * 0x2545F4914F6CDD1DULL) >> 56) & 0xFFU));
         }
         return out;
-    }
-
-    inline bool decode_hex(const string& text, byte_vector& out) {
-        out.clear();
-        if (text.size() % 2 != 0) {
-            return false;
-        }
-        for (size_t index = 0; index < text.size(); index += 2) {
-            int high = -1;
-            int low = -1;
-            for (int pass = 0; pass < 2; ++pass) {
-                const char chr = text[index + static_cast<size_t>(pass)];
-                int value = -1;
-                if (chr >= '0' && chr <= '9') {
-                    value = chr - '0';
-                } else if (chr >= 'a' && chr <= 'f') {
-                    value = chr - 'a' + 10;
-                } else if (chr >= 'A' && chr <= 'F') {
-                    value = chr - 'A' + 10;
-                } else {
-                    return false;
-                }
-                if (pass == 0) {
-                    high = value;
-                } else {
-                    low = value;
-                }
-            }
-            out.push_back(static_cast<byte_t>((high << 4) | low));
-        }
-        return true;
     }
 
     inline const path& vectors_root() {
@@ -110,9 +82,8 @@ namespace neforce::test {
                 const uint64_t seed = to_uint64(value.substr(first + 1).view(), nullptr, 16);
                 return expand_pattern(length, seed);
             }
-            byte_vector out;
-            decode_hex(value, out);
-            return out;
+            const optional<byte_vector> decoded = from_hex(value.view());
+            return decoded ? *decoded : byte_vector{};
         }
 
         uint64_t number(const string& key) const {
@@ -127,7 +98,7 @@ namespace neforce::test {
 
         string text(const string& key) const {
             const byte_vector data = bytes(key);
-            return string(data.begin(), data.end());
+            return data.empty() ? string() : string(reinterpret_cast<const char*>(data.data()), data.size());
         }
 
         bool flag(const string& key) const { return number(key) != 0; }
@@ -191,8 +162,7 @@ namespace neforce::test {
                 error_ = "tests/resource/vectors was not found from the working directory";
                 return;
             }
-            const string root_text = root.to_string();
-            const string full = string(root_text.data(), root_text.size()) + "/" + relative_;
+            const string full = root.to_string() + "/" + relative_;
             const path target(full);
             if (!target.exists()) {
                 error_ = "missing fixture: " + full;
@@ -207,24 +177,13 @@ namespace neforce::test {
                 return;
             }
             available_ = true;
-            const string text(content.data(), content.size());
-            size_t offset = 0;
             vector_case current;
             bool in_case = false;
-            while (offset <= text.size()) {
-                size_t end = text.find('\n', offset);
-                if (end == string::npos) {
-                    end = text.size();
-                }
-                string line = text.substr(offset, end - offset);
-                offset = end + 1;
-                if (!line.empty() && line.back() == '\r') {
-                    line.pop_back();
-                }
+            for (const string& line: content.split_line(false)) {
                 if (line.empty() || line[0] == '#') {
                     continue;
                 }
-                if (line.rfind("case ", 0) == 0) {
+                if (line.starts_with("case ")) {
                     if (in_case) {
                         cases_.push_back(current);
                     }
@@ -253,18 +212,19 @@ namespace neforce::test {
     inline const vector_file& required_file(const string& relative) { return vector_file::load(relative); }
 
     /** Absolute path of a fixture entry, e.g. "quic/certs/ca.crt.pem". */
-    inline path fixture_path(const string& relative) {
-        const path root = vectors_root();
-        const string root_text = root.to_string();
-        return path(string(root_text.data(), root_text.size()) + "/" + relative);
+    inline path fixture_path(const string& relative) { return path(vectors_root().to_string() + "/" + relative); }
+
+    /** Appends a TLS extension (type, 16-bit length, payload) to a serialized extension block. */
+    inline void append_extension(byte_vector& extensions, const uint16_t type, const byte_t* data, const size_t size) {
+        byte_writer writer(extensions);
+        writer.write_be16(type);
+        writer.write_be16(static_cast<uint16_t>(size));
+        writer.write_bytes(data, size);
     }
 
     /** Absolute path of a file under tests/resource, e.g. "test-server.crt". */
     inline path resource_path(const string& relative) {
-        const path root = vectors_root();
-        const path resource = root.parent_path();
-        const string resource_text = resource.to_string();
-        return path(string(resource_text.data(), resource_text.size()) + "/" + relative);
+        return path(vectors_root().parent_path().to_string() + "/" + relative);
     }
 
 } // namespace neforce::test

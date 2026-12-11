@@ -65,7 +65,7 @@ namespace {
         if (!reader.next(identifier) || identifier.tag != asn1_tag::oid) {
             return false;
         }
-        if (!inner::constant_time_equal(identifier.value, const_byte_view(rsa_oid_value, sizeof(rsa_oid_value)))) {
+        if (!constant_time_equal(identifier.value, const_byte_view(rsa_oid_value, sizeof(rsa_oid_value)))) {
             return false;
         }
         if (!reader.empty()) {
@@ -541,7 +541,7 @@ bool rsa_public_key::verify_pkcs1(const digest_algorithm algorithm, const const_
         for (size_t i = 0; i < digest_info.size(); ++i) {
             expected[3 + padding_length + i] = digest_info[i];
         }
-        return inner::constant_time_equal(encoded.view(), expected.view());
+        return constant_time_equal(encoded.view(), expected.view());
     } catch (...) {
         return false;
     }
@@ -631,7 +631,7 @@ bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const digest_a
         if (expected_hash.size() != hash_length) {
             return false;
         }
-        if (!inner::constant_time_equal(encoded_hash, expected_hash.view())) {
+        if (!constant_time_equal(encoded_hash, expected_hash.view())) {
             inconsistent = 1;
         }
         return inconsistent == 0;

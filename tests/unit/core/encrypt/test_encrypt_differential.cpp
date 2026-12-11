@@ -3,7 +3,7 @@
 #include <NeForce/core/encrypt/aes_gcm.hpp>
 #include <NeForce/core/encrypt/chacha20_poly1305.hpp>
 #include <NeForce/core/hash/sha256.hpp>
-#include "../test_vector_fixture.hpp"
+#include "../../../helper/vector_fixture.hpp"
 using namespace neforce;
 
 namespace {

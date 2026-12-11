@@ -1,7 +1,7 @@
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/ed448.hpp>
 #include <gtest/gtest.h>
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
@@ -32,11 +32,10 @@ TEST(X25519DifferentialTest, Rfc7748AndPythonInterop) {
         const x25519_public_key expected_public = fixed<32>(veccrypto::hex(row.at(1)));
         const x25519_public_key peer = fixed<32>(veccrypto::hex(row.at(2)));
         const x25519_public_key derived = x25519::public_from_private(private_key);
-        EXPECT_EQ(veccrypto::to_hex(byte_vector(derived.data(), 32)),
-                  veccrypto::to_hex(byte_vector(expected_public.data(), 32)));
+        EXPECT_EQ(to_hex(byte_vector(derived.data(), 32)), to_hex(byte_vector(expected_public.data(), 32)));
         if (row.at(4) == "1") {
             const x25519_public_key shared = x25519::exchange(private_key, peer);
-            EXPECT_EQ(veccrypto::to_hex(byte_vector(shared.data(), 32)), row.at(3));
+            EXPECT_EQ(to_hex(byte_vector(shared.data(), 32)), row.at(3));
             ++accepted;
         } else {
             EXPECT_THROW(static_cast<void>(x25519::exchange(private_key, peer)), value_exception);
@@ -53,9 +52,9 @@ TEST(X25519DifferentialTest, Rfc7748IteratedVectors) {
     const x25519_public_key base = nine;
     const string one_iteration = "422c8e7a6227d7bca1350b3e2bb7279f7897b87bb6854b783c60e80311ae3079";
     const string thousand_iterations = "684cf59ba83309552800ef566f2f4d3c1c3887c49360e3875f2eb94d99532c51";
-    EXPECT_EQ(veccrypto::to_hex(byte_vector(x25519::public_from_private(nine).data(), 32)), one_iteration);
+    EXPECT_EQ(to_hex(byte_vector(x25519::public_from_private(nine).data(), 32)), one_iteration);
     const byte_vector first = byte_vector(x25519::exchange(nine, base).data(), 32);
-    EXPECT_EQ(veccrypto::to_hex(first), one_iteration);
+    EXPECT_EQ(to_hex(first), one_iteration);
     x25519_private_key current = fixed<32>(first);
     x25519_public_key previous = nine;
     for (size_t iteration = 1; iteration < 1000; ++iteration) {
@@ -63,38 +62,37 @@ TEST(X25519DifferentialTest, Rfc7748IteratedVectors) {
         previous = fixed<32>(byte_vector(current.data(), 32));
         current = fixed<32>(byte_vector(next.data(), 32));
     }
-    EXPECT_EQ(veccrypto::to_hex(byte_vector(current.data(), 32)), thousand_iterations);
+    EXPECT_EQ(to_hex(byte_vector(current.data(), 32)), thousand_iterations);
 }
 
 TEST(X25519DifferentialTest, GeneratedPrivateKeysAreUsable) {
     const x25519_private_key first = x25519::generate_private();
     const x25519_private_key second = x25519::generate_private();
-    EXPECT_NE(veccrypto::to_hex(byte_vector(first.data(), 32)), veccrypto::to_hex(byte_vector(second.data(), 32)));
+    EXPECT_NE(to_hex(byte_vector(first.data(), 32)), to_hex(byte_vector(second.data(), 32)));
     const x25519_public_key first_public = x25519::public_from_private(first);
     const x25519_public_key second_public = x25519::public_from_private(second);
     const x25519_public_key first_shared = x25519::exchange(first, second_public);
     const x25519_public_key second_shared = x25519::exchange(second, first_public);
-    EXPECT_EQ(veccrypto::to_hex(byte_vector(first_shared.data(), 32)),
-              veccrypto::to_hex(byte_vector(second_shared.data(), 32)));
+    EXPECT_EQ(to_hex(byte_vector(first_shared.data(), 32)), to_hex(byte_vector(second_shared.data(), 32)));
 }
 
 TEST(Ed25519DifferentialTest, Rfc8032AndPythonInterop) {
     const vector<veccrypto::table_row> rows = veccrypto::load_table("tests/resource/vectors/curve25519/ed25519.tsv");
     ASSERT_FALSE(rows.empty());
     for (const veccrypto::table_row& row: rows) {
-        SCOPED_TRACE(row.text.substr(0, 96));
+        SCOPED_TRACE(row.text.substr(0, 96).data());
         const ed25519_private_key seed = fixed<32>(veccrypto::hex(row.at(1)));
         const ed25519_public_key public_key = fixed<32>(veccrypto::hex(row.at(2)));
         const byte_vector message = veccrypto::hex(row.at(3));
         const array<byte_t, 64> signature = fixed<64>(veccrypto::hex(row.at(4)));
         EXPECT_TRUE(ed25519::is_valid_private_key(seed));
         const ed25519_public_key derived = ed25519::public_from_private(seed);
-        EXPECT_EQ(veccrypto::to_hex(byte_vector(derived.data(), 32)), row.at(2));
+        EXPECT_EQ(to_hex(byte_vector(derived.data(), 32)), row.at(2));
         const array<byte_t, 64> produced = ed25519::sign(seed, message.view());
-        EXPECT_EQ(veccrypto::to_hex(byte_vector(produced.data(), 64)), row.at(4));
+        EXPECT_EQ(to_hex(byte_vector(produced.data(), 64)), row.at(4));
         EXPECT_TRUE(ed25519::verify(public_key, message.view(), {signature.data(), 64}));
         const array<byte_t, 64> repeated = ed25519::sign(seed, message.view());
-        EXPECT_EQ(veccrypto::to_hex(byte_vector(repeated.data(), 64)), row.at(4));
+        EXPECT_EQ(to_hex(byte_vector(repeated.data(), 64)), row.at(4));
         if (!message.empty()) {
             byte_vector changed = message;
             changed[changed.size() / 2] ^= 0x01;
@@ -108,17 +106,17 @@ TEST(Ed448DifferentialTest, Rfc8032AndPythonInterop) {
     ASSERT_FALSE(rows.empty());
     size_t index = 0;
     for (const veccrypto::table_row& row: rows) {
-        SCOPED_TRACE(row.text.substr(0, 96));
+        SCOPED_TRACE(row.text.substr(0, 96).data());
         const ed448_private_key seed = fixed<57>(veccrypto::hex(row.at(1)));
         const ed448_public_key public_key = fixed<57>(veccrypto::hex(row.at(2)));
         const byte_vector message = veccrypto::hex(row.at(3));
         const ed448_signature signature = fixed<114>(veccrypto::hex(row.at(4)));
         if (index < 3) {
             const ed448_public_key derived = ed448::public_from_private(seed);
-            EXPECT_EQ(veccrypto::to_hex(byte_vector(derived.data(), 57)), row.at(2));
+            EXPECT_EQ(to_hex(byte_vector(derived.data(), 57)), row.at(2));
         }
         const ed448_signature produced = ed448::sign(seed, message.view());
-        EXPECT_EQ(veccrypto::to_hex(byte_vector(produced.data(), 114)), row.at(4));
+        EXPECT_EQ(to_hex(byte_vector(produced.data(), 114)), row.at(4));
         EXPECT_TRUE(ed448::verify(public_key, message.view(), {signature.data(), 114}));
         if (!message.empty()) {
             byte_vector changed = message;
@@ -136,7 +134,7 @@ TEST(EdDsaDifferentialTest, RejectsNonCanonicalPointsAndScalars) {
     size_t accepted = 0;
     size_t rejected = 0;
     for (const veccrypto::table_row& row: rows) {
-        SCOPED_TRACE(row.text.substr(0, 96));
+        SCOPED_TRACE(row.text.substr(0, 96).data());
         const string& kind = row.at(0);
         const byte_vector public_bytes = veccrypto::hex(row.at(1));
         const byte_vector message = veccrypto::hex(row.at(2));

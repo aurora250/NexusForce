@@ -1,4 +1,4 @@
-#include "vec_crypto_util.hpp"
+#include "../../../helper/vec_crypto_util.hpp"
 #include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/pem.hpp>
 #include <gtest/gtest.h>
@@ -14,7 +14,7 @@ namespace {
                 return false;
             }
             if (!element.constructed) {
-                leaves.push_back(veccrypto::to_hex(element.value));
+                leaves.push_back(to_hex(element.value));
                 max_depth = max_depth < depth ? depth : max_depth;
                 continue;
             }
@@ -54,7 +54,7 @@ TEST(DerReaderDifferentialTest, PythonGeneratedTlvCases) {
         EXPECT_EQ(static_cast<size_t>(element.tag), static_cast<size_t>(to_uint64(row.at(2).view())));
         EXPECT_EQ(element.constructed, row.at(3) == "1");
         EXPECT_EQ(element.header_size, static_cast<size_t>(to_uint64(row.at(4).view())));
-        EXPECT_EQ(veccrypto::to_hex(element.value), row.at(5));
+        EXPECT_EQ(to_hex(element.value), row.at(5));
         EXPECT_EQ(static_cast<size_t>(element.tag_class), static_cast<size_t>(to_uint64(row.at(6).view())));
         EXPECT_EQ(static_cast<size_t>(element.tag_number), static_cast<size_t>(to_uint64(row.at(7).view())));
         EXPECT_EQ(element.raw.size(), element.header_size + element.value.size());
@@ -116,7 +116,7 @@ TEST(DerWriterDifferentialTest, MatchesPythonDerEncoding) {
             ADD_FAILURE() << "unknown writer op";
             continue;
         }
-        EXPECT_EQ(veccrypto::to_hex(writer.finish()), row.at(kind == "bit" ? 3 : 2));
+        EXPECT_EQ(to_hex(writer.finish()), row.at(kind == "bit" ? 3 : 2));
     }
 }
 
@@ -139,7 +139,7 @@ TEST(DerWriterDifferentialTest, SequenceRoundTripAndErrors) {
                             "0400"
                             "3003"
                             "030100";
-    EXPECT_EQ(veccrypto::to_hex(der), expected);
+    EXPECT_EQ(to_hex(der), expected);
     der_reader reader(der.view());
     asn1_element element{};
     ASSERT_TRUE(reader.next(element));
@@ -172,7 +172,7 @@ TEST(OidDifferentialTest, PythonGeneratedEncodings) {
         }
         ASSERT_TRUE(parsed.has_value());
         EXPECT_EQ(parsed->to_string(), row.at(2));
-        EXPECT_EQ(veccrypto::to_hex(parsed->encoded()), row.at(0));
+        EXPECT_EQ(to_hex(parsed->encoded()), row.at(0));
         ++accepted;
     }
     EXPECT_GT(accepted, 10U);
@@ -201,7 +201,7 @@ TEST(PemDifferentialTest, PythonGeneratedBlocks) {
         }
         ASSERT_TRUE(block.has_value());
         EXPECT_EQ(block->label, row.at(3));
-        EXPECT_EQ(veccrypto::to_hex(block->der), row.at(4));
+        EXPECT_EQ(to_hex(block->der), row.at(4));
         ++accepted;
     }
     EXPECT_GT(accepted, 8U);
@@ -218,14 +218,14 @@ TEST(PemDifferentialTest, DecodeNextWalksMultipleBlocks) {
         const optional<pem_block> first = pem_decode_next(cursor);
         ASSERT_TRUE(first.has_value());
         EXPECT_EQ(first->label, row.at(1));
-        EXPECT_EQ(veccrypto::to_hex(first->der), row.at(2));
+        EXPECT_EQ(to_hex(first->der), row.at(2));
         if (row.at(3).empty()) {
             EXPECT_FALSE(pem_decode_next(cursor).has_value());
         } else {
             const optional<pem_block> second = pem_decode_next(cursor);
             ASSERT_TRUE(second.has_value());
             EXPECT_EQ(second->label, row.at(3));
-            EXPECT_EQ(veccrypto::to_hex(second->der), row.at(4));
+            EXPECT_EQ(to_hex(second->der), row.at(4));
         }
     }
 }
@@ -242,11 +242,10 @@ TEST(PemDifferentialTest, EncodeMatchesReferenceAndValidatesLabels) {
         }
         const byte_vector der = veccrypto::hex(row.at(1));
         const string encoded = pem_encode(label.view(), der.view());
-        EXPECT_EQ(veccrypto::to_hex(byte_vector(reinterpret_cast<const byte_t*>(encoded.data()), encoded.size())),
-                  row.at(2));
+        EXPECT_EQ(to_hex(byte_vector(reinterpret_cast<const byte_t*>(encoded.data()), encoded.size())), row.at(2));
         const optional<pem_block> roundtrip = pem_decode(string_view(encoded.data(), encoded.size()));
         ASSERT_TRUE(roundtrip.has_value());
         EXPECT_EQ(roundtrip->label, label);
-        EXPECT_EQ(veccrypto::to_hex(roundtrip->der), veccrypto::to_hex(der));
+        EXPECT_EQ(to_hex(roundtrip->der), to_hex(der));
     }
 }

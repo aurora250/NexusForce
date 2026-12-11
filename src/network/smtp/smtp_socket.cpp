@@ -190,17 +190,6 @@ byte_vector pbkdf2_sha256(const string_view password, const const_byte_view salt
     return output;
 }
 
-bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
-    if (lhs.size() != rhs.size()) {
-        return false;
-    }
-    unsigned char difference = 0;
-    for (size_t i = 0; i < lhs.size(); ++i) {
-        difference |= static_cast<unsigned char>(lhs[i] ^ rhs[i]);
-    }
-    return difference == 0;
-}
-
 string random_nonce(const size_t bytes) {
     const size_t count = bytes == 0 ? 18 : bytes;
     byte_vector raw(count);

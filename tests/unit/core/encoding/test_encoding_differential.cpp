@@ -2,7 +2,7 @@
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/encoding/percent.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
-#include "../test_vector_fixture.hpp"
+#include "../../../helper/vector_fixture.hpp"
 using namespace neforce;
 
 TEST(EncodingDifferential, ReferenceVectors) {
@@ -77,33 +77,33 @@ TEST(EncodingDifferential, MalformedInputsAreRejected) {
 
     for (const json_value& text: test::member_or_throw(invalid, "base64").as_array()) {
         const string value = test::as_text(text);
-        SCOPED_TRACE("base64: " + value);
+        SCOPED_TRACE(("base64: " + value).data());
         EXPECT_THROW(base64::decode(string_view(value.data(), value.size())), value_exception);
     }
     for (const json_value& text: test::member_or_throw(invalid, "base64url").as_array()) {
         const string value = test::as_text(text);
-        SCOPED_TRACE("base64url: " + value);
+        SCOPED_TRACE(("base64url: " + value).data());
         EXPECT_THROW(base64::decode_url(string_view(value.data(), value.size())), value_exception);
     }
     for (const json_value& text: test::member_or_throw(invalid, "base32").as_array()) {
         const string value = test::as_text(text);
-        SCOPED_TRACE("base32: " + value);
+        SCOPED_TRACE(("base32: " + value).data());
         EXPECT_THROW(base32::decode(string_view(value.data(), value.size())), value_exception);
     }
     for (const json_value& text: test::member_or_throw(invalid, "base32hex").as_array()) {
         const string value = test::as_text(text);
-        SCOPED_TRACE("base32hex: " + value);
+        SCOPED_TRACE(("base32hex: " + value).data());
         EXPECT_THROW(base32::decode_hex(string_view(value.data(), value.size())), value_exception);
     }
     for (const json_value& text: test::member_or_throw(invalid, "percent").as_array()) {
         const string value = test::as_text(text);
-        SCOPED_TRACE("percent: " + value);
+        SCOPED_TRACE(("percent: " + value).data());
         EXPECT_THROW(percent::decode(string_view(value.data(), value.size())), value_exception);
         EXPECT_FALSE(percent::try_decode(string_view(value.data(), value.size())).has_value());
     }
     for (const json_value& text: test::member_or_throw(invalid, "hex").as_array()) {
         const string value = test::as_text(text);
-        SCOPED_TRACE("hex: " + value);
+        SCOPED_TRACE(("hex: " + value).data());
         EXPECT_FALSE(from_hex(string_view(value.data(), value.size())).has_value());
         byte_vector output(3, 0xEE);
         EXPECT_FALSE(from_hex(string_view(value.data(), value.size()), output));

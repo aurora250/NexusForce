@@ -80,14 +80,12 @@ tls_version tls_session::version() const { return data_ != nullptr ? data_->vers
 tls_cipher_suite tls_session::cipher_suite() const {
     return data_ != nullptr ? data_->suite : tls_cipher_suite::tls_aes_128_gcm_sha256;
 }
-const_byte_view tls_session::id() const noexcept {
-    return data_ != nullptr ? const_byte_view(data_->id.data(), data_->id.size()) : const_byte_view();
-}
+const_byte_view tls_session::id() const noexcept { return data_ != nullptr ? data_->id.view() : const_byte_view(); }
 const_byte_view tls_session::secret() const noexcept {
-    return data_ != nullptr ? const_byte_view(data_->secret.data(), data_->secret.size()) : const_byte_view();
+    return data_ != nullptr ? data_->secret.view() : const_byte_view();
 }
 const_byte_view tls_session::ticket() const noexcept {
-    return data_ != nullptr ? const_byte_view(data_->ticket.data(), data_->ticket.size()) : const_byte_view();
+    return data_ != nullptr ? data_->ticket.view() : const_byte_view();
 }
 bool tls_session::extended_master_secret() const noexcept { return data_ != nullptr && data_->extended_master_secret; }
 uint32_t tls_session::age_add() const noexcept { return data_ != nullptr ? data_->age_add : 0; }

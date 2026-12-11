@@ -1,20 +1,15 @@
+#include "../../../helper/bytes.hpp"
 #include <NeForce/network/ssl/tls/tls_session.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::text_bytes;
 
 namespace {
-    byte_vector bytes_of(const string_view text) {
-        byte_vector result;
-        result.assign(reinterpret_cast<const byte_t*>(text.data()),
-                      reinterpret_cast<const byte_t*>(text.data()) + text.size());
-        return result;
-    }
-
     optional<tls_session> make_session(const tls_version version = tls_version::tls_1_3,
                                        const tls_cipher_suite suite = tls_cipher_suite::tls_aes_128_gcm_sha256) {
-        const byte_vector id = bytes_of("session-id");
+        const byte_vector id = text_bytes("session-id");
         const byte_vector secret = byte_vector(32, 0x5a);
-        const byte_vector ticket = bytes_of("ticket");
+        const byte_vector ticket = text_bytes("ticket");
         return tls_session::create(version, suite, const_byte_view(id.data(), id.size()),
                                    const_byte_view(secret.data(), secret.size()),
                                    const_byte_view(ticket.data(), ticket.size()),

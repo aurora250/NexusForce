@@ -92,7 +92,7 @@ TEST(TlsSessionDifferentialTest, DeserializeRejectsEveryCorruptBlob) {
             continue;
         }
         SCOPED_TRACE(item.name.data());
-        if (item.name.data() == "format_v2_rejected") {
+        if (item.name == "format_v2_rejected") {
             // Format 2 is now accepted for backward compatibility (RFC 7627 EMS flag, no age_add).
             continue;
         }

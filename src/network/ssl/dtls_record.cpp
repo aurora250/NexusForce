@@ -1,39 +1,18 @@
 #include <NeForce/core/encrypt/aes_gcm.hpp>
+#include <NeForce/core/memory/byte_reader.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include "dtls_record.hpp"
+#include "ssl_internal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    using inner::is_dtls_suite;
+
     constexpr size_t dtls_explicit_nonce_size = 8;
     constexpr size_t dtls_tag_size = 16;
     constexpr size_t dtls_fixed_iv_size = 4;
     constexpr size_t dtls_handshake_header_size = 12;
     constexpr uint32_t dtls_max_handshake_size = 65535;
-
-    bool is_supported_dtls_suite(const tls_cipher_suite suite) noexcept {
-        return suite == tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256 ||
-               suite == tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384 ||
-               suite == tls_cipher_suite::tls_ecdhe_ecdsa_aes_128_gcm_sha256 ||
-               suite == tls_cipher_suite::tls_ecdhe_ecdsa_aes_256_gcm_sha384;
-    }
-
-    void put_u16(byte_vector& out, const uint16_t value) {
-        out.push_back(static_cast<byte_t>((value >> 8) & 0xFFU));
-        out.push_back(static_cast<byte_t>(value & 0xFFU));
-    }
-
-    void put_u24(byte_vector& out, const uint32_t value) {
-        out.push_back(static_cast<byte_t>((value >> 16) & 0xFFU));
-        out.push_back(static_cast<byte_t>((value >> 8) & 0xFFU));
-        out.push_back(static_cast<byte_t>(value & 0xFFU));
-    }
-
-    uint16_t read_u16(const byte_t* data) noexcept {
-        return static_cast<uint16_t>((static_cast<uint16_t>(data[0]) << 8) | data[1]);
-    }
-
-    uint32_t read_u24(const byte_t* data) noexcept {
-        return (static_cast<uint32_t>(data[0]) << 16) | (static_cast<uint32_t>(data[1]) << 8) | data[2];
-    }
 } // namespace
 
 
@@ -41,29 +20,33 @@ optional<dtls_record_header> dtls_parse_record_header(const const_byte_view reco
     if (record.size() < dtls_record_header_size) {
         return none;
     }
-    dtls_record_header header;
-    header.type = static_cast<tls_content_type>(record[0]);
-    header.version = read_u16(record.data() + 1);
-    header.epoch = read_u16(record.data() + 3);
-    uint64_t sequence = 0;
-    for (size_t index = 0; index < 6; ++index) {
-        sequence = (sequence << 8) | record[5 + index];
+    byte_reader reader(record);
+    const optional<uint8_t> type = reader.read_u8();
+    const optional<uint16_t> version = reader.read_be16();
+    const optional<uint16_t> epoch = reader.read_be16();
+    const optional<uint64_t> sequence = reader.read_be48();
+    const optional<uint16_t> length = reader.read_be16();
+    if (!type || !version || !epoch || !sequence || !length) {
+        return none;
     }
-    header.sequence = sequence;
-    header.length = read_u16(record.data() + 11);
+    dtls_record_header header;
+    header.type = static_cast<tls_content_type>(*type);
+    header.version = *version;
+    header.epoch = *epoch;
+    header.sequence = *sequence;
+    header.length = *length;
     return header;
 }
 
 byte_vector dtls_build_record_header(const dtls_record_header& header) {
     byte_vector out;
     out.reserve(dtls_record_header_size);
-    out.push_back(static_cast<byte_t>(header.type));
-    put_u16(out, header.version);
-    put_u16(out, header.epoch);
-    for (size_t index = 0; index < 6; ++index) {
-        out.push_back(static_cast<byte_t>((header.sequence >> (40 - 8 * index)) & 0xFFU));
-    }
-    put_u16(out, header.length);
+    byte_writer writer(out);
+    writer.write_u8(static_cast<uint8_t>(header.type));
+    writer.write_be16(header.version);
+    writer.write_be16(header.epoch);
+    writer.write_be48(header.sequence);
+    writer.write_be16(header.length);
     return out;
 }
 
@@ -145,10 +128,9 @@ size_t dtls_record_layer::record_overhead() const noexcept {
 byte_vector dtls_record_layer::explicit_nonce(const uint16_t epoch, const uint64_t sequence) {
     byte_vector nonce;
     nonce.reserve(dtls_explicit_nonce_size);
-    put_u16(nonce, epoch);
-    for (size_t index = 0; index < 6; ++index) {
-        nonce.push_back(static_cast<byte_t>((sequence >> (40 - 8 * index)) & 0xFFU));
-    }
+    byte_writer writer(nonce);
+    writer.write_be16(epoch);
+    writer.write_be48(sequence);
     return nonce;
 }
 
@@ -156,13 +138,12 @@ byte_vector dtls_record_layer::additional_data(const uint16_t epoch, const uint6
                                                const tls_content_type type, const size_t plaintext_size) {
     byte_vector data;
     data.reserve(dtls_record_header_size);
-    put_u16(data, epoch);
-    for (size_t index = 0; index < 6; ++index) {
-        data.push_back(static_cast<byte_t>((sequence >> (40 - 8 * index)) & 0xFFU));
-    }
-    data.push_back(static_cast<byte_t>(type));
-    put_u16(data, dtls12_version);
-    put_u16(data, static_cast<uint16_t>(plaintext_size));
+    byte_writer writer(data);
+    writer.write_be16(epoch);
+    writer.write_be48(sequence);
+    writer.write_u8(static_cast<uint8_t>(type));
+    writer.write_be16(dtls12_version);
+    writer.write_be16(static_cast<uint16_t>(plaintext_size));
     return data;
 }
 
@@ -183,7 +164,7 @@ byte_vector dtls_record_layer::seal(const tls_content_type type, const const_byt
         ++sequence_;
         return output;
     }
-    if (!is_supported_dtls_suite(keys_.suite) || keys_.iv.size() != dtls_fixed_iv_size) {
+    if (!is_dtls_suite(keys_.suite) || keys_.iv.size() != dtls_fixed_iv_size) {
         return {};
     }
     const tls_cipher_traits traits = cipher_traits(keys_.suite);
@@ -195,7 +176,7 @@ byte_vector dtls_record_layer::seal(const tls_content_type type, const const_byt
     nonce.insert(nonce.end(), nonce_suffix);
     const byte_vector aad = additional_data(epoch_, sequence_, type, plaintext.size());
     const aes_key_size key_size = traits.key_length == 16 ? aes_key_size::bits_128 : aes_key_size::bits_256;
-    aes_gcm cipher(key_size, const_byte_view(keys_.key.data(), keys_.key.size()));
+    aes_gcm cipher(key_size, keys_.key.view());
     if (!cipher.is_valid()) {
         return {};
     }
@@ -227,7 +208,7 @@ optional<byte_vector> dtls_record_layer::open(const dtls_record_header& header, 
         type = header.type;
         return payload;
     }
-    if (!is_supported_dtls_suite(keys_.suite) || keys_.iv.size() != dtls_fixed_iv_size) {
+    if (!is_dtls_suite(keys_.suite) || keys_.iv.size() != dtls_fixed_iv_size) {
         return none;
     }
     const tls_cipher_traits traits = cipher_traits(keys_.suite);
@@ -272,15 +253,13 @@ byte_vector dtls_serialize_fragment(const uint8_t type, const uint16_t sequence,
     }
     byte_vector out;
     out.reserve(dtls_handshake_header_size + fragment_length);
-    out.push_back(type);
-    put_u24(out, static_cast<uint32_t>(body.size()));
-    put_u16(out, sequence);
-    put_u24(out, static_cast<uint32_t>(fragment_offset));
-    put_u24(out, static_cast<uint32_t>(fragment_length));
-    if (fragment_length > 0) {
-        out.insert(out.end(), body.begin() + static_cast<ptrdiff_t>(fragment_offset),
-                   body.begin() + static_cast<ptrdiff_t>(fragment_offset + fragment_length));
-    }
+    byte_writer writer(out);
+    writer.write_u8(type);
+    writer.write_be24(static_cast<uint32_t>(body.size()));
+    writer.write_be16(sequence);
+    writer.write_be24(static_cast<uint32_t>(fragment_offset));
+    writer.write_be24(static_cast<uint32_t>(fragment_length));
+    writer.write_bytes(body.view(fragment_offset, fragment_length));
     return out;
 }
 
@@ -297,11 +276,20 @@ dtls_handshake_reassembler::feed_result dtls_handshake_reassembler::feed(const c
     if (message.size() < dtls_handshake_header_size) {
         return feed_result::invalid;
     }
-    const uint8_t type = message[0];
-    const uint32_t length = read_u24(message.data() + 1);
-    const uint16_t sequence = read_u16(message.data() + 4);
-    const uint32_t fragment_offset = read_u24(message.data() + 6);
-    const uint32_t fragment_length = read_u24(message.data() + 9);
+    byte_reader reader(message);
+    const optional<uint8_t> type_value = reader.read_u8();
+    const optional<uint32_t> length_value = reader.read_be24();
+    const optional<uint16_t> sequence_value = reader.read_be16();
+    const optional<uint32_t> offset_value = reader.read_be24();
+    const optional<uint32_t> fragment_length_value = reader.read_be24();
+    if (!type_value || !length_value || !sequence_value || !offset_value || !fragment_length_value) {
+        return feed_result::invalid;
+    }
+    const uint8_t type = *type_value;
+    const uint32_t length = *length_value;
+    const uint16_t sequence = *sequence_value;
+    const uint32_t fragment_offset = *offset_value;
+    const uint32_t fragment_length = *fragment_length_value;
     if (type == 0 || type > 24 || length > dtls_max_handshake_size) {
         return feed_result::invalid;
     }

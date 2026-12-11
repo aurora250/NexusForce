@@ -1,8 +1,9 @@
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/memory/byte_reader.hpp>
-#include <NeForce/core/numeric/random/secret.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include "dtls_connection.hpp"
+#include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <winsock2.h>
@@ -14,221 +15,42 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    constexpr uint16_t dtls_version_wire = 0xFEFD;
-    constexpr uint16_t dtls_legacy_version = 0xFEFF;
-    constexpr uint8_t handshake_client_hello = 1;
-    constexpr uint8_t handshake_server_hello = 2;
-    constexpr uint8_t handshake_hello_verify_request = 3;
-    constexpr uint8_t handshake_certificate = 11;
-    constexpr uint8_t handshake_server_key_exchange = 12;
-    constexpr uint8_t handshake_certificate_request = 13;
-    constexpr uint8_t handshake_server_hello_done = 14;
-    constexpr uint8_t handshake_certificate_verify = 15;
-    constexpr uint8_t handshake_client_key_exchange = 16;
-    constexpr uint8_t handshake_finished = 20;
-    constexpr uint16_t extension_server_name = 0x0000;
-    constexpr uint16_t extension_supported_groups = 0x000a;
-    constexpr uint16_t extension_ec_point_formats = 0x000b;
-    constexpr uint16_t extension_signature_algorithms = 0x000d;
-    constexpr uint16_t extension_alpn = 0x0010;
-    constexpr uint16_t extension_extended_master_secret = 0x0017;
-    constexpr uint16_t extension_session_ticket = 0x0023;
-    constexpr uint16_t extension_supported_versions = 0x002b;
-    constexpr uint16_t extension_renegotiation_info = 0xff01;
+    using inner::contains_string;
+    using inner::contains_suite;
+    using inner::dtls10_version;
+    using inner::dtls_datagram_buffer_size;
+    using inner::dtls_suites;
+    using inner::extension_alpn;
+    using inner::extension_ec_point_formats;
+    using inner::extension_extended_master_secret;
+    using inner::extension_renegotiation_info;
+    using inner::extension_server_name;
+    using inner::extension_session_ticket;
+    using inner::extension_signature_algorithms;
+    using inner::extension_supported_groups;
+    using inner::extension_supported_versions;
+    using inner::find_extension;
+    using inner::handshake_certificate;
+    using inner::handshake_certificate_request;
+    using inner::handshake_certificate_verify;
+    using inner::handshake_client_hello;
+    using inner::handshake_client_key_exchange;
+    using inner::handshake_finished;
+    using inner::handshake_hello_verify_request;
+    using inner::handshake_server_hello;
+    using inner::handshake_server_hello_done;
+    using inner::handshake_server_key_exchange;
+    using inner::has_extension;
+    using inner::hash_for_suite;
+    using inner::is_dtls_suite;
+    using inner::make_certificate12;
+    using inner::make_extension;
+    using inner::preferred_tls12_signature_code;
+    using inner::random_fill;
+    using inner::signature_from_code;
+    using inner::steady_milliseconds;
+
     constexpr size_t dtls_fixed_iv_size = 4;
-    constexpr size_t dtls_datagram_buffer_size = 65535;
-
-    constexpr tls_cipher_suite dtls_suites[] = {
-            tls_cipher_suite::tls_ecdhe_ecdsa_aes_128_gcm_sha256, tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256,
-            tls_cipher_suite::tls_ecdhe_ecdsa_aes_256_gcm_sha384, tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384};
-
-    bool is_dtls_suite(const tls_cipher_suite suite) noexcept {
-        for (const tls_cipher_suite candidate: dtls_suites) {
-            if (candidate == suite) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    bool contains_suite(const vector<tls_cipher_suite>& suites, const tls_cipher_suite suite) {
-        return find(suites.begin(), suites.end(), suite) != suites.end();
-    }
-
-    void put_u8(byte_vector& out, const uint8_t value) { out.push_back(static_cast<byte_t>(value)); }
-
-    void put_u16(byte_vector& out, const uint16_t value) {
-        out.push_back(static_cast<byte_t>((value >> 8) & 0xFFU));
-        out.push_back(static_cast<byte_t>(value & 0xFFU));
-    }
-
-    void put_u24(byte_vector& out, const uint32_t value) {
-        out.push_back(static_cast<byte_t>((value >> 16) & 0xFFU));
-        out.push_back(static_cast<byte_t>((value >> 8) & 0xFFU));
-        out.push_back(static_cast<byte_t>(value & 0xFFU));
-    }
-
-    void put_bytes(byte_vector& out, const const_byte_view data) { out.insert(out.end(), data); }
-
-    void put_bytes(byte_vector& out, const string_view text) {
-        out.insert(out.end(), reinterpret_cast<const byte_t*>(text.data()),
-                   reinterpret_cast<const byte_t*>(text.data()) + text.size());
-    }
-
-    const_byte_view view_of(const byte_vector& data) { return data.view(); }
-
-    void random_fill(byte_vector& out, const size_t size) {
-        out.resize(size);
-        size_t offset = 0;
-        while (offset < size) {
-            const uint64_t value = secret::next_uint64();
-            for (size_t index = 0; index < 8 && offset < size; ++index, ++offset) {
-                out[offset] = static_cast<byte_t>((value >> (8 * index)) & 0xFFU);
-            }
-        }
-    }
-
-    struct reader {
-        reader(const byte_t* pointer, const size_t length) noexcept :
-        value(pointer, length) {}
-
-        NEFORCE_NODISCARD bool u8(uint8_t& out) {
-            const optional<uint8_t> result = value.read_u8();
-            if (!result) {
-                return false;
-            }
-            out = *result;
-            return true;
-        }
-        NEFORCE_NODISCARD bool u16(uint16_t& out) {
-            const optional<uint16_t> result = value.read_be16();
-            if (!result) {
-                return false;
-            }
-            out = *result;
-            return true;
-        }
-        NEFORCE_NODISCARD bool u24(uint32_t& out) {
-            const optional<uint32_t> result = value.read_be24();
-            if (!result) {
-                return false;
-            }
-            out = *result;
-            return true;
-        }
-        NEFORCE_NODISCARD bool bytes(const size_t length, const_byte_view& out) {
-            const optional<const_byte_view> result = value.read_bytes(length);
-            if (!result) {
-                return false;
-            }
-            out = *result;
-            return true;
-        }
-        NEFORCE_NODISCARD bool skip(const size_t length) { return value.skip(length); }
-        NEFORCE_NODISCARD bool at_end() const { return value.exhausted(); }
-
-    private:
-        byte_reader value;
-    };
-
-    bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) {
-        if (lhs.size() != rhs.size()) {
-            return false;
-        }
-        byte_t difference = 0;
-        for (size_t index = 0; index < lhs.size(); ++index) {
-            difference = static_cast<byte_t>(difference | (lhs[index] ^ rhs[index]));
-        }
-        return difference == 0;
-    }
-
-    bool find_extension(const const_byte_view extensions, const uint16_t type, const_byte_view& value) {
-        size_t position = 0;
-        while (position + 4 <= extensions.size()) {
-            const auto current = static_cast<uint16_t>((extensions[position] << 8) | extensions[position + 1]);
-            const auto length = static_cast<uint16_t>((extensions[position + 2] << 8) | extensions[position + 3]);
-            position += 4;
-            if (position + length > extensions.size()) {
-                return false;
-            }
-            if (current == type) {
-                value = const_byte_view(extensions.data() + position, length);
-                return true;
-            }
-            position += length;
-        }
-        return false;
-    }
-
-    bool has_extension(const const_byte_view extensions, const uint16_t type) {
-        const_byte_view value{};
-        return find_extension(extensions, type, value);
-    }
-
-    byte_vector make_extension(const uint16_t type, const byte_vector& data) {
-        byte_vector out;
-        put_u16(out, type);
-        put_u16(out, static_cast<uint16_t>(data.size()));
-        put_bytes(out, view_of(data));
-        return out;
-    }
-
-    byte_vector make_certificate12(const vector<x509_cert>& chain) {
-        byte_vector list;
-        for (const x509_cert& certificate: chain) {
-            const byte_vector der = certificate.der();
-            put_u24(list, static_cast<uint32_t>(der.size()));
-            put_bytes(list, view_of(der));
-        }
-        byte_vector body;
-        put_u24(body, static_cast<uint32_t>(list.size()));
-        put_bytes(body, view_of(list));
-        return body;
-    }
-
-    optional<signature_algorithm> signature_from_code(const uint16_t code) {
-        switch (code) {
-            case 0x0401:
-                return signature_algorithm::rsa_pkcs1_sha256;
-            case 0x0501:
-                return signature_algorithm::rsa_pkcs1_sha384;
-            case 0x0601:
-                return signature_algorithm::rsa_pkcs1_sha512;
-            case 0x0403:
-                return signature_algorithm::ecdsa_secp256r1_sha256;
-            case 0x0503:
-                return signature_algorithm::ecdsa_secp384r1_sha384;
-            case 0x0603:
-                return signature_algorithm::ecdsa_secp521r1_sha512;
-            case 0x0804:
-                return signature_algorithm::rsa_pss_rsae_sha256;
-            case 0x0805:
-                return signature_algorithm::rsa_pss_rsae_sha384;
-            case 0x0806:
-                return signature_algorithm::rsa_pss_rsae_sha512;
-            case 0x0807:
-                return signature_algorithm::ed25519;
-            default:
-                return none;
-        }
-    }
-
-    uint16_t preferred_tls12_signature_code(const private_key& key) {
-        switch (key.type()) {
-            case public_key::algorithm::rsa:
-                return 0x0401;
-            case public_key::algorithm::ec: {
-                const optional<ec_public_key> ec = key.corresponding_public_key().as_ec();
-                if (ec && ec->curve() == ec_curve::secp384r1) {
-                    return 0x0503;
-                }
-                return 0x0403;
-            }
-            case public_key::algorithm::ed25519:
-                return 0x0807;
-        }
-        return 0x0403;
-    }
 
     struct client_hello_info {
         uint16_t version{0};
@@ -241,27 +63,45 @@ namespace {
     };
 
     bool parse_client_hello(const const_byte_view body, client_hello_info& info) {
-        reader input(body.data(), body.size());
-        uint8_t session_length = 0;
-        uint8_t cookie_length = 0;
-        uint16_t suites_length = 0;
-        uint8_t compression_length = 0;
-        uint16_t extensions_length = 0;
-        return input.u16(info.version) && input.bytes(32, info.random) && input.u8(session_length) &&
-               input.bytes(session_length, info.session_id) && input.u8(cookie_length) &&
-               input.bytes(cookie_length, info.cookie) && input.u16(suites_length) &&
-               input.bytes(suites_length, info.suites) && input.u8(compression_length) &&
-               input.bytes(compression_length, info.compression) && input.u16(extensions_length) &&
-               input.bytes(extensions_length, info.extensions);
-    }
-
-    int64_t steady_milliseconds() { return time_cast<milliseconds>(steady_clock::now().since_epoch()).count(); }
-
-    tls_hash hash_for_suite(const tls_cipher_suite suite) noexcept {
-        return suite == tls_cipher_suite::tls_ecdhe_ecdsa_aes_256_gcm_sha384 ||
-                               suite == tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384
-                       ? tls_hash::sha384
-                       : tls_hash::sha256;
+        byte_reader input(body);
+        const optional<uint16_t> version = input.read_be16();
+        const optional<const_byte_view> random = input.read_bytes(32);
+        const optional<uint8_t> session_length = input.read_u8();
+        if (!version || !random || !session_length) {
+            return false;
+        }
+        const optional<const_byte_view> session_id = input.read_bytes(*session_length);
+        const optional<uint8_t> cookie_length = input.read_u8();
+        if (!session_id || !cookie_length) {
+            return false;
+        }
+        const optional<const_byte_view> cookie = input.read_bytes(*cookie_length);
+        const optional<uint16_t> suites_length = input.read_be16();
+        if (!cookie || !suites_length) {
+            return false;
+        }
+        const optional<const_byte_view> suites = input.read_bytes(*suites_length);
+        const optional<uint8_t> compression_length = input.read_u8();
+        if (!suites || !compression_length) {
+            return false;
+        }
+        const optional<const_byte_view> compression = input.read_bytes(*compression_length);
+        const optional<uint16_t> extensions_length = input.read_be16();
+        if (!compression || !extensions_length) {
+            return false;
+        }
+        const optional<const_byte_view> extensions = input.read_bytes(*extensions_length);
+        if (!extensions) {
+            return false;
+        }
+        info.version = *version;
+        info.random = *random;
+        info.session_id = *session_id;
+        info.cookie = *cookie;
+        info.suites = *suites;
+        info.compression = *compression;
+        info.extensions = *extensions;
+        return true;
     }
 
     bool derive_traffic_keys(const tls_cipher_suite suite, const byte_vector& master, const byte_vector& client_random,
@@ -271,9 +111,11 @@ namespace {
         if (traits.key_length == 0) {
             return false;
         }
-        byte_vector seed(server_random);
-        seed.insert(seed.end(), client_random);
-        const byte_vector block = tls12_prf(hash_for_suite(suite), view_of(master), "key expansion", view_of(seed),
+        byte_vector seed;
+        byte_writer seed_writer(seed);
+        seed_writer.write_bytes(server_random);
+        seed_writer.write_bytes(client_random);
+        const byte_vector block = tls12_prf(hash_for_suite(suite), master.view(), "key expansion", seed.view(),
                                             traits.key_length * 2 + dtls_fixed_iv_size * 2);
         client_keys = dtls_traffic_keys();
         server_keys = dtls_traffic_keys();
@@ -292,15 +134,6 @@ namespace {
         server_keys.iv.assign(block.begin() + static_cast<byte_vector::difference_type>(offset),
                               block.begin() + static_cast<byte_vector::difference_type>(offset + dtls_fixed_iv_size));
         return client_keys.key.size() == traits.key_length && server_keys.key.size() == traits.key_length;
-    }
-
-    bool contains_string(const vector<string>& values, const string& candidate) {
-        for (const string& value: values) {
-            if (value == candidate) {
-                return true;
-            }
-        }
-        return false;
     }
 } // namespace
 
@@ -514,14 +347,14 @@ void ssl_context::dtls_connection::add_handshake(const uint8_t type, const const
         fragment = dtls_max_record_size - 12;
     }
     if (body.empty()) {
-        add_record(tls_content_type::handshake, epoch, view_of(canonical));
+        add_record(tls_content_type::handshake, epoch, canonical.view());
         return;
     }
     for (size_t offset = 0; offset < body.size(); offset += fragment) {
         const size_t remaining = body.size() - offset;
         const size_t length = remaining < fragment ? remaining : fragment;
         const byte_vector fragment_bytes = dtls_serialize_fragment(type, sequence, body, offset, length);
-        add_record(tls_content_type::handshake, epoch, view_of(fragment_bytes));
+        add_record(tls_content_type::handshake, epoch, fragment_bytes.view());
     }
 }
 
@@ -531,7 +364,7 @@ bool ssl_context::dtls_connection::send_flight(const bool timed) {
         if (record.epoch == 1 && !write_keys_ready_) {
             return fail("DTLS write keys are not ready");
         }
-        const byte_vector sealed = layer.seal(record.type, view_of(record.payload));
+        const byte_vector sealed = layer.seal(record.type, record.payload.view());
         if (sealed.empty() || !send_datagram(sealed)) {
             return fail("failed to send DTLS flight");
         }
@@ -551,7 +384,7 @@ bool ssl_context::dtls_connection::resend_flight() {
         if (record.epoch == 1 && !write_keys_ready_) {
             return fail("DTLS write keys are not ready");
         }
-        const byte_vector sealed = layer.seal(record.type, view_of(record.payload));
+        const byte_vector sealed = layer.seal(record.type, record.payload.view());
         if (sealed.empty() || !send_datagram(sealed)) {
             return fail("failed to retransmit DTLS flight");
         }
@@ -599,7 +432,7 @@ bool ssl_context::dtls_connection::respond_to_duplicate() {
 void ssl_context::dtls_connection::cancel_flight() noexcept { flight_active_ = false; }
 
 byte_vector ssl_context::dtls_connection::transcript_hash() const {
-    return tls_hash_digest(suite_hash(), view_of(transcript_));
+    return tls_hash_digest(suite_hash(), transcript_.view());
 }
 
 tls_hash ssl_context::dtls_connection::suite_hash() const { return hash_for_suite(suite_); }
@@ -649,7 +482,7 @@ bool ssl_context::dtls_connection::process_datagram(const const_byte_view datagr
 
 bool ssl_context::dtls_connection::process_record(const dtls_record_header& header, const const_byte_view record,
                                                   const const_byte_view raw_record, bool& duplicate) {
-    if (header.version != dtls_version_wire && header.version != dtls_legacy_version) {
+    if (header.version != dtls12_version && header.version != dtls10_version) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::protocol_version));
         return fail("unsupported DTLS version");
     }
@@ -769,7 +602,7 @@ bool ssl_context::dtls_connection::wait_for_handshake_data(bool& duplicate) {
             }
             return fail("DTLS handshake timeout");
         }
-        if (!process_datagram(view_of(datagram), duplicate)) {
+        if (!process_datagram(datagram.view(), duplicate)) {
             return false;
         }
         return true;
@@ -828,7 +661,7 @@ ssize_t ssl_context::dtls_connection::read(void* buffer, const size_t size) {
             return -1;
         }
         bool duplicate = false;
-        if (!process_datagram(view_of(datagram), duplicate)) {
+        if (!process_datagram(datagram.view(), duplicate)) {
             return -1;
         }
         if (duplicate && !respond_to_duplicate()) {
@@ -915,16 +748,17 @@ byte_vector ssl_context::dtls_connection::cookie_context(const const_byte_view c
         return {};
     }
     byte_vector context;
-    put_u16(context, info.version);
-    put_bytes(context, info.random);
-    put_u8(context, static_cast<uint8_t>(info.session_id.size()));
-    put_bytes(context, info.session_id);
-    put_u16(context, static_cast<uint16_t>(info.suites.size()));
-    put_bytes(context, info.suites);
-    put_u8(context, static_cast<uint8_t>(info.compression.size()));
-    put_bytes(context, info.compression);
-    put_u16(context, static_cast<uint16_t>(info.extensions.size()));
-    put_bytes(context, info.extensions);
+    byte_writer writer(context);
+    writer.write_be16(info.version);
+    writer.write_bytes(info.random);
+    writer.write_u8(static_cast<uint8_t>(info.session_id.size()));
+    writer.write_bytes(info.session_id);
+    writer.write_be16(static_cast<uint16_t>(info.suites.size()));
+    writer.write_bytes(info.suites);
+    writer.write_u8(static_cast<uint8_t>(info.compression.size()));
+    writer.write_bytes(info.compression);
+    writer.write_be16(static_cast<uint16_t>(info.extensions.size()));
+    writer.write_bytes(info.extensions);
     return context;
 }
 
@@ -937,16 +771,17 @@ byte_vector ssl_context::dtls_connection::compute_cookie(const const_byte_view c
     if (key.empty()) {
         key.resize(32, 0x5AU);
     }
-    return tls_hmac(tls_hash::sha256, view_of(key), view_of(context));
+    return tls_hmac(tls_hash::sha256, key.view(), context.view());
 }
 
 byte_vector ssl_context::dtls_connection::make_client_hello() const {
     byte_vector body;
-    put_u16(body, dtls_version_wire);
-    put_bytes(body, view_of(client_random_));
-    put_u8(body, 0);
-    put_u8(body, static_cast<uint8_t>(cookie_.size()));
-    put_bytes(body, view_of(cookie_));
+    byte_writer writer(body);
+    writer.write_be16(dtls12_version);
+    writer.write_bytes(client_random_);
+    writer.write_u8(0);
+    writer.write_u8(static_cast<uint8_t>(cookie_.size()));
+    writer.write_bytes(cookie_);
 
     vector<tls_cipher_suite> suites;
     for (const tls_cipher_suite candidate: dtls_suites) {
@@ -960,98 +795,102 @@ byte_vector ssl_context::dtls_connection::make_client_hello() const {
             suites.push_back(candidate);
         }
     }
-    put_u16(body, static_cast<uint16_t>(suites.size() * 2));
+    writer.write_be16(static_cast<uint16_t>(suites.size() * 2));
     for (const tls_cipher_suite candidate: suites) {
-        put_u16(body, static_cast<uint16_t>(candidate));
+        writer.write_be16(static_cast<uint16_t>(candidate));
     }
-    put_u8(body, 1);
-    put_u8(body, 0);
+    writer.write_u8(1);
+    writer.write_u8(0);
 
     byte_vector extensions;
+    byte_writer extensions_writer(extensions);
     const string& hostname = !sni_hostname_.empty() ? sni_hostname_ : (config_ ? config_->sni : string());
     if (!hostname.empty()) {
         byte_vector name;
-        put_u8(name, 0);
-        put_u16(name, static_cast<uint16_t>(hostname.size()));
-        put_bytes(name, hostname.view());
+        byte_writer name_writer(name);
+        name_writer.write_u8(0);
+        name_writer.write_be16(static_cast<uint16_t>(hostname.size()));
+        name_writer.write_string(hostname.view());
         byte_vector list;
-        put_u16(list, static_cast<uint16_t>(name.size()));
-        put_bytes(list, view_of(name));
-        const byte_vector extension = make_extension(extension_server_name, list);
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
+        byte_writer list_writer(list);
+        list_writer.write_be16(static_cast<uint16_t>(name.size()));
+        list_writer.write_bytes(name);
+        extensions_writer.write_bytes(make_extension(extension_server_name, list));
     }
     {
         byte_vector data;
-        put_u16(data, 6);
-        put_u16(data, 0x001d);
-        put_u16(data, 0x0017);
-        put_u16(data, 0x0018);
-        const byte_vector extension = make_extension(extension_supported_groups, data);
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
+        byte_writer data_writer(data);
+        data_writer.write_be16(6);
+        data_writer.write_be16(0x001d);
+        data_writer.write_be16(0x0017);
+        data_writer.write_be16(0x0018);
+        extensions_writer.write_bytes(make_extension(extension_supported_groups, data));
     }
     {
         byte_vector data;
-        put_u16(data, 8);
-        put_u16(data, 0x0401);
-        put_u16(data, 0x0403);
-        put_u16(data, 0x0501);
-        put_u16(data, 0x0503);
-        const byte_vector extension = make_extension(extension_signature_algorithms, data);
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
+        byte_writer data_writer(data);
+        data_writer.write_be16(8);
+        data_writer.write_be16(0x0401);
+        data_writer.write_be16(0x0403);
+        data_writer.write_be16(0x0501);
+        data_writer.write_be16(0x0503);
+        extensions_writer.write_bytes(make_extension(extension_signature_algorithms, data));
     }
     {
         const byte_t formats[2] = {1, 0};
-        const byte_vector extension = make_extension(extension_ec_point_formats, byte_vector(formats, formats + 2));
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
+        extensions_writer.write_bytes(make_extension(extension_ec_point_formats, const_byte_view(formats, 2)));
     }
-    {
-        const byte_vector extension = make_extension(extension_extended_master_secret, byte_vector());
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
-    }
-    {
-        const byte_vector extension = make_extension(extension_renegotiation_info, byte_vector(1, 0));
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
-    }
+    extensions_writer.write_bytes(make_extension(extension_extended_master_secret, byte_vector()));
+    extensions_writer.write_bytes(make_extension(extension_renegotiation_info, byte_vector(1, 0)));
     if (config_ && !config_->alpn.empty()) {
         byte_vector list;
+        byte_writer list_writer(list);
         for (const string& protocol: config_->alpn) {
-            put_u8(list, static_cast<uint8_t>(protocol.size()));
-            put_bytes(list, protocol.view());
+            list_writer.write_u8(static_cast<uint8_t>(protocol.size()));
+            list_writer.write_string(protocol.view());
         }
         byte_vector data;
-        put_u16(data, static_cast<uint16_t>(list.size()));
-        put_bytes(data, view_of(list));
-        const byte_vector extension = make_extension(extension_alpn, data);
-        extensions.insert(extensions.end(), extension.begin(), extension.end());
+        byte_writer data_writer(data);
+        data_writer.write_be16(static_cast<uint16_t>(list.size()));
+        data_writer.write_bytes(list);
+        extensions_writer.write_bytes(make_extension(extension_alpn, data));
     }
-    put_u16(body, static_cast<uint16_t>(extensions.size()));
-    put_bytes(body, view_of(extensions));
+    writer.write_be16(static_cast<uint16_t>(extensions.size()));
+    writer.write_bytes(extensions);
     return body;
 }
 
 bool ssl_context::dtls_connection::parse_server_hello(const const_byte_view body) {
-    reader input(body.data(), body.size());
-    uint16_t version = 0;
-    const_byte_view random{};
-    uint8_t session_length = 0;
-    const_byte_view session{};
-    uint16_t cipher = 0;
-    uint8_t compression = 0;
-    uint16_t extensions_length = 0;
-    const_byte_view extensions{};
-    if (!input.u16(version) || !input.bytes(32, random) || !input.u8(session_length) ||
-        !input.bytes(session_length, session) || !input.u16(cipher) || !input.u8(compression) ||
-        !input.u16(extensions_length) || !input.bytes(extensions_length, extensions)) {
+    byte_reader input(body);
+    const optional<uint16_t> version = input.read_be16();
+    const optional<const_byte_view> random = input.read_bytes(32);
+    const optional<uint8_t> session_length = input.read_u8();
+    if (!version || !random || !session_length) {
         return fail("malformed DTLS ServerHello");
     }
-    if (version != dtls_version_wire) {
+    const optional<const_byte_view> session = input.read_bytes(*session_length);
+    const optional<uint16_t> cipher = input.read_be16();
+    const optional<uint8_t> compression = input.read_u8();
+    if (!session || !cipher || !compression) {
+        return fail("malformed DTLS ServerHello");
+    }
+    const optional<uint16_t> extensions_length = input.read_be16();
+    if (!extensions_length) {
+        return fail("malformed DTLS ServerHello");
+    }
+    const optional<const_byte_view> extension_block = input.read_bytes(*extensions_length);
+    if (!extension_block) {
+        return fail("malformed DTLS ServerHello");
+    }
+    const const_byte_view extensions = *extension_block;
+    if (*version != dtls12_version) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::protocol_version));
         return fail("server selected an unsupported DTLS version");
     }
-    if (compression != 0) {
+    if (*compression != 0) {
         return fail("server selected a non-null compression method");
     }
-    suite_ = static_cast<tls_cipher_suite>(cipher);
+    suite_ = static_cast<tls_cipher_suite>(*cipher);
     if (!is_dtls_suite(suite_)) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
         return fail("server selected an unsupported DTLS cipher suite");
@@ -1060,7 +899,7 @@ bool ssl_context::dtls_connection::parse_server_hello(const const_byte_view body
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
         return fail("server selected a cipher suite we did not offer");
     }
-    server_random_.assign(random.begin(), random.end());
+    server_random_.assign(random->begin(), random->end());
 
     extended_master_secret_ = false;
     alpn_.clear();
@@ -1113,21 +952,27 @@ bool ssl_context::dtls_connection::parse_server_hello(const const_byte_view body
 }
 
 bool ssl_context::dtls_connection::parse_certificate(const const_byte_view body, vector<x509_cert>& chain) {
-    reader input(body.data(), body.size());
-    uint32_t list_length = 0;
-    const_byte_view list{};
-    if (!input.u24(list_length) || !input.bytes(list_length, list)) {
+    byte_reader input(body);
+    const optional<uint32_t> list_length = input.read_be24();
+    if (!list_length) {
         return fail("malformed DTLS Certificate message");
     }
-    reader certificates(list.data(), list.size());
+    const optional<const_byte_view> list = input.read_bytes(*list_length);
+    if (!list) {
+        return fail("malformed DTLS Certificate message");
+    }
+    byte_reader certificates(*list);
     vector<x509_cert> parsed_chain;
-    while (!certificates.at_end()) {
-        uint32_t length = 0;
-        const_byte_view der{};
-        if (!certificates.u24(length) || !certificates.bytes(length, der)) {
+    while (!certificates.exhausted()) {
+        const optional<uint32_t> length = certificates.read_be24();
+        if (!length) {
             return fail("malformed DTLS certificate list");
         }
-        const optional<x509_cert> parsed = x509_cert::parse(der);
+        const optional<const_byte_view> der = certificates.read_bytes(*length);
+        if (!der) {
+            return fail("malformed DTLS certificate list");
+        }
+        const optional<x509_cert> parsed = x509_cert::parse(*der);
         if (!parsed) {
             return fail("failed to parse peer certificate");
         }
@@ -1182,7 +1027,7 @@ bool ssl_context::dtls_connection::handshake_client() {
     begin_flight();
     {
         const byte_vector hello = make_client_hello();
-        add_handshake(handshake_client_hello, view_of(hello), false);
+        add_handshake(handshake_client_hello, hello.view(), false);
     }
     if (!send_flight(true)) {
         return false;
@@ -1208,21 +1053,24 @@ bool ssl_context::dtls_connection::handshake_client() {
                 }
                 continue;
             }
-            reader input(body.data(), body.size());
-            uint16_t version = 0;
-            uint8_t cookie_length = 0;
-            const_byte_view cookie{};
-            if (!input.u16(version) || !input.u8(cookie_length) || !input.bytes(cookie_length, cookie) ||
-                (version != dtls_version_wire && version != dtls_legacy_version) || cookie_length == 0) {
+            byte_reader input(body.view());
+            const optional<uint16_t> version = input.read_be16();
+            const optional<uint8_t> cookie_length = input.read_u8();
+            if (!version || !cookie_length) {
+                (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
+                return fail("malformed HelloVerifyRequest");
+            }
+            const optional<const_byte_view> cookie = input.read_bytes(*cookie_length);
+            if (!cookie || (*version != dtls12_version && *version != dtls10_version) || *cookie_length == 0) {
                 (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
                 return fail("malformed HelloVerifyRequest");
             }
             transcript_.clear();
-            cookie_.assign(cookie.begin(), cookie.end());
+            cookie_.assign(cookie->begin(), cookie->end());
             begin_flight();
             {
                 const byte_vector hello = make_client_hello();
-                add_handshake(handshake_client_hello, view_of(hello), false);
+                add_handshake(handshake_client_hello, hello.view(), false);
             }
             if (!send_flight(true)) {
                 return false;
@@ -1233,8 +1081,8 @@ bool ssl_context::dtls_connection::handshake_client() {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
             return fail("expected ServerHello");
         }
-        append_received(type, sequence, view_of(body));
-        if (!parse_server_hello(view_of(body))) {
+        append_received(type, sequence, body.view());
+        if (!parse_server_hello(body.view())) {
             return false;
         }
         break;
@@ -1251,20 +1099,20 @@ bool ssl_context::dtls_connection::handshake_client() {
             if (got_certificate) {
                 return fail("duplicate DTLS Certificate");
             }
-            if (!parse_certificate(view_of(body), peer_chain_)) {
+            if (!parse_certificate(body.view(), peer_chain_)) {
                 return false;
             }
             got_certificate = true;
-            append_received(type, sequence, view_of(body));
+            append_received(type, sequence, body.view());
         } else if (type == handshake_server_key_exchange) {
             server_key_exchange = body;
             got_key_exchange = true;
-            append_received(type, sequence, view_of(body));
+            append_received(type, sequence, body.view());
         } else if (type == handshake_certificate_request) {
             client_cert_requested_ = true;
-            append_received(type, sequence, view_of(body));
+            append_received(type, sequence, body.view());
         } else if (type == handshake_server_hello_done) {
-            append_received(type, sequence, view_of(body));
+            append_received(type, sequence, body.view());
             break;
         } else {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
@@ -1276,45 +1124,58 @@ bool ssl_context::dtls_connection::handshake_client() {
         return fail("incomplete DTLS server flight");
     }
 
-    reader key_exchange(server_key_exchange.data(), server_key_exchange.size());
-    uint8_t curve_type = 0;
-    uint16_t named_curve = 0;
-    uint8_t public_length = 0;
-    const_byte_view server_public{};
-    uint16_t signature_scheme = 0;
-    uint16_t signature_length = 0;
-    const_byte_view signature{};
-    if (!key_exchange.u8(curve_type) || !key_exchange.u16(named_curve) || !key_exchange.u8(public_length) ||
-        !key_exchange.bytes(public_length, server_public) || !key_exchange.u16(signature_scheme) ||
-        !key_exchange.u16(signature_length) || !key_exchange.bytes(signature_length, signature)) {
+    byte_reader key_exchange(server_key_exchange.view());
+    const optional<uint8_t> curve_type = key_exchange.read_u8();
+    const optional<uint16_t> named_curve = key_exchange.read_be16();
+    const optional<uint8_t> public_length = key_exchange.read_u8();
+    if (!curve_type || !named_curve || !public_length) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
         return fail("malformed ServerKeyExchange");
     }
-    if (curve_type != 3 || named_curve != 0x001d || public_length != 32) {
+    const optional<const_byte_view> server_public = key_exchange.read_bytes(*public_length);
+    const optional<uint16_t> signature_scheme = key_exchange.read_be16();
+    if (!server_public || !signature_scheme) {
+        (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+        return fail("malformed ServerKeyExchange");
+    }
+    const optional<uint16_t> signature_length = key_exchange.read_be16();
+    if (!signature_length) {
+        (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+        return fail("malformed ServerKeyExchange");
+    }
+    const optional<const_byte_view> signature = key_exchange.read_bytes(*signature_length);
+    if (!signature) {
+        (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+        return fail("malformed ServerKeyExchange");
+    }
+    if (*curve_type != 3 || *named_curve != 0x001d || *public_length != 32) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::insufficient_security));
         return fail("unsupported DTLS ECDHE group");
     }
-    const optional<signature_algorithm> scheme = signature_from_code(signature_scheme);
+    const optional<signature_algorithm> scheme = signature_from_code(*signature_scheme);
     if (!scheme) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
         return fail("unsupported ServerKeyExchange signature algorithm");
     }
     byte_vector signed_params;
-    put_u8(signed_params, curve_type);
-    put_u16(signed_params, named_curve);
-    put_u8(signed_params, public_length);
-    put_bytes(signed_params, server_public);
-    byte_vector signed_data(client_random_.begin(), client_random_.end());
-    signed_data.insert(signed_data.end(), server_random_.begin(), server_random_.end());
-    signed_data.insert(signed_data.end(), signed_params.begin(), signed_params.end());
+    byte_writer params_writer(signed_params);
+    params_writer.write_u8(*curve_type);
+    params_writer.write_be16(*named_curve);
+    params_writer.write_u8(*public_length);
+    params_writer.write_bytes(*server_public);
+    byte_vector signed_data;
+    byte_writer signed_writer(signed_data);
+    signed_writer.write_bytes(client_random_);
+    signed_writer.write_bytes(server_random_);
+    signed_writer.write_bytes(signed_params);
     const public_key leaf_key = peer_chain_.front().subject_public_key();
-    if (!leaf_key.is_valid() || !leaf_key.verify(*scheme, view_of(signed_data), signature)) {
+    if (!leaf_key.is_valid() || !leaf_key.verify(*scheme, signed_data.view(), *signature)) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decrypt_error));
         return fail("ServerKeyExchange signature verification failed");
     }
     x25519_public_key peer_key{};
     for (size_t index = 0; index < 32; ++index) {
-        peer_key[index] = server_public[index];
+        peer_key[index] = (*server_public)[index];
     }
     const x25519_public_key shared = x25519::exchange(client_private, peer_key);
     const byte_vector pre_master(shared.begin(), shared.end());
@@ -1324,13 +1185,14 @@ bool ssl_context::dtls_connection::handshake_client() {
     if (client_cert_requested_) {
         const byte_vector certificate =
                 make_certificate12(have_certificate ? config_->certificate_chain : vector<x509_cert>());
-        add_handshake(handshake_certificate, view_of(certificate), false);
+        add_handshake(handshake_certificate, certificate.view(), false);
         client_certificate_sent_ = have_certificate;
     }
     byte_vector client_key_exchange;
-    put_u8(client_key_exchange, 32);
-    put_bytes(client_key_exchange, const_byte_view(client_public.data(), client_public.size()));
-    add_handshake(handshake_client_key_exchange, view_of(client_key_exchange), false);
+    byte_writer exchange_writer(client_key_exchange);
+    exchange_writer.write_u8(32);
+    exchange_writer.write_bytes(const_byte_view(client_public));
+    add_handshake(handshake_client_key_exchange, client_key_exchange.view(), false);
     const byte_vector ems_session_hash = extended_master_secret_ ? transcript_hash() : byte_vector();
     if (client_certificate_sent_) {
         const uint16_t scheme_code = preferred_tls12_signature_code(config_->certificate_key);
@@ -1338,20 +1200,22 @@ bool ssl_context::dtls_connection::handshake_client() {
         if (!algorithm) {
             return fail("unsupported client certificate signature algorithm");
         }
-        const byte_vector signature_bytes = config_->certificate_key.sign(*algorithm, view_of(transcript_));
+        const byte_vector signature_bytes = config_->certificate_key.sign(*algorithm, transcript_.view());
         byte_vector certificate_verify;
-        put_u16(certificate_verify, scheme_code);
-        put_u16(certificate_verify, static_cast<uint16_t>(signature_bytes.size()));
-        put_bytes(certificate_verify, view_of(signature_bytes));
-        add_handshake(handshake_certificate_verify, view_of(certificate_verify), false);
+        byte_writer verify_writer(certificate_verify);
+        verify_writer.write_be16(scheme_code);
+        verify_writer.write_be16(static_cast<uint16_t>(signature_bytes.size()));
+        verify_writer.write_bytes(signature_bytes);
+        add_handshake(handshake_certificate_verify, certificate_verify.view(), false);
     }
-    byte_vector master_seed(client_random_.begin(), client_random_.end());
-    master_seed.insert(master_seed.end(), server_random_.begin(), server_random_.end());
+    byte_vector master_seed;
+    byte_writer seed_writer(master_seed);
+    seed_writer.write_bytes(client_random_);
+    seed_writer.write_bytes(server_random_);
     const byte_vector master =
             extended_master_secret_
-                    ? tls12_prf(suite_hash(), view_of(pre_master), "extended master secret", view_of(ems_session_hash),
-                                48)
-                    : tls12_prf(suite_hash(), view_of(pre_master), "master secret", view_of(master_seed), 48);
+                    ? tls12_prf(suite_hash(), pre_master.view(), "extended master secret", ems_session_hash.view(), 48)
+                    : tls12_prf(suite_hash(), pre_master.view(), "master secret", master_seed.view(), 48);
     master_secret_ = master;
     const byte_t change_cipher_spec = 1;
     add_record(tls_content_type::change_cipher_spec, 0, const_byte_view(&change_cipher_spec, 1));
@@ -1359,15 +1223,15 @@ bool ssl_context::dtls_connection::handshake_client() {
         return false;
     }
     const byte_vector client_verify =
-            tls12_prf(suite_hash(), view_of(master), "client finished", view_of(transcript_hash()), 12);
+            tls12_prf(suite_hash(), master.view(), "client finished", transcript_hash().view(), 12);
     client_verify_data_ = client_verify;
-    add_handshake(handshake_finished, view_of(client_verify), true);
+    add_handshake(handshake_finished, client_verify.view(), true);
     if (!send_flight(true)) {
         return false;
     }
 
     const byte_vector expected_server_verify =
-            tls12_prf(suite_hash(), view_of(master), "server finished", view_of(transcript_hash()), 12);
+            tls12_prf(suite_hash(), master.view(), "server finished", transcript_hash().view(), 12);
     if (!install_read_keys(master, client_random_, server_random_)) {
         return false;
     }
@@ -1381,11 +1245,11 @@ bool ssl_context::dtls_connection::handshake_client() {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
         return fail("expected server Finished");
     }
-    if (!constant_time_equal(view_of(expected_server_verify), view_of(body))) {
+    if (!constant_time_equal(expected_server_verify.view(), body.view())) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decrypt_error));
         return fail("server Finished verification failed");
     }
-    append_received(type, sequence, view_of(body));
+    append_received(type, sequence, body.view());
     server_verify_data_ = body;
     if (config_->verify_peer) {
         if (peer_chain_.empty()) {
@@ -1417,11 +1281,11 @@ bool ssl_context::dtls_connection::handshake_server() {
         return fail("expected ClientHello");
     }
     client_hello_info initial;
-    if (!parse_client_hello(view_of(body), initial)) {
+    if (!parse_client_hello(body.view(), initial)) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
         return fail("malformed ClientHello");
     }
-    if (initial.version != dtls_version_wire) {
+    if (initial.version != dtls12_version) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::protocol_version));
         return fail("unsupported DTLS version");
     }
@@ -1429,21 +1293,22 @@ bool ssl_context::dtls_connection::handshake_server() {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::protocol_version));
         return fail("DTLS 1.3 is not supported");
     }
-    append_received(type, sequence, view_of(body));
+    append_received(type, sequence, body.view());
 
-    const byte_vector expected_cookie = compute_cookie(view_of(body));
+    const byte_vector expected_cookie = compute_cookie(body.view());
     if (expected_cookie.empty()) {
         return fail("failed to compute the DTLS cookie");
     }
     bool cookie_accepted = initial.cookie.size() == expected_cookie.size() &&
-                           constant_time_equal(initial.cookie, view_of(expected_cookie));
+                           constant_time_equal(initial.cookie, expected_cookie.view());
     if (!cookie_accepted) {
         byte_vector hello_verify;
-        put_u16(hello_verify, dtls_version_wire);
-        put_u8(hello_verify, static_cast<uint8_t>(expected_cookie.size()));
-        put_bytes(hello_verify, view_of(expected_cookie));
+        byte_writer verify_writer(hello_verify);
+        verify_writer.write_be16(dtls12_version);
+        verify_writer.write_u8(static_cast<uint8_t>(expected_cookie.size()));
+        verify_writer.write_bytes(expected_cookie);
         begin_flight();
-        add_handshake(handshake_hello_verify_request, view_of(hello_verify), false, false);
+        add_handshake(handshake_hello_verify_request, hello_verify.view(), false, false);
         if (!send_flight(false)) {
             return false;
         }
@@ -1456,19 +1321,19 @@ bool ssl_context::dtls_connection::handshake_server() {
                 return fail("expected ClientHello with cookie");
             }
             client_hello_info retry;
-            if (!parse_client_hello(view_of(body), retry)) {
+            if (!parse_client_hello(body.view(), retry)) {
                 (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
                 return fail("malformed ClientHello");
             }
-            if (retry.version != dtls_version_wire) {
+            if (retry.version != dtls12_version) {
                 (void) send_alert(2, static_cast<uint8_t>(tls_alert::protocol_version));
                 return fail("unsupported DTLS version");
             }
             cookie_accepted = retry.cookie.size() == expected_cookie.size() &&
-                              constant_time_equal(retry.cookie, view_of(expected_cookie));
+                              constant_time_equal(retry.cookie, expected_cookie.view());
             if (!cookie_accepted) {
                 begin_flight();
-                add_handshake(handshake_hello_verify_request, view_of(hello_verify), false, false);
+                add_handshake(handshake_hello_verify_request, hello_verify.view(), false, false);
                 if (!send_flight(false)) {
                     return false;
                 }
@@ -1479,11 +1344,11 @@ bool ssl_context::dtls_connection::handshake_server() {
             return fail("DTLS cookie verification failed");
         }
         transcript_.clear();
-        append_received(type, sequence, view_of(body));
+        append_received(type, sequence, body.view());
     }
 
     client_hello_info hello;
-    if (!parse_client_hello(view_of(body), hello)) {
+    if (!parse_client_hello(body.view(), hello)) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
         return fail("malformed ClientHello");
     }
@@ -1507,35 +1372,38 @@ bool ssl_context::dtls_connection::handshake_server() {
 
     const_byte_view server_name{};
     if (find_extension(hello.extensions, extension_server_name, server_name)) {
-        reader sni(server_name.data(), server_name.size());
-        uint16_t list_length = 0;
-        uint8_t name_type = 0;
-        uint16_t name_length = 0;
-        const_byte_view name{};
-        if (sni.u16(list_length) && sni.u8(name_type) && sni.u16(name_length) && sni.bytes(name_length, name) &&
-            name_type == 0 && name_length > 0) {
-            sni_hostname_ = string(reinterpret_cast<const char*>(name.data()), name.size());
+        byte_reader sni(server_name);
+        const optional<uint16_t> list_length = sni.read_be16();
+        const optional<uint8_t> name_type = sni.read_u8();
+        const optional<uint16_t> name_length = sni.read_be16();
+        if (list_length && name_type && name_length) {
+            const optional<const_byte_view> name = sni.read_bytes(*name_length);
+            if (name && *name_type == 0 && *name_length > 0) {
+                sni_hostname_ = string(reinterpret_cast<const char*>(name->data()), name->size());
+            }
         }
     }
     if (config_ && !config_->alpn.empty()) {
         const_byte_view alpn_value{};
         if (find_extension(hello.extensions, extension_alpn, alpn_value)) {
-            reader alpn(alpn_value.data(), alpn_value.size());
-            uint16_t list_length = 0;
-            const_byte_view list{};
-            if (alpn.u16(list_length) && alpn.bytes(list_length, list)) {
-                reader protocols(list.data(), list.size());
-                while (!protocols.at_end() && alpn_.empty()) {
-                    uint8_t length = 0;
-                    const_byte_view protocol{};
-                    if (!protocols.u8(length) || !protocols.bytes(length, protocol)) {
-                        break;
-                    }
-                    const string candidate(reinterpret_cast<const char*>(protocol.data()), protocol.size());
-                    for (const string& configured: config_->alpn) {
-                        if (configured == candidate) {
-                            alpn_ = candidate;
+            byte_reader alpn(alpn_value);
+            const optional<uint16_t> list_length = alpn.read_be16();
+            if (list_length) {
+                const optional<const_byte_view> list = alpn.read_bytes(*list_length);
+                if (list) {
+                    byte_reader protocols(*list);
+                    while (!protocols.exhausted() && alpn_.empty()) {
+                        const optional<uint8_t> length = protocols.read_u8();
+                        if (!length) {
                             break;
+                        }
+                        const optional<const_byte_view> protocol = protocols.read_bytes(*length);
+                        if (!protocol) {
+                            break;
+                        }
+                        const string candidate(reinterpret_cast<const char*>(protocol->data()), protocol->size());
+                        if (contains_string(config_->alpn, candidate)) {
+                            alpn_ = candidate;
                         }
                     }
                 }
@@ -1581,77 +1449,85 @@ bool ssl_context::dtls_connection::handshake_server() {
 
     begin_flight();
     byte_vector server_extensions;
+    byte_writer extensions_writer(server_extensions);
     if (extended_master_secret_) {
-        const byte_vector extension = make_extension(extension_extended_master_secret, byte_vector());
-        server_extensions.insert(server_extensions.end(), extension.begin(), extension.end());
+        extensions_writer.write_bytes(make_extension(extension_extended_master_secret, byte_vector()));
     }
     if (has_extension(hello.extensions, extension_renegotiation_info)) {
-        const byte_vector extension = make_extension(extension_renegotiation_info, byte_vector(1, 0));
-        server_extensions.insert(server_extensions.end(), extension.begin(), extension.end());
+        extensions_writer.write_bytes(make_extension(extension_renegotiation_info, byte_vector(1, 0)));
     }
     if (!alpn_.empty()) {
         byte_vector list;
-        put_u8(list, static_cast<uint8_t>(alpn_.size()));
-        put_bytes(list, alpn_.view());
+        byte_writer list_writer(list);
+        list_writer.write_u8(static_cast<uint8_t>(alpn_.size()));
+        list_writer.write_string(alpn_.view());
         byte_vector data;
-        put_u16(data, static_cast<uint16_t>(list.size()));
-        put_bytes(data, view_of(list));
-        const byte_vector extension = make_extension(extension_alpn, data);
-        server_extensions.insert(server_extensions.end(), extension.begin(), extension.end());
+        byte_writer data_writer(data);
+        data_writer.write_be16(static_cast<uint16_t>(list.size()));
+        data_writer.write_bytes(list);
+        extensions_writer.write_bytes(make_extension(extension_alpn, data));
     }
     byte_vector server_hello;
-    put_u16(server_hello, dtls_version_wire);
-    put_bytes(server_hello, view_of(server_random_));
-    put_u8(server_hello, 0);
-    put_u16(server_hello, static_cast<uint16_t>(suite_));
-    put_u8(server_hello, 0);
-    put_u16(server_hello, static_cast<uint16_t>(server_extensions.size()));
-    put_bytes(server_hello, view_of(server_extensions));
-    add_handshake(handshake_server_hello, view_of(server_hello), false);
+    byte_writer hello_writer(server_hello);
+    hello_writer.write_be16(dtls12_version);
+    hello_writer.write_bytes(server_random_);
+    hello_writer.write_u8(0);
+    hello_writer.write_be16(static_cast<uint16_t>(suite_));
+    hello_writer.write_u8(0);
+    hello_writer.write_be16(static_cast<uint16_t>(server_extensions.size()));
+    hello_writer.write_bytes(server_extensions);
+    add_handshake(handshake_server_hello, server_hello.view(), false);
     {
         const byte_vector certificate = make_certificate12(config_->certificate_chain);
-        add_handshake(handshake_certificate, view_of(certificate), false);
+        add_handshake(handshake_certificate, certificate.view(), false);
     }
     byte_vector params;
-    put_u8(params, 3);
-    put_u16(params, 0x001d);
-    put_u8(params, 32);
-    put_bytes(params, const_byte_view(server_public.data(), server_public.size()));
-    byte_vector signed_data(client_random_.begin(), client_random_.end());
-    signed_data.insert(signed_data.end(), server_random_.begin(), server_random_.end());
-    signed_data.insert(signed_data.end(), params.begin(), params.end());
+    byte_writer params_writer(params);
+    params_writer.write_u8(3);
+    params_writer.write_be16(0x001d);
+    params_writer.write_u8(32);
+    params_writer.write_bytes(const_byte_view(server_public));
+    byte_vector signed_data;
+    byte_writer signed_writer(signed_data);
+    signed_writer.write_bytes(client_random_);
+    signed_writer.write_bytes(server_random_);
+    signed_writer.write_bytes(params);
     const uint16_t scheme_code = rsa ? 0x0401 : 0x0403;
     const optional<signature_algorithm> scheme = signature_from_code(scheme_code);
     if (!scheme) {
         return fail("unsupported server signature algorithm");
     }
-    const byte_vector signature = config_->certificate_key.sign(*scheme, view_of(signed_data));
+    const byte_vector signature = config_->certificate_key.sign(*scheme, signed_data.view());
     byte_vector server_key_exchange = params;
-    put_u16(server_key_exchange, scheme_code);
-    put_u16(server_key_exchange, static_cast<uint16_t>(signature.size()));
-    put_bytes(server_key_exchange, view_of(signature));
-    add_handshake(handshake_server_key_exchange, view_of(server_key_exchange), false);
+    byte_writer exchange_writer(server_key_exchange);
+    exchange_writer.write_be16(scheme_code);
+    exchange_writer.write_be16(static_cast<uint16_t>(signature.size()));
+    exchange_writer.write_bytes(signature);
+    add_handshake(handshake_server_key_exchange, server_key_exchange.view(), false);
 
     const bool request_client_certificate = config_->require_client_certificate || config_->verify_peer;
     if (request_client_certificate) {
         client_cert_requested_ = true;
         byte_vector certificate_request;
         byte_vector types;
-        put_u8(types, 2);
-        put_u8(types, 1);
-        put_u8(types, 64);
-        put_u8(certificate_request, static_cast<uint8_t>(types.size()));
-        put_bytes(certificate_request, view_of(types));
+        byte_writer types_writer(types);
+        types_writer.write_u8(2);
+        types_writer.write_u8(1);
+        types_writer.write_u8(64);
+        byte_writer request_writer(certificate_request);
+        request_writer.write_u8(static_cast<uint8_t>(types.size()));
+        request_writer.write_bytes(types);
         byte_vector algorithms;
-        put_u16(algorithms, 8);
-        put_u16(algorithms, 0x0401);
-        put_u16(algorithms, 0x0403);
-        put_u16(algorithms, 0x0501);
-        put_u16(algorithms, 0x0503);
-        put_u16(certificate_request, static_cast<uint16_t>(algorithms.size()));
-        put_bytes(certificate_request, view_of(algorithms));
-        put_u16(certificate_request, 0);
-        add_handshake(handshake_certificate_request, view_of(certificate_request), false);
+        byte_writer algorithms_writer(algorithms);
+        algorithms_writer.write_be16(8);
+        algorithms_writer.write_be16(0x0401);
+        algorithms_writer.write_be16(0x0403);
+        algorithms_writer.write_be16(0x0501);
+        algorithms_writer.write_be16(0x0503);
+        request_writer.write_be16(static_cast<uint16_t>(algorithms.size()));
+        request_writer.write_bytes(algorithms);
+        request_writer.write_be16(0);
+        add_handshake(handshake_certificate_request, certificate_request.view(), false);
     }
     add_handshake(handshake_server_hello_done, const_byte_view(), false);
     if (!send_flight(true)) {
@@ -1672,7 +1548,7 @@ bool ssl_context::dtls_connection::handshake_server() {
                 return fail("unexpected client Certificate");
             }
             vector<x509_cert> chain;
-            if (!parse_certificate(view_of(body), chain)) {
+            if (!parse_certificate(body.view(), chain)) {
                 return false;
             }
             if (!verify_client_certificate(chain)) {
@@ -1681,11 +1557,11 @@ bool ssl_context::dtls_connection::handshake_server() {
             }
             client_chain = _NEFORCE move(chain);
             client_certificate_seen = true;
-            append_received(type, sequence, view_of(body));
+            append_received(type, sequence, body.view());
         } else if (type == handshake_client_key_exchange) {
             client_key_exchange = body;
             got_key_exchange = true;
-            append_received(type, sequence, view_of(body));
+            append_received(type, sequence, body.view());
         } else {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
             return fail("unexpected client handshake message");
@@ -1696,11 +1572,14 @@ bool ssl_context::dtls_connection::handshake_server() {
         return fail("client certificate is required");
     }
     const byte_vector ems_session_hash = extended_master_secret_ ? transcript_hash() : byte_vector();
-    reader key_exchange(client_key_exchange.data(), client_key_exchange.size());
-    uint8_t public_length = 0;
-    const_byte_view client_public_view{};
-    if (!key_exchange.u8(public_length) || !key_exchange.bytes(public_length, client_public_view) ||
-        public_length != 32) {
+    byte_reader key_exchange(client_key_exchange.view());
+    const optional<uint8_t> public_length = key_exchange.read_u8();
+    if (!public_length) {
+        (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+        return fail("malformed ClientKeyExchange");
+    }
+    const optional<const_byte_view> client_public_view = key_exchange.read_bytes(*public_length);
+    if (!client_public_view || *public_length != 32) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
         return fail("malformed ClientKeyExchange");
     }
@@ -1712,43 +1591,47 @@ bool ssl_context::dtls_connection::handshake_server() {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
             return fail("expected client CertificateVerify");
         }
-        reader certificate_verify(body.data(), body.size());
-        uint16_t client_scheme_code = 0;
-        uint16_t client_signature_length = 0;
-        const_byte_view client_signature{};
-        if (!certificate_verify.u16(client_scheme_code) || !certificate_verify.u16(client_signature_length) ||
-            !certificate_verify.bytes(client_signature_length, client_signature)) {
+        byte_reader certificate_verify(body.view());
+        const optional<uint16_t> client_scheme_code = certificate_verify.read_be16();
+        const optional<uint16_t> client_signature_length = certificate_verify.read_be16();
+        if (!client_scheme_code || !client_signature_length) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
             return fail("malformed client CertificateVerify");
         }
-        const optional<signature_algorithm> client_algorithm = signature_from_code(client_scheme_code);
+        const optional<const_byte_view> client_signature = certificate_verify.read_bytes(*client_signature_length);
+        if (!client_signature) {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+            return fail("malformed client CertificateVerify");
+        }
+        const optional<signature_algorithm> client_algorithm = signature_from_code(*client_scheme_code);
         if (!client_algorithm) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
             return fail("unsupported client CertificateVerify algorithm");
         }
         const public_key leaf_key = client_chain.front().subject_public_key();
-        if (!leaf_key.is_valid() || !leaf_key.verify(*client_algorithm, view_of(transcript_), client_signature)) {
+        if (!leaf_key.is_valid() || !leaf_key.verify(*client_algorithm, transcript_.view(), *client_signature)) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::decrypt_error));
             return fail("client CertificateVerify signature verification failed");
         }
-        append_received(type, sequence, view_of(body));
+        append_received(type, sequence, body.view());
     }
     x25519_public_key client_public_key{};
     for (size_t index = 0; index < 32; ++index) {
-        client_public_key[index] = client_public_view[index];
+        client_public_key[index] = (*client_public_view)[index];
     }
     const x25519_public_key shared = x25519::exchange(server_private, client_public_key);
     const byte_vector pre_master(shared.begin(), shared.end());
-    byte_vector master_seed(client_random_.begin(), client_random_.end());
-    master_seed.insert(master_seed.end(), server_random_.begin(), server_random_.end());
+    byte_vector master_seed;
+    byte_writer seed_writer(master_seed);
+    seed_writer.write_bytes(client_random_);
+    seed_writer.write_bytes(server_random_);
     const byte_vector master =
             extended_master_secret_
-                    ? tls12_prf(suite_hash(), view_of(pre_master), "extended master secret", view_of(ems_session_hash),
-                                48)
-                    : tls12_prf(suite_hash(), view_of(pre_master), "master secret", view_of(master_seed), 48);
+                    ? tls12_prf(suite_hash(), pre_master.view(), "extended master secret", ems_session_hash.view(), 48)
+                    : tls12_prf(suite_hash(), pre_master.view(), "master secret", master_seed.view(), 48);
     master_secret_ = master;
     const byte_vector expected_client_verify =
-            tls12_prf(suite_hash(), view_of(master), "client finished", view_of(transcript_hash()), 12);
+            tls12_prf(suite_hash(), master.view(), "client finished", transcript_hash().view(), 12);
     if (!install_read_keys(master, client_random_, server_random_)) {
         return false;
     }
@@ -1762,11 +1645,11 @@ bool ssl_context::dtls_connection::handshake_server() {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
         return fail("expected client Finished");
     }
-    if (!constant_time_equal(view_of(expected_client_verify), view_of(body))) {
+    if (!constant_time_equal(expected_client_verify.view(), body.view())) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::decrypt_error));
         return fail("client Finished verification failed");
     }
-    append_received(type, sequence, view_of(body));
+    append_received(type, sequence, body.view());
     client_verify_data_ = body;
 
     begin_flight();
@@ -1776,9 +1659,9 @@ bool ssl_context::dtls_connection::handshake_server() {
         return false;
     }
     const byte_vector server_verify =
-            tls12_prf(suite_hash(), view_of(master), "server finished", view_of(transcript_hash()), 12);
+            tls12_prf(suite_hash(), master.view(), "server finished", transcript_hash().view(), 12);
     server_verify_data_ = server_verify;
-    add_handshake(handshake_finished, view_of(server_verify), true);
+    add_handshake(handshake_finished, server_verify.view(), true);
     if (!send_flight(true)) {
         return false;
     }

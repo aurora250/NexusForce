@@ -468,7 +468,7 @@ void smtp_client::do_scram_sha256(const string& username, const string& password
         NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server-final message does not contain a verifier"));
     }
     const byte_vector received_signature = decode_auth_bytes(encoded_signature);
-    if (!inner::constant_time_equal(received_signature.view(), server_signature.view())) {
+    if (!constant_time_equal(received_signature.view(), server_signature.view())) {
         NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server signature verification failed"));
     }
 }

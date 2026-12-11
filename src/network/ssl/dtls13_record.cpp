@@ -1,21 +1,17 @@
 #include <NeForce/core/encrypt/aes128.hpp>
 #include <NeForce/core/encrypt/aes256.hpp>
 #include <NeForce/core/encrypt/aes_gcm.hpp>
+#include <NeForce/core/memory/byte_reader.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include "dtls13_record.hpp"
+#include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    using inner::hash_for_suite;
+
     constexpr size_t dtls13_iv_size = 12;
-
-    void put_u16(byte_vector& out, const uint16_t value) {
-        out.push_back(static_cast<byte_t>((value >> 8) & 0xFFU));
-        out.push_back(static_cast<byte_t>(value & 0xFFU));
-    }
-
-    tls_hash hash_for_suite(const tls_cipher_suite suite) noexcept {
-        return suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? tls_hash::sha384 : tls_hash::sha256;
-    }
 
     size_t key_size_for_suite(const tls_cipher_suite suite) noexcept {
         return suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? 32 : 16;
@@ -43,14 +39,13 @@ byte_vector dtls13_seal_plaintext(const tls_content_type type, const uint16_t ep
                                   const const_byte_view payload) {
     byte_vector out;
     out.reserve(13 + payload.size());
-    out.push_back(static_cast<byte_t>(type));
-    put_u16(out, dtls13_legacy_version);
-    put_u16(out, epoch);
-    for (size_t index = 0; index < 6; ++index) {
-        out.push_back(static_cast<byte_t>((sequence >> (40 - 8 * index)) & 0xFFU));
-    }
-    put_u16(out, static_cast<uint16_t>(payload.size()));
-    out.insert(out.end(), payload);
+    byte_writer writer(out);
+    writer.write_u8(static_cast<uint8_t>(type));
+    writer.write_be16(dtls13_legacy_version);
+    writer.write_be16(epoch);
+    writer.write_be48(sequence);
+    writer.write_be16(static_cast<uint16_t>(payload.size()));
+    writer.write_bytes(payload);
     return out;
 }
 
@@ -59,18 +54,27 @@ optional<size_t> dtls13_open_plaintext(const const_byte_view datagram, size_t& c
     if (datagram.size() < 13) {
         return none;
     }
-    const auto length = static_cast<uint16_t>((datagram[11] << 8) | datagram[12]);
-    if (datagram.size() < 13 + length) {
+    byte_reader reader(datagram);
+    const optional<uint8_t> type_value = reader.read_u8();
+    const optional<uint16_t> version = reader.read_be16();
+    const optional<uint16_t> epoch_value = reader.read_be16();
+    const optional<uint64_t> sequence_value = reader.read_be48();
+    const optional<uint16_t> length_value = reader.read_be16();
+    if (!type_value || !version || !epoch_value || !sequence_value || !length_value) {
         return none;
     }
-    type = static_cast<tls_content_type>(datagram[0]);
-    epoch = static_cast<uint16_t>((datagram[3] << 8) | datagram[4]);
-    sequence = 0;
-    for (size_t index = 0; index < 6; ++index) {
-        sequence = (sequence << 8) | datagram[5 + index];
+    if (datagram.size() < 13 + *length_value) {
+        return none;
     }
-    payload.assign(datagram.data() + 13, datagram.data() + 13 + length);
-    consumed = 13 + length;
+    const optional<const_byte_view> body = reader.read_bytes(*length_value);
+    if (!body) {
+        return none;
+    }
+    type = static_cast<tls_content_type>(*type_value);
+    epoch = *epoch_value;
+    sequence = *sequence_value;
+    payload.assign(*body);
+    consumed = 13 + *length_value;
     return consumed;
 }
 
@@ -167,9 +171,10 @@ byte_vector dtls13_record_layer::seal(const tls_content_type inner_type, const c
     constexpr uint16_t mask_bits = 16;
     const uint64_t seq_truncated = sequence & ((1ULL << mask_bits) - 1);
     byte_vector header;
-    header.push_back(static_cast<byte_t>(0x20U | 0x08U | 0x04U | (epoch_ & 0x03U)));
-    put_u16(header, static_cast<uint16_t>(seq_truncated));
-    put_u16(header, static_cast<uint16_t>(inner.size() + dtls13_tag_size));
+    byte_writer header_writer(header);
+    header_writer.write_u8(static_cast<uint8_t>(0x20U | 0x08U | 0x04U | (epoch_ & 0x03U)));
+    header_writer.write_be16(static_cast<uint16_t>(seq_truncated));
+    header_writer.write_be16(static_cast<uint16_t>(inner.size() + dtls13_tag_size));
     const byte_vector nonce = make_nonce(iv_, sequence);
     if (nonce.empty()) {
         return {};
@@ -279,33 +284,33 @@ optional<byte_vector> dtls13_record_layer::open(const const_byte_view datagram, 
 byte_vector dtls13_record_layer::serialize_ack(const vector<dtls13_record_number>& numbers) {
     byte_vector body;
     body.reserve(2 + numbers.size() * 16);
-    put_u16(body, static_cast<uint16_t>(numbers.size() * 16));
+    byte_writer writer(body);
+    writer.write_be16(static_cast<uint16_t>(numbers.size() * 16));
     for (const dtls13_record_number& number: numbers) {
-        for (size_t index = 0; index < 8; ++index) {
-            body.push_back(static_cast<byte_t>((number.epoch >> (56 - 8 * index)) & 0xFFU));
-        }
-        for (size_t index = 0; index < 8; ++index) {
-            body.push_back(static_cast<byte_t>((number.sequence >> (56 - 8 * index)) & 0xFFU));
-        }
+        writer.write_be64(number.epoch);
+        writer.write_be64(number.sequence);
     }
     return body;
 }
 
 optional<vector<dtls13_record_number>> dtls13_record_layer::parse_ack(const const_byte_view body) {
-    if (body.size() < 2) {
+    byte_reader reader(body);
+    const optional<uint16_t> length_value = reader.read_be16();
+    if (!length_value || *length_value % 16 != 0 || body.size() < 2 + *length_value) {
         return none;
     }
-    const auto length = static_cast<size_t>((body[0] << 8) | body[1]);
-    if (body.size() < length + 2 || length % 16 != 0) {
-        return none;
-    }
+    const size_t count = *length_value / 16;
     vector<dtls13_record_number> numbers;
-    for (size_t offset = 2; offset < length + 2; offset += 16) {
-        dtls13_record_number number;
-        for (size_t index = 0; index < 8; ++index) {
-            number.epoch = (number.epoch << 8) | body[offset + index];
-            number.sequence = (number.sequence << 8) | body[offset + 8 + index];
+    numbers.reserve(count);
+    for (size_t index = 0; index < count; ++index) {
+        const optional<uint64_t> epoch_value = reader.read_be64();
+        const optional<uint64_t> sequence_value = reader.read_be64();
+        if (!epoch_value || !sequence_value) {
+            return none;
         }
+        dtls13_record_number number;
+        number.epoch = *epoch_value;
+        number.sequence = *sequence_value;
         numbers.push_back(number);
     }
     return numbers;

@@ -93,7 +93,7 @@ byte_vector tls_hmac(const tls_hash hash, const const_byte_view key, const const
     const size_t block_size = hash == tls_hash::sha384 ? 128 : 64;
     byte_vector normalized(key.begin(), key.end());
     if (normalized.size() > block_size) {
-        normalized = hash_digest(hash, const_byte_view(normalized.data(), normalized.size()));
+        normalized = hash_digest(hash, normalized.view());
     }
     normalized.resize(block_size, 0);
     byte_vector inner(block_size);
@@ -103,9 +103,9 @@ byte_vector tls_hmac(const tls_hash hash, const const_byte_view key, const const
         outer[i] = static_cast<byte_t>(normalized[i] ^ 0x5CU);
     }
     inner.insert(inner.end(), data.begin(), data.end());
-    const byte_vector inner_hash = hash_digest(hash, const_byte_view(inner.data(), inner.size()));
+    const byte_vector inner_hash = hash_digest(hash, inner.view());
     outer.insert(outer.end(), inner_hash.begin(), inner_hash.end());
-    return hash_digest(hash, const_byte_view(outer.data(), outer.size()));
+    return hash_digest(hash, outer.view());
 }
 
 byte_vector tls_hkdf_extract(const tls_hash hash, const const_byte_view salt, const const_byte_view ikm) {
@@ -133,8 +133,7 @@ byte_vector tls_hkdf_expand_label(const tls_hash hash, const const_byte_view sec
 byte_vector tls13_derive_secret(const tls_hash hash, const const_byte_view secret, const string_view label,
                                 const const_byte_view transcript) {
     const byte_vector transcript_hash = hash_digest(hash, transcript);
-    return tls_hkdf_expand_label(hash, secret, label, const_byte_view(transcript_hash.data(), transcript_hash.size()),
-                                 tls_hash_size(hash));
+    return tls_hkdf_expand_label(hash, secret, label, transcript_hash.view(), tls_hash_size(hash));
 }
 
 byte_vector tls12_prf(const tls_hash hash, const const_byte_view secret, const string_view label,

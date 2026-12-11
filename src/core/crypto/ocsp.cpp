@@ -522,10 +522,10 @@ namespace {
         if ((serial_bytes[0] & 0x80U) != 0) {
             integer_content.push_back(0);
         }
-        inner::append_bytes(integer_content, serial_bytes.view());
+        integer_content.insert(integer_content.end(), serial_bytes.view());
 
         byte_vector content;
-        inner::append_bytes(content, algorithm.view());
+        content.insert(content.end(), algorithm.view());
         append_der_tlv(content, 0x04, id.issuer_name_hash.view());
         append_der_tlv(content, 0x04, id.issuer_key_hash.view());
         append_der_tlv(content, 0x02, integer_content.view());
@@ -557,12 +557,12 @@ namespace {
         byte_vector request_list;
         append_der_tlv(request_list, 0x30, requests.view());
         byte_vector tbs_content;
-        inner::append_bytes(tbs_content, request_list.view());
+        tbs_content.insert(tbs_content.end(), request_list.view());
         if (!nonce.empty()) {
             const byte_vector extension = encode_nonce_extension(nonce.view());
             byte_vector extensions;
             append_der_tlv(extensions, 0x30, extension.view());
-            append_der_tlv(tbs_content, 0xA2, extension.view());
+            append_der_tlv(tbs_content, 0xA2, extensions.view());
         }
         byte_vector tbs;
         append_der_tlv(tbs, 0x30, tbs_content.view());

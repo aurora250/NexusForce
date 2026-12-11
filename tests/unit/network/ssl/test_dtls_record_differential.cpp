@@ -85,7 +85,7 @@ TEST(DtlsRecordDifferentialTest, AeadSealMatchesReferenceOutput) {
         if (item.raw("kind") != "seal") {
             continue;
         }
-        SCOPED_TRACE(item.name);
+        SCOPED_TRACE(item.name.data());
         dtls_record_layer layer = make_layer(item);
         advance_sequence(layer, item.number("seq"));
         const byte_vector sealed =

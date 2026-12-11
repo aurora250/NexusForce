@@ -27,6 +27,7 @@ public:
     NEFORCE_NODISCARD virtual bool session_reused() const noexcept = 0;
     NEFORCE_NODISCARD virtual bool session_resumable() const noexcept = 0;
     NEFORCE_NODISCARD virtual shared_ptr<tls_session> session() const = 0;
+    virtual void set_session(shared_ptr<tls_session> session) { (void) session; }
     virtual void poll_session_tickets() = 0;
     NEFORCE_NODISCARD virtual const string& last_error() const noexcept = 0;
     virtual void* native_handle() noexcept = 0;

@@ -1,6 +1,8 @@
+#include "../../../helper/bytes.hpp"
 #include "../../../../src/network/ssl/dtls_record.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
+using neforce::test::text_bytes;
 using namespace neforce::inner;
 
 namespace {
@@ -11,11 +13,6 @@ namespace {
         keys.key.assign(traits.key_length, 0x11);
         keys.iv.assign(4, 0x22);
         return keys;
-    }
-
-    byte_vector text_bytes(const string_view text) {
-        return byte_vector(reinterpret_cast<const byte_t*>(text.data()),
-                           reinterpret_cast<const byte_t*>(text.data()) + text.size());
     }
 
     optional<byte_vector> open_datagram(dtls_record_layer& layer, const byte_vector& datagram, tls_content_type& type) {

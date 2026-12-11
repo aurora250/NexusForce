@@ -255,18 +255,18 @@ ed448_signature ed448::sign(const ed448_private_key& private_key, const_byte_vie
 
     byte_vector nonce_input;
     nonce_input.reserve(10 + 57 + message.size());
-    inner::append_bytes(nonce_input, {ED448_DOM4, 10});
-    inner::append_bytes(nonce_input, {expanded.data() + 57, 57});
-    inner::append_bytes(nonce_input, message);
+    nonce_input.insert(nonce_input.end(), const_byte_view{ED448_DOM4, 10});
+    nonce_input.insert(nonce_input.end(), const_byte_view{expanded.data() + 57, 57});
+    nonce_input.insert(nonce_input.end(), message);
     const bigint nonce = hash_to_scalar(nonce_input);
     const byte_vector nonce_bytes = point_encode(point_scalar_multiply(base_point(), nonce));
 
     byte_vector challenge_input;
     challenge_input.reserve(10 + 57 + 57 + message.size());
-    inner::append_bytes(challenge_input, {ED448_DOM4, 10});
-    inner::append_bytes(challenge_input, nonce_bytes.view());
-    inner::append_bytes(challenge_input, public_key_bytes.view());
-    inner::append_bytes(challenge_input, message);
+    challenge_input.insert(challenge_input.end(), const_byte_view{ED448_DOM4, 10});
+    challenge_input.insert(challenge_input.end(), nonce_bytes.view());
+    challenge_input.insert(challenge_input.end(), public_key_bytes.view());
+    challenge_input.insert(challenge_input.end(), message);
     const bigint challenge = hash_to_scalar(challenge_input);
     const bigint signature_scalar = nonce.add(challenge.mod_mul(secret_scalar, group_order())).mod(group_order());
     const byte_vector signature_scalar_bytes = signature_scalar.to_bytes(57, false);
@@ -294,16 +294,16 @@ bool ed448::verify(const ed448_public_key& public_key, const_byte_view message, 
 
     byte_vector challenge_input;
     challenge_input.reserve(10 + 57 + 57 + message.size());
-    inner::append_bytes(challenge_input, {ED448_DOM4, 10});
-    inner::append_bytes(challenge_input, {signature.data(), 57});
-    inner::append_bytes(challenge_input, {public_key.data(), 57});
-    inner::append_bytes(challenge_input, message);
+    challenge_input.insert(challenge_input.end(), const_byte_view{ED448_DOM4, 10});
+    challenge_input.insert(challenge_input.end(), const_byte_view{signature.data(), 57});
+    challenge_input.insert(challenge_input.end(), const_byte_view{public_key.data(), 57});
+    challenge_input.insert(challenge_input.end(), message);
     const bigint challenge = hash_to_scalar(challenge_input);
 
     const ed448_point result =
             point_multiply_sum(base_point(), signature_scalar, point_negate(public_point), challenge);
     const byte_vector encoded = point_encode(result);
-    return inner::constant_time_equal(encoded.data(), signature.data(), ED448_POINT_SIZE);
+    return constant_time_equal(encoded.data(), signature.data(), ED448_POINT_SIZE);
 }
 
 NEFORCE_END_NAMESPACE__

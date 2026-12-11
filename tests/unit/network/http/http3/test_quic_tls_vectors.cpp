@@ -1,3 +1,4 @@
+#include "../../../../helper/bytes.hpp"
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
@@ -6,6 +7,7 @@
 #include <gtest/gtest.h>
 #include "../../../../helper/tls_vectors.hpp"
 using namespace neforce;
+using neforce::test::text_bytes;
 using namespace neforce::http;
 using neforce::test::fixture_path;
 using neforce::test::required_file;
@@ -13,11 +15,6 @@ using neforce::test::resource_path;
 using neforce::test::vector_case;
 
 namespace {
-    byte_vector bytes_of(const string& text) {
-        return byte_vector(reinterpret_cast<const byte_t*>(text.data()),
-                           reinterpret_cast<const byte_t*>(text.data()) + text.size());
-    }
-
     vector<byte_t> quic_bytes(const byte_vector& value) {
         vector<byte_t> out;
         out.assign(value.begin(), value.end());
@@ -223,7 +220,7 @@ TEST(QuicTlsVectorsTest, Rfc9001InitialKeysAndLabels) {
             EXPECT_EQ(to_hex(server.iv, 12), item.raw("server_iv")) << item.name.data();
             EXPECT_EQ(to_hex(server.hp, 16), item.raw("server_hp")) << item.name.data();
             EXPECT_TRUE(client.valid && server.valid);
-            const byte_vector salt = bytes_of(item.name == "rfc9001_initial_keys" ? initial_salt_hex : "");
+            const byte_vector salt = text_bytes(item.name == "rfc9001_initial_keys" ? initial_salt_hex : string_view());
             (void) salt;
             ++verified;
         } else if (kind == "expand_label") {
