@@ -6,8 +6,8 @@
 #include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/network/smtp/smtp_security.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;

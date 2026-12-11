@@ -1,8 +1,8 @@
 #include "../../../../src/network/ssl/dtls_record.hpp"
-#include "../../../helper/tls_records.hpp"
-#include "../../../helper/tls_vectors.hpp"
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
+#include <helper/tls_records.hpp>
+#include <helper/tls_vectors.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::inner;

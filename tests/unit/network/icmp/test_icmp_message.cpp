@@ -1,7 +1,7 @@
 #include <NeForce/network/icmp/icmp_socket.hpp>
 #include <NeForce/network/icmp/icmp_message.hpp>
+#include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::icmp;
 using neforce::test::ipv4_packet;

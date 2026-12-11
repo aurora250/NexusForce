@@ -1,5 +1,4 @@
-#include "../../../helper/bytes.hpp"
-#include "../../../helper/tls_vectors.hpp"
+#include "../../../../src/network/ssl/tls_crypto.hpp"
 #include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
@@ -8,9 +7,10 @@
 #include <NeForce/network/ssl/tls/tls_session.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/time/duration.hpp>
+#include <helper/bytes.hpp>
+#include <helper/tls_vectors.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../../../../src/network/ssl/tls_crypto.hpp"
-#include "../../../helper/utils.hpp"
 using namespace neforce;
 using neforce::test::append_extension;
 using neforce::test::text_bytes;

@@ -2,8 +2,8 @@
 #include <NeForce/core/crypto/x509.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/utils.hpp"
 using namespace neforce;
 
 namespace {

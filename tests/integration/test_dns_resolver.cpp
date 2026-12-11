@@ -14,8 +14,8 @@
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
-#include "../helper/async.hpp"
-#include "../helper/utils.hpp"
+#include <helper/async.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::dns;

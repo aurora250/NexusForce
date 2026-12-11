@@ -2,8 +2,8 @@
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/smtp/smtp_relay.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 using namespace neforce::smtp;

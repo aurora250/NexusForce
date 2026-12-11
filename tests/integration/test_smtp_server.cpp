@@ -1,3 +1,4 @@
+#include <NeForce/core/async/coroutine/task.hpp>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/file/filesystem.hpp>
@@ -9,11 +10,8 @@
 #include <NeForce/network/smtp/smtp_server.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
-#include "../helper/utils.hpp"
-#ifdef NEFORCE_STANDARD_20
-#    include <NeForce/core/async/coroutine/task.hpp>
-#    include "../helper/async.hpp"
-#endif
+#include <helper/async.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::smtp;

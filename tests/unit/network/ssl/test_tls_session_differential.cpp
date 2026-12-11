@@ -1,6 +1,6 @@
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
-#include "../../../helper/tls_vectors.hpp"
+#include <helper/tls_vectors.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::required_file;

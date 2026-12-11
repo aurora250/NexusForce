@@ -2,7 +2,7 @@
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/time/duration.hpp>
-#include "../../../helper/tls_vectors.hpp"
+#include <helper/tls_vectors.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::append_extension;

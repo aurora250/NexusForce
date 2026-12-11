@@ -3,8 +3,8 @@
 #include <NeForce/core/crypto/digest.hpp>
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/signature.hpp>
+#include <helper/vec_crypto_util.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {

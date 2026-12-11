@@ -1,6 +1,6 @@
-#include "../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;

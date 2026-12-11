@@ -1,8 +1,8 @@
 #include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/smtp/smtp_socket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/async.hpp"
 using namespace neforce;
 using namespace neforce::smtp;
 

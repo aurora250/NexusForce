@@ -1,4 +1,3 @@
-#include <gtest/gtest.h>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path.hpp>
@@ -7,7 +6,8 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/ftp/ftp_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
-#include "../helper/utils.hpp"
+#include <helper/utils.hpp>
+#include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::ftp;
 

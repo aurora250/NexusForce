@@ -1,8 +1,8 @@
 add_executable(NexusForceIntegrationTest
         main.cpp
         test_db.cpp
-        test_dns_resolver.cpp
         test_dns_process.cpp
+        test_dns_resolver.cpp
         test_smtp_server.cpp
         test_http.cpp
         test_http2_grpc_component_integration.cpp
@@ -10,11 +10,10 @@ add_executable(NexusForceIntegrationTest
         test_network_socket.cpp
         test_ssl_socket.cpp
         test_tcp_socket.cpp
-        test_tui.cpp
 )
 
 target_link_libraries(NexusForceIntegrationTest PRIVATE NexusForce::NexusForce)
-
+target_include_directories(NexusForceIntegrationTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 nexusforce_compiler_options(NexusForceIntegrationTest)
 target_link_libraries(NexusForceIntegrationTest PRIVATE GTest::gtest)
 
@@ -27,6 +26,7 @@ add_executable(NexusForceHttpInteropTest
         test_http_process.cpp
 )
 target_link_libraries(NexusForceHttpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest)
+target_include_directories(NexusForceHttpInteropTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 nexusforce_compiler_options(NexusForceHttpInteropTest)
 add_test(NAME NexusForceHttpInteropTest COMMAND NexusForceHttpInteropTest)
 set_target_properties(NexusForceHttpInteropTest PROPERTIES FOLDER "tests")
@@ -37,6 +37,7 @@ add_executable(NexusForceFtpInteropTest
 )
 target_link_libraries(NexusForceFtpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest)
 nexusforce_compiler_options(NexusForceFtpInteropTest)
+target_include_directories(NexusForceFtpInteropTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 add_test(NAME NexusForceFtpInteropTest COMMAND NexusForceFtpInteropTest)
 set_target_properties(NexusForceFtpInteropTest PROPERTIES FOLDER "tests")
 
@@ -45,6 +46,7 @@ add_executable(NexusForceFtpServerTest
         test_ftp_server.cpp
 )
 target_link_libraries(NexusForceFtpServerTest PRIVATE NexusForce::NexusForce GTest::gtest)
+target_include_directories(NexusForceFtpServerTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 nexusforce_compiler_options(NexusForceFtpServerTest)
 add_test(NAME NexusForceFtpServerTest COMMAND NexusForceFtpServerTest)
 set_target_properties(NexusForceFtpServerTest PROPERTIES FOLDER "tests")
@@ -54,6 +56,7 @@ add_executable(NexusForceFtpExternalTest
         test_ftp_external.cpp
 )
 target_link_libraries(NexusForceFtpExternalTest PRIVATE NexusForce::NexusForce GTest::gtest)
+target_include_directories(NexusForceFtpExternalTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 nexusforce_compiler_options(NexusForceFtpExternalTest)
 add_test(NAME NexusForceFtpExternalTest COMMAND NexusForceFtpExternalTest)
 set_target_properties(NexusForceFtpExternalTest PROPERTIES FOLDER "tests")
@@ -63,6 +66,7 @@ add_executable(NexusForceFtpAsyncTest
         test_ftp_async.cpp
 )
 target_link_libraries(NexusForceFtpAsyncTest PRIVATE NexusForce::NexusForce GTest::gtest)
+target_include_directories(NexusForceFtpAsyncTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 nexusforce_compiler_options(NexusForceFtpAsyncTest)
 add_test(NAME NexusForceFtpAsyncTest COMMAND NexusForceFtpAsyncTest)
 set_target_properties(NexusForceFtpAsyncTest PROPERTIES FOLDER "tests")

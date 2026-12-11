@@ -7,9 +7,9 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/util/ip_address.hpp>
+#include <helper/async.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../helper/async.hpp"
-#include "../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 

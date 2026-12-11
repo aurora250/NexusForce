@@ -64,12 +64,12 @@ namespace {
 
     struct client_hello_view {
         uint16_t version{0};
-        const_byte_view random{};
-        const_byte_view session_id{};
-        const_byte_view cookie{};
-        const_byte_view suites{};
-        const_byte_view compression{};
-        const_byte_view extensions{};
+        const_byte_view random;
+        const_byte_view session_id;
+        const_byte_view cookie;
+        const_byte_view suites;
+        const_byte_view compression;
+        const_byte_view extensions;
     };
 
     bool parse_client_hello(const const_byte_view body, client_hello_view& view) {
@@ -116,8 +116,8 @@ namespace {
 
     struct psk_offer {
         bool valid{false};
-        const_byte_view ticket{};
-        const_byte_view binder{};
+        const_byte_view ticket;
+        const_byte_view binder;
         size_t binder_offset{0};
         uint32_t age{0};
     };
@@ -698,7 +698,7 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                     if (rest.size() < record_size + 2) {
                         return true;
                     }
-                    const uint16_t length = static_cast<uint16_t>((rest[record_size] << 8) | rest[record_size + 1]);
+                    const auto length = static_cast<uint16_t>((rest[record_size] << 8) | rest[record_size + 1]);
                     record_size += 2 + length;
                 } else {
                     record_size = rest.size();
@@ -706,7 +706,8 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                 if (record_size > rest.size()) {
                     return true;
                 }
-                pending_early_records_.push_back(byte_vector(rest.begin(), rest.begin() + record_size));
+                pending_early_records_.push_back(
+                        byte_vector(rest.begin(), rest.begin() + static_cast<ptrdiff_t>(record_size)));
                 offset += record_size;
                 continue;
             }
@@ -745,7 +746,7 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
             }
             if (!opened) {
                 const size_t skip = [&]() -> size_t {
-                    if (rest.size() < 1) {
+                    if (rest.empty()) {
                         return rest.size();
                     }
                     const uint8_t flags = rest[0];
@@ -758,7 +759,7 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                         if (rest.size() < size + 2) {
                             return rest.size();
                         }
-                        const uint16_t length = static_cast<uint16_t>((rest[size] << 8) | rest[size + 1]);
+                        const auto length = static_cast<uint16_t>((rest[size] << 8) | rest[size + 1]);
                         size += 2 + length;
                     } else {
                         size = rest.size();
@@ -849,10 +850,7 @@ bool ssl_context::dtls13_connection::wait_for_handshake_data(bool& duplicate) {
             return fail("DTLS 1.3 handshake timeout");
         }
         bool ack_received = false;
-        if (!process_datagram(datagram.view(), duplicate, ack_received)) {
-            return false;
-        }
-        return true;
+        return process_datagram(datagram.view(), duplicate, ack_received);
     }
 }
 
@@ -1233,7 +1231,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
         psk_ticket_.clear();
         session_reused_ = false;
         if (session_ && session_->resumable() && session_->version() == tls_version::tls_1_3 &&
-            session_->secret().size() > 0 && session_->ticket().size() > 0) {
+            !session_->secret().empty() && !session_->ticket().empty()) {
             psk_.assign(session_->secret().begin(), session_->secret().end());
             psk_ticket_.assign(session_->ticket().begin(), session_->ticket().end());
             psk_mode_ = true;
@@ -1304,7 +1302,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
             if (!find_extension(*extensions, extension_cookie, cookie_value) || cookie_value.size() < 3) {
                 return fail("HelloRetryRequest is missing a cookie");
             }
-            const uint16_t cookie_length = static_cast<uint16_t>((cookie_value[0] << 8) | cookie_value[1]);
+            const auto cookie_length = static_cast<uint16_t>((cookie_value[0] << 8) | cookie_value[1]);
             if (cookie_value.size() < 2 + cookie_length || cookie_length == 0) {
                 return fail("malformed HelloRetryRequest cookie");
             }
@@ -1576,7 +1574,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
     append_received(type, sequence, body.view());
     const_byte_view versions{};
     bool offers13 = false;
-    if (find_extension(first.extensions, extension_supported_versions, versions) && versions.size() >= 1) {
+    if (find_extension(first.extensions, extension_supported_versions, versions) && !versions.empty()) {
         const size_t count = versions[0];
         for (size_t index = 1; index + 1 < versions.size() && index <= count; index += 2) {
             if (static_cast<uint16_t>((versions[index] << 8) | versions[index + 1]) == dtls13_version) {
@@ -1624,13 +1622,13 @@ bool ssl_context::dtls13_connection::handshake_server() {
     if (!cookie_ok) {
         uint16_t chosen = 0;
         for (size_t index = 0; index + 1 < first.suites.size() && chosen == 0; index += 2) {
-            const uint16_t offered = static_cast<uint16_t>((first.suites[index] << 8) | first.suites[index + 1]);
+            const auto offered = static_cast<uint16_t>((first.suites[index] << 8) | first.suites[index + 1]);
             if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256)) {
                 chosen = offered;
             }
         }
         for (size_t index = 0; index + 1 < first.suites.size() && chosen == 0; index += 2) {
-            const uint16_t offered = static_cast<uint16_t>((first.suites[index] << 8) | first.suites[index + 1]);
+            const auto offered = static_cast<uint16_t>((first.suites[index] << 8) | first.suites[index + 1]);
             if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_256_gcm_sha384)) {
                 chosen = offered;
             }
@@ -1694,13 +1692,13 @@ bool ssl_context::dtls13_connection::handshake_server() {
     if (!hrr_sent_ && !psk_mode_) {
         uint16_t chosen = 0;
         for (size_t index = 0; index + 1 < hello.suites.size() && chosen == 0; index += 2) {
-            const uint16_t offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
+            const auto offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
             if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256)) {
                 chosen = offered;
             }
         }
         for (size_t index = 0; index + 1 < hello.suites.size() && chosen == 0; index += 2) {
-            const uint16_t offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
+            const auto offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
             if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_256_gcm_sha384)) {
                 chosen = offered;
             }
@@ -1749,7 +1747,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
     if (config_ && !config_->alpn.empty()) {
         const_byte_view alpn_value{};
         if (find_extension(hello.extensions, extension_alpn, alpn_value) && alpn_value.size() >= 2) {
-            const uint16_t list_length = static_cast<uint16_t>((alpn_value[0] << 8) | alpn_value[1]);
+            const auto list_length = static_cast<uint16_t>((alpn_value[0] << 8) | alpn_value[1]);
             if (alpn_value.size() >= 2 + list_length) {
                 byte_reader protocols(const_byte_view(alpn_value.data() + 2, list_length));
                 while (!protocols.exhausted() && alpn_.empty()) {

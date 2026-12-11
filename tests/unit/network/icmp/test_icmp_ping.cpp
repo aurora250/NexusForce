@@ -1,9 +1,9 @@
 #include <NeForce/network/icmp/icmp_ping.hpp>
 #include <NeForce/network/icmp/icmp_traceroute.hpp>
+#include <helper/async.hpp>
+#include <helper/network_helpers.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/network_helpers.hpp"
-#include "../../../helper/async.hpp"
-#include "../../../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::icmp;
 using neforce::test::ipv4_packet;

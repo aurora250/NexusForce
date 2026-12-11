@@ -1,16 +1,14 @@
 #include <NeForce/core/async/execution/reactor.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/icmp/icmp_socket.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/udp_socket.hpp>
-#include "../helper/utils.hpp"
-#include "../helper/async.hpp"
+#include <helper/async.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#ifdef NEFORCE_PLATFORM_LINUX
-#    include <NeForce/core/system/process.hpp>
-#endif
 using namespace neforce;
 using namespace neforce::icmp;
 using namespace neforce::smtp;

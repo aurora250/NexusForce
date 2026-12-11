@@ -1,6 +1,6 @@
 #include <NeForce/core/kdf/bcrypt.hpp>
 #include <NeForce/core/kdf/hkdf.hpp>
-#include "../../../helper/vector_fixture.hpp"
+#include <helper/vector_fixture.hpp>
 using namespace neforce;
 
 namespace {

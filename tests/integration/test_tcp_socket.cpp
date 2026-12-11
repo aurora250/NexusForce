@@ -1,3 +1,4 @@
+#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
@@ -5,9 +6,8 @@
 #include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #include <NeForce/network/udp_socket.hpp>
-#include "../helper/utils.hpp"
-#include <NeForce/core/async/coroutine/callback_awaiter.hpp>
-#include "../helper/async.hpp"
+#include <helper/async.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 

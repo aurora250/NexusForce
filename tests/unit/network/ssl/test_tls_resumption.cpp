@@ -3,8 +3,8 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/time/duration.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/utils.hpp"
 using namespace neforce;
 
 namespace {

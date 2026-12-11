@@ -297,7 +297,11 @@ bool ssl_stream::session_resumable() const noexcept { return connection_ && conn
 
 void* ssl_stream::export_session() const noexcept {
     const shared_ptr<tls_session> value = session();
-    return value ? static_cast<void*>(new shared_ptr<tls_session>(value)) : nullptr;
+    try {
+        return value ? static_cast<void*>(new shared_ptr<tls_session>(value)) : nullptr;
+    } catch (...) {
+        return nullptr;
+    }
 }
 
 void ssl_stream::import_session(void* session) noexcept {
@@ -310,7 +314,11 @@ void* ssl_stream::duplicate_session(void* session) noexcept {
     if (session == nullptr) {
         return nullptr;
     }
-    return static_cast<void*>(new shared_ptr<tls_session>(*static_cast<shared_ptr<tls_session>*>(session)));
+    try {
+        return static_cast<void*>(new shared_ptr<tls_session>(*static_cast<shared_ptr<tls_session>*>(session)));
+    } catch (...) {
+        return nullptr;
+    }
 }
 
 void ssl_stream::free_session(void* session) noexcept { delete static_cast<shared_ptr<tls_session>*>(session); }

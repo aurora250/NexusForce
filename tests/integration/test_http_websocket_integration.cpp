@@ -1,10 +1,9 @@
-#include <gtest/gtest.h>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/http/websocket/websocket.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
-#include "../helper/utils.hpp"
-
+#include <helper/utils.hpp>
+#include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
 

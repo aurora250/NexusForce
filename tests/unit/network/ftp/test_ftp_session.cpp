@@ -1,5 +1,5 @@
-#include "../../../helper/network_helpers.hpp"
 #include <NeForce/network/ftp/ftp_session.hpp>
+#include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::read_control_line;

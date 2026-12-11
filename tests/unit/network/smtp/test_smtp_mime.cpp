@@ -1,9 +1,9 @@
-#include "../../../helper/bytes.hpp"
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/smtp/smtp_mime.hpp>
+#include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::smtp;

@@ -1,6 +1,6 @@
 #include <NeForce/network/dns/dns_resolver.hpp>
+#include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 using neforce::test::append_a_record;

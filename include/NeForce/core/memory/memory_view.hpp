@@ -390,7 +390,7 @@ public:
      * @param count 元素数量
      * @return 新视图
      */
-    constexpr memory_view<element_type> first(size_type count) const noexcept {
+    NEFORCE_NODISCARD constexpr memory_view<element_type> first(size_type count) const noexcept {
         NEFORCE_CONSTEXPR_ASSERT(count <= size());
         return {data(), count};
     }
@@ -401,7 +401,7 @@ public:
      * @return 新视图
      */
     template <size_t Count>
-    constexpr memory_view<element_type, Count> last() const noexcept {
+    NEFORCE_NODISCARD constexpr memory_view<element_type, Count> last() const noexcept {
         memory_view::check_count<Extent>(Count);
         using view = memory_view<element_type, Count>;
         return view{data() + (size() - Count), Count};
@@ -412,7 +412,7 @@ public:
      * @param count 元素数量
      * @return 新视图
      */
-    constexpr memory_view<element_type> last(size_type count) const noexcept {
+    NEFORCE_NODISCARD constexpr memory_view<element_type> last(size_type count) const noexcept {
         NEFORCE_CONSTEXPR_ASSERT(count <= size());
         return {data() + (size() - count), count};
     }
@@ -424,7 +424,7 @@ public:
      * @return 子视图
      */
     template <size_t Offset, size_t Count = dynamic_extent>
-    constexpr auto view() const noexcept -> memory_view<element_type, view_extent<Offset, Count>()> {
+    NEFORCE_NODISCARD constexpr auto view() const noexcept -> memory_view<element_type, view_extent<Offset, Count>()> {
         memory_view::check_count<Extent>(Offset);
         return this->template view_aux<Offset, Count>();
     }
@@ -435,7 +435,8 @@ public:
      * @param count 元素数量，默认为dynamic_extent（到末尾）
      * @return 子视图
      */
-    constexpr memory_view<element_type> view(size_type offset, size_type count = dynamic_extent) const noexcept {
+    NEFORCE_NODISCARD constexpr memory_view<element_type> view(size_type offset,
+                                                               size_type count = dynamic_extent) const noexcept {
         NEFORCE_CONSTEXPR_ASSERT(offset <= size());
         if (count == dynamic_extent) {
             count = size() - offset;

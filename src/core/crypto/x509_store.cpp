@@ -612,8 +612,8 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
     }
     const system_clock::time_point now = system_clock::now();
     vector<const x509_cert*> path;
-    path.push_back(&chain[0]);
-    const x509_cert* current = &chain[0];
+    path.push_back(chain.data());
+    const x509_cert* current = chain.data();
     while (!is_trusted(certificates_, *current)) {
         const x509_cert* issuer = nullptr;
         const size_t next = path.size();

@@ -1,6 +1,6 @@
-#include "../../../helper/network_helpers.hpp"
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/ftp/ftp_socket.hpp>
+#include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::read_control_line;

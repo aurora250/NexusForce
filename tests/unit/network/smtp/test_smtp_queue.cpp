@@ -1,7 +1,7 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/network/smtp/smtp_queue.hpp>
+#include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/network_helpers.hpp"
 using namespace neforce;
 using namespace neforce::smtp;
 using neforce::test::make_temp_path;

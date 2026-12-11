@@ -1,8 +1,8 @@
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/network/ssl/ssl_stream.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/async.hpp"
 using namespace neforce;
 
 class SslContextTest : public ::testing::Test {

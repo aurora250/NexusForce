@@ -1621,7 +1621,7 @@ bool ssl_context::tls_connection::handshake13_client() {
                 (algorithm_values->size() % 2) != 0) {
                 return fail("malformed signature_algorithms in CertificateRequest");
             }
-            const const_byte_view values = *algorithm_values;
+            const const_byte_view& values = *algorithm_values;
             client_cert_signature_algorithms_.clear();
             for (size_t offset = 0; offset + 1 < values.size(); offset += 2) {
                 client_cert_signature_algorithms_.push_back(
@@ -2739,7 +2739,7 @@ bool ssl_context::tls_connection::handshake12_client_flight(const x25519_private
                 if ((algorithms->size() % 2) != 0) {
                     return fail("malformed signature_algorithms in CertificateRequest");
                 }
-                const const_byte_view values = *algorithms;
+                const const_byte_view& values = *algorithms;
                 for (size_t offset = 0; offset + 1 < values.size(); offset += 2) {
                     client_cert_signature_algorithms_.push_back(
                             static_cast<uint16_t>((values[offset] << 8) | values[offset + 1]));

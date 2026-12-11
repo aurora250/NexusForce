@@ -1,4 +1,3 @@
-#include <gtest/gtest.h>
 #include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/file/file.hpp>
@@ -13,6 +12,7 @@
 #include <NeForce/network/ftp/ftp_server.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::ftp;
 

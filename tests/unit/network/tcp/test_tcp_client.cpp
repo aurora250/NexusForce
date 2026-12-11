@@ -1,6 +1,6 @@
 #include <NeForce/network/tcp/tcp_client.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/async.hpp"
 using namespace neforce;
 
 class TcpClientTest : public ::testing::Test {

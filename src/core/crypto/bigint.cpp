@@ -15,10 +15,19 @@ namespace {
 
     size_t ct_mask_size(const bool condition) noexcept { return static_cast<size_t>(ct_mask(condition)); }
 
-    void zero_n(uint32_t* value, const size_t count) noexcept { memory_zero(value, count * sizeof(uint32_t)); }
+    // Plain loops instead of memory_zero/memory_copy: the clang static analyzer cannot see that the
+    // memory intrinsics initialize the limbs and reports reads of "garbage" values in the
+    // constant-time helpers. The compiler still folds these loops into memset/memcpy.
+    void zero_n(uint32_t* value, const size_t count) noexcept {
+        for (size_t i = 0; i < count; ++i) {
+            value[i] = 0;
+        }
+    }
 
     void copy_n(uint32_t* destination, const uint32_t* source, const size_t count) noexcept {
-        memory_copy(destination, source, count * sizeof(uint32_t));
+        for (size_t i = 0; i < count; ++i) {
+            destination[i] = source[i];
+        }
     }
 
     // Reads a limb with a masked clamped index. Every live bigint keeps at least one limb,
@@ -340,6 +349,9 @@ namespace {
 
     bool ct_inverse_odd_fixed(uint32_t* result, const uint32_t* value, const uint32_t* modulus,
                               const size_t count) noexcept {
+        if (count == 0) {
+            return false;
+        }
         uint32_t u[max_limbs];
         uint32_t v[max_limbs];
         uint32_t x1[max_limbs];
@@ -446,6 +458,9 @@ namespace {
 
     bool ct_inverse_even_fixed(uint32_t* result, const uint32_t* value, const uint32_t* modulus,
                                const size_t count) noexcept {
+        if (count == 0) {
+            return false;
+        }
         if ((value[0] & 1U) == 0) {
             return false;
         }

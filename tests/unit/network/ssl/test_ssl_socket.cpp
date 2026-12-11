@@ -1,6 +1,6 @@
 #include <NeForce/network/ssl/ssl_socket.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/async.hpp"
 using namespace neforce;
 
 class SslSocketTest : public ::testing::Test {

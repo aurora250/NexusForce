@@ -2,9 +2,9 @@
 #include <NeForce/network/dns/dns_zone_transfer.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_server.hpp>
+#include <helper/network_helpers.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/network_helpers.hpp"
-#include "../../../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::dns;
 using neforce::test::encode_name;

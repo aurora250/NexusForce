@@ -343,9 +343,7 @@ void ssl_context::dtls_connection::add_handshake(const uint8_t type, const const
     }
     const uint16_t epoch = encrypted ? static_cast<uint16_t>(1) : static_cast<uint16_t>(0);
     size_t fragment = fragment_size_ == 0 ? 1024 : fragment_size_;
-    if (fragment > dtls_max_record_size - 12) {
-        fragment = dtls_max_record_size - 12;
-    }
+    fragment = min(fragment, dtls_max_record_size - 12);
     if (body.empty()) {
         add_record(tls_content_type::handshake, epoch, canonical.view());
         return;
@@ -882,7 +880,7 @@ bool ssl_context::dtls_connection::parse_server_hello(const const_byte_view body
     if (!extension_block) {
         return fail("malformed DTLS ServerHello");
     }
-    const const_byte_view extensions = *extension_block;
+    const const_byte_view& extensions = *extension_block;
     if (*version != dtls12_version) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::protocol_version));
         return fail("server selected an unsupported DTLS version");
@@ -905,8 +903,8 @@ bool ssl_context::dtls_connection::parse_server_hello(const const_byte_view body
     alpn_.clear();
     size_t position = 0;
     while (position + 4 <= extensions.size()) {
-        const uint16_t type = static_cast<uint16_t>((extensions[position] << 8) | extensions[position + 1]);
-        const uint16_t length = static_cast<uint16_t>((extensions[position + 2] << 8) | extensions[position + 3]);
+        const auto type = static_cast<uint16_t>((extensions[position] << 8) | extensions[position + 1]);
+        const auto length = static_cast<uint16_t>((extensions[position + 2] << 8) | extensions[position + 3]);
         position += 4;
         if (position + length > extensions.size()) {
             return fail("malformed DTLS ServerHello extensions");
@@ -1422,7 +1420,7 @@ bool ssl_context::dtls_connection::handshake_server() {
             continue;
         }
         for (size_t index = 0; index + 1 < hello.suites.size(); index += 2) {
-            const uint16_t offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
+            const auto offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
             if (offered == static_cast<uint16_t>(candidate)) {
                 suite_ = candidate;
                 selected = true;

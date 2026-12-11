@@ -1,6 +1,6 @@
-#include "../../../helper/bytes.hpp"
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
+#include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::text_bytes;

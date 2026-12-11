@@ -1,7 +1,7 @@
 #include <NeForce/core/async/io/stream.hpp>
 #include <NeForce/core/memory/buffer.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/async.hpp"
 using namespace neforce;
 
 #ifdef NEFORCE_STANDARD_20

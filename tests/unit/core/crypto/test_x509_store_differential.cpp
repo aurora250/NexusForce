@@ -2,8 +2,8 @@
 #include <NeForce/core/crypto/ocsp.hpp>
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
+#include <helper/vec_crypto_util.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {

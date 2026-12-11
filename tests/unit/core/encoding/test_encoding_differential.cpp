@@ -2,7 +2,8 @@
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/encoding/percent.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
-#include "../../../helper/vector_fixture.hpp"
+#include <helper/vector_fixture.hpp>
+#include <gtest/gtest.h>
 using namespace neforce;
 
 TEST(EncodingDifferential, ReferenceVectors) {

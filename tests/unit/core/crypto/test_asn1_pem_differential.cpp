@@ -1,6 +1,6 @@
-#include "../../../helper/vec_crypto_util.hpp"
 #include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/pem.hpp>
+#include <helper/vec_crypto_util.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 

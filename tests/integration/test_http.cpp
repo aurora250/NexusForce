@@ -27,8 +27,8 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <NeForce/core/time/datetime.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
-#include "../helper/utils.hpp"
 using namespace neforce;
 using namespace neforce::http;
 

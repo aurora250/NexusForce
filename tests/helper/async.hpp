@@ -6,6 +6,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/optional.hpp>
 namespace test {
+#ifdef NEFORCE_STANDARD_20
     using namespace neforce;
 
     template <typename T>
@@ -41,5 +42,6 @@ namespace test {
         }
         return _NEFORCE move(*state->outcome);
     }
+#endif
 } // namespace test
 #endif // NEFORCE_TESTS_ASYNC_TEST_HELPER_HPP__

@@ -1,6 +1,7 @@
 #include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/memory/byte_reader.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/core/utility/optional.hpp>
 #include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
@@ -18,7 +19,7 @@ namespace {
     using inner::handshake_client_hello;
     using inner::max_record_size;
 
-    constexpr size_t max_client_hello_size = 16 * 1024;
+    constexpr auto max_client_hello_size = 16_KB;
     constexpr auto tls_content_type_handshake = static_cast<uint8_t>(tls_content_type::handshake);
 
     bool wait_readable(const native_socket_type fd, const int milliseconds) {
@@ -97,7 +98,7 @@ namespace {
 
     optional<string> peek_client_hello_server_name(const native_socket_type fd, const bool wait) {
         static constexpr int wait_slices = 50;
-        byte_vector buffer(max_client_hello_size, 0);
+        byte_vector buffer(max_client_hello_size.bytes(), 0);
         for (int attempt = 0; attempt < (wait ? wait_slices : 1); ++attempt) {
             if (!wait_readable(fd, wait ? 100 : 0)) {
                 continue;
@@ -119,7 +120,7 @@ namespace {
                 if (length == 0 || length > max_record_size || offset + 5 + length > static_cast<size_t>(available)) {
                     break;
                 }
-                if (handshake.size() + length <= max_client_hello_size) {
+                if (handshake.size() + length <= max_client_hello_size.bytes()) {
                     handshake.insert(handshake.end(),
                                      buffer.begin() + static_cast<byte_vector::difference_type>(offset + 5),
                                      buffer.begin() + static_cast<byte_vector::difference_type>(offset + 5 + length));
@@ -128,7 +129,7 @@ namespace {
                 if (handshake.size() >= 4) {
                     const size_t message_length = (static_cast<size_t>(handshake[1]) << 16) |
                                                   (static_cast<size_t>(handshake[2]) << 8) | handshake[3];
-                    if (message_length > max_client_hello_size) {
+                    if (message_length > max_client_hello_size.bytes()) {
                         return none;
                     }
                     if (handshake.size() >= 4 + message_length) {

@@ -4,7 +4,6 @@
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
-
 using namespace neforce;
 
 namespace {

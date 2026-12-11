@@ -1,7 +1,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/http_router.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
 using neforce::test::make_request;

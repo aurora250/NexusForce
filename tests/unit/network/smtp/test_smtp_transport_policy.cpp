@@ -4,7 +4,7 @@
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/network/smtp/smtp_transport_policy.hpp>
-#include "../../../helper/tls_vectors.hpp"
+#include <helper/tls_vectors.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::dns;

@@ -1,7 +1,7 @@
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/ed448.hpp>
+#include <helper/vec_crypto_util.hpp>
 #include <gtest/gtest.h>
-#include "../../../helper/vec_crypto_util.hpp"
 using namespace neforce;
 
 namespace {
