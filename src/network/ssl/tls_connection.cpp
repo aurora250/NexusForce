@@ -587,7 +587,7 @@ bool ssl_context::tls_connection::record_available() const {
     ::fd_set set;
     FD_ZERO(&set);
     FD_SET(fd_, &set);
-    constexpr ::timeval timeout{0, 0};
+    ::timeval timeout{0, 0};
     if (::select(fd_ + 1, &set, nullptr, nullptr, &timeout) <= 0) {
         return false;
     }
@@ -2396,7 +2396,7 @@ bool ssl_context::tls_connection::connect() {
         ::fd_set set;
         FD_ZERO(&set);
         FD_SET(fd_, &set);
-        constexpr ::timeval timeout{0, 50000};
+        ::timeval timeout{0, 50000};
         if (::select(fd_ + 1, &set, nullptr, nullptr, &timeout) > 0) {
             (void) collect_post_handshake();
         }

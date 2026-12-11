@@ -289,4 +289,25 @@ TEST(TaskT, CoTryPropagatesError) {
     EXPECT_EQ(outcome.error(), errc::invalid_argument);
 }
 
+TEST(CoroutineFrameAlloc, FrameIsOverAligned) {
+    constexpr size_t alignment = 64;
+    const size_t sizes[] = {1, 32, 256, 4096};
+    for (const size_t size: sizes) {
+        void* frame = coroutine_frame_alloc::operator new(size);
+        ASSERT_NE(frame, nullptr);
+        EXPECT_EQ(reinterpret_cast<uintptr_t>(frame) % alignment, 0U);
+        coroutine_frame_alloc::operator delete(frame, size);
+    }
+}
+
+TEST(TaskT, LongStringCopyInsideFrame) {
+    auto t = []() -> task<size_t> {
+        string source(1024, 'x');
+        string copy = source;
+        co_return copy.size();
+    }();
+    EXPECT_EQ(t.get(), 1024U);
+    EXPECT_TRUE(t.done());
+}
+
 #endif

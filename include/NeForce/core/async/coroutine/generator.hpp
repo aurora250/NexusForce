@@ -11,6 +11,7 @@
 
 #include "NeForce/core/async/coroutine/cancellation.hpp"
 #include "NeForce/core/async/coroutine/coroutine.hpp"
+#include "NeForce/core/async/coroutine/frame_alloc.hpp"
 #include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/exception/exception_ptr.hpp"
 #include "NeForce/core/functional/function.hpp"
@@ -71,7 +72,7 @@ public:
      * @struct promise_type
      * @brief 生成器的promise类型
      */
-    struct promise_type {
+    struct promise_type : coroutine_frame_alloc {
         optional<T> current_value; ///< 当前产生的值
         exception_ptr exception;   ///< 异常指针
 

@@ -55,6 +55,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/context.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/fiber/stack.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/cancellation.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/frame_alloc.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/coroutine/task.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/executor.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/async/execution/heap_timer.cpp

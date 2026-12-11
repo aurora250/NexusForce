@@ -600,6 +600,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复协程帧未按 SIMD 对齐要求分配导致的 SIGSEGV：协程体内联的向量拷贝会带来 32/64 字节对齐的局部对象，而全局 `operator new` 只保证 16 字节，新增 `coroutine_frame_alloc`，由 `task` / `generator` 的 promise_type 继承，以 64 字节对齐分配协程帧
 - 修复 clang-tidy 增量缓存，检查产生 warning/error 时不再写入 stamp，未修改的文件也会在下一次构建重新检查
 - 修复 `byte_size` 与 `size_t` 等整型混合运算在 macOS 上的重载歧义
 - 修复 JSON 快速路径在 C++14 下 lambda 隐式捕获导致的编译失败

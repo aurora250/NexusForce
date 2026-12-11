@@ -10,6 +10,7 @@
 
 #include "NeForce/core/async/coroutine/cancellation.hpp"
 #include "NeForce/core/async/coroutine/coroutine.hpp"
+#include "NeForce/core/async/coroutine/frame_alloc.hpp"
 #include "NeForce/core/async/execution/any_executor.hpp"
 #include "NeForce/core/exception/system_exception.hpp"
 #include "NeForce/core/exception/exception_ptr.hpp"
@@ -190,7 +191,7 @@ inline task_state*& completion_queue() noexcept {
 }
 
 struct completion_sink {
-    struct promise_type {
+    struct promise_type : coroutine_frame_alloc {
         completion_sink get_return_object() {
             return completion_sink{coroutine_handle<promise_type>::from_promise(*this)};
         }
@@ -300,7 +301,7 @@ public:
      * @struct promise_type
      * @brief 协程 promise
      */
-    struct promise_type {
+    struct promise_type : coroutine_frame_alloc {
         using value_type = T; ///< 结果类型别名
 
         inner::task_state state_;   ///< 共享状态
@@ -643,7 +644,7 @@ private:
 template <>
 class task<void> {
 public:
-    struct promise_type {
+    struct promise_type : coroutine_frame_alloc {
         using value_type = void; ///< 结果类型别名
 
         inner::task_state state_;   ///< 共享状态

@@ -905,7 +905,7 @@ ssize_t ssl_context::dtls13_connection::read(void* buffer, const size_t size) {
         }
     }
     const size_t count = read_buffer_.size() < size ? read_buffer_.size() : size;
-    std::memcpy(buffer, read_buffer_.data(), count);
+    memory_copy(buffer, read_buffer_.data(), count);
     read_buffer_.erase(read_buffer_.begin(), read_buffer_.begin() + static_cast<byte_vector::difference_type>(count));
     return static_cast<ssize_t>(count);
 }
@@ -1269,7 +1269,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
         if (type != handshake_server_hello) {
             return fail("expected DTLS 1.3 ServerHello");
         }
-        if (body.size() >= 34 && std::memcmp(body.data() + 2, hello_retry_random, 32) == 0) {
+        if (body.size() >= 34 && memory_compare(body.data() + 2, hello_retry_random, 32) == 0) {
             if (hrr_received_) {
                 return fail("unexpected second HelloRetryRequest");
             }
@@ -1996,7 +1996,7 @@ bool ssl_context::dtls13_connection::apply_psk_binder(byte_vector& hello) {
             tls_hkdf_expand_label(hash, psk_.view(), "finished", const_byte_view(), hash_length);
     const byte_vector partial = tls_hash_digest(hash, const_byte_view(hello.data(), psk_binder_offset_));
     const byte_vector binder = tls_hmac(hash, finished_key.view(), partial.view());
-    std::memcpy(hello.data() + psk_binder_offset_ + 3, binder.data(), hash_length);
+    memory_copy(hello.data() + psk_binder_offset_ + 3, binder.data(), hash_length);
     return true;
 }
 
