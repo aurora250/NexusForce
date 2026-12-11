@@ -33,19 +33,31 @@ enum class asn1_class : uint8_t {
  * @brief 单字节 DER 标签
  */
 enum class asn1_tag : uint8_t {
-    boolean = 0x01,          ///< BOOLEAN
-    integer = 0x02,          ///< INTEGER
-    bit_string = 0x03,       ///< BIT STRING
-    octet_string = 0x04,     ///< OCTET STRING
-    null_value = 0x05,       ///< NULL
-    oid = 0x06,              ///< OBJECT IDENTIFIER
-    utf8_string = 0x0C,      ///< UTF8String
-    printable_string = 0x13, ///< PrintableString
-    ia5_string = 0x16,       ///< IA5String
-    utc_time = 0x17,         ///< UTCTime
-    generalized_time = 0x18, ///< GeneralizedTime
-    sequence = 0x30,         ///< SEQUENCE
-    set = 0x31               ///< SET
+    boolean = 0x01,           ///< BOOLEAN
+    integer = 0x02,           ///< INTEGER
+    bit_string = 0x03,        ///< BIT STRING
+    octet_string = 0x04,      ///< OCTET STRING
+    null_value = 0x05,        ///< NULL
+    oid = 0x06,               ///< OBJECT IDENTIFIER
+    object_descriptor = 0x07, ///< ObjectDescriptor
+    real = 0x09,              ///< REAL
+    enumerated = 0x0A,        ///< ENUMERATED
+    utf8_string = 0x0C,       ///< UTF8String
+    relative_oid = 0x0D,      ///< RELATIVE-OID
+    numeric_string = 0x12,    ///< NumericString
+    printable_string = 0x13,  ///< PrintableString
+    t61_string = 0x14,        ///< TeletexString
+    videotex_string = 0x15,   ///< VideotexString
+    ia5_string = 0x16,        ///< IA5String
+    utc_time = 0x17,          ///< UTCTime
+    generalized_time = 0x18,  ///< GeneralizedTime
+    graphic_string = 0x19,    ///< GraphicString
+    visible_string = 0x1A,    ///< VisibleString
+    general_string = 0x1B,    ///< GeneralString
+    universal_string = 0x1C,  ///< UniversalString
+    bmp_string = 0x1E,        ///< BMPString
+    sequence = 0x30,          ///< SEQUENCE
+    set = 0x31                ///< SET
 };
 
 /**

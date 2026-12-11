@@ -1,26 +1,16 @@
 #include <NeForce/core/crypto/ecc.hpp>
-#include <NeForce/core/crypto/asn1.hpp>
-#include <NeForce/core/crypto/digest.hpp>
-#include <NeForce/core/hash/sha256.hpp>
-#include <NeForce/core/hash/sha384.hpp>
-#include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
+#include "ct_arith.hpp"
+#include "crypto_internal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    bigint hex_to_bigint(const char* hex) {
-        byte_vector bytes;
-        size_t length = 0;
-        while (hex[length] != '\0') {
-            ++length;
+    bigint hex_to_bigint(const string_view hex) {
+        const optional<byte_vector> bytes = from_hex(hex);
+        if (!bytes) {
+            return bigint();
         }
-        for (size_t i = 0; i + 1 < length; i += 2) {
-            auto digit = [](const char c) -> byte_t {
-                return static_cast<byte_t>(c <= '9' ? c - '0' : (c | 32) - 'a' + 10);
-            };
-            bytes.push_back(static_cast<byte_t>((digit(hex[i]) << 4) | digit(hex[i + 1])));
-        }
-        return bigint::from_bytes(bytes.view());
+        return bigint::from_bytes(bytes->view());
     }
 
     struct curve_params {
@@ -72,10 +62,11 @@ namespace {
         return cp;
     }
 
-    const curve_params& params_for(const ec_curve curve) {
-        static const curve_params p256 = make_p256();
-        static const curve_params p384 = make_p384();
-        static const curve_params p521 = make_p521();
+    const curve_params p256 = make_p256();
+    const curve_params p384 = make_p384();
+    const curve_params p521 = make_p521();
+
+    const curve_params& params_for(const ec_curve curve) noexcept {
         switch (curve) {
             case ec_curve::secp384r1:
                 return p384;
@@ -86,103 +77,117 @@ namespace {
         }
     }
 
-    bigint field_neg(const bigint& value, const bigint& p) { return p.mod_sub(value, p); }
+    constexpr size_t ct_limbs = inner::ct_max_limbs;
 
-    struct jacobian_point {
-        bigint x;
-        bigint y;
-        bigint z;
-    };
+    inner::ct_curve_context make_ct_curve(const curve_params& cp) {
+        inner::ct_curve_context context{};
+        const size_t field_count = (cp.p.bit_length() + 31) / 32;
+        const size_t order_count = (cp.n.bit_length() + 31) / 32;
+        context.field_bytes = cp.field_bytes;
+        context.order_bytes = (cp.n.bit_length() + 7) / 8;
+        const byte_vector field_bytes = cp.p.to_bytes(cp.field_bytes);
+        const byte_vector order_bytes = cp.n.to_bytes(context.order_bytes);
+        uint32_t field_modulus[ct_limbs] = {};
+        uint32_t order_modulus[ct_limbs] = {};
+        inner::ct_from_bytes(field_modulus, field_count, field_bytes.data(), field_bytes.size());
+        inner::ct_from_bytes(order_modulus, order_count, order_bytes.data(), order_bytes.size());
+        inner::ct_mont_init(context.field, field_modulus, field_count, cp.p.bit_length());
+        inner::ct_mont_init(context.order, order_modulus, order_count, cp.n.bit_length());
 
-    jacobian_point point_from_affine(const bigint& x, const bigint& y) { return {x, y, bigint(1)}; }
-
-    bool is_infinity(const jacobian_point& point) { return point.z.is_zero(); }
-
-    jacobian_point point_double(const jacobian_point& point, const bigint& p) {
-        if (is_infinity(point)) {
-            return point;
-        }
-        const bigint delta = point.z.mod_mul(point.z, p);
-        const bigint gamma = point.y.mod_mul(point.y, p);
-        const bigint beta = point.x.mod_mul(gamma, p);
-        const bigint alpha = point.x.mod_sub(delta, p).mod_mul(point.x.mod_add(delta, p), p);
-        const bigint alpha3 = alpha.mod_add(alpha.mod_add(alpha, p), p);
-        const bigint beta4 = beta.mod_add(beta, p).mod_add(beta.mod_add(beta, p), p);
-        const bigint beta8 = beta4.mod_add(beta4, p);
-        const bigint x3 = alpha3.mod_mul(alpha3, p).mod_sub(beta8, p);
-        const bigint z3 =
-                point.y.mod_add(point.z, p).mod_mul(point.y.mod_add(point.z, p), p).mod_sub(gamma, p).mod_sub(delta, p);
-        const bigint gamma2 = gamma.mod_mul(gamma, p);
-        const bigint gamma8 = gamma2.mod_add(gamma2, p)
-                                      .mod_add(gamma2.mod_add(gamma2, p), p)
-                                      .mod_add(gamma2.mod_add(gamma2, p), p)
-                                      .mod_add(gamma2.mod_add(gamma2, p), p);
-        const bigint y3 = alpha3.mod_mul(beta4.mod_sub(x3, p), p).mod_sub(gamma8, p);
-        return {x3, y3, z3};
+        uint32_t fixed[ct_limbs] = {};
+        const byte_vector curve_b = cp.b.to_bytes(cp.field_bytes);
+        inner::ct_from_bytes(fixed, field_count, curve_b.data(), curve_b.size());
+        inner::ct_mont_mul(context.curve_b, fixed, context.field.r2, context.field);
+        const byte_vector generator_x = cp.gx.to_bytes(cp.field_bytes);
+        const byte_vector generator_y = cp.gy.to_bytes(cp.field_bytes);
+        uint32_t x[ct_limbs] = {};
+        uint32_t y[ct_limbs] = {};
+        inner::ct_from_bytes(x, field_count, generator_x.data(), generator_x.size());
+        inner::ct_from_bytes(y, field_count, generator_y.data(), generator_y.size());
+        inner::ct_point_from_affine(context.generator, x, y, context.field);
+        return context;
     }
 
-    jacobian_point point_add(const jacobian_point& lhs, const jacobian_point& rhs, const bigint& p) {
-        if (is_infinity(lhs)) {
-            return rhs;
+    inner::ct_curve_context ct_params_for(const ec_curve curve) {
+        const inner::ct_curve_context p256 = make_ct_curve(params_for(ec_curve::secp256r1));
+        const inner::ct_curve_context p384 = make_ct_curve(params_for(ec_curve::secp384r1));
+        const inner::ct_curve_context p521 = make_ct_curve(params_for(ec_curve::secp521r1));
+
+        switch (curve) {
+            case ec_curve::secp384r1:
+                return p384;
+            case ec_curve::secp521r1:
+                return p521;
+            default:
+                return p256;
         }
-        if (is_infinity(rhs)) {
-            return lhs;
-        }
-        const bigint z1z1 = lhs.z.mod_mul(lhs.z, p);
-        const bigint z2z2 = rhs.z.mod_mul(rhs.z, p);
-        const bigint u1 = lhs.x.mod_mul(z2z2, p);
-        const bigint u2 = rhs.x.mod_mul(z1z1, p);
-        const bigint s1 = lhs.y.mod_mul(rhs.z, p).mod_mul(z2z2, p);
-        const bigint s2 = rhs.y.mod_mul(lhs.z, p).mod_mul(z1z1, p);
-        const bigint h = u2.mod_sub(u1, p);
-        const bigint r = s2.mod_sub(s1, p);
-        if (h.is_zero()) {
-            if (r.is_zero()) {
-                return point_double(lhs, p);
-            }
-            return {bigint(0), bigint(0), bigint(0)};
-        }
-        const bigint hh = h.mod_mul(h, p);
-        const bigint hhh = h.mod_mul(hh, p);
-        const bigint v = u1.mod_mul(hh, p);
-        const bigint x3 = r.mod_mul(r, p).mod_sub(hhh, p).mod_sub(v.mod_add(v, p), p);
-        const bigint y3 = r.mod_mul(v.mod_sub(x3, p), p).mod_sub(s1.mod_mul(hhh, p), p);
-        const bigint z3 = lhs.z.mod_mul(rhs.z, p).mod_mul(h, p);
-        return {x3, y3, z3};
     }
 
-    jacobian_point point_select(const jacobian_point& lhs, const jacobian_point& rhs, const bool condition) {
-        jacobian_point result{lhs.x, lhs.y, lhs.z};
-        result.x.conditional_assign(rhs.x, condition);
-        result.y.conditional_assign(rhs.y, condition);
-        result.z.conditional_assign(rhs.z, condition);
-        return result;
+    void field_to_fixed(const bigint& value, const inner::ct_curve_context& context, uint32_t* fixed) {
+        const byte_vector bytes = value.to_bytes(context.field_bytes);
+        inner::ct_from_bytes(fixed, context.field.count, bytes.data(), bytes.size());
     }
 
-    jacobian_point scalar_multiply(const bigint& scalar, const jacobian_point& base, const bigint& p,
-                                   const size_t bits) {
-        jacobian_point r0{bigint(0), bigint(0), bigint(0)};
-        jacobian_point r1 = base;
-        for (size_t i = bits; i-- > 0;) {
-            const jacobian_point doubled0 = point_double(r0, p);
-            const jacobian_point doubled1 = point_double(r1, p);
-            const jacobian_point sum = point_add(r0, r1, p);
-            const bool bit = scalar.bit(i);
-            r0 = point_select(doubled0, sum, bit);
-            r1 = point_select(sum, doubled1, bit);
-        }
-        return r0;
+    void scalar_to_fixed(const bigint& value, const inner::ct_curve_context& context, uint32_t* fixed) {
+        const byte_vector bytes = value.to_bytes(context.order_bytes);
+        inner::ct_from_bytes(fixed, context.order.count, bytes.data(), bytes.size());
     }
 
-    bool affine_from_jacobian(const jacobian_point& point, const bigint& p, bigint& x, bigint& y) {
-        if (is_infinity(point)) {
-            return false;
+    void scalar_to_bigint(bigint& value, const uint32_t* fixed, const inner::ct_curve_context& context) {
+        byte_vector bytes(context.order_bytes, 0);
+        inner::ct_to_bytes(bytes.data(), bytes.size(), fixed, context.order.count);
+        value = bigint::from_bytes(bytes.view());
+    }
+
+    void field_to_bigint(bigint& value, const uint32_t* fixed, const inner::ct_curve_context& context) {
+        byte_vector bytes(context.field_bytes, 0);
+        inner::ct_to_bytes(bytes.data(), bytes.size(), fixed, context.field.count);
+        value = bigint::from_bytes(bytes.view());
+    }
+
+    void point_from_public(const bigint& x, const bigint& y, const inner::ct_curve_context& context,
+                           inner::ct_point& point) {
+        uint32_t fixed_x[ct_limbs] = {};
+        uint32_t fixed_y[ct_limbs] = {};
+        field_to_fixed(x, context, fixed_x);
+        field_to_fixed(y, context, fixed_y);
+        inner::ct_point_from_affine(point, fixed_x, fixed_y, context.field);
+    }
+
+    void digest_to_scalar(uint32_t* scalar, const const_byte_view digest, const inner::ct_curve_context& context) {
+        bigint value = bigint::from_bytes(digest);
+        const size_t total = digest.size() * 8;
+        if (total > context.order.bits) {
+            value = value.shr(total - context.order.bits);
         }
-        const bigint z_inverse = point.z.mod_exp(p.sub(bigint(2)), p);
-        const bigint z_inverse2 = z_inverse.mod_mul(z_inverse, p);
-        x = point.x.mod_mul(z_inverse2, p);
-        y = point.y.mod_mul(z_inverse2.mod_mul(z_inverse, p), p);
-        return true;
+        const byte_vector bytes = value.to_bytes(context.order_bytes);
+        inner::ct_from_bytes(scalar, context.order.count, bytes.data(), bytes.size());
+        inner::ct_reduce_once(scalar, scalar, context.order);
+        inner::ct_reduce_once(scalar, scalar, context.order);
+    }
+
+    void reduce_field_to_scalar(uint32_t* scalar, const uint32_t* field_element,
+                                const inner::ct_curve_context& context) {
+        inner::ct_copy(scalar, field_element, context.order.count);
+        inner::ct_reduce_once(scalar, scalar, context.order);
+        inner::ct_reduce_once(scalar, scalar, context.order);
+    }
+
+    void scalar_multiply(inner::ct_point& result, const uint32_t* scalar, const inner::ct_point& base,
+                         const inner::ct_curve_context& context) {
+        inner::ct_point_scalar_mul(result, scalar, base, context.order.bits, context.field);
+    }
+
+    void scalar_product(uint32_t* result, const uint32_t* lhs, const uint32_t* rhs,
+                        const inner::ct_mont_context& order) {
+        uint32_t converted[ct_limbs] = {};
+        inner::ct_mont_mul(converted, lhs, order.r2, order);
+        inner::ct_mont_mul(result, converted, rhs, order);
+    }
+
+    void affine_from_jacobian(const inner::ct_point& point, const inner::ct_curve_context& context, uint32_t* x,
+                              uint32_t* y) {
+        inner::ct_point_to_affine(x, y, point, context.field);
     }
 
     bool is_on_curve(const bigint& x, const bigint& y, const curve_params& cp) {
@@ -196,81 +201,10 @@ namespace {
         return y2.compare(rhs) == 0;
     }
 
-    bool curve_from_oid(const oid& value, ec_curve& curve) {
-        static const byte_t p256_oid[] = {0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x03, 0x01, 0x07};
-        static const byte_t p384_oid[] = {0x2B, 0x81, 0x04, 0x00, 0x22};
-        static const byte_t p521_oid[] = {0x2B, 0x81, 0x04, 0x00, 0x23};
-        const const_byte_view encoded = value.encoded();
-        auto matches = [&encoded](const byte_t* expected, const size_t length) {
-            if (encoded.size() != length) {
-                return false;
-            }
-            for (size_t i = 0; i < length; ++i) {
-                if (encoded[i] != expected[i]) {
-                    return false;
-                }
-            }
-            return true;
-        };
-        if (matches(p256_oid, sizeof(p256_oid))) {
-            curve = ec_curve::secp256r1;
-            return true;
-        }
-        if (matches(p384_oid, sizeof(p384_oid))) {
-            curve = ec_curve::secp384r1;
-            return true;
-        }
-        if (matches(p521_oid, sizeof(p521_oid))) {
-            curve = ec_curve::secp521r1;
-            return true;
-        }
-        return false;
-    }
-
-    bool next_tlv(const_byte_view data, size_t& offset, byte_t& tag, const_byte_view& content) {
-        if (offset >= data.size()) {
-            return false;
-        }
-        tag = data[offset++];
-        if (offset >= data.size()) {
-            return false;
-        }
-        const byte_t first = data[offset++];
-        size_t length = 0;
-        if (first < 0x80) {
-            length = first;
-        } else {
-            const size_t count = first & 0x7F;
-            if (count == 0 || count > 4 || offset + count > data.size()) {
-                return false;
-            }
-            for (size_t i = 0; i < count; ++i) {
-                length = (length << 8) | data[offset++];
-            }
-        }
-        if (offset + length > data.size()) {
-            return false;
-        }
-        content = const_byte_view(data.data() + offset, length);
-        offset += length;
-        return true;
-    }
-
-    byte_vector hash_bytes(const digest_algorithm algorithm, const_byte_view data) {
-        switch (algorithm) {
-            case digest_algorithm::sha384:
-                return SHA384::hash(data);
-            case digest_algorithm::sha512:
-                return SHA512::hash(data);
-            default:
-                return SHA256::hash(data);
-        }
-    }
-
     byte_vector hmac_bytes(const digest_algorithm algorithm, const_byte_view key, const_byte_view data) {
         const size_t block_size = algorithm == digest_algorithm::sha256 ? 64 : 128;
         byte_vector normalized =
-                key.size() > block_size ? hash_bytes(algorithm, key) : byte_vector(key.data(), key.size());
+                key.size() > block_size ? inner::hash_digest(algorithm, key) : byte_vector(key.data(), key.size());
         normalized.resize(block_size, 0);
         byte_vector inner;
         inner.reserve(block_size + data.size());
@@ -280,7 +214,7 @@ namespace {
         for (size_t i = 0; i < data.size(); ++i) {
             inner.push_back(data[i]);
         }
-        const byte_vector inner_hash = hash_bytes(algorithm, inner.view());
+        const byte_vector inner_hash = inner::hash_digest(algorithm, inner.view());
         byte_vector outer;
         outer.reserve(block_size + inner_hash.size());
         for (const byte_t byte: normalized) {
@@ -289,13 +223,7 @@ namespace {
         for (const byte_t byte: inner_hash) {
             outer.push_back(byte);
         }
-        return hash_bytes(algorithm, outer.view());
-    }
-
-    void append_bytes(byte_vector& target, const_byte_view data) {
-        for (size_t i = 0; i < data.size(); ++i) {
-            target.push_back(data[i]);
-        }
+        return inner::hash_digest(algorithm, outer.view());
     }
 
     bigint bits_to_int(const_byte_view data, const size_t bits) {
@@ -331,15 +259,15 @@ namespace {
             const byte_vector z_bytes = z.to_bytes(rlen_, true);
             byte_vector seed = v_;
             seed.push_back(0x00);
-            append_bytes(seed, const_byte_view(x.data(), x.size()));
-            append_bytes(seed, const_byte_view(z_bytes.data(), z_bytes.size()));
+            inner::append_bytes(seed, const_byte_view(x.data(), x.size()));
+            inner::append_bytes(seed, const_byte_view(z_bytes.data(), z_bytes.size()));
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
             seed = v_;
             seed.push_back(0x01);
-            append_bytes(seed, const_byte_view(x.data(), x.size()));
-            append_bytes(seed, const_byte_view(z_bytes.data(), z_bytes.size()));
+            inner::append_bytes(seed, const_byte_view(x.data(), x.size()));
+            inner::append_bytes(seed, const_byte_view(z_bytes.data(), z_bytes.size()));
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
@@ -351,7 +279,7 @@ namespace {
                 while (candidate.size() < rlen_) {
                     v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                                     const_byte_view(v_.data(), v_.size()));
-                    append_bytes(candidate, const_byte_view(v_.data(), v_.size()));
+                    inner::append_bytes(candidate, const_byte_view(v_.data(), v_.size()));
                 }
                 const bigint value = bits_to_int(const_byte_view(candidate.data(), rlen_), cp_.n.bit_length());
                 if (!value.is_zero() && value.compare(cp_.n) < 0) {
@@ -385,38 +313,21 @@ namespace {
         if (!value) {
             return none;
         }
-        auto curve = ec_curve::secp256r1;
-        if (!curve_from_oid(*value, curve)) {
-            return none;
-        }
-        return curve;
+        return inner::curve_from_oid(value->encoded());
     }
 
     optional<ec_curve> curve_from_sec1_parameters(const_byte_view remaining) {
-        size_t offset = 0;
-        byte_t tag = 0;
-        const_byte_view content;
-        if (!next_tlv(remaining, offset, tag, content)) {
+        der_reader reader(remaining);
+        asn1_element parameters;
+        if (!reader.next(parameters) || parameters.tag_class != asn1_class::context || parameters.tag_number != 0 ||
+            !reader.enter(parameters)) {
             return none;
         }
-        if (tag != 0xA0) {
+        asn1_element curve_oid;
+        if (!reader.next(curve_oid) || curve_oid.tag != asn1_tag::oid) {
             return none;
         }
-        size_t inner_offset = 0;
-        byte_t inner_tag = 0;
-        const_byte_view oid_value;
-        if (!next_tlv(content, inner_offset, inner_tag, oid_value) || inner_tag != 0x06) {
-            return none;
-        }
-        const optional<oid> value = oid::parse(oid_value);
-        if (!value) {
-            return none;
-        }
-        auto curve = ec_curve::secp256r1;
-        if (!curve_from_oid(*value, curve)) {
-            return none;
-        }
-        return curve;
+        return parse_curve_oid(curve_oid);
     }
 
     struct private_material {
@@ -431,7 +342,8 @@ namespace {
             return none;
         }
         asn1_element version;
-        if (!reader.next(version) || version.tag != asn1_tag::integer || version.value.size() != 1) {
+        if (!reader.next(version) || version.tag != asn1_tag::integer || version.value.size() != 1 ||
+            version.value[0] != 1) {
             return none;
         }
         asn1_element key;
@@ -470,17 +382,7 @@ namespace {
         if (!reader.next(algorithm_oid) || algorithm_oid.tag != asn1_tag::oid) {
             return none;
         }
-        static const byte_t ec_public_key_oid[] = {0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x02, 0x01};
-        bool is_ec = algorithm_oid.value.size() == sizeof(ec_public_key_oid);
-        if (is_ec) {
-            for (size_t i = 0; i < sizeof(ec_public_key_oid); ++i) {
-                if (algorithm_oid.value[i] != ec_public_key_oid[i]) {
-                    is_ec = false;
-                    break;
-                }
-            }
-        }
-        if (!is_ec) {
+        if (!inner::view_equals(algorithm_oid.value, inner::OID_EC_PUBLIC_KEY, sizeof(inner::OID_EC_PUBLIC_KEY))) {
             return none;
         }
         asn1_element curve_element;
@@ -513,10 +415,11 @@ namespace {
             return sequence_kind::sec1;
         }
         asn1_element first;
-        if (!reader.next(first)) {
+        asn1_element second;
+        if (!reader.next(first) || !reader.next(second)) {
             return sequence_kind::sec1;
         }
-        return first.tag == asn1_tag::sequence ? sequence_kind::pkcs8 : sequence_kind::sec1;
+        return second.tag == asn1_tag::sequence ? sequence_kind::pkcs8 : sequence_kind::sec1;
     }
 } // namespace
 
@@ -547,7 +450,7 @@ optional<ec_public_key> ec_public_key::parse(const ec_curve curve, const_byte_vi
         const bigint three_x = x.mod_add(x.mod_add(x, cp.p), cp.p);
         const bigint rhs = x3.mod_sub(three_x, cp.p).mod_add(cp.b, cp.p);
         const bigint exponent = cp.p.add(bigint(1)).shr(2);
-        bigint y = rhs.mod_exp(exponent, cp.p);
+        bigint y = rhs.mod_exp_public(exponent, cp.p);
         if (y.mod_mul(y, cp.p).compare(rhs) != 0) {
             return none;
         }
@@ -579,12 +482,8 @@ byte_vector ec_public_key::encode() const {
     result.push_back(0x04);
     const byte_vector x = x_.to_bytes(cp.field_bytes);
     const byte_vector y = y_.to_bytes(cp.field_bytes);
-    for (const byte_t byte: x) {
-        result.push_back(byte);
-    }
-    for (const byte_t byte: y) {
-        result.push_back(byte);
-    }
+    inner::append_bytes(result, x.view());
+    inner::append_bytes(result, y.view());
     return result;
 }
 
@@ -597,25 +496,49 @@ bool ec_public_key::verify(const_byte_view digest, const ecdsa_signature& signat
         signature.s.compare(cp.n) >= 0) {
         return false;
     }
-    const bigint e = bits_to_int(digest, cp.n.bit_length()).mod(cp.n);
-    const bigint w = signature.s.mod_exp(cp.n.sub(bigint(2)), cp.n);
-    const bigint u1 = e.mod_mul(w, cp.n);
-    const bigint u2 = signature.r.mod_mul(w, cp.n);
-    const jacobian_point base = point_from_affine(cp.gx, cp.gy);
-    const jacobian_point public_point = point_from_affine(x_, y_);
-    const size_t bits = cp.n.bit_length();
-    const jacobian_point p1 = scalar_multiply(u1, base, cp.p, bits);
-    const jacobian_point p2 = scalar_multiply(u2, public_point, cp.p, bits);
-    const jacobian_point sum = point_add(p1, p2, cp.p);
-    bigint x;
-    bigint y;
-    if (!affine_from_jacobian(sum, cp.p, x, y)) {
-        return false;
-    }
-    return x.mod(cp.n).compare(signature.r) == 0;
+    const inner::ct_curve_context& context = ct_params_for(curve_);
+    uint32_t e[ct_limbs] = {};
+    uint32_t r[ct_limbs] = {};
+    uint32_t s[ct_limbs] = {};
+    digest_to_scalar(e, digest, context);
+    scalar_to_fixed(signature.r, context, r);
+    scalar_to_fixed(signature.s, context, s);
+    uint32_t w[ct_limbs] = {};
+    inner::ct_mod_inverse_prime(w, s, context.order);
+    uint32_t u1[ct_limbs] = {};
+    uint32_t u2[ct_limbs] = {};
+    scalar_product(u1, e, w, context.order);
+    scalar_product(u2, r, w, context.order);
+    inner::ct_point public_point;
+    point_from_public(x_, y_, context, public_point);
+    inner::ct_point p1;
+    inner::ct_point p2;
+    inner::ct_point sum;
+    scalar_multiply(p1, u1, context.generator, context);
+    scalar_multiply(p2, u2, public_point, context);
+    inner::ct_point_add_complete(sum, p1, p2, context.field);
+    uint32_t x[ct_limbs] = {};
+    uint32_t y[ct_limbs] = {};
+    affine_from_jacobian(sum, context, x, y);
+    uint32_t reduced[ct_limbs] = {};
+    reduce_field_to_scalar(reduced, x, context);
+    return inner::ct_compare(reduced, r, context.order.count) == 0;
 }
 
 ec_private_key::ec_private_key() noexcept = default;
+
+ec_private_key::~ec_private_key() {
+    scalar_.clear();
+    valid_ = false;
+}
+
+ec_private_key::ec_private_key(const ec_private_key& other) = default;
+
+ec_private_key& ec_private_key::operator=(const ec_private_key& other) = default;
+
+ec_private_key::ec_private_key(ec_private_key&& other) noexcept = default;
+
+ec_private_key& ec_private_key::operator=(ec_private_key&& other) noexcept = default;
 
 optional<ec_private_key> ec_private_key::parse(const_byte_view der) {
     if (der.empty()) {
@@ -669,51 +592,78 @@ ec_private_key ec_private_key::generate(const ec_curve curve) {
     }
 }
 
-bool ec_private_key::is_valid() const noexcept { return valid_; }
+bool ec_private_key::is_valid() const noexcept {
+    if (!valid_ || scalar_.is_zero()) {
+        return false;
+    }
+    return scalar_.compare(params_for(curve_).n) < 0;
+}
 
 ec_curve ec_private_key::curve() const noexcept { return curve_; }
 
 ec_public_key ec_private_key::public_key() const {
-    const curve_params& cp = params_for(curve_);
-    const jacobian_point base = point_from_affine(cp.gx, cp.gy);
-    const jacobian_point point = scalar_multiply(scalar_, base, cp.p, cp.n.bit_length());
-    bigint x;
-    bigint y;
-    affine_from_jacobian(point, cp.p, x, y);
+    if (!is_valid()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("EC private key is invalid"));
+    }
+    const inner::ct_curve_context& context = ct_params_for(curve_);
+    uint32_t d[ct_limbs] = {};
+    scalar_to_fixed(scalar_, context, d);
+    inner::ct_point point;
+    scalar_multiply(point, d, context.generator, context);
+    uint32_t x[ct_limbs] = {};
+    uint32_t y[ct_limbs] = {};
+    affine_from_jacobian(point, context, x, y);
     ec_public_key result;
+    field_to_bigint(result.x_, x, context);
+    field_to_bigint(result.y_, y, context);
     result.curve_ = curve_;
-    result.x_ = x;
-    result.y_ = y;
     result.valid_ = true;
     return result;
 }
 
 ecdsa_signature ec_private_key::sign(const_byte_view digest) const {
+    if (!is_valid()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("EC private key is invalid"));
+    }
     const curve_params& cp = params_for(curve_);
-    const bigint e = bits_to_int(digest, cp.n.bit_length()).mod(cp.n);
+    const inner::ct_curve_context& context = ct_params_for(curve_);
+    uint32_t e[ct_limbs] = {};
+    uint32_t d[ct_limbs] = {};
+    digest_to_scalar(e, digest, context);
+    scalar_to_fixed(scalar_, context, d);
     rfc6979_generator generator(cp, scalar_, digest);
-    const jacobian_point base = point_from_affine(cp.gx, cp.gy);
     while (true) {
         const bigint k = generator.next();
-        const jacobian_point point = scalar_multiply(k, base, cp.p, cp.n.bit_length());
-        bigint x;
-        bigint y;
-        if (!affine_from_jacobian(point, cp.p, x, y)) {
+        uint32_t k_fixed[ct_limbs] = {};
+        scalar_to_fixed(k, context, k_fixed);
+        inner::ct_point point;
+        scalar_multiply(point, k_fixed, context.generator, context);
+        uint32_t x[ct_limbs] = {};
+        uint32_t y[ct_limbs] = {};
+        affine_from_jacobian(point, context, x, y);
+        uint32_t r[ct_limbs] = {};
+        reduce_field_to_scalar(r, x, context);
+        if (inner::ct_nonzero(r, context.order.count) == 0) {
             generator.reject();
             continue;
         }
-        const bigint r = x.mod(cp.n);
-        if (r.is_zero()) {
+        uint32_t k_inverse[ct_limbs] = {};
+        inner::ct_mod_inverse_prime(k_inverse, k_fixed, context.order);
+        uint32_t product[ct_limbs] = {};
+        uint32_t rd[ct_limbs] = {};
+        scalar_product(rd, r, d, context.order);
+        uint32_t sum[ct_limbs] = {};
+        inner::ct_mod_add(sum, e, rd, context.order);
+        uint32_t s[ct_limbs] = {};
+        scalar_product(s, k_inverse, sum, context.order);
+        if (inner::ct_nonzero(s, context.order.count) == 0) {
             generator.reject();
             continue;
         }
-        const bigint k_inverse = k.mod_exp(cp.n.sub(bigint(2)), cp.n);
-        const bigint s = k_inverse.mod_mul(e.mod_add(r.mod_mul(scalar_, cp.n), cp.n), cp.n);
-        if (s.is_zero()) {
-            generator.reject();
-            continue;
-        }
-        return {r, s};
+        ecdsa_signature signature;
+        scalar_to_bigint(signature.r, r, context);
+        scalar_to_bigint(signature.s, s, context);
+        return signature;
     }
 }
 
@@ -731,15 +681,19 @@ byte_vector ec_private_key::exchange(const ec_public_key& peer) const {
     if (!valid_ || !peer.valid_ || peer.curve_ != curve_) {
         NEFORCE_THROW_EXCEPTION(value_exception("ECDH curve mismatch or invalid key"));
     }
-    const curve_params& cp = params_for(curve_);
-    const jacobian_point peer_point = point_from_affine(peer.x_, peer.y_);
-    const jacobian_point point = scalar_multiply(scalar_, peer_point, cp.p, cp.n.bit_length());
-    bigint x;
-    bigint y;
-    if (!affine_from_jacobian(point, cp.p, x, y)) {
-        NEFORCE_THROW_EXCEPTION(value_exception("ECDH shared secret is the point at infinity"));
-    }
-    return x.to_bytes(cp.field_bytes);
+    const inner::ct_curve_context& context = ct_params_for(curve_);
+    uint32_t d[ct_limbs] = {};
+    scalar_to_fixed(scalar_, context, d);
+    inner::ct_point peer_point;
+    point_from_public(peer.x_, peer.y_, context, peer_point);
+    inner::ct_point point;
+    scalar_multiply(point, d, peer_point, context);
+    uint32_t x[ct_limbs] = {};
+    uint32_t y[ct_limbs] = {};
+    affine_from_jacobian(point, context, x, y);
+    byte_vector result(context.field_bytes, 0);
+    inner::ct_to_bytes(result.data(), result.size(), x, context.field.count);
+    return result;
 }
 
 NEFORCE_END_NAMESPACE__

@@ -176,7 +176,10 @@ struct NEFORCE_API AES256 {
      * @param tag 输出认证标签缓冲区
      * @param tag_len 标签长度（通常为12、13、14、15、16字节）
      * @return 加密后的密文（长度与明文相同）
-     * @throws value_exception 参数无效时抛出
+     * @throws value_exception 参数无效、明文超过 2^36-32 字节时抛出
+     *
+     * 本接口按 one-shot 语义设计，每次调用视为独立的一次认证加密，
+     * 同一密钥需要重复使用时必须改用 AES256_gcm_context，该类型会累计调用次数并拒绝超过上限的请求。
      */
     static byte_vector encrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad,
                                    byte_t* tag, size_t tag_len);
@@ -190,10 +193,89 @@ struct NEFORCE_API AES256 {
      * @param tag 待验证的认证标签
      * @param tag_len 标签长度
      * @return 解密后的明文
-     * @throws value_exception 解密失败或标签验证失败时抛出
+     * @throws value_exception 解密失败、密文超过 2^36-32 字节或标签验证失败时抛出
+     * @note 标签验证失败时已解密的明文会被清零
      */
     static byte_vector decrypt_gcm(const_byte_view data, const_byte_view key, const_byte_view iv, const_byte_view aad,
                                    const_byte_view tag, size_t tag_len);
+};
+
+
+/**
+ * @class AES256_gcm_context
+ * @brief 有状态的 AES-256-GCM 上下文
+ *
+ * 持有密钥与 IV，并累计认证加密/解密调用次数。
+ *
+ * @note 当同一密钥需要重复使用时，应使用本类而不是无状态的 AES256 静态接口
+ */
+class NEFORCE_API AES256_gcm_context {
+public:
+    /**
+     * @brief 获取默认最大调用次数
+     * @return 2^32（SP 800-38D §8.3）
+     */
+    NEFORCE_NODISCARD static uint64_t default_max_invocations() noexcept;
+
+    /**
+     * @brief 构造上下文
+     * @param key 32 字节密钥
+     * @param iv 非空初始化向量
+     * @param max_invocations 本上下文允许的最大调用次数，必须大于 0
+     * @throws value_exception 密钥长度不是 32 字节、IV 为空或最大次数为 0 时抛出
+     */
+    AES256_gcm_context(const_byte_view key, const_byte_view iv, uint64_t max_invocations = default_max_invocations());
+
+    /**
+     * @brief 析构函数，清零内部密钥副本
+     */
+    ~AES256_gcm_context();
+
+    AES256_gcm_context(const AES256_gcm_context&) = delete;
+    AES256_gcm_context& operator=(const AES256_gcm_context&) = delete;
+
+    AES256_gcm_context(AES256_gcm_context&& other) noexcept;
+    AES256_gcm_context& operator=(AES256_gcm_context&& other) noexcept;
+
+    /**
+     * @brief 获取已消耗调用次数
+     */
+    NEFORCE_NODISCARD uint64_t invocations() const noexcept;
+
+    /**
+     * @brief 获取最大调用次数
+     */
+    NEFORCE_NODISCARD uint64_t max_invocations() const noexcept;
+
+    /**
+     * @brief 加密并生成认证标签
+     * @param data 明文
+     * @param aad 附加认证数据
+     * @param tag 输出标签缓冲区
+     * @param tag_len 标签长度，取值范围 [12, 16]
+     * @return 与明文等长的密文
+     * @throws value_exception 调用次数达到上限或底层参数/长度校验失败时抛出
+     */
+    NEFORCE_NODISCARD byte_vector encrypt(const_byte_view data, const_byte_view aad, byte_t* tag, size_t tag_len);
+
+    /**
+     * @brief 解密并验证认证标签
+     * @param data 密文
+     * @param aad 附加认证数据
+     * @param tag 认证标签
+     * @param tag_len 标签长度
+     * @return 与密文等长的明文
+     * @throws value_exception 调用次数达到上限、参数非法或认证失败时抛出
+     */
+    NEFORCE_NODISCARD byte_vector decrypt(const_byte_view data, const_byte_view aad, const_byte_view tag,
+                                          size_t tag_len);
+
+private:
+    byte_vector key_;
+    byte_vector iv_;
+    uint64_t invocations_{0};
+    uint64_t max_invocations_{0};
+    bool valid_{false};
 };
 
 

@@ -2684,7 +2684,7 @@ public:
      * 将字符串向量中的所有字符串用指定的连接符连接起来。
      */
     NEFORCE_NODISCARD static NEFORCE_CONSTEXPR20 basic_string join(const vector<basic_string>& vec,
-                                                                   const view_type delimiter) {
+                                                                   const view_type delimiter = "") {
         if (vec.empty()) {
             return {};
         }
@@ -2717,7 +2717,7 @@ public:
      * 将字符串视图向量中的所有字符串用指定的连接符连接起来。
      */
     NEFORCE_NODISCARD static NEFORCE_CONSTEXPR20 basic_string join(const vector<view_type>& vec,
-                                                                   const view_type delimiter) {
+                                                                   const view_type delimiter = "") {
         if (vec.empty()) {
             return {};
         }

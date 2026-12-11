@@ -828,3 +828,70 @@ TEST_F(AES256Test, MultipleEncryptDecryptOperationsConsistent) {
     EXPECT_EQ(decrypted1, original);
     EXPECT_EQ(decrypted2, original);
 }
+
+TEST_F(AES256Test, EncryptGcmRejectsOverLimitData) {
+    if (sizeof(size_t) < 8) {
+        GTEST_SKIP() << "the test requires a 64-bit size_t";
+    }
+    const byte_vector key(32, 0x01);
+    const byte_vector iv(12, 0x02);
+    byte_vector tag(16);
+    byte_t dummy = 0;
+    const const_byte_view huge(&dummy, static_cast<size_t>((static_cast<uint64_t>(1) << 36) - 31));
+    EXPECT_THROW(static_cast<void>(
+                         AES256::encrypt_gcm(huge, key.view(), iv.view(), const_byte_view(), tag.data(), tag.size())),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(
+                         AES256::decrypt_gcm(huge, key.view(), iv.view(), const_byte_view(), tag.view, tag.size())),
+                 value_exception);
+}
+
+
+TEST_F(AES256Test, GcmContextRoundTripAndInvocationAccounting) {
+    const byte_vector key(32, 0x11);
+    const byte_vector iv(12, 0x22);
+    AES256_gcm_context context(key.view(), iv.view(), 3);
+    EXPECT_EQ(context.invocations(), 0u);
+    EXPECT_EQ(context.max_invocations(), 3u);
+
+    const byte_vector plaintext{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
+    const byte_vector aad{9, 8, 7};
+    byte_vector tag(16);
+    const byte_vector ciphertext = context.encrypt(plaintext.view(), aad.view(), tag.data(), tag.size());
+    EXPECT_EQ(context.invocations(), 1u);
+    const byte_vector decrypted = context.decrypt(ciphertext.view(), aad.view(), tag.view(), tag.size());
+    EXPECT_EQ(context.invocations(), 2u);
+    EXPECT_EQ(to_hex(decrypted), to_hex(plaintext));
+
+    const byte_vector ciphertext2 = context.encrypt(plaintext.view(), aad.view(), tag.data(), tag.size());
+    EXPECT_EQ(context.invocations(), 3u);
+    EXPECT_THROW(static_cast<void>(context.decrypt(ciphertext2.view(), aad.view(), tag.view(), tag.size())),
+                 value_exception);
+    EXPECT_EQ(context.invocations(), 3u);
+}
+
+TEST_F(AES256Test, GcmContextCountsFailedAuthentication) {
+    const byte_vector key(32, 0x33);
+    const byte_vector iv(12, 0x44);
+    AES256_gcm_context context(key.view(), iv.view(), 1);
+    const byte_vector plaintext{1, 2, 3};
+    const byte_vector aad{4, 5};
+    byte_vector tag(16);
+    const byte_vector ciphertext = context.encrypt(plaintext.view(), aad.view(), tag.data(), tag.size());
+    EXPECT_EQ(context.invocations(), 1u);
+    EXPECT_THROW(static_cast<void>(context.decrypt(ciphertext.view(), aad.view(), tag.view(), tag.size())),
+                 value_exception);
+    EXPECT_EQ(context.invocations(), 1u);
+}
+
+TEST_F(AES256Test, GcmContextRejectsInvalidParameters) {
+    const byte_vector short_key(16, 0x01);
+    const byte_vector key(32, 0x01);
+    const byte_vector empty_iv;
+    const byte_vector iv(12, 0x02);
+    EXPECT_THROW(static_cast<void>(AES256_gcm_context(short_key.view(), iv.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256_gcm_context(key.view(), empty_iv.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256_gcm_context(key.view(), iv.view(), 0)), value_exception);
+    const AES256_gcm_context context(key.view(), iv.view());
+    EXPECT_EQ(context.max_invocations(), AES256_gcm_context::default_max_invocations());
+}

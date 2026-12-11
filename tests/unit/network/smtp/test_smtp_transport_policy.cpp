@@ -569,8 +569,9 @@ TEST(SmtpTransportPolicyDane, ProviderFailureIsTemperror) {
 TEST(SmtpTransportPolicyDane, CheckCertificateOverload) {
     const byte_vector record = tlsa_rdata(3, 0, 1, digest(certificate_der(), false));
     dane_checker checker(shared_resolver(), [record](string_view) { return vector<byte_vector>{record}; });
-    x509_certificate certificate(X509_dup(shared_certificate().cert));
-    ASSERT_TRUE(certificate.is_valid());
-    const dane_policy result = checker.check_certificate("mail.example.com", 25, certificate);
+    const byte_vector der = certificate_der();
+    const optional<x509_cert> certificate = x509_cert::parse(const_byte_view(der.data(), der.size()));
+    ASSERT_TRUE(certificate.has_value());
+    const dane_policy result = checker.check_certificate("mail.example.com", 25, *certificate);
     EXPECT_EQ(result.status, dane_status::valid);
 }

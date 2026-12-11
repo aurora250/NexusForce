@@ -36,10 +36,10 @@ namespace {
         if (c >= '0' && c <= '9') {
             return c - '0' + 52;
         }
-        if (c == '-' || c == '+') {
+        if (c == '-') {
             return 62;
         }
-        if (c == '_' || c == '/') {
+        if (c == '_') {
             return 63;
         }
         return -1;

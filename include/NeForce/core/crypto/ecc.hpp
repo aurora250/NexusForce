@@ -81,6 +81,13 @@ private:
 class NEFORCE_API ec_private_key {
 public:
     ec_private_key() noexcept;
+    ~ec_private_key();
+
+    ec_private_key(const ec_private_key& other);
+    ec_private_key& operator=(const ec_private_key& other);
+
+    ec_private_key(ec_private_key&& other) noexcept;
+    ec_private_key& operator=(ec_private_key&& other) noexcept;
 
     /**
      * @brief 解析 SEC1 ECPrivateKey 或 PKCS#8 PrivateKeyInfo
@@ -104,14 +111,29 @@ public:
      */
     NEFORCE_NODISCARD static ec_private_key generate(ec_curve curve);
 
+    /**
+     * @brief 判断私钥是否有效
+     * @return 标量位于 [1, n-1] 且对象由解析或生成得到时返回 true
+     */
     NEFORCE_NODISCARD bool is_valid() const noexcept;
+
+    /**
+     * @brief 获取 NIST 素数曲线
+     */
     NEFORCE_NODISCARD ec_curve curve() const noexcept;
+
+    /**
+     * @brief 计算对应公钥
+     * @return 公钥
+     * @throws value_exception 私钥无效或标量乘法得到无穷远点时抛出
+     */
     NEFORCE_NODISCARD ec_public_key public_key() const;
 
     /**
      * @brief 计算 ECDSA 签名
      * @param digest 摘要值
      * @return 签名分量
+     * @throws value_exception 私钥无效时抛出
      */
     NEFORCE_NODISCARD ecdsa_signature sign(const_byte_view digest) const;
 

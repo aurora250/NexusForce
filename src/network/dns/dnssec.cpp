@@ -5,6 +5,7 @@
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/digest.hpp>
 #include <NeForce/core/crypto/ecc.hpp>
+#include <NeForce/core/crypto/ed448.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/encoding/base32.hpp>
 #include <NeForce/core/encoding/base64.hpp>
@@ -19,7 +20,6 @@
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/dns/dnssec.hpp>
-#include <openssl/evp.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__
 
@@ -375,14 +375,6 @@ namespace {
         return true;
     }
 
-    struct evp_pkey_deleter {
-        void operator()(::EVP_PKEY* pointer) const noexcept { ::EVP_PKEY_free(pointer); }
-    };
-
-    struct evp_md_ctx_deleter {
-        void operator()(::EVP_MD_CTX* pointer) const noexcept { ::EVP_MD_CTX_free(pointer); }
-    };
-
     bool verify_ed448(const byte_vector& public_key, const byte_vector& signature, const byte_vector& data,
                       string* error) {
         if (public_key.size() != 57) {
@@ -391,19 +383,11 @@ namespace {
         if (signature.size() != 114) {
             return set_error(error, "invalid Ed448 signature length");
         }
-        unique_ptr<::EVP_PKEY, evp_pkey_deleter> pkey(
-                ::EVP_PKEY_new_raw_public_key_ex(nullptr, "ED448", nullptr, public_key.data(), public_key.size()));
-        if (!pkey) {
-            return set_error(error, "failed to import Ed448 public key");
+        ed448_public_key key{};
+        for (size_t i = 0; i < 57; ++i) {
+            key[i] = public_key[i];
         }
-        unique_ptr<::EVP_MD_CTX, evp_md_ctx_deleter> context(::EVP_MD_CTX_new());
-        if (!context) {
-            return set_error(error, "failed to create Ed448 verification context");
-        }
-        if (::EVP_DigestVerifyInit(context.get(), nullptr, nullptr, nullptr, pkey.get()) != 1) {
-            return set_error(error, "failed to initialize Ed448 verification");
-        }
-        if (::EVP_DigestVerify(context.get(), signature.data(), signature.size(), data.data(), data.size()) != 1) {
+        if (!ed448::verify(key, data.view(), signature.view())) {
             return set_error(error, "Ed448 signature verification failed");
         }
         return true;

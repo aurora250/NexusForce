@@ -5,7 +5,6 @@
 #include <NeForce/core/numeric/random/secret.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/socket_base.hpp>
-#include <openssl/ssl.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <winsock2.h>
 #else
@@ -631,11 +630,9 @@ task<result<void>> smtp_socket::async_accept_tls(cancellation_slot slot) {
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    auto* ssl = static_cast<::SSL*>(ssl_.native_handle());
-    if (ssl == nullptr) {
+    if (!ssl_.is_valid()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
-    ::SSL_set_accept_state(ssl);
     ssl_.bind_reactor(*ctx);
     const auto handshake = co_await ssl_.async_handshake(slot);
     if (!handshake) {

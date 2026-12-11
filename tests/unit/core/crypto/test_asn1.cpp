@@ -3,8 +3,6 @@
 using namespace neforce;
 
 namespace {
-    const_byte_view view_of(const byte_vector& data) { return const_byte_view(data.data(), data.size()); }
-
     void expect_bytes(const byte_vector& actual, const byte_t* expected, const size_t size) {
         ASSERT_EQ(actual.size(), size);
         for (size_t i = 0; i < size; ++i) {
@@ -109,9 +107,30 @@ TEST(DerReaderTest, RejectsIndefiniteLength) {
     EXPECT_FALSE(reader.next(element));
 }
 
-TEST(DerReaderTest, RejectsUnknownTag) {
-    const byte_t enumerated[] = {0x0A, 0x01, 0x01};
+TEST(DerReaderTest, ParsesEnumeratedAndStringTags) {
+    const byte_t enumerated[] = {0x0A, 0x01, 0x02};
     der_reader first_reader{const_byte_view(enumerated)};
+    asn1_element element{};
+    ASSERT_TRUE(first_reader.next(element));
+    EXPECT_EQ(element.tag, asn1_tag::enumerated);
+    EXPECT_FALSE(element.constructed);
+    ASSERT_EQ(element.value.size(), 1u);
+    EXPECT_EQ(element.value[0], 0x02);
+
+    const byte_t strings[] = {0x12, 0x02, 0x31, 0x32, 0x14, 0x01, 0x41, 0x1E, 0x02, 0x00, 0x41};
+    der_reader second_reader{const_byte_view(strings)};
+    ASSERT_TRUE(second_reader.next(element));
+    EXPECT_EQ(element.tag, asn1_tag::numeric_string);
+    ASSERT_TRUE(second_reader.next(element));
+    EXPECT_EQ(element.tag, asn1_tag::t61_string);
+    ASSERT_TRUE(second_reader.next(element));
+    EXPECT_EQ(element.tag, asn1_tag::bmp_string);
+    EXPECT_TRUE(second_reader.empty());
+}
+
+TEST(DerReaderTest, RejectsUnknownTag) {
+    const byte_t end_of_content[] = {0x00, 0x00};
+    der_reader first_reader{const_byte_view(end_of_content)};
     asn1_element element{};
     EXPECT_FALSE(first_reader.next(element));
 
@@ -120,24 +139,19 @@ TEST(DerReaderTest, RejectsUnknownTag) {
     EXPECT_FALSE(second_reader.next(element));
 }
 
-TEST(DerReaderTest, HonorsConstructedBit) {
+TEST(DerReaderTest, EnforcesDerConstructedBit) {
     const byte_t constructed_integer[] = {0x22, 0x00};
     der_reader first_reader{const_byte_view(constructed_integer)};
     asn1_element element{};
-    ASSERT_TRUE(first_reader.next(element));
-    EXPECT_EQ(element.tag, asn1_tag::integer);
-    EXPECT_TRUE(element.constructed);
-    EXPECT_EQ(element.tag_class, asn1_class::universal);
-    EXPECT_EQ(element.tag_number, 0x02);
-    EXPECT_TRUE(first_reader.enter(element));
-    EXPECT_TRUE(first_reader.leave());
+    EXPECT_FALSE(first_reader.next(element));
 
     const byte_t primitive_sequence[] = {0x10, 0x00};
     der_reader second_reader{const_byte_view(primitive_sequence)};
-    ASSERT_TRUE(second_reader.next(element));
-    EXPECT_EQ(element.tag, asn1_tag::sequence);
-    EXPECT_FALSE(element.constructed);
-    EXPECT_FALSE(second_reader.enter(element));
+    EXPECT_FALSE(second_reader.next(element));
+
+    const byte_t primitive_set[] = {0x11, 0x00};
+    der_reader third_reader{const_byte_view(primitive_set)};
+    EXPECT_FALSE(third_reader.next(element));
 }
 
 TEST(DerReaderTest, ReadsContextSpecificTags) {
@@ -253,7 +267,7 @@ TEST(DerRoundTripTest, ContextSpecificSequenceShape) {
 
     expect_bytes(rebuilt, expected, sizeof(expected));
 
-    der_reader reader(view_of(rebuilt));
+    der_reader reader(rebuilt.view());
     asn1_element sequence;
     ASSERT_TRUE(reader.next(sequence));
     ASSERT_TRUE(reader.enter(sequence));
@@ -314,7 +328,7 @@ TEST(DerReaderTest, RejectsTooDeepNesting) {
     }
     const byte_vector encoded = writer.finish();
 
-    der_reader reader(view_of(encoded));
+    der_reader reader(encoded.view());
     asn1_element element{};
     size_t entered = 0;
     while (reader.next(element)) {
@@ -336,7 +350,7 @@ TEST(DerReaderTest, AllowsSixtyFourNestingLevels) {
     }
     const byte_vector encoded = writer.finish();
 
-    der_reader reader(view_of(encoded));
+    der_reader reader(encoded.view());
     asn1_element element{};
     for (size_t i = 0; i < 64; ++i) {
         ASSERT_TRUE(reader.next(element));
@@ -377,14 +391,14 @@ TEST(DerWriterTest, MinimalIntegerEncoding) {
 TEST(DerWriterTest, ShortFormLengthBoundary) {
     byte_vector payload(127, static_cast<byte_t>(0x5A));
     der_writer writer;
-    writer.write_octet_string(view_of(payload));
+    writer.write_octet_string(payload.view());
     const byte_vector encoded = writer.finish();
 
     ASSERT_EQ(encoded.size(), 129u);
     EXPECT_EQ(encoded[0], 0x04);
     EXPECT_EQ(encoded[1], 0x7F);
 
-    der_reader reader(view_of(encoded));
+    der_reader reader(encoded.view());
     asn1_element element{};
     ASSERT_TRUE(reader.next(element));
     EXPECT_EQ(element.header_size, 2u);
@@ -399,7 +413,7 @@ TEST(DerWriterTest, LongFormLengthBoundaries) {
     for (size_t index = 0; index < 3; ++index) {
         byte_vector payload(sizes[index], static_cast<byte_t>(0xA5));
         der_writer writer;
-        writer.write_octet_string(view_of(payload));
+        writer.write_octet_string(payload.view());
         const byte_vector encoded = writer.finish();
 
         ASSERT_EQ(encoded.size(), header_sizes[index] + sizes[index]);
@@ -414,7 +428,7 @@ TEST(DerWriterTest, LongFormLengthBoundaries) {
         }
         EXPECT_EQ(encoded_length, sizes[index]);
 
-        der_reader reader(view_of(encoded));
+        der_reader reader(encoded.view());
         asn1_element element{};
         ASSERT_TRUE(reader.next(element));
         EXPECT_EQ(element.header_size, header_sizes[index]);
@@ -435,7 +449,7 @@ TEST(DerWriterTest, BitStringUnusedBits) {
     EXPECT_EQ(encoded[2], 0x04);
     EXPECT_EQ(encoded[3], 0xDE);
 
-    der_reader reader(view_of(encoded));
+    der_reader reader(encoded.view());
     asn1_element element{};
     ASSERT_TRUE(reader.next(element));
     EXPECT_EQ(element.tag, asn1_tag::bit_string);
@@ -482,7 +496,7 @@ TEST(DerRoundTripTest, RequiredSequenceRoundTrip) {
 
     expect_bytes(encoded, expected, sizeof(expected));
 
-    der_reader reader(view_of(encoded));
+    der_reader reader(encoded.view());
     asn1_element sequence;
     ASSERT_TRUE(reader.next(sequence));
     EXPECT_EQ(sequence.tag, asn1_tag::sequence);
@@ -538,7 +552,7 @@ TEST(DerRoundTripTest, NestedSequenceRoundTrip) {
     writer.end_sequence();
     const byte_vector encoded = writer.finish();
 
-    der_reader reader(view_of(encoded));
+    der_reader reader(encoded.view());
     asn1_element outer;
     ASSERT_TRUE(reader.next(outer));
     ASSERT_TRUE(reader.enter(outer));

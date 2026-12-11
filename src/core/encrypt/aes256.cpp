@@ -9,7 +9,7 @@
 #    undef __NEFORCE_TARGET_APS
 #endif
 #if defined(NEFORCE_SIMD_AES_NI) && defined(NEFORCE_SIMD_PCLMUL) && defined(NEFORCE_SIMD_SSE2)
-#    define __NEFORCE_TARGET_APS NEFORCE_TARGET("aes,pclmul,sse2") NEFORCE_OPTIMIZE("O3")
+#    define __NEFORCE_TARGET_APS NEFORCE_TARGET("aes,pclmul,ssse3,sse2") NEFORCE_OPTIMIZE("O3")
 #else
 #    define __NEFORCE_TARGET_APS NEFORCE_OPTIMIZE("O3")
 #endif
@@ -24,6 +24,9 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    constexpr uint64_t gcm_max_plaintext_bytes = (static_cast<uint64_t>(1) << 36) - 32;
+    constexpr uint64_t gcm_max_blocks = (static_cast<uint64_t>(1) << 32) - 2;
+
     NEFORCE_OPTIMIZE("O3") byte_t AES256_gf_mult(byte_t a, byte_t b) noexcept {
         byte_t result = 0;
         for (int i = 0; i < 8; ++i) {
@@ -1371,6 +1374,10 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
     if (tag_len < 12 || tag_len > 16) {
         NEFORCE_THROW_EXCEPTION(value_exception("GCM tag length must be between 12 and 16 bytes"));
     }
+    if (static_cast<uint64_t>(data.size()) > gcm_max_plaintext_bytes ||
+        (static_cast<uint64_t>(data.size()) + 15) / 16 > gcm_max_blocks) {
+        NEFORCE_THROW_EXCEPTION(value_exception("GCM plaintext exceeds the SP 800-38D length limit"));
+    }
 
     byte_t expanded_key[240];
     AES256_key_expansion(key.data(), expanded_key);
@@ -1473,6 +1480,10 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
     if (tag.size() < tag_len) {
         NEFORCE_THROW_EXCEPTION(value_exception("Tag size mismatch"));
     }
+    if (static_cast<uint64_t>(data.size()) > gcm_max_plaintext_bytes ||
+        (static_cast<uint64_t>(data.size()) + 15) / 16 > gcm_max_blocks) {
+        NEFORCE_THROW_EXCEPTION(value_exception("GCM ciphertext exceeds the SP 800-38D length limit"));
+    }
 
     byte_t expanded_key[240];
     AES256_key_expansion(key.data(), expanded_key);
@@ -1555,10 +1566,92 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
     xor_block(expected_tag, enc_J0);
 
     if (secure_compare(expected_tag, tag.data(), tag_len)) {
+        if (!plaintext.empty()) {
+            memory_zero(plaintext.data(), plaintext.size());
+        }
         NEFORCE_THROW_EXCEPTION(value_exception("GCM authentication failed"));
     }
 
     return plaintext;
+}
+
+uint64_t AES256_gcm_context::default_max_invocations() noexcept { return static_cast<uint64_t>(1) << 32; }
+
+AES256_gcm_context::AES256_gcm_context(const_byte_view key, const_byte_view iv, const uint64_t max_invocations) :
+max_invocations_(max_invocations) {
+    if (key.size() != 32) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-256 requires 32-byte key"));
+    }
+    if (iv.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("GCM IV cannot be empty"));
+    }
+    if (max_invocations == 0) {
+        NEFORCE_THROW_EXCEPTION(value_exception("GCM invocation limit must be greater than zero"));
+    }
+    key_.assign(key.begin(), key.end());
+    iv_.assign(iv.begin(), iv.end());
+    valid_ = true;
+}
+
+AES256_gcm_context::~AES256_gcm_context() {
+    if (!key_.empty()) {
+        memory_zero(key_.data(), key_.size());
+    }
+}
+
+AES256_gcm_context::AES256_gcm_context(AES256_gcm_context&& other) noexcept :
+key_(move(other.key_)),
+iv_(move(other.iv_)),
+invocations_(other.invocations_),
+max_invocations_(other.max_invocations_),
+valid_(other.valid_) {
+    other.invocations_ = 0;
+    other.max_invocations_ = 0;
+    other.valid_ = false;
+}
+
+AES256_gcm_context& AES256_gcm_context::operator=(AES256_gcm_context&& other) noexcept {
+    if (this != &other) {
+        if (!key_.empty()) {
+            memory_zero(key_.data(), key_.size());
+        }
+        key_ = move(other.key_);
+        iv_ = move(other.iv_);
+        invocations_ = other.invocations_;
+        max_invocations_ = other.max_invocations_;
+        valid_ = other.valid_;
+        other.invocations_ = 0;
+        other.max_invocations_ = 0;
+        other.valid_ = false;
+    }
+    return *this;
+}
+
+uint64_t AES256_gcm_context::invocations() const noexcept { return invocations_; }
+
+uint64_t AES256_gcm_context::max_invocations() const noexcept { return max_invocations_; }
+
+byte_vector AES256_gcm_context::encrypt(const_byte_view data, const_byte_view aad, byte_t* tag, const size_t tag_len) {
+    if (!valid_) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-256-GCM context is not initialized"));
+    }
+    if (invocations_ >= max_invocations_) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-256-GCM context invocation limit reached"));
+    }
+    ++invocations_;
+    return AES256::encrypt_gcm(data, key_.view(), iv_.view(), aad, tag, tag_len);
+}
+
+byte_vector AES256_gcm_context::decrypt(const_byte_view data, const_byte_view aad, const_byte_view tag,
+                                        const size_t tag_len) {
+    if (!valid_) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-256-GCM context is not initialized"));
+    }
+    if (invocations_ >= max_invocations_) {
+        NEFORCE_THROW_EXCEPTION(value_exception("AES-256-GCM context invocation limit reached"));
+    }
+    ++invocations_;
+    return AES256::decrypt_gcm(data, key_.view(), iv_.view(), aad, tag, tag_len);
 }
 
 NEFORCE_END_NAMESPACE__

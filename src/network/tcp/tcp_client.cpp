@@ -2,6 +2,20 @@
 #include <NeForce/network/tcp/tcp_client.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
+namespace {
+    struct session_guard {
+        explicit session_guard(void* value) noexcept :
+        value_(value) {}
+        ~session_guard() { ssl_stream::free_session(value_); }
+        session_guard(const session_guard&) = delete;
+        session_guard& operator=(const session_guard&) = delete;
+
+    private:
+        void* value_;
+    };
+} // namespace
+
+
 void tcp_client_base::ensure_dns() const {
     if (!dns_) {
         dns_ = make_unique<dns::dns_resolver>(dns_config_, *dns_ctx_, dns_use_tcp_);
@@ -568,11 +582,11 @@ bool ssl_client::post_connect() {
         if (session_cache_) {
             previous_session = session_cache_->acquire(hostname, connected_port());
         }
+        session_guard session_holder(previous_session);
 
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
         auto* ssl_sock = static_cast<ssl_socket*>(socket_.get());
         ssl_sock->init_client_ssl(*ssl_ctx_, hostname, previous_session);
-        ssl_stream::free_session(previous_session);
 
         if (verify_peer_) {
             // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)

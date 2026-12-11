@@ -5,7 +5,7 @@
  * @file dnssec.hpp
  * @brief DNSSEC 验证组件
  *
- * 提供 DNSKEY/DS/RRSIG 记录解析、密钥标签计算、DS 摘要校验与 RSA/ECDSA/Ed25519 签名验证，
+ * 提供 DNSKEY/DS/RRSIG 记录解析、密钥标签计算、DS 摘要校验与 RSA/ECDSA/Ed25519/Ed448 签名验证，
  * 并基于可注入的上游查询回调完成从信任锚到目标区域的逐级验证。
  *
  * @section dnssec_standards 对齐的国际标准

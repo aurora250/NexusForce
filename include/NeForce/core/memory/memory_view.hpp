@@ -472,8 +472,8 @@ using const_byte_view = memory_view<const byte_t>;
 
 
 template <typename To, typename From, size_t Extent>
-memory_view<To, Extent> dynamic_view_cast(const memory_view<From, Extent>& view) noexcept {
-    return memory_view<To, Extent>{reinterpret_cast<To*>(view.data()), view.size()};
+memory_view<To, Extent> reinterpret_view_cast(const memory_view<From, Extent>& view) noexcept {
+    return memory_view<To, Extent>{reinterpret_cast<To*>(view.data()), view.size() * sizeof(From) / sizeof(To)};
 }
 
 /** @} */ // MemoryView

@@ -1,10 +1,6 @@
-#include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
-#include <NeForce/core/hash/sha1.hpp>
-#include <NeForce/core/hash/sha256.hpp>
-#include <NeForce/core/hash/sha384.hpp>
-#include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
+#include "crypto_internal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -24,17 +20,6 @@ namespace {
     const byte_t digest_info_prefix_sha512[] = {0x30, 0x51, 0x30, 0x0D, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01,
                                                 0x65, 0x03, 0x04, 0x02, 0x03, 0x05, 0x00, 0x04, 0x40};
 
-    bool constant_time_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
-        if (lhs.size() != rhs.size()) {
-            return false;
-        }
-        volatile uint8_t difference = 0;
-        for (size_t i = 0; i < lhs.size(); ++i) {
-            difference = static_cast<uint8_t>(difference | static_cast<uint8_t>(lhs[i] ^ rhs[i]));
-        }
-        return difference == 0;
-    }
-
     const_byte_view digest_info_prefix(const digest_algorithm algorithm) noexcept {
         switch (algorithm) {
             case digest_algorithm::sha1:
@@ -45,21 +30,6 @@ namespace {
                 return {digest_info_prefix_sha384, sizeof(digest_info_prefix_sha384)};
             case digest_algorithm::sha512:
                 return {digest_info_prefix_sha512, sizeof(digest_info_prefix_sha512)};
-            default:
-                return {};
-        }
-    }
-
-    byte_vector hash_bytes(const digest_algorithm algorithm, const const_byte_view data) {
-        switch (algorithm) {
-            case digest_algorithm::sha1:
-                return SHA1::hash(data);
-            case digest_algorithm::sha256:
-                return SHA256::hash(data);
-            case digest_algorithm::sha384:
-                return SHA384::hash(data);
-            case digest_algorithm::sha512:
-                return SHA512::hash(data);
             default:
                 return {};
         }
@@ -95,7 +65,7 @@ namespace {
         if (!reader.next(identifier) || identifier.tag != asn1_tag::oid) {
             return false;
         }
-        if (!constant_time_equal(identifier.value, const_byte_view(rsa_oid_value, sizeof(rsa_oid_value)))) {
+        if (!inner::constant_time_equal(identifier.value, const_byte_view(rsa_oid_value, sizeof(rsa_oid_value)))) {
             return false;
         }
         if (!reader.empty()) {
@@ -286,7 +256,7 @@ namespace {
         if (modulus.is_zero() || !modulus.is_odd()) {
             return false;
         }
-        if (!exponent.is_odd() || exponent.compare(bigint(3)) < 0) {
+        if (!exponent.is_odd() || exponent.compare(bigint(3)) < 0 || exponent.bit_length() > 33) {
             return false;
         }
         const size_t bits = modulus.bit_length();
@@ -330,7 +300,7 @@ namespace {
             input.push_back(static_cast<byte_t>((counter >> 16) & 0xFFU));
             input.push_back(static_cast<byte_t>((counter >> 8) & 0xFFU));
             input.push_back(static_cast<byte_t>(counter & 0xFFU));
-            const byte_vector block = hash_bytes(algorithm, input.view());
+            const byte_vector block = inner::hash_digest(algorithm, input.view());
             if (block.empty()) {
                 return {};
             }
@@ -381,6 +351,16 @@ namespace {
         }
     }
 
+    // 64-bit odd multiplier with the top bit forced, so the blinded CRT exponents have a stable and public bit length;
+    // the value itself is fresh for every private operation.
+    bigint random_blinding_multiplier() {
+        byte_vector buffer(8);
+        fill_random(buffer);
+        buffer[0] = static_cast<byte_t>(buffer[0] | 0x80U);
+        buffer[7] = static_cast<byte_t>(buffer[7] | 0x01U);
+        return bigint::from_bytes(buffer.view());
+    }
+
     void generate_blinding_factors(const bigint& modulus, bigint& factor, bigint& inverse) {
         for (;;) {
             const bigint candidate = random_below(modulus);
@@ -397,7 +377,7 @@ namespace {
         }
     }
 
-    const uint32_t small_primes[] = {
+    constexpr uint32_t small_primes[] = {
             3,   5,   7,   11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,  53,  59,  61,  67,  71,  73,  79,
             83,  89,  97,  101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191,
             193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311,
@@ -548,7 +528,7 @@ bool rsa_public_key::verify_pkcs1(const digest_algorithm algorithm, const const_
         if (signature_value.compare(modulus_) >= 0) {
             return false;
         }
-        const bigint message = signature_value.mod_exp(exponent_, modulus_);
+        const bigint message = signature_value.mod_exp_public(exponent_, modulus_);
         const byte_vector encoded = message.to_bytes(modulus_bytes);
         const size_t padding_length = modulus_bytes - digest_info.size() - 3;
         byte_vector expected(modulus_bytes, 0);
@@ -561,20 +541,27 @@ bool rsa_public_key::verify_pkcs1(const digest_algorithm algorithm, const const_
         for (size_t i = 0; i < digest_info.size(); ++i) {
             expected[3 + padding_length + i] = digest_info[i];
         }
-        return constant_time_equal(encoded.view(), expected.view());
+        return inner::constant_time_equal(encoded.view(), expected.view());
     } catch (...) {
         return false;
     }
 }
 
 bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const const_byte_view digest,
-                                const const_byte_view signature, const size_t salt_length) const {
+                                const const_byte_view signature, const size_t salt_length) const noexcept {
+    return verify_pss(algorithm, algorithm, digest, signature, salt_length);
+}
+
+bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const digest_algorithm mgf_algorithm,
+                                const const_byte_view digest, const const_byte_view signature,
+                                const size_t salt_length) const noexcept {
     try {
         if (!is_valid()) {
             return false;
         }
         const size_t hash_length = digest_size(algorithm);
-        if (hash_length == 0 || digest.size() != hash_length) {
+        const size_t mgf_hash_length = digest_size(mgf_algorithm);
+        if (hash_length == 0 || mgf_hash_length == 0 || digest.size() != hash_length) {
             return false;
         }
         const size_t modulus_bytes = modulus_size_;
@@ -583,14 +570,14 @@ bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const const_by
         }
         const size_t encoded_bits = bit_length_ - 1;
         const size_t encoded_length = (encoded_bits + 7) / 8;
-        if (encoded_length < hash_length + salt_length + 2) {
+        if (salt_length > encoded_length || encoded_length - salt_length < hash_length + 2) {
             return false;
         }
         const bigint signature_value = bigint::from_bytes(signature);
         if (signature_value.compare(modulus_) >= 0) {
             return false;
         }
-        const bigint message = signature_value.mod_exp(exponent_, modulus_);
+        const bigint message = signature_value.mod_exp_public(exponent_, modulus_);
         if (message.bit_length() > encoded_bits) {
             return false;
         }
@@ -609,7 +596,7 @@ bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const const_by
                 inconsistent = 1;
             }
         }
-        const byte_vector db_mask = mgf1(algorithm, encoded_hash, db_length);
+        const byte_vector db_mask = mgf1(mgf_algorithm, encoded_hash, db_length);
         if (db_mask.size() != db_length) {
             return false;
         }
@@ -640,11 +627,11 @@ bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const const_by
         for (size_t i = 0; i < salt_length; ++i) {
             message_prime.push_back(db[padding_length + 1 + i]);
         }
-        const byte_vector expected_hash = hash_bytes(algorithm, message_prime.view());
+        const byte_vector expected_hash = inner::hash_digest(algorithm, message_prime.view());
         if (expected_hash.size() != hash_length) {
             return false;
         }
-        if (!constant_time_equal(encoded_hash, expected_hash.view())) {
+        if (!inner::constant_time_equal(encoded_hash, expected_hash.view())) {
             inconsistent = 1;
         }
         return inconsistent == 0;
@@ -657,6 +644,24 @@ rsa_private_key::rsa_private_key() noexcept :
 has_crt_(false),
 bit_length_(0),
 modulus_size_(0) {}
+
+rsa_private_key::~rsa_private_key() {
+    private_exponent_.clear();
+    prime1_.clear();
+    prime2_.clear();
+    exponent1_.clear();
+    exponent2_.clear();
+    coefficient_.clear();
+    has_crt_ = false;
+}
+
+rsa_private_key::rsa_private_key(const rsa_private_key& other) = default;
+
+rsa_private_key& rsa_private_key::operator=(const rsa_private_key& other) = default;
+
+rsa_private_key::rsa_private_key(rsa_private_key&& other) noexcept = default;
+
+rsa_private_key& rsa_private_key::operator=(rsa_private_key&& other) noexcept = default;
 
 rsa_private_key::rsa_private_key(bigint modulus, bigint exponent, bigint private_exponent, bigint prime1, bigint prime2,
                                  bigint exponent1, bigint exponent2, bigint coefficient, const bool has_crt) noexcept :
@@ -758,8 +763,14 @@ rsa_public_key rsa_private_key::public_key() const {
 
 bigint rsa_private_key::private_exponentiate(const bigint& value) const {
     if (has_crt_) {
-        const bigint first = value.mod(prime1_).mod_exp(exponent1_, prime1_);
-        const bigint second = value.mod(prime2_).mod_exp(exponent2_, prime2_);
+        // Exponent blinding: dP + t*(p-1) and dQ + s*(q-1) are equivalent exponents modulo the respective group order,
+        // but the random multiples make single-trace timing and fault analysis against the modular exponentiation substantially harder.
+        const bigint prime1_order = prime1_.sub(bigint(1));
+        const bigint prime2_order = prime2_.sub(bigint(1));
+        const bigint blinded_exponent1 = exponent1_.add(random_blinding_multiplier().mul(prime1_order));
+        const bigint blinded_exponent2 = exponent2_.add(random_blinding_multiplier().mul(prime2_order));
+        const bigint first = value.mod(prime1_).mod_exp(blinded_exponent1, prime1_);
+        const bigint second = value.mod(prime2_).mod_exp(blinded_exponent2, prime2_);
         const bigint difference = first.mod_sub(second, prime1_);
         const bigint adjustment = difference.mod_mul(coefficient_, prime1_);
         return second.add(prime2_.mul(adjustment));
@@ -772,9 +783,15 @@ byte_vector rsa_private_key::sign_encoded(const byte_vector& encoded) const {
     bigint blind_factor;
     bigint blind_inverse;
     generate_blinding_factors(modulus_, blind_factor, blind_inverse);
-    const bigint blinded = message.mod_mul(blind_factor.mod_exp(exponent_, modulus_), modulus_);
+    const bigint blinded = message.mod_mul(blind_factor.mod_exp_public(exponent_, modulus_), modulus_);
     const bigint blinded_signature = private_exponentiate(blinded);
     const bigint signature = blinded_signature.mod_mul(blind_inverse, modulus_);
+    // CRT self-check (fault-injection defense):
+    // re-encrypt with the public exponent and compare with the original encoded message.
+    // A faulty CRT branch or a corrupted prime cannot survive.
+    if (signature.mod_exp_public(exponent_, modulus_).compare(message) != 0) {
+        NEFORCE_THROW_EXCEPTION(value_exception("RSA signature self-check failed"));
+    }
     return signature.to_bytes(modulus_size_);
 }
 
@@ -820,7 +837,7 @@ byte_vector rsa_private_key::sign_pss(const digest_algorithm algorithm, const co
     }
     const size_t encoded_bits = bit_length_ - 1;
     const size_t encoded_length = (encoded_bits + 7) / 8;
-    if (encoded_length < hash_length + salt_length + 2) {
+    if (salt_length > encoded_length || encoded_length - salt_length < hash_length + 2) {
         NEFORCE_THROW_EXCEPTION(value_exception("RSA modulus is too short for RSASSA-PSS"));
     }
     const byte_vector salt = random_bytes(salt_length);
@@ -835,7 +852,7 @@ byte_vector rsa_private_key::sign_pss(const digest_algorithm algorithm, const co
     for (size_t i = 0; i < salt_length; ++i) {
         message_prime.push_back(salt[i]);
     }
-    const byte_vector hash_value = hash_bytes(algorithm, message_prime.view());
+    const byte_vector hash_value = inner::hash_digest(algorithm, message_prime.view());
     if (hash_value.size() != hash_length) {
         NEFORCE_THROW_EXCEPTION(value_exception("RSA hash computation failed"));
     }

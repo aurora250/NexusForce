@@ -1,6 +1,8 @@
+#include <NeForce/core/crypto/x509_store.hpp>
+#include <NeForce/core/kdf/hkdf.hpp>
+#include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/http/http3/quic_crypto.hpp>
-#include <NeForce/core/file/file.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -17,10 +19,10 @@ TEST(QuicCryptoTest, HkdfMatchesRfc5869CaseOne) {
     const byte_vector ikm = from_hex("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b").value();
     const byte_vector salt = from_hex("000102030405060708090a0b0c").value();
     const byte_vector info = from_hex("f0f1f2f3f4f5f6f7f8f9").value();
-    const auto prk = quic_hkdf_extract(salt, ikm);
+    const auto prk = HKDF::extract(salt.view(), ikm.view());
     EXPECT_EQ(to_hex(prk), "077709362c2e32df0ddc3f0dc47bba63"
                            "90b6c73bb50f9c3122ec844ad7c2b3e5");
-    const auto okm = quic_hkdf_expand(prk, info, 42);
+    const auto okm = HKDF::expand(prk.view(), info.view(), 42);
     EXPECT_EQ(to_hex(okm), "3cb25f25faacd57a90434f64d0362f2a"
                            "2d2d0a90cf1a5a4c5db02d56ecc4c5bf"
                            "34007208d5b887185865");
@@ -59,6 +61,14 @@ TEST(QuicCryptoTest, AeadEncryptsAndRejectsTampering) {
 
     ciphertext[0] ^= 0x01;
     EXPECT_FALSE(quic_aead_decrypt(key, nonce, aad, ciphertext, tag, decrypted));
+}
+
+TEST(QuicCryptoTest, HeaderProtectionMaskMatchesRfc9001AppendixA) {
+    const byte_vector hp_key = from_hex("9f50449e04a0e810283a1e9933adedd2").value();
+    const byte_vector sample = from_hex("d1b1c98dd7689fb8ec11d242b123dc9b").value();
+    byte_t mask[5] = {};
+    ASSERT_TRUE(quic_header_protection_mask(hp_key.data(), sample.data(), mask));
+    EXPECT_EQ(to_hex(byte_vector(mask, mask + 5)), "437b9aec36");
 }
 
 TEST(QuicCryptoTest, X25519SharedSecretMatchesBothSides) {
@@ -127,4 +137,48 @@ TEST(QuicCryptoTest, CertificateSignAndVerifyRoundtrip) {
 
     const byte_vector tampered = {'t', 'e', 's', 'u'};
     EXPECT_FALSE(quic_tls13_verify(cert_der, scheme, tampered, signature));
+}
+
+TEST(QuicCryptoTest, VerifyChainRequiresTrustedRootAndMatchingHostname) {
+    path cert_path;
+    path base = path::current_path();
+    for (int depth = 0; depth < 5; ++depth) {
+        const path candidate = base / "tests/resource/test-server.crt";
+        if (candidate.exists()) {
+            cert_path = candidate;
+            break;
+        }
+        base = base.parent_path();
+    }
+    if (!cert_path.exists()) {
+        GTEST_SKIP() << "test certificate unavailable";
+    }
+
+    const string cert_pem = read_text_file(cert_path);
+    vector<byte_vector> chain;
+    ASSERT_TRUE(quic_certificate_chain_to_der(cert_pem.view(), chain));
+    EXPECT_EQ(chain.size(), 1u);
+
+    const optional<x509_cert> certificate = x509_cert::parse_pem(cert_pem.view());
+    ASSERT_TRUE(certificate.has_value());
+    x509_store store;
+
+    EXPECT_FALSE(quic_tls13_verify_chain({}, store, string_view()));
+    EXPECT_FALSE(quic_tls13_verify_chain(chain, store, string_view("localhost")));
+
+    store.add_certificate(*certificate);
+    EXPECT_TRUE(quic_tls13_verify_chain(chain, store, string_view("localhost")));
+    EXPECT_TRUE(quic_tls13_verify_chain(chain, store, string_view()));
+    EXPECT_FALSE(quic_tls13_verify_chain(chain, store, string_view("example.com")));
+
+    const byte_vector content = {'t', 'e', 's', 't'};
+    byte_vector signature;
+    uint16_t scheme = 0;
+    const path key_path = cert_path.parent_path() / "test-server.key";
+    if (key_path.exists()) {
+        const string key_pem = read_text_file(key_path);
+        ASSERT_TRUE(quic_tls13_sign(key_pem.view(), content, signature, scheme));
+        EXPECT_TRUE(quic_tls13_verify_peer(chain, store, string_view("localhost"), scheme, content, signature));
+        EXPECT_FALSE(quic_tls13_verify_peer(chain, store, string_view("example.com"), scheme, content, signature));
+    }
 }

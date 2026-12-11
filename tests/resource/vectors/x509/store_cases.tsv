@@ -1,0 +1,21 @@
+# case|root|inter|leaf|hostname|max_depth|purpose|crls|ocsps|mode|error
+crl_revoked|root_rsa|inter_a|leaf_ok||8|any|crl_leaf_revoked||best|8
+crl_clean|root_rsa|inter_a|leaf_ok||8|any|crl_leaf_clean||best|0
+crl_other_issuer_ignored|root_rsa|inter_a|leaf_ok||8|any|crl_other_issuer||best|0
+crl_expired_best_effort|root_rsa|inter_a|leaf_ok||8|any|crl_expired||best|0
+crl_expired_strict|root_rsa|inter_a|leaf_ok||8|any|crl_expired||strict|1
+crl_not_yet_valid_strict|root_rsa|inter_a|leaf_ok||8|any|crl_not_yet_valid||strict|1
+crl_bad_signature_strict|root_rsa|inter_a|leaf_ok||8|any|crl_bad_signature||strict|4
+crl_bad_signature_best_effort|root_rsa|inter_a|leaf_ok||8|any|crl_bad_signature||best|0
+crl_idp_supported_revoked|root_rsa|inter_a|leaf_ok||8|any|crl_idp_critical||strict|8
+crl_unknown_critical_strict|root_rsa|inter_a|leaf_ok||8|any|crl_unknown_critical||strict|5
+crl_delta_strict|root_rsa|inter_a|leaf_ok||8|any|crl_delta_indicator||strict|5
+ocsp_good|root_rsa|inter_a|leaf_ok||8|any||ocsp_good_sha256|best|0
+ocsp_revoked|root_rsa|inter_a|leaf_ok||8|any||ocsp_revoked_sha256|best|8
+ocsp_unknown_strict|root_rsa|inter_a|leaf_ok||8|any||ocsp_unknown_sha256|strict|5
+ocsp_unknown_best_effort|root_rsa|inter_a|leaf_ok||8|any||ocsp_unknown_sha256|best|0
+ocsp_expired_strict|root_rsa|inter_a|leaf_ok||8|any||ocsp_expired|strict|1
+ocsp_foreign_strict|root_rsa|inter_a|leaf_ok||8|any||ocsp_foreign_signer|strict|4
+ocsp_delegated_name|root_rsa|inter_a|leaf_ok||8|any||ocsp_delegated_name|best|0
+ocsp_delegated_key|root_rsa|inter_a|leaf_ok||8|any||ocsp_delegated_key|best|0
+ocsp_against_crl|root_rsa|inter_a|leaf_ok||8|any|crl_leaf_revoked|ocsp_good_sha256|best|8

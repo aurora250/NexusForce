@@ -1,5 +1,4 @@
 #include <NeForce/network/ssl/sni_manager.hpp>
-#include <openssl/ssl.h>
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -9,10 +8,14 @@ namespace {
         }
 
         const string_view suffix = pattern.view(1);
-        if (hostname.size() < suffix.size()) {
+        if (hostname.size() <= suffix.size()) {
             return false;
         }
-        return hostname.view(hostname.size() - suffix.size()) == suffix;
+        if (hostname.view(hostname.size() - suffix.size()) != suffix) {
+            return false;
+        }
+        const string_view prefix = hostname.view(0, hostname.size() - suffix.size());
+        return !prefix.empty() && !prefix.contains('.');
     }
 } // namespace
 
@@ -31,44 +34,25 @@ void sni_manager::set_default_context(ssl_context ctx) {
 bool sni_manager::has_host(const string& hostname) const { return hosts_.contains(hostname.lowercase()); }
 
 void* sni_manager::select_ssl_ctx(const string& server_name) const {
-    if (server_name.empty()) {
-        return has_default_ ? default_context_.native_handle() : nullptr;
-    }
-
-    const auto it = hosts_.find(string(server_name).lowercase());
-    if (it != hosts_.end()) {
-        return it->second.native_handle();
-    }
-
-    for (const auto& pair: hosts_) {
-        if (match_wildcard(pair.first, server_name)) {
-            return pair.second.native_handle();
-        }
-    }
-
-    if (has_default_) {
-        return default_context_.native_handle();
-    }
-
-    return nullptr;
+    const ssl_context* context = select_context(server_name);
+    return context != nullptr ? context->native_handle() : nullptr;
 }
 
-int sni_manager::sni_callback(void* ssl, int* /*alert*/, void* arg) {
-    const auto* manager = static_cast<sni_manager*>(arg);
-    if (manager == nullptr) {
-        return SSL_TLSEXT_ERR_OK;
+const ssl_context* sni_manager::select_context(const string& server_name) const {
+    if (server_name.empty()) {
+        return has_default_ ? &default_context_ : nullptr;
     }
-
-    const char* server_name = ::SSL_get_servername(static_cast<::SSL*>(ssl), TLSEXT_NAMETYPE_host_name);
-    if (server_name == nullptr) {
-        return SSL_TLSEXT_ERR_OK;
+    const string normalized = server_name.lowercase();
+    const auto it = hosts_.find(normalized);
+    if (it != hosts_.end()) {
+        return &it->second;
     }
-
-    void* ctx = manager->select_ssl_ctx(server_name);
-    if (ctx != nullptr) {
-        ::SSL_set_SSL_CTX(static_cast<::SSL*>(ssl), static_cast<::SSL_CTX*>(ctx));
+    for (const auto& pair: hosts_) {
+        if (match_wildcard(pair.first, normalized)) {
+            return &pair.second;
+        }
     }
-    return SSL_TLSEXT_ERR_OK;
+    return has_default_ ? &default_context_ : nullptr;
 }
 
 NEFORCE_END_NAMESPACE__

@@ -5,9 +5,7 @@
 #include <NeForce/core/time/datetime.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/ftp/ftp_session.hpp>
-#include <openssl/ssl.h>
 NEFORCE_BEGIN_NAMESPACE__
-
 NEFORCE_BEGIN_FTP__
 
 namespace {
@@ -1344,7 +1342,6 @@ task<result<void>> ftp_session::async_accept_tls(const ssl_context& ctx, cancell
     try {
         prepare_server_tls(ctx);
         ctrl_ssl_.bind_reactor(*reactor_ctx);
-        ::SSL_set_accept_state(static_cast<::SSL*>(ctrl_ssl_.native_handle()));
     } catch (const exception&) {
         reset_tls();
         co_return unexpected(make_error_code(errc::invalid_argument));

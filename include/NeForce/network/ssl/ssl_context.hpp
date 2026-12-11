@@ -12,6 +12,7 @@
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/utility/none.hpp"
 #include "NeForce/network/ssl/ssl_exception.hpp"
+#include "NeForce/network/ssl/tls/tls_types.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -84,9 +85,17 @@ enum class ssl_method {
  */
 class NEFORCE_API ssl_context {
 private:
-    void* ctx_{nullptr};      ///< SSL_CTX 对象
-    ssl_method method_;       ///< 记录创建时使用的方法
-    bool cert_loaded_{false}; ///< 证书是否已加载
+    struct tls_context_config;
+    class tls_connection;
+    class dtls_connection;
+    class dtls_interface;
+    class dtls13_connection;
+
+    shared_ptr<tls_context_config> config_; ///< TLS 上下文
+    ssl_method method_;                     ///< 记录创建时使用的方法
+    bool cert_loaded_{false};               ///< 证书是否已加载
+
+    friend class ssl_stream;
 
     ssl_context(ssl_method method, none_t /*none*/);
 
@@ -111,8 +120,8 @@ public:
     ssl_context& operator=(ssl_context&& other) noexcept;
 
     /**
-     * @brief 共享底层 SSL_CTX 的副本
-     * @return 共享同一 SSL_CTX 的上下文
+     * @brief 共享底层 TLS 配置的副本
+     * @return 共享同一配置的上下文
      */
     NEFORCE_NODISCARD ssl_context share() const;
 
@@ -120,7 +129,7 @@ public:
      * @brief 克隆当前 SSL 上下文
      * @return 新的 ssl_context 实例
      * @throws ssl_exception 克隆失败时抛出
-     * @note 克隆的上下文与原上下文共享同一底层 SSL_CTX
+     * @note 克隆的上下文与原上下文共享同一底层 TLS 配置
      */
     NEFORCE_NODISCARD ssl_context clone() const;
 
@@ -260,8 +269,41 @@ public:
     void set_alpn_protos(const vector<string>& protocols);
 
     /**
-     * @brief 获取原生 SSL_CTX 句柄
-     * @return SSL_CTX 指针
+     * @brief 设置最小 TLS 版本
+     * @param version 最小版本，仅支持 TLS 1.2/1.3
+     * @throws value_exception 版本非法或与最大版本冲突时抛出
+     * @throws ssl_exception 上下文无效时抛出
+     */
+    void set_min_version(tls_version version);
+
+    /**
+     * @brief 设置最大 TLS 版本
+     * @param version 最大版本，仅支持 TLS 1.2/1.3
+     * @throws value_exception 版本非法或与最小版本冲突时抛出
+     * @throws ssl_exception 上下文无效时抛出
+     */
+    void set_max_version(tls_version version);
+
+    /**
+     * @brief 设置证书链深度上限
+     * @param depth 最大中间证书数量，0 表示只接受信任锚直接签发的叶证书
+     * @throws ssl_exception 上下文无效时抛出
+     */
+    void set_verify_depth(size_t depth);
+
+    /**
+     * @brief 获取最小 TLS 版本
+     */
+    NEFORCE_NODISCARD tls_version min_version() const noexcept;
+
+    /**
+     * @brief 获取最大 TLS 版本
+     */
+    NEFORCE_NODISCARD tls_version max_version() const noexcept;
+
+    /**
+     * @brief 获取内部 TLS 配置句柄
+     * @return 内部配置指针
      */
     NEFORCE_NODISCARD void* native_handle() const noexcept;
 
@@ -285,7 +327,7 @@ public:
 
     /**
      * @brief 重置上下文
-     * @param ctx 被本上下文接管的的 SSL_CTX 句柄
+     * @param ctx 被本上下文接管的内部配置句柄
      */
     void reset(void* ctx = nullptr) noexcept;
 };

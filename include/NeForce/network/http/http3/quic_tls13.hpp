@@ -9,6 +9,7 @@
  * 密钥调度、CertificateVerify 与 Finished 校验。
  */
 
+#include "NeForce/core/crypto/x509_store.hpp"
 #include "NeForce/core/string/string.hpp"
 #include "NeForce/network/http/http3/quic_crypto.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -38,11 +39,13 @@ NEFORCE_BEGIN_HTTP__
  * @brief TLS 1.3 端点配置
  */
 struct NEFORCE_API quic_tls13_config {
-    string certificate_pem;           ///< 服务端证书链 PEM
-    string private_key_pem;           ///< 服务端私钥 PEM
-    string alpn = "h3";               ///< ALPN
+    string certificate_pem; ///< 服务端证书链 PEM
+    string private_key_pem; ///< 服务端私钥 PEM
+    string alpn = "h3";     ///< ALPN
+    string server_name; ///< 客户端期望的证书主机名，同时作为 ClientHello 的 SNI，为空时 SNI 回退为 localhost 且不做名称校验
     byte_vector transport_parameters; ///< QUIC transport parameters 扩展内容
-    bool verify_peer = false;         ///< 是否校验证书签名
+    x509_store trust_store;           ///< 信任库，verify_peer 为 true 时用于证书链校验
+    bool verify_peer = true;          ///< 是否校验证书链与主机名，默认开启，设为 false 仅关闭链校验
 };
 
 /**
@@ -85,6 +88,13 @@ public:
      * @return 成功返回 true
      */
     bool accept_server_flight(string_view server_flight, byte_vector& client_finished);
+
+    /**
+     * @brief 复位握手状态以便在同一对象上重新握手
+     *
+     * 清空 transcript、临时密钥、ClientHello/ServerHello、密钥调度与握手完成标记，保留配置。
+     */
+    void reset() noexcept;
 
     NEFORCE_NODISCARD bool hello_complete() const noexcept { return hello_complete_; }
     NEFORCE_NODISCARD bool complete() const noexcept { return complete_; }
@@ -129,6 +139,13 @@ public:
      * @return 成功返回 true
      */
     bool accept_client_finished(string_view client_finished);
+
+    /**
+     * @brief 复位握手状态以便在同一对象上重新握手
+     *
+     * 清空 transcript、临时密钥、ClientHello、服务端 Finished transcript、密钥调度与握手完成标记，保留配置。
+     */
+    void reset() noexcept;
 
     NEFORCE_NODISCARD bool complete() const noexcept { return complete_; }
     NEFORCE_NODISCARD const quic_tls13_key_schedule& secrets() const noexcept { return schedule_; }

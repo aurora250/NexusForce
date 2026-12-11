@@ -10,8 +10,18 @@
 - 新增 `ecc`，P-256/P-384/P-521 曲线、RFC 6979 确定性 ECDSA、ECDH、SEC1/PKCS#8 私钥与压缩/未压缩点解析
 - 新增 `curve25519`，X25519 密钥交换与 Ed25519 签名（RFC 7748 / RFC 8032）
 - 新增 `x509` / `x509_store`，证书解析、SAN/CN 主机名校验、证书链验证、系统根证书加载
+- 新增 `SHAKE256`（FIPS 202），基于 Keccak-f[1600] 的可扩展输出函数，支持任意长度输出
+- 新增 `ed448`，RFC 8032 Ed448 签名/验签与密钥生成，仅依赖库内 SHAKE256 与大整数运算
+- 新增 `aes128`，AES-128-ECB 分组加解密，用于 QUIC 包头保护等块级加解密场景
 - 新增 `aes_gcm`，AES-128/192/256-GCM，x86_64 走 AES-NI + PCLMUL（可选 VAES），aarch64 走 ARMv8 Crypto Extensions，其余架构使用常数时间标量实现
-- 新增 `SHA384` 与 `HKDF_SHA384`（RFC 5869），补齐 TLS 1.2/1.3 所需的 SHA-384 摘要与 HKDF 派生
+- 新增 `SHA384` 与 `HKDF_SHA384`，补齐 TLS 1.2/1.3 所需的 SHA-384 摘要与 HKDF 派生
+- 新增 `crl` / `ocsp` 组件与 `x509_store` 吊销校验：CRL/OCSP 严格解析、签名验证、时间有效性、delegated responder 与尽力/严格吊销模式
+- TLS 栈新增 DTLS 1.2 客户端/服务端：13 字节记录头、epoch/48 位序列号与 64 位重放窗口、AEAD 显式 nonce、握手分片重组、HelloVerifyRequest Cookie、flight 指数退避重传
+- `bigint` 升级为固定宽度恒定时间实现，ECC 改用固定宽度 CT 引擎，RSA CRT 指数盲化与结果自检
+- DTLS 1.3 支持 PSK 会话恢复、0-RTT early_data 与客户端证书认证
+- CRL 支持 delta/IDP/indirect/FreshestCRL，OCSP 支持 nonce 请求与第三方 delegated responder 信任配置
+- `bigint` 内部表示规范化，`is_zero`/`is_odd`/`bit_length`/`compare`/`bit`/`conditional_assign`/`to_bytes` 在秘密输入上均为固定循环与固定分配次数
+- `mod_inverse` 偶数模数改为 m = 2^k * q 分解 + Newton 迭代 + CRT 合并的固定轮次恒定时间实现；新增 `mod_exp_public` 供 RSA 65537 等公开指数使用，`mod_exp` 秘密路径轮次固定为模数位长 + 128
 - HTTP/3 客户端/服务端，基于 `http3_transport` 的请求/响应、路由、控制流、QPACK 编解码与内存回环测试
 - HTTP/3 协议核心，RFC 9114 帧、SETTINGS、控制流、请求流、请求/响应字段段与会话
 - QUIC 连接组件，流 ID/状态机、双向/单向流重组、连接级与流级流控、MAX_DATA/MAX_STREAMS、包号空间 ACK、Version Negotiation
@@ -280,6 +290,7 @@
 
 ### 🔧 Improvements
 
+- `bigint` 模运算改为恒定时间实现：模加/模减/模乘/模幂/模逆按公开模数位宽固定循环，Montgomery 进位传播改为固定轮次，指数位用掩码选择，奇数模数模逆改用固定轮次二进制扩展欧几里得
 - 有栈协程上下文切换改为寄存器传值 ABI，返回方式由 `ret` 改为帧内继续地址的间接跳转以避开跨栈返回地址预测失配；FP 控制寄存器仅在控制位不同时恢复以避开 `ldmxcsr` 流水线冲刷；`resume`/`suspend` 内联到头文件
 - FTP 回复解析严格校验三位码/`SP`/`-`、多行结束与行长行数上限；PASV 仅取端口并按控制连接对端重建数据地址，服务端 PORT/EPRT 增加防反弹校验；EPSV 严格校验分隔符；SIZE/REST 限定二进制模式；传输结束码收敛为 226/250；控制命令拒绝 CR/LF
 - HTTP/1.1 客户端修复 chunked 响应 CL 冲突、`Content-Length: 0` 流式完成、1xx 跳过、重定向、chunked CRLF/大小写与 async trailer readiness
@@ -578,6 +589,30 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 RSA-PSS `verify_pss/sign_pss` 的 salt 长度整数溢出，改为无回绕边界检查
+- 修复 `private_key::sign` 对 RSA 密钥接受 ECDSA/EdDSA 算法的问题，修复 `ec_private_key::parse` 不支持 PKCS#8、SEC1 version 未校验、Ed448 全零种子未拒绝
+- 修复 TLS 1.3 记录层明文长度 ≥65520 时 AAD 长度回绕与超大记录未拒绝；`seal()` 密钥长度异常改为返回失败
+- 修复 base64url 标量解码接受标准字母表
+- 修复 TLS 1.3 服务端 mTLS 可被跳过、TLS 1.3 记录层明文注入、空证书链空容器解引用、close_notify 后 NewSessionTicket 注入、零长/超限握手记录、ChangeCipherSpec 洪泛、ALPN/compression_methods 严格校验、未请求扩展接受、KeyUpdate 缺失、HRR 缺失
+- 修复 TLS 1.3 会话票据绑定：SNI/ALPN/客户端证书指纹/票据年龄校验，不一致 fail-closed；TLS 1.2 启用 RFC 7627 EMS 并把会话缓存绑定到 SNI/ALPN/EMS/客户端证书
+- 修复 TLS 1.3 客户端对仅支持 TLS 1.2 的服务端不会自动回退；握手失败不发送 alert；`verify_depth` 未生效；`set_groups` 静默忽略；`reset()` 脏状态
+- 修复 SNI 通配符跨级匹配、大小写与 `sni_manager::select_context` 接入 `ssl_acceptor`
+- `ssl_session_cache` 增加 RAII 会话句柄与过期清理，修复 `tcp_client` 早退会话泄漏
+- 修复 self-issued 中间证书被错误计入 pathLen 约束；补充 RSA-PSS-SHA1 验签、nameConstraints directoryName/rfc822Name、AES256_gcm_context 跨调用计数与 `load_default_paths` 统计容错
+- 修复 X.509 校验缺失 nameConstraints、EKU/purpose 校验与 `x509_store::verify` 可选 `x509_purpose` 参数；显式信任锚豁免 basicConstraints/keyUsage 但仍执行 pathLen、nameConstraints 与 EKU 检查
+- 修复 X.509 UTCTime/GeneralizedTime 解析过宽：严格匹配 `YYMMDDHHMM[SS]Z` / `YYYYMMDDHHMMSSZ` 长度、字符与月份/闰年范围，拒绝尾随字符与非法日期
+- 修复 PEM 坏块中断整链加载：`pem_decode_next` 失败时跳过损坏块并对齐到下一个 BEGIN 标记，`x509_store::load_file` 可继续加载后续证书
+- 修复 SAN 校验：dNSName/rfc822Name/URI 必须是可打印 IA5 且不得含 NUL/空值，ip_address 长度必须为 4/16，非法条目使证书解析失败，IPv6 地址输出改为 RFC 5952 压缩形式
+- 修复 EC 私钥有效性：`ec_private_key::is_valid()` 检查标量位于 `[1, n-1]`，`sign()`/`public_key()` 在无效私钥上抛 `value_exception`，Ed25519 PKCS#8/SPKI AlgorithmIdentifier 参数必须缺省，全零种子视为未初始化并拒绝签名/导出公钥
+- 修复 `public_key::verify()` 算法族一致性，RSA 密钥拒绝 ECDSA/EdDSA 算法、EC 密钥拒绝非匹配曲线/EdDSA、Ed25519 仅接受 Ed25519，未知算法枚举一律拒绝
+- 修复 AES-GCM 长度与计数器上限：按 NIST SP 800-38D 拒绝超过 2^36-32 字节或 2^32-2 个分组的消息，`aes_gcm` 同密钥累计认证加密超过 2^32 次后拒绝；`AES256::decrypt_gcm` 认证失败时清零已解密的明文
+- 修复 ASN.1 通用标签支持，补齐 ENUMERATED、RELATIVE-OID、NumericString、TeletexString、VisibleString、BMPString 等标签，强制 DER 构造位
+- 加固 RSA 私钥运算，CRT 路径为 dP/dQ 加入随机倍数指数盲化，签名完成后用公开指数重加密自检，故障注入或 CRT 分支错误会抛 `value_exception`；`bigint` 的 limb 缓冲改用释放前清零的安全分配器，消除扩容、移动与析构后遗留的私钥中间值
+- 修复私钥材料释放清零，`bigint` 增加显式 `clear()` 与赋值前清零，`ec_private_key`/`rsa_private_key`/`private_key` 析构清零私钥参数与 Ed25519 种子，`bigint::trim_limbs` 改为无数据相关分支的规范化，`conditional_assign` 复用容量避免循环内重分配，并在文档中说明剩余非恒定时间限制
+- 修复 RSA-PSS AlgorithmIdentifier 参数解析，完整解析 hash/MGF/salt/trailer，拒绝 MGF 摘要不一致、非 1 trailer 与未知参数，saltLength 缺省按 RFC 4055 使用 20 字节
+- 修复 RSA 公开指数缺少上界导致的验签开销放大，公开指数位数限制为 64 位以内
+- 修复 QUIC TLS 1.3 客户端认证可被整体跳过：`accept_server_flight` 现在强制要求服务端 Certificate 与 CertificateVerify，并接入 `x509_store` 证书链与主机名校验；`quic_tls13_config` 新增 `trust_store`/`server_name`，`verify_peer` 默认改为 true，`quic_udp_client::connect()` 默认校验服务端证书
+- 修复 QUIC TLS 1.3 CertificateVerify 签名内容越界读、Certificate 消息缺失 per-certificate extensions 与 context 长度编码错误，以及 CH/SH 解析 `data[38]` 的 1 字节越界读
 - 修复有栈协程在 Windows x64 上 `context::make()` 访问违例：初始帧把 bootstrap 入口写到栈映射末尾之外，改为预留 8 字节返回地址槽
 - 修复有栈协程在 Windows 上任何 C++ 异常直接终止进程：切入/切出协程时同步 TEB 的 `StackBase`/`StackLimit`，异常分发与展开按协程栈边界校验
 - 修复 `http2_flow_control::set_initial_window()` 降低初始窗口时在 `noexcept` 函数内因 `byte_size` 无符号减法下溢触发 `value_exception`，最终 `terminate`；流级窗口改为有符号 `int64_t`，允许 RFC 7540 §6.9.2 的负窗口，并校验窗口值不超过 2^31-1；`http2_stream` 的窗口增减改为字节级算术，避免 `noexcept` 路径上的下溢/溢出

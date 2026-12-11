@@ -8,6 +8,8 @@
  * 此文件提供了 SSL/TLS Acceptor 的实现。
  */
 
+#include "NeForce/core/memory/shared_ptr.hpp"
+#include "NeForce/network/ssl/sni_manager.hpp"
 #include "NeForce/network/ssl/ssl_socket.hpp"
 #include "NeForce/network/tcp/tcp_acceptor.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -72,7 +74,10 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class NEFORCE_API ssl_acceptor final : public tcp_acceptor {
 private:
-    ssl_context ctx_; ///< SSL 上下文
+    ssl_context ctx_;                     ///< 默认 SSL 上下文
+    shared_ptr<sni_manager> sni_manager_; ///< 可选的 SNI 证书管理器
+
+    NEFORCE_NODISCARD const ssl_context& select_ssl_context(native_socket_type fd);
 
 public:
     ssl_acceptor();
@@ -95,6 +100,23 @@ public:
      * @return SSL 上下文常量引用
      */
     NEFORCE_NODISCARD const ssl_context& context() const noexcept;
+
+    /**
+     * @brief 设置 SNI 证书管理器
+     * @param manager SNI 管理器，传空指针等价于禁用 SNI 选择
+     */
+    void set_sni_manager(shared_ptr<sni_manager> manager);
+
+    /**
+     * @brief 移除 SNI 证书管理器并恢复为固定上下文
+     */
+    void clear_sni_manager() noexcept;
+
+    /**
+     * @brief 是否已设置 SNI 证书管理器
+     * @return 已设置返回 true
+     */
+    NEFORCE_NODISCARD bool has_sni_manager() const noexcept;
 
     /**
      * @brief 接受 TLS 客户端连接

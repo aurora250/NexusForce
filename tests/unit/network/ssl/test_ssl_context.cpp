@@ -2,7 +2,6 @@
 #include <NeForce/network/ssl/ssl_stream.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
 #include <gtest/gtest.h>
-#include <openssl/ssl.h>
 #include "../../../helper/async.hpp"
 using namespace neforce;
 
@@ -30,22 +29,18 @@ TEST_F(SslContextTest, SetGroupsAcceptsExplicitListAndRejectsEmpty) {
     EXPECT_THROW(ctx.set_groups({}), value_exception);
 }
 
-TEST_F(SslContextTest, Tls12ShortConnectionAccelerationIsExplicitAndReversible) {
+TEST_F(SslContextTest, Tls12ShortConnectionAccelerationIsReversible) {
     ssl_context ctx(ssl_method::tls_client);
-    auto* native = static_cast<SSL_CTX*>(ctx.native_handle());
-    EXPECT_EQ(SSL_CTX_get_options(native) & SSL_OP_NO_TLSv1_3, 0);
-
-    ctx.enable_tls12_short_connection_acceleration();
-    EXPECT_NE(SSL_CTX_get_options(native) & SSL_OP_NO_TLSv1_3, 0);
-
-    ctx.enable_tls12_short_connection_acceleration(false);
-    EXPECT_EQ(SSL_CTX_get_options(native) & SSL_OP_NO_TLSv1_3, 0);
+    EXPECT_NO_THROW(ctx.enable_tls12_short_connection_acceleration());
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
+    EXPECT_NO_THROW(ctx.enable_tls12_short_connection_acceleration(false));
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
 }
 
 TEST_F(SslContextTest, SessionCacheConsumesEachTicketOncePerEndpoint) {
     ssl_session_cache cache;
-    auto* first = SSL_SESSION_new();
-    auto* second = SSL_SESSION_new();
+    auto* first = new shared_ptr<tls_session>();
+    auto* second = new shared_ptr<tls_session>();
     ASSERT_NE(first, nullptr);
     ASSERT_NE(second, nullptr);
 
@@ -223,4 +218,46 @@ TEST_F(SslContextTest, MoveAssignmentNullsSourceAndKeepsTarget) {
     EXPECT_TRUE(b.is_valid());
     EXPECT_FALSE(a.is_valid());
     EXPECT_NO_THROW(ignore = b.native_handle());
+}
+
+TEST_F(SslContextTest, VersionRangeDefaultsAndValidation) {
+    ssl_context ctx(ssl_method::tls_client);
+    EXPECT_EQ(ctx.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
+
+    ctx.set_min_version(tls_version::tls_1_3);
+    EXPECT_EQ(ctx.min_version(), tls_version::tls_1_3);
+    EXPECT_THROW(ctx.set_max_version(tls_version::tls_1_2), value_exception);
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
+
+    EXPECT_THROW(ctx.set_min_version(static_cast<tls_version>(0x0301)), value_exception);
+    EXPECT_THROW(ctx.set_max_version(static_cast<tls_version>(0x0301)), value_exception);
+}
+
+TEST_F(SslContextTest, VerifyDepthRejectsOutOfRangeValues) {
+    ssl_context ctx(ssl_method::tls_client);
+    EXPECT_NO_THROW(ctx.set_verify_depth(0));
+    EXPECT_NO_THROW(ctx.set_verify_depth(8));
+    EXPECT_THROW(ctx.set_verify_depth(static_cast<size_t>(0x80000000)), value_exception);
+}
+
+TEST_F(SslContextTest, ProtocolVersionBeforeHandshakeMatchesContextMaximum) {
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_stream stream(ctx);
+    EXPECT_EQ(stream.protocol_version(), ctx.max_version());
+}
+
+TEST_F(SslContextTest, DtlsContextsSupportTls12And13) {
+    ssl_context dtls(ssl_method::dtls_server);
+    EXPECT_NO_THROW(dtls.set_min_version(tls_version::tls_1_2));
+    EXPECT_NO_THROW(dtls.set_max_version(tls_version::tls_1_3));
+    EXPECT_EQ(dtls.max_version(), tls_version::tls_1_3);
+    EXPECT_NO_THROW(dtls.set_max_version(tls_version::tls_1_2));
+    EXPECT_THROW(dtls.set_min_version(tls_version::tls_1_3), value_exception);
+}
+
+TEST_F(SslContextTest, TlsCategoryDescribesNativeErrors) {
+    EXPECT_EQ(string_view(tls_category().name()), string_view("tls"));
+    EXPECT_NE(tls_category().message(static_cast<int32_t>(tls_errc::handshake_failure)), "");
+    EXPECT_NE(tls_category().message(static_cast<int32_t>(tls_errc::hostname_mismatch)), "");
 }

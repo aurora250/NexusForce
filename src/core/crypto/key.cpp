@@ -1,57 +1,10 @@
 #include <NeForce/core/crypto/key.hpp>
-#include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/pem.hpp>
-#include <NeForce/core/hash/sha1.hpp>
-#include <NeForce/core/hash/sha256.hpp>
-#include <NeForce/core/hash/sha384.hpp>
-#include <NeForce/core/hash/sha512.hpp>
+#include "crypto_internal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
     constexpr byte_t OID_RSA_ENCRYPTION[] = {0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01};
-    constexpr byte_t OID_EC_PUBLIC_KEY[] = {0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x02, 0x01};
-    constexpr byte_t OID_ED25519[] = {0x2B, 0x65, 0x70};
-    constexpr byte_t OID_P256[] = {0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x03, 0x01, 0x07};
-    constexpr byte_t OID_P384[] = {0x2B, 0x81, 0x04, 0x00, 0x22};
-    constexpr byte_t OID_P521[] = {0x2B, 0x81, 0x04, 0x00, 0x23};
-
-    bool view_equals(const const_byte_view value, const byte_t* expected, const size_t length) {
-        if (value.size() != length) {
-            return false;
-        }
-        for (size_t i = 0; i < length; ++i) {
-            if (value[i] != expected[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    optional<ec_curve> curve_from_oid(const const_byte_view value) {
-        if (view_equals(value, OID_P256, sizeof(OID_P256))) {
-            return ec_curve::secp256r1;
-        }
-        if (view_equals(value, OID_P384, sizeof(OID_P384))) {
-            return ec_curve::secp384r1;
-        }
-        if (view_equals(value, OID_P521, sizeof(OID_P521))) {
-            return ec_curve::secp521r1;
-        }
-        return none;
-    }
-
-    byte_vector digest_message(const digest_algorithm algorithm, const_byte_view message) {
-        switch (algorithm) {
-            case digest_algorithm::sha1:
-                return SHA1::hash(message);
-            case digest_algorithm::sha384:
-                return SHA384::hash(message);
-            case digest_algorithm::sha512:
-                return SHA512::hash(message);
-            default:
-                return SHA256::hash(message);
-        }
-    }
 
     optional<ec_curve> curve_for_signature(const signature_algorithm algorithm) {
         switch (algorithm) {
@@ -80,12 +33,12 @@ namespace {
         if (!reader.next(algorithm_oid) || algorithm_oid.tag != asn1_tag::oid) {
             return none;
         }
-        if (view_equals(algorithm_oid.value, OID_RSA_ENCRYPTION, sizeof(OID_RSA_ENCRYPTION))) {
+        if (inner::view_equals(algorithm_oid.value, OID_RSA_ENCRYPTION, sizeof(OID_RSA_ENCRYPTION))) {
             asn1_element parameters{};
             if (reader.next(parameters) && parameters.tag != asn1_tag::null_value) {
                 return none;
             }
-            if (!reader.leave()) {
+            if (!reader.empty() || !reader.leave()) {
                 return none;
             }
             asn1_element bit_string{};
@@ -100,13 +53,13 @@ namespace {
             }
             return public_key::from_rsa(*key);
         }
-        if (view_equals(algorithm_oid.value, OID_EC_PUBLIC_KEY, sizeof(OID_EC_PUBLIC_KEY))) {
+        if (inner::view_equals(algorithm_oid.value, inner::OID_EC_PUBLIC_KEY, sizeof(inner::OID_EC_PUBLIC_KEY))) {
             asn1_element curve_element{};
             if (!reader.next(curve_element) || curve_element.tag != asn1_tag::oid) {
                 return none;
             }
-            const optional<ec_curve> curve = curve_from_oid(curve_element.value);
-            if (!curve || !reader.leave()) {
+            const optional<ec_curve> curve = inner::curve_from_oid(curve_element.value);
+            if (!curve || !reader.empty() || !reader.leave()) {
                 return none;
             }
             asn1_element bit_string{};
@@ -121,8 +74,9 @@ namespace {
             }
             return public_key::from_ec(*key);
         }
-        if (view_equals(algorithm_oid.value, OID_ED25519, sizeof(OID_ED25519))) {
-            if (!reader.leave()) {
+        if (inner::view_equals(algorithm_oid.value, inner::OID_ED25519, sizeof(inner::OID_ED25519))) {
+            // RFC 8410 requires the AlgorithmIdentifier parameters field to be absent.
+            if (!reader.empty() || !reader.leave()) {
                 return none;
             }
             asn1_element bit_string{};
@@ -164,6 +118,9 @@ namespace {
         if (!integer_to_bigint(r, signature.r) || !integer_to_bigint(s, signature.s)) {
             return false;
         }
+        if (!reader.empty()) {
+            return false;
+        }
         if (!reader.leave() || !reader.empty()) {
             return false;
         }
@@ -195,12 +152,12 @@ namespace {
         if (!reader.next(algorithm_oid) || algorithm_oid.tag != asn1_tag::oid) {
             return none;
         }
-        if (view_equals(algorithm_oid.value, OID_RSA_ENCRYPTION, sizeof(OID_RSA_ENCRYPTION))) {
+        if (inner::view_equals(algorithm_oid.value, OID_RSA_ENCRYPTION, sizeof(OID_RSA_ENCRYPTION))) {
             asn1_element parameters;
             if (reader.next(parameters) && parameters.tag != asn1_tag::null_value) {
                 return none;
             }
-            if (!reader.leave()) {
+            if (!reader.empty() || !reader.leave()) {
                 return none;
             }
             asn1_element inner;
@@ -213,13 +170,13 @@ namespace {
             }
             return private_material{public_key::algorithm::rsa, *key, none, none};
         }
-        if (view_equals(algorithm_oid.value, OID_EC_PUBLIC_KEY, sizeof(OID_EC_PUBLIC_KEY))) {
+        if (inner::view_equals(algorithm_oid.value, inner::OID_EC_PUBLIC_KEY, sizeof(inner::OID_EC_PUBLIC_KEY))) {
             asn1_element curve_element;
             if (!reader.next(curve_element) || curve_element.tag != asn1_tag::oid) {
                 return none;
             }
-            const optional<ec_curve> curve = curve_from_oid(curve_element.value);
-            if (!curve || !reader.leave()) {
+            const optional<ec_curve> curve = inner::curve_from_oid(curve_element.value);
+            if (!curve || !reader.empty() || !reader.leave()) {
                 return none;
             }
             asn1_element inner;
@@ -235,8 +192,9 @@ namespace {
             }
             return private_material{public_key::algorithm::ec, none, *key, none};
         }
-        if (view_equals(algorithm_oid.value, OID_ED25519, sizeof(OID_ED25519))) {
-            if (!reader.leave()) {
+        if (inner::view_equals(algorithm_oid.value, inner::OID_ED25519, sizeof(inner::OID_ED25519))) {
+            // RFC 8410 requires the AlgorithmIdentifier parameters field to be absent.
+            if (!reader.empty() || !reader.leave()) {
                 return none;
             }
             asn1_element inner;
@@ -348,13 +306,28 @@ bool public_key::verify(const signature_algorithm algorithm, const_byte_view mes
     if (!is_valid()) {
         return false;
     }
+    switch (algorithm) {
+        case signature_algorithm::rsa_pkcs1_sha256:
+        case signature_algorithm::rsa_pkcs1_sha384:
+        case signature_algorithm::rsa_pkcs1_sha512:
+        case signature_algorithm::ecdsa_secp256r1_sha256:
+        case signature_algorithm::ecdsa_secp384r1_sha384:
+        case signature_algorithm::ecdsa_secp521r1_sha512:
+        case signature_algorithm::rsa_pss_rsae_sha256:
+        case signature_algorithm::rsa_pss_rsae_sha384:
+        case signature_algorithm::rsa_pss_rsae_sha512:
+        case signature_algorithm::ed25519:
+            break;
+        default:
+            return false;
+    }
     if (type_ == algorithm::ed25519) {
         return algorithm == signature_algorithm::ed25519 && ed_.has_value() &&
                ed25519::verify(*ed_, message, signature);
     }
-    const byte_vector digest = digest_message(traits.digest, message);
+    const byte_vector digest = inner::hash_digest(traits.digest, message);
     if (type_ == algorithm::rsa) {
-        if (!rsa_.has_value()) {
+        if (!rsa_.has_value() || traits.is_ecdsa || traits.is_eddsa) {
             return false;
         }
         if (traits.requires_pss) {
@@ -365,6 +338,9 @@ bool public_key::verify(const signature_algorithm algorithm, const_byte_view mes
     if (type_ == algorithm::ec) {
         const optional<ec_curve> curve = curve_for_signature(algorithm);
         if (!curve || !ec_.has_value() || ec_->curve() != *curve) {
+            return false;
+        }
+        if (traits.is_eddsa) {
             return false;
         }
         ecdsa_signature components;
@@ -378,7 +354,12 @@ bool public_key::verify(const signature_algorithm algorithm, const_byte_view mes
 
 private_key::private_key() noexcept = default;
 
-private_key::~private_key() = default;
+private_key::~private_key() {
+    if (ed_.has_value()) {
+        memory_zero(ed_->data(), ed_->size());
+    }
+    type_ = public_key::algorithm::rsa;
+}
 
 private_key::private_key(private_key&& other) noexcept = default;
 
@@ -415,7 +396,7 @@ bool private_key::is_valid() const noexcept {
         case public_key::algorithm::ec:
             return ec_.has_value() && ec_->is_valid();
         case public_key::algorithm::ed25519:
-            return ed_.has_value();
+            return ed_.has_value() && ed25519::is_valid_private_key(*ed_);
     }
     return false;
 }
@@ -429,7 +410,7 @@ public_key private_key::corresponding_public_key() const {
         case public_key::algorithm::ec:
             return ec_.has_value() ? *public_key::from_ec(ec_->public_key()) : public_key();
         case public_key::algorithm::ed25519:
-            return ed_.has_value() ? *public_key::from_ed25519(ed25519::public_from_private(*ed_)) : public_key();
+            return is_valid() ? *public_key::from_ed25519(ed25519::public_from_private(*ed_)) : public_key();
     }
     return public_key();
 }
@@ -440,13 +421,31 @@ byte_vector private_key::sign(const signature_algorithm algorithm, const_byte_vi
         if (algorithm != signature_algorithm::ed25519 || !ed_.has_value()) {
             NEFORCE_THROW_EXCEPTION(value_exception("signature algorithm does not match an Ed25519 key"));
         }
+        if (!ed25519::is_valid_private_key(*ed_)) {
+            NEFORCE_THROW_EXCEPTION(value_exception("Ed25519 private key is not initialized"));
+        }
         const array<byte_t, 64> signature = ed25519::sign(*ed_, message);
         return byte_vector(signature.data(), signature.size());
     }
-    const byte_vector digest = digest_message(traits.digest, message);
+    switch (algorithm) {
+        case signature_algorithm::rsa_pkcs1_sha256:
+        case signature_algorithm::rsa_pkcs1_sha384:
+        case signature_algorithm::rsa_pkcs1_sha512:
+        case signature_algorithm::ecdsa_secp256r1_sha256:
+        case signature_algorithm::ecdsa_secp384r1_sha384:
+        case signature_algorithm::ecdsa_secp521r1_sha512:
+        case signature_algorithm::rsa_pss_rsae_sha256:
+        case signature_algorithm::rsa_pss_rsae_sha384:
+        case signature_algorithm::rsa_pss_rsae_sha512:
+        case signature_algorithm::ed25519:
+            break;
+        default:
+            NEFORCE_THROW_EXCEPTION(value_exception("unsupported signature algorithm"));
+    }
+    const byte_vector digest = inner::hash_digest(traits.digest, message);
     if (type_ == public_key::algorithm::rsa) {
-        if (!rsa_.has_value()) {
-            NEFORCE_THROW_EXCEPTION(value_exception("RSA private key is not initialized"));
+        if (!rsa_.has_value() || traits.is_ecdsa || traits.is_eddsa) {
+            NEFORCE_THROW_EXCEPTION(value_exception("signature algorithm does not match an RSA key"));
         }
         if (traits.requires_pss) {
             return rsa_->sign_pss(traits.digest, digest.view(), digest_size(traits.digest));

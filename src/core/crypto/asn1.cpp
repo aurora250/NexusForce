@@ -1,4 +1,5 @@
 #include <NeForce/core/crypto/asn1.hpp>
+#include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -22,18 +23,6 @@ namespace {
         out.push_back(static_cast<byte_t>(0x80U | count));
         for (size_t i = count; i > 0; --i) {
             out.push_back(reversed[i - 1]);
-        }
-    }
-
-    void append_decimal(string& out, uint64_t value) {
-        char digits[20];
-        size_t count = 0;
-        do {
-            digits[count++] = static_cast<char>(0x30 + (value % 10U));
-            value /= 10U;
-        } while (value != 0);
-        while (count > 0) {
-            out.push_back(digits[--count]);
         }
     }
 } // namespace
@@ -84,11 +73,32 @@ bool der_reader::next(asn1_element& element) {
             case 0x06:
                 tag = asn1_tag::oid;
                 break;
+            case 0x07:
+                tag = asn1_tag::object_descriptor;
+                break;
+            case 0x09:
+                tag = asn1_tag::real;
+                break;
+            case 0x0A:
+                tag = asn1_tag::enumerated;
+                break;
             case 0x0C:
                 tag = asn1_tag::utf8_string;
                 break;
+            case 0x0D:
+                tag = asn1_tag::relative_oid;
+                break;
+            case 0x12:
+                tag = asn1_tag::numeric_string;
+                break;
             case 0x13:
                 tag = asn1_tag::printable_string;
+                break;
+            case 0x14:
+                tag = asn1_tag::t61_string;
+                break;
+            case 0x15:
+                tag = asn1_tag::videotex_string;
                 break;
             case 0x16:
                 tag = asn1_tag::ia5_string;
@@ -99,6 +109,21 @@ bool der_reader::next(asn1_element& element) {
             case 0x18:
                 tag = asn1_tag::generalized_time;
                 break;
+            case 0x19:
+                tag = asn1_tag::graphic_string;
+                break;
+            case 0x1A:
+                tag = asn1_tag::visible_string;
+                break;
+            case 0x1B:
+                tag = asn1_tag::general_string;
+                break;
+            case 0x1C:
+                tag = asn1_tag::universal_string;
+                break;
+            case 0x1E:
+                tag = asn1_tag::bmp_string;
+                break;
             case 0x10:
                 tag = asn1_tag::sequence;
                 break;
@@ -107,6 +132,11 @@ bool der_reader::next(asn1_element& element) {
                 break;
             default:
                 return false;
+        }
+        // DER requires SEQUENCE and SET to be constructed and every other universal tag to be primitive.
+        const bool must_be_constructed = tag_number == 0x10 || tag_number == 0x11;
+        if (constructed != must_be_constructed) {
+            return false;
         }
     } else {
         // Context-specific, application and private tags keep the raw identifier as placeholder.
@@ -334,28 +364,21 @@ string oid::to_string() const {
 
         if (first) {
             const uint64_t first_arc = value < 40U ? 0U : (value < 80U ? 1U : 2U);
-            append_decimal(result, first_arc);
+            result += _NEFORCE to_string(first_arc);
             result.push_back('.');
-            append_decimal(result, value - first_arc * 40U);
+            result += _NEFORCE to_string(value - first_arc * 40U);
             first = false;
         } else {
             result.push_back('.');
-            append_decimal(result, value);
+            result += _NEFORCE to_string(value);
         }
     }
     return result;
 }
 
 bool oid::equals(const oid& other) const noexcept {
-    if (encoded_.size() != other.encoded_.size()) {
-        return false;
-    }
-    for (size_t i = 0; i < encoded_.size(); ++i) {
-        if (encoded_[i] != other.encoded_[i]) {
-            return false;
-        }
-    }
-    return true;
+    return encoded_.size() == other.encoded_.size() &&
+           memory_compare(encoded_.data(), other.encoded_.data(), encoded_.size()) == 0;
 }
 
 NEFORCE_END_NAMESPACE__

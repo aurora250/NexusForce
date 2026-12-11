@@ -1,21 +1,24 @@
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <gtest/gtest.h>
+#include "../../../helper/utils.hpp"
 using namespace neforce;
 
 namespace {
-    byte_vector read_file(const string_view relative) {
-        static const path prefixes[] = {path{""}, path{"../.."}, path{"../../.."}};
-        for (const path& prefix: prefixes) {
-            path candidate = prefix / relative;
-            file input;
-            if (!input.open(move(candidate), false, file_access::read)) {
-                continue;
-            }
-            const string content = input.read_binary();
-            return byte_vector(reinterpret_cast<const byte_t*>(content.data()), content.size());
+    optional<x509_cert> read_fixture(const string_view name) {
+        string relative = "tests/resource/crypto/";
+        relative += name;
+        const byte_vector pem = read_file(relative.view());
+        if (pem.empty()) {
+            return none;
         }
-        return {};
+        return x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(pem.data()), pem.size()));
+    }
+
+    x509_verify_result verify_one(const x509_store& store, const x509_cert& leaf, const string_view hostname,
+                                  const size_t max_depth = 8, const x509_purpose purpose = x509_purpose::any) {
+        const vector<x509_cert> chain{leaf};
+        return store.verify(chain, hostname, max_depth, purpose);
     }
 } // namespace
 
@@ -66,4 +69,287 @@ TEST(X509StoreTest, LoadsPemFile) {
         GTEST_SKIP() << "fixture not found";
     }
     EXPECT_EQ(store.size(), 1u);
+}
+
+TEST(X509StoreTest, EnforcesNameConstraints) {
+    const optional<x509_cert> ca = read_fixture("ca_nc.crt");
+    if (!ca) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*ca);
+
+    const auto good = read_fixture("nc_good.crt");
+    ASSERT_TRUE(good.has_value());
+    EXPECT_TRUE(verify_one(store, *good, string_view("www.example.com")));
+    EXPECT_TRUE(verify_one(store, *good, string_view(), 8, x509_purpose::server_auth));
+
+    const auto common_name = read_fixture("nc_cn_good.crt");
+    ASSERT_TRUE(common_name.has_value());
+    EXPECT_TRUE(verify_one(store, *common_name, string_view("host.example.com")));
+
+    const char* rejected[] = {"nc_bad_dns.crt", "nc_bad_excluded.crt", "nc_bad_email.crt", "nc_bad_uri.crt",
+                              "nc_cn_bad.crt"};
+    for (const char* name: rejected) {
+        const auto leaf = read_fixture(name);
+        ASSERT_TRUE(leaf.has_value()) << name;
+        EXPECT_EQ(verify_one(store, *leaf, string_view()).error, x509_verify_error::invalid_chain) << name;
+    }
+
+    const auto bad_ip = read_fixture("nc_bad_ip.crt");
+    ASSERT_TRUE(bad_ip.has_value());
+    EXPECT_EQ(verify_one(store, *bad_ip, string_view("192.168.1.1")).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, NameConstraintsPropagateFromTrustAnchor) {
+    const optional<x509_cert> root = read_fixture("root_nc2.crt");
+    const optional<x509_cert> intermediate = read_fixture("nc_intermediate.crt");
+    const optional<x509_cert> good = read_fixture("nc_chain_good.crt");
+    const optional<x509_cert> bad = read_fixture("nc_chain_bad.crt");
+    if (!root || !intermediate || !good || !bad) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    const vector<x509_cert> good_chain{*good, *intermediate};
+    EXPECT_TRUE(store.verify(good_chain, string_view("ok.example.com")));
+    const vector<x509_cert> bad_chain{*bad, *intermediate};
+    EXPECT_EQ(store.verify(bad_chain, string_view("evil.com")).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, EnforcesExtendedKeyUsagePurpose) {
+    const optional<x509_cert> ca = read_fixture("ca_nc.crt");
+    const optional<x509_cert> client = read_fixture("eku_client.crt");
+    const optional<x509_cert> unrestricted = read_fixture("no_eku.crt");
+    if (!ca || !client || !unrestricted) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_EQ(verify_one(store, *client, string_view("www.example.com"), 8, x509_purpose::server_auth).error,
+              x509_verify_error::invalid_chain);
+    EXPECT_TRUE(verify_one(store, *client, string_view("www.example.com"), 8, x509_purpose::client_auth));
+    EXPECT_TRUE(verify_one(store, *unrestricted, string_view("www.example.com"), 8, x509_purpose::server_auth));
+    EXPECT_TRUE(verify_one(store, *unrestricted, string_view("www.example.com"), 8, x509_purpose::client_auth));
+}
+
+TEST(X509StoreTest, EnforcesExtendedKeyUsageOnIssuer) {
+    const optional<x509_cert> ca = read_fixture("ca_eku.crt");
+    const optional<x509_cert> leaf = read_fixture("eku_ca_leaf.crt");
+    if (!ca || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_EQ(verify_one(store, *leaf, string_view("www.example.com"), 8, x509_purpose::server_auth).error,
+              x509_verify_error::invalid_chain);
+    EXPECT_TRUE(verify_one(store, *leaf, string_view("www.example.com"), 8, x509_purpose::client_auth));
+}
+
+TEST(X509StoreTest, EnforcesPathLenConstraintIncludingTrustAnchor) {
+    const optional<x509_cert> root = read_fixture("root_pathlen.crt");
+    const optional<x509_cert> intermediate = read_fixture("intermediate.crt");
+    const optional<x509_cert> leaf = read_fixture("pathlen_leaf.crt");
+    if (!root || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view("leaf.example.com"), 1).error, x509_verify_error::invalid_chain);
+    EXPECT_EQ(store.verify(chain, string_view("leaf.example.com"), 2).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, EnforcesMaxDepth) {
+    const optional<x509_cert> root = read_fixture("root_pathlen.crt");
+    const optional<x509_cert> intermediate = read_fixture("intermediate.crt");
+    const optional<x509_cert> leaf = read_fixture("pathlen_leaf.crt");
+    if (!root || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view("leaf.example.com"), 0).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, TrustAnchorIsExemptFromBasicConstraintsAndKeyUsage) {
+    const optional<x509_cert> anchor = read_fixture("root_nonca.crt");
+    const optional<x509_cert> leaf = read_fixture("nonca_leaf.crt");
+    if (!anchor || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_FALSE(anchor->is_ca());
+    x509_store store;
+    store.add_certificate(*anchor);
+    EXPECT_TRUE(verify_one(store, *leaf, string_view("nonca.example.com")));
+}
+
+TEST(X509StoreTest, RejectsUnknownCriticalExtension) {
+    const optional<x509_cert> ca = read_fixture("ca_nc.crt");
+    const optional<x509_cert> leaf = read_fixture("unknown_critical.crt");
+    if (!ca || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_TRUE(leaf->has_unknown_critical_extension());
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_EQ(verify_one(store, *leaf, string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, RestrictsWildcardsToMultiLabelSuffixes) {
+    const optional<x509_cert> anchor = read_fixture("root_nonca.crt");
+    const optional<x509_cert> good = read_fixture("wc_good_nonca.crt");
+    const optional<x509_cert> bad = read_fixture("wc_bad_nonca.crt");
+    if (!anchor || !good || !bad) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*anchor);
+    EXPECT_TRUE(verify_one(store, *good, string_view("a.example.com")));
+    EXPECT_EQ(verify_one(store, *good, string_view("a.b.example.com")).error, x509_verify_error::hostname_mismatch);
+    EXPECT_EQ(verify_one(store, *bad, string_view("a.com")).error, x509_verify_error::hostname_mismatch);
+    EXPECT_EQ(verify_one(store, *bad, string_view("b.a.com")).error, x509_verify_error::hostname_mismatch);
+}
+
+TEST(X509StoreTest, MatchesCanonicalIpAddresses) {
+    const optional<x509_cert> anchor = read_fixture("root_nonca.crt");
+    const optional<x509_cert> ipv6 = read_fixture("ipv6_leaf.crt");
+    const optional<x509_cert> ipv4 = read_fixture("ipv4_leaf.crt");
+    if (!anchor || !ipv6 || !ipv4) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_EQ(ipv6->ip_addresses().size(), 2u);
+    EXPECT_EQ(ipv6->ip_addresses()[0], string_view("::1"));
+    EXPECT_EQ(ipv6->ip_addresses()[1], string_view("2001:db8::1"));
+    x509_store store;
+    store.add_certificate(*anchor);
+    EXPECT_TRUE(verify_one(store, *ipv6, string_view("::1")));
+    EXPECT_TRUE(verify_one(store, *ipv6, string_view("2001:db8::1")));
+    EXPECT_TRUE(verify_one(store, *ipv4, string_view("192.168.0.1")));
+    EXPECT_EQ(verify_one(store, *ipv4, string_view("192.168.0.2")).error, x509_verify_error::hostname_mismatch);
+}
+
+TEST(X509StoreTest, SkipsMalformedPemBlocksWhenLoading) {
+    x509_store store;
+    if (!store.load_file(path{"tests/resource/crypto/bad_pem_bundle.pem"})) {
+        GTEST_SKIP() << "fixture not found";
+    }
+    EXPECT_EQ(store.size(), 2u);
+}
+
+
+TEST(X509StoreTest, RejectsIssuerWithoutKeyCertSign) {
+    const optional<x509_cert> anchor = read_fixture("root_nonca.crt");
+    const optional<x509_cert> intermediate = read_fixture("inter_badku.crt");
+    const optional<x509_cert> leaf = read_fixture("badku_leaf.crt");
+    if (!anchor || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_TRUE(intermediate->is_ca());
+    ASSERT_TRUE(intermediate->has_key_usage());
+    EXPECT_FALSE(intermediate->key_cert_sign());
+    x509_store store;
+    store.add_certificate(*anchor);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view("badku.example.com")).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, RejectsIssuerWithoutBasicConstraints) {
+    const optional<x509_cert> anchor = read_fixture("root_nonca.crt");
+    const optional<x509_cert> intermediate = read_fixture("inter_nobc.crt");
+    const optional<x509_cert> leaf = read_fixture("nobc_leaf.crt");
+    if (!anchor || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    EXPECT_FALSE(intermediate->is_ca());
+    x509_store store;
+    store.add_certificate(*anchor);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view("nobc.example.com")).error, x509_verify_error::missing_basic_constraints);
+}
+
+
+TEST(X509StoreTest, EnforcesDirectoryNameConstraints) {
+    const optional<x509_cert> ca = read_fixture("ca_dir.crt");
+    const optional<x509_cert> good = read_fixture("dir_good.crt");
+    const optional<x509_cert> bad = read_fixture("dir_bad.crt");
+    const optional<x509_cert> excluded = read_fixture("dir_excluded.crt");
+    if (!ca || !good || !bad || !excluded) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_TRUE(ca->has_name_constraints());
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_TRUE(verify_one(store, *good, string_view("leaf.example")));
+    EXPECT_EQ(verify_one(store, *bad, string_view()).error, x509_verify_error::invalid_chain);
+    EXPECT_EQ(verify_one(store, *excluded, string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, EnforcesEmailMailboxConstraints) {
+    const optional<x509_cert> ca = read_fixture("ca_email.crt");
+    const optional<x509_cert> good = read_fixture("email_good.crt");
+    const optional<x509_cert> bad_local = read_fixture("email_bad_local.crt");
+    const optional<x509_cert> bad_other = read_fixture("email_bad_other.crt");
+    const optional<x509_cert> excluded = read_fixture("email_excluded.crt");
+    if (!ca || !good || !bad_local || !bad_other || !excluded) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_TRUE(verify_one(store, *good, string_view()));
+    EXPECT_EQ(verify_one(store, *bad_local, string_view()).error, x509_verify_error::invalid_chain);
+    EXPECT_EQ(verify_one(store, *bad_other, string_view()).error, x509_verify_error::invalid_chain);
+    EXPECT_EQ(verify_one(store, *excluded, string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, EnforcesEmailDomainConstraints) {
+    const optional<x509_cert> ca = read_fixture("ca_email_domain.crt");
+    const optional<x509_cert> good = read_fixture("email_domain_good.crt");
+    const optional<x509_cert> exact = read_fixture("email_domain_exact.crt");
+    const optional<x509_cert> other = read_fixture("email_domain_other.crt");
+    if (!ca || !good || !exact || !other) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_TRUE(verify_one(store, *good, string_view()));
+    EXPECT_EQ(verify_one(store, *exact, string_view()).error, x509_verify_error::invalid_chain);
+    EXPECT_EQ(verify_one(store, *other, string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, RejectsUnsupportedNameConstraintTypes) {
+    const optional<x509_cert> ca = read_fixture("ca_unsupported_nc.crt");
+    const optional<x509_cert> leaf = read_fixture("unsupported_nc_leaf.crt");
+    if (!ca || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_TRUE(ca->has_name_constraints());
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_EQ(verify_one(store, *leaf, string_view()).error, x509_verify_error::invalid_chain);
+}
+
+
+TEST(X509StoreTest, ReportsDefaultPathLoadStatistics) {
+    x509_store store;
+    x509_load_statistics stats;
+    const bool loaded = store.load_default_paths(&stats);
+    EXPECT_EQ(stats.loaded, store.size());
+    EXPECT_GE(stats.certificates_seen, stats.loaded);
+    EXPECT_EQ(stats.loaded + stats.parse_failures, stats.certificates_seen);
+    if (!loaded) {
+        EXPECT_TRUE(stats.store_errors + stats.enumeration_errors + stats.file_errors + stats.parse_failures > 0);
+    }
+}
+
+TEST(X509StoreTest, LoadStatisticsStartsEmpty) {
+    const x509_load_statistics stats;
+    EXPECT_EQ(stats.certificates_seen, 0u);
+    EXPECT_EQ(stats.loaded, 0u);
+    EXPECT_EQ(stats.parse_failures, 0u);
+    EXPECT_EQ(stats.enumeration_errors, 0u);
+    EXPECT_EQ(stats.store_errors, 0u);
+    EXPECT_EQ(stats.file_errors, 0u);
+    EXPECT_TRUE(stats.complete);
 }

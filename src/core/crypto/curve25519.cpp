@@ -1,7 +1,7 @@
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/bigint.hpp>
-#include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
+#include "crypto_internal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -246,7 +246,7 @@ namespace {
         const bigint v3 = v.mod_mul(v, modulus).mod_mul(v, modulus);
         const bigint v7 = v3.mod_mul(v3, modulus).mod_mul(v, modulus);
         const bigint exponent = bigint(1).shl(252).sub(bigint(3));
-        bigint x = u.mod_mul(v3, modulus).mod_mul(u.mod_mul(v7, modulus).mod_exp(exponent, modulus), modulus);
+        bigint x = u.mod_mul(v3, modulus).mod_mul(u.mod_mul(v7, modulus).mod_exp_public(exponent, modulus), modulus);
         const bigint vx2 = v.mod_mul(x.mod_mul(x, modulus), modulus);
         if (vx2.compare(u) != 0) {
             if (vx2.compare(modulus.mod_sub(u, modulus)) != 0) {
@@ -284,27 +284,12 @@ namespace {
             out[i] = digest[i];
         }
     }
-
-    void append(byte_vector& target, const_byte_view data) {
-        for (const byte_t byte: data) {
-            target.push_back(byte);
-        }
-    }
-
-    bool constant_time_equal(const byte_t* lhs, const byte_t* rhs, const size_t size) {
-        byte_t difference = 0;
-        for (size_t i = 0; i < size; ++i) {
-            difference = static_cast<byte_t>(difference | (lhs[i] ^ rhs[i]));
-        }
-        return difference == 0;
-    }
-
-    secret generator;
 } // namespace
 
 
 x25519_private_key x25519::generate_private() {
     x25519_private_key key{};
+    secret generator;
     for (size_t i = 0; i < 32; ++i) {
         key[i] = static_cast<byte_t>(generator());
     }
@@ -384,14 +369,23 @@ x25519_public_key x25519::exchange(const x25519_private_key& private_key, const 
     x25519_public_key output{};
     pack25519(output.data(), result);
     constexpr byte_t zero[32] = {0};
-    if (constant_time_equal(output.data(), zero, 32)) {
+    if (inner::constant_time_equal(output.data(), zero, 32)) {
         NEFORCE_THROW_EXCEPTION(value_exception("X25519 produced an all-zero shared secret"));
     }
     return output;
 }
 
+bool ed25519::is_valid_private_key(const ed25519_private_key& private_key) noexcept {
+    byte_t accumulator = 0;
+    for (size_t i = 0; i < private_key.size(); ++i) {
+        accumulator = static_cast<byte_t>(accumulator | private_key[i]);
+    }
+    return accumulator != 0;
+}
+
 ed25519_private_key ed25519::generate_private() {
     ed25519_private_key seed{};
+    secret generator;
     for (size_t i = 0; i < 32; ++i) {
         seed[i] = static_cast<byte_t>(generator());
     }
@@ -399,6 +393,9 @@ ed25519_private_key ed25519::generate_private() {
 }
 
 ed25519_public_key ed25519::public_from_private(const ed25519_private_key& private_key) {
+    if (!is_valid_private_key(private_key)) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Ed25519 private key seed is not initialized"));
+    }
     byte_t h[64];
     hash_sha512(h, {private_key.data(), 32});
     byte_t scalar[32];
@@ -415,6 +412,9 @@ ed25519_public_key ed25519::public_from_private(const ed25519_private_key& priva
 }
 
 array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_byte_view message) {
+    if (!is_valid_private_key(private_key)) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Ed25519 private key seed is not initialized"));
+    }
     byte_t h[64];
     hash_sha512(h, {private_key.data(), 32});
     byte_t scalar[32];
@@ -432,8 +432,8 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
 
     byte_vector nonce_input;
     nonce_input.reserve(32 + message.size());
-    append(nonce_input, {prefix, 32});
-    append(nonce_input, message);
+    inner::append_bytes(nonce_input, {prefix, 32});
+    inner::append_bytes(nonce_input, message);
     byte_t nonce_hash[64];
     hash_sha512(nonce_hash, nonce_input.view());
     byte_t nonce[32];
@@ -446,9 +446,9 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
 
     byte_vector challenge_input;
     challenge_input.reserve(64 + 32 + message.size());
-    append(challenge_input, {r_bytes, 32});
-    append(challenge_input, {public_key.data(), 32});
-    append(challenge_input, message);
+    inner::append_bytes(challenge_input, {r_bytes, 32});
+    inner::append_bytes(challenge_input, {public_key.data(), 32});
+    inner::append_bytes(challenge_input, message);
     byte_t challenge_hash[64];
     hash_sha512(challenge_hash, challenge_input.view());
     byte_t challenge[32];
@@ -486,9 +486,9 @@ bool ed25519::verify(const ed25519_public_key& public_key, const_byte_view messa
 
     byte_vector challenge_input;
     challenge_input.reserve(64 + 32 + message.size());
-    append(challenge_input, {signature.data(), 32});
-    append(challenge_input, {public_key.data(), 32});
-    append(challenge_input, message);
+    inner::append_bytes(challenge_input, {signature.data(), 32});
+    inner::append_bytes(challenge_input, {public_key.data(), 32});
+    inner::append_bytes(challenge_input, message);
     byte_t challenge_hash[64];
     hash_sha512(challenge_hash, challenge_input.view());
     byte_t challenge[32];
@@ -505,7 +505,7 @@ bool ed25519::verify(const ed25519_public_key& public_key, const_byte_view messa
 
     byte_t encoded[32];
     point_pack(encoded, result);
-    return constant_time_equal(encoded, signature.data(), 32);
+    return inner::constant_time_equal(encoded, signature.data(), 32);
 }
 
 NEFORCE_END_NAMESPACE__

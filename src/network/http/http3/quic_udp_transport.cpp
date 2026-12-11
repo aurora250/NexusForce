@@ -263,6 +263,10 @@ shared_ptr<quic_udp_transport> quic_udp_client::connect(const string& host, uint
     quic_derive_initial_keys(state.dcid, state.initial_send, state.initial_receive);
     quic_tls13_config config;
     config.verify_peer = verify_peer;
+    config.server_name = host;
+    if (verify_peer) {
+        static_cast<void>(config.trust_store.load_default_paths());
+    }
     state.tls_client = make_unique<quic_tls13_client>(config);
     try {
         state.socket.open(ip_family::inet4);

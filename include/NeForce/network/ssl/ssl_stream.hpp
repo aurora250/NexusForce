@@ -10,8 +10,10 @@
 
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/async/io/stream.hpp"
+#include "NeForce/core/crypto/x509.hpp"
+#include "NeForce/core/memory/unique_ptr.hpp"
+#include "NeForce/network/ssl/tls/tls_session.hpp"
 #include "NeForce/network/ssl/ssl_context.hpp"
-#include "NeForce/network/ssl/x509_certificate.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -36,11 +38,13 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class NEFORCE_API ssl_stream final : public stream {
 private:
-    void* ssl_{nullptr}; ///< SSL 对象
-    string last_error_;  ///< 最后错误信息
-
-    void handle_ssl_error(int ret, const char* operation);
-    void free_ssl() noexcept;
+    shared_ptr<ssl_context::tls_context_config> config_; ///< 原生 TLS 上下文配置
+    unique_ptr<ssl_context::tls_connection> connection_; ///< 原生 TLS 连接
+    unique_ptr<ssl_context::dtls_interface> dtls_;       ///< 原生 DTLS 连接
+    string last_error_;                                  ///< 最后错误信息
+    bool is_server_{false};                              ///< 是否为服务端
+    bool is_dtls_{false};                                ///< 是否使用 DTLS
+    bool is_dtls13_{false};                              ///< 是否使用 DTLS 1.3
 
 public:
     ssl_stream();
@@ -150,7 +154,7 @@ public:
      * @brief 获取对等方证书
      * @return X509 证书
      */
-    NEFORCE_NODISCARD x509_certificate peer_certificate() const;
+    NEFORCE_NODISCARD x509_cert peer_certificate() const;
 
     /**
      * @brief 验证对等方证书有效性
@@ -169,6 +173,30 @@ public:
      * @return 协议版本字符串
      */
     NEFORCE_NODISCARD string version() const;
+
+    /**
+     * @brief 获取协商的 TLS 协议版本
+     * @return 握手后返回协商版本，握手前返回上下文的最大版本
+     */
+    NEFORCE_NODISCARD tls_version protocol_version() const;
+
+    /**
+     * @brief 获取当前 TLS 会话
+     * @return 会话共享指针，无会话返回空
+     */
+    NEFORCE_NODISCARD shared_ptr<tls_session> session() const;
+
+    /**
+     * @brief 设置待恢复的 TLS 会话
+     * @param session 会话
+     */
+    void set_session(shared_ptr<tls_session> session);
+
+    /**
+     * @brief 非阻塞收取 TLS 1.3 会话票据
+     * @note 不读取应用数据；接收到的应用数据会保留在内部缓冲区
+     */
+    void poll_session_tickets();
 
     /**
      * @brief 获取 ALPN 协商的协议名称
@@ -195,6 +223,34 @@ public:
     explicit operator bool() const noexcept;
 
     /**
+     * @brief 检查流是否使用 DTLS
+     * @return 使用 DTLS 返回 true
+     * @note DTLS 流使用已连接的 UDP socket，记录层与握手语义由 DTLS 1.2 实现
+     */
+    NEFORCE_NODISCARD bool is_dtls() const noexcept;
+
+    /**
+     * @brief 检查流是否使用 DTLS 1.3
+     * @return 使用 DTLS 1.3 返回 true
+     */
+    NEFORCE_NODISCARD bool is_dtls13() const noexcept;
+
+    /**
+     * @brief 在 DTLS 1.3 握手完成前发送 0-RTT early data
+     * @param buffer 数据缓冲区
+     * @param size 数据大小
+     * @return 已接受发送返回 true
+     * @note 调用方必须保证数据幂等
+     */
+    bool write_early_data(const void* buffer, size_t size);
+
+    /**
+     * @brief 查询 DTLS 1.3 服务端是否接受了 0-RTT early data
+     * @return 接受返回 true
+     */
+    NEFORCE_NODISCARD bool early_data_accepted() const noexcept;
+
+    /**
      * @brief 获取原生 SSL 对象指针
      * @return SSL 指针
      */
@@ -202,7 +258,7 @@ public:
 
     /**
      * @brief 导出当前会话的独立引用
-     * @return SSL_SESSION 指针，未握手返回 nullptr
+     * @return 不透明会话指针，未握手返回 nullptr
      */
     NEFORCE_NODISCARD void* export_session() const noexcept;
 

@@ -1,7 +1,6 @@
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/ftp/ftp_client.hpp>
-#include <openssl/ssl.h>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_FTP__
 
@@ -700,7 +699,6 @@ task<result<void>> ftp_client::async_do_ctrl_tls_handshake(const ssl_context& ct
     try {
         prepare_client_tls(ctx, sni_host_);
         ctrl_ssl_.bind_reactor(*reactor_ctx);
-        ::SSL_set_connect_state(static_cast<::SSL*>(ctrl_ssl_.native_handle()));
     } catch (const exception&) {
         reset_tls();
         co_return unexpected(make_error_code(errc::invalid_argument));

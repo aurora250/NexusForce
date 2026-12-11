@@ -7,6 +7,7 @@
  */
 
 #include "NeForce/core/container/vector.hpp"
+#include "NeForce/core/crypto/x509_store.hpp"
 #include "NeForce/core/string/string_view.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -40,30 +41,6 @@ struct NEFORCE_API quic_packet_keys {
     bool valid = false;  ///< 是否已派生
 };
 
-/**
- * @brief SHA-256
- * @param data 输入
- * @return 32 字节摘要
- */
-NEFORCE_NODISCARD NEFORCE_API byte_vector quic_sha256(const byte_vector& data);
-
-/**
- * @brief HKDF-Extract
- * @param salt 盐，可为空
- * @param ikm 输入密钥材料
- * @return 32 字节 SHA-256 PRK
- */
-NEFORCE_NODISCARD NEFORCE_API vector<byte_t> quic_hkdf_extract(const byte_vector& salt, const byte_vector& ikm);
-
-/**
- * @brief HKDF-Expand
- * @param prk 伪随机密钥
- * @param info 上下文
- * @param length 输出长度
- * @return 输出字节
- */
-NEFORCE_NODISCARD NEFORCE_API byte_vector quic_hkdf_expand(const byte_vector& prk, const byte_vector& info,
-                                                           size_t length);
 
 /**
  * @brief TLS 1.3 HKDF-Expand-Label
@@ -204,17 +181,55 @@ NEFORCE_API bool quic_tls13_sign(string_view private_key_pem, const byte_vector&
  * @param content 被签名内容
  * @param signature 签名
  * @return 验证通过返回 true
+ * @note 仅验证签名与证书公钥的对应关系，不校验证书链与主机名
  */
 NEFORCE_API bool quic_tls13_verify(const byte_vector& certificate_der, uint16_t scheme, const byte_vector& content,
                                    const byte_vector& signature);
+
+/**
+ * @brief 校验证书链与主机名
+ * @param certificate_chain DER 证书链，叶证书在前
+ * @param store 信任库，用于定位可信根证书
+ * @param hostname 期望主机名；为空表示跳过名称校验
+ * @return 链有效且名称匹配时返回 true，空链、解析失败、无信任根、链签名错误、过期或主机名不匹配均返回 false
+ * @note 根证书可缺省，此时由信任库提供
+ */
+NEFORCE_NODISCARD NEFORCE_API bool quic_tls13_verify_chain(const vector<byte_vector>& certificate_chain,
+                                                           const x509_store& store, string_view hostname);
+
+/**
+ * @brief 校验证书链、主机名与 CertificateVerify 签名
+ * @param certificate_chain DER 证书链，叶证书在前
+ * @param store 信任库，用于定位可信根证书
+ * @param hostname 期望主机名；为空表示跳过名称校验
+ * @param scheme TLS SignatureScheme
+ * @param content 被签名内容
+ * @param signature 签名
+ * @return 全部校验通过返回 true
+ *
+ * 先做链与名称校验，再用叶证书公钥验证签名。
+ */
+NEFORCE_NODISCARD NEFORCE_API bool quic_tls13_verify_peer(const vector<byte_vector>& certificate_chain,
+                                                          const x509_store& store, string_view hostname,
+                                                          uint16_t scheme, const byte_vector& content,
+                                                          const byte_vector& signature);
 
 /**
  * @brief 读取 PEM 证书并转换为 DER
  * @param certificate_pem PEM 内容
  * @param certificate_der 输出 DER
  * @return 成功返回 true
+ * @note 仅取第一个证书，需要完整证书链时使用 quic_certificate_chain_to_der
  */
 NEFORCE_API bool quic_certificate_to_der(string_view certificate_pem, byte_vector& certificate_der);
+
+/**
+ * @brief 读取 PEM 证书链并转换为 DER 列表
+ * @param certificate_pem PEM 内容，可包含多个 CERTIFICATE 分块
+ * @param certificate_chain 输出 DER 列表，顺序与 PEM 一致
+ * @return 至少解析出一个证书且全部合法时返回 true
+ */
+NEFORCE_API bool quic_certificate_chain_to_der(string_view certificate_pem, vector<byte_vector>& certificate_chain);
 
 /** @} */ // HTTP3
 

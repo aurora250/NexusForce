@@ -201,3 +201,26 @@ TEST(PemTest, DecodeWithoutAnyBlockReturnsNull) {
     EXPECT_FALSE(pem_decode("").has_value());
     EXPECT_FALSE(pem_decode("no pem data here").has_value());
 }
+
+TEST(PemTest, DecodeNextSkipsMalformedBlock) {
+    string text = "-----BEGIN CERTIFICATE-----\n!!!!\n-----END CERTIFICATE-----\n";
+    text.append(pem_encode("CERTIFICATE", const_byte_view(sample_certificate_der)));
+    string_view cursor = text.view();
+    EXPECT_FALSE(pem_decode_next(cursor).has_value());
+    ASSERT_FALSE(cursor.empty());
+    const optional<pem_block> block = pem_decode_next(cursor);
+    ASSERT_TRUE(block.has_value());
+    EXPECT_EQ(block->label, "CERTIFICATE");
+    expect_bytes(block->der, sample_certificate_der, sizeof(sample_certificate_der));
+}
+
+TEST(PemTest, DecodeNextSkipsMismatchedLabelBlock) {
+    string text = "-----BEGIN CERTIFICATE-----\nMAMCASo=\n-----END PRIVATE KEY-----\n";
+    text.append(pem_encode("CERTIFICATE", const_byte_view(sample_certificate_der)));
+    string_view cursor = text.view();
+    EXPECT_FALSE(pem_decode_next(cursor).has_value());
+    ASSERT_FALSE(cursor.empty());
+    const optional<pem_block> block = pem_decode_next(cursor);
+    ASSERT_TRUE(block.has_value());
+    expect_bytes(block->der, sample_certificate_der, sizeof(sample_certificate_der));
+}

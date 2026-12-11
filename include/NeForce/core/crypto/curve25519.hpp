@@ -78,9 +78,17 @@ public:
     NEFORCE_NODISCARD static ed25519_private_key generate_private();
 
     /**
+     * @brief 判断私钥种子是否可用
+     * @param private_key 32 字节种子
+     * @return 种子不全为零时返回 true
+     */
+    NEFORCE_NODISCARD static bool is_valid_private_key(const ed25519_private_key& private_key) noexcept;
+
+    /**
      * @brief 从私钥种子计算公钥
      * @param private_key 32 字节种子
      * @return 32 字节压缩公钥
+     * @throws value_exception 种子未初始化时抛出
      */
     NEFORCE_NODISCARD static ed25519_public_key public_from_private(const ed25519_private_key& private_key);
 
@@ -89,6 +97,7 @@ public:
      * @param private_key 32 字节种子
      * @param message 消息
      * @return 64 字节签名
+     * @throws value_exception 种子未初始化时抛出
      */
     NEFORCE_NODISCARD static array<byte_t, 64> sign(const ed25519_private_key& private_key, const_byte_view message);
 
