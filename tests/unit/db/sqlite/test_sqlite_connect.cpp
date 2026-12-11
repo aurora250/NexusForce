@@ -1,7 +1,7 @@
 #include <NeForce/db/sqlite/sqlite_connect.hpp>
 #include <gtest/gtest.h>
-using namespace neforce;
 #ifdef NEFORCE_SUPPORT_SQLITE3
+using namespace neforce;
 
 class SqliteFactoryTest : public ::testing::Test {
 protected:

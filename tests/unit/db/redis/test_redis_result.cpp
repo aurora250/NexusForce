@@ -1,7 +1,7 @@
 #include <NeForce/db/redis/redis_result.hpp>
 #include <gtest/gtest.h>
-using namespace neforce;
 #ifdef NEFORCE_SUPPORT_HIREDIS
+using namespace neforce;
 
 class RedisResultTest : public ::testing::Test {};
 

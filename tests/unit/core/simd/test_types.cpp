@@ -9,6 +9,17 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 
+namespace {
+    // MSVC's ARM64 backend raises C1001 ("The given operands don't match")
+    // while it constant-folds a shuffle index vector into vqtbl1q_u8.
+    // A non-inlined load keeps the vector a runtime value,
+    // so the lowering stays on the generic path; other targets are unaffected.
+    NEFORCE_NOINLINE simd::vec128_t load_shuffle_indices(const byte_t* data) noexcept {
+        return simd::load_unaligned(data);
+    }
+} // namespace
+
+
 class SimdUtilTest : public ::testing::Test {
 protected:
     void SetUp() override {}
@@ -320,7 +331,7 @@ TEST_F(SimdUtilTest, ShuffleBytesReverse) {
     byte_t idx[16] = {15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
     byte_t reversed[16] = {15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
     simd::vec128_t v = simd::load_unaligned(src);
-    simd::vec128_t indices = simd::load_unaligned(idx);
+    simd::vec128_t indices = load_shuffle_indices(idx);
     simd::vec128_t r = simd::shuffle_bytes(v, indices);
     simd::vec128_t expected = simd::load_unaligned(reversed);
     simd::vec128_t matched = simd::match_bytes(r, expected);

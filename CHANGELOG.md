@@ -876,6 +876,8 @@
 - 修复 `strand` 的 handler 抛异常会让串行化锁永久保持在置位状态，其后所有 `post`/`dispatch` 只入队永不执行：`dispatch()` 现在先复位锁、推进队列，再把异常抛回调用者；`drain_one()` 的投递回调吞掉异常后继续排空
 - 修复 `cmake/toolchains/arm64-windows-msvc.cmake` 在未设置 `VCToolsInstallDir` 时选中目录中排序最旧、不含 ARM64 编译器的 MSVC 工具集：改为在候选工具集里选择含 `bin/Hostx64/arm64/cl.exe` 的最高版本
 - 修复 `crash_dump` Windows 写入器忽略 `max_file_bytes` 与 `max_segments`：内存转储超过字节上限时退化为不附带内存的紧凑转储并标记 `truncated`
+- 修复 Apple Silicon 上 aarch64 仍按 SVE 生成代码导致可执行文件启动即 SIGILL：macOS 的 aarch64 构建固定回退到 NEON，不再探测 SVE/SVE2 与 `-msve-vector-bits`
+- 修复 `timeout()` 在子任务先于超时完成时未取消休眠协程，导致协程帧与定时器状态在 reactor 销毁时泄漏
 
 ### 📚 Documentation
 

@@ -1,7 +1,7 @@
 #include <NeForce/db/pgsql/pgsql_connect.hpp>
 #include <gtest/gtest.h>
-using namespace neforce;
 #ifdef NEFORCE_SUPPORT_POSTGRESQL
+using namespace neforce;
 
 class PgsqlConnectTest : public ::testing::Test {
 protected:

@@ -305,10 +305,18 @@ namespace {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     thread_pool* icmp_worker_pool() {
         // The blocking IP Helper calls run on one lazily started worker.
-        // A pool owned by every asynchronous ping would create and join a thread for each probe.
-        static thread_pool pool;
-        static const bool started = pool.start(1);
-        return started ? &pool : nullptr;
+        // The pool is intentionally never destroyed:
+        // stopping it from a static destructor can block forever while the process exits,
+        // and the system reclaims the worker thread with the process anyway.
+        static thread_pool* pool = []() -> thread_pool* {
+            auto* created = new thread_pool();
+            if (!created->start(1)) {
+                delete created;
+                return nullptr;
+            }
+            return created;
+        }();
+        return pool;
     }
 #endif
 } // namespace

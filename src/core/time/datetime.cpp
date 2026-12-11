@@ -55,4 +55,8 @@ NEFORCE_NODISCARD datetime datetime::now() noexcept {
     }
 }
 
+#ifndef NEFORCE_STANDARD_17
+constexpr int32_t date::month_days[12];
+#endif
+
 NEFORCE_END_NAMESPACE__

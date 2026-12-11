@@ -1,7 +1,7 @@
 #include <NeForce/db/redis/redis_connect.hpp>
 #include <gtest/gtest.h>
-using namespace neforce;
 #ifdef NEFORCE_SUPPORT_HIREDIS
+using namespace neforce;
 
 class RedisConnectTest : public ::testing::Test {
 protected:

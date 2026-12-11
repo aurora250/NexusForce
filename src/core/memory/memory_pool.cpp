@@ -1630,6 +1630,8 @@ constexpr size_t memory_pool::class_count;
 constexpr size_t memory_pool::small_max;
 constexpr size_t memory_pool::min_align;
 constexpr size_t memory_pool::region_cache_slots;
+constexpr uint8_t memory_pool::small_class_by_16[65];
+constexpr uint8_t memory_pool::small_class_by_128[120];
 #endif
 
 NEFORCE_END_NAMESPACE__

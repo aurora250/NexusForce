@@ -343,5 +343,9 @@ task<result<void>> ftp_socket::async_write_all(const string_view data, cancellat
 }
 #endif
 
+#ifndef NEFORCE_STANDARD_17
+constexpr byte_size ftp_socket::max_line_length;
+#endif
+
 NEFORCE_END_FTP__
 NEFORCE_END_NAMESPACE__

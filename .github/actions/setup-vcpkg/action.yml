@@ -117,6 +117,18 @@ runs:
           workspace="$(cygpath -u "$workspace")"
         fi
 
+        # Only cross builds pass VCPKG_CHAINLOAD_TOOLCHAIN_FILE, so for them the toolchain file is an
+        # ABI input. Native jobs use stock vcpkg triplets: hashing the whole toolchain directory
+        # would let an edit made for one platform (an ASM flag for FreeBSD, for example) invalidate
+        # every ABI namespace and force all platforms to rebuild from source.
+        toolchain_glob=""
+        case "$triplet" in
+          *freebsd) toolchain_glob="*freebsd*" ;;
+          riscv64-linux) toolchain_glob="*riscv64*" ;;
+          loongarch64-linux) toolchain_glob="*loongarch64*" ;;
+          arm64-linux) toolchain_glob="*aarch64*" ;;
+        esac
+
         manifest_hash="$(
           cd "$workspace"
           {
@@ -125,20 +137,29 @@ runs:
               printf '\nFILE:vcpkg-configuration.json\n'
               cat vcpkg-configuration.json
             fi
-            for dir in cmake/triplets cmake/toolchains; do
+            for dir in cmake/triplets; do
               [ -d "$dir" ] || continue
               find "$dir" -type f -print | LC_ALL=C sort | while IFS= read -r file; do
                 printf '\nFILE:%s\n' "$file"
                 cat "$file"
               done
             done
+            if [ -n "$toolchain_glob" ] && [ -d cmake/toolchains ]; then
+              find cmake/toolchains -type f -name "$toolchain_glob" -print |
+                LC_ALL=C sort | while IFS= read -r file; do
+                  printf '\nFILE:%s\n' "$file"
+                  cat "$file"
+                done
+            fi
           } | hash_stdin | cut -c1-16
         )"
 
         base_key="${RUNNER_OS}-${RUNNER_ARCH}-${image}-${triplet}-${toolset_hash}-${manifest_hash}"
         echo "cache-key=${base_key}" >> "$GITHUB_OUTPUT"
         echo "restore-key=${base_key}-lookup" >> "$GITHUB_OUTPUT"
-        echo "tool-cache-key=${RUNNER_OS}-${RUNNER_ARCH}-vcpkg-tool-v3" >> "$GITHUB_OUTPUT"
+        # v4 entries are written without buildtrees/packages (save-vcpkg-cache prunes them); the v3
+        # entries were multiple GiB each and are left to age out of the repository cache quota.
+        echo "tool-cache-key=${RUNNER_OS}-${RUNNER_ARCH}-vcpkg-tool-v4" >> "$GITHUB_OUTPUT"
 
     - name: Restore vcpkg tool tree
       id: restore-tool

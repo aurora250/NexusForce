@@ -132,7 +132,14 @@ function(_nexusforce_select_simd_flags out_var arch)
             endif()
         elseif(arch STREQUAL "aarch64")
             include(CheckCXXCompilerFlag)
-            if(NEXUSFORCE_SIMD_LEVEL STREQUAL "SVE")
+            # Apple silicon implements neither SVE nor SVE2; a compiler that accepts -march=armv8.2-a+sve
+            # still emits instructions the CPU cannot execute, and the first run of any binary then dies
+            # with SIGILL. NEON is mandatory on AArch64, so the baseline remains correct there.
+            if(APPLE)
+                if(NEXUSFORCE_SIMD_LEVEL STREQUAL "SVE" OR NEXUSFORCE_SIMD_LEVEL STREQUAL "SVE2")
+                    message(STATUS "NexusForce: Apple silicon does not support SVE/SVE2, fallback to NEON")
+                endif()
+            elseif(NEXUSFORCE_SIMD_LEVEL STREQUAL "SVE")
                 check_cxx_compiler_flag("-march=armv8.2-a+sve" _nexusforce_has_sve)
                 if(_nexusforce_has_sve)
                     # sve requires an armv8.2-a base arch
@@ -198,7 +205,7 @@ function(_nexusforce_select_simd_flags out_var arch)
 
     if(DEFINED NEXUSFORCE_VECTOR_BYTES AND NOT NEXUSFORCE_VECTOR_BYTES STREQUAL "0" AND NOT _use_msvc_style)
         include(CheckCXXCompilerFlag)
-        if(arch STREQUAL "aarch64")
+        if(arch STREQUAL "aarch64" AND NOT APPLE)
             check_cxx_compiler_flag("-msve-vector-bits=${NEXUSFORCE_VECTOR_BYTES}" _nexusforce_has_sve_bits)
             if(_nexusforce_has_sve_bits)
                 list(APPEND _flags "-msve-vector-bits=${NEXUSFORCE_VECTOR_BYTES}")

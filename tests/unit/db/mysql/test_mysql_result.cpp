@@ -1,7 +1,7 @@
 #include <NeForce/db/mysql/mysql_result.hpp>
 #include <gtest/gtest.h>
-using namespace neforce;
 #ifdef NEFORCE_SUPPORT_MYSQL
+using namespace neforce;
 
 class MysqlResultTest : public ::testing::Test {};
 

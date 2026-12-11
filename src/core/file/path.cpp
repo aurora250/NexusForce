@@ -640,4 +640,9 @@ size_t path::to_hash() const {
 #endif
 }
 
+#ifndef NEFORCE_STANDARD_17
+constexpr size_t path::buffer_size;
+constexpr string_view path::spliter;
+#endif
+
 NEFORCE_END_NAMESPACE__

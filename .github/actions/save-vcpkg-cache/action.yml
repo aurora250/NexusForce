@@ -103,6 +103,11 @@ runs:
         if [ "$TOOL_CACHE_HIT" = "true" ]; then
           echo "tool tree restored, nothing to save"
         else
+          # buildtrees/ and packages/ are per-run install intermediates. Keeping them made single
+          # tool-tree entries exceed 3 GiB, pushed the repository past its 10 GiB cache quota and
+          # evicted the archive caches that other jobs need, which turned cache hits into rebuilds.
+          tool_root="${TOOL_CACHE_PATH/#\~/$HOME}"
+          rm -rf "$tool_root/buildtrees" "$tool_root/packages"
           echo "tool=true" >> "$GITHUB_OUTPUT"
           echo "saving tool tree cache key: $TOOL_CACHE_KEY (path: $TOOL_CACHE_PATH)"
         fi
