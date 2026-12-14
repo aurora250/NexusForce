@@ -89,3 +89,16 @@ TEST(Base32Test, HexDecodeRoundTrip) {
 TEST(Base32Test, HexDecodeRejectsStandardAlphabet) {
     EXPECT_THROW(base32_hex_decode(string_view{"MZXW6YTBOI======"}), value_exception);
 }
+
+TEST(Base32Test, HexDecodesMixedCaseUnpaddedBytesAndRejectsInternalPadding) {
+    const byte_vector expected{'f', 'o', 'o', 'b', 'a', 'r'};
+    EXPECT_EQ(base32::decode_hex("cPnMuOj1 e8\r\n"), expected);
+    EXPECT_THROW(base32::decode_hex("CPNM=OJ1E8======"), value_exception);
+    EXPECT_THROW(base32::decode_hex("CPNMUOJ1E8====="), value_exception);
+}
+
+TEST(Base32Test, RejectsPaddingAfterCompleteGroupAndDataAfterPaddedGroup) {
+    EXPECT_THROW(base32_decode("MZXW6YTB========"), value_exception);
+    EXPECT_THROW(base32_decode("MY======MZXW6YTB"), value_exception);
+    EXPECT_EQ(base32_decode(" \t\r\n"), "");
+}

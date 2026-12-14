@@ -456,7 +456,7 @@ http3_client_response http3_client::exchange(const http_client_request& request,
                 return fail(error);
             } else if (state->done_) {
                 success = true;
-                if (sink) {
+                if (sink != nullptr) {
                     state->response_.stream_completion = http_stream_completion::complete;
                 }
                 return move(state->response_);

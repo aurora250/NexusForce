@@ -57,3 +57,18 @@ TEST(PercentTest, RoundTripAllBytes) {
     const string encoded = percent::encode(input.view());
     EXPECT_EQ(percent::decode(encoded.view()), input);
 }
+
+TEST(PercentTest, StrictPreservesLiteralPlusAndEscapesDecodeOnlyOnce) {
+    const byte_vector expected{'+', '+', '%', '4', '1', 0};
+    const auto decoded = percent::try_decode("+%2B%2541%00");
+    ASSERT_TRUE(decoded);
+    EXPECT_EQ(*decoded, expected);
+    const char form_expected[] = {' ', '+', '%', '4', '1', '\0'};
+    EXPECT_EQ(percent::decode_tolerant("+%2B%2541%00"), string(form_expected, sizeof(form_expected)));
+}
+
+TEST(PercentTest, MalformedEscapeDoesNotDiscardAdjacentValidEscape) {
+    EXPECT_FALSE(percent::try_decode("pre%2G%41%"));
+    EXPECT_EQ(percent::decode_tolerant("pre%2G%41%"), "pre%2GA%");
+    EXPECT_EQ(percent::decode_tolerant("%%2B+"), "%+ ");
+}

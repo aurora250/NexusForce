@@ -1,4 +1,5 @@
 #include <NeForce/core/iterator/move_iterator.hpp>
+#include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -63,4 +64,30 @@ TEST(MoveIteratorTest, MovesElementsOutOfContainer) {
     ASSERT_EQ(target.size(), 2U);
     EXPECT_EQ(target[0], "one");
     EXPECT_EQ(target[1], "two");
+}
+
+TEST(MoveIteratorTest, SubscriptAndPostincrementTransferMoveOnlyValues) {
+    unique_ptr<int> source[]{make_unique<int>(4), make_unique<int>(9)};
+    auto it = make_move_iterator(source);
+    const auto end = make_move_iterator(source + 2);
+    auto second = it[1];
+    ASSERT_TRUE(second);
+    EXPECT_EQ(*second, 9);
+    EXPECT_FALSE(source[1]);
+    auto first = *it++;
+    ASSERT_TRUE(first);
+    EXPECT_EQ(*first, 4);
+    EXPECT_FALSE(source[0]);
+    EXPECT_EQ(it + 1, end);
+    EXPECT_EQ(it - end, -1);
+    EXPECT_EQ((*it--).get(), nullptr);
+    EXPECT_EQ(it.base(), source);
+}
+
+TEST(MoveIteratorTest, ConstSourcePreservesConstQualification) {
+    const int source[]{3};
+    const auto begin = make_move_iterator(source);
+    static_assert(is_same_v<decltype(*begin), const int&&>, "const propagates to the rvalue reference");
+    EXPECT_EQ(*begin, 3);
+    EXPECT_EQ(begin.base(), source);
 }

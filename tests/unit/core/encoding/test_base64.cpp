@@ -403,3 +403,22 @@ TEST(Base64Test, EncodeUrlBinaryDataRoundtrip) {
     const byte_vector decoded = base64::decode_url(encoded.view());
     EXPECT_EQ(binary, decoded);
 }
+
+TEST(Base64Test, InvalidByteInCompleteBlockOrFinalQuantumIsRejected) {
+    for (size_t offset: {0u, 15u, 16u, 19u}) {
+        string encoded("QUJDQUJDQUJDQUJDQUJD");
+        encoded[offset] = '!';
+        EXPECT_THROW(base64::decode(encoded.view()), value_exception) << offset;
+        EXPECT_THROW(base64::decode_url(encoded.view()), value_exception) << offset;
+    }
+}
+
+TEST(Base64Test, DecoderAlphabetsAreDistinctAndPaddingMustTerminateInput) {
+    const byte_vector binary{0xFB, 0xFF};
+    EXPECT_EQ(base64::decode("+/8="), binary);
+    EXPECT_EQ(base64::decode_url("-_8"), binary);
+    EXPECT_THROW(base64::decode("-_8="), value_exception);
+    EXPECT_THROW(base64::decode_url("+/8="), value_exception);
+    EXPECT_THROW(base64::decode("Zg==Zm9v"), value_exception);
+    EXPECT_THROW(base64::decode_url("Zg==Zm9v"), value_exception);
+}

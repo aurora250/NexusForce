@@ -46,3 +46,45 @@ TEST(PackagedTask, MakeReadyAtThreadExit) {
     EXPECT_TRUE(flag);
     t.join();
 }
+
+TEST(PackagedTask, EmptyTaskRejectsOperations) {
+    packaged_task<void()> task;
+    EXPECT_FALSE(task.valid());
+    EXPECT_THROW((void) task.get_future(), future_exception);
+    EXPECT_THROW(task(), future_exception);
+    EXPECT_THROW(task.reset(), future_exception);
+    EXPECT_THROW(task.make_ready_at_thread_exit(), future_exception);
+}
+
+TEST(PackagedTask, RejectsDuplicateRetrievalAndInvocation) {
+    packaged_task<int(int)> task([](int value) { return value; });
+    auto result = task.get_future();
+    EXPECT_THROW((void) task.get_future(), future_exception);
+    EXPECT_EQ(result.wait_for(milliseconds(0)), future_status::timeout);
+    task(17);
+    EXPECT_THROW(task(29), future_exception);
+    EXPECT_EQ(result.get(), 17);
+}
+
+TEST(PackagedTask, DestroyingUnrunTaskMakesItsPendingFutureReadyWithError) {
+    future<void> result;
+    {
+        packaged_task<void()> task([] {});
+        result = task.get_future();
+        EXPECT_EQ(result.wait_for(milliseconds(0)), future_status::timeout);
+    }
+    ASSERT_EQ(result.wait_for(milliseconds(0)), future_status::ready);
+    EXPECT_THROW(result.get(), future_exception);
+}
+
+TEST(PackagedTask, ResetKeepsPreviousResultAndCreatesIndependentFuture) {
+    packaged_task<int(int)> task([](int value) { return value + 1; });
+    auto first = task.get_future();
+    task(8);
+    task.reset();
+    auto second = task.get_future();
+    EXPECT_EQ(second.wait_for(milliseconds(0)), future_status::timeout);
+    EXPECT_EQ(first.get(), 9);
+    task(16);
+    EXPECT_EQ(second.get(), 17);
+}

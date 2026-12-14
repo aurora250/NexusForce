@@ -5,7 +5,7 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 NEFORCE_BEGIN_INNER__
 
-class http3_peer_control {
+class NEFORCE_API http3_peer_control {
 private:
     struct stream_prefix {
         byte_t bytes_[8]{};
@@ -35,9 +35,9 @@ public:
 
     bool reset_stream(uint64_t stream_id, http3_error& error);
 
-    bool settings_received() const noexcept { return settings_received_; }
-    optional<uint64_t> goaway_id() const noexcept { return goaway_id_; }
-    const http3_settings& settings() const noexcept { return peer_settings_; }
+    NEFORCE_NODISCARD bool settings_received() const noexcept { return settings_received_; }
+    NEFORCE_NODISCARD optional<uint64_t> goaway_id() const noexcept { return goaway_id_; }
+    NEFORCE_NODISCARD const http3_settings& settings() const noexcept { return peer_settings_; }
 };
 
 NEFORCE_END_INNER__

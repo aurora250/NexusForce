@@ -488,6 +488,7 @@ void websocket_client::connect(const string& ws_url, const options& opts) {
     scope_exit<decltype(disconnect)> failed(disconnect);
     const auto deadline = steady_clock::now() + options_.connect_timeout;
     auto& socket = client_.socket();
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
     auto* secure = socket.is_ssl() ? static_cast<ssl_socket*>(&socket) : nullptr;
     if (secure != nullptr) {
         if (!secure->set_nonblocking(true)) {

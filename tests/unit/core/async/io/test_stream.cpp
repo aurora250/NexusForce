@@ -1,7 +1,7 @@
 #include <NeForce/core/async/coroutine/compose.hpp>
 #include <NeForce/core/async/io/stream.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/async.hpp"
 using namespace neforce;
 
 namespace {
@@ -55,4 +55,13 @@ TEST(AsyncTimeoutTest, TimesOutAndReportsTimedOut) {
     ASSERT_FALSE(outcome);
     EXPECT_EQ(outcome.error(), errc::timed_out);
     EXPECT_TRUE(stream.sleep_resumed());
+}
+
+TEST(AsyncTimeoutTest, ImmediateWriteCompletesWithValue) {
+    reactor ctx;
+    instant_stream stream;
+    const auto result = test::run(ctx, timeout(stream.async_write_some(memory_view<const char>{}), milliseconds(50)));
+    ASSERT_TRUE(result);
+    ASSERT_TRUE(*result);
+    EXPECT_EQ(**result, 7u);
 }

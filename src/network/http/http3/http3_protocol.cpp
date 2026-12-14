@@ -553,7 +553,7 @@ bool http3_peer_control::feed(const uint64_t stream_id, const byte_t* data, size
         *id = stream_id;
     }
     if (control_id_ && *control_id_ == stream_id) {
-        constexpr size_t max_control_buffer = 64 * 1024;
+        constexpr auto max_control_buffer = 64_KB;
         if (len > max_control_buffer - control_.buffered_bytes()) {
             return fail(error, http3_error::excessive_load);
         }
@@ -563,7 +563,7 @@ bool http3_peer_control::feed(const uint64_t stream_id, const byte_t* data, size
             if (!parse_control_frame(frame, error)) {
                 return false;
             }
-            if (on_control && *on_control) {
+            if (on_control != nullptr && *on_control) {
                 (*on_control)(frame.type, frame_payload(frame));
             }
         }

@@ -938,7 +938,7 @@ namespace {
                 benchmark::Counter(static_cast<double>(proxy_stats.backend_connections));
         state.counters["proxy_pool_waits"] = benchmark::Counter(static_cast<double>(proxy_stats.pool_waits));
         state.counters["proxy_pool_wait_p99_us"] =
-                benchmark::Counter(static_cast<double>(proxy_stats.pool_wait_p99));
+                benchmark::Counter(static_cast<double>(proxy_stats.pool_wait_p99.count()));
         state.counters["proxy_queue_rejections"] =
                 benchmark::Counter(static_cast<double>(proxy_stats.queue_rejections));
         state.SetItemsProcessed(total_requests);

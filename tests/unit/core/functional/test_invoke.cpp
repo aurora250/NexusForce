@@ -225,26 +225,31 @@ TEST_F(InvokeTest, IsNothrowInvocableFunctor) {
 TEST_F(InvokeTest, InvokeResultTypeFreeFunction) {
     using result = invoke_result_t<decltype(free_func2), int, int>;
     static_assert(is_same_v<decay_t<result>, int>);
-    EXPECT_TRUE(true);
+    EXPECT_EQ(invoke(free_func2, -4, 4), 0);
 }
 
 TEST_F(InvokeTest, InvokeResultTypeMemberFunction) {
     using result = invoke_result_t<decltype(&invoke_test_struct::multiply), invoke_test_struct, int>;
     static_assert(is_same_v<result, int>);
-    EXPECT_TRUE(true);
+    const invoke_test_struct object{7};
+    EXPECT_EQ(invoke(&invoke_test_struct::multiply, object, -2), -14);
 }
 
 TEST_F(InvokeTest, InvokeResultTypeMemberObject) {
     using result = invoke_result_t<decltype(&invoke_test_struct::value), invoke_test_struct>;
-    static_assert(is_same_v<decay_t<result>, int>);
-    EXPECT_TRUE(true);
+    static_assert(is_same_v<result, int&&>);
+    invoke_test_struct object{9};
+    auto& member = invoke(&invoke_test_struct::value, object);
+    EXPECT_EQ(&member, &object.value);
+    member = -19;
+    EXPECT_EQ(object.value, -19);
 }
 
 TEST_F(InvokeTest, InvokeResultTypeLambda) {
     auto lambda = [](int a) -> double { return a * 1.5; };
     using result = invoke_result_t<decltype(lambda), int>;
     static_assert(is_same_v<result, double>);
-    EXPECT_TRUE(true);
+    EXPECT_DOUBLE_EQ(invoke(lambda, -3), -4.5);
 }
 
 TEST_F(InvokeTest, InvokeResultWithRefWrapper) {

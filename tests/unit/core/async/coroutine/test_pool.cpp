@@ -21,3 +21,24 @@ TEST(OnPool, MapsExceptionToError) {
     EXPECT_EQ(outcome.error().value(), static_cast<int>(errc::io_error));
     static_cast<void>(pool.stop());
 }
+
+TEST(OnPool, VoidAndMoveOnlyResultsSurviveWorkerHandoff) {
+    thread_pool pool;
+    ASSERT_TRUE(pool.start(1));
+    int completed = 0;
+    EXPECT_TRUE(sync_wait(on_pool(pool, [&] { completed = 1; })));
+    EXPECT_EQ(completed, 1);
+    const auto owned = sync_wait(on_pool(pool, [] { return make_unique<int>(-42); }));
+    ASSERT_TRUE(owned);
+    ASSERT_TRUE(*owned);
+    EXPECT_EQ(**owned, -42);
+}
+
+TEST(OnPool, PreservesSpecificSystemErrorCode) {
+    thread_pool pool;
+    ASSERT_TRUE(pool.start(1));
+    const auto error =
+            sync_wait(on_pool(pool, []() -> int { throw system_exception(make_error_code(errc::invalid_argument)); }));
+    ASSERT_FALSE(error);
+    EXPECT_EQ(error.error(), make_error_code(errc::invalid_argument));
+}

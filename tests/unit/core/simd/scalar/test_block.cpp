@@ -4,6 +4,7 @@
 #include <NeForce/core/simd/arithmetic.hpp>
 #include <NeForce/core/simd/compare.hpp>
 #include <NeForce/core/simd/block.hpp>
+#include <NeForce/core/simd/scalar/block.hpp>
 #include <NeForce/core/memory/memory.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -66,9 +67,13 @@ namespace {
             EXPECT_EQ(got[bytes], static_cast<byte_t>(0xCD)) << name << " overflow size=" << size;
         }
         block(got, lhs, rhs, 0);
+        neforce::memory_set(got, 0xCD, sizeof(got));
         block(nullptr, lhs, rhs, 8);
         block(got, nullptr, rhs, 8);
         block(got, lhs, nullptr, 8);
+        for (const auto byte: got) {
+            EXPECT_EQ(byte, 0xCD) << name;
+        }
     }
 
     void check_block_unary(const char* name, void (*block)(void*, const void*, size_t),
@@ -90,8 +95,12 @@ namespace {
             EXPECT_EQ(got[bytes], static_cast<byte_t>(0xCD)) << name << " overflow size=" << size;
         }
         block(got, src, 0);
+        neforce::memory_set(got, 0xCD, sizeof(got));
         block(nullptr, src, 8);
         block(got, nullptr, 8);
+        for (const auto byte: got) {
+            EXPECT_EQ(byte, 0xCD) << name;
+        }
     }
 } // namespace
 
@@ -183,6 +192,17 @@ TEST(SimdBackendDifferentialTest, ElementWiseKernelsMatchScalarBackend) {
         EXPECT_EQ(simd::popcount(a), simd::scalar::popcount(a));
         EXPECT_EQ(simd::count_byte(a, raw_b[3]), simd::scalar::count_byte(a, raw_b[3]));
         EXPECT_EQ(simd::find_last_byte(a, raw_a[9]), simd::scalar::find_last_byte(a, raw_a[9]));
+    }
+}
+
+TEST(SimdScalarBlockTest, SaturatingTailMatchesFullVectorAndLeavesAdjacentLanesUntouched) {
+    constexpr size_t count = 9;
+    uint16_t lhs[count + 2] = {3, 65535, 65534, 0, 1, 32768, 50, 3, 10, 65530, 4};
+    const uint16_t rhs[count] = {1, 1, 0, 65535, 32768, 20, 500, 9, 10};
+    const uint16_t expected[count + 2] = {3, 65535, 65535, 0, 65535, 65535, 70, 503, 19, 65535, 4};
+    simd::scalar::saturated_add_u16_block(lhs + 1, lhs + 1, rhs, count);
+    for (size_t i = 0; i < count + 2; ++i) {
+        EXPECT_EQ(lhs[i], expected[i]) << i;
     }
 }
 

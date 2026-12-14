@@ -196,3 +196,34 @@ TEST(ByteWriterTest, ReserveAndClear) {
     EXPECT_TRUE(writer.empty());
     EXPECT_EQ(writer.bits_pending(), 0U);
 }
+
+TEST(ByteWriterTest, PatchLastCompleteValueRejectsOverflowOffsets) {
+    byte_writer writer;
+    writer.write_u8(0x11).write_be64(0);
+    EXPECT_TRUE(writer.patch_be64(1, 0xFEDCBA9876543210ULL));
+    EXPECT_FALSE(writer.patch_be64(2, 1));
+    EXPECT_FALSE(writer.patch_be16(writer.size(), 1));
+    EXPECT_FALSE(writer.patch_be32(numeric_traits<size_t>::max(), 1));
+    byte_reader reader(writer.view());
+    EXPECT_EQ(reader.read_u8(), optional<byte_t>(0x11));
+    EXPECT_EQ(reader.read_be64(), optional<uint64_t>(0xFEDCBA9876543210ULL));
+    EXPECT_TRUE(reader.exhausted());
+}
+
+TEST(ByteWriterTest, ClearDropsPartialBitsAndReusesExternalStorage) {
+    byte_vector storage{0xA5};
+    byte_writer writer(storage);
+    writer.write_bits(0xFF, 7);
+    ASSERT_EQ(writer.bits_pending(), 7u);
+    ASSERT_EQ(storage.size(), 1u);
+    writer.clear();
+    EXPECT_TRUE(storage.empty());
+    EXPECT_EQ(writer.bits_pending(), 0u);
+    writer.write_bits(0xA5, 0);
+    writer.flush_bits();
+    EXPECT_TRUE(storage.empty());
+    writer.write_bits(0xFEDCBA9876543210ULL, 64);
+    EXPECT_EQ(writer.bits_pending(), 0u);
+    const byte_vector expected{0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10};
+    EXPECT_EQ(storage, expected);
+}

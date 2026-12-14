@@ -70,7 +70,7 @@ NEFORCE_CONSTEXPR20 void destroy(T* pointer) noexcept(is_nothrow_destructible_v<
 template <typename Iterator>
 NEFORCE_CONSTEXPR20 enable_if_t<is_iter_v<Iterator> && !is_trivially_destructible_v<iter_value_t<Iterator>>>
 destroy(Iterator first, Iterator last) noexcept(is_nothrow_destructible_v<iter_value_t<Iterator>>) {
-    for (; first < last; ++first) {
+    for (; first != last; ++first) {
         _NEFORCE destroy(&*first);
     }
     return;

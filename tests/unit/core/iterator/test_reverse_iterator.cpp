@@ -100,3 +100,19 @@ TEST(ReverseIteratorTest, WorksWithContainerIterators) {
     ++first;
     EXPECT_EQ(*first, 20);
 }
+
+TEST(ReverseIteratorTest, ConstConversionPreservesReversedDistanceAndArrow) {
+    pair<int, int> source[]{{1, 2}, {3, 4}};
+    const auto mutable_first = make_reverse_iterator(source + 2);
+    const reverse_iterator<const pair<int, int>*> const_first(mutable_first);
+    const reverse_iterator<const pair<int, int>*> const_end(source);
+    auto reassigned = const_end;
+    reassigned = mutable_first;
+    EXPECT_EQ(reassigned, const_first);
+    EXPECT_EQ(const_first, mutable_first);
+    EXPECT_EQ(const_first.operator->(), &source[1]);
+    EXPECT_EQ(const_first->second, 4);
+    EXPECT_EQ(const_end - mutable_first, 2);
+    EXPECT_EQ(mutable_first - const_end, -2);
+    EXPECT_TRUE(const_first < const_end);
+}

@@ -97,10 +97,10 @@ public:
     /**
      * @brief 更新熔断策略
      * @param failure_threshold 连续失败阈值，0 表示禁用
-     * @param recovery_timeout 打开到半开的冷却时长
-     * @param half_open_max_requests 半开探测并发上限，0 视为 1
+     * @param cooldown 打开到半开的冷却时长
+     * @param probes 半开探测并发上限，0 视为 1
      */
-    void set_policy(size_t failure_threshold, milliseconds recovery_timeout, size_t half_open_max_requests);
+    void set_policy(size_t failure_threshold, milliseconds cooldown, size_t probes);
 
     /**
      * @brief 判断当前是否放行请求
@@ -153,7 +153,7 @@ private:
     mutable circuit_state state_{circuit_state::closed};
     mutable size_t failures_{0};
     mutable size_t half_open_inflight_{0};
-    mutable steady_clock::time_point open_since_{};
+    mutable steady_clock::time_point open_since_;
 };
 
 
@@ -173,13 +173,13 @@ struct proxy_rewrite_rule {
  * 提供有限、可预期的响应改写能力。
  */
 struct proxy_response_transform {
-    bool rewrite_location{false};  ///< 是否把匹配后端 origin 的绝对 Location 改写为 public_origin
-    bool rewrite_cookies{false};   ///< 是否改写 Set-Cookie 的 Domain/Path
-    bool rewrite_body_urls{false}; ///< 是否对允许的内容类型做正文字面替换
-    string public_origin;          ///< 前端公开 origin，为空时由入站 scheme+Host 推导
-    string backend_origin;         ///< 后端公开 origin，为空时由后端端点推导
-    string cookie_domain;          ///< Set-Cookie 的新 Domain，为空表示清空 Domain 转为 host-only
-    string cookie_path;            ///< Set-Cookie 的新 Path，为空表示保留原 Path
+    bool rewrite_location{false};             ///< 是否把匹配后端 origin 的绝对 Location 改写为 public_origin
+    bool rewrite_cookies{false};              ///< 是否改写 Set-Cookie 的 Domain/Path
+    bool rewrite_body_urls{false};            ///< 是否对允许的内容类型做正文字面替换
+    string public_origin;                     ///< 前端公开 origin，为空时由入站 scheme+Host 推导
+    string backend_origin;                    ///< 后端公开 origin，为空时由后端端点推导
+    string cookie_domain;                     ///< Set-Cookie 的新 Domain，为空表示清空 Domain 转为 host-only
+    string cookie_path;                       ///< Set-Cookie 的新 Path，为空表示保留原 Path
     vector<proxy_rewrite_rule> rewrite_rules; ///< 字面替换规则，按顺序应用于 Location 与正文
     byte_size max_body_size{2_MB};            ///< 允许改写正文的最大字节数，超过则跳过
     vector<string> allowed_content_types;     ///< 允许改写正文的 Content-Type，为空时使用内置文本类型集合
@@ -247,29 +247,29 @@ public:
     /// 同进程后端处理回调，返回前必须填充 response
     using direct_backend_handler = function<void(http_request&, http_response&)>;
 
-    milliseconds connect_timeout{5000};     ///< 连接超时
-    milliseconds send_timeout{5000};        ///< 发送超时
-    milliseconds receive_timeout{30000};    ///< 接收超时
-    milliseconds idle_timeout{60000};       ///< 空闲连接淘汰时间，0 表示不淘汰
-    bool follow_redirects{false};           ///< 是否跟随重定向
-    bool passthrough_host_header{false};    ///< 是否保持原始 Host 头
-    size_t max_idle_connections{32};        ///< 每个后端保留的最大空闲连接数
-    size_t max_connections_per_backend{0};  ///< 每个后端最大并发连接数，0 表示不限制
-    size_t max_queue_per_backend{0};        ///< 每个后端超过并发上限时的最大排队数，0 表示不限制
-    size_t failure_threshold{5};            ///< 熔断连续失败阈值，0 表示禁用熔断
-    milliseconds recovery_timeout{5000};    ///< 熔断打开到半开的冷却时长
-    size_t half_open_max_requests{1};       ///< 半开状态允许的探测请求数
-    size_t max_h2c_upgrades{32};            ///< 最大 h2c 升级连接数
-    bool verify_backend_ssl{true};          ///< 是否校验 HTTPS 后端证书
-    bool raw_response_passthrough{false};   ///< 是否直接透传后端原始响应
-    bool enable_thread_local_clients{true}; ///< 前端 worker 线程本地复用后端连接
-    bool enable_async_backend{true};        ///< 是否为 async_filter 提供事件驱动后端
-    size_t async_max_idle_connections{32};  ///< 异步后端连接池空闲连接上限
-    bool trust_forwarded_headers{false};    ///< 是否信任入站 X-Forwarded-For
-    string via_pseudonym{"NexusForce"};     ///< Via 头中使用的 pseudonym
-    bool enable_connect_tunnel{false};      ///< 是否允许 CONNECT 隧道
-    vector<string> connect_targets;         ///< CONNECT 目标白名单
-    direct_backend_handler direct_backend;  ///< 同进程直接后端，为空时走远程代理
+    milliseconds connect_timeout{5000};       ///< 连接超时
+    milliseconds send_timeout{5000};          ///< 发送超时
+    milliseconds receive_timeout{30000};      ///< 接收超时
+    milliseconds idle_timeout{60000};         ///< 空闲连接淘汰时间，0 表示不淘汰
+    bool follow_redirects{false};             ///< 是否跟随重定向
+    bool passthrough_host_header{false};      ///< 是否保持原始 Host 头
+    size_t max_idle_connections{32};          ///< 每个后端保留的最大空闲连接数
+    size_t max_connections_per_backend{0};    ///< 每个后端最大并发连接数，0 表示不限制
+    size_t max_queue_per_backend{0};          ///< 每个后端超过并发上限时的最大排队数，0 表示不限制
+    size_t failure_threshold{5};              ///< 熔断连续失败阈值，0 表示禁用熔断
+    milliseconds recovery_timeout{5000};      ///< 熔断打开到半开的冷却时长
+    size_t half_open_max_requests{1};         ///< 半开状态允许的探测请求数
+    size_t max_h2c_upgrades{32};              ///< 最大 h2c 升级连接数
+    bool verify_backend_ssl{true};            ///< 是否校验 HTTPS 后端证书
+    bool raw_response_passthrough{false};     ///< 是否直接透传后端原始响应
+    bool enable_thread_local_clients{true};   ///< 前端 worker 线程本地复用后端连接
+    bool enable_async_backend{true};          ///< 是否为 async_filter 提供事件驱动后端
+    size_t async_max_idle_connections{32};    ///< 异步后端连接池空闲连接上限
+    bool trust_forwarded_headers{false};      ///< 是否信任入站 X-Forwarded-For
+    string via_pseudonym{"NexusForce"};       ///< Via 头中使用的 pseudonym
+    bool enable_connect_tunnel{false};        ///< 是否允许 CONNECT 隧道
+    vector<string> connect_targets;           ///< CONNECT 目标白名单
+    direct_backend_handler direct_backend;    ///< 同进程直接后端，为空时走远程代理
     byte_size async_max_response_size{64_MB}; ///< 异步后端响应最大字节数
 
     /**

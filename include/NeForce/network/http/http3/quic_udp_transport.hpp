@@ -10,6 +10,7 @@
 #include "NeForce/core/time/duration.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/network/http/http3/http3_transport.hpp"
+#include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -174,8 +175,8 @@ public:
      * @param client_trust_store 用于客户端认证的显式信任库
      * @throws value_exception 要求客户端证书但未提供信任库
      */
-    quic_udp_server(ports port, string certificate_pem, string private_key_pem,
-                    bool require_client_certificate = false, shared_ptr<const x509_store> client_trust_store = {});
+    quic_udp_server(ports port, string certificate_pem, string private_key_pem, bool require_client_certificate = false,
+                    shared_ptr<const x509_store> client_trust_store = {});
 
     ~quic_udp_server();
 

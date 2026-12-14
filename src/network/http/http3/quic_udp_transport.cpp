@@ -194,7 +194,7 @@ namespace {
         bool receive(const shared_ptr<udp_peer_route>& route, queued_datagram& packet, milliseconds timeout) {
             unique_lock<mutex> guard(mutex_);
             const auto deadline = steady_clock::now() + timeout;
-            if (!changed_.wait_until(guard, deadline, [&] { return stopping_ || route->packets.size() != 0; }) ||
+            if (!changed_.wait_until(guard, deadline, [&] { return stopping_ || !route->packets.empty(); }) ||
                 stopping_) {
                 return false;
             }
@@ -404,23 +404,23 @@ struct quic_udp_transport::impl {
     shared_ptr<quic_udp_endpoint> endpoint;
     shared_ptr<udp_peer_route> peer_route;
     ip_address peer;
-    bool client = false;
-    atomic<bool> connected{false};
-    bool handshake_confirmed_{false};
-    bool path_validated_{false};
-    bool handshake_complete_{false};
     uint64_t pre_validation_received_{0};
     uint64_t pre_validation_sent_{0};
     milliseconds idle_timeout_{local_idle_timeout};
     milliseconds last_activity_{0};
+    atomic<bool> connected{false};
+    bool client{false};
+    bool handshake_confirmed_{false};
+    bool path_validated_{false};
+    bool handshake_complete_{false};
     bool sent_since_receive_{false};
-    bool socket_connected = false;
+    bool socket_connected{false};
+    bool peer_cid_known_{false};
     byte_vector dcid;
     byte_vector scid;
     byte_vector original_dcid_;
     byte_vector retry_scid_;
     byte_vector retry_token_;
-    bool peer_cid_known_{false};
     byte_vector coalesced_tail_;
     ip_address coalesced_peer_;
     optional<uint64_t> initial_largest_;
@@ -443,7 +443,6 @@ struct quic_udp_transport::impl {
     uint64_t first_receive_phase_packet_{0};
     uint64_t receive_phase_floor_{0};
     milliseconds previous_receive_until_{0};
-    bool send_phase_acked_{false};
     byte_vector close_datagram_;
     optional<milliseconds> closing_deadline_;
     milliseconds next_close_send_{0};
@@ -452,7 +451,6 @@ struct quic_udp_transport::impl {
     unique_ptr<quic_connection> connection;
     quic_transport_parameters local_parameters;
     quic_transport_parameters peer_parameters;
-    bool peer_parameters_received = false;
     uint64_t peer_ack_delay_exponent = quic_default_ack_delay_exponent;
     milliseconds peer_max_ack_delay = quic_default_max_ack_delay;
     byte_size peer_initial_max_data = local_max_data;
@@ -477,7 +475,6 @@ struct quic_udp_transport::impl {
     deque<uint64_t> active_streams_;
     size_t pending_stream_bytes_{0};
     size_t pending_stream_writes_{0};
-    bool pto_armed = false;
     milliseconds pto_deadline{0};
     uint64_t pto_count = 0;
     inner::quic_crypto_reassembly crypto_initial_rx;
@@ -490,16 +487,19 @@ struct quic_udp_transport::impl {
     atomic<uint64_t> retransmit_count{0};
     receive_handler handler;
     stream_error_handler error_handler_;
-    bool manual_receive_credit_{false};
     vector<stream_delivery> pending_deliveries_;
     flat_unordered_map<uint64_t, size_t> delivered_since_credit_;
     flat_unordered_map<uint64_t, size_t> unconsumed_bytes_;
-    bool handler_installed_{false};
     mutex send_mutex;
     condition_variable send_changed_;
     mutex handler_mutex;
     thread reader;
     thread timer;
+    bool send_phase_acked_{false};
+    bool peer_parameters_received{false};
+    bool pto_armed = false;
+    bool manual_receive_credit_{false};
+    bool handler_installed_{false};
     atomic<bool> stop{false};
 
     ~impl() {
@@ -789,8 +789,8 @@ struct quic_udp_transport::impl {
     static uint64_t estimate_packet_size(const queued_packet& packet) {
         const auto payload_size = static_cast<uint64_t>(packet.payload.size());
         const auto padded = packet.space == quic_packet_space::initial
-                                        ? max<uint64_t>(payload_size, quic_min_initial_udp_payload_size)
-                                        : payload_size;
+                                    ? max<uint64_t>(payload_size, quic_min_initial_udp_payload_size)
+                                    : payload_size;
         return padded + send_size_slack.bytes();
     }
 
@@ -1914,7 +1914,7 @@ http3_send_result quic_udp_transport::send_stream(const uint64_t stream_id, cons
     return impl_->queue_stream_locked(stream_id, unidirectional, data, len, fin);
 }
 
-bool quic_udp_transport::migrate(ports) { return false; }
+bool quic_udp_transport::migrate(ports /*unused*/) { return false; }
 
 shared_ptr<quic_udp_transport> quic_udp_client::connect(const string& host, ports port, bool verify_peer,
                                                         milliseconds timeout, const string& certificate_pem,
@@ -1929,8 +1929,8 @@ shared_ptr<quic_udp_transport> quic_udp_client::connect(const string& host, port
     state.dcid = new_connection_id();
     state.original_dcid_ = state.dcid;
     state.scid = new_connection_id();
-    state.connection = make_unique<quic_connection>(quic_endpoint_role::client, local_max_data,
-                                                    local_max_stream_data, local_max_streams.bytes());
+    state.connection = make_unique<quic_connection>(quic_endpoint_role::client, local_max_data, local_max_stream_data,
+                                                    local_max_streams.bytes());
     state.local_parameters = state.make_local_parameters();
     if (const auto address = ip_address::parse(host, port)) {
         state.peer = *address;
@@ -2072,8 +2072,8 @@ shared_ptr<quic_udp_transport> quic_udp_server::accept(milliseconds timeout) {
     quic_derive_initial_keys(state.original_dcid_, client_initial, server_initial);
     state.initial_receive = client_initial;
     state.initial_send = server_initial;
-    state.connection = make_unique<quic_connection>(quic_endpoint_role::server, local_max_data,
-                                                    local_max_stream_data, local_max_streams.bytes());
+    state.connection = make_unique<quic_connection>(quic_endpoint_role::server, local_max_data, local_max_stream_data,
+                                                    local_max_streams.bytes());
     state.local_parameters = state.make_local_parameters();
 
     quic_tls13_config config;

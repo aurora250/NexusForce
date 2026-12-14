@@ -50,7 +50,7 @@ wait_clock_t::time_point to_wait_clock(const time_point<Clock, Dur>& time_point)
  */
 template <typename Dur>
 wait_clock_t::time_point to_wait_clock(const time_point<wait_clock_t, Dur>& time_point) noexcept {
-    return ceil<wait_clock_t::duration>(time_point);
+    return wait_clock_t::time_point(_NEFORCE ceil<wait_clock_t::duration>(time_point.since_epoch()));
 }
 
 /**

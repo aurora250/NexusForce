@@ -270,7 +270,7 @@ private:
 NEFORCE_INLINE17 constexpr string_view http_metric_server_requests = "http_server_requests_total"; ///< 服务端请求计数
 
 NEFORCE_INLINE17 constexpr string_view http_metric_server_duration =
-        "http_server_request_duration_milliseconds";                                                 ///< 服务端请求耗时
+        "http_server_request_duration_milliseconds"; ///< 服务端请求耗时
 
 NEFORCE_INLINE17 constexpr string_view http_metric_server_active = "http_server_active_connections"; ///< 服务端活跃连接
 

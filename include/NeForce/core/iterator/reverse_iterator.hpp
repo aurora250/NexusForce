@@ -39,6 +39,9 @@ public:
 private:
     Iterator current_; ///< 底层迭代器
 
+    template <typename>
+    friend class reverse_iterator;
+
 public:
     /**
      * @brief 默认构造函数

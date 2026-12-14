@@ -98,7 +98,7 @@ struct hash<coroutine_handle<Promise>> {
 /**
  * @brief 空操作协程的promise类型别名
  */
-using noop_coroutine_promise = std::noop_coroutine_handle;
+using noop_coroutine_promise = std::noop_coroutine_promise;
 
 /**
  * @brief 空操作协程句柄类型别名
@@ -112,7 +112,7 @@ using noop_coroutine_handle = coroutine_handle<noop_coroutine_promise>;
  * 空操作协程是一个特殊协程，永远不会完成，调用resume无效果。
  * 可用于需要协程句柄但不需要实际协程的场景。
  */
-inline noop_coroutine_handle noop_coroutine() noexcept { return {}; }
+inline noop_coroutine_handle noop_coroutine() noexcept { return std::noop_coroutine(); }
 
 
 /**

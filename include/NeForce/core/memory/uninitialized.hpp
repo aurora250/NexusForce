@@ -61,10 +61,7 @@ NEFORCE_CONSTEXPR20 Iterator2 __uninitialized_copy_aux(Iterator1 first, Iterator
             _NEFORCE construct(&*cur, *first);
         }
     } catch (...) {
-        while (cur != result) {
-            --cur;
-            _NEFORCE destroy(&*cur);
-        }
+        _NEFORCE destroy(result, cur);
         throw;
     }
     return cur;
@@ -115,9 +112,7 @@ NEFORCE_CONSTEXPR20 Iterator2 __uninitialized_copy_n_aux(Iterator1 first, size_t
             _NEFORCE construct(&*cur, *first);
         }
     } catch (...) {
-        for (; result != cur; --cur) {
-            _NEFORCE destroy(&*cur);
-        }
+        _NEFORCE destroy(result, cur);
         throw;
     }
     return cur;
@@ -192,9 +187,7 @@ NEFORCE_CONSTEXPR20 void __uninitialized_fill_aux(Iterator first, Iterator last,
             _NEFORCE construct(&*cur, x);
         }
     } catch (...) {
-        for (; cur != first; --cur) {
-            _NEFORCE destroy(&*cur);
-        }
+        _NEFORCE destroy(first, cur);
         throw;
     }
 }
@@ -308,9 +301,7 @@ NEFORCE_CONSTEXPR20 Iterator __uninitialized_fill_n_aux(Iterator first, size_t n
             _NEFORCE construct(&*cur, x);
         }
     } catch (...) {
-        for (; cur != first; --cur) {
-            _NEFORCE destroy(&*cur);
-        }
+        _NEFORCE destroy(first, cur);
         throw;
     }
     return cur;
@@ -378,9 +369,7 @@ NEFORCE_CONSTEXPR20 Iterator2 __uninitialized_move_aux(Iterator1 first, Iterator
             _NEFORCE construct(&*cur, _NEFORCE move(*first));
         }
     } catch (...) {
-        for (; result != cur; --cur) {
-            _NEFORCE destroy(&*cur);
-        }
+        _NEFORCE destroy(result, cur);
         throw;
     }
     return cur;
@@ -431,9 +420,7 @@ NEFORCE_CONSTEXPR20 Iterator2 __uninitialized_move_n_aux(Iterator1 first, size_t
             _NEFORCE construct(&*cur, _NEFORCE move(*first));
         }
     } catch (...) {
-        for (; result != cur; --cur) {
-            _NEFORCE destroy(&*cur);
-        }
+        _NEFORCE destroy(result, cur);
         throw;
     }
     return cur;

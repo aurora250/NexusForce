@@ -57,6 +57,8 @@ template <intmax_t A>
 struct static_gcd<A, 0> : integral_constant<intmax_t, static_abs<A>::value> {};
 template <intmax_t B>
 struct static_gcd<0, B> : integral_constant<intmax_t, static_abs<B>::value> {};
+template <>
+struct static_gcd<0, 0> : integral_constant<intmax_t, 0> {};
 /// @endcond
 
 

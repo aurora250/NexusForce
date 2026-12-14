@@ -87,3 +87,29 @@ TEST(PartitionTest, DuplicateValues) {
             all_of(v.begin(), mid, [](int x) { return x == 2; }) && all_of(mid, v.end(), [](int x) { return x != 2; });
     EXPECT_TRUE(ok);
 }
+
+TEST(PartitionTest, SubrangePreservesSentinelsAndPermutesEveryInputExactlyOnce) {
+    int values[] = {111, 3, -2, 3, 0, -2, 1, -111};
+    const auto is_nonpositive = [](int value) { return value <= 0; };
+    const auto midpoint = partition(values + 1, values + 7, is_nonpositive);
+    EXPECT_EQ(midpoint, values + 4);
+    EXPECT_TRUE(all_of(values + 1, midpoint, is_nonpositive));
+    EXPECT_TRUE(none_of(midpoint, values + 7, is_nonpositive));
+    EXPECT_EQ(count(values + 1, values + 7, -2), 2);
+    EXPECT_EQ(count(values + 1, values + 7, 3), 2);
+    EXPECT_EQ(count(values + 1, values + 7, 0), 1);
+    EXPECT_EQ(count(values + 1, values + 7, 1), 1);
+    EXPECT_EQ(values[0], 111);
+    EXPECT_EQ(values[7], -111);
+}
+
+TEST(PartitionTest, SwapsInvertedPairsAtBothEndsOfTheRange) {
+    vector<int> values{1, 3, 5, 2, 4, 6};
+    auto midpoint = partition(values.begin(), values.end(), [](int value) { return value % 2 == 0; });
+    EXPECT_EQ(midpoint, values.begin() + 3);
+    for (int value = 1; value <= 6; ++value) {
+        EXPECT_EQ(count(values.begin(), values.end(), value), 1);
+    }
+    EXPECT_TRUE(all_of(values.begin(), midpoint, [](int value) { return value % 2 == 0; }));
+    EXPECT_TRUE(all_of(midpoint, values.end(), [](int value) { return value % 2 == 1; }));
+}

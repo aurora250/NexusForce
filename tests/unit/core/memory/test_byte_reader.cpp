@@ -159,3 +159,39 @@ TEST(ByteReaderTest, RefillBitsConsumesBytes) {
     EXPECT_EQ(reader.read_bits(8), optional<uint64_t>(0xCD));
     EXPECT_FALSE(reader.refill_bits());
 }
+
+TEST(ByteReaderTest, ReadsUnalignedSixtyFourBitsAndRetainsTrailingBits) {
+    const byte_t bytes[] = {0xE1, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF, 0xA5};
+    byte_reader reader(bytes, sizeof(bytes));
+    ASSERT_EQ(reader.read_bits(4), optional<uint64_t>(0xE));
+    EXPECT_EQ(reader.read_bits(64), optional<uint64_t>(0x123456789ABCDEFAULL));
+    EXPECT_EQ(reader.bits_remaining(), 4u);
+    EXPECT_EQ(reader.position(), 9u);
+    EXPECT_EQ(reader.read_bits(4), optional<uint64_t>(5));
+}
+
+TEST(ByteReaderTest, OverwideAndTruncatedReadsPreserveBothCursors) {
+    const byte_t bytes[] = {0xFF, 0x42};
+    byte_reader reader(bytes, sizeof(bytes));
+    ASSERT_EQ(reader.read_bits(1), optional<uint64_t>(1));
+    EXPECT_FALSE(reader.read_bits(65));
+    EXPECT_FALSE(reader.read_bits(16));
+    EXPECT_EQ(reader.position(), 1u);
+    EXPECT_EQ(reader.bits_remaining(), 7u);
+    EXPECT_EQ(reader.read_bits(0), optional<uint64_t>(0));
+    EXPECT_EQ(reader.read_bits(15), optional<uint64_t>(0x7F42));
+}
+
+TEST(ByteReaderTest, RefillDeclinesToOverwriteFullCache) {
+    const byte_t bytes[] = {0x80, 0, 0, 0, 0, 0, 0, 0, 0x02};
+    byte_reader reader(bytes, sizeof(bytes));
+    for (int i = 0; i < 8; ++i) {
+        ASSERT_TRUE(reader.refill_bits());
+    }
+    EXPECT_FALSE(reader.refill_bits());
+    EXPECT_EQ(reader.position(), 8u);
+    EXPECT_EQ(reader.peek_bits(0), optional<uint64_t>(0));
+    EXPECT_EQ(reader.peek_bits(64), optional<uint64_t>(0x8000000000000000ULL));
+    EXPECT_EQ(reader.read_bits(64), optional<uint64_t>(0x8000000000000000ULL));
+    EXPECT_EQ(reader.read_u8(), optional<byte_t>(2));
+}

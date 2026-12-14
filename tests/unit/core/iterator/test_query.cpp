@@ -295,6 +295,36 @@ TEST(QueryTest, AllOfNoneOfAndContains) {
     ASSERT_FALSE(ranges::from(vec).contains(5));
 }
 
+TEST(QueryTest, QuantifiersOnEmptyInputNeverInvokePredicate) {
+    const auto empty = ranges::from(vector<int>{});
+    int calls = 0;
+    const auto predicate = [&calls](int) {
+        ++calls;
+        return true;
+    };
+    EXPECT_TRUE(empty.all_of(predicate));
+    EXPECT_TRUE(empty.none_of(predicate));
+    EXPECT_FALSE(empty.any_of(predicate));
+    EXPECT_FALSE(empty.contains(0));
+    EXPECT_EQ(calls, 0);
+}
+
+TEST(QueryTest, AllOfAndNoneOfStopAtFirstDecisiveElement) {
+    const auto query = ranges::from(vector<int>{1, 3, 2, 4});
+    vector<int> tested;
+    EXPECT_FALSE(query.all_of([&tested](int value) {
+        tested.push_back(value);
+        return value % 2 != 0;
+    }));
+    EXPECT_EQ(tested, (vector<int>{1, 3, 2}));
+    tested.clear();
+    EXPECT_FALSE(query.none_of([&tested](int value) {
+        tested.push_back(value);
+        return value % 2 == 0;
+    }));
+    EXPECT_EQ(tested, (vector<int>{1, 3, 2}));
+}
+
 TEST(QueryTest, AggregateAndFold) {
     vector<int> vec = {1, 2, 3, 4};
     auto sum = ranges::from(vec).aggregate(0, [](int acc, int x) { return acc + x; });

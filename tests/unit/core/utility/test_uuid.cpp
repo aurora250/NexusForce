@@ -85,6 +85,21 @@ TEST(UuidTest, TimestampV7_OnNonV7_ReturnsNull) {
     EXPECT_FALSE(nil.timestamp_v7().has_value());
 }
 
+TEST(UuidTest, TimestampV7DecodesBothBoundariesOfItsFortyEightBitField) {
+    const uuid earliest("00000000-0000-7fff-bfff-ffffffffffff");
+    const uuid latest("FFFFFFFF-FFFF-7000-8000-000000000000");
+    EXPECT_EQ(earliest.timestamp_v7(), optional<uint64_t>(0));
+    EXPECT_EQ(latest.timestamp_v7(), optional<uint64_t>(0xFFFFFFFFFFFFULL));
+    EXPECT_EQ(latest.to_string(), "ffffffff-ffff-7000-8000-000000000000");
+}
+
+TEST(UuidTest, RejectsMisplacedHyphensAndEmbeddedNulAtValidLength) {
+    EXPECT_THROW(uuid("0011223-34455-6677-8899-aabbccddeeff"), value_exception);
+    const char with_nul[] = "00112233-4455-6677-8899-aabbccdd\0eff";
+    ASSERT_EQ(sizeof(with_nul) - 1, 36u);
+    EXPECT_THROW((uuid(string_view(with_nul, sizeof(with_nul) - 1))), value_exception);
+}
+
 TEST(UuidTest, StaticV4_ReturnsValidV4) {
     uuid u = uuid::v4();
     EXPECT_EQ(u.version(), 4);

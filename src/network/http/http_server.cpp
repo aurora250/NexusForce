@@ -643,7 +643,7 @@ string http_server::session_manager::regenerate_session(http_session& session) {
     return new_id;
 }
 
-void http_server::session_manager::remove_session(const string& session_id) noexcept {
+void http_server::session_manager::remove_session(const string& session_id) {
     bool erased = false;
     {
         unique_lock<shared_mutex> lock(mutex_);
@@ -2137,9 +2137,9 @@ struct http_server::http3_listener {
                                     session.done = done;
                                     session.worker = thread([this, transport = move(transport), done] {
                                         try {
-                                            const http3_server_options response_options{
-                                                    config.response_workers, config.max_pending_requests,
-                                                    static_cast<size_t>(config.max_pending_bytes.bytes())};
+                                            const http3_server_options response_options{config.response_workers,
+                                                                                        config.max_pending_requests,
+                                                                                        config.max_pending_bytes};
                                             http3_server h3(*transport, application->router_, response_options);
                                             h3.application_ = application;
                                             h3.start();

@@ -34,6 +34,7 @@ namespace {
         static size_t copy_count;
         static size_t throw_at;
         static size_t destructions;
+        static const throw_on_copy* destroyed_at[8];
         int value;
 
         throw_on_copy(int v = 0) :
@@ -48,7 +49,12 @@ namespace {
         value(other.value) {
             other.value = -1;
         }
-        ~throw_on_copy() { ++destructions; }
+        ~throw_on_copy() {
+            if (destructions < 8) {
+                destroyed_at[destructions] = this;
+            }
+            ++destructions;
+        }
 
         static void reset(size_t throw_at_val) {
             copy_count = 0;
@@ -59,6 +65,8 @@ namespace {
     size_t throw_on_copy::copy_count = 0;
     size_t throw_on_copy::throw_at = 0;
     size_t throw_on_copy::destructions = 0;
+
+    const throw_on_copy* throw_on_copy::destroyed_at[8]{};
 
     class UninitializedMemoryTest : public ::testing::Test {
     protected:
@@ -127,9 +135,8 @@ TEST_F(UninitializedMemoryTest, UninitializedCopyExceptionSafety) {
     throw_on_copy* dest = allocate<throw_on_copy>(5);
     EXPECT_THROW(uninitialized_copy(begin(src), end(src), dest), exception);
     EXPECT_EQ(throw_on_copy::destructions, 2u);
-    for (int i = 0; i < 5; ++i) {
-        destroy(dest + i);
-    }
+    EXPECT_EQ(throw_on_copy::destroyed_at[0], dest);
+    EXPECT_EQ(throw_on_copy::destroyed_at[1], dest + 1);
     deallocate(dest);
 }
 
@@ -177,9 +184,7 @@ TEST_F(UninitializedMemoryTest, UninitializedCopyNExceptionSafety) {
     throw_on_copy* dest = allocate<throw_on_copy>(3);
     EXPECT_THROW(uninitialized_copy_n(begin(src), 3, dest), exception);
     EXPECT_EQ(throw_on_copy::destructions, 1u);
-    for (int i = 0; i < 3; ++i) {
-        destroy(dest + i);
-    }
+    EXPECT_EQ(throw_on_copy::destroyed_at[0], dest);
     deallocate(dest);
 }
 
@@ -224,9 +229,7 @@ TEST_F(UninitializedMemoryTest, UninitializedFillExceptionSafety) {
     throw_on_copy val(99);
     EXPECT_THROW(uninitialized_fill(dest, dest + 3, val), exception);
     EXPECT_EQ(throw_on_copy::destructions, 1u);
-    for (int i = 0; i < 3; ++i) {
-        destroy(dest + i);
-    }
+    EXPECT_EQ(throw_on_copy::destroyed_at[0], dest);
     deallocate(dest);
 }
 
@@ -272,10 +275,68 @@ TEST_F(UninitializedMemoryTest, UninitializedFillNExceptionSafety) {
     throw_on_copy val(44);
     EXPECT_THROW(uninitialized_fill_n(dest, 4, val), exception);
     EXPECT_EQ(throw_on_copy::destructions, 2u);
-    for (int i = 0; i < 4; ++i) {
-        destroy(dest + i);
-    }
+    EXPECT_EQ(throw_on_copy::destroyed_at[0], dest);
+    EXPECT_EQ(throw_on_copy::destroyed_at[1], dest + 1);
     deallocate(dest);
+}
+
+TEST_F(UninitializedMemoryTest, FillFailureAtFirstElementDestroysNothing) {
+    throw_on_copy::reset(1);
+    const throw_on_copy value(13);
+    auto* destination = allocate<throw_on_copy>(2);
+    EXPECT_THROW(uninitialized_fill_n(destination, 2, value), exception);
+    EXPECT_EQ(throw_on_copy::copy_count, 1u);
+    EXPECT_EQ(throw_on_copy::destructions, 0u);
+    deallocate(destination);
+}
+
+TEST_F(UninitializedMemoryTest, MoveRollbackOnlyDestroysSuccessfullyConstructedDestination) {
+    struct tracked_move {
+        int* calls_;
+        bool* destroyed_;
+        int value_;
+
+        tracked_move(int* calls, bool* destroyed, int value) :
+        calls_(calls),
+        destroyed_(destroyed),
+        value_(value) {}
+
+        tracked_move(tracked_move&& source) :
+        calls_(source.calls_),
+        destroyed_(source.destroyed_),
+        value_(source.value_) {
+            if (++*calls_ == 2) {
+                throw value_;
+            }
+            source.value_ = -1;
+        }
+
+        ~tracked_move() {
+            if (value_ >= 0) {
+                destroyed_[value_] = true;
+            }
+        }
+    };
+
+    for (bool counted: {false, true}) {
+        int calls = 0;
+        bool destroyed[3]{};
+        tracked_move source[] = {{&calls, destroyed, 0}, {&calls, destroyed, 1}, {&calls, destroyed, 2}};
+        auto* destination = allocate<tracked_move>(3);
+        if (counted) {
+            EXPECT_THROW(uninitialized_move_n(source, 3, destination), int);
+        } else {
+            EXPECT_THROW(uninitialized_move(source, source + 3, destination), int);
+        }
+        EXPECT_EQ(calls, 2);
+        EXPECT_TRUE(destroyed[0]);
+        EXPECT_FALSE(destroyed[1]);
+        EXPECT_FALSE(destroyed[2]);
+        EXPECT_EQ(source[0].value_, -1);
+        EXPECT_EQ(source[1].value_, 1);
+        EXPECT_EQ(source[2].value_, 2);
+        deallocate(destination);
+    }
 }
 
 TEST_F(UninitializedMemoryTest, UninitializedMoveTrivial) {

@@ -4,9 +4,9 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     const string script = "local current = redis.call('INCR', KEYS[1]) "
-           "local ttl = redis.call('PTTL', KEYS[1]) "
-           "if ttl < 0 then redis.call('PEXPIRE', KEYS[1], ARGV[1]); ttl = tonumber(ARGV[1]) end "
-           "return {current, ttl}";
+                          "local ttl = redis.call('PTTL', KEYS[1]) "
+                          "if ttl < 0 then redis.call('PEXPIRE', KEYS[1], ARGV[1]); ttl = tonumber(ARGV[1]) end "
+                          "return {current, ttl}";
 }
 
 

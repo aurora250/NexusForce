@@ -148,16 +148,16 @@ struct NEFORCE_API http_client_request {
     using body_writer = function<bool(string_view)>;   ///< 写入正文分片，返回 false 后应停止生成
     using body_producer = function<void(body_writer)>; ///< 在请求调用线程运行的流式正文生成器
 
-    http_method method{http_method::GET()};            ///< HTTP方法
-    string host;                                       ///< 主机名
-    ports port;                                        ///< 端口号
-    string scheme{"http"};                             ///< 协议
-    string path = "/";                                 ///< 请求路径
-    string version = "HTTP/1.1";                       ///< HTTP版本
-    flat_unordered_map<string, string> headers;        ///< 请求头
-    flat_unordered_map<string, string> query_params;   ///< 查询参数
-    string body;                                       ///< 请求正文
-    body_producer stream_body;                         ///< HTTP/3 流式正文，与 body 互斥，不自动重放
+    http_method method{http_method::GET()};          ///< HTTP方法
+    string host;                                     ///< 主机名
+    ports port;                                      ///< 端口号
+    string scheme{"http"};                           ///< 协议
+    string path = "/";                               ///< 请求路径
+    string version = "HTTP/1.1";                     ///< HTTP版本
+    flat_unordered_map<string, string> headers;      ///< 请求头
+    flat_unordered_map<string, string> query_params; ///< 查询参数
+    string body;                                     ///< 请求正文
+    body_producer stream_body;                       ///< HTTP/3 流式正文，与 body 互斥，不自动重放
 
     /**
      * @brief 获取请求头值

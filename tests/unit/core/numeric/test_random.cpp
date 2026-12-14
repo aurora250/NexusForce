@@ -89,6 +89,45 @@ TYPED_TEST(RandomUrbgConformanceTest, SharedInterfaceWorksForEveryEngine) {
     }
 }
 
+TYPED_TEST(RandomUrbgConformanceTest, EmptyAndSingleValueIntervalsDoNotAdvanceTheEngine) {
+    TypeParam engine(820);
+    TypeParam control(820);
+    EXPECT_EQ(engine.next_uint64(0), 0u);
+    EXPECT_EQ(engine.next_uint64(1), 0u);
+    EXPECT_EQ(engine.next_int(-12), 0);
+    EXPECT_EQ(engine.next_int(-10, -9), -10);
+    EXPECT_EQ(engine.next_int(3, -3), 3);
+    EXPECT_EQ(engine.next_float(2.0, 2.0), 2.0);
+    EXPECT_EQ(engine.next_float(2.0, -2.0), 2.0);
+    engine.discard(0);
+    for (int draw = 0; draw < 12; ++draw) {
+        EXPECT_EQ(engine(), control());
+    }
+}
+
+TYPED_TEST(RandomUrbgConformanceTest, NarrowSignedIntervalsCanTouchBothRepresentationLimits) {
+    TypeParam engine(0xede2);
+    constexpr auto minimum = numeric_traits<int64_t>::lowest();
+    constexpr auto maximum = numeric_traits<int64_t>::max();
+    bool saw_below_zero = false;
+    bool saw_above_zero = false;
+    for (int draw = 0; draw < 96; ++draw) {
+        const auto low = engine.next_int(minimum, minimum + 5);
+        const auto high = engine.next_int(maximum - 5, maximum);
+        const auto around_zero = engine.next_int(-4, 5);
+        EXPECT_GE(low, minimum);
+        EXPECT_LT(low, minimum + 5);
+        EXPECT_GE(high, maximum - 5);
+        EXPECT_LT(high, maximum);
+        EXPECT_GE(around_zero, -4);
+        EXPECT_LT(around_zero, 5);
+        saw_below_zero |= around_zero < 0;
+        saw_above_zero |= around_zero > 0;
+    }
+    EXPECT_TRUE(saw_below_zero);
+    EXPECT_TRUE(saw_above_zero);
+}
+
 TEST(RandomUrbgInteropTest, WorksWithStandardLibraryDistributions) {
     random_pcg64 engine(20240909);
     std::uniform_int_distribution<int> dice(1, 6);

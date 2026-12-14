@@ -30,7 +30,7 @@ namespace {
         ~server_thread_guard() { join(); }
     };
 
-    void establish_direct(quic_udp_server& server, const uint16_t connect_port, shared_ptr<quic_udp_transport>& client,
+    void establish_direct(quic_udp_server& server, const ports connect_port, shared_ptr<quic_udp_transport>& client,
                           shared_ptr<quic_udp_transport>& accepted) {
         thread accept_thread([&server, &accepted] { accepted = server.accept(milliseconds(5000)); });
         this_thread::sleep_for(milliseconds(50));
@@ -52,12 +52,12 @@ namespace {
 
     class quic_udp_proxy {
     public:
-        explicit quic_udp_proxy(const uint16_t target_port) :
-        target_(ip_address::parse("127.0.0.1", ports(target_port)).value()) {
+        explicit quic_udp_proxy(const ports target_port) :
+        target_(ip_address::parse("127.0.0.1", target_port).value()) {
             socket_.open(ip_family::inet4);
             socket_.set_receive_timeout(milliseconds(1));
             socket_.bind(ip_address::parse("127.0.0.1", ports(0)).value());
-            port_ = socket_.local_endpoint().value().port().value();
+            port_ = socket_.local_endpoint().value().port();
             worker_ = thread([this] { run(); });
         }
 
@@ -71,7 +71,7 @@ namespace {
         quic_udp_proxy(const quic_udp_proxy&) = delete;
         quic_udp_proxy& operator=(const quic_udp_proxy&) = delete;
 
-        NEFORCE_NODISCARD uint16_t port() const noexcept { return port_; }
+        NEFORCE_NODISCARD ports port() const noexcept { return port_; }
 
         void drop_next_client_packets(const uint64_t count) noexcept { drop_count_ = count; }
 
@@ -115,7 +115,7 @@ namespace {
         ip_address target_;
         ip_address client_;
         bool has_client_ = false;
-        uint16_t port_ = 0;
+        ports port_;
         atomic<uint64_t> drop_count_{0};
         atomic<bool> drop_server_packets_{false};
         atomic<bool> saw_server_packet_{false};
@@ -213,7 +213,7 @@ TEST(QuicUdpHttp3Test, GetOverRealUdpTlsAndHttp3) {
     EXPECT_EQ(response.body, "h3-over-udp");
     EXPECT_EQ(response.header("content-type"), "text/plain");
 
-    EXPECT_FALSE(client_transport->migrate(0));
+    EXPECT_FALSE(client_transport->migrate(ports{}));
     ASSERT_TRUE(client_transport->connected());
     const auto second = client.request(request, io_timeout);
     EXPECT_EQ(second.status, 200u);

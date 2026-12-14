@@ -72,13 +72,19 @@ TEST(NormalIteratorTest, CrossConstComparison) {
     EXPECT_TRUE(mutable_it <= const_it);
 }
 
-TEST(NormalIteratorTest, ConvertingConstructionDropsConst) {
+TEST(NormalIteratorTest, ConvertingConstructionAddsConstAndPreservesPosition) {
+    using mutable_iterator = normal_iterator<int*>;
+    using const_iterator = normal_iterator<const int*>;
+    static_assert(is_constructible_v<const_iterator, mutable_iterator>, "const iterator accepts a mutable iterator");
+    static_assert(!is_constructible_v<mutable_iterator, const_iterator>, "iterator conversion cannot drop const");
     int samples[2] = {4, 5};
-    normal_iterator<const int*> const_it(samples);
-    normal_iterator<const int*> moved(const_it);
-
-    EXPECT_EQ(*moved, 4);
-    EXPECT_EQ(moved.base(), samples);
+    const mutable_iterator at_last(samples + 1);
+    const const_iterator readonly(at_last);
+    EXPECT_EQ(*readonly, 5);
+    EXPECT_EQ(readonly.base(), samples + 1);
+    EXPECT_EQ(readonly - at_last, 0);
+    EXPECT_EQ(readonly - mutable_iterator(samples), 1);
+    EXPECT_EQ(mutable_iterator(samples) - readonly, -1);
 }
 
 TEST(NormalIteratorTest, BaseExposesUnderlyingIterator) {

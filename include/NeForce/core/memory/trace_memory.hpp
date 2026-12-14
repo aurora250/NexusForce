@@ -140,7 +140,7 @@ public:
             if (entry.first == nullptr) {
                 continue;
             }
-            eprintln("Leaked pointer: ", entry.first);
+            eprintln("Leaked pointer: ", address_string(entry.first));
             eprintln("Allocation stack trace:\n", entry.second);
         }
     }

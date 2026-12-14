@@ -46,14 +46,14 @@ struct websocket_proxy_config {
     milliseconds idle_timeout{60000};     ///< 双向空闲超时，0 表示不限制
     milliseconds send_timeout{30000};     ///< 单次转发写入超时
 
-    bool verify_backend_ssl{true};                                ///< 是否校验 wss 后端证书
-    path ca_file;                                                 ///< wss 校验用 CA 文件，为空表示未配置
-    path ca_path;                                                 ///< wss 校验用 CA 目录，为空表示未配置
-    bool passthrough_host_header{false};                          ///< 是否透传入站 Host
-    bool rewrite_origin{false};                                   ///< 是否把 Origin 改写为后端来源
-    string origin_override;                                       ///< 非空时强制使用该 Origin
-    bool append_forwarded_headers{true};                          ///< 是否追加 X-Forwarded-For/Proto/Host
-    byte_size relay_buffer_size{16_KB}; ///< 双向透传缓冲区大小
+    bool verify_backend_ssl{true};       ///< 是否校验 wss 后端证书
+    path ca_file;                        ///< wss 校验用 CA 文件，为空表示未配置
+    path ca_path;                        ///< wss 校验用 CA 目录，为空表示未配置
+    bool passthrough_host_header{false}; ///< 是否透传入站 Host
+    bool rewrite_origin{false};          ///< 是否把 Origin 改写为后端来源
+    string origin_override;              ///< 非空时强制使用该 Origin
+    bool append_forwarded_headers{true}; ///< 是否追加 X-Forwarded-For/Proto/Host
+    byte_size relay_buffer_size{16_KB};  ///< 双向透传缓冲区大小
 };
 
 

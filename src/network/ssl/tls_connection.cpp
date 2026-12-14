@@ -416,10 +416,10 @@ bool ssl_context::tls_connection::wait_io(const bool writing) {
             }
             wait = time_cast<milliseconds>(*io_deadline_ - now) + milliseconds(1);
         }
-        if (io_running_ && !io_running_->load()) {
+        if (io_running_ != nullptr && !io_running_->load()) {
             return false;
         }
-        const auto cap = io_running_ ? 100 : 30000;
+        const auto cap = io_running_ != nullptr ? 100 : 30000;
         const auto ticks = wait.count() > cap ? cap : wait.count();
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ::WSAPOLLFD item{};
@@ -432,7 +432,7 @@ bool ssl_context::tls_connection::wait_io(const bool writing) {
         item.events = writing ? POLLOUT : POLLIN;
         const auto ready = ::poll(&item, 1, static_cast<int>(ticks));
 #endif
-        if (ready != 0 || !io_running_) {
+        if (ready != 0 || io_running_ == nullptr) {
             return ready > 0;
         }
     }
@@ -441,7 +441,8 @@ bool ssl_context::tls_connection::wait_io(const bool writing) {
 bool ssl_context::tls_connection::read_exact(void* buffer, const size_t size) {
     size_t received = 0;
     while (received < size) {
-        if ((io_running_ && !io_running_->load()) || (io_deadline_ && steady_clock::now() >= *io_deadline_)) {
+        if ((io_running_ != nullptr && !io_running_->load()) ||
+            (io_deadline_ && steady_clock::now() >= *io_deadline_)) {
             return fail("read timeout");
         }
         const int result = ::recv(fd_, static_cast<char*>(buffer) + received, static_cast<int>(size - received), 0);
@@ -470,7 +471,8 @@ bool ssl_context::tls_connection::read_exact(void* buffer, const size_t size) {
 bool ssl_context::tls_connection::write_all(const void* buffer, const size_t size) {
     size_t sent = 0;
     while (sent < size) {
-        if ((io_running_ && !io_running_->load()) || (io_deadline_ && steady_clock::now() >= *io_deadline_)) {
+        if ((io_running_ != nullptr && !io_running_->load()) ||
+            (io_deadline_ && steady_clock::now() >= *io_deadline_)) {
             return fail("write timeout");
         }
         const int result = ::send(static_cast<native_socket_type>(fd_), static_cast<const char*>(buffer) + sent,

@@ -278,12 +278,12 @@ struct quic_transport_parameters {
     milliseconds max_idle_timeout = 0;                                 ///< 0x01 最大空闲超时
     byte_vector stateless_reset_token;                                 ///< 0x02 无状态重置令牌
     uint64_t max_udp_payload_size = quic_default_max_udp_payload_size; ///< 0x03 最大 UDP 负载大小
-    byte_size initial_max_data;                                     ///< 0x04 初始连接级流控窗口
-    byte_size initial_max_stream_data_bidi_local;                   ///< 0x05 本地发起的双向流初始窗口
-    byte_size initial_max_stream_data_bidi_remote;                  ///< 0x06 远端发起的双向流初始窗口
-    byte_size initial_max_stream_data_uni;                          ///< 0x07 单向流初始窗口
-    byte_size initial_max_streams_bidi;                             ///< 0x08 初始双向流数量上限
-    byte_size initial_max_streams_uni;                              ///< 0x09 初始单向流数量上限
+    byte_size initial_max_data;                                        ///< 0x04 初始连接级流控窗口
+    byte_size initial_max_stream_data_bidi_local;                      ///< 0x05 本地发起的双向流初始窗口
+    byte_size initial_max_stream_data_bidi_remote;                     ///< 0x06 远端发起的双向流初始窗口
+    byte_size initial_max_stream_data_uni;                             ///< 0x07 单向流初始窗口
+    byte_size initial_max_streams_bidi;                                ///< 0x08 初始双向流数量上限
+    byte_size initial_max_streams_uni;                                 ///< 0x09 初始单向流数量上限
     uint64_t ack_delay_exponent = quic_default_ack_delay_exponent;     ///< 0x0a ACK 延迟指数
     milliseconds max_ack_delay = quic_default_max_ack_delay;           ///< 0x0b 最大 ACK 延迟
     bool disable_active_migration = false;                             ///< 0x0c 是否禁用主动迁移

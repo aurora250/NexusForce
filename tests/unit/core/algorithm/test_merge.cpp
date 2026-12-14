@@ -112,3 +112,27 @@ TEST(MergeTest, CustomComparator) {
     vector<int> expected{8, 6, 5, 4, 3, 2, 1};
     EXPECT_EQ(result, expected);
 }
+
+TEST(MergeTest, ReturnsFirstUnwrittenPositionAndLeavesGuardsUntouched) {
+    const int first[] = {-4, 2, 2};
+    const int second[] = {-5, 2, 9, 10};
+    int destination[] = {71, 0, 0, 0, 0, 0, 0, 0, 79};
+    const auto result = merge(first, first + 3, second, second + 4, destination + 1);
+    EXPECT_EQ(result, destination + 8);
+    EXPECT_EQ(destination[0], 71);
+    EXPECT_EQ(destination[8], 79);
+    const int expected[] = {-5, -4, 2, 2, 2, 9, 10};
+    for (size_t i = 0; i < 7; ++i) {
+        EXPECT_EQ(destination[i + 1], expected[i]) << i;
+    }
+    EXPECT_EQ(merge(first, first, second, second, destination + 1), destination + 1);
+}
+
+TEST(MergeTest, InplaceMergeSupportsOneElementHalfAndDescendingOrder) {
+    int values[] = {99, 12, 15, 12, 12, -2, -99};
+    inplace_merge(values + 1, values + 2, values + 6, greater<int>{});
+    const int expected[] = {99, 15, 12, 12, 12, -2, -99};
+    for (size_t i = 0; i < 7; ++i) {
+        EXPECT_EQ(values[i], expected[i]) << i;
+    }
+}

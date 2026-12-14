@@ -1,4 +1,5 @@
 #include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/proxy/load_balancer.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;

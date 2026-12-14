@@ -58,3 +58,51 @@ TEST_F(BufferChainTest, ClearResetsChain) {
     EXPECT_EQ(chain.total_size(), 0u);
     EXPECT_TRUE(chain.flatten().empty());
 }
+
+TEST_F(BufferChainTest, IovecPreservesAddressesLengthsAndEmptySegments) {
+    char first[] = {'a', '\0', 'c'};
+    char second[] = {'d', 'e'};
+    buffer_chain chain;
+    chain.reserve(3);
+    EXPECT_TRUE(chain.to_iovec().empty());
+    chain.append(first, sizeof(first));
+    chain.append(second, 0);
+    chain.append(second, sizeof(second));
+    ASSERT_EQ(chain.segment_count(), 3u);
+    EXPECT_EQ(chain.total_size(), 5u);
+    const auto entries = chain.to_iovec();
+    ASSERT_EQ(entries.size(), 3u);
+    EXPECT_EQ(entries[0].iov_base, static_cast<void*>(first));
+    EXPECT_EQ(entries[0].iov_len, sizeof(first));
+    EXPECT_EQ(entries[1].iov_base, static_cast<void*>(second));
+    EXPECT_EQ(entries[1].iov_len, 0u);
+    EXPECT_EQ(entries[2].iov_base, static_cast<void*>(second));
+    EXPECT_EQ(entries[2].iov_len, sizeof(second));
+    first[2] = 'z';
+    const auto flattened = chain.flatten();
+    ASSERT_EQ(flattened.size(), 5u);
+    EXPECT_EQ(flattened[0], 'a');
+    EXPECT_EQ(flattened[1], '\0');
+    EXPECT_EQ(flattened[2], 'z');
+    EXPECT_EQ(flattened[3], 'd');
+    EXPECT_EQ(flattened[4], 'e');
+}
+
+TEST_F(BufferChainTest, AppendingChainsCopiesViewsAndSurvivesSourceClear) {
+    char bytes[] = {'x', 'y'};
+    buffer_chain first;
+    buffer_chain second;
+    second.append(bytes, sizeof(bytes));
+    first.append(second);
+    first.append(second);
+    second.clear();
+    EXPECT_EQ(first.segment_count(), 2u);
+    EXPECT_EQ(first.flatten(), "xyxy");
+    first.clear();
+    first.clear();
+    EXPECT_TRUE(first.empty());
+    EXPECT_EQ(first.segment_count(), 0u);
+    EXPECT_TRUE(first.to_iovec().empty());
+    first.append(bytes + 1, 1);
+    EXPECT_EQ(first.flatten(), "y");
+}

@@ -1,5 +1,6 @@
 #include <NeForce/core/async/coroutine/async_scope.hpp>
 #include <NeForce/core/async/coroutine/timer.hpp>
+#include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/async/execution/thread_pool.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -42,4 +43,10 @@ TEST(AsyncScope, CancelRecordsReason) {
     ASSERT_FALSE(joined.has_value());
     EXPECT_EQ(joined.error(), errc::operation_canceled);
     pool.stop();
+}
+
+TEST(AsyncScope, EmptyScopeCanBeJoinedWithoutPendingWork) {
+    reactor ctx;
+    async_scope scope(ctx.get_executor());
+    EXPECT_TRUE(sync_wait(scope.join()));
 }

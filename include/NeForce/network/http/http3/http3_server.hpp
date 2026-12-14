@@ -28,8 +28,8 @@ class http_server;
  * @brief 单个 HTTP/3 连接的响应调度配置
  */
 struct http3_server_options {
-    size_t response_workers = 2;                 ///< 响应工作线程数
-    size_t max_pending_requests = 32;            ///< 排队与执行中的请求数上限
+    size_t response_workers = 2;         ///< 响应工作线程数
+    size_t max_pending_requests = 32;    ///< 排队与执行中的请求数上限
     byte_size max_pending_bytes = 16_MB; ///< 已接纳请求的正文与字段字节预算
 };
 

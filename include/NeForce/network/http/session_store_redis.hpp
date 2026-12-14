@@ -29,9 +29,9 @@ NEFORCE_BEGIN_HTTP__
  * @brief Redis 节点地址
  */
 struct NEFORCE_API redis_endpoint {
-    string host;         ///< 主机名或 IP
+    string host;              ///< 主机名或 IP
     ports port{ports::redis}; ///< 端口
-    string password;     ///< 认证密码，可为空
+    string password;          ///< 认证密码，可为空
 
     redis_endpoint();
 

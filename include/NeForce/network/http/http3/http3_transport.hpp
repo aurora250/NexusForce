@@ -42,27 +42,27 @@ public:
     /**
      * @brief 启用手工接收流控
      */
-    virtual void set_manual_receive_credit(bool) {}
+    virtual void set_manual_receive_credit(bool /*unused*/) {}
 
     /**
      * @brief 归还该流上已消费的字节额度
      */
-    virtual void consume_stream_data(uint64_t, size_t) {}
+    virtual void consume_stream_data(uint64_t /*unused*/, size_t /*unused*/) {}
 
     /**
      * @brief 取消指定请求流
      */
-    virtual void cancel_stream(uint64_t, http3_error) {}
+    virtual void cancel_stream(uint64_t /*unused*/, http3_error /*unused*/) {}
 
     /**
      * @brief 以应用协议错误关闭连接
      */
-    virtual void close_connection(http3_error) {}
+    virtual void close_connection(http3_error /*unused*/) {}
 
     /**
      * @brief 设置对端流错误回调
      */
-    virtual void set_stream_error_handler(stream_error_handler) {}
+    virtual void set_stream_error_handler(stream_error_handler /*unused*/) {}
 
     using receive_handler =
             function<void(uint64_t stream_id, bool unidirectional, const byte_t* data, size_t len, bool fin)>;

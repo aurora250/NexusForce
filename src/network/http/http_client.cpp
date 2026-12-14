@@ -38,7 +38,7 @@ namespace {
         stream_callback_scope& operator=(const stream_callback_scope&) = delete;
 
         static const stream_callback_scope* find(const http_client& client) noexcept {
-            for (auto scope = active_; scope != nullptr; scope = scope->previous_) {
+            for (const auto* scope = active_; scope != nullptr; scope = scope->previous_) {
                 if (scope->client_ == &client) {
                     return scope;
                 }
@@ -46,7 +46,7 @@ namespace {
             return nullptr;
         }
 
-        bool connected() const noexcept { return connected_; }
+        NEFORCE_NODISCARD bool connected() const noexcept { return connected_; }
     };
 
     thread_local const stream_callback_scope* stream_callback_scope::active_ = nullptr;
@@ -1100,9 +1100,9 @@ shared_ptr<http_client::http3_connection> http_client::connect_http3(const http_
         h3_connection_->client_.accepting_requests()) {
         return h3_connection_;
     }
-    auto transport = quic_udp_client::connect(request.host, request.port.value(), config_.verify_ssl,
-                                              config_.connect_timeout, config_.http3_certificate_pem,
-                                              config_.http3_private_key_pem, config_.http3_trust_store);
+    auto transport = quic_udp_client::connect(request.host, request.port, config_.verify_ssl, config_.connect_timeout,
+                                              config_.http3_certificate_pem, config_.http3_private_key_pem,
+                                              config_.http3_trust_store);
     if (transport == nullptr) {
         return {};
     }
@@ -1113,7 +1113,7 @@ shared_ptr<http_client::http3_connection> http_client::connect_http3(const http_
 }
 
 optional<http_client_response> http_client::try_http3_request(const http_client_request& request,
-                                                              const url& request_url, attempt_failure& attempt) {
+                                                              const url& request_url, attempt_failure& failure) {
     shared_ptr<http3_connection> connection;
     const auto started = steady_clock::now();
     try {
@@ -1141,7 +1141,7 @@ optional<http_client_response> http_client::try_http3_request(const http_client_
         response.http_version_major = 3;
         response.http_version_minor = 0;
         if (h3_response.stream_completion != http_stream_completion::complete) {
-            attempt = h3_response.request_unprocessed ? attempt_failure::unprocessed : attempt_failure::uncertain;
+            failure = h3_response.request_unprocessed ? attempt_failure::unprocessed : attempt_failure::uncertain;
             response.status = http_status::internal_server_error;
             response.status_message = move(h3_response.stream_error);
             return response;
@@ -1155,7 +1155,7 @@ optional<http_client_response> http_client::try_http3_request(const http_client_
         response.total_time = time_cast<milliseconds>(steady_clock::now() - started);
         return response;
     } catch (const exception& e) {
-        attempt = attempt_failure::uncertain;
+        failure = attempt_failure::uncertain;
         http_client_response failure;
         failure.http_version_major = 3;
         failure.http_version_minor = 0;
@@ -1199,7 +1199,7 @@ bool http_client::connect_http2(const http_client_request& request) {
 }
 
 optional<http_client_response> http_client::try_http2_request(const http_client_request& request,
-                                                              attempt_failure& attempt) {
+                                                              attempt_failure& failure) {
     if (!connect_http2(request)) {
         return none;
     }
@@ -1213,14 +1213,14 @@ optional<http_client_response> http_client::try_http2_request(const http_client_
         auto responses = h2_client_->request_many(requests);
         result = move(responses.front());
     } catch (const exception& e) {
-        attempt = attempt_failure::uncertain;
+        failure = attempt_failure::uncertain;
         h2_client_.reset();
         response.status = http_status::internal_server_error;
         response.status_message = e.what();
         return response;
     }
     if (!result.ok) {
-        attempt = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
+        failure = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
     }
     response.status = result.ok ? http_status_from_code(result.status) : http_status::internal_server_error;
     response.status_message = result.ok ? move(result.status_message) : move(result.error_message);
@@ -1249,7 +1249,7 @@ void http_client::record_client_metrics(const string_view method, const http_cli
 }
 
 http_client_response http_client::do_request_once(http_client_request request, const int redirect_count,
-                                                  attempt_failure& attempt) {
+                                                  attempt_failure& failure) {
     http_client_response response;
     response.redirect_count = redirect_count;
     const auto start_time = steady_clock::now();
@@ -1311,15 +1311,15 @@ http_client_response http_client::do_request_once(http_client_request request, c
         if (config_.proxy_host.empty() && !custom_ssl_context_) {
             auto outgoing = prepare_multiplexed_request(request, req_url);
             if (h2) {
-                result = try_http2_request(outgoing, attempt);
+                result = try_http2_request(outgoing, failure);
             } else if (request.scheme == "https") {
-                result = try_http3_request(outgoing, req_url, attempt);
+                result = try_http3_request(outgoing, req_url, failure);
             }
         }
         if (result) {
             response = move(*result);
             response.connect_time = time_cast<milliseconds>(steady_clock::now() - connect_start);
-            if (attempt != attempt_failure::none) {
+            if (failure != attempt_failure::none) {
                 response.effective_url = req_url.to_string();
                 response.redirect_count = redirect_count;
                 finish(true);
@@ -1333,7 +1333,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
             response.status = http_status::internal_server_error;
             response.status_message = h2 ? "HTTP/2 connection failed" : "HTTP/3 connection failed";
             response.effective_url = req_url.to_string();
-            attempt = attempt_failure::unprocessed;
+            failure = attempt_failure::unprocessed;
             finish(true);
             return response;
         }
@@ -1344,7 +1344,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
         response.status = http_status::internal_server_error;
         response.status_message = "Connection failed";
         response.effective_url = req_url.to_string();
-        attempt = attempt_failure::unprocessed;
+        failure = attempt_failure::unprocessed;
         finish(true);
         return response;
     }
@@ -1358,7 +1358,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
         response.status = http_status::internal_server_error;
         response.status_message = "Send failed";
         response.effective_url = req_url.to_string();
-        attempt = attempt_failure::uncertain;
+        failure = attempt_failure::uncertain;
         finish(true);
         return response;
     }
@@ -1371,7 +1371,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
         response.status = http_status::internal_server_error;
         response.status_message = "Receive/Parse failed";
         response.effective_url = req_url.to_string();
-        attempt = attempt_failure::uncertain;
+        failure = attempt_failure::uncertain;
         finish(true);
         return response;
     }
@@ -1396,7 +1396,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
 
 http_client_response http_client::stream_http2(const http_client_request& request, const http_stream_observer& observer,
                                                http_stream_handle* handle, const int redirect_count,
-                                               attempt_failure& attempt) {
+                                               attempt_failure& failure) {
     const auto start = steady_clock::now();
     url origin;
     origin.scheme = request.scheme;
@@ -1486,7 +1486,7 @@ http_client_response http_client::stream_http2(const http_client_request& reques
     response.receive_time = response.total_time = time_cast<milliseconds>(steady_clock::now() - start);
     response.stream_completion = result.stream_completion;
     if (!result.ok) {
-        attempt = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
+        failure = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
         if (response.stream_completion == http_stream_completion::not_streaming) {
             response.stream_completion =
                     sink.cancelled_() ? http_stream_completion::cancelled : http_stream_completion::failed;
@@ -1508,7 +1508,7 @@ http_client_response http_client::stream_http2(const http_client_request& reques
 optional<http_client_response> http_client::stream_http3(const http_client_request& request, const url& origin,
                                                          const http_stream_observer& observer,
                                                          http_stream_handle* handle, const int redirect_count,
-                                                         attempt_failure& attempt) {
+                                                         attempt_failure& failure) {
     http_client_response response;
     response.http_version_major = 3;
     response.http_version_minor = 0;
@@ -1577,7 +1577,7 @@ optional<http_client_response> http_client::stream_http3(const http_client_reque
             response.trailers = move(result.trailers);
             response.stream_completion = result.stream_completion;
             if (result.request_unprocessed) {
-                attempt = attempt_failure::unprocessed;
+                failure = attempt_failure::unprocessed;
             }
             if ((result.stream_completion != http_stream_completion::complete) && (!headers_received)) {
                 response.status = http_status::internal_server_error;
@@ -1596,8 +1596,8 @@ optional<http_client_response> http_client::stream_http3(const http_client_reque
     }
     response.total_time = time_cast<milliseconds>(steady_clock::now() - start);
     update_cookies(response.cookies, origin);
-    if (response.stream_completion != http_stream_completion::complete && attempt == attempt_failure::none) {
-        attempt = response.stream_completion == http_stream_completion::cancelled ? attempt_failure::terminal
+    if (response.stream_completion != http_stream_completion::complete && failure == attempt_failure::none) {
+        failure = response.stream_completion == http_stream_completion::cancelled ? attempt_failure::terminal
                                                                                   : attempt_failure::uncertain;
     }
     if (response.stream_completion == http_stream_completion::complete && redirect &&
@@ -1609,15 +1609,15 @@ optional<http_client_response> http_client::stream_http3(const http_client_reque
 
 http_client_response http_client::stream_once(const http_client_request& request, const int redirect_count,
                                               const http_stream_observer& observer, http_stream_handle* handle,
-                                              attempt_failure& attempt) {
+                                              attempt_failure& failure) {
     http_client_response response;
     response.redirect_count = redirect_count;
     response.stream_completion = http_stream_completion::failed;
     const auto start_time = steady_clock::now();
     bool transport_failed = false;
     const auto classify = [&]() noexcept {
-        if (attempt == attempt_failure::none && transport_failed) {
-            attempt = attempt_failure::uncertain;
+        if (failure == attempt_failure::none && transport_failed) {
+            failure = attempt_failure::uncertain;
         }
     };
     scope_exit<decltype(classify)> classify_failure(classify);
@@ -1629,7 +1629,7 @@ http_client_response http_client::stream_once(const http_client_request& request
     req_url.path = request.path;
 
     if (handle != nullptr && handle->is_aborted()) {
-        attempt = attempt_failure::terminal;
+        failure = attempt_failure::terminal;
         response.stream_completion = http_stream_completion::cancelled;
         response.status = http_status::internal_server_error;
         response.status_message = "Aborted";
@@ -1644,19 +1644,19 @@ http_client_response http_client::stream_once(const http_client_request& request
     }
     if (config_.preferred == protocol_preference::http2) {
         if (config_.proxy_host.empty() && !custom_ssl_context_ && connect_http2(request)) {
-            return stream_http2(request, observer, handle, redirect_count, attempt);
+            return stream_http2(request, observer, handle, redirect_count, failure);
         }
         if (!config_.fallback_to_http1) {
             response.status = http_status::internal_server_error;
             response.status_message = "HTTP/2 connection failed";
             response.effective_url = req_url.to_string();
-            attempt = attempt_failure::unprocessed;
+            failure = attempt_failure::unprocessed;
             return response;
         }
     } else if (config_.preferred == protocol_preference::http3 ||
                (config_.preferred == protocol_preference::auto_select && request.scheme == "https")) {
         if (request.scheme == "https" && config_.proxy_host.empty() && !custom_ssl_context_) {
-            if (auto streamed = stream_http3(request, req_url, observer, handle, redirect_count, attempt)) {
+            if (auto streamed = stream_http3(request, req_url, observer, handle, redirect_count, failure)) {
                 return move(*streamed);
             }
         }
@@ -1666,7 +1666,7 @@ http_client_response http_client::stream_once(const http_client_request& request
             response.status = http_status::internal_server_error;
             response.status_message = "HTTP/3 connection failed";
             response.effective_url = req_url.to_string();
-            attempt = attempt_failure::unprocessed;
+            failure = attempt_failure::unprocessed;
             return response;
         }
     }
@@ -1676,13 +1676,13 @@ http_client_response http_client::stream_once(const http_client_request& request
         response.status = http_status::internal_server_error;
         response.status_message = "Connection failed";
         response.effective_url = req_url.to_string();
-        attempt = attempt_failure::unprocessed;
+        failure = attempt_failure::unprocessed;
         return response;
     }
     response.connect_time = time_cast<milliseconds>(steady_clock::now() - connect_start);
 
     if (handle != nullptr && handle->is_aborted()) {
-        attempt = attempt_failure::terminal;
+        failure = attempt_failure::terminal;
         response.stream_completion = http_stream_completion::cancelled;
         response.status = http_status::internal_server_error;
         response.status_message = "Aborted";
@@ -1744,8 +1744,8 @@ http_client_response http_client::stream_once(const http_client_request& request
     const auto idle_limit =
             config_.stream_idle_timeout > milliseconds(0) ? config_.stream_idle_timeout : config_.receive_timeout;
     auto* secure = plain_transport ? nullptr : dynamic_cast<ssl_socket*>(&client_.socket());
-    const stream_nonblocking_guard nonblocking_guard(client_,
-                                                     plain_transport || (secure && idle_limit > milliseconds(0)));
+    const stream_nonblocking_guard nonblocking_guard(
+            client_, plain_transport || (secure != nullptr && idle_limit > milliseconds(0)));
     const auto clear_deadline = [&]() {
         if (secure != nullptr && client_.is_connected()) {
             secure->get_ssl_stream().set_io_deadline(none);
@@ -2051,9 +2051,9 @@ http_client_response http_client::stream_once(const http_client_request& request
                                  : (!transport_failed && complete && !excess_bytes ? http_stream_completion::complete
                                                                                    : http_stream_completion::failed));
     if (aborted) {
-        attempt = attempt_failure::terminal;
+        failure = attempt_failure::terminal;
     } else if (excess_bytes) {
-        attempt = attempt_failure::uncertain;
+        failure = attempt_failure::uncertain;
     }
     response.receive_time = time_cast<milliseconds>(steady_clock::now() - receive_start);
     response.total_time = time_cast<milliseconds>(steady_clock::now() - start_time);

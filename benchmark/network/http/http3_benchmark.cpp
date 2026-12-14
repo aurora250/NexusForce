@@ -32,7 +32,7 @@ namespace {
         atomic<bool> stopping{false};
 
         h3_fixture(const path& cert, const path& key) :
-        server(0, file(cert).read(), file(key).read()) {
+        server(ports{}, file(cert).read(), file(key).read()) {
             router.get("/bench", [](http_request&, http_response& response) {
                 response.status = http_status::ok;
                 response.set_content_type("text/plain");
@@ -115,7 +115,7 @@ namespace {
 
         const auto request = fixture.request();
         const auto migrate_started = steady_clock::now();
-        const bool migrated = fixture.client_transport->migrate(0);
+        const bool migrated = fixture.client_transport->migrate(ports{});
         state.counters["migrate_ms"] =
                 static_cast<double>(time_cast<microseconds>(steady_clock::now() - migrate_started).count()) / 1000.0;
         state.counters["migrated"] = migrated ? 1 : 0;
@@ -158,7 +158,7 @@ static void BM_Http3_Handshake(benchmark::State& state) {
         return;
     }
     for (auto _: state) {
-        quic_udp_server server(0, file(cert).read(), file(key).read());
+        quic_udp_server server(ports{}, file(cert).read(), file(key).read());
         shared_ptr<quic_udp_transport> server_transport;
         thread server_thread([&] { server_transport = server.accept(milliseconds(5000)); });
         this_thread::sleep_for_ms(20);

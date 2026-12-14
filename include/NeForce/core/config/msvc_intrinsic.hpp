@@ -103,12 +103,12 @@ NEFORCE_CONSTEXPR14 uint64_t __umul128(const uint64_t a, const uint64_t b, uint6
 }
 
 /**
- * @brief 128位无符号除法（基于Knuth-D）
+ * @brief 128位无符号二进制长除法
  * @param dividend_hi 被除数高64位
  * @param dividend_lo 被除数低64位
  * @param divisor 除数（64位，必须非0）
  * @param remainder 输出余数（可为空）
- * @return 商（64位）
+ * @return 商的低64位
  */
 NEFORCE_CONSTEXPR14 uint64_t __udiv128(const uint64_t dividend_hi, const uint64_t dividend_lo, const uint64_t divisor,
                                        uint64_t* remainder) noexcept {
@@ -119,84 +119,19 @@ NEFORCE_CONSTEXPR14 uint64_t __udiv128(const uint64_t dividend_hi, const uint64_
         return dividend_lo / divisor;
     }
 
-    const int s = _NEFORCE clz64(divisor);
-    const uint64_t d = divisor << s;
-
-    uint64_t u2 = 0, u1 = 0, u0 = 0;
-    if (s == 0) {
-        u1 = dividend_hi;
-        u0 = dividend_lo;
-    } else {
-        u2 = dividend_hi >> (64 - s);
-        u1 = (dividend_hi << s) | (dividend_lo >> (64 - s));
-        u0 = dividend_lo << s;
-    }
-
-    const auto d_hi = static_cast<uint32_t>(d >> 32);
-    const auto d_lo = static_cast<uint32_t>(d);
-
-    uint64_t u_hi = (static_cast<uint64_t>(u2) << 32) | (u1 >> 32);
-    uint64_t q1 = u_hi / d_hi;
-    uint64_t r1 = u_hi % d_hi;
-
-    while (q1 >= 0x100000000ULL || q1 * d_lo > ((r1 << 32) | (u1 & 0xFFFFFFFF))) {
-        --q1;
-        r1 += d_hi;
-        if (r1 >= 0x100000000ULL) {
-            break;
+    uint64_t quotient = 0;
+    uint64_t rest = dividend_hi < divisor ? dividend_hi : dividend_hi % divisor;
+    for (int bit_index = 63; bit_index >= 0; --bit_index) {
+        const bool overflow = (rest >> 63) != 0;
+        rest = (rest << 1) | ((dividend_lo >> bit_index) & 1U);
+        if (overflow || rest >= divisor) {
+            rest -= divisor;
+            quotient |= static_cast<uint64_t>(1) << bit_index;
         }
     }
-
-    uint64_t prod_hi = 0;
-    uint64_t prod_lo = _NEFORCE __umul128(q1, d, &prod_hi);
-    uint64_t rem_hi = u2 - prod_hi;
-    uint64_t rem_lo = u1 - prod_lo;
-    if (u1 < prod_lo) {
-        --rem_hi;
-    }
-
-    if ((rem_hi & (1ULL << 63)) != 0U) {
-        --q1;
-        rem_lo += d;
-        if (rem_lo < d) {
-            ++rem_hi;
-        }
-    }
-
-    u_hi = rem_lo >> 32;
-    uint64_t q0 = u_hi / d_hi;
-    uint64_t r0 = u_hi % d_hi;
-
-    while (q0 >= 0x100000000ULL || q0 * d_lo > ((r0 << 32) | (rem_lo & 0xFFFFFFFF))) {
-        --q0;
-        r0 += d_hi;
-        if (r0 >= 0x100000000ULL) {
-            break;
-        }
-    }
-
-    prod_lo = _NEFORCE __umul128(q0, d, &prod_hi);
-    uint64_t rem_mid_hi = 0 - prod_hi;
-    uint64_t rem_mid_lo = rem_lo - prod_lo;
-    if (rem_lo < prod_lo) {
-        --rem_mid_hi;
-    }
-
-    if ((rem_mid_hi & (1ULL << 63)) != 0U) {
-        --q0;
-        rem_mid_lo += d;
-    }
-
-    const uint64_t quotient = (q1 << 32) | q0;
-
     if (remainder != nullptr) {
-        if (s > 0) {
-            *remainder = (rem_mid_lo << (64 - s)) | (u0 >> s);
-        } else {
-            *remainder = u0;
-        }
+        *remainder = rest;
     }
-
     return quotient;
 }
 

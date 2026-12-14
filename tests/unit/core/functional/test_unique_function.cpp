@@ -194,3 +194,46 @@ TEST(UniqueFunctionTest, MovedFromStateIsEmpty) {
     EXPECT_THROW(f(1), memory_exception);
     EXPECT_EQ(moved(1), 2);
 }
+
+TEST(UniqueFunctionTest, MoveAssignmentReleasesOldTargetAndTransfersOwnership) {
+    int destroyed = 0;
+    struct resource {
+        int value_;
+        int& destroyed_;
+
+        resource(int value, int& count) :
+        value_(value),
+        destroyed_(count) {}
+        ~resource() { ++destroyed_; }
+    };
+
+    {
+        unique_function<int()> first = [state = make_unique<resource>(8, destroyed)] { return state->value_; };
+        unique_function<int()> second = [state = make_unique<resource>(9, destroyed)] { return state->value_; };
+        EXPECT_EQ(destroyed, 0);
+        first = move(second);
+        EXPECT_FALSE(second);
+        EXPECT_EQ(destroyed, 1);
+        ASSERT_TRUE(first);
+        EXPECT_EQ(first(), 9);
+        first = nullptr;
+        EXPECT_EQ(destroyed, 2);
+    }
+    EXPECT_EQ(destroyed, 2);
+}
+
+TEST(UniqueFunctionTest, FailedInvocationKeepsTargetAndReferenceIdentity) {
+    int value = 17;
+    const auto callable = [&value](bool fail) -> int& {
+        if (fail) {
+            throw value_exception("failure");
+        }
+        return value;
+    };
+    unique_function<int&(bool)> function(callable);
+    EXPECT_THROW(function(true), value_exception);
+    ASSERT_TRUE(function);
+    EXPECT_EQ(&function(false), &value);
+    function(false) = -9;
+    EXPECT_EQ(value, -9);
+}

@@ -52,7 +52,7 @@ struct http3_memory_pair::endpoint final : http3_transport {
         }
     }
 
-    void close_connection(http3_error) override {
+    void close_connection(http3_error /*unused*/) override {
         lock<recursive_mutex> guard(client_state().mutex_);
         connected_ = false;
         peer_state().connected_ = false;
@@ -119,7 +119,7 @@ struct http3_memory_pair::endpoint final : http3_transport {
             return http3_send_result::failed;
         }
         auto& peer = peer_state();
-        constexpr size_t credit_limit = 256 * 1024;
+        constexpr auto credit_limit = 256_KB;
         if (peer.manual_credit_ && len != 0) {
             auto& used = peer.unconsumed_[stream_id];
             if (len > credit_limit) {

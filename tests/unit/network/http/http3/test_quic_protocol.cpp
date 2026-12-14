@@ -1,5 +1,5 @@
-#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http3/quic_protocol.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -847,12 +847,12 @@ TEST(QuicTransportParameters, FullRoundtrip) {
     parameters.max_idle_timeout = 30000;
     parameters.stateless_reset_token = bytes_repeat(0xAB, quic_stateless_reset_token_size);
     parameters.max_udp_payload_size = 1400;
-    parameters.initial_max_data = 1000000;
-    parameters.initial_max_stream_data_bidi_local = 111;
-    parameters.initial_max_stream_data_bidi_remote = 222;
-    parameters.initial_max_stream_data_uni = 333;
-    parameters.initial_max_streams_bidi = 100;
-    parameters.initial_max_streams_uni = 3;
+    parameters.initial_max_data = 1000000_B;
+    parameters.initial_max_stream_data_bidi_local = 111_B;
+    parameters.initial_max_stream_data_bidi_remote = 222_B;
+    parameters.initial_max_stream_data_uni = 333_B;
+    parameters.initial_max_streams_bidi = 100_B;
+    parameters.initial_max_streams_uni = 3_B;
     parameters.ack_delay_exponent = 4;
     parameters.max_ack_delay = 100;
     parameters.disable_active_migration = true;
@@ -983,11 +983,11 @@ TEST(QuicTransportParameters, RejectsInvalidValues) {
     QUIC_EXPECT_THROW(quic_encode_transport_parameters(parameters), quic_protocol_exception);
 
     parameters = quic_transport_parameters();
-    parameters.initial_max_streams_bidi = quic_max_stream_count + 1;
+    parameters.initial_max_streams_bidi = quic_max_stream_count + 1_B;
     QUIC_EXPECT_THROW(quic_encode_transport_parameters(parameters), quic_protocol_exception);
 
     parameters = quic_transport_parameters();
-    parameters.initial_max_streams_uni = quic_max_stream_count + 1;
+    parameters.initial_max_streams_uni = quic_max_stream_count + 1_B;
     QUIC_EXPECT_THROW(quic_encode_transport_parameters(parameters), quic_protocol_exception);
 }
 

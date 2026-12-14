@@ -27,3 +27,26 @@ TEST(AnyExecutorTest, InlineDoesNotSupportScheduleAt) {
     any_executor ex(make_inline_executor());
     EXPECT_FALSE(ex.schedule_at(steady_clock::now() + milliseconds(1), [] {}));
 }
+
+TEST(AnyExecutorTest, EmptyExecutorRejectsWorkAndCopyKeepsReactorIdentity) {
+    any_executor empty;
+    int calls = 0;
+    EXPECT_FALSE(empty);
+    EXPECT_FALSE(empty.running_in_this_thread());
+    EXPECT_EQ(empty.context(), nullptr);
+    EXPECT_FALSE(empty.acquire_work());
+    EXPECT_FALSE(empty.execute([&] { ++calls; }));
+    EXPECT_FALSE(empty.schedule_at(steady_clock::now(), [&] { ++calls; }));
+    EXPECT_EQ(calls, 0);
+
+    reactor ctx;
+    any_executor original(ctx.get_executor());
+    any_executor copy(original);
+    any_executor moved(neforce::move(original));
+    EXPECT_FALSE(original);
+    EXPECT_EQ(moved, copy);
+    EXPECT_EQ(moved.context(), &ctx);
+    EXPECT_TRUE(copy.execute([&] { ++calls; }));
+    EXPECT_EQ(ctx.poll(), 1u);
+    EXPECT_EQ(calls, 1);
+}

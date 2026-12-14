@@ -90,6 +90,10 @@ public:
         if (addressof(other) == this) {
             return *this;
         }
+        if (buffer_ != nullptr) {
+            _NEFORCE destroy(buffer_, buffer_ + len_);
+            allocator_type::deallocate(buffer_);
+        }
         original_len_ = other.original_len_;
         len_ = other.len_;
         buffer_ = other.buffer_;

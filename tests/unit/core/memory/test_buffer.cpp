@@ -73,6 +73,37 @@ TEST(BufferTest, DynamicBufferGrow) {
     EXPECT_GE(buf.capacity(), 160u);
 }
 
+TEST(BufferTest, ConsumeCompactsUnreadBytesBeforeAppending) {
+    dynamic_buffer buffer;
+    auto writable = buffer.prepare(5);
+    ASSERT_GE(writable[0].size(), 5u);
+    memory_copy(writable[0].data(), "abcde", 5);
+    buffer.commit(5);
+    buffer.consume(0);
+    EXPECT_EQ(string(buffer.data(), buffer.size()), "abcde");
+    buffer.consume(2);
+    EXPECT_EQ(string(buffer.data(), buffer.size()), "cde");
+    writable = buffer.prepare(3);
+    memory_copy(writable[0].data(), "fgh", 3);
+    buffer.commit(2);
+    EXPECT_EQ(string(buffer.data(), buffer.size()), "cdefg");
+}
+
+TEST(BufferTest, OverconsumeResetsReadPositionAndRetainsCapacity) {
+    dynamic_buffer buffer;
+    auto writable = buffer.prepare(7);
+    memory_copy(writable[0].data(), "ignored", 7);
+    buffer.commit(7);
+    const auto capacity = buffer.capacity();
+    buffer.consume(100);
+    EXPECT_EQ(buffer.size(), 0u);
+    EXPECT_EQ(buffer.capacity(), capacity);
+    writable = buffer.prepare(1);
+    writable[0][0] = 'x';
+    buffer.commit(1);
+    EXPECT_EQ(string(buffer.data(), buffer.size()), "x");
+}
+
 #ifdef NEFORCE_STANDARD_20
 
 TEST(BufferTest, ScatterGatherRead) {

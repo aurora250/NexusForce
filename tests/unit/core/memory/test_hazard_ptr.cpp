@@ -58,11 +58,24 @@ TEST(HazardPointerDomain, DefaultDomain) {
 
 TEST(HazardPointer, BasicLifecycle) {
     hazard_pointer_domain domain;
+    int deleted = 0;
+    atomic<int*> source{new int(12)};
     {
         hazard_pointer hp(domain);
-        EXPECT_TRUE(static_cast<bool>(hp));
+        auto* protected_value = hp.protect(source);
+        auto* retired = source.exchange(nullptr);
+        EXPECT_EQ(protected_value, retired);
+        domain.retire(retired, [&deleted](int* value) {
+            ++deleted;
+            delete value;
+        });
+        domain.reclaim();
+        EXPECT_EQ(deleted, 0);
     }
-    EXPECT_TRUE(true);
+    domain.reclaim();
+    EXPECT_EQ(deleted, 1);
+    domain.reclaim();
+    EXPECT_EQ(deleted, 1);
 }
 
 TEST(HazardPointer, MoveAssignment) {

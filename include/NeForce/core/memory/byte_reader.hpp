@@ -332,17 +332,25 @@ public:
         if (count > 64) {
             return none;
         }
-        while (bits_in_buf_ < count) {
-            const auto byte = read_u8();
-            if (!byte) {
-                return none;
-            }
-            bit_buf_ = (bit_buf_ << 8) | *byte;
-            bits_in_buf_ += 8;
+        if (count > bits_in_buf_ && remaining() < (count - bits_in_buf_ + 7) / 8) {
+            return none;
         }
-        bits_in_buf_ -= count;
-        const uint64_t mask = count == 64 ? numeric_traits<uint64_t>::max() : ((1ULL << count) - 1);
-        return (bit_buf_ >> bits_in_buf_) & mask;
+        uint64_t result = 0;
+        while (count != 0) {
+            if (bits_in_buf_ == 0) {
+                refill_bits();
+            }
+            const auto take = static_cast<uint8_t>(count < bits_in_buf_ ? count : bits_in_buf_);
+            const uint64_t next = *peek_bits(take);
+            if (take < 64U) {
+                result = (result << static_cast<unsigned>(take)) | next;
+            } else {
+                result = next;
+            }
+            bits_in_buf_ -= take;
+            count -= take;
+        }
+        return result;
     }
 
     /**
@@ -351,10 +359,14 @@ public:
      * @return 成功返回该值，数据不足返回 none
      */
     NEFORCE_NODISCARD optional<uint64_t> peek_bits(uint8_t count) const noexcept {
+        if (count == 0) {
+            return uint64_t{0};
+        }
         if (count > 64 || bits_in_buf_ < count) {
             return none;
         }
-        const uint64_t mask = count == 64 ? numeric_traits<uint64_t>::max() : ((1ULL << count) - 1);
+        const unsigned shift = 64U - static_cast<unsigned>(count);
+        const uint64_t mask = numeric_traits<uint64_t>::max() >> shift;
         return (bit_buf_ >> (bits_in_buf_ - count)) & mask;
     }
 
@@ -378,10 +390,10 @@ public:
 
     /**
      * @brief 从字节缓冲区中补充一个字节到位缓冲区
-     * @return 补充成功返回 true
+     * @return 成功返回 true，字节耗尽或缓冲区无法容纳一个完整字节时返回 false
      */
     bool refill_bits() noexcept {
-        if (exhausted()) {
+        if (exhausted() || bits_in_buf_ > 56) {
             return false;
         }
         bit_buf_ = (bit_buf_ << 8) | view_[pos_++];

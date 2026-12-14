@@ -654,19 +654,19 @@ public:
 
     ~http_content() = default;
 
-    static const http_content& HTML_TEXT();  ///< text/html
-    static const http_content& XML_TEXT();   ///< text/xml
-    static const http_content& CSS_TEXT();   ///< text/css
-    static const http_content& PLAIN_TEXT(); ///< text/plain
-    static const http_content& JSON_APP();   ///< application/json
-    static const http_content& FORM_APP();   ///< application/x-www-form-urlencoded
-    static const http_content& JPEG_IMG();   ///< image/jpeg
-    static const http_content& PNG_IMG();    ///< image/png
-    static const http_content& BMP_IMG();    ///< image/bmp
-    static const http_content& WEBP_IMG();   ///< image/webp
-    static const http_content& HTML_MSG();   ///< message/html
-    static const http_content& PROBLEM_JSON(); // application/problem+json
-    static const http_content& OCTET_STREAM(); // application/octet-stream
+    static const http_content& HTML_TEXT();           ///< text/html
+    static const http_content& XML_TEXT();            ///< text/xml
+    static const http_content& CSS_TEXT();            ///< text/css
+    static const http_content& PLAIN_TEXT();          ///< text/plain
+    static const http_content& JSON_APP();            ///< application/json
+    static const http_content& FORM_APP();            ///< application/x-www-form-urlencoded
+    static const http_content& JPEG_IMG();            ///< image/jpeg
+    static const http_content& PNG_IMG();             ///< image/png
+    static const http_content& BMP_IMG();             ///< image/bmp
+    static const http_content& WEBP_IMG();            ///< image/webp
+    static const http_content& HTML_MSG();            ///< message/html
+    static const http_content& PROBLEM_JSON();        // application/problem+json
+    static const http_content& OCTET_STREAM();        // application/octet-stream
     static const http_content& MULTIPART_FORM_DATA(); // multipart/form-data
 
     NEFORCE_NODISCARD bool is_html_text() const;

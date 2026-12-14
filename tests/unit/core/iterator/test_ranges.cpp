@@ -1689,7 +1689,7 @@ TEST(RangesTest, SubrangeViewDefaultConstructedSizeIsZero) {
     ASSERT_EQ(view.size(), 0);
 }
 
-TEST(RangesTest, ElementsWorkWithStdPairAndTuple) {
+TEST(RangesTest, ElementsWorkWithNeForcePairAndTuple) {
     namespace rv = ranges::views;
     vector<pair<int, int>> pairs = {{1, 10}, {2, 20}};
     int sum = 0;
@@ -1795,6 +1795,38 @@ TEST(RangesTest, ReverseRequiresCommonRange) {
     vector<int> vec = {1, 2, 3};
     ASSERT_EQ((vec | rv::reverse()).size(), 3U);
     static_assert(requires(vector<int>& v) { v | rv::reverse(); });
+}
+
+TEST(RangesTest, NonCommonFilterThenTakeStopsBeforeEvaluatingLaterElements) {
+    namespace rv = ranges::views;
+    vector<int> tested;
+    auto result = rv::iota(-3, 8) | rv::filter([&tested](int value) {
+                      tested.push_back(value);
+                      return value % 2 == 0;
+                  }) |
+                  rv::take(0);
+    EXPECT_EQ(result.begin(), result.end());
+    EXPECT_EQ(tested, (vector<int>{-3, -2}));
+}
+
+TEST(RangesTest, ZipOfEnumeratedFilterAndFiniteSliceKeepsIndexesAndStoppingPoint) {
+    namespace rv = ranges::views;
+    vector<int> source{3, 4, 7, 8, 12};
+    auto filtered = source | rv::filter([](int value) { return value % 2 == 0; }) | rv::enumerate();
+    auto sliced = rv::iota(30LL, 35LL) | rv::slice(1, 3);
+    auto combined = rv::zip(filtered, sliced);
+    auto it = combined.begin();
+    ASSERT_NE(it, combined.end());
+    auto first = *it++;
+    EXPECT_EQ(first.first.first, 0u);
+    EXPECT_EQ(first.first.second, 4);
+    EXPECT_EQ(first.second, 31);
+    ASSERT_NE(it, combined.end());
+    auto second = *it++;
+    EXPECT_EQ(second.first.first, 1u);
+    EXPECT_EQ(second.first.second, 8);
+    EXPECT_EQ(second.second, 32);
+    EXPECT_EQ(it, combined.end());
 }
 
 #endif

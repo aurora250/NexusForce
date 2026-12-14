@@ -11,6 +11,7 @@
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/sync/mutex.hpp"
+#include "NeForce/core/time/duration.hpp"
 #include "NeForce/network/http/http_constants.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__

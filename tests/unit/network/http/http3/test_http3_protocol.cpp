@@ -1,5 +1,5 @@
-#include <NeForce/network/http/http3/http3_protocol.hpp>
 #include "../../../../../src/network/http/http3/http3_peer_control.hpp"
+#include <NeForce/network/http/http3/http3_protocol.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;

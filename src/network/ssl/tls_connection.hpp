@@ -88,7 +88,7 @@ private:
     NEFORCE_NODISCARD bool write_all(const void* buffer, size_t size);
     NEFORCE_NODISCARD bool wait_io(bool writing);
     void select_server_credentials();
-    const tls_context_config& server_credentials() const noexcept;
+    NEFORCE_NODISCARD const tls_context_config& server_credentials() const noexcept;
     NEFORCE_NODISCARD bool read_handshake_message(byte_t& type, byte_vector& body);
     void append_transcript(const_byte_view message);
     void append_transcript(const byte_vector& message);

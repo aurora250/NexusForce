@@ -92,18 +92,18 @@ public:
      * @brief HTTP/3 QUIC over UDP 监听配置
      */
     struct NEFORCE_API http3_server_config {
-        ports port;                                      ///< UDP 监听端口，0 表示由系统分配
         string certificate_pem;                          ///< 服务端证书链 PEM
         string private_key_pem;                          ///< 服务端私钥 PEM
         milliseconds accept_timeout{1000};               ///< 初包等待及握手各自的超时，范围 1 到 10000 毫秒
-        bool verify_client = false;                      ///< 是否要求并校验客户端证书
         shared_ptr<const x509_store> client_trust_store; ///< 客户端证书认证信任库
-        bool allow_tcp_with_client_auth = false;         ///< 要求客户端证书时是否仍允许 TCP 监听
         size_t max_connections = 64;                     ///< 并发 HTTP/3 会话上限
         size_t response_workers = 2;                     ///< 每个会话的响应工作线程数
         size_t max_pending_requests = 32;                ///< 每个会话排队与执行中的请求数上限
         byte_size max_pending_bytes{16_MB};              ///< 每个会话已接纳的正文与字段字节预算
         milliseconds drain_timeout{5000};                ///< 停止时等待已接纳响应的时间
+        ports port;                                      ///< UDP 监听端口，0 表示由系统分配
+        bool verify_client = false;                      ///< 是否要求并校验客户端证书
+        bool allow_tcp_with_client_auth = false;         ///< 要求客户端证书时是否仍允许 TCP 监听
     };
 
     /**
@@ -136,7 +136,7 @@ public:
         session_ptr acquire_session(const string& session_id, bool create = true);
         http_session* get_session(const string& session_id, bool create = true);
         string regenerate_session(http_session& session);
-        void remove_session(const string& session_id) noexcept;
+        void remove_session(const string& session_id);
         void cleanup_expired_sessions();
         bool session_exists(const string& session_id) const noexcept;
 
@@ -174,7 +174,6 @@ private:
     vector<shared_ptr<http2_connection>> h2_connections_; ///< 活跃的HTTP/2连接
     mutable mutex h2c_mutex_;                             ///< 保护h2c列表
     condition_variable h2_drained_;                       ///< 通知 HTTP/2 连接完成排空
-    bool h2_stopping_{false};                             ///< 停止期间拒绝新的 HTTP/2 连接
     http_router router_;                                  ///< HTTP路由器
     websocket_server ws_server_;                          ///< WebSocket服务器
     session_manager session_manager_;                     ///< 会话管理器
@@ -188,10 +187,11 @@ private:
     unique_ptr<http3_listener> http3_listener_; ///< HTTP/3 UDP 监听器
     mutable mutex http3_mutex_;                 ///< 保护 H3 监听器
     mutex lifecycle_mutex_;                     ///< 串行化服务器启停和 HTTP/3 配置
+    atomic<size_t> active_connections_{0};      ///< 当前活跃连接数
+    string metrics_path_{"/metrics"};           ///< Prometheus 端点路径
     atomic<bool> http3_tcp_isolated_{false};
-    atomic<size_t> active_connections_{0}; ///< 当前活跃连接数
+    bool h2_stopping_{false};              ///< 停止期间拒绝新的 HTTP/2 连接
     bool metrics_endpoint_enabled_{false}; ///< 是否注册了 Prometheus 端点
-    string metrics_path_{"/metrics"};      ///< Prometheus 端点路径
 
     bool start_http3_listener();
     void stop_http3_listener() noexcept;
@@ -201,6 +201,7 @@ private:
 
     mutable mutex active_socket_mutex_;         ///< 保护活跃客户端 socket 表
     vector<native_socket_type> active_sockets_; ///< 处于 HTTP/1 阻塞循环的连接句柄
+    unordered_map<string, function<bool(http_request&, tcp_socket*)>> upgrade_handlers_;
 
     void register_active_socket(native_socket_type handle);
     void unregister_active_socket(native_socket_type handle) noexcept;
@@ -215,17 +216,17 @@ private:
 public:
     byte_size max_server_header_size{16_KB}; ///< 最大请求头大小
     byte_size max_server_body_size{100_MB};  ///< 最大请求体大小
-    bool enable_websocket{true};             ///< 是否启用 WebSocket
-    bool enable_connect{false};              ///< 是否启用 CONNECT 隧道
     vector<string> connect_allowlist;        ///< CONNECT 目标白名单
 
     size_t max_connections_per_ip{0};        ///< 每 IP 最大连接数，0 表示不限制
     size_t max_header_count{100};            ///< 最大请求头数量
     size_t max_keep_alive_requests{1000};    ///< 单连接最大 keep-alive 请求数，0 表示不限制
     size_t max_h2c_upgrades{32};             ///< 最大 h2c 升级连接数
-    uint32_t h2_max_concurrent_streams{100}; ///< HTTP/2 单连接最大并发流数
     milliseconds h2_drain_timeout{5000};     ///< 停止时等待正在处理的 HTTP/2 流的上限
     milliseconds body_read_timeout{30000};   ///< 请求体读取超时
+    uint32_t h2_max_concurrent_streams{100}; ///< HTTP/2 单连接最大并发流数
+    bool enable_websocket{true};             ///< 是否启用 WebSocket
+    bool enable_connect{false};              ///< 是否启用 CONNECT 隧道
     bool trust_proxy_headers{false};         ///< 是否信任 X-Forwarded-For / X-Real-IP
 
     /**
@@ -237,8 +238,6 @@ public:
     bool enable_async_http1{false};
 
 private:
-    unordered_map<string, function<bool(http_request&, tcp_socket*)>> upgrade_handlers_;
-
     struct async_forward_state;
     struct async_http1_session;
 

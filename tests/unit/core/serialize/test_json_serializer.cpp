@@ -1,5 +1,6 @@
 #include <NeForce/core/sync/call_once.hpp>
 #include <NeForce/core/serialize/json_serializer.hpp>
+#include <NeForce/core/file/json/json_parser.hpp>
 #include <gtest/gtest.h>
 #include <helper/serialize.hpp>
 using namespace test;
@@ -47,10 +48,24 @@ TEST_F(JsonSerializerTest, SerializeEmptyObject) {
 }
 
 TEST_F(JsonSerializerTest, SerializeTransientPropertySkip) {
-    auto* meta = reflect::registry::instance().find("SerializeSimple");
-    ASSERT_NE(meta, nullptr);
-    auto props = meta->all_properties();
-    EXPECT_GE(props.size(), 3u);
+    struct transient_probe {
+        int visible_ = 1;
+        int hidden_ = 2;
+    };
+    reflect::reflect<transient_probe>("JsonSerializeTransientProbe")
+            .property("visible", &transient_probe::visible_)
+            .property("hidden", &transient_probe::hidden_, reflect::PROP_TRANSIENT)
+            .constructor();
+    const reflect::meta_any object(transient_probe{});
+    const auto without = json_serializer::serialize(object);
+    ASSERT_TRUE(without->is_object());
+    EXPECT_NE(without->as_object()->get_member("visible"), nullptr);
+    EXPECT_EQ(without->as_object()->get_member("hidden"), nullptr);
+    serialize_context context;
+    context.include_transient = true;
+    const auto with = json_serializer::serialize(object, context);
+    ASSERT_TRUE(with->is_object());
+    EXPECT_NE(with->as_object()->get_member("hidden"), nullptr);
 }
 
 TEST_F(JsonSerializerTest, DeserializeRoundTrip) {

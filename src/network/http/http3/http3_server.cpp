@@ -191,7 +191,7 @@ void http3_server::start() {
 }
 
 bool http3_server::start_graceful_shutdown() {
-    uint64_t cutoff;
+    uint64_t cutoff = 0;
     {
         lock<mutex> guard(responses_->mutex_);
         if (!started()) {

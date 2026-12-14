@@ -255,9 +255,7 @@ namespace {
         return false;
     }
 
-    NEFORCE_NODISCARD bool contains_nul_byte(const string_view text) noexcept {
-        return text.contains('\0');
-    }
+    NEFORCE_NODISCARD bool contains_nul_byte(const string_view text) noexcept { return text.contains('\0'); }
 
     NEFORCE_NODISCARD string_view origin_authority(const string_view origin) {
         const size_t scheme_end = origin.find("://");
@@ -1037,7 +1035,7 @@ namespace {
         const reverse_proxy_filter* filter{nullptr};
         string key;
         unique_ptr<http_client> client;
-        steady_clock::time_point idle_since{};
+        steady_clock::time_point idle_since;
     };
 
     thread_local_backend_client& backend_thread_cache() {

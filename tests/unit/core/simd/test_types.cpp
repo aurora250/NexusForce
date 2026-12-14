@@ -47,6 +47,21 @@ TEST_F(SimdUtilTest, Vec512fSizeIs64) { EXPECT_EQ(sizeof(simd::vec512f_t), 64); 
 
 TEST_F(SimdUtilTest, Vec512dSizeIs64) { EXPECT_EQ(sizeof(simd::vec512d_t), 64); }
 
+TEST(SimdTypeRepresentationTest, UnalignedRoundTripRetainsVectorWideByteOrder) {
+    alignas(64) byte_t source[66];
+    alignas(64) byte_t copied[66];
+    for (size_t i = 0; i < sizeof(source); ++i) {
+        source[i] = static_cast<byte_t>(i * 17 + 1);
+        copied[i] = 0xCD;
+    }
+    simd::storeu_si512(copied + 1, simd::loadu_si512(source + 1));
+    EXPECT_EQ(copied[0], 0xCD);
+    EXPECT_EQ(copied[65], 0xCD);
+    for (size_t i = 1; i <= 64; ++i) {
+        EXPECT_EQ(copied[i], source[i]) << i;
+    }
+}
+
 TEST_F(SimdUtilTest, FillByteAllEqual) {
     simd::vec128_t v = simd::fill_i8(0x42);
     const byte_t* bytes = reinterpret_cast<const byte_t*>(&v);

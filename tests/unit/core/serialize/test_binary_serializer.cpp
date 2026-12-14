@@ -56,3 +56,27 @@ TEST_F(BinarySerializerTest, SerializeDefaultContext) {
     EXPECT_FALSE(ctx.include_transient);
     EXPECT_EQ(ctx.version, 0u);
 }
+
+TEST_F(BinarySerializerTest, RejectsNullAndShortHeaders) {
+    EXPECT_THROW((void) binary_serializer::deserialize(nullptr, 0), deserialize_exception);
+    const byte_t header[13]{};
+    for (size_t size = 0; size <= sizeof(header); ++size) {
+        SCOPED_TRACE(size);
+        EXPECT_THROW((void) binary_serializer::deserialize(header, size), deserialize_exception);
+    }
+}
+
+TEST_F(BinarySerializerTest, RoundTripPreservesNestedObjectAndExtremeValue) {
+    serialize_nested source;
+    source.count = -99;
+    source.child.id = numeric_traits<int>::min();
+    source.child.name = string("a\0b", 3);
+    const auto data = binary_serializer::serialize(reflect::meta_any(source));
+    const auto restored = binary_serializer::deserialize(data.data(), data.size());
+    const auto* nested = restored.cast<serialize_nested>();
+    ASSERT_NE(nested, nullptr);
+    EXPECT_EQ(nested->count, -99);
+    EXPECT_EQ(nested->child.id, numeric_traits<int>::min());
+    EXPECT_EQ(nested->child.name, source.child.name);
+    EXPECT_EQ(nested->child.name.size(), 3u);
+}

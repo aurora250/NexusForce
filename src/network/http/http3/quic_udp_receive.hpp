@@ -36,14 +36,14 @@ public:
             present_.resize(end, 0);
         }
         for (size_t pos = start; pos < end; ++pos) {
-            if (present_[pos] && sparse_[pos] != data[pos - start]) {
+            if ((present_[pos] != 0U) && sparse_[pos] != data[pos - start]) {
                 return false;
             }
             sparse_[pos] = data[pos - start];
             present_[pos] = 1;
         }
         auto prefix = contiguous_.size();
-        while (prefix < present_.size() && present_[prefix]) {
+        while (prefix < present_.size() && present_[prefix] != 0U) {
             ++prefix;
         }
         if (prefix != contiguous_.size()) {

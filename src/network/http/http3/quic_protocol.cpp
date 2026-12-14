@@ -1052,22 +1052,22 @@ byte_vector quic_encode_transport_parameters(const quic_transport_parameters& pa
         append_transport_parameter_varint(out, 0x03, parameters.max_udp_payload_size);
     }
     if (parameters.initial_max_data != 0) {
-        append_transport_parameter_varint(out, 0x04, parameters.initial_max_data);
+        append_transport_parameter_varint(out, 0x04, parameters.initial_max_data.bytes());
     }
     if (parameters.initial_max_stream_data_bidi_local != 0) {
-        append_transport_parameter_varint(out, 0x05, parameters.initial_max_stream_data_bidi_local);
+        append_transport_parameter_varint(out, 0x05, parameters.initial_max_stream_data_bidi_local.bytes());
     }
     if (parameters.initial_max_stream_data_bidi_remote != 0) {
-        append_transport_parameter_varint(out, 0x06, parameters.initial_max_stream_data_bidi_remote);
+        append_transport_parameter_varint(out, 0x06, parameters.initial_max_stream_data_bidi_remote.bytes());
     }
     if (parameters.initial_max_stream_data_uni != 0) {
-        append_transport_parameter_varint(out, 0x07, parameters.initial_max_stream_data_uni);
+        append_transport_parameter_varint(out, 0x07, parameters.initial_max_stream_data_uni.bytes());
     }
     if (parameters.initial_max_streams_bidi != 0) {
-        append_transport_parameter_varint(out, 0x08, parameters.initial_max_streams_bidi);
+        append_transport_parameter_varint(out, 0x08, parameters.initial_max_streams_bidi.bytes());
     }
     if (parameters.initial_max_streams_uni != 0) {
-        append_transport_parameter_varint(out, 0x09, parameters.initial_max_streams_uni);
+        append_transport_parameter_varint(out, 0x09, parameters.initial_max_streams_uni.bytes());
     }
     if (parameters.ack_delay_exponent != quic_default_ack_delay_exponent) {
         append_transport_parameter_varint(out, 0x0a, parameters.ack_delay_exponent);
@@ -1168,30 +1168,30 @@ quic_transport_parameters quic_decode_transport_parameters(const_byte_view data)
                 break;
             case 0x04:
                 parameters.initial_max_data =
-                        decode_parameter_varint(value, "QUIC initial_max_data is not a valid varint");
+                        byte_size{decode_parameter_varint(value, "QUIC initial_max_data is not a valid varint")};
                 break;
             case 0x05:
-                parameters.initial_max_stream_data_bidi_local =
-                        decode_parameter_varint(value, "QUIC initial_max_stream_data_bidi_local is not a valid varint");
+                parameters.initial_max_stream_data_bidi_local = byte_size{decode_parameter_varint(
+                        value, "QUIC initial_max_stream_data_bidi_local is not a valid varint")};
                 break;
             case 0x06:
-                parameters.initial_max_stream_data_bidi_remote = decode_parameter_varint(
-                        value, "QUIC initial_max_stream_data_bidi_remote is not a valid varint");
+                parameters.initial_max_stream_data_bidi_remote = byte_size{decode_parameter_varint(
+                        value, "QUIC initial_max_stream_data_bidi_remote is not a valid varint")};
                 break;
             case 0x07:
-                parameters.initial_max_stream_data_uni =
-                        decode_parameter_varint(value, "QUIC initial_max_stream_data_uni is not a valid varint");
+                parameters.initial_max_stream_data_uni = byte_size{
+                        decode_parameter_varint(value, "QUIC initial_max_stream_data_uni is not a valid varint")};
                 break;
             case 0x08:
-                parameters.initial_max_streams_bidi =
-                        decode_parameter_varint(value, "QUIC initial_max_streams_bidi is not a valid varint");
+                parameters.initial_max_streams_bidi = byte_size{
+                        decode_parameter_varint(value, "QUIC initial_max_streams_bidi is not a valid varint")};
                 if (parameters.initial_max_streams_bidi > quic_max_stream_count) {
                     throw_protocol_error("QUIC initial_max_streams_bidi must not exceed 2^60");
                 }
                 break;
             case 0x09:
                 parameters.initial_max_streams_uni =
-                        decode_parameter_varint(value, "QUIC initial_max_streams_uni is not a valid varint");
+                        byte_size{decode_parameter_varint(value, "QUIC initial_max_streams_uni is not a valid varint")};
                 if (parameters.initial_max_streams_uni > quic_max_stream_count) {
                     throw_protocol_error("QUIC initial_max_streams_uni must not exceed 2^60");
                 }

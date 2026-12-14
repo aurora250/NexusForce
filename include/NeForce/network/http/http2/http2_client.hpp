@@ -51,17 +51,17 @@ enum class http2_failure_kind : uint8_t {
  * @brief HTTP/2 客户端响应
  */
 struct NEFORCE_API http2_client_response {
-    uint16_t status = 0;                                   ///< HTTP 状态码
-    string status_message;                                 ///< 状态码信息
-    flat_unordered_map<string, vector<string>> headers;    ///< 响应头
-    string body;                                           ///< 响应正文
-    flat_unordered_map<string, vector<string>> trailers;   ///< 响应 trailers
-    uint32_t stream_id = 0;                                ///< 流 ID
-    bool ok = true;                                        ///< 是否成功得到完整响应
-    http2_failure_kind failure = http2_failure_kind::none; ///< 失败分类
-    http2_error stream_error = http2_error::no_error;      ///< 流级错误码
-    string error_message;                                  ///< 失败说明
-    bool retryable = false;                                ///< 失败是否可重试
+    uint16_t status = 0;                                                              ///< HTTP 状态码
+    string status_message;                                                            ///< 状态码信息
+    flat_unordered_map<string, vector<string>> headers;                               ///< 响应头
+    string body;                                                                      ///< 响应正文
+    flat_unordered_map<string, vector<string>> trailers;                              ///< 响应 trailers
+    uint32_t stream_id = 0;                                                           ///< 流 ID
+    bool ok = true;                                                                   ///< 是否成功得到完整响应
+    http2_failure_kind failure = http2_failure_kind::none;                            ///< 失败分类
+    http2_error stream_error = http2_error::no_error;                                 ///< 流级错误码
+    string error_message;                                                             ///< 失败说明
+    bool retryable = false;                                                           ///< 失败是否可重试
     http_stream_completion stream_completion = http_stream_completion::not_streaming; ///< 流式响应的结束状态
 
     /**
@@ -195,7 +195,7 @@ private:
         function<bool(const http2_client_response&)> on_headers_;
         function<bool(string_view)> on_data_;
         function<bool()> cancelled_;
-        steady_clock::time_point progress_{};
+        steady_clock::time_point progress_;
     };
 
     struct stream_state {

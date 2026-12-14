@@ -107,6 +107,22 @@ TEST(InsertIteratorTest, InsertingAtEndAppends) {
     EXPECT_EQ(vec[2], 3);
 }
 
+TEST(InsertIteratorTest, InsertionCursorSurvivesCapacityChanges) {
+    vector<int> values{1, 2};
+    auto inserter = make_inserter(values, values.begin() + 1);
+    const auto old_capacity = values.capacity();
+    for (int value = 1; static_cast<size_t>(value) <= old_capacity + 1; ++value) {
+        *inserter = -value;
+    }
+    ASSERT_GT(values.capacity(), old_capacity);
+    ASSERT_EQ(values.size(), old_capacity + 3);
+    EXPECT_EQ(values.front(), 1);
+    EXPECT_EQ(values.back(), 2);
+    for (size_t index = 1; index <= old_capacity + 1; ++index) {
+        EXPECT_EQ(values[index], -static_cast<int>(index));
+    }
+}
+
 TEST(InsertIteratorTest, DereferenceAndIncrementAreNoOps) {
     vector<int> vec = {1};
     auto inserter = make_inserter(vec, vec.begin());

@@ -130,13 +130,13 @@ public:
     }
 
     /**
-     * @brief 计算到另一迭代器的距离
+     * @brief 计算当前迭代器相对于另一迭代器的偏移
      * @param rhs 右侧迭代器
      * @return 距离值
      */
     NEFORCE_NODISCARD difference_type distance_to(const sparse_vector_iterator& rhs) const noexcept {
         NEFORCE_DEBUG_VERIFY(container_ == rhs.container_, "Attempting to distance different container");
-        return static_cast<difference_type>(rhs.index_) - static_cast<difference_type>(index_);
+        return static_cast<difference_type>(index_) - static_cast<difference_type>(rhs.index_);
     }
 
     /**

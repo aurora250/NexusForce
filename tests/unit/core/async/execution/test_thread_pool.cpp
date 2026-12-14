@@ -265,10 +265,12 @@ TEST(ThreadPool, TaskGroup) {
     pool.start(3);
     auto group = make_shared<task_group>();
     get_current_task_group() = group;
-    auto res1 = pool.submit_task([] { this_thread::sleep_for(20_ms); });
-    auto res2 = pool.submit_task([] { this_thread::sleep_for(20_ms); });
+    atomic<int> completed{0};
+    auto res1 = pool.submit_task([&] { completed.fetch_add(1); });
+    auto res2 = pool.submit_task([&] { completed.fetch_add(1); });
     group->wait();
-    EXPECT_TRUE(true);
+    EXPECT_EQ(completed.load(), 2);
+    EXPECT_EQ(group->running_count.load(), 0U);
     res1.future.get();
     res2.future.get();
     get_current_task_group().reset();

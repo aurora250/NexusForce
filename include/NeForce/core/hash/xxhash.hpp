@@ -67,18 +67,9 @@ NEFORCE_CONSTEXPR14 uint32_t XXH32(const void* input, size_t len, uint32_t seed 
         hash += endian::read_le32(p) * PRIME32_3;
         hash = rotate_l32(hash, 17) * PRIME32_4;
     }
-    switch (remaining) {
-        case 3:
-            hash += static_cast<uint32_t>(p[2]) * PRIME32_5;
-            hash = rotate_l32(hash, 11) * PRIME32_1;
-        case 2:
-            hash += static_cast<uint32_t>(p[1]) * PRIME32_5;
-            hash = rotate_l32(hash, 11) * PRIME32_1;
-        case 1:
-            hash += static_cast<uint32_t>(p[0]) * PRIME32_5;
-            hash = rotate_l32(hash, 11) * PRIME32_1;
-        default:
-            break;
+    for (; remaining != 0; --remaining, ++p) {
+        hash += static_cast<uint32_t>(*p) * PRIME32_5;
+        hash = rotate_l32(hash, 11) * PRIME32_1;
     }
 
     hash ^= hash >> 15;
@@ -155,18 +146,9 @@ NEFORCE_CONSTEXPR14 uint64_t XXH64(const void* input, size_t len, uint64_t seed 
         hash ^= static_cast<uint64_t>(endian::read_le32(p)) * PRIME64_1;
         hash = rotate_l64(hash, 23) * PRIME64_2 + PRIME64_3;
     }
-    switch (remaining) {
-        case 3:
-            hash ^= static_cast<uint64_t>(p[2]) * PRIME64_5;
-            hash = rotate_l64(hash, 11) * PRIME64_1;
-        case 2:
-            hash ^= static_cast<uint64_t>(p[1]) * PRIME64_5;
-            hash = rotate_l64(hash, 11) * PRIME64_1;
-        case 1:
-            hash ^= static_cast<uint64_t>(p[0]) * PRIME64_5;
-            hash = rotate_l64(hash, 11) * PRIME64_1;
-        default:
-            break;
+    for (; remaining != 0; --remaining, ++p) {
+        hash ^= static_cast<uint64_t>(*p) * PRIME64_5;
+        hash = rotate_l64(hash, 11) * PRIME64_1;
     }
 
     hash ^= hash >> 33;

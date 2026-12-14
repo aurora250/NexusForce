@@ -23,27 +23,41 @@ add_executable(NexusForceUnitTests
         compress/test_lz4_compress.cpp
         compress/test_zlib_compress.cpp
         compress/test_zstd_compress.cpp
+        core/algorithm/test_algorithm.cpp
         core/algorithm/test_compare.cpp
         core/algorithm/test_heap.cpp
+        core/algorithm/test_iterator.cpp
         core/algorithm/test_leonardo_heap.cpp
         core/algorithm/test_merge.cpp
         core/algorithm/test_numeric.cpp
+        core/algorithm/test_parallel.cpp
         core/algorithm/test_partition.cpp
         core/algorithm/test_permutation.cpp
         core/algorithm/test_remove.cpp
         core/algorithm/test_search.cpp
         core/algorithm/test_set.cpp
         core/algorithm/test_shift.cpp
+        core/algorithm/test_shuffle.cpp
         core/algorithm/test_sort.cpp
+        core/algorithm/test_type_erase.cpp
         ${NEXUSFORCE_FIBER_TEST_SOURCES}
+        core/async/coroutine/fiber/test_await.cpp
+        core/async/coroutine/fiber/test_config.cpp
+        core/async/coroutine/fiber/test_frame.cpp
+        core/async/coroutine/fiber/test_result_slot.cpp
         core/async/coroutine/test_async_scope.cpp
+        core/async/coroutine/test_callback_awaiter.cpp
         core/async/coroutine/test_cancellation.cpp
         core/async/coroutine/test_channel.cpp
         core/async/coroutine/test_compose.cpp
+        core/async/coroutine/test_coroutine.cpp
+        core/async/coroutine/test_frame_alloc.cpp
         core/async/coroutine/test_generator.cpp
         core/async/coroutine/test_pool.cpp
+        core/async/coroutine/test_select.cpp
         core/async/coroutine/test_sync_await.cpp
         core/async/coroutine/test_task.cpp
+        core/async/coroutine/test_timer.cpp
         core/async/execution/test_any_executor.cpp
         core/async/execution/test_executor.cpp
         core/async/execution/test_heap_timer.cpp
@@ -51,36 +65,53 @@ add_executable(NexusForceUnitTests
         core/async/execution/test_runtime.cpp
         core/async/execution/test_serial_executor.cpp
         core/async/execution/test_thread_pool.cpp
+        core/async/execution/test_work_guard.cpp
         core/async/future/test_adapters.cpp
         core/async/future/test_async.cpp
         core/async/future/test_future.cpp
         core/async/future/test_packaged_task.cpp
+        core/async/future/test_promise.cpp
         core/async/io/test_process.cpp
         core/async/io/test_registered_buffer.cpp
         core/async/io/test_stream.cpp
+        core/atomic/test_atomic.cpp
+        core/atomic/test_atomic_base.cpp
+        core/atomic/test_atomic_futex.cpp
+        core/atomic/test_atomic_timed_wait.cpp
+        core/atomic/test_atomic_wait.cpp
+        core/atomic/test_memory_order.cpp
+        core/config/test_c++config.cpp
+        core/config/test_msvc_intrinsic.cpp
+        core/config/test_version.cpp
         core/container/test_array.cpp
         core/container/test_bitmap.cpp
         core/container/test_bitset.cpp
         core/container/test_bloom_filter.cpp
         core/container/test_buffer_chain.cpp
         core/container/test_deque.cpp
+        core/container/test_flat_hashtable.cpp
         core/container/test_flat_unordered_map.cpp
         core/container/test_flat_unordered_multimap.cpp
         core/container/test_flat_unordered_multiset.cpp
         core/container/test_flat_unordered_set.cpp
+        core/container/test_hashtable.cpp
         core/container/test_list.cpp
         core/container/test_lock_free_queue.cpp
+        core/container/test_lru_cache.cpp
         core/container/test_map.cpp
         core/container/test_multimap.cpp
         core/container/test_multiset.cpp
         core/container/test_priority_queue.cpp
         core/container/test_queue.cpp
+        core/container/test_rb_tree.cpp
         core/container/test_set.cpp
         core/container/test_sparse_map.cpp
         core/container/test_sparse_multimap.cpp
         core/container/test_sparse_multiset.cpp
         core/container/test_sparse_set.cpp
+        core/container/test_sparse_vector.cpp
         core/container/test_stack.cpp
+        core/container/test_ttl_cache.cpp
         core/container/test_unordered_map.cpp
         core/container/test_unordered_multimap.cpp
         core/container/test_unordered_multiset.cpp
@@ -95,6 +126,7 @@ add_executable(NexusForceUnitTests
         core/crypto/test_key.cpp
         core/crypto/test_pem.cpp
         core/crypto/test_rsa.cpp
+        core/crypto/test_signature.cpp
         core/crypto/test_x509.cpp
         core/crypto/test_x509_store.cpp
         core/crypto/test_crl.cpp
@@ -137,11 +169,14 @@ add_executable(NexusForceUnitTests
         core/file/json/test_json_parser.cpp
         core/file/json/test_json_value.cpp
         core/file/md/test_markdown_builder.cpp
+        core/file/md/test_markdown_parser.cpp
         core/file/md/test_markdown_value.cpp
         core/file/mermaid/test_mermaid.cpp
         core/file/test_file.cpp
         core/file/test_file_async.cpp
+        core/file/test_file_constants.cpp
         core/file/test_file_diff.cpp
+        core/file/test_file_info.cpp
         core/file/test_file_locker.cpp
         core/file/test_file_mapper.cpp
         core/file/test_file_watcher.cpp
@@ -155,17 +190,24 @@ add_executable(NexusForceUnitTests
         core/file/toml/test_toml_value.cpp
         core/file/yaml/test_yaml_builder.cpp
         core/file/yaml/test_yaml_parser.cpp
+        core/file/yaml/test_yaml_value.cpp
         core/functional/test_apply.cpp
         core/functional/test_bind.cpp
+        core/functional/test_call_wrapper.cpp
         core/functional/test_function.cpp
+        core/functional/test_functor.cpp
         core/functional/test_invoke.cpp
         core/functional/test_shared_function.cpp
         core/functional/test_signals.cpp
         core/functional/test_unique_function.cpp
         core/hash/test_blake2.cpp
         core/hash/test_blake3.cpp
+        core/hash/test_city_hash.cpp
+        core/hash/test_djb2.cpp
+        core/hash/test_fnv.cpp
         core/hash/test_hash.cpp
         core/hash/test_md5.cpp
+        core/hash/test_murmur.cpp
         core/hash/test_sha1.cpp
         core/hash/test_sha256.cpp
         core/hash/test_sha384.cpp
@@ -173,6 +215,47 @@ add_executable(NexusForceUnitTests
         core/hash/test_hash_differential.cpp
         core/hash/test_hmac.cpp
         core/hash/test_shake256.cpp
+        core/hash/test_wyhash.cpp
+        core/hash/test_xxhash.cpp
+        core/interface/test_icharacter.cpp
+        core/interface/test_icollector.cpp
+        core/interface/test_icommon.cpp
+        core/interface/test_iiterator.cpp
+        core/interface/test_inumeric.cpp
+        core/interface/test_iobject.cpp
+        core/interface/test_ipackage.cpp
+        core/interface/test_iqueryable.cpp
+        core/interface/test_istringify.cpp
+        core/io/test_byte_stream.cpp
+        core/io/test_io_error.cpp
+        core/iterator/ranges/test_chunk_view.cpp
+        core/iterator/ranges/test_common_view.cpp
+        core/iterator/ranges/test_concat_view.cpp
+        core/iterator/ranges/test_core.cpp
+        core/iterator/ranges/test_counted_view.cpp
+        core/iterator/ranges/test_distinct_view.cpp
+        core/iterator/ranges/test_drop_view.cpp
+        core/iterator/ranges/test_drop_while_view.cpp
+        core/iterator/ranges/test_element_view.cpp
+        core/iterator/ranges/test_enumerate_view.cpp
+        core/iterator/ranges/test_filter_view.cpp
+        core/iterator/ranges/test_group_by_view.cpp
+        core/iterator/ranges/test_iota_view.cpp
+        core/iterator/ranges/test_join_view.cpp
+        core/iterator/ranges/test_order_by_view.cpp
+        core/iterator/ranges/test_ref_view.cpp
+        core/iterator/ranges/test_repeat_view.cpp
+        core/iterator/ranges/test_reverse_view.cpp
+        core/iterator/ranges/test_scan_view.cpp
+        core/iterator/ranges/test_slice_view.cpp
+        core/iterator/ranges/test_sliding_view.cpp
+        core/iterator/ranges/test_split_view.cpp
+        core/iterator/ranges/test_subrange_view.cpp
+        core/iterator/ranges/test_take_view.cpp
+        core/iterator/ranges/test_take_while_view.cpp
+        core/iterator/ranges/test_transform_view.cpp
+        core/iterator/ranges/test_views.cpp
+        core/iterator/ranges/test_zip_view.cpp
         core/iterator/test_insert_iterator.cpp
         core/iterator/test_iterator_traits.cpp
         core/iterator/test_move_iterator.cpp
@@ -184,19 +267,27 @@ add_executable(NexusForceUnitTests
         core/kdf/test_hkdf.cpp
         core/kdf/test_kdf_differential.cpp
         core/locale/test_locale.cpp
+        core/memory/test_aligned_buffer.cpp
         core/memory/test_allocated_ptr.cpp
         core/memory/test_allocator_traits.cpp
         core/memory/test_bit.cpp
+        core/memory/test_bounded_queue.cpp
         core/memory/test_buffer.cpp
         core/memory/test_bump_arena.cpp
         core/memory/test_byte_reader.cpp
         core/memory/test_byte_writer.cpp
+        core/memory/test_construct.cpp
         core/memory/test_endian.cpp
         core/memory/test_hazard_ptr.cpp
         core/memory/test_memory.cpp
         core/memory/test_memory_pool.cpp
         core/memory/test_memory_view.cpp
+        core/memory/test_new.cpp
+        core/memory/test_secure_allocator.cpp
         core/memory/test_shared_ptr.cpp
+        core/memory/test_standard_allocator.cpp
+        core/memory/test_temporary_buffer.cpp
+        core/memory/test_trace_memory.cpp
         core/memory/test_uninitialized.cpp
         core/memory/test_unique_ptr.cpp
         core/memory/test_weak_ptr.cpp
@@ -208,17 +299,39 @@ add_executable(NexusForceUnitTests
         core/numeric/random/test_pcg.cpp
         core/numeric/random/test_secret.cpp
         core/numeric/random/test_xoroshiro.cpp
+        core/numeric/test_constants.cpp
         core/numeric/test_int128.cpp
         core/numeric/test_math.cpp
         core/numeric/test_numeric_traits.cpp
+        core/numeric/test_numeric_types.cpp
         core/numeric/test_random.cpp
         core/numeric/test_ratio.cpp
+        core/numeric/test_static_numeric.cpp
         core/reflect/test_any.cpp
+        core/reflect/test_enum.cpp
+        core/reflect/test_function.cpp
         core/reflect/test_property.cpp
         core/reflect/test_reflect.cpp
+        core/reflect/test_reflect_macros.cpp
+        core/reflect/test_registry.cpp
+        core/reflect/test_type.cpp
         core/serialize/test_binary_serializer.cpp
         core/serialize/test_json_serializer.cpp
+        core/serialize/test_serialize_exception.cpp
+        core/serialize/test_serializer_base.cpp
+        core/simd/scalar/test_arithmetic.cpp
+        core/simd/scalar/test_bitwise.cpp
         core/simd/scalar/test_block.cpp
+        core/simd/scalar/test_bytes.cpp
+        core/simd/scalar/test_compare.cpp
+        core/simd/scalar/test_lane.cpp
+        core/simd/scalar/test_memory.cpp
+        core/simd/test_arithmetic.cpp
+        core/simd/test_bitwise.cpp
+        core/simd/test_block.cpp
+        core/simd/test_bytes.cpp
+        core/simd/test_compare.cpp
+        core/simd/test_memory.cpp
         core/simd/test_types.cpp
         core/string/test_basic_string.cpp
         core/string/test_basic_string_view.cpp
@@ -228,20 +341,30 @@ add_executable(NexusForceUnitTests
         core/string/test_codepoint.cpp
         core/string/test_format.cpp
         core/string/test_regex.cpp
+        core/string/test_string.cpp
         core/string/test_string_builder.cpp
+        core/string/test_string_view.cpp
         core/string/test_to_numerics.cpp
         core/string/test_to_string.cpp
         core/string/test_utf.cpp
         core/string/test_utf_iterator.cpp
         core/string/test_width.cpp
         core/sync/test_barrier.cpp
+        core/sync/test_call_once.cpp
+        core/sync/test_condition_variable.cpp
+        core/sync/test_futex.cpp
         core/sync/test_latch.cpp
+        core/sync/test_mutex.cpp
         core/sync/test_named_mutex.cpp
+        core/sync/test_notification.cpp
+        core/sync/test_semaphore.cpp
+        core/sync/test_shared_mutex.cpp
         core/sync/test_waitable_event.cpp
         core/system/test_cmdline.cpp
         core/system/test_console.cpp
         core/system/test_daemon.cpp
         core/system/test_dynamic_library.cpp
+        core/system/test_dynamic_library_import.cpp
         core/system/test_environment.cpp
         core/system/test_io_queue.cpp
         core/system/test_pipe.cpp
@@ -253,16 +376,33 @@ add_executable(NexusForceUnitTests
         core/system/test_signal.cpp
         core/system/test_stacktrace.cpp
         core/system/test_sysinfo.cpp
+        core/thread/test_lazy_thread.cpp
         core/thread/test_scope_thread.cpp
         core/thread/test_this_thread.cpp
         core/thread/test_thread.cpp
+        core/thread/test_thread_exit_notifier.cpp
+        core/thread/test_thread_exit_register.cpp
+        core/thread/test_thread_tracker.cpp
+        core/time/test_click.cpp
+        core/time/test_clocks.cpp
         core/time/test_datetime.cpp
+        core/time/test_duration.cpp
+        core/time/test_time_point.cpp
+        core/typeinfo/test_check_type.cpp
+        core/typeinfo/test_concepts.cpp
         core/typeinfo/test_type_traits.cpp
+        core/typeinfo/test_types.cpp
         core/utility/test_any.cpp
         core/utility/test_byte_size.cpp
         core/utility/test_color.cpp
+        core/utility/test_compressed_pair.cpp
+        core/utility/test_deleter.cpp
+        core/utility/test_expected.cpp
         core/utility/test_hexadecimal.cpp
+        core/utility/test_integer_sequence.cpp
+        core/utility/test_none.cpp
         core/utility/test_optional.cpp
+        core/utility/test_packages.cpp
         core/utility/test_pair.cpp
         core/utility/test_reference_wrapper.cpp
         core/utility/test_scope.cpp
