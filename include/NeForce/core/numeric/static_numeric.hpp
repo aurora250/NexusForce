@@ -87,7 +87,7 @@ private:
                   "overflow in multiplication");
 
 public:
-    static const intmax_t value = A * B;
+    static constexpr intmax_t value = A * B;
 };
 
 /**

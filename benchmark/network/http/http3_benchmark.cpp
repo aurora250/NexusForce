@@ -163,7 +163,7 @@ static void BM_Http3_Handshake(benchmark::State& state) {
         thread server_thread([&] { server_transport = server.accept(milliseconds(5000)); });
         this_thread::sleep_for_ms(20);
         const auto started = steady_clock::now();
-        const auto client = quic_udp_client::connect("127.0.0.1", server.port(), false, milliseconds(5000));
+        auto client = quic_udp_client::connect("127.0.0.1", server.port(), false, milliseconds(5000));
         const auto elapsed = time_cast<microseconds>(steady_clock::now() - started);
         server_thread.join();
         benchmark::DoNotOptimize(client);
