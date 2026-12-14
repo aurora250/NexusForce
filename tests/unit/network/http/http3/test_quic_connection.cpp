@@ -1,5 +1,5 @@
 #include "../../../../helper/bytes.hpp"
-#include <NeForce/network/http/http3/quic_connection.hpp>
+#include "../../../../../src/network/http/http3/quic_connection.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::text_bytes;
@@ -144,6 +144,19 @@ TEST(QuicConnectionTest, ReceiveMaxDataIsMonotonic) {
     EXPECT_EQ(client.max_data_remote(), 4_KB);
 }
 
+TEST(QuicConnectionTest, AckTrackerBoundsHistoryAndKeepsMostRecentPacket) {
+    quic_ack_tracker tracker;
+    for (uint64_t packet = 0; packet < 1024; packet += 2) {
+        tracker.receive(packet);
+    }
+    EXPECT_EQ(tracker.largest_received(), 1022u);
+    ASSERT_LE(tracker.ranges().size(), 64u);
+    EXPECT_EQ(tracker.ranges().front().largest, 1022u);
+    tracker.receive(1021);
+    EXPECT_EQ(tracker.ranges().front().largest, 1022u);
+    EXPECT_EQ(tracker.ranges().front().smallest, 1020u);
+}
+
 TEST(QuicConnectionTest, AckTrackerMergesIntervals) {
     quic_connection client(quic_endpoint_role::client);
     client.on_packet_received(quic_packet_space::application, 5);
@@ -202,4 +215,186 @@ TEST(QuicConnectionTest, FinalSizeConflictIsRejected) {
     ASSERT_TRUE((server.receive_stream(make_stream(0, 0, "abc", true), error)));
     EXPECT_FALSE((server.receive_stream(make_stream(0, 0, "abcd", false), error)));
     EXPECT_EQ(error, quic_connection_error::final_size);
+}
+
+TEST(QuicConnectionTest, OverlappingFragmentsChargeOnlyTheHighestOffset) {
+    quic_connection server(quic_endpoint_role::server, 10_B, 10_B);
+    quic_connection_error error = quic_connection_error::none;
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 7, "hij", true), error));
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 3, "de"), error));
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 4, "efgh"), error));
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 7, "hij", true), error));
+    EXPECT_EQ(server.total_received(), 10_B);
+    EXPECT_EQ(server.find_stream(0)->receive_offset, 0_B);
+    EXPECT_FALSE(server.receive_stream(make_stream(4, 0, "x"), error));
+    EXPECT_EQ(error, quic_connection_error::connection_flow_control);
+
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 0, "abcdefghi"), error));
+    byte_vector data;
+    bool fin = false;
+    ASSERT_TRUE(server.read_stream(0, data, fin, error));
+    EXPECT_EQ(data, text_bytes("abcdefghij"));
+    EXPECT_TRUE(fin);
+    EXPECT_TRUE(server.find_stream(0)->out_of_order_segments.empty());
+    EXPECT_EQ(server.total_received(), 10_B);
+}
+
+TEST(QuicConnectionTest, CreditReplenishesOnlyNewlyConsumedContiguousBytes) {
+    quic_connection server(quic_endpoint_role::server, 6_B, 6_B);
+    quic_connection_error error = quic_connection_error::none;
+    quic_frame connection_credit;
+    quic_frame stream_credit;
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 3, "def"), error));
+    EXPECT_FALSE(server.extend_receive_credit(0, 1_B, connection_credit, stream_credit));
+    EXPECT_FALSE(server.extend_receive_credit(4, 1_B, connection_credit, stream_credit));
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 0, "abc"), error));
+    EXPECT_FALSE(server.extend_receive_credit(0, 1_B, connection_credit, stream_credit));
+
+    byte_vector data;
+    bool fin = false;
+    ASSERT_TRUE(server.read_stream(0, data, fin, error));
+    ASSERT_TRUE(server.extend_receive_credit(0, 2_B, connection_credit, stream_credit));
+    EXPECT_EQ(connection_credit.type, quic_frame_type::max_data);
+    EXPECT_EQ(connection_credit.maximum_data, 8u);
+    EXPECT_EQ(stream_credit.type, quic_frame_type::max_stream_data);
+    EXPECT_EQ(stream_credit.stream_id, 0u);
+    EXPECT_EQ(stream_credit.maximum_stream_data, 8u);
+    EXPECT_FALSE(server.extend_receive_credit(0, 5_B, connection_credit, stream_credit));
+    EXPECT_EQ(server.max_data_local(), 8_B);
+    ASSERT_TRUE(server.extend_receive_credit(0, 4_B, connection_credit, stream_credit));
+    EXPECT_EQ(connection_credit.maximum_data, 12u);
+    EXPECT_EQ(stream_credit.maximum_stream_data, 12u);
+
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 1, "bcdef"), error));
+    EXPECT_FALSE(server.read_stream(0, data, fin, error));
+    EXPECT_FALSE(server.extend_receive_credit(0, 1_B, connection_credit, stream_credit));
+    EXPECT_FALSE(server.extend_receive_credit(0, 0_B, connection_credit, stream_credit));
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 5, "fghijkl", true), error));
+    ASSERT_TRUE(server.read_stream(0, data, fin, error));
+    EXPECT_EQ(data, text_bytes("ghijkl"));
+    EXPECT_TRUE(fin);
+    ASSERT_TRUE(server.extend_receive_credit(0, 6_B, connection_credit, stream_credit));
+    EXPECT_EQ(server.total_received(), 12_B);
+    EXPECT_EQ(connection_credit.maximum_data, 18u);
+    EXPECT_EQ(stream_credit.maximum_stream_data, 18u);
+}
+
+TEST(QuicConnectionTest, CreditSaturatesEachWindowIndependently) {
+    quic_connection server(quic_endpoint_role::server, byte_size{quic_varint_max - 1}, byte_size{quic_varint_max - 3});
+    quic_connection_error error = quic_connection_error::none;
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 0, "abcd"), error));
+    byte_vector data;
+    bool fin = false;
+    ASSERT_TRUE(server.read_stream(0, data, fin, error));
+
+    quic_frame connection_credit;
+    quic_frame stream_credit;
+    ASSERT_TRUE(server.extend_receive_credit(0, 2_B, connection_credit, stream_credit));
+    EXPECT_EQ(connection_credit.maximum_data, quic_varint_max);
+    EXPECT_EQ(stream_credit.maximum_stream_data, quic_varint_max - 1);
+    ASSERT_TRUE(server.extend_receive_credit(0, 1_B, connection_credit, stream_credit));
+    EXPECT_EQ(connection_credit.type, quic_frame_type::padding);
+    EXPECT_EQ(stream_credit.maximum_stream_data, quic_varint_max);
+    EXPECT_FALSE(server.extend_receive_credit(0, 1_B, connection_credit, stream_credit));
+    EXPECT_EQ(server.find_stream(0)->receive_consumed_, 4_B);
+}
+
+TEST(QuicConnectionTest, FinUsesHighestOffsetAndIsDeliveredOnce) {
+    quic_connection server(quic_endpoint_role::server);
+    quic_connection_error error = quic_connection_error::none;
+    ASSERT_TRUE(server.receive_stream(make_stream(2, 3, "def"), error));
+    EXPECT_FALSE(server.receive_stream(make_stream(2, 2, "", true), error));
+    EXPECT_EQ(error, quic_connection_error::final_size);
+    ASSERT_TRUE(server.receive_stream(make_stream(2, 6, "", true), error));
+    EXPECT_FALSE(server.receive_stream(make_stream(2, 7, "", true), error));
+    EXPECT_EQ(error, quic_connection_error::final_size);
+    ASSERT_TRUE(server.receive_stream(make_stream(2, 0, "abc"), error));
+
+    byte_vector data;
+    bool fin = false;
+    ASSERT_TRUE(server.read_stream(2, data, fin, error));
+    EXPECT_EQ(data, text_bytes("abcdef"));
+    EXPECT_TRUE(fin);
+    ASSERT_TRUE(server.receive_stream(make_stream(2, 6, "", true), error));
+    EXPECT_FALSE(server.read_stream(2, data, fin, error));
+    EXPECT_FALSE(fin);
+    EXPECT_EQ(server.total_received(), 6_B);
+}
+
+TEST(QuicConnectionTest, ResetChargesFinalSizeButDoesNotReplenishUnreadBytes) {
+    quic_connection server(quic_endpoint_role::server, 8_B, 10_B);
+    quic_connection_error error = quic_connection_error::none;
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 3, "def"), error));
+
+    quic_frame reset;
+    reset.type = quic_frame_type::reset_stream;
+    reset.stream_id = 0;
+    reset.final_size = 5_B;
+    EXPECT_FALSE(server.receive_reset_stream(reset, error));
+    EXPECT_EQ(error, quic_connection_error::final_size);
+    reset.final_size = 11_B;
+    EXPECT_FALSE(server.receive_reset_stream(reset, error));
+    EXPECT_EQ(error, quic_connection_error::stream_flow_control);
+    reset.final_size = 9_B;
+    EXPECT_FALSE(server.receive_reset_stream(reset, error));
+    EXPECT_EQ(error, quic_connection_error::connection_flow_control);
+    EXPECT_EQ(server.total_received(), 6_B);
+    reset.final_size = 8_B;
+    ASSERT_TRUE(server.receive_reset_stream(reset, error));
+    ASSERT_TRUE(server.receive_reset_stream(reset, error));
+    EXPECT_EQ(server.total_received(), 8_B);
+    EXPECT_FALSE(server.receive_stream(make_stream(4, 0, "x"), error));
+    EXPECT_EQ(error, quic_connection_error::connection_flow_control);
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 0, "abcdefgh", true), error));
+    byte_vector data;
+    bool fin = false;
+    EXPECT_FALSE(server.read_stream(0, data, fin, error));
+    quic_frame connection_credit;
+    quic_frame stream_credit;
+    EXPECT_FALSE(server.extend_receive_credit(0, 1_B, connection_credit, stream_credit));
+}
+
+TEST(QuicConnectionTest, ReceiveRejectsUnencodableOffsetsAndOutOfRangeStreamIds) {
+    quic_connection server(quic_endpoint_role::server, 1_KB, 1_KB, 2);
+    quic_connection_error error = quic_connection_error::none;
+    EXPECT_FALSE(server.receive_stream(make_stream(0, quic_varint_max, "x"), error));
+    EXPECT_EQ(error, quic_connection_error::frame_error);
+    EXPECT_FALSE(server.receive_stream(make_stream(quic_varint_max + 1, 0, "x"), error));
+    EXPECT_EQ(error, quic_connection_error::frame_error);
+    EXPECT_FALSE(server.receive_stream(make_stream(8, 0, "x"), error));
+    EXPECT_EQ(error, quic_connection_error::stream_limit);
+    EXPECT_EQ(server.open_stream_count(), 0u);
+    EXPECT_EQ(server.total_received(), 0_B);
+}
+
+TEST(QuicConnectionTest, InitialPeerCreditReplacesDefaultsAndUsesPeerPerspective) {
+    quic_connection client(quic_endpoint_role::client);
+    quic_transport_parameters parameters;
+    parameters.initial_max_data = 8_B;
+    parameters.initial_max_stream_data_bidi_local = 4_B;
+    parameters.initial_max_stream_data_bidi_remote = 3_B;
+    parameters.initial_max_stream_data_uni = 2_B;
+    parameters.initial_max_streams_bidi = 1_B;
+    parameters.initial_max_streams_uni = 1_B;
+    ASSERT_TRUE(client.set_initial_peer_credit(parameters));
+    EXPECT_FALSE(client.set_initial_peer_credit(parameters));
+    EXPECT_EQ(client.max_data_remote(), 8_B);
+    EXPECT_EQ(client.max_data_local(), 1_MB);
+
+    quic_connection_error error = quic_connection_error::none;
+    uint64_t id = 0;
+    ASSERT_TRUE(client.open_stream(true, id, error));
+    EXPECT_EQ(client.find_stream(id)->max_send_data, 3_B);
+    EXPECT_FALSE(client.open_stream(true, id, error));
+    ASSERT_TRUE(client.open_stream(false, id, error));
+    EXPECT_EQ(client.find_stream(id)->max_send_data, 2_B);
+    ASSERT_TRUE(client.receive_stream(make_stream(1, 0, "x"), error));
+    EXPECT_EQ(client.find_stream(1)->max_send_data, 4_B);
+    ASSERT_TRUE(client.receive_stream(make_stream(3, 0, "x"), error));
+    EXPECT_EQ(client.find_stream(3)->max_send_data, 0_B);
+
+    ASSERT_TRUE(client.receive_max_data(10_B));
+    ASSERT_TRUE(client.receive_max_stream_data(1, 5_B, error));
+    EXPECT_EQ(client.max_data_remote(), 10_B);
+    EXPECT_EQ(client.find_stream(1)->max_send_data, 5_B);
 }

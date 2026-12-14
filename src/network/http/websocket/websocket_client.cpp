@@ -3,8 +3,10 @@
 #include <NeForce/core/numeric/random/secret.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/utility/scope.hpp>
 #include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
+#include "websocket_internal.hpp"
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
 #endif
@@ -183,7 +185,8 @@ string compute_websocket_accept(const string_view sec_websocket_key) {
 }
 
 websocket_client::websocket_client(reactor& ctx) :
-client_(ctx) {}
+client_(ctx),
+assembler_(make_unique<inner::message_assembler>()) {}
 
 websocket_client::~websocket_client() {
     if (!transport_open()) {
@@ -230,9 +233,7 @@ void websocket_client::configure_tls(const url& target) {
         client_.set_verify_peer(options_.verify_ssl);
     }
 
-    if (!ip_address::parse(target.host, target.port).has_value()) {
-        client_.set_sni_hostname(target.host);
-    }
+    client_.set_sni_hostname({});
 }
 
 string websocket_client::build_handshake_request(const url& target, const string_view key) const {
@@ -461,9 +462,9 @@ void websocket_client::connect(const string& ws_url, const options& opts) {
     extensions_.clear();
     error_.clear();
     read_buffer_.clear();
-    assembler_.reset();
-    assembler_.set_max_message_size(options_.max_message_size);
-    assembler_.set_decompressor(nullptr);
+    assembler_->reset();
+    assembler_->set_max_message_size(options_.max_message_size);
+    assembler_->set_decompressor(nullptr);
     connected_ = false;
     closing_ = false;
     closed_ = false;
@@ -483,6 +484,19 @@ void websocket_client::connect(const string& ws_url, const options& opts) {
         NEFORCE_THROW_EXCEPTION(network_exception("Failed to connect to WebSocket server: " + target.host));
     }
 
+    const auto disconnect = [this]() noexcept { client_.disconnect(); };
+    scope_exit<decltype(disconnect)> failed(disconnect);
+    const auto deadline = steady_clock::now() + options_.connect_timeout;
+    auto& socket = client_.socket();
+    auto* secure = socket.is_ssl() ? static_cast<ssl_socket*>(&socket) : nullptr;
+    if (secure != nullptr) {
+        if (!secure->set_nonblocking(true)) {
+            NEFORCE_THROW_EXCEPTION(websocket_exception("Failed to configure WebSocket handshake deadline"));
+        }
+        secure->get_ssl_stream().set_io_deadline(deadline);
+    } else if (!socket.set_send_timeout(options_.connect_timeout)) {
+        NEFORCE_THROW_EXCEPTION(websocket_exception("Failed to configure WebSocket handshake timeout"));
+    }
     sec_websocket_key_ = generate_sec_websocket_key();
     const string request = build_handshake_request(target, sec_websocket_key_.view());
     if (!client_.send_all(request.view())) {
@@ -497,6 +511,12 @@ void websocket_client::connect(const string& ws_url, const options& opts) {
         if (head.size() > max_handshake_head_size.bytes()) {
             client_.disconnect();
             NEFORCE_THROW_EXCEPTION(websocket_exception("WebSocket handshake response headers are too large"));
+        }
+        const auto now = steady_clock::now();
+        if (now >= deadline ||
+            (secure == nullptr &&
+             !socket.set_receive_timeout(time_cast<milliseconds>(deadline - now) + milliseconds(1)))) {
+            NEFORCE_THROW_EXCEPTION(websocket_exception("WebSocket handshake timed out"));
         }
         const ssize_t received = client_.receive(buffer, sizeof(buffer));
         if (received <= 0) {
@@ -530,10 +550,20 @@ void websocket_client::connect(const string& ws_url, const options& opts) {
                                                        deflate_config_.server_no_context_takeover);
     }
 #endif
-    assembler_.set_decompressor(decompressor_.get());
+    assembler_->set_decompressor(decompressor_.get());
 
+    if (secure != nullptr) {
+        secure->get_ssl_stream().set_io_deadline(none);
+        if (!secure->set_nonblocking(false)) {
+            NEFORCE_THROW_EXCEPTION(websocket_exception("Failed to restore WebSocket socket mode"));
+        }
+    }
+    if (!socket.set_send_timeout(options_.send_timeout) || !socket.set_receive_timeout(options_.receive_timeout)) {
+        NEFORCE_THROW_EXCEPTION(websocket_exception("Failed to set WebSocket I/O timeouts"));
+    }
     client_.set_recv_timeout(options_.receive_timeout);
     connected_ = true;
+    failed.release();
 }
 
 bool websocket_client::write_frame(const websocket_opcode opcode, const string_view payload, const bool fin,
@@ -662,7 +692,7 @@ bool websocket_client::process_read_buffer(websocket_client_message& message) {
             case websocket_opcode::text:
             case websocket_opcode::binary:
             case websocket_opcode::continuation: {
-                const auto outcome = assembler_.push(header, move(payload));
+                const auto outcome = assembler_->push(header, move(payload));
                 if (outcome.error != inner::ws_frame_error::none) {
                     protocol_failure(message, outcome.error);
                     return true;
@@ -697,7 +727,7 @@ void websocket_client::handle_close_frame(const string_view payload, websocket_c
     message.close_status = info.has_status ? info.status : websocket_status::no_status_rcvd;
     message.close_reason = info.reason;
 
-    assembler_.reset();
+    assembler_->reset();
     if (transport_open() && !closing_) {
         if (info.has_status) {
             const string echo = inner::encode_close_payload(info.status, string_view{});
@@ -720,7 +750,7 @@ void websocket_client::protocol_failure(websocket_client_message& message, const
     message.has_close_status = true;
     message.close_status = status;
     message.error = text;
-    assembler_.reset();
+    assembler_->reset();
 
     if (transport_open()) {
         const string payload = inner::encode_close_payload(status, string_view(text));
@@ -735,7 +765,7 @@ void websocket_client::shutdown_transport() noexcept {
     closed_ = true;
     outgoing_fragmented_ = false;
     outgoing_compressed_ = false;
-    assembler_.reset();
+    assembler_->reset();
     read_buffer_.clear();
     try {
         if (client_.is_connected()) {

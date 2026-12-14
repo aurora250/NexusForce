@@ -1,7 +1,7 @@
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
-#include <NeForce/network/http/http3/quic_tls13.hpp>
+#include "quic_tls13.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -10,6 +10,7 @@ namespace {
     constexpr byte_t handshake_server_hello = 2;
     constexpr byte_t handshake_encrypted_extensions = 8;
     constexpr byte_t handshake_certificate = 11;
+    constexpr byte_t handshake_certificate_request = 13;
     constexpr byte_t handshake_certificate_verify = 15;
     constexpr byte_t handshake_finished = 20;
 
@@ -121,7 +122,7 @@ namespace {
                 }
             }
             seen.push_back(type);
-            if (!extension_allowed(type, allowed, count)) {
+            if (allowed != nullptr && !extension_allowed(type, allowed, count)) {
                 return false;
             }
             offset += length;
@@ -280,6 +281,13 @@ namespace {
         if (cipher_length == 0 || (cipher_length % 2) != 0 || offset + cipher_length > message.size()) {
             return false;
         }
+        bool offers_aes_128_gcm = false;
+        for (size_t index = 0; index < cipher_length; index += 2) {
+            offers_aes_128_gcm |= read_u16(data + offset + index) == 0x1301;
+        }
+        if (!offers_aes_128_gcm) {
+            return false;
+        }
         offset += cipher_length;
         if (offset + 1 > message.size()) {
             return false;
@@ -298,15 +306,8 @@ namespace {
             return false;
         }
         const byte_t* extensions = data + offset;
-        constexpr uint16_t allowed_extensions[] = {extension_server_name,
-                                                   extension_supported_groups,
-                                                   extension_signature_algorithms,
-                                                   extension_alpn,
-                                                   extension_supported_versions,
-                                                   extension_key_share,
-                                                   extension_quic_transport_parameters};
-        if (!extensions_allowed(extensions, extensions_length, allowed_extensions,
-                                sizeof(allowed_extensions) / sizeof(allowed_extensions[0]))) {
+        // Unused ClientHello offers do not constrain the negotiated extensions.
+        if (!extensions_allowed(extensions, extensions_length, nullptr, 0)) {
             return false;
         }
         byte_vector versions;
@@ -457,7 +458,7 @@ namespace {
             }
             offset += extensions_length;
         }
-        return !chain.empty();
+        return true;
     }
 
     bool parse_certificate_verify_message(const string_view message, uint16_t& scheme, byte_vector& signature) {
@@ -477,9 +478,9 @@ namespace {
         return true;
     }
 
-    byte_vector certificate_verify_content(const byte_vector& transcript_hash) {
+    byte_vector certificate_verify_content(const byte_vector& transcript_hash, const bool client = false) {
         byte_vector content(64, 0x20);
-        constexpr string_view context = "TLS 1.3, server CertificateVerify";
+        const string_view context = client ? "TLS 1.3, client CertificateVerify" : "TLS 1.3, server CertificateVerify";
         content.insert(content.end(), context.data(), context.data() + context.size());
         content.push_back(0);
         content.insert(content.end(), transcript_hash.begin(), transcript_hash.end());
@@ -489,6 +490,78 @@ namespace {
     byte_vector finished_message(const byte_vector& verify_data) {
         const byte_vector& body = verify_data;
         return handshake_message(handshake_finished, body);
+    }
+
+    constexpr uint16_t client_signature_schemes[] = {0x0804, 0x0403, 0x0503, 0x0603, 0x0807};
+
+    string_view handshake_view(const byte_vector& message) {
+        return {reinterpret_cast<const char*>(message.data()), message.size()};
+    }
+
+    byte_vector make_certificate_request() {
+        byte_vector algorithms;
+        byte_writer algorithm_writer(algorithms);
+        algorithm_writer.write_be16(sizeof(client_signature_schemes));
+        for (const auto scheme: client_signature_schemes) {
+            algorithm_writer.write_be16(scheme);
+        }
+        byte_vector extensions;
+        extension(extensions, extension_signature_algorithms, algorithms);
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_u8(0);
+        writer.write_be16(static_cast<uint16_t>(extensions.size()));
+        writer.write_bytes(extensions);
+        return handshake_message(handshake_certificate_request, body);
+    }
+
+    bool parse_certificate_request(const byte_vector& message, vector<uint16_t>& schemes) {
+        if (message.size() < 7 || message[4] != 0 || read_u16(message.data() + 5) != message.size() - 7) {
+            return false;
+        }
+        byte_vector algorithms;
+        return parse_extensions(message.data() + 7, message.size() - 7, extension_signature_algorithms, algorithms) &&
+               parse_signature_algorithms(algorithms.data(), algorithms.size(), schemes);
+    }
+
+    bool make_certificate(const string_view pem, byte_vector& message) {
+        vector<byte_vector> chain;
+        if (!pem.empty() && !quic_certificate_chain_to_der(pem, chain)) {
+            return false;
+        }
+        byte_vector entries;
+        byte_writer entries_writer(entries);
+        for (const auto& der: chain) {
+            if (der.size() > 0xfffffb || entries.size() + der.size() + 5 > 0xfffffb) {
+                return false;
+            }
+            entries_writer.write_be24(static_cast<uint32_t>(der.size()));
+            entries_writer.write_bytes(der);
+            entries_writer.write_be16(0);
+        }
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_u8(0);
+        writer.write_be24(static_cast<uint32_t>(entries.size()));
+        writer.write_bytes(entries);
+        message = handshake_message(handshake_certificate, body);
+        return true;
+    }
+
+    void append_message(byte_vector& flight, const byte_vector& message) {
+        flight.insert(flight.end(), message.begin(), message.end());
+    }
+
+    bool verify_finished(const byte_vector& message, const byte_vector& secret, const byte_vector& transcript) {
+        if (message.size() != 36 || message.front() != handshake_finished) {
+            return false;
+        }
+        const auto expected = quic_tls13_finished_verify_data(secret, SHA256::hash(transcript.view()));
+        byte_t difference = 0;
+        for (size_t i = 0; i < expected.size(); ++i) {
+            difference |= message[i + 4] ^ expected[i];
+        }
+        return difference == 0;
     }
 } // namespace
 
@@ -517,10 +590,8 @@ byte_vector quic_tls13_client::make_client_hello() {
     random_bytes(random, 32);
     body_writer.write_bytes(random);
 
-    byte_vector session_id;
-    random_bytes(session_id, 32);
-    body_writer.write_u8(static_cast<uint8_t>(session_id.size()));
-    body_writer.write_bytes(session_id);
+    // QUIC does not use the TLS compatibility-mode session ID.
+    body_writer.write_u8(0);
 
     body_writer.write_be16(2);
     body_writer.write_be16(0x1301);
@@ -545,7 +616,8 @@ byte_vector quic_tls13_client::make_client_hello() {
 
     byte_vector signature_algorithms;
     byte_writer signature_algorithms_writer(signature_algorithms);
-    signature_algorithms_writer.write_be16(8);
+    signature_algorithms_writer.write_be16(10);
+    signature_algorithms_writer.write_be16(0x0807);
     signature_algorithms_writer.write_be16(0x0804);
     signature_algorithms_writer.write_be16(0x0503);
     signature_algorithms_writer.write_be16(0x0603);
@@ -606,12 +678,13 @@ bool quic_tls13_client::accept_server_flight(const string_view server_flight, by
         return false;
     }
     vector<byte_vector> messages;
-    if (!split_handshake(server_flight, messages) || messages.size() != 4) {
+    if (!split_handshake(server_flight, messages) || (messages.size() != 4 && messages.size() != 5)) {
         return false;
     }
-    if (messages[0].empty() || messages[0][0] != handshake_encrypted_extensions || messages[1].empty() ||
-        messages[1][0] != handshake_certificate || messages[2].empty() ||
-        messages[2][0] != handshake_certificate_verify || messages[3].empty() || messages[3][0] != handshake_finished) {
+    const bool client_certificate_requested = messages.size() == 5;
+    const size_t certificate_index = client_certificate_requested ? 2 : 1;
+    if (messages[0][0] != handshake_encrypted_extensions ||
+        (client_certificate_requested && messages[1][0] != handshake_certificate_request)) {
         return false;
     }
 
@@ -629,18 +702,24 @@ bool quic_tls13_client::accept_server_flight(const string_view server_flight, by
     }
     transcript.insert(transcript.end(), messages[0].begin(), messages[0].end());
 
+    vector<uint16_t> client_schemes;
+    if (client_certificate_requested) {
+        if (!parse_certificate_request(messages[1], client_schemes)) {
+            return false;
+        }
+        append_message(transcript, messages[1]);
+    }
+
     vector<byte_vector> certificate_chain;
-    if (!parse_certificate_message(string_view(reinterpret_cast<const char*>(messages[1].data()), messages[1].size()),
-                                   certificate_chain)) {
+    if (!parse_certificate_message(handshake_view(messages[certificate_index]), certificate_chain) ||
+        certificate_chain.empty()) {
         return false;
     }
-    transcript.insert(transcript.end(), messages[1].begin(), messages[1].end());
+    append_message(transcript, messages[certificate_index]);
 
     uint16_t scheme = 0;
     byte_vector signature;
-    if (!parse_certificate_verify_message(
-                string_view(reinterpret_cast<const char*>(messages[2].data()), messages[2].size()), scheme,
-                signature)) {
+    if (!parse_certificate_verify_message(handshake_view(messages[certificate_index + 1]), scheme, signature)) {
         return false;
     }
     const byte_vector content = certificate_verify_content(SHA256::hash(transcript.view()));
@@ -651,17 +730,11 @@ bool quic_tls13_client::accept_server_flight(const string_view server_flight, by
     if (!signature_valid) {
         return false;
     }
-    transcript.insert(transcript.end(), messages[2].begin(), messages[2].end());
-
-    if (messages[3].empty() || messages[3][0] != handshake_finished || messages[3].size() != 36) {
+    append_message(transcript, messages[certificate_index + 1]);
+    if (!verify_finished(messages.back(), schedule_.server_hs_secret, transcript)) {
         return false;
     }
-    const byte_vector expected =
-            quic_tls13_finished_verify_data(schedule_.server_hs_secret, SHA256::hash(transcript.view()));
-    if (byte_vector(messages[3].begin() + 4, messages[3].end()) != expected) {
-        return false;
-    }
-    transcript.insert(transcript.end(), messages[3].begin(), messages[3].end());
+    append_message(transcript, messages.back());
 
     const byte_vector finished_hash = SHA256::hash(transcript.view());
     const byte_vector client_ap_secret =
@@ -671,15 +744,42 @@ bool quic_tls13_client::accept_server_flight(const string_view server_flight, by
     const byte_vector exporter_secret =
             quic_hkdf_expand_label(schedule_.master_secret, "exp master", finished_hash, 32);
 
+    byte_vector client_flight;
+    if (client_certificate_requested) {
+        byte_vector certificate;
+        if (!make_certificate(config_.certificate_pem.view(), certificate)) {
+            return false;
+        }
+        append_message(client_flight, certificate);
+        append_message(transcript, certificate);
+        if (!config_.certificate_pem.empty()) {
+            byte_vector proof;
+            uint16_t proof_scheme = 0;
+            const auto cert_content = certificate_verify_content(SHA256::hash(transcript.view()), true);
+            if (!quic_tls13_sign(config_.private_key_pem.view(), cert_content, proof, proof_scheme) ||
+                !contains_algorithm(client_schemes, proof_scheme) || proof.size() > 0xffff) {
+                return false;
+            }
+            byte_vector body;
+            byte_writer writer(body);
+            writer.write_be16(proof_scheme);
+            writer.write_be16(static_cast<uint16_t>(proof.size()));
+            writer.write_bytes(proof);
+            const auto certificate_verify = handshake_message(handshake_certificate_verify, body);
+            append_message(client_flight, certificate_verify);
+            append_message(transcript, certificate_verify);
+        }
+    }
+    const auto verify = quic_tls13_finished_verify_data(schedule_.client_hs_secret, SHA256::hash(transcript.view()));
+    const auto finished = finished_message(verify);
+    append_message(client_flight, finished);
+    append_message(transcript, finished);
+    client_finished = move(client_flight);
     transcript_ = move(transcript);
     schedule_.client_ap_secret = client_ap_secret;
     schedule_.server_ap_secret = server_ap_secret;
     schedule_.exporter_secret = exporter_secret;
 
-    const byte_vector verify =
-            quic_tls13_finished_verify_data(schedule_.client_hs_secret, SHA256::hash(transcript_.view()));
-    client_finished = finished_message(verify);
-    transcript_.insert(transcript_.end(), client_finished.begin(), client_finished.end());
     complete_ = true;
     return true;
 }
@@ -795,6 +895,8 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
     ee_body_writer.write_bytes(ee_extensions);
     const byte_vector ee = handshake_message(handshake_encrypted_extensions, ee_body);
     transcript_.insert(transcript_.end(), ee.begin(), ee.end());
+    const auto certificate_request = config_.require_client_certificate ? make_certificate_request() : byte_vector{};
+    append_message(transcript_, certificate_request);
 
     // Certificate
     vector<byte_vector> certificate_chain;
@@ -851,6 +953,7 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
     schedule_.exporter_secret = quic_hkdf_expand_label(schedule_.master_secret, "exp master", finished_hash, 32);
     server_flight = ee;
     byte_writer server_flight_writer(server_flight);
+    server_flight_writer.write_bytes(certificate_request);
     server_flight_writer.write_bytes(certificate);
     server_flight_writer.write_bytes(certificate_verify);
     server_flight_writer.write_bytes(finished);
@@ -858,15 +961,42 @@ bool quic_tls13_server::accept_client_hello(const string_view client_hello, byte
 }
 
 bool quic_tls13_server::accept_client_finished(const string_view client_finished) {
-    if (client_finished.size() != 36 || client_finished[0] != handshake_finished) {
+    if (complete_ || server_finished_transcript_.empty()) {
         return false;
     }
-    const byte_vector expected = quic_tls13_finished_verify_data(schedule_.client_hs_secret,
-                                                                 SHA256::hash(server_finished_transcript_.view()));
-    if (byte_vector(client_finished.begin() + 4, client_finished.end()) != expected) {
+    vector<byte_vector> messages;
+    if (!split_handshake(client_finished, messages) ||
+        messages.size() != (config_.require_client_certificate ? 3 : 1)) {
         return false;
     }
-    transcript_.insert(transcript_.end(), client_finished.begin(), client_finished.end());
+    auto transcript = server_finished_transcript_;
+    if (config_.require_client_certificate) {
+        vector<byte_vector> chain;
+        if (!parse_certificate_message(handshake_view(messages[0]), chain) || chain.empty()) {
+            return false;
+        }
+        append_message(transcript, messages[0]);
+        uint16_t scheme = 0;
+        byte_vector signature;
+        if (!parse_certificate_verify_message(handshake_view(messages[1]), scheme, signature)) {
+            return false;
+        }
+        bool offered = false;
+        for (const auto candidate: client_signature_schemes) {
+            offered |= candidate == scheme;
+        }
+        const auto content = certificate_verify_content(SHA256::hash(transcript.view()), true);
+        if (!offered || !quic_tls13_verify_chain(chain, config_.trust_store, {}, x509_purpose::client_auth) ||
+            !quic_tls13_verify(chain.front(), scheme, content, signature)) {
+            return false;
+        }
+        append_message(transcript, messages[1]);
+    }
+    if (!verify_finished(messages.back(), schedule_.client_hs_secret, transcript)) {
+        return false;
+    }
+    append_message(transcript, messages.back());
+    transcript_ = move(transcript);
     complete_ = true;
     return true;
 }

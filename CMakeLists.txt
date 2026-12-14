@@ -37,6 +37,7 @@ string(JSON CONFIG_ENABLE_MYSQL      GET ${JSON_CONTENT} dependency mysql      s
 string(JSON CONFIG_ENABLE_SQLITE3    GET ${JSON_CONTENT} dependency sqlite3    switch)
 string(JSON CONFIG_ENABLE_HIREDIS    GET ${JSON_CONTENT} dependency hiredis    switch)
 string(JSON CONFIG_ENABLE_ZLIB       GET ${JSON_CONTENT} dependency zlib       switch)
+string(JSON CONFIG_ENABLE_BROTLI     GET ${JSON_CONTENT} dependency brotli     switch)
 string(JSON CONFIG_ENABLE_LZ4        GET ${JSON_CONTENT} dependency lz4        switch)
 string(JSON CONFIG_ENABLE_ZSTD       GET ${JSON_CONTENT} dependency zstd       switch)
 string(JSON CONFIG_ENABLE_ICU        GET ${JSON_CONTENT} dependency icu        switch)
@@ -265,6 +266,7 @@ option(NEXUSFORCE_ENABLE_MYSQL      "Enable MySQL database support"      ${CONFI
 option(NEXUSFORCE_ENABLE_SQLITE3    "Enable SQLite3 database support"    ${CONFIG_ENABLE_SQLITE3})
 option(NEXUSFORCE_ENABLE_REDIS      "Enable Redis database support"      ${CONFIG_ENABLE_HIREDIS})
 option(NEXUSFORCE_ENABLE_ZLIB       "Enable zlib compression support"    ${CONFIG_ENABLE_ZLIB})
+option(NEXUSFORCE_ENABLE_BROTLI     "Enable brotli compression support"  ${CONFIG_ENABLE_BROTLI})
 option(NEXUSFORCE_ENABLE_LZ4        "Enable lz4 compression support"     ${CONFIG_ENABLE_LZ4})
 option(NEXUSFORCE_ENABLE_ZSTD       "Enable zstd compression support"    ${CONFIG_ENABLE_ZSTD})
 option(NEXUSFORCE_ENABLE_ICU        "Enable ICU4C locale support"        ${CONFIG_ENABLE_ICU})
@@ -409,6 +411,7 @@ message(STATUS "  NEXUSFORCE_ENABLE_MYSQL:        ${NEXUSFORCE_ENABLE_MYSQL}")
 message(STATUS "  NEXUSFORCE_ENABLE_SQLITE3:      ${NEXUSFORCE_ENABLE_SQLITE3}")
 message(STATUS "  NEXUSFORCE_ENABLE_REDIS:        ${NEXUSFORCE_ENABLE_REDIS}")
 message(STATUS "  NEXUSFORCE_ENABLE_ZLIB:         ${NEXUSFORCE_ENABLE_ZLIB}")
+message(STATUS "  NEXUSFORCE_ENABLE_BROTLI:       ${NEXUSFORCE_ENABLE_BROTLI}")
 message(STATUS "  NEXUSFORCE_ENABLE_LZ4:          ${NEXUSFORCE_ENABLE_LZ4}")
 message(STATUS "  NEXUSFORCE_ENABLE_ZSTD:         ${NEXUSFORCE_ENABLE_ZSTD}")
 message(STATUS "  NEXUSFORCE_ENABLE_LOCALE:       ${NEXUSFORCE_ENABLE_LOCALE}")
@@ -553,6 +556,7 @@ set(PACKAGE_VERSION_VARS
         NEXUSFORCE_ENABLE_SQLITE3
         NEXUSFORCE_ENABLE_REDIS
         NEXUSFORCE_ENABLE_ZLIB
+        NEXUSFORCE_ENABLE_BROTLI
         NEXUSFORCE_ENABLE_LZ4
         NEXUSFORCE_ENABLE_ZSTD
         NEXUSFORCE_ENABLE_ICU
@@ -566,6 +570,7 @@ set(PACKAGE_VERSION_VARS
 
         NEXUSFORCE_SQLCIPHER_LINKED
         NEXUSFORCE_ICU_LINKED
+        NEXUSFORCE_BROTLI_LINKED
 )
 
 foreach(_var ${PACKAGE_VERSION_VARS})
@@ -652,6 +657,9 @@ if(NEXUSFORCE_REDIS_LINKED)
 endif()
 if(NEXUSFORCE_ZLIB_LINKED)
     string(APPEND NEXUSFORCE_PC_LIBS_PRIVATE " -lz")
+endif()
+if(NEXUSFORCE_BROTLI_LINKED)
+    string(APPEND NEXUSFORCE_PC_LIBS_PRIVATE " -lbrotlienc -lbrotlidec -lbrotlicommon")
 endif()
 if(NEXUSFORCE_LZ4_LINKED)
     string(APPEND NEXUSFORCE_PC_LIBS_PRIVATE " -llz4")

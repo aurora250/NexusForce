@@ -440,10 +440,13 @@ string bcrypt::hash(const string_view password, const const_byte_view salt, cons
     return bcrypt_format(salt.data(), raw, cost);
 }
 
-bool bcrypt::verify(const string_view password, const string_view hash) {
+bool bcrypt::verify(const string_view password, const string_view hash, const uint32_t max_cost) {
+    if (max_cost < 4 || max_cost > 31) {
+        NEFORCE_THROW_EXCEPTION(value_exception("bcrypt max cost must be in [4, 31]"));
+    }
     uint32_t cost = 0;
     byte_t salt[BCRYPT_SALT_SIZE];
-    if (!bcrypt_parse(hash, cost, salt)) {
+    if (!bcrypt_parse(hash, cost, salt) || cost > max_cost) {
         return false;
     }
     byte_t raw[24];

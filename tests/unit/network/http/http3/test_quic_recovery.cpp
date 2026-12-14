@@ -1,4 +1,4 @@
-#include <NeForce/network/http/http3/quic_recovery.hpp>
+#include "../../../../../src/network/http/http3/quic_recovery.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -55,6 +55,25 @@ TEST(QuicRecoveryTest, LossDetectorUsesPacketOrder) {
     uint64_t acked = 0;
     detector.on_ack(5, 1000, acked);
     EXPECT_EQ(detector.in_flight_packets(), 0u);
+}
+
+TEST(QuicRecoveryTest, TimeThresholdDoesNotDeclarePacketsAfterLargestAckLost) {
+    quic_loss_detector detector;
+    detector.rtt.update(10000);
+    for (uint64_t pn = 8; pn <= 9; ++pn) {
+        quic_sent_packet packet;
+        packet.packet_number = pn;
+        packet.sent_time = 0;
+        packet.size = 1200;
+        detector.on_packet_sent(packet);
+    }
+    uint64_t acked = 0;
+    detector.on_ack(8, 10000, acked);
+    EXPECT_EQ(acked, 1200u);
+    vector<quic_sent_packet> lost;
+    EXPECT_EQ(detector.detect_lost(20000, lost), 0u);
+    EXPECT_TRUE(lost.empty());
+    EXPECT_EQ(detector.in_flight_packets(), 1u);
 }
 
 TEST(QuicRecoveryTest, PathValidationAndMigration) {

@@ -10,6 +10,7 @@
 
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/sync/condition_variable.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/network/http/http3/http3_protocol.hpp"
 #include "NeForce/network/http/http3/http3_transport.hpp"
 #include "NeForce/network/http/http_client_message.hpp"
@@ -26,10 +27,13 @@ NEFORCE_BEGIN_HTTP__
  * @brief HTTP/3 客户端响应
  */
 struct NEFORCE_API http3_client_response {
-    uint16_t status = 0;                                 ///< HTTP 状态码
-    flat_unordered_map<string, vector<string>> headers;  ///< 响应头
-    string body;                                         ///< 响应正文
-    flat_unordered_map<string, vector<string>> trailers; ///< 响应 trailers
+    uint16_t status = 0;                                                              ///< HTTP 状态码
+    flat_unordered_map<string, vector<string>> headers;                               ///< 响应头
+    string body;                                                                      ///< 响应正文
+    flat_unordered_map<string, vector<string>> trailers;                              ///< 响应 trailers
+    http_stream_completion stream_completion = http_stream_completion::not_streaming; ///< 流式交换结果
+    string stream_error;                                                              ///< 流式交换失败说明
+    bool request_unprocessed = false; ///< 对端明确拒绝处理或尚未发送请求
 
     /**
      * @brief 获取第一个响应头
@@ -52,8 +56,13 @@ struct NEFORCE_API http3_client_response {
      */
     NEFORCE_NODISCARD string_view trailer(const string& name) const;
 
-    NEFORCE_NODISCARD bool is_success() const noexcept { return status >= 200 && status < 300; }
+    NEFORCE_NODISCARD bool is_success() const noexcept {
+        return status >= 200 && status < 300 &&
+               (stream_completion == http_stream_completion::not_streaming ||
+                stream_completion == http_stream_completion::complete);
+    }
 };
+
 
 /**
  * @class http3_client
@@ -61,6 +70,16 @@ struct NEFORCE_API http3_client_response {
  */
 class NEFORCE_API http3_client {
 public:
+    /**
+     * @brief 流式响应回调，在请求调用线程执行
+     * @warning 回调中不得重入同一个客户端
+     */
+    struct response_sink {
+        function<bool(const http3_client_response&)> on_headers; ///< 最终响应头回调
+        function<bool(string_view)> on_data;                     ///< 正文回调，返回 false 中止
+        function<bool()> cancelled;                              ///< 查询是否取消
+    };
+
     /**
      * @brief 构造客户端
      * @param transport 已建立连接的 QUIC 传输
@@ -74,6 +93,7 @@ public:
 
     /**
      * @brief 启动客户端控制流
+     * @throws http_exception 无法打开或发送控制流
      */
     void start();
 
@@ -86,6 +106,31 @@ public:
      */
     NEFORCE_NODISCARD http3_client_response request(const http_client_request& request,
                                                     milliseconds timeout = milliseconds(5000));
+
+    /**
+     * @brief 发送请求并限制缓冲的响应正文大小
+     * @param request 请求
+     * @param timeout 超时
+     * @param max_response_size 响应正文大小上限
+     * @return 完整响应
+     * @throws http_exception 响应超限、截断、超时或传输失败
+     */
+    NEFORCE_NODISCARD http3_client_response request(const http_client_request& request, milliseconds timeout,
+                                                    byte_size max_response_size);
+
+    /**
+     * @brief 增量接收响应，返回响应头与尾部字段
+     * @param request 请求
+     * @param headers_timeout 等待最终响应头的超时
+     * @param idle_timeout 正文空闲超时
+     * @param max_response_size 累计正文大小上限
+     * @param sink 响应回调
+     * @return 响应元数据，正文经回调交付
+     * @throws http_exception 无法启动客户端控制流
+     */
+    NEFORCE_NODISCARD http3_client_response request_stream(const http_client_request& request,
+                                                           milliseconds headers_timeout, milliseconds idle_timeout,
+                                                           byte_size max_response_size, const response_sink& sink);
 
     /**
      * @brief 发送 GET 请求
@@ -112,21 +157,30 @@ public:
 
     NEFORCE_NODISCARD bool started() const noexcept;
 
+    /**
+     * @brief 检查此连接是否仍可发起新的请求
+     */
+    NEFORCE_NODISCARD bool accepting_requests() const noexcept;
+
 private:
     struct exchange_state;
+    struct peer_state;
 
     http3_transport& transport_;
     http3_settings settings_;
     http3_message_codec codec_;
-    mutex mutex_;
+    mutex start_mutex_;
+    mutable mutex mutex_;
+    unique_ptr<peer_state> peer_;
     condition_variable completed_;
     flat_unordered_map<uint64_t, shared_ptr<exchange_state>> exchanges_;
     uint64_t control_stream_ = 0;
-    bool started_ = false;
-    bool qpack_encoder_started_ = false;
+    atomic<bool> started_{false};
 
     void handle_stream(uint64_t stream_id, bool unidirectional, const byte_t* data, size_t len, bool fin);
-    void ensure_qpack_encoder_stream();
+    void handle_stream_error(uint64_t stream_id, uint64_t error);
+    http3_client_response exchange(const http_client_request& request, milliseconds headers_timeout,
+                                   milliseconds idle_timeout, byte_size max_response_size, const response_sink* sink);
 };
 
 /** @} */ // HTTP3

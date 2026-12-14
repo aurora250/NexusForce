@@ -11,8 +11,6 @@
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/sync/mutex.hpp"
-#include "NeForce/core/time/clocks.hpp"
-#include "NeForce/core/utility/packages.hpp"
 #include "NeForce/network/http/http_constants.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -205,10 +203,6 @@ public:
      */
     size_t healthy_count() const;
 };
-
-// TODO: Circuit breaker pattern — track failure rate per backend, auto-open circuit on threshold breach, half-open probing
-// TODO: Service discovery integration — Consul / Eureka / Nacos / DNS-based backend registration and health sync
-// TODO: Sticky sessions — session affinity based on cookie or client IP for stateful backends
 
 /** @} */ // HTTP
 

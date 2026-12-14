@@ -351,6 +351,14 @@ public:
     bool upgrade_to_ssl(ssl_context ctx, const string& hostname, bool verify_peer = true);
 
     /**
+     * @brief 在已建立的明文隧道中对目标源站发起 TLS 握手。
+     * @param ctx 源站 TLS 上下文，保留其校验策略、信任库和客户端凭据
+     * @param origin_host 源站的 DNS 名称或 IP 地址，不得使用代理地址
+     * @return 握手成功返回 true；失败关闭隧道
+     */
+    bool upgrade_to_ssl_for_origin(ssl_context ctx, const string& origin_host);
+
+    /**
      * @brief 检查是否正在重连
      * @return 正在重连返回true
      */

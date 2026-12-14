@@ -33,11 +33,11 @@ NEFORCE_BEGIN_HTTP__
  * @brief 令牌桶数据结构
  */
 struct NEFORCE_API token_bucket {
-    double tokens{0.};          ///< 当前令牌数
-    uint64_t last_refill_ms{0}; ///< 上次补充时间
-    double refill_rate{1.};     ///< 每秒补充令牌数
-    double capacity{1.};        ///< 桶容量
-    mutable mutex mutex_;       ///< 保护内部状态
+    double tokens{0.};           ///< 当前令牌数
+    milliseconds last_refill{0}; ///< 上次补充时间
+    double refill_rate{1.};      ///< 每秒补充令牌数
+    double capacity{1.};         ///< 桶容量
+    mutable mutex mutex_;        ///< 保护内部状态
 
     token_bucket() = default;
     ~token_bucket() = default;
@@ -49,18 +49,18 @@ struct NEFORCE_API token_bucket {
 
     /**
      * @brief 尝试消耗一个令牌
-     * @param now_ms 当前时间
+     * @param now 当前时间
      * @param remaining 消耗后的剩余令牌数
      * @param retry_after_ms 距离下一次可用令牌的毫秒数
      * @return 消耗成功返回true
      */
-    bool try_consume(uint64_t now_ms, double* remaining = nullptr, uint64_t* retry_after_ms = nullptr);
+    bool try_consume(milliseconds now, double* remaining = nullptr, uint64_t* retry_after_ms = nullptr);
 
     /**
      * @brief 补充令牌
-     * @param now_ms 当前时间
+     * @param now 当前时间
      */
-    void refill(uint64_t now_ms);
+    void refill(milliseconds now);
 };
 
 /**
@@ -84,7 +84,7 @@ public:
 private:
     struct bucket_entry {
         token_bucket bucket;
-        uint64_t last_access_ms;
+        milliseconds last_access;
     };
 
     double default_rate_{10.0};
@@ -169,9 +169,6 @@ public:
     void cleanup_expired(seconds max_age = seconds{300});
 
     NEFORCE_NODISCARD string name() const override { return "token_bucket_filter"; }
-
-    // TODO: Distributed rate limiting — Redis/Lua-script based shared counter for multi-instance rate limit coordination
-    // TODO: Sliding window algorithm — more precise rate limiting using sliding log/window instead of token bucket
 };
 
 /** @} */ // HTTPFilter

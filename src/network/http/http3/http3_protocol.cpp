@@ -1,5 +1,6 @@
 #include <NeForce/network/http/http3/http3_protocol.hpp>
-#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/network/http/http_constants.hpp>
+#include "http3_peer_control.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -15,7 +16,59 @@ namespace {
                 return false;
             }
         }
-        return !name.empty();
+        return http_is_token(name);
+    }
+
+    bool is_valid_field_value(const string_view value) noexcept {
+        if (http_trim_ows(value).size() != value.size()) {
+            return false;
+        }
+        for (const unsigned char c: value) {
+            if ((c < 0x20 && c != '\t') || c == 0x7f) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool parse_content_length(string_view value, optional<uint64_t>& length) noexcept {
+        for (;;) {
+            const auto comma = value.find(',');
+            const auto item = http_trim_ows(value.substr(0, comma));
+            uint64_t parsed = 0;
+            if (item.empty()) {
+                return false;
+            }
+            for (const char c: item) {
+                if (c < '0' || c > '9' || parsed > (uint64_t(-1) - static_cast<unsigned>(c - '0')) / 10) {
+                    return false;
+                }
+                parsed = parsed * 10 + static_cast<unsigned>(c - '0');
+            }
+            if (length && *length != parsed) {
+                return false;
+            }
+            length = parsed;
+            if (comma == string_view::npos) {
+                return true;
+            }
+            value = value.substr(comma + 1);
+        }
+    }
+
+    string_view frame_payload(const http3_frame& frame) noexcept {
+        return frame.payload.empty()
+                       ? string_view{}
+                       : string_view(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size());
+    }
+
+    bool is_reserved_frame(const uint64_t type) noexcept {
+        return type == 0x02 || type == 0x06 || type == 0x08 || type == 0x09;
+    }
+
+    bool fail(http3_error& error, const http3_error code) noexcept {
+        error = code;
+        return false;
     }
 
     http3_error qpack_to_http3_error(const qpack_error error) noexcept {
@@ -33,6 +86,7 @@ namespace {
     }
 } // namespace
 
+
 byte_vector http3_frame_codec::encode(const http3_frame_type type, const string_view payload) {
     byte_vector output;
     quic_varint_encode(output, static_cast<uint64_t>(type));
@@ -49,8 +103,10 @@ bool http3_frame_codec::decode(byte_reader& cursor, http3_frame& frame, http3_er
     }
     const auto length = quic_varint_decode(cursor);
     if (!length) {
-        error = http3_error::frame_error;
         return false;
+    }
+    if (is_reserved_frame(*type)) {
+        return fail(error, http3_error::frame_unexpected);
     }
     if (*length > cursor.remaining()) {
         return false;
@@ -60,17 +116,10 @@ bool http3_frame_codec::decode(byte_reader& cursor, http3_frame& frame, http3_er
         return false;
     }
     const uint64_t raw_type = *type;
-    if (raw_type == 0x02 || raw_type == 0x06 || raw_type == 0x08 || raw_type == 0x09) {
-        // RFC 9114 §7.2.8: reserved frame types are a connection error.
-        error = http3_error::frame_unexpected;
-        return false;
-    }
     frame.type = static_cast<http3_frame_type>(raw_type);
     frame.payload.assign(cursor.data() + cursor.position(),
                          cursor.data() + cursor.position() + static_cast<size_t>(*length));
-    for (size_t i = 0; i < static_cast<size_t>(*length); ++i) {
-        static_cast<void>(cursor.read_u8());
-    }
+    cursor.skip(static_cast<size_t>(*length));
     return true;
 }
 
@@ -78,7 +127,6 @@ byte_vector http3_frame_codec::encode_settings(const http3_settings& settings) {
     byte_vector payload;
     const auto append = [&payload](const uint64_t id, const uint64_t value) {
         quic_varint_encode(payload, id);
-        quic_varint_encode(payload, quic_varint_encoded_size(value));
         quic_varint_encode(payload, value);
     };
     append(http3_settings_qpack_max_table_capacity, settings.qpack_max_table_capacity);
@@ -101,21 +149,12 @@ bool http3_frame_codec::decode_settings(const string_view payload, http3_setting
     flat_unordered_map<uint64_t, bool> seen;
     while (!cursor.exhausted()) {
         const auto id = quic_varint_decode(cursor);
-        const auto length = quic_varint_decode(cursor);
-        if (!id || !length || *length > cursor.remaining()) {
-            error = http3_error::settings_error;
-            return false;
-        }
-        if (seen.contains(*id)) {
+        const auto value = quic_varint_decode(cursor);
+        if (!id || !value || *id == 0 || (*id >= 0x02 && *id <= 0x05) || seen.contains(*id)) {
             error = http3_error::settings_error;
             return false;
         }
         seen[*id] = true;
-        const auto value = quic_varint_decode(cursor);
-        if (!value || (*length != quic_varint_encoded_size(*value))) {
-            error = http3_error::settings_error;
-            return false;
-        }
         switch (*id) {
             case http3_settings_qpack_max_table_capacity:
                 settings.qpack_max_table_capacity = *value;
@@ -225,18 +264,16 @@ http3_encoded_request http3_message_codec::encode_response(const uint64_t stream
 
 bool http3_message_codec::decode_response_head(const uint64_t stream_id, const string_view field_section,
                                                http3_request_head& head, http3_error& error) {
-    if (!decode_request_head(stream_id, field_section, head, error)) {
-        return false;
-    }
-    if (head.status == 0) {
-        error = http3_error::message_error;
-        return false;
-    }
-    return true;
+    return decode_head(stream_id, field_section, true, head, error);
 }
 
 bool http3_message_codec::decode_request_head(const uint64_t stream_id, const string_view field_section,
                                               http3_request_head& head, http3_error& error) {
+    return decode_head(stream_id, field_section, false, head, error);
+}
+
+bool http3_message_codec::decode_head(const uint64_t stream_id, const string_view field_section, const bool response,
+                                      http3_request_head& head, http3_error& error) {
     vector<qpack_field> fields;
     auto decode_error = qpack_error::none;
     if (!decoder_.decode_field_section(stream_id, reinterpret_cast<const byte_t*>(field_section.data()),
@@ -253,12 +290,12 @@ bool http3_message_codec::decode_request_head(const uint64_t stream_id, const st
     bool authority_seen = false;
 
     for (const auto& field: fields) {
-        if (field.name.empty()) {
+        if (field.name.empty() || !is_valid_field_value(field.value.view())) {
             error = http3_error::message_error;
             return false;
         }
         if (field.name.starts_with(":")) {
-            if (regular_seen) {
+            if (regular_seen || (response != (field.name == ":status"))) {
                 error = http3_error::message_error;
                 return false;
             }
@@ -291,15 +328,18 @@ bool http3_message_codec::decode_request_head(const uint64_t stream_id, const st
                 authority_seen = true;
                 head.authority = field.value;
             } else if (field.name == ":status") {
+                if (head.status != 0 || field.value.size() != 3) {
+                    return fail(error, http3_error::message_error);
+                }
                 uint32_t status = 0;
                 for (const char c: field.value) {
-                    if (c < '0' || c > '9' || status > 999) {
+                    if (c < '0' || c > '9') {
                         error = http3_error::message_error;
                         return false;
                     }
                     status = status * 10 + static_cast<uint32_t>(c - '0');
                 }
-                if (status < 100 || status > 599) {
+                if (status < 100 || status > 599 || status == 101) {
                     error = http3_error::message_error;
                     return false;
                 }
@@ -315,25 +355,43 @@ bool http3_message_codec::decode_request_head(const uint64_t stream_id, const st
             error = http3_error::message_error;
             return false;
         }
+        if ((field.name == "te" &&
+             (response || !http_header_list_contains(field.value.view(), "trailers") || field.value.size() != 8)) ||
+            (field.name == "content-length" && !parse_content_length(field.value.view(), head.content_length))) {
+            return fail(error, http3_error::message_error);
+        }
         head.fields.push_back(field);
     }
 
-    if (head.status != 0) {
-        error = http3_error::no_error;
-        return true;
+    if (response) {
+        if (head.status == 0 || (head.content_length && (head.status < 200 || head.status == 204))) {
+            return fail(error, http3_error::message_error);
+        }
+    } else if (!method_seen || !http_is_token(head.method.view()) ||
+               (head.method == "CONNECT" ? (!authority_seen || head.authority.empty() || scheme_seen || path_seen)
+                                         : (!scheme_seen || head.scheme.empty() || !path_seen || head.path.empty()))) {
+        return fail(error, http3_error::message_error);
     }
-    if (!method_seen) {
-        error = http3_error::message_error;
-        return false;
+    error = http3_error::no_error;
+    return true;
+}
+
+bool http3_message_codec::decode_trailers(const uint64_t stream_id, const string_view field_section,
+                                          vector<qpack_field>& trailers, http3_error& error) {
+    vector<qpack_field> fields;
+    auto decode_error = qpack_error::none;
+    if (!decoder_.decode_field_section(stream_id, reinterpret_cast<const byte_t*>(field_section.data()),
+                                       field_section.size(), fields, decode_error)) {
+        return fail(error, qpack_to_http3_error(decode_error));
     }
-    if (head.method != "CONNECT" && (!scheme_seen || !path_seen)) {
-        error = http3_error::message_error;
-        return false;
+    for (const auto& field: fields) {
+        const auto name = field.name.view();
+        if (!is_lowercase_name(name) || !is_valid_field_value(field.value.view()) ||
+            is_forbidden_connection_header(name) || name == "content-length" || name == "host" || name == "te") {
+            return fail(error, http3_error::message_error);
+        }
     }
-    if (head.method == "CONNECT" && !authority_seen) {
-        error = http3_error::message_error;
-        return false;
-    }
+    trailers = move(fields);
     error = http3_error::no_error;
     return true;
 }
@@ -374,8 +432,184 @@ size_t http3_stream_assembler::buffered_bytes() const noexcept { return buffer_.
 
 void http3_stream_assembler::clear() noexcept { buffer_.clear(); }
 
+
+NEFORCE_BEGIN_INNER__
+
+http3_peer_control::http3_peer_control(const bool local_is_server) :
+local_is_server_(local_is_server) {}
+
+bool http3_peer_control::parse_control_frame(const http3_frame& frame, http3_error& error) {
+    if (frame.type == http3_frame_type::settings) {
+        if (settings_received_) {
+            return fail(error, http3_error::frame_unexpected);
+        }
+        if (!http3_frame_codec::decode_settings(frame_payload(frame), peer_settings_, error)) {
+            return false;
+        }
+        settings_received_ = true;
+        return true;
+    }
+    if (!settings_received_) {
+        return fail(error, http3_error::missing_settings);
+    }
+    switch (frame.type) {
+        case http3_frame_type::data:
+        case http3_frame_type::headers:
+        case http3_frame_type::push_promise:
+            return fail(error, http3_error::frame_unexpected);
+        case http3_frame_type::goaway:
+        case http3_frame_type::cancel_push:
+        case http3_frame_type::max_push_id:
+            break;
+        default:
+            return true;
+    }
+    if (!local_is_server_ && frame.type == http3_frame_type::max_push_id) {
+        return fail(error, http3_error::frame_unexpected);
+    }
+    byte_reader cursor(frame.payload.data(), frame.payload.size());
+    const auto id = quic_varint_decode(cursor);
+    if (!id || !cursor.exhausted()) {
+        return fail(error, http3_error::frame_error);
+    }
+    if (frame.type == http3_frame_type::goaway) {
+        if ((!local_is_server_ && (*id & 3U) != 0) || (goaway_id_ && *id > *goaway_id_)) {
+            return fail(error, http3_error::id_error);
+        }
+        goaway_id_ = *id;
+    } else if (frame.type == http3_frame_type::max_push_id) {
+        if (max_push_id_ && *id < *max_push_id_) {
+            return fail(error, http3_error::id_error);
+        }
+        max_push_id_ = *id;
+    } else if (!local_is_server_ || !max_push_id_ || *id > *max_push_id_) {
+        return fail(error, http3_error::id_error);
+    }
+    return true;
+}
+
+bool http3_peer_control::feed(const uint64_t stream_id, const byte_t* data, size_t len, const bool fin,
+                              http3_error& error, const http3_session::control_handler* on_control) {
+    error = http3_error::no_error;
+    if (ignored_.contains(stream_id)) {
+        if (fin) {
+            ignored_.erase(stream_id);
+        }
+        return true;
+    }
+    if ((!control_id_ || *control_id_ != stream_id) && (!encoder_id_ || *encoder_id_ != stream_id) &&
+        (!decoder_id_ || *decoder_id_ != stream_id)) {
+        if (len == 0) {
+            if (fin) {
+                prefixes_.erase(stream_id);
+            }
+            return true;
+        }
+        constexpr size_t max_pending_uni = 1024;
+        if (!prefixes_.contains(stream_id) && prefixes_.size() + ignored_.size() >= max_pending_uni) {
+            return fail(error, http3_error::excessive_load);
+        }
+        auto& prefix = prefixes_[stream_id];
+        if (prefix.size_ == 0) {
+            prefix.bytes_[prefix.size_++] = *data++;
+            --len;
+        }
+        const size_t width = size_t{1} << (prefix.bytes_[0] >> 6);
+        while (prefix.size_ < width && len > 0) {
+            prefix.bytes_[prefix.size_++] = *data++;
+            --len;
+        }
+        if (prefix.size_ != width) {
+            if (fin) {
+                prefixes_.erase(stream_id);
+            }
+            return true;
+        }
+        byte_reader cursor(prefix.bytes_, prefix.size_);
+        const auto type = static_cast<http3_stream_type>(*quic_varint_decode(cursor));
+        prefixes_.erase(stream_id);
+        optional<uint64_t>* id = nullptr;
+        switch (type) {
+            case http3_stream_type::control:
+                id = &control_id_;
+                break;
+            case http3_stream_type::qpack_encoder:
+                id = &encoder_id_;
+                break;
+            case http3_stream_type::qpack_decoder:
+                id = &decoder_id_;
+                break;
+            case http3_stream_type::push:
+                return fail(error, local_is_server_ ? http3_error::stream_creation_error : http3_error::id_error);
+            default:
+                if (!fin) {
+                    ignored_[stream_id] = true;
+                }
+                return true;
+        }
+        if (*id) {
+            return fail(error, http3_error::stream_creation_error);
+        }
+        *id = stream_id;
+    }
+    if (control_id_ && *control_id_ == stream_id) {
+        constexpr size_t max_control_buffer = 64 * 1024;
+        if (len > max_control_buffer - control_.buffered_bytes()) {
+            return fail(error, http3_error::excessive_load);
+        }
+        control_.feed(data, len);
+        http3_frame frame;
+        while (control_.next(frame, error)) {
+            if (!parse_control_frame(frame, error)) {
+                return false;
+            }
+            if (on_control && *on_control) {
+                (*on_control)(frame.type, frame_payload(frame));
+            }
+        }
+        if (error != http3_error::no_error) {
+            return false;
+        }
+    } else if (encoder_id_ && *encoder_id_ == stream_id) {
+        // With advertised capacity zero only Set Dynamic Table Capacity(0) is valid.
+        for (size_t i = 0; i < len; ++i) {
+            if (data[i] != 0x20) {
+                return fail(error, http3_error::qpack_encoder_stream_error);
+            }
+        }
+    } else {
+        auto instruction_error = qpack_error::none;
+        for (size_t i = 0; i < len; ++i) {
+            if (!static_encoder_.feed_decoder_stream(data + i, 1, instruction_error)) {
+                return fail(error, http3_error::qpack_decoder_stream_error);
+            }
+        }
+    }
+    return !fin || fail(error, http3_error::closed_critical_stream);
+}
+
+bool http3_peer_control::reset_stream(const uint64_t stream_id, http3_error& error) {
+    error = http3_error::no_error;
+    if ((control_id_ && *control_id_ == stream_id) || (encoder_id_ && *encoder_id_ == stream_id) ||
+        (decoder_id_ && *decoder_id_ == stream_id)) {
+        return fail(error, http3_error::closed_critical_stream);
+    }
+    prefixes_.erase(stream_id);
+    ignored_.erase(stream_id);
+    return true;
+}
+
+NEFORCE_END_INNER__
+
+
 http3_session::http3_session(http3_settings settings) :
-settings_(settings) {}
+settings_(settings),
+peer_control_(make_unique<inner::http3_peer_control>(true)) {
+    settings_.qpack_max_table_capacity = 0;
+    settings_.qpack_blocked_streams = 0;
+}
+
+http3_session::~http3_session() = default;
 
 const http3_settings& http3_session::settings() const noexcept { return settings_; }
 
@@ -396,101 +630,115 @@ bool http3_session::feed_stream(const uint64_t stream_id, const byte_t* data, co
                                 const bool unidirectional, http3_error& error) {
     error = http3_error::no_error;
     if (unidirectional) {
-        byte_reader cursor(data, len);
-        const auto type = quic_varint_decode(cursor);
-        if (!type) {
-            return true;
+        return peer_control_->feed(stream_id, data, len, fin, error, &on_control);
+    }
+
+    constexpr auto max_request_body = 10_MB;
+    constexpr auto max_field_section = 64_KB;
+    constexpr auto max_request_wire = max_request_body + 3 * max_field_section;
+    constexpr auto max_pending_requests = 16_MB;
+
+    auto& request = requests_[stream_id];
+    const auto reject = [&](const http3_error code) {
+        error = code;
+        request_bytes_ -= request.wire_bytes_;
+        if (fin) {
+            requests_.erase(stream_id);
+        } else {
+            request = pending_request{};
+            request.rejected_ = true;
         }
-        const auto stream_type = static_cast<http3_stream_type>(*type);
-        const byte_t* payload = data + cursor.position();
-        const size_t payload_len = len - cursor.position();
-        if (stream_type == http3_stream_type::qpack_encoder) {
-            return message_codec_.feed_encoder_stream(payload, payload_len, error);
-        }
-        if (stream_type == http3_stream_type::qpack_decoder) {
-            return true;
-        }
-        if (stream_type == http3_stream_type::control) {
-            http3_stream_assembler& assembler = streams_[stream_id];
-            assembler.feed(payload, payload_len);
-            http3_frame frame;
-            while (assembler.next(frame, error)) {
-                if (frame.type == http3_frame_type::settings) {
-                    if (settings_received_) {
-                        error = http3_error::settings_error;
-                        return false;
-                    }
-                    http3_settings remote;
-                    if (!http3_frame_codec::decode_settings(
-                                string_view(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size()),
-                                remote, error)) {
-                        return false;
-                    }
-                    settings_received_ = true;
-                } else {
-                    if (!settings_received_) {
-                        error = http3_error::missing_settings;
-                        return false;
-                    }
-                    if (frame.type == http3_frame_type::data || frame.type == http3_frame_type::headers) {
-                        error = http3_error::frame_unexpected;
-                        return false;
-                    }
-                }
-                if (on_control) {
-                    on_control(frame.type,
-                               string_view(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size()));
-                }
-            }
-            if (fin && !settings_received_) {
-                error = http3_error::missing_settings;
-                return false;
-            }
-            return error == http3_error::no_error;
+        return false;
+    };
+    if (request.rejected_) {
+        if (fin) {
+            requests_.erase(stream_id);
         }
         return true;
     }
-
-    http3_stream_assembler& assembler = streams_[stream_id];
-    assembler.feed(data, len);
+    if (len > max_request_wire.bytes() - request.wire_bytes_ || len > max_pending_requests.bytes() - request_bytes_) {
+        return reject(http3_error::excessive_load);
+    }
+    request.wire_bytes_ += len;
+    request_bytes_ += len;
+    request.assembler_.feed(data, len);
     http3_frame frame;
-    while (assembler.next(frame, error)) {
+    while (request.assembler_.next(frame, error)) {
         if (frame.type == http3_frame_type::headers) {
-            http3_request_head head;
-            if (!message_codec_.decode_request_head(
-                        stream_id,
-                        string_view(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size()), head,
-                        error)) {
-                return false;
+            if (frame.payload.size() > max_field_section.bytes()) {
+                return reject(http3_error::excessive_load);
             }
-            request_heads_[stream_id] = head;
+            if (request.has_trailers_) {
+                return reject(http3_error::frame_unexpected);
+            }
+            if (!request.has_headers_) {
+                if (!message_codec_.decode_request_head(
+                            stream_id,
+                            string_view(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size()),
+                            request.head_, error)) {
+                    return reject(error);
+                }
+                request.has_headers_ = true;
+            } else {
+                if (!message_codec_.decode_trailers(stream_id, frame_payload(frame), request.head_.trailers, error)) {
+                    return reject(error);
+                }
+                request.has_trailers_ = true;
+            }
         } else if (frame.type == http3_frame_type::data) {
-            string& body = request_bodies_[stream_id];
-            body.append(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size());
-        } else {
-            error = http3_error::frame_unexpected;
-            return false;
+            if (!request.has_headers_ || request.has_trailers_) {
+                return reject(http3_error::frame_unexpected);
+            }
+            if (frame.payload.size() > max_request_body.bytes() - request.body_.size()) {
+                return reject(http3_error::excessive_load);
+            }
+            if (request.head_.content_length &&
+                request.body_.size() + frame.payload.size() > *request.head_.content_length) {
+                return reject(http3_error::message_error);
+            }
+            if (!frame.payload.empty()) {
+                request.body_.append(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size());
+            }
+        } else if (frame.type == http3_frame_type::settings || frame.type == http3_frame_type::goaway ||
+                   frame.type == http3_frame_type::max_push_id || frame.type == http3_frame_type::cancel_push ||
+                   frame.type == http3_frame_type::push_promise) {
+            return reject(http3_error::frame_unexpected);
         }
     }
     if (error != http3_error::no_error) {
-        return false;
+        return reject(error);
     }
     if (fin) {
-        const auto head = request_heads_.find(stream_id);
-        if (head != request_heads_.end() && on_request) {
-            const auto body = request_bodies_.find(stream_id);
-            on_request(stream_id, head->second,
-                       body == request_bodies_.end() ? string_view{}
-                                                     : string_view(body->second.data(), body->second.size()));
+        if (!request.has_headers_ || request.assembler_.buffered_bytes() != 0) {
+            return reject(http3_error::request_incomplete);
         }
-        request_heads_.erase(stream_id);
-        request_bodies_.erase(stream_id);
-        streams_.erase(stream_id);
+        if (request.head_.content_length && request.body_.size() != *request.head_.content_length) {
+            return reject(http3_error::message_error);
+        }
+        request_bytes_ -= request.wire_bytes_;
+        auto complete = move(request);
+        requests_.erase(stream_id);
+        if (on_request) {
+            on_request(stream_id, complete.head_, complete.body_.view());
+        }
     }
     return true;
 }
 
-bool http3_session::settings_received() const noexcept { return settings_received_; }
+bool http3_session::reset_peer_stream(const uint64_t stream_id, http3_error& error) {
+    if ((stream_id & 2U) != 0) {
+        return peer_control_->reset_stream(stream_id, error);
+    }
+    const auto iter = requests_.find(stream_id);
+    if (iter != requests_.end()) {
+        request_bytes_ -= iter->second.wire_bytes_;
+        requests_.erase(stream_id);
+    }
+    error = http3_error::no_error;
+    return true;
+}
+
+bool http3_session::settings_received() const noexcept { return peer_control_->settings_received(); }
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

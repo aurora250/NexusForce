@@ -8,10 +8,11 @@
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/sync/condition_variable.hpp"
-#include "NeForce/core/sync/mutex.hpp"
-#include "NeForce/core/utility/optional.hpp"
+#include "NeForce/core/time/clocks.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/network/http/async_filter.hpp"
 #include "NeForce/network/http/http_client.hpp"
+#include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -56,6 +57,132 @@ enum class proxy_error {
     receive_failed,  ///< 读取或解析后端响应失败
     timed_out,       ///< 连接、发送或读取超时
     rejected,        ///< 并发或排队上限导致的拒绝
+    circuit_open,    ///< 后端熔断器打开导致的拒绝
+};
+
+/**
+ * @enum circuit_state
+ * @brief 熔断器状态
+ */
+enum class circuit_state {
+    closed,    ///< 关闭：正常放行请求
+    open,      ///< 打开：直接拒绝请求
+    half_open, ///< 半开：仅放行有限数量的探测请求
+};
+
+
+/**
+ * @class proxy_circuit_breaker
+ * @brief 单后端熔断器
+ *
+ * 使用示例：
+ * @code
+ * proxy_circuit_breaker breaker;
+ * breaker.failure_threshold = 5;
+ * breaker.recovery_timeout = milliseconds(3000);
+ * if (breaker.allow_request()) {
+ *     const bool ok = call_backend();
+ *     ok ? breaker.record_success() : breaker.record_failure();
+ * }
+ * @endcode
+ */
+class NEFORCE_API proxy_circuit_breaker {
+public:
+    size_t failure_threshold{5};         ///< 连续失败达到该值后打开，0 表示禁用熔断
+    milliseconds recovery_timeout{5000}; ///< 打开后经过该时长进入半开
+    size_t half_open_max_requests{1};    ///< 半开状态同时放行的探测请求数，0 视为 1
+
+    proxy_circuit_breaker();
+
+    /**
+     * @brief 更新熔断策略
+     * @param failure_threshold 连续失败阈值，0 表示禁用
+     * @param recovery_timeout 打开到半开的冷却时长
+     * @param half_open_max_requests 半开探测并发上限，0 视为 1
+     */
+    void set_policy(size_t failure_threshold, milliseconds recovery_timeout, size_t half_open_max_requests);
+
+    /**
+     * @brief 判断当前是否放行请求
+     * @param now 当前时间
+     * @return 放行返回 true
+     * @note 半开状态下每次放行都会占用一个探测名额，调用方必须调用 record_success 或 record_failure 归还名额
+     */
+    NEFORCE_NODISCARD bool allow_request(steady_clock::time_point now = steady_clock::now());
+
+    /**
+     * @brief 记录一次成功请求
+     * @param now 当前时间
+     * @note 成功后熔断器回到 closed 并清零失败计数
+     */
+    void record_success(steady_clock::time_point now = steady_clock::now());
+
+    /**
+     * @brief 记录一次失败请求
+     * @param now 当前时间
+     * @note 半开状态下探测失败会立即重新打开熔断器
+     */
+    void record_failure(steady_clock::time_point now = steady_clock::now());
+
+    /**
+     * @brief 查询当前状态
+     * @param now 当前时间
+     * @return 当前熔断状态
+     */
+    NEFORCE_NODISCARD circuit_state state(steady_clock::time_point now = steady_clock::now()) const;
+
+    /**
+     * @brief 归还半开状态下的探测名额且不改变熔断状态
+     * @param now 当前时间
+     */
+    void release_probe(steady_clock::time_point now = steady_clock::now());
+
+    /**
+     * @brief 重置为 closed 并清零计数
+     */
+    void reset();
+
+    /**
+     * @brief 获取当前连续失败计数
+     * @return 连续失败次数
+     */
+    NEFORCE_NODISCARD size_t consecutive_failures() const;
+
+private:
+    mutable mutex mutex_;
+    mutable circuit_state state_{circuit_state::closed};
+    mutable size_t failures_{0};
+    mutable size_t half_open_inflight_{0};
+    mutable steady_clock::time_point open_since_{};
+};
+
+
+/**
+ * @struct proxy_rewrite_rule
+ * @brief 响应改写使用的字面替换规则
+ */
+struct proxy_rewrite_rule {
+    string from; ///< 被替换的原始文本，空字符串规则会被忽略
+    string to;   ///< 替换后的文本
+};
+
+/**
+ * @struct proxy_response_transform
+ * @brief 反向代理响应转换配置
+ *
+ * 提供有限、可预期的响应改写能力。
+ */
+struct proxy_response_transform {
+    bool rewrite_location{false};  ///< 是否把匹配后端 origin 的绝对 Location 改写为 public_origin
+    bool rewrite_cookies{false};   ///< 是否改写 Set-Cookie 的 Domain/Path
+    bool rewrite_body_urls{false}; ///< 是否对允许的内容类型做正文字面替换
+    string public_origin;          ///< 前端公开 origin，为空时由入站 scheme+Host 推导
+    string backend_origin;         ///< 后端公开 origin，为空时由后端端点推导
+    string cookie_domain;          ///< Set-Cookie 的新 Domain，为空表示清空 Domain 转为 host-only
+    string cookie_path;            ///< Set-Cookie 的新 Path，为空表示保留原 Path
+    vector<proxy_rewrite_rule> rewrite_rules; ///< 字面替换规则，按顺序应用于 Location 与正文
+    byte_size max_body_size{2_MB};            ///< 允许改写正文的最大字节数，超过则跳过
+    vector<string> allowed_content_types;     ///< 允许改写正文的 Content-Type，为空时使用内置文本类型集合
 };
 
 /**
@@ -97,15 +224,19 @@ public:
      * @brief 反向代理连接池统计
      */
     struct stats {
-        uint64_t requests{0};            ///< 代理请求数
-        uint64_t backend_connections{0}; ///< 新建后端连接数
-        uint64_t pool_waits{0};          ///< 连接池等待次数
-        uint64_t queue_rejections{0};    ///< 排队上限拒绝次数
-        uint64_t direct_requests{0};     ///< 同进程 direct-backend 请求数
-        uint32_t pool_wait_p99_us{0};    ///< 连接池等待 p99（微秒）
-        uint64_t async_requests{0};      ///< 异步远程代理请求数
-        uint64_t async_connections{0};   ///< 异步远程代理新建后端连接数
-        uint64_t async_errors{0};        ///< 异步远程代理传输错误数
+        uint64_t requests{0};                ///< 代理请求数
+        uint64_t backend_connections{0};     ///< 新建后端连接数
+        uint64_t pool_waits{0};              ///< 连接池等待次数
+        uint64_t queue_rejections{0};        ///< 排队上限拒绝次数
+        uint64_t direct_requests{0};         ///< 同进程 direct-backend 请求数
+        microseconds pool_wait_p99{0};       ///< 连接池等待 p99
+        uint64_t async_requests{0};          ///< 异步远程代理请求数
+        uint64_t async_connections{0};       ///< 异步远程代理新建后端连接数
+        uint64_t async_errors{0};            ///< 异步远程代理传输错误数
+        uint64_t circuit_open_rejections{0}; ///< 熔断打开导致的拒绝次数
+        uint64_t circuit_opens{0};           ///< 熔断打开次数
+        uint64_t idle_evictions{0};          ///< 空闲连接淘汰次数
+        uint64_t pool_size{0};               ///< 当前空闲连接数，同步与异步池合计
     };
 
 public:
@@ -119,11 +250,15 @@ public:
     milliseconds connect_timeout{5000};     ///< 连接超时
     milliseconds send_timeout{5000};        ///< 发送超时
     milliseconds receive_timeout{30000};    ///< 接收超时
+    milliseconds idle_timeout{60000};       ///< 空闲连接淘汰时间，0 表示不淘汰
     bool follow_redirects{false};           ///< 是否跟随重定向
     bool passthrough_host_header{false};    ///< 是否保持原始 Host 头
     size_t max_idle_connections{32};        ///< 每个后端保留的最大空闲连接数
-    size_t max_connections_per_backend{0};  ///< 每个后端最大并发连接数（0=不限制）
-    size_t max_queue_per_backend{0};        ///< 每个后端超过并发上限时的最大排队数（0=不限制）
+    size_t max_connections_per_backend{0};  ///< 每个后端最大并发连接数，0 表示不限制
+    size_t max_queue_per_backend{0};        ///< 每个后端超过并发上限时的最大排队数，0 表示不限制
+    size_t failure_threshold{5};            ///< 熔断连续失败阈值，0 表示禁用熔断
+    milliseconds recovery_timeout{5000};    ///< 熔断打开到半开的冷却时长
+    size_t half_open_max_requests{1};       ///< 半开状态允许的探测请求数
     size_t max_h2c_upgrades{32};            ///< 最大 h2c 升级连接数
     bool verify_backend_ssl{true};          ///< 是否校验 HTTPS 后端证书
     bool raw_response_passthrough{false};   ///< 是否直接透传后端原始响应
@@ -135,8 +270,7 @@ public:
     bool enable_connect_tunnel{false};      ///< 是否允许 CONNECT 隧道
     vector<string> connect_targets;         ///< CONNECT 目标白名单
     direct_backend_handler direct_backend;  ///< 同进程直接后端，为空时走远程代理
-
-    size_t async_max_response_size{static_cast<size_t>(64UL) * 1024UL * 1024UL}; ///< 异步后端响应最大字节数
+    byte_size async_max_response_size{64_MB}; ///< 异步后端响应最大字节数
 
     /**
      * @brief 构造函数
@@ -184,6 +318,20 @@ public:
     void add_skip_response_header(string header);
 
     /**
+     * @brief 设置响应转换配置
+     * @param transform 转换配置
+     * @note 启用任一转换项后，raw_response_passthrough 会被忽略
+     * @warning 转换需要解析响应头部与正文，无法在原始字节透传模式下进行
+     */
+    void set_response_transform(proxy_response_transform transform);
+
+    /**
+     * @brief 获取响应转换配置
+     * @return 当前配置的副本
+     */
+    NEFORCE_NODISCARD proxy_response_transform response_transform_config() const;
+
+    /**
      * @brief 判断 CONNECT 目标是否被允许
      * @param target CONNECT 请求目标
      * @return 命中白名单返回 true
@@ -226,20 +374,30 @@ private:
     mutable mutex mutex_;
     size_t rr_counter_{0}; ///< 轮询计数器
 
+    struct idle_client {
+        unique_ptr<http_client> client;      ///< 空闲连接
+        steady_clock::time_point idle_since; ///< 进入空闲池的时刻
+    };
+
     struct backend_state {
         size_t active{0};  ///< 已借出的连接数
         size_t waiting{0}; ///< 等待连接的请求数
     };
 
-    flat_unordered_map<string, vector<unique_ptr<http_client>>> idle_clients_; ///< 按后端复用的连接池
-    flat_unordered_map<string, backend_state> backend_states_;                 ///< 后端并发/排队状态
-    mutable mutex pool_mutex_;                                                 ///< 连接池互斥锁
-    condition_variable pool_cv_;                                               ///< 连接池等待条件变量
+    mutable flat_unordered_map<string, vector<idle_client>> idle_clients_;           ///< 按后端复用的空闲连接池
+    flat_unordered_map<string, backend_state> backend_states_;                       ///< 后端并发/排队状态
+    mutable flat_unordered_map<string, shared_ptr<proxy_circuit_breaker>> circuits_; ///< 按后端隔离的熔断器
+    mutable mutex pool_mutex_;                                                       ///< 连接池互斥锁
+    mutable mutex circuit_mutex_;                                                    ///< 熔断器映射互斥锁
+    condition_variable pool_cv_;                                                     ///< 连接池等待条件变量
     atomic<uint64_t> request_count_{0};
     atomic<uint64_t> backend_connection_count_{0};
     atomic<uint64_t> pool_wait_count_{0};
     atomic<uint64_t> queue_rejection_count_{0};
     atomic<uint64_t> direct_request_count_{0};
+    mutable atomic<uint64_t> circuit_rejection_count_{0};
+    mutable atomic<uint64_t> circuit_open_count_{0};
+    mutable atomic<uint64_t> idle_eviction_count_{0};
     vector<uint32_t> pool_wait_us_;
 
     struct sync_backend_result;
@@ -262,36 +420,19 @@ private:
     NEFORCE_NODISCARD http_client::config backend_client_config() const;
     NEFORCE_NODISCARD unique_ptr<http_client> acquire_backend_client(const proxy_backend& backend);
     void release_backend_client(const proxy_backend& backend, unique_ptr<http_client> client);
+    void purge_expired_idle() const;
+    NEFORCE_NODISCARD size_t idle_pool_size() const;
+    NEFORCE_NODISCARD bool breaker_allows(const string& key) const;
+    void breaker_record(const string& key, bool success) const;
+    void breaker_release_probe(const string& key) const;
 
-    // TODO: WebSocket proxy — tunnel WebSocket connections through to backend with bidirectional frame forwarding
-    // TODO: Response body transformation — modify/rewrite proxied response bodies (e.g., URL rewriting for CDN paths)
+    proxy_response_transform response_transform_;
+    NEFORCE_NODISCARD static bool response_transform_enabled(const proxy_response_transform& transform) noexcept;
+    NEFORCE_NODISCARD static string resolve_public_origin(const http_request& request,
+                                                          const proxy_response_transform& transform);
+    NEFORCE_NODISCARD static string resolve_backend_origin(const proxy_backend& backend,
+                                                           const proxy_response_transform& transform);
 };
-
-
-NEFORCE_BEGIN_INNER__
-NEFORCE_NODISCARD NEFORCE_API http_status proxy_error_status(proxy_error error) noexcept;
-NEFORCE_NODISCARD NEFORCE_API string proxy_error_body(proxy_error error);
-NEFORCE_API void set_proxy_error_response(http_response& response, proxy_error error);
-NEFORCE_NODISCARD NEFORCE_API const vector<string>& hop_by_hop_header_names();
-NEFORCE_NODISCARD NEFORCE_API bool is_hop_by_hop_header(string_view name);
-NEFORCE_NODISCARD NEFORCE_API vector<string> connection_option_tokens(string_view connection_value);
-NEFORCE_API void strip_hop_by_hop_headers(flat_unordered_map<string, string>& headers);
-NEFORCE_NODISCARD NEFORCE_API string append_via_value(string_view existing, string_view pseudonym,
-                                                      string_view protocol = "1.1");
-NEFORCE_API void append_via_header(flat_unordered_map<string, string>& headers, string_view pseudonym);
-
-NEFORCE_NODISCARD NEFORCE_API optional<string> build_origin_form_target(string_view path, string_view query);
-NEFORCE_NODISCARD NEFORCE_API bool has_ambiguous_request_framing(const http_request& request) noexcept;
-NEFORCE_NODISCARD NEFORCE_API string build_forward_request(const proxy_backend& backend, const http_request& request,
-                                                           const proxy_forward_options& options);
-NEFORCE_NODISCARD NEFORCE_API vector<http_cookie> collect_set_cookies(const vector<string>& values);
-NEFORCE_API void build_forward_response(http_client_response&& from, http_response& to,
-                                        const proxy_forward_options& options);
-NEFORCE_NODISCARD NEFORCE_API optional<string> sanitize_raw_response(string_view raw,
-                                                                     const proxy_forward_options& options);
-NEFORCE_NODISCARD NEFORCE_API proxy_error classify_proxy_failure(milliseconds elapsed,
-                                                                 milliseconds timeout_budget) noexcept;
-NEFORCE_END_INNER__
 
 /** @} */ // HTTPFilter
 

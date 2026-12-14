@@ -37,6 +37,96 @@ namespace {
             response.set_header(http_key::Vary(), string(vary) + ", " + string(token));
         }
     }
+
+    double parse_accept_quality(const string_view params) noexcept {
+        size_t pos = 0;
+        while (pos < params.size()) {
+            size_t semi = params.find(';', pos);
+            if (semi == string_view::npos) {
+                semi = params.size();
+            }
+            const string_view item = http_trim_ows(params.view(pos, semi - pos));
+            pos = semi + 1;
+            if (item.size() > 2 && http_iequals(item.head(2), "q=")) {
+                try {
+                    const double q = float64::parse(item.tail(2)).value();
+                    return (q < 0.0 || q > 1.0) ? 0.0 : q;
+                } catch (...) {
+                    return 0.0;
+                }
+            }
+            if (semi == params.size()) {
+                break;
+            }
+        }
+        return 1.0;
+    }
+
+    struct precompressed_preferences {
+        double br{0.0};
+        double gzip{0.0};
+        double star{-1.0};
+        bool br_explicit{false};
+        bool gzip_explicit{false};
+    };
+
+    precompressed_preferences parse_precompressed_preferences(const string_view accept_encoding) {
+        precompressed_preferences prefs;
+        size_t pos = 0;
+        while (pos <= accept_encoding.size()) {
+            size_t comma = accept_encoding.find(',', pos);
+            if (comma == string_view::npos) {
+                comma = accept_encoding.size();
+            }
+            const string_view item = http_trim_ows(accept_encoding.view(pos, comma - pos));
+            pos = comma + 1;
+            if (!item.empty()) {
+                const size_t semi = item.find(';');
+                const string_view coding = http_trim_ows(semi == string_view::npos ? item : item.head(semi));
+                const double q = semi == string_view::npos ? 1.0 : parse_accept_quality(item.tail(semi + 1));
+                if (http_iequals(coding, "br")) {
+                    prefs.br = q;
+                    prefs.br_explicit = true;
+                } else if (http_iequals(coding, "gzip")) {
+                    prefs.gzip = q;
+                    prefs.gzip_explicit = true;
+                } else if (coding == "*") {
+                    prefs.star = q;
+                }
+            }
+            if (comma == accept_encoding.size()) {
+                break;
+            }
+        }
+        return prefs;
+    }
+
+    struct precompressed_variant {
+        string suffix;
+        string coding;
+    };
+
+    optional<precompressed_variant> choose_precompressed_variant(const string_view accept_encoding) {
+        if (accept_encoding.empty()) {
+            return none;
+        }
+        precompressed_preferences prefs = parse_precompressed_preferences(accept_encoding);
+        if (prefs.star >= 0.0) {
+            if (!prefs.br_explicit) {
+                prefs.br = prefs.star;
+            }
+            if (!prefs.gzip_explicit) {
+                prefs.gzip = prefs.star;
+            }
+        }
+        if (prefs.br > 0.0 && prefs.br >= prefs.gzip) {
+            return optional<precompressed_variant>{precompressed_variant{".br", "br"}};
+        }
+        if (prefs.gzip > 0.0) {
+            return optional<precompressed_variant>{precompressed_variant{".gz", "gzip"}};
+        }
+        return none;
+    }
 } // namespace
 
 
@@ -571,33 +661,71 @@ bool static_file_filter::pre_filter(http_request& request, http_response& respon
         return false;
     }
 
-    // Lambda: try serving a file at a given relative path with a given MIME type
+    // Serves a file, preferring a precompressed sidecar when the request accepts it.
     auto try_serve_file = [&](const string& rel_path, const http_content& mime_type) -> bool {
-        const path file_path(root_path_ + rel_path);
-
-        if (!file_path.exists()) {
+        const path original_path(root_path_ + rel_path);
+        if (!original_path.exists()) {
             return false;
         }
 
-        const auto file_size = filesystem::size(file_path);
+        const bool range_requested = !request.header("Range").empty();
+        bool variants_exist = false;
+        if (enable_precompressed_) {
+            variants_exist = path::exists(root_path_ + rel_path + ".br") || path::exists(root_path_ + rel_path + ".gz");
+        }
+
+        path selected_path = original_path;
+        string content_encoding;
+        bool precompressed = false;
+        if (enable_precompressed_ && !range_requested) {
+            const auto variant = choose_precompressed_variant(request.header("Accept-Encoding"));
+            if (variant) {
+                const path candidate(root_path_ + rel_path + variant->suffix);
+                if (candidate.exists() && filesystem::size(candidate) <= max_file_size_) {
+                    selected_path = candidate;
+                    content_encoding = variant->coding;
+                    precompressed = true;
+                }
+            }
+        }
+
+        const auto file_size = filesystem::size(selected_path);
         if (file_size > max_file_size_) {
             response.status = http_status::payload_too_large;
             response.status_message = "Payload Too Large";
             response.set_content_type(http_content::PLAIN_TEXT());
             response.body = "File too large";
-            return true; // response already set, caller should return false
+            return true;
         }
 
         const bool is_binary =
                 mime_type.is_jpeg_img() || mime_type.is_png_img() || mime_type.is_bmp_img() || mime_type.is_webp_img();
 
-        if (is_binary) {
-            response.body = file(file_path).read_binary();
+        if (precompressed || is_binary) {
+            response.body = file(selected_path).read_binary();
         } else {
-            response.body = file(file_path).read();
+            response.body = file(selected_path).read();
         }
 
         response.set_content_type(mime_type);
+        if (variants_exist) {
+            // The selected representation depends on Accept-Encoding,
+            // including when the identity file is served as a fallback.
+            append_vary(response, "Accept-Encoding");
+        }
+
+        if (precompressed) {
+            // Ranges are only meaningful for the identity representation;
+            // range requests never reach this branch, so no Accept-Ranges advertisement is needed here.
+            response.status = http_status::ok;
+            response.status_message = "OK";
+            response.set_header(http_key::Content_Encoding(), content_encoding);
+            response.set_header(http_key::Content_Length(), to_string(file_size.bytes()));
+            if (enable_cache_) {
+                response.set_header("Cache-Control", "public, max-age=3600");
+            }
+            return true;
+        }
 
         if (enable_range_) {
             response.set_header("Accept-Ranges", "bytes");
@@ -660,7 +788,7 @@ bool static_file_filter::pre_filter(http_request& request, http_response& respon
             response.set_header("Cache-Control", "public, max-age=3600");
         }
 
-        return true; // file served successfully
+        return true;
     };
 
     // Check if the request path should be excluded from SPA fallback
@@ -731,6 +859,10 @@ void static_file_filter::set_enable_range(const bool enable) { enable_range_ = e
 void static_file_filter::set_enable_cache(const bool enable) { enable_cache_ = enable; }
 
 void static_file_filter::set_max_file_size(byte_size size) { max_file_size_ = size; }
+
+void static_file_filter::set_enable_precompressed(const bool enable) { enable_precompressed_ = enable; }
+
+bool static_file_filter::is_precompressed_enabled() const noexcept { return enable_precompressed_; }
 
 bool authentication_filter::is_path_excluded(const string& path) const {
     for (const auto& excluded: excluded_paths_) {

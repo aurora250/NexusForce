@@ -344,6 +344,54 @@ template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr byte_size operator-(T lhs, const byte_size& rhs) noexcept {
     return byte_size{static_cast<uint64_t>(lhs) - rhs.bytes()};
 }
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator>(const byte_size& lhs, T rhs) noexcept {
+    return lhs.bytes() > static_cast<uint64_t>(rhs);
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator>(T lhs, const byte_size& rhs) noexcept {
+    return static_cast<uint64_t>(lhs) > rhs.bytes();
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator<(const byte_size& lhs, T rhs) noexcept {
+    return lhs.bytes() < static_cast<uint64_t>(rhs);
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator<(T lhs, const byte_size& rhs) noexcept {
+    return static_cast<uint64_t>(lhs) < rhs.bytes();
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator>=(const byte_size& lhs, T rhs) noexcept {
+    return lhs.bytes() >= static_cast<uint64_t>(rhs);
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator>=(T lhs, const byte_size& rhs) noexcept {
+    return static_cast<uint64_t>(lhs) > rhs.bytes();
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator<=(const byte_size& lhs, T rhs) noexcept {
+    return lhs.bytes() <= static_cast<uint64_t>(rhs);
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator<=(T lhs, const byte_size& rhs) noexcept {
+    return static_cast<uint64_t>(lhs) <= rhs.bytes();
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator==(const byte_size& lhs, T rhs) noexcept {
+    return lhs.bytes() == static_cast<uint64_t>(rhs);
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator==(T lhs, const byte_size& rhs) noexcept {
+    return static_cast<uint64_t>(lhs) == rhs.bytes();
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator!=(const byte_size& lhs, T rhs) noexcept {
+    return lhs.bytes() != static_cast<uint64_t>(rhs);
+}
+template <typename T, enable_if_t<is_integral<T>::value, int> = 0>
+NEFORCE_NODISCARD constexpr bool operator!=(T lhs, const byte_size& rhs) noexcept {
+    return static_cast<uint64_t>(lhs) != rhs.bytes();
+}
 
 
 /**

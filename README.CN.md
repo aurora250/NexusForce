@@ -291,7 +291,7 @@ HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](benchm
 - **HTTP/1.1 服务器** - 完整协议实现：`http_server` / `http_router` / `http_filter` 中间件链
 - **HTTP/2 支持** - 帧层与 HPACK 头部压缩（RFC 7540/7541），10 种帧类型，流状态机，流量控制，TLS+ALPN 协商
 - **Radix Tree 路由** - 基于压缩前缀树的 O(k) 路由匹配，支持静态路径、:param 参数、* 通配符、正则回退
-- **HTTP 高级特性** - Range 请求（206 单/多范围）、gzip/deflate 响应压缩、Chunked 分块传输、CONNECT 隧道
+- **HTTP 高级特性** - Range 请求、gzip/deflate/br 响应压缩、`.br`/`.gz` 预压缩静态资源、Chunked 分块传输、CONNECT 隧道
 - **`multipart_parser` / `chunked_reader`** - 多部分表单解析与分块传输读取
 - **会话管理** - 可插拔 session_store（内存/Redis），CSRF Double-Submit Cookie 防护，Session Fixation 防护
 - **安全中间件** - `csrf_filter` CSRF 防护、`http_security` 安全响应头、`http_cache` HTTP 缓存策略
@@ -441,6 +441,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 ### 📦 压缩 (Compress)
 - **lz4 压缩** - `lz4_compressor` 高速数据压缩/解压
 - **zlib 压缩** - `zlib_compressor` 多策略通用数据压缩/解压
+- **Brotli 压缩** - HTTP `compress_filter` 通过 vcpkg Brotli 支持 `br`，并提供 gzip/deflate 回退
 
 ### 🔌 插件系统 (Plugin)
 - **动态插件管理** - `plugin_manager` 运行时加载卸载插件
@@ -490,6 +491,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 |                    | [hiredis](https://redis.ac.cn/docs/latest/develop/clients/hiredis/) | 1.3.0        |
 |                    | [lz4](https://lz4.org/)                                             | 1.10.0       |
 |                    | [zlib](https://www.zlib.net/)                                       | 1.3.0        |
+|                    | [Brotli](https://github.com/google/brotli)                          | 1.2.0        |
 |                    | [icu](https://icu.unicode.org/)                                     | 78.0         |
 |                    | [GTest](https://google.github.io/googletest/)                       | 1.17.0       |
 |                    | [benchmark](https://github.com/google/benchmark/)                   | 1.9.0        |
@@ -518,6 +520,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 | 依赖 | `dependency.sqlite3.cipher` | `true` / `false` | 是否编译 SQLCipher 加密 | `NEXUSFORCE_USING_SQLCIPHER` |
 | 依赖 | `dependency.hiredis.switch` | `true` / `false` | 是否构建 Redis 客户端 | `NEXUSFORCE_ENABLE_REDIS` |
 | 依赖 | `dependency.zlib.switch` | `true` / `false` | 是否构建 zlib 编解码 | `NEXUSFORCE_ENABLE_ZLIB` |
+| 依赖 | `dependency.brotli.switch` | `true` / `false` | 是否构建 HTTP Brotli 压缩支持 | `NEXUSFORCE_ENABLE_BROTLI` |
 | 依赖 | `dependency.lz4.switch` | `true` / `false` | 是否构建 LZ4 编解码 | `NEXUSFORCE_ENABLE_LZ4` |
 | 依赖 | `dependency.zstd.switch` | `true` / `false` | 是否构建 Zstandard 编解码 | `NEXUSFORCE_ENABLE_ZSTD` |
 | 依赖 | `dependency.icu.switch` | `true` / `false` | 是否构建 ICU4C 本地化后端 | `NEXUSFORCE_ENABLE_ICU` |
@@ -647,7 +650,7 @@ nexusforce_reflect_scan(
 
 Windows 没有 RPATH，加载器只会从**加载方模块自身所在目录**、系统目录与 `PATH` 中查找 DLL。因此：
 
-- 安装时会把 NexusForce.dll 的全部第三方依赖（ICU、OpenSSL、zlib、lz4、hiredis、sqlcipher、libmysql、LIBPQ 等）一并打包进 `<prefix>/bin`，安装后的 `NexusRsvp.exe` 在任意工作目录下都能直接运行，`nexusforce_reflect_scan()` 无需额外处理。
+- 安装时会把 NexusForce.dll 的全部第三方依赖（ICU、zlib、Brotli、lz4、hiredis、sqlcipher、libmysql、LIBPQ 等）一并打包进 `<prefix>/bin`，安装后的 `NexusRsvp.exe` 在任意工作目录下都能直接运行，`nexusforce_reflect_scan()` 无需额外处理。
 - 你自己的可执行文件同样需要这些 DLL 才能启动，用 `nexusforce_deploy_runtime()` 把它们复制到目标构建目录：
 
 ```cmake

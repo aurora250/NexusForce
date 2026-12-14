@@ -304,6 +304,7 @@ add_executable(NexusForceUnitTests
         network/http/filter/test_health_check.cpp
         network/http/filter/test_http_filter.cpp
         network/http/filter/test_http_security.cpp
+        network/http/filter/test_oidc_filter.cpp
         network/http/filter/test_rate_limiter.cpp
         network/http/grpc/test_grpc.cpp
         network/http/http2/test_http2_client.cpp
@@ -322,11 +323,16 @@ add_executable(NexusForceUnitTests
         network/http/http3/test_quic_udp_transport.cpp
         network/http/proxy/test_load_balancer.cpp
         network/http/proxy/test_reverse_proxy.cpp
+        network/http/proxy/test_websocket_proxy.cpp
         network/http/test_async_filter.cpp
+        network/http/test_http3_public_api.cpp
+        network/http/test_http_auth.cpp
         network/http/test_http_cache.cpp
         network/http/test_http_client.cpp
         network/http/test_http_client_message.cpp
+        network/http/test_http_client_pool.cpp
         network/http/test_http_compress.cpp
+        network/http/test_http_metrics.cpp
         network/http/test_http_constants.cpp
         network/http/test_http_range.cpp
         network/http/test_http_router.cpp
@@ -356,6 +362,7 @@ add_executable(NexusForceUnitTests
         network/ssl/test_tls_residual.cpp
         network/ssl/test_dtls_record.cpp
         network/ssl/test_dtls13_record.cpp
+        network/ssl/test_dtls_handshake.cpp
         network/ssl/test_tls_resumption.cpp
         network/ssl/test_tls_session.cpp
         network/ssl/test_tls_types.cpp

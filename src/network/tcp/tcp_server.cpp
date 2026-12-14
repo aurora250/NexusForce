@@ -9,7 +9,14 @@ NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
     const auto processors = sysinfo::instance().get_cpu_info().logical_processors;
-}
+
+    struct handshake_slot {
+        shared_ptr<atomic<size_t>> count_;
+        explicit handshake_slot(shared_ptr<atomic<size_t>> count) :
+        count_(move(count)) {}
+        ~handshake_slot() { --*count_; }
+    };
+} // namespace
 
 
 void tcp_server_base::accept_loop() {
@@ -18,7 +25,9 @@ void tcp_server_base::accept_loop() {
         return;
     }
 
-    const auto acceptor_fd = static_cast<int>(acceptor_->native_handle());
+    const auto acceptor_fd = acceptor_->native_handle();
+    const auto handshake_limit = pending_handshake_limit();
+    const auto handshakes = make_shared<atomic<size_t>>(0);
 
     while (running_) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -53,10 +62,30 @@ void tcp_server_base::accept_loop() {
                 continue;
             }
 
-            auto holder = make_shared<unique_ptr<tcp_socket>>(move(*client_opt));
-            ctx_.post([this, handler = move(handler), holder = move(holder)]() mutable {
+            shared_ptr<handshake_slot> admission;
+            if (handshake_limit != 0) {
+                size_t current = handshakes->load();
+                do {
+                    if (current >= handshake_limit) {
+                        break;
+                    }
+                } while (!handshakes->compare_exchange_weak(current, current + 1));
+                if (current >= handshake_limit) {
+                    continue;
+                }
                 try {
-                    if (!prepare_client(**holder)) {
+                    admission = make_shared<handshake_slot>(handshakes);
+                } catch (...) {
+                    --*handshakes;
+                    throw;
+                }
+            }
+            auto holder = make_shared<unique_ptr<tcp_socket>>(move(*client_opt));
+            ctx_.post([this, handler = move(handler), holder = move(holder), admission = move(admission)]() mutable {
+                try {
+                    const bool prepared = running_ && prepare_client(**holder);
+                    admission.reset();
+                    if (!prepared) {
                         return;
                     }
                     handler(move(*holder));
@@ -249,6 +278,8 @@ ssl_context& ssl_server::get_ssl_context() noexcept { return ssl_ctx_; }
 
 const ssl_context& ssl_server::get_ssl_context() const noexcept { return ssl_ctx_; }
 
+void ssl_server::set_handshake_observer(handshake_observer observer) { handshake_observer_ = move(observer); }
+
 bool ssl_server::start(const int backlog) noexcept {
     if (!ssl_ctx_.is_valid() || !ssl_ctx_.has_certificate()) {
         return false;
@@ -296,7 +327,16 @@ bool ssl_server::prepare_client(tcp_socket& client) {
     }
     try {
         client.set_tcp_nodelay(true);
-        ssl_client->init_server_ssl(ssl_ctx_);
+        const auto handshake_start = steady_clock::now();
+        ssl_client->init_server_ssl(ssl_ctx_, milliseconds(5000), sni_manager_, &running_);
+        if (handshake_observer_) {
+            try {
+                handshake_observer_(time_cast<milliseconds>(steady_clock::now() - handshake_start));
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // Observers must never break connection setup.
+            }
+        }
         return true;
     } catch (const exception& e) {
         if (running_) {
@@ -306,6 +346,12 @@ bool ssl_server::prepare_client(tcp_socket& client) {
             }
         }
         return false;
+    }
+}
+
+void ssl_server::set_sni_manager(const sni_manager* manager) noexcept {
+    if (!is_running()) {
+        sni_manager_ = manager;
     }
 }
 

@@ -69,6 +69,7 @@ protected:
      * @return 成功返回 true
      */
     virtual bool prepare_client(tcp_socket& client);
+    virtual size_t pending_handshake_limit() const noexcept { return 0; }
 
     /**
      * @brief 创建并配置 acceptor
@@ -193,13 +194,19 @@ public:
  * @endcode
  */
 class NEFORCE_API ssl_server final : public tcp_server_base {
+public:
+    using handshake_observer = function<void(milliseconds)>; ///< TLS 握手耗时观察器
+
 private:
-    ssl_context ssl_ctx_; ///< SSL 上下文
+    ssl_context ssl_ctx_;                     ///< SSL 上下文
+    const sni_manager* sni_manager_{nullptr}; ///< 监听器使用的 SNI 证书表
+    handshake_observer handshake_observer_;   ///< 握手耗时观察器
 
 private:
     void create_acceptor(const ip_address& endpoint, int backlog) override;
     optional<unique_ptr<tcp_socket>> accept_one() override;
     bool prepare_client(tcp_socket& client) override;
+    size_t pending_handshake_limit() const noexcept override { return worker_count_ > 1 ? worker_count_ / 2 : 1; }
 
 public:
     /**
@@ -236,6 +243,20 @@ public:
      * @return 常量SSL上下文引用
      */
     NEFORCE_NODISCARD const ssl_context& get_ssl_context() const noexcept;
+
+    /**
+     * @brief 设置 TLS 握手耗时观察器
+     * @param observer 握手成功后回调耗时，空函数表示关闭
+     * @note 观察器在服务器工作线程中调用，必须线程安全
+     */
+    void set_handshake_observer(handshake_observer observer);
+
+    /**
+     * @brief 为 TLS 监听器配置 SNI 证书表。
+     * @param manager 在监听器停止之前保持有效的证书表
+     * @note 仅可在服务器未运行时调用。
+     */
+    void set_sni_manager(const sni_manager* manager) noexcept;
 
     /**
      * @brief 启动SSL服务器

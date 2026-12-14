@@ -113,7 +113,7 @@ private:
 
     ssl_client client_;
     options options_;
-    inner::message_assembler assembler_;
+    unique_ptr<inner::message_assembler> assembler_;
     byte_vector read_buffer_;
     websocket_deflate::config deflate_config_;
     unique_ptr<websocket_deflate> compressor_;

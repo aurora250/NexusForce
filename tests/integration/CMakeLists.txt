@@ -27,6 +27,8 @@ add_executable(NexusForceHttpInteropTest
 )
 target_link_libraries(NexusForceHttpInteropTest PRIVATE NexusForce::NexusForce GTest::gtest)
 target_include_directories(NexusForceHttpInteropTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_definitions(NexusForceHttpInteropTest PRIVATE
+        NEFORCE_TEST_RESOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../resource")
 nexusforce_compiler_options(NexusForceHttpInteropTest)
 add_test(NAME NexusForceHttpInteropTest COMMAND NexusForceHttpInteropTest)
 set_target_properties(NexusForceHttpInteropTest PROPERTIES FOLDER "tests")

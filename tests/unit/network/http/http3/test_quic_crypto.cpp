@@ -3,7 +3,7 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include "../../../../helper/http_helpers.hpp"
-#include <NeForce/network/http/http3/quic_crypto.hpp>
+#include "../../../../../src/network/http/http3/quic_crypto.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;

@@ -10,6 +10,7 @@
  */
 
 #include "NeForce/core/atomic/atomic.hpp"
+#include "NeForce/core/crypto/x509_store.hpp"
 #include "NeForce/core/file/path.hpp"
 #include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
@@ -24,10 +25,12 @@ NEFORCE_BEGIN_HTTP__
  * @{
  */
 
+class http2_client;
+
+
 /**
  * @class http_stream_handle
  * @brief 流式请求控制句柄
- * @note 重复使用同一句柄发起下一次流式请求前应先 `reset()`
  */
 class NEFORCE_API http_stream_handle {
 public:
@@ -39,7 +42,7 @@ public:
 
     /**
      * @brief 取消进行中的流式请求
-     * @warning 只中断本机阻塞读取，不会通知对端；被中止的连接不再复用
+     * @note HTTP/1.1 会断开连接，HTTP/2 会取消当前流，健康的连接仍可复用
      */
     void abort() noexcept;
 
@@ -70,6 +73,7 @@ private:
 /**
  * @struct http_stream_observer
  * @brief 流式响应观察者
+ * @warning 回调不得重入或关闭发起请求的客户端，可通过句柄取消当前流
  */
 struct http_stream_observer {
     function<void(const http_client_response&)> on_headers; ///< 响应头到达回调
@@ -135,8 +139,20 @@ struct http_stream_observer {
 class NEFORCE_API http_client {
 public:
     /**
+     * @enum protocol_preference
+     * @brief 协议选择偏好
+     */
+    enum class protocol_preference : uint8_t {
+        http1_1 = 0,    ///< 使用 HTTP/1.1
+        http2 = 1,      ///< 优先 HTTP/2
+        http3 = 2,      ///< 使用 HTTP/3 over QUIC
+        auto_select = 3 ///< 优先 HTTP/3，失败回退 HTTP/1.1
+    };
+
+    /**
      * @struct retry_policy
      * @brief 重试策略
+     * @note 仅在请求确定未处理或请求幂等时重试，不重放流式上传或已交付给观察者的响应
      */
     struct retry_policy {
         uint16_t max_attempts = 1;            ///< 总尝试次数，1 表示不重试
@@ -169,9 +185,12 @@ public:
         string proxy_host;                                  ///< 代理主机
         ports proxy_port{ports::undef};                     ///< 代理端口
         retry_policy retry;                                 ///< 重试策略
-
-        // TODO: Connection pool — max_connections_per_host, idle_timeout, max_idle_connections
-        // TODO: Circuit breaker — failure_threshold, recovery_timeout, half_open_max_requests
+        protocol_preference preferred{protocol_preference::http1_1}; ///< 协议偏好
+        bool fallback_to_http1{true};                                ///< 首选协议连接失败时是否回退 HTTP/1.1
+        bool enable_tracing{true};                                   ///< 是否自动传播 W3C traceparent
+        string http3_certificate_pem;                   ///< HTTP/3 客户端证书链，配置后不自动跟随跨源重定向
+        string http3_private_key_pem;                   ///< HTTP/3 客户端私钥
+        shared_ptr<const x509_store> http3_trust_store; ///< HTTP/3 服务端证书信任库，为空时使用系统根
     };
 
     using progress_callback_t = function<void(size_t, size_t)>; ///< 进度回调类型
@@ -185,10 +204,18 @@ private:
         bool keep_alive{false}; ///< 后端连接是否仍可复用
     };
 
+    enum class attempt_failure : uint8_t {
+        none,
+        unprocessed,
+        uncertain,
+        terminal
+    };
+
     client_type client_;                                    ///< TCP/SSL客户端
     reactor* ctx_{nullptr};                                 ///< 异步 I/O 执行上下文
     config config_;                                         ///< 客户端配置
     flat_unordered_map<string, http_cookie> cookie_jar_;    ///< Cookie存储
+    mutable mutex cookie_mutex_;                            ///< 保护并发 HTTP/3 请求的 Cookie 存储
     flat_unordered_map<string, string> persistent_headers_; ///< 持久化请求头
     mutable mutex mutex_;                                   ///< 保护共享数据
 
@@ -199,6 +226,12 @@ private:
     string proxy_tunnel_host_;              ///< 当前 CONNECT 隧道目标主机
     ports proxy_tunnel_port_{ports::undef}; ///< 当前 CONNECT 隧道目标端口
     bool proxy_tunnel_active_{false};       ///< 当前连接是否为已建立 TLS 的代理隧道
+
+    struct http3_connection;
+    shared_ptr<http3_connection> h3_connection_; ///< 复用的 HTTP/3 连接
+    mutable mutex h3_mutex_;                     ///< 保护 HTTP/3 连接缓存
+    unique_ptr<http2_client> h2_client_;         ///< 复用的 HTTP/2 客户端
+    optional<ssl_context> custom_ssl_context_;   ///< 源站 TLS 配置，不用于连接明文代理
 
 private:
     string build_request_str(const http_client_request& req, const url& req_url) const;
@@ -213,17 +246,34 @@ private:
 
     void update_cookies(const vector<http_cookie>& resp_cookies, const url& request_url);
     string build_cookie_header(const url& request_url) const;
+    bool allow_cross_origin_redirect() const noexcept;
 
     bool prepare_connection(const http_client_request& request) {
         return prepare_connection(request.scheme, request.host, request.port);
     }
 
-    http_client_response do_request_once(http_client_request request, int redirect_count, bool& transport_failed);
+    bool should_retry(const http_client_request& request, const http_client_response& response,
+                      attempt_failure failure) const noexcept;
+    http_client_response do_request_once(http_client_request request, int redirect_count, attempt_failure& failure);
     http_client_response do_request(http_client_request request, int redirect_count = 0);
+    NEFORCE_NODISCARD optional<http_client_response>
+    try_http3_request(const http_client_request& request, const url& request_url, attempt_failure& failure);
+    void close_http3_connection() noexcept;
+    bool connect_http2(const http_client_request& request);
+    optional<http_client_response> try_http2_request(const http_client_request& request, attempt_failure& failure);
+    http_client_response stream_http2(const http_client_request& request, const http_stream_observer& observer,
+                                      http_stream_handle* handle, int redirect_count, attempt_failure& failure);
+    optional<http_client_response> stream_http3(const http_client_request& request, const url& origin,
+                                                const http_stream_observer& observer, http_stream_handle* handle,
+                                                int redirect_count, attempt_failure& failure);
+    shared_ptr<http3_connection> connect_http3(const http_client_request& request);
+    http_client_request prepare_multiplexed_request(const http_client_request& request, const url& target) const;
+    static void record_client_metrics(string_view method, const http_client_response& response, milliseconds elapsed,
+                                      bool transport_failed);
 
     http_client_response stream_once(const http_client_request& request, int redirect_count,
                                      const http_stream_observer& observer, http_stream_handle* handle,
-                                     bool& transport_failed);
+                                     attempt_failure& failure);
     http_client_response do_request_stream(const http_client_request& request, const http_stream_observer& observer,
                                            http_stream_handle* handle, int redirect_count);
 
@@ -244,23 +294,20 @@ public:
     explicit http_client(reactor& ioc, ssl_context ctx);
 
     /**
-     * @brief 构造函数（带SSL上下文）
+     * @brief 带 SSL 上下文构造
      * @param ioc 异步 I/O 执行上下文
      * @param ctx SSL上下文
      * @param cfg 客户端配置
      */
     explicit http_client(reactor& ioc, ssl_context ctx, config cfg);
 
-    ~http_client() = default;
+    ~http_client();
 
     http_client(const http_client&) = delete;
     http_client& operator=(const http_client&) = delete;
 
     http_client(http_client&&) noexcept = delete;
     http_client& operator=(http_client&&) noexcept = delete;
-
-    // TODO: Declarative HTTP client — interface-based client generation (like @FeignClient / HttpExchange),
-    // define API as abstract methods with annotations
 
     /**
      * @brief 设置客户端配置
@@ -316,6 +363,18 @@ public:
      * @param timeout 超时时间
      */
     void set_timeout(milliseconds timeout);
+
+    /**
+     * @brief 设置协议偏好
+     * @param preference HTTP/1.1、HTTP/2、HTTP/3 或自动选择
+     */
+    void set_preference(protocol_preference preference) noexcept;
+
+    /**
+     * @brief 获取协议偏好
+     * @return 当前协议偏好
+     */
+    NEFORCE_NODISCARD protocol_preference preference() const noexcept;
 
     /**
      * @brief 设置 HTTP 正向代理
@@ -506,8 +565,10 @@ public:
      * @brief 发送流式请求
      * @param req 请求对象
      * @param observer 响应头与正文片段回调
-     * @param handle 可选的取消句柄，请求返回前一直绑定底层连接
+     * @param handle 可选的取消句柄，必须存活至请求返回
      * @return 响应元信息，`body` 始终为空
+     * @throws value_exception 未提供正文回调、流式上传配置无效或在同一客户端回调内重入时抛出
+     * @note 已发出的请求不降级，已交付的响应不重试，HTTP/2 和 HTTP/3 的取消通常只终止当前流
      */
     http_client_response request_stream(const http_client_request& req, const http_stream_observer& observer,
                                         http_stream_handle* handle = nullptr);
@@ -516,8 +577,8 @@ public:
      * @brief 异步流式请求
      * @param req 请求对象
      * @param observer 响应头与正文片段回调
-     * @param handle 可选的取消句柄
-     * @return future响应元信息
+     * @param handle 可选的取消句柄，必须存活至 future 就绪
+     * @return future 响应元信息
      */
     future<http_client_response> request_stream_async(http_client_request req, const http_stream_observer& observer,
                                                       http_stream_handle* handle = nullptr);
@@ -531,6 +592,7 @@ public:
 
     /**
      * @brief 关闭连接
+     * @throws value_exception 在 HTTP/2 响应回调内调用时抛出
      */
     void close();
 

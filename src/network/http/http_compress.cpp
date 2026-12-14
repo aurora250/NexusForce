@@ -1,5 +1,8 @@
 #include <NeForce/network/http/http_compress.hpp>
 #ifdef NEFORCE_SUPPORT_ZLIB
+#    ifdef NEFORCE_SUPPORT_BROTLI
+#        include <brotli/encode.h>
+#    endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -17,6 +20,11 @@ namespace {
             "application/x-rar-compressed",
             "application/x-tar",
             "application/x-bzip2",
+            "application/x-zstd",
+            "application/zstd",
+            "application/br",
+            "application/x-brotli",
+            "font/woff2",
             "application/octet-stream",
     };
 
@@ -65,20 +73,20 @@ namespace {
         return 1.0;
     }
 
-    encoding_choice select_encoding(const string_view accept_encoding) {
-        encoding_choice choice;
-        if (accept_encoding.empty()) {
-            return choice;
-        }
+    struct encoding_qualities {
+        double br{0.0};
+        double gzip{0.0};
+        double deflate{0.0};
+        double identity{1.0};
+        double star{-1.0};
+        bool br_explicit{false};
+        bool gzip_explicit{false};
+        bool deflate_explicit{false};
+        bool identity_explicit{false};
+    };
 
-        double q_gzip = 0.0;
-        double q_deflate = 0.0;
-        double q_identity = 1.0;
-        double q_star = -1.0;
-        bool gzip_explicit = false;
-        bool deflate_explicit = false;
-        bool identity_explicit = false;
-
+    encoding_qualities parse_accept_encoding(const string_view accept_encoding) {
+        encoding_qualities qualities;
         size_t pos = 0;
         while (pos <= accept_encoding.size()) {
             size_t comma = accept_encoding.find(',', pos);
@@ -91,50 +99,103 @@ namespace {
                 const size_t semi = item.find(';');
                 const string_view coding = http_trim_ows(semi == string_view::npos ? item : item.head(semi));
                 const double q = semi == string_view::npos ? 1.0 : parse_quality(item.tail(semi + 1));
-                if (http_iequals(coding, "gzip")) {
-                    q_gzip = q;
-                    gzip_explicit = true;
+                if (http_iequals(coding, "br")) {
+                    qualities.br = q;
+                    qualities.br_explicit = true;
+                } else if (http_iequals(coding, "gzip")) {
+                    qualities.gzip = q;
+                    qualities.gzip_explicit = true;
                 } else if (http_iequals(coding, "deflate")) {
-                    q_deflate = q;
-                    deflate_explicit = true;
+                    qualities.deflate = q;
+                    qualities.deflate_explicit = true;
                 } else if (http_iequals(coding, "identity")) {
-                    q_identity = q;
-                    identity_explicit = true;
+                    qualities.identity = q;
+                    qualities.identity_explicit = true;
                 } else if (coding == "*") {
-                    q_star = q;
+                    qualities.star = q;
                 }
             }
             if (comma == accept_encoding.size()) {
                 break;
             }
         }
+        return qualities;
+    }
 
-        if (q_star >= 0.0) {
-            if (!gzip_explicit) {
-                q_gzip = q_star;
-            }
-            if (!deflate_explicit) {
-                q_deflate = q_star;
-            }
-            if (!identity_explicit) {
-                q_identity = q_star;
-            }
-        }
-
-        // RFC 9110 §12.5.3: pick the most preferred acceptable coding.
-        if (q_gzip > 0.0 && q_gzip >= q_deflate) {
-            choice.coding = "gzip";
+    encoding_choice select_encoding(const string_view accept_encoding) {
+        encoding_choice choice;
+        if (accept_encoding.empty()) {
             return choice;
         }
-        if (q_deflate > 0.0) {
-            choice.coding = "deflate";
+
+        encoding_qualities qualities = parse_accept_encoding(accept_encoding);
+        if (qualities.star >= 0.0) {
+            if (!qualities.br_explicit) {
+                qualities.br = qualities.star;
+            }
+            if (!qualities.gzip_explicit) {
+                qualities.gzip = qualities.star;
+            }
+            if (!qualities.deflate_explicit) {
+                qualities.deflate = qualities.star;
+            }
+            if (!qualities.identity_explicit) {
+                qualities.identity = qualities.star;
+            }
+        }
+
+        // Supported codings only. When Brotli is not compiled in,
+        // "br" is ignored and negotiation falls back to gzip / deflate / identity.
+        double best_q = 0.0;
+        const char* best = nullptr;
+#    ifdef NEFORCE_SUPPORT_BROTLI
+        if (qualities.br > best_q) {
+            best_q = qualities.br;
+            best = "br";
+        }
+#    endif
+        if (qualities.gzip > best_q) {
+            best_q = qualities.gzip;
+            best = "gzip";
+        }
+        if (qualities.deflate > best_q) {
+            best_q = qualities.deflate;
+            best = "deflate";
+        }
+
+        // RFC 9110 §12.5.3: equal q values prefer br > gzip > deflate;
+        // strictly greater q values always win.
+        if (best != nullptr) {
+            choice.coding = best;
             return choice;
         }
-        if (q_identity <= 0.0) {
+        if (qualities.identity <= 0.0) {
             choice.acceptable = false;
         }
         return choice;
     }
+
+#    ifdef NEFORCE_SUPPORT_BROTLI
+    bool brotli_compress(const string_view input, const int quality, byte_vector& output) {
+        const size_t bound = ::BrotliEncoderMaxCompressedSize(input.size());
+        if (bound == 0) {
+            return false;
+        }
+        output.resize(bound);
+        size_t encoded_size = bound;
+        const int clamped_quality = quality < BROTLI_MIN_QUALITY
+                                            ? BROTLI_MIN_QUALITY
+                                            : (quality > BROTLI_MAX_QUALITY ? BROTLI_MAX_QUALITY : quality);
+        if (::BrotliEncoderCompress(clamped_quality, BROTLI_DEFAULT_WINDOW, ::BROTLI_MODE_GENERIC, input.size(),
+                                    reinterpret_cast<const uint8_t*>(input.data()), &encoded_size,
+                                    output.data()) == BROTLI_FALSE) {
+            output.clear();
+            return false;
+        }
+        output.resize(encoded_size);
+        return true;
+    }
+#    endif
 } // namespace
 
 
@@ -157,7 +218,7 @@ void compress_filter::post_filter(http_request& request, http_response& response
         return;
     }
 
-    if (response.body.size() < min_size.bytes()) {
+    if (response.body.size() < min_size.bytes() || response.body.empty()) {
         return;
     }
 
@@ -181,12 +242,24 @@ void compress_filter::post_filter(http_request& request, http_response& response
     }
 
     try {
-        // RFC 9110 §8.4.1.2: the "deflate" coding is zlib-wrapped (RFC 1950).
-        const auto format = (encoding.coding == "gzip") ? compress_format::gzip : compress_format::zlib;
-        zlib_compressor::stream_compressor compressor(compress_level::default_level,
-                                                      compress_strategy::default_strategy, format);
-        const byte_vector compressed = compressor.compress(response.body.view(), true);
-        response.body = string(reinterpret_cast<const char*>(compressed.data()), compressed.size());
+        if (encoding.coding == "br") {
+#    ifdef NEFORCE_SUPPORT_BROTLI
+            byte_vector compressed;
+            if (!brotli_compress(response.body.view(), brotli_quality, compressed)) {
+                return;
+            }
+            response.body = string(reinterpret_cast<const char*>(compressed.data()), compressed.size());
+#    else
+            return;
+#    endif
+        } else {
+            // RFC 9110 §8.4.1.2: the "deflate" coding is zlib-wrapped (RFC 1950).
+            const auto format = (encoding.coding == "gzip") ? compress_format::gzip : compress_format::zlib;
+            zlib_compressor::stream_compressor compressor(compress_level::default_level,
+                                                          compress_strategy::default_strategy, format);
+            const byte_vector compressed = compressor.compress(response.body.view(), true);
+            response.body = string(reinterpret_cast<const char*>(compressed.data()), compressed.size());
+        }
         response.set_header(http_key::Content_Encoding(), encoding.coding);
 
         if (response.chunked_encoding) {

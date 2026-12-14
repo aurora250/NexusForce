@@ -6,7 +6,6 @@
  * @brief CSRF防护过滤器（Double-Submit Cookie模式）
  */
 
-#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/network/http/filter/http_filter.hpp"
 #include "NeForce/network/http/http_session.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -59,8 +58,6 @@ public:
     string rotate_token(http_session& session);
 
     NEFORCE_NODISCARD string name() const override { return "csrf_filter"; }
-
-    // TODO: Synchronizer Token pattern — server-side token storage (in addition to Double-Submit Cookie) for stricter CSRF enforcement
 };
 
 /** @} */ // HTTPFilter

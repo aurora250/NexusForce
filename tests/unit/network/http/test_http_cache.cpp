@@ -1,4 +1,5 @@
 #include <NeForce/network/http/http_cache.hpp>
+#include <NeForce/network/http/filter/redis_cache.hpp>
 #include <helper/http_cache_helpers.hpp>
 #include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
@@ -6,6 +7,54 @@ using namespace neforce;
 using namespace neforce::http;
 using neforce::test::make_request;
 using neforce::test::store_cached;
+
+namespace {
+    class fake_cache_transport final : public redis_transport {
+    public:
+        explicit fake_cache_transport(redis_endpoint endpoint) :
+        endpoint_(move(endpoint)) {}
+
+        NEFORCE_NODISCARD const redis_endpoint& endpoint() const noexcept override { return endpoint_; }
+        bool connect(string& /*error*/) override {
+            connected_ = true;
+            return true;
+        }
+        void disconnect() noexcept override { connected_ = false; }
+        NEFORCE_NODISCARD bool connected() const noexcept override { return connected_; }
+        redis_reply execute(const vector<string>& args) override {
+            commands.push_back(args);
+            if (failures_remaining > 0) {
+                --failures_remaining;
+                return redis_reply::make_transport_failure("simulated transport failure");
+            }
+            return handler ? handler(args) : redis_reply{};
+        }
+
+        function<redis_reply(const vector<string>&)> handler;
+        vector<vector<string>> commands;
+        int failures_remaining = 0;
+
+    private:
+        redis_endpoint endpoint_;
+        bool connected_ = false;
+    };
+
+    response_cache::cached_response sample_cached_response() {
+        response_cache::cached_response cached;
+        cached.status = http_status::ok;
+        cached.status_message = "OK";
+        cached.headers["Content-Type"] = "text/plain";
+        cached.headers["X-Empty"] = "";
+        cached.body = string("a\0b\n&|\"c", 8);
+        cached.etag = response_cache::generate_etag(cached.body.view());
+        cached.cached_at = datetime::now();
+        cached.max_age = seconds{120};
+        cached.vary = "accept-language";
+        cached.must_revalidate = true;
+        return cached;
+    }
+} // namespace
+
 
 class ResponseCacheTest : public ::testing::Test {
 protected:
@@ -338,4 +387,353 @@ TEST(CacheStandards, SMaxAgeIsHonouredForSharedCache) {
     http_response hit;
     EXPECT_FALSE(filter.pre_filter(repeated, hit));
     EXPECT_EQ(hit.body, "shared");
+}
+
+TEST(CacheStats, CountsHitsMissesAndTracksEntriesBytes) {
+    response_cache cache;
+    http_response response;
+    response.body = "payload";
+
+    cache.put("GET:/one", response, 60_s);
+    EXPECT_EQ(cache.stats().entries, 1u);
+    EXPECT_EQ(cache.stats().bytes, response.body.size());
+
+    EXPECT_TRUE(cache.get("GET:/one").has_value());
+    EXPECT_FALSE(cache.get("GET:/missing").has_value());
+
+    const auto snapshot = cache.stats();
+    EXPECT_EQ(snapshot.hits, 1u);
+    EXPECT_EQ(snapshot.misses, 1u);
+    EXPECT_EQ(snapshot.variant_hits, 0u);
+    EXPECT_EQ(snapshot.entries, 1u);
+    EXPECT_EQ(snapshot.bytes, response.body.size());
+}
+
+TEST(CacheStats, CountsVariantHits) {
+    response_cache cache;
+    http_response origin;
+    origin.status = http_status::ok;
+    origin.body = "localized";
+    origin.set_header("Vary", "Accept-Language");
+
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/localized";
+    request.set_header("Accept-Language", "en");
+    cache.put_variant("GET:/localized", request, origin, 60_s);
+
+    ASSERT_TRUE(cache.get_variant("GET:/localized", request).has_value());
+    const auto snapshot = cache.stats();
+    EXPECT_EQ(snapshot.hits, 1u);
+    EXPECT_EQ(snapshot.variant_hits, 1u);
+    EXPECT_EQ(snapshot.misses, 0u);
+}
+
+TEST(CacheStats, CountsEvictions) {
+    response_cache cache;
+    cache.max_entries = 1;
+    http_response response;
+    response.body = "x";
+
+    cache.put("k1", response, 60_s);
+    cache.put("k2", response, 60_s);
+
+    const auto snapshot = cache.stats();
+    EXPECT_EQ(snapshot.evictions, 1u);
+    EXPECT_EQ(snapshot.entries, 1u);
+    EXPECT_EQ(cache.size(), 1u);
+}
+
+TEST(CacheStats, CountsStaleEntriesOnLookupAndCleanup) {
+    response_cache cache;
+    cache.default_max_age = -1_s;
+    http_response response;
+    response.body = "expired";
+
+    cache.put("GET:/stale", response, 0_s);
+    EXPECT_FALSE(cache.get("GET:/stale").has_value());
+    auto snapshot = cache.stats();
+    EXPECT_EQ(snapshot.stale, 1u);
+    EXPECT_EQ(snapshot.misses, 1u);
+    EXPECT_EQ(snapshot.entries, 0u);
+
+    cache.put("GET:/stale2", response, 60_s);
+    cache.cleanup();
+    snapshot = cache.stats();
+    EXPECT_EQ(snapshot.entries, 1u);
+
+    cache.default_max_age = -1_s;
+    cache.put("GET:/stale3", response, 0_s);
+    cache.cleanup();
+    EXPECT_EQ(cache.stats().stale, 2u);
+    EXPECT_EQ(cache.stats().entries, 1u);
+}
+
+TEST(CacheStats, ResetOnlyClearsCounters) {
+    response_cache cache;
+    http_response response;
+    response.body = "data";
+    cache.put("GET:/reset", response, 60_s);
+    ASSERT_TRUE(cache.get("GET:/reset").has_value());
+    ASSERT_FALSE(cache.get("GET:/nope").has_value());
+
+    cache.reset_stats();
+    const auto snapshot = cache.stats();
+    EXPECT_EQ(snapshot.hits, 0u);
+    EXPECT_EQ(snapshot.misses, 0u);
+    EXPECT_EQ(snapshot.variant_hits, 0u);
+    EXPECT_EQ(snapshot.evictions, 0u);
+    EXPECT_EQ(snapshot.stale, 0u);
+    EXPECT_EQ(snapshot.entries, 1u);
+    EXPECT_EQ(snapshot.bytes, response.body.size());
+}
+
+TEST(CacheStats, FilterExposesCacheStatistics) {
+    response_cache cache;
+    cache_filter filter(&cache);
+    cache_filter unbound;
+
+    http_response response;
+    response.status = http_status::ok;
+    response.body = "filtered";
+    response.set_header("Cache-Control", "max-age=60");
+
+    auto request = make_request(http_method::GET(), "/filtered");
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    filter.post_filter(request, response);
+
+    http_response hit;
+    auto repeated = make_request(http_method::GET(), "/filtered");
+    EXPECT_FALSE(filter.pre_filter(repeated, hit));
+    EXPECT_EQ(filter.stats().hits, 1u);
+    EXPECT_EQ(filter.stats().entries, 1u);
+
+    const auto empty = unbound.stats();
+    EXPECT_EQ(empty.hits, 0u);
+    EXPECT_EQ(empty.entries, 0u);
+}
+
+TEST(RedisCacheTest, SerializationRoundTripsAllFields) {
+    const auto cached = sample_cached_response();
+    const string payload = redis_cache_store::serialize_response(cached);
+    const auto restored = redis_cache_store::deserialize_response(payload.view());
+    ASSERT_TRUE(restored.has_value());
+    EXPECT_EQ(static_cast<uint16_t>(restored->status), 200u);
+    EXPECT_EQ(restored->status_message, "OK");
+    EXPECT_EQ(restored->body, cached.body);
+    EXPECT_EQ(restored->etag, cached.etag);
+    EXPECT_EQ(restored->max_age.count(), 120);
+    EXPECT_EQ(restored->vary, "accept-language");
+    EXPECT_TRUE(restored->must_revalidate);
+    ASSERT_EQ(restored->headers.size(), 2u);
+    const auto content_type = restored->headers.find("Content-Type");
+    ASSERT_TRUE(content_type != restored->headers.end());
+    EXPECT_EQ(content_type->second, "text/plain");
+
+    EXPECT_FALSE(redis_cache_store::deserialize_response("garbage").has_value());
+    EXPECT_FALSE(redis_cache_store::deserialize_response(payload.view().head(payload.size() - 3)).has_value());
+}
+
+TEST(RedisCacheTest, GetHitMissAndErrorStats) {
+    auto transport = make_shared<fake_cache_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    redis_cache_store store(transport);
+    const auto cached = sample_cached_response();
+    const string payload = redis_cache_store::serialize_response(cached);
+    transport->handler = [payload](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "GET" && args[1] == "httpcache:GET:/hit") {
+            return redis_reply::make_string(payload);
+        }
+        return {};
+    };
+
+    const auto hit = store.get("GET:/hit");
+    ASSERT_TRUE(hit.has_value());
+    EXPECT_EQ(hit->body, cached.body);
+    EXPECT_EQ(store.stats().hits, 1u);
+
+    EXPECT_FALSE(store.get("GET:/missing").has_value());
+    EXPECT_EQ(store.stats().misses, 1u);
+
+    transport->failures_remaining = 1;
+    EXPECT_FALSE(store.get("GET:/error").has_value());
+    EXPECT_EQ(store.stats().errors, 1u);
+}
+
+TEST(RedisCacheTest, TransportExceptionIsCountedAndSwallowed) {
+    auto transport = make_shared<fake_cache_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->handler = [](const vector<string>&) -> redis_reply {
+        NEFORCE_THROW_EXCEPTION(value_exception("transport boom"));
+    };
+    redis_cache_store store(transport);
+    EXPECT_FALSE(store.get("GET:/throw").has_value());
+    EXPECT_EQ(store.stats().errors, 1u);
+    EXPECT_FALSE(store.put("GET:/throw", sample_cached_response(), seconds{10}));
+    EXPECT_EQ(store.stats().errors, 2u);
+}
+
+TEST(RedisCacheTest, PutUsesPrefixAndTtl) {
+    auto transport = make_shared<fake_cache_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->handler = [](const vector<string>&) -> redis_reply { return redis_reply::make_status("OK"); };
+    redis_cache_options options;
+    options.key_prefix = "cache:";
+    redis_cache_store store(transport, options);
+
+    const auto cached = sample_cached_response();
+    ASSERT_TRUE(store.put("GET:/put", cached, seconds{45}));
+    ASSERT_EQ(transport->commands.size(), 1u);
+    const auto& args = transport->commands.back();
+    ASSERT_EQ(args.size(), 4u);
+    EXPECT_EQ(args[0], "SETEX");
+    EXPECT_EQ(args[1], "cache:GET:/put");
+    EXPECT_EQ(args[2], "45");
+    EXPECT_EQ(store.stats().writes, 1u);
+}
+
+TEST(RedisCacheTest, FollowsMovedRedirect) {
+    auto registry = make_shared<flat_unordered_map<string, shared_ptr<fake_cache_transport>>>();
+    const redis_endpoint seed_endpoint("127.0.0.1", ports{7000});
+    const redis_endpoint target_endpoint("127.0.0.1", ports{7001});
+    auto seed = make_shared<fake_cache_transport>(seed_endpoint);
+    auto target = make_shared<fake_cache_transport>(target_endpoint);
+    (*registry)["127.0.0.1:7000"] = seed;
+    (*registry)["127.0.0.1:7001"] = target;
+
+    const auto cached = sample_cached_response();
+    const string payload = redis_cache_store::serialize_response(cached);
+    seed->handler = [](const vector<string>&) -> redis_reply {
+        return redis_reply::make_error("MOVED 1234 127.0.0.1:7001");
+    };
+    target->handler = [payload](const vector<string>& args) -> redis_reply {
+        if (!args.empty() && args[0] == "GET") {
+            return redis_reply::make_string(payload);
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_transport_factory factory = [registry](const redis_endpoint& endpoint) -> shared_ptr<redis_transport> {
+        const string key = endpoint.host + ":" + to_string(endpoint.port);
+        const auto it = registry->find(key);
+        return it == registry->end() ? shared_ptr<redis_transport>{} : it->second;
+    };
+    redis_cache_options options;
+    redis_cache_store store(seed, options, factory);
+    ASSERT_TRUE(store.get("GET:/moved").has_value());
+    EXPECT_EQ(store.stats().redirects, 1u);
+    EXPECT_FALSE(target->commands.empty());
+}
+
+TEST(RedisCacheTest, SendsAskingBeforeAskRetry) {
+    auto registry = make_shared<flat_unordered_map<string, shared_ptr<fake_cache_transport>>>();
+    const redis_endpoint seed_endpoint("127.0.0.1", ports{7000});
+    const redis_endpoint target_endpoint("127.0.0.1", ports{7001});
+    auto seed = make_shared<fake_cache_transport>(seed_endpoint);
+    auto target = make_shared<fake_cache_transport>(target_endpoint);
+    (*registry)["127.0.0.1:7000"] = seed;
+    (*registry)["127.0.0.1:7001"] = target;
+
+    const string payload = redis_cache_store::serialize_response(sample_cached_response());
+    seed->handler = [](const vector<string>&) -> redis_reply {
+        return redis_reply::make_error("ASK 1234 127.0.0.1:7001");
+    };
+    target->handler = [payload](const vector<string>& args) -> redis_reply {
+        if (args.size() == 1 && args[0] == "ASKING") {
+            return redis_reply::make_status("OK");
+        }
+        return redis_reply::make_string(payload);
+    };
+
+    redis_transport_factory factory = [registry](const redis_endpoint& endpoint) -> shared_ptr<redis_transport> {
+        const string key = endpoint.host + ":" + to_string(endpoint.port);
+        const auto it = registry->find(key);
+        return it == registry->end() ? shared_ptr<redis_transport>{} : it->second;
+    };
+    redis_cache_store store(seed, {}, factory);
+    ASSERT_TRUE(store.get("GET:/ask").has_value());
+    ASSERT_GE(target->commands.size(), 2u);
+    EXPECT_EQ(target->commands[0][0], "ASKING");
+    EXPECT_EQ(target->commands[1][0], "GET");
+}
+
+TEST(RedisCacheFilterTest, SharedHitAndWriteStats) {
+    auto transport = make_shared<fake_cache_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    string stored;
+    transport->handler = [&stored](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "GET") {
+            return stored.empty() ? redis_reply{} : redis_reply::make_string(stored);
+        }
+        if (args.size() >= 4 && args[0] == "SETEX") {
+            stored = args[3];
+            return redis_reply::make_status("OK");
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_cache_store shared(transport);
+    response_cache local;
+    cache_filter filter(&local);
+    filter.set_shared_cache(&shared);
+
+    auto request = make_request(http_method::GET(), "/shared");
+    http_response origin;
+    origin.status = http_status::ok;
+    origin.body = "shared-body";
+    origin.set_header("Cache-Control", "max-age=60");
+    EXPECT_TRUE(filter.pre_filter(request, origin));
+    filter.post_filter(request, origin);
+    EXPECT_EQ(shared.stats().writes, 1u);
+
+    auto repeated = make_request(http_method::GET(), "/shared");
+    http_response hit;
+    EXPECT_FALSE(filter.pre_filter(repeated, hit));
+    EXPECT_EQ(hit.header("X-Cache"), "HIT-SHARED");
+    EXPECT_EQ(hit.body, "shared-body");
+    EXPECT_EQ(filter.shared_stats().hits, 1u);
+    EXPECT_EQ(filter.shared_stats().writes, 1u);
+}
+
+TEST(RedisCacheFilterTest, SharedErrorFallsThroughToLocal) {
+    auto transport = make_shared<fake_cache_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->failures_remaining = 1;
+    redis_cache_store shared(transport);
+    response_cache local;
+    http_response local_origin;
+    local_origin.status = http_status::ok;
+    local_origin.body = "local-body";
+    local.put(response_cache::build_key(http_method::GET(), "/fallback"), local_origin, seconds{60});
+
+    cache_filter filter(&local);
+    filter.set_shared_cache(&shared);
+    auto request = make_request(http_method::GET(), "/fallback");
+    http_response hit;
+    EXPECT_FALSE(filter.pre_filter(request, hit));
+    EXPECT_EQ(hit.header("X-Cache"), "HIT");
+    EXPECT_EQ(hit.body, "local-body");
+    EXPECT_EQ(filter.shared_stats().errors, 1u);
+    EXPECT_EQ(filter.shared_stats().misses, 0u);
+}
+
+TEST(RedisCacheFilterTest, VaryResponsesStayLocalOnly) {
+    auto transport = make_shared<fake_cache_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (!args.empty() && args[0] == "GET") {
+            return {};
+        }
+        return redis_reply::make_status("OK");
+    };
+    redis_cache_store shared(transport);
+    response_cache local;
+    cache_filter filter(&local);
+    filter.set_shared_cache(&shared);
+
+    auto request = make_request(http_method::GET(), "/vary-shared");
+    request.set_header("Accept-Language", "en");
+    http_response origin;
+    origin.status = http_status::ok;
+    origin.body = "english";
+    origin.set_header("Cache-Control", "max-age=60");
+    origin.set_header("Vary", "Accept-Language");
+    EXPECT_TRUE(filter.pre_filter(request, origin));
+    filter.post_filter(request, origin);
+    EXPECT_EQ(shared.stats().writes, 0u);
+    EXPECT_EQ(local.size(), 1u);
 }

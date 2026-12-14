@@ -1,8 +1,9 @@
+#include "../../../../../src/network/http/websocket/websocket_internal.hpp"
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace http;
 using neforce::test::read_request_head;

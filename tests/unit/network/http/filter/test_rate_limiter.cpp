@@ -1,9 +1,40 @@
 #include <NeForce/network/http/filter/rate_limiter.hpp>
+#include <NeForce/network/http/filter/redis_rate_limiter.hpp>
 #include <gtest/gtest.h>
 #include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
 using neforce::test::make_request;
+
+namespace {
+    class scripted_rate_transport final : public redis_transport {
+    public:
+        explicit scripted_rate_transport(redis_endpoint endpoint) :
+        endpoint_(move(endpoint)) {}
+
+        NEFORCE_NODISCARD const redis_endpoint& endpoint() const noexcept override { return endpoint_; }
+        bool connect(string& /*error*/) override {
+            connected_ = true;
+            return true;
+        }
+        void disconnect() noexcept override { connected_ = false; }
+        NEFORCE_NODISCARD bool connected() const noexcept override { return connected_; }
+        redis_reply execute(const vector<string>& args) override {
+            last_args = args;
+            return reply;
+        }
+
+        redis_reply reply;
+
+    private:
+        redis_endpoint endpoint_;
+        bool connected_ = false;
+
+    public:
+        vector<string> last_args;
+    };
+} // namespace
+
 
 class TokenBucketTest : public ::testing::Test {
 protected:
@@ -33,7 +64,7 @@ TEST_F(TokenBucketTest, TryConsumeFailsWhenBelowThreshold) {
 
 TEST_F(TokenBucketTest, RefillAddsTokensOverTime) {
     token_bucket bucket(10.0, 1.0);
-    bucket.last_refill_ms = 1000000;
+    bucket.last_refill = 1000000;
     uint64_t now = 1000000;
 
     EXPECT_TRUE(bucket.try_consume(now));
@@ -279,7 +310,7 @@ TEST(RateLimitStandards, RetryAfterFollowsTokenRate) {
 
 TEST(RateLimitStandards, HighRateRetryAfterIsOneSecond) {
     token_bucket bucket(10.0, 1.0);
-    bucket.last_refill_ms = 1000000;
+    bucket.last_refill = 1000000;
     EXPECT_TRUE(bucket.try_consume(1000000));
     uint64_t retry_ms = 0;
     EXPECT_FALSE(bucket.try_consume(1000000, nullptr, &retry_ms));
@@ -304,4 +335,119 @@ TEST(RateLimitStandards, UserKeyHookAndHeaders) {
     http_response second_response;
     EXPECT_FALSE(filter.pre_filter(second, second_response));
     EXPECT_EQ(second_response.header("X-RateLimit-Remaining"), "0");
+}
+
+TEST(RedisRateLimiterTest, BuildsLuaAndEvalArguments) {
+    const string script = redis_rate_limiter_filter::lua_script();
+    EXPECT_TRUE(script.contains("INCR"));
+    EXPECT_TRUE(script.contains("PEXPIRE"));
+    EXPECT_TRUE(script.contains("PTTL"));
+
+    const auto args = redis_rate_limiter_filter::build_eval_args("ratelimit:1.2.3.4", "60000");
+    ASSERT_EQ(args.size(), 5u);
+    EXPECT_EQ(args[0], "EVAL");
+    EXPECT_EQ(args[1], script);
+    EXPECT_EQ(args[2], "1");
+    EXPECT_EQ(args[3], "ratelimit:1.2.3.4");
+    EXPECT_EQ(args[4], "60000");
+}
+
+TEST(RedisRateLimiterTest, BuildsRouteAndUserKeys) {
+    redis_rate_limit_options options;
+    options.per_route = true;
+    options.key_prefix = "rl:";
+    options.user_key_resolver = [](const http_request& request) { return string(request.header("X-User")); };
+    redis_rate_limiter_filter filter(shared_ptr<redis_transport>{}, options);
+
+    auto request = make_request(http_method::GET(), "/api/orders");
+    request.remote_address = "10.0.0.1";
+    request.set_header("X-User", "user-7");
+    EXPECT_EQ(filter.build_key(request), "rl:/api/orders:user:user-7");
+
+    options.per_route = false;
+    options.user_key_resolver = {};
+    redis_rate_limiter_filter ip_filter(shared_ptr<redis_transport>{}, options);
+    EXPECT_EQ(ip_filter.build_key(request), "rl:10.0.0.1");
+
+    request.remote_address.clear();
+    EXPECT_EQ(ip_filter.build_key(request), "rl:unknown");
+}
+
+TEST(RedisRateLimiterTest, AllowsBelowLimitAndEmitsHeaders) {
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->reply = redis_reply::make_array({redis_reply::make_integer(1), redis_reply::make_integer(60000)});
+
+    redis_rate_limit_options options;
+    options.limit = 60;
+    options.window = milliseconds{60000};
+    redis_rate_limiter_filter filter(transport, options);
+
+    auto request = make_request(http_method::GET(), "/api");
+    request.remote_address = "10.0.0.2";
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("X-RateLimit-Limit"), "60");
+    EXPECT_EQ(response.header("X-RateLimit-Remaining"), "59");
+    EXPECT_EQ(response.header("X-RateLimit-Reset"), "60");
+    ASSERT_EQ(transport->last_args.size(), 5u);
+    EXPECT_EQ(transport->last_args[0], "EVAL");
+    EXPECT_EQ(transport->last_args[4], "60000");
+}
+
+TEST(RedisRateLimiterTest, DeniesAboveLimitWithRetryAfter) {
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->reply = redis_reply::make_array({redis_reply::make_integer(61), redis_reply::make_integer(1500)});
+
+    redis_rate_limit_options options;
+    options.limit = 60;
+    redis_rate_limiter_filter filter(transport, options);
+
+    auto request = make_request(http_method::GET(), "/api");
+    request.remote_address = "10.0.0.3";
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 429u);
+    EXPECT_EQ(response.header("Retry-After"), "2");
+    EXPECT_EQ(response.header("X-RateLimit-Remaining"), "0");
+    EXPECT_EQ(filter.fallback_count(), 0u);
+}
+
+TEST(RedisRateLimiterTest, FallsBackWhenRedisFails) {
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->reply = {};
+
+    redis_rate_limit_options options;
+    options.fallback_rate = 0.0001;
+    options.fallback_burst = 1.0;
+    redis_rate_limiter_filter filter(transport, options);
+
+    auto first = make_request(http_method::GET(), "/fallback");
+    first.remote_address = "10.0.0.4";
+    http_response first_response;
+    EXPECT_TRUE(filter.pre_filter(first, first_response));
+    EXPECT_EQ(filter.fallback_count(), 1u);
+    EXPECT_EQ(first_response.header("X-RateLimit-Fallback"), "1");
+
+    auto second = make_request(http_method::GET(), "/fallback");
+    second.remote_address = "10.0.0.4";
+    http_response second_response;
+    EXPECT_FALSE(filter.pre_filter(second, second_response));
+    EXPECT_EQ(filter.fallback_count(), 2u);
+    EXPECT_EQ(static_cast<uint16_t>(second_response.status), 429u);
+}
+
+TEST(RedisRateLimiterTest, FallsBackOnMalformedReply) {
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->reply = redis_reply::make_integer(5);
+
+    redis_rate_limit_options options;
+    options.fallback_rate = 100.0;
+    options.fallback_burst = 100.0;
+    redis_rate_limiter_filter filter(transport, options);
+
+    auto request = make_request(http_method::GET(), "/malformed");
+    request.remote_address = "10.0.0.5";
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    EXPECT_EQ(filter.fallback_count(), 1u);
 }

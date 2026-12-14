@@ -127,6 +127,17 @@ TEST(CRLTest, VerifiesSupportedSignatureAlgorithms) {
     EXPECT_TRUE(ed->is_revoked("5001"));
 }
 
+TEST(CRLTest, RejectsUndecodableEntryExtension) {
+    const optional<byte_vector> original = fixture_bytes("revocation_idp_indirect.crl");
+    const optional<byte_vector> malformed = fixture_bytes("crl_bad_entry_extension.der");
+    ASSERT_TRUE(original.has_value());
+    ASSERT_TRUE(malformed.has_value());
+    EXPECT_TRUE(crl::parse(original->view()).has_value());
+    // A revoked entry whose certificateIssuer extension cannot be decoded must invalidate the
+    // whole CRL instead of being skipped (RFC 5280 section 5.3 critical-entry gate).
+    EXPECT_FALSE(crl::parse(malformed->view()).has_value());
+}
+
 TEST(CRLTest, RejectsMalformedEncoding) {
     const optional<x509_cert> root = fixture_cert("revocation_root.crt");
     const optional<crl> list = fixture_crl("revocation_root.crl");

@@ -3,6 +3,7 @@
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include "dtls_connection.hpp"
+#include "dtls_io.hpp"
 #include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -20,6 +21,7 @@ namespace {
     using inner::dtls10_version;
     using inner::dtls_datagram_buffer_size;
     using inner::dtls_suites;
+    using inner::ec_point_formats_allow_uncompressed;
     using inner::extension_alpn;
     using inner::extension_ec_point_formats;
     using inner::extension_extended_master_secret;
@@ -36,6 +38,7 @@ namespace {
     using inner::handshake_client_hello;
     using inner::handshake_client_key_exchange;
     using inner::handshake_finished;
+    using inner::handshake_hello_request;
     using inner::handshake_hello_verify_request;
     using inner::handshake_server_hello;
     using inner::handshake_server_hello_done;
@@ -43,6 +46,8 @@ namespace {
     using inner::has_extension;
     using inner::hash_for_suite;
     using inner::is_dtls_suite;
+    using inner::is_transient_datagram_error;
+    using inner::last_datagram_error;
     using inner::make_certificate12;
     using inner::make_extension;
     using inner::preferred_tls12_signature_code;
@@ -252,61 +257,61 @@ shared_ptr<tls_session> ssl_context::dtls_connection::session() const { return s
 
 void ssl_context::dtls_connection::poll_session_tickets() {}
 
-bool ssl_context::dtls_connection::send_datagram(const byte_vector& datagram) {
+bool ssl_context::dtls_connection::send_datagram(const byte_vector& datagram, const bool transient_ok) {
     if (datagram.empty()) {
         return fail("empty DTLS datagram");
     }
     const int sent = ::send(fd_, reinterpret_cast<const char*>(datagram.data()), static_cast<int>(datagram.size()), 0);
     if (sent < 0) {
+        if (transient_ok && is_transient_datagram_error(last_datagram_error())) {
+            // The datagram is lost; DTLS retransmission is responsible for recovery.
+            return true;
+        }
         return fail("send failed");
     }
     return true;
 }
 
 int ssl_context::dtls_connection::wait_datagram(byte_vector& datagram, const unsigned int timeout_ms) {
-    ::fd_set read_set;
-    FD_ZERO(&read_set);
-    FD_SET(fd_, &read_set);
-    ::timeval timeout{};
-    timeout.tv_sec = static_cast<long>(timeout_ms / 1000);
-    timeout.tv_usec = static_cast<long>((timeout_ms % 1000) * 1000);
-    const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
-    if (ready == 0) {
-        return 0;
-    }
-    if (ready < 0) {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        if (::WSAGetLastError() == WSAEINTR) {
+    const int64_t deadline = steady_milliseconds() + static_cast<int64_t>(timeout_ms);
+    while (true) {
+        const int64_t remaining = deadline - steady_milliseconds();
+        if (remaining <= 0) {
             return 0;
         }
-#else
-        if (errno == EINTR) {
+        ::fd_set read_set;
+        FD_ZERO(&read_set);
+        FD_SET(fd_, &read_set);
+        ::timeval timeout{};
+        timeout.tv_sec = static_cast<long>(remaining / 1000);
+        timeout.tv_usec = static_cast<long>((remaining % 1000) * 1000);
+        const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
+        if (ready == 0) {
             return 0;
         }
-#endif
-        (void) fail("select failed");
-        return -1;
-    }
-    byte_t buffer[dtls_datagram_buffer_size];
-    const int received = ::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0);
-    if (received < 0) {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        if (::WSAGetLastError() == WSAEWOULDBLOCK) {
-            return 0;
+        if (ready < 0) {
+            if (is_transient_datagram_error(last_datagram_error())) {
+                continue;
+            }
+            (void) fail("select failed");
+            return -1;
         }
-#else
-        if (errno == EAGAIN || errno == EWOULDBLOCK) {
-            return 0;
+        byte_t buffer[dtls_datagram_buffer_size];
+        const int received = ::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0);
+        if (received < 0) {
+            if (is_transient_datagram_error(last_datagram_error())) {
+                // A stray ICMP error (e.g. ECONNREFUSED) must not tear the handshake down.
+                continue;
+            }
+            (void) fail("recv failed");
+            return -1;
         }
-#endif
-        (void) fail("recv failed");
-        return -1;
+        if (received == 0) {
+            continue;
+        }
+        datagram.assign(buffer, buffer + received);
+        return 1;
     }
-    if (received == 0) {
-        return 0;
-    }
-    datagram.assign(buffer, buffer + received);
-    return 1;
 }
 
 bool ssl_context::dtls_connection::send_alert(const uint8_t level, const uint8_t description) noexcept {
@@ -383,7 +388,7 @@ bool ssl_context::dtls_connection::resend_flight() {
             return fail("DTLS write keys are not ready");
         }
         const byte_vector sealed = layer.seal(record.type, record.payload.view());
-        if (sealed.empty() || !send_datagram(sealed)) {
+        if (sealed.empty() || !send_datagram(sealed, true)) {
             return fail("failed to retransmit DTLS flight");
         }
     }
@@ -428,6 +433,19 @@ bool ssl_context::dtls_connection::respond_to_duplicate() {
 }
 
 void ssl_context::dtls_connection::cancel_flight() noexcept { flight_active_ = false; }
+
+void ssl_context::dtls_connection::rearm_flight() noexcept {
+    if (flight_.empty() || !flight_timed_) {
+        return;
+    }
+    const int64_t now = steady_milliseconds();
+    flight_active_ = true;
+    awaiting_response_ = true;
+    if (flight_deadline_ms_ <= now) {
+        last_resend_ms_ = now;
+        flight_deadline_ms_ = now + static_cast<int64_t>(retransmit_initial_ms_);
+    }
+}
 
 byte_vector ssl_context::dtls_connection::transcript_hash() const {
     return tls_hash_digest(suite_hash(), transcript_.view());
@@ -931,6 +949,11 @@ bool ssl_context::dtls_connection::parse_server_hello(const const_byte_view body
                 break;
             }
             case extension_ec_point_formats:
+                if (!ec_point_formats_allow_uncompressed(value)) {
+                    (void) send_alert(2, static_cast<uint8_t>(tls_alert::illegal_parameter));
+                    return fail("server ec_point_formats does not include uncompressed");
+                }
+                break;
             case extension_renegotiation_info:
             case extension_session_ticket:
                 break;
@@ -1039,6 +1062,12 @@ bool ssl_context::dtls_connection::handshake_client() {
         if (!receive_handshake(type, sequence, body)) {
             return false;
         }
+        if (type == handshake_hello_request) {
+            // RFC 6347 4.2.2: HelloRequest is order independent while a handshake is running.
+            // Keep the pending flight armed so a lost server flight is still retransmitted.
+            rearm_flight();
+            continue;
+        }
         if (type == handshake_hello_verify_request) {
             ++verify_requests;
             if (verify_requests > 4) {
@@ -1112,6 +1141,8 @@ bool ssl_context::dtls_connection::handshake_client() {
         } else if (type == handshake_server_hello_done) {
             append_received(type, sequence, body.view());
             break;
+        } else if (type == handshake_hello_request) {
+            continue;
         } else {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
             return fail("unexpected DTLS handshake message");
@@ -1238,6 +1269,11 @@ bool ssl_context::dtls_connection::handshake_client() {
     }
     if (!receive_handshake(type, sequence, body)) {
         return false;
+    }
+    while (type == handshake_hello_request) {
+        if (!receive_handshake(type, sequence, body)) {
+            return false;
+        }
     }
     if (type != handshake_finished) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));

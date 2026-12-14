@@ -3,24 +3,13 @@
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/file/json/json_builder.hpp>
 #include <NeForce/network/http/filter/health_check.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
-    int64_t current_time_ms() { return static_cast<int64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
-
-    string json_escape(const string_view input) {
-        string escaped;
-        escaped.reserve(input.size());
-        for (const char c: input) {
-            if (c == '"' || c == '\\') {
-                escaped += '\\';
-            }
-            escaped += c;
-        }
-        return escaped;
-    }
+    int64_t current_time_ms() { return steady_clock::now().since_epoch().count() / 1'000'000; }
 } // namespace
 
 
@@ -116,27 +105,19 @@ pair<string, bool> health_check_filter::build_health_json(const vector<pair<stri
     const int64_t now_ms = current_time_ms();
     const int64_t uptime_s = (now_ms - start_time_ms_.load()) / 1000;
 
-    // TODO: using json_builder instead
-    string json = R"({"status":")";
-    json += all_ok ? "ok" : "unhealthy";
-    json += R"(","uptime":)";
-    json += to_string(uptime_s);
-
+    json_builder builder;
+    builder.begin_object();
+    builder.key("status").value(all_ok ? "ok" : "unhealthy");
+    builder.key("uptime").value(static_cast<int64_t>(uptime_s));
     if (!results.empty()) {
-        json += R"(,"checks":{)";
-        bool first = true;
+        builder.key("checks").begin_object();
         for (const auto& result: results) {
-            if (!first) {
-                json += ",";
-            }
-            first = false;
-            json += "\"" + json_escape(result.first.view()) + "\":\"" + (result.second ? "ok" : "fail") + "\"";
+            builder.key(result.first).value(result.second ? "ok" : "fail");
         }
-        json += "}";
+        builder.end_object();
     }
-
-    json += "}";
-    return {json, all_ok};
+    builder.end_object();
+    return {builder.build()->to_string(), all_ok};
 }
 
 bool health_check_filter::pre_filter(http_request& request, http_response& response) {

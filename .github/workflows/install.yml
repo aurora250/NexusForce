@@ -363,11 +363,13 @@ jobs:
               configure_args=()
               build_args=(--config "$config")
               exe="$build_dir/bin/$config/install_consumer.exe"
+              http_exe="$build_dir/bin/$config/install_http_static.exe"
             else
               generator=(-G Ninja)
               configure_args=(-DCMAKE_BUILD_TYPE="$config" -DCMAKE_CXX_COMPILER=clang++)
               build_args=()
               exe="$build_dir/bin/$config/install_consumer"
+              http_exe="$build_dir/bin/$config/install_http_static"
             fi
 
             cmake -S "$NF_CONSUMER" -B "$build_dir" \
@@ -387,6 +389,8 @@ jobs:
 
             echo "running $exe"
             "$exe"
+            echo "running $http_exe"
+            "$http_exe"
           done
 
       # nexusforce_sanitizer_options() is a no-op unless the consumer enables sanitizers, and the

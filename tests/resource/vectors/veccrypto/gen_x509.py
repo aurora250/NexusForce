@@ -335,7 +335,7 @@ def chain_rows():
     add('ip_v4', 'root_rsa', 'inter_a', 'leaf_ip', '192.0.2.1', 8, 'any', '', '', 'best', 0)
     add('ip_v6', 'root_rsa', 'inter_a', 'leaf_ip', '2001:db8::1', 8, 'any', '', '', 'best', 0)
     add('ip_wrong', 'root_rsa', 'inter_a', 'leaf_ip', '192.0.2.2', 8, 'any', '', '', 'best', 6)
-    add('cn_fallback', 'root_rsa', 'inter_a', 'leaf_cn_only', 'leaf_cn_only', 8, 'any', '', '', 'best', 0)
+    add('cn_only_rejected', 'root_rsa', 'inter_a', 'leaf_cn_only', 'leaf_cn_only', 8, 'any', '', '', 'best', 6)
     add('email_no_hostname', 'root_rsa', 'inter_a', 'leaf_email', '', 8, 'any', '', '', 'best', 0)
     add('uri_no_hostname', 'root_rsa', 'inter_a', 'leaf_uri', '', 8, 'any', '', '', 'best', 0)
     add('expired_leaf', 'root_rsa', 'inter_a', 'leaf_expired', '', 8, 'any', '', '', 'best', 1)

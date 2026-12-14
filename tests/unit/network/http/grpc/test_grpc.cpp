@@ -1,6 +1,8 @@
 #include "../../../../helper/http_helpers.hpp"
+#include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/http/grpc/grpc.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
+#include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -8,6 +10,7 @@ using neforce::test::decoded_frame;
 using neforce::test::handshake;
 using neforce::test::make_data_frame;
 using neforce::test::make_headers_frame;
+using neforce::test::resolve_test_certificate;
 using neforce::test::split_frames;
 
 namespace {
@@ -126,6 +129,125 @@ namespace {
         }
         return data;
     }
+
+    struct grpc_test_server_options {
+        grpc_compression request_compression{grpc_compression::identity};
+        grpc_compression response_compression{grpc_compression::identity};
+        byte_size initial_window_size{http2_default_initial_window_size};
+        grpc_status finish_status{grpc_status::ok};
+        string finish_message;
+        int reset_after_messages{0};
+        milliseconds response_delay{0};
+        string response_prefix{"aggregate"};
+    };
+
+    class grpc_test_tls_server {
+    public:
+        grpc_test_tls_server(const path& cert, const path& key, grpc_test_server_options options) :
+        options_(move(options)) {
+            ssl_context ctx(ssl_method::tls_server);
+            if (!ctx.load_certificate(cert, key)) {
+                NEFORCE_THROW_EXCEPTION(http_exception("failed to load gRPC test certificate"));
+            }
+            ctx.set_alpn_protos({"h2"});
+            acceptor_.set_ssl_context(move(ctx));
+            acceptor_.open(ip_address::loopback());
+            const auto bound = acceptor_.local_endpoint();
+            if (bound.has_value()) {
+                port_ = bound->port();
+            }
+            worker_ = thread([this] { run(); });
+        }
+
+        ~grpc_test_tls_server() { join(); }
+
+        NEFORCE_NODISCARD ports port() const noexcept { return port_; }
+
+        void join() {
+            if (worker_.joinable()) {
+                worker_.join();
+            }
+        }
+
+        NEFORCE_NODISCARD const vector<string>& received() const noexcept { return received_; }
+
+        NEFORCE_NODISCARD size_t max_data_frame_size() const noexcept { return max_data_frame_size_; }
+
+        NEFORCE_NODISCARD const string& error() const noexcept { return error_; }
+
+    private:
+        void run() {
+            try {
+                ssl_socket socket = acceptor_.accept_ssl();
+                socket.set_receive_timeout(milliseconds(8000));
+
+                reactor ctx;
+                http2_connection connection(ctx);
+                connection.local_settings().set(http2_settings_id::initial_window_size,
+                                                static_cast<uint32_t>(options_.initial_window_size.bytes()));
+                connection.set_output_sink([&socket](const byte_t* data, size_t len) {
+                    if (data != nullptr && len > 0) {
+                        socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(data), len));
+                    }
+                });
+                connection.start();
+
+                grpc_client_stream_session session(connection, 1u,
+                                                   string(grpc_handler::compression_name(options_.request_compression)),
+                                                   options_.response_compression);
+                session.set_message_handler([this, &connection](const grpc_message& message, bool) {
+                    received_.push_back(message_text(message));
+                    if (options_.reset_after_messages > 0 &&
+                        received_.size() == static_cast<size_t>(options_.reset_after_messages)) {
+                        connection.send_rst_stream(1u, http2_error::cancel);
+                    }
+                });
+                session.set_finish_status(options_.finish_status, options_.finish_message);
+                if (options_.finish_status == grpc_status::ok) {
+                    session.set_response_provider([this] {
+                        return make_message(options_.response_prefix + "-" +
+                                            to_string(static_cast<uint32_t>(received_.size())));
+                    });
+                }
+                connection.set_data_handler(
+                        [this, &session](uint32_t stream_id, const byte_t* data, size_t len, bool end_stream) {
+                            if (stream_id != 1u) {
+                                return;
+                            }
+                            if (len > max_data_frame_size_) {
+                                max_data_frame_size_ = len;
+                            }
+                            if (end_stream && options_.response_delay > milliseconds(0)) {
+                                this_thread::sleep_for_ms(static_cast<uint32_t>(options_.response_delay.count()));
+                            }
+                            static_cast<void>(session.process(data, len, end_stream));
+                        },
+                        false);
+
+                char buffer[16384];
+                for (;;) {
+                    const ssize_t received = socket.receive(buffer, sizeof(buffer));
+                    if (received <= 0) {
+                        break;
+                    }
+                    connection.process_input(reinterpret_cast<const byte_t*>(buffer), static_cast<size_t>(received));
+                }
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (const exception& e) {
+                error_ = e.what();
+            } catch (...) {
+                error_ = "unknown error";
+            }
+        }
+
+        ssl_acceptor acceptor_;
+        ports port_{0u};
+        grpc_test_server_options options_;
+        thread worker_;
+        vector<string> received_;
+        size_t max_data_frame_size_{0};
+        string error_;
+    };
 } // namespace
 
 
@@ -1216,4 +1338,361 @@ TEST_F(GrpcTest, SendErrorSetsTrailers) {
     EXPECT_EQ(res.status, http_status::ok);
     EXPECT_EQ(res.trailers["grpc-status"], "5");
     EXPECT_EQ(res.trailers["grpc-message"], "Resource missing");
+}
+
+TEST(GrpcClientStreamServerTest, SessionDecodesIncrementalMessagesAndRespondsOnce) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed_grpc_headers(1);
+    static_cast<void>(harness.take_frames());
+
+    grpc_client_stream_session session(*harness.conn, 1u);
+    vector<string> received;
+    bool last_seen = false;
+    session.set_message_handler([&received, &last_seen](const grpc_message& message, bool end_stream) {
+        received.push_back(message_text(message));
+        last_seen = last_seen || end_stream;
+    });
+    session.set_response(make_message("total"));
+
+    byte_vector combined = grpc_framer::encode(make_message("one"));
+    const byte_vector second = grpc_framer::encode(make_message("two"));
+    const byte_vector third = grpc_framer::encode(make_message("three"));
+    combined.insert(combined.end(), second.begin(), second.end());
+    combined.insert(combined.end(), third.begin(), third.end());
+    const size_t split = combined.size() / 3;
+
+    ASSERT_TRUE(session.process(combined.data(), split, false));
+    ASSERT_TRUE(session.process(combined.data() + split, combined.size() - split, true));
+    EXPECT_TRUE(session.finished());
+    EXPECT_EQ(received, (vector<string>{"one", "two", "three"}));
+    EXPECT_TRUE(last_seen);
+
+    const auto frames = harness.take_frames();
+    string data;
+    string status_value;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::data && frame.stream_id == 1u) {
+            data.append(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size());
+        }
+        if (frame.type == http2_frame_type::headers && frame.stream_id == 1u &&
+            (frame.flags & http2_flag::end_stream) != http2_flag::none) {
+            status_value = header_value(decode_header_block(frame.payload), "grpc-status");
+        }
+    }
+    const auto messages = decode_body(data);
+    ASSERT_EQ(messages.size(), 1u);
+    EXPECT_EQ(message_text(messages.front()), "total");
+    EXPECT_EQ(status_value, "0");
+}
+
+TEST(GrpcClientStreamServerTest, SessionGzipRoundTrip) {
+#ifdef NEFORCE_SUPPORT_ZLIB
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed_grpc_headers(1);
+    static_cast<void>(harness.take_frames());
+
+    grpc_client_stream_session session(*harness.conn, 1u, "gzip", grpc_compression::gzip);
+    vector<string> received;
+    session.set_message_handler(
+            [&received](const grpc_message& message, bool) { received.push_back(message_text(message)); });
+    session.set_response(make_message("zipped-reply"));
+
+    const grpc_message compressed =
+            grpc_handler::compress_message(make_message("zipped-request"), grpc_compression::gzip);
+    const byte_vector frame = grpc_framer::encode(compressed);
+    ASSERT_TRUE(session.process(frame.data(), frame.size(), true));
+    EXPECT_EQ(received, (vector<string>{"zipped-request"}));
+
+    const auto frames = harness.take_frames();
+    string data;
+    string encoding;
+    string status_value;
+    for (const auto& item: frames) {
+        if (item.stream_id != 1u) {
+            continue;
+        }
+        if (item.type == http2_frame_type::headers) {
+            const auto fields = decode_header_block(item.payload);
+            if ((item.flags & http2_flag::end_stream) == http2_flag::none) {
+                encoding = header_value(fields, "grpc-encoding");
+            } else {
+                status_value = header_value(fields, "grpc-status");
+            }
+        } else if (item.type == http2_frame_type::data) {
+            data.append(reinterpret_cast<const char*>(item.payload.data()), item.payload.size());
+        }
+    }
+    EXPECT_EQ(encoding, "gzip");
+    EXPECT_EQ(status_value, "0");
+    const auto messages = decode_body(data);
+    ASSERT_EQ(messages.size(), 1u);
+    EXPECT_TRUE(messages.front().compressed);
+    EXPECT_EQ(message_text(grpc_handler::decompress_message(messages.front(), "gzip")), "zipped-reply");
+#endif
+}
+
+TEST(GrpcClientStreamServerTest, SessionReportsNonOkStatus) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed_grpc_headers(1);
+    static_cast<void>(harness.take_frames());
+
+    grpc_client_stream_session session(*harness.conn, 1u);
+    session.set_finish_status(grpc_status::failed_precondition, "not ready");
+    const byte_vector frame = grpc_framer::encode(make_message("one"));
+    ASSERT_TRUE(session.process(frame.data(), frame.size(), true));
+
+    const auto frames = harness.take_frames();
+    string status_value;
+    string message_value;
+    bool has_data = false;
+    for (const auto& item: frames) {
+        if (item.type == http2_frame_type::data) {
+            has_data = true;
+        }
+        if (item.type == http2_frame_type::headers && item.stream_id == 1u &&
+            (item.flags & http2_flag::end_stream) != http2_flag::none) {
+            const auto fields = decode_header_block(item.payload);
+            status_value = header_value(fields, "grpc-status");
+            message_value = header_value(fields, "grpc-message");
+        }
+    }
+    EXPECT_FALSE(has_data);
+    EXPECT_EQ(status_value, "9");
+    EXPECT_EQ(grpc_handler::decode_message(message_value.view()), "not ready");
+}
+
+TEST(GrpcClientStreamServerTest, SessionRejectsTruncatedFrame) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed_grpc_headers(1);
+    static_cast<void>(harness.take_frames());
+
+    grpc_client_stream_session session(*harness.conn, 1u);
+    const byte_vector partial{0x00, 0x00, 0x00, 0x00, 0x10, 'a'};
+    EXPECT_FALSE(session.process(partial.data(), partial.size(), true));
+
+    const auto frames = harness.take_frames();
+    string status_value;
+    for (const auto& item: frames) {
+        if (item.type == http2_frame_type::headers && item.stream_id == 1u &&
+            (item.flags & http2_flag::end_stream) != http2_flag::none) {
+            status_value = header_value(decode_header_block(item.payload), "grpc-status");
+        }
+    }
+    EXPECT_EQ(status_value, "13");
+}
+
+TEST(GrpcClientStreamTest, SendsMultipleMessagesAndReceivesSingleResponse) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+
+    grpc_test_server_options options;
+    grpc_test_tls_server server(cert, key, options);
+    {
+        reactor ioc;
+        http2_client::config config;
+        config.verify_ssl = false;
+        http2_client client(ioc, config);
+
+        grpc_client_stream call(client, "/test.Service/Collect");
+        call.start("127.0.0.1", server.port(), "https", milliseconds(8000));
+        call.send(make_message("one"));
+        call.send(make_message("two"));
+        call.send(make_message("three"));
+        const grpc_message reply = call.finish_and_receive(milliseconds(8000));
+
+        EXPECT_EQ(message_text(reply), "aggregate-3");
+        EXPECT_EQ(call.status(), grpc_status::ok);
+        EXPECT_EQ(call.response().trailer("grpc-status"), "0");
+        EXPECT_EQ(call.response().status, 200u);
+    }
+    server.join();
+
+    EXPECT_EQ(server.error(), "");
+    ASSERT_EQ(server.received().size(), 3u);
+    EXPECT_EQ(server.received()[0], "one");
+    EXPECT_EQ(server.received()[1], "two");
+    EXPECT_EQ(server.received()[2], "three");
+}
+
+TEST(GrpcClientStreamTest, GzipRoundTrip) {
+#ifdef NEFORCE_SUPPORT_ZLIB
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+
+    grpc_test_server_options options;
+    options.request_compression = grpc_compression::gzip;
+    options.response_compression = grpc_compression::gzip;
+    grpc_test_tls_server server(cert, key, options);
+    {
+        reactor ioc;
+        http2_client::config config;
+        config.verify_ssl = false;
+        http2_client client(ioc, config);
+
+        grpc_client_stream call(client, "/test.Service/Collect");
+        call.set_request_compression(grpc_compression::gzip);
+        call.start("127.0.0.1", server.port(), "https", milliseconds(8000));
+        call.send(make_message("zipped-request"));
+        const grpc_message reply = call.finish_and_receive(milliseconds(8000));
+
+        EXPECT_EQ(message_text(reply), "aggregate-1");
+        EXPECT_EQ(call.status(), grpc_status::ok);
+        EXPECT_EQ(call.response().header("grpc-encoding"), "gzip");
+    }
+    server.join();
+
+    EXPECT_EQ(server.error(), "");
+    ASSERT_EQ(server.received().size(), 1u);
+    EXPECT_EQ(server.received()[0], "zipped-request");
+#endif
+}
+
+TEST(GrpcClientStreamTest, ReportsNonOkStatus) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+
+    grpc_test_server_options options;
+    options.finish_status = grpc_status::invalid_argument;
+    options.finish_message = "bad input";
+    grpc_test_tls_server server(cert, key, options);
+    {
+        reactor ioc;
+        http2_client::config config;
+        config.verify_ssl = false;
+        http2_client client(ioc, config);
+
+        grpc_client_stream call(client, "/test.Service/Collect");
+        call.start("127.0.0.1", server.port(), "https", milliseconds(8000));
+        call.send(make_message("one"));
+
+        bool threw = false;
+        try {
+            static_cast<void>(call.finish_and_receive(milliseconds(8000)));
+        } catch (const grpc_exception& e) {
+            threw = true;
+            EXPECT_EQ(e.status, grpc_status::invalid_argument);
+        }
+        EXPECT_TRUE(threw);
+        EXPECT_EQ(call.status(), grpc_status::invalid_argument);
+        EXPECT_EQ(call.status_message(), "bad input");
+    }
+    server.join();
+}
+
+TEST(GrpcClientStreamTest, LargeMessageHonorsFlowControl) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+
+    grpc_test_server_options options;
+    options.initial_window_size = 1_KB;
+    grpc_test_tls_server server(cert, key, options);
+    const string large(64 * 1024, 'x');
+    {
+        reactor ioc;
+        http2_client::config config;
+        config.verify_ssl = false;
+        http2_client client(ioc, config);
+
+        grpc_client_stream call(client, "/test.Service/Collect");
+        call.start("127.0.0.1", server.port(), "https", milliseconds(15000));
+        call.send(make_message(large));
+        const grpc_message reply = call.finish_and_receive(milliseconds(15000));
+
+        EXPECT_EQ(message_text(reply), "aggregate-1");
+        EXPECT_EQ(call.status(), grpc_status::ok);
+    }
+    server.join();
+
+    EXPECT_EQ(server.error(), "");
+    ASSERT_EQ(server.received().size(), 1u);
+    EXPECT_EQ(server.received()[0].size(), large.size());
+    EXPECT_LE(server.max_data_frame_size(), 1024u);
+}
+
+TEST(GrpcClientStreamTest, ResetStreamThrowsUnavailable) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+
+    grpc_test_server_options options;
+    options.reset_after_messages = 1;
+    grpc_test_tls_server server(cert, key, options);
+    {
+        reactor ioc;
+        http2_client::config config;
+        config.verify_ssl = false;
+        http2_client client(ioc, config);
+
+        grpc_client_stream call(client, "/test.Service/Collect");
+        call.start("127.0.0.1", server.port(), "https", milliseconds(8000));
+        bool threw = false;
+        try {
+            call.send(make_message("first"));
+            call.send(make_message("second"));
+            static_cast<void>(call.finish_and_receive(milliseconds(8000)));
+        } catch (const grpc_exception& e) {
+            threw = true;
+            EXPECT_EQ(e.status, grpc_status::unavailable);
+        }
+        EXPECT_TRUE(threw);
+    }
+    server.join();
+}
+
+TEST(GrpcClientStreamTest, ReceiveTimeoutRaisesDeadlineExceeded) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+
+    grpc_test_server_options options;
+    options.response_delay = milliseconds(1500);
+    grpc_test_tls_server server(cert, key, options);
+    {
+        reactor ioc;
+        http2_client::config config;
+        config.verify_ssl = false;
+        http2_client client(ioc, config);
+
+        grpc_client_stream call(client, "/test.Service/Collect");
+        call.start("127.0.0.1", server.port(), "https", milliseconds(8000));
+        call.send(make_message("one"));
+
+        bool threw = false;
+        try {
+            static_cast<void>(call.finish_and_receive(milliseconds(300)));
+        } catch (const grpc_exception& e) {
+            threw = true;
+            EXPECT_EQ(e.status, grpc_status::deadline_exceeded);
+        }
+        EXPECT_TRUE(threw);
+    }
+    server.join();
 }

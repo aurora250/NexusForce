@@ -46,6 +46,25 @@ using http_context = flat_unordered_map<string, any>;
  */
 using http_push_handler = function<bool(string_view path, const flat_unordered_map<string, string>& headers)>;
 
+/**
+ * @typedef http_problem_extensions
+ * @brief RFC 9457 Problem Details 扩展成员集合
+ *
+ * 键为扩展成员名，值为字符串形式的内容。
+ */
+using http_problem_extensions = flat_unordered_map<string, string>;
+
+
+/**
+ * @struct http_problem_field_error
+ * @brief Problem Details `errors` 扩展中的单条字段错误
+ */
+struct NEFORCE_API http_problem_field_error {
+    string field;  ///< 出错字段路径
+    string reason; ///< 失败原因
+    string code;   ///< 错误码，空字符串表示不输出该成员
+};
+
 
 /**
  * @struct sse_event_fields
@@ -478,6 +497,35 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
     void set_content_type(string value);
 
     /**
+     * @brief 将响应设置为 RFC 9457 Problem Details
+     * @param type 问题类型 URI，空字符串按 "about:blank" 输出
+     * @param title 简短标题，空字符串按状态码原因短语输出
+     * @param detail 详细说明，空字符串时不输出 detail 成员
+     * @param instance 问题实例 URI，通常传入请求路径，空字符串时不输出
+     * @param status HTTP 状态码，同时写入响应的状态行
+     * @param extensions 扩展成员集合，与标准成员同名的键会被忽略
+     * @note 设置 Content-Type 为 application/problem+json，并清空已有正文与流式配置
+     */
+    void set_problem_detail(const string& type, const string& title, const string& detail = {},
+                            const string& instance = {}, http_status status = http_status::bad_request,
+                            const http_problem_extensions& extensions = {});
+
+    /**
+     * @brief 将响应设置为带字段错误数组的 RFC 9457 Problem Details
+     * @param type 问题类型 URI，空字符串按 "about:blank" 输出
+     * @param title 简短标题，空字符串按状态码原因短语输出
+     * @param detail 详细说明，空字符串时不输出 detail 成员
+     * @param instance 问题实例 URI，通常传入请求路径
+     * @param status HTTP 状态码，同时写入响应的状态行
+     * @param errors 字段错误列表，序列化为 errors 扩展数组
+     * @param extensions 其他扩展成员集合
+     * @note 每个错误对象输出 field 与 reason 成员，code 非空时追加 code 成员
+     */
+    void set_problem_detail(const string& type, const string& title, const string& detail, const string& instance,
+                            http_status status, const vector<http_problem_field_error>& errors,
+                            const http_problem_extensions& extensions = {});
+
+    /**
      * @brief 序列化为 HTTP 响应字符串
      * @return HTTP 响应字符串
      * @note 流式正文不会在此处执行，只输出响应头与 chunked 结束块
@@ -525,8 +573,6 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
      * @return 已发起推送返回 true
      */
     bool push(string_view path, const flat_unordered_map<string, string>& headers = {});
-
-    // TODO: Problem Details (RFC 9457) — add set_problem_detail(type, title, detail, instance) for standardized error responses
 };
 
 

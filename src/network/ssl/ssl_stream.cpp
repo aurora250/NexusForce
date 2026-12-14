@@ -194,6 +194,28 @@ void ssl_stream::set_sni_hostname(const string& hostname) {
     }
 }
 
+void ssl_stream::set_peer_identity(const string& identity) {
+    if (connection_) {
+        connection_->set_peer_identity(identity);
+    }
+}
+
+void ssl_stream::set_io_deadline(optional<steady_clock::time_point> deadline) {
+    set_io_deadline(move(deadline), nullptr);
+}
+
+void ssl_stream::set_io_deadline(optional<steady_clock::time_point> deadline, const atomic<bool>* running) {
+    if (connection_) {
+        connection_->set_io_deadline(move(deadline), running);
+    }
+}
+
+void ssl_stream::set_server_sni(const sni_manager* manager) {
+    if (connection_) {
+        connection_->set_server_sni(manager);
+    }
+}
+
 x509_cert ssl_stream::peer_certificate() const {
     if (dtls_) {
         return dtls_->peer_certificate();

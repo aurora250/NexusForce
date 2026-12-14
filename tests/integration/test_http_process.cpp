@@ -1,4 +1,6 @@
+#include <NeForce/core/async/future/future.hpp>
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
@@ -53,13 +55,17 @@ namespace {
         return "python3";
 #endif
     }
-    captured_process run_python_script(const string& script, const vector<string>& args, const int timeout_ms = 15000) {
+    vector<string> python_script_arguments(const string& script, const vector<string>& args) {
         const string code = "import base64;exec(base64.b64decode('" + base64_encode(script.view()) + "'))";
         vector<string> full_args = {"-u", "-c", code};
         for (const auto& arg: args) {
             full_args.push_back(arg);
         }
-        return run_capture(python_executable(), full_args, timeout_ms);
+        return full_args;
+    }
+
+    captured_process run_python_script(const string& script, const vector<string>& args, const int timeout_ms = 15000) {
+        return run_capture(python_executable(), python_script_arguments(script, args), timeout_ms);
     }
 
     captured_process run_python_script_retry(const string& script, const vector<string>& args,
@@ -354,15 +360,23 @@ server.close()
 }
 
 TEST_F(HttpProcessInteropTest, CurlThroughNeForceConnectToExternalTlsServer) {
+    const path curl = find_executable("CURL", "curl");
+    if (curl.empty()) {
+        GTEST_SKIP() << "curl not found: add curl to PATH or set CURL to the executable path";
+    }
     if (!server_cert.exists() || !server_key.exists()) {
         GTEST_SKIP();
     }
 
-    const ports name_port = allocate_loopback_port();
-    string tmp_name = "http_tls_ready_" + to_string(name_port.value()) + ".tmp";
-    const path ready_file{path::current_path() / tmp_name.view()};
+    temporary_directory temporary;
+    const path scratch = path(filesystem::temp_directory()) /
+                         path("neforce_connect_" + to_string(static_cast<unsigned long>(process::current_id())) + "_" +
+                              to_string(allocate_loopback_port().value()));
+    ASSERT_TRUE(filesystem::create_directories(scratch));
+    temporary.directory = scratch;
+    const path ready_file = scratch / "ready";
     const string script = R"PY(
-import socket, ssl, sys
+import os, socket, ssl, sys
 cert, key, ready_file = sys.argv[1], sys.argv[2], sys.argv[3]
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 context.load_cert_chain(cert, key)
@@ -370,8 +384,11 @@ server = socket.socket()
 server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 server.bind(('127.0.0.1', 0))
 server.listen(1)
-open(ready_file, 'w').write(str(server.getsockname()[1]))
+with open(ready_file + '.tmp', 'w') as ready:
+    ready.write(str(server.getsockname()[1]))
+os.replace(ready_file + '.tmp', ready_file)
 conn, _ = server.accept()
+conn.settimeout(5)
 tls = context.wrap_socket(conn, server_side=True)
 data = b''
 while b'\r\n\r\n' not in data:
@@ -389,9 +406,9 @@ server.close()
     try {
         tls_process.set_work_dir(path::current_path())
                 .start(python_executable(),
-                       {"-u", "-c", script, server_cert.str(), server_key.str(), ready_file.str()});
+                       python_script_arguments(script, {server_cert.str(), server_key.str(), ready_file.str()}));
     } catch (const exception&) {
-        GTEST_SKIP();
+        FAIL() << "TLS origin did not start: " << tls_process.stderr_output().data();
     }
     for (int attempt = 0; attempt < 150 && !ready_file.exists(); ++attempt) {
         this_thread::sleep_for(milliseconds(100));
@@ -407,35 +424,33 @@ server.close()
     }
     if (tls_port_number <= 0 || tls_port_number > 65535) {
         tls_process.terminate();
-        filesystem::remove(ready_file);
-        GTEST_SKIP();
+        FAIL() << "TLS origin published an invalid port: " << tls_process.stderr_output().data();
     }
     const ports tls_port(static_cast<uint16_t>(tls_port_number));
-    ports proxy_port = allocate_loopback_port();
-    while (proxy_port == tls_port) {
-        proxy_port = allocate_loopback_port();
-    }
-
-    http_server proxy(proxy_port, ctx_, 1);
+    http_server proxy(ports(0u), ctx_, 1);
     proxy.enable_connect = true;
     proxy.connect_allowlist = {"127.0.0.1:" + to_string(tls_port.value())};
     ASSERT_TRUE(proxy.start());
 
-    const string proxy_url = "http://127.0.0.1:" + to_string(proxy_port.value());
+    const string proxy_url = "http://127.0.0.1:" + to_string(proxy.port().value());
     const string target_url = "https://127.0.0.1:" + to_string(tls_port.value()) + "/";
-    const auto result = run_capture("curl", {"-sS", "-k", "-x", proxy_url, target_url});
-    EXPECT_EQ(result.exit_code, 0);
+    const auto result = run_capture(curl.str(), {"-sS", "-k", "--noproxy", "", "-x", proxy_url, target_url});
+    EXPECT_EQ(result.exit_code, 0) << result.error.data();
     EXPECT_EQ(result.output, "tls-proxy-ok");
 
     proxy.stop();
-    EXPECT_EQ(tls_process.wait(10000), 0);
-    filesystem::remove(ready_file);
+    const int origin_exit = tls_process.wait(10000);
+    if (origin_exit == -1) {
+        tls_process.terminate();
+    }
+    EXPECT_EQ(origin_exit, 0) << tls_process.stderr_output().data();
 }
 
-TEST_F(HttpProcessInteropTest, NeForceClientTlsInTlsThroughExternalConnectProxy) {
-    if (!server_cert.exists() || !server_key.exists()) {
-        GTEST_SKIP();
-    }
+TEST_F(HttpProcessInteropTest, NeForceClientPreservesTlsPolicyThroughExternalConnectProxy) {
+    const auto cert = path(NEFORCE_TEST_RESOURCE_DIR) / "test-server.crt";
+    const auto key = path(NEFORCE_TEST_RESOURCE_DIR) / "test-server.key";
+    ASSERT_TRUE(cert.exists());
+    ASSERT_TRUE(key.exists());
 
     const ports tls_port = allocate_loopback_port();
     ports proxy_port = allocate_loopback_port();
@@ -443,22 +458,27 @@ TEST_F(HttpProcessInteropTest, NeForceClientTlsInTlsThroughExternalConnectProxy)
         proxy_port = allocate_loopback_port();
     }
 
-    string name = "http_proxy_ready_" + to_string(proxy_port.value()) + ".tmp";
-    const path ready_file = path::current_path() / name.view();
+    temporary_directory temporary;
+    temporary.directory = path::temp_directory_path() / path("neforce-connect-" + to_string(proxy_port.value()));
+    ASSERT_TRUE(filesystem::create_directories(temporary.directory));
+    const path ready_file = temporary.directory / "ready";
 
     const string script = R"PY(
 import select, socket, ssl, sys, threading
 cert, key, tls_port, proxy_port, ready_file = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 context.load_cert_chain(cert, key)
+origin_ready = threading.Event()
 
 def tls_server():
     server = socket.socket()
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server.bind(('127.0.0.1', tls_port))
     server.listen(1)
+    origin_ready.set()
     conn, _ = server.accept()
     tls = context.wrap_socket(conn, server_side=True)
+    assert tls.version() == "TLSv1.2", tls.version()
     data = b''
     while b'\r\n\r\n' not in data:
         chunk = tls.recv(4096)
@@ -474,6 +494,7 @@ proxy = socket.socket()
 proxy.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 proxy.bind(('127.0.0.1', proxy_port))
 proxy.listen(1)
+assert origin_ready.wait(5)
 open(ready_file, 'w').write('ready')
 client, _ = proxy.accept()
 data = b''
@@ -510,24 +531,30 @@ proxy.close()
     try {
         proxy_process.set_work_dir(path::current_path())
                 .start(python_executable(),
-                       {"-u", "-c", script, server_cert.str(), server_key.str(), to_string(tls_port.value()),
-                        to_string(proxy_port.value()), ready_file.str()});
+                       python_script_arguments(script, {cert.str(), key.str(), to_string(tls_port.value()),
+                                                        to_string(proxy_port.value()), ready_file.str()}));
     } catch (const exception&) {
         GTEST_SKIP();
     }
-    for (int attempt = 0; attempt < 150 && !ready_file.exists(); ++attempt) {
+    for (int attempt = 0; attempt < 50 && !ready_file.exists() && proxy_process.is_running(); ++attempt) {
         this_thread::sleep_for(milliseconds(100));
     }
     if (!ready_file.exists()) {
-        proxy_process.terminate();
-        GTEST_SKIP();
+        if (proxy_process.is_running()) {
+            proxy_process.terminate();
+        }
+        proxy_process.wait(3000);
+        FAIL() << proxy_process.stderr_output().data();
     }
 
     http_client::config cfg;
-    cfg.verify_ssl = false;
     cfg.proxy_host = "127.0.0.1";
     cfg.proxy_port = proxy_port;
-    http_client client(ctx_, cfg);
+    ssl_context tls(ssl_method::tls_client);
+    ASSERT_TRUE(tls.load_verify_locations(cert));
+    tls.set_min_version(tls_version::tls_1_2);
+    tls.set_max_version(tls_version::tls_1_2);
+    http_client client(ctx_, move(tls), cfg);
     const auto response = client.get("https://127.0.0.1:" + to_string(tls_port.value()) + "/");
     EXPECT_TRUE(response.is_success());
     EXPECT_EQ(response.body, "tls-proxy-ok");
@@ -535,6 +562,267 @@ proxy.close()
 
     EXPECT_EQ(proxy_process.wait(10000), 0);
     filesystem::remove(ready_file);
+}
+
+class Http3AioquicInteropTest : public HttpProcessInteropTest, public ::testing::WithParamInterface<bool> {};
+
+TEST_F(HttpProcessInteropTest, QuicGoClientVerifiesCertificateAndReusesHttp3Connection) {
+    const path client = find_executable("QUICGO_H3", "quic-go-h3");
+    if (client.empty()) {
+        GTEST_SKIP() << "set QUICGO_H3 to the quic-go HTTP/3 fixture executable";
+    }
+    const auto cert = path(NEFORCE_TEST_RESOURCE_DIR) / "test-server.crt";
+    const auto key = path(NEFORCE_TEST_RESOURCE_DIR) / "test-server.key";
+    reactor reactor_context;
+    http_server server(ports(0u), reactor_context, 2);
+    http_server::http3_server_config configuration;
+    configuration.certificate_pem = file(cert).read();
+    configuration.private_key_pem = file(key).read();
+    server.router().get("/quic-go", [](http_request&, http_response& response) { response.body = "quic-go-ok"; });
+    ASSERT_TRUE(server.enable_http3(move(configuration)));
+    ASSERT_TRUE(server.start());
+    const auto address = "https://127.0.0.1:" + to_string(server.http3_port()) + "/quic-go";
+    const auto result = run_capture(client.str(), {cert.str(), address, address}, 12000);
+    server.stop();
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_EQ(count_occurrences(result.output, "HTTP/3.0 200 quic-go-ok"), 2u);
+}
+
+TEST_P(Http3AioquicInteropTest, AioquicClientAgainstNeForceHttp3Server) {
+    if (run_capture(python_executable(), {"-c", "import aioquic"}).exit_code != 0) {
+        GTEST_SKIP() << "aioquic is not installed in the Python environment";
+    }
+    http_server server(ports(0), ctx_, 2);
+    server.router().get("/h3", [](http_request&, http_response& response) { response.body = "h3-interop"; });
+    const auto fixtures = path(NEFORCE_TEST_RESOURCE_DIR) / "crypto/ecc-dtls";
+    const auto client_cert = fixtures / "client-ec.crt";
+    const auto client_key = fixtures / "client-ec.key";
+    const auto ca = fixtures / "ca.crt";
+    http_server::http3_server_config h3;
+    h3.certificate_pem = file(fixtures / "server-ec.crt").read();
+    h3.private_key_pem = file(fixtures / "server-ec.key").read();
+    auto trust = make_shared<x509_store>();
+    ASSERT_TRUE(trust->load_file(ca));
+    h3.verify_client = GetParam();
+    h3.client_trust_store = trust;
+    ASSERT_TRUE(server.enable_http3(h3));
+    ASSERT_TRUE(server.start());
+
+    const string script = R"PY(
+import asyncio
+import logging
+import ssl
+import sys
+from aioquic.asyncio import QuicConnectionProtocol, connect
+from aioquic.h3.connection import H3_ALPN, H3Connection
+from aioquic.h3.events import DataReceived, HeadersReceived
+from aioquic.quic.configuration import QuicConfiguration
+from aioquic.quic.logger import QuicLogger
+
+class Client(QuicConnectionProtocol):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.http = H3Connection(self._quic)
+        self.done = asyncio.Event()
+        self.body = bytearray()
+        self.status = None
+
+    def quic_event_received(self, event):
+        for message in self.http.handle_event(event):
+            if isinstance(message, HeadersReceived):
+                self.status = dict(message.headers).get(b":status")
+            elif isinstance(message, DataReceived):
+                self.body.extend(message.data)
+            if isinstance(message, (HeadersReceived, DataReceived)) and message.stream_ended:
+                self.done.set()
+
+async def exercise_connection(port):
+    configuration = QuicConfiguration(is_client=True, alpn_protocols=H3_ALPN, server_name="localhost")
+    configuration.verify_mode = ssl.CERT_REQUIRED
+    configuration.load_verify_locations(cafile=sys.argv[5])
+    if sys.argv[4] == "mtls":
+        configuration.load_cert_chain(sys.argv[2], sys.argv[3])
+    configuration.quic_logger = QuicLogger()
+    try:
+        async with connect("127.0.0.1", port, configuration=configuration, create_protocol=Client) as client:
+            stream = client._quic.get_next_available_stream_id()
+            client.http.send_headers(stream, [
+                (b":method", b"GET"), (b":scheme", b"https"), (b":authority", b"localhost"), (b":path", b"/h3")
+            ], end_stream=True)
+            client.transmit()
+            await asyncio.wait_for(client.done.wait(), timeout=5)
+            assert client.status == b"200", client.status
+            assert client.body == b"h3-interop", client.body
+            return client.status, bytes(client.body)
+    except (Exception, asyncio.CancelledError):
+        for trace in configuration.quic_logger.to_dict()["traces"]:
+            for event in trace["events"]:
+                if event["name"].split(":")[-1] in ("packet_sent", "packet_received", "packet_dropped"):
+                    packet = event["data"]
+                    print(event["time"], event["name"], packet.get("header"), packet.get("details"),
+                          [frame["frame_type"] for frame in packet.get("frames", [])], file=sys.stderr)
+        raise
+
+async def exercise(port):
+    results = await asyncio.gather(
+        exercise_connection(port),
+        exercise_connection(port),
+    )
+    assert len(results) == 2, results
+    for status, body in results:
+        assert status == b"200", status
+        assert body == b"h3-interop", body
+
+logging.basicConfig(level=logging.WARNING)
+asyncio.run(asyncio.wait_for(exercise(int(sys.argv[1])), timeout=12))
+)PY";
+    const auto result = run_python_script(script,
+                                          {to_string(server.http3_port()), client_cert.str(), client_key.str(),
+                                           GetParam() ? "mtls" : "tls", ca.str()},
+                                          30000);
+    EXPECT_EQ(result.exit_code, 0) << result.error.data() << result.output.data();
+}
+
+INSTANTIATE_TEST_SUITE_P(TlsModes, Http3AioquicInteropTest, ::testing::Bool());
+
+TEST_F(HttpProcessInteropTest, NeForceHttp3ClientStreamsFromAioquicWithRetryAndMutualTls) {
+    if (run_capture(python_executable(), {"-c", "import aioquic"}).exit_code != 0) {
+        GTEST_SKIP() << "aioquic is not installed in the Python environment";
+    }
+    const auto fixtures = path(NEFORCE_TEST_RESOURCE_DIR) / "crypto/ecc-dtls";
+    const auto client_cert = fixtures / "client-ec.crt";
+    const auto client_key = fixtures / "client-ec.key";
+    ASSERT_TRUE(client_cert.exists());
+    ASSERT_TRUE(client_key.exists());
+
+    temporary_directory temporary;
+    temporary.directory =
+            path::temp_directory_path() / path("neforce-h3-" + to_string(allocate_loopback_port().value()));
+    ASSERT_TRUE(filesystem::create_directories(temporary.directory));
+    const auto ready = temporary.directory / "port";
+    const auto first_chunk = temporary.directory / "first-chunk";
+    const string script = R"PY(
+import asyncio
+import pathlib
+import sys
+from aioquic.asyncio import QuicConnectionProtocol, serve
+from aioquic.h3.connection import H3_ALPN, H3Connection
+from aioquic.h3.events import HeadersReceived
+from aioquic.quic.configuration import QuicConfiguration
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes
+
+cert, key, client_cert, port_file, first_chunk = sys.argv[1:]
+expected = x509.load_pem_x509_certificate(pathlib.Path(client_cert).read_bytes()).fingerprint(hashes.SHA256())
+
+async def main():
+    complete = asyncio.get_running_loop().create_future()
+
+    class Server(QuicConnectionProtocol):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.http = H3Connection(self._quic)
+            initialize = self._quic._initialize
+
+            def request_certificate(*args):
+                initialize(*args)
+                self._quic.tls._request_client_certificate = True
+
+            self._quic._initialize = request_certificate
+
+        async def respond(self, stream):
+            try:
+                peer = self._quic.tls._peer_certificate
+                assert peer is not None and peer.fingerprint(hashes.SHA256()) == expected
+                self.http.send_headers(stream, [(b":status", b"200")])
+                self.http.send_data(stream, b"first", end_stream=False)
+                self.transmit()
+                while not pathlib.Path(first_chunk).exists():
+                    await asyncio.sleep(0.01)
+                self._quic.request_key_update()
+                self.http.send_data(stream, b"second", end_stream=False)
+                self.http.send_headers(stream, [(b"x-finished", b"yes")], end_stream=True)
+                self.transmit()
+                await asyncio.sleep(0.25)
+                complete.set_result(None)
+            except Exception as exc:
+                complete.set_exception(exc)
+
+        def quic_event_received(self, event):
+            for message in self.http.handle_event(event):
+                if isinstance(message, HeadersReceived) and message.stream_ended:
+                    asyncio.create_task(self.respond(message.stream_id))
+
+    config = QuicConfiguration(is_client=False, alpn_protocols=H3_ALPN)
+    config.load_cert_chain(cert, key)
+    server = await serve("127.0.0.1", 0, configuration=config, create_protocol=Server, retry=True)
+    try:
+        ready = pathlib.Path(port_file).with_suffix(".tmp")
+        ready.write_text(str(server._transport.get_extra_info("sockname")[1]))
+        ready.replace(port_file)
+        await asyncio.wait_for(complete, timeout=10)
+    finally:
+        server.close()
+
+asyncio.run(main())
+)PY";
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    child.start(python_executable(),
+                python_script_arguments(script, {(fixtures / "server-ec.crt").str(), (fixtures / "server-ec.key").str(),
+                                                 client_cert.str(), ready.str(), first_chunk.str()}));
+    for (size_t attempt = 0; attempt < 200 && !ready.exists() && child.is_running(); ++attempt) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    if (!ready.exists()) {
+        if (child.is_running()) {
+            child.terminate();
+        }
+        child.wait(3000);
+        FAIL() << child.stderr_output().data();
+    }
+
+    http_client::config config;
+    config.preferred = http_client::protocol_preference::http3;
+    config.fallback_to_http1 = false;
+    config.connect_timeout = milliseconds(2500);
+    config.receive_timeout = milliseconds(2500);
+    config.stream_idle_timeout = milliseconds(2500);
+    config.http3_certificate_pem = file(client_cert).read();
+    config.http3_private_key_pem = file(client_key).read();
+    auto trust = make_shared<x509_store>();
+    if (!trust->load_file(fixtures / "ca.crt")) {
+        child.terminate();
+        child.wait(3000);
+        FAIL() << "Could not load the test server trust anchor";
+    }
+    config.http3_trust_store = trust;
+    http_client client(ctx_, config);
+    http_client_request request;
+    request.method = http_method::GET();
+    request.scheme = "https";
+    request.host = "127.0.0.1";
+    request.port = ports(uinteger16::parse(file(ready).read().view()).value());
+    request.path = "/";
+    string received;
+    http_stream_observer observer;
+    observer.on_data = [&](string_view chunk) {
+        received += chunk;
+        if (received == "first") {
+            file signal(first_chunk, false, file_access::read_write, file_shared::share_read_write,
+                        file_creation::create_no_exist);
+            EXPECT_EQ(signal.write("ready"), 5u);
+        }
+        return true;
+    };
+    auto pending = client.request_stream_async(request, observer);
+    ctx_.run_one(500);
+    ASSERT_EQ(pending.wait_for(milliseconds(0)), future_status::ready);
+    const auto response = pending.get();
+    EXPECT_EQ(response.status, http_status::ok) << response.status_message.data();
+    EXPECT_EQ(received, "firstsecond") << response.status_message.data();
+    EXPECT_TRUE(response.trailers.contains("x-finished"));
+    EXPECT_EQ(child.wait(12000), 0) << child.stderr_output().data();
 }
 
 TEST_F(HttpProcessInteropTest, PythonH2ClientAgainstNeForceServer) {
@@ -907,7 +1195,7 @@ TEST_F(HttpProcessInteropTest, AutobahnFuzzingClientConformance) {
     }
     if (!tool_responds(wstest, {"--help"}, "fuzzingclient")) {
         GTEST_SKIP() << "wstest at " << wstest.str().data()
-                     << " is not runnable; Autobahn|Testsuite requires Python 2.7 (see docs/http-external-suites.md)";
+                     << " is not runnable; use a working Autobahn|Testsuite environment or wrapper";
     }
 
     temporary_directory temporary;

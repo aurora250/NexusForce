@@ -1,9 +1,9 @@
-#include <NeForce/network/http/proxy/reverse_proxy.hpp>
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/util/ip_address.hpp>
+#include "reverse_proxy_internal.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <WS2tcpip.h>
 #else
@@ -163,6 +163,160 @@ namespace {
             host += to_string(backend.port.value());
         }
         return host;
+    }
+
+    NEFORCE_NODISCARD string normalize_origin(const string_view origin) {
+        string value(origin.trim());
+        while (!value.empty() && value.back() == '/') {
+            value.pop_back();
+        }
+        return value;
+    }
+
+    NEFORCE_NODISCARD bool is_rewrite_text_safe(const string_view text) noexcept {
+        for (const char c: text) {
+            const auto byte = static_cast<unsigned char>(c);
+            if (byte < 0x20 || byte == 0x7F) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Literal replacement only: no regex, no escaping, no semantic parsing.
+    bool replace_all_literal(string& text, const string_view from, const string_view to) {
+        if (from.empty() || from == to || !is_rewrite_text_safe(from) || !is_rewrite_text_safe(to)) {
+            return false;
+        }
+        if (text.find(from) == string_view::npos) {
+            return false;
+        }
+        string result;
+        result.reserve(text.size());
+        size_t pos = 0;
+        for (;;) {
+            const size_t hit = text.find(from, pos);
+            if (hit == string_view::npos) {
+                result.append(text.view(pos));
+                break;
+            }
+            result.append(text.view(pos, hit - pos));
+            result.append(to);
+            pos = hit + from.size();
+        }
+        text = move(result);
+        return true;
+    }
+
+    bool apply_rewrite_rules(string& text, const vector<proxy_rewrite_rule>& rules) {
+        bool changed = false;
+        for (const auto& rule: rules) {
+            if (rule.from.empty()) {
+                continue;
+            }
+            if (replace_all_literal(text, rule.from.view(), rule.to.view())) {
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    NEFORCE_NODISCARD string media_type_of(const string_view content_type) {
+        if (content_type.empty()) {
+            return {};
+        }
+        const size_t semicolon = content_type.find(';');
+        string media(content_type.head(semicolon == string_view::npos ? content_type.size() : semicolon).trim());
+        media.lowercase();
+        return media;
+    }
+
+    NEFORCE_NODISCARD const vector<string>& default_body_content_types() {
+        static const vector<string> types{"text/html",        "text/css",
+                                          "application/json", "application/javascript",
+                                          "text/javascript",  "application/xhtml+xml",
+                                          "application/xml",  "text/xml"};
+        return types;
+    }
+
+    NEFORCE_NODISCARD bool is_rewritable_content_type(const string_view content_type, const vector<string>& allowed) {
+        const string media = media_type_of(content_type);
+        if (media.empty()) {
+            return false;
+        }
+        const auto& candidates = allowed.empty() ? default_body_content_types() : allowed;
+        for (const auto& candidate: candidates) {
+            string normalized(candidate);
+            normalized.lowercase();
+            if (normalized == media) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    NEFORCE_NODISCARD bool contains_nul_byte(const string_view text) noexcept {
+        return text.contains('\0');
+    }
+
+    NEFORCE_NODISCARD string_view origin_authority(const string_view origin) {
+        const size_t scheme_end = origin.find("://");
+        string_view rest = origin;
+        if (scheme_end != string_view::npos) {
+            rest = origin.tail(scheme_end + 3);
+        } else if (origin.starts_with("//")) {
+            rest = origin.tail(2);
+        }
+        const size_t end = rest.find_first_of("/?#");
+        return end == string_view::npos ? rest : rest.head(end);
+    }
+
+    NEFORCE_NODISCARD string rewrite_location_value(const string_view value, const vector<proxy_rewrite_rule>& rules,
+                                                    const string_view public_origin, const string_view backend_origin) {
+        string result(value);
+        static_cast<void>(apply_rewrite_rules(result, rules));
+        if (public_origin.empty() || backend_origin.empty()) {
+            return result;
+        }
+        const string_view backend_authority = origin_authority(backend_origin);
+        if (backend_authority.empty()) {
+            return result;
+        }
+
+        const string_view view = result.view();
+        const size_t scheme_end = view.find("://");
+        if (scheme_end != string_view::npos) {
+            const size_t authority_start = scheme_end + 3;
+            const size_t authority_end = view.find_first_of("/?#", authority_start);
+            const string_view authority = authority_end == string_view::npos
+                                                  ? view.tail(authority_start)
+                                                  : view.view(authority_start, authority_end - authority_start);
+            if (authority.compare_ignore_case(backend_authority) != 0) {
+                return result;
+            }
+            string rewritten(public_origin);
+            if (authority_end != string_view::npos) {
+                rewritten.append(view.tail(authority_end));
+            }
+            return rewritten;
+        }
+
+        if (view.starts_with("//")) {
+            const size_t authority_end = view.find_first_of("/?#", 2);
+            const string_view authority =
+                    authority_end == string_view::npos ? view.tail(2) : view.view(2, authority_end - 2);
+            if (authority.compare_ignore_case(backend_authority) != 0) {
+                return result;
+            }
+            string rewritten(public_origin);
+            if (authority_end != string_view::npos) {
+                rewritten.append(view.tail(authority_end));
+            }
+            return rewritten;
+        }
+
+        // Relative references are preserved verbatim.
+        return result;
     }
 
     NEFORCE_NODISCARD bool needs_percent_encoding(const char c) noexcept {
@@ -476,39 +630,6 @@ namespace {
         }
     }
 
-    NEFORCE_NODISCARD optional<ip_address> resolve_backend_endpoint(const string& host, const ports port) {
-        if (const auto numeric = ip_address::parse(host, port)) {
-            return numeric;
-        }
-
-        ::addrinfo hints{};
-        hints.ai_family = AF_UNSPEC;
-        hints.ai_socktype = SOCK_STREAM;
-        ::addrinfo* result = nullptr;
-        const string service = to_string(port.value());
-        if (::getaddrinfo(host.data(), service.data(), &hints, &result) != 0 || result == nullptr) {
-            return none;
-        }
-
-        optional<ip_address> endpoint;
-        optional<ip_address> ipv6_endpoint;
-        for (const auto* ai = result; ai != nullptr; ai = ai->ai_next) {
-            if (ai->ai_family == AF_INET && ai->ai_addrlen >= sizeof(::sockaddr_in)) {
-                ::sockaddr_in addr{};
-                memory_copy(&addr, ai->ai_addr, sizeof(addr));
-                endpoint = ip_address(addr);
-                break;
-            }
-            if (ai->ai_family == AF_INET6 && ai->ai_addrlen >= sizeof(::sockaddr_in6) && !ipv6_endpoint) {
-                ::sockaddr_in6 addr{};
-                memory_copy(&addr, ai->ai_addr, sizeof(addr));
-                ipv6_endpoint = ip_address(addr);
-            }
-        }
-        ::freeaddrinfo(result);
-        return endpoint ? endpoint : ipv6_endpoint;
-    }
-
     struct async_backend_response {
         http_client_response response; ///< parsed response
         string raw;                    ///< raw header + body
@@ -521,10 +642,11 @@ namespace {
             size_t max_connections{0};
             size_t max_queue{0};
             size_t max_idle{32};
-            size_t max_response_size{static_cast<size_t>(64UL) * 1024UL * 1024UL};
+            byte_size max_response_size{64_MB};
             bool verify_ssl{true};
             milliseconds connect_timeout{5000};
             milliseconds receive_timeout{30000};
+            milliseconds idle_timeout{60000};
         };
 
         async_backend_connection(reactor& ctx, proxy_backend backend) :
@@ -760,7 +882,7 @@ namespace {
                             return;
                         }
                         self->buffer_.append(self->read_buffer_.data(), bytes);
-                        if (self->buffer_.size() > self->opts_.max_response_size) {
+                        if (self->buffer_.size() > self->opts_.max_response_size.bytes()) {
                             self->fail(error_code(static_cast<int>(errc::value_too_large), error_category::system()));
                             return;
                         }
@@ -831,7 +953,7 @@ namespace {
                     complete_body(consumed);
                     return;
                 }
-                if (buffer_.size() > opts_.max_response_size) {
+                if (buffer_.size() > opts_.max_response_size.bytes()) {
                     fail(error_code(static_cast<int>(errc::value_too_large), error_category::system()));
                     return;
                 }
@@ -897,10 +1019,15 @@ namespace {
         cancellation_slot cancel_slot_;
     };
 
+    struct async_idle_entry {
+        shared_ptr<async_backend_connection> connection;
+        steady_clock::time_point idle_since;
+    };
+
     struct async_pool_bucket {
         proxy_backend backend;
         async_backend_connection::options options;
-        vector<shared_ptr<async_backend_connection>> idle;
+        vector<async_idle_entry> idle;
         deque<function<void(shared_ptr<async_backend_connection>, error_code)>> waiters;
         size_t active{0};
         size_t waiting{0};
@@ -910,6 +1037,7 @@ namespace {
         const reverse_proxy_filter* filter{nullptr};
         string key;
         unique_ptr<http_client> client;
+        steady_clock::time_point idle_since{};
     };
 
     thread_local_backend_client& backend_thread_cache() {
@@ -920,6 +1048,39 @@ namespace {
 
 
 NEFORCE_BEGIN_INNER__
+
+optional<ip_address> resolve_backend_endpoint(const string& host, const ports port) {
+    if (const auto numeric = ip_address::parse(host, port)) {
+        return numeric;
+    }
+
+    ::addrinfo hints{};
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+    ::addrinfo* result = nullptr;
+    const string service = to_string(port.value());
+    if (::getaddrinfo(host.data(), service.data(), &hints, &result) != 0 || result == nullptr) {
+        return none;
+    }
+
+    optional<ip_address> endpoint;
+    optional<ip_address> ipv6_endpoint;
+    for (const auto* ai = result; ai != nullptr; ai = ai->ai_next) {
+        if (ai->ai_family == AF_INET && ai->ai_addrlen >= sizeof(::sockaddr_in)) {
+            ::sockaddr_in addr{};
+            memory_copy(&addr, ai->ai_addr, sizeof(addr));
+            endpoint = ip_address(addr);
+            break;
+        }
+        if (ai->ai_family == AF_INET6 && ai->ai_addrlen >= sizeof(::sockaddr_in6) && !ipv6_endpoint) {
+            ::sockaddr_in6 addr{};
+            memory_copy(&addr, ai->ai_addr, sizeof(addr));
+            ipv6_endpoint = ip_address(addr);
+        }
+    }
+    ::freeaddrinfo(result);
+    return endpoint ? endpoint : ipv6_endpoint;
+}
 
 const vector<string>& hop_by_hop_header_names() {
     static const vector<string> names{"Connection",        "Proxy-Connection",  "Keep-Alive", "TE",
@@ -1015,6 +1176,7 @@ http_status proxy_error_status(const proxy_error error) noexcept {
         case proxy_error::timed_out:
             return http_status::gateway_timeout;
         case proxy_error::rejected:
+        case proxy_error::circuit_open:
             return http_status::service_unavailable;
         case proxy_error::none:
             break;
@@ -1036,6 +1198,8 @@ string proxy_error_body(const proxy_error error) {
             return "Upstream request timed out";
         case proxy_error::rejected:
             return "Upstream concurrency limit reached";
+        case proxy_error::circuit_open:
+            return "Upstream circuit is open";
         case proxy_error::none:
             break;
     }
@@ -1557,8 +1721,174 @@ proxy_error classify_proxy_failure(const milliseconds elapsed, const millisecond
     return proxy_error::receive_failed;
 }
 
+void apply_response_transform(http_response& response, const proxy_response_transform& transform,
+                              const string_view public_origin, const string_view backend_origin) {
+    if (!transform.rewrite_location && !transform.rewrite_cookies && !transform.rewrite_body_urls) {
+        return;
+    }
+    const string normalized_public = normalize_origin(public_origin);
+    const string normalized_backend = normalize_origin(backend_origin);
+
+    if (transform.rewrite_location) {
+        for (auto& header: response.headers) {
+            if (header.first.compare_ignore_case("location") != 0) {
+                continue;
+            }
+            header.second = rewrite_location_value(header.second.view(), transform.rewrite_rules,
+                                                   normalized_public.view(), normalized_backend.view());
+        }
+    }
+
+    if (transform.rewrite_cookies) {
+        for (auto& cookie: response.cookies) {
+            if (transform.cookie_domain.empty()) {
+                cookie.domain.clear();
+                cookie.host_only = true;
+            } else {
+                cookie.domain = transform.cookie_domain;
+                cookie.host_only = false;
+            }
+            if (!transform.cookie_path.empty()) {
+                cookie.path = transform.cookie_path;
+            }
+        }
+    }
+
+    if (transform.rewrite_body_urls && !response.is_streaming()) {
+        const string_view content_encoding = response.header("Content-Encoding");
+        const bool compressed = !content_encoding.empty() && !ascii_iequals(content_encoding, "identity");
+        const string_view content_type = response.header("Content-Type");
+        const bool within_limit = response.body.size() <= transform.max_body_size.bytes();
+        if (!compressed && within_limit && is_rewritable_content_type(content_type, transform.allowed_content_types) &&
+            !contains_nul_byte(response.body.view())) {
+            string rewritten = response.body;
+            bool changed = apply_rewrite_rules(rewritten, transform.rewrite_rules);
+            if (!normalized_backend.empty() && !normalized_public.empty() &&
+                normalized_backend.view().compare_ignore_case(normalized_public.view()) != 0) {
+                if (replace_all_literal(rewritten, normalized_backend.view(), normalized_public.view())) {
+                    changed = true;
+                }
+            }
+            if (changed) {
+                response.body = move(rewritten);
+                if (response.allows_body()) {
+                    response.headers[string("Content-Length")] = to_string(response.body.size());
+                }
+                // The rewritten body invalidates entity validators.
+                for (auto it = response.headers.begin(); it != response.headers.end();) {
+                    if (it->first.compare_ignore_case("etag") == 0 ||
+                        it->first.compare_ignore_case("content-md5") == 0) {
+                        it = response.headers.erase(it);
+                    } else {
+                        ++it;
+                    }
+                }
+            }
+        }
+    }
+}
+
 NEFORCE_END_INNER__
 
+
+proxy_circuit_breaker::proxy_circuit_breaker() = default;
+
+void proxy_circuit_breaker::set_policy(const size_t threshold, const milliseconds cooldown, const size_t probes) {
+    lock<mutex> lk(mutex_);
+    this->failure_threshold = threshold;
+    this->recovery_timeout = cooldown;
+    this->half_open_max_requests = probes == 0 ? 1 : probes;
+    if (this->failure_threshold == 0 && state_ != circuit_state::closed) {
+        state_ = circuit_state::closed;
+        failures_ = 0;
+        half_open_inflight_ = 0;
+    }
+}
+
+bool proxy_circuit_breaker::allow_request(const steady_clock::time_point now) {
+    lock<mutex> lk(mutex_);
+    if (failure_threshold == 0) {
+        return true;
+    }
+    if (state_ == circuit_state::open) {
+        const auto elapsed = duration<double, milli>(now - open_since_).count();
+        if (recovery_timeout.count() <= 0 || elapsed >= static_cast<double>(recovery_timeout.count())) {
+            state_ = circuit_state::half_open;
+            half_open_inflight_ = 0;
+        } else {
+            return false;
+        }
+    }
+    if (state_ == circuit_state::closed) {
+        return true;
+    }
+    const size_t limit = half_open_max_requests == 0 ? 1 : half_open_max_requests;
+    if (half_open_inflight_ >= limit) {
+        return false;
+    }
+    ++half_open_inflight_;
+    return true;
+}
+
+void proxy_circuit_breaker::record_success(const steady_clock::time_point /*now*/) {
+    lock<mutex> lk(mutex_);
+    state_ = circuit_state::closed;
+    failures_ = 0;
+    half_open_inflight_ = 0;
+}
+
+void proxy_circuit_breaker::record_failure(const steady_clock::time_point now) {
+    lock<mutex> lk(mutex_);
+    if (failure_threshold == 0) {
+        return;
+    }
+    if (state_ == circuit_state::half_open) {
+        state_ = circuit_state::open;
+        open_since_ = now;
+        half_open_inflight_ = 0;
+        return;
+    }
+    if (failures_ < numeric_traits<size_t>::max()) {
+        ++failures_;
+    }
+    if (failures_ >= failure_threshold) {
+        state_ = circuit_state::open;
+        open_since_ = now;
+        half_open_inflight_ = 0;
+    }
+}
+
+circuit_state proxy_circuit_breaker::state(const steady_clock::time_point now) const {
+    lock<mutex> lk(mutex_);
+    if (state_ == circuit_state::open) {
+        const auto elapsed = duration<double, milli>(now - open_since_).count();
+        if (recovery_timeout.count() <= 0 || elapsed >= static_cast<double>(recovery_timeout.count())) {
+            state_ = circuit_state::half_open;
+            half_open_inflight_ = 0;
+        }
+    }
+    return state_;
+}
+
+void proxy_circuit_breaker::release_probe(const steady_clock::time_point /*now*/) {
+    lock<mutex> lk(mutex_);
+    if (state_ == circuit_state::half_open && half_open_inflight_ > 0) {
+        --half_open_inflight_;
+    }
+}
+
+void proxy_circuit_breaker::reset() {
+    lock<mutex> lk(mutex_);
+    state_ = circuit_state::closed;
+    failures_ = 0;
+    half_open_inflight_ = 0;
+    open_since_ = steady_clock::time_point{};
+}
+
+size_t proxy_circuit_breaker::consecutive_failures() const {
+    lock<mutex> lk(mutex_);
+    return failures_;
+}
 
 struct reverse_proxy_filter::sync_backend_result {
     string raw;                           ///< unsanitised upstream bytes
@@ -1584,6 +1914,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                  function<void(shared_ptr<async_backend_connection>, error_code)> callback) {
         const string key = backend.scheme + "://" + backend.host + ":" + to_string(backend.port.value());
         shared_ptr<async_backend_connection> reuse;
+        vector<shared_ptr<async_backend_connection>> expired;
         bool create = false;
         bool reject = false;
         {
@@ -1594,8 +1925,30 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                 auto& bucket = buckets_[key];
                 bucket.backend = backend;
                 bucket.options = options;
+                if (options.idle_timeout.count() > 0 && !bucket.idle.empty()) {
+                    const auto now = steady_clock::now();
+                    size_t kept = 0;
+                    for (size_t i = 0; i < bucket.idle.size(); ++i) {
+                        const auto idle_ms = duration<double, milli>(now - bucket.idle[i].idle_since).count();
+                        if (idle_ms >= static_cast<double>(options.idle_timeout.count())) {
+                            if (bucket.idle[i].connection) {
+                                expired.push_back(move(bucket.idle[i].connection));
+                            }
+                            idle_evictions_.fetch_add(1, memory_order_relaxed);
+                            if (bucket.active > 0) {
+                                --bucket.active;
+                            }
+                            continue;
+                        }
+                        if (kept != i) {
+                            bucket.idle[kept] = move(bucket.idle[i]);
+                        }
+                        ++kept;
+                    }
+                    bucket.idle.resize(kept);
+                }
                 if (!bucket.idle.empty()) {
-                    reuse = move(bucket.idle.back());
+                    reuse = move(bucket.idle.back().connection);
                     bucket.idle.pop_back();
                 } else if (options.max_connections == 0 || bucket.active < options.max_connections) {
                     ++bucket.active;
@@ -1632,6 +1985,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
 
     void release(const string& key, shared_ptr<async_backend_connection> connection, const bool reusable) {
         function<void(shared_ptr<async_backend_connection>, error_code)> waiter;
+        shared_ptr<async_backend_connection> evicted;
         bool close_connection = false;
         bool start_new = false;
         proxy_backend backend;
@@ -1657,13 +2011,21 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                         if (bucket.waiting > 0) {
                             --bucket.waiting;
                         }
-                    } else if (bucket.idle.size() < bucket.options.max_idle) {
-                        bucket.idle.push_back(move(connection));
-                    } else {
+                    } else if (bucket.options.max_idle == 0) {
                         close_connection = true;
                         if (bucket.active > 0) {
                             --bucket.active;
                         }
+                    } else {
+                        if (bucket.idle.size() >= bucket.options.max_idle) {
+                            evicted = move(bucket.idle.front().connection);
+                            bucket.idle.erase(bucket.idle.begin());
+                            idle_evictions_.fetch_add(1, memory_order_relaxed);
+                            if (bucket.active > 0) {
+                                --bucket.active;
+                            }
+                        }
+                        bucket.idle.push_back(async_idle_entry{move(connection), steady_clock::now()});
                     }
                 } else {
                     close_connection = true;
@@ -1686,6 +2048,9 @@ struct reverse_proxy_filter::reverse_proxy_async_state
         if (close_connection && connection) {
             connection->close();
         }
+        if (evicted) {
+            evicted->close();
+        }
         if (waiter) {
             if (!start_new && connection) {
                 waiter(move(connection), error_code{});
@@ -1696,45 +2061,47 @@ struct reverse_proxy_filter::reverse_proxy_async_state
     }
 
     void close_idle() {
-        flat_unordered_map<string, vector<shared_ptr<async_backend_connection>>> idle;
+        vector<shared_ptr<async_backend_connection>> idle;
         {
             lock<mutex> lk(mutex_);
             for (auto& entry: buckets_) {
-                if (!entry.second.idle.empty()) {
-                    idle[entry.first] = move(entry.second.idle);
-                    entry.second.idle.clear();
-                    if (entry.second.active >= idle[entry.first].size()) {
-                        entry.second.active -= idle[entry.first].size();
-                    } else {
-                        entry.second.active = 0;
+                for (auto& item: entry.second.idle) {
+                    if (item.connection) {
+                        idle.push_back(move(item.connection));
                     }
                 }
+                if (entry.second.active >= entry.second.idle.size()) {
+                    entry.second.active -= entry.second.idle.size();
+                } else {
+                    entry.second.active = 0;
+                }
+                entry.second.idle.clear();
             }
         }
-        for (auto& entry: idle) {
-            for (auto& connection: entry.second) {
-                if (connection) {
-                    connection->close();
-                }
+        for (auto& connection: idle) {
+            if (connection) {
+                connection->close();
             }
         }
     }
 
     void close_all() {
-        flat_unordered_map<string, vector<shared_ptr<async_backend_connection>>> idle;
+        vector<shared_ptr<async_backend_connection>> idle;
         {
             lock<mutex> lk(mutex_);
             stopping_ = true;
             for (auto& entry: buckets_) {
-                idle[entry.first] = move(entry.second.idle);
+                for (auto& item: entry.second.idle) {
+                    if (item.connection) {
+                        idle.push_back(move(item.connection));
+                    }
+                }
                 entry.second.idle.clear();
             }
         }
-        for (auto& entry: idle) {
-            for (auto& connection: entry.second) {
-                if (connection) {
-                    connection->close();
-                }
+        for (auto& connection: idle) {
+            if (connection) {
+                connection->close();
             }
         }
     }
@@ -1756,7 +2123,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                 return it->second;
             }
         }
-        auto endpoint = resolve_backend_endpoint(backend.host, backend.port);
+        auto endpoint = inner::resolve_backend_endpoint(backend.host, backend.port);
         if (endpoint) {
             lock<mutex> lk(mutex_);
             resolved_[key] = *endpoint;
@@ -1800,6 +2167,46 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                 });
     }
 
+    NEFORCE_NODISCARD size_t pool_size() {
+        vector<shared_ptr<async_backend_connection>> expired;
+        size_t total = 0;
+        const auto now = steady_clock::now();
+        {
+            lock<mutex> lk(mutex_);
+            for (auto& entry: buckets_) {
+                auto& bucket = entry.second;
+                if (bucket.options.idle_timeout.count() > 0 && !bucket.idle.empty()) {
+                    size_t kept = 0;
+                    for (size_t i = 0; i < bucket.idle.size(); ++i) {
+                        const auto idle_ms = duration<double, milli>(now - bucket.idle[i].idle_since).count();
+                        if (idle_ms >= static_cast<double>(bucket.options.idle_timeout.count())) {
+                            if (bucket.idle[i].connection) {
+                                expired.push_back(move(bucket.idle[i].connection));
+                            }
+                            idle_evictions_.fetch_add(1, memory_order_relaxed);
+                            if (bucket.active > 0) {
+                                --bucket.active;
+                            }
+                            continue;
+                        }
+                        if (kept != i) {
+                            bucket.idle[kept] = move(bucket.idle[i]);
+                        }
+                        ++kept;
+                    }
+                    bucket.idle.resize(kept);
+                }
+                total += bucket.idle.size();
+            }
+        }
+        for (auto& connection: expired) {
+            if (connection) {
+                connection->close();
+            }
+        }
+        return total;
+    }
+
     void on_connect_failure(const string& key, const proxy_backend& backend,
                             const async_backend_connection::options& options,
                             function<void(shared_ptr<async_backend_connection>, error_code)> callback,
@@ -1834,6 +2241,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
     atomic<uint64_t> errors_{0};
     atomic<uint64_t> pool_waits_{0};
     atomic<uint64_t> queue_rejections_{0};
+    atomic<uint64_t> idle_evictions_{0};
     bool stopping_{false};
 };
 
@@ -1902,6 +2310,48 @@ proxy_forward_options reverse_proxy_filter::forward_options(const http_request& 
     return options;
 }
 
+void reverse_proxy_filter::set_response_transform(proxy_response_transform transform) {
+    lock<mutex> lk(mutex_);
+    response_transform_ = move(transform);
+}
+
+proxy_response_transform reverse_proxy_filter::response_transform_config() const {
+    lock<mutex> lk(mutex_);
+    return response_transform_;
+}
+
+bool reverse_proxy_filter::response_transform_enabled(const proxy_response_transform& transform) noexcept {
+    return transform.rewrite_location || transform.rewrite_cookies || transform.rewrite_body_urls;
+}
+
+string reverse_proxy_filter::resolve_public_origin(const http_request& request,
+                                                   const proxy_response_transform& transform) {
+    string configured = normalize_origin(transform.public_origin.view());
+    if (!configured.empty()) {
+        return configured;
+    }
+    const string_view host = request.header("Host");
+    if (host.empty()) {
+        return {};
+    }
+    string origin = request.secure_transport ? string("https://") : string("http://");
+    origin.append(host);
+    return origin;
+}
+
+string reverse_proxy_filter::resolve_backend_origin(const proxy_backend& backend,
+                                                    const proxy_response_transform& transform) {
+    if (!transform.backend_origin.empty()) {
+        return normalize_origin(transform.backend_origin.view());
+    }
+    if (backend.host.empty()) {
+        return {};
+    }
+    string origin = backend.scheme == "https" ? string("https://") : string("http://");
+    origin.append(backend_authority(backend));
+    return origin;
+}
+
 bool reverse_proxy_filter::is_connect_target_allowed(const string_view target) const {
     if (target.empty()) {
         return false;
@@ -1939,17 +2389,88 @@ bool reverse_proxy_filter::is_connect_target_allowed(const string_view target) c
     return false;
 }
 
+bool reverse_proxy_filter::breaker_allows(const string& key) const {
+    if (failure_threshold == 0) {
+        return true;
+    }
+    shared_ptr<proxy_circuit_breaker> breaker;
+    {
+        lock<mutex> lk(circuit_mutex_);
+        auto it = circuits_.find(key);
+        if (it == circuits_.end()) {
+            breaker = make_shared<proxy_circuit_breaker>();
+            circuits_[key] = breaker;
+        } else {
+            breaker = it->second;
+        }
+    }
+    breaker->set_policy(failure_threshold, recovery_timeout, half_open_max_requests);
+    if (!breaker->allow_request()) {
+        circuit_rejection_count_.fetch_add(1, memory_order_relaxed);
+        return false;
+    }
+    return true;
+}
+
+void reverse_proxy_filter::breaker_record(const string& key, const bool success) const {
+    if (failure_threshold == 0) {
+        return;
+    }
+    shared_ptr<proxy_circuit_breaker> breaker;
+    {
+        lock<mutex> lk(circuit_mutex_);
+        const auto it = circuits_.find(key);
+        if (it == circuits_.end()) {
+            return;
+        }
+        breaker = it->second;
+    }
+    if (success) {
+        breaker->record_success();
+        return;
+    }
+    const bool was_half_open = breaker->state() == circuit_state::half_open;
+    breaker->record_failure();
+    if (was_half_open || breaker->consecutive_failures() >= failure_threshold) {
+        circuit_open_count_.fetch_add(1, memory_order_relaxed);
+    }
+}
+
+void reverse_proxy_filter::breaker_release_probe(const string& key) const {
+    if (failure_threshold == 0) {
+        return;
+    }
+    shared_ptr<proxy_circuit_breaker> breaker;
+    {
+        lock<mutex> lk(circuit_mutex_);
+        const auto it = circuits_.find(key);
+        if (it == circuits_.end()) {
+            return;
+        }
+        breaker = it->second;
+    }
+    breaker->release_probe();
+}
+
 unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy_backend& backend) {
+    purge_expired_idle();
+
     const string& key = backend_key(backend);
     auto& local = backend_thread_cache();
     if (enable_thread_local_clients && max_connections_per_backend == 0) {
+        const bool expired = idle_timeout.count() > 0 && local.client != nullptr &&
+                             duration<double, milli>(steady_clock::now() - local.idle_since).count() >=
+                                     static_cast<double>(idle_timeout.count());
         if (local.filter == this && local.key == key) {
-            if (local.client && local.client->is_connected()) {
+            if (local.client && local.client->is_connected() && !expired) {
                 return move(local.client);
             }
             if (local.client) {
                 local.client->close();
                 local.client.reset();
+                if (expired) {
+                    idle_eviction_count_.fetch_add(1, memory_order_relaxed);
+                }
             }
             auto client = make_unique<http_client>(*ctx_, backend_client_config());
             backend_connection_count_.fetch_add(1, memory_order_relaxed);
@@ -1989,7 +2510,7 @@ unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy
 
             auto& idle = idle_clients_[key];
             if (!idle.empty()) {
-                client = move(idle.back());
+                client = move(idle.back().client);
                 idle.pop_back();
             }
             ++state.active;
@@ -2039,6 +2560,7 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
         if (local.filter == this && local.key == key && !local.client) {
             if (reusable) {
                 local.client = move(client);
+                local.idle_since = steady_clock::now();
             }
             return;
         }
@@ -2050,10 +2572,12 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
         local.key = key;
         if (reusable) {
             local.client = move(client);
+            local.idle_since = steady_clock::now();
         }
         return;
     }
 
+    unique_ptr<http_client> evicted;
     {
         lock<mutex> lk(pool_mutex_);
         auto& state = backend_states_[key];
@@ -2061,17 +2585,20 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
             --state.active;
         }
         if (reusable && max_idle_connections > 0) {
-            try {
-                auto& idle = idle_clients_[key];
-                if (idle.size() < max_idle_connections) {
-                    idle.push_back(move(client));
+            auto& idle = idle_clients_[key];
+            if (idle.size() >= max_idle_connections) {
+                evicted = move(idle.front().client);
+                for (size_t i = 0; i + 1 < idle.size(); ++i) {
+                    idle[i] = move(idle[i + 1]);
                 }
-            } catch (...) {
-                if (client) {
-                    client->close();
-                }
+                idle.pop_back();
+                idle_eviction_count_.fetch_add(1, memory_order_relaxed);
             }
+            idle.push_back(idle_client{move(client), steady_clock::now()});
         }
+    }
+    if (evicted) {
+        evicted->close();
     }
     pool_cv_.notify_one();
 }
@@ -2179,6 +2706,52 @@ bool reverse_proxy_filter::handle_connect(const http_request& request, http_resp
     return true;
 }
 
+void reverse_proxy_filter::purge_expired_idle() const {
+    if (idle_timeout.count() <= 0) {
+        return;
+    }
+    vector<unique_ptr<http_client>> expired;
+    const auto now = steady_clock::now();
+    {
+        lock<mutex> lk(pool_mutex_);
+        for (auto& entry: idle_clients_) {
+            auto& idle = entry.second;
+            size_t kept = 0;
+            for (size_t i = 0; i < idle.size(); ++i) {
+                const auto idle_ms = duration<double, milli>(now - idle[i].idle_since).count();
+                if (idle_ms >= static_cast<double>(idle_timeout.count())) {
+                    if (idle[i].client) {
+                        expired.push_back(move(idle[i].client));
+                    }
+                    idle_eviction_count_.fetch_add(1, memory_order_relaxed);
+                    continue;
+                }
+                if (kept != i) {
+                    idle[kept] = move(idle[i]);
+                }
+                ++kept;
+            }
+            while (idle.size() > kept) {
+                idle.pop_back();
+            }
+        }
+    }
+    for (auto& client: expired) {
+        if (client) {
+            client->close();
+        }
+    }
+}
+
+size_t reverse_proxy_filter::idle_pool_size() const {
+    lock<mutex> lk(pool_mutex_);
+    size_t total = 0;
+    for (const auto& entry: idle_clients_) {
+        total += entry.second.size();
+    }
+    return total;
+}
+
 reverse_proxy_filter::stats reverse_proxy_filter::stats_collect() const {
     stats result;
     result.requests = request_count_.load(memory_order_relaxed);
@@ -2186,6 +2759,11 @@ reverse_proxy_filter::stats reverse_proxy_filter::stats_collect() const {
     result.pool_waits = pool_wait_count_.load(memory_order_relaxed);
     result.queue_rejections = queue_rejection_count_.load(memory_order_relaxed);
     result.direct_requests = direct_request_count_.load(memory_order_relaxed);
+    result.circuit_open_rejections = circuit_rejection_count_.load(memory_order_relaxed);
+    result.circuit_opens = circuit_open_count_.load(memory_order_relaxed);
+
+    purge_expired_idle();
+    const size_t sync_pool_size = idle_pool_size();
 
     shared_ptr<reverse_proxy_async_state> async_state;
     {
@@ -2200,13 +2778,18 @@ reverse_proxy_filter::stats reverse_proxy_filter::stats_collect() const {
         result.backend_connections += result.async_connections;
         result.pool_waits += async_state->pool_waits_.load(memory_order_relaxed);
         result.queue_rejections += async_state->queue_rejections_.load(memory_order_relaxed);
+        result.idle_evictions += async_state->idle_evictions_.load(memory_order_relaxed);
+        result.pool_size += async_state->pool_size();
     }
+
+    result.idle_evictions += idle_eviction_count_.load(memory_order_relaxed);
+    result.pool_size += sync_pool_size;
 
     lock<mutex> lk(pool_mutex_);
     if (!pool_wait_us_.empty()) {
         vector<uint32_t> sorted = pool_wait_us_;
         sort(sorted.begin(), sorted.end());
-        result.pool_wait_p99_us = sorted[min<size_t>(sorted.size() - 1, sorted.size() * 99 / 100)];
+        result.pool_wait_p99 = sorted[min<size_t>(sorted.size() - 1, sorted.size() * 99 / 100)];
     }
     return result;
 }
@@ -2215,9 +2798,9 @@ void reverse_proxy_filter::close_idle_connections() {
     {
         lock<mutex> lk(pool_mutex_);
         for (auto& entry: idle_clients_) {
-            for (auto& client: entry.second) {
-                if (client) {
-                    client->close();
+            for (auto& idle: entry.second) {
+                if (idle.client) {
+                    idle.client->close();
                 }
             }
         }
@@ -2318,11 +2901,24 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
         return;
     }
 
+    const string key = backend.scheme + "://" + backend.host + ":" + to_string(backend.port.value());
+    if (!breaker_allows(key)) {
+        inner::set_proxy_error_response(response, proxy_error::circuit_open);
+        next(false);
+        return;
+    }
+
+    const auto transform_config = response_transform_config();
+    const bool transform_active = response_transform_enabled(transform_config);
+    const string public_origin = transform_active ? resolve_public_origin(request, transform_config) : string{};
+    const string backend_origin = transform_active ? resolve_backend_origin(backend, transform_config) : string{};
+
     const auto options = forward_options(request);
     string request_data;
     try {
         request_data = inner::build_forward_request(backend, request, options);
     } catch (const exception&) {
+        breaker_release_probe(key);
         inner::set_proxy_error_response(response, proxy_error::connect_failed);
         next(false);
         return;
@@ -2334,9 +2930,8 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
         skipped_headers = skip_resp_headers_;
     }
 
-    const bool raw = raw_response_passthrough;
+    const bool raw = raw_response_passthrough && !transform_active;
     const bool head = request.method.is_head();
-    const string key = backend.scheme + "://" + backend.host + ":" + to_string(backend.port.value());
 
     async_backend_connection::options connection_options;
     connection_options.max_connections = max_connections_per_backend;
@@ -2346,11 +2941,13 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
     connection_options.verify_ssl = verify_backend_ssl;
     connection_options.connect_timeout = connect_timeout;
     connection_options.receive_timeout = receive_timeout;
+    connection_options.idle_timeout = idle_timeout;
 
     shared_ptr<reverse_proxy_async_state> state;
     try {
         state = ensure_async_state();
     } catch (const exception&) {
+        breaker_release_probe(key);
         inner::set_proxy_error_response(response, proxy_error::connect_failed);
         next(false);
         return;
@@ -2360,11 +2957,18 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
     state->acquire(
             backend, connection_options,
             // NOLINTNEXTLINE(bugprone-exception-escape)
-            [state, key, request_data = move(request_data), raw, head, skipped_headers, options, &response,
+            [this, state, key, request_data = move(request_data), raw, head, skipped_headers, options, transform_config,
+             transform_active, public_origin, backend_origin, &response,
              next = move(next)](shared_ptr<async_backend_connection> connection, error_code ec) mutable {
                 if (ec || !connection) {
                     state->errors_.fetch_add(1, memory_order_relaxed);
-                    inner::set_proxy_error_response(response, classify_error_code(ec, proxy_error::connect_failed));
+                    if (ec == make_error_code(errc::resource_unavailable_try_again)) {
+                        breaker_release_probe(key);
+                        inner::set_proxy_error_response(response, proxy_error::rejected);
+                    } else {
+                        breaker_record(key, false);
+                        inner::set_proxy_error_response(response, classify_error_code(ec, proxy_error::connect_failed));
+                    }
                     next(false);
                     return;
                 }
@@ -2373,11 +2977,13 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
                 connection->start_request(
                         move(request_data), head,
                         // NOLINTNEXTLINE(bugprone-exception-escape)
-                        [state, key, &response, raw, skipped_headers, options, next = move(next), connection_holder](
+                        [this, state, key, &response, raw, skipped_headers, options, transform_config, transform_active,
+                         public_origin, backend_origin, next = move(next), connection_holder](
                                 error_code error, shared_ptr<async_backend_response> backend_response) mutable {
                             if (error || !backend_response) {
                                 state->errors_.fetch_add(1, memory_order_relaxed);
                                 state->release(key, connection_holder, false);
+                                breaker_record(key, false);
                                 inner::set_proxy_error_response(
                                         response, classify_error_code(error, proxy_error::receive_failed));
                                 next(false);
@@ -2392,6 +2998,7 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
                                 if (sanitized) {
                                     response.raw_response = move(*sanitized);
                                     response.close_after_send = raw_options.close_after_send;
+                                    breaker_record(key, true);
                                     state->release(key, connection_holder,
                                                    backend_response->keep_alive && connection_holder->is_connected());
                                     next(false);
@@ -2401,7 +3008,12 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
 
                             inner::build_forward_response(move(backend_response->response), response, options);
                             erase_skipped_headers(response, skipped_headers);
+                            if (transform_active) {
+                                inner::apply_response_transform(response, transform_config, public_origin.view(),
+                                                                backend_origin.view());
+                            }
                             response.close_after_send = !backend_response->keep_alive;
+                            breaker_record(key, true);
                             state->release(key, connection_holder,
                                            backend_response->keep_alive && connection_holder->is_connected());
                             next(false);
@@ -2439,21 +3051,47 @@ bool reverse_proxy_filter::pre_filter(http_request& request, http_response& resp
         return false;
     }
 
+    const string circuit_key(backend_key(backend));
+    if (!breaker_allows(circuit_key)) {
+        inner::set_proxy_error_response(response, proxy_error::circuit_open);
+        return false;
+    }
+
     const auto options = forward_options(request);
 
     sync_backend_result result;
     try {
         result = forward_sync(backend, request);
     } catch (const exception&) {
+        breaker_record(circuit_key, false);
         inner::set_proxy_error_response(response, proxy_error::connect_failed);
         return false;
+    }
+    switch (result.error) {
+        case proxy_error::none:
+            breaker_record(circuit_key, true);
+            break;
+        case proxy_error::connect_failed:
+        case proxy_error::send_failed:
+        case proxy_error::receive_failed:
+        case proxy_error::timed_out:
+            breaker_record(circuit_key, false);
+            break;
+        default:
+            breaker_release_probe(circuit_key);
+            break;
     }
     if (result.error != proxy_error::none) {
         inner::set_proxy_error_response(response, result.error);
         return false;
     }
 
-    if (raw_response_passthrough) {
+    const auto transform_config = response_transform_config();
+    const bool transform_active = response_transform_enabled(transform_config);
+    const string public_origin = transform_active ? resolve_public_origin(request, transform_config) : string{};
+    const string backend_origin = transform_active ? resolve_backend_origin(backend, transform_config) : string{};
+
+    if (raw_response_passthrough && !transform_active) {
         auto raw_options = options;
         raw_options.close_after_send = !result.keep_alive;
         auto sanitized = inner::sanitize_raw_response(result.raw.view(), raw_options);
@@ -2466,6 +3104,9 @@ bool reverse_proxy_filter::pre_filter(http_request& request, http_response& resp
     }
 
     copy_response(move(result.parsed), response, options);
+    if (transform_active) {
+        inner::apply_response_transform(response, transform_config, public_origin.view(), backend_origin.view());
+    }
     response.close_after_send = !result.keep_alive;
     return false;
 }

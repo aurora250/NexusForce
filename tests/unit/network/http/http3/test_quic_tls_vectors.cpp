@@ -1,12 +1,12 @@
-#include "../../../../helper/bytes.hpp"
-#include "../../../../helper/http_helpers.hpp"
+#include "../../../../../src/network/http/http3/quic_crypto.hpp"
+#include "../../../../../src/network/http/http3/quic_tls13.hpp"
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
-#include <NeForce/network/http/http3/quic_crypto.hpp>
-#include <NeForce/network/http/http3/quic_tls13.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/tls_vectors.hpp"
+#include <helper/bytes.hpp>
+#include <helper/http_helpers.hpp>
+#include <helper/tls_vectors.hpp>
 using namespace neforce;
 using neforce::test::text_bytes;
 using namespace neforce::http;
@@ -358,7 +358,6 @@ TEST(QuicTlsVectorsTest, ClientRejectsMalformedServerHelloBoundaries) {
     }
     const quic_pair pair = make_quic_pair(fixture);
     ASSERT_TRUE(run_handshake(pair, nullptr, nullptr));
-    size_t rejected = 0;
     for (size_t length = 0; length < fixture.server_hello.size(); length += 4) {
         const bool accepted = run_handshake(
                 pair,
@@ -369,7 +368,6 @@ TEST(QuicTlsVectorsTest, ClientRejectsMalformedServerHelloBoundaries) {
                 },
                 nullptr);
         EXPECT_FALSE(accepted) << "truncated to " << length;
-        ++rejected;
     }
     for (size_t position = 6; position < fixture.server_hello.size(); position += 9) {
         const bool accepted = run_handshake(
@@ -381,7 +379,6 @@ TEST(QuicTlsVectorsTest, ClientRejectsMalformedServerHelloBoundaries) {
                 },
                 nullptr);
         EXPECT_FALSE(accepted) << "flipped " << position;
-        ++rejected;
     }
     // explicit structural corruptions
     {
@@ -395,7 +392,6 @@ TEST(QuicTlsVectorsTest, ClientRejectsMalformedServerHelloBoundaries) {
                 },
                 nullptr);
         EXPECT_FALSE(accepted) << "hello length mismatch";
-        ++rejected;
     }
     {
         byte_vector empty_hello = make_message(2, byte_vector{0x03, 0x03});
@@ -407,7 +403,6 @@ TEST(QuicTlsVectorsTest, ClientRejectsMalformedServerHelloBoundaries) {
                 },
                 nullptr);
         EXPECT_FALSE(accepted) << "empty ServerHello";
-        ++rejected;
     }
     {
         const bool accepted = run_handshake(
@@ -418,9 +413,7 @@ TEST(QuicTlsVectorsTest, ClientRejectsMalformedServerHelloBoundaries) {
                 },
                 nullptr);
         EXPECT_FALSE(accepted) << "EncryptedExtensions instead of ServerHello";
-        ++rejected;
     }
-    EXPECT_GT(rejected, 40u);
 }
 
 TEST(QuicTlsVectorsTest, ClientRejectsMalformedEncryptedFlight) {

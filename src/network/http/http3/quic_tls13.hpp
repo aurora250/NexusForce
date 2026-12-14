@@ -1,17 +1,8 @@
 #ifndef NEFORCE_NETWORK_HTTP_HTTP3_QUIC_TLS13_HPP__
 #define NEFORCE_NETWORK_HTTP_HTTP3_QUIC_TLS13_HPP__
-
-/**
- * @file quic_tls13.hpp
- * @brief TLS 1.3 握手状态机
- *
- * 实现 X25519 + TLS_AES_128_GCM_SHA256 的完整 1-RTT 握手消息、transcript、
- * 密钥调度、CertificateVerify 与 Finished 校验。
- */
-
-#include "NeForce/core/crypto/x509_store.hpp"
-#include "NeForce/core/string/string.hpp"
-#include "NeForce/network/http/http3/quic_crypto.hpp"
+#include <NeForce/core/crypto/x509_store.hpp>
+#include <NeForce/core/string/string.hpp>
+#include "quic_crypto.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -30,22 +21,18 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(quic_tls13_exception, value_exception, "QUIC TLS
 NEFORCE_BEGIN_HTTP__
 
 /**
- * @addtogroup HTTP3 HTTP/3
- * @{
- */
-
-/**
  * @struct quic_tls13_config
  * @brief TLS 1.3 端点配置
  */
 struct NEFORCE_API quic_tls13_config {
-    string certificate_pem; ///< 服务端证书链 PEM
-    string private_key_pem; ///< 服务端私钥 PEM
+    string certificate_pem; ///< 本端证书链 PEM
+    string private_key_pem; ///< 本端私钥 PEM
     string alpn = "h3";     ///< ALPN
     string server_name; ///< 客户端期望的证书主机名，同时作为 ClientHello 的 SNI，为空时 SNI 回退为 localhost 且不做名称校验
-    byte_vector transport_parameters; ///< QUIC transport parameters 扩展内容
-    x509_store trust_store;           ///< 信任库，verify_peer 为 true 时用于证书链校验
-    bool verify_peer = true;          ///< 是否校验证书链与主机名，默认开启，设为 false 仅关闭链校验
+    byte_vector transport_parameters;        ///< QUIC transport parameters 扩展内容
+    x509_store trust_store;                  ///< 信任库，verify_peer 为 true 时用于证书链校验
+    bool verify_peer = true;                 ///< 是否校验证书链与主机名，默认开启，设为 false 仅关闭链校验
+    bool require_client_certificate = false; ///< 服务端是否强制校验客户端证书
 };
 
 /**
@@ -103,6 +90,7 @@ public:
     NEFORCE_NODISCARD quic_packet_keys server_handshake_keys() const;
     NEFORCE_NODISCARD quic_packet_keys client_application_keys() const;
     NEFORCE_NODISCARD quic_packet_keys server_application_keys() const;
+    NEFORCE_NODISCARD const quic_tls13_key_schedule& key_schedule() const noexcept { return schedule_; }
     NEFORCE_NODISCARD const byte_vector& client_hello_bytes() const noexcept { return client_hello_; }
 };
 
@@ -153,11 +141,8 @@ public:
     NEFORCE_NODISCARD quic_packet_keys server_handshake_keys() const;
     NEFORCE_NODISCARD quic_packet_keys client_application_keys() const;
     NEFORCE_NODISCARD quic_packet_keys server_application_keys() const;
+    NEFORCE_NODISCARD const quic_tls13_key_schedule& key_schedule() const noexcept { return schedule_; }
 };
-
-/** @} */ // HTTP3
-
-/** @} */ // HTTP
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

@@ -8,10 +8,13 @@
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include "tls_crypto.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+
+class sni_manager;
 
 struct ssl_context::tls_context_config {
     tls_version min_version{tls_version::tls_1_2};
@@ -42,6 +45,9 @@ public:
 
     void reset(shared_ptr<tls_context_config> config, native_fd_type fd);
     void set_sni_hostname(const string& hostname);
+    void set_peer_identity(const string& identity);
+    void set_io_deadline(optional<steady_clock::time_point> deadline, const atomic<bool>* running);
+    void set_server_sni(const sni_manager* manager) noexcept { sni_manager_ = manager; }
 
     void accept();
     NEFORCE_NODISCARD bool connect();
@@ -80,6 +86,9 @@ private:
     NEFORCE_NODISCARD bool write_record(tls_content_type type, const_byte_view payload);
     NEFORCE_NODISCARD bool read_exact(void* buffer, size_t size);
     NEFORCE_NODISCARD bool write_all(const void* buffer, size_t size);
+    NEFORCE_NODISCARD bool wait_io(bool writing);
+    void select_server_credentials();
+    const tls_context_config& server_credentials() const noexcept;
     NEFORCE_NODISCARD bool read_handshake_message(byte_t& type, byte_vector& body);
     void append_transcript(const_byte_view message);
     void append_transcript(const byte_vector& message);
@@ -108,8 +117,13 @@ private:
                                                                signature_algorithm& algorithm) const;
 
     shared_ptr<tls_context_config> config_;
+    shared_ptr<tls_context_config> selected_credentials_;
+    const sni_manager* sni_manager_{nullptr};
     native_fd_type fd_{invalid_fd};
     string sni_hostname_;
+    string peer_identity_;
+    optional<steady_clock::time_point> io_deadline_;
+    const atomic<bool>* io_running_{nullptr};
     string alpn_;
     string last_error_;
     vector<x509_cert> peer_chain_;

@@ -2,7 +2,13 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
+#include <NeForce/core/utility/scope.hpp>
+#include <NeForce/network/http/http3/http3_client.hpp>
+#include <NeForce/network/http/http2/http2_client.hpp>
+#include <NeForce/network/http/http3/quic_udp_transport.hpp>
 #include <NeForce/network/http/http_client.hpp>
+#include <NeForce/network/http/http_metrics.hpp>
+#include <NeForce/network/ssl/ssl_socket.hpp>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <poll.h>
 #endif
@@ -12,6 +18,52 @@ NEFORCE_BEGIN_HTTP__
 namespace {
     constexpr string_view http_split = "\r\n";
     constexpr string_view http_split2 = "\r\n\r\n";
+
+    class stream_callback_scope {
+        static thread_local const stream_callback_scope* active_;
+        const http_client* client_;
+        const stream_callback_scope* previous_;
+        bool connected_;
+
+    public:
+        explicit stream_callback_scope(const http_client& client, const bool connected = true) noexcept :
+        client_(&client),
+        previous_(active_),
+        connected_(connected) {
+            active_ = this;
+        }
+
+        ~stream_callback_scope() { active_ = previous_; }
+        stream_callback_scope(const stream_callback_scope&) = delete;
+        stream_callback_scope& operator=(const stream_callback_scope&) = delete;
+
+        static const stream_callback_scope* find(const http_client& client) noexcept {
+            for (auto scope = active_; scope != nullptr; scope = scope->previous_) {
+                if (scope->client_ == &client) {
+                    return scope;
+                }
+            }
+            return nullptr;
+        }
+
+        bool connected() const noexcept { return connected_; }
+    };
+
+    thread_local const stream_callback_scope* stream_callback_scope::active_ = nullptr;
+
+    bool has_http3_identity(const http_client::config& config) noexcept {
+        return !config.http3_certificate_pem.empty() || !config.http3_private_key_pem.empty();
+    }
+
+    void read_response_cookies(http_client_response& response, const http_client_request& request) {
+        const auto query = request.path.find('?');
+        const auto path = request.path.view(0, query);
+        const auto slash = path.find_last_of('/');
+        const string default_path = slash == 0 || slash == string_view::npos ? string("/") : path.head(slash);
+        for (const auto& header: response.headers_all("set-cookie")) {
+            response.cookies.push_back(http_cookie::parse(header.view(), request.host, default_path));
+        }
+    }
 
     bool parse_chunk_size(const string_view text, size_t& value) noexcept {
         value = 0;
@@ -31,43 +83,6 @@ namespace {
         return true;
     }
 
-    bool parse_chunked_body(const string_view chunked, string& decoded) {
-        decoded.clear();
-        size_t pos = 0;
-        const size_t size = chunked.size();
-
-        while (pos < size) {
-            const auto line_end = chunked.find(http_split, pos);
-            if (line_end == string::npos) {
-                return false;
-            }
-
-            auto size_str = chunked.substr(pos, line_end - pos).trim();
-            const size_t semicolon = size_str.find(';');
-            if (semicolon != string::npos) {
-                size_str = size_str.head(semicolon);
-            }
-
-            size_t chunk_size = 0;
-            if (!parse_chunk_size(size_str, chunk_size)) {
-                return false;
-            }
-
-            pos = line_end + 2;
-
-            if (chunk_size == 0) {
-                break;
-            }
-            if (pos + 2 > size || chunk_size > size - pos - 2) {
-                return false;
-            }
-
-            decoded.append(chunked.substr(pos, chunk_size));
-            pos += chunk_size + 2;
-        }
-        return true;
-    }
-
     bool parse_response_head(const string_view resp_str, http_client_response& resp, const string& request_host,
                              const string& request_path, size_t& body_offset) {
         const size_t line_end = resp_str.find(http_split);
@@ -82,39 +97,27 @@ namespace {
             return false;
         }
 
-        // Parse HTTP version
         const string_view version_str = status_line.head(sp1);
-        if (version_str.starts_with("HTTP/")) {
-            const string_view ver = version_str.substr(5);
-            const size_t dot = ver.find('.');
-            if (dot != string::npos) {
-                try {
-                    resp.http_version_major = uinteger16::parse(ver.head(dot)).value();
-                    resp.http_version_minor = uinteger16::parse(ver.tail(dot + 1)).value();
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception& e) {
-                    NEFORCE_REPORT_EXCEPTION(e);
-                }
-            }
-        }
-
-        // Parse status code
-        const size_t sp2 = status_line.find(' ', sp1 + 1);
-        if (sp2 == string::npos) {
+        if (version_str != "HTTP/1.0" && version_str != "HTTP/1.1") {
             return false;
         }
+        resp.http_version_major = 1;
+        resp.http_version_minor = version_str == "HTTP/1.1" ? 1 : 0;
 
-        try {
-            const uint16_t code = uinteger16::parse(status_line.substr(sp1 + 1, sp2 - sp1 - 1)).value();
-            resp.status = http_status_from_code(code);
-            if (resp.status_message.empty()) {
-                resp.status_message = http_status_message(resp.status);
-            }
-            // NOLINTNEXTLINE(bugprone-empty-catch)
-        } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
+        const auto status = status_line.tail(sp1 + 1);
+        if (status.size() < 3 || status[0] < '1' || status[0] > '5' || !is_digit(status[1]) || !is_digit(status[2]) ||
+            (status.size() > 3 && status[3] != ' ')) {
+            return false;
         }
-        resp.status_message = status_line.tail(sp2 + 1);
+        resp.status = http_status_from_code(
+                static_cast<uint16_t>((status[0] - '0') * 100 + (status[1] - '0') * 10 + status[2] - '0'));
+        if (status.size() > 3) {
+            const auto reason = status.tail(4);
+            if (!http_is_valid_field_value(reason)) {
+                return false;
+            }
+            resp.status_message = reason;
+        }
 
         // Parse headers
         const size_t header_start = line_end + 2;
@@ -126,7 +129,8 @@ namespace {
             return false;
         }
 
-        const string_view headers_block = resp_str.substr(header_start, header_end - header_start);
+        const string_view headers_block =
+                header_end < header_start ? string_view{} : resp_str.substr(header_start, header_end - header_start);
         size_t hpos = 0;
 
         while (hpos < headers_block.size()) {
@@ -139,8 +143,12 @@ namespace {
 
             const size_t colon = line.find(':');
 
-            if (colon != string::npos) {
-                const auto key = line.head(colon).trim();
+            if (colon == string::npos || !http_is_token(line.head(colon)) ||
+                !http_is_valid_field_value(line.tail(colon + 1))) {
+                return false;
+            }
+            {
+                const auto key = line.head(colon);
                 const auto value = line.tail(colon + 1).trim();
                 resp.headers[key].push_back(value);
 
@@ -156,9 +164,21 @@ namespace {
                     http_cookie c = http_cookie::parse(value, request_host, default_path);
                     resp.cookies.emplace_back(move(c));
                 } else if (key_lower == "transfer-encoding") {
+                    if (resp.has_transfer_encoding || resp.http_version_minor == 0 ||
+                        value.compare_ignore_case("chunked") != 0) {
+                        return false;
+                    }
                     resp.has_transfer_encoding = true;
-                    resp.chunked = http_header_list_contains(value, "chunked");
+                    resp.chunked = true;
                 } else if (key_lower == "content-length") {
+                    if (value.empty()) {
+                        return false;
+                    }
+                    for (const char digit: value) {
+                        if (!is_digit(digit)) {
+                            return false;
+                        }
+                    }
                     try {
                         const auto parsed_length = uinteger64::parse(value).value();
                         if (resp.has_content_length && resp.content_length != parsed_length) {
@@ -176,37 +196,35 @@ namespace {
         }
 
         body_offset = header_end + 4;
-        return true;
+        return !resp.has_transfer_encoding || !resp.has_content_length;
     }
 
-    bool parse_response(const string_view resp_str, http_client_response& resp, const string& request_host,
-                        const string& request_path) {
-        size_t body_offset = 0;
-        if (!parse_response_head(resp_str, resp, request_host, request_path, body_offset)) {
-            return false;
-        }
+    bool response_no_body(const http_client_response& response, const bool head) noexcept {
+        const auto status = static_cast<uint16_t>(response.status);
+        return head || status == 204 || status == 304 || (status >= 100 && status < 200);
+    }
 
-        // Parse body
-        const string_view body_part = resp_str.substr(body_offset);
-
-        if (resp.chunked) {
-            string decoded;
-            if (parse_chunked_body(body_part, decoded)) {
-                resp.body += move(decoded);
-            } else {
-                return false;
+    bool response_keep_alive(const http_client_response& response) {
+        bool keep_alive = response.http_version_minor != 0;
+        for (const auto& header: response.headers) {
+            if (header.first.view().compare_ignore_case("connection") != 0) {
+                continue;
             }
-        } else if (resp.content_length > 0) {
-            const size_t to_copy = min<uint64_t>(body_part.size(), resp.content_length);
-            resp.body += body_part.head(to_copy);
-            if (to_copy < resp.content_length) {
-                return false;
+            for (const auto& value: header.second) {
+                if (http_header_list_contains(value.view(), "close")) {
+                    return false;
+                }
+                keep_alive = keep_alive || http_header_list_contains(value.view(), "keep-alive");
             }
-        } else {
-            resp.body += body_part;
         }
+        return keep_alive && response.status != http_status::switching_protocols;
+    }
 
-        return true;
+    ssize_t receive_http1(tcp_client_base& client, char* buffer, const size_t size) {
+        if (!client.socket().is_ssl() && size > 0) {
+            return client.socket().receive_with_status(memory_view<char>(buffer, size)).value_or(-1);
+        }
+        return client.receive(buffer, size);
     }
 
     class chunk_decoder {
@@ -214,7 +232,7 @@ namespace {
         void push(const string_view raw) { buffer_.append(raw); }
 
         // Decodes everything currently buffered into out. Returns false on a malformed stream.
-        bool decode(string& out) {
+        bool decode(string& out, flat_unordered_map<string, vector<string>>* trailers = nullptr) {
             while (true) {
                 if (state_ == state::size_line) {
                     const size_t eol = buffer_.find(http_split, offset_);
@@ -230,7 +248,6 @@ namespace {
                     size_str = size_str.trim();
                     size_t chunk_size = 0;
                     if (!parse_chunk_size(size_str, chunk_size)) {
-                        failed_ = true;
                         return false;
                     }
 
@@ -258,7 +275,6 @@ namespace {
                         break;
                     }
                     if (buffer_.view(offset_, 2) != "\r\n") {
-                        failed_ = true;
                         return false;
                     }
                     offset_ += 2;
@@ -269,9 +285,28 @@ namespace {
                         break;
                     }
                     const bool blank = (eol == offset_);
+                    if (!blank) {
+                        const auto field = buffer_.view(offset_, eol - offset_);
+                        const auto colon = field.find(':');
+                        if (colon == string_view::npos || !http_is_token(field.head(colon)) ||
+                            !http_is_valid_field_value(field.tail(colon + 1))) {
+                            return false;
+                        }
+                        const auto name = string(field.head(colon)).lowercase();
+                        if (name == "content-length" || name == "transfer-encoding" || name == "connection" ||
+                            name == "host") {
+                            return false;
+                        }
+                        if (trailers != nullptr) {
+                            (*trailers)[name].push_back(field.tail(colon + 1).trim());
+                        }
+                    }
                     offset_ = eol + 2;
                     if (blank) {
                         done_ = true;
+                        if (offset_ != buffer_.size()) {
+                            return false;
+                        }
                         break;
                     }
                 }
@@ -306,7 +341,6 @@ namespace {
         size_t remaining_{0};
         state state_{state::size_line};
         bool done_{false};
-        bool failed_{false};
     };
 
     bool is_retryable_status(const http_status status) noexcept {
@@ -323,7 +357,20 @@ namespace {
         }
     }
 
-    // Only the delta-seconds form of Retry-After is honoured;
+    bool can_replay_request(const http_client_request& request) noexcept {
+        const auto& method = request.method;
+        return !request.stream_body && (method.is_get() || method.is_head() || method.is_put() || method.is_delete() ||
+                                        method.is_options() || method.is_trace());
+    }
+
+    bool http2_request_unprocessed(const http2_client_response& result) noexcept {
+        return result.status == 0 && (result.failure == http2_failure_kind::goaway_retryable ||
+                                      result.failure == http2_failure_kind::goaway_fatal ||
+                                      (result.failure == http2_failure_kind::stream_reset &&
+                                       result.stream_error == http2_error::refused_stream));
+    }
+
+    // Only the delta-seconds form of Retry-After is honored;
     // the HTTP-date form is rare for the rate-limited APIs this targets and would need a full date parser.
     milliseconds parse_retry_after(const http_client_response& response) {
         const string_view value = response.header("Retry-After").trim();
@@ -331,8 +378,8 @@ namespace {
             return milliseconds(0);
         }
         try {
-            const auto secs = uinteger32::parse(value).value();
-            return milliseconds(static_cast<int64_t>(secs) * 1000);
+            const seconds secs = uinteger32::parse(value).value();
+            return time_cast<milliseconds>(secs);
         } catch (...) {
             return milliseconds(0);
         }
@@ -347,7 +394,8 @@ namespace {
     // Resolves the Location header of a redirect into a follow-up request.
     // The scheme has to be carried over: an http -> https redirect would otherwise be replayed as plain HTTP.
     optional<http_client_request> build_redirect_request(const http_client_request& request,
-                                                         const http_client_response& response, url base_url) {
+                                                         const http_client_response& response, url base_url,
+                                                         const bool allow_cross_origin) {
         string_view location = response.header("Location");
         if (location.empty()) {
             return none;
@@ -383,6 +431,9 @@ namespace {
                                  http_iequals(base_url.host.view(), new_url.host.view()) &&
                                  base_url.port == new_url.port;
         if (!same_origin) {
+            if (!allow_cross_origin) {
+                return none;
+            }
             // RFC 9110 §10.2.2 / RFC 6750 §5.3: never replay credentials to a different origin.
             for (auto it = follow_up.headers.begin(); it != follow_up.headers.end();) {
                 if (http_iequals(it->first.view(), http_key::Authorization().view()) ||
@@ -396,7 +447,7 @@ namespace {
         }
 
         const auto status_code = static_cast<uint16_t>(response.status);
-        if (status_code == 303) {
+        if (status_code == 303 && !request.method.is_head()) {
             follow_up.method = http_method::GET();
         } else if ((status_code == 301 || status_code == 302) && request.method.is_post()) {
             follow_up.method = http_method::GET();
@@ -517,9 +568,22 @@ string http_client::build_request_str(const http_client_request& req, const url&
     if (!http_is_token(req.method.method().view())) {
         NEFORCE_THROW_EXCEPTION(http_exception("Invalid HTTP method token"));
     }
+    if (req.version != "HTTP/1.0" && req.version != "HTTP/1.1") {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid HTTP/1 request version"));
+    }
+
+    if (req.host.empty() || req.host.find_first_of(" \t\r\n/?#@") != string::npos ||
+        !http_is_valid_field_value(req.host.view())) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid HTTP host"));
+    }
+    string host_header = req.host;
+    if (host_header.contains(':') && !host_header.starts_with("[")) {
+        host_header = "[" + host_header + "]";
+    }
 
     const string full_path = req.build_full_path();
-    if (full_path.empty() || full_path.front() != '/' || full_path.find_first_of(" \r\n\t") != string::npos) {
+    if (full_path.empty() || full_path.front() != '/' || full_path.find_first_of(" \t#") != string::npos ||
+        !http_is_valid_field_value(full_path.view())) {
         NEFORCE_THROW_EXCEPTION(http_exception("Invalid request target"));
     }
 
@@ -528,7 +592,7 @@ string http_client::build_request_str(const http_client_request& req, const url&
             !config_.proxy_host.empty() && config_.proxy_port != ports::undef && req_url.scheme == "http";
     if (use_http_proxy) {
         // RFC 9110 §7.2: a forward proxy receives absolute-form request-target.
-        request_target = "http://" + req.host;
+        request_target = "http://" + host_header;
         if (req.port != 80) {
             request_target += ":" + to_string(req.port);
         }
@@ -537,11 +601,6 @@ string http_client::build_request_str(const http_client_request& req, const url&
 
     req_str += req.method.method() + " " + request_target + " " + req.version + http_split;
 
-    string host_header = req.host;
-    if (host_header.contains(':') && !host_header.starts_with("[")) {
-        // RFC 9110 §7.2: IPv6 literals must be bracketed in the Host field.
-        host_header = "[" + host_header + "]";
-    }
     req_str += "Host: " + host_header;
     if ((req_url.scheme == "http" && req.port != 80) || (req_url.scheme == "https" && req.port != 443)) {
         req_str += ":" + to_string(req.port);
@@ -567,8 +626,13 @@ string http_client::build_request_str(const http_client_request& req, const url&
     for (const auto& kv: persistent_headers_) {
         const string& key = kv.first;
         if (http_iequals(key.view(), http_key::Host().view()) || http_iequals(key.view(), http_key::Cookie().view()) ||
-            has_request_header(key.view())) {
+            http_iequals(key.view(), http_key::Connection().view()) ||
+            http_iequals(key.view(), http_key::Content_Length().view()) ||
+            http_iequals(key.view(), http_key::Transfer_Encoding().view()) || has_request_header(key.view())) {
             continue;
+        }
+        if (!http_is_token(key.view()) || !http_is_valid_field_value(kv.second.view())) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid persistent request header"));
         }
         req_str += key + ": " + kv.second + http_split;
     }
@@ -641,6 +705,18 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
     string response_data;
     vector<char> buffer(config_.buffer_size.bytes());
 
+    const auto max_size = config_.max_response_size.bytes();
+    uint64_t wire_size = 0;
+    const auto read_more = [&]() -> ssize_t {
+        const ssize_t n = receive_http1(client_, buffer.data(), buffer.size());
+        if (n > 0) {
+            if (static_cast<uint64_t>(n) > max_size - wire_size) {
+                return -1;
+            }
+            wire_size += static_cast<uint64_t>(n);
+        }
+        return n;
+    };
     try {
         http_client_response meta;
         size_t body_start = 0;
@@ -650,7 +726,7 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
         for (;;) {
             size_t header_end_pos = response_data.find(http_split2);
             while (header_end_pos == string::npos) {
-                const ssize_t n = client_.receive(buffer.data(), buffer.size());
+                const ssize_t n = read_more();
                 if (n <= 0) {
                     return none;
                 }
@@ -679,26 +755,22 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
             break;
         }
 
-        const auto status_code = static_cast<uint16_t>(meta.status);
-        if (meta.has_transfer_encoding && meta.has_content_length) {
-            // RFC 9112 §6.3: both framing mechanisms present is a framing error.
-            return none;
-        }
-
-        // Responses to HEAD, 101 and 204/304 carry no body.
-        if (!expect_body || status_code == 101 || status_code == 204 || status_code == 304) {
+        if (response_no_body(meta, !expect_body)) {
+            if (response_data.size() != body_start) {
+                return none;
+            }
             return meta;
         }
 
         size_t body_received = response_data.size() - body_start;
 
         if (meta.has_content_length) {
-            if (meta.content_length > config_.max_response_size.bytes()) {
+            if (meta.content_length > max_size - body_start) {
                 return none;
             }
             response_data.reserve(body_start + static_cast<size_t>(meta.content_length));
             while (body_received < meta.content_length) {
-                const ssize_t n = client_.receive(buffer.data(), buffer.size());
+                const ssize_t n = read_more();
                 if (n <= 0) {
                     return none;
                 }
@@ -707,6 +779,9 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
                 if (progress_callback_) {
                     progress_callback_(body_received, static_cast<size_t>(meta.content_length));
                 }
+            }
+            if (body_received != meta.content_length) {
+                return none;
             }
             meta.body.assign(response_data.data() + body_start, static_cast<size_t>(meta.content_length));
             return meta;
@@ -718,7 +793,7 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
                 decoder.push(response_data.view(body_start));
             }
             while (!decoder.is_done()) {
-                if (!decoder.decode(meta.body)) {
+                if (!decoder.decode(meta.body, &meta.trailers)) {
                     return none;
                 }
                 if (decoder.is_done()) {
@@ -727,7 +802,7 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
                 if (response_data.size() >= config_.max_response_size.bytes()) {
                     return none;
                 }
-                const ssize_t n = client_.receive(buffer.data(), buffer.size());
+                const ssize_t n = read_more();
                 if (n <= 0) {
                     return none;
                 }
@@ -738,16 +813,14 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
         }
 
         // No framing: the body runs until the server closes the connection.
-        while (response_data.size() < config_.max_response_size.bytes()) {
-            const ssize_t n = client_.receive(buffer.data(), buffer.size());
-            if (n <= 0) {
-                break;
-            }
-            response_data.append(buffer.data(), n);
+        ssize_t n = 0;
+        while ((n = read_more()) > 0) {
+            response_data.append(buffer.data(), static_cast<size_t>(n));
         }
-        if (response_data.size() >= config_.max_response_size.bytes()) {
+        if (n < 0) {
             return none;
         }
+        client_.disconnect();
         meta.body.assign(response_data.data() + body_start, response_data.size() - body_start);
         return meta;
 
@@ -773,20 +846,7 @@ bool http_client::ensure_connected(const string& host, const ports port, const b
 
     try {
         if (use_ssl) {
-            // RFC 6066 §3: SNI carries a host name; IP literals are not valid server names and must not be sent.
-            bool ip_literal = host.contains(':');
-            if (!ip_literal) {
-                ip_literal = !host.empty();
-                for (const char c: host) {
-                    if (!is_digit(c) && c != '.') {
-                        ip_literal = false;
-                        break;
-                    }
-                }
-            }
-            if (!ip_literal) {
-                client_.set_sni_hostname(host);
-            }
+            client_.set_sni_hostname({});
         }
         return client_.connect(host, port);
     } catch (const exception& e) {
@@ -850,9 +910,9 @@ bool http_client::establish_proxy_tunnel(const string& host, const ports port) {
 
     // RFC 9110 §9.3.6: after a 2xx CONNECT response the tunnel is transparent;
     // start the TLS handshake with the origin through the tunnel.
-    ssl_context ctx(ssl_method::tls_client);
+    auto ctx = custom_ssl_context_ ? custom_ssl_context_->clone() : ssl_context(ssl_method::tls_client);
     ctx.set_verify_mode(config_.verify_ssl ? ssl_verify::peer : ssl_verify::none);
-    return client_.upgrade_to_ssl(move(ctx), host, config_.verify_ssl);
+    return client_.upgrade_to_ssl_for_origin(move(ctx), host);
 }
 
 bool http_client::prepare_connection(const string& scheme, const string& host, const ports port) {
@@ -919,55 +979,80 @@ bool http_client::prepare_connection(const string& scheme, const string& host, c
     }
 
     const bool need_ssl = scheme == "https";
-    if (need_ssl && !client_.has_ssl_context()) {
+    if (need_ssl && (!client_.has_ssl_context() || client_.get_verify_peer() != config_.verify_ssl)) {
         if (client_.is_connected()) {
             client_.disconnect();
         }
-        ssl_context ctx(ssl_method::tls_client);
         client_.set_verify_peer(config_.verify_ssl);
-        client_.set_ssl_context(move(ctx));
+        if (!client_.has_ssl_context()) {
+            auto ctx = custom_ssl_context_ ? custom_ssl_context_->clone() : ssl_context(ssl_method::tls_client);
+            client_.set_ssl_context(move(ctx));
+        }
     }
     return ensure_connected(host, port, need_ssl);
 }
 
 milliseconds http_client::retry_backoff(const uint16_t attempt, const http_client_response& response) const {
     const retry_policy& policy = config_.retry;
+    constexpr milliseconds representable = numeric_traits<uint32_t>::max();
+    const auto limit = policy.max_backoff > milliseconds(0) ? min(policy.max_backoff, representable) : representable;
 
     if (policy.honor_retry_after) {
         const milliseconds hinted = parse_retry_after(response);
         if (hinted > milliseconds(0)) {
-            return policy.max_backoff > milliseconds(0) && hinted > policy.max_backoff ? policy.max_backoff : hinted;
+            return min(hinted, limit);
         }
     }
 
-    milliseconds delay = policy.initial_backoff;
+    auto delay = min(max(policy.initial_backoff, milliseconds(0)), limit);
     const uint16_t multiplier = policy.backoff_multiplier == 0 ? 1 : policy.backoff_multiplier;
     for (uint16_t i = 1; i < attempt; ++i) {
-        delay = delay * multiplier;
-        if (policy.max_backoff > milliseconds(0) && delay >= policy.max_backoff) {
-            return policy.max_backoff;
+        if (delay.count() > limit.count() / multiplier) {
+            return limit;
         }
-    }
-    if (policy.max_backoff > milliseconds(0) && delay > policy.max_backoff) {
-        return policy.max_backoff;
+        delay = delay * multiplier;
     }
     return delay;
+}
+
+bool http_client::should_retry(const http_client_request& request, const http_client_response& response,
+                               const attempt_failure failure) const noexcept {
+    if (request.stream_body || failure == attempt_failure::terminal) {
+        return false;
+    }
+    if (failure == attempt_failure::unprocessed) {
+        return config_.retry.retry_on_transport_error;
+    }
+    if (!can_replay_request(request)) {
+        return false;
+    }
+    return failure == attempt_failure::uncertain
+                   ? config_.retry.retry_on_transport_error
+                   : config_.retry.retry_on_status_code && is_retryable_status(response.status);
+}
+
+bool http_client::allow_cross_origin_redirect() const noexcept {
+    if (custom_ssl_context_ || has_http3_identity(config_)) {
+        return false;
+    }
+    for (const auto& header: persistent_headers_) {
+        if (http_iequals(header.first.view(), http_key::Authorization().view()) ||
+            http_iequals(header.first.view(), http_key::Proxy_Authorization().view()) ||
+            http_iequals(header.first.view(), http_key::Cookie().view())) {
+            return false;
+        }
+    }
+    return true;
 }
 
 http_client_response http_client::do_request(http_client_request request, const int redirect_count) {
     const uint16_t attempts = config_.retry.max_attempts == 0 ? 1 : config_.retry.max_attempts;
 
     for (uint16_t attempt = 1;; ++attempt) {
-        bool transport_failed = false;
-        http_client_response response = do_request_once(request, redirect_count, transport_failed);
-
-        if (attempt >= attempts) {
-            return response;
-        }
-
-        const bool retryable_status = config_.retry.retry_on_status_code && is_retryable_status(response.status);
-        const bool retryable_transport = config_.retry.retry_on_transport_error && transport_failed;
-        if (!retryable_status && !retryable_transport) {
+        auto failure = attempt_failure::none;
+        http_client_response response = do_request_once(request, redirect_count, failure);
+        if (attempt >= attempts || response.redirect_count != redirect_count ||
+            !should_retry(request, response, failure)) {
             return response;
         }
 
@@ -981,12 +1066,193 @@ http_client_response http_client::do_request(http_client_request request, const 
     }
 }
 
-http_client_response http_client::do_request_once(http_client_request request, const int redirect_count,
-                                                  bool& transport_failed) {
-    http_client_response response;
-    const auto start_time = steady_clock::now();
+struct http_client::http3_connection {
+    shared_ptr<quic_udp_transport> transport_;
+    http3_client client_;
+    string host_;
+    ports port_;
 
-    transport_failed = false;
+    http3_connection(shared_ptr<quic_udp_transport> transport, const http_client_request& request) :
+    transport_(move(transport)),
+    client_(*transport_),
+    host_(request.host),
+    port_(request.port) {
+        client_.start();
+    }
+};
+
+void http_client::close_http3_connection() noexcept {
+    shared_ptr<http3_connection> connection;
+    {
+        lock<mutex> lock(h3_mutex_);
+        connection = move(h3_connection_);
+    }
+    if (connection != nullptr) {
+        connection->transport_->close_connection(http3_error::no_error);
+    }
+}
+
+http_client::~http_client() { close_http3_connection(); }
+
+shared_ptr<http_client::http3_connection> http_client::connect_http3(const http_client_request& request) {
+    lock<mutex> lock(h3_mutex_);
+    if (h3_connection_ != nullptr && h3_connection_->host_ == request.host && h3_connection_->port_ == request.port &&
+        h3_connection_->client_.accepting_requests()) {
+        return h3_connection_;
+    }
+    auto transport = quic_udp_client::connect(request.host, request.port.value(), config_.verify_ssl,
+                                              config_.connect_timeout, config_.http3_certificate_pem,
+                                              config_.http3_private_key_pem, config_.http3_trust_store);
+    if (transport == nullptr) {
+        return {};
+    }
+    auto connection = make_shared<http3_connection>(move(transport), request);
+    shared_ptr<http3_connection> retired = move(h3_connection_);
+    h3_connection_ = connection;
+    return connection;
+}
+
+optional<http_client_response> http_client::try_http3_request(const http_client_request& request,
+                                                              const url& request_url, attempt_failure& attempt) {
+    shared_ptr<http3_connection> connection;
+    const auto started = steady_clock::now();
+    try {
+        connection = connect_http3(request);
+    } catch (const exception&) {
+        return none;
+    }
+    if (connection == nullptr) {
+        return none;
+    }
+    try {
+        http_client_request h3_request = request;
+        h3_request.version = "HTTP/3";
+        const stream_callback_scope callback(*this);
+        string body;
+        http3_client::response_sink sink;
+        sink.on_data = [&body](const string_view bytes) {
+            body.append(bytes);
+            return true;
+        };
+        auto h3_response = connection->client_.request_stream(h3_request, config_.receive_timeout,
+                                                              config_.receive_timeout, config_.max_response_size, sink);
+
+        http_client_response response;
+        response.http_version_major = 3;
+        response.http_version_minor = 0;
+        if (h3_response.stream_completion != http_stream_completion::complete) {
+            attempt = h3_response.request_unprocessed ? attempt_failure::unprocessed : attempt_failure::uncertain;
+            response.status = http_status::internal_server_error;
+            response.status_message = move(h3_response.stream_error);
+            return response;
+        }
+        response.status = http_status_from_code(h3_response.status);
+        response.status_message = http_status_message(response.status);
+        response.headers = move(h3_response.headers);
+        response.trailers = move(h3_response.trailers);
+        response.body = move(body);
+        response.effective_url = request_url.to_string();
+        response.total_time = time_cast<milliseconds>(steady_clock::now() - started);
+        return response;
+    } catch (const exception& e) {
+        attempt = attempt_failure::uncertain;
+        http_client_response failure;
+        failure.http_version_major = 3;
+        failure.http_version_minor = 0;
+        failure.status = http_status::internal_server_error;
+        failure.status_message = e.what();
+        return failure;
+    }
+}
+
+http_client_request http_client::prepare_multiplexed_request(const http_client_request& request,
+                                                             const url& target) const {
+    auto outgoing = request;
+    for (const auto& entry: persistent_headers_) {
+        if (outgoing.header(entry.first).empty()) {
+            outgoing.set_header(entry.first, entry.second);
+        }
+    }
+    const auto cookies = build_cookie_header(target);
+    if (!cookies.empty()) {
+        outgoing.set_header("cookie", cookies);
+    }
+    return outgoing;
+}
+
+bool http_client::connect_http2(const http_client_request& request) {
+    if (h2_client_ == nullptr) {
+        http2_client::config settings;
+        settings.connect_timeout = config_.connect_timeout;
+        settings.send_timeout = config_.send_timeout;
+        settings.receive_timeout = config_.receive_timeout;
+        settings.max_response_size = config_.max_response_size;
+        settings.verify_ssl = config_.verify_ssl;
+        h2_client_ = make_unique<http2_client>(*ctx_, move(settings));
+    }
+    try {
+        return h2_client_->connect(request.host, request.port, request.scheme == "https");
+    } catch (const exception&) {
+        h2_client_.reset();
+        return false;
+    }
+}
+
+optional<http_client_response> http_client::try_http2_request(const http_client_request& request,
+                                                              attempt_failure& attempt) {
+    if (!connect_http2(request)) {
+        return none;
+    }
+    http_client_response response;
+    response.http_version_major = 2;
+    response.http_version_minor = 0;
+    http2_client_response result;
+    try {
+        vector<http_client_request> requests;
+        requests.push_back(request);
+        auto responses = h2_client_->request_many(requests);
+        result = move(responses.front());
+    } catch (const exception& e) {
+        attempt = attempt_failure::uncertain;
+        h2_client_.reset();
+        response.status = http_status::internal_server_error;
+        response.status_message = e.what();
+        return response;
+    }
+    if (!result.ok) {
+        attempt = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
+    }
+    response.status = result.ok ? http_status_from_code(result.status) : http_status::internal_server_error;
+    response.status_message = result.ok ? move(result.status_message) : move(result.error_message);
+    response.headers = move(result.headers);
+    response.trailers = move(result.trailers);
+    response.body = move(result.body);
+    return response;
+}
+
+void http_client::record_client_metrics(const string_view method, const http_client_response& response,
+                                        const milliseconds elapsed, const bool transport_failed) {
+    try {
+        http_metric_labels labels;
+        labels.set("method", string(method.data(), method.size()));
+        labels.set("status", to_string(static_cast<uint16_t>(response.status)));
+        if (transport_failed) {
+            labels.set("error", "transport");
+        }
+        auto& metrics = http_metrics::instance();
+        metrics.increment(string(http_metric_client_requests), labels);
+        metrics.observe(string(http_metric_client_duration), labels, static_cast<double>(elapsed.count()));
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // Metrics must never affect request handling.
+    }
+}
+
+http_client_response http_client::do_request_once(http_client_request request, const int redirect_count,
+                                                  attempt_failure& attempt) {
+    http_client_response response;
+    response.redirect_count = redirect_count;
+    const auto start_time = steady_clock::now();
 
     url req_url;
     req_url.scheme = request.scheme;
@@ -994,15 +1260,97 @@ http_client_response http_client::do_request_once(http_client_request request, c
     req_url.port = request.port;
     req_url.path = request.path;
 
+    http_span span;
+    if (config_.enable_tracing) {
+        optional<http_trace_context> parent;
+        const string_view traceparent = request.header("traceparent");
+        if (!traceparent.empty()) {
+            parent = http_trace_context::parse(traceparent);
+        }
+        span = http_tracer::instance().start_span("HTTP " + request.method.to_string(),
+                                                  parent.has_value() ? &parent.value() : nullptr);
+        if (span.valid()) {
+            request.set_header("traceparent", span.context().to_traceparent());
+        }
+    }
+    const string method_name = request.method.to_string();
+    const auto finish = [&method_name, &response, &span, start_time](const bool failed) {
+        if (span.valid()) {
+            span.set_status(static_cast<uint16_t>(response.status));
+        }
+        record_client_metrics(method_name.view(), response, time_cast<milliseconds>(steady_clock::now() - start_time),
+                              failed);
+    };
+
+    const auto complete = [&]() -> http_client_response {
+        response.total_time = time_cast<milliseconds>(steady_clock::now() - start_time);
+        response.effective_url = req_url.to_string();
+        response.redirect_count = redirect_count;
+        update_cookies(response.cookies, req_url);
+        if (!request.stream_body && config_.follow_redirects && is_followable_redirect(response.status) &&
+            redirect_count < config_.max_redirects) {
+            if (auto follow_up =
+                        build_redirect_request(request, response, move(req_url), allow_cross_origin_redirect())) {
+                finish(false);
+                return do_request(move(*follow_up), redirect_count + 1);
+            }
+        }
+        finish(false);
+        return move(response);
+    };
+
+    const bool h2 = config_.preferred == protocol_preference::http2;
+    const bool h3 = config_.preferred == protocol_preference::http3 ||
+                    (request.scheme == "https" && config_.preferred == protocol_preference::auto_select);
+    if (request.stream_body && (!h3 || request.scheme != "https" || !request.body.empty())) {
+        NEFORCE_THROW_EXCEPTION(value_exception("A streamed upload requires HTTPS over HTTP/3 and no buffered body"));
+    }
+    if (h2 || h3) {
+        const auto connect_start = steady_clock::now();
+        optional<http_client_response> result;
+        if (config_.proxy_host.empty() && !custom_ssl_context_) {
+            auto outgoing = prepare_multiplexed_request(request, req_url);
+            if (h2) {
+                result = try_http2_request(outgoing, attempt);
+            } else if (request.scheme == "https") {
+                result = try_http3_request(outgoing, req_url, attempt);
+            }
+        }
+        if (result) {
+            response = move(*result);
+            response.connect_time = time_cast<milliseconds>(steady_clock::now() - connect_start);
+            if (attempt != attempt_failure::none) {
+                response.effective_url = req_url.to_string();
+                response.redirect_count = redirect_count;
+                finish(true);
+                return response;
+            }
+            read_response_cookies(response, request);
+            return complete();
+        }
+        if (request.stream_body || !config_.fallback_to_http1 ||
+            (h3 && (!config_.http3_certificate_pem.empty() || !config_.http3_private_key_pem.empty()))) {
+            response.status = http_status::internal_server_error;
+            response.status_message = h2 ? "HTTP/2 connection failed" : "HTTP/3 connection failed";
+            response.effective_url = req_url.to_string();
+            attempt = attempt_failure::unprocessed;
+            finish(true);
+            return response;
+        }
+    }
+
     const auto connect_start = steady_clock::now();
     if (!prepare_connection(request)) {
         response.status = http_status::internal_server_error;
         response.status_message = "Connection failed";
         response.effective_url = req_url.to_string();
-        transport_failed = true;
+        attempt = attempt_failure::unprocessed;
+        finish(true);
         return response;
     }
     response.connect_time = time_cast<milliseconds>(steady_clock::now() - connect_start);
+    http_metrics::instance().observe(http_metric_client_connect, {},
+                                     static_cast<double>(response.connect_time.count()));
 
     const string request_str = build_request_str(request, req_url);
     steady_clock::time_point send_start;
@@ -1010,7 +1358,8 @@ http_client_response http_client::do_request_once(http_client_request request, c
         response.status = http_status::internal_server_error;
         response.status_message = "Send failed";
         response.effective_url = req_url.to_string();
-        transport_failed = true;
+        attempt = attempt_failure::uncertain;
+        finish(true);
         return response;
     }
     response.send_time = time_cast<milliseconds>(steady_clock::now() - send_start);
@@ -1022,7 +1371,8 @@ http_client_response http_client::do_request_once(http_client_request request, c
         response.status = http_status::internal_server_error;
         response.status_message = "Receive/Parse failed";
         response.effective_url = req_url.to_string();
-        transport_failed = true;
+        attempt = attempt_failure::uncertain;
+        finish(true);
         return response;
     }
 
@@ -1037,28 +1387,240 @@ http_client_response http_client::do_request_once(http_client_request request, c
     // close, proactively disconnect so the next request reconnects.
     // Otherwise is_connected() returns true (socket fd still open in CLOSE_WAIT)
     // and subsequent send/receive fail with 500.
-    if (string(response.header("Connection")).lowercase().contains("close")) {
+    if (!response_keep_alive(response)) {
         client_.disconnect();
     }
 
-    update_cookies(response.cookies, req_url);
+    return complete();
+}
 
-    if (config_.follow_redirects && is_followable_redirect(response.status) && redirect_count < config_.max_redirects) {
-        optional<http_client_request> follow_up = build_redirect_request(request, response, move(req_url));
-        if (follow_up) {
-            return do_request(move(*follow_up), redirect_count + 1);
+http_client_response http_client::stream_http2(const http_client_request& request, const http_stream_observer& observer,
+                                               http_stream_handle* handle, const int redirect_count,
+                                               attempt_failure& attempt) {
+    const auto start = steady_clock::now();
+    url origin;
+    origin.scheme = request.scheme;
+    origin.host = request.host;
+    origin.port = request.port;
+    origin.path = request.path;
+    http_client_response response;
+    response.http_version_major = 2;
+    response.http_version_minor = 0;
+    response.effective_url = origin.to_string();
+    response.redirect_count = redirect_count;
+
+    bool headers_received = false;
+    optional<http_client_request> redirect;
+    http2_client::response_sink sink;
+    sink.cancelled_ = [handle] { return handle != nullptr && handle->is_aborted(); };
+    sink.on_headers_ = [&](const http2_client_response& head) {
+        if (sink.cancelled_()) {
+            return false;
+        }
+        headers_received = true;
+        response.status = http_status_from_code(head.status);
+        response.status_message = head.status_message;
+        response.headers = head.headers;
+        read_response_cookies(response, request);
+        if (config_.follow_redirects && redirect_count < config_.max_redirects &&
+            is_followable_redirect(response.status)) {
+            redirect = build_redirect_request(request, response, url(origin), allow_cross_origin_redirect());
+        }
+        if (!redirect && observer.on_headers) {
+            observer.on_headers(response);
+        }
+        sink.progress_ = steady_clock::now();
+        return !sink.cancelled_();
+    };
+    sink.on_data_ = [&](const string_view data) {
+        if (sink.cancelled_()) {
+            return false;
+        }
+        if (!redirect && !observer.on_data(data)) {
+            if (handle != nullptr) {
+                handle->abort();
+            }
+            return false;
+        }
+        return !sink.cancelled_();
+    };
+
+    http2_client_response result;
+    result.ok = false;
+    exception_ptr observer_error;
+    const auto deliver_headers = move(sink.on_headers_);
+    const auto deliver_data = move(sink.on_data_);
+    sink.on_headers_ = [&](const http2_client_response& head) {
+        try {
+            return deliver_headers(head);
+        } catch (...) {
+            observer_error = current_exception();
+            return false;
+        }
+    };
+    sink.on_data_ = [&](const string_view bytes) {
+        try {
+            return deliver_data(bytes);
+        } catch (...) {
+            observer_error = current_exception();
+            return false;
+        }
+    };
+
+    {
+        const stream_callback_scope observed(*this);
+        try {
+            const auto idle = config_.stream_idle_timeout > milliseconds(0) ? config_.stream_idle_timeout
+                                                                            : config_.receive_timeout;
+            vector<http_client_request> outgoing;
+            outgoing.push_back(prepare_multiplexed_request(request, origin));
+            auto results = h2_client_->request_batch(outgoing, idle, &sink);
+            result = move(results.front());
+        } catch (const exception& error) {
+            result.error_message = sink.cancelled_() ? "Aborted" : error.what();
         }
     }
+    if (observer_error) {
+        rethrow_exception(observer_error);
+    }
+    response.receive_time = response.total_time = time_cast<milliseconds>(steady_clock::now() - start);
+    response.stream_completion = result.stream_completion;
+    if (!result.ok) {
+        attempt = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
+        if (response.stream_completion == http_stream_completion::not_streaming) {
+            response.stream_completion =
+                    sink.cancelled_() ? http_stream_completion::cancelled : http_stream_completion::failed;
+        }
+        if (!headers_received) {
+            response.status = http_status::internal_server_error;
+            response.status_message = move(result.error_message);
+        }
+    } else {
+        response.trailers = move(result.trailers);
+    }
+    update_cookies(response.cookies, origin);
+    if (response.stream_completion == http_stream_completion::complete && redirect && !sink.cancelled_()) {
+        return do_request_stream(*redirect, observer, handle, redirect_count + 1);
+    }
+    return response;
+}
 
+optional<http_client_response> http_client::stream_http3(const http_client_request& request, const url& origin,
+                                                         const http_stream_observer& observer,
+                                                         http_stream_handle* handle, const int redirect_count,
+                                                         attempt_failure& attempt) {
+    http_client_response response;
+    response.http_version_major = 3;
+    response.http_version_minor = 0;
+    response.effective_url = origin.to_string();
+    response.redirect_count = redirect_count;
+    const auto start = steady_clock::now();
+    optional<http_client_request> redirect;
+    exception_ptr observer_error;
+    bool headers_received = false;
+    shared_ptr<http3_connection> connection;
+    try {
+        connection = connect_http3(request);
+    } catch (...) {
+        return none;
+    }
+    if (connection == nullptr) {
+        return none;
+    }
+    {
+        response.connect_time = time_cast<milliseconds>(steady_clock::now() - start);
+        http3_client::response_sink sink;
+        sink.cancelled = [handle] { return handle != nullptr && handle->is_aborted(); };
+        sink.on_headers = [&](const http3_client_response& head) {
+            headers_received = true;
+            response.status = http_status_from_code(head.status);
+            response.status_message = http_status_message(response.status);
+            response.headers = head.headers;
+            read_response_cookies(response, request);
+            if (!request.stream_body && config_.follow_redirects && redirect_count < config_.max_redirects &&
+                is_followable_redirect(response.status)) {
+                redirect = build_redirect_request(request, response, url(origin), allow_cross_origin_redirect());
+            }
+            try {
+                if (!redirect && observer.on_headers) {
+                    observer.on_headers(response);
+                }
+            } catch (...) {
+                observer_error = current_exception();
+                return false;
+            }
+            return !sink.cancelled();
+        };
+        sink.on_data = [&](const string_view data) {
+            try {
+                if (!redirect && !observer.on_data(data)) {
+                    if (handle != nullptr) {
+                        handle->abort();
+                    }
+                    return false;
+                }
+            } catch (...) {
+                observer_error = current_exception();
+                return false;
+            }
+            return !sink.cancelled();
+        };
+        const stream_callback_scope observed(*this);
+        try {
+            const auto idle = config_.stream_idle_timeout > milliseconds(0) ? config_.stream_idle_timeout
+                                                                            : config_.receive_timeout;
+            auto outgoing = prepare_multiplexed_request(request, origin);
+            const auto receive_start = steady_clock::now();
+            auto result = connection->client_.request_stream(outgoing, config_.receive_timeout, idle,
+                                                             config_.max_response_size, sink);
+            response.receive_time = time_cast<milliseconds>(steady_clock::now() - receive_start);
+            response.trailers = move(result.trailers);
+            response.stream_completion = result.stream_completion;
+            if (result.request_unprocessed) {
+                attempt = attempt_failure::unprocessed;
+            }
+            if ((result.stream_completion != http_stream_completion::complete) && (!headers_received)) {
+                response.status = http_status::internal_server_error;
+                response.status_message = move(result.stream_error);
+            }
+        } catch (const exception& error) {
+            response.stream_completion = http_stream_completion::failed;
+            if (!headers_received) {
+                response.status = http_status::internal_server_error;
+                response.status_message = error.what();
+            }
+        }
+    }
+    if (observer_error) {
+        rethrow_exception(observer_error);
+    }
+    response.total_time = time_cast<milliseconds>(steady_clock::now() - start);
+    update_cookies(response.cookies, origin);
+    if (response.stream_completion != http_stream_completion::complete && attempt == attempt_failure::none) {
+        attempt = response.stream_completion == http_stream_completion::cancelled ? attempt_failure::terminal
+                                                                                  : attempt_failure::uncertain;
+    }
+    if (response.stream_completion == http_stream_completion::complete && redirect &&
+        (handle == nullptr || !handle->is_aborted())) {
+        return do_request_stream(*redirect, observer, handle, redirect_count + 1);
+    }
     return response;
 }
 
 http_client_response http_client::stream_once(const http_client_request& request, const int redirect_count,
                                               const http_stream_observer& observer, http_stream_handle* handle,
-                                              bool& transport_failed) {
+                                              attempt_failure& attempt) {
     http_client_response response;
+    response.redirect_count = redirect_count;
+    response.stream_completion = http_stream_completion::failed;
     const auto start_time = steady_clock::now();
-    transport_failed = false;
+    bool transport_failed = false;
+    const auto classify = [&]() noexcept {
+        if (attempt == attempt_failure::none && transport_failed) {
+            attempt = attempt_failure::uncertain;
+        }
+    };
+    scope_exit<decltype(classify)> classify_failure(classify);
 
     url req_url;
     req_url.scheme = request.scheme;
@@ -1066,15 +1628,67 @@ http_client_response http_client::stream_once(const http_client_request& request
     req_url.port = request.port;
     req_url.path = request.path;
 
+    if (handle != nullptr && handle->is_aborted()) {
+        attempt = attempt_failure::terminal;
+        response.stream_completion = http_stream_completion::cancelled;
+        response.status = http_status::internal_server_error;
+        response.status_message = "Aborted";
+        response.effective_url = req_url.to_string();
+        return response;
+    }
+
+    if (request.stream_body &&
+        (request.scheme != "https" || !request.body.empty() ||
+         (config_.preferred != protocol_preference::http3 && config_.preferred != protocol_preference::auto_select))) {
+        NEFORCE_THROW_EXCEPTION(value_exception("A streamed upload requires HTTPS over HTTP/3 and no buffered body"));
+    }
+    if (config_.preferred == protocol_preference::http2) {
+        if (config_.proxy_host.empty() && !custom_ssl_context_ && connect_http2(request)) {
+            return stream_http2(request, observer, handle, redirect_count, attempt);
+        }
+        if (!config_.fallback_to_http1) {
+            response.status = http_status::internal_server_error;
+            response.status_message = "HTTP/2 connection failed";
+            response.effective_url = req_url.to_string();
+            attempt = attempt_failure::unprocessed;
+            return response;
+        }
+    } else if (config_.preferred == protocol_preference::http3 ||
+               (config_.preferred == protocol_preference::auto_select && request.scheme == "https")) {
+        if (request.scheme == "https" && config_.proxy_host.empty() && !custom_ssl_context_) {
+            if (auto streamed = stream_http3(request, req_url, observer, handle, redirect_count, attempt)) {
+                return move(*streamed);
+            }
+        }
+        if (request.stream_body || !config_.fallback_to_http1 || has_http3_identity(config_)) {
+            response.http_version_major = 3;
+            response.stream_completion = http_stream_completion::failed;
+            response.status = http_status::internal_server_error;
+            response.status_message = "HTTP/3 connection failed";
+            response.effective_url = req_url.to_string();
+            attempt = attempt_failure::unprocessed;
+            return response;
+        }
+    }
+
     const auto connect_start = steady_clock::now();
     if (!prepare_connection(request)) {
         response.status = http_status::internal_server_error;
         response.status_message = "Connection failed";
         response.effective_url = req_url.to_string();
-        transport_failed = true;
+        attempt = attempt_failure::unprocessed;
         return response;
     }
     response.connect_time = time_cast<milliseconds>(steady_clock::now() - connect_start);
+
+    if (handle != nullptr && handle->is_aborted()) {
+        attempt = attempt_failure::terminal;
+        response.stream_completion = http_stream_completion::cancelled;
+        response.status = http_status::internal_server_error;
+        response.status_message = "Aborted";
+        response.effective_url = req_url.to_string();
+        return response;
+    }
 
     const string request_str = build_request_str(request, req_url);
     steady_clock::time_point send_start;
@@ -1109,15 +1723,14 @@ http_client_response http_client::stream_once(const http_client_request& request
     const stream_timeout_guard timeout_guard(client_, config_.stream_idle_timeout);
 
     const auto aborted_by_caller = [handle] { return handle != nullptr && handle->is_aborted(); };
-    bool body_emitted = false;
-    const auto emit = [&observer, handle, &body_emitted](const string_view data) {
+    bool suppress_observer = false;
+    const auto emit = [&observer, handle, &suppress_observer](const string_view data) {
         if (handle != nullptr && handle->is_aborted()) {
             return false;
         }
-        if (!observer.on_data) {
+        if (suppress_observer || !observer.on_data) {
             return true;
         }
-        body_emitted = true;
         if (observer.on_data(data)) {
             return true;
         }
@@ -1128,39 +1741,56 @@ http_client_response http_client::stream_once(const http_client_request& request
     };
 
     const bool plain_transport = request.scheme != "https";
-    const stream_nonblocking_guard nonblocking_guard(client_, plain_transport);
     const auto idle_limit =
             config_.stream_idle_timeout > milliseconds(0) ? config_.stream_idle_timeout : config_.receive_timeout;
+    auto* secure = plain_transport ? nullptr : dynamic_cast<ssl_socket*>(&client_.socket());
+    const stream_nonblocking_guard nonblocking_guard(client_,
+                                                     plain_transport || (secure && idle_limit > milliseconds(0)));
+    const auto clear_deadline = [&]() {
+        if (secure != nullptr && client_.is_connected()) {
+            secure->get_ssl_stream().set_io_deadline(none);
+        }
+    };
+    scope_exit<decltype(clear_deadline)> deadline_guard(clear_deadline);
     auto last_data_at = steady_clock::now();
+    bool timed_out = false;
+    uint64_t raw_read = 0;
+    const uint64_t max_size = config_.max_response_size.bytes();
 
-    // Returns the received byte count (>0), 0 on orderly close, -1 when the caller aborted,
-    // and -2 on transport failure or idle timeout.
     const auto receive_chunk = [&](char* data, const size_t size) -> ssize_t {
         for (;;) {
             if (aborted_by_caller()) {
                 return -1;
             }
-            if (steady_clock::now() - last_data_at >= idle_limit) {
+            if (idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit) {
+                timed_out = true;
                 return -2;
             }
-            if (!plain_transport) {
-                try {
-                    return client_.receive(data, size);
-                } catch (const exception&) {
-                    return aborted_by_caller() ? -1 : -2;
+            try {
+                if (plain_transport && !wait_socket_readable(client_.socket(), 50)) {
+                    continue;
                 }
-            }
-            bool readable = false;
-            try {
-                readable = wait_socket_readable(client_.socket(), 50);
-            } catch (const exception&) {
-                return -2;
-            }
-            if (!readable) {
-                continue;
-            }
-            try {
-                return client_.receive(data, size);
+                if (secure != nullptr && idle_limit > milliseconds(0)) {
+                    secure->get_ssl_stream().set_io_deadline(last_data_at + idle_limit);
+                }
+                const ssize_t n = receive_http1(client_, data, size);
+                if (aborted_by_caller()) {
+                    return -1;
+                }
+                if (n > 0) {
+                    if (static_cast<uint64_t>(n) > max_size - raw_read) {
+                        return -2;
+                    }
+                    raw_read += static_cast<uint64_t>(n);
+                    last_data_at = steady_clock::now();
+                } else if (n < 0) {
+                    if (plain_transport) {
+                        continue;
+                    }
+                    timed_out = idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit;
+                    return -2;
+                }
+                return n;
             } catch (const exception&) {
                 return aborted_by_caller() ? -1 : -2;
             }
@@ -1169,14 +1799,13 @@ http_client_response http_client::stream_once(const http_client_request& request
 
     const auto receive_start = steady_clock::now();
     vector<char> buffer(config_.buffer_size.bytes());
-    const uint64_t max_size = config_.max_response_size.bytes();
 
     // Read the header block. Whatever follows it in the same read belongs to the body.
     string head;
     size_t header_end = string::npos;
-    uint64_t raw_read = 0;
     while (header_end == string::npos) {
         if (aborted_by_caller()) {
+            response.stream_completion = http_stream_completion::cancelled;
             response.status = http_status::internal_server_error;
             response.status_message = "Aborted";
             response.effective_url = req_url.to_string();
@@ -1186,6 +1815,9 @@ http_client_response http_client::stream_once(const http_client_request& request
 
         const ssize_t n = receive_chunk(buffer.data(), buffer.size());
         if (n < 0) {
+            response.stream_completion =
+                    n == -1 ? http_stream_completion::cancelled
+                            : (timed_out ? http_stream_completion::timed_out : http_stream_completion::failed);
             response.status = http_status::internal_server_error;
             response.status_message = n == -1 ? "Aborted" : "Receive/Parse failed";
             response.effective_url = req_url.to_string();
@@ -1202,8 +1834,6 @@ http_client_response http_client::stream_once(const http_client_request& request
             return response;
         }
 
-        last_data_at = steady_clock::now();
-        raw_read += static_cast<uint64_t>(n);
         head.append(buffer.data(), static_cast<size_t>(n));
         header_end = head.find(http_split2);
 
@@ -1238,12 +1868,14 @@ http_client_response http_client::stream_once(const http_client_request& request
         while (next_end == string::npos) {
             const ssize_t n = receive_chunk(buffer.data(), buffer.size());
             if (n <= 0) {
-                transport_failed = true;
+                transport_failed = n != -1;
+                response.stream_completion =
+                        n == -1 ? http_stream_completion::cancelled
+                                : (timed_out ? http_stream_completion::timed_out : http_stream_completion::failed);
+                response.effective_url = req_url.to_string();
                 client_.disconnect();
                 return response;
             }
-            last_data_at = steady_clock::now();
-            raw_read += static_cast<uint64_t>(n);
             next_head.append(buffer.data(), static_cast<size_t>(n));
             next_end = next_head.find(http_split2);
         }
@@ -1259,21 +1891,29 @@ http_client_response http_client::stream_once(const http_client_request& request
         status_code = static_cast<uint16_t>(meta.status);
     }
 
-    if (observer.on_headers) {
+    suppress_observer = config_.follow_redirects && redirect_count < config_.max_redirects &&
+                        is_followable_redirect(meta.status) &&
+                        build_redirect_request(request, meta, url(req_url), allow_cross_origin_redirect()).has_value();
+    const auto close_on_exception = [this] { client_.disconnect(); };
+    scope_fail<decltype(close_on_exception)> cleanup(close_on_exception);
+    const stream_callback_scope callbacks(*this);
+    if (!suppress_observer && observer.on_headers) {
         observer.on_headers(meta);
     }
 
-    bool complete = request.method.is_head() || status_code == 204 || status_code == 304 || status_code == 101;
-    bool aborted = false;
+    bool complete = response_no_body(meta, request.method.is_head());
+    bool aborted = aborted_by_caller();
+    const bool framed = complete || meta.chunked || meta.has_content_length;
+    bool excess_bytes = complete && !pending.empty();
 
-    if (!complete && meta.chunked) {
+    if (!aborted && !complete && meta.chunked) {
         chunk_decoder decoder;
         decoder.push(pending.view());
         pending.clear();
         string decoded;
 
         while (true) {
-            if (!decoder.decode(decoded)) {
+            if (!decoder.decode(decoded, &meta.trailers)) {
                 transport_failed = true;
                 break;
             }
@@ -1312,20 +1952,20 @@ http_client_response http_client::stream_once(const http_client_request& request
                 break;
             }
 
-            last_data_at = steady_clock::now();
-            raw_read += static_cast<uint64_t>(n);
             decoder.push(string_view(buffer.data(), static_cast<size_t>(n)));
         }
-    } else if (!complete && meta.has_content_length) {
+    } else if (!aborted && !complete && meta.has_content_length) {
         uint64_t remaining = meta.content_length;
         if (remaining == 0) {
             complete = true;
+            excess_bytes = !pending.empty();
         }
 
         while (remaining > 0) {
             if (!pending.empty()) {
-                const size_t take = min<size_t>(pending.size(), static_cast<size_t>(remaining));
+                const size_t take = static_cast<size_t>(min<uint64_t>(pending.size(), remaining));
                 if (take > 0) {
+                    excess_bytes = pending.size() > take;
                     const bool keep_going = emit(pending.view(0, take));
                     remaining -= take;
                     pending.clear();
@@ -1364,11 +2004,9 @@ http_client_response http_client::stream_once(const http_client_request& request
                 break;
             }
 
-            last_data_at = steady_clock::now();
-            raw_read += static_cast<uint64_t>(n);
             pending.assign(buffer.data(), static_cast<size_t>(n));
         }
-    } else if (!complete) {
+    } else if (!aborted && !complete) {
         // No framing information: the body ends when the peer closes the connection.
         while (true) {
             if (!pending.empty()) {
@@ -1402,36 +2040,35 @@ http_client_response http_client::stream_once(const http_client_request& request
                 break;
             }
 
-            last_data_at = steady_clock::now();
-            raw_read += static_cast<uint64_t>(n);
             pending.assign(buffer.data(), static_cast<size_t>(n));
         }
     }
 
     response = move(meta);
+    response.stream_completion =
+            aborted ? http_stream_completion::cancelled
+                    : (timed_out ? http_stream_completion::timed_out
+                                 : (!transport_failed && complete && !excess_bytes ? http_stream_completion::complete
+                                                                                   : http_stream_completion::failed));
+    if (aborted) {
+        attempt = attempt_failure::terminal;
+    } else if (excess_bytes) {
+        attempt = attempt_failure::uncertain;
+    }
     response.receive_time = time_cast<milliseconds>(steady_clock::now() - receive_start);
     response.total_time = time_cast<milliseconds>(steady_clock::now() - start_time);
     response.effective_url = req_url.to_string();
     response.redirect_count = redirect_count;
 
-    // A stream that was cut short, cancelled, or failed mid-body leaves the connection in an unknown state,
+    // A stream that was cut short, canceled, or failed mid-body leaves the connection in an unknown state,
     // so it must never go back into the keep-alive pool.
-    if (aborted || transport_failed || !complete ||
-        string(response.header("Connection")).lowercase().contains("close")) {
+    if (!framed || response.stream_completion != http_stream_completion::complete || !response_keep_alive(response)) {
         client_.disconnect();
     } else {
         last_activity_ = steady_clock::now();
     }
 
     update_cookies(response.cookies, req_url);
-
-    if (!aborted && !transport_failed && !body_emitted && config_.follow_redirects &&
-        is_followable_redirect(response.status) && redirect_count < config_.max_redirects) {
-        optional<http_client_request> follow_up = build_redirect_request(request, response, move(req_url));
-        if (follow_up) {
-            return do_request_stream(*follow_up, observer, handle, redirect_count + 1);
-        }
-    }
 
     return response;
 }
@@ -1442,35 +2079,55 @@ http_client_response http_client::do_request_stream(const http_client_request& r
     const uint16_t attempts = config_.retry.max_attempts == 0 ? 1 : config_.retry.max_attempts;
 
     for (uint16_t attempt = 1;; ++attempt) {
-        // Tracks whether any body bytes reached the caller:
-        // retrying after the caller has already seen part of a response would duplicate content on screen.
+        // Once an observer has seen the response, a retry would deliver duplicate callbacks.
         bool emitted = false;
         http_stream_observer counting = observer;
+        if (observer.on_headers) {
+            counting.on_headers = [&observer, &emitted](const http_client_response& response) {
+                emitted = true;
+                observer.on_headers(response);
+            };
+        }
         counting.on_data = [&observer, &emitted](const string_view data) {
             emitted = true;
             return observer.on_data ? observer.on_data(data) : true;
         };
 
-        bool transport_failed = false;
-        http_client_response response = stream_once(request, redirect_count, counting, handle, transport_failed);
+        auto failure = attempt_failure::none;
+        http_client_response response = stream_once(request, redirect_count, counting, handle, failure);
 
         const bool cancelled = handle != nullptr && handle->is_aborted();
-        const bool retryable_status = config_.retry.retry_on_status_code && is_retryable_status(response.status);
-        const bool retryable_transport = config_.retry.retry_on_transport_error && transport_failed;
-
-        if (attempt >= attempts || emitted || cancelled || (!retryable_status && !retryable_transport)) {
+        if (response.http_version_major == 1 && response.stream_completion == http_stream_completion::complete &&
+            !emitted && !cancelled && config_.follow_redirects && redirect_count < config_.max_redirects &&
+            is_followable_redirect(response.status)) {
+            url origin;
+            origin.scheme = request.scheme;
+            origin.host = request.host;
+            origin.port = request.port;
+            origin.path = request.path;
+            if (auto follow_up =
+                        build_redirect_request(request, response, move(origin), allow_cross_origin_redirect())) {
+                return do_request_stream(*follow_up, observer, handle, redirect_count + 1);
+            }
+        }
+        if (attempt >= attempts || response.redirect_count != redirect_count || emitted || cancelled ||
+            response.stream_completion == http_stream_completion::cancelled ||
+            !should_retry(request, response, failure)) {
             return response;
         }
 
         if (client_.is_connected()) {
             client_.disconnect();
         }
-        this_thread::sleep_for_ms(static_cast<uint32_t>(retry_backoff(attempt, response).count()));
+        this_thread::sleep_for(retry_backoff(attempt, response));
     }
 }
 
 http_client_response http_client::request_stream(const http_client_request& req, const http_stream_observer& observer,
                                                  http_stream_handle* handle) {
+    if (stream_callback_scope::find(*this) != nullptr) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Cannot reenter the HTTP client from a streaming callback"));
+    }
     if (!observer.on_data) {
         NEFORCE_THROW_EXCEPTION(value_exception("http_stream_observer::on_data is required"));
     }
@@ -1496,6 +2153,7 @@ future<http_client_response> http_client::request_stream_async(http_client_reque
 }
 
 void http_client::update_cookies(const vector<http_cookie>& resp_cookies, const url& request_url) {
+    lock<mutex> guard(cookie_mutex_);
     lock<mutex> lk(mutex_);
 
     // RFC 6265 §5.1.4: default-path is the directory of the request URI,
@@ -1531,6 +2189,7 @@ void http_client::update_cookies(const vector<http_cookie>& resp_cookies, const 
 }
 
 string http_client::build_cookie_header(const url& request_url) const {
+    lock<mutex> guard(cookie_mutex_);
     string cookie_header;
 
     for (const auto& pair: cookie_jar_) {
@@ -1576,12 +2235,14 @@ string http_client::build_cookie_header(const url& request_url) const {
 }
 
 void http_client::set_cookie(const http_cookie& c, const string& domain, const string& path) {
+    lock<mutex> guard(cookie_mutex_);
     lock<mutex> lk(mutex_);
     const string key = c.name.cookie_name() + "@" + domain + path;
     cookie_jar_[key] = c;
 }
 
 flat_unordered_map<string, http_cookie> http_client::get_cookies() const {
+    lock<mutex> guard(cookie_mutex_);
     lock<mutex> lk(mutex_);
     return cookie_jar_;
 }
@@ -1605,9 +2266,10 @@ config_(move(cfg)) {
 }
 
 http_client::http_client(reactor& ioc, ssl_context ctx, config cfg) :
-client_(ioc, move(ctx)),
+client_(ioc, ctx.clone()),
 ctx_(&ioc),
-config_(move(cfg)) {
+config_(move(cfg)),
+custom_ssl_context_(move(ctx)) {
     persistent_headers_["User-Agent"] = config_.user_agent;
     persistent_headers_["Accept"] = "*/*";
 
@@ -1618,11 +2280,19 @@ config_(move(cfg)) {
 }
 
 void http_client::set_config(config cfg) {
+    close();
     lock<mutex> lk(mutex_);
     config_ = move(cfg);
+    client_.set_connect_timeout(config_.connect_timeout);
+    client_.set_send_timeout(config_.send_timeout);
+    client_.set_recv_timeout(config_.receive_timeout);
 }
 
 const http_client::config& http_client::get_config() const noexcept { return config_; }
+
+void http_client::set_preference(const protocol_preference preference) noexcept { config_.preferred = preference; }
+
+http_client::protocol_preference http_client::preference() const noexcept { return config_.preferred; }
 
 const http_client::client_type& http_client::get_client() const noexcept { return client_; }
 
@@ -1646,6 +2316,9 @@ void http_client::set_timeout(milliseconds timeout) {
     config_.connect_timeout = timeout;
     config_.send_timeout = timeout;
     config_.receive_timeout = timeout;
+    client_.set_connect_timeout(timeout);
+    client_.set_send_timeout(timeout);
+    client_.set_recv_timeout(timeout);
 }
 
 void http_client::set_proxy(string host, const ports port) {
@@ -1670,17 +2343,27 @@ void http_client::set_progress_callback(progress_callback_t callback) { progress
 
 void http_client::set_error_callback(error_callback_t callback) { error_callback_ = move(callback); }
 
-void http_client::set_ssl_context(ssl_context ctx) { client_.set_ssl_context(move(ctx)); }
+void http_client::set_ssl_context(ssl_context ctx) {
+    close();
+    client_.set_ssl_context(ctx.clone());
+    custom_ssl_context_ = move(ctx);
+}
 
-void http_client::set_verify_ssl(const bool verify) { config_.verify_ssl = verify; }
+void http_client::set_verify_ssl(const bool verify) {
+    if (config_.verify_ssl != verify) {
+        close();
+        config_.verify_ssl = verify;
+    }
+}
 
 void http_client::clear_cookies() {
+    lock<mutex> guard(cookie_mutex_);
     lock<mutex> lk(mutex_);
     cookie_jar_.clear();
 }
 
 http_client_response http_client::get(const string& url, const flat_unordered_map<string, string>& headers) {
-    _NEFORCE url parsed_url{url::parse(url.view())};
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1699,8 +2382,7 @@ http_client_response http_client::get(const string& url, const flat_unordered_ma
 
 http_client_response http_client::post(const string& url, const string& body, const string& content_type,
                                        const flat_unordered_map<string, string>& headers) {
-
-    _NEFORCE url parsed_url(url::parse(url.view()));
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1722,7 +2404,6 @@ http_client_response http_client::post(const string& url, const string& body, co
 
 http_client_response http_client::post_json(const string& url_str, const string& json_body,
                                             const flat_unordered_map<string, string>& headers) {
-
     return post(url_str, json_body, "application/json", headers);
 }
 
@@ -1734,8 +2415,7 @@ http_client_response http_client::post_form(const string& url_str, const flat_un
 
 http_client_response http_client::put(const string& url, const string& body, const string& content_type,
                                       const flat_unordered_map<string, string>& headers) {
-
-    _NEFORCE url parsed_url(url::parse(url.view()));
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1756,7 +2436,7 @@ http_client_response http_client::put(const string& url, const string& body, con
 }
 
 http_client_response http_client::del(const string& url, const flat_unordered_map<string, string>& headers) {
-    _NEFORCE url parsed_url(url::parse(url.view()));
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1775,7 +2455,7 @@ http_client_response http_client::del(const string& url, const flat_unordered_ma
 }
 
 http_client_response http_client::head(const string& url, const flat_unordered_map<string, string>& headers) {
-    _NEFORCE url parsed_url(url::parse(url.view()));
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1794,7 +2474,7 @@ http_client_response http_client::head(const string& url, const flat_unordered_m
 }
 
 http_client_response http_client::options(const string& url, const flat_unordered_map<string, string>& headers) {
-    _NEFORCE url parsed_url(url::parse(url.view()));
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1814,8 +2494,7 @@ http_client_response http_client::options(const string& url, const flat_unordere
 
 http_client_response http_client::patch(const string& url, const string& body, const string& content_type,
                                         const flat_unordered_map<string, string>& headers) {
-
-    _NEFORCE url parsed_url(url::parse(url.view()));
+    auto parsed_url = url::parse(url.view());
 
     http_client_request req;
     req.host = parsed_url.host;
@@ -1869,214 +2548,104 @@ bool http_client::download_file(const string& url, path output, const bool is_bi
 }
 
 string http_client::build_fast_request(const http_client_request& req) const {
-    const bool use_ssl = req.scheme == "https";
-    string request_str;
-    request_str.reserve(512 + req.path.size() + req.body.size());
-    request_str += req.method.method();
-    request_str += " ";
-    request_str += req.path;
-    request_str += " ";
-    request_str += req.version;
-    request_str += "\r\nHost: ";
-    request_str += req.host;
-    const bool default_port = (use_ssl && req.port == 443) || (!use_ssl && req.port == 80);
-    if (!default_port) {
-        request_str += ":";
-        request_str += to_string(req.port.value());
-    }
-    request_str += http_split;
-
-    for (const auto& kv: req.headers) {
-        const auto& key = kv.first;
-        if (key.compare_ignore_case("host") == 0 || key.compare_ignore_case("cookie") == 0 ||
-            key.compare_ignore_case("content-length") == 0) {
-            continue;
-        }
-        request_str += key;
-        request_str += ": ";
-        request_str += kv.second;
-        request_str += http_split;
-    }
-    if (!req.body.empty()) {
-        request_str += "Content-Length: ";
-        request_str += to_string(req.body.size());
-        request_str += http_split;
-    }
-    request_str += "Connection: keep-alive\r\n\r\n";
-    if (!req.body.empty()) {
-        request_str += req.body;
-    }
-
-    return request_str;
+    url origin;
+    origin.scheme = req.scheme;
+    origin.host = req.host;
+    origin.port = req.port;
+    origin.path = req.path;
+    return build_request_str(req, origin);
 }
 
 http_client::raw_response http_client::read_raw_response(const bool head) {
     raw_response result;
     string data;
-    data.reserve(1024);
-    thread_local vector<char> buffer;
-    if (buffer.size() < config_.buffer_size.bytes()) {
-        buffer.resize(config_.buffer_size.bytes());
-    }
-
-    size_t header_end = string::npos;
-    while (header_end == string::npos) {
-        const ssize_t n = client_.receive(buffer.data(), buffer.size());
-        if (n <= 0) {
-            return result;
-        }
-        data.append(buffer.data(), static_cast<size_t>(n));
-        header_end = data.find(http_split2);
-        if (header_end == string::npos && data.size() > config_.max_response_size.bytes()) {
-            return result;
-        }
-    }
-
-    const size_t body_start = header_end + 4;
-    bool chunked = false;
-    bool close_after = false;
-    bool has_content_length = false;
-    uint64_t content_length = 0;
-    int status_code = 0;
-
-    const string_view head_block(data.data(), header_end);
-    const size_t line_end = head_block.find(http_split);
-    if (line_end == string::npos) {
-        return result;
-    }
-    const string_view status_line = head_block.head(line_end);
-    const size_t first_space = status_line.find(' ');
-    if (first_space != string::npos) {
-        const size_t second_space = status_line.find(' ', first_space + 1);
-        const string_view code_text = second_space == string::npos
-                                              ? status_line.tail(first_space + 1)
-                                              : status_line.substr(first_space + 1, second_space - first_space - 1);
-        try {
-            status_code = static_cast<int>(uinteger16::parse(code_text).value());
-            // NOLINTNEXTLINE(bugprone-empty-catch)
-        } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
-        }
-    }
-
-    size_t pos = line_end + 2;
-    while (pos < head_block.size()) {
-        const size_t next = head_block.find(http_split, pos);
-        const string_view line =
-                head_block.substr(pos, next == string_view::npos ? head_block.size() - pos : next - pos);
-        if (line.empty()) {
-            break;
-        }
-        const size_t colon = line.find(':');
-        if (colon != string_view::npos) {
-            const string_view name = line.head(colon).trim();
-            const string_view value = line.tail(colon + 1).trim();
-            if (name.compare_ignore_case("content-length") == 0) {
-                try {
-                    content_length = uinteger64::parse(value).value();
-                    has_content_length = true;
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception& e) {
-                    NEFORCE_REPORT_EXCEPTION(e);
-                }
-            } else if (name.compare_ignore_case("transfer-encoding") == 0) {
-                chunked = http_header_list_contains(value, "chunked");
-            } else if (name.compare_ignore_case("connection") == 0) {
-                close_after = string(value).lowercase().contains("close");
+    const auto limit = config_.max_response_size.bytes();
+    vector<char> buffer(config_.buffer_size.bytes());
+    uint64_t received = 0;
+    const auto read_more = [&]() -> ssize_t {
+        const ssize_t n = receive_http1(client_, buffer.data(), buffer.size());
+        if (n > 0) {
+            if (static_cast<uint64_t>(n) > limit - received) {
+                return -1;
             }
+            received += static_cast<uint64_t>(n);
+            data.append(buffer.data(), static_cast<size_t>(n));
         }
-        pos = next == string_view::npos ? head_block.size() : next + 2;
-    }
+        return n;
+    };
+    try {
+        http_client_response meta;
+        size_t body_start = 0;
+        for (;;) {
+            while (!data.contains(http_split2)) {
+                if (read_more() <= 0) {
+                    return {};
+                }
+            }
+            meta = http_client_response{};
+            if (!parse_response_head(data.view(), meta, "", "", body_start)) {
+                return {};
+            }
+            const auto code = static_cast<uint16_t>(meta.status);
+            if (code < 100 || code >= 200 || code == 101) {
+                break;
+            }
+            data.erase(0, body_start);
+        }
 
-    result.keep_alive = !close_after;
-    const bool no_body = head || status_code == 204 || status_code == 304 || (status_code >= 100 && status_code < 200);
-
-    if (no_body) {
-        result.data = move(data);
-        return result;
-    }
-
-    if (chunked) {
-        const auto chunked_complete = [&data, body_start]() {
-            size_t body_pos = body_start;
+        bool framed = true;
+        if (response_no_body(meta, head)) {
+            if (data.size() != body_start) {
+                return {};
+            }
+        } else if (meta.chunked) {
+            chunk_decoder decoder;
+            size_t fed = body_start;
             for (;;) {
-                const size_t eol = data.find(http_split, body_pos);
-                if (eol == string::npos) {
-                    return false;
+                decoder.push(data.view(fed));
+                fed = data.size();
+                string discarded;
+                if (!decoder.decode(discarded)) {
+                    return {};
                 }
-                string_view line(data.data() + body_pos, eol - body_pos);
-                const size_t semicolon = line.find(';');
-                if (semicolon != string_view::npos) {
-                    line = line.head(semicolon);
+                if (decoder.is_done()) {
+                    break;
                 }
-                line = line.trim();
-                size_t size = 0;
-                if (!parse_chunk_size(line, size)) {
-                    return false;
+                if (read_more() <= 0) {
+                    return {};
                 }
-                body_pos = eol + 2;
-                if (size == 0) {
-                    if (data.size() < body_pos + 2) {
-                        return false;
-                    }
-                    if (data.compare(body_pos, 2, http_split) == 0) {
-                        return true;
-                    }
-                    return data.find(http_split2, body_pos) != string::npos;
-                }
-                if (size > data.size() - body_pos || data.size() - body_pos - size < 2) {
-                    return false;
-                }
-                if (data.compare(body_pos + size, 2, http_split) != 0) {
-                    return false;
-                }
-                body_pos += size + 2;
             }
-        };
-
-        while (!chunked_complete()) {
-            if (data.size() > config_.max_response_size.bytes()) {
-                return result;
+        } else if (meta.has_content_length) {
+            if (meta.content_length > limit - body_start) {
+                return {};
             }
-            const ssize_t n = client_.receive(buffer.data(), buffer.size());
-            if (n <= 0) {
-                return result;
+            while (data.size() - body_start < meta.content_length) {
+                if (read_more() <= 0) {
+                    return {};
+                }
             }
-            data.append(buffer.data(), static_cast<size_t>(n));
+            if (data.size() - body_start != meta.content_length) {
+                return {};
+            }
+        } else {
+            framed = false;
+            ssize_t n = 0;
+            do {
+                n = read_more();
+            } while (n > 0);
+            if (n < 0) {
+                return {};
+            }
         }
+        result.keep_alive = framed && response_keep_alive(meta);
         result.data = move(data);
         return result;
-    }
-
-    if (has_content_length) {
-        if (content_length > config_.max_response_size.bytes()) {
-            return result;
+    } catch (const exception& e) {
+        if (error_callback_) {
+            error_callback_(e);
         }
-        while (data.size() - body_start < content_length) {
-            const ssize_t n = client_.receive(buffer.data(), buffer.size());
-            if (n <= 0) {
-                return result;
-            }
-            data.append(buffer.data(), static_cast<size_t>(n));
-        }
-        data.resize(body_start + static_cast<size_t>(content_length));
-        result.data = move(data);
-        return result;
+        return {};
     }
-
-    result.keep_alive = false;
-    while (data.size() < config_.max_response_size.bytes()) {
-        const ssize_t n = client_.receive(buffer.data(), buffer.size());
-        if (n <= 0) {
-            break;
-        }
-        data.append(buffer.data(), static_cast<size_t>(n));
-    }
-    if (data.size() >= config_.max_response_size.bytes()) {
-        return raw_response{};
-    }
-    result.data = move(data);
-    return result;
 }
 
 http_client::raw_response http_client::request_raw(const http_client_request& req) {
@@ -2149,13 +2718,18 @@ http_client_response http_client::request_fast(const http_client_request& req) {
 
     response = move(*received);
     last_activity_ = steady_clock::now();
-    if (string(response.header("Connection")).lowercase().contains("close")) {
+    if (!response_keep_alive(response)) {
         client_.disconnect();
     }
     return response;
 }
 
-http_client_response http_client::request(http_client_request req) { return do_request(move(req), 0); }
+http_client_response http_client::request(http_client_request req) {
+    if (stream_callback_scope::find(*this) != nullptr) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Cannot reenter the HTTP client from a streaming callback"));
+    }
+    return do_request(move(req), 0);
+}
 
 future<http_client_response> http_client::request_async(http_client_request req) {
     auto prom = make_shared<promise<http_client_response>>();
@@ -2172,13 +2746,27 @@ future<http_client_response> http_client::request_async(http_client_request req)
 }
 
 void http_client::close() {
+    if (stream_callback_scope::find(*this) != nullptr) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Cannot close the HTTP client from a streaming callback"));
+    }
+    h2_client_.reset();
+    close_http3_connection();
     client_.disconnect();
     proxy_tunnel_active_ = false;
     proxy_tunnel_host_.clear();
     proxy_tunnel_port_ = ports::undef;
 }
 
-bool http_client::is_connected() const noexcept { return client_.is_connected(); }
+bool http_client::is_connected() const noexcept {
+    if (const auto* scope = stream_callback_scope::find(*this)) {
+        return scope->connected();
+    }
+    if (client_.is_connected() || (h2_client_ != nullptr && h2_client_->is_connected())) {
+        return true;
+    }
+    lock<mutex> lk(h3_mutex_);
+    return h3_connection_ != nullptr && h3_connection_->transport_->connected();
+}
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

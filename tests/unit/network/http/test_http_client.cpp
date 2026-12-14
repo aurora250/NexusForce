@@ -27,6 +27,8 @@ namespace {
 
         NEFORCE_NODISCARD tcp_socket accept() { return acceptor_.accept(); }
 
+        void close() { acceptor_.close(); }
+
     private:
         tcp_acceptor acceptor_;
         ports port_{0u};
@@ -141,6 +143,34 @@ TEST_F(HttpClientStreamIoTest, DefaultConfigEnablesKeepAliveAndRetryPolicy) {
     EXPECT_EQ(cfg.retry.max_attempts, 1u);
 }
 
+TEST_F(HttpClientStreamIoTest, StrictMultiplexedPreferenceDoesNotSilentlyStreamOverHttp1) {
+    http_client_request request;
+    request.scheme = "https";
+    request.host = "127.0.0.1";
+    request.port = ports(1u);
+    http_stream_observer observer;
+    bool delivered = false;
+    observer.on_data = [&delivered](string_view) {
+        delivered = true;
+        return true;
+    };
+
+    reactor ctx;
+    for (const auto preferred:
+         {http_client::protocol_preference::http3, http_client::protocol_preference::auto_select}) {
+        http_client::config config;
+        config.preferred = preferred;
+        config.fallback_to_http1 = false;
+        config.connect_timeout = milliseconds(100);
+        http_client client(ctx, config);
+        const auto response = client.request_stream(request, observer);
+        EXPECT_EQ(response.status, http_status::internal_server_error);
+        EXPECT_EQ(response.status_message, "HTTP/3 connection failed");
+        EXPECT_FALSE(client.is_connected());
+    }
+    EXPECT_FALSE(delivered);
+}
+
 TEST_F(HttpClientStreamIoTest, ContentLengthZeroCompletesWithoutWaitingForClose) {
     loopback_http_server server;
     ASSERT_NE(0u, server.port().value());
@@ -223,6 +253,118 @@ TEST_F(HttpClientStreamIoTest, RawChunkedTransferEncodingIsCaseInsensitive) {
     server_thread.join();
     EXPECT_TRUE(raw.data.contains("ok"));
     EXPECT_TRUE(raw.data.ends_with("0\r\n\r\n"));
+}
+
+TEST_F(HttpClientStreamIoTest, RawReturnsFinalResponseAfterEarlyHints) {
+    loopback_http_server server;
+    thread server_thread([&] {
+        auto socket = server.accept();
+        read_request_head(socket);
+        raw_send(socket, "HTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 204 No Content\r\n\r\n");
+    });
+    http_client client(ctx_);
+    auto response = client.request_raw(make_get_request(server, "/raw"));
+    server_thread.join();
+    EXPECT_EQ("HTTP/1.1 204 No Content\r\n\r\n", response.data);
+}
+
+TEST_F(HttpClientStreamIoTest, PreservesResponseHeadWhenFixedLengthBodyIsTruncated) {
+    loopback_http_server server;
+    thread server_thread([&] {
+        auto socket = server.accept();
+        read_request_head(socket);
+        raw_send(socket, "HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\nok");
+    });
+    http_client client(ctx_);
+    string body;
+    http_stream_observer observer;
+    observer.on_data = [&](string_view data) {
+        body.append(data);
+        return true;
+    };
+    auto response = client.request_stream(make_get_request(server, "/truncated"), observer);
+    server_thread.join();
+    EXPECT_EQ(http_status::ok, response.status);
+    EXPECT_EQ(http_stream_completion::failed, response.stream_completion);
+    EXPECT_EQ("ok", body);
+    EXPECT_FALSE(client.is_connected());
+}
+
+TEST_F(HttpClientStreamIoTest, ReportsIdleTimeoutInsteadOfCloseDelimitedSuccess) {
+    loopback_http_server server;
+    thread server_thread([&] {
+        auto socket = server.accept();
+        read_request_head(socket);
+        raw_send(socket, "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nok");
+        this_thread::sleep_for_ms(400);
+    });
+    http_client::config cfg;
+    cfg.stream_idle_timeout = milliseconds(80);
+    http_client client(ctx_, cfg);
+    http_stream_observer observer;
+    observer.on_data = [](string_view) { return true; };
+    auto response = client.request_stream(make_get_request(server, "/idle"), observer);
+    server_thread.join();
+    EXPECT_EQ(http_status::ok, response.status);
+    EXPECT_EQ(http_stream_completion::timed_out, response.stream_completion);
+    EXPECT_FALSE(client.is_connected());
+}
+
+TEST_F(HttpClientStreamIoTest, ResponseReadersAgreeOnConflictingFraming) {
+    loopback_http_server server;
+    thread server_thread([&] {
+        for (int i = 0; i < 3; ++i) {
+            auto socket = server.accept();
+            read_request_head(socket);
+            raw_send(socket, "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nContent-Length: 5\r\n\r\n0\r\n\r\n");
+        }
+    });
+    http_client client(ctx_);
+    const auto request = make_get_request(server, "/framing");
+    const auto buffered = client.request_fast(request);
+    const auto raw = client.request_raw(request);
+    bool notified = false;
+    http_stream_observer observer;
+    observer.on_headers = [&](const http_client_response&) { notified = true; };
+    observer.on_data = [](string_view) { return true; };
+    const auto streamed = client.request_stream(request, observer);
+    server_thread.join();
+    EXPECT_FALSE(buffered.is_success());
+    EXPECT_TRUE(raw.data.empty());
+    EXPECT_EQ(http_stream_completion::failed, streamed.stream_completion);
+    EXPECT_FALSE(notified);
+    EXPECT_FALSE(client.is_connected());
+}
+
+TEST_F(HttpClientStreamIoTest, StructuredRequestPathsRejectInvalidHttpVersion) {
+    loopback_http_server server;
+    http_client client(ctx_);
+    auto request = make_get_request(server, "/");
+    request.version = "HTTP/7";
+    EXPECT_THROW(client.request(request), http_exception);
+    EXPECT_THROW(client.request_fast(request), http_exception);
+    EXPECT_THROW(ignore = client.request_raw(request), http_exception);
+}
+
+TEST_F(HttpClientStreamIoTest, PersistentCredentialsDoNotFollowCrossOriginRedirect) {
+    loopback_http_server server;
+    loopback_http_server other;
+    other.close();
+    thread server_thread([&] {
+        auto socket = server.accept();
+        read_request_head(socket);
+        const string response = "HTTP/1.1 302 Found\r\nLocation: " + other.base_url() +
+                                "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+        raw_send(socket, response.view());
+    });
+    http_client::config config;
+    config.connect_timeout = milliseconds(100);
+    http_client client(ctx_, config);
+    client.set_default_header("Authorization", "Bearer test");
+    const auto response = client.get(server.base_url());
+    server_thread.join();
+    EXPECT_EQ(302u, static_cast<uint16_t>(response.status));
+    EXPECT_EQ(0, response.redirect_count);
 }
 
 TEST_F(HttpClientStreamIoTest, StreamFollowsRedirect) {
@@ -576,6 +718,25 @@ TEST_F(HttpClientRetryIoTest, RetryDisabledByDefaultReturnsTheFailure) {
 
     EXPECT_EQ(1u, accepts);
     EXPECT_EQ(static_cast<uint16_t>(http_status::service_unavailable), static_cast<uint16_t>(response.status));
+}
+
+TEST_F(HttpClientRetryIoTest, StatusRetryDoesNotReplayPost) {
+    loopback_http_server server;
+    thread server_thread([&] {
+        auto socket = server.accept();
+        read_request_head(socket);
+        raw_send(socket, "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        server.close();
+    });
+    http_client::config cfg;
+    cfg.retry.max_attempts = 2;
+    cfg.retry.initial_backoff = milliseconds(100);
+    http_client client(ctx_, cfg);
+    auto request = make_get_request(server, "/write");
+    request.method = http_method::POST();
+    const auto response = client.request(request);
+    server_thread.join();
+    EXPECT_EQ(http_status::service_unavailable, response.status);
 }
 
 TEST_F(HttpClientRetryIoTest, RetryAfterHeaderIsHonoured) {

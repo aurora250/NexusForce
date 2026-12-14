@@ -377,6 +377,21 @@ const http_content& http_content::HTML_MSG() {
     return content;
 }
 
+const http_content& http_content::PROBLEM_JSON() {
+    static const http_content value{"application/problem+json"};
+    return value;
+}
+
+const http_content& http_content::OCTET_STREAM() {
+    static const http_content value{"application/octet-stream"};
+    return value;
+}
+
+const http_content& http_content::MULTIPART_FORM_DATA() {
+    static const http_content value{"multipart/form-data"};
+    return value;
+}
+
 bool http_content::is_html_text() const { return is_html_text(content_.view()); }
 
 bool http_content::is_xml_text() const { return is_xml_text(content_.view()); }

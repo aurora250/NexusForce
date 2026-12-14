@@ -120,6 +120,9 @@ TEST_F(HttpMethodTest, OperatorAndCombinesMethods) {
 TEST(HttpContentTest, ContentTypesHaveCorrectMimeStrings) {
     EXPECT_EQ(http_content::HTML_TEXT().to_string(), "text/html");
     EXPECT_EQ(http_content::JSON_APP().to_string(), "application/json");
+    EXPECT_EQ(http_content::OCTET_STREAM().to_string(), "application/octet-stream");
+    EXPECT_EQ(http_content::MULTIPART_FORM_DATA().to_string(), "multipart/form-data");
+    EXPECT_EQ(http_content::PROBLEM_JSON().to_string(), "application/problem+json");
     EXPECT_EQ(http_content::FORM_APP().to_string(), "application/x-www-form-urlencoded");
     EXPECT_EQ(http_content::PLAIN_TEXT().to_string(), "text/plain");
     EXPECT_EQ(http_content::JPEG_IMG().to_string(), "image/jpeg");

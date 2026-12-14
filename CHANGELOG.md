@@ -15,6 +15,8 @@
 
 ### 🚀 New Features
 
+- QUIC 增加 Retry 接续、1-RTT 密钥更新和关闭排空。HTTP 客户端、服务器及底层传输相关类型发生 ABI 变更，下游需重新编译。
+- QUIC 服务端接受带有合法未使用扩展的 TLS ClientHello，恢复与 quic-go v0.54.1 客户端的 HTTP/3 互操作。
 - 新增 `byte_reader` / `byte_writer` 对称字节级读写组件，大/小端 8–64 位整数、字节块、字符串、位流与越界补丁
 - 新增 `core/crypto` 密码学基础设施，`bigint`（常数时间 Montgomery 模幂/模逆、带余除法）、`asn1`（DER 读写，支持 context/application/private 标签与深度/长度上限）、`pem`、`key`（SPKI/PKCS#8 统一公私钥）
 - 新增 `rsa`，PKCS#1 v1.5 / RSASSA-PSS 签名验签、PKCS#1 与 PKCS#8 解析、CRT 加速、RSA blinding、Miller-Rabin 密钥生成
@@ -33,6 +35,27 @@
 - CRL 支持 delta/IDP/indirect/FreshestCRL，OCSP 支持 nonce 请求与第三方 delegated responder 信任配置
 - `bigint` 内部表示规范化，`is_zero`/`is_odd`/`bit_length`/`compare`/`bit`/`conditional_assign`/`to_bytes` 在秘密输入上均为固定循环与固定分配次数
 - `mod_inverse` 偶数模数改为 m = 2^k * q 分解 + Newton 迭代 + CRT 合并的固定轮次恒定时间实现；新增 `mod_exp_public` 供 RSA 65537 等公开指数使用，`mod_exp` 秘密路径轮次固定为模数位长 + 128
+- HTTP/2 客户端多路复用，单连接并发流、连接级/流级收发窗口、`max_concurrent_streams` 排队、GOAWAY 可重试/致命区分、RST_STREAM 单流隔离
+- QUIC 传输层接入 RFC 9002，Initial/Handshake/1-RTT 分空间 ACK 记账、RTT/ACK delay 校正、PTO 定时重传、丢包检测、NewReno 拥塞窗口与传输参数交换
+- HTTP 运行时可观测性，请求计数、耗时直方图与 p50/p95/p99、活跃连接、TLS 握手耗时、Prometheus 端点、W3C TraceContext 与 OTel span 导出接口
+- HTTP 标准安全层，Basic/Bearer、`WWW-Authenticate`、JWT HS256/RS256/ES256 与 JWKS、RBAC、PBKDF2/bcrypt 口令哈希
+- HTTP/2 客户端流式请求，`http2_client_stream` 增量 DATA、连接/流窗口与 WINDOW_UPDATE 续传
+- `http_client::request_stream()` 支持 HTTP/2，增量交付响应正文，返回尾部字段，取消仅重置当前流，健康连接仍可复用。
+- HTTP/3 缓冲响应遵循客户端正文上限，缺失最终响应头或在帧中途结束的响应不再被当成成功。
+- QUIC UDP 流写入按数据报大小分片，等待拥塞窗口和流控额度，HTTP/3 传输返回明确的接收、队列满或失败结果。
+- HTTP/3 服务端限制请求缓冲，拒绝截断或顺序错误的消息，并将请求尾部字段交给路由。
+- HTTP/3 服务端改为共享 UDP endpoint，支持同一端口并发接入多个 QUIC 连接，并在重复启用时正确停止旧 listener。
+- HTTP/3 请求回调可请求停止监听，由外部线程完成回收。
+- HTTP/3 支持双向 TLS 证书认证和流式响应，客户端证书验证使用显式配置的信任库，流式 API 增量交付正文并保留尾部字段。
+- HTTP/3 在客户端消费正文后归还接收额度，取消隔离到单条请求流；完成状态区分正常结束、取消、超时和失败，即使已收到 2xx 也不会将未完成的正文视为成功。
+- HTTP/3 客户端支持不自动重放的增量上传，服务端可通过正文生成器增量发送响应及尾部字段。公开请求、响应和传输接口包含 ABI 变更，使用方需要重新编译。
+- HTTP/3 校验控制流、SETTINGS、GOAWAY、QPACK 和消息字段及长度；按连接级和单流错误分别处理。
+- 修复并发 QUIC 握手中，多个接收线程重复接管同一连接的 Initial 分片并生成不同连接 ID 的问题。
+- gRPC client streaming，`grpc_client_stream` 客户端、服务端 `grpc_client_stream_session` 与 `process_client_stream`
+- WebSocket 反向代理，`websocket_proxy` 握手校验、目标白名单、双向透传/背压/半关闭、`install(http_server&)`
+- 反向代理连接池空闲 TTL/LRU 淘汰与每后端熔断，`http_client_pool` 按 host 上限、空闲淘汰、半开并发限制与统计
+- Redis 会话 Cluster/Sentinel：MOVED/ASK、槽位缓存、`SENTINEL get-master-addr-by-name`、长度前缀二进制序列化与 SCAN 统计
+- Redis 分布式限流与共享响应缓存，Lua 原子计数、失败回退本地令牌桶、Vary 本地/共享缓存分层
 - HTTP/3 客户端/服务端，基于 `http3_transport` 的请求/响应、路由、控制流、QPACK 编解码与内存回环测试
 - HTTP/3 协议核心，RFC 9114 帧、SETTINGS、控制流、请求流、请求/响应字段段与会话
 - QUIC 连接组件，流 ID/状态机、双向/单向流重组、连接级与流级流控、MAX_DATA/MAX_STREAMS、包号空间 ACK、Version Negotiation
@@ -598,8 +621,18 @@
 - `io_context` 的监控后端改为 pimpl：IOCP/epoll/kqueue 句柄、WSA 事件表、文件完成回调与 Windows 监控线程移入实现文件，`fd_map_`、定时器与投递队列仍留在类内以保持事件热路径不变
 - `share_memory::grow()` 在 FreeBSD 上通过 `ftruncate` + 重新 `mmap` 增长映射，并保留原保护属性
 
+- 主机名验证移除已弃用的 CN 回退（RFC 6125 §6.4.4 / OpenSSL 4.1 对齐），只匹配 subjectAltName；依赖 CN-only 证书的调用方需改用 SAN
+- X.509 名称约束支持 RFC 8398 `SmtpUTF8Mailbox`（严格解析 otherName 并参与 email permitted/excluded 比较，A/U-label 不可判定时 fail-closed），修复 CA 配置 email 约束时 EAI 邮箱可绕过的问题
+- 证书链构建在同一 subject 存在多张信任锚（如密钥轮换）时逐个尝试候选直到验签成功，不再被过期/错误密钥的首个候选遮蔽
+- TLS/DTLS 1.2 客户端校验 ServerHello `ec_point_formats` 必须包含 uncompressed(0)，否则以 `illegal_parameter` 中止
+- DTLS 客户端顺序无关地忽略 HelloRequest（修复乱序到达时误终止握手），重组器允许零长度 type 0 分片
+- DTLS 1.3 补齐 ACK 语义（真实 record-number 列表、客户端对 NewSessionTicket/Finished 回 ACK）、握手后丢弃未认证的 epoch 0 明文记录、瞬时数据报错误不再终止握手
+- SHAKE256/Keccak 实现增加栈上状态与临时块清零（RAII + volatile），避免秘密派生状态残留在栈
+
 ### 🐛 Bug Fixes
 
+- 修复 HTTP/3 SETTINGS 的 RFC 9114 线格式，并修正 QUIC 丢包时间阈值，使其只作用于最新确认包之前的包。
+- 修复 HTTP/2 服务端将 TCP 暂不可读误判为对端关闭、导致 h2c 连接无法稳定复用的问题。
 - 修复协程帧未按 SIMD 对齐要求分配导致的 SIGSEGV：协程体内联的向量拷贝会带来 32/64 字节对齐的局部对象，而全局 `operator new` 只保证 16 字节，新增 `coroutine_frame_alloc`，由 `task` / `generator` 的 promise_type 继承，以 64 字节对齐分配协程帧
 - 修复 clang-tidy 增量缓存，检查产生 warning/error 时不再写入 stamp，未修改的文件也会在下一次构建重新检查
 - 修复 `byte_size` 与 `size_t` 等整型混合运算在 macOS 上的重载歧义

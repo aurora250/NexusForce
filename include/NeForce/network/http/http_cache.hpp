@@ -46,6 +46,20 @@ public:
         bool must_revalidate{false};                ///< 过期后必须回源验证
     };
 
+    /**
+     * @struct cache_stats
+     * @brief 响应缓存运行统计快照
+     */
+    struct cache_stats {
+        size_t hits{0};         ///< 命中次数，包含变体命中
+        size_t misses{0};       ///< 未命中次数，包含过期条目
+        size_t variant_hits{0}; ///< 通过 Vary 变体命中的次数，计入 hits
+        size_t evictions{0};    ///< 因容量上限被 LRU 淘汰的条目数
+        size_t stale{0};        ///< 查找或清理时发现并移除的过期条目数
+        size_t entries{0};      ///< 当前缓存条目数
+        size_t bytes{0};        ///< 当前缓存正文总字节数
+    };
+
 public:
     seconds default_max_age{60};   ///< 默认缓存时间
     size_t max_entries{10000};     ///< 最大缓存条目数
@@ -111,6 +125,16 @@ public:
     }
 
     /**
+     * @brief 获取缓存运行统计快照
+     */
+    NEFORCE_NODISCARD cache_stats stats() const;
+
+    /**
+     * @brief 重置统计计数器
+     */
+    void reset_stats();
+
+    /**
      * @brief 生成ETag值
      */
     static string generate_etag(string_view body);
@@ -128,14 +152,35 @@ private:
     mutable shared_mutex mutex_;
     flat_unordered_map<string, entry> entries_;
     flat_unordered_map<string, string> vary_specs_;
+    size_t hits_{0};
+    size_t misses_{0};
+    size_t variant_hits_{0};
+    size_t evictions_{0};
+    size_t stale_{0};
 
     void evict_lru();
     void erase_variants_locked(const string& base_key);
     optional<cached_response> get_locked(const string& key);
     void put_locked(const string& key, cached_response&& cached);
+};
 
-    // TODO: Distributed cache backends — Redis/Memcached as shared cache store for multi-instance deployments
-    // TODO: Cache statistics — hit_rate, miss_count, eviction_count, cache_size_bytes for monitoring
+
+/**
+ * @class redis_cache_store
+ * @brief Redis 共享响应缓存
+ */
+class redis_cache_store;
+
+/**
+ * @struct cache_filter_shared_stats
+ * @brief 共享缓存统计快照
+ */
+struct cache_filter_shared_stats {
+    size_t hits{0};      ///< 共享缓存命中次数
+    size_t misses{0};    ///< 共享缓存未命中次数
+    size_t errors{0};    ///< 共享缓存传输/解析错误次数
+    size_t writes{0};    ///< 写入共享缓存成功次数
+    size_t redirects{0}; ///< MOVED/ASK 重定向次数
 };
 
 /**
@@ -143,25 +188,55 @@ private:
  * @brief HTTP缓存过滤器
  *
  * 自动缓存 GET 请求的响应，处理If-None-Match和If-Modified-Since。
+ * 可选绑定 `redis_cache_store` 作为跨实例共享缓存。
  */
 class NEFORCE_API cache_filter final : public http_filter {
+private:
+    response_cache* cache_{nullptr};
+    redis_cache_store* shared_cache_{nullptr};
+
 public:
     bool enabled{true};
     bool cache_only_get{true};
 
+public:
     cache_filter() = default;
+
     explicit cache_filter(response_cache* cache) :
     cache_(cache) {}
 
     void set_cache(response_cache* cache) { cache_ = cache; }
 
+    /**
+     * @brief 设置共享缓存后端
+     * @param cache Redis 共享缓存，nullptr 表示禁用共享缓存
+     * @note 设置后 pre_filter 先查共享缓存，未命中再查本地变体缓存
+     *
+     * post_filter 同时写入本地与共享缓存。
+     */
+    void set_shared_cache(redis_cache_store* cache) { shared_cache_ = cache; }
+
+    /**
+     * @brief 获取共享缓存后端
+     */
+    NEFORCE_NODISCARD redis_cache_store* shared_cache() const noexcept { return shared_cache_; }
+
+    /**
+     * @brief 获取共享缓存统计快照
+     * @return 共享缓存统计，未绑定共享缓存时返回全零
+     */
+    NEFORCE_NODISCARD cache_filter_shared_stats shared_stats() const;
+
+    /**
+     * @brief 读取底层缓存统计
+     * @return 缓存统计快照，未绑定缓存时返回全零快照
+     */
+    NEFORCE_NODISCARD response_cache::cache_stats stats() const;
+
     bool pre_filter(http_request& request, http_response& response) override;
     void post_filter(http_request& request, http_response& response) override;
     void do_filter(http_request& request, http_response& response) override {}
     NEFORCE_NODISCARD string name() const override { return "cache_filter"; }
-
-private:
-    response_cache* cache_{nullptr};
 };
 
 /** @} */ // HTTPFilter

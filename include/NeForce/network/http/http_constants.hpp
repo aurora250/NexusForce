@@ -665,10 +665,9 @@ public:
     static const http_content& BMP_IMG();    ///< image/bmp
     static const http_content& WEBP_IMG();   ///< image/webp
     static const http_content& HTML_MSG();   ///< message/html
-
-    // TODO: application/problem+json — RFC 9457 Problem Details MIME type for standardized API error responses
-    // TODO: application/octet-stream — generic binary data MIME type for file downloads
-    // TODO: multipart/form-data — MIME type constant for form upload content negotiation
+    static const http_content& PROBLEM_JSON(); // application/problem+json
+    static const http_content& OCTET_STREAM(); // application/octet-stream
+    static const http_content& MULTIPART_FORM_DATA(); // multipart/form-data
 
     NEFORCE_NODISCARD bool is_html_text() const;
     NEFORCE_NODISCARD bool is_xml_text() const;

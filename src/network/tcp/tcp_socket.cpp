@@ -197,7 +197,17 @@ ssize_t tcp_socket::receive(memory_view<char> buffer, const int flags) {
     if (buffer.empty()) {
         return 0;
     }
+    return receive_tcp(buffer, flags).value_or(0);
+}
 
+optional<ssize_t> tcp_socket::receive_with_status(memory_view<char> buffer, const int flags) {
+    if (!is_open() || is_ssl() || buffer.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Receive status requires an open plain TCP socket and a buffer"));
+    }
+    return receive_tcp(buffer, flags);
+}
+
+optional<ssize_t> tcp_socket::receive_tcp(memory_view<char> buffer, const int flags) {
     ssize_t result = 0;
     do {
         result = ::recv(fd_, buffer.data(), static_cast<int>(buffer.size()), flags);
@@ -209,13 +219,13 @@ ssize_t tcp_socket::receive(memory_view<char> buffer, const int flags) {
     if (result < 0) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         const int err = ::WSAGetLastError();
-        if (err == WSAEWOULDBLOCK) {
-            return 0;
+        if (socket_exception::is_would_block(err)) {
+            return none;
         }
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to receive data", error_code(err, system_category())));
 #else
-        if (errno == EAGAIN || errno == EWOULDBLOCK) {
-            return 0;
+        if (errno == EAGAIN || socket_exception::is_would_block(errno)) {
+            return none;
         }
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to receive data"));
 #endif

@@ -1,4 +1,3 @@
-#include <NeForce/network/http/http3/quic_crypto.hpp>
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/ecc.hpp>
 #include <NeForce/core/crypto/key.hpp>
@@ -13,6 +12,7 @@
 #include <NeForce/core/kdf/hkdf.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/utility/optional.hpp>
+#include "quic_crypto.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -36,6 +36,8 @@ namespace {
 
     optional<signature_algorithm> signature_algorithm_for_key(const private_key& key) {
         switch (key.type()) {
+            case public_key::algorithm::ed25519:
+                return signature_algorithm::ed25519;
             case public_key::algorithm::rsa:
                 return signature_algorithm::rsa_pss_rsae_sha256;
             case public_key::algorithm::ec: {
@@ -226,7 +228,7 @@ bool quic_tls13_verify(const byte_vector& certificate_der, const uint16_t scheme
 }
 
 bool quic_tls13_verify_chain(const vector<byte_vector>& certificate_chain, const x509_store& store,
-                             const string_view hostname) {
+                             const string_view hostname, const x509_purpose purpose) {
     if (certificate_chain.empty()) {
         return false;
     }
@@ -239,7 +241,7 @@ bool quic_tls13_verify_chain(const vector<byte_vector>& certificate_chain, const
         }
         chain.push_back(*certificate);
     }
-    return static_cast<bool>(store.verify(chain, hostname, 8, x509_purpose::server_auth));
+    return static_cast<bool>(store.verify(chain, hostname, 8, purpose));
 }
 
 bool quic_tls13_verify_peer(const vector<byte_vector>& certificate_chain, const x509_store& store,

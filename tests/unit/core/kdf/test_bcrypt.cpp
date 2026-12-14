@@ -62,3 +62,19 @@ TEST(BcryptTest, LongPasswordTruncatedAt72Bytes) {
     EXPECT_EQ(bcrypt::hash(password72.view(), const_byte_view{salt, 16}, 4),
               bcrypt::hash(password73.view(), const_byte_view{salt, 16}, 4));
 }
+
+TEST(BcryptTest, VerifyRespectsCostLimit) {
+    const string_view hash = "$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    EXPECT_TRUE(bcrypt::verify(string_view{"password"}, hash, 10));
+    EXPECT_FALSE(bcrypt::verify(string_view{"password"}, hash, 9));
+    EXPECT_FALSE(bcrypt::verify(string_view{"Password"}, hash, 10));
+    EXPECT_THROW(static_cast<void>(bcrypt::verify(string_view{"password"}, hash, 3)), value_exception);
+    EXPECT_THROW(static_cast<void>(bcrypt::verify(string_view{"password"}, hash, 32)), value_exception);
+}
+
+TEST(BcryptTest, VerifyRejectsCostAboveDefaultLimitWithoutHashing) {
+    const string synthetic = "$2b$17$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    EXPECT_TRUE(bcrypt::is_valid_hash(synthetic.view()));
+    EXPECT_FALSE(bcrypt::verify(string_view{"password"}, synthetic.view()));
+    EXPECT_FALSE(bcrypt::verify(string_view{"password"}, synthetic.view(), 16));
+}

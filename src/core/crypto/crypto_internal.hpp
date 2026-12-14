@@ -54,16 +54,26 @@ constexpr byte_t OID_EKU[] = {0x55, 0x1D, 0x25};
 constexpr byte_t OID_SERVER_AUTH[] = {0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x03, 0x01};
 constexpr byte_t OID_CLIENT_AUTH[] = {0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x03, 0x02};
 constexpr byte_t OID_ANY_EKU[] = {0x55, 0x1D, 0x25, 0x00};
+// id-on-SmtpUTF8Mailbox (RFC 8398)
+constexpr byte_t OID_SMTP_UTF8_MAILBOX[] = {0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x08, 0x09};
 
 constexpr size_t pss_default_salt_length = 20;
 
 NEFORCE_ALWAYS_INLINE_INLINE bool view_equals(const const_byte_view value, const byte_t* expected,
                                               const size_t length) noexcept {
-    return value.size() == length && memory_compare(value.data(), expected, length) == 0;
+    if (value.size() != length) {
+        return false;
+    }
+    // A zero-length comparison must not pass a null pointer to the comparison primitive.
+    return length == 0 || memory_compare(value.data(), expected, length) == 0;
 }
 
 NEFORCE_ALWAYS_INLINE_INLINE bool bytes_equal(const const_byte_view lhs, const const_byte_view rhs) noexcept {
-    return lhs.size() == rhs.size() && memory_compare(lhs.data(), rhs.data(), lhs.size()) == 0;
+    if (lhs.size() != rhs.size()) {
+        return false;
+    }
+    // An empty range is equal to another empty range even when both data pointers are null.
+    return lhs.empty() || memory_compare(lhs.data(), rhs.data(), lhs.size()) == 0;
 }
 
 NEFORCE_ALWAYS_INLINE_INLINE bool bytes_equal(const byte_vector& lhs, const const_byte_view rhs) noexcept {

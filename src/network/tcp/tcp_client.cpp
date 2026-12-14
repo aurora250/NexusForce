@@ -527,19 +527,23 @@ const dns::dns_resolver& tcp_client_base::get_dns_resolver() const {
 }
 
 bool tcp_client_base::upgrade_to_ssl(ssl_context ctx, const string& hostname, const bool verify_peer) {
+    ctx.set_verify_mode(verify_peer ? ssl_verify::peer : ssl_verify::none);
+    return upgrade_to_ssl_for_origin(move(ctx), hostname);
+}
+
+bool tcp_client_base::upgrade_to_ssl_for_origin(ssl_context ctx, const string& origin_host) {
     if (!socket_ || !socket_->is_open()) {
         return false;
     }
-    if (socket_->is_ssl()) {
-        return true;
+    if (origin_host.empty() || !ctx.is_valid() || socket_->is_ssl()) {
+        disconnect();
+        return false;
     }
 
     const auto receive_timeout = socket_->get_receive_timeout();
     const auto send_timeout = socket_->get_send_timeout();
 
     try {
-        ctx.set_verify_mode(verify_peer ? ssl_verify::peer : ssl_verify::none);
-
         auto ssl = make_unique<ssl_socket>(move(*socket_));
         if (receive_timeout.has_value()) {
             ssl->set_receive_timeout(receive_timeout.value());
@@ -548,7 +552,7 @@ bool tcp_client_base::upgrade_to_ssl(ssl_context ctx, const string& hostname, co
             ssl->set_send_timeout(send_timeout.value());
         }
         ssl->set_tcp_nodelay(true);
-        ssl->init_client_ssl(ctx, hostname);
+        ssl->init_client_ssl(ctx, origin_host, nullptr, connect_timeout());
         socket_ = move(ssl);
         return true;
     } catch (const exception&) {
@@ -577,16 +581,18 @@ bool ssl_client::post_connect() {
     try {
         socket_->set_tcp_nodelay(true);
 
-        const string& hostname = sni_hostname_.empty() ? connected_host() : sni_hostname_;
+        const string& hostname = connected_host();
         void* previous_session = nullptr;
         if (session_cache_) {
-            previous_session = session_cache_->acquire(hostname, connected_port());
+            if (!verify_peer_ && sni_hostname_.empty()) {
+                previous_session = session_cache_->acquire(hostname, connected_port());
+            }
         }
         session_guard session_holder(previous_session);
 
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
         auto* ssl_sock = static_cast<ssl_socket*>(socket_.get());
-        ssl_sock->init_client_ssl(*ssl_ctx_, hostname, previous_session);
+        ssl_sock->init_client_ssl(*ssl_ctx_, hostname, previous_session, connect_timeout(), sni_hostname_);
 
         if (verify_peer_) {
             // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
@@ -782,7 +788,7 @@ void ssl_client::pre_disconnect() {
 }
 
 void ssl_client::cache_session() {
-    if (!session_cache_ || !socket_ || !ssl_initialized_) {
+    if (!session_cache_ || !socket_ || !ssl_initialized_ || verify_peer_ || !sni_hostname_.empty()) {
         return;
     }
     auto* ssl_sock = dynamic_cast<ssl_socket*>(socket_.get());
@@ -809,17 +815,17 @@ task<result<void>> ssl_client::async_post_connect(tcp_socket* sock) {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
     auto* ssl_sock = static_cast<ssl_socket*>(sock);
     try {
-        ssl_sock->prepare_client_ssl(*ssl_ctx_, sni_hostname_);
+        const auto endpoint = sock->remote_endpoint();
+        if (!endpoint) {
+            co_return unexpected(make_error_code(errc::not_connected));
+        }
+        ssl_sock->init_client_ssl(*ssl_ctx_, endpoint->to_ip_string(), nullptr, connect_timeout(), sni_hostname_);
     } catch (const system_exception& e) {
         co_return unexpected(e.code());
     } catch (const exception&) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
-    const auto handshake = co_await ssl_sock->async_handshake();
-    if (!handshake) {
-        co_return unexpected(handshake.error());
-    }
     if (verify_peer_ && !ssl_sock->get_ssl_stream().verify_peer()) {
         co_return unexpected(make_error_code(errc::permission_denied));
     }

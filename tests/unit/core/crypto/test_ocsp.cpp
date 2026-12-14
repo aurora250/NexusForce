@@ -58,6 +58,7 @@ TEST(OCSPTest, ParsesSuccessfulGoodResponse) {
     }
     EXPECT_TRUE(response->is_valid());
     EXPECT_TRUE(response->is_successful());
+    EXPECT_FALSE(response->has_contradictory_responses());
     EXPECT_EQ(response->status(), ocsp_response_status::successful);
     EXPECT_EQ(response->responder_id_type(), ocsp_responder_id_type::by_name);
     EXPECT_GT(response->responder_name().size(), 0u);
@@ -219,6 +220,50 @@ TEST(OCSPTest, StoreRejectsCertificateRevokedByOcsp) {
     EXPECT_EQ(store.ocsp_response_count(), 1u);
     EXPECT_EQ(store.verify(chained(*revoked, *issuer), string_view("revoked.revocation.test")).error,
               x509_verify_error::revoked);
+}
+
+TEST(OCSPTest, RejectsContradictoryDuplicateCertId) {
+    const optional<byte_vector> data = fixture_bytes("ocsp_contradictory.der");
+    ASSERT_TRUE(data.has_value()) << "ocsp_contradictory.der";
+    const optional<ocsp_response> response = ocsp_response::parse(data->view());
+    ASSERT_TRUE(response.has_value());
+    EXPECT_TRUE(response->is_successful());
+    EXPECT_TRUE(response->has_contradictory_responses());
+
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_good.crt");
+    const optional<x509_cert> issuer = fixture_cert("revocation_intermediate.crt");
+    ASSERT_TRUE(leaf.has_value());
+    ASSERT_TRUE(issuer.has_value());
+    EXPECT_FALSE(response->find_status(*leaf, *issuer).has_value());
+}
+
+TEST(OCSPTest, RejectsNonRfc5280TimeEncoding) {
+    const optional<byte_vector> data = fixture_bytes("ocsp_bad_time.der");
+    ASSERT_TRUE(data.has_value()) << "ocsp_bad_time.der";
+    // A GeneralizedTime with a numeric UTC offset is legal X.680 but not RFC 5280; it must
+    // invalidate the response instead of being treated as an unparsable-but-valid timestamp.
+    EXPECT_FALSE(ocsp_response::parse(data->view()).has_value());
+}
+
+TEST(OCSPTest, StoreRejectsContradictoryOcspResponse) {
+    const optional<x509_cert> issuer = fixture_cert("revocation_intermediate.crt");
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    const optional<x509_cert> good = fixture_cert("revocation_leaf_good.crt");
+    const optional<byte_vector> data = fixture_bytes("ocsp_contradictory.der");
+    ASSERT_TRUE(issuer.has_value());
+    ASSERT_TRUE(root.has_value());
+    ASSERT_TRUE(good.has_value());
+    ASSERT_TRUE(data.has_value());
+    const optional<ocsp_response> response = ocsp_response::parse(data->view());
+    ASSERT_TRUE(response.has_value());
+
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_ocsp_response(*response);
+    EXPECT_EQ(store.ocsp_response_count(), 1u);
+    EXPECT_EQ(store.verify(chained(*good, *issuer), string_view()).error, x509_verify_error::invalid_chain);
+    store.set_revocation_mode(x509_revocation_mode::strict);
+    EXPECT_EQ(store.verify(chained(*good, *issuer), string_view()).error, x509_verify_error::invalid_chain);
 }
 
 TEST(OCSPTest, StoreAcceptsGoodOcspStatus) {

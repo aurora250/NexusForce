@@ -18,6 +18,7 @@ constexpr uint16_t tls13_version = 0x0304;
 constexpr uint16_t dtls10_version = 0xFEFF;
 constexpr uint16_t dtls13_version = 0xFEFC;
 
+constexpr uint8_t handshake_hello_request = 0;
 constexpr uint8_t handshake_client_hello = 1;
 constexpr uint8_t handshake_server_hello = 2;
 constexpr uint8_t handshake_hello_verify_request = 3;
@@ -122,6 +123,24 @@ inline bool find_extension(const const_byte_view extensions, const uint16_t type
 inline bool has_extension(const const_byte_view extensions, const uint16_t type) {
     const_byte_view value{};
     return find_extension(extensions, type, value);
+}
+
+// RFC 4492 5.1.2: a TLS client that reads ec_point_formats from the ServerHello must
+// find uncompressed(0) in the list; otherwise it aborts with illegal_parameter.
+inline bool ec_point_formats_allow_uncompressed(const const_byte_view value) {
+    if (value.size() < 2) {
+        return false;
+    }
+    const size_t count = value[0];
+    if (count == 0 || count + 1 != value.size()) {
+        return false;
+    }
+    for (size_t index = 0; index < count; ++index) {
+        if (value[1 + index] == 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 constexpr tls_cipher_suite dtls_suites[] = {

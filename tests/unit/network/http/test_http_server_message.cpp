@@ -3,6 +3,8 @@
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
+#include <NeForce/core/file/json/json_parser.hpp>
+#include <NeForce/core/string/to_string.hpp>
 #include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -657,6 +659,48 @@ TEST(Http1SseStreaming, ChunkedEventsAreFramedAndTerminated) {
     server.stop();
 }
 
+TEST(Http1Dispatch, PreservesAndPersistsSessionAcrossForward) {
+    for (bool async: {false, true}) {
+        reactor ctx;
+        http_server server(ports(0), ctx, 1);
+        server.enable_async_http1 = async;
+        auto store = make_unique<memory_session_store>();
+        auto* store_ptr = store.get();
+        server.set_session_store(move(store));
+        server.router().get("/start", [](http_request& request, http_response& response) {
+            request.session->set("state", "forwarded");
+            response.forward_path = "/finish";
+        });
+        server.router().get("/finish", [](http_request& request, http_response& response) {
+            response.status = http_status::ok;
+            const auto* session = request.session.materialized();
+            response.body = session ? string(session->get("state")) : "missing session";
+        });
+        ASSERT_TRUE(server.start());
+
+        reactor client_ctx;
+        tcp_client client(client_ctx);
+        client.set_recv_timeout(milliseconds(2000));
+        ASSERT_TRUE(client.connect("127.0.0.1", server.port()));
+        ASSERT_TRUE(client.send_all("GET /start HTTP/1.1\r\nHost: test\r\nConnection: close\r\n"
+                                    "traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01\r\n\r\n"));
+        const string raw = receive_until(client, "\r\n\r\nforwarded", milliseconds(3000));
+        const string_view cookie_prefix = "Set-Cookie: JSESSIONID=";
+        const size_t cookie = raw.find(cookie_prefix);
+        ASSERT_NE(cookie, sv_npos) << raw.data();
+        const size_t begin = cookie + cookie_prefix.size();
+        const size_t end = raw.find(';', begin);
+        ASSERT_NE(end, sv_npos);
+        const auto saved = store_ptr->load(raw.substr(begin, end - begin));
+        ASSERT_TRUE(saved.has_value());
+        EXPECT_EQ(saved->get("state"), "forwarded");
+        EXPECT_NE(raw.find("\r\n\r\nforwarded"), sv_npos);
+        EXPECT_TRUE(raw.lowercase().contains("traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-"));
+        client.disconnect();
+        server.stop();
+    }
+}
+
 TEST(Http1SseStreaming, AsyncEventDrivenPathStreamsChunked) {
     reactor ctx;
     http_server server(ports(0), ctx, 1);
@@ -892,4 +936,138 @@ TEST(Http2Streaming, ProducerExceptionResetsStream) {
     }
     EXPECT_TRUE(saw_reset);
     EXPECT_FALSE(harness.conn->is_closed());
+}
+
+class ProblemDetailsTest : public ::testing::Test {
+protected:
+    void SetUp() override {}
+    void TearDown() override {}
+};
+
+TEST_F(ProblemDetailsTest, SetsStatusContentTypeAndStandardMembers) {
+    http_response response;
+    response.set_problem_detail("https://example.com/probs/out-of-credit", "Out of credit", "Your balance is too low",
+                                "/accounts/123", http_status::forbidden);
+
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 403u);
+    EXPECT_EQ(response.status_message, "Forbidden");
+    EXPECT_EQ(response.header("Content-Type"), "application/problem+json");
+    EXPECT_TRUE(response.body.contains("\"type\":\"https://example.com/probs/out-of-credit\""));
+    EXPECT_TRUE(response.body.contains("\"title\":\"Out of credit\""));
+    EXPECT_TRUE(response.body.contains("\"status\":403"));
+    EXPECT_TRUE(response.body.contains("\"detail\":\"Your balance is too low\""));
+    EXPECT_TRUE(response.body.contains("\"instance\":\"/accounts/123\""));
+}
+
+TEST_F(ProblemDetailsTest, FillsBlankTypeAndTitleFromStatus) {
+    http_response response;
+    response.set_problem_detail("", "", "", "", http_status::internal_server_error);
+
+    EXPECT_TRUE(response.body.contains("\"type\":\"about:blank\""));
+    EXPECT_TRUE(response.body.contains("\"title\":\"Internal Server Error\""));
+    EXPECT_TRUE(response.body.contains("\"status\":500"));
+    EXPECT_FALSE(response.body.contains("\"detail\""));
+    EXPECT_FALSE(response.body.contains("\"instance\""));
+}
+
+TEST_F(ProblemDetailsTest, EscapesStandardMemberValues) {
+    const string detail = "line1\nline2\ttabbed \"quoted\" \\backslash";
+    http_response response;
+    response.set_problem_detail("about:blank", "Quote \"title\"", detail, "/a?x=1&y=2", http_status::bad_request);
+
+    EXPECT_TRUE(response.body.contains("\\\"title\\\""));
+
+    json_parser parser(response.body.view());
+    auto document = parser.try_parse();
+    ASSERT_TRUE(document.has_value());
+    const auto* parsed_detail = document.value().root().as_object().get_member("detail");
+    ASSERT_NE(parsed_detail, nullptr);
+    EXPECT_EQ(parsed_detail->as_string().get_value(), detail.view());
+}
+
+TEST_F(ProblemDetailsTest, EscapesExtensionValues) {
+    http_problem_extensions extensions;
+    extensions["balance"] = "30";
+    extensions["note"] = "say \"hi\" \\ bye";
+
+    http_response response;
+    response.set_problem_detail("about:blank", "Forbidden", "insufficient funds", "/accounts/7", http_status::forbidden,
+                                extensions);
+
+    EXPECT_TRUE(response.body.contains("\"balance\":\"30\""));
+
+    json_parser parser(response.body.view());
+    auto document = parser.try_parse();
+    ASSERT_TRUE(document.has_value());
+    const auto* note = document.value().root().as_object().get_member("note");
+    ASSERT_NE(note, nullptr);
+    EXPECT_EQ(note->as_string().get_value(), string_view("say \"hi\" \\ bye"));
+}
+
+TEST_F(ProblemDetailsTest, IgnoresReservedExtensionKeys) {
+    http_problem_extensions extensions;
+    extensions["type"] = "https://evil.example/probs";
+    extensions["status"] = "599";
+    extensions["errors"] = "not-an-array";
+
+    http_response response;
+    response.set_problem_detail("", "", "detail", "", http_status::not_found, extensions);
+
+    EXPECT_TRUE(response.body.contains("\"type\":\"about:blank\""));
+    EXPECT_TRUE(response.body.contains("\"status\":404"));
+    EXPECT_FALSE(response.body.contains("evil.example"));
+    EXPECT_FALSE(response.body.contains("599"));
+    EXPECT_FALSE(response.body.contains("not-an-array"));
+}
+
+TEST_F(ProblemDetailsTest, ErrorsArraySerializesFieldReasonAndCode) {
+    vector<http_problem_field_error> errors;
+    errors.push_back({"query.page", "must be an integer", "type"});
+    errors.push_back({"body.name", "field is required", ""});
+
+    http_response response;
+    response.set_problem_detail("about:blank", "Bad Request", "Request validation failed", "/users",
+                                http_status::bad_request, errors);
+
+    EXPECT_TRUE(response.body.contains(
+            "\"errors\":[{\"field\":\"query.page\",\"reason\":\"must be an integer\",\"code\":\"type\"},"
+            "{\"field\":\"body.name\",\"reason\":\"field is required\"}]"));
+
+    json_parser parser(response.body.view());
+    auto document = parser.try_parse();
+    ASSERT_TRUE(document.has_value());
+    const auto* array = document.value().root().as_object().get_member("errors");
+    ASSERT_NE(array, nullptr);
+    ASSERT_TRUE(array->is_array());
+    ASSERT_EQ(array->as_array().size(), 2u);
+    const auto* second = array->as_array().get_element(1);
+    ASSERT_NE(second, nullptr);
+    const auto* field = second->as_object().get_member("field");
+    ASSERT_NE(field, nullptr);
+    EXPECT_EQ(field->as_string().get_value(), string_view("body.name"));
+}
+
+TEST_F(ProblemDetailsTest, SerializesProblemResponseWithContentLength) {
+    http_response response;
+    response.set_problem_detail("about:blank", "Bad Request", "detail", "/x", http_status::bad_request);
+
+    const string wire = response.to_string();
+    EXPECT_TRUE(wire.starts_with("HTTP/1.1 400 Bad Request\r\n"));
+    EXPECT_TRUE(wire.contains("Content-Type: application/problem+json\r\n"));
+    EXPECT_TRUE(wire.contains(string("Content-Length: ") + to_string(response.body.size()) + "\r\n"));
+    EXPECT_TRUE(wire.ends_with(response.body));
+}
+
+TEST_F(ProblemDetailsTest, ClearsPreviousBodyAndStreamingState) {
+    http_response response;
+    response.body = "old body";
+    response.chunked_encoding = true;
+    response.suppress_content_length = true;
+
+    response.set_problem_detail("about:blank", "Bad Request", "new detail", "/x", http_status::bad_request);
+
+    EXPECT_FALSE(response.body.contains("old body"));
+    const string wire = response.to_string();
+    EXPECT_FALSE(wire.contains("Transfer-Encoding: chunked"));
+    EXPECT_TRUE(wire.contains("Content-Length: "));
 }

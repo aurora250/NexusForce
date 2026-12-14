@@ -255,6 +255,7 @@ private:
     byte_size max_file_size_{10_MB};                      ///< 最大文件大小
     string spa_fallback_path_;                            ///< SPA回退文件路径，空字符串禁用
     bool spa_fallback_enabled_ = false;                   ///< 是否启用SPA回退
+    bool enable_precompressed_ = true;                    ///< 是否返回同目录 .br/.gz 预压缩旁路文件
     vector<string> spa_exclude_paths_;                    ///< SPA回退排除路径前缀
 
 public:
@@ -317,8 +318,17 @@ public:
     void set_enable_cache(bool enable);
     void set_max_file_size(byte_size size);
 
-    // TODO: Pre-compressed resource support — serve .gz/.br variants when client Accept-Encoding matches, avoiding on-the-fly compression
-    // TODO: Directory listing — optional HTML directory listing for paths without an index file (Apache-style auto-index)
+    /**
+     * @brief 启用或禁用预压缩旁路资源
+     * @param enable 为 true 时，若同目录存在 `.br`/`.gz` 且请求 Accept-Encoding 允许，则优先返回旁路文件
+     */
+    void set_enable_precompressed(bool enable);
+
+    /**
+     * @brief 查询是否启用预压缩旁路资源
+     * @return 启用返回 true
+     */
+    NEFORCE_NODISCARD bool is_precompressed_enabled() const noexcept;
 };
 
 /**
@@ -376,13 +386,7 @@ public:
     bool pre_filter(http_request& request, http_response& response) override;
     void do_filter(http_request& request, http_response& response) override {}
     NEFORCE_NODISCARD string name() const override { return "authentication_filter"; }
-
-    // TODO: Multi-scheme auth support — support Basic (base64 user:pass), Bearer (token), Digest (RFC 7616) in addition to custom validator
-    // TODO: Auth challenge response — set WWW-Authenticate header with realm and scopes on 401 responses
 };
-
-// TODO: Request validation filter — declarative field validation (required, min/max length, regex pattern, numeric range) with JSON error response
-// TODO: Server-side templating filter — render dynamic HTML using template engines (Jinja2-like, Mustache) with data injection from request context
 
 /** @} */ // HTTPFilter
 

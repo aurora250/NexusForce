@@ -5,6 +5,7 @@
 #include <NeForce/core/system/console.hpp>
 #include <NeForce/core/locale/locale.hpp>
 #include <NeForce/core/time/datetime.hpp>
+#include <NeForce/network/http/http3/http3_client.hpp>
 
 #if !defined(NEXUSFORCE_VERSION) || !defined(NEXUSFORCE_VERSION_MAJOR) || !defined(NEXUSFORCE_VERSION_MINOR) || \
         !defined(NEXUSFORCE_VERSION_PATCH)
@@ -148,6 +149,11 @@ int main() {
     text += " install";
     check(text == "NexusForce install", "core string facilities work from an installed package");
     check(registered("InstallConsumerOrder"), "registry lookup is stable across repeated queries");
+
+    http::http3_client_response response;
+    response.headers["content-type"].push_back("text/plain");
+    check(response.header("content-type") == "text/plain",
+          "the installed HTTP/3 public headers and library work without internal headers");
 
     // --- the locale component, whichever backend the package was built with ----------------------
 #ifdef NEFORCE_SUPPORT_LOCALE

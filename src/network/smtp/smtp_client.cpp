@@ -72,10 +72,6 @@ namespace {
         return result;
     }
 
-    const_byte_view bytes_of(const string_view data) noexcept {
-        return const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()};
-    }
-
     byte_vector xor_bytes(const const_byte_view lhs, const const_byte_view rhs) {
         byte_vector output(lhs.size());
         for (size_t i = 0; i < lhs.size(); ++i) {

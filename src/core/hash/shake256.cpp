@@ -21,9 +21,19 @@ namespace {
         return (value << count) | (value >> ((64U - count) & 63U));
     }
 
+    struct stack_scrubber {
+        void* data;
+        size_t size;
+
+        ~stack_scrubber() noexcept { memory_zero(data, size); }
+    };
+
     void keccak_f1600(uint64_t state[25]) noexcept {
+        uint64_t columns[5];
+        uint64_t permuted[25];
+        const stack_scrubber columns_scrubber{columns, sizeof(columns)};
+        const stack_scrubber permuted_scrubber{permuted, sizeof(permuted)};
         for (size_t round = 0; round < KECCAK_ROUNDS; ++round) {
-            uint64_t columns[5];
             for (size_t x = 0; x < 5; ++x) {
                 columns[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
             }
@@ -34,7 +44,6 @@ namespace {
                 }
             }
 
-            uint64_t permuted[25];
             for (size_t y = 0; y < 5; ++y) {
                 for (size_t x = 0; x < 5; ++x) {
                     const size_t lane = x + 5 * y;
@@ -62,6 +71,7 @@ namespace {
 
 byte_vector SHAKE256::hash(const const_byte_view data, const size_t output_length) {
     uint64_t state[25] = {};
+    const stack_scrubber state_scrubber{state, sizeof(state)};
     size_t offset = 0;
     while (data.size() - offset >= SHAKE256_RATE) {
         xor_block(state, data.data() + offset);
@@ -70,6 +80,7 @@ byte_vector SHAKE256::hash(const const_byte_view data, const size_t output_lengt
     }
 
     byte_t block[SHAKE256_RATE] = {};
+    const stack_scrubber block_scrubber{block, sizeof(block)};
     const size_t remaining = data.size() - offset;
     for (size_t i = 0; i < remaining; ++i) {
         block[i] = data[offset + i];

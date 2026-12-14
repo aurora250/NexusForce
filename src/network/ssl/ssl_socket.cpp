@@ -50,27 +50,65 @@ void ssl_socket::prepare_client_ssl(const ssl_context& ctx, const string& hostna
     ssl_.emplace(ctx);
     ssl_->set_fd(native_handle());
     if (!hostname.empty()) {
-        ssl_->set_sni_hostname(hostname);
+        ssl_->set_peer_identity(hostname);
+        if (ssl_->is_dtls() || !ip_address::parse(hostname)) {
+            ssl_->set_sni_hostname(hostname);
+        }
     }
 }
 
-void ssl_socket::init_server_ssl(const ssl_context& ctx) {
+void ssl_socket::init_server_ssl(const ssl_context& ctx) { init_server_ssl(ctx, milliseconds(5000)); }
+
+void ssl_socket::init_server_ssl(const ssl_context& ctx, const milliseconds timeout, const sni_manager* sni,
+                                 const atomic<bool>* running) {
+    const bool was_nonblocking = is_nonblocking();
     try {
         prepare_server_ssl(ctx);
+        ssl_->set_server_sni(sni);
+        if (!ssl_->is_dtls() && !set_nonblocking(true)) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("Cannot enable TLS handshake deadline"));
+        }
+        ssl_->set_io_deadline(steady_clock::now() + timeout, running);
         ssl_->accept();
+        ssl_->set_server_sni(nullptr);
+        ssl_->set_io_deadline(none);
+        if (!set_nonblocking(was_nonblocking)) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("Cannot restore socket mode after TLS handshake"));
+        }
     } catch (...) {
         ssl_.reset();
+        tcp_socket::close();
         throw;
     }
 }
 
 void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname, void* session) {
+    init_client_ssl(ctx, hostname, session, milliseconds(5000));
+}
+
+void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname, void* session,
+                                 const milliseconds timeout, const string& sni_override) {
+    const bool was_nonblocking = is_nonblocking();
     try {
         prepare_client_ssl(ctx, hostname);
         ssl_->import_session(session);
-        ssl_->connect();
+        if (!sni_override.empty()) {
+            ssl_->set_sni_hostname(sni_override);
+        }
+        if (!ssl_->is_dtls() && !set_nonblocking(true)) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("Cannot enable TLS handshake deadline"));
+        }
+        ssl_->set_io_deadline(steady_clock::now() + timeout);
+        if (!ssl_->connect()) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("TLS client handshake failed: " + ssl_->last_error()));
+        }
+        ssl_->set_io_deadline(none);
+        if (!set_nonblocking(was_nonblocking)) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("Cannot restore socket mode after TLS handshake"));
+        }
     } catch (...) {
         ssl_.reset();
+        tcp_socket::close();
         throw;
     }
 }

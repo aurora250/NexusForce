@@ -1,11 +1,17 @@
 #include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
+#include <NeForce/network/http/http_server.hpp>
+#include <NeForce/network/http/http_server_message.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
+#include "../request_normalization.hpp"
+#include "../request_observation.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
+    bool is_server_stream(const uint32_t stream_id) noexcept { return stream_id != 0 && (stream_id & 1U) == 0; }
+
     vector<hpack_header_field> response_headers_to_hpack(uint16_t status_code,
                                                          const flat_unordered_map<string, string>& headers) {
         vector<hpack_header_field> result;
@@ -98,6 +104,7 @@ byte_size http2_connection::remote_frame_size() const noexcept {
 }
 
 void http2_connection::start() {
+    lock<recursive_mutex> lk(stream_mutex_);
     if (started_ || closed_) {
         return;
     }
@@ -106,20 +113,6 @@ void http2_connection::start() {
     framer_.set_max_frame_size(local_settings_.max_frame_size());
     send_flow_control_.set_initial_window(remote_settings_.initial_window_size());
     receive_flow_control_.set_initial_window(local_settings_.initial_window_size());
-
-    if (socket_ != nullptr && ctx_ != nullptr) {
-        auto weak_self = weak_from_this();
-        ctx_->add_fd(
-                socket_->native_handle(), epoll_event::in,
-                [weak_self](native_socket_type, epoll_event, error_code) {
-                    const auto self = weak_self.lock();
-                    if (!self || self->closed_) {
-                        return;
-                    }
-                    self->on_readable(0, epoll_event::none, error_code{});
-                },
-                false);
-    }
 
     // RFC 7540 §3.5: the server connection preface is the SETTINGS frame sent from local settings.
     byte_size max_frame_size = local_settings_.max_frame_size();
@@ -137,6 +130,19 @@ void http2_connection::start() {
 
     write_frame(http2_framer::encode_settings_frame(settings));
     flush_writes();
+
+    if (!closed_ && socket_ != nullptr && ctx_ != nullptr) {
+        auto weak_self = weak_from_this();
+        ctx_->add_fd(
+                socket_->native_handle(), epoll_event::in,
+                [weak_self](native_socket_type fd, epoll_event events, error_code ec) {
+                    if (const auto self = weak_self.lock()) {
+                        self->on_readable(fd, events, ec);
+                    }
+                },
+                false);
+        io_registered_ = true;
+    }
 }
 
 void http2_connection::set_output_sink(output_sink sink) {
@@ -146,21 +152,33 @@ void http2_connection::set_output_sink(output_sink sink) {
 }
 
 void http2_connection::on_readable(native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
+    lock<recursive_mutex> lk(stream_mutex_);
     if (closed_) {
         return;
     }
     byte_t buffer[16384]; // 16 KB
     ssize_t received = 0;
-    {
+    try {
         lock<mutex> io_lk(io_mutex_);
-        received = socket_->receive(memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)));
+        const memory_view<char> bytes(reinterpret_cast<char*>(buffer), sizeof(buffer));
+        if (const auto* ssl = dynamic_cast<ssl_socket*>(socket_.get())) {
+            received = socket_->receive(bytes);
+            if (received == 0 && ssl->read_would_block()) {
+                return;
+            }
+        } else {
+            const auto result = socket_->receive_with_status(bytes);
+            if (!result) {
+                return;
+            }
+            received = *result;
+        }
+    } catch (const exception& e) {
+        NEFORCE_REPORT_EXCEPTION(e);
+        close_connection(http2_error::internal_error);
+        return;
     }
     if (received <= 0) {
-        const auto* ssl = dynamic_cast<ssl_socket*>(socket_.get());
-        if (received == 0 && ssl != nullptr && ssl->read_would_block()) {
-            return;
-        }
-        lock<recursive_mutex> lk(stream_mutex_);
         close_connection(received == 0 ? http2_error::no_error : http2_error::internal_error);
         return;
     }
@@ -168,6 +186,7 @@ void http2_connection::on_readable(native_socket_type /*fd*/, epoll_event /*even
 }
 
 void http2_connection::on_writable(native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
+    lock<recursive_mutex> lk(stream_mutex_);
     flush_writes();
 }
 
@@ -216,10 +235,14 @@ void http2_connection::process_input(const byte_t* data, size_t len) {
         return;
     }
     flush_writes();
+    maybe_close_after_goaway();
 }
 
 void http2_connection::handle_frame(http2_frame_type type, http2_flag flags, uint32_t stream_id, const byte_t* payload,
                                     size_t len) {
+    if (closed_) {
+        return;
+    }
     if (!initial_settings_received_) {
         if (type != http2_frame_type::settings || (flags & http2_flag::ack) != http2_flag::none) {
             connection_error(http2_error::protocol_error, "client connection preface is not followed by SETTINGS");
@@ -251,7 +274,7 @@ void http2_connection::handle_frame(http2_frame_type type, http2_flag flags, uin
         awaiting_peer_settings_ = false;
     }
 
-    if (peer_goaway_received_ && stream_id != 0 && stream_id > peer_last_stream_id_) {
+    if (peer_goaway_received_ && is_server_stream(stream_id) && stream_id > peer_last_stream_id_) {
         // The peer declared it will not process these streams; discard their frames.
         return;
     }
@@ -334,6 +357,20 @@ void http2_connection::handle_data_frame(http2_flag flags, uint32_t stream_id, c
         return;
     }
 
+    auto& request = pending_it->second;
+    const bool buffer_body = !data_handler_ || data_handler_buffers_;
+    if ((request.has_content_length && data.size() > request.content_length - request.received_body_bytes_) ||
+        (end_stream && request.has_content_length &&
+         request.received_body_bytes_ + data.size() != request.content_length)) {
+        send_rst_stream(stream_id, http2_error::protocol_error);
+        return;
+    }
+    if (buffer_body && data.size() > max_request_body_size_.bytes() - request.data.size()) {
+        send_rst_stream(stream_id, http2_error::enhance_your_calm);
+        return;
+    }
+    request.received_body_bytes_ += data.size();
+
     if (data_handler_) {
         // Streaming consumers observe every DATA chunk in arrival order and may finish the stream from the callback.
         data_handler_(stream_id, data.empty() ? nullptr : data.data(), data.size(), end_stream);
@@ -347,15 +384,15 @@ void http2_connection::handle_data_frame(http2_flag flags, uint32_t stream_id, c
         // The data handler may have reset the stream; there is nothing left to buffer or dispatch.
         return;
     }
-    if (data_handler_ == nullptr || data_handler_buffers_) {
-        if (buffered_it->second.data.size() + data.size() > max_request_body_size_.bytes()) {
-            send_rst_stream(stream_id, http2_error::enhance_your_calm);
-            return;
-        }
-        buffered_it->second.data.insert(buffered_it->second.data.end(), data.begin(), data.end());
+    if (buffer_body) {
+        buffered_it->second.data.insert(buffered_it->second.data.end(), data);
     }
 
     if (end_stream) {
+        const auto current_stream = streams_.find(stream_id);
+        if (current_stream != streams_.end()) {
+            current_stream->second->on_receive_data(true);
+        }
         buffered_it->second.end_stream = true;
         dispatch_request(stream_id);
     }
@@ -392,19 +429,17 @@ void http2_connection::handle_headers_frame(http2_flag flags, uint32_t stream_id
 
         pending_stream ps;
         const uint32_t limit = local_settings_.max_concurrent_streams();
-        ps.refused = streams_.size() >= limit;
+        ps.refused = draining_ || streams_.size() >= limit;
         ps.end_stream = end_stream;
 
         streams_[stream_id] = make_unique<http2_stream>(stream_id);
         pending_[stream_id] = move(ps);
-        if (!priority_tree_.contains(stream_id) && priority_tree_.size() >= max_priority_nodes_.bytes()) {
+        if (!pending_[stream_id].refused && !priority_tree_.contains(stream_id) &&
+            priority_tree_.size() >= max_priority_nodes_.bytes()) {
             connection_error(http2_error::enhance_your_calm, "too many priority nodes");
             return;
         }
-        if (parsed.has_priority) {
-            priority_tree_.update(stream_id, stream_priority);
-        } else if (!priority_tree_.contains(stream_id)) {
-            // A PRIORITY frame may already have registered this stream while it was idle.
+        if (!pending_[stream_id].refused && (parsed.has_priority || !priority_tree_.contains(stream_id))) {
             priority_tree_.update(stream_id, stream_priority);
         }
     } else {
@@ -652,10 +687,10 @@ void http2_connection::handle_goaway_frame(const byte_t* payload, size_t len) {
     const uint32_t last_stream_id = *stream_opt & 0x7FFFFFFF;
     peer_last_stream_id_ = min(last_stream_id, peer_last_stream_id_);
 
-    // RFC 7540 §6.8: streams above the peer's last processed id will never be answered.
+    // A client's GOAWAY limits only streams initiated by this server.
     vector<uint32_t> dropped;
     for (const auto& entry: streams_) {
-        if (entry.first > peer_last_stream_id_) {
+        if (is_server_stream(entry.first) && entry.first > peer_last_stream_id_) {
             dropped.push_back(entry.first);
         }
     }
@@ -757,7 +792,7 @@ void http2_connection::send_window_update(uint32_t stream_id, byte_size incremen
 void http2_connection::send_push_promise(uint32_t stream_id, uint32_t promised_stream_id,
                                          const vector<hpack_header_field>& request_headers) {
     lock<recursive_mutex> lk(stream_mutex_);
-    if (closed_ || !remote_settings_.enable_push() || peer_goaway_received_) {
+    if (closed_ || draining_ || !remote_settings_.enable_push() || peer_goaway_received_) {
         return;
     }
     if (promised_stream_id == 0 || (promised_stream_id & 1U) != 0 || promised_stream_id > 0x7FFFFFFE) {
@@ -853,7 +888,7 @@ http2_connection::build_push_request_headers(const uint32_t associated_stream_id
 bool http2_connection::push_resource(const uint32_t stream_id, const string_view path,
                                      const vector<hpack_header_field>& headers) {
     lock<recursive_mutex> lk(stream_mutex_);
-    if (closed_ || !remote_settings_.enable_push() || peer_goaway_received_) {
+    if (closed_ || draining_ || !remote_settings_.enable_push() || peer_goaway_received_) {
         return false;
     }
     if (stream_id == 0 || (stream_id & 1U) == 0 || path.empty() || path.front() != '/') {
@@ -925,9 +960,7 @@ bool http2_connection::push_resource(const uint32_t stream_id, const string_view
     }
     request.set_header("Host", authority);
     request.set_header("X-Forwarded-Proto", scheme);
-    if (scheme == "https") {
-        request.secure_transport = true;
-    }
+    request.secure_transport = socket_ != nullptr && socket_->is_ssl();
     for (const auto& header: request_headers) {
         if (!header.name.starts_with(":")) {
             request.set_header(header.name, header.value);
@@ -942,7 +975,7 @@ bool http2_connection::push_resource(const uint32_t stream_id, const string_view
         return self->push_resource(promised_stream_id, push_path, push_fields_from_headers(push_headers));
     };
 
-    router_->handle_request_async(move(request), [weak_self, promised_stream_id](http_response response) {
+    dispatch_application(move(request), [weak_self, promised_stream_id](http_response response) {
         const auto self = weak_self.lock();
         if (!self || self->closed_) {
             return;
@@ -976,11 +1009,11 @@ void http2_connection::send_response(uint32_t stream_id, const vector<hpack_head
     if (closed_) {
         return;
     }
-    if (peer_goaway_received_ && stream_id > peer_last_stream_id_) {
+    if (peer_goaway_received_ && is_server_stream(stream_id) && stream_id > peer_last_stream_id_) {
         return;
     }
     if (!streams_.contains(stream_id)) {
-        if (stream_id > last_stream_id_ && (stream_id & 1U) != 0) {
+        if (!draining_ && stream_id > last_stream_id_ && (stream_id & 1U) != 0) {
             // h2c upgrade: stream 1 already carries a complete HTTP/1.1 request (RFC 7540 §3.2).
             last_stream_id_ = stream_id;
             auto upgraded = make_unique<http2_stream>(stream_id);
@@ -1017,11 +1050,11 @@ void http2_connection::send_headers(uint32_t stream_id, const vector<hpack_heade
     if (closed_) {
         return;
     }
-    if (peer_goaway_received_ && stream_id > peer_last_stream_id_) {
+    if (peer_goaway_received_ && is_server_stream(stream_id) && stream_id > peer_last_stream_id_) {
         return;
     }
     if (!streams_.contains(stream_id)) {
-        if (stream_id > last_stream_id_ && (stream_id & 1U) != 0) {
+        if (!draining_ && stream_id > last_stream_id_ && (stream_id & 1U) != 0) {
             last_stream_id_ = stream_id;
             auto upgraded = make_unique<http2_stream>(stream_id);
             upgraded->on_receive_headers(true);
@@ -1051,7 +1084,7 @@ void http2_connection::send_data(uint32_t stream_id, string_view data, bool end_
     if (closed_) {
         return;
     }
-    if (peer_goaway_received_ && stream_id > peer_last_stream_id_) {
+    if (peer_goaway_received_ && is_server_stream(stream_id) && stream_id > peer_last_stream_id_) {
         return;
     }
     if (!streams_.contains(stream_id)) {
@@ -1067,7 +1100,7 @@ void http2_connection::send_trailers(uint32_t stream_id, const vector<hpack_head
     if (closed_) {
         return;
     }
-    if (peer_goaway_received_ && stream_id > peer_last_stream_id_) {
+    if (peer_goaway_received_ && is_server_stream(stream_id) && stream_id > peer_last_stream_id_) {
         return;
     }
     if (!streams_.contains(stream_id)) {
@@ -1317,7 +1350,7 @@ void http2_connection::write_frame(const byte_vector& frame) {
 }
 
 void http2_connection::flush_writes() {
-    lock<mutex> lk(write_mutex_);
+    unique_lock<mutex> lk(write_mutex_);
     if (write_buffer_.empty()) {
         return;
     }
@@ -1327,9 +1360,17 @@ void http2_connection::flush_writes() {
         return;
     }
     if (socket_ != nullptr) {
-        lock<mutex> io_lk(io_mutex_);
-        socket_->send_all(
-                memory_view<const char>(reinterpret_cast<const char*>(write_buffer_.data()), write_buffer_.size()));
+        try {
+            lock<mutex> io_lk(io_mutex_);
+            socket_->send_all(
+                    memory_view<const char>(reinterpret_cast<const char*>(write_buffer_.data()), write_buffer_.size()));
+        } catch (...) {
+            // A partial write cannot be retried from the start of the frame.
+            write_buffer_.clear();
+            lk.unlock_quiet();
+            close_connection(http2_error::internal_error);
+            return;
+        }
     }
     write_buffer_.clear();
 }
@@ -1356,14 +1397,49 @@ void http2_connection::send_goaway(http2_error error, string_view debug_data) {
     if (closed_) {
         return;
     }
+    write_goaway(draining_ ? drain_last_stream_id_ : last_stream_id_, error, debug_data);
+    close_connection(error);
+}
+
+void http2_connection::write_goaway(const uint32_t last_stream_id, const http2_error error,
+                                    const string_view debug_data) {
     http2_goaway_frame frame;
-    frame.last_stream_id = last_stream_id_;
+    frame.last_stream_id = last_stream_id;
     frame.error_code = error;
     for (const char c: debug_data) {
         frame.debug_data.push_back(static_cast<byte_t>(c));
     }
     write_frame(http2_framer::encode_goaway_frame(frame));
-    close_connection(error);
+}
+
+void http2_connection::start_graceful_shutdown(const milliseconds timeout) {
+    lock<recursive_mutex> lk(stream_mutex_);
+    if (closed_ || draining_) {
+        return;
+    }
+    if (!started_) {
+        close_connection(http2_error::no_error);
+        return;
+    }
+    draining_ = true;
+    drain_last_stream_id_ = last_stream_id_;
+    write_goaway(drain_last_stream_id_, http2_error::no_error, {});
+    const auto weak_self = weak_from_this();
+    if (timeout <= milliseconds(0) || weak_self.expired() || ctx_ == nullptr) {
+        close_connection(http2_error::no_error);
+        return;
+    }
+    flush_writes();
+    maybe_close_after_goaway();
+    if (!closed_) {
+        drain_timer_ = ctx_->schedule_timer(static_cast<uint64_t>(timeout.count()), [weak_self] {
+            if (const auto self = weak_self.lock()) {
+                lock<recursive_mutex> guard(self->stream_mutex_);
+                self->drain_timer_.reset();
+                self->close_connection(http2_error::no_error);
+            }
+        });
+    }
 }
 
 void http2_connection::release_stream(uint32_t stream_id) {
@@ -1394,7 +1470,7 @@ void http2_connection::dispatch_request(uint32_t stream_id) {
     auto& ps = it->second;
     const bool streaming_consumer = data_handler_ && !data_handler_buffers_;
 
-    if (!streaming_consumer && ps.has_content_length && static_cast<uint64_t>(ps.data.size()) != ps.content_length) {
+    if (ps.has_content_length && ps.received_body_bytes_ != ps.content_length) {
         // RFC 7540 §8.1.2.6: a content-length mismatch makes the request malformed (stream error).
         send_rst_stream(stream_id, http2_error::protocol_error);
         return;
@@ -1416,17 +1492,28 @@ void http2_connection::dispatch_request(uint32_t stream_id) {
     }
 
     pending_.erase(stream_id);
+    const auto stream = streams_.find(stream_id);
+    if (stream != streams_.end() && stream->second->is_closed()) {
+        release_stream(stream_id);
+    }
     maybe_close_after_goaway();
 }
 
 void http2_connection::maybe_close_after_goaway() {
-    if (!peer_goaway_received_) {
+    if (!peer_goaway_received_ && !draining_) {
         return;
     }
     if (!streams_.empty() || !pending_.empty() || !outbound_.empty()) {
         return;
     }
     close_connection(http2_error::no_error);
+}
+
+void http2_connection::cancel_drain_timer() {
+    if (drain_timer_) {
+        ctx_->cancel_timer(*drain_timer_);
+        drain_timer_.reset();
+    }
 }
 
 void http2_connection::route_stream(uint32_t stream_id, const vector<hpack_header_field>& headers,
@@ -1439,6 +1526,7 @@ void http2_connection::route_stream(uint32_t stream_id, const vector<hpack_heade
     remember_request_meta(stream_id, headers);
     http_request request;
     request.version = "HTTP/2";
+    request.secure_transport = socket_ != nullptr && socket_->is_ssl();
 
     for (const auto& h: headers) {
         if (h.name == ":method") {
@@ -1455,9 +1543,6 @@ void http2_connection::route_stream(uint32_t stream_id, const vector<hpack_heade
             request.set_header("Host", h.value);
         } else if (h.name == ":scheme") {
             request.set_header("X-Forwarded-Proto", h.value);
-            if (h.value == "https") {
-                request.secure_transport = true;
-            }
         } else if (!h.name.starts_with(":")) {
             request.set_header(h.name, h.value);
         }
@@ -1484,19 +1569,22 @@ void http2_connection::route_stream(uint32_t stream_id, const vector<hpack_heade
     };
 
     const bool head_request = request.method.is_head();
-    router_->handle_request_async(move(request),
-                                  [weak_self, stream_id, end_stream, head_request](http_response response) {
-                                      const auto self = weak_self.lock();
-                                      if (!self || self->closed_) {
-                                          return;
-                                      }
-                                      if (head_request) {
-                                          // RFC 9110 §9.3.2: a HEAD response has the same headers as GET but no content.
-                                          response.body.clear();
-                                          response.body_ref = {};
-                                      }
-                                      self->send_http_response(stream_id, response, end_stream);
-                                  });
+    dispatch_application(move(request), [weak_self, stream_id, end_stream, head_request](http_response response) {
+        const auto self = weak_self.lock();
+        if (!self) {
+            return;
+        }
+        lock<recursive_mutex> lk(self->stream_mutex_);
+        if (self->closed_) {
+            return;
+        }
+        if (head_request) {
+            response.body.clear();
+            response.body_ref = {};
+            response.stream_body = {};
+        }
+        self->send_http_response(stream_id, response, end_stream);
+    });
 }
 
 bool http2_connection::write_stream_data(const uint32_t stream_id, const string_view chunk) {
@@ -1525,6 +1613,21 @@ bool http2_connection::write_stream_data(const uint32_t stream_id, const string_
 }
 
 void http2_connection::send_http_response(uint32_t stream_id, const http_response& response, bool end_stream) {
+    if (!response.redirect_url.empty()) {
+        http_response redirect = response;
+        const auto status = static_cast<uint16_t>(redirect.status);
+        if (status < 300 || status >= 400) {
+            redirect.status = http_status::found;
+        }
+        redirect.set_header("location", move(redirect.redirect_url));
+        redirect.redirect_url.clear();
+        redirect.body.clear();
+        redirect.body_ref = {};
+        redirect.stream_body = {};
+        redirect.trailers.clear();
+        send_http_response(stream_id, redirect, end_stream);
+        return;
+    }
     const auto status_code = static_cast<uint16_t>(response.status);
     if (status_code < 200) {
         return;
@@ -1542,7 +1645,10 @@ void http2_connection::send_http_response(uint32_t stream_id, const http_respons
             }
         }
 
-        const vector<hpack_header_field> hpack_headers = response_headers_to_hpack(status_code, headers);
+        auto hpack_headers = response_headers_to_hpack(status_code, headers);
+        for (const auto& cookie: response.cookies) {
+            hpack_headers.push_back({"set-cookie", cookie.to_string()});
+        }
         const vector<hpack_header_field> hpack_trailers = response_trailers_to_hpack(response.trailers);
         send_headers(stream_id, hpack_headers, false);
         if (closed_ || !streams_.contains(stream_id)) {
@@ -1603,6 +1709,9 @@ void http2_connection::send_http_response(uint32_t stream_id, const http_respons
     }
 
     vector<hpack_header_field> headers = response_headers_to_hpack(status_code, response.headers);
+    for (const auto& cookie: response.cookies) {
+        headers.push_back({"set-cookie", cookie.to_string()});
+    }
     vector<hpack_header_field> trailers = response_trailers_to_hpack(response.trailers);
     const string_view body = response.allows_body() ? response.body_view() : string_view{};
 
@@ -1626,22 +1735,28 @@ void http2_connection::stop() {
         return;
     }
     closed_ = true;
-    if (socket_ != nullptr && ctx_ != nullptr) {
+    cancel_drain_timer();
+    unregister_io();
+}
+
+void http2_connection::unregister_io() {
+    if (io_registered_) {
+        io_registered_ = false;
         ctx_->remove_fd(socket_->native_handle());
     }
 }
 
 void http2_connection::close_connection(http2_error error) {
+    lock<recursive_mutex> lk(stream_mutex_);
     if (closed_) {
         return;
     }
     closed_ = true;
+    cancel_drain_timer();
 
     flush_writes();
 
-    if (socket_ != nullptr && ctx_ != nullptr) {
-        ctx_->remove_fd(socket_->native_handle());
-    }
+    unregister_io();
 
     if (close_handler_) {
         close_handler_(static_cast<uint32_t>(error));
@@ -1682,6 +1797,29 @@ void http2_connection::set_stream_backpressure_limit(const byte_size bytes) {
 }
 
 void http2_connection::set_router(http_router* router) { router_ = router; }
+
+void http2_connection::dispatch_application(http_request request, function<void(http_response)> callback) {
+    try {
+        normalize_request(request);
+    } catch (const http_exception& e) {
+        http_response response;
+        response.status = e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
+        callback(move(response));
+        return;
+    }
+    if (application_ == nullptr) {
+        auto observation = make_shared<inner::request_observation>(request);
+        router_->handle_request_async(
+                move(request), [observation = move(observation), callback = move(callback)](http_response response) {
+                    observation->finish(response);
+                    callback(move(response));
+                });
+        return;
+    }
+    application_->handle_request_with_forward_async(
+            move(request),
+            [callback = move(callback)](http_request&, http_response response) { callback(move(response)); });
+}
 
 void http2_connection::set_close_handler(close_handler handler) { close_handler_ = move(handler); }
 

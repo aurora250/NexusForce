@@ -16,6 +16,17 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @enum http3_send_result
+ * @brief HTTP/3 传输写入结果
+ */
+enum class http3_send_result : uint8_t {
+    accepted,    ///< 完整写入已被传输层接收，可能仍在等待发送
+    would_block, ///< 待发送队列已满，本次写入未被消费
+    failed       ///< 流参数无效或连接无法继续发送
+};
+
+
+/**
  * @class http3_transport
  * @brief HTTP/3 的 QUIC 流传输抽象
  *
@@ -23,14 +34,52 @@ NEFORCE_BEGIN_HTTP__
  */
 class NEFORCE_API http3_transport {
 public:
+    /**
+     * @brief 收到对端流重置或停止发送的通知
+     */
+    using stream_error_handler = function<void(uint64_t, uint64_t)>;
+
+    /**
+     * @brief 启用手工接收流控
+     */
+    virtual void set_manual_receive_credit(bool) {}
+
+    /**
+     * @brief 归还该流上已消费的字节额度
+     */
+    virtual void consume_stream_data(uint64_t, size_t) {}
+
+    /**
+     * @brief 取消指定请求流
+     */
+    virtual void cancel_stream(uint64_t, http3_error) {}
+
+    /**
+     * @brief 以应用协议错误关闭连接
+     */
+    virtual void close_connection(http3_error) {}
+
+    /**
+     * @brief 设置对端流错误回调
+     */
+    virtual void set_stream_error_handler(stream_error_handler) {}
+
     using receive_handler =
             function<void(uint64_t stream_id, bool unidirectional, const byte_t* data, size_t len, bool fin)>;
 
     virtual ~http3_transport() = default;
 
     /**
+     * @brief 查询传输是否仍可处理流数据
+     * @return 传输未关闭或失败时返回 true
+     */
+    NEFORCE_NODISCARD virtual bool connected() const noexcept { return true; }
+
+    /**
      * @brief 设置接收回调
      * @param handler 收到流数据时调用
+     *
+     * 清除回调时等待正在执行的回调退出，回调内不得再次设置或清除。
      */
     virtual void set_receive_handler(receive_handler handler) = 0;
 
@@ -53,8 +102,10 @@ public:
      * @param data 数据，可为空
      * @param len 长度
      * @param fin 是否结束发送方向
+     * @return 写入是否被完整接收，或被拒绝的原因
      */
-    virtual void send_stream(uint64_t stream_id, bool unidirectional, const byte_t* data, size_t len, bool fin) = 0;
+    virtual http3_send_result send_stream(uint64_t stream_id, bool unidirectional, const byte_t* data, size_t len,
+                                          bool fin) = 0;
 };
 
 /**

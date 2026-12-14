@@ -4,7 +4,7 @@
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include "../../../../helper/http_helpers.hpp"
-#include <NeForce/network/http/http3/quic_tls13.hpp>
+#include "../../../../../src/network/http/http3/quic_tls13.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -246,6 +246,45 @@ TEST(QuicTls13Test, MissingCertificateVerifyIsRejected) {
     EXPECT_FALSE(client->accept_server_flight(string_view(reinterpret_cast<const char*>(flight.data()), flight.size()),
                                               client_finished));
     EXPECT_FALSE(client->complete());
+}
+
+TEST(QuicTls13Test, ClientAuthenticationRequiresTrustPurposeAndMatchingKey) {
+    path cert;
+    path key;
+    ASSERT_TRUE(resolve_test_certificate(cert, key));
+    const auto dtls = cert.parent_path() / "crypto" / "ecc-dtls";
+    quic_tls13_config server_config;
+    server_config.certificate_pem = read_text_file(cert);
+    server_config.private_key_pem = read_text_file(key);
+    server_config.require_client_certificate = true;
+    ASSERT_TRUE(server_config.trust_store.load_file(dtls / "ca.crt"));
+
+    const auto authenticate = [&](const path& client_cert, const path& client_key) {
+        quic_tls13_config client_config;
+        client_config.verify_peer = false;
+        client_config.certificate_pem = read_text_file(client_cert);
+        client_config.private_key_pem = read_text_file(client_key);
+        quic_tls13_client client(move(client_config));
+        quic_tls13_server server(server_config);
+        const auto hello = client.make_client_hello();
+        byte_vector server_hello;
+        byte_vector flight;
+        byte_vector finished;
+        EXPECT_TRUE(server.accept_client_hello(string_view(reinterpret_cast<const char*>(hello.data()), hello.size()),
+                                               server_hello, flight));
+        EXPECT_TRUE(client.accept_server_hello(
+                string_view(reinterpret_cast<const char*>(server_hello.data()), server_hello.size())));
+        if (!client.accept_server_flight(string_view(reinterpret_cast<const char*>(flight.data()), flight.size()),
+                                         finished)) {
+            return false;
+        }
+        return server.accept_client_finished(
+                string_view(reinterpret_cast<const char*>(finished.data()), finished.size()));
+    };
+    EXPECT_TRUE(authenticate(dtls / "client-ec.crt", dtls / "client-ec.key"));
+    EXPECT_FALSE(authenticate(cert, key));
+    EXPECT_FALSE(authenticate(dtls / "server-ec.crt", dtls / "server-ec.key"));
+    EXPECT_FALSE(authenticate(dtls / "client-ec.crt", dtls / "server-ec.key"));
 }
 
 TEST(QuicTls13Test, TamperedCertificateVerifyIsRejected) {
@@ -566,6 +605,67 @@ TEST(QuicTls13Test, TruncatedServerHelloDoesNotReadOutOfBounds) {
                 string_view(reinterpret_cast<const char*>(malformed.data()), malformed.size())))
                 << "size=" << size;
     }
+}
+
+TEST(QuicTls13Test, ClientHelloDoesNotUseCompatibilitySessionId) {
+    quic_tls13_client client(quic_tls13_config{});
+    const auto hello = client.make_client_hello();
+    const size_t session_id_length_offset = 4 + 2 + 32;
+    ASSERT_GT(hello.size(), session_id_length_offset);
+    EXPECT_EQ(hello[session_id_length_offset], 0u);
+}
+
+TEST(QuicTls13Test, ClientHelloAcceptsUnusedOffersButRequiresSelectedCipher) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "test certificate unavailable";
+    }
+    quic_tls13_config config;
+    config.certificate_pem = read_text_file(cert);
+    config.private_key_pem = read_text_file(key);
+    const quic_tls13_config client_config;
+    quic_tls13_client client(client_config);
+    const auto original = client.make_client_hello();
+    ASSERT_GT(original.size(), 44u);
+    ASSERT_EQ(original[38], 0u);
+    const size_t suites_length = (static_cast<size_t>(original[39]) << 8) | original[40];
+    ASSERT_GE(suites_length, 2u);
+    const size_t compression_offset = 41 + suites_length;
+    ASSERT_LT(compression_offset, original.size());
+    const size_t extensions_offset = compression_offset + 1 + original[compression_offset];
+    ASSERT_LT(extensions_offset + 2, original.size());
+
+    const auto add_status_request = [extensions_offset](byte_vector& hello) {
+        const byte_vector status_request{0x00, 0x05, 0x00, 0x05, 0x01, 0x00, 0x00, 0x00, 0x00};
+        hello.insert(hello.end(), status_request.begin(), status_request.end());
+        const auto message_size = hello.size() - 4;
+        hello[1] = static_cast<byte_t>(message_size >> 16);
+        hello[2] = static_cast<byte_t>(message_size >> 8);
+        hello[3] = static_cast<byte_t>(message_size);
+        const auto extension_size = hello.size() - extensions_offset - 2;
+        hello[extensions_offset] = static_cast<byte_t>(extension_size >> 8);
+        hello[extensions_offset + 1] = static_cast<byte_t>(extension_size);
+    };
+    const auto accepts = [&](const byte_vector& hello) {
+        quic_tls13_server server(config);
+        byte_vector server_hello;
+        byte_vector flight;
+        return server.accept_client_hello(string_view(reinterpret_cast<const char*>(hello.data()), hello.size()),
+                                          server_hello, flight);
+    };
+    auto with_extra_offer = original;
+    add_status_request(with_extra_offer);
+    EXPECT_TRUE(accepts(with_extra_offer));
+    add_status_request(with_extra_offer);
+    EXPECT_FALSE(accepts(with_extra_offer));
+
+    auto unsupported_suite = original;
+    for (size_t pos = 41; pos < compression_offset; pos += 2) {
+        unsupported_suite[pos] = 0x13;
+        unsupported_suite[pos + 1] = 0x02;
+    }
+    EXPECT_FALSE(accepts(unsupported_suite));
 }
 
 TEST(QuicTls13Test, TruncatedClientHelloDoesNotReadOutOfBounds) {

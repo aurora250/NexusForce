@@ -26,6 +26,9 @@ NEFORCE_BEGIN_HTTP__
  * @{
  */
 
+class http_server;
+
+
 /**
  * @addtogroup HTTP2 HTTP/2
  * @{
@@ -43,6 +46,8 @@ NEFORCE_BEGIN_HTTP__
  * - 与 http_router 集成
  */
 class NEFORCE_API http2_connection : public enable_shared_from_this<http2_connection> {
+    friend class http_server;
+
 public:
     /**
      * @brief 收到完整请求时的回调类型
@@ -97,6 +102,7 @@ private:
         bool refused = false;
         bool has_content_length = false;
         uint64_t content_length = 0;
+        uint64_t received_body_bytes_ = 0;
     };
 
     struct pending_output {
@@ -132,9 +138,13 @@ private:
     bool preface_received_ = false;
     bool initial_settings_received_ = false;
     bool started_ = false;
+    bool io_registered_ = false;
     bool awaiting_peer_settings_ = true;
     bool peer_goaway_received_ = false;
     uint32_t peer_last_stream_id_ = 0xFFFFFFFF;
+    bool draining_ = false;
+    uint32_t drain_last_stream_id_ = 0;
+    optional<size_t> drain_timer_;
     uint32_t continuation_stream_id_ = 0;
     uint32_t next_push_stream_id_ = 2;
     uint32_t last_promised_stream_id_ = 0;
@@ -158,6 +168,8 @@ private:
     close_handler close_handler_;
     output_sink output_sink_;
     http_router* router_ = nullptr;
+    http_server* application_ = nullptr;
+    void dispatch_application(http_request request, function<void(http_response)> callback);
     byte_size stream_backpressure_limit_{64_KB};
 
     void route_stream(uint32_t stream_id, const vector<hpack_header_field>& headers,
@@ -184,6 +196,8 @@ private:
     void release_stream(uint32_t stream_id);
     void send_oversized_headers(uint32_t stream_id);
     void maybe_close_after_goaway();
+    void cancel_drain_timer();
+    void write_goaway(uint32_t last_stream_id, http2_error error, string_view debug_data);
 
     void remember_request_meta(uint32_t stream_id, const vector<hpack_header_field>& headers);
     bool has_pending_ancestor(uint32_t stream_id) const;
@@ -200,6 +214,7 @@ private:
     void flush_pending_output();
     void finish_stream_output(uint32_t stream_id, bool via_headers);
     void flush_writes();
+    void unregister_io();
     void close_connection(http2_error error = http2_error::no_error);
 
     byte_size remote_frame_size() const noexcept;
@@ -315,6 +330,12 @@ public:
      * @param debug_data 调试数据
      */
     void send_goaway(http2_error error = http2_error::no_error, string_view debug_data = {});
+
+    /**
+     * @brief 发送 GOAWAY，拒绝新请求并在期限内排空已接纳的流
+     * @param timeout 最大排空时长，非正值表示发送通知后立即关闭
+     */
+    void start_graceful_shutdown(milliseconds timeout = milliseconds(5000));
 
     /**
      * @brief h2c 升级请求注入

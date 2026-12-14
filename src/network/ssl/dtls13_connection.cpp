@@ -7,6 +7,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include "dtls13_connection.hpp"
+#include "dtls_io.hpp"
 #include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -39,6 +40,8 @@ namespace {
     using inner::has_extension;
     using inner::hash_for_suite;
     using inner::hello_retry_random;
+    using inner::is_transient_datagram_error;
+    using inner::last_datagram_error;
     using inner::make_certificate13;
     using inner::make_certificate_verify_content;
     using inner::make_extension;
@@ -249,6 +252,7 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
     hrr_sent_ = false;
     hrr_received_ = false;
     acked_ = false;
+    pending_acks_.clear();
     session_.reset();
     psk_ticket_.clear();
     psk_.clear();
@@ -374,63 +378,63 @@ bool ssl_context::dtls13_connection::write_early_data(const void* buffer, const 
     return !record.empty() && send_datagram(record);
 }
 
-bool ssl_context::dtls13_connection::send_datagram(const byte_vector& datagram) {
+bool ssl_context::dtls13_connection::send_datagram(const byte_vector& datagram, const bool transient_ok) {
     if (datagram.empty()) {
         return fail("empty DTLS datagram");
     }
     const int sent = static_cast<int>(
             ::send(fd_, reinterpret_cast<const char*>(datagram.data()), static_cast<int>(datagram.size()), 0));
     if (sent < 0) {
+        if (transient_ok && is_transient_datagram_error(last_datagram_error())) {
+            // The datagram is lost; DTLS retransmission is responsible for recovery.
+            return true;
+        }
         return fail("send failed");
     }
     return true;
 }
 
 int ssl_context::dtls13_connection::wait_datagram(byte_vector& datagram, const unsigned int timeout_ms) {
-    fd_set read_set;
-    FD_ZERO(&read_set);
-    FD_SET(fd_, &read_set);
-    timeval timeout{};
-    timeout.tv_sec = static_cast<long>(timeout_ms / 1000);
-    timeout.tv_usec = static_cast<long>((timeout_ms % 1000) * 1000);
-    const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
-    if (ready == 0) {
-        return 0;
-    }
-    if (ready < 0) {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        if (::WSAGetLastError() == WSAEINTR) {
+    const int64_t deadline = steady_milliseconds() + static_cast<int64_t>(timeout_ms);
+    while (true) {
+        const int64_t remaining = deadline - steady_milliseconds();
+        if (remaining <= 0) {
             return 0;
         }
-#else
-        if (errno == EINTR) {
+        ::fd_set read_set;
+        FD_ZERO(&read_set);
+        FD_SET(fd_, &read_set);
+        ::timeval timeout{};
+        timeout.tv_sec = static_cast<long>(remaining / 1000);
+        timeout.tv_usec = static_cast<long>((remaining % 1000) * 1000);
+        const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
+        if (ready == 0) {
             return 0;
         }
-#endif
-        (void) fail("select failed");
-        return -1;
-    }
-    byte_t buffer[dtls_datagram_buffer_size];
-    const int received =
-            static_cast<int>(::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0));
-    if (received < 0) {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        if (::WSAGetLastError() == WSAEWOULDBLOCK) {
-            return 0;
+        if (ready < 0) {
+            if (is_transient_datagram_error(last_datagram_error())) {
+                continue;
+            }
+            (void) fail("select failed");
+            return -1;
         }
-#else
-        if (errno == EAGAIN || errno == EWOULDBLOCK) {
-            return 0;
+        byte_t buffer[dtls_datagram_buffer_size];
+        const int received =
+                static_cast<int>(::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0));
+        if (received < 0) {
+            if (is_transient_datagram_error(last_datagram_error())) {
+                // A stray ICMP error (e.g. ECONNREFUSED) must not tear the handshake down.
+                continue;
+            }
+            (void) fail("recv failed");
+            return -1;
         }
-#endif
-        (void) fail("recv failed");
-        return -1;
+        if (received == 0) {
+            continue;
+        }
+        datagram.assign(buffer, buffer + received);
+        return 1;
     }
-    if (received == 0) {
-        return 0;
-    }
-    datagram.assign(buffer, buffer + received);
-    return 1;
 }
 
 tls_hash ssl_context::dtls13_connection::suite_hash() const { return hash_for_suite(suite_); }
@@ -563,7 +567,7 @@ bool ssl_context::dtls13_connection::resend_flight() {
             }
             datagram = application_write_.seal(record.type, record.payload.view());
         }
-        if (datagram.empty() || !send_datagram(datagram)) {
+        if (datagram.empty() || !send_datagram(datagram, true)) {
             return fail("failed to resend DTLS 1.3 flight");
         }
     }
@@ -609,10 +613,30 @@ bool ssl_context::dtls13_connection::respond_to_duplicate() {
 
 void ssl_context::dtls13_connection::cancel_flight() noexcept { flight_active_ = false; }
 
+void ssl_context::dtls13_connection::remember_ack(const uint64_t epoch, const uint64_t sequence) {
+    constexpr size_t max_pending_acks = 64;
+    if (pending_acks_.size() >= max_pending_acks) {
+        return;
+    }
+    for (const dtls13_record_number& existing: pending_acks_) {
+        if (existing.epoch == epoch && existing.sequence == sequence) {
+            return;
+        }
+    }
+    dtls13_record_number number;
+    number.epoch = epoch;
+    number.sequence = sequence;
+    pending_acks_.push_back(number);
+}
+
 bool ssl_context::dtls13_connection::send_ack() {
-    const byte_vector body = dtls13_record_layer::serialize_ack(vector<dtls13_record_number>());
+    if (pending_acks_.empty()) {
+        return true;
+    }
+    const byte_vector body = dtls13_record_layer::serialize_ack(pending_acks_);
     const byte_vector record = dtls13_seal_plaintext(static_cast<tls_content_type>(dtls13_content_type_ack), 3,
                                                      plain_sequence_++, body.view());
+    pending_acks_.clear();
     if (record.empty()) {
         return false;
     }
@@ -655,6 +679,11 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
             if (epoch != 0) {
                 continue;
             }
+            if (established_) {
+                // RFC 9147 4.2.1: once the handshake is complete only unencrypted ACK records are acceptable;
+                // any other plaintext record is unauthenticated, so drop it.
+                continue;
+            }
             if (type == tls_content_type::handshake) {
                 size_t position = 0;
                 while (position < payload.size()) {
@@ -678,7 +707,9 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                     }
                     position += message_size;
                 }
+                remember_ack(epoch, sequence);
             } else if (type == tls_content_type::alert) {
+                remember_ack(epoch, sequence);
                 if (payload.size() == 2) {
                     if (payload[1] == static_cast<uint8_t>(tls_alert::close_notify)) {
                         close_notify_received_ = true;
@@ -717,32 +748,38 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
             size_t consumed = 0;
             auto inner = tls_content_type::application_data;
             byte_vector payload;
+            uint64_t record_number = 0;
+            uint64_t record_epoch = 0;
             if (handshake_keys_ready_) {
-                const optional<byte_vector> value = handshake_read_.open(rest, consumed, inner);
+                const optional<byte_vector> value = handshake_read_.open(rest, consumed, inner, &record_number);
                 if (value) {
                     opened = true;
+                    record_epoch = handshake_read_.epoch();
                     payload = *value;
                 }
             }
             if (!opened && early_keys_ready_ && early_data_accepted_ && !established_) {
                 size_t early_consumed = 0;
                 auto early_inner = tls_content_type::application_data;
-                const optional<byte_vector> value = early_read_.open(rest, early_consumed, early_inner);
+                const optional<byte_vector> value = early_read_.open(rest, early_consumed, early_inner, &record_number);
                 if (value) {
                     opened = true;
                     consumed = early_consumed;
                     inner = early_inner;
+                    record_epoch = early_read_.epoch();
                     payload = *value;
                 }
             }
             if (!opened && application_keys_ready_) {
                 size_t app_consumed = 0;
                 auto app_inner = tls_content_type::application_data;
-                const optional<byte_vector> value = application_read_.open(rest, app_consumed, app_inner);
+                const optional<byte_vector> value =
+                        application_read_.open(rest, app_consumed, app_inner, &record_number);
                 if (value) {
                     opened = true;
                     consumed = app_consumed;
                     inner = app_inner;
+                    record_epoch = application_read_.epoch();
                     payload = *value;
                 }
             }
@@ -772,6 +809,9 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                 continue;
             }
             offset += consumed;
+            if (inner == tls_content_type::handshake || inner == tls_content_type::alert) {
+                remember_ack(record_epoch, record_number);
+            }
             if (inner == tls_content_type::handshake) {
                 size_t position = 0;
                 while (position < payload.size()) {
@@ -902,6 +942,7 @@ ssize_t ssl_context::dtls13_connection::read(void* buffer, const size_t size) {
         if (duplicate && !respond_to_duplicate()) {
             return -1;
         }
+        (void) send_ack();
         if (close_notify_received_) {
             return 0;
         }
@@ -946,6 +987,7 @@ void ssl_context::dtls13_connection::close() noexcept {
     established_ = false;
     flight_active_ = false;
     read_buffer_.clear();
+    pending_acks_.clear();
     reassembler_.reset();
 }
 
@@ -1547,6 +1589,9 @@ bool ssl_context::dtls13_connection::handshake_client() {
         return false;
     }
     resumption_master_secret_ = tls13_derive_secret(hash, master_secret_.view(), "res master", transcript_.view());
+    // Acknowledge the server handshake flight so it can stop retransmitting before the client
+    // waits for a NewSessionTicket.
+    (void) send_ack();
     collect_session_ticket(300);
     peer_verified_ = true;
     established_ = true;
@@ -2131,6 +2176,9 @@ void ssl_context::dtls13_connection::collect_session_ticket(const unsigned int t
         if (remaining <= 0) {
             break;
         }
+        if (flight_active_ && flight_timed_ && steady_milliseconds() >= flight_deadline_ms_) {
+            (void) retransmit_flight();
+        }
         byte_vector datagram;
         const int status = wait_datagram(datagram, static_cast<unsigned int>(remaining));
         if (status <= 0) {
@@ -2141,6 +2189,9 @@ void ssl_context::dtls13_connection::collect_session_ticket(const unsigned int t
         if (!process_datagram(datagram.view(), duplicate, ack_received)) {
             return;
         }
+        if (duplicate) {
+            (void) respond_to_duplicate();
+        }
         while (true) {
             optional<dtls_handshake_message> message = reassembler_.next();
             if (!message) {
@@ -2150,6 +2201,8 @@ void ssl_context::dtls13_connection::collect_session_ticket(const unsigned int t
                 (void) parse_new_session_ticket(message->body.view());
             }
         }
+        // Acknowledge the NewSessionTicket (and any retransmitted handshake records).
+        (void) send_ack();
     }
 }
 

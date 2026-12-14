@@ -204,7 +204,7 @@ byte_vector dtls13_record_layer::seal(const tls_content_type inner_type, const c
 }
 
 optional<byte_vector> dtls13_record_layer::open(const const_byte_view datagram, size_t& consumed,
-                                                tls_content_type& inner_type) {
+                                                tls_content_type& inner_type, uint64_t* record_number) {
     consumed = 0;
     if (!initialized_ || !supported_suite(suite_)) {
         return none;
@@ -278,6 +278,9 @@ optional<byte_vector> dtls13_record_layer::open(const const_byte_view datagram, 
     received_any_ = true;
     consumed = header.header_size + header.length;
     inner_type = type;
+    if (record_number != nullptr) {
+        *record_number = sequence;
+    }
     return payload;
 }
 

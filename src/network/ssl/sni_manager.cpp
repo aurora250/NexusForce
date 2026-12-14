@@ -22,16 +22,35 @@ namespace {
 
 sni_manager::sni_manager() = default;
 
-void sni_manager::add_host(const string& hostname, ssl_context ctx) { hosts_[hostname.lowercase()] = move(ctx); }
+void sni_manager::add_host(const string& hostname, ssl_context ctx) {
+    lock<mutex> guard(mutex_);
+    hosts_[hostname.lowercase()] = move(ctx);
+}
 
-void sni_manager::remove_host(const string& hostname) { hosts_.erase(hostname.lowercase()); }
+void sni_manager::remove_host(const string& hostname) {
+    lock<mutex> guard(mutex_);
+    hosts_.erase(hostname.lowercase());
+}
 
 void sni_manager::set_default_context(ssl_context ctx) {
+    lock<mutex> guard(mutex_);
     default_context_ = move(ctx);
     has_default_ = true;
 }
 
-bool sni_manager::has_host(const string& hostname) const { return hosts_.contains(hostname.lowercase()); }
+bool sni_manager::has_host(const string& hostname) const {
+    lock<mutex> guard(mutex_);
+    return hosts_.contains(hostname.lowercase());
+}
+
+optional<ssl_context> sni_manager::share_context(const string& server_name) const {
+    lock<mutex> guard(mutex_);
+    const auto* context = select_context(server_name);
+    if (context != nullptr) {
+        return context->share();
+    }
+    return none;
+}
 
 void* sni_manager::select_ssl_ctx(const string& server_name) const {
     const ssl_context* context = select_context(server_name);

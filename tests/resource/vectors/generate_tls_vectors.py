@@ -1259,7 +1259,7 @@ def gen_certs():
         ("wildcard_match", "wildcard.crt.pem,ca.crt.pem", "ca.crt.pem", "a.wild.example.com", 1),
         ("wildcard_deep_match", "wildcard.crt.pem,ca.crt.pem", "ca.crt.pem", "a.b.wild.example.com", 0),
         ("wildcard_bare_domain", "wildcard.crt.pem,ca.crt.pem", "ca.crt.pem", "wild.example.com", 0),
-        ("cn_only_name", "cn_only.crt.pem,ca.crt.pem", "ca.crt.pem", "cnonly.example.com", 1),
+        ("cn_only_name", "cn_only.crt.pem,ca.crt.pem", "ca.crt.pem", "cnonly.example.com", 0),
         ("client_eku_rejected", "client_eku.crt.pem,ca.crt.pem", "ca.crt.pem", "good.example.com", 0),
         ("untrusted_root", "untrusted.crt.pem", "ca.crt.pem", "good.example.com", 0),
         ("untrusted_as_root", "untrusted.crt.pem", "untrusted.crt.pem", "good.example.com", 1),

@@ -59,6 +59,9 @@ NEFORCE_BEGIN_NAMESPACE__
  * @endcode
  */
 class NEFORCE_API tcp_socket : public ip_socket, public stream {
+private:
+    optional<ssize_t> receive_tcp(memory_view<char> buffer, int flags);
+
 public:
     tcp_socket() = default;
     ~tcp_socket() override = default;
@@ -123,11 +126,21 @@ public:
      * @brief 接收数据
      * @param buffer 接收缓冲区
      * @param flags 接收标志
-     * @return 实际接收的字节数，0 表示连接关闭
+     * @return 实际接收的字节数；连接关闭、暂不可读或缓冲区为空时返回 0
      * @throws socket_exception 接收失败时抛出
      * @throws value_exception socket 未打开时抛出
      */
     virtual ssize_t receive(memory_view<char> buffer, int flags = 0);
+
+    /**
+     * @brief 接收明文 TCP 数据并区分暂不可读与连接关闭
+     * @param buffer 非空接收缓冲区
+     * @param flags 接收标志
+     * @return 暂不可读时返回空值；其他情况下返回读取字节数，0 表示对端结束发送
+     * @throws socket_exception 接收失败时抛出
+     * @throws value_exception socket 未打开、使用 TLS 或缓冲区为空时抛出
+     */
+    optional<ssize_t> receive_with_status(memory_view<char> buffer, int flags = 0);
 
     /**
      * @brief 接收指定大小的所有数据

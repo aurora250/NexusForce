@@ -1,4 +1,5 @@
 #include <NeForce/network/http/http_cache.hpp>
+#include <NeForce/network/http/filter/redis_cache.hpp>
 #include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/core/time/clocks.hpp>
@@ -162,7 +163,8 @@ namespace {
         return max_age.has_value() && max_age.value() == 0;
     }
 
-    void set_not_modified_headers(http_response& res, const response_cache::cached_response& ch, const seconds age) {
+    void set_not_modified_headers(http_response& res, const response_cache::cached_response& ch, const seconds age,
+                                  const string_view cache_status = "HIT") {
         res.set_header(http_key::ETag(), ch.etag);
         const auto cache_control = stored_header(ch.headers, http_key::Cache_Control());
         res.set_header(http_key::Cache_Control(),
@@ -176,7 +178,83 @@ namespace {
             res.set_header(http_key::Vary(), string(vary));
         }
         res.set_header(http_key::Age(), to_string(age.count()));
-        res.set_header("X-Cache", "HIT");
+        res.set_header("X-Cache", cache_status);
+    }
+
+    bool serve_cached(const response_cache::cached_response& cached, const http_request& request,
+                      http_response& response, const string_view cache_status) {
+        const auto age = seconds{datetime::now() - cached.cached_at};
+        const auto if_none_match = request.header(http_key::If_None_Match());
+        if (!if_none_match.empty() && etag_list_matches(if_none_match, cached.etag.view())) {
+            response.status = http_status::not_modified;
+            response.status_message = "Not Modified";
+            set_not_modified_headers(response, cached, age, cache_status);
+            return false;
+        }
+        if (if_none_match.empty()) {
+            const auto if_modified_since = request.header(http_key::If_Modified_Since());
+            if (!if_modified_since.empty()) {
+                datetime since{};
+                if (http_parse_cookie_date(if_modified_since, since)) {
+                    datetime last_modified = cached.cached_at;
+                    const auto stored = stored_header(cached.headers, http_key::Last_Modified());
+                    datetime parsed_modified{};
+                    if (!stored.empty() && http_parse_cookie_date(stored, parsed_modified)) {
+                        last_modified = parsed_modified;
+                    }
+                    if (seconds{since - last_modified}.count() >= 0) {
+                        response.status = http_status::not_modified;
+                        response.status_message = "Not Modified";
+                        set_not_modified_headers(response, cached, age, cache_status);
+                        return false;
+                    }
+                }
+            }
+        }
+        response.status = cached.status;
+        response.status_message = cached.status_message;
+        response.headers = cached.headers;
+        response.body = cached.body;
+        response.set_header(http_key::ETag(), cached.etag);
+        response.set_header(http_key::Age(), to_string(age.count()));
+        response.set_header("X-Cache", cache_status);
+        return false;
+    }
+
+    seconds effective_max_age(const http_response& response, const seconds fallback) {
+        const string_view cc = response.header(http_key::Cache_Control());
+        const auto shared_max_age = cache_control_seconds(cc, "s-maxage");
+        const auto private_max_age = cache_control_seconds(cc, "max-age");
+        if (shared_max_age.has_value()) {
+            return seconds{shared_max_age.value()};
+        }
+        if (private_max_age.has_value()) {
+            return seconds{private_max_age.value()};
+        }
+        const auto expires = response.header(http_key::Expires());
+        if (!expires.empty()) {
+            datetime expires_at{};
+            if (http_parse_cookie_date(expires, expires_at)) {
+                const auto remaining = seconds{expires_at - datetime::now()};
+                return remaining.count() > 0 ? remaining : seconds{0};
+            }
+        }
+        return fallback;
+    }
+
+    response_cache::cached_response make_cached_response(const http_response& response, const seconds max_age) {
+        response_cache::cached_response cached;
+        cached.status = response.status;
+        cached.status_message = response.status_message;
+        cached.headers = response.headers;
+        cached.body = response.body;
+        cached.etag = response_cache::generate_etag(response.body.view());
+        cached.cached_at = datetime::now();
+        cached.max_age = max_age;
+        cached.vary = normalize_vary_spec(stored_header(response.headers, http_key::Vary()));
+        const string_view cc = stored_header(response.headers, http_key::Cache_Control());
+        cached.must_revalidate = http_header_list_contains(cc, "must-revalidate");
+        return cached;
     }
 } // namespace
 
@@ -184,6 +262,7 @@ namespace {
 optional<response_cache::cached_response> response_cache::get_locked(const string& key) {
     const auto it = entries_.find(key);
     if (it == entries_.end()) {
+        ++misses_;
         return none;
     }
 
@@ -193,10 +272,13 @@ optional<response_cache::cached_response> response_cache::get_locked(const strin
     if (age >= entry.response.max_age) {
         // Expired entries are never served, including must-revalidate ones; the origin has to be contacted again.
         entries_.erase(it);
+        ++misses_;
+        ++stale_;
         return none;
     }
 
     entry.last_access_ms = current_time_ms();
+    ++hits_;
 
     return entry.response;
 }
@@ -221,7 +303,11 @@ optional<response_cache::cached_response> response_cache::get_variant(const stri
     if (spec_it == vary_specs_.end()) {
         return get_locked(key);
     }
-    return get_locked(variant_key(key, spec_it->second.view(), request));
+    auto cached = get_locked(variant_key(key, spec_it->second.view(), request));
+    if (cached) {
+        ++variant_hits_;
+    }
+    return cached;
 }
 
 void response_cache::put(const string& key, const http_response& response, const seconds max_age) {
@@ -306,6 +392,7 @@ void response_cache::cleanup() {
         const auto age = seconds{now - it->second.response.cached_at};
         if (age >= it->second.response.max_age) {
             it = entries_.erase(it);
+            ++stale_;
         } else {
             ++it;
         }
@@ -344,11 +431,53 @@ void response_cache::evict_lru() {
 
     if (!oldest_key.empty()) {
         entries_.erase(oldest_key);
+        ++evictions_;
     }
 }
 
+response_cache::cache_stats response_cache::stats() const {
+    shared_lock<shared_mutex> lk(mutex_);
+    cache_stats snapshot;
+    snapshot.hits = hits_;
+    snapshot.misses = misses_;
+    snapshot.variant_hits = variant_hits_;
+    snapshot.evictions = evictions_;
+    snapshot.stale = stale_;
+    snapshot.entries = entries_.size();
+    for (const auto& kv: entries_) {
+        snapshot.bytes += kv.second.response.body.size();
+    }
+    return snapshot;
+}
+
+void response_cache::reset_stats() {
+    lock<shared_mutex> lk(mutex_);
+    hits_ = 0;
+    misses_ = 0;
+    variant_hits_ = 0;
+    evictions_ = 0;
+    stale_ = 0;
+}
+
+response_cache::cache_stats cache_filter::stats() const {
+    return cache_ != nullptr ? cache_->stats() : response_cache::cache_stats{};
+}
+
+cache_filter_shared_stats cache_filter::shared_stats() const {
+    cache_filter_shared_stats snapshot;
+    if (shared_cache_ != nullptr) {
+        const auto store_stats = shared_cache_->stats();
+        snapshot.hits = store_stats.hits;
+        snapshot.misses = store_stats.misses;
+        snapshot.errors = store_stats.errors;
+        snapshot.writes = store_stats.writes;
+        snapshot.redirects = store_stats.redirects;
+    }
+    return snapshot;
+}
+
 bool cache_filter::pre_filter(http_request& request, http_response& response) {
-    if (!enabled || cache_ == nullptr) {
+    if (!enabled || (cache_ == nullptr && shared_cache_ == nullptr)) {
         return true;
     }
     if (cache_only_get && !request.method.is_get() && !request.method.is_head()) {
@@ -366,55 +495,28 @@ bool cache_filter::pre_filter(http_request& request, http_response& response) {
 
     const http_method cache_method = request.method.is_head() ? http_method::GET() : request.method;
     const string base_key = response_cache::build_key(cache_method, cache_target(request).view());
-    auto cached = cache_->get_variant(base_key, request);
 
+    if (shared_cache_ != nullptr) {
+        const auto shared = shared_cache_->get(base_key);
+        if (shared) {
+            return serve_cached(*shared, request, response, "HIT-SHARED");
+        }
+        response.set_header("X-Cache", "MISS");
+    }
+
+    if (cache_ == nullptr) {
+        return true;
+    }
+    const auto cached = cache_->get_variant(base_key, request);
     if (!cached) {
         response.set_header("X-Cache", "MISS");
         return true;
     }
-
-    const auto age = seconds{datetime::now() - cached->cached_at};
-    const auto if_none_match = request.header(http_key::If_None_Match());
-    if (!if_none_match.empty() && etag_list_matches(if_none_match, cached->etag.view())) {
-        response.status = http_status::not_modified;
-        response.status_message = "Not Modified";
-        set_not_modified_headers(response, *cached, age);
-        return false;
-    }
-
-    if (if_none_match.empty()) {
-        const auto if_modified_since = request.header(http_key::If_Modified_Since());
-        if (!if_modified_since.empty()) {
-            datetime since{};
-            if (http_parse_cookie_date(if_modified_since, since)) {
-                datetime last_modified = cached->cached_at;
-                const auto stored = stored_header(cached->headers, http_key::Last_Modified());
-                datetime parsed_modified{};
-                if (!stored.empty() && http_parse_cookie_date(stored, parsed_modified)) {
-                    last_modified = parsed_modified;
-                }
-                if (seconds{since - last_modified}.count() >= 0) {
-                    response.status = http_status::not_modified;
-                    response.status_message = "Not Modified";
-                    set_not_modified_headers(response, *cached, age);
-                    return false;
-                }
-            }
-        }
-    }
-
-    response.status = cached->status;
-    response.status_message = cached->status_message;
-    response.headers = cached->headers;
-    response.body = cached->body;
-    response.set_header(http_key::ETag(), cached->etag);
-    response.set_header(http_key::Age(), to_string(age.count()));
-    response.set_header("X-Cache", "HIT");
-    return false;
+    return serve_cached(*cached, request, response, "HIT");
 }
 
 void cache_filter::post_filter(http_request& request, http_response& response) {
-    if (!enabled || cache_ == nullptr) {
+    if (!enabled || (cache_ == nullptr && shared_cache_ == nullptr)) {
         return;
     }
     if (cache_only_get && !request.method.is_get()) {
@@ -437,32 +539,28 @@ void cache_filter::post_filter(http_request& request, http_response& response) {
         return;
     }
 
-    // A shared cache honours s-maxage over max-age (RFC 9111 §5.2.2.10).
-    seconds max_age = cache_->default_max_age;
-    const auto shared_max_age = cache_control_seconds(cc, "s-maxage");
-    const auto private_max_age = cache_control_seconds(cc, "max-age");
-    if (shared_max_age.has_value()) {
-        max_age = seconds{shared_max_age.value()};
-    } else if (private_max_age.has_value()) {
-        max_age = seconds{private_max_age.value()};
-    } else {
-        const auto expires = response.header(http_key::Expires());
-        if (!expires.empty()) {
-            datetime expires_at{};
-            if (http_parse_cookie_date(expires, expires_at)) {
-                const auto remaining = seconds{expires_at - datetime::now()};
-                max_age = remaining.count() > 0 ? remaining : seconds{0};
-            }
-        }
-    }
-
+    const seconds fallback = cache_ != nullptr
+                                     ? cache_->default_max_age
+                                     : (shared_cache_ != nullptr ? shared_cache_->default_ttl() : seconds{60});
+    const seconds max_age = effective_max_age(response, fallback);
     if (max_age.count() <= 0) {
         return;
     }
 
     const http_method cache_method = request.method.is_head() ? http_method::GET() : request.method;
     const string base_key = response_cache::build_key(cache_method, cache_target(request).view());
-    cache_->put_variant(base_key, request, response, max_age);
+
+    if (cache_ != nullptr) {
+        cache_->put_variant(base_key, request, response, max_age);
+    }
+
+    if (shared_cache_ != nullptr) {
+        // Variants are local-only;
+        // storing a Vary response under the base key would mix different negotiated representations.
+        if (response.header(http_key::Vary()).empty()) {
+            shared_cache_->put(base_key, make_cached_response(response, max_age), max_age);
+        }
+    }
 }
 
 NEFORCE_END_HTTP__

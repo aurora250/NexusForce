@@ -1,20 +1,9 @@
 #ifndef NEFORCE_NETWORK_HTTP_HTTP3_QUIC_RECOVERY_HPP__
 #define NEFORCE_NETWORK_HTTP_HTTP3_QUIC_RECOVERY_HPP__
-
-/**
- * @file quic_recovery.hpp
- * @brief QUIC 丢包检测、RTT 估计与 NewReno 拥塞控制
- */
-
-#include "NeForce/core/container/flat_unordered_map.hpp"
-#include "NeForce/core/time/duration.hpp"
+#include <NeForce/core/container/flat_unordered_map.hpp>
+#include <NeForce/core/time/duration.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
-
-/**
- * @addtogroup HTTP3 HTTP/3
- * @{
- */
 
 /**
  * @struct quic_rtt_estimator
@@ -29,9 +18,16 @@ struct NEFORCE_API quic_rtt_estimator {
 
     /**
      * @brief 加入 RTT 样本
-     * @param sample 微秒
+     * @param sample 未校正的往返时间
      */
     void update(milliseconds sample) noexcept;
+
+    /**
+     * @brief 加入按 ACK 延迟校正后的 RTT 样本
+     * @param sample 未校正的往返时间
+     * @param ack_delay 对端在 ACK 帧中报告的延迟
+     */
+    void update(milliseconds sample, milliseconds ack_delay) noexcept;
 
     /**
      * @brief 计算 PTO
@@ -46,11 +42,12 @@ struct NEFORCE_API quic_rtt_estimator {
  * @brief NewReno 拥塞控制
  */
 struct NEFORCE_API quic_congestion_control {
-    uint64_t max_datagram_size = 1200; ///< 最大数据报
-    uint64_t cwnd = 12000;             ///< 拥塞窗口
-    uint64_t ssthresh = 0xFFFFFFFFU;   ///< 慢启动阈值
-    uint64_t bytes_in_flight = 0;      ///< 在途字节
-    bool in_recovery = false;          ///< 是否处于恢复期
+    uint64_t max_datagram_size = 1200;   ///< 最大数据报
+    uint64_t cwnd = 12000;               ///< 拥塞窗口
+    uint64_t ssthresh = 0xFFFFFFFFU;     ///< 慢启动阈值
+    uint64_t bytes_in_flight = 0;        ///< 在途字节
+    bool in_recovery = false;            ///< 是否处于恢复期
+    milliseconds recovery_start_time{0}; ///< 最近一次进入恢复期的时间
 
     /**
      * @brief 可以发送的字节数
@@ -72,15 +69,36 @@ struct NEFORCE_API quic_congestion_control {
     void on_packet_acked(uint64_t bytes) noexcept;
 
     /**
+     * @brief ACK 确认并检查是否退出恢复期
+     * @param bytes 被确认字节
+     * @param sent_time 被确认包的发送时刻
+     * @param now 当前时刻
+     */
+    void on_packet_acked(uint64_t bytes, milliseconds sent_time, milliseconds now) noexcept;
+
+    /**
      * @brief 检测到丢包
      * @param bytes 丢失字节
      */
     void on_packet_lost(uint64_t bytes) noexcept;
 
     /**
+     * @brief 检测到丢包并记录恢复期起点
+     * @param bytes 丢失字节
+     * @param now 当前时刻
+     */
+    void on_packet_lost(uint64_t bytes, milliseconds now) noexcept;
+
+    /**
      * @brief 进入恢复期
      */
     void on_recovery_start() noexcept;
+
+    /**
+     * @brief 进入恢复期并记录起点
+     * @param now 当前时刻
+     */
+    void on_recovery_start(milliseconds now) noexcept;
 };
 
 /**
@@ -95,6 +113,12 @@ struct NEFORCE_API quic_sent_packet {
     bool in_flight = true;      ///< 是否计入在途
 };
 
+
+/**
+ * @struct quic_ack_range
+ * @brief 已确认包号区间
+ */
+struct quic_ack_range;
 
 /**
  * @class quic_loss_detector
@@ -119,6 +143,15 @@ public:
      * @param acked_bytes 输出被确认字节
      */
     void on_ack(uint64_t largest_acked, milliseconds now, uint64_t& acked_bytes);
+
+    /**
+     * @brief 处理带区间的 ACK，仅确认区间内的包
+     * @param ranges 已确认包号区间
+     * @param now 当前时间
+     * @param ack_delay 对端报告的 ACK 延迟
+     * @param acked_bytes 输出被确认字节
+     */
+    void on_ack(const vector<quic_ack_range>& ranges, milliseconds now, milliseconds ack_delay, uint64_t& acked_bytes);
 
     /**
      * @brief 检测丢包
@@ -195,10 +228,6 @@ private:
     flat_unordered_map<uint64_t, path> paths_;
     uint64_t active_path_ = 0;
 };
-
-/** @} */ // HTTP3
-
-/** @} */ // HTTP
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

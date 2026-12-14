@@ -4,7 +4,7 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
-    uint64_t current_time_ms() { return static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
+    milliseconds current_time_ms() { return time_cast<milliseconds>(steady_clock::now().since_epoch()); }
 
     uint64_t milliseconds_ceil(const double seconds) {
         if (seconds <= 0.0) {
@@ -18,29 +18,29 @@ namespace {
 
 token_bucket::token_bucket(double rate, double burst) :
 tokens(burst),
-last_refill_ms(static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000)),
+last_refill(current_time_ms()),
 refill_rate(rate),
 capacity(burst) {}
 
 token_bucket::token_bucket(const token_bucket& other) :
 tokens(other.tokens),
-last_refill_ms(other.last_refill_ms),
+last_refill(other.last_refill),
 refill_rate(other.refill_rate),
 capacity(other.capacity) {}
 
 token_bucket& token_bucket::operator=(const token_bucket& other) {
     if (this != &other) {
         tokens = other.tokens;
-        last_refill_ms = other.last_refill_ms;
+        last_refill = other.last_refill;
         refill_rate = other.refill_rate;
         capacity = other.capacity;
     }
     return *this;
 }
 
-bool token_bucket::try_consume(const uint64_t now_ms, double* remaining, uint64_t* retry_after_ms) {
+bool token_bucket::try_consume(const milliseconds now, double* remaining, uint64_t* retry_after_ms) {
     lock<mutex> lk(mutex_);
-    refill(now_ms);
+    refill(now);
 
     const bool allowed = tokens >= 1.0;
     if (allowed) {
@@ -69,12 +69,12 @@ bool token_bucket::try_consume(const uint64_t now_ms, double* remaining, uint64_
     return allowed;
 }
 
-void token_bucket::refill(const uint64_t now_ms) {
-    if (now_ms <= last_refill_ms) {
+void token_bucket::refill(const milliseconds now) {
+    if (now <= last_refill) {
         return;
     }
 
-    const double elapsed = static_cast<double>(now_ms - last_refill_ms) / 1000.0;
+    const double elapsed = static_cast<double>(now.count() - last_refill.count()) / 1000.0;
     const double new_tokens = elapsed * refill_rate;
 
     if (new_tokens < 0.001) {
@@ -82,7 +82,7 @@ void token_bucket::refill(const uint64_t now_ms) {
     }
 
     tokens = (tokens + new_tokens > capacity) ? capacity : tokens + new_tokens;
-    last_refill_ms = now_ms;
+    last_refill = now;
 }
 
 void token_bucket_limiter::set_default_rate(const double rate) { default_rate_ = rate; }
@@ -97,7 +97,7 @@ size_t token_bucket_limiter::size() const {
 bool token_bucket_limiter::allow(const string& key, double rate, double burst, rate_limit_state* state) {
     static constexpr size_t max_buckets_count{10000};
 
-    const uint64_t now = current_time_ms();
+    const milliseconds now = current_time_ms();
 
     lock<mutex> lk(mutex_);
     auto it = buckets_.find(key);
@@ -105,7 +105,7 @@ bool token_bucket_limiter::allow(const string& key, double rate, double burst, r
         if (buckets_.size() >= max_buckets_count) {
             auto lru = buckets_.begin();
             for (auto bucket = buckets_.begin(); bucket != buckets_.end(); ++bucket) {
-                if (bucket->second.last_access_ms < lru->second.last_access_ms) {
+                if (bucket->second.last_access < lru->second.last_access) {
                     lru = bucket;
                 }
             }
@@ -116,11 +116,11 @@ bool token_bucket_limiter::allow(const string& key, double rate, double burst, r
         const double b = (burst > 0.0) ? burst : default_burst_;
         auto& entry = buckets_[key];
         entry.bucket = token_bucket(r, b);
-        entry.last_access_ms = now;
+        entry.last_access = now;
         it = buckets_.find(key);
     }
 
-    it->second.last_access_ms = now;
+    it->second.last_access = now;
 
     double remaining = 0.0;
     uint64_t retry_ms = 0;
@@ -137,12 +137,12 @@ bool token_bucket_limiter::allow(const string& key, double rate, double burst, r
 }
 
 void token_bucket_limiter::cleanup_expired(const seconds max_age) {
-    const uint64_t now = current_time_ms();
-    const uint64_t threshold = static_cast<uint64_t>(max_age.count()) * 1000;
+    const milliseconds now = current_time_ms();
+    const auto threshold = time_cast<milliseconds>(max_age);
 
     lock<mutex> lk(mutex_);
     for (auto it = buckets_.begin(); it != buckets_.end();) {
-        if (now - it->second.last_access_ms >= threshold) {
+        if (now - it->second.last_access >= threshold) {
             it = buckets_.erase(it);
         } else {
             ++it;

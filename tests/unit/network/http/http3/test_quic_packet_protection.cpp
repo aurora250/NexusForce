@@ -1,7 +1,16 @@
-#include <NeForce/network/http/http3/quic_packet_protection.hpp>
+#include "../../../../../src/network/http/http3/quic_packet_protection.hpp"
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+
+TEST(QuicPacketProtectionTest, VerifiesV1RetryIntegrityWithOriginalDestinationId) {
+    const byte_vector original{0x83, 0x94, 0xc8, 0xf0, 0x3e, 0x51, 0x57, 0x08};
+    const byte_vector retry{0xff, 0x00, 0x00, 0x00, 0x01, 0x00, 0x08, 0xf0, 0x67, 0xa5, 0x50, 0x2a,
+                            0x42, 0x62, 0xb5, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x04, 0xa2, 0x65, 0xba,
+                            0x2e, 0xff, 0x4d, 0x82, 0x90, 0x58, 0xfb, 0x3f, 0x0f, 0x24, 0x96, 0xba};
+    EXPECT_TRUE(quic_verify_retry_integrity(retry.view(), original));
+    EXPECT_FALSE(quic_verify_retry_integrity(retry.view(), byte_vector(8, 0x11)));
+}
 
 TEST(QuicPacketProtectionTest, InitialPacketRoundtrip) {
     quic_packet_keys client;
@@ -59,4 +68,22 @@ TEST(QuicPacketProtectionTest, ShortPacketRoundtripAndTamperRejected) {
     packet.back() ^= 0x01;
     EXPECT_FALSE(quic_unprotect_packet(keys, const_byte_view(packet.data(), packet.size()), long_header, long_type,
                                        parsed_dcid, parsed_scid, packet_number, decrypted));
+}
+
+TEST(QuicPacketProtectionTest, SingleByteControlPacketIsPaddedAndAuthenticated) {
+    const quic_packet_keys keys{};
+    const byte_vector dcid(8, 0x16);
+    const auto packet = quic_protect_packet(keys, false, 0, dcid, {}, 1, {0x1e});
+    ASSERT_FALSE(packet.empty());
+    bool long_header = true;
+    uint8_t long_type = 0;
+    byte_vector destination;
+    byte_vector source;
+    uint64_t packet_number = 0;
+    byte_vector payload;
+    ASSERT_TRUE(quic_unprotect_packet(keys, const_byte_view(packet.data(), packet.size()), long_header, long_type,
+                                      destination, source, packet_number, payload));
+    EXPECT_EQ(packet_number, 1u);
+    const byte_vector expected{0x1e, 0x00};
+    EXPECT_EQ(payload, expected);
 }

@@ -288,10 +288,18 @@ public:
      * @brief 查找与证书及其颁发者匹配的单个状态响应
      * @param certificate 被查询证书
      * @param issuer 该证书的颁发者证书
-     * @return 匹配的 SingleResponse；无匹配或响应结构无效时返回空
+     * @return 匹配的 SingleResponse，无匹配、响应结构无效或存在相互矛盾的重复 CertID 时返回空
      */
     NEFORCE_NODISCARD optional<ocsp_single_response> find_status(const x509_cert& certificate,
                                                                  const x509_cert& issuer) const;
+
+    /**
+     * @brief 判断响应是否对同一 CertID 断言相互矛盾的状态
+     * @return 同一 CertID 出现两个及以上不同证书状态时返回 true
+     *
+     * RFC 6960 未定义重复 CertID 的合并语义，验签方必须拒绝此类响应而不是任选其一。
+     */
+    NEFORCE_NODISCARD bool has_contradictory_responses() const noexcept;
 
     /**
      * @brief 验证响应签名

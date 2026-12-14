@@ -1,0 +1,11 @@
+#ifndef NEFORCE_HTTP_REQUEST_NORMALIZATION_HPP__
+#define NEFORCE_HTTP_REQUEST_NORMALIZATION_HPP__
+#include <NeForce/network/http/http_server_message.hpp>
+NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_HTTP__
+
+void normalize_request(http_request& request);
+
+NEFORCE_END_HTTP__
+NEFORCE_END_NAMESPACE__
+#endif

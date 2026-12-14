@@ -123,74 +123,9 @@ struct websocket_frame_header {
 
 NEFORCE_BEGIN_INNER__
 
-enum class ws_frame_error : uint8_t {
-    none = 0,
-    need_more_data = 1,
-    protocol_error = 2,
-    invalid_utf8 = 3,
-    message_too_big = 4,
-    invalid_payload = 5
-};
-
-struct NEFORCE_API ws_frame_header_info {
-    bool fin = true;
-    bool rsv1 = false;
-    bool masked = false;
-    websocket_opcode opcode = websocket_opcode::text;
-    uint64_t payload_length = 0;
-    size_t header_length = 0;
-};
-
-struct NEFORCE_API ws_close_info {
-    ws_frame_error error = ws_frame_error::none;
-    bool has_status = false;
-    websocket_status status = websocket_status::no_status_rcvd;
-    string reason;
-};
-
-NEFORCE_API bool is_valid_utf8(string_view data) noexcept;
-NEFORCE_API bool is_valid_close_status(uint16_t code) noexcept;
-NEFORCE_API bool is_sendable_close_status(uint16_t code) noexcept;
-
-NEFORCE_API ws_frame_error parse_frame_header(const byte_t* data, size_t size, bool expect_masked,
-                                              bool permessage_deflate, byte_size max_message_size,
-                                              ws_frame_header_info& header);
-NEFORCE_API ws_close_info parse_close_payload(string_view payload);
-NEFORCE_API string encode_close_payload(websocket_status status, string_view reason);
-NEFORCE_API void apply_mask(byte_t* data, size_t size, const byte_t key[4]) noexcept;
-NEFORCE_API byte_vector encode_frame(websocket_opcode opcode, string_view payload, bool fin = true, bool rsv1 = false);
-
-class NEFORCE_API message_assembler {
-public:
-    struct result {
-        ws_frame_error error = ws_frame_error::none;
-        bool complete = false;
-        string data;
-        websocket_opcode opcode = websocket_opcode::text;
-    };
-
-    explicit message_assembler(byte_size max_message_size = 16_MB);
-
-    void set_max_message_size(byte_size max_message_size) noexcept;
-    void set_decompressor(websocket_deflate* decompressor) noexcept;
-
-    result push(const ws_frame_header_info& header, string payload);
-    void reset() noexcept;
-
-    NEFORCE_NODISCARD bool in_progress() const noexcept { return in_fragment_; }
-    NEFORCE_NODISCARD size_t buffered_size() const noexcept { return fragment_buffer_.size(); }
-
-private:
-    byte_size max_message_size_;
-    websocket_deflate* decompressor_{nullptr};
-    string fragment_buffer_;
-    websocket_opcode fragment_opcode_{websocket_opcode::text};
-    bool in_fragment_{false};
-    bool compressed_{false};
-
-    NEFORCE_NODISCARD byte_size accumulation_limit() const;
-    result finalize(websocket_opcode opcode, bool compressed, string data);
-};
+class message_assembler;
+struct ws_frame_header_info;
+enum class ws_frame_error : uint8_t;
 
 NEFORCE_END_INNER__
 
@@ -317,9 +252,6 @@ public:
      * @return 会话数量
      */
     size_t session_count() const noexcept;
-
-    // TODO: STOMP sub-protocol support — STOMP 1.2 over WebSocket with destination-based routing, subscription management, ACK modes
-    // TODO: SockJS fallback — HTTP long-polling / XHR streaming fallback for browsers without WebSocket support
 };
 
 /**
@@ -392,7 +324,7 @@ private:
     size_t current_offset_ = 0;    ///< 当前帧已发送偏移
     bool current_is_ctrl_ = false; ///< 当前帧是否为控制帧
 
-    inner::message_assembler assembler_; ///< 分片消息重组器
+    unique_ptr<inner::message_assembler> assembler_; ///< 分片消息重组器
 
     atomic<bool> ping_pending_{false}; ///< 是否有待响应的Ping
     atomic<int64_t> last_pong_ms_{0};  ///< 最后收到Pong的时间

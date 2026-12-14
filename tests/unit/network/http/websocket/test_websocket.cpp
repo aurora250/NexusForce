@@ -1,5 +1,6 @@
-#include "../../../../helper/bytes.hpp"
+#include "../../../../../src/network/http/websocket/websocket_internal.hpp"
 #include <NeForce/network/http/websocket/websocket.hpp>
+#include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;

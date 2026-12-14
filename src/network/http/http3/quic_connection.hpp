@@ -1,24 +1,11 @@
 #ifndef NEFORCE_NETWORK_HTTP_HTTP3_QUIC_CONNECTION_HPP__
 #define NEFORCE_NETWORK_HTTP_HTTP3_QUIC_CONNECTION_HPP__
-
-/**
- * @file quic_connection.hpp
- * @brief QUIC 连接、流状态与流控
- *
- * 负责流 ID 分配、流状态机、双向/单向流数据重组、连接级与流级流控、
- * MAX_DATA/MAX_STREAMS 更新以及包号空间的 ACK 跟踪。
- */
-
-#include "NeForce/core/container/flat_unordered_map.hpp"
-#include "NeForce/core/utility/byte_size.hpp"
-#include "NeForce/network/http/http3/quic_protocol.hpp"
+#include <NeForce/core/container/flat_unordered_map.hpp>
+#include <NeForce/core/container/map.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
+#include <NeForce/network/http/http3/quic_protocol.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
-
-/**
- * @addtogroup HTTP3 HTTP/3
- * @{
- */
 
 /**
  * @enum quic_endpoint_role
@@ -73,7 +60,6 @@ enum class quic_packet_space : uint8_t {
 class NEFORCE_API quic_ack_tracker {
 private:
     vector<quic_ack_range> ranges_;
-    vector<uint64_t> received_;
     uint64_t largest_ = 0;
     bool has_packet_ = false;
 
@@ -106,18 +92,22 @@ struct NEFORCE_API quic_stream {
     bool locally_initiated = false;                    ///< 是否本端发起
 
     byte_size send_offset;         ///< 已发送字节数
-    byte_size receive_offset;      ///< 已连续交付字节数
+    byte_size receive_offset;      ///< 已连续到达的字节数，含尚未读取的数据
     byte_size final_size;          ///< 最终字节数
     bool final_size_known = false; ///< 是否已收到 FIN/RESET
 
-    byte_size max_send_data;                                          ///< 对端允许的本端发送上限
-    byte_size max_receive_data;                                       ///< 本端允许的对端发送上限
-    byte_size total_sent;                                             ///< 本流累计发送
-    byte_size total_received;                                         ///< 本流累计接收
-    bool fin_sent = false;                                            ///< 本端已发送 FIN
-    bool fin_received = false;                                        ///< 对端已发送 FIN
-    byte_vector buffered_data;                                        ///< 已连续到达、等待应用读取的数据
-    flat_unordered_map<byte_size, byte_vector> out_of_order_segments; ///< 乱序段缓存
+    byte_size max_send_data;                           ///< 对端允许的本端发送上限
+    byte_size max_receive_data;                        ///< 本端允许的对端发送上限
+    byte_size total_sent;                              ///< 本流累计发送
+    byte_size total_received;                          ///< 流控已计入的最大结束偏移，含空洞和最终大小
+    bool fin_sent = false;                             ///< 本端已发送 FIN
+    bool fin_received = false;                         ///< 接收方向已完成或收到 RESET_STREAM
+    bool fin_delivered_ = false;                       ///< 已向读取方报告 FIN
+    bool reset_received_ = false;                      ///< 已收到 RESET_STREAM
+    bool discard_receive_ = false;                     ///< 接收方向已取消，仅保留流控及最终大小验证
+    byte_size receive_consumed_;                       ///< 已用于补充接收额度的字节数
+    byte_vector buffered_data;                         ///< 已连续到达、等待应用读取的数据
+    map<byte_size, byte_vector> out_of_order_segments; ///< 按偏移排序、互不重叠的乱序段
 };
 
 
@@ -158,11 +148,32 @@ public:
      * @brief 读取已连续到达的流数据
      * @param stream_id 流 ID
      * @param output 输出数据
-     * @param fin 输出是否已收到 FIN
+     * @param fin 输出本次是否交付 FIN；每个流至多报告一次
      * @param error 输出错误
      * @return 有数据或 FIN 返回 true
      */
     bool read_stream(uint64_t stream_id, byte_vector& output, bool& fin, quic_connection_error& error);
+
+    /**
+     * @brief 按应用消费的连续数据补充连接和流的接收额度
+     * @param stream_id 流 ID
+     * @param consumed 自上次报告以来实际消费的字节数，不得超过已读取且未报告的字节数
+     * @param connection_credit 输出 MAX_DATA，未提高连接上限时为 PADDING
+     * @param stream_credit 输出 MAX_STREAM_DATA，未提高流上限时为 PADDING
+     * @return 至少一个上限提高时返回 true，返回 false 时不应发送任何帧
+     * @note 必须在 read_stream 交付且应用实际消费数据后调用，两个输出对象必须不同
+     *
+     * 上限分别饱和至 QUIC 可变长整数最大值。两者均已达到上限时，仍记录有效消费。
+     */
+    bool extend_receive_credit(uint64_t stream_id, byte_size consumed, quic_frame& connection_credit,
+                               quic_frame& stream_credit) noexcept;
+
+    /**
+     * @brief 应用对端的初始连接、流和流数量发送额度
+     * @param parameters 已验证的对端传输参数
+     * @return 成功返回 true，值非法、已应用或已创建流时返回 false，状态不变
+     */
+    bool set_initial_peer_credit(const quic_transport_parameters& parameters) noexcept;
 
     /**
      * @brief 生成 STREAM 帧并推进发送偏移
@@ -238,10 +249,13 @@ private:
     byte_size max_data_local_;
     byte_size max_data_remote_;
     byte_size max_stream_data_local_;
-    byte_size max_stream_data_remote_;
+    byte_size max_stream_data_bidi_local_remote_;
+    byte_size max_stream_data_bidi_remote_remote_;
+    byte_size max_stream_data_uni_remote_;
+    bool initial_peer_credit_set_ = false;
     uint64_t max_streams_local_;
-    uint64_t max_streams_bidi_remote_ = 0;
-    uint64_t max_streams_uni_remote_ = 0;
+    byte_size max_streams_bidi_remote_;
+    byte_size max_streams_uni_remote_;
     uint64_t next_bidi_ = 0;
     uint64_t next_uni_ = 0;
     byte_size total_received_;
@@ -254,14 +268,14 @@ private:
     NEFORCE_NODISCARD uint64_t next_stream_id(bool bidirectional) const noexcept;
     NEFORCE_NODISCARD quic_ack_tracker& ack_for(quic_packet_space space) noexcept;
     NEFORCE_NODISCARD const quic_ack_tracker& ack_for(quic_packet_space space) const noexcept;
+    NEFORCE_NODISCARD byte_size initial_send_limit(bool bidirectional, bool locally_initiated) const noexcept;
+    bool validate_receive_end(const quic_stream& stream, byte_size end, bool final,
+                              quic_connection_error& error) const noexcept;
+    void account_receive_end(quic_stream& stream, byte_size end) noexcept;
     quic_stream* ensure_stream(uint64_t stream_id, quic_connection_error& error);
     NEFORCE_NODISCARD bool is_local_stream(uint64_t stream_id) const noexcept;
     NEFORCE_NODISCARD bool is_bidirectional_stream(uint64_t stream_id) const noexcept;
 };
-
-/** @} */ // HTTP3
-
-/** @} */ // HTTP
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

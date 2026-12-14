@@ -70,6 +70,7 @@ licenses apply to those libraries themselves.
 | OpenSSL          | TLS, X.509, crypto primitives            | Apache-2.0                                     |
 | ICU (ICU4C)      | Locale and Unicode support               | Unicode-DFS-2016                               |
 | zlib             | Deflate compression                      | Zlib                                           |
+| Brotli           | Brotli compression                       | MIT                                            |
 | LZ4              | Fast compression                         | BSD-2-Clause                                   |
 | SQLite3          | Embedded database                        | Public Domain                                  |
 | SQLCipher        | Encrypted SQLite                         | BSD-style (Zetetic LLC)                        |

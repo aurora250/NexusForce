@@ -74,8 +74,9 @@ private:
     NEFORCE_NODISCARD bool respond_to_duplicate();
     void cancel_flight() noexcept;
     NEFORCE_NODISCARD bool send_ack();
+    void remember_ack(uint64_t epoch, uint64_t sequence);
     NEFORCE_NODISCARD bool send_alert(uint8_t level, uint8_t description);
-    NEFORCE_NODISCARD bool send_datagram(const byte_vector& datagram);
+    NEFORCE_NODISCARD bool send_datagram(const byte_vector& datagram, bool transient_ok = false);
     NEFORCE_NODISCARD int wait_datagram(byte_vector& datagram, unsigned int timeout_ms);
     NEFORCE_NODISCARD bool install_epoch(uint16_t epoch, const byte_vector& secret, dtls13_record_layer& layer);
     NEFORCE_NODISCARD bool apply_psk_binder(byte_vector& hello);
@@ -181,6 +182,7 @@ private:
     bool hrr_sent_{false};
     bool hrr_received_{false};
     bool acked_{false};
+    vector<dtls13_record_number> pending_acks_;
 };
 
 NEFORCE_END_NAMESPACE__

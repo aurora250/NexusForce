@@ -650,3 +650,30 @@ TEST(qpack_standard, huffman_encoder_roundtrip_and_shrinks) {
     EXPECT_EQ(fields[1].name, "x-long");
     EXPECT_EQ(fields[1].value, long_value);
 }
+
+TEST(qpack_standard, rejects_encoded_required_insert_count_one_without_inserts) {
+    {
+        qpack_decoder decoder(0_B, 0);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x01, 0x00});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_required_insert_count);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x01, 0x00});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_required_insert_count);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x00, 0x00});
+        EXPECT_TRUE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_TRUE(fields.empty());
+    }
+}

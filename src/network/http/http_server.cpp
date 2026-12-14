@@ -8,10 +8,15 @@
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/network/http/http2/http2_connection.hpp>
+#include <NeForce/network/http/http3/http3_server.hpp>
+#include <NeForce/network/http/http3/quic_udp_transport.hpp>
 #include <NeForce/network/http/multipart_parser.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_client.hpp>
 #include <NeForce/network/util/url.hpp>
+#include "http3/quic_crypto.hpp"
+#include "http3_callback.hpp"
+#include "request_observation.hpp"
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <poll.h>
 #    include <sys/socket.h>
@@ -48,8 +53,6 @@ namespace {
         return true;
     }
 
-    NEFORCE_NODISCARD bool ascii_icontains(string_view haystack, string_view needle) noexcept;
-
     NEFORCE_NODISCARD bool has_complete_request(const string& pending, const size_t max_header_size) {
         const size_t header_end = pending.find("\r\n\r\n");
         if (header_end == string::npos) {
@@ -78,18 +81,6 @@ namespace {
         } catch (...) {
             return true;
         }
-    }
-
-    NEFORCE_NODISCARD bool ascii_icontains(const string_view haystack, const string_view needle) noexcept {
-        if (needle.size() > haystack.size()) {
-            return false;
-        }
-        for (size_t i = 0; i + needle.size() <= haystack.size(); ++i) {
-            if (ascii_iequal(haystack.view(i, needle.size()), needle)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     NEFORCE_NORETURN void throw_status_error(const http_status status, const char* message) {
@@ -502,6 +493,27 @@ namespace {
             NEFORCE_REPORT_EXCEPTION(e);
         }
     }
+
+    bool advance_forward(http_request& request, http_response& response, int& forward_count) {
+        if (response.forward_path.empty()) {
+            return false;
+        }
+        if (forward_count == max_forward_count) {
+            response = http_response{};
+            response.status = http_status::internal_server_error;
+            response.status_message = http_status_message(response.status);
+            response.set_content_type(http_content::PLAIN_TEXT());
+            response.body = "Too many forwards";
+            return false;
+        }
+        ++forward_count;
+        request.path = move(response.forward_path);
+        request.parameters.clear();
+        if (!request.query.empty()) {
+            url::parse_query(request.query.view(), request.parameters);
+        }
+        return true;
+    }
 } // namespace
 
 
@@ -521,11 +533,18 @@ http_server::session_manager::~session_manager() {
 http_server::session_manager::session_ptr http_server::session_manager::acquire_session(const string& session_id,
                                                                                         const bool create) {
     if (!session_id.empty()) {
-        shared_lock<shared_mutex> lock(mutex_);
-        const auto session_iter = sessions_.find(session_id);
-        if (session_iter != sessions_.end() && session_iter->second->is_valid()) {
-            session_iter->second->touch();
-            return session_iter->second;
+        session_ptr hit;
+        {
+            shared_lock<shared_mutex> lock(mutex_);
+            const auto session_iter = sessions_.find(session_id);
+            if (session_iter != sessions_.end() && session_iter->second->is_valid()) {
+                session_iter->second->touch();
+                hit = session_iter->second;
+            }
+        }
+        if (hit) {
+            emit_event(session_event_type::loaded, session_id);
+            return hit;
         }
     }
 
@@ -533,40 +552,65 @@ http_server::session_manager::session_ptr http_server::session_manager::acquire_
         return nullptr;
     }
 
-    unique_lock<shared_mutex> lock(mutex_);
-    if (!session_id.empty()) {
-        const auto session_iter = sessions_.find(session_id);
-        if (session_iter != sessions_.end()) {
-            if (session_iter->second->is_valid()) {
-                session_iter->second->touch();
-                return session_iter->second;
+    session_ptr result;
+    bool replaced_invalid = false;
+    bool evicted = false;
+    bool created_new = false;
+    string evicted_id;
+    string new_id;
+    {
+        unique_lock<shared_mutex> lock(mutex_);
+        if (!session_id.empty()) {
+            const auto session_iter = sessions_.find(session_id);
+            if (session_iter != sessions_.end()) {
+                if (session_iter->second->is_valid()) {
+                    session_iter->second->touch();
+                    result = session_iter->second;
+                    new_id = session_id;
+                } else {
+                    sessions_.erase(session_iter);
+                    replaced_invalid = true;
+                }
             }
-            sessions_.erase(session_iter);
+        }
+
+        if (!result) {
+            if (max_sessions_ > 0 && sessions_.size() >= max_sessions_) {
+                auto oldest = sessions_.begin();
+                for (auto it = sessions_.begin(); it != sessions_.end(); ++it) {
+                    if (it->second->last_access < oldest->second->last_access) {
+                        oldest = it;
+                    }
+                }
+                evicted_id = oldest->first;
+                evicted = true;
+                sessions_.erase(oldest);
+            }
+
+            // Session Fixation defense: never adopt a client-chosen identifier.
+            // A caller that supplies a stale/unknown ID gets a fresh server-side ID and,
+            // because the handle is marked created, a new Set-Cookie.
+            new_id = generate_session_id();
+            while (sessions_.find(new_id) != sessions_.end()) {
+                new_id = generate_session_id();
+            }
+
+            auto session = make_shared<http_session>();
+            session->id = new_id;
+            const auto pir = sessions_.emplace(new_id, move(session));
+            result = pir.first->second;
+            created_new = true;
         }
     }
 
-    if (sessions_.size() >= max_sessions_) {
-        auto oldest = sessions_.begin();
-        for (auto it = sessions_.begin(); it != sessions_.end(); ++it) {
-            if (it->second->last_access < oldest->second->last_access) {
-                oldest = it;
-            }
-        }
-        sessions_.erase(oldest);
+    if (replaced_invalid) {
+        emit_event(session_event_type::invalidated, session_id, "replaced invalid session");
     }
-
-    // Session Fixation defense: never adopt a client-chosen identifier.
-    // A caller that supplies a stale/unknown ID gets a fresh server-side ID and,
-    // because the handle is marked created, a new Set-Cookie.
-    string new_id = generate_session_id();
-    while (sessions_.find(new_id) != sessions_.end()) {
-        new_id = generate_session_id();
+    if (evicted) {
+        emit_event(session_event_type::removed, evicted_id, "max sessions eviction");
     }
-
-    auto session = make_shared<http_session>();
-    session->id = new_id;
-    const auto pir = sessions_.emplace(new_id, move(session));
-    return pir.first->second;
+    emit_event(created_new ? session_event_type::created : session_event_type::loaded, new_id);
+    return result;
 }
 
 http_session* http_server::session_manager::get_session(const string& session_id, const bool create) {
@@ -600,22 +644,49 @@ string http_server::session_manager::regenerate_session(http_session& session) {
 }
 
 void http_server::session_manager::remove_session(const string& session_id) noexcept {
-    unique_lock<shared_mutex> lock(mutex_);
-    sessions_.erase(session_id);
+    bool erased = false;
+    {
+        unique_lock<shared_mutex> lock(mutex_);
+        erased = sessions_.erase(session_id) > 0;
+    }
+    if (erased) {
+        emit_event(session_event_type::removed, session_id);
+    }
+}
+
+void http_server::session_manager::cleanup_expired_sessions_now() {
+    vector<session_event_type> types;
+    vector<string> ids;
+    vector<string> reasons;
+    {
+        unique_lock<shared_mutex> lock(mutex_);
+        for (auto it = sessions_.begin(); it != sessions_.end();) {
+            session_event_type type = session_event_type::expired;
+            string reason = "expired";
+            if (it->second->expired()) {
+                type = session_event_type::expired;
+                reason = "expired";
+            } else if (!it->second->is_valid()) {
+                type = session_event_type::invalidated;
+                reason = "invalidated";
+            } else {
+                ++it;
+                continue;
+            }
+            types.push_back(type);
+            ids.push_back(it->first);
+            reasons.push_back(reason);
+            it = sessions_.erase(it);
+        }
+    }
+    for (size_t i = 0; i < ids.size(); ++i) {
+        emit_event(types[i], ids[i], reasons[i]);
+    }
 }
 
 void http_server::session_manager::cleanup_expired_sessions() {
     while (cleanup_running_) {
-        {
-            unique_lock<shared_mutex> lock(mutex_);
-            for (auto it = sessions_.begin(); it != sessions_.end();) {
-                if (!it->second->is_valid() || it->second->expired()) {
-                    it = sessions_.erase(it);
-                } else {
-                    ++it;
-                }
-            }
-        }
+        cleanup_expired_sessions_now();
         unique_lock<mutex> lk(cleanup_mutex_);
         cv_.wait_for(lk, cleanup_interval_, [&] { return !cleanup_running_.load(); });
     }
@@ -638,8 +709,84 @@ void http_server::session_manager::set_cleanup_interval(const seconds interval) 
 
 void http_server::session_manager::set_max_sessions(const size_t max) noexcept { max_sessions_ = max; }
 
-http_request http_server::parse_request(tcp_socket* client_socket, session_manager& manager, http::session_store* store,
-                                        const http_cookie_name& name, const byte_size max_header_size,
+void http_server::session_manager::set_event_handler(session_event_handler handler) {
+    lock<mutex> lk(event_mutex_);
+    event_handler_ = move(handler);
+}
+
+session_event_handler http_server::session_manager::event_handler() const {
+    lock<mutex> lk(event_mutex_);
+    return event_handler_;
+}
+
+void http_server::session_manager::emit_event(const session_event_type type, const string& session_id,
+                                              const string& reason) const {
+    session_event_handler handler;
+    {
+        lock<mutex> lk(event_mutex_);
+        handler = event_handler_;
+    }
+    if (!handler) {
+        return;
+    }
+    session_event event;
+    event.type = type;
+    event.session_id = session_id;
+    event.timestamp = datetime::now();
+    event.reason = reason;
+    try {
+        handler(event);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception& e) {
+        NEFORCE_REPORT_EXCEPTION(e);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // A throwing handler must never break session bookkeeping.
+    }
+}
+
+void http_server::set_session_store(unique_ptr<http::session_store> store) noexcept {
+    session_store_ = move(store);
+    if (session_store_ && session_event_handler_) {
+        try {
+            session_store_->set_event_handler(session_event_handler_);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+    }
+}
+
+http::session_store* http_server::session_store() noexcept { return session_store_.get(); }
+
+void http_server::set_session_event_handler(session_event_handler handler) {
+    session_event_handler_ = handler;
+    session_manager_.set_event_handler(handler);
+    if (session_store_) {
+        session_store_->set_event_handler(move(handler));
+    }
+}
+
+const http_cookie_name& http_server::cookie_name() const noexcept { return cookie_name_; }
+
+void http_server::set_session_cleanup_interval(seconds interval) noexcept {
+    session_manager_.set_cleanup_interval(interval);
+}
+
+void http_server::set_max_sessions(size_t max) noexcept { session_manager_.set_max_sessions(max); }
+
+void http_server::set_upgrade_handler(string protocol, function<bool(http_request&, tcp_socket*)> handler) {
+    upgrade_handlers_[move(protocol)] = move(handler);
+}
+
+ports http_server::port() const noexcept { return server_->port(); }
+
+bool http_server::is_running() const noexcept { return server_->is_running() || http3_running(); }
+
+http_request http_server::parse_request(tcp_socket* client_socket, const byte_size max_header_size,
                                         const byte_size max_body_size, const size_t max_header_count,
                                         const milliseconds body_read_timeout, string& pending) {
 
@@ -678,7 +825,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
             }
             const ssize_t bytes_read = receive_or_timeout(memory_view<char>(buffer));
             if (bytes_read <= 0) {
-                // A receive timeout surfaces as 0 on this platform;
+                // A received timeout surfaces as 0 on this platform;
                 // report RFC 9110 §15.5.9 Request Timeout rather than 400.
                 throw_status_error(http_status::request_timeout, "Request timeout while reading headers");
             }
@@ -690,7 +837,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
             throw_status_error(http_status::header_fields_too_large, "Request header too large");
         }
 
-        // Parse the request line and headers once from the receive buffer,
+        // Parse the request line and headers once from the received buffer,
         // then consume exactly one request so pipelined requests stay buffered.
         http_request request = http_request::parse(pending.view(0, header_end + 4));
         request.secure_transport = client_socket->is_ssl();
@@ -833,39 +980,48 @@ http_request http_server::parse_request(tcp_socket* client_socket, session_manag
         }
 
         pending.erase(0, consumed);
-        parse_parameters(request);
+        return request;
+    }
+}
 
-        const string session_id(request.cookie(name.cookie_name()));
-        if (store != nullptr) {
-            // Pluggable backend: resolve lazily so a session cookie is only issued when the handler actually touches the session.
-            request.session = nullptr;
-            http::session_store* const store_ptr = store;
-            request.set_shared_session_resolver([store_ptr, id = string(session_id)]() -> shared_ptr<http_session> {
-                if (!id.empty()) {
-                    auto loaded = store_ptr->load(id);
-                    if (loaded && loaded->is_valid()) {
-                        return make_shared<http_session>(_NEFORCE move(*loaded));
-                    }
-                }
-                auto fresh = make_shared<http_session>();
-                fresh->id = generate_session_id();
-                return fresh;
-            });
-        } else {
-            if (!session_id.empty()) {
-                if (auto existing = manager.acquire_session(session_id, false)) {
-                    request.session.set_session(move(existing));
+void http_server::prepare_dispatch(http_request& request) {
+    request.trust_forwarded_headers = trust_proxy_headers;
+    parse_parameters(request);
+    auto& manager = session_manager_;
+    auto* store = session_store_.get();
+    const string session_id(request.cookie(cookie_name_.cookie_name()));
+    if (store != nullptr) {
+        // Pluggable backend: resolve lazily so a session cookie is only issued when the handler actually touches the session.
+        request.session = nullptr;
+        http::session_store* const store_ptr = store;
+        request.set_shared_session_resolver([store_ptr, id = string(session_id)]() -> shared_ptr<http_session> {
+            if (!id.empty()) {
+                auto loaded = store_ptr->load(id);
+                if (loaded && loaded->is_valid()) {
+                    return make_shared<http_session>(move(*loaded));
                 }
             }
-
-            if (request.session.materialized() == nullptr) {
-                request.set_shared_session_resolver(
-                        [&manager, id = session_id]() { return manager.acquire_session(id, true); });
+            auto fresh = make_shared<http_session>();
+            fresh->id = generate_session_id();
+            return fresh;
+        });
+    } else {
+        if (!session_id.empty()) {
+            if (auto existing = manager.acquire_session(session_id, false)) {
+                request.session.set_session(move(existing));
             }
         }
 
-        return request;
+        if (request.session.materialized() == nullptr) {
+            request.set_shared_session_resolver(
+                    [&manager, id = session_id]() { return manager.acquire_session(id, true); });
+        }
     }
+}
+
+void http_server::finish_dispatch(http_request& request, http_response& response) {
+    add_session_cookie(request, response, request.session.materialized(), request.session.created(), cookie_name_);
+    persist_session(request);
 }
 
 #ifdef NEFORCE_STANDARD_20
@@ -975,8 +1131,7 @@ public:
     void process_next() {
         http_request request;
         try {
-            request = http_server::parse_request(socket_.get(), server_.session_manager_, server_.session_store_.get(),
-                                                 server_.cookie_name_, server_.max_server_header_size,
+            request = http_server::parse_request(socket_.get(), server_.max_server_header_size,
                                                  server_.max_server_body_size, server_.max_header_count,
                                                  server_.body_read_timeout, pending_);
         } catch (const http_exception& e) {
@@ -1127,8 +1282,10 @@ public:
         try {
             response.stream_body(write_chunk);
             completed = writable;
+            // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (const exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
             NEFORCE_REPORT_EXCEPTION(value_exception("unknown exception in HTTP stream body"));
         }
@@ -1226,10 +1383,66 @@ public:
 
 #endif
 
+void http_server::register_active_socket(const native_socket_type handle) {
+    lock<mutex> lk(active_socket_mutex_);
+    active_sockets_.push_back(handle);
+}
+
+void http_server::unregister_active_socket(const native_socket_type handle) noexcept {
+    lock<mutex> lk(active_socket_mutex_);
+    for (auto it = active_sockets_.begin(); it != active_sockets_.end(); ++it) {
+        if (*it == handle) {
+            active_sockets_.erase(it);
+            break;
+        }
+    }
+}
+
+bool http_server::metrics_endpoint_enabled() const noexcept { return metrics_endpoint_enabled_; }
+
+size_t http_server::active_socket_count() const noexcept {
+    lock<mutex> lk(active_socket_mutex_);
+    return active_sockets_.size();
+}
+
+void http_server::shutdown_active_sockets() noexcept {
+    lock<mutex> lk(active_socket_mutex_);
+    for (const native_socket_type handle: active_sockets_) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        // A blocking recv() is not reliably woken by shutdown() on Windows, so close the socket;
+        // the owning tcp_socket later observes an invalid handle on destruction.
+        static_cast<void>(::closesocket(handle));
+#else
+        static_cast<void>(::shutdown(handle, SHUT_RDWR));
+#endif
+    }
+}
+
 void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
+    if (http3_tcp_isolated_) {
+        return;
+    }
     // Opportunistically reap WebSocket sessions whose close handshake has completed;
     // avoids retaining weak references until the next upgrade.
     ws_server_.sweep_sessions();
+
+    const native_socket_type handle = client_socket->native_handle();
+    register_active_socket(handle);
+    auto socket_cleanup = [this, handle]() noexcept { unregister_active_socket(handle); };
+    scope_exit<decltype(socket_cleanup)> socket_guard(socket_cleanup);
+    const auto detach_socket = [&]() noexcept {
+        socket_guard.release();
+        unregister_active_socket(handle);
+    };
+
+
+    const size_t active = active_connections_.fetch_add(1) + 1;
+    http_metrics::instance().gauge(http_metric_server_active, {}, static_cast<int64_t>(active));
+    auto active_cleanup = [this]() {
+        const size_t remaining = active_connections_.fetch_sub(1) - 1;
+        http_metrics::instance().gauge(http_metric_server_active, {}, static_cast<int64_t>(remaining));
+    };
+    scope_exit<decltype(active_cleanup)> active_guard(active_cleanup);
 
     string client_ip;
     if (max_connections_per_ip > 0) {
@@ -1262,22 +1475,8 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
         if (ssl_sock != nullptr) {
             const string alpn = ssl_sock->get_alpn_negotiated();
             if (alpn == "h2") {
-                auto conn = make_shared<http2_connection>(move(client_socket), *ctx_);
-                conn->set_router(&router_);
-                conn->set_max_concurrent_streams(h2_max_concurrent_streams);
-                const weak_ptr<http2_connection> weak_conn = conn;
-                conn->set_close_handler([this, weak_conn](uint32_t) {
-                    if (const auto closing = weak_conn.lock()) {
-                        lock<mutex> lk(h2c_mutex_);
-                        h2_connections_.erase(_NEFORCE remove(h2_connections_.begin(), h2_connections_.end(), closing),
-                                              h2_connections_.end());
-                    }
-                });
-                conn->start();
-                {
-                    lock<mutex> lk(h2c_mutex_);
-                    h2_connections_.push_back(move(conn));
-                }
+                detach_socket();
+                start_http2_connection(make_shared<http2_connection>(move(client_socket), *ctx_));
                 return;
             }
         }
@@ -1285,6 +1484,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
 
 #ifdef NEFORCE_STANDARD_20
     if (enable_async_http1 && max_connections_per_ip == 0 && !client_socket->is_ssl()) {
+        detach_socket();
         handle_client_async(unique_ptr<tcp_socket>(client_socket.release()));
         return;
     }
@@ -1296,8 +1496,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
 
     while (keep_alive && (max_keep_alive_requests == 0 || processed < max_keep_alive_requests)) {
         try {
-            http_request request = parse_request(client_socket.get(), session_manager_, session_store_.get(),
-                                                 cookie_name_, max_server_header_size, max_server_body_size,
+            http_request request = parse_request(client_socket.get(), max_server_header_size, max_server_body_size,
                                                  max_header_count, body_read_timeout, pending);
 
             if (client_socket->is_ssl()) {
@@ -1305,11 +1504,13 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             }
 
             if (enable_connect && request.method.is_connect()) {
+                detach_socket();
                 handle_connect(move(client_socket), request);
                 return;
             }
 
             if (try_upgrade(client_socket, request)) {
+                detach_socket();
                 return;
             }
 
@@ -1326,8 +1527,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
                 while (keep_alive && !pending.empty() &&
                        (max_keep_alive_requests == 0 || processed < max_keep_alive_requests) &&
                        has_complete_request(pending, max_server_header_size.bytes())) {
-                    http_request next = parse_request(client_socket.get(), session_manager_, session_store_.get(),
-                                                      cookie_name_, max_server_header_size, max_server_body_size,
+                    http_request next = parse_request(client_socket.get(), max_server_header_size, max_server_body_size,
                                                       max_header_count, body_read_timeout, pending);
                     if (client_socket->is_ssl()) {
                         next.set_header(http_key::X_Forwarded_Proto(), "https");
@@ -1375,8 +1575,42 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
     const string upgrade = request.header("Upgrade");
     const string connection = request.header("Connection");
 
-    if (upgrade.empty() || !connection.lowercase().contains("upgrade")) {
+    bool connection_upgrade = false;
+    auto tokens = connection.view();
+    while (!tokens.empty()) {
+        const auto end = tokens.find(',');
+        if (http_iequals(tokens.substr(0, end).trim(), "upgrade")) {
+            connection_upgrade = true;
+            break;
+        }
+        if (end == string_view::npos) {
+            break;
+        }
+        tokens = tokens.tail(end + 1);
+    }
+    if (upgrade.empty() || !connection_upgrade) {
         return false;
+    }
+
+    http_response websocket_policy;
+    if (http_iequals(upgrade.view(), "websocket")) {
+        prepare_dispatch(request);
+        websocket_policy.status = http_status::switching_protocols;
+        auto& filters = router_.middleware_chain();
+        const bool passed = filters.execute_pre_filters(request, websocket_policy);
+        if (passed && websocket_policy.status == http_status::switching_protocols) {
+            filters.execute_filters(request, websocket_policy);
+        }
+        filters.execute_post_filters(request, websocket_policy);
+        if (!passed || websocket_policy.status != http_status::switching_protocols) {
+            if (websocket_policy.status == http_status::switching_protocols) {
+                websocket_policy.status = http_status::forbidden;
+                websocket_policy.status_message = http_status_message(websocket_policy.status);
+            }
+            websocket_policy.set_header("Connection", "close");
+            static_cast<void>(send_response(client_socket.get(), websocket_policy));
+            return true;
+        }
     }
 
     {
@@ -1389,6 +1623,10 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
             }
             return false;
         }
+    }
+
+    if (!client_socket->is_ssl() && upgrade.lowercase() == "h2c") {
+        return try_h2c_upgrade(client_socket, request);
     }
 
     if (enable_websocket) {
@@ -1429,7 +1667,7 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
 
             string accept = compute_websocket_accept(key);
 
-            http_response upgrade_response;
+            http_response upgrade_response = move(websocket_policy);
             upgrade_response.status = http_status::switching_protocols;
             upgrade_response.status_message = "Switching Protocols";
             upgrade_response.set_header("Upgrade", "websocket");
@@ -1450,7 +1688,9 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
             }
 #endif
 
-            static_cast<void>(send_response(client_socket.get(), upgrade_response));
+            if (!send_response(client_socket.get(), upgrade_response)) {
+                return true;
+            }
 
             // Ownership of the socket always transfers to the WebSocket layer,
             // even when the route lookup fails (the 101 was already sent).
@@ -1573,11 +1813,7 @@ void http_server::handle_connect(const unique_ptr<tcp_socket>& client_socket, ht
     // Bidirectional relay with half-close support: when one direction reaches EOF,
     // shutdown its write side and keep draining the other direction (RFC 9110 §9.3.6 CONNECT tunnel semantics).
     while (client_read_open || tunnel_read_open) {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        ::WSAPOLLFD fds[2];
-#else
         ::pollfd fds[2];
-#endif
         int nfds = 0;
         if (client_read_open) {
             fds[nfds].fd = client_fd;
@@ -1661,151 +1897,153 @@ void http_server::handle_connect(const unique_ptr<tcp_socket>& client_socket, ht
     }
 }
 
-#ifdef NEFORCE_STANDARD_20
 struct http_server::async_forward_state : enable_shared_from_this<http_server::async_forward_state> {
     http_server* server{nullptr};
     shared_ptr<http_request> request;
+    optional<inner::request_observation> observation;
     int forward_count{0};
     function<void(http_request&, http_response)> callback;
 
     void run() {
         auto self = shared_from_this();
-        server->router_.handle_request_async_with_request(
-                *request, [self](http_request& /*dispatched*/, http_response response) mutable {
-                    if (!response.forward_path.empty()) {
-                        if (self->forward_count >= max_forward_count) {
-                            http_response error_response;
-                            error_response.status = http_status::internal_server_error;
-                            error_response.status_message = "Internal Server Error";
-                            error_response.set_content_type(http_content::PLAIN_TEXT());
-                            error_response.body = "Too many forwards";
-                            self->callback(*self->request, move(error_response));
-                            return;
-                        }
-                        ++self->forward_count;
-                        self->request->path = move(response.forward_path);
-                        self->request->parameters.clear();
-                        parse_parameters(*self->request);
-                        self->run();
-                        return;
-                    }
+        server->router_.dispatch_async(request, [self](http_request& dispatched, http_response response) {
+            if (advance_forward(dispatched, response, self->forward_count)) {
+                self->run();
+                return;
+            }
 
-                    add_session_cookie(*self->request, response, self->request->session.materialized(),
-                                       self->request->session.created(), self->server->cookie_name_);
-                    self->server->persist_session(*self->request);
-                    self->callback(*self->request, move(response));
-                });
+            self->server->finish_dispatch(dispatched, response);
+            self->observation->finish(response);
+            self->callback(dispatched, move(response));
+        });
     }
 };
 
+#ifdef NEFORCE_STANDARD_20
 void http_server::handle_client_async(unique_ptr<tcp_socket> client_socket) {
     client_socket->set_nonblocking(true);
-    auto session = make_shared<async_http1_session>(*this, move(client_socket), *ctx_);
+    const auto session = make_shared<async_http1_session>(*this, move(client_socket), *ctx_);
     session->start();
 }
+#endif
 
 void http_server::handle_request_with_forward_async(http_request request,
                                                     function<void(http_request&, http_response)> cb) {
     auto state = make_shared<async_forward_state>();
     state->server = this;
     state->request = make_shared<http_request>(move(request));
-    state->request->trust_forwarded_headers = trust_proxy_headers;
+    state->observation.emplace(*state->request);
+    try {
+        prepare_dispatch(*state->request);
+    } catch (const http_exception&) {
+        http_response response;
+        response.status = http_status::bad_request;
+        response.status_message = http_status_message(response.status);
+        state->observation->finish(response);
+        cb(*state->request, move(response));
+        return;
+    }
     state->callback = move(cb);
     state->run();
 }
 
-#endif
-
 http_response http_server::handle_request_with_forward(http_request& request) {
-    request.trust_forwarded_headers = trust_proxy_headers;
+    inner::request_observation observation(request);
+    prepare_dispatch(request);
     int forward_count = 0;
+    http_response response;
 
-    while (forward_count < max_forward_count) {
-        http_response response = router_.handle_request(request);
-
-        if (!response.forward_path.empty()) {
-            request.path = move(response.forward_path);
-            request.parameters.clear();
-            parse_parameters(request);
-            forward_count++;
-            continue;
-        }
-
-        add_session_cookie(request, response, request.session.materialized(), request.session.created(), cookie_name_);
-        persist_session(request);
-        return response;
-    }
-
-    http_response error_response;
-    error_response.status = http_status::internal_server_error;
-    error_response.status_message = "Internal Server Error";
-    error_response.set_content_type(http_content::PLAIN_TEXT());
-    error_response.body = "Too many forwards";
-    return error_response;
+    do {
+        response = router_.handle_request(request);
+    } while (advance_forward(request, response, forward_count));
+    finish_dispatch(request, response);
+    observation.finish(response);
+    return response;
 }
 
 http_server::http_server(ports port, reactor& ioc, size_t worker_count) :
 ctx_(&ioc),
 server_(make_unique<tcp_server>(port, ioc, worker_count)) {
     server_->set_client_handler([this](unique_ptr<tcp_socket> sock) { this->handle_client(move(sock)); });
+}
 
-    set_upgrade_handler("h2c", [this](http_request& request, tcp_socket* sock) -> bool {
-        const string_view settings_b64 = request.header("HTTP2-Settings");
-        if (settings_b64.empty()) {
-            send_error_response(sock, http_status::bad_request, "Missing HTTP2-Settings");
-            return true;
-        }
-        const optional<http2_settings_frame> client_settings = decode_http2_settings_header(settings_b64);
-        if (!client_settings) {
-            send_error_response(sock, http_status::bad_request, "Invalid HTTP2-Settings");
-            return true;
-        }
-
-        {
-            lock<mutex> lk(h2c_mutex_);
-            if (h2_connections_.size() >= max_h2c_upgrades) {
-                return false;
-            }
-        }
-
-        http_response upgrade_resp;
-        upgrade_resp.version = request.version;
-        upgrade_resp.status = http_status::switching_protocols;
-        upgrade_resp.status_message = "Switching Protocols";
-        upgrade_resp.set_header("Connection", "Upgrade");
-        upgrade_resp.set_header("Upgrade", "h2c");
-        static_cast<void>(send_response(sock, upgrade_resp));
-
-        auto conn = make_shared<http2_connection>(unique_ptr<tcp_socket>(sock), *ctx_);
-        conn->set_router(&router_);
-        conn->set_max_concurrent_streams(h2_max_concurrent_streams);
-        conn->apply_initial_client_settings(*client_settings);
-        const weak_ptr<http2_connection> weak_conn = conn;
-        conn->set_close_handler([this, weak_conn](uint32_t) {
-            if (const auto closing = weak_conn.lock()) {
-                lock<mutex> lk(h2c_mutex_);
-                h2_connections_.erase(_NEFORCE remove(h2_connections_.begin(), h2_connections_.end(), closing),
-                                      h2_connections_.end());
-            }
-        });
-        conn->start();
-
-        // RFC 7540 §3.2: after h2c upgraded，raw HTTP/1.1 request will be regarded as the HEADERS frame of stream 1
-        http_response h2_resp = router_.handle_request(request);
-        if (request.method.is_head()) {
-            h2_resp.body.clear();
-            h2_resp.body_ref = {};
-        }
-        conn->send_http_response(1, h2_resp, true);
-
-        // Keep connection alive to prevent premature destruction of I/O callbacks on reactor pool threads
-        {
-            lock<mutex> lk(h2c_mutex_);
-            h2_connections_.push_back(move(conn));
-        }
-
+bool http_server::try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request) {
+    const string_view settings = request.header("HTTP2-Settings");
+    if (settings.empty()) {
+        send_error_response(client_socket.get(), http_status::bad_request, "Missing HTTP2-Settings");
         return true;
-    });
+    }
+    const auto client_settings = decode_http2_settings_header(settings);
+    if (!client_settings) {
+        send_error_response(client_socket.get(), http_status::bad_request, "Invalid HTTP2-Settings");
+        return true;
+    }
+    {
+        lock<mutex> lk(h2c_mutex_);
+        if (h2_connections_.size() >= max_h2c_upgrades) {
+            return false;
+        }
+    }
+
+    http_response upgrade;
+    upgrade.version = request.version;
+    upgrade.status = http_status::switching_protocols;
+    upgrade.status_message = "Switching Protocols";
+    upgrade.set_header("Connection", "Upgrade");
+    upgrade.set_header("Upgrade", "h2c");
+    if (!send_response(client_socket.get(), upgrade)) {
+        return true;
+    }
+    try {
+        auto conn = make_shared<http2_connection>(move(client_socket), *ctx_);
+        conn->apply_initial_client_settings(*client_settings);
+        start_http2_connection(conn, &request);
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception& e) {
+        NEFORCE_REPORT_EXCEPTION(e);
+    }
+    return true;
+}
+
+void http_server::start_http2_connection(const shared_ptr<http2_connection>& conn, http_request* upgrade_request) {
+    conn->set_router(&router_);
+    conn->application_ = this;
+    conn->set_max_concurrent_streams(h2_max_concurrent_streams);
+    const weak_ptr<http2_connection> weak_conn = conn;
+    const auto forget = [this, weak_conn](uint32_t) {
+        if (const auto closing = weak_conn.lock()) {
+            lock<mutex> lk(h2c_mutex_);
+            h2_connections_.erase(_NEFORCE remove(h2_connections_.begin(), h2_connections_.end(), closing),
+                                  h2_connections_.end());
+            h2_drained_.notify_all();
+        }
+    };
+    lock<recursive_mutex> connection_guard(conn->stream_mutex_);
+    {
+        lock<mutex> lk(h2c_mutex_);
+        if (h2_stopping_) {
+            return;
+        }
+        conn->set_close_handler(forget);
+        h2_connections_.push_back(conn);
+    }
+    try {
+        conn->start();
+        if (upgrade_request != nullptr) {
+            upgrade_request->version = "HTTP/2";
+            const bool head = upgrade_request->method.is_head();
+            http_response response = handle_request_with_forward(*upgrade_request);
+            if (head) {
+                response.body.clear();
+                response.body_ref = {};
+                response.stream_body = {};
+            }
+            conn->send_http_response(1, response, true);
+        }
+    } catch (...) {
+        forget(0);
+        throw;
+    }
 }
 
 http_server::http_server(ports port, reactor& ioc, ssl_context ctx, size_t worker_count) :
@@ -1815,19 +2053,367 @@ server_(make_unique<ssl_server>(port, ioc, worker_count)) {
     if (ssl_srv != nullptr) {
         ctx.set_alpn_protos({"h2", "http/1.1"});
         ssl_srv->set_ssl_context(move(ctx));
+        ssl_srv->set_sni_manager(&sni_);
+        ssl_srv->set_handshake_observer([](const milliseconds elapsed) {
+            try {
+                http_metrics::instance().observe(string(http_metric_server_tls_handshake), {},
+                                                 static_cast<double>(elapsed.count()));
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // Metrics must never break the handshake path.
+            }
+        });
     }
     server_->set_client_handler([this](unique_ptr<tcp_socket> sock) { this->handle_client(move(sock)); });
 }
 
+struct http_server::http3_listener {
+    struct session_worker {
+        shared_ptr<atomic<bool>> done;
+        thread worker;
+    };
+
+    http3_server_config config;
+    http_server* application = nullptr;
+    atomic<bool> running{true};
+    thread worker;
+    unique_ptr<quic_udp_server> server;
+    ports port;
+    mutex state_mutex;
+    mutex sessions_mutex;
+    vector<session_worker> sessions;
+    size_t accepting = 0;
+
+    bool ensure_server() {
+        lock<mutex> lock(state_mutex);
+        if (server != nullptr) {
+            return true;
+        }
+        try {
+            server = make_unique<quic_udp_server>(port == ports::undef ? config.port : port, config.certificate_pem,
+                                                  config.private_key_pem, config.verify_client,
+                                                  config.client_trust_store);
+            port = server->port();
+            return true;
+        } catch (...) {
+            return false;
+        }
+    }
+
+    void run() {
+        const size_t accept_workers = config.max_connections < 4 ? config.max_connections : 4;
+        vector<thread> acceptors;
+        try {
+            sessions.reserve(config.max_connections);
+            acceptors.reserve(accept_workers);
+            for (size_t i = 0; i < accept_workers; ++i) {
+                acceptors.emplace_back([this] {
+                    try {
+                        while (running.load()) {
+                            reap_sessions(false);
+                            bool admitted = false;
+                            {
+                                lock<mutex> guard(sessions_mutex);
+                                if (accepting + sessions.size() < config.max_connections) {
+                                    ++accepting;
+                                    admitted = true;
+                                }
+                            }
+                            if (!admitted) {
+                                this_thread::sleep_for_ms(10);
+                                continue;
+                            }
+                            shared_ptr<quic_udp_transport> transport;
+                            try {
+                                transport = server->accept(config.accept_timeout);
+                                // NOLINTNEXTLINE(bugprone-empty-catch)
+                            } catch (...) {
+                                // ignore
+                            }
+                            if (transport != nullptr && running.load()) {
+                                session_worker session;
+                                try {
+                                    auto done = make_shared<atomic<bool>>(false);
+                                    session.done = done;
+                                    session.worker = thread([this, transport = move(transport), done] {
+                                        try {
+                                            const http3_server_options response_options{
+                                                    config.response_workers, config.max_pending_requests,
+                                                    static_cast<size_t>(config.max_pending_bytes.bytes())};
+                                            http3_server h3(*transport, application->router_, response_options);
+                                            h3.application_ = application;
+                                            h3.start();
+                                            while (running.load() && transport->connected()) {
+                                                this_thread::sleep_for_ms(10);
+                                            }
+                                            if (transport->connected()) {
+                                                const auto deadline = steady_clock::now() + config.drain_timeout;
+                                                while (!h3.start_graceful_shutdown() && transport->connected() &&
+                                                       steady_clock::now() < deadline) {
+                                                    this_thread::sleep_for_ms(5);
+                                                }
+                                                const auto now = steady_clock::now();
+                                                if (now < deadline) {
+                                                    h3.drain(time_cast<milliseconds>(deadline - now));
+                                                }
+                                                const auto remaining = deadline - steady_clock::now();
+                                                if (remaining > milliseconds(0)) {
+                                                    transport->drain(time_cast<milliseconds>(remaining));
+                                                }
+                                            }
+                                            transport->close_connection(http3_error::no_error);
+                                            // NOLINTNEXTLINE(bugprone-empty-catch)
+                                        } catch (...) {
+                                            // Session failures must not stop the listener.
+                                        }
+                                        *done = true;
+                                    });
+                                    lock<mutex> guard(sessions_mutex);
+                                    sessions.push_back(move(session));
+                                } catch (...) {
+                                    running = false;
+                                    if (session.worker.joinable()) {
+                                        session.worker.join();
+                                    }
+                                }
+                            }
+                            {
+                                lock<mutex> guard(sessions_mutex);
+                                --accepting;
+                            }
+                        }
+                    } catch (...) {
+                        running = false;
+                    }
+                });
+            }
+        } catch (...) {
+            running = false;
+        }
+        for (auto& acceptor: acceptors) {
+            if (acceptor.joinable()) {
+                acceptor.join();
+            }
+        }
+        reap_sessions(true);
+    }
+
+    void reap_sessions(const bool all) {
+        lock<mutex> guard(sessions_mutex);
+        for (auto it = sessions.begin(); it != sessions.end();) {
+            if (all || *it->done) {
+                thread completed = move(it->worker);
+                it = sessions.erase(it);
+                if (completed.joinable()) {
+                    completed.join();
+                }
+            } else {
+                ++it;
+            }
+        }
+    }
+};
+
+bool http_server::enable_http3(http3_server_config config) {
+    if (config.certificate_pem.empty() || config.private_key_pem.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("HTTP/3 requires certificate and private key PEM"));
+    }
+    if (config.verify_client && config.client_trust_store == nullptr) {
+        NEFORCE_THROW_EXCEPTION(value_exception("HTTP/3 client authentication requires a trust store"));
+    }
+    if (config.max_connections == 0 || config.accept_timeout.count() <= 0 || config.accept_timeout.count() > 10000 ||
+        config.response_workers == 0 || config.max_pending_requests == 0 || config.max_pending_bytes.bytes() == 0 ||
+        config.max_pending_bytes.bytes() > numeric_traits<size_t>::max() || config.drain_timeout < milliseconds(0)) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid HTTP/3 listener limits"));
+    }
+    if (inner::in_http3_request_callback()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Cannot configure HTTP/3 from an HTTP/3 request callback"));
+    }
+    vector<byte_vector> chain;
+    const byte_vector probe{'h', '3'};
+    byte_vector signature;
+    uint16_t scheme = 0;
+    if (!quic_certificate_chain_to_der(config.certificate_pem.view(), chain) ||
+        !quic_tls13_sign(config.private_key_pem.view(), probe, signature, scheme) ||
+        !quic_tls13_verify(chain.front(), scheme, probe, signature)) {
+        return false;
+    }
+    lock<mutex> lifecycle(lifecycle_mutex_);
+    const bool isolate_tcp = config.verify_client && !config.allow_tcp_with_client_auth;
+    if (isolate_tcp && server_->is_running()) {
+        return false;
+    }
+    const bool running = is_running();
+    if (config.client_trust_store != nullptr) {
+        config.client_trust_store = make_shared<x509_store>(*config.client_trust_store);
+    }
+    if (isolate_tcp) {
+        http3_tcp_isolated_ = true;
+    }
+    stop_http3_listener();
+    {
+        lock<mutex> lock(http3_mutex_);
+        http3_listener_ = make_unique<http3_listener>();
+        http3_listener_->config = move(config);
+        http3_listener_->application = this;
+        if (!http3_listener_->ensure_server()) {
+            http3_listener_.reset();
+            return false;
+        }
+    }
+    if (running) {
+        return start_http3_listener();
+    }
+    http3_tcp_isolated_ = isolate_tcp;
+    return true;
+}
+
+bool http_server::disable_http3() noexcept {
+    if (inner::in_http3_request_callback()) {
+        return false;
+    }
+    lock<mutex> lifecycle(lifecycle_mutex_);
+    const bool enabled = http3_port() != 0;
+    stop_http3_listener();
+    return enabled;
+}
+
+bool http_server::http3_running() const noexcept {
+    lock<mutex> lock(http3_mutex_);
+    return http3_listener_ != nullptr && http3_listener_->running.load() && http3_listener_->worker.joinable();
+}
+
+ports http_server::http3_port() const noexcept {
+    lock<mutex> lock(http3_mutex_);
+    return http3_listener_ == nullptr ? ports::undef : http3_listener_->port;
+}
+
+bool http_server::start_http3_listener() {
+    lock<mutex> lock(http3_mutex_);
+    if (http3_listener_ == nullptr) {
+        return false;
+    }
+    auto* listener = http3_listener_.get();
+    if (listener->worker.joinable()) {
+        return listener->running.load();
+    }
+    try {
+        listener->running = true;
+        listener->worker = thread([listener] { listener->run(); });
+        return true;
+    } catch (...) {
+        listener->running = false;
+        return false;
+    }
+}
+
+void http_server::stop_http3_listener() noexcept {
+    unique_ptr<http3_listener> listener;
+    {
+        lock<mutex> lock(http3_mutex_);
+        listener = move(http3_listener_);
+    }
+    if (listener == nullptr) {
+        return;
+    }
+    listener->running = false;
+    if (listener->worker.joinable()) {
+        listener->worker.join();
+    }
+}
+
+bool http_server::start(const int backlog) {
+    if (inner::in_http3_request_callback()) {
+        return false;
+    }
+    lock<mutex> lifecycle(lifecycle_mutex_);
+    if (http3_tcp_isolated_) {
+        return start_http3_listener();
+    }
+    {
+        lock<mutex> guard(h2c_mutex_);
+        h2_stopping_ = false;
+    }
+    const bool started = server_->start(backlog);
+    if (started && http3_port() != 0 && !start_http3_listener()) {
+        shutdown_active_sockets();
+        server_->stop();
+        return false;
+    }
+    return started;
+}
+
+void http_server::drain_http2_connections() {
+    vector<shared_ptr<http2_connection>> connections;
+    {
+        lock<mutex> guard(h2c_mutex_);
+        h2_stopping_ = true;
+        connections = h2_connections_;
+    }
+    for (const auto& connection: connections) {
+        connection->start_graceful_shutdown(h2_drain_timeout);
+    }
+    connections.clear();
+    {
+        unique_lock<mutex> guard(h2c_mutex_);
+        if (h2_drain_timeout > milliseconds(0)) {
+            h2_drained_.wait_for(guard, h2_drain_timeout, [this] { return h2_connections_.empty(); });
+        }
+        connections.swap(h2_connections_);
+    }
+    for (const auto& connection: connections) {
+        lock<recursive_mutex> guard(connection->stream_mutex_);
+        connection->close_connection(http2_error::no_error);
+    }
+}
+
+void http_server::stop() noexcept {
+    if (inner::in_http3_request_callback()) {
+        if (inner::in_http3_request_callback(this)) {
+            lock<mutex> guard(http3_mutex_);
+            if (http3_listener_ != nullptr) {
+                http3_listener_->running = false;
+            }
+        }
+        return;
+    }
+    if (ctx_->running_in_this_thread()) {
+        return;
+    }
+    lock<mutex> lifecycle(lifecycle_mutex_);
+    try {
+        drain_http2_connections();
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception& e) {
+        NEFORCE_REPORT_EXCEPTION(e);
+    }
+    stop_http3_listener();
+    shutdown_active_sockets();
+    server_->stop();
+}
+
+tcp_server_base* http_server::server() noexcept { return server_.get(); }
+
+const tcp_server_base* http_server::server() const noexcept { return server_.get(); }
+
+bool http_server::enable_metrics_endpoint(string path) {
+    if (path.empty() || !path.starts_with("/")) {
+        return false;
+    }
+    metrics_path_ = move(path);
+    metrics_endpoint_enabled_ = true;
+    router_.get(metrics_path_, [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.set_content_type("text/plain; version=0.0.4; charset=utf-8");
+        response.body = http_metrics::instance().prometheus();
+    });
+    return true;
+}
+
 http_server::~http_server() {
     try {
-        server_->stop();
-        vector<shared_ptr<http2_connection>> connections;
-        {
-            lock<mutex> lk(h2c_mutex_);
-            connections.swap(h2_connections_);
-        }
-        connections.clear();
+        stop();
+        // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (const exception& e) {
         NEFORCE_REPORT_EXCEPTION(e);
     }
@@ -1840,6 +2426,22 @@ bool http_server::load_certificate(const path& cert_file, const path& key_file) 
     }
     return ssl_srv->load_certificate(cert_file, key_file);
 }
+
+void http_server::add_sni_host(const string& hostname, ssl_context ctx) { sni_.add_host(hostname, move(ctx)); }
+
+sni_manager& http_server::sni() noexcept { return sni_; }
+
+const sni_manager& http_server::sni() const noexcept { return sni_; }
+
+http_router& http_server::router() noexcept { return router_; }
+
+const http_router& http_server::router() const noexcept { return router_; }
+
+websocket_server& http_server::websocket() noexcept { return ws_server_; }
+
+const websocket_server& http_server::websocket() const noexcept { return ws_server_; }
+
+void http_server::set_cookie_name(http_cookie_name name) noexcept { cookie_name_ = move(name); }
 
 http_session* http_server::get_session(http_request& request, const bool create) {
     if (request.session.materialized() != nullptr || !create) {

@@ -295,7 +295,7 @@ See [HTTP/HTTPS performance test records](benchmark/network/http/PERFORMANCE.md)
 - **HTTP/1.1 Server** - Complete protocol: `http_server` / `http_router` / `http_filter` middleware chain
 - **HTTP/2 Support** - Frame layer & HPACK header compression (RFC 7540/7541), 10 frame types, stream state machine, flow control, TLS+ALPN negotiation
 - **Radix Tree Routing** - O(k) route matching via compressed prefix tree, static paths, :param params, * wildcards, regex fallback
-- **HTTP Advanced Features** - Range requests (206 single/multi-range), gzip/deflate response compression, Chunked transfer, CONNECT tunneling
+- **HTTP Advanced Features** - Range requests, gzip/deflate/br response compression, precompressed `.br`/`.gz` static assets, Chunked transfer, CONNECT tunneling
 - **`multipart_parser` / `chunked_reader`** - Multipart form parsing and chunked transfer reading
 - **Session Management** - Pluggable session_store (memory/Redis), CSRF Double-Submit Cookie protection, Session Fixation protection
 - **Security Middleware** - `csrf_filter` CSRF protection, `http_security` security headers, `http_cache` HTTP caching policies
@@ -445,6 +445,7 @@ See [TUI performance test records](benchmark/tui/PERFORMANCE.md) for TUI renderi
 ### 📦 Compression
 - **lz4 Compression** - `lz4_compressor` high-speed data compression/decompression
 - **zlib Compression** - `zlib_compressor` multi-strategy general-purpose data compression/decompression
+- **Brotli Compression** - HTTP `compress_filter` `br` content-encoding via vcpkg Brotli, with gzip/deflate fallback
 
 ### 🔌 Plugin System
 - **Dynamic Plugin Management** - `plugin_manager` runtime plugin loading and unloading
@@ -494,6 +495,7 @@ See [TUI performance test records](benchmark/tui/PERFORMANCE.md) for TUI renderi
 |                                   | [hiredis](https://redis.ac.cn/docs/latest/develop/clients/hiredis/) | 1.3.0               |
 |                                   | [lz4](https://lz4.org/)                                             | 1.10.0              |
 |                                   | [zlib](https://www.zlib.net/)                                       | 1.3.0               |
+|                                   | [Brotli](https://github.com/google/brotli)                          | 1.2.0               |
 |                                   | [icu](https://icu.unicode.org/)                                     | 78.0                |
 |                                   | [GTest](https://google.github.io/googletest/)                       | 1.17.0              |
 |                                   | [benchmark](https://github.com/google/benchmark/)                   | 1.9.0               |
@@ -523,6 +525,7 @@ Every key is read during configure and turned into a CMake cache variable.
 | Dependency | `dependency.sqlite3.cipher` | `true` / `false` | compile SQLCipher encryption | `NEXUSFORCE_USING_SQLCIPHER` |
 | Dependency | `dependency.hiredis.switch` | `true` / `false` | build the Redis client | `NEXUSFORCE_ENABLE_REDIS` |
 | Dependency | `dependency.zlib.switch` | `true` / `false` | build the zlib codec | `NEXUSFORCE_ENABLE_ZLIB` |
+| Dependency | `dependency.brotli.switch` | `true` / `false` | build HTTP Brotli compression support | `NEXUSFORCE_ENABLE_BROTLI` |
 | Dependency | `dependency.lz4.switch` | `true` / `false` | build the LZ4 codec | `NEXUSFORCE_ENABLE_LZ4` |
 | Dependency | `dependency.zstd.switch` | `true` / `false` | build the Zstandard codec | `NEXUSFORCE_ENABLE_ZSTD` |
 | Dependency | `dependency.icu.switch` | `true` / `false` | build the ICU4C locale backend | `NEXUSFORCE_ENABLE_ICU` |
@@ -651,7 +654,7 @@ Parameter description:
 
 Windows has no RPATH: the loader looks for a DLL only in the directory of the module that loads it, in the system directories and on `PATH`. Therefore:
 
-- The install packages every third-party dependency of NexusForce.dll (ICU, OpenSSL, zlib, lz4, hiredis, sqlcipher, libmysql, LIBPQ, ...) into `<prefix>/bin`, so the installed `NexusRsvp.exe` runs from any working directory and `nexusforce_reflect_scan()` needs no further setup.
+- The install packages every third-party dependency of NexusForce.dll (ICU, zlib, Brotli, lz4, hiredis, sqlcipher, libmysql, LIBPQ, ...) into `<prefix>/bin`, so the installed `NexusRsvp.exe` runs from any working directory and `nexusforce_reflect_scan()` needs no further setup.
 - Your own executables need those DLLs as well; use `nexusforce_deploy_runtime()` to copy them next to the target:
 
 ```cmake

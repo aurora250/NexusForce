@@ -17,6 +17,7 @@
  * - 响应状态分类
  */
 
+#include "NeForce/core/functional/function.hpp"
 #include "NeForce/network/http/http_session.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -28,28 +29,42 @@ NEFORCE_BEGIN_HTTP__
  */
 
 /**
+ * @enum http_stream_completion
+ * @brief 流式交换的完成状态
+ */
+enum class http_stream_completion : uint8_t {
+    not_streaming, ///< 非流式交换
+    complete,      ///< 正文和尾部字段已完整接收
+    cancelled,     ///< 本地取消
+    timed_out,     ///< 等待发送或接收进展超时
+    failed         ///< 连接、传输、正文生成或协议错误
+};
+
+/**
  * @struct http_client_response
  * @brief HTTP客户端响应结构
  */
 struct NEFORCE_API http_client_response {
 public:
-    uint16_t http_version_major = 1;                    ///< HTTP主版本号
-    uint16_t http_version_minor = 1;                    ///< HTTP次版本号
-    bool chunked = false;                               ///< 是否使用分块传输编码
-    bool has_content_length = false;                    ///< 是否收到 Content-Length
-    bool has_transfer_encoding = false;                 ///< 是否收到 Transfer-Encoding
-    uint64_t content_length = 0;                        ///< Content-Length值
-    string effective_url;                               ///< 最终请求的URL
-    int redirect_count = 0;                             ///< 重定向次数
-    milliseconds total_time{0};                         ///< 总耗时
-    milliseconds connect_time{0};                       ///< 连接建立耗时
-    milliseconds send_time{0};                          ///< 发送请求耗时
-    milliseconds receive_time{0};                       ///< 接收响应耗时
-    http_status status = http_status::ok;               ///< HTTP状态码
-    string status_message;                              ///< 状态消息
-    flat_unordered_map<string, vector<string>> headers; ///< 响应头
-    string body;                                        ///< 响应正文
-    vector<http_cookie> cookies;                        ///< 解析后的Cookie
+    uint16_t http_version_major = 1;                                                  ///< HTTP主版本号
+    uint16_t http_version_minor = 1;                                                  ///< HTTP次版本号
+    bool chunked = false;                                                             ///< 是否使用分块传输编码
+    bool has_content_length = false;                                                  ///< 是否收到 Content-Length
+    bool has_transfer_encoding = false;                                               ///< 是否收到 Transfer-Encoding
+    uint64_t content_length = 0;                                                      ///< Content-Length值
+    string effective_url;                                                             ///< 最终请求的URL
+    int redirect_count = 0;                                                           ///< 重定向次数
+    milliseconds total_time{0};                                                       ///< 总耗时
+    milliseconds connect_time{0};                                                     ///< 连接建立耗时
+    milliseconds send_time{0};                                                        ///< 发送请求耗时
+    milliseconds receive_time{0};                                                     ///< 接收响应耗时
+    http_status status = http_status::ok;                                             ///< HTTP状态码
+    string status_message;                                                            ///< 状态消息
+    flat_unordered_map<string, vector<string>> headers;                               ///< 响应头
+    flat_unordered_map<string, vector<string>> trailers;                              ///< 响应尾部字段
+    string body;                                                                      ///< 响应正文
+    vector<http_cookie> cookies;                                                      ///< 解析后的Cookie
+    http_stream_completion stream_completion = http_stream_completion::not_streaming; ///< 流式交换结果
 
     /**
      * @brief 获取第一个响应头值
@@ -85,7 +100,9 @@ public:
      */
     NEFORCE_NODISCARD bool is_success() const noexcept {
         const auto code = static_cast<uint16_t>(status);
-        return code >= 200 && code < 300;
+        return code >= 200 && code < 300 &&
+               (stream_completion == http_stream_completion::not_streaming ||
+                stream_completion == http_stream_completion::complete);
     }
 
     /**
@@ -128,15 +145,19 @@ public:
  * @brief HTTP客户端请求结构
  */
 struct NEFORCE_API http_client_request {
-    http_method method{http_method::GET()};          ///< HTTP方法
-    string host;                                     ///< 主机名
-    ports port;                                      ///< 端口号
-    string scheme{"http"};                           ///< 协议
-    string path = "/";                               ///< 请求路径
-    string version = "HTTP/1.1";                     ///< HTTP版本
-    flat_unordered_map<string, string> headers;      ///< 请求头
-    flat_unordered_map<string, string> query_params; ///< 查询参数
-    string body;                                     ///< 请求正文
+    using body_writer = function<bool(string_view)>;   ///< 写入正文分片，返回 false 后应停止生成
+    using body_producer = function<void(body_writer)>; ///< 在请求调用线程运行的流式正文生成器
+
+    http_method method{http_method::GET()};            ///< HTTP方法
+    string host;                                       ///< 主机名
+    ports port;                                        ///< 端口号
+    string scheme{"http"};                             ///< 协议
+    string path = "/";                                 ///< 请求路径
+    string version = "HTTP/1.1";                       ///< HTTP版本
+    flat_unordered_map<string, string> headers;        ///< 请求头
+    flat_unordered_map<string, string> query_params;   ///< 查询参数
+    string body;                                       ///< 请求正文
+    body_producer stream_body;                         ///< HTTP/3 流式正文，与 body 互斥，不自动重放
 
     /**
      * @brief 获取请求头值

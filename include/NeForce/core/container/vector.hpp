@@ -1596,6 +1596,9 @@ vector(Iterator, Iterator, Alloc = Alloc()) -> vector<iter_value_t<Iterator>, Al
  */
 using byte_vector = vector<byte_t>;
 
+
+inline const_byte_view bytes_of(const byte_vector& value) noexcept { return {value.data(), value.size()}; }
+
 /** @} */ // Container
 
 NEFORCE_END_NAMESPACE__

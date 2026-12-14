@@ -1,48 +1,79 @@
-#include <NeForce/network/http/http3/quic_connection.hpp>
+#include "quic_connection.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
-    void rebuild_ack_ranges(const vector<uint64_t>& received, vector<quic_ack_range>& ranges) {
-        ranges.clear();
-        if (received.empty()) {
+    constexpr size_t max_ack_ranges = 64;
+
+    void reassemble_stream(quic_stream& stream, const quic_frame& frame, const byte_size end) {
+        byte_size offset = max(frame.offset, stream.receive_offset);
+        if (offset >= end) {
             return;
         }
-        size_t index = received.size() - 1;
-        while (true) {
-            quic_ack_range range;
-            range.largest = received[index];
-            range.smallest = range.largest;
-            while (index > 0 && received[index - 1] + 1 == range.smallest) {
-                range.smallest = received[index - 1];
-                --index;
-            }
-            ranges.push_back(range);
-            if (index == 0) {
-                break;
-            }
-            --index;
-        }
-    }
 
-    bool add_unique(vector<uint64_t>& values, uint64_t value) {
-        if (find(values.begin(), values.end(), value) != values.end()) {
-            return false;
+        auto& segments = stream.out_of_order_segments;
+        auto next = segments.lower_bound(offset);
+        if (next != segments.begin()) {
+            auto previous = next;
+            --previous;
+            offset = max(offset, previous->first + previous->second.size());
         }
-        values.push_back(value);
-        sort(values.begin(), values.end());
-        return true;
+
+        // Keep previously received bytes and copy only the gaps between buffered segments.
+        while (offset < end) {
+            if (next != segments.end() && next->first == offset) {
+                offset += byte_size{next->second.size()};
+                ++next;
+                continue;
+            }
+            const byte_size gap_end = next == segments.end() ? end : min(end, next->first);
+            const auto first = frame.data.begin() + static_cast<ptrdiff_t>((offset - frame.offset).bytes());
+            const auto last = frame.data.begin() + static_cast<ptrdiff_t>((gap_end - frame.offset).bytes());
+            if (offset == stream.receive_offset) {
+                stream.buffered_data.insert(stream.buffered_data.end(), first, last);
+                stream.receive_offset = gap_end;
+            } else {
+                segments.emplace(offset, byte_vector(first, last));
+            }
+            offset = gap_end;
+        }
+
+        while (!segments.empty() && segments.begin()->first == stream.receive_offset) {
+            const auto first = segments.begin();
+            stream.buffered_data.insert(stream.buffered_data.end(), first->second.begin(), first->second.end());
+            stream.receive_offset += byte_size{first->second.size()};
+            segments.erase(first);
+        }
     }
 } // namespace
 
 
 void quic_ack_tracker::receive(const uint64_t packet_number) {
-    if (!add_unique(received_, packet_number)) {
+    largest_ = has_packet_ ? max(largest_, packet_number) : packet_number;
+    has_packet_ = true;
+    size_t index = 0;
+    while (index < ranges_.size() && packet_number < ranges_[index].smallest &&
+           ranges_[index].smallest - packet_number > 1) {
+        ++index;
+    }
+    if (index == ranges_.size() ||
+        (packet_number > ranges_[index].largest && packet_number - ranges_[index].largest > 1)) {
+        if (index < max_ack_ranges) {
+            ranges_.insert(ranges_.begin() + static_cast<ptrdiff_t>(index),
+                           quic_ack_range{packet_number, packet_number});
+            if (ranges_.size() > max_ack_ranges) {
+                ranges_.pop_back();
+            }
+        }
         return;
     }
-    largest_ = received_.back();
-    has_packet_ = true;
-    rebuild_ack_ranges(received_, ranges_);
+    auto& range = ranges_[index];
+    range.largest = max(range.largest, packet_number);
+    range.smallest = min(range.smallest, packet_number);
+    if (index + 1 < ranges_.size() && range.smallest - ranges_[index + 1].largest == 1) {
+        range.smallest = ranges_[index + 1].smallest;
+        ranges_.erase(ranges_.begin() + static_cast<ptrdiff_t>(index + 1));
+    }
 }
 
 quic_frame quic_ack_tracker::make_ack() const {
@@ -56,10 +87,12 @@ quic_frame quic_ack_tracker::make_ack() const {
 quic_connection::quic_connection(const quic_endpoint_role role, const byte_size initial_max_data,
                                  const byte_size initial_max_stream_data, const uint64_t initial_max_streams) :
 role_(role),
-max_data_local_(initial_max_data),
-max_data_remote_(initial_max_data),
-max_stream_data_local_(initial_max_stream_data),
-max_stream_data_remote_(initial_max_stream_data),
+max_data_local_(min(initial_max_data, byte_size{quic_varint_max})),
+max_data_remote_(max_data_local_),
+max_stream_data_local_(min(initial_max_stream_data, byte_size{quic_varint_max})),
+max_stream_data_bidi_local_remote_(max_stream_data_local_),
+max_stream_data_bidi_remote_remote_(max_stream_data_local_),
+max_stream_data_uni_remote_(max_stream_data_local_),
 max_streams_local_(initial_max_streams),
 max_streams_bidi_remote_(initial_max_streams),
 max_streams_uni_remote_(initial_max_streams),
@@ -119,13 +152,17 @@ bool quic_connection::open_stream(const bool bidirectional, uint64_t& stream_id,
     stream.state = quic_stream_state::open;
     stream.bidirectional = bidirectional;
     stream.locally_initiated = true;
-    stream.max_send_data = max_stream_data_remote_;
+    stream.max_send_data = initial_send_limit(bidirectional, true);
     stream.max_receive_data = max_stream_data_local_;
     streams_[stream_id] = move(stream);
     return true;
 }
 
 quic_stream* quic_connection::ensure_stream(const uint64_t stream_id, quic_connection_error& error) {
+    if (stream_id > quic_varint_max) {
+        error = quic_connection_error::frame_error;
+        return nullptr;
+    }
     const auto existing = streams_.find(stream_id);
     if (existing != streams_.end()) {
         return &existing->second;
@@ -138,13 +175,7 @@ quic_stream* quic_connection::ensure_stream(const uint64_t stream_id, quic_conne
     }
 
     const bool bidirectional = is_bidirectional_stream(stream_id);
-    size_t remote_count = 0;
-    for (const auto& entry: streams_) {
-        if (!entry.second.locally_initiated && entry.second.bidirectional == bidirectional) {
-            ++remote_count;
-        }
-    }
-    if (remote_count >= max_streams_local_) {
+    if (stream_id / 4 >= max_streams_local_) {
         error = quic_connection_error::stream_limit;
         return nullptr;
     }
@@ -154,15 +185,41 @@ quic_stream* quic_connection::ensure_stream(const uint64_t stream_id, quic_conne
     stream.state = quic_stream_state::open;
     stream.bidirectional = bidirectional;
     stream.locally_initiated = false;
-    stream.max_send_data = max_stream_data_remote_;
+    stream.max_send_data = initial_send_limit(bidirectional, false);
     stream.max_receive_data = max_stream_data_local_;
     streams_[stream_id] = move(stream);
     return &streams_[stream_id];
 }
 
+bool quic_connection::validate_receive_end(const quic_stream& stream, const byte_size end, const bool final,
+                                           quic_connection_error& error) const noexcept {
+    if ((stream.final_size_known && (end > stream.final_size || (final && end != stream.final_size))) ||
+        (final && end < stream.total_received)) {
+        error = quic_connection_error::final_size;
+        return false;
+    }
+    if (end > stream.max_receive_data) {
+        error = quic_connection_error::stream_flow_control;
+        return false;
+    }
+    if (end > stream.total_received && end - stream.total_received > max_data_local_ - total_received_) {
+        error = quic_connection_error::connection_flow_control;
+        return false;
+    }
+    return true;
+}
+
+void quic_connection::account_receive_end(quic_stream& stream, const byte_size end) noexcept {
+    if (end > stream.total_received) {
+        total_received_ += end - stream.total_received;
+        stream.total_received = end;
+    }
+}
+
 bool quic_connection::receive_stream(const quic_frame& frame, quic_connection_error& error) {
     error = quic_connection_error::none;
-    if (frame.type != quic_frame_type::stream) {
+    if (frame.type != quic_frame_type::stream || frame.offset.bytes() > quic_varint_max ||
+        frame.data.size() > quic_varint_max - frame.offset.bytes()) {
         error = quic_connection_error::frame_error;
         return false;
     }
@@ -174,81 +231,25 @@ bool quic_connection::receive_stream(const quic_frame& frame, quic_connection_er
         error = quic_connection_error::invalid_stream;
         return false;
     }
-    if (stream->state == quic_stream_state::closed) {
-        error = quic_connection_error::stream_state;
-        return false;
-    }
-    if (frame.offset.bytes() > quic_varint_max - frame.data.size()) {
-        error = quic_connection_error::frame_error;
-        return false;
-    }
-
     const byte_size end = frame.offset + frame.data.size();
-    if (stream->final_size_known && end > stream->final_size) {
-        error = quic_connection_error::final_size;
+    if (!validate_receive_end(*stream, end, frame.fin, error)) {
         return false;
     }
-    if (end > stream->max_receive_data) {
-        error = quic_connection_error::stream_flow_control;
-        return false;
+    if (stream->reset_received_) {
+        return true;
     }
 
-    byte_size skip;
-    byte_size offset = frame.offset;
-    if (offset < stream->receive_offset) {
-        skip = stream->receive_offset - offset;
-        if (skip.bytes() >= frame.data.size()) {
-            if (frame.fin) {
-                stream->final_size = end;
-                stream->final_size_known = true;
-                stream->fin_received = stream->receive_offset == stream->final_size;
-            }
-            return true;
-        }
-        offset = stream->receive_offset;
+    if (!stream->discard_receive_) {
+        reassemble_stream(*stream, frame, end);
     }
-
-    const byte_size new_bytes = frame.data.size() - skip;
-    if (total_received_ > max_data_local_ || new_bytes > max_data_local_ - total_received_) {
-        error = quic_connection_error::connection_flow_control;
-        return false;
-    }
-
-    if (offset == stream->receive_offset) {
-        stream->buffered_data.insert(stream->buffered_data.end(),
-                                     frame.data.begin() + static_cast<ptrdiff_t>(skip.bytes()), frame.data.end());
-        stream->receive_offset = end;
-        stream->total_received += new_bytes;
-        total_received_ += new_bytes;
-
-        for (;;) {
-            const auto it = stream->out_of_order_segments.find(stream->receive_offset);
-            if (it == stream->out_of_order_segments.end()) {
-                break;
-            }
-            stream->buffered_data.insert(stream->buffered_data.end(), it->second.begin(), it->second.end());
-            stream->receive_offset += byte_size{it->second.size()};
-            stream->out_of_order_segments.erase(it);
-        }
-        if (stream->final_size_known && stream->receive_offset == stream->final_size) {
-            stream->fin_received = true;
-        }
-    } else {
-        byte_vector data(frame.data.begin() + static_cast<ptrdiff_t>(skip.bytes()), frame.data.end());
-        stream->out_of_order_segments[offset] = move(data);
-        stream->total_received += new_bytes;
-        total_received_ += new_bytes;
-    }
-
+    account_receive_end(*stream, end);
     if (frame.fin) {
         stream->final_size = end;
         stream->final_size_known = true;
-        if (stream->receive_offset == stream->final_size) {
-            stream->fin_received = true;
-        }
     }
 
-    if (stream->fin_received) {
+    if (stream->final_size_known && (stream->discard_receive_ || stream->receive_offset == stream->final_size)) {
+        stream->fin_received = true;
         if (stream->fin_sent || !stream->bidirectional) {
             stream->state = quic_stream_state::closed;
         } else {
@@ -270,8 +271,72 @@ bool quic_connection::read_stream(const uint64_t stream_id, byte_vector& output,
     quic_stream& stream = it->second;
     output.swap(stream.buffered_data);
     stream.buffered_data.clear();
-    fin = stream.fin_received && stream.receive_offset == stream.final_size;
+    fin = !stream.reset_received_ && !stream.fin_delivered_ && stream.fin_received &&
+          stream.receive_offset == stream.final_size;
+    stream.fin_delivered_ = stream.fin_delivered_ || fin;
     return !output.empty() || fin;
+}
+
+bool quic_connection::extend_receive_credit(const uint64_t stream_id, const byte_size consumed,
+                                            quic_frame& connection_credit, quic_frame& stream_credit) noexcept {
+    auto* stream = find_stream(stream_id);
+    if (&connection_credit == &stream_credit || stream == nullptr || consumed.is_zero()) {
+        return false;
+    }
+    const auto read = stream->receive_offset - stream->buffered_data.size();
+    if (consumed > read - stream->receive_consumed_) {
+        return false;
+    }
+    stream->receive_consumed_ += consumed;
+
+    const byte_size ceiling{quic_varint_max};
+    const auto connection_delta = min(consumed, ceiling - max_data_local_);
+    const auto stream_delta = min(consumed, ceiling - stream->max_receive_data);
+    if (connection_delta.is_zero() && stream_delta.is_zero()) {
+        return false;
+    }
+
+    connection_credit = quic_frame{};
+    stream_credit = quic_frame{};
+    if (!connection_delta.is_zero()) {
+        max_data_local_ += connection_delta;
+        connection_credit.type = quic_frame_type::max_data;
+        connection_credit.maximum_data = max_data_local_.bytes();
+    }
+    if (!stream_delta.is_zero()) {
+        stream->max_receive_data += stream_delta;
+        stream_credit.type = quic_frame_type::max_stream_data;
+        stream_credit.stream_id = stream_id;
+        stream_credit.maximum_stream_data = stream->max_receive_data.bytes();
+    }
+    return true;
+}
+
+bool quic_connection::set_initial_peer_credit(const quic_transport_parameters& parameters) noexcept {
+    constexpr uint64_t stream_count_limit = quic_varint_max / 4 + 1;
+    if (initial_peer_credit_set_ || !streams_.empty() || parameters.initial_max_data > quic_varint_max ||
+        parameters.initial_max_stream_data_bidi_local > quic_varint_max ||
+        parameters.initial_max_stream_data_bidi_remote > quic_varint_max ||
+        parameters.initial_max_stream_data_uni > quic_varint_max ||
+        parameters.initial_max_streams_bidi > stream_count_limit ||
+        parameters.initial_max_streams_uni > stream_count_limit) {
+        return false;
+    }
+    max_data_remote_ = parameters.initial_max_data;
+    max_stream_data_bidi_local_remote_ = parameters.initial_max_stream_data_bidi_remote;
+    max_stream_data_bidi_remote_remote_ = parameters.initial_max_stream_data_bidi_local;
+    max_stream_data_uni_remote_ = parameters.initial_max_stream_data_uni;
+    max_streams_bidi_remote_ = parameters.initial_max_streams_bidi;
+    max_streams_uni_remote_ = parameters.initial_max_streams_uni;
+    initial_peer_credit_set_ = true;
+    return true;
+}
+
+byte_size quic_connection::initial_send_limit(const bool bidirectional, const bool locally_initiated) const noexcept {
+    if (!bidirectional) {
+        return locally_initiated ? max_stream_data_uni_remote_ : byte_size{};
+    }
+    return locally_initiated ? max_stream_data_bidi_local_remote_ : max_stream_data_bidi_remote_remote_;
 }
 
 bool quic_connection::send_stream(const uint64_t stream_id, const byte_t* data, const size_t len, const bool fin,
@@ -291,12 +356,11 @@ bool quic_connection::send_stream(const uint64_t stream_id, const byte_t* data, 
         error = quic_connection_error::stream_state;
         return false;
     }
-    if (len > byte_size{quic_varint_max - stream.send_offset}.bytes() ||
-        stream.send_offset + len > stream.max_send_data) {
+    if (len > quic_varint_max - stream.send_offset || stream.send_offset + len > stream.max_send_data) {
         error = quic_connection_error::stream_flow_control;
         return false;
     }
-    if (total_sent_ > max_data_remote_ || len > byte_size{max_data_remote_ - total_sent_}.bytes()) {
+    if (total_sent_ > max_data_remote_ || len > max_data_remote_ - total_sent_) {
         error = quic_connection_error::connection_flow_control;
         return false;
     }
@@ -349,17 +413,17 @@ bool quic_connection::receive_max_stream_data(const uint64_t stream_id, const by
 }
 
 bool quic_connection::receive_max_streams(const bool bidirectional, const uint64_t maximum) noexcept {
-    uint64_t& value = bidirectional ? max_streams_bidi_remote_ : max_streams_uni_remote_;
+    byte_size& value = bidirectional ? max_streams_bidi_remote_ : max_streams_uni_remote_;
     if (maximum < value) {
         return false;
     }
-    value = maximum;
+    value = byte_size{maximum};
     return true;
 }
 
 bool quic_connection::receive_reset_stream(const quic_frame& frame, quic_connection_error& error) {
     error = quic_connection_error::none;
-    if (frame.type != quic_frame_type::reset_stream) {
+    if (frame.type != quic_frame_type::reset_stream || frame.final_size.bytes() > quic_varint_max) {
         error = quic_connection_error::frame_error;
         return false;
     }
@@ -367,12 +431,20 @@ bool quic_connection::receive_reset_stream(const quic_frame& frame, quic_connect
     if (stream == nullptr) {
         return false;
     }
-    if (frame.final_size < stream->receive_offset) {
-        error = quic_connection_error::final_size;
+    if (!stream->bidirectional && stream->locally_initiated) {
+        error = quic_connection_error::invalid_stream;
         return false;
     }
+    if (!validate_receive_end(*stream, frame.final_size, true, error)) {
+        return false;
+    }
+    account_receive_end(*stream, frame.final_size);
     stream->final_size = frame.final_size;
     stream->final_size_known = true;
+    if (stream->fin_received) {
+        return true;
+    }
+    stream->reset_received_ = true;
     stream->fin_received = true;
     stream->out_of_order_segments.clear();
     stream->state = stream->fin_sent || !stream->bidirectional ? quic_stream_state::closed

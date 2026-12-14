@@ -12,6 +12,7 @@ struct x509_name_access {
 };
 
 namespace {
+    constexpr uint8_t GENERAL_NAME_OTHER_NAME = 0;
     constexpr uint8_t GENERAL_NAME_EMAIL = 1;
     constexpr uint8_t GENERAL_NAME_DNS = 2;
     constexpr uint8_t GENERAL_NAME_DIRECTORY = 4;
@@ -146,7 +147,7 @@ namespace {
     }
 
     bool email_constraint_matches(const string_view address, const string_view constraint) {
-        if (constraint.find('@') != string_view::npos) {
+        if (constraint.contains('@')) {
             const size_t address_at = address.find('@');
             const size_t constraint_at = constraint.find('@');
             if (address_at == string_view::npos || constraint_at == string_view::npos) {
@@ -160,6 +161,70 @@ namespace {
                            .compare_ignore_case(inner::trim_trailing_dot(constraint.substr(constraint_at + 1))) == 0;
         }
         return domain_constraint_matches(host_of_email(address), constraint);
+    }
+
+    // RFC 8398 §6: for SmtpUTF8Mailbox the local part is compared verbatim and the domain part is
+    // compared in its A-label form. This library does not implement IDNA, so any comparison that
+    // would require A-label/U-label mapping is reported as unknown and the caller fails closed.
+    enum class email_match_result : uint8_t {
+        match,
+        mismatch,
+        unknown
+    };
+
+    bool is_ascii_text(const string_view value) {
+        for (const char c: value) {
+            if (static_cast<unsigned char>(c) >= 0x80U) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    email_match_result eai_domain_constraint_matches(const string_view domain_value,
+                                                     const string_view constraint_value) {
+        const string_view domain = inner::trim_trailing_dot(domain_value);
+        const string_view constraint = inner::trim_trailing_dot(constraint_value);
+        if (domain.empty() || constraint.empty()) {
+            return email_match_result::unknown;
+        }
+        if (!is_ascii_text(domain) || !is_ascii_text(constraint)) {
+            // Without IDNA only byte-identical names (after ASCII case folding) are decidable.
+            if (domain.compare_ignore_case(constraint) == 0) {
+                return email_match_result::match;
+            }
+            if (constraint[0] == '.' && domain.size() > constraint.size() &&
+                domain.substr(domain.size() - constraint.size()).compare_ignore_case(constraint) == 0) {
+                return email_match_result::match;
+            }
+            return email_match_result::unknown;
+        }
+        if (constraint[0] == '.') {
+            if (domain.size() <= constraint.size()) {
+                return email_match_result::mismatch;
+            }
+            const string_view tail = domain.substr(domain.size() - constraint.size());
+            return tail.compare_ignore_case(constraint) == 0 ? email_match_result::match : email_match_result::mismatch;
+        }
+        return domain.compare_ignore_case(constraint) == 0 ? email_match_result::match : email_match_result::mismatch;
+    }
+
+    email_match_result eai_email_constraint_matches(const string_view address, const string_view constraint) {
+        const size_t address_at = address.find('@');
+        if (address_at == string_view::npos || address_at == 0 || address_at + 1 >= address.size()) {
+            return email_match_result::unknown;
+        }
+        const size_t constraint_at = constraint.find('@');
+        if (constraint_at != string_view::npos) {
+            if (constraint_at == 0 || constraint_at + 1 >= constraint.size()) {
+                return email_match_result::unknown;
+            }
+            if (address.substr(0, address_at) != constraint.substr(0, constraint_at)) {
+                return email_match_result::mismatch;
+            }
+            return eai_domain_constraint_matches(address.substr(address_at + 1), constraint.substr(constraint_at + 1));
+        }
+        return eai_domain_constraint_matches(address.substr(address_at + 1), constraint);
     }
 
     string_view host_of_uri(const string_view uri) {
@@ -234,9 +299,68 @@ namespace {
         return true;
     }
 
+    // Strictly decodes an otherName entry. Only the SmtpUTF8Mailbox form is semantically used;
+    // every other form is structurally validated and then ignored,
+    // so a malformed otherName can never reach name-constraint matching as an unchecked union member.
+    bool parse_other_name(const asn1_element& other_name, string& mailbox) {
+        der_reader reader(other_name.raw);
+        asn1_element wrapper;
+        if (!reader.next(wrapper) || wrapper.tag_class != asn1_class::context || wrapper.tag_number != 0 ||
+            !wrapper.constructed || !reader.enter(wrapper)) {
+            return false;
+        }
+        // GeneralName.otherName is [0] IMPLICIT OtherName, so the tag replaces the SEQUENCE tag and
+        // its content is { type-id OID, value [0] EXPLICIT ANY } without an inner SEQUENCE.
+        asn1_element type_id;
+        asn1_element value;
+        if (!reader.next(type_id) || type_id.tag != asn1_tag::oid || !reader.next(value) ||
+            value.tag_class != asn1_class::context || value.tag_number != 0 || !value.constructed || !reader.empty() ||
+            !reader.leave() || !reader.empty()) {
+            return false;
+        }
+        if (!inner::view_equals(type_id.value, inner::OID_SMTP_UTF8_MAILBOX, sizeof(inner::OID_SMTP_UTF8_MAILBOX))) {
+            return true;
+        }
+        der_reader value_reader(value.raw);
+        asn1_element value_context;
+        asn1_element text;
+        if (!value_reader.next(value_context) || value_context.tag_class != asn1_class::context ||
+            !value_context.constructed || !value_reader.enter(value_context) || !value_reader.next(text) ||
+            text.tag != asn1_tag::utf8_string || text.value.empty() || !value_reader.empty() || !value_reader.leave() ||
+            !value_reader.empty()) {
+            return false;
+        }
+        string decoded(reinterpret_cast<const char*>(text.value.data()), text.value.size());
+        const size_t address_at = decoded.find('@');
+        if (address_at == string_view::npos || address_at == 0 || address_at + 1 >= decoded.size()) {
+            return false;
+        }
+        for (const char c: decoded) {
+            const auto code = static_cast<unsigned char>(c);
+            if (code < 0x20U || code == 0x7FU) {
+                return false;
+            }
+        }
+        mailbox = move(decoded);
+        return true;
+    }
+
     bool parse_general_name(const asn1_element& name, vector<string>& dns, vector<string>& ips, vector<string>& emails,
-                            vector<string>& uris, vector<byte_vector>& raw_ips) {
-        if (name.tag_class != asn1_class::context || name.constructed) {
+                            vector<string>& uris, vector<byte_vector>& raw_ips, vector<string>& eai_emails) {
+        if (name.tag_class != asn1_class::context) {
+            return true;
+        }
+        if (name.constructed) {
+            if (name.tag_number != GENERAL_NAME_OTHER_NAME) {
+                return true;
+            }
+            string mailbox;
+            if (!parse_other_name(name, mailbox)) {
+                return false;
+            }
+            if (!mailbox.empty()) {
+                eai_emails.push_back(move(mailbox));
+            }
             return true;
         }
         switch (name.tag_number) {
@@ -280,7 +404,7 @@ namespace {
     }
 
     bool parse_subject_alt_name(const_byte_view value, vector<string>& dns, vector<string>& ips, vector<string>& emails,
-                                vector<string>& uris, vector<byte_vector>& raw_ips) {
+                                vector<string>& uris, vector<byte_vector>& raw_ips, vector<string>& eai_emails) {
         der_reader reader(value);
         asn1_element sequence;
         if (!reader.next(sequence) || sequence.tag != asn1_tag::sequence || !reader.enter(sequence)) {
@@ -288,7 +412,7 @@ namespace {
         }
         asn1_element name;
         while (reader.next(name)) {
-            if (!parse_general_name(name, dns, ips, emails, uris, raw_ips)) {
+            if (!parse_general_name(name, dns, ips, emails, uris, raw_ips, eai_emails)) {
                 return false;
             }
         }
@@ -449,6 +573,7 @@ struct x509_cert::impl {
     vector<string> dns;
     vector<string> ips;
     vector<string> emails;
+    vector<string> eai_emails;
     vector<string> uris;
     vector<byte_vector> raw_ips;
     bool is_ca{false};
@@ -547,7 +672,8 @@ bool x509_cert::parse_extension(const asn1_element& extension, x509_cert::impl* 
     }
     if (inner::view_equals(extension_oid.value, inner::OID_SAN, sizeof(inner::OID_SAN))) {
         data->has_san = true;
-        return parse_subject_alt_name(value, data->dns, data->ips, data->emails, data->uris, data->raw_ips);
+        return parse_subject_alt_name(value, data->dns, data->ips, data->emails, data->uris, data->raw_ips,
+                                      data->eai_emails);
     }
     if (inner::view_equals(extension_oid.value, inner::OID_NAME_CONSTRAINTS, sizeof(inner::OID_NAME_CONSTRAINTS))) {
         data->has_name_constraints = true;
@@ -869,6 +995,32 @@ bool x509_cert::permits_certificate(const x509_cert& subordinate) const {
     }
     for (const string& name: leaf.emails) {
         if (!permitted_matches(GENERAL_NAME_EMAIL, name.view())) {
+            return false;
+        }
+    }
+    for (const string& name: leaf.eai_emails) {
+        for (const general_subtree& entry: constraints.excluded_subtrees) {
+            if (entry.type != GENERAL_NAME_EMAIL) {
+                continue;
+            }
+            // An unknown verdict cannot prove that the mailbox is outside the excluded subtree,
+            // therefore it is treated as a violation (fail closed).
+            if (eai_email_constraint_matches(name.view(), entry.text.view()) != email_match_result::mismatch) {
+                return false;
+            }
+        }
+        bool has_permitted = false;
+        bool permitted = false;
+        for (const general_subtree& entry: constraints.permitted_subtrees) {
+            if (entry.type != GENERAL_NAME_EMAIL) {
+                continue;
+            }
+            has_permitted = true;
+            if (eai_email_constraint_matches(name.view(), entry.text.view()) == email_match_result::match) {
+                permitted = true;
+            }
+        }
+        if (has_permitted && !permitted) {
             return false;
         }
     }

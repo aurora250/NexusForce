@@ -38,7 +38,7 @@ public:
     NEFORCE_NODISCARD uint64_t next_sequence() const noexcept;
     NEFORCE_NODISCARD byte_vector seal(tls_content_type inner_type, const_byte_view content);
     NEFORCE_NODISCARD optional<byte_vector> open(const_byte_view datagram, size_t& consumed,
-                                                 tls_content_type& inner_type);
+                                                 tls_content_type& inner_type, uint64_t* record_number = nullptr);
 
     NEFORCE_NODISCARD static byte_vector serialize_ack(const vector<dtls13_record_number>& numbers);
     NEFORCE_NODISCARD static optional<vector<dtls13_record_number>> parse_ack(const_byte_view body);

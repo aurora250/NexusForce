@@ -232,7 +232,11 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/health_check.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/http_filter.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/http_security.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/oidc_filter.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/rate_limiter.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/redis_cache.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/redis_rate_limiter.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/filter/request_validator.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/grpc/grpc.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2/http2_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http2/http2_connection.cpp
@@ -249,11 +253,14 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_recovery.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_tls13.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http3/quic_udp_transport.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_auth.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_cache.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_client.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_client_message.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_client_pool.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_compress.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_constants.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_metrics.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_range.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_router.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/http_server.cpp
@@ -262,6 +269,7 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/multipart_parser.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/proxy/load_balancer.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/proxy/reverse_proxy.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/network/http/proxy/websocket_proxy.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/session_store.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/session_store_redis.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/network/http/websocket/websocket.cpp

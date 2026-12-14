@@ -12,7 +12,7 @@ NEFORCE_BEGIN_HTTP__
 
 namespace {
     constexpr auto h2_read_chunk_size = 16_KB;
-    constexpr int h2_max_wait_slice_ms = 60000;
+    constexpr milliseconds h2_max_wait_slice = 60000;
     constexpr auto h2_max_upgrade_head_size = 16_KB;
 
     bool wait_socket_readable(const socket_base& socket, const int timeout_ms) noexcept {
@@ -80,6 +80,12 @@ namespace {
             default:
                 return "UNKNOWN_ERROR";
         }
+    }
+
+    // RFC 7540 §7: these GOAWAY codes describe a peer that is still able to serve a new connection.
+    bool is_retryable_goaway(const http2_error code) noexcept {
+        return code == http2_error::no_error || code == http2_error::refused_stream ||
+               code == http2_error::enhance_your_calm || code == http2_error::cancel;
     }
 
     http_client_request parse_request_url(const string& url_str) {
@@ -268,18 +274,25 @@ void http2_client::reset_session_state() {
         encoder_ = hpack_encoder(http2_default_header_table_size);
         decoder_ = hpack_decoder(local_settings_.header_table_size());
         send_flow_control_ = http2_flow_control(http2_default_initial_window_size);
-        receive_flow_control_ = http2_flow_control(http2_default_initial_window_size);
     } catch (...) {
         return;
     }
-    exchange_ = exchange_state{};
+    streams_.clear();
+    stream_order_.clear();
+    pending_.clear();
+    pending_head_ = 0;
+    batch_results_.clear();
+    finalized_ = 0;
+    orphan_header_block_.clear();
     pending_input_.clear();
     outbound_.clear();
     remote_settings_ = http2_settings();
-    receive_flow_control_.set_initial_window(local_settings_.initial_window_size());
+    receive_connection_window_ = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
     next_stream_id_ = 1;
     last_used_stream_id_ = 0;
     header_block_stream_ = 0;
+    header_block_end_stream_ = false;
+    streaming_stream_id_ = 0;
     preface_sent_ = false;
     h2c_upgrade_pending_ = false;
     awaiting_peer_settings_ = true;
@@ -288,6 +301,7 @@ void http2_client::reset_session_state() {
     goaway_last_stream_id_ = 0;
     goaway_error_ = http2_error::no_error;
     connection_failed_ = false;
+    fatal_error_ = false;
 }
 
 bool http2_client::connection_matches(const string& host, const ports port, const bool use_tls) const noexcept {
@@ -375,7 +389,8 @@ void http2_client::close() {
         if (connected_ && preface_sent_ && !connection_failed_ && !goaway_received_) {
             try {
                 http2_goaway_frame goaway;
-                goaway.last_stream_id = last_used_stream_id_;
+                // Server push is disabled, so there are no peer-initiated streams to acknowledge.
+                goaway.last_stream_id = 0;
                 goaway.error_code = http2_error::no_error;
                 const byte_vector frame = http2_framer::encode_goaway_frame(goaway);
                 client_.send_all(string_view(reinterpret_cast<const char*>(frame.data()), frame.size()));
@@ -414,6 +429,18 @@ string http2_client::negotiated_alpn() const {
 const http2_settings& http2_client::remote_settings() const noexcept { return remote_settings_; }
 
 uint32_t http2_client::last_stream_id() const noexcept { return last_used_stream_id_; }
+
+uint32_t http2_client::active_stream_count() const noexcept { return static_cast<uint32_t>(streams_.size()); }
+
+bool http2_client::goaway_received() const noexcept { return goaway_received_; }
+
+uint32_t http2_client::goaway_last_stream_id() const noexcept { return goaway_last_stream_id_; }
+
+http2_failure_kind http2_client::last_failure_kind() const noexcept { return last_failure_kind_; }
+
+http2_error http2_client::last_failure_error() const noexcept { return last_failure_error_; }
+
+uint32_t http2_client::last_failure_stream_id() const noexcept { return last_failure_stream_id_; }
 
 byte_size http2_client::remote_frame_size() const noexcept {
     const byte_size size = remote_settings_.max_frame_size();
@@ -470,7 +497,7 @@ void http2_client::write_frame(const byte_vector& frame) {
     if (frame.empty()) {
         return;
     }
-    outbound_.insert(outbound_.end(), frame.begin(), frame.end());
+    outbound_.insert(outbound_.end(), frame);
 }
 
 void http2_client::flush_output() {
@@ -516,12 +543,12 @@ bool http2_client::pump_once(const steady_clock::time_point deadline) {
     if (now >= deadline) {
         return false;
     }
-    auto remaining_ms = time_cast<milliseconds>(deadline - now);
-    if (remaining_ms.count() <= 0) {
+    auto remaining = time_cast<milliseconds>(deadline - now);
+    if (remaining.count() <= 0) {
         return false;
     }
-    remaining_ms = min<milliseconds>(remaining_ms, h2_max_wait_slice_ms);
-    if (!wait_readable_once(static_cast<int>(remaining_ms.count()))) {
+    remaining = min<milliseconds>(remaining, h2_max_wait_slice);
+    if (!wait_readable_once(static_cast<int>(remaining.count()))) {
         return false;
     }
 
@@ -543,10 +570,13 @@ bool http2_client::pump_once(const steady_clock::time_point deadline) {
     return true;
 }
 
-string http2_client::receive_http1_head(const steady_clock::time_point deadline) {
+string http2_client::receive_http1_head(const steady_clock::time_point deadline, response_sink* sink) {
     string head;
     char buffer[2048];
     while (true) {
+        if (sink != nullptr && sink->cancelled_()) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Aborted"));
+        }
         const size_t header_end = head.find("\r\n\r\n");
         if (header_end != string::npos) {
             if (header_end + 4 < head.size()) {
@@ -565,12 +595,15 @@ string http2_client::receive_http1_head(const steady_clock::time_point deadline)
         if (now >= deadline) {
             throw_timeout();
         }
-        auto remaining_ms = time_cast<milliseconds>(deadline - now);
-        if (remaining_ms.count() <= 0) {
+        auto remaining = time_cast<milliseconds>(deadline - now);
+        if (remaining.count() <= 0) {
             throw_timeout();
         }
-        remaining_ms = min<milliseconds>(remaining_ms, h2_max_wait_slice_ms);
-        if (!wait_readable_once(static_cast<int>(remaining_ms.count()))) {
+        remaining = min(remaining, sink != nullptr ? milliseconds{50} : h2_max_wait_slice);
+        if (!wait_readable_once(static_cast<int>(remaining.count()))) {
+            if (sink != nullptr) {
+                continue;
+            }
             throw_timeout();
         }
         const ssize_t received = client_.receive(buffer, sizeof(buffer));
@@ -582,9 +615,41 @@ string http2_client::receive_http1_head(const steady_clock::time_point deadline)
     }
 }
 
+http2_client::stream_state* http2_client::find_stream(const uint32_t stream_id) noexcept {
+    const auto it = streams_.find(stream_id);
+    return it == streams_.end() ? nullptr : it->second.get();
+}
+
+void http2_client::erase_stream(const uint32_t stream_id) {
+    streams_.erase(stream_id);
+    for (size_t i = 0; i < stream_order_.size(); ++i) {
+        if (stream_order_[i] == stream_id) {
+            stream_order_.erase(stream_order_.begin() + static_cast<ptrdiff_t>(i));
+            break;
+        }
+    }
+}
+
+void http2_client::send_window_update(const uint32_t stream_id, const byte_size increment) {
+    if (increment.is_zero()) {
+        return;
+    }
+    http2_window_update_frame frame;
+    frame.stream_id = stream_id;
+    frame.window_size_increment = increment;
+    write_frame(http2_framer::encode_window_update_frame(frame));
+}
+
+void http2_client::send_rst_stream(const uint32_t stream_id, const http2_error code) {
+    http2_rst_stream_frame frame;
+    frame.stream_id = stream_id;
+    frame.error_code = code;
+    write_frame(http2_framer::encode_rst_stream_frame(frame));
+}
+
 void http2_client::handle_frame(const http2_frame_type type, const http2_flag flags, const uint32_t stream_id,
                                 const byte_t* payload, const size_t len) {
-    if (connection_failed_) {
+    if (connection_failed_ || fatal_error_) {
         return;
     }
 
@@ -710,23 +775,24 @@ void http2_client::handle_window_update_frame(const uint32_t stream_id, const by
         if (stream_id == 0) {
             connection_error(http2_error::protocol_error, "connection WINDOW_UPDATE with zero increment");
         }
-        http2_rst_stream_frame rst;
-        rst.stream_id = stream_id;
-        rst.error_code = http2_error::protocol_error;
-        write_frame(http2_framer::encode_rst_stream_frame(rst));
+        send_rst_stream(stream_id, http2_error::protocol_error);
+        fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::protocol_error, false,
+                    "WINDOW_UPDATE with zero increment");
         return;
     }
-    if (stream_id == 0) {
-        if (!send_flow_control_.add_window(0, increment)) {
-            connection_error(http2_error::flow_control_error, "connection window overflow");
+    if (stream_id != 0 && find_stream(stream_id) == nullptr) {
+        if (stream_id > last_used_stream_id_) {
+            connection_error(http2_error::protocol_error, "WINDOW_UPDATE on idle stream");
         }
         return;
     }
     if (!send_flow_control_.add_window(stream_id, increment)) {
-        http2_rst_stream_frame rst;
-        rst.stream_id = stream_id;
-        rst.error_code = http2_error::flow_control_error;
-        write_frame(http2_framer::encode_rst_stream_frame(rst));
+        if (stream_id == 0) {
+            connection_error(http2_error::flow_control_error, "connection window overflow");
+        }
+        send_rst_stream(stream_id, http2_error::flow_control_error);
+        fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::flow_control_error, false,
+                    "stream window overflow");
     }
 }
 
@@ -737,6 +803,24 @@ void http2_client::handle_goaway_frame(const uint32_t /*stream_id*/, const byte_
     goaway_received_ = true;
     goaway_last_stream_id_ = endian::read_be32(payload) & 0x7FFFFFFF;
     goaway_error_ = static_cast<http2_error>(endian::read_be32(payload + 4));
+
+    const bool retryable = is_retryable_goaway(goaway_error_);
+    const http2_failure_kind kind = retryable ? http2_failure_kind::goaway_retryable : http2_failure_kind::goaway_fatal;
+    last_failure_kind_ = kind;
+    last_failure_error_ = goaway_error_;
+    last_failure_stream_id_ = 0;
+
+    // Streams above last_stream_id will never be processed by the peer; those at or below may still finish.
+    vector<uint32_t> aborted;
+    for (const auto& entry: streams_) {
+        if (entry.first > goaway_last_stream_id_) {
+            aborted.push_back(entry.first);
+        }
+    }
+    for (const uint32_t stream_id: aborted) {
+        fail_stream(stream_id, kind, goaway_error_, retryable, "GOAWAY received from peer");
+    }
+    fail_pending_requests(kind, goaway_error_, retryable, "GOAWAY received before the stream was opened");
 }
 
 void http2_client::handle_rst_stream_frame(const uint32_t stream_id, const byte_t* payload, const size_t len) {
@@ -746,10 +830,15 @@ void http2_client::handle_rst_stream_frame(const uint32_t stream_id, const byte_
     if (stream_id == 0) {
         connection_error(http2_error::protocol_error, "RST_STREAM on stream 0");
     }
-    if (exchange_.stream_id == stream_id && !exchange_.end_stream) {
-        exchange_.reset = true;
-        exchange_.reset_error = static_cast<http2_error>(endian::read_be32(payload));
+    const auto code = static_cast<http2_error>(endian::read_be32(payload));
+    if (find_stream(stream_id) == nullptr) {
+        if (stream_id > last_used_stream_id_) {
+            connection_error(http2_error::protocol_error, "RST_STREAM on idle stream");
+        }
+        return;
     }
+    const bool retryable = code == http2_error::refused_stream || code == http2_error::enhance_your_calm;
+    fail_stream(stream_id, http2_failure_kind::stream_reset, code, retryable, "stream reset by peer");
 }
 
 void http2_client::handle_push_promise_frame(const uint32_t /*stream_id*/, const byte_t* /*payload*/,
@@ -771,25 +860,10 @@ void http2_client::handle_headers_frame(const http2_flag flags, const uint32_t s
     if (!http2_framer::parse_headers_payload(flags, payload, len, parsed, parse_error)) {
         connection_error(parse_error, "invalid HEADERS payload");
     }
-    if (stream_id != exchange_.stream_id) {
-        // Decode the block to keep the HPACK dynamic table in sync, then discard it.
-        exchange_.header_block.insert(exchange_.header_block.end(), parsed.header_block.begin(),
-                                      parsed.header_block.end());
-        if ((flags & http2_flag::end_headers) != http2_flag::none) {
-            if (!exchange_.header_block.empty()) {
-                vector<hpack_header_field> discarded;
-                auto decode_error = hpack_error::none;
-                static_cast<void>(decoder_.decode(exchange_.header_block.data(), exchange_.header_block.size(),
-                                                  discarded, decode_error));
-            }
-            exchange_.header_block.clear();
-        } else {
-            header_block_stream_ = stream_id;
-        }
-        return;
-    }
 
-    exchange_.header_block.insert(exchange_.header_block.end(), parsed.header_block.begin(), parsed.header_block.end());
+    stream_state* state = find_stream(stream_id);
+    byte_vector& block = state != nullptr ? state->header_block : orphan_header_block_;
+    block.insert(block.end(), parsed.header_block.begin(), parsed.header_block.end());
     header_block_end_stream_ = (flags & http2_flag::end_stream) != http2_flag::none;
     if ((flags & http2_flag::end_headers) != http2_flag::none) {
         finish_header_block(stream_id, header_block_end_stream_);
@@ -800,7 +874,9 @@ void http2_client::handle_headers_frame(const http2_flag flags, const uint32_t s
 
 void http2_client::handle_continuation_frame(const http2_flag flags, const uint32_t stream_id, const byte_t* payload,
                                              const size_t len) {
-    exchange_.header_block.insert(exchange_.header_block.end(), payload, payload + len);
+    stream_state* state = find_stream(stream_id);
+    byte_vector& block = state != nullptr ? state->header_block : orphan_header_block_;
+    block.insert(block.end(), payload, payload + len);
     if ((flags & http2_flag::end_headers) != http2_flag::none) {
         finish_header_block(stream_id, header_block_end_stream_);
     }
@@ -809,8 +885,14 @@ void http2_client::handle_continuation_frame(const http2_flag flags, const uint3
 void http2_client::finish_header_block(const uint32_t stream_id, const bool end_stream) {
     header_block_stream_ = 0;
     header_block_end_stream_ = false;
+
+    stream_state* state = find_stream(stream_id);
     byte_vector block;
-    block.swap(exchange_.header_block);
+    if (state != nullptr) {
+        block.swap(state->header_block);
+    } else {
+        block.swap(orphan_header_block_);
+    }
 
     vector<hpack_header_field> fields;
     if (!block.empty()) {
@@ -819,41 +901,47 @@ void http2_client::finish_header_block(const uint32_t stream_id, const bool end_
             connection_error(http2_error::compression_error, "HPACK decoding failed");
         }
     }
-    if (stream_id != exchange_.stream_id) {
+    if (state == nullptr) {
+        // Decoded only to keep the connection-wide HPACK dynamic table in sync.
         return;
     }
 
-    if (!exchange_.headers_received) {
-        apply_response_headers(fields);
-        if (exchange_.response.status >= 100 && exchange_.response.status < 200) {
+    if (!state->response_headers_received) {
+        apply_response_headers(*state, fields);
+        if (state->response.status >= 100 && state->response.status < 200) {
             // RFC 9113 §8.1: informational responses precede the final response and never end the stream.
             if (end_stream) {
                 connection_error(http2_error::protocol_error, "informational response ended the stream");
             }
-            exchange_.response.status = 0;
-            exchange_.response.status_message.clear();
-            exchange_.response.headers.clear();
+            state->response.status = 0;
+            state->response.status_message.clear();
+            state->response.headers.clear();
             return;
         }
-        exchange_.headers_received = true;
-        exchange_.response.stream_id = stream_id;
+        state->response_headers_received = true;
+        if (auto* sink = state->sink_) {
+            sink->progress_ = steady_clock::now();
+            if (!sink->on_headers_(state->response)) {
+                cancel_observed_stream(stream_id);
+                return;
+            }
+        }
     } else {
-        apply_response_trailers(fields);
-        exchange_.trailers_received = true;
+        apply_response_trailers(*state, fields);
         if (!end_stream) {
             connection_error(http2_error::protocol_error, "trailing HEADERS without END_STREAM");
         }
     }
     if (end_stream) {
-        exchange_.end_stream = true;
+        complete_stream(stream_id);
     }
 }
 
-void http2_client::apply_response_headers(const vector<hpack_header_field>& fields) {
+void http2_client::apply_response_headers(stream_state& state, const vector<hpack_header_field>& fields) {
     bool status_found = false;
     for (const auto& field: fields) {
         if (field.name == ":status") {
-            if (!parse_status_code(field.value.view(), exchange_.response.status)) {
+            if (!parse_status_code(field.value.view(), state.response.status)) {
                 connection_error(http2_error::protocol_error, "invalid :status value");
             }
             status_found = true;
@@ -862,20 +950,20 @@ void http2_client::apply_response_headers(const vector<hpack_header_field>& fiel
         if (field.name.starts_with(":")) {
             connection_error(http2_error::protocol_error, "unexpected pseudo-header in response");
         }
-        exchange_.response.headers[field.name].push_back(field.value);
+        state.response.headers[field.name].push_back(field.value);
     }
     if (!status_found) {
         connection_error(http2_error::protocol_error, "response HEADERS missing :status");
     }
-    exchange_.response.status_message = http_status_message(static_cast<http_status>(exchange_.response.status));
+    state.response.status_message = http_status_message(static_cast<http_status>(state.response.status));
 }
 
-void http2_client::apply_response_trailers(const vector<hpack_header_field>& fields) {
+void http2_client::apply_response_trailers(stream_state& state, const vector<hpack_header_field>& fields) {
     for (const auto& field: fields) {
         if (field.name.starts_with(":")) {
             connection_error(http2_error::protocol_error, "pseudo-header in response trailers");
         }
-        exchange_.response.trailers[field.name].push_back(field.value);
+        state.response.trailers[field.name].push_back(field.value);
     }
 }
 
@@ -892,52 +980,141 @@ void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stre
     }
 
     // RFC 7540 §6.9.1: the whole payload (including padding) is flow-controlled.
-    const auto flow_length = len > http2_max_window_size ? http2_max_window_size : len;
-    const bool active = exchange_.stream_id == stream_id && exchange_.headers_received && !exchange_.end_stream;
-    if (stream_id == exchange_.stream_id && !exchange_.headers_received) {
-        connection_error(http2_error::protocol_error, "DATA before response HEADERS");
+    const byte_size flow_length = len > http2_max_window_size ? http2_max_window_size : len;
+    const auto flow_bytes = static_cast<int64_t>(flow_length.bytes());
+    if (flow_bytes > receive_connection_window_) {
+        connection_error(http2_error::flow_control_error, "DATA exceeded the connection receive window");
     }
-    if (!flow_length.is_zero()) {
-        if (active) {
-            if (!receive_flow_control_.consume(stream_id, flow_length)) {
-                connection_error(http2_error::flow_control_error, "DATA exceeded the stream receive window");
-            }
-        } else if (!receive_flow_control_.consume(0, flow_length)) {
-            connection_error(http2_error::flow_control_error, "DATA exceeded the connection receive window");
-        }
-        static_cast<void>(receive_flow_control_.add_window(0, flow_length));
-        http2_window_update_frame connection_update;
-        connection_update.stream_id = 0;
-        connection_update.window_size_increment = flow_length;
-        write_frame(http2_framer::encode_window_update_frame(connection_update));
-        if (active) {
-            receive_flow_control_.add_window(stream_id, flow_length);
-            http2_window_update_frame stream_update;
-            stream_update.stream_id = stream_id;
-            stream_update.window_size_increment = flow_length;
-            write_frame(http2_framer::encode_window_update_frame(stream_update));
-        }
-    }
+    receive_connection_window_ -= flow_bytes;
+    send_window_update(0, flow_length);
+    receive_connection_window_ += flow_bytes;
 
-    if (!active) {
+    stream_state* state = find_stream(stream_id);
+    if (state == nullptr) {
         if (stream_id > last_used_stream_id_) {
             connection_error(http2_error::protocol_error, "DATA on an idle stream");
         }
         return;
     }
-
-    exchange_.response.body.append(reinterpret_cast<const char*>(data.data()), data.size());
-    if (exchange_.response.body.size() > config_.max_response_size.bytes()) {
-        http2_rst_stream_frame rst;
-        rst.stream_id = stream_id;
-        rst.error_code = http2_error::cancel;
-        write_frame(http2_framer::encode_rst_stream_frame(rst));
-        flush_output();
-        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 response body exceeds the configured limit"));
+    if (!state->response_headers_received) {
+        connection_error(http2_error::protocol_error, "DATA before response HEADERS");
     }
+    if (flow_bytes > state->receive_window) {
+        send_rst_stream(stream_id, http2_error::flow_control_error);
+        fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::flow_control_error, false,
+                    "stream receive window exceeded");
+        return;
+    }
+    state->receive_window -= flow_bytes;
+    const auto max_body = config_.max_response_size.bytes();
+    if (data.size() > max_body - state->received_body_size_) {
+        send_rst_stream(stream_id, http2_error::cancel);
+        fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::cancel, false,
+                    "HTTP/2 response body exceeds the configured limit");
+        return;
+    }
+    state->received_body_size_ += data.size();
+    if (!data.empty()) {
+        const string_view chunk(reinterpret_cast<const char*>(data.data()), data.size());
+        if (auto* sink = state->sink_) {
+            if (!sink->on_data_(chunk)) {
+                cancel_observed_stream(stream_id);
+                return;
+            }
+            sink->progress_ = steady_clock::now();
+        } else {
+            state->response.body.append(chunk);
+        }
+    }
+    send_window_update(stream_id, flow_length);
+    state->receive_window += flow_bytes;
     if ((flags & http2_flag::end_stream) != http2_flag::none) {
-        exchange_.end_stream = true;
+        complete_stream(stream_id);
     }
+}
+
+void http2_client::cancel_observed_stream(const uint32_t stream_id) {
+    auto* state = find_stream(stream_id);
+    if (state == nullptr) {
+        return;
+    }
+    const size_t result_index = state->result_index;
+    send_rst_stream(stream_id, http2_error::cancel);
+    fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::cancel, false, "Aborted");
+    batch_results_[result_index].stream_completion = http_stream_completion::cancelled;
+}
+
+void http2_client::complete_stream(const uint32_t stream_id) {
+    stream_state* state = find_stream(stream_id);
+    if (state == nullptr) {
+        return;
+    }
+    http2_client_response& result = batch_results_[state->result_index];
+    result = move(state->response);
+    result.ok = true;
+    result.failure = http2_failure_kind::none;
+    result.stream_error = http2_error::no_error;
+    result.retryable = false;
+    result.stream_id = stream_id;
+    ++finalized_;
+    erase_stream(stream_id);
+}
+
+void http2_client::fail_stream(const uint32_t stream_id, const http2_failure_kind kind, const http2_error code,
+                               const bool retryable, const string_view message) {
+    stream_state* state = find_stream(stream_id);
+    if (state == nullptr) {
+        return;
+    }
+    http2_client_response& result = batch_results_[state->result_index];
+    result = state->sink_ == nullptr ? http2_client_response{} : move(state->response);
+    result.stream_id = stream_id;
+    result.ok = false;
+    result.failure = kind;
+    result.stream_error = code;
+    result.retryable = retryable;
+    result.error_message = string(message);
+    last_failure_kind_ = kind;
+    last_failure_error_ = code;
+    last_failure_stream_id_ = stream_id;
+    ++finalized_;
+    erase_stream(stream_id);
+}
+
+void http2_client::fail_pending_requests(const http2_failure_kind kind, const http2_error code, const bool retryable,
+                                         const string_view message) {
+    for (size_t i = pending_head_; i < pending_.size(); ++i) {
+        http2_client_response& result = batch_results_[pending_[i].result_index];
+        result = http2_client_response{};
+        result.ok = false;
+        result.failure = kind;
+        result.stream_error = code;
+        result.retryable = retryable;
+        result.error_message = string(message);
+        ++finalized_;
+    }
+    pending_.clear();
+    pending_head_ = 0;
+}
+
+void http2_client::fail_all_remaining(const http2_failure_kind kind, const http2_error code, const bool retryable,
+                                      const string_view message) {
+    vector<uint32_t> remaining;
+    remaining.reserve(streams_.size());
+    for (const auto& entry: streams_) {
+        remaining.push_back(entry.first);
+    }
+    for (const uint32_t stream_id: remaining) {
+        fail_stream(stream_id, kind, code, retryable, message);
+    }
+    fail_pending_requests(kind, code, retryable, message);
+}
+
+void http2_client::mark_timeout_failures() {
+    fail_all_remaining(http2_failure_kind::timeout, http2_error::no_error, false, "HTTP/2 request timed out");
+    last_failure_kind_ = http2_failure_kind::timeout;
+    last_failure_error_ = http2_error::no_error;
+    last_failure_stream_id_ = 0;
 }
 
 void http2_client::send_headers_block(const uint32_t stream_id, const byte_vector& header_block,
@@ -979,6 +1156,397 @@ void http2_client::send_headers_block(const uint32_t stream_id, const byte_vecto
         }
         offset += chunk;
     }
+}
+
+void http2_client::send_request_headers(stream_state& state, const bool end_stream) {
+    vector<hpack_header_field> fields;
+    fields.push_back({":method", state.request.method.method()});
+    fields.push_back({":scheme", state.scheme});
+    fields.push_back({":path", request_target(state.request)});
+    fields.push_back({":authority", build_authority(state.request, state.scheme)});
+    collect_regular_headers(state.request, fields);
+    if (!state.request.body.empty()) {
+        fields.push_back({"content-length", to_string(state.request.body.size())});
+    }
+    send_headers_block(state.stream_id, encoder_.encode(fields), end_stream);
+    state.headers_sent = true;
+    state.local_end_stream = end_stream;
+    state.send_offset = 0;
+}
+
+bool http2_client::send_stream_data(stream_state& state) {
+    bool wrote = false;
+    for (;;) {
+        if (state.local_end_stream) {
+            return wrote;
+        }
+        const size_t remaining = state.request.body.size() - state.send_offset;
+        if (remaining == 0) {
+            if (!state.end_stream_requested) {
+                return wrote;
+            }
+            http2_data_frame frame;
+            frame.stream_id = state.stream_id;
+            frame.end_stream = true;
+            write_frame(http2_framer::encode_data_frame(frame));
+            state.local_end_stream = true;
+            return true;
+        }
+
+        byte_size available = send_flow_control_.window(state.stream_id);
+        const byte_size connection_available = send_flow_control_.connection_window();
+        if (available > connection_available) {
+            available = connection_available;
+        }
+        if (available.is_zero()) {
+            return wrote;
+        }
+        size_t chunk = min<size_t>(remaining, available.bytes());
+        chunk = min<size_t>(chunk, remote_frame_size().bytes());
+        if (chunk == 0) {
+            return wrote;
+        }
+
+        http2_data_frame frame;
+        frame.stream_id = state.stream_id;
+        frame.data.assign(reinterpret_cast<const byte_t*>(state.request.body.data() + state.send_offset),
+                          reinterpret_cast<const byte_t*>(state.request.body.data() + state.send_offset + chunk));
+        frame.end_stream = state.end_stream_requested && state.send_offset + chunk == state.request.body.size();
+        if (!send_flow_control_.consume(state.stream_id, byte_size{static_cast<uint64_t>(chunk)})) {
+            connection_error(http2_error::flow_control_error, "send flow control underflow");
+        }
+        write_frame(http2_framer::encode_data_frame(frame));
+        state.send_offset += chunk;
+        if (frame.end_stream) {
+            state.local_end_stream = true;
+        }
+        wrote = true;
+    }
+}
+
+void http2_client::send_pending_bodies() {
+    bool progress = true;
+    while (progress) {
+        progress = false;
+        for (size_t index = 0; index < stream_order_.size(); ++index) {
+            stream_state* state = find_stream(stream_order_[index]);
+            if (state == nullptr || state->local_end_stream) {
+                continue;
+            }
+            if (send_stream_data(*state)) {
+                progress = true;
+            }
+        }
+    }
+}
+
+void http2_client::open_pending_streams(response_sink* sink) {
+    if (batch_results_.empty() || goaway_received_) {
+        return;
+    }
+    const auto limit = static_cast<size_t>(remote_settings_.max_concurrent_streams());
+    while (pending_head_ < pending_.size() && streams_.size() < limit) {
+        if (next_stream_id_ == 0 || next_stream_id_ > 0x7FFFFFFFU) {
+            fail_pending_requests(http2_failure_kind::stream_reset, http2_error::no_error, false,
+                                  "HTTP/2 stream identifier space exhausted");
+            return;
+        }
+        pending_request entry = move(pending_[pending_head_]);
+        ++pending_head_;
+
+        auto state = make_unique<stream_state>();
+        state->stream_id = next_stream_id_;
+        next_stream_id_ += 2;
+        state->result_index = entry.result_index;
+        state->sink_ = sink;
+        state->request = move(entry.request);
+        state->scheme = move(entry.scheme);
+        state->receive_window = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+        state->response.stream_id = state->stream_id;
+        state->end_stream_requested = true;
+        last_used_stream_id_ = state->stream_id;
+
+        const uint32_t stream_id = state->stream_id;
+        send_request_headers(*state, state->request.body.empty());
+        stream_order_.push_back(stream_id);
+        streams_[stream_id] = move(state);
+    }
+    if (pending_head_ >= pending_.size()) {
+        pending_.clear();
+        pending_head_ = 0;
+    }
+}
+
+steady_clock::time_point http2_client::stream_deadline(const milliseconds timeout) const noexcept {
+    milliseconds limit = timeout;
+    if (limit <= milliseconds(0)) {
+        limit = config_.receive_timeout > milliseconds(0) ? config_.receive_timeout : milliseconds(5000);
+    }
+    return steady_clock::now() + limit;
+}
+
+http2_client::stream_state* http2_client::require_stream(const uint32_t stream_id) {
+    stream_state* state = find_stream(stream_id);
+    if (state == nullptr) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
+    }
+    return state;
+}
+
+void http2_client::abort_streaming(const uint32_t stream_id) noexcept {
+    if (streaming_stream_id_ == stream_id) {
+        streaming_stream_id_ = 0;
+    }
+    if (find_stream(stream_id) != nullptr) {
+        erase_stream(stream_id);
+    }
+    batch_results_.clear();
+    finalized_ = 0;
+}
+
+void http2_client::flush_stream_body(const uint32_t stream_id, const steady_clock::time_point deadline,
+                                     const bool wait_for_end) {
+    for (;;) {
+        stream_state* state = find_stream(stream_id);
+        if (state == nullptr) {
+            return;
+        }
+        static_cast<void>(send_stream_data(*state));
+        flush_output();
+        state = find_stream(stream_id);
+        if (state == nullptr || finalized_ > 0) {
+            return;
+        }
+        if (wait_for_end ? state->local_end_stream : state->send_offset >= state->request.body.size()) {
+            return;
+        }
+        if (!pump_once(deadline)) {
+            throw_timeout();
+        }
+    }
+}
+
+void http2_client::stream_begin(http2_client_stream& stream, const steady_clock::time_point deadline) {
+    lock<recursive_mutex> lk(mutex_);
+    if (streaming_stream_id_ != 0) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another streaming request"));
+    }
+    const http_client_request& req = stream.request_;
+    if (req.host.empty()) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request host is empty"));
+    }
+    if (!static_cast<bool>(req.port)) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request port is undefined"));
+    }
+    const string scheme = req.scheme.empty() ? string("http") : req.scheme.lowercase();
+    if (scheme != "http" && scheme != "https") {
+        NEFORCE_THROW_EXCEPTION(http_exception("Unsupported scheme for HTTP/2: " + scheme));
+    }
+    const bool use_tls = scheme == "https";
+    if (!use_tls && !config_.h2c_upgrade) {
+        NEFORCE_THROW_EXCEPTION(
+                http_exception("HTTP/2 cleartext prior knowledge is not supported; NexusForce servers only accept "
+                               "the HTTP/1.1 Upgrade: h2c handshake"));
+    }
+    if (!req.body.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("HTTP/2 streaming request body must be sent with send_data()"));
+    }
+    if (!use_tls && !connection_matches(req.host, req.port, false)) {
+        NEFORCE_THROW_EXCEPTION(
+                http_exception("HTTP/2 streaming requires TLS or an already established h2c connection; "
+                               "the HTTP/1.1 upgrade handshake cannot carry a streamed request body"));
+    }
+
+    try {
+        if (!connection_matches(req.host, req.port, use_tls)) {
+            close();
+            open_transport(req.host, req.port, true);
+        }
+        batch_results_.assign(1, http2_client_response{});
+        batch_results_[0].ok = false;
+        finalized_ = 0;
+        pending_.clear();
+        pending_head_ = 0;
+        while (awaiting_peer_settings_) {
+            if (!pump_once(deadline)) {
+                throw_timeout();
+            }
+        }
+        if (next_stream_id_ == 0 || next_stream_id_ > 0x7FFFFFFFU) {
+            NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 stream identifier space exhausted"));
+        }
+
+        auto state = make_unique<stream_state>();
+        state->stream_id = next_stream_id_;
+        next_stream_id_ += 2;
+        state->result_index = 0;
+        state->request = req;
+        state->request.body.clear();
+        state->scheme = scheme;
+        state->receive_window = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+        state->response.stream_id = state->stream_id;
+        state->end_stream_requested = false;
+        last_used_stream_id_ = state->stream_id;
+
+        const uint32_t stream_id = state->stream_id;
+        send_request_headers(*state, false);
+        streams_[stream_id] = move(state);
+        stream_order_.push_back(stream_id);
+        streaming_stream_id_ = stream_id;
+        stream.stream_id_ = stream_id;
+        stream.started_ = true;
+        flush_output();
+    } catch (...) {
+        connection_failed_ = true;
+        try {
+            close();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        throw;
+    }
+}
+
+void http2_client::stream_write(http2_client_stream& stream, const string_view data,
+                                const steady_clock::time_point deadline) {
+    lock<recursive_mutex> lk(mutex_);
+    if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
+    }
+    stream_state* state = require_stream(stream.stream_id_);
+    if (state->end_stream_requested || state->local_end_stream) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request has already ended"));
+    }
+    if (!data.empty()) {
+        state->request.body.append(data);
+    }
+    try {
+        flush_stream_body(stream.stream_id_, deadline, false);
+    } catch (...) {
+        connection_failed_ = true;
+        try {
+            close();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        throw;
+    }
+    if (finalized_ > 0) {
+        const http2_error goaway_code = goaway_received_ ? goaway_error_ : http2_error::no_error;
+        if (!batch_results_[0].ok) {
+            http2_client_response result = move(batch_results_[0]);
+            batch_results_.clear();
+            finalized_ = 0;
+            streaming_stream_id_ = 0;
+            raise_failure(result, goaway_code);
+        }
+        // The peer completed the response early; the caller may read it now.
+        stream.ended_ = true;
+    }
+}
+
+void http2_client::stream_end(http2_client_stream& stream, const steady_clock::time_point deadline) {
+    lock<recursive_mutex> lk(mutex_);
+    if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
+    }
+    stream_state* state = find_stream(stream.stream_id_);
+    if (state == nullptr) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
+    }
+    if (!state->end_stream_requested) {
+        state->end_stream_requested = true;
+        try {
+            flush_stream_body(stream.stream_id_, deadline, true);
+        } catch (...) {
+            connection_failed_ = true;
+            try {
+                close();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // ignore
+            }
+            throw;
+        }
+    }
+    if (finalized_ > 0 && !batch_results_[0].ok) {
+        const http2_error goaway_code = goaway_received_ ? goaway_error_ : http2_error::no_error;
+        http2_client_response result = move(batch_results_[0]);
+        batch_results_.clear();
+        finalized_ = 0;
+        streaming_stream_id_ = 0;
+        raise_failure(result, goaway_code);
+    }
+    stream.ended_ = true;
+}
+
+http2_client_response http2_client::stream_read(http2_client_stream& stream, const steady_clock::time_point deadline) {
+    lock<recursive_mutex> lk(mutex_);
+    if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
+    }
+    while (finalized_ == 0) {
+        bool progressed = false;
+        try {
+            progressed = pump_once(deadline);
+        } catch (const http_exception& e) {
+            // The transport dropped while streaming; surface it through the same failure classification.
+            const uint32_t stream_id = streaming_stream_id_;
+            http2_client_response transport_result;
+            transport_result.ok = false;
+            transport_result.failure =
+                    last_failure_kind_ != http2_failure_kind::none ? last_failure_kind_ : http2_failure_kind::transport;
+            transport_result.error_message = e.what();
+            transport_result.stream_id = stream_id;
+            abort_streaming(stream_id);
+            raise_failure(transport_result, http2_error::no_error);
+        }
+        if (!progressed) {
+            const uint32_t stream_id = streaming_stream_id_;
+            const http2_error goaway_code = goaway_received_ ? goaway_error_ : http2_error::no_error;
+            http2_client_response timeout_result;
+            timeout_result.ok = false;
+            timeout_result.failure = http2_failure_kind::timeout;
+            timeout_result.error_message = "HTTP/2 request timed out";
+            timeout_result.stream_id = stream_id;
+            abort_streaming(stream_id);
+            raise_failure(timeout_result, goaway_code);
+        }
+    }
+
+    const http2_error goaway_code = goaway_received_ ? goaway_error_ : http2_error::no_error;
+    http2_client_response result = move(batch_results_[0]);
+    batch_results_.clear();
+    finalized_ = 0;
+    streaming_stream_id_ = 0;
+    if (!result.ok) {
+        raise_failure(result, goaway_code);
+    }
+    stream.finished_ = true;
+    stream.response_ = move(result);
+    return stream.response_;
+}
+
+void http2_client::stream_reset(http2_client_stream& stream, const http2_error code) {
+    lock<recursive_mutex> lk(mutex_);
+    if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
+        stream.finished_ = true;
+        return;
+    }
+    const uint32_t stream_id = stream.stream_id_;
+    try {
+        if (client_.is_connected() && preface_sent_) {
+            send_rst_stream(stream_id, code);
+            flush_output();
+        }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+    abort_streaming(stream_id);
+    stream.finished_ = true;
 }
 
 string http2_client::build_authority(const http_client_request& req, const string& scheme) const {
@@ -1036,60 +1604,7 @@ void http2_client::collect_regular_headers(const http_client_request& req, vecto
     }
 }
 
-void http2_client::send_request(const http_client_request& req, const string& scheme, const uint32_t stream_id) {
-    vector<hpack_header_field> fields;
-    fields.push_back({":method", req.method.method()});
-    fields.push_back({":scheme", scheme});
-    fields.push_back({":path", request_target(req)});
-    fields.push_back({":authority", build_authority(req, scheme)});
-    collect_regular_headers(req, fields);
-    if (!req.body.empty()) {
-        fields.push_back({"content-length", to_string(req.body.size())});
-    }
-    send_headers_block(stream_id, encoder_.encode(fields), req.body.empty());
-}
-
-void http2_client::send_request_body(const uint32_t stream_id, const string& body,
-                                     const steady_clock::time_point deadline) {
-    const size_t total = body.size();
-    size_t offset = 0;
-    while (offset < total) {
-        size_t available = send_flow_control_.window(stream_id).bytes();
-        const size_t connection_available = send_flow_control_.connection_window().bytes();
-        available = min(available, connection_available);
-        if (available == 0) {
-            if (!pump_once(deadline)) {
-                throw_timeout();
-            }
-            if (exchange_.reset) {
-                throw_stream_reset();
-            }
-            if (goaway_received_ && stream_id > goaway_last_stream_id_) {
-                throw_goaway();
-            }
-            continue;
-        }
-        size_t chunk = total - offset;
-        chunk = min(chunk, available);
-        const uint32_t max_frame = remote_frame_size().bytes();
-        chunk = min<size_t>(chunk, max_frame);
-
-        http2_data_frame frame;
-        frame.stream_id = stream_id;
-        frame.data.assign(reinterpret_cast<const byte_t*>(body.data() + offset),
-                          reinterpret_cast<const byte_t*>(body.data() + offset + chunk));
-        frame.end_stream = offset + chunk == total;
-        if (!send_flow_control_.consume(stream_id, byte_size(chunk))) {
-            NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 send flow control underflow"));
-        }
-        write_frame(http2_framer::encode_data_frame(frame));
-        flush_output();
-        offset += chunk;
-    }
-}
-
-void http2_client::send_h2c_upgrade_request(const http_client_request& req, const string& scheme,
-                                            const steady_clock::time_point deadline) {
+void http2_client::send_h2c_upgrade_head(const http_client_request& req, const string& scheme) {
     vector<hpack_header_field> regular;
     collect_regular_headers(req, regular);
 
@@ -1138,8 +1653,13 @@ void http2_client::send_h2c_upgrade_request(const http_client_request& req, cons
         bytes.push_back(static_cast<byte_t>(body_data[i]));
     }
     send_bytes(bytes);
+}
 
-    const string response_head = receive_http1_head(deadline);
+void http2_client::begin_h2c_upgrade(const http_client_request& req, const string& scheme,
+                                     const steady_clock::time_point deadline, response_sink* sink) {
+    send_h2c_upgrade_head(req, scheme);
+
+    const string response_head = receive_http1_head(deadline, sink);
     const size_t line_end = response_head.find("\r\n");
     if (line_end == string::npos) {
         connection_failed_ = true;
@@ -1160,104 +1680,169 @@ void http2_client::send_h2c_upgrade_request(const http_client_request& req, cons
 
     // The client connection preface is sent immediately after the 101 response (RFC 7540 §3.2).
     send_connection_preface();
-}
 
-void http2_client::wait_for_peer_settings(const steady_clock::time_point deadline) {
-    while (awaiting_peer_settings_) {
-        if (exchange_.reset) {
-            throw_stream_reset();
-        }
-        if (goaway_received_ && exchange_.stream_id > goaway_last_stream_id_) {
-            throw_goaway();
-        }
-        if (!pump_once(deadline)) {
-            throw_timeout();
-        }
-    }
-}
-
-void http2_client::wait_for_exchange(const uint32_t stream_id, const steady_clock::time_point deadline) {
-    while (!exchange_.end_stream) {
-        if (exchange_.reset) {
-            throw_stream_reset();
-        }
-        if (goaway_received_ && stream_id > goaway_last_stream_id_) {
-            throw_goaway();
-        }
-        if (!pump_once(deadline)) {
-            throw_timeout();
-        }
-    }
-    if (exchange_.reset) {
-        throw_stream_reset();
-    }
-    if (goaway_received_ && stream_id > goaway_last_stream_id_) {
-        throw_goaway();
-    }
-    if (!exchange_.headers_received) {
-        connection_error(http2_error::protocol_error, "response ended without HEADERS");
-    }
-}
-
-http2_client_response http2_client::framed_exchange(const http_client_request& req, const string& scheme,
-                                                    const steady_clock::time_point deadline) {
-    wait_for_peer_settings(deadline);
-
-    if (next_stream_id_ == 0 || next_stream_id_ > 0x7FFFFFFFU) {
-        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 stream identifier space exhausted"));
-    }
-    const uint32_t stream_id = next_stream_id_;
-    exchange_ = exchange_state{};
-    exchange_.stream_id = stream_id;
-    exchange_.response.stream_id = stream_id;
-    last_used_stream_id_ = stream_id;
-    next_stream_id_ += 2;
-
-    send_request(req, scheme, stream_id);
-    if (!req.body.empty()) {
-        send_request_body(stream_id, req.body, deadline);
-    }
-    // A body-less request has nothing else to push the buffered HEADERS frame out.
-    flush_output();
-    wait_for_exchange(stream_id, deadline);
-
-    http2_client_response response = move(exchange_.response);
-    exchange_ = exchange_state{};
-    return response;
-}
-
-http2_client_response http2_client::upgraded_exchange(const http_client_request& req, const string& scheme,
-                                                      const steady_clock::time_point deadline) {
     // RFC 7540 §3.2: the HTTP/1.1 request that triggered the upgrade becomes stream 1.
-    constexpr uint32_t stream_id = 1;
-    exchange_ = exchange_state{};
-    exchange_.stream_id = stream_id;
-    exchange_.response.stream_id = stream_id;
-    last_used_stream_id_ = stream_id;
+    auto state = make_unique<stream_state>();
+    state->stream_id = 1;
+    state->sink_ = sink;
+    state->result_index = 0;
+    state->request = req;
+    state->scheme = scheme;
+    state->send_offset = req.body.size();
+    state->headers_sent = true;
+    state->local_end_stream = true;
+    state->end_stream_requested = true;
+    state->receive_window = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+    state->response.stream_id = 1;
+    last_used_stream_id_ = 1;
     next_stream_id_ = 3;
-
-    send_h2c_upgrade_request(req, scheme, deadline);
-    wait_for_exchange(stream_id, deadline);
-
-    http2_client_response response = move(exchange_.response);
-    exchange_ = exchange_state{};
-    return response;
+    stream_order_.push_back(1);
+    streams_[1] = move(state);
 }
 
-http2_client_response http2_client::request(const http_client_request& req, const milliseconds timeout) {
-    lock<recursive_mutex> lk(mutex_);
+void http2_client::run_batch(const steady_clock::time_point deadline, const milliseconds idle_timeout,
+                             response_sink* sink) {
+    // Never open streams before the peer SETTINGS reveal its concurrency limit and initial window.
+    while (awaiting_peer_settings_) {
+        if (sink != nullptr && sink->cancelled_()) {
+            for (const auto& entry: streams_) {
+                batch_results_[entry.second->result_index].stream_completion = http_stream_completion::cancelled;
+            }
+            fail_all_remaining(http2_failure_kind::stream_reset, http2_error::cancel, false, "Aborted");
+            batch_results_.front().stream_completion = http_stream_completion::cancelled;
+            return;
+        }
+        const auto read_deadline = sink != nullptr ? min(deadline, steady_clock::now() + milliseconds(50)) : deadline;
+        if (!pump_once(read_deadline) && (sink == nullptr || steady_clock::now() >= deadline)) {
+            mark_timeout_failures();
+            connection_failed_ = true;
+            connected_ = false;
+            try {
+                client_.disconnect();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // ignore
+            }
+            return;
+        }
+    }
 
-    if (req.host.empty()) {
-        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request host is empty"));
+    for (;;) {
+        if (sink != nullptr && sink->cancelled_()) {
+            if (!streams_.empty()) {
+                cancel_observed_stream(streams_.begin()->first);
+                flush_output();
+            }
+            fail_pending_requests(http2_failure_kind::stream_reset, http2_error::cancel, false, "Aborted");
+            batch_results_.front().stream_completion = http_stream_completion::cancelled;
+            return;
+        }
+        open_pending_streams(sink);
+        send_pending_bodies();
+        flush_output();
+        if (finalized_ >= batch_results_.size()) {
+            return;
+        }
+
+        const auto expires = sink != nullptr && sink->progress_ != steady_clock::time_point{}
+                                     ? sink->progress_ + idle_timeout
+                                     : deadline;
+        const auto read_deadline = sink != nullptr ? min(expires, steady_clock::now() + milliseconds(50)) : expires;
+        bool made_progress = false;
+        try {
+            made_progress = pump_once(read_deadline);
+        } catch (const http_exception&) {
+            if (goaway_received_ && !fatal_error_) {
+                // The peer announced GOAWAY and then closed; streams at or below last_stream_id keep their result.
+                const bool retryable = is_retryable_goaway(goaway_error_);
+                fail_all_remaining(retryable ? http2_failure_kind::goaway_retryable : http2_failure_kind::goaway_fatal,
+                                   goaway_error_, retryable, "connection closed after GOAWAY");
+                connection_failed_ = true;
+                connected_ = false;
+                try {
+                    client_.disconnect();
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    // ignore
+                }
+                return;
+            }
+            throw;
+        }
+
+        const auto now = steady_clock::now();
+        const auto observed_expiry = sink != nullptr && sink->progress_ != steady_clock::time_point{}
+                                             ? sink->progress_ + idle_timeout
+                                             : deadline;
+        if (finalized_ < batch_results_.size() &&
+            (sink != nullptr ? now >= observed_expiry : !made_progress && now >= expires)) {
+            if (sink != nullptr && !streams_.empty()) {
+                const auto stream_id = streams_.begin()->first;
+                send_rst_stream(stream_id, http2_error::cancel);
+                fail_stream(stream_id, http2_failure_kind::timeout, http2_error::cancel, false,
+                            "HTTP/2 response idle timeout");
+                flush_output();
+                return;
+            }
+            mark_timeout_failures();
+            connection_failed_ = true;
+            connected_ = false;
+            try {
+                client_.disconnect();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // ignore
+            }
+            return;
+        }
     }
-    if (!static_cast<bool>(req.port)) {
-        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request port is undefined"));
+}
+
+vector<http2_client_response> http2_client::request_many(const vector<http_client_request>& requests,
+                                                         const milliseconds timeout) {
+    return request_batch(requests, timeout, nullptr);
+}
+
+vector<http2_client_response> http2_client::request_batch(const vector<http_client_request>& requests,
+                                                          const milliseconds timeout, response_sink* sink) {
+    lock<recursive_mutex> lk(mutex_);
+    if (streaming_stream_id_ != 0) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with a streaming request"));
     }
-    const string scheme = req.scheme.empty() ? string("http") : req.scheme.lowercase();
+    if (requests.empty()) {
+        return {};
+    }
+    if (sink != nullptr && requests.size() != 1) {
+        NEFORCE_THROW_EXCEPTION(value_exception("HTTP/2 response observer requires a single request"));
+    }
+
+    const string scheme = requests[0].scheme.empty() ? string("http") : requests[0].scheme.lowercase();
     if (scheme != "http" && scheme != "https") {
         NEFORCE_THROW_EXCEPTION(http_exception("Unsupported scheme for HTTP/2: " + scheme));
     }
     const bool use_tls = scheme == "https";
+    if (!use_tls && !config_.h2c_upgrade) {
+        NEFORCE_THROW_EXCEPTION(
+                http_exception("HTTP/2 cleartext prior knowledge is not supported; NexusForce servers only accept "
+                               "the HTTP/1.1 Upgrade: h2c handshake"));
+    }
+    for (const auto& req: requests) {
+        if (req.host.empty()) {
+            NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request host is empty"));
+        }
+        if (!static_cast<bool>(req.port)) {
+            NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request port is undefined"));
+        }
+        const string req_scheme = req.scheme.empty() ? string("http") : req.scheme.lowercase();
+        if (req_scheme != scheme || req.host != requests[0].host || !(req.port == requests[0].port)) {
+            NEFORCE_THROW_EXCEPTION(http_exception("request_many requires all requests to share one origin"));
+        }
+    }
+
+    last_failure_kind_ = http2_failure_kind::none;
+    last_failure_error_ = http2_error::no_error;
+    last_failure_stream_id_ = 0;
+
     milliseconds limit = timeout;
     if (limit <= milliseconds(0)) {
         limit = config_.receive_timeout > milliseconds(0) ? config_.receive_timeout : milliseconds(5000);
@@ -1265,30 +1850,157 @@ http2_client_response http2_client::request(const http_client_request& req, cons
     const steady_clock::time_point deadline = steady_clock::now() + limit;
 
     try {
-        if (!connection_matches(req.host, req.port, use_tls)) {
+        if (!connection_matches(requests[0].host, requests[0].port, use_tls)) {
             close();
-            if (!use_tls && !config_.h2c_upgrade) {
-                NEFORCE_THROW_EXCEPTION(http_exception(
-                        "HTTP/2 cleartext prior knowledge is not supported; NexusForce servers only accept "
-                        "the HTTP/1.1 Upgrade: h2c handshake"));
-            }
-            open_transport(req.host, req.port, use_tls);
+            open_transport(requests[0].host, requests[0].port, use_tls);
         }
-        if (!use_tls && h2c_upgrade_pending_) {
-            h2c_upgrade_pending_ = false;
-            return upgraded_exchange(req, scheme, deadline);
-        }
-        return framed_exchange(req, scheme, deadline);
     } catch (...) {
-        // Any failure leaves the HTTP/2 connection state undefined; drop it so the next request reconnects.
         connection_failed_ = true;
         try {
             close();
             // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
+            // ignore
         }
         throw;
     }
+
+    batch_results_.assign(requests.size(), http2_client_response{});
+    for (auto& result: batch_results_) {
+        result.ok = false;
+    }
+    finalized_ = 0;
+    pending_.clear();
+    pending_head_ = 0;
+
+    try {
+        if (sink != nullptr && sink->cancelled_()) {
+            batch_results_.front().error_message = "Aborted";
+            batch_results_.front().stream_completion = http_stream_completion::cancelled;
+            finalized_ = batch_results_.size();
+        } else if (!use_tls && h2c_upgrade_pending_) {
+            h2c_upgrade_pending_ = false;
+            begin_h2c_upgrade(requests[0], scheme, deadline, sink);
+            for (size_t i = 1; i < requests.size(); ++i) {
+                pending_request entry;
+                entry.request = requests[i];
+                entry.scheme = scheme;
+                entry.result_index = i;
+                pending_.push_back(move(entry));
+            }
+        } else {
+            for (size_t i = 0; i < requests.size(); ++i) {
+                pending_request entry;
+                entry.request = requests[i];
+                entry.scheme = scheme;
+                entry.result_index = i;
+                pending_.push_back(move(entry));
+            }
+        }
+        if (finalized_ < batch_results_.size()) {
+            run_batch(deadline, limit, sink);
+        }
+    } catch (...) {
+        connection_failed_ = true;
+        try {
+            close();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        throw;
+    }
+
+    if (sink != nullptr) {
+        auto& result = batch_results_.front();
+        if (result.stream_completion == http_stream_completion::not_streaming) {
+            result.stream_completion =
+                    result.ok ? http_stream_completion::complete
+                              : (result.failure == http2_failure_kind::timeout ? http_stream_completion::timed_out
+                                                                               : http_stream_completion::failed);
+        }
+    }
+    vector<http2_client_response> results = move(batch_results_);
+    batch_results_.clear();
+    pending_.clear();
+    pending_head_ = 0;
+    finalized_ = 0;
+    return results;
+}
+
+http2_client_response http2_client::request(const http_client_request& req, const milliseconds timeout) {
+    lock<recursive_mutex> lk(mutex_);
+
+    vector<http_client_request> requests;
+    requests.push_back(req);
+
+    vector<http2_client_response> results;
+    try {
+        results = request_many(requests, timeout);
+    } catch (...) {
+        try {
+            close();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        throw;
+    }
+    if (results.size() != 1U) {
+        try {
+            close();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 batch result mismatch"));
+    }
+
+    http2_client_response response = move(results[0]);
+    if (response.ok) {
+        return response;
+    }
+
+    const http2_error goaway_code = goaway_received_ ? goaway_error_ : http2_error::no_error;
+    raise_failure(response, goaway_code);
+}
+
+void http2_client::raise_failure(const http2_client_response& response, const http2_error goaway_code) {
+    const http2_failure_kind failure = response.failure;
+    const http2_error stream_error = response.stream_error;
+    const string message = response.error_message;
+    const uint32_t stream_id = response.stream_id;
+    try {
+        close();
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+
+    last_failure_kind_ = failure;
+    last_failure_stream_id_ = stream_id;
+    last_failure_error_ = stream_error;
+
+    if (failure == http2_failure_kind::goaway_retryable || failure == http2_failure_kind::goaway_fatal) {
+        last_failure_error_ = goaway_code;
+        NEFORCE_THROW_EXCEPTION(
+                http_exception(string("HTTP/2 connection closed by GOAWAY: ") + string(http2_error_name(goaway_code))));
+    }
+    if (failure == http2_failure_kind::timeout) {
+        last_failure_error_ = http2_error::no_error;
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request timed out"));
+    }
+    if (failure == http2_failure_kind::stream_reset) {
+        string text = "HTTP/2 stream reset: ";
+        text += string(http2_error_name(stream_error));
+        if (!message.empty()) {
+            text += " (";
+            text += message;
+            text += ")";
+        }
+        NEFORCE_THROW_EXCEPTION(http_exception(text));
+    }
+    NEFORCE_THROW_EXCEPTION(http_exception(message.empty() ? string("HTTP/2 request failed") : message));
 }
 
 http2_client_response http2_client::get(const string& url_str, const flat_unordered_map<string, string>& headers) {
@@ -1314,12 +2026,94 @@ http2_client_response http2_client::post(const string& url_str, const string& bo
     return request(req);
 }
 
+http2_client_stream::http2_client_stream(http2_client& client, http_client_request request) :
+client_(&client),
+request_(move(request)) {
+    if (!request_.body.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("HTTP/2 streaming request body must be sent with send_data()"));
+    }
+}
+
+http2_client_stream::~http2_client_stream() {
+    if (client_ != nullptr && started_ && !finished_) {
+        try {
+            client_->stream_reset(*this, http2_error::cancel);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+    }
+}
+
+void http2_client_stream::start(const milliseconds timeout) {
+    if (client_ == nullptr) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request has no client"));
+    }
+    if (started_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request already started"));
+    }
+    client_->stream_begin(*this, client_->stream_deadline(timeout));
+}
+
+void http2_client_stream::send_data(const string_view data, const milliseconds timeout) {
+    if (!started_ || ended_ || finished_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not writable"));
+    }
+    client_->stream_write(*this, data, client_->stream_deadline(timeout));
+}
+
+void http2_client_stream::end_stream(const milliseconds timeout) {
+    if (!started_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not started"));
+    }
+    if (ended_ || finished_) {
+        return;
+    }
+    client_->stream_end(*this, client_->stream_deadline(timeout));
+}
+
+http2_client_response http2_client_stream::read_response(const milliseconds timeout) {
+    if (!started_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not started"));
+    }
+    if (finished_) {
+        return response_;
+    }
+    if (!ended_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("end_stream() must be called before read_response()"));
+    }
+    response_ = client_->stream_read(*this, client_->stream_deadline(timeout));
+    return response_;
+}
+
+void http2_client_stream::reset(const http2_error code) {
+    if (client_ == nullptr || !started_ || finished_) {
+        finished_ = true;
+        return;
+    }
+    client_->stream_reset(*this, code);
+}
+
+uint32_t http2_client_stream::stream_id() const noexcept { return stream_id_; }
+
+bool http2_client_stream::started() const noexcept { return started_; }
+
+bool http2_client_stream::request_finished() const noexcept { return ended_; }
+
+bool http2_client_stream::response_finished() const noexcept { return finished_; }
+
+const http2_client_response& http2_client_stream::response() const noexcept { return response_; }
+
 void http2_client::connection_error(const http2_error code, const string_view debug_data) {
+    fatal_error_ = true;
     connection_failed_ = true;
+    last_failure_kind_ = http2_failure_kind::protocol_error;
+    last_failure_error_ = code;
+    last_failure_stream_id_ = 0;
     try {
         if (client_.is_connected() && preface_sent_) {
             http2_goaway_frame goaway;
-            goaway.last_stream_id = last_used_stream_id_;
+            goaway.last_stream_id = 0;
             goaway.error_code = code;
             if (!debug_data.empty()) {
                 goaway.debug_data.assign(reinterpret_cast<const byte_t*>(debug_data.data()),
@@ -1338,15 +2132,6 @@ void http2_client::connection_error(const http2_error code, const string_view de
     }
     NEFORCE_THROW_EXCEPTION(http_exception(string("HTTP/2 connection error: ") + http2_error_name(code) + " (" +
                                            string(debug_data) + ")"));
-}
-
-void http2_client::throw_goaway() const {
-    NEFORCE_THROW_EXCEPTION(
-            http_exception(string("HTTP/2 connection closed by GOAWAY: ") + http2_error_name(goaway_error_)));
-}
-
-void http2_client::throw_stream_reset() const {
-    NEFORCE_THROW_EXCEPTION(http_exception(string("HTTP/2 stream reset: ") + http2_error_name(exchange_.reset_error)));
 }
 
 void http2_client::throw_timeout() const { NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 request timed out")); }

@@ -62,6 +62,17 @@ endif()
 
 get_target_property(_nexusforce_interface_definitions NexusForce::NexusForce INTERFACE_COMPILE_DEFINITIONS)
 
+if(NEXUSFORCE_BROTLI_LINKED)
+    foreach(_brotli_target IN ITEMS unofficial::brotli::brotlienc unofficial::brotli::brotlidec)
+        if(NOT TARGET ${_brotli_target})
+            message(FATAL_ERROR "installed NexusForce package did not import ${_brotli_target}")
+        endif()
+    endforeach()
+    if(NOT _nexusforce_interface_definitions MATCHES "NEFORCE_SUPPORT_BROTLI")
+        message(FATAL_ERROR "installed NexusForce package did not forward Brotli support")
+    endif()
+endif()
+
 # ICU is optional, so the package reports the option and whether ICU was actually linked separately.
 # The two must agree with what the target forwards: NEFORCE_SUPPORT_ICU present exactly when the
 # installed library contains the ICU locale backend, absent when it contains the built-in one.
@@ -102,6 +113,8 @@ if(NEXUSFORCE_ICU_LINKED AND NOT NEXUSFORCE_ENABLE_LOCALE)
 endif()
 
 add_executable(install_consumer main.cpp)
+add_executable(install_http_static http_static.cpp)
+target_link_libraries(install_http_static PRIVATE NexusForce::net)
 
 target_link_libraries(install_consumer PRIVATE NexusForce::NexusForce)
 target_compile_definitions(install_consumer PRIVATE NEXUSFORCE_EXPECTED_VERSION="${NEXUSFORCE_VERSION}")
@@ -114,7 +127,11 @@ nexusforce_reflect_scan(
         HEADERS ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-set_target_properties(install_consumer PROPERTIES
+nexusforce_compiler_options(install_http_static)
+nexusforce_sanitizer_options(install_http_static)
+nexusforce_deploy_runtime(install_http_static)
+
+set_target_properties(install_consumer install_http_static PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_BINARY_DIR}/bin/Debug
         RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_BINARY_DIR}/bin/Release
         RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${CMAKE_BINARY_DIR}/bin/RelWithDebInfo

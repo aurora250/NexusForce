@@ -68,6 +68,11 @@ add_nexusforce_example(NexusForceHttpsServerExample network
     https_server.cpp
 )
 
+# ---- HTTP/3 over QUIC + HTTP/1.1/2 dual stack ----
+add_nexusforce_example(NexusForceHttp3ServerExample network
+    http3_server.cpp
+)
+
 # ---- HTTP/2 Server (h2c + h2 ALPN) ----
 add_nexusforce_example(NexusForceHttp2ServerExample network
     http2_server.cpp

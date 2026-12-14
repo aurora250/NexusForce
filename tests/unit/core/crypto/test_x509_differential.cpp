@@ -190,3 +190,14 @@ TEST(X509DifferentialTest, ExtensionsReflectDeclaredPurposeAndNames) {
     ASSERT_TRUE(unknown.has_value());
     EXPECT_TRUE(unknown->has_unknown_critical_extension());
 }
+
+TEST(X509DifferentialTest, RejectsEd25519SignatureAlgorithmParameters) {
+    const optional<x509_cert> valid = veccrypto::load_cert("root_ed25519");
+    ASSERT_TRUE(valid.has_value());
+    EXPECT_TRUE(valid->verify_signature(*valid));
+
+    const optional<x509_cert> mutated = veccrypto::load_cert("root_ed25519_params");
+    ASSERT_TRUE(mutated.has_value());
+    EXPECT_FALSE(mutated->verify_signature(*mutated));
+    EXPECT_FALSE(mutated->is_self_signed());
+}

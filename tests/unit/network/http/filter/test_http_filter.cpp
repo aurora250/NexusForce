@@ -1,4 +1,7 @@
+#include <NeForce/core/file/file.hpp>
+#include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/network/http/filter/http_filter.hpp>
+#include <NeForce/network/http/filter/request_validator.hpp>
 #include <NeForce/network/http/async_filter.hpp>
 #include <NeForce/network/http/http_cache.hpp>
 #include <NeForce/network/http/http_router.hpp>
@@ -76,6 +79,18 @@ namespace {
         void do_filter(http_request&, http_response&) override {}
         NEFORCE_NODISCARD string name() const override { return "duplicate_next_filter"; }
     };
+
+    request_field_schema query_field(const string& name, const request_field_type type) {
+        return request_field_schema{name, request_field_source::query, type};
+    }
+
+    request_field_schema header_field(const string& name, const request_field_type type) {
+        return request_field_schema{name, request_field_source::header, type};
+    }
+
+    request_field_schema body_field(const string& name, const request_field_type type) {
+        return request_field_schema{name, request_field_source::body, type};
+    }
 } // namespace
 
 
@@ -497,4 +512,529 @@ TEST_F(AuthFilterTest, SuccessfulAuthPasses) {
     req.path = "/admin";
     http_response resp;
     EXPECT_TRUE(filter.pre_filter(req, resp));
+}
+
+class RequestValidatorTest : public ::testing::Test {
+protected:
+    void SetUp() override {}
+    void TearDown() override {}
+};
+
+TEST_F(RequestValidatorTest, ValidQueryRequestPasses) {
+    request_validator validator;
+    auto page = query_field("page", request_field_type::integer);
+    page.required = true;
+    page.minimum = 1.0;
+    page.maximum = 100.0;
+    validator.add_field(move(page));
+
+    http_request request;
+    request.query = "page=2";
+    http_response response;
+    EXPECT_TRUE(validator.pre_filter(request, response));
+    EXPECT_TRUE(response.body.empty());
+}
+
+TEST_F(RequestValidatorTest, MissingRequiredFieldReturnsProblemDetails) {
+    request_validator validator;
+    auto term = query_field("q", request_field_type::string);
+    term.required = true;
+    validator.add_field(move(term));
+
+    http_request request;
+    request.path = "/search";
+    http_response response;
+    EXPECT_FALSE(validator.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 400u);
+    EXPECT_EQ(response.header("Content-Type"), "application/problem+json");
+    EXPECT_TRUE(response.body.contains("\"status\":400"));
+    EXPECT_TRUE(response.body.contains("\"instance\":\"/search\""));
+    EXPECT_TRUE(response.body.contains("\"field\":\"query.q\""));
+    EXPECT_TRUE(response.body.contains("\"code\":\"required\""));
+}
+
+TEST_F(RequestValidatorTest, NonIntegerQueryValueIsRejected) {
+    request_validator validator;
+    validator.add_field(query_field("page", request_field_type::integer));
+
+    http_request request;
+    request.query = "page=abc";
+    const auto result = validator.validate(request);
+    EXPECT_FALSE(result.valid);
+    ASSERT_EQ(result.errors.size(), 1u);
+    EXPECT_EQ(result.errors[0].field, "query.page");
+    EXPECT_EQ(result.errors[0].code, "type");
+}
+
+TEST_F(RequestValidatorTest, NumericRangeIsEnforced) {
+    request_validator validator;
+    auto age = query_field("age", request_field_type::integer);
+    age.minimum = 18.0;
+    age.maximum = 65.0;
+    validator.add_field(move(age));
+
+    http_request below;
+    below.query = "age=17";
+    const auto below_result = validator.validate(below);
+    ASSERT_FALSE(below_result.valid);
+    EXPECT_EQ(below_result.errors[0].code, "minimum");
+
+    http_request above;
+    above.query = "age=66";
+    const auto above_result = validator.validate(above);
+    ASSERT_FALSE(above_result.valid);
+    EXPECT_EQ(above_result.errors[0].code, "maximum");
+
+    http_request inside;
+    inside.query = "age=30";
+    EXPECT_TRUE(validator.validate(inside).valid);
+}
+
+TEST_F(RequestValidatorTest, StringLengthBoundsAreEnforced) {
+    request_validator validator;
+    auto name = query_field("name", request_field_type::string);
+    name.min_length = size_t{3};
+    name.max_length = size_t{6};
+    validator.add_field(move(name));
+
+    http_request short_request;
+    short_request.query = "name=ab";
+    EXPECT_EQ(validator.validate(short_request).errors[0].code, "min_length");
+
+    http_request long_request;
+    long_request.query = "name=abcdefg";
+    EXPECT_EQ(validator.validate(long_request).errors[0].code, "max_length");
+
+    http_request ok_request;
+    ok_request.query = "name=abcd";
+    EXPECT_TRUE(validator.validate(ok_request).valid);
+}
+
+TEST_F(RequestValidatorTest, PatternIsMatchedAgainstTheWholeValue) {
+    request_validator validator;
+    auto code = query_field("code", request_field_type::string);
+    code.pattern = "[0-9]{3}";
+    validator.add_field(move(code));
+
+    http_request bad;
+    bad.query = "code=12a";
+    EXPECT_EQ(validator.validate(bad).errors[0].code, "pattern");
+
+    http_request partial;
+    partial.query = "code=1234";
+    EXPECT_FALSE(validator.validate(partial).valid);
+
+    http_request good;
+    good.query = "code=123";
+    EXPECT_TRUE(validator.validate(good).valid);
+}
+
+TEST_F(RequestValidatorTest, EnumRejectsValuesOutsideTheAllowedSet) {
+    request_validator validator;
+    auto sort = query_field("sort", request_field_type::string);
+    sort.enum_values.push_back(string("asc"));
+    sort.enum_values.push_back(string("desc"));
+    validator.add_field(move(sort));
+
+    http_request ok;
+    ok.query = "sort=asc";
+    EXPECT_TRUE(validator.validate(ok).valid);
+
+    http_request bad;
+    bad.query = "sort=sideways";
+    const auto result = validator.validate(bad);
+    ASSERT_FALSE(result.valid);
+    EXPECT_EQ(result.errors[0].code, "enum");
+}
+
+TEST_F(RequestValidatorTest, DefaultValueIsWrittenBackToQueryParameters) {
+    request_validator validator;
+    auto limit = query_field("limit", request_field_type::integer);
+    limit.default_value = "20";
+    validator.add_field(move(limit));
+
+    http_request request;
+    http_response response;
+    EXPECT_TRUE(validator.pre_filter(request, response));
+    EXPECT_EQ(request.parameters["limit"], "20");
+
+    auto result = validator.validate(request);
+    ASSERT_TRUE(result.valid);
+    EXPECT_EQ(result.values["limit"], "20");
+}
+
+TEST_F(RequestValidatorTest, DefaultDoesNotOverrideProvidedValue) {
+    request_validator validator;
+    auto limit = query_field("limit", request_field_type::integer);
+    limit.default_value = "20";
+    validator.add_field(move(limit));
+
+    http_request request;
+    request.query = "limit=5";
+    http_response response;
+    EXPECT_TRUE(validator.pre_filter(request, response));
+    EXPECT_EQ(request.parameters["limit"], "5");
+}
+
+TEST_F(RequestValidatorTest, HeaderFieldNamesAreCaseInsensitive) {
+    request_validator validator;
+    auto trace = header_field("X-Trace-Id", request_field_type::string);
+    trace.required = true;
+    trace.min_length = size_t{4};
+    validator.add_field(move(trace));
+
+    http_request ok;
+    ok.set_header("x-trace-id", "abcd");
+    EXPECT_TRUE(validator.validate(ok).valid);
+
+    http_request missing;
+    const auto result = validator.validate(missing);
+    ASSERT_FALSE(result.valid);
+    EXPECT_EQ(result.errors[0].field, "header.X-Trace-Id");
+    EXPECT_EQ(result.errors[0].code, "required");
+}
+
+TEST_F(RequestValidatorTest, BodyJsonFieldsAreTypeChecked) {
+    request_validator validator;
+    auto name = body_field("name", request_field_type::string);
+    name.required = true;
+    name.min_length = size_t{3};
+    validator.add_field(move(name));
+    auto age = body_field("age", request_field_type::integer);
+    age.required = true;
+    age.minimum = 18.0;
+    validator.add_field(move(age));
+
+    http_request ok;
+    ok.body = "{\"name\":\"alice\",\"age\":30}";
+    auto ok_result = validator.validate(ok);
+    ASSERT_TRUE(ok_result.valid);
+    EXPECT_EQ(ok_result.values["name"], "alice");
+    EXPECT_EQ(ok_result.values["age"], "30");
+
+    http_request wrong_type;
+    wrong_type.body = "{\"name\":\"alice\",\"age\":\"30\"}";
+    const auto type_result = validator.validate(wrong_type);
+    ASSERT_FALSE(type_result.valid);
+    ASSERT_EQ(type_result.errors.size(), 1u);
+    EXPECT_EQ(type_result.errors[0].field, "body.age");
+    EXPECT_EQ(type_result.errors[0].code, "type");
+
+    http_request fractional;
+    fractional.body = "{\"name\":\"alice\",\"age\":30.5}";
+    EXPECT_EQ(validator.validate(fractional).errors[0].code, "type");
+}
+
+TEST_F(RequestValidatorTest, InvalidJsonBodyReturnsInvalidJsonError) {
+    request_validator validator;
+    auto name = body_field("name", request_field_type::string);
+    name.required = true;
+    validator.add_field(move(name));
+
+    http_request request;
+    request.body = "{not json}";
+    request.path = "/users";
+    http_response response;
+    EXPECT_FALSE(validator.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 400u);
+    EXPECT_TRUE(response.body.contains("\"code\":\"invalid_json\""));
+    EXPECT_TRUE(response.body.contains("\"field\":\"body\""));
+}
+
+TEST_F(RequestValidatorTest, NonObjectJsonBodyIsRejected) {
+    request_validator validator;
+    auto name = body_field("name", request_field_type::string);
+    validator.add_field(move(name));
+
+    http_request request;
+    request.body = "[1,2]";
+    const auto result = validator.validate(request);
+    ASSERT_FALSE(result.valid);
+    ASSERT_EQ(result.errors.size(), 1u);
+    EXPECT_EQ(result.errors[0].field, "body");
+    EXPECT_EQ(result.errors[0].code, "type");
+}
+
+TEST_F(RequestValidatorTest, MissingRequiredBodyFieldFails) {
+    request_validator validator;
+    auto name = body_field("name", request_field_type::string);
+    name.required = true;
+    validator.add_field(move(name));
+
+    http_request request;
+    request.body = "{}";
+    const auto result = validator.validate(request);
+    ASSERT_FALSE(result.valid);
+    ASSERT_EQ(result.errors.size(), 1u);
+    EXPECT_EQ(result.errors[0].field, "body.name");
+    EXPECT_EQ(result.errors[0].code, "required");
+}
+
+TEST_F(RequestValidatorTest, BooleanAndNumberCoercion) {
+    request_validator validator;
+    auto flag = query_field("flag", request_field_type::boolean);
+    auto price = body_field("price", request_field_type::number);
+    price.minimum = 0.0;
+    validator.add_field(move(flag));
+    validator.add_field(move(price));
+
+    http_request ok;
+    ok.query = "flag=true";
+    ok.body = "{\"price\":12.5}";
+    auto ok_result = validator.validate(ok);
+    ASSERT_TRUE(ok_result.valid);
+    EXPECT_EQ(ok_result.values["flag"], "true");
+    EXPECT_EQ(ok_result.values["price"], "12.5");
+
+    http_request bad_flag;
+    bad_flag.query = "flag=1";
+    EXPECT_EQ(validator.validate(bad_flag).errors[0].code, "type");
+
+    http_request negative;
+    negative.body = "{\"price\":-1}";
+    EXPECT_EQ(validator.validate(negative).errors[0].code, "minimum");
+}
+
+TEST_F(RequestValidatorTest, MultipleFailuresAreReportedInSchemaOrder) {
+    request_validator validator;
+    validator.add_field(query_field("page", request_field_type::integer));
+    auto key = header_field("X-Key", request_field_type::string);
+    key.required = true;
+    validator.add_field(move(key));
+
+    http_request request;
+    request.query = "page=abc";
+    const auto result = validator.validate(request);
+    ASSERT_FALSE(result.valid);
+    ASSERT_EQ(result.errors.size(), 2u);
+    EXPECT_EQ(result.errors[0].field, "query.page");
+    EXPECT_EQ(result.errors[0].code, "type");
+    EXPECT_EQ(result.errors[1].field, "header.X-Key");
+    EXPECT_EQ(result.errors[1].code, "required");
+}
+
+TEST_F(RequestValidatorTest, RejectsInvalidFieldDefinitions) {
+    request_validator validator;
+    EXPECT_THROW(validator.add_field(request_field_schema{"", request_field_source::query}), http_exception);
+
+    auto bad_pattern = query_field("q", request_field_type::string);
+    bad_pattern.pattern = "[invalid";
+    EXPECT_THROW(validator.add_field(move(bad_pattern)), http_exception);
+}
+
+TEST_F(RequestValidatorTest, FailedSchemaReplacementKeepsPreviousRules) {
+    request_validator validator;
+    validator.add_field(query_field("keep", request_field_type::string));
+
+    vector<request_field_schema> schema;
+    schema.push_back(query_field("", request_field_type::string));
+    EXPECT_THROW(validator.set_schema(move(schema)), http_exception);
+
+    ASSERT_EQ(validator.schema().size(), 1u);
+    EXPECT_EQ(validator.schema()[0].name, "keep");
+}
+
+TEST_F(RequestValidatorTest, ValidRequestDoesNotModifyResponse) {
+    request_validator validator;
+    validator.add_field(query_field("page", request_field_type::integer));
+
+    http_request request;
+    request.query = "page=1";
+    http_response response;
+    response.status = http_status::ok;
+    response.body = "handled";
+
+    EXPECT_TRUE(validator.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(response.body, "handled");
+}
+
+TEST_F(RequestValidatorTest, CustomProblemMembersAreUsed) {
+    request_validator validator;
+    auto term = query_field("q", request_field_type::string);
+    term.required = true;
+    validator.add_field(move(term));
+    validator.problem_type = "https://example.com/probs/validation";
+    validator.problem_detail = "invalid query";
+    validator.extensions["request_id"] = "abc";
+
+    http_request request;
+    request.path = "/api";
+    http_response response;
+    EXPECT_FALSE(validator.pre_filter(request, response));
+    EXPECT_TRUE(response.body.contains("\"type\":\"https://example.com/probs/validation\""));
+    EXPECT_TRUE(response.body.contains("\"detail\":\"invalid query\""));
+    EXPECT_TRUE(response.body.contains("\"request_id\":\"abc\""));
+}
+
+TEST_F(RequestValidatorTest, ChainShortCircuitsOnValidationFailure) {
+    http_router router;
+    auto validator = make_unique<request_validator>();
+    validator->add_field(query_field("page", request_field_type::integer));
+    router.use(move(validator));
+    router.get("/api", [](http_request&, http_response& res) { res.body = "ok"; });
+
+    auto request = make_request(http_method::GET(), "/api", "page=abc");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 400u);
+    EXPECT_EQ(response.header("Content-Type"), "application/problem+json");
+}
+
+class StaticFileFilterPrecompressedTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        root_ = path::temp_directory_path() / path("nexusforce_static_precompressed_test");
+        if (root_.exists()) {
+            filesystem::remove_all(root_);
+        }
+        filesystem::create_directories(root_);
+        filesystem::create_and_write(root_ / path("app.js"), string("original-body"));
+        filesystem::create_and_write(root_ / path("app.js.br"), string("brotli-body"));
+        filesystem::create_and_write(root_ / path("app.js.gz"), string("gzip-body"));
+        filesystem::create_and_write(root_ / path("plain.css"), string("css-body"));
+        filesystem::create_and_write(root_ / path("br-only.js"), string("original-br-only"));
+        filesystem::create_and_write(root_ / path("br-only.js.br"), string("brotli-only"));
+    }
+
+    void TearDown() override {
+        if (root_.exists()) {
+            filesystem::remove_all(root_);
+        }
+    }
+
+    static http_request make_file_request(const string& file_path) {
+        http_request request;
+        request.method = http_method::GET();
+        request.path = file_path;
+        return request;
+    }
+
+    path root_;
+};
+
+TEST_F(StaticFileFilterPrecompressedTest, BrotliSidecarPreferredOverGzip) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "gzip, br");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("Content-Encoding"), "br");
+    EXPECT_EQ(response.body, "brotli-body");
+    EXPECT_EQ(response.header("Content-Length"), to_string(response.body.size()));
+    EXPECT_EQ(response.header("Content-Type"), "application/javascript");
+    EXPECT_EQ(response.header("Vary"), "Accept-Encoding");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, GzipSidecarUsedWhenBrotliNotAccepted) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "gzip");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("Content-Encoding"), "gzip");
+    EXPECT_EQ(response.body, "gzip-body");
+    EXPECT_EQ(response.header("Content-Length"), to_string(response.body.size()));
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, HigherGzipQualityWins) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "br;q=0.2, gzip;q=0.9");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("Content-Encoding"), "gzip");
+    EXPECT_EQ(response.body, "gzip-body");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, StarAcceptsBrotliSidecar) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "*");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("Content-Encoding"), "br");
+    EXPECT_EQ(response.body, "brotli-body");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, IdentityFallbackStillVaries) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "identity");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_TRUE(response.header("Content-Encoding").empty());
+    EXPECT_EQ(response.body, "original-body");
+    EXPECT_EQ(response.header("Vary"), "Accept-Encoding");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, MissingRequestedSidecarFallsBackToIdentity) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/br-only.js");
+    request.set_header("Accept-Encoding", "gzip");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_TRUE(response.header("Content-Encoding").empty());
+    EXPECT_EQ(response.body, "original-br-only");
+    EXPECT_EQ(response.header("Vary"), "Accept-Encoding");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, NoSidecarDoesNotSetVary) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/plain.css");
+    request.set_header("Accept-Encoding", "br, gzip");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_TRUE(response.header("Content-Encoding").empty());
+    EXPECT_EQ(response.body, "css-body");
+    EXPECT_EQ(response.header("Vary"), "");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, RangeRequestUsesIdentityRepresentation) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "br");
+    request.set_header("Range", "bytes=0-3");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_TRUE(response.header("Content-Encoding").empty());
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 206u);
+    EXPECT_EQ(response.body, "orig");
+    EXPECT_EQ(response.header("Content-Range"), "bytes 0-3/13");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, HeadRequestSelectsSidecarHeaders) {
+    static_file_filter filter(root_.to_string());
+    auto request = make_file_request("/app.js");
+    request.method = http_method::HEAD();
+    request.set_header("Accept-Encoding", "br");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("Content-Encoding"), "br");
+    EXPECT_EQ(response.header("Content-Length"), to_string(response.body.size()));
+    EXPECT_EQ(response.body, "brotli-body");
+}
+
+TEST_F(StaticFileFilterPrecompressedTest, CanDisablePrecompressedSidecars) {
+    static_file_filter filter(root_.to_string());
+    EXPECT_TRUE(filter.is_precompressed_enabled());
+    filter.set_enable_precompressed(false);
+    EXPECT_FALSE(filter.is_precompressed_enabled());
+
+    auto request = make_file_request("/app.js");
+    request.set_header("Accept-Encoding", "br, gzip");
+
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_TRUE(response.header("Content-Encoding").empty());
+    EXPECT_EQ(response.body, "original-body");
+    EXPECT_EQ(response.header("Vary"), "");
 }

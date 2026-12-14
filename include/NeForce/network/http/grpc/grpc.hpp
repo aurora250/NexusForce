@@ -8,6 +8,7 @@
 
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
+#include "NeForce/network/http/http2/http2_client.hpp"
 #include "NeForce/network/http/http_server_message.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -611,6 +612,119 @@ private:
     message_handler handler_;
 };
 
+
+/**
+ * @class grpc_client_stream_session
+ * @brief gRPC 客户端流式服务端会话
+ *
+ * 增量解码客户端发送的 N 条请求消息，每解出一条就回调业务处理器。
+ *
+ * 使用示例：
+ * @code
+ * grpc_client_stream_session session(connection, stream_id, "gzip", grpc_compression::gzip);
+ * uint32_t count = 0;
+ * session.set_message_handler([&count](const grpc_message&, bool) { ++count; });
+ * session.set_response_provider([&count] { return grpc_message(...); });
+ * grpc_client_stream_session::attach(connection, session);
+ * @endcode
+ */
+class NEFORCE_API grpc_client_stream_session {
+public:
+    /**
+     * @brief 请求消息回调
+     * @param message 已解压的请求消息
+     * @param end_stream 该消息之后客户端是否已结束发送
+     */
+    using message_handler = function<void(const grpc_message& message, bool end_stream)>;
+
+    /**
+     * @brief 响应消息生成器，在客户端 END_STREAM 时调用一次
+     * @return 唯一一条响应消息
+     */
+    using response_provider = function<grpc_message()>;
+
+public:
+    /**
+     * @brief 构造客户端流式服务端会话
+     * @param connection HTTP/2 连接
+     * @param stream_id 目标流 ID
+     * @param request_encoding 请求压缩算法名称
+     * @param response_encoding 响应压缩算法
+     */
+    grpc_client_stream_session(http2_connection& connection, uint32_t stream_id, string request_encoding = {},
+                               grpc_compression response_encoding = grpc_compression::identity);
+
+    ~grpc_client_stream_session() = default;
+
+    grpc_client_stream_session(const grpc_client_stream_session&) = delete;
+    grpc_client_stream_session& operator=(const grpc_client_stream_session&) = delete;
+
+    /**
+     * @brief 设置逐条请求消息回调
+     * @param handler 消息回调
+     */
+    void set_message_handler(message_handler handler);
+
+    /**
+     * @brief 设置客户端结束时要发送的唯一响应消息
+     * @param response 响应消息
+     */
+    void set_response(grpc_message response);
+
+    /**
+     * @brief 设置客户端结束时的响应生成器
+     * @param provider 响应生成器
+     */
+    void set_response_provider(response_provider provider);
+
+    /**
+     * @brief 设置结束时写入 trailers 的状态
+     * @param status gRPC 状态
+     * @param message 状态说明
+     */
+    void set_finish_status(grpc_status status, string message = {});
+
+    /**
+     * @brief 处理一个请求 DATA 分块
+     * @param data 数据指针，可为空
+     * @param len 数据长度
+     * @param end_stream 是否为请求流的最后一个 DATA 分块
+     * @return 帧格式与压缩解码成功返回 true
+     */
+    bool process(const byte_t* data, size_t len, bool end_stream);
+
+    /**
+     * @brief 发送 trailers 并结束流
+     * @param status gRPC 状态
+     * @param message 状态说明
+     */
+    void finish(grpc_status status = grpc_status::ok, const string& message = {});
+
+    /**
+     * @brief 将会话接入 HTTP/2 连接的分块数据回调
+     * @param connection HTTP/2 连接
+     * @param session 会话实例
+     */
+    static void attach(http2_connection& connection, grpc_client_stream_session& session);
+
+    NEFORCE_NODISCARD bool started() const noexcept;
+
+    NEFORCE_NODISCARD bool finished() const noexcept;
+
+    NEFORCE_NODISCARD uint32_t stream_id() const noexcept;
+
+private:
+    void serve_response();
+
+    grpc_bidi_session session_;
+    message_handler handler_;
+    response_provider provider_;
+    grpc_message response_;
+    bool has_response_{false};
+    grpc_status finish_status_{grpc_status::ok};
+    string finish_message_;
+};
+
 /**
  * @struct grpc_stream_settings
  * @brief 服务端流式调用的压缩协商与拦截器配置
@@ -698,6 +812,34 @@ public:
      */
     static void process_server_stream(http2_connection& connection, uint32_t stream_id, const byte_t* data, size_t len,
                                       const stream_handler& handler, const grpc_stream_settings& settings);
+
+    /**
+     * @brief 处理 gRPC 客户端流式调用
+     * @param connection HTTP/2 连接
+     * @param stream_id 流 ID
+     * @param data 请求 DATA，可包含多条 gRPC 消息
+     * @param len 请求长度
+     * @param handler 逐条请求消息回调
+     * @param response 客户端结束后发送的唯一响应消息
+     * @param settings 压缩协商配置
+     */
+    static void process_client_stream(http2_connection& connection, uint32_t stream_id, const byte_t* data, size_t len,
+                                      const function<void(const grpc_message&)>& handler, const grpc_message& response,
+                                      const grpc_stream_settings& settings);
+
+    /**
+     * @brief 处理 gRPC 客户端流式调用
+     * @param connection HTTP/2 连接
+     * @param stream_id 流 ID
+     * @param data 请求 DATA，可包含多条 gRPC 消息
+     * @param len 请求长度
+     * @param handler 逐条请求消息回调
+     * @param responder 客户端结束时的响应生成器
+     * @param settings 压缩协商配置
+     */
+    static void process_client_stream(http2_connection& connection, uint32_t stream_id, const byte_t* data, size_t len,
+                                      const function<void(const grpc_message&)>& handler,
+                                      const function<grpc_message()>& responder, const grpc_stream_settings& settings);
 
     /**
      * @brief 发送gRPC错误响应
@@ -795,9 +937,149 @@ public:
     NEFORCE_NODISCARD static grpc_message decompress_message(const grpc_message& message, string_view encoding);
 };
 
-// TODO: Client streaming helpers — expose a request-streaming session with explicit backpressure control
-// TODO: Protobuf integration — code generation from .proto files, typed request/response wrappers (beyond raw byte_vector)
-// TODO: gRPC-Web support — gRPC-Web protocol translation for browser-based gRPC clients (text and binary modes)
+
+/**
+ * @class grpc_client_stream
+ * @brief gRPC 客户端流式调用
+ *
+ * 使用示例：
+ * @code
+ * grpc_client_stream call(client, "/test.Service/Collect");
+ * call.start("127.0.0.1", ports(8443), "https", milliseconds(5000));
+ * call.send(message1);
+ * call.send(message2);
+ * const grpc_message response = call.finish_and_receive();
+ * @endcode
+ */
+class NEFORCE_API grpc_client_stream {
+public:
+    /**
+     * @brief 构造客户端流式调用
+     * @param client 所属 HTTP/2 客户端
+     * @param method gRPC 方法路径，如 "/pkg.Service/Method"
+     */
+    grpc_client_stream(http2_client& client, string method);
+
+    /**
+     * @brief 析构函数
+     *
+     * 未完成的调用会取消底层流。
+     */
+    ~grpc_client_stream();
+
+    grpc_client_stream(const grpc_client_stream&) = delete;
+    grpc_client_stream& operator=(const grpc_client_stream&) = delete;
+    grpc_client_stream(grpc_client_stream&&) noexcept = delete;
+    grpc_client_stream& operator=(grpc_client_stream&&) noexcept = delete;
+
+    /**
+     * @brief 添加自定义请求头
+     * @param name 头名称
+     * @param value 头值
+     */
+    void set_header(const string& name, string value);
+
+    /**
+     * @brief 设置请求消息压缩算法
+     * @param compression 压缩算法，默认 identity
+     */
+    void set_request_compression(grpc_compression compression);
+
+    /**
+     * @brief 获取请求消息压缩算法
+     * @return 压缩算法
+     */
+    NEFORCE_NODISCARD grpc_compression request_compression() const noexcept;
+
+    /**
+     * @brief 启动调用并发送 gRPC 请求头
+     * @param host 服务端主机
+     * @param port 服务端端口
+     * @param scheme 传输协议
+     * @param timeout 单次操作超时，0 表示使用客户端默认接收超时
+     * @throws grpc_exception 客户端忙、连接或 HTTP/2 协议错误时抛出
+     * @note 明文连接必须是已升级的 h2c 连接，否则底层会拒绝流式请求
+     */
+    void start(const string& host, ports port, const string& scheme = "http", milliseconds timeout = milliseconds(0));
+
+    /**
+     * @brief 发送一条请求消息
+     * @param message 消息，未压缩时按 request_compression 自动压缩
+     * @throws grpc_exception 协议错误、流重置、GOAWAY 或超时时抛出
+     */
+    void send(const grpc_message& message);
+
+    /**
+     * @brief 结束请求发送
+     * @throws grpc_exception 协议错误、流重置、GOAWAY 或超时时抛出
+     */
+    void finish();
+
+    /**
+     * @brief 等待并解析唯一一条响应消息
+     * @param timeout 响应超时，0 表示使用 start() 指定的超时
+     * @return 已解压的响应消息
+     * @throws grpc_exception 非 OK grpc-status、缺少响应、协议错误或超时时抛出
+     */
+    NEFORCE_NODISCARD grpc_message receive(milliseconds timeout = milliseconds(0));
+
+    /**
+     * @brief 结束发送并等待响应
+     * @param timeout 响应超时，0 表示使用 start() 指定的超时
+     * @return 已解压的响应消息
+     */
+    NEFORCE_NODISCARD grpc_message finish_and_receive(milliseconds timeout = milliseconds(0));
+
+    /**
+     * @brief 获取 gRPC 状态
+     * @return 最近一次响应的 grpc-status
+     */
+    NEFORCE_NODISCARD grpc_status status() const noexcept;
+
+    /**
+     * @brief 获取 gRPC 状态说明
+     * @return grpc-message 解码后的文本
+     */
+    NEFORCE_NODISCARD const string& status_message() const noexcept;
+
+    /**
+     * @brief 获取解压后的响应消息
+     * @return 响应消息
+     */
+    NEFORCE_NODISCARD const grpc_message& response_message() const noexcept;
+
+    /**
+     * @brief 获取原始 HTTP/2 响应
+     * @return 响应对象
+     */
+    NEFORCE_NODISCARD const http2_client_response& response() const noexcept;
+
+    /**
+     * @brief 获取底层流 ID
+     * @return 流 ID
+     */
+    NEFORCE_NODISCARD uint32_t stream_id() const noexcept;
+
+private:
+    void receive_impl(milliseconds timeout);
+
+    http2_client* client_{nullptr};
+    string method_;
+    string host_;
+    string scheme_;
+    ports port_{ports::undef};
+    milliseconds timeout_{0};
+    grpc_compression request_compression_{grpc_compression::identity};
+    flat_unordered_map<string, string> headers_;
+    unique_ptr<http2_client_stream> stream_;
+    http2_client_response response_;
+    grpc_message response_message_;
+    grpc_status status_{grpc_status::unknown};
+    string status_message_;
+    bool started_{false};
+    bool received_{false};
+};
+
 
 /** @} */ // gRPC
 

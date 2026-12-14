@@ -86,7 +86,9 @@ TEST(X509StoreTest, EnforcesNameConstraints) {
 
     const auto common_name = read_fixture("nc_cn_good.crt");
     ASSERT_TRUE(common_name.has_value());
-    EXPECT_TRUE(verify_one(store, *common_name, string_view("host.example.com")));
+    EXPECT_TRUE(verify_one(store, *common_name, string_view()));
+    EXPECT_EQ(verify_one(store, *common_name, string_view("host.example.com")).error,
+              x509_verify_error::hostname_mismatch);
 
     const char* rejected[] = {"nc_bad_dns.crt", "nc_bad_excluded.crt", "nc_bad_email.crt", "nc_bad_uri.crt",
                               "nc_cn_bad.crt"};
@@ -341,6 +343,84 @@ TEST(X509StoreTest, ReportsDefaultPathLoadStatistics) {
     if (!loaded) {
         EXPECT_TRUE(stats.store_errors + stats.enumeration_errors + stats.file_errors + stats.parse_failures > 0);
     }
+}
+
+TEST(X509StoreTest, RejectsCommonNameOnlyHostname) {
+    const optional<x509_cert> ca = read_fixture("ca_nc.crt");
+    const optional<x509_cert> leaf = read_fixture("nc_cn_good.crt");
+    if (!ca || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    ASSERT_FALSE(leaf->has_subject_alt_name());
+    x509_store store;
+    store.add_certificate(*ca);
+    EXPECT_EQ(verify_one(store, *leaf, string_view("host.example.com")).error, x509_verify_error::hostname_mismatch);
+}
+
+TEST(X509StoreTest, EnforcesNameConstraintsForSmtpUtf8Mailbox) {
+    const optional<x509_cert> permit_ca = read_fixture("eai_ca_permit.crt");
+    const optional<x509_cert> ascii_leaf = read_fixture("eai_leaf_ascii_permitted.crt");
+    const optional<x509_cert> unicode_leaf = read_fixture("eai_leaf_unicode_other.crt");
+    ASSERT_TRUE(permit_ca.has_value()) << "eai_ca_permit.crt";
+    ASSERT_TRUE(ascii_leaf.has_value()) << "eai_leaf_ascii_permitted.crt";
+    ASSERT_TRUE(unicode_leaf.has_value()) << "eai_leaf_unicode_other.crt";
+    x509_store permit_store;
+    permit_store.add_certificate(*permit_ca);
+    EXPECT_TRUE(verify_one(permit_store, *ascii_leaf, string_view()));
+    EXPECT_EQ(verify_one(permit_store, *unicode_leaf, string_view()).error, x509_verify_error::invalid_chain);
+
+    const optional<x509_cert> excluded_ca = read_fixture("eai_ca_excluded.crt");
+    const optional<x509_cert> excluded_leaf = read_fixture("eai_leaf_excluded.crt");
+    if (excluded_ca && excluded_leaf) {
+        x509_store excluded_store;
+        excluded_store.add_certificate(*excluded_ca);
+        EXPECT_EQ(verify_one(excluded_store, *excluded_leaf, string_view()).error, x509_verify_error::invalid_chain);
+    }
+
+    const optional<x509_cert> alabel_ca = read_fixture("eai_ca_alabel.crt");
+    const optional<x509_cert> alabel_leaf = read_fixture("eai_leaf_alabel.crt");
+    if (alabel_ca && alabel_leaf) {
+        x509_store alabel_store;
+        alabel_store.add_certificate(*alabel_ca);
+        EXPECT_EQ(verify_one(alabel_store, *alabel_leaf, string_view()).error, x509_verify_error::invalid_chain);
+    }
+}
+
+TEST(X509StoreTest, AppliesEmptyDirectoryNameConstraint) {
+    const optional<x509_cert> permit_ca = read_fixture("empty_dir_permit_ca.crt");
+    const optional<x509_cert> permit_leaf = read_fixture("empty_dir_permit_leaf.crt");
+    ASSERT_TRUE(permit_ca.has_value()) << "empty_dir_permit_ca.crt";
+    ASSERT_TRUE(permit_leaf.has_value()) << "empty_dir_permit_leaf.crt";
+    ASSERT_TRUE(permit_ca->has_name_constraints());
+    x509_store permit_store;
+    permit_store.add_certificate(*permit_ca);
+    EXPECT_TRUE(verify_one(permit_store, *permit_leaf, string_view()));
+
+    const optional<x509_cert> excluded_ca = read_fixture("empty_dir_excluded_ca.crt");
+    const optional<x509_cert> excluded_leaf = read_fixture("empty_dir_excluded_leaf.crt");
+    ASSERT_TRUE(excluded_ca.has_value()) << "empty_dir_excluded_ca.crt";
+    ASSERT_TRUE(excluded_leaf.has_value()) << "empty_dir_excluded_leaf.crt";
+    x509_store excluded_store;
+    excluded_store.add_certificate(*excluded_ca);
+    EXPECT_EQ(verify_one(excluded_store, *excluded_leaf, string_view()).error, x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, TriesEveryIssuerWithTheSameSubject) {
+    const optional<x509_cert> old_root = read_fixture("dup_root_old.crt");
+    const optional<x509_cert> new_root = read_fixture("dup_root_new.crt");
+    const optional<x509_cert> leaf = read_fixture("dup_leaf.crt");
+    ASSERT_TRUE(old_root.has_value()) << "dup_root_old.crt";
+    ASSERT_TRUE(new_root.has_value()) << "dup_root_new.crt";
+    ASSERT_TRUE(leaf.has_value()) << "dup_leaf.crt";
+    ASSERT_TRUE(old_root->subject().equals(new_root->subject()));
+    x509_store store;
+    store.add_certificate(*old_root);
+    store.add_certificate(*new_root);
+    EXPECT_TRUE(verify_one(store, *leaf, string_view()));
+
+    x509_store stale;
+    stale.add_certificate(*old_root);
+    EXPECT_EQ(verify_one(stale, *leaf, string_view()).error, x509_verify_error::bad_signature);
 }
 
 TEST(X509StoreTest, LoadStatisticsStartsEmpty) {

@@ -9,6 +9,7 @@
  * 以及用于创建字符串视图的字面量操作符与工具函数。
  */
 
+#include "NeForce/core/memory/memory_view.hpp"
 #include "NeForce/core/string/basic_string_view.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -163,6 +164,10 @@ constexpr bool getline(
     pos = (end < data.size()) ? end + 1 : end;
 
     return true;
+}
+
+inline const_byte_view bytes_of(const string_view value) noexcept {
+    return {reinterpret_cast<const byte_t*>(value.data()), value.size()};
 }
 
 /** @} */ // StringView

@@ -1,4 +1,5 @@
 #include <NeForce/network/tcp/tcp_socket.hpp>
+#include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -73,6 +74,30 @@ TEST_F(TcpSocketTest, ReceiveEmptyBufferReturnsZero) {
     sock.open(ip_family::inet4);
     EXPECT_EQ(sock.receive(memory_view<char>()), 0);
     sock.close();
+}
+
+TEST_F(TcpSocketTest, ReceiveStatusDistinguishesWouldBlockFromEof) {
+    tcp_acceptor listener;
+    listener.open(ip_address::loopback());
+    const auto endpoint = listener.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+
+    tcp_socket peer;
+    peer.open();
+    ASSERT_TRUE(peer.connect(*endpoint, milliseconds(1000)));
+    auto server = listener.accept();
+    ASSERT_TRUE(server.set_nonblocking(true));
+    char storage[1]{};
+    const memory_view<char> buffer(storage);
+    EXPECT_FALSE(server.receive_with_status(buffer).has_value());
+    EXPECT_EQ(server.receive(buffer), 0);
+
+    ASSERT_TRUE(peer.close());
+    ASSERT_TRUE(server.set_nonblocking(false));
+    ASSERT_TRUE(server.set_receive_timeout(milliseconds(1000)));
+    const auto eof = server.receive_with_status(buffer);
+    ASSERT_TRUE(eof.has_value());
+    EXPECT_EQ(*eof, 0);
 }
 
 TEST_F(TcpSocketTest, IsSslReturnsFalse) {

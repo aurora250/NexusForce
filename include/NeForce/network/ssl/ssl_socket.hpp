@@ -100,6 +100,17 @@ public:
     void init_server_ssl(const ssl_context& ctx);
 
     /**
+     * @brief 在指定时限内完成服务端 TLS 握手。
+     * @param ctx 监听上下文
+     * @param timeout 握手时限
+     * @param sni 可选的证书表
+     * @param running 可选的监听器运行标志，清除时取消握手
+     * @throws ssl_exception 握手失败或超时
+     */
+    void init_server_ssl(const ssl_context& ctx, milliseconds timeout, const sni_manager* sni = nullptr,
+                         const atomic<bool>* running = nullptr);
+
+    /**
      * @brief 初始化客户端端 SSL
      * @param ctx 已加载 CA 证书的 SSL 上下文
      * @param hostname 服务器主机名
@@ -108,6 +119,18 @@ public:
      * @throws value_exception socket 未打开时抛出
      */
     void init_client_ssl(const ssl_context& ctx, const string& hostname = "", void* session = nullptr);
+
+    /**
+     * @brief 在指定时限内完成客户端 TLS 握手。
+     * @param ctx TLS 策略、凭据及信任库
+     * @param hostname 校验目标证书所用的 DNS 名称或 IP
+     * @param session 可选会话，必须属于同一身份和策略
+     * @param timeout 握手时限
+     * @param sni_override 可选 SNI 覆盖，不改变证书校验身份
+     * @throws ssl_exception 握手失败或超时，连接将被关闭
+     */
+    void init_client_ssl(const ssl_context& ctx, const string& hostname, void* session, milliseconds timeout,
+                         const string& sni_override = {});
 
     /**
      * @brief 准备服务器端 SSL

@@ -52,6 +52,7 @@ struct NEFORCE_API bcrypt {
      * @param cost 计算成本，范围 4-31，默认 12
      * @return 60 字符的 `$2b$` 格式哈希
      * @throws value_exception 当 cost 超出范围时抛出
+     * @warning 不要从不可信输入读取 cost
      */
     static string hash(string_view password, uint32_t cost = 12);
 
@@ -69,9 +70,12 @@ struct NEFORCE_API bcrypt {
      * @brief 校验口令与哈希是否匹配
      * @param password 待校验口令
      * @param hash `$2a$`、`$2b$` 或 `$2y$` 格式的哈希
-     * @return 匹配返回 true；哈希格式非法或不匹配返回 false
+     * @param max_cost 允许执行的最大 bcrypt cost，取值范围 [4, 31]
+     * @return 匹配返回 true，哈希格式非法、cost 超过 max_cost 或不匹配返回 false
+     * @throws value_exception max_cost 不在 [4, 31] 范围内时抛出
+     * @warning 处理来自不可信来源的哈希串时应把 max_cost 设为应用可接受的上限
      */
-    static bool verify(string_view password, string_view hash);
+    static bool verify(string_view password, string_view hash, uint32_t max_cost = 16);
 
     /**
      * @brief 判断字符串是否为合法的 bcrypt 哈希

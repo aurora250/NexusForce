@@ -3,7 +3,7 @@
 
 /**
  * @file http_compress.hpp
- * @brief HTTP 响应压缩过滤器（gzip / deflate）
+ * @brief HTTP 响应压缩过滤器（br / gzip / deflate）
  */
 
 #ifdef NEFORCE_SUPPORT_ZLIB
@@ -28,20 +28,20 @@ NEFORCE_BEGIN_HTTP__
  * @brief HTTP响应压缩过滤器
  *
  * 根据请求的Accept-Encoding头部，自动压缩响应体。
- * 支持gzip和deflate编码。
+ * 支持 Brotli、gzip 与 deflate 编码，
+ * 按 q 值选择最优编码，同 q 时优先级为 br > gzip > deflate。
  */
 class NEFORCE_API compress_filter final : public http_filter {
 public:
     bool enabled = true;      ///< 是否启用压缩
     byte_size min_size{1_KB}; ///< 最小压缩阈值
+    int brotli_quality{5};    ///< Brotli 压缩质量
 
     compress_filter() = default;
 
     void do_filter(http_request& request, http_response& response) override {}
     void post_filter(http_request& request, http_response& response) override;
     NEFORCE_NODISCARD string name() const override { return "compress_filter"; }
-
-    // TODO: Brotli compression support — add 'br' to Accept-Encoding negotiation, Brotli offers ~20% better compression than gzip
 };
 
 /** @} */ // HTTPFilter

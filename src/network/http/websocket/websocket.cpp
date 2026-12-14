@@ -1,7 +1,7 @@
-#include <NeForce/core/memory/endian.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/network/http/websocket/websocket.hpp>
+#include "websocket_internal.hpp"
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
 #endif
@@ -625,6 +625,11 @@ void websocket_server::stop() {
         retired_.clear();
     }
     for (const auto& session: sessions_copy) {
+        {
+            // Detach even if a worker has already started closing the session.
+            lock<mutex> lk(session->close_mutex_);
+            session->server_ = nullptr;
+        }
         session->stop();
     }
 }
@@ -1009,7 +1014,7 @@ bool websocket_session::dispatch(const inner::ws_frame_header_info& header, stri
         case websocket_opcode::text:
         case websocket_opcode::binary:
         case websocket_opcode::continuation: {
-            const auto outcome = assembler_.push(header, move(payload));
+            const auto outcome = assembler_->push(header, move(payload));
             if (outcome.error != inner::ws_frame_error::none) {
                 fail_connection(error_to_status(outcome.error), error_message(outcome.error));
                 return false;
@@ -1087,7 +1092,7 @@ void websocket_session::handle_close_frame(string payload) {
     }
 
     peer_close_received_ = true;
-    assembler_.reset();
+    assembler_->reset();
     const websocket_status status = info.has_status ? info.status : websocket_status::no_status_rcvd;
     const string reason = info.reason;
 
@@ -1117,7 +1122,7 @@ void websocket_session::handle_close_frame(string payload) {
 
 void websocket_session::fail_connection(const websocket_status status, const string& reason) {
     aborting_ = true;
-    assembler_.reset();
+    assembler_->reset();
     begin_close(status, reason);
     close_when_drained_ = true;
     if (event_driven_) {
@@ -1133,6 +1138,7 @@ void websocket_session::heartbeat_loop() {
         self = shared_from_this();
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
+        // ignore
     }
     static_cast<void>(self);
     try {
@@ -1145,13 +1151,13 @@ void websocket_session::heartbeat_loop() {
             }
             on_tick();
         }
-    } catch (const exception& e) {
+    } catch (const exception& e1) {
         if (on_error_) {
             try {
-                on_error_(e);
+                on_error_(e1);
                 // NOLINTNEXTLINE(bugprone-empty-catch)
-            } catch (const exception& re) {
-                NEFORCE_REPORT_EXCEPTION(re);
+            } catch (const exception& e2) {
+                NEFORCE_REPORT_EXCEPTION(e2);
             }
         }
     }
@@ -1248,15 +1254,18 @@ void websocket_session::do_stop(websocket_status status, const string& reason, c
         }
     }
 
-    if (notify_server && server_ != nullptr && self) {
-        server_->retire_session(self);
+    if (notify_server && self) {
+        lock<mutex> lk(close_mutex_);
+        if (server_ != nullptr) {
+            server_->retire_session(self);
+        }
     }
 }
 
 websocket_session::websocket_session(unique_ptr<tcp_socket> sock, websocket_server* server) :
 socket_(move(sock)),
 server_(server),
-assembler_(max_message_size_) {}
+assembler_(make_unique<inner::message_assembler>(max_message_size_)) {}
 
 websocket_session::~websocket_session() {
     running_ = false;
@@ -1284,20 +1293,21 @@ void websocket_session::start() {
     try {
         socket_->set_tcp_nodelay(true);
         // NOLINTNEXTLINE(bugprone-empty-catch)
-    } catch (const exception&) {
+    } catch (...) {
+        // ignore
     }
-    assembler_.set_max_message_size(max_message_size_);
+    assembler_->set_max_message_size(max_message_size_);
 
     if (event_driven_ && ctx_ != nullptr) {
         try {
             start_event_driven();
-        } catch (const exception& e) {
+        } catch (const exception& e1) {
             if (on_error_) {
                 try {
-                    on_error_(e);
+                    on_error_(e1);
                     // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception& re) {
-                    NEFORCE_REPORT_EXCEPTION(re);
+                } catch (const exception& e2) {
+                    NEFORCE_REPORT_EXCEPTION(e2);
                 }
             }
             do_stop(websocket_status::internal_error, "Failed to start session");
@@ -1308,13 +1318,13 @@ void websocket_session::start() {
             read_thread_.start(&websocket_session::read_loop, this);
             write_thread_.start(&websocket_session::write_loop, this);
             heartbeat_thread_.start(&websocket_session::heartbeat_loop, this);
-        } catch (const exception& e) {
+        } catch (const exception& e1) {
             if (on_error_) {
                 try {
-                    on_error_(e);
+                    on_error_(e1);
                     // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (const exception& re) {
-                    NEFORCE_REPORT_EXCEPTION(re);
+                } catch (const exception& e2) {
+                    NEFORCE_REPORT_EXCEPTION(e2);
                 }
             }
             do_stop(websocket_status::internal_error, "Failed to start session");
@@ -1361,7 +1371,7 @@ void websocket_session::set_max_message_size(const byte_size bytes) {
         return;
     }
     max_message_size_ = bytes;
-    assembler_.set_max_message_size(bytes);
+    assembler_->set_max_message_size(bytes);
 }
 
 byte_size websocket_session::max_message_size() const noexcept { return max_message_size_; }
@@ -1424,7 +1434,7 @@ void websocket_session::set_deflate_config(const websocket_deflate::config& cfg)
                 make_unique<websocket_deflate>(true, cfg.server_max_window_bits, cfg.server_no_context_takeover);
         deflate_decompressor_ =
                 make_unique<websocket_deflate>(false, cfg.client_max_window_bits, cfg.client_no_context_takeover);
-        assembler_.set_decompressor(deflate_decompressor_.get());
+        assembler_->set_decompressor(deflate_decompressor_.get());
     }
 #else
     static_cast<void>(cfg);

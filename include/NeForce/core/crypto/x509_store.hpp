@@ -190,6 +190,7 @@ public:
      *
      * 显式信任锚豁免 basicConstraints 与 keyUsage 检查，
      * 但其 pathLenConstraint、nameConstraints 与 extendedKeyUsage 仍作用于其下的证书。
+     * 主机名校验只匹配 subjectAltName 的 dNSName，不回退 commonName。
      */
     NEFORCE_NODISCARD x509_verify_result verify(const vector<x509_cert>& chain, string_view hostname,
                                                 size_t max_depth = 8, x509_purpose purpose = x509_purpose::any) const;

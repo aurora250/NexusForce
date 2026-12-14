@@ -275,6 +275,11 @@ NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 string address_string(const void* p) {
     return result;
 }
 
+
+inline const_byte_view bytes_of(const string& value) noexcept {
+    return {reinterpret_cast<const byte_t*>(value.data()), value.size()};
+}
+
 /** @} */ // String
 
 NEFORCE_END_NAMESPACE__

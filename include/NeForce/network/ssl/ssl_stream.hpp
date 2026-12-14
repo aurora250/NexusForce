@@ -14,7 +14,10 @@
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/network/ssl/tls/tls_session.hpp"
 #include "NeForce/network/ssl/ssl_context.hpp"
+#include "NeForce/core/time/clocks.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+
+class sni_manager;
 
 /**
  * @addtogroup SSL SSL/TLS
@@ -78,6 +81,34 @@ public:
      * @throws value_exception 文件描述符无效时抛出
      */
     void set_fd(native_socket_type fd);
+
+    /**
+     * @brief 设置 TLS 服务端证书的校验身份，独立于 SNI。
+     * @param identity 目标 DNS 名称或 IP 地址
+     */
+    void set_peer_identity(const string& identity);
+
+    /**
+     * @brief 设置 TLS 记录读写的单调时钟截止时间。
+     * @param deadline 截止时间，空值表示清除
+     * @note 仅在独占流时设置；须配合非阻塞套接字使用。
+     */
+    void set_io_deadline(optional<steady_clock::time_point> deadline);
+
+    /**
+     * @brief 设置可取消的 TLS 记录读写截止时间。
+     * @param deadline 截止时间，空值表示不设时限
+     * @param running 标志变为 false 时取消读写；在清除前须保持有效
+     * @note 仅在独占非阻塞流时使用。
+     */
+    void set_io_deadline(optional<steady_clock::time_point> deadline, const atomic<bool>* running);
+
+    /**
+     * @brief 设置本次服务端握手可用的 SNI 证书表。
+     * @param manager 必须在握手期间保持有效的证书表，可空
+     * @note 只选择证书和私钥，其他安全策略仍来自监听上下文。
+     */
+    void set_server_sni(const sni_manager* manager);
 
     /**
      * @brief 执行服务器端 TLS 握手

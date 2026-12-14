@@ -103,12 +103,8 @@ namespace {
                 return make_result(x509_verify_error::ok, "ok");
             }
         }
-        if (!leaf.has_subject_alt_name()) {
-            const string common_name = leaf.subject().common_name();
-            if (!common_name.empty() && dns_matches(host, common_name.view())) {
-                return make_result(x509_verify_error::ok, "ok");
-            }
-        }
+        // RFC 6125 section 6.4.4 deprecates the commonName fallback.
+        // Only subjectAltName dNSName entries are considered for hostname verification.
         return make_result(x509_verify_error::hostname_mismatch, "certificate is not valid for the requested hostname");
     }
 
@@ -119,16 +115,6 @@ namespace {
             }
         }
         return false;
-    }
-
-    const x509_cert* find_issuer(const vector<x509_cert>& certificates, const x509_cert& certificate) {
-        const x509_name issuer = certificate.issuer();
-        for (const x509_cert& candidate: certificates) {
-            if (candidate.subject().equals(issuer)) {
-                return &candidate;
-            }
-        }
-        return nullptr;
     }
 
     bool load_file_into(x509_store& store, path path_value, x509_load_statistics* statistics) {
@@ -210,6 +196,12 @@ namespace {
         for (const ocsp_response& response: responses) {
             if (!response.is_successful()) {
                 continue;
+            }
+            if (response.has_contradictory_responses()) {
+                // RFC 6960 responses that assert conflicting statuses for one CertID are unusable;
+                // selecting either entry would let an attacker choose the favourable verdict.
+                return make_result(x509_verify_error::invalid_chain,
+                                   "OCSP response contains contradictory status entries");
             }
             const optional<ocsp_single_response> single = response.find_status(certificate, issuer);
             if (!single) {
@@ -614,18 +606,71 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
     vector<const x509_cert*> path;
     path.push_back(chain.data());
     const x509_cert* current = chain.data();
-    while (!is_trusted(certificates_, *current)) {
-        const x509_cert* issuer = nullptr;
-        const size_t next = path.size();
-        if (next < chain.size() && chain[next].is_valid() && chain[next].subject().equals(current->issuer())) {
-            issuer = &chain[next];
-        } else {
-            issuer = find_issuer(certificates_, *current);
+    auto usable_issuer = [&](const x509_cert& candidate) {
+        if (is_trusted(certificates_, candidate)) {
+            return true;
         }
-        if (issuer == nullptr) {
+        if (!candidate.is_ca()) {
+            return false;
+        }
+        return !candidate.has_key_usage() || candidate.key_cert_sign();
+    };
+    while (!is_trusted(certificates_, *current)) {
+        const x509_name issuer_name = current->issuer();
+        vector<const x509_cert*> candidates;
+        const size_t next = path.size();
+        if (next < chain.size() && chain[next].is_valid() && chain[next].subject().equals(issuer_name)) {
+            candidates.push_back(&chain[next]);
+        }
+        // A subject may map to several trust anchors (for example after a key rollover that kept the name).
+        // Try every candidate until one verifies, otherwise a stale anchor would shadow
+        // the correct one when the certificate carries no Authority Key Identifier.
+        for (const x509_cert& trusted: certificates_) {
+            if (!trusted.subject().equals(issuer_name)) {
+                continue;
+            }
+            bool known = false;
+            for (const x509_cert* candidate: candidates) {
+                if (candidate == &trusted) {
+                    known = true;
+                    break;
+                }
+            }
+            if (!known) {
+                candidates.push_back(&trusted);
+            }
+        }
+        if (candidates.empty()) {
             return make_result(x509_verify_error::untrusted_root, "no trusted issuer found");
         }
-        if (!current->verify_signature(*issuer)) {
+        const x509_cert* issuer = nullptr;
+        const x509_cert* unusable_issuer = nullptr;
+        for (const x509_cert* candidate: candidates) {
+            bool visited = false;
+            for (const x509_cert* selected: path) {
+                if (selected == candidate) {
+                    visited = true;
+                    break;
+                }
+            }
+            if (visited || !current->verify_signature(*candidate)) {
+                continue;
+            }
+            if (!usable_issuer(*candidate)) {
+                // Keep it as a fallback so the chain-extension checks below can report the precise reason
+                // (not a CA, keyUsage, pathLenConstraint) instead of a generic signature failure.
+                if (unusable_issuer == nullptr) {
+                    unusable_issuer = candidate;
+                }
+                continue;
+            }
+            issuer = candidate;
+            break;
+        }
+        if (issuer == nullptr) {
+            issuer = unusable_issuer;
+        }
+        if (issuer == nullptr) {
             return make_result(x509_verify_error::bad_signature, "certificate signature verification failed");
         }
         path.push_back(issuer);

@@ -134,7 +134,7 @@ public:
 
     /**
      * @brief 是否包含 subjectAltName 扩展
-     * @note 存在 SAN 时按 RFC 6125 不得回退到 CN 匹配
+     * @note 主机名校验只使用 SAN 中的 dNSName，不存在 commonName 回退
      */
     NEFORCE_NODISCARD bool has_subject_alt_name() const;
 

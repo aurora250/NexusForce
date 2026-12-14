@@ -570,6 +570,14 @@ namespace {
         append_der_tlv(result, 0x30, tbs.view());
         return result;
     }
+
+    bool same_cert_id(const ocsp_cert_id& lhs, const ocsp_cert_id& rhs) noexcept {
+        if (lhs.hash_algorithm != rhs.hash_algorithm || lhs.serial_number != rhs.serial_number) {
+            return false;
+        }
+        return inner::bytes_equal(lhs.issuer_name_hash.view(), rhs.issuer_name_hash.view()) &&
+               inner::bytes_equal(lhs.issuer_key_hash.view(), rhs.issuer_key_hash.view());
+    }
 } // namespace
 
 
@@ -972,8 +980,26 @@ vector<x509_cert> ocsp_response::certificates() const { return impl_ ? impl_->ce
 
 bool ocsp_response::has_unknown_critical_extension() const noexcept { return impl_ && impl_->unknown_critical; }
 
+bool ocsp_response::has_contradictory_responses() const noexcept {
+    if (!impl_) {
+        return false;
+    }
+    for (size_t first = 0; first < impl_->responses.size(); ++first) {
+        for (size_t second = first + 1; second < impl_->responses.size(); ++second) {
+            if (impl_->responses[first].status != impl_->responses[second].status &&
+                same_cert_id(impl_->responses[first].cert_id, impl_->responses[second].cert_id)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 optional<ocsp_single_response> ocsp_response::find_status(const x509_cert& certificate, const x509_cert& issuer) const {
     if (!impl_ || !impl_->successful || !certificate.is_valid() || !issuer.is_valid()) {
+        return none;
+    }
+    if (has_contradictory_responses()) {
         return none;
     }
     byte_vector subject_name;

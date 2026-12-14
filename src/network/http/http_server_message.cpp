@@ -1,6 +1,8 @@
 #include <NeForce/network/http/http_server_message.hpp>
+#include <NeForce/core/file/json/json_builder.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/util/url.hpp>
+#include "request_normalization.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -90,8 +92,64 @@ namespace {
         output.append(line.data(), line.size());
         output += '\n';
     }
+
+    bool is_reserved_problem_member(const string_view key) noexcept {
+        return key == "type" || key == "title" || key == "status" || key == "detail" || key == "instance" ||
+               key == "errors";
+    }
+
+    // Build the RFC 9457 document with the library JSON builder so string escaping is never hand-rolled.
+    string build_problem_detail_json(const string& type, const string& title, const string& detail,
+                                     const string& instance, const http_status status,
+                                     const vector<http_problem_field_error>& errors,
+                                     const http_problem_extensions& extensions) {
+        json_builder builder;
+        builder.begin_object();
+        builder.key("type").value(type.empty() ? string_view("about:blank") : type.view());
+        builder.key("title").value(title.empty() ? http_status_message(status) : title);
+        builder.key("status").value(static_cast<int32_t>(static_cast<uint16_t>(status)));
+        if (!detail.empty()) {
+            builder.key("detail").value(detail);
+        }
+        if (!instance.empty()) {
+            builder.key("instance").value(instance);
+        }
+        for (const auto& extension: extensions) {
+            if (is_reserved_problem_member(extension.first.view())) {
+                continue;
+            }
+            builder.key(extension.first.view()).value(extension.second);
+        }
+        if (!errors.empty()) {
+            builder.key("errors").begin_array();
+            for (const auto& error: errors) {
+                builder.begin_object();
+                builder.key("field").value(error.field);
+                builder.key("reason").value(error.reason);
+                if (!error.code.empty()) {
+                    builder.key("code").value(error.code);
+                }
+                builder.end_object();
+            }
+            builder.end_array();
+        }
+        builder.end_object();
+        return builder.build().root().to_string();
+    }
 } // namespace
 
+
+void normalize_request(http_request& request) {
+    if (request.path.size() + request.query.size() > 8192) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Request target too long", http_status::uri_too_long));
+    }
+    parse_cookies(request.header_ci("cookie"), request);
+    if (request.path != "*" && request.method.method() != "CONNECT") {
+        validate_raw_path(request.path.view());
+        request.path = url::decode_tolerant(request.path.view());
+        reject_dot_segments(request.path.view());
+    }
+}
 
 http_session_handle::http_session_handle(http_session* session) noexcept :
 session_(session) {}
@@ -441,21 +499,7 @@ http_request http_request::parse(const string_view str) {
 
     request.body = str.substr(body_start);
 
-    if (request.path.size() + request.query.size() > 8192) {
-        NEFORCE_THROW_EXCEPTION(http_exception("Request target too long", http_status::uri_too_long));
-    }
-
-    const auto cookie_str = request.header(http_key::Cookie());
-    if (!cookie_str.empty()) {
-        parse_cookies(cookie_str, request);
-    }
-
-    if (request.path != "*" && request.method.method() != "CONNECT") {
-        validate_raw_path(request.path.view());
-        // Paths for Handling Percent Sign Encoding (RFC 3986)
-        request.path = url::decode_tolerant(request.path.view());
-        reject_dot_segments(request.path.view());
-    }
+    normalize_request(request);
 
     // RFC 9112 §3.2: HTTP/1.1 requests MUST include exactly one Host field.
     if ((request.version.starts_with("HTTP/1.1")) && (request.header(http_key::Host()).empty())) {
@@ -606,6 +650,27 @@ void http_server_response::set_content_type(http_content value) {
 }
 
 void http_server_response::set_content_type(string value) { headers[http_key::Content_Type()] = move(value); }
+
+void http_server_response::set_problem_detail(const string& type, const string& title, const string& detail,
+                                              const string& instance, const http_status status,
+                                              const http_problem_extensions& extensions) {
+    set_problem_detail(type, title, detail, instance, status, vector<http_problem_field_error>{}, extensions);
+}
+
+void http_server_response::set_problem_detail(const string& type, const string& title, const string& detail,
+                                              const string& instance, const http_status status,
+                                              const vector<http_problem_field_error>& errors,
+                                              const http_problem_extensions& extensions) {
+    this->status = status;
+    status_message = http_status_message(status);
+    set_content_type(http_content::PROBLEM_JSON());
+    redirect_url.clear();
+    chunked_encoding = false;
+    suppress_content_length = false;
+    stream_body = body_producer{};
+    body_ref = memory_view<const char>{};
+    body = build_problem_detail_json(type, title, detail, instance, status, errors, extensions);
+}
 
 string http_server_response::to_string() const {
     string result = build_header_string();

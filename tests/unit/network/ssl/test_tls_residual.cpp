@@ -3,11 +3,15 @@
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
+#include <NeForce/network/ssl/ssl_stream.hpp>
 #include <NeForce/network/ssl/sni_manager.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <NeForce/network/tcp/tcp_client.hpp>
+#include <NeForce/network/tcp/tcp_server.hpp>
 #include <NeForce/core/time/duration.hpp>
 #include <helper/bytes.hpp>
+#include <helper/http_helpers.hpp>
 #include <helper/tls_vectors.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
@@ -350,6 +354,136 @@ TEST(TlsResidualTest, AcceptorUsesSniManagerToSelectContext) {
     server_thread.join();
     acceptor.clear_sni_manager();
     EXPECT_FALSE(acceptor.has_sni_manager());
+}
+
+TEST(TlsResidualTest, ClientSocketVerifiesReferenceIdentitySeparatelyFromSni) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context context(ssl_method::tls_server);
+    ASSERT_TRUE(context.load_certificate(certificate, key));
+    reactor io;
+    ssl_server server(ports(0u), io, 2);
+    server.set_ssl_context(move(context));
+    server.set_client_handler([](unique_ptr<tcp_socket>) {});
+    ASSERT_TRUE(server.start());
+    const auto endpoint = ip_address::loopback(server.port());
+    ssl_context trust(ssl_method::tls_client);
+    ASSERT_TRUE(trust.load_verify_locations(certificate, path{}));
+    ssl_socket wrong;
+    wrong.open();
+    ASSERT_TRUE(wrong.connect(endpoint, milliseconds(1000)));
+    EXPECT_THROW(wrong.init_client_ssl(trust, "wrong.example", nullptr, milliseconds(1500), "localhost"),
+                 ssl_exception);
+    EXPECT_FALSE(wrong.is_open());
+    ssl_socket correct;
+    correct.open();
+    ASSERT_TRUE(correct.connect(endpoint, milliseconds(1000)));
+    EXPECT_NO_THROW(correct.init_client_ssl(trust, "127.0.0.1", nullptr, milliseconds(1500)));
+    server.stop();
+}
+
+TEST(TlsResidualTest, PlainTunnelUsesOriginContextWithoutOverridingPolicy) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context context(ssl_method::tls_server);
+    ASSERT_TRUE(context.load_certificate(certificate, key));
+    reactor server_io;
+    ssl_server server(ports(0u), server_io, 2);
+    server.set_ssl_context(move(context));
+    server.set_client_handler([](unique_ptr<tcp_socket>) {});
+    ASSERT_TRUE(server.start());
+    reactor client_io;
+    tcp_client client(client_io);
+    ssl_context origin(ssl_method::tls_client);
+    ASSERT_TRUE(origin.load_verify_locations(certificate, path{}));
+    origin.set_max_version(tls_version::tls_1_2);
+    ASSERT_TRUE(client.connect("127.0.0.1", server.port()));
+    ASSERT_TRUE(client.upgrade_to_ssl_for_origin(origin.clone(), "localhost"));
+    EXPECT_EQ(static_cast<ssl_socket&>(client.socket()).get_ssl_stream().protocol_version(), tls_version::tls_1_2);
+    client.disconnect();
+    ASSERT_TRUE(client.connect("127.0.0.1", server.port()));
+    EXPECT_FALSE(client.upgrade_to_ssl_for_origin(origin.clone(), "unrelated.example"));
+    EXPECT_FALSE(client.is_connected());
+    server.stop();
+}
+
+TEST(TlsResidualTest, Tls13OnlyListenerRejectsTls12AndAcceptsTls13) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context server_context(ssl_method::tls_server);
+    ASSERT_TRUE(server_context.load_certificate(certificate, key));
+    server_context.set_min_version(tls_version::tls_1_3);
+    reactor io;
+    ssl_server server(ports(0u), io, 2);
+    server.set_ssl_context(move(server_context));
+    server.set_client_handler([](unique_ptr<tcp_socket>) {});
+    ASSERT_TRUE(server.start());
+    const auto endpoint = ip_address::loopback(server.port());
+    ssl_context tls12(ssl_method::tls_client);
+    tls12.set_verify_mode(ssl_verify::none);
+    tls12.set_max_version(tls_version::tls_1_2);
+    ssl_socket legacy;
+    legacy.open();
+    ASSERT_TRUE(legacy.connect(endpoint, milliseconds(1000)));
+    EXPECT_THROW(legacy.init_client_ssl(tls12, "localhost", nullptr, milliseconds(1500)), ssl_exception);
+    ssl_context tls13(ssl_method::tls_client);
+    tls13.set_verify_mode(ssl_verify::none);
+    tls13.set_min_version(tls_version::tls_1_3);
+    ssl_socket current;
+    current.open();
+    ASSERT_TRUE(current.connect(endpoint, milliseconds(1000)));
+    ASSERT_NO_THROW(current.init_client_ssl(tls13, "localhost", nullptr, milliseconds(1500)));
+    EXPECT_EQ(current.get_ssl_stream().protocol_version(), tls_version::tls_1_3);
+    server.stop();
+}
+
+TEST(TlsResidualTest, AuthenticatedTls13CloseIsReportedAsEof) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context server_context(ssl_method::tls_server);
+    ASSERT_TRUE(server_context.load_certificate(certificate, key));
+    reactor io;
+    ssl_server server(ports(0u), io, 2);
+    server.set_ssl_context(move(server_context));
+    server.set_client_handler([](unique_ptr<tcp_socket> socket) {
+        socket->send_all(memory_view<const char>("ok", 2));
+        static_cast<ssl_socket&>(*socket).get_ssl_stream().shutdown();
+        socket->close();
+    });
+    ASSERT_TRUE(server.start());
+    ssl_context client_context(ssl_method::tls_client);
+    client_context.set_verify_mode(ssl_verify::none);
+    client_context.set_min_version(tls_version::tls_1_3);
+    ssl_socket socket;
+    socket.open();
+    ASSERT_TRUE(socket.connect(ip_address::loopback(server.port()), milliseconds(1000)));
+    ASSERT_NO_THROW(socket.init_client_ssl(client_context, "localhost", nullptr, milliseconds(1500)));
+    char data[16];
+    EXPECT_EQ(socket.receive(memory_view<char>(data, sizeof(data))), 2);
+    EXPECT_EQ(socket.receive(memory_view<char>(data, sizeof(data))), 0);
+    EXPECT_EQ(socket.receive(memory_view<char>(data, sizeof(data))), 0);
+    server.stop();
+}
+
+TEST(TlsResidualTest, TlsClientDeadlineClosesAnUnresponsivePeer) {
+    tcp_acceptor acceptor;
+    acceptor.open(ip_address::loopback());
+    const auto endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint);
+    ssl_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(1000)));
+    auto peer = acceptor.accept();
+    ASSERT_TRUE(peer.is_open());
+    ssl_context context(ssl_method::tls_client);
+    const auto start = steady_clock::now();
+    EXPECT_THROW(client.init_client_ssl(context, "localhost", nullptr, milliseconds(100)), ssl_exception);
+    EXPECT_FALSE(client.is_open());
+    EXPECT_LT(time_cast<milliseconds>(steady_clock::now() - start).count(), 1000);
 }
 
 TEST(TlsResidualTest, Tls13MutualAuthTicketBindsClientCertificate) {
@@ -818,11 +952,96 @@ TEST(TlsResidualTest, Tls13ClientAnswersHelloRetryRequest) {
     ssl_socket client;
     client.open();
     ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
-    client.init_client_ssl(client_context, "localhost");
+    EXPECT_THROW(client.init_client_ssl(client_context, "localhost"), ssl_exception);
     client.close();
     stop.store(true);
     server_thread.join();
     EXPECT_TRUE(cookie_echoed);
     EXPECT_TRUE(key_share_resent);
     EXPECT_TRUE(fields_preserved);
+}
+
+TEST(TlsResidualTest, Tls12ClientRejectsServerHelloWithoutUncompressedPointFormats) {
+    struct point_format_case {
+        const char* name;
+        byte_t formats[2];
+        bool rejected;
+    };
+    const point_format_case cases[] = {{"compressed_only", {1, 1}, true}, {"uncompressed", {1, 0}, false}};
+    for (const point_format_case& item: cases) {
+        SCOPED_TRACE(item.name);
+        tcp_acceptor acceptor;
+        acceptor.open(ip_address::loopback());
+        acceptor.set_nonblocking(true);
+        const optional<ip_address> endpoint = acceptor.local_endpoint();
+        ASSERT_TRUE(endpoint.has_value());
+        atomic<bool> stop{false};
+        thread server_thread([&]() {
+            while (!stop.load()) {
+                auto pending = acceptor.accept_nonblock();
+                if (!pending) {
+                    this_thread::sleep_for(milliseconds(2));
+                    continue;
+                }
+                tcp_socket client = move(*pending);
+                client.set_nonblocking(false);
+                byte_vector hello;
+                if (!receive_record(client, hello)) {
+                    return;
+                }
+                byte_vector body;
+                const byte_t version[2] = {0x03, 0x03};
+                body.insert(body.end(), version, version + 2);
+                const byte_vector random = byte_vector(32, 0x33);
+                body.insert(body.end(), random.begin(), random.end());
+                body.push_back(0x00);
+                const byte_t cipher[2] = {0xC0, 0x2F};
+                body.insert(body.end(), cipher, cipher + 2);
+                body.push_back(0x00);
+                byte_vector extensions;
+                append_extension(extensions, 0x000B, item.formats, sizeof(item.formats));
+                body.push_back(static_cast<byte_t>((extensions.size() >> 8) & 0xFF));
+                body.push_back(static_cast<byte_t>(extensions.size() & 0xFF));
+                body.insert(body.end(), extensions.begin(), extensions.end());
+
+                byte_vector handshake;
+                handshake.push_back(2);
+                handshake.push_back(static_cast<byte_t>((body.size() >> 16) & 0xFF));
+                handshake.push_back(static_cast<byte_t>((body.size() >> 8) & 0xFF));
+                handshake.push_back(static_cast<byte_t>(body.size() & 0xFF));
+                handshake.insert(handshake.end(), body.begin(), body.end());
+
+                byte_vector record;
+                record.push_back(static_cast<byte_t>(tls_content_type::handshake));
+                record.push_back(0x03);
+                record.push_back(0x03);
+                record.push_back(static_cast<byte_t>((handshake.size() >> 8) & 0xFF));
+                record.push_back(static_cast<byte_t>(handshake.size() & 0xFF));
+                record.insert(record.end(), handshake.begin(), handshake.end());
+                client.send_all({reinterpret_cast<const char*>(record.data()), record.size()});
+                this_thread::sleep_for(milliseconds(100));
+                client.close();
+                return;
+            }
+        });
+
+        ssl_context context(ssl_method::tls_client);
+        context.set_max_version(tls_version::tls_1_2);
+        tcp_socket socket;
+        socket.open();
+        ASSERT_TRUE(socket.connect(*endpoint, milliseconds(5000)));
+        ssl_stream stream(context);
+        stream.set_fd(socket.native_handle());
+        stream.set_peer_identity("localhost");
+        const bool established = stream.connect();
+        const string error = stream.last_error();
+        stop.store(true);
+        server_thread.join();
+        EXPECT_FALSE(established);
+        if (item.rejected) {
+            EXPECT_NE(error.find("ec_point_formats"), string::npos) << error.data();
+        } else {
+            EXPECT_EQ(error.find("ec_point_formats"), string::npos) << error.data();
+        }
+    }
 }

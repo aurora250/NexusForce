@@ -11,6 +11,7 @@
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/byte_reader.hpp"
+#include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/network/http/http3/qpack.hpp"
 #include "NeForce/network/http/http3/quic_protocol.hpp"
 NEFORCE_BEGIN_NAMESPACE__
@@ -26,6 +27,11 @@ NEFORCE_BEGIN_HTTP__
  * @brief HTTP/3 协议组件
  * @{
  */
+
+NEFORCE_BEGIN_INNER__
+class http3_peer_control;
+NEFORCE_END_INNER__
+
 
 /**
  * @enum http3_error
@@ -175,12 +181,14 @@ public:
  * @brief HTTP/3 请求/响应头字段
  */
 struct NEFORCE_API http3_request_head {
-    string method;              ///< :method
-    string scheme;              ///< :scheme
-    string path;                ///< :path
-    string authority;           ///< :authority
-    vector<qpack_field> fields; ///< 普通头字段
-    uint16_t status = 0;        ///< 响应 :status，请求时为 0
+    string method;                     ///< :method
+    string scheme;                     ///< :scheme
+    string path;                       ///< :path
+    string authority;                  ///< :authority
+    vector<qpack_field> fields;        ///< 普通头字段
+    uint16_t status = 0;               ///< 响应 :status，请求时为 0
+    vector<qpack_field> trailers;      ///< 请求尾部字段
+    optional<uint64_t> content_length; ///< 已验证的 Content-Length，未声明时为空
 };
 
 /**
@@ -200,6 +208,8 @@ class NEFORCE_API http3_message_codec {
 private:
     qpack_encoder encoder_;
     qpack_decoder decoder_;
+    bool decode_head(uint64_t stream_id, string_view field_section, bool response, http3_request_head& head,
+                     http3_error& error);
 
 public:
     http3_message_codec();
@@ -230,8 +240,19 @@ public:
                                                             const vector<qpack_field>& fields, string_view body,
                                                             bool last = true);
 
+    /**
+     * @brief 解码并校验响应字段段
+     */
     bool decode_response_head(uint64_t stream_id, string_view field_section, http3_request_head& head,
                               http3_error& error);
+
+    /**
+     * @brief 解码并校验尾部字段段
+     *
+     * 字段语义错误返回 message_error，QPACK 解码错误返回连接级错误。
+     */
+    bool decode_trailers(uint64_t stream_id, string_view field_section, vector<qpack_field>& trailers,
+                         http3_error& error);
 
     /**
      * @brief 处理 QPACK 编码器流数据
@@ -294,19 +315,36 @@ public:
     using control_handler = function<void(http3_frame_type type, string_view payload)>;
 
 private:
+    struct pending_request {
+        http3_stream_assembler assembler_;
+        http3_request_head head_;
+        string body_;
+        size_t wire_bytes_{0};
+        bool has_headers_{false};
+        bool has_trailers_{false};
+        bool rejected_{false};
+    };
+
     http3_settings settings_;
     http3_message_codec message_codec_;
-    flat_unordered_map<uint64_t, http3_stream_assembler> streams_;
-    flat_unordered_map<uint64_t, http3_request_head> request_heads_;
-    flat_unordered_map<uint64_t, string> request_bodies_;
-    bool settings_received_{false};
+    unique_ptr<inner::http3_peer_control> peer_control_;
+    flat_unordered_map<uint64_t, pending_request> requests_;
+    size_t request_bytes_{0};
 
 public:
     request_handler on_request;
     control_handler on_control;
 
 public:
+    /**
+     * @brief 创建使用静态 QPACK 的服务端消息会话
+     */
     explicit http3_session(http3_settings settings = {});
+
+    /**
+     * @brief 销毁会话及其对端流状态
+     */
+    ~http3_session();
 
     /**
      * @brief 取得本端 SETTINGS
@@ -343,6 +381,14 @@ public:
     bool feed_stream(uint64_t stream_id, const byte_t* data, size_t len, bool fin, bool unidirectional,
                      http3_error& error);
 
+    /**
+     * @brief 处理对端流重置；关键单向流重置返回连接级错误
+     */
+    bool reset_peer_stream(uint64_t stream_id, http3_error& error);
+
+    /**
+     * @brief 查询是否已接收有效的对端 SETTINGS
+     */
     NEFORCE_NODISCARD bool settings_received() const noexcept;
 };
 

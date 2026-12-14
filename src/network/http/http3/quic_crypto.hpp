@@ -1,14 +1,8 @@
 #ifndef NEFORCE_NETWORK_HTTP_HTTP3_QUIC_CRYPTO_HPP__
 #define NEFORCE_NETWORK_HTTP_HTTP3_QUIC_CRYPTO_HPP__
-
-/**
- * @file quic_crypto.hpp
- * @brief QUIC / TLS 1.3 包保护与密钥派生
- */
-
-#include "NeForce/core/container/vector.hpp"
-#include "NeForce/core/crypto/x509_store.hpp"
-#include "NeForce/core/string/string_view.hpp"
+#include <NeForce/core/container/vector.hpp>
+#include <NeForce/core/crypto/x509_store.hpp>
+#include <NeForce/core/string/string_view.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -25,11 +19,6 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(quic_crypto_exception, value_exception, "QUIC Cr
 /** @} */ // Exceptions
 
 NEFORCE_BEGIN_HTTP__
-
-/**
- * @addtogroup HTTP3 HTTP/3
- * @{
- */
 
 /**
  * @brief QUIC 包保护密钥
@@ -190,18 +179,20 @@ NEFORCE_API bool quic_tls13_verify(const byte_vector& certificate_der, uint16_t 
  * @brief 校验证书链与主机名
  * @param certificate_chain DER 证书链，叶证书在前
  * @param store 信任库，用于定位可信根证书
- * @param hostname 期望主机名；为空表示跳过名称校验
+ * @param hostname 期望主机名，为空表示跳过名称校验
+ * @param purpose 证书用途
  * @return 链有效且名称匹配时返回 true，空链、解析失败、无信任根、链签名错误、过期或主机名不匹配均返回 false
  * @note 根证书可缺省，此时由信任库提供
  */
 NEFORCE_NODISCARD NEFORCE_API bool quic_tls13_verify_chain(const vector<byte_vector>& certificate_chain,
-                                                           const x509_store& store, string_view hostname);
+                                                           const x509_store& store, string_view hostname,
+                                                           x509_purpose purpose = x509_purpose::server_auth);
 
 /**
  * @brief 校验证书链、主机名与 CertificateVerify 签名
  * @param certificate_chain DER 证书链，叶证书在前
  * @param store 信任库，用于定位可信根证书
- * @param hostname 期望主机名；为空表示跳过名称校验
+ * @param hostname 期望主机名，为空表示跳过名称校验
  * @param scheme TLS SignatureScheme
  * @param content 被签名内容
  * @param signature 签名
@@ -230,10 +221,6 @@ NEFORCE_API bool quic_certificate_to_der(string_view certificate_pem, byte_vecto
  * @return 至少解析出一个证书且全部合法时返回 true
  */
 NEFORCE_API bool quic_certificate_chain_to_der(string_view certificate_pem, vector<byte_vector>& certificate_chain);
-
-/** @} */ // HTTP3
-
-/** @} */ // HTTP
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

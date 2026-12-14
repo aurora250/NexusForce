@@ -77,9 +77,10 @@ private:
     NEFORCE_NODISCARD bool retransmit_flight();
     NEFORCE_NODISCARD bool resend_flight();
     NEFORCE_NODISCARD bool respond_to_duplicate();
+    void rearm_flight() noexcept;
     void cancel_flight() noexcept;
     NEFORCE_NODISCARD bool send_alert(uint8_t level, uint8_t description) noexcept;
-    NEFORCE_NODISCARD bool send_datagram(const byte_vector& datagram);
+    NEFORCE_NODISCARD bool send_datagram(const byte_vector& datagram, bool transient_ok = false);
     NEFORCE_NODISCARD int wait_datagram(byte_vector& datagram, unsigned int timeout_ms);
 
     NEFORCE_NODISCARD byte_vector make_client_hello() const;

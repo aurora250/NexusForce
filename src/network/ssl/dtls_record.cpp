@@ -6,6 +6,7 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    using inner::handshake_hello_request;
     using inner::is_dtls_suite;
 
     constexpr size_t dtls_explicit_nonce_size = 8;
@@ -290,7 +291,12 @@ dtls_handshake_reassembler::feed_result dtls_handshake_reassembler::feed(const c
     const uint16_t sequence = *sequence_value;
     const uint32_t fragment_offset = *offset_value;
     const uint32_t fragment_length = *fragment_length_value;
-    if (type == 0 || type > 24 || length > dtls_max_handshake_size) {
+    if (type > 24 || length > dtls_max_handshake_size) {
+        return feed_result::invalid;
+    }
+    // RFC 5246 7.4.1.1: HelloRequest is an empty handshake message that a DTLS 1.2 peer may
+    // interleave at any point; keep it so the connection layer can ignore it by type.
+    if (type == handshake_hello_request && length != 0) {
         return feed_result::invalid;
     }
     if (fragment_offset + fragment_length > length || message.size() != dtls_handshake_header_size + fragment_length) {
