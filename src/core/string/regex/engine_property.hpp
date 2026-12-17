@@ -6,67 +6,67 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_NODISCARD inline bool property_categories(const string& name, uint32_t& mask) noexcept {
     if (name == "l" || name == "letter") {
         mask = cat_letters;
-    } else if (name == "lu" || name == "uppercase_letter") {
+    } else if (name == "lu" || name == "uppercaseletter") {
         mask = cat_lu;
-    } else if (name == "ll" || name == "lowercase_letter") {
+    } else if (name == "ll" || name == "lowercaseletter") {
         mask = cat_ll;
-    } else if (name == "lt" || name == "titlecase_letter") {
+    } else if (name == "lt" || name == "titlecaseletter") {
         mask = cat_lt;
-    } else if (name == "lm" || name == "modifier_letter") {
+    } else if (name == "lm" || name == "modifierletter") {
         mask = cat_lm;
-    } else if (name == "lo" || name == "other_letter") {
+    } else if (name == "lo" || name == "otherletter") {
         mask = cat_lo;
-    } else if (name == "lc" || name == "cased_letter") {
+    } else if (name == "lc" || name == "casedletter") {
         mask = cat_lu | cat_ll | cat_lt;
     } else if (name == "m" || name == "mark") {
         mask = cat_marks;
-    } else if (name == "mn" || name == "nonspacing_mark") {
+    } else if (name == "mn" || name == "nonspacingmark") {
         mask = cat_mn;
-    } else if (name == "mc" || name == "spacing_mark") {
+    } else if (name == "mc" || name == "spacingmark") {
         mask = cat_mc;
-    } else if (name == "me" || name == "enclosing_mark") {
+    } else if (name == "me" || name == "enclosingmark") {
         mask = cat_me;
     } else if (name == "n" || name == "number") {
         mask = cat_numbers;
-    } else if (name == "nd" || name == "decimal_number") {
+    } else if (name == "nd" || name == "decimalnumber") {
         mask = cat_nd;
-    } else if (name == "nl" || name == "letter_number") {
+    } else if (name == "nl" || name == "letternumber") {
         mask = cat_nl;
-    } else if (name == "no" || name == "other_number") {
+    } else if (name == "no" || name == "othernumber") {
         mask = cat_no;
     } else if (name == "p" || name == "punctuation") {
         mask = cat_punctuation;
-    } else if (name == "pc" || name == "connector_punctuation") {
+    } else if (name == "pc" || name == "connectorpunctuation") {
         mask = cat_pc;
-    } else if (name == "pd" || name == "dash_punctuation") {
+    } else if (name == "pd" || name == "dashpunctuation") {
         mask = cat_pd;
-    } else if (name == "ps" || name == "open_punctuation") {
+    } else if (name == "ps" || name == "openpunctuation") {
         mask = cat_ps;
-    } else if (name == "pe" || name == "close_punctuation") {
+    } else if (name == "pe" || name == "closepunctuation") {
         mask = cat_pe;
-    } else if (name == "pi" || name == "initial_punctuation") {
+    } else if (name == "pi" || name == "initialpunctuation") {
         mask = cat_pi;
-    } else if (name == "pf" || name == "final_punctuation") {
+    } else if (name == "pf" || name == "finalpunctuation") {
         mask = cat_pf;
-    } else if (name == "po" || name == "other_punctuation") {
+    } else if (name == "po" || name == "otherpunctuation") {
         mask = cat_po;
     } else if (name == "s" || name == "symbol") {
         mask = cat_symbols;
-    } else if (name == "sm" || name == "math_symbol") {
+    } else if (name == "sm" || name == "mathsymbol") {
         mask = cat_sm;
-    } else if (name == "sc" || name == "currency_symbol") {
+    } else if (name == "sc" || name == "currencysymbol") {
         mask = cat_sc;
-    } else if (name == "sk" || name == "modifier_symbol") {
+    } else if (name == "sk" || name == "modifiersymbol") {
         mask = cat_sk;
-    } else if (name == "so" || name == "other_symbol") {
+    } else if (name == "so" || name == "othersymbol") {
         mask = cat_so;
     } else if (name == "z" || name == "separator") {
         mask = cat_separators;
-    } else if (name == "zs" || name == "space_separator") {
+    } else if (name == "zs" || name == "spaceseparator") {
         mask = cat_zs;
-    } else if (name == "zl" || name == "line_separator") {
+    } else if (name == "zl" || name == "lineseparator") {
         mask = cat_zl;
-    } else if (name == "zp" || name == "paragraph_separator") {
+    } else if (name == "zp" || name == "paragraphseparator") {
         mask = cat_zp;
     } else if (name == "c" || name == "other") {
         mask = cat_others;
@@ -74,7 +74,7 @@ NEFORCE_NODISCARD inline bool property_categories(const string& name, uint32_t& 
         mask = cat_cc;
     } else if (name == "cf" || name == "format") {
         mask = cat_cf;
-    } else if (name == "co" || name == "private_use") {
+    } else if (name == "co" || name == "privateuse") {
         mask = cat_co;
     } else if (name == "cs" || name == "surrogate") {
         mask = cat_cs;

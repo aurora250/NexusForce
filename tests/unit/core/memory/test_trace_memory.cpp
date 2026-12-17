@@ -33,3 +33,26 @@ TEST(CoreTraceAllocatorTest, CopyAndRebindShareTrackingWithOriginal) {
     rebound.deallocate(storage, 7);
     EXPECT_TRUE(original.traces().empty());
 }
+
+TEST(CoreTraceAllocatorTest, NullDeallocateAndConstAccessorsAreSafe) {
+    trace_allocator<int> allocator;
+    allocator.deallocate(nullptr);
+    allocator.deallocate(nullptr, 3);
+    const trace_allocator<int>& const_allocator = allocator;
+    EXPECT_TRUE(const_allocator.traces().empty());
+    EXPECT_EQ(const_allocator.traces_shared(), allocator.traces_shared());
+    EXPECT_EQ(const_allocator.get_base(), allocator.get_base());
+    allocator = allocator;
+    EXPECT_TRUE(allocator.traces().empty());
+}
+
+TEST(CoreTraceAllocatorTest, DestructorPrintsTrackedEntriesWithoutOwningPointers) {
+    {
+        trace_allocator<int> allocator;
+        allocator.traces()[nullptr] = stacktrace::current(0);
+        allocator.traces()[reinterpret_cast<void*>(static_cast<uintptr_t>(0x1000))] = stacktrace::current(0);
+        const trace_allocator<int>& const_allocator = allocator;
+        EXPECT_TRUE(const_allocator.traces().contains(nullptr));
+    }
+    SUCCEED();
+}

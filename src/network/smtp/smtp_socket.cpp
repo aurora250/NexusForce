@@ -362,8 +362,11 @@ void smtp_socket::write_all(const string_view data) {
 }
 
 void smtp_socket::write_line(const string_view line) {
-    write_all(line);
-    write_all("\r\n");
+    string payload;
+    payload.reserve(line.size() + 2);
+    payload += line;
+    payload += "\r\n";
+    write_all(payload.view());
 }
 
 void smtp_socket::write_response(const int code, const string_view message) {
@@ -382,6 +385,7 @@ void smtp_socket::write_multiline_response(const int code, const vector<string>&
         write_response(code, "");
         return;
     }
+    string payload;
     for (size_t i = 0; i < lines.size(); ++i) {
         string clean;
         for (const char c: lines[i]) {
@@ -390,8 +394,12 @@ void smtp_socket::write_multiline_response(const int code, const vector<string>&
             }
         }
         const char separator = i + 1 < lines.size() ? '-' : ' ';
-        write_line((to_string(code) + separator + clean).view());
+        payload += to_string(code);
+        payload += separator;
+        payload += clean;
+        payload += "\r\n";
     }
+    write_all(payload.view());
 }
 
 void smtp_socket::prepare_client_tls(const ssl_context& ctx, const string& sni_hostname) {

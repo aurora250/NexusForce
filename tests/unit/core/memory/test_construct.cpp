@@ -51,3 +51,55 @@ TEST(CoreConstructTest, FailedInitializationLeavesStorageReusable) {
     EXPECT_EQ(alive, 0);
     alloc::deallocate(storage);
 }
+
+TEST(CoreConstructTest, TemporaryGuardRestoresDestroyedValueAndReleases) {
+    struct tracked {
+        int value;
+        int* alive;
+        tracked(int v, int* counter) :
+        value(v),
+        alive(counter) {
+            ++*alive;
+        }
+        tracked(tracked&& other) noexcept :
+        value(other.value),
+        alive(other.alive) {
+            other.value = 0;
+            ++*alive;
+        }
+        tracked& operator=(tracked&& other) noexcept {
+            value = other.value;
+            alive = other.alive;
+            other.value = 0;
+            return *this;
+        }
+        ~tracked() { --*alive; }
+    };
+    int alive = 0;
+    {
+        tracked value(41, &alive);
+        ASSERT_EQ(alive, 1);
+        {
+            temporary_guard<tracked> guard(value);
+            EXPECT_EQ(alive, 1);
+        }
+        EXPECT_EQ(alive, 1);
+        EXPECT_EQ(value.value, 41);
+    }
+    EXPECT_EQ(alive, 0);
+
+    int released_alive = 0;
+    {
+        alignas(tracked) byte_t storage[sizeof(tracked)];
+        tracked* releasable = construct(reinterpret_cast<tracked*>(storage), 7, &released_alive);
+        EXPECT_EQ(released_alive, 1);
+        {
+            temporary_guard<tracked> guard(*releasable);
+            tracked restored = guard.release();
+            EXPECT_EQ(restored.value, 7);
+            EXPECT_EQ(released_alive, 2);
+        }
+        EXPECT_EQ(released_alive, 0);
+    }
+    EXPECT_EQ(released_alive, 0);
+}

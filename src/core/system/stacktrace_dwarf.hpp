@@ -12,8 +12,8 @@ struct stacktrace_symbol {
     bool has_location{false};
 };
 
-NEFORCE_NODISCARD bool resolve_stacktrace_symbol(const string& module, uint64_t runtime_address, uint64_t image_base,
-                                                 stacktrace_symbol& symbol);
+NEFORCE_NODISCARD NEFORCE_API bool resolve_stacktrace_symbol(const string& module, uint64_t runtime_address,
+                                                             uint64_t image_base, stacktrace_symbol& symbol);
 
 NEFORCE_END_INNER__
 NEFORCE_END_NAMESPACE__

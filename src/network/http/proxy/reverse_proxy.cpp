@@ -1964,8 +1964,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
         }
 
         if (reject) {
-            callback(nullptr,
-                     error_code(static_cast<int>(errc::resource_unavailable_try_again), error_category::system()));
+            callback(nullptr, make_error_code(errc::resource_unavailable_try_again));
             return;
         }
         if (reuse) {
@@ -2776,8 +2775,8 @@ reverse_proxy_filter::stats reverse_proxy_filter::stats_collect() const {
         result.backend_connections += result.async_connections;
         result.pool_waits += async_state->pool_waits_.load(memory_order_relaxed);
         result.queue_rejections += async_state->queue_rejections_.load(memory_order_relaxed);
-        result.idle_evictions += async_state->idle_evictions_.load(memory_order_relaxed);
         result.pool_size += async_state->pool_size();
+        result.idle_evictions += async_state->idle_evictions_.load(memory_order_relaxed);
     }
 
     result.idle_evictions += idle_eviction_count_.load(memory_order_relaxed);

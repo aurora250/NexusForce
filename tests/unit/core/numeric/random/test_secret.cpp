@@ -96,3 +96,37 @@ TEST(SecretTest, NextFloatMax) {
         EXPECT_LE(val, 50.0);
     }
 }
+
+TEST(SecretTest, NegativeAndUnitBoundsReturnZero) {
+    EXPECT_EQ(secret::next_int(-5), 0);
+    const int bounded = secret::next_int(-5, 3);
+    EXPECT_GE(bounded, -5);
+    EXPECT_LT(bounded, 3);
+    EXPECT_EQ(secret::next_int(3, -5), 3);
+    EXPECT_EQ(secret::next_int<int64_t>(0), 0);
+    for (int i = 0; i < 32; ++i) {
+        const auto value = secret::next_int<int8_t>(-10, 10);
+        EXPECT_GE(value, -10);
+        EXPECT_LT(value, 10);
+    }
+}
+
+TEST(SecretTest, Uint64MaxBoundNeverReachesBound) {
+    for (int i = 0; i < 32; ++i) {
+        const uint64_t value = secret::next_uint64(numeric_traits<uint64_t>::max());
+        EXPECT_LT(value, numeric_traits<uint64_t>::max());
+    }
+}
+
+TEST(SecretTest, FloatMinMaxVariantsStayWithinBounds) {
+    for (int i = 0; i < 32; ++i) {
+        const float value = secret::next_float(1.5f, 4.5f);
+        EXPECT_GE(value, 1.5f);
+        EXPECT_LE(value, 4.5f);
+        const float upper = secret::next_float(2.5f);
+        EXPECT_GE(upper, 0.0f);
+        EXPECT_LE(upper, 2.5f);
+        const double reversed = secret::next_float(8.0, 1.0);
+        EXPECT_DOUBLE_EQ(reversed, 8.0);
+    }
+}

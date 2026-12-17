@@ -606,6 +606,19 @@ endif()
 nexusforce_compiler_options(NexusForceUnitTests)
 target_link_libraries(NexusForceUnitTests PRIVATE GTest::gtest)
 
+if(NEXUSFORCE_ENABLE_POSTGRESQL)
+    find_package(PostgreSQL QUIET)
+    if(TARGET PostgreSQL::PostgreSQL)
+        target_link_libraries(NexusForceUnitTests PRIVATE PostgreSQL::PostgreSQL)
+    endif()
+endif()
+if(NEXUSFORCE_ENABLE_REDIS)
+    find_package(hiredis CONFIG QUIET)
+    if(TARGET hiredis::hiredis)
+        target_link_libraries(NexusForceUnitTests PRIVATE hiredis::hiredis)
+    endif()
+endif()
+
 # Real loadable plugin used to exercise plugin_manager end to end: the module
 # exports the create_plugin / destroy_plugin entry points the manager resolves
 # via dynamic_library. Its path is handed to the test as a compile definition.

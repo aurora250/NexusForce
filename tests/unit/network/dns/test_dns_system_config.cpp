@@ -180,3 +180,27 @@ TEST(DnsSystemConfigPlatformTest, LoadsPlatformConfigurationOrSkips) {
         EXPECT_TRUE(ip_address::parse(nameserver).has_value()) << nameserver.data();
     }
 }
+
+TEST_F(DNSSystemConfigTest, HandlesEdgeOptionsAndLargeNumbers) {
+    ASSERT_TRUE(write_config("options : ndots:5000000000 ndots:99999999999999999999999999999999 "
+                             "timeout:0 attempts:0 rotate: single-request-reopen: trust-ad: unknown:1\n"
+                             "domain\nsearch\nsortlist\n"));
+    const optional<dns_system_config> cfg = dns_system_config::from_resolv_conf(file_path_);
+    ASSERT_TRUE(cfg.has_value());
+    EXPECT_EQ(cfg->ndots, 1);
+    EXPECT_EQ(cfg->timeout.count(), 1000);
+    EXPECT_EQ(cfg->attempts, 1);
+    EXPECT_FALSE(cfg->rotate);
+    EXPECT_FALSE(cfg->single_request);
+    EXPECT_FALSE(cfg->trust_ad);
+}
+
+TEST_F(DNSSystemConfigTest, ReloadRejectsMissingSourceAndMissingFile) {
+    dns_system_config standalone;
+    EXPECT_FALSE(standalone.reload_if_changed());
+    ASSERT_TRUE(write_config("nameserver 1.1.1.1\n"));
+    optional<dns_system_config> cfg = dns_system_config::from_resolv_conf(file_path_);
+    ASSERT_TRUE(cfg.has_value());
+    filesystem::remove(file_path_);
+    EXPECT_FALSE(cfg->reload_if_changed());
+}

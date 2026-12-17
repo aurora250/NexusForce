@@ -168,7 +168,6 @@ http_session_handle& http_session_handle::operator=(http_session* session) noexc
 
 http_session_handle& http_session_handle::operator=(shared_ptr<http_session> session) noexcept {
     set_session(move(session));
-    created_ = false;
     return *this;
 }
 

@@ -92,3 +92,89 @@ TEST(LogFormatterTest, FilePathFull) {
     string result = formatter.format(ev);
     EXPECT_NE(result.find("/home/user"), string::npos);
 }
+
+TEST(LogFormatterTest, PatternWithoutPlaceholders) {
+    log_formatter formatter("plain literal");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "ignored";
+    ev.loc = source_location{"test.cpp", "fn", 1};
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_EQ(formatter.format(ev), "plain literal");
+}
+
+TEST(LogFormatterTest, UnclosedPlaceholderStaysLiteral) {
+    log_formatter formatter("prefix {unclosed");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "ignored";
+    ev.loc = source_location{"test.cpp", "fn", 1};
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_EQ(formatter.format(ev), "prefix {unclosed");
+}
+
+TEST(LogFormatterTest, AdjacentAndEmptyPlaceholders) {
+    log_formatter formatter("{}[{level}]{name}");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::WARN;
+    ev.message = "ignored";
+    ev.logger_name = "app.mod";
+    ev.loc = source_location{"test.cpp", "fn", 1};
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_EQ(formatter.format(ev), "{}[WARN]app.mod");
+}
+
+TEST(LogFormatterTest, ContextNullReturnsEmpty) {
+    log_formatter formatter("a{context.key}b");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "ignored";
+    ev.loc = source_location{"test.cpp", "fn", 1};
+    ev.context = nullptr;
+    EXPECT_EQ(formatter.format(ev), "ab");
+}
+
+TEST(LogFormatterTest, WindowsPathBasename) {
+    log_formatter formatter("{file}");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "ignored";
+    ev.loc = source_location{"C:\\dir\\sub\\file.cpp", "fn", 1};
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_EQ(formatter.format(ev), "file.cpp");
+}
+
+TEST(LogFormatterTest, EmptyLocationAndAllFields) {
+    log_formatter empty_file("{file}");
+    log_event minimal;
+    minimal.dt = datetime::now();
+    minimal.level = log_level::ERROR;
+    minimal.message = "m";
+    minimal.loc = source_location{};
+    minimal.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_EQ(empty_file.format(minimal), "");
+
+    log_formatter full("{time}|{level}|{file}|{filepath}|{line}|{func}|{thread}|{name}|{message}");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::FATAL;
+    ev.message = "body";
+    ev.logger_name = "logger.name";
+    ev.loc = source_location{"/var/log/source.cpp", "handler", 77};
+    ev.thread_id = this_thread::id();
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    const string result = full.format(ev);
+    EXPECT_NE(result.find(ev.dt.to_string()), string::npos);
+    EXPECT_NE(result.find("FATAL"), string::npos);
+    EXPECT_NE(result.find("source.cpp"), string::npos);
+    EXPECT_NE(result.find("/var/log/source.cpp"), string::npos);
+    EXPECT_NE(result.find("|77|"), string::npos);
+    EXPECT_NE(result.find("handler"), string::npos);
+    EXPECT_NE(result.find("logger.name"), string::npos);
+    EXPECT_NE(result.find("|body"), string::npos);
+}

@@ -40,7 +40,7 @@ namespace {
         flat_unordered_map<string, shared_ptr<scripted_transport>> nodes;
 
         shared_ptr<scripted_transport> get(const redis_endpoint& endpoint) {
-            const string key = endpoint.host + ":" + to_string(endpoint.port);
+            const string key = endpoint.host + ":" + to_string(endpoint.port.value());
             auto it = nodes.find(key);
             if (it == nodes.end()) {
                 auto transport = make_shared<scripted_transport>(endpoint);
@@ -136,6 +136,32 @@ namespace {
             }
             return redis_reply::make_status("OK");
         }
+    };
+
+    class unreachable_transport final : public redis_transport {
+    public:
+        explicit unreachable_transport(redis_endpoint target) :
+        endpoint_(move(target)) {}
+
+        NEFORCE_NODISCARD const redis_endpoint& endpoint() const noexcept override { return endpoint_; }
+        bool connect(string& error) override {
+            ++connect_attempts;
+            error = "connection refused";
+            return false;
+        }
+        void disconnect() noexcept override { ++disconnect_calls; }
+        NEFORCE_NODISCARD bool connected() const noexcept override { return false; }
+        redis_reply execute(const vector<string>&) override {
+            ++execute_calls;
+            return redis_reply::make_status("OK");
+        }
+
+        int connect_attempts = 0;
+        int disconnect_calls = 0;
+        int execute_calls = 0;
+
+    private:
+        redis_endpoint endpoint_;
     };
 } // namespace
 
@@ -776,4 +802,744 @@ TEST(SessionEventTest, HttpServerForwardsHandlerToPluggableStore) {
     other.set_session_event_handler([](const session_event&) {});
     other.set_session_store(move(late_store));
     EXPECT_TRUE(static_cast<bool>(late_ptr->event_handler()));
+}
+
+TEST(RedisReplyExtra, FactoriesAccessorsAndEndpointDefaults) {
+    redis_endpoint default_endpoint;
+    EXPECT_TRUE(default_endpoint.host.empty());
+    EXPECT_EQ(default_endpoint.port, uint16_t{6379});
+    EXPECT_TRUE(default_endpoint.password.empty());
+
+    redis_endpoint configured("redis.example.com", ports{7000}, "secret");
+    EXPECT_EQ(configured.host, "redis.example.com");
+    EXPECT_EQ(configured.port, uint16_t{7000});
+    EXPECT_EQ(configured.password, "secret");
+
+    const auto status = redis_reply::make_status("OK");
+    EXPECT_EQ(status.type, redis_reply_type::status);
+    EXPECT_EQ(status.text, "OK");
+    EXPECT_FALSE(status.is_error());
+    EXPECT_FALSE(status.is_transport_failure());
+
+    const auto error = redis_reply::make_error("ERR nope");
+    EXPECT_EQ(error.type, redis_reply_type::error);
+    EXPECT_TRUE(error.is_error());
+
+    const auto failure = redis_reply::make_transport_failure("down");
+    EXPECT_EQ(failure.type, redis_reply_type::transport_error);
+    EXPECT_TRUE(failure.is_transport_failure());
+
+    const auto integer = redis_reply::make_integer(-9);
+    EXPECT_EQ(integer.type, redis_reply_type::integer_value);
+    EXPECT_EQ(integer.number, -9);
+
+    const auto text = redis_reply::make_string("value");
+    EXPECT_EQ(text.type, redis_reply_type::string_value);
+    EXPECT_EQ(text.text, "value");
+
+    const auto array = redis_reply::make_array({redis_reply::make_integer(1), redis_reply::make_string("two")});
+    EXPECT_EQ(array.type, redis_reply_type::array);
+    EXPECT_EQ(array.element_count(), 2u);
+    EXPECT_EQ(array.element(0).number, 1);
+    EXPECT_EQ(array.element(1).text, "two");
+    EXPECT_EQ(array.element(2).type, redis_reply_type::nil);
+    EXPECT_EQ(array.element(99).type, redis_reply_type::nil);
+    redis_reply empty_reply;
+    EXPECT_EQ(empty_reply.element_count(), 0u);
+    EXPECT_EQ(empty_reply.element(0).type, redis_reply_type::nil);
+}
+
+TEST(RedisClusterSlotExtra, HashTagBoundaries) {
+    EXPECT_EQ(redis_cluster_slot("foo{bar}baz"), redis_cluster_slot("bar"));
+    EXPECT_EQ(redis_cluster_slot("a{b}c{d}"), redis_cluster_slot("b"));
+    EXPECT_EQ(redis_cluster_slot("{first}{second}"), redis_cluster_slot("first"));
+    EXPECT_EQ(redis_cluster_slot("{unclosed"), redis_cluster_slot("{unclosed"));
+    EXPECT_EQ(redis_cluster_slot("{}"), redis_cluster_slot("{}"));
+    EXPECT_EQ(redis_cluster_slot("plain"), redis_cluster_slot("plain"));
+    EXPECT_NE(redis_cluster_slot("prefix{tag1}"), redis_cluster_slot("prefix{tag2}"));
+    EXPECT_LE(redis_cluster_slot("{abc}"), 16383u);
+}
+
+TEST(RedisRedirectExtra, ParsesEdgeCasesAndEndpointForms) {
+    EXPECT_FALSE(redis_parse_redirect("").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 1").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED abc host:6379").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 16384 host:6379").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 123456 host:6379").has_value());
+    EXPECT_FALSE(redis_parse_redirect("ASK -1 host:6379").has_value());
+    EXPECT_FALSE(redis_parse_redirect("ERR 10 host:6379").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 host:0").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 host:65536").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 host:123456").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 host:abc").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 host:").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 :6379").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 [::1]").has_value());
+    EXPECT_FALSE(redis_parse_redirect("MOVED 10 host:6379 extra").has_value());
+
+    const auto default_port = redis_parse_redirect("  MOVED 0 127.0.0.1  ");
+    ASSERT_TRUE(default_port.has_value());
+    EXPECT_EQ(default_port->slot, 0u);
+    EXPECT_EQ(default_port->endpoint.host, "127.0.0.1");
+    EXPECT_EQ(default_port->endpoint.port, uint16_t{6379});
+
+    const auto ipv6 = redis_parse_redirect("ASK 16383 [::1]:6380");
+    ASSERT_TRUE(ipv6.has_value());
+    EXPECT_TRUE(ipv6->ask);
+    EXPECT_EQ(ipv6->slot, 16383u);
+    EXPECT_EQ(ipv6->endpoint.host, "::1");
+    EXPECT_EQ(ipv6->endpoint.port, uint16_t{6380});
+}
+
+TEST(RedisSessionSerializationExtra, RejectsTruncatedAndCorruptPayloads) {
+    http_session session;
+    session.id = "id-c";
+    session.max_age = seconds{120};
+    session.create_time = datetime::now() - 10;
+    session.last_access = datetime::now();
+    session.set("k", "value");
+    const string payload = redis_session_store::serialize_session(session);
+    ASSERT_GT(payload.size(), 8u);
+
+    EXPECT_FALSE(redis_session_store::deserialize_session("id-c", "").has_value());
+    for (size_t cut = 0; cut < payload.size(); ++cut) {
+        EXPECT_FALSE(redis_session_store::deserialize_session("id-c", payload.view(0, cut)).has_value()) << cut;
+    }
+
+    string bad_magic = payload;
+    bad_magic[0] = 'X';
+    EXPECT_FALSE(redis_session_store::deserialize_session("id-c", bad_magic.view()).has_value());
+
+    string bad_time = payload;
+    bad_time[8] = '!';
+    EXPECT_FALSE(redis_session_store::deserialize_session("id-c", bad_time.view()).has_value());
+}
+
+TEST(RedisSessionSerializationExtra, PreservesInvalidatedAndNewFlags) {
+    http_session session;
+    session.id = "flags";
+    session.invalidated = true;
+    session.is_new = false;
+    session.max_age = seconds{0};
+    session.create_time = datetime::now() - 30;
+    session.last_access = datetime::now() - 5;
+    const string payload = redis_session_store::serialize_session(session);
+    const auto restored = redis_session_store::deserialize_session("flags-id", payload.view());
+    ASSERT_TRUE(restored.has_value());
+    EXPECT_EQ(restored->id, "flags-id");
+    EXPECT_TRUE(restored->invalidated);
+    EXPECT_FALSE(restored->is_new);
+    EXPECT_EQ(restored->max_age.count(), 0);
+    EXPECT_TRUE(restored->data_snapshot().empty());
+}
+
+TEST(RedisSessionStoreExtra, EmptySeedsAndNullFactoryDegrade) {
+    {
+        redis_session_store store(vector<redis_endpoint>{});
+        session_event_log log;
+        store.set_event_handler(recording_handler(log));
+        http_session session;
+        session.id = "empty";
+        session.set("k", "v");
+        store.save(session);
+        EXPECT_FALSE(store.load("empty").has_value());
+        store.remove("empty");
+        EXPECT_FALSE(store.exists("empty"));
+        EXPECT_EQ(store.count(), 0u);
+        store.cleanup();
+        EXPECT_EQ(log.size(), 0u);
+    }
+    {
+        redis_session_store store({endpoint("127.0.0.1", ports{7000})}, {},
+                                  [](const redis_endpoint&) -> shared_ptr<redis_transport> { return {}; });
+        session_event_log log;
+        store.set_event_handler(recording_handler(log));
+        http_session session;
+        session.id = "null-factory";
+        session.set("k", "v");
+        store.save(session);
+        EXPECT_FALSE(store.load("null-factory").has_value());
+        store.remove("null-factory");
+        EXPECT_FALSE(store.exists("null-factory"));
+        EXPECT_EQ(store.count(), 0u);
+        store.cleanup();
+        EXPECT_EQ(log.size(), 0u);
+    }
+}
+
+TEST(RedisSessionStoreExtra, ConnectFailureSkipsExecuteAndEvents) {
+    auto transport = make_shared<unreachable_transport>(endpoint("127.0.0.1", ports{7000}));
+    redis_session_store store({endpoint("127.0.0.1", ports{7000})}, {},
+                              [transport](const redis_endpoint&) -> shared_ptr<redis_transport> { return transport; });
+    session_event_log log;
+    store.set_event_handler(recording_handler(log));
+    http_session session;
+    session.id = "down";
+    session.set("k", "v");
+    store.save(session);
+    EXPECT_FALSE(store.load("down").has_value());
+    store.remove("down");
+    EXPECT_FALSE(store.exists("down"));
+    EXPECT_EQ(store.count(), 0u);
+    store.cleanup();
+    EXPECT_GT(transport->connect_attempts, 0);
+    EXPECT_EQ(transport->execute_calls, 0);
+    EXPECT_EQ(log.size(), 0u);
+}
+
+TEST(RedisSessionStoreExtra, ClusterRefreshRetriesTransportFailureAndFallbackSeed) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto seed_transport = registry->get(seed);
+    seed_transport->failures_remaining = 1;
+    seed_transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (args.size() >= 2 && args[0] == "GET") {
+            return redis_reply::make_string(serialized_session("retry"));
+        }
+        return redis_reply::make_status("OK");
+    };
+    redis_session_store store({seed}, {}, make_factory(registry));
+    const auto loaded = store.load("retry");
+    ASSERT_TRUE(loaded.has_value());
+    size_t cluster_calls = 0;
+    for (const auto& command: seed_transport->commands) {
+        if (!command.empty() && command[0] == "CLUSTER") {
+            ++cluster_calls;
+        }
+    }
+    EXPECT_EQ(cluster_calls, 2u);
+}
+
+TEST(RedisSessionStoreExtra, ClusterErrorsRedirectLimitsAndMissingTargets) {
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        auto seed_transport = registry->get(seed);
+        seed_transport->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("ERR broken");
+        };
+        redis_session_store store({seed}, {}, make_factory(registry));
+        EXPECT_FALSE(store.load("broken").has_value());
+        EXPECT_EQ(store.count(), 0u);
+    }
+    {
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        auto seed_transport = make_shared<scripted_transport>(seed);
+        const uint16_t slot = redis_cluster_slot("session:missing-target");
+        seed_transport->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("MOVED " + to_string(slot) + " 127.0.0.1:7001");
+        };
+        int target_factory_calls = 0;
+        redis_transport_factory factory = [seed, seed_transport, &target_factory_calls](
+                                                  const redis_endpoint& target) -> shared_ptr<redis_transport> {
+            if (target.host == seed.host && target.port == seed.port) {
+                return seed_transport;
+            }
+            ++target_factory_calls;
+            return {};
+        };
+        redis_session_store store({seed}, {}, move(factory));
+        EXPECT_FALSE(store.load("missing-target").has_value());
+        EXPECT_GT(target_factory_calls, 0);
+    }
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        const uint16_t slot = redis_cluster_slot("session:limit");
+        auto seed_transport = registry->get(seed);
+        seed_transport->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("MOVED " + to_string(slot) + " 127.0.0.1:7001");
+        };
+        redis_session_options options;
+        options.max_redirects = 0;
+        redis_session_store store({seed}, options, make_factory(registry));
+        EXPECT_FALSE(store.load("limit").has_value());
+    }
+}
+
+TEST(RedisSessionStoreExtra, AskChainsAndRetryOutcomes) {
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        const redis_endpoint middle = endpoint("127.0.0.1", ports{7001});
+        const redis_endpoint final_node = endpoint("127.0.0.1", ports{7002});
+        const uint16_t slot = redis_cluster_slot("session:ask-chain");
+        registry->get(seed)->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7001");
+        };
+        auto middle_transport = registry->get(middle);
+        middle_transport->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() == 1 && args[0] == "ASKING") {
+                return redis_reply::make_status("OK");
+            }
+            return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7002");
+        };
+        auto final_transport = registry->get(final_node);
+        final_transport->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() == 1 && args[0] == "ASKING") {
+                return redis_reply::make_status("OK");
+            }
+            return redis_reply::make_string(serialized_session("ask-chain"));
+        };
+        redis_session_store store({seed}, {}, make_factory(registry));
+        const auto loaded = store.load("ask-chain");
+        ASSERT_TRUE(loaded.has_value());
+        ASSERT_GE(final_transport->commands.size(), 2u);
+        EXPECT_EQ(final_transport->commands[0][0], "ASKING");
+        EXPECT_EQ(final_transport->commands[1][0], "GET");
+    }
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        const redis_endpoint middle = endpoint("127.0.0.1", ports{7001});
+        const redis_endpoint final_node = endpoint("127.0.0.1", ports{7002});
+        const uint16_t slot = redis_cluster_slot("session:ask-moved");
+        registry->get(seed)->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7001");
+        };
+        auto middle_transport = registry->get(middle);
+        middle_transport->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() == 1 && args[0] == "ASKING") {
+                return redis_reply::make_status("OK");
+            }
+            return redis_reply::make_error("MOVED " + to_string(slot) + " 127.0.0.1:7002");
+        };
+        auto final_transport = registry->get(final_node);
+        final_transport->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "GET") {
+                return redis_reply::make_string(serialized_session("ask-moved"));
+            }
+            return redis_reply::make_status("OK");
+        };
+        redis_session_store store({seed}, {}, make_factory(registry));
+        ASSERT_TRUE(store.load("ask-moved").has_value());
+        ASSERT_EQ(final_transport->commands.size(), 2u);
+        EXPECT_EQ(final_transport->commands[0][0], "GET");
+        EXPECT_EQ(final_transport->commands[1][0], "EXPIRE");
+    }
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        const redis_endpoint middle = endpoint("127.0.0.1", ports{7001});
+        const uint16_t slot = redis_cluster_slot("session:ask-fail");
+        registry->get(seed)->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7001");
+        };
+        registry->get(middle)->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() == 1 && args[0] == "ASKING") {
+                return redis_reply::make_status("OK");
+            }
+            return redis_reply::make_transport_failure("down");
+        };
+        redis_session_store store({seed}, {}, make_factory(registry));
+        EXPECT_FALSE(store.load("ask-fail").has_value());
+    }
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        const redis_endpoint middle = endpoint("127.0.0.1", ports{7001});
+        const uint16_t slot = redis_cluster_slot("session:ask-bad");
+        registry->get(seed)->handler = [slot](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7001");
+        };
+        registry->get(middle)->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() == 1 && args[0] == "ASKING") {
+                return redis_reply::make_status("OK");
+            }
+            return redis_reply::make_error("ERR not a redirect");
+        };
+        redis_session_store store({seed}, {}, make_factory(registry));
+        EXPECT_FALSE(store.load("ask-bad").has_value());
+    }
+}
+
+TEST(RedisSessionStoreExtra, SentinelMalformedMasterRepliesAndFailoverErrors) {
+    const vector<redis_reply> bad_replies = {
+            redis_reply::make_error("ERR sentinel"),
+            redis_reply::make_array({redis_reply::make_string("127.0.0.1")}),
+            redis_reply::make_array({redis_reply::make_integer(1), redis_reply::make_integer(7002)}),
+            redis_reply::make_array({redis_reply::make_string("127.0.0.1"), redis_reply::make_status("not-a-port")}),
+            redis_reply::make_array({redis_reply::make_string("127.0.0.1"), redis_reply::make_string("badport")}),
+    };
+    for (const auto& reply: bad_replies) {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint sentinel = endpoint("127.0.0.1", ports{26379});
+        auto sentinel_transport = registry->get(sentinel);
+        sentinel_transport->handler = [reply](const vector<string>&) -> redis_reply { return reply; };
+        redis_session_options options;
+        options.mode = redis_topology_mode::sentinel;
+        options.sentinel_master = "mymaster";
+        options.max_redirects = 0;
+        redis_session_store store({sentinel}, options, make_factory(registry));
+        EXPECT_FALSE(store.load("sentinel-bad").has_value());
+        EXPECT_EQ(store.count(), 0u);
+    }
+    const char* failover_errors[] = {"READONLY You cannot write", "MASTERDOWN Link down", "LOADING Redis is loading"};
+    for (const char* failover: failover_errors) {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint sentinel = endpoint("127.0.0.1", ports{26379});
+        const redis_endpoint master = endpoint("127.0.0.1", ports{7002});
+        auto sentinel_transport = registry->get(sentinel);
+        sentinel_transport->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "SENTINEL") {
+                return redis_reply::make_array(
+                        {redis_reply::make_string("127.0.0.1"), redis_reply::make_string("7002")});
+            }
+            return redis_reply::make_status("OK");
+        };
+        auto master_transport = registry->get(master);
+        master_transport->handler = [failover](const vector<string>&) -> redis_reply {
+            return redis_reply::make_error(failover);
+        };
+        redis_session_options options;
+        options.mode = redis_topology_mode::sentinel;
+        options.sentinel_master = "mymaster";
+        options.max_redirects = 1;
+        redis_session_store store({sentinel}, options, make_factory(registry));
+        EXPECT_FALSE(store.load("failover").has_value());
+        size_t sentinel_queries = 0;
+        for (const auto& command: sentinel_transport->commands) {
+            if (!command.empty() && command[0] == "SENTINEL") {
+                ++sentinel_queries;
+            }
+        }
+        EXPECT_EQ(sentinel_queries, 2u);
+    }
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint sentinel = endpoint("127.0.0.1", ports{26379});
+        const redis_endpoint master = endpoint("127.0.0.1", ports{7002});
+        registry->get(sentinel)->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "SENTINEL") {
+                return redis_reply::make_array(
+                        {redis_reply::make_string("127.0.0.1"), redis_reply::make_integer(7002)});
+            }
+            return redis_reply::make_status("OK");
+        };
+        registry->get(master)->failures_remaining = 1;
+        redis_session_options options;
+        options.mode = redis_topology_mode::sentinel;
+        options.sentinel_master = "mymaster";
+        options.max_redirects = 0;
+        redis_session_store store({sentinel}, options, make_factory(registry));
+        EXPECT_FALSE(store.load("transport-fail").has_value());
+    }
+}
+
+TEST(RedisSessionStoreExtra, LoadAndCleanupHandleMalformedPayloads) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.empty()) {
+            return {};
+        }
+        if (args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (args[0] == "GET" && args.size() >= 2) {
+            if (args[1] == "session:malformed-load") {
+                return redis_reply::make_string("garbage");
+            }
+            if (args[1] == "session:invalid-load") {
+                return redis_reply::make_string(serialized_invalidated_session("invalid-load"));
+            }
+            if (args[1] == "session:bad-cleanup") {
+                return redis_reply::make_string("garbage");
+            }
+            if (args[1] == "session:skip-cleanup") {
+                return redis_reply::make_integer(5);
+            }
+            if (args[1] == "misc:no-prefix") {
+                return redis_reply::make_string("garbage");
+            }
+            return {};
+        }
+        if (args[0] == "SCAN") {
+            return redis_reply::make_array({redis_reply::make_string("0"),
+                                            redis_reply::make_array({redis_reply::make_string("session:bad-cleanup"),
+                                                                     redis_reply::make_string("session:skip-cleanup"),
+                                                                     redis_reply::make_string("misc:no-prefix")})});
+        }
+        if (args[0] == "DEL") {
+            return redis_reply::make_integer(1);
+        }
+        return redis_reply::make_status("OK");
+    };
+    redis_session_store store({seed}, {}, make_factory(registry));
+    session_event_log log;
+    store.set_event_handler(recording_handler(log));
+
+    EXPECT_FALSE(store.load("malformed-load").has_value());
+    EXPECT_FALSE(store.load("invalid-load").has_value());
+    const auto load_events = log.snapshot();
+    ASSERT_EQ(load_events.size(), 2u);
+    EXPECT_EQ(load_events[0].type, session_event_type::invalidated);
+    EXPECT_EQ(load_events[0].reason, "malformed payload");
+    EXPECT_EQ(load_events[1].type, session_event_type::invalidated);
+    EXPECT_EQ(load_events[1].reason, "invalidated");
+
+    log.clear();
+    store.cleanup();
+    const auto cleanup_events = log.snapshot();
+    ASSERT_EQ(cleanup_events.size(), 2u);
+    bool saw_prefixed = false;
+    bool saw_raw = false;
+    for (const auto& event: cleanup_events) {
+        EXPECT_EQ(event.type, session_event_type::invalidated);
+        EXPECT_EQ(event.reason, "malformed payload");
+        if (event.session_id == "bad-cleanup") {
+            saw_prefixed = true;
+        }
+        if (event.session_id == "misc:no-prefix") {
+            saw_raw = true;
+        }
+    }
+    EXPECT_TRUE(saw_prefixed);
+    EXPECT_TRUE(saw_raw);
+}
+
+TEST(RedisSessionStoreExtra, SaveRemoveSuppressionAndDefaultTtls) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    int mode = 0;
+    vector<string> last_setex;
+    vector<string> last_expire;
+    transport->handler = [&mode, &last_setex, &last_expire](const vector<string>& args) -> redis_reply {
+        if (args.empty()) {
+            return {};
+        }
+        if (args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (args[0] == "SETEX") {
+            last_setex = args;
+            return mode == 0 ? redis_reply::make_error("ERR write") : redis_reply{};
+        }
+        if (args[0] == "DEL") {
+            return mode == 0 ? redis_reply::make_error("ERR del") : redis_reply{};
+        }
+        if (args[0] == "GET") {
+            http_session session;
+            session.id = "ttl";
+            session.max_age = seconds{0};
+            session.create_time = datetime::now() - 5;
+            session.last_access = datetime::now();
+            return redis_reply::make_string(redis_session_store::serialize_session(session));
+        }
+        if (args[0] == "EXPIRE") {
+            last_expire = args;
+            return redis_reply::make_integer(1);
+        }
+        return redis_reply::make_status("OK");
+    };
+    redis_session_store store({seed}, {}, make_factory(registry));
+    session_event_log log;
+    store.set_event_handler(recording_handler(log));
+
+    http_session session;
+    session.id = "ttl";
+    session.max_age = seconds{0};
+    store.save(session);
+    store.remove("ttl");
+    EXPECT_TRUE(log.snapshot().empty());
+    ASSERT_GE(last_setex.size(), 3u);
+    EXPECT_EQ(last_setex[2], "1800");
+
+    mode = 1;
+    store.save(session);
+    store.remove("ttl");
+    EXPECT_TRUE(log.snapshot().empty());
+
+    const auto loaded = store.load("ttl");
+    ASSERT_TRUE(loaded.has_value());
+    ASSERT_GE(last_expire.size(), 3u);
+    EXPECT_EQ(last_expire[2], "1800");
+}
+
+TEST(RedisSessionStoreExtra, ScanVariantsAndMultipleSeedTargets) {
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed1 = endpoint("127.0.0.1", ports{7000});
+        const redis_endpoint seed2 = endpoint("127.0.0.1", ports{7001});
+        int call = 0;
+        auto first = registry->get(seed1);
+        first->handler = [&call](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            if (args[0] == "SCAN") {
+                ++call;
+                if (call == 1) {
+                    return redis_reply::make_array({redis_reply::make_string("7"),
+                                                    redis_reply::make_array({redis_reply::make_string("session:a"),
+                                                                             redis_reply::make_integer(1),
+                                                                             redis_reply::make_status("session:b")})});
+                }
+                return redis_reply::make_array({redis_reply::make_status("0"),
+                                                redis_reply::make_array({redis_reply::make_string("session:c")})});
+            }
+            return redis_reply::make_status("OK");
+        };
+        auto second = registry->get(seed2);
+        second->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            if (args[0] == "SCAN") {
+                return redis_reply::make_array({redis_reply::make_string("0"),
+                                                redis_reply::make_array({redis_reply::make_string("session:d")})});
+            }
+            return redis_reply::make_status("OK");
+        };
+        redis_session_store store({seed1, seed2}, {}, make_factory(registry));
+        EXPECT_EQ(store.count(), 4u);
+        EXPECT_EQ(call, 2);
+    }
+    const vector<redis_reply> bad_scans = {
+            redis_reply::make_error("ERR scan"),
+            redis_reply::make_array({redis_reply::make_string("0")}),
+            redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_array({})}),
+            redis_reply::make_array({redis_reply::make_string("0"), redis_reply::make_integer(1)}),
+            redis_reply::make_array(
+                    {redis_reply::make_string("0"), redis_reply::make_array({redis_reply::make_integer(2)})}),
+    };
+    for (const auto& reply: bad_scans) {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+        registry->get(seed)->handler = [reply](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "CLUSTER") {
+                return redis_reply::make_error("ERR cluster disabled");
+            }
+            if (args[0] == "SCAN") {
+                return reply;
+            }
+            return redis_reply::make_status("OK");
+        };
+        redis_session_store store({seed}, {}, make_factory(registry));
+        EXPECT_EQ(store.count(), 0u);
+    }
+}
+
+TEST(RedisSessionStoreExtra, ClusterSlotsParsingRangesAndMasters) {
+    const redis_endpoint unreachable_node = endpoint("127.0.0.1", ports{7999});
+    const redis_endpoint master1 = endpoint("127.0.0.1", ports{7001});
+    const redis_endpoint master2 = endpoint("127.0.0.1", ports{7002});
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed1 = endpoint("10.0.0.1", ports{7000});
+    const redis_endpoint seed2 = endpoint("10.0.0.2", ports{7001});
+    auto seed1_transport = registry->get(seed1);
+    seed1_transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR seed1 down");
+        }
+        return redis_reply::make_status("OK");
+    };
+    auto seed2_transport = registry->get(seed2);
+    seed2_transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_array(
+                    {redis_reply::make_string("bad-range"), redis_reply::make_array({redis_reply::make_integer(0)}),
+                     redis_reply::make_array(
+                             {redis_reply::make_string("0"), redis_reply::make_integer(1),
+                              redis_reply::make_array({redis_reply::make_string("h"), redis_reply::make_integer(1)})}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(1),
+                                              redis_reply::make_string("node")}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(1),
+                                              redis_reply::make_array({redis_reply::make_string("h")})}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(1),
+                                              redis_reply::make_array({redis_reply::make_integer(1),
+                                                                       redis_reply::make_integer(7001)})}),
+                     redis_reply::make_array({redis_reply::make_integer(-5), redis_reply::make_integer(1),
+                                              redis_reply::make_array({redis_reply::make_string(""),
+                                                                       redis_reply::make_string("7001")})}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(0),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_integer(7001)})}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(0),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_status("bad")})}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(0),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_string("notaport")})}),
+                     redis_reply::make_array({redis_reply::make_integer(2), redis_reply::make_integer(3),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_integer(7002)})}),
+                     redis_reply::make_array({redis_reply::make_integer(5), redis_reply::make_integer(4),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_integer(7002)})}),
+                     redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(0),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_integer(7999)})})});
+        }
+        if (args[0] == "SCAN") {
+            return redis_reply::make_array({redis_reply::make_string("0"), redis_reply::make_array({})});
+        }
+        return redis_reply::make_status("OK");
+    };
+    auto registry_factory = [registry, unreachable_node](const redis_endpoint& target) -> shared_ptr<redis_transport> {
+        if (target.host == unreachable_node.host && target.port == unreachable_node.port) {
+            return {};
+        }
+        return registry->get(target);
+    };
+    auto master1_transport = registry->get(master1);
+    master1_transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args[0] == "SCAN") {
+            return redis_reply::make_array({redis_reply::make_string("0"), redis_reply::make_array({})});
+        }
+        return redis_reply::make_status("OK");
+    };
+    auto master2_transport = registry->get(master2);
+    master2_transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args[0] == "SCAN") {
+            return redis_reply::make_array({redis_reply::make_string("0"), redis_reply::make_array({})});
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_session_store store({seed1, seed2}, {}, move(registry_factory));
+    EXPECT_EQ(store.count(), 0u);
+    size_t master1_scans = 0;
+    for (const auto& command: master1_transport->commands) {
+        if (!command.empty() && command[0] == "SCAN") {
+            ++master1_scans;
+        }
+    }
+    size_t master2_scans = 0;
+    for (const auto& command: master2_transport->commands) {
+        if (!command.empty() && command[0] == "SCAN") {
+            ++master2_scans;
+        }
+    }
+    EXPECT_EQ(master1_scans, 1u);
+    EXPECT_EQ(master2_scans, 1u);
+    EXPECT_FALSE(seed1_transport->commands.empty());
+    EXPECT_FALSE(seed2_transport->commands.empty());
 }

@@ -197,3 +197,86 @@ TEST_F(PtyTest, WaitTimeoutKeepsChildRunning) {
     EXPECT_LT(session.wait(5000), 0);
 #endif
 }
+
+class PtyStateTest : public ::testing::Test {};
+
+TEST_F(PtyStateTest, DefaultConstructedSessionIsClosedAndSafe) {
+    pseudo_terminal session;
+    EXPECT_TRUE(pseudo_terminal::is_supported());
+    EXPECT_FALSE(session.is_master_handle_valid());
+    EXPECT_FALSE(session.is_running());
+    EXPECT_EQ(session.process_id(), static_cast<native_id_type>(0));
+    EXPECT_EQ(session.exit_code(), -1);
+    EXPECT_TRUE(session.read_available().empty());
+    char buffer[4]{};
+    EXPECT_LT(session.read(buffer, sizeof(buffer)), 0);
+    EXPECT_EQ(session.write("x"), 0);
+    EXPECT_EQ(session.write(string_view{}), 0);
+    EXPECT_THROW(session.start("/bin/sh", {"-c", "exit 0"}), pseudo_terminal_exception);
+    session.resize(0, 0);
+    session.resize(-4, -8);
+    session.send_control('c');
+    session.terminate();
+    session.kill();
+    EXPECT_EQ(session.wait(0), -1);
+    EXPECT_EQ(session.wait(-1), -1);
+    EXPECT_TRUE(session.poll_exit());
+    session.close();
+    EXPECT_FALSE(session.is_master_handle_valid());
+
+    byte_t bytes[4]{};
+    byte_view view(bytes, sizeof(bytes));
+    const_byte_view const_view(bytes, sizeof(bytes));
+    const auto empty_read = session.read_some(byte_view{});
+    ASSERT_TRUE(empty_read);
+    EXPECT_EQ(*empty_read, 0u);
+    const auto empty_write = session.write_some(const_byte_view{});
+    ASSERT_TRUE(empty_write);
+    EXPECT_EQ(*empty_write, 0u);
+    const auto failed_read = session.read_some(view);
+    ASSERT_FALSE(failed_read);
+    EXPECT_EQ(failed_read.error(), make_error_code(io_errc::would_block));
+    const auto zero_write = session.write_some(const_view);
+    ASSERT_TRUE(zero_write);
+    EXPECT_EQ(*zero_write, 0u);
+}
+
+TEST_F(PtyStateTest, MoveTransfersOwnershipAndSelfAssignmentIsStable) {
+    pseudo_terminal first;
+    pseudo_terminal second(neforce::move(first));
+    EXPECT_FALSE(second.is_master_handle_valid());
+    pseudo_terminal third;
+    pseudo_terminal& alias = third;
+    third = neforce::move(alias);
+    EXPECT_FALSE(third.is_master_handle_valid());
+    second = neforce::move(third);
+    EXPECT_FALSE(second.is_master_handle_valid());
+    second.close();
+    EXPECT_FALSE(second.is_master_handle_valid());
+}
+
+TEST_F(PtyStateTest, OpenFailsCleanlyWhenEnvironmentHasNoPty) {
+    pseudo_terminal session;
+    if (!pseudo_terminal::is_available()) {
+        EXPECT_THROW(session.open(), pseudo_terminal_exception);
+        EXPECT_FALSE(session.is_master_handle_valid());
+        return;
+    }
+    session.open(pseudo_terminal::console_size{0, -3});
+    EXPECT_TRUE(session.is_master_handle_valid());
+    session.resize(-1, 0);
+    session.resize(80, 24);
+    EXPECT_EQ(session.write(string_view{}), 0);
+    session.send_control('c');
+    session.close();
+    EXPECT_FALSE(session.is_master_handle_valid());
+    EXPECT_TRUE(session.read_available().empty());
+    EXPECT_LT(session.read(nullptr, 0), 0);
+    EXPECT_EQ(session.write("x"), 0);
+    EXPECT_THROW(session.start("nonexistent_executable_xyz_12345", {}), pseudo_terminal_exception);
+    session.open();
+    EXPECT_TRUE(session.is_master_handle_valid());
+    EXPECT_THROW(session.start("nonexistent_executable_xyz_12345", {}), pseudo_terminal_exception);
+    EXPECT_FALSE(session.is_running());
+    session.close();
+}

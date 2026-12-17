@@ -1,5 +1,6 @@
 #include <NeForce/core/string/utf_iterator.hpp>
 #include <NeForce/tui/chart/canvas_chart.hpp>
+#include <NeForce/tui/chart/chart_geometry.hpp>
 #include <NeForce/tui/chart/chart.hpp>
 #include <NeForce/tui/dom/theme.hpp>
 #include <NeForce/tui/dom/layout.hpp>
@@ -252,6 +253,47 @@ namespace {
                 return radar_spec();
         }
         return line_spec();
+    }
+
+    element canvas_with(const int w, const int h, function<void(canvas_painter&)> fn) {
+        style canvas_style;
+        canvas_style.width = style::size_hint{style::size_hint::fixed, w};
+        canvas_style.height = style::size_hint{style::size_hint::fixed, h};
+        return element::canvas(move(fn), canvas_style);
+    }
+
+    bool is_braille_glyph(const cell_text& glyph) {
+        const string_view sv = glyph.view();
+        if (sv.size() != 3) {
+            return false;
+        }
+        const auto* const bytes = reinterpret_cast<const unsigned char*>(sv.data());
+        return bytes[0] == 0xE2 && bytes[1] >= 0xA0 && bytes[1] <= 0xA3;
+    }
+
+    bool screen_has_color(const screen& scr, const neforce::color& c) {
+        for (int y = 0; y < scr.dimy(); ++y) {
+            for (int x = 0; x < scr.dimx(); ++x) {
+                if (same_color(scr.fast_cell_at(x, y).foreground, c)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    bool screen_has_nonblank_somewhere(const screen& scr, int& out_x, int& out_y) {
+        for (int y = 0; y < scr.dimy(); ++y) {
+            for (int x = 0; x < scr.dimx(); ++x) {
+                const auto& ch = scr.fast_cell_at(x, y).character;
+                if (ch != " ") {
+                    out_x = x;
+                    out_y = y;
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 } // namespace
 
@@ -1155,4 +1197,745 @@ TEST(TuiChartTest, CanvasWindowProjectUsesWindowEnd) {
     EXPECT_DOUBLE_EQ(columns[0].last, 3.0);
     EXPECT_DOUBLE_EQ(columns[4].low, 10.0);
     EXPECT_DOUBLE_EQ(columns[4].high, 10.0);
+}
+
+TEST(TuiChartGeometryTest, NiceStepQuantizesAcrossScales) {
+    EXPECT_DOUBLE_EQ(chart_nice_step(numeric_traits<double>::quiet_nan()), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(numeric_traits<double>::infinity()), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(0.0), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(-2.0), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(1e-310), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(0.01), 0.01);
+    EXPECT_DOUBLE_EQ(chart_nice_step(0.015), 0.02);
+    EXPECT_DOUBLE_EQ(chart_nice_step(0.03), 0.05);
+    EXPECT_DOUBLE_EQ(chart_nice_step(0.07), 0.1);
+    EXPECT_DOUBLE_EQ(chart_nice_step(1.0), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(1.5), 2.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(3.0), 5.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(7.0), 10.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(150.0), 200.0);
+    EXPECT_DOUBLE_EQ(chart_nice_step(300.0), 500.0);
+}
+
+TEST(TuiChartGeometryTest, NiceMaxRoundsAndRejectsInvalidInput) {
+    EXPECT_DOUBLE_EQ(chart_nice_max(numeric_traits<double>::quiet_nan()), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(numeric_traits<double>::infinity()), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(-4.0), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(0.5), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(1.0), 1.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(1.5), 2.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(2.0), 2.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(2.5), 5.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(5.0), 5.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(5.1), 10.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(10.0), 10.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(15.0), 20.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(70.0), 100.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(150.0), 200.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(300.0), 500.0);
+    EXPECT_DOUBLE_EQ(chart_nice_max(700.0), 1000.0);
+    EXPECT_DOUBLE_EQ(canvas_chart_nice_max(70.0), 100.0);
+}
+
+TEST(TuiChartGeometryTest, AxisScaleHandlesBaselinesSwapsAndForcedRange) {
+    const auto basic = chart_axis_scale_for(0.0, 10.0, 5, true);
+    EXPECT_TRUE(basic.valid);
+    EXPECT_DOUBLE_EQ(basic.min, 0.0);
+    EXPECT_DOUBLE_EQ(basic.max, 10.0);
+    EXPECT_DOUBLE_EQ(basic.step, 2.0);
+    ASSERT_EQ(basic.ticks.size(), 6U);
+    EXPECT_DOUBLE_EQ(basic.ticks[0], 0.0);
+    EXPECT_DOUBLE_EQ(basic.ticks[5], 10.0);
+
+    const auto clamped_ticks = chart_axis_scale_for(0.0, 10.0, 0, true);
+    EXPECT_DOUBLE_EQ(clamped_ticks.step, 5.0);
+    EXPECT_EQ(clamped_ticks.ticks.size(), 3U);
+    const auto negative_tick_count = chart_axis_scale_for(0.0, 10.0, -7, true);
+    EXPECT_DOUBLE_EQ(negative_tick_count.step, 5.0);
+    EXPECT_EQ(negative_tick_count.ticks.size(), 3U);
+
+    const auto with_zero = chart_axis_scale_for(-10.0, -2.0, 5, true);
+    EXPECT_DOUBLE_EQ(with_zero.min, -10.0);
+    EXPECT_DOUBLE_EQ(with_zero.max, 0.0);
+    EXPECT_DOUBLE_EQ(with_zero.step, 2.0);
+    EXPECT_DOUBLE_EQ(with_zero.ticks.front(), -10.0);
+    EXPECT_DOUBLE_EQ(with_zero.ticks.back(), 0.0);
+
+    const auto without_zero = chart_axis_scale_for(-10.0, -2.0, 5, false);
+    EXPECT_DOUBLE_EQ(without_zero.min, -10.0);
+    EXPECT_DOUBLE_EQ(without_zero.max, -2.0);
+    EXPECT_DOUBLE_EQ(without_zero.step, 2.0);
+
+    const auto swapped = chart_axis_scale_for(10.0, 2.0, 5, false);
+    EXPECT_DOUBLE_EQ(swapped.min, 2.0);
+    EXPECT_DOUBLE_EQ(swapped.max, 10.0);
+
+    const auto equal = chart_axis_scale_for(5.0, 5.0, 5, false);
+    EXPECT_DOUBLE_EQ(equal.step, 1.0);
+    EXPECT_LE(equal.min, 5.0);
+    EXPECT_GE(equal.max, 5.0);
+    EXPECT_FALSE(equal.ticks.empty());
+
+    const auto zero_equal = chart_axis_scale_for(0.0, 0.0, 5, false);
+    EXPECT_DOUBLE_EQ(zero_equal.step, 0.2);
+    EXPECT_NEAR(zero_equal.min, -0.6, 1e-9);
+    EXPECT_NEAR(zero_equal.max, 0.6, 1e-9);
+
+    const auto forced = chart_axis_scale_for(0.0, 10.0, 5, true, optional<double>(-5.0), optional<double>(15.0));
+    EXPECT_DOUBLE_EQ(forced.min, -5.0);
+    EXPECT_DOUBLE_EQ(forced.max, 15.0);
+    EXPECT_DOUBLE_EQ(forced.step, 5.0);
+    EXPECT_DOUBLE_EQ(forced.ticks.front(), -5.0);
+    EXPECT_DOUBLE_EQ(forced.ticks.back(), 15.0);
+
+    const auto ignored_nonfinite =
+            chart_axis_scale_for(2.0, 8.0, 5, false, optional<double>(numeric_traits<double>::quiet_nan()),
+                                 optional<double>(numeric_traits<double>::infinity()));
+    EXPECT_DOUBLE_EQ(ignored_nonfinite.min, 2.0);
+    EXPECT_DOUBLE_EQ(ignored_nonfinite.max, 8.0);
+    EXPECT_DOUBLE_EQ(ignored_nonfinite.step, 2.0);
+
+    const auto forced_min_only = chart_axis_scale_for(8.0, 2.0, 5, false, optional<double>(-1.0), none);
+    EXPECT_DOUBLE_EQ(forced_min_only.min, -1.0);
+    EXPECT_DOUBLE_EQ(forced_min_only.max, 2.0);
+}
+
+TEST(TuiChartGeometryTest, ValueFractionNormalizesClampsAndHandlesLog) {
+    EXPECT_DOUBLE_EQ(chart_value_fraction(numeric_traits<double>::quiet_nan(), 0.0, 1.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(numeric_traits<double>::infinity(), 0.0, 1.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.5, numeric_traits<double>::quiet_nan(), 1.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.5, 0.0, numeric_traits<double>::infinity()), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.5, 2.0, 2.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.5, 3.0, 1.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(-5.0, 0.0, 10.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.0, 0.0, 10.0), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(5.0, 0.0, 10.0), 0.5);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(10.0, 0.0, 10.0), 1.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(25.0, 0.0, 10.0), 1.0);
+
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.0, 0.0, 10.0, true), 0.0);
+    const double log_mid = chart_value_fraction(5.0, 0.0, 10.0, true);
+    EXPECT_GT(log_mid, 0.0);
+    EXPECT_LT(log_mid, 1.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(20.0, 0.0, 10.0, true), 1.0);
+    EXPECT_DOUBLE_EQ(chart_value_fraction(0.5, -1.0, 0.0, true), 0.0);
+}
+
+TEST(TuiChartGeometryTest, RowMappingClampsAndFlips) {
+    EXPECT_EQ(chart_row_for_fraction(0.5, 3, 0), 3);
+    EXPECT_EQ(chart_row_for_fraction(0.5, 3, -2), 3);
+    EXPECT_EQ(chart_row_for_fraction(numeric_traits<double>::quiet_nan(), 10, 5), 10);
+    EXPECT_EQ(chart_row_for_fraction(-1.0, 10, 5), 10);
+    EXPECT_EQ(chart_row_for_fraction(2.0, 10, 5), 14);
+    EXPECT_EQ(chart_row_for_fraction(0.25, 10, 5), 11);
+    EXPECT_EQ(chart_row_for_fraction(0.25, 10, 5, true), 13);
+    EXPECT_EQ(chart_row_for_fraction(numeric_traits<double>::quiet_nan(), 10, 5, true), 14);
+
+    chart_axis_scale scale;
+    scale.min = 0.0;
+    scale.max = 10.0;
+    EXPECT_DOUBLE_EQ(chart_value_row_f(10.0, scale, 0, 11), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_row_f(0.0, scale, 0, 11), 10.0);
+    EXPECT_DOUBLE_EQ(chart_value_row_f(5.0, scale, 0, 11), 5.0);
+    EXPECT_DOUBLE_EQ(chart_value_row_f(25.0, scale, 0, 11), 0.0);
+    EXPECT_DOUBLE_EQ(chart_value_row_f(-25.0, scale, 0, 11), 10.0);
+    EXPECT_DOUBLE_EQ(chart_value_row_f(numeric_traits<double>::quiet_nan(), scale, 0, 11), 10.0);
+    EXPECT_EQ(chart_value_row(5.0, scale, 0, 11), 5);
+
+    chart_axis_scale degenerate;
+    degenerate.min = 4.0;
+    degenerate.max = 4.0;
+    EXPECT_DOUBLE_EQ(chart_value_row_f(2.0, degenerate, 2, 5), 6.0);
+    degenerate.max = numeric_traits<double>::quiet_nan();
+    EXPECT_DOUBLE_EQ(chart_value_row_f(2.0, degenerate, 2, 5), 6.0);
+    degenerate.min = 10.0;
+    degenerate.max = 0.0;
+    EXPECT_DOUBLE_EQ(chart_value_row_f(2.0, degenerate, 2, 5), 6.0);
+}
+
+TEST(TuiChartCanvasWindowTest, StrideAndCapacityFollowSampleWindow) {
+    canvas_chart_window window;
+    window.samples = 10;
+    EXPECT_EQ(window.stride(5), 2U);
+    EXPECT_EQ(window.stride(0), 10U);
+    EXPECT_EQ(window.stride(20), 1U);
+    EXPECT_EQ(window.capacity(5), 10U);
+    EXPECT_EQ(window.capacity(3), 9U);
+    window.samples = 2;
+    EXPECT_EQ(window.capacity(5), 2U);
+}
+
+TEST(TuiChartCanvasWindowTest, ProjectHandlesEmptyInputAndEarlyReturns) {
+    deque<double> values;
+    values.push_back(3.0);
+    vector<canvas_chart_range> out;
+    canvas_chart_window window;
+    window.samples = 1;
+
+    window.project(values, 0, out);
+    EXPECT_TRUE(out.empty());
+
+    window.project(deque<double>(), 3, out);
+    ASSERT_EQ(out.size(), 3U);
+    for (size_t i = 0; i < out.size(); ++i) {
+        EXPECT_FALSE(out[i].gap);
+    }
+
+    window.has_time = true;
+    window.project(values, 3, out);
+    ASSERT_EQ(out.size(), 3U);
+    EXPECT_FALSE(out[0].gap);
+
+    deque<double> times;
+    deque<double> periods;
+    times.push_back(0.0);
+    window.time.timestamps = &times;
+    window.time.periods = nullptr;
+    window.project(values, 3, out);
+    EXPECT_FALSE(out[0].gap);
+
+    times.clear();
+    window.time.timestamps = &times;
+    window.time.periods = &periods;
+    window.project(values, 3, out);
+    EXPECT_FALSE(out[0].gap);
+}
+
+TEST(TuiChartCanvasWindowTest, ProjectTimeWindowInterpolatesAndHandlesGaps) {
+    canvas_chart_window window;
+    window.has_time = true;
+    window.time.seconds = 10;
+    window.samples = 5;
+
+    deque<double> times;
+    deque<double> periods;
+    for (const double t: {0.0, 2.0, 4.0, 6.0, 8.0}) {
+        times.push_back(t);
+    }
+    periods.push_back(2.0);
+    window.time.timestamps = &times;
+    window.time.periods = &periods;
+    deque<double> values;
+    for (const double v: {1.0, 2.0, 3.0, 4.0, 5.0}) {
+        values.push_back(v);
+    }
+    vector<canvas_chart_range> out;
+    window.project(values, 5, out);
+    ASSERT_EQ(out.size(), 5U);
+    for (size_t i = 0; i < 5; ++i) {
+        EXPECT_FALSE(out[i].gap);
+        EXPECT_DOUBLE_EQ(out[i].last, static_cast<double>(i + 1));
+    }
+
+    deque<double> interp_times;
+    interp_times.push_back(0.0);
+    interp_times.push_back(5.0);
+    deque<double> interp_periods;
+    interp_periods.push_back(4.0);
+    interp_periods.push_back(4.0);
+    window.time.seconds = 10;
+    window.samples = 2;
+    window.time.timestamps = &interp_times;
+    window.time.periods = &interp_periods;
+    deque<double> interp_values;
+    interp_values.push_back(1.0);
+    interp_values.push_back(11.0);
+    window.project(interp_values, 10, out);
+    ASSERT_EQ(out.size(), 10U);
+    for (size_t i = 0; i < 4; ++i) {
+        EXPECT_TRUE(out[i].gap);
+    }
+    EXPECT_DOUBLE_EQ(out[4].last, 1.0);
+    EXPECT_FALSE(out[5].gap);
+    EXPECT_DOUBLE_EQ(out[5].last, 3.0);
+    EXPECT_DOUBLE_EQ(out[6].last, 5.0);
+    EXPECT_DOUBLE_EQ(out[7].last, 7.0);
+    EXPECT_DOUBLE_EQ(out[8].last, 9.0);
+    EXPECT_DOUBLE_EQ(out[9].last, 11.0);
+}
+
+TEST(TuiChartCanvasWindowTest, ProjectTimeWindowMergesBucketsAndMarksMissing) {
+    canvas_chart_window window;
+    window.has_time = true;
+    window.time.seconds = 5;
+    window.samples = 5;
+    deque<double> times;
+    deque<double> periods;
+    for (const double t: {0.0, 0.4, 2.0, 3.0, 4.0}) {
+        times.push_back(t);
+        periods.push_back(1.0);
+    }
+    deque<double> values;
+    values.push_back(1.0);
+    values.push_back(2.0);
+    values.push_back(numeric_traits<double>::quiet_nan());
+    values.push_back(4.0);
+    values.push_back(5.0);
+    window.time.timestamps = &times;
+    window.time.periods = &periods;
+    vector<canvas_chart_range> out;
+    window.project(values, 5, out);
+    ASSERT_EQ(out.size(), 5U);
+    EXPECT_DOUBLE_EQ(out[0].low, 1.0);
+    EXPECT_DOUBLE_EQ(out[0].high, 2.0);
+    EXPECT_DOUBLE_EQ(out[0].last, 2.0);
+    EXPECT_FALSE(out[0].gap);
+    EXPECT_TRUE(out[1].gap);
+    EXPECT_TRUE(out[2].gap);
+    EXPECT_FALSE(out[3].gap);
+    EXPECT_DOUBLE_EQ(out[3].last, 4.0);
+    EXPECT_DOUBLE_EQ(out[4].last, 5.0);
+}
+
+TEST(TuiChartCanvasWindowTest, ProjectTimeWindowSkipsOldSamplesAndInterpolatesFromThem) {
+    canvas_chart_window window;
+    window.has_time = true;
+    window.time.seconds = 5;
+    window.samples = 3;
+    deque<double> times;
+    deque<double> periods;
+    for (const double t: {-5.0, 0.0, 5.0}) {
+        times.push_back(t);
+        periods.push_back(4.0);
+    }
+    deque<double> values;
+    values.push_back(1.0);
+    values.push_back(2.0);
+    values.push_back(3.0);
+    window.time.timestamps = &times;
+    window.time.periods = &periods;
+    vector<canvas_chart_range> out;
+    window.project(values, 5, out);
+    ASSERT_EQ(out.size(), 5U);
+    EXPECT_FALSE(out[0].gap);
+    EXPECT_NEAR(out[0].last, 2.2, 1e-9);
+    EXPECT_NEAR(out[1].last, 2.4, 1e-9);
+    EXPECT_NEAR(out[2].last, 2.6, 1e-9);
+    EXPECT_NEAR(out[3].last, 2.8, 1e-9);
+    EXPECT_DOUBLE_EQ(out[4].last, 3.0);
+
+    times.clear();
+    times.push_back(0.0);
+    times.push_back(5.0);
+    periods.clear();
+    periods.push_back(1.0);
+    deque<double> old_values;
+    old_values.push_back(numeric_traits<double>::quiet_nan());
+    old_values.push_back(7.0);
+    window.time.timestamps = &times;
+    window.time.periods = &periods;
+    window.project(old_values, 5, out);
+    EXPECT_TRUE(out[0].gap);
+    EXPECT_DOUBLE_EQ(out[4].last, 7.0);
+}
+
+TEST(TuiChartCanvasWindowTest, ProjectNonTimeMergesGapsAndSkipsOldSamples) {
+    canvas_chart_window window;
+    window.samples = 5;
+    deque<double> values;
+    for (const double v: {1.0, numeric_traits<double>::quiet_nan(), 2.0, 3.0, 4.0}) {
+        values.push_back(v);
+    }
+    vector<canvas_chart_range> out;
+    window.project(values, 5, out);
+    ASSERT_EQ(out.size(), 5U);
+    EXPECT_DOUBLE_EQ(out[0].low, 1.0);
+    EXPECT_DOUBLE_EQ(out[0].last, 1.0);
+    EXPECT_TRUE(out[1].gap);
+    EXPECT_DOUBLE_EQ(out[2].last, 2.0);
+    EXPECT_DOUBLE_EQ(out[3].last, 3.0);
+    EXPECT_DOUBLE_EQ(out[4].last, 4.0);
+
+    deque<double> skipped;
+    for (int i = 1; i <= 6; ++i) {
+        skipped.push_back(static_cast<double>(i));
+    }
+    window.samples = 4;
+    window.project(skipped, 2, out);
+    ASSERT_EQ(out.size(), 2U);
+    EXPECT_DOUBLE_EQ(out[0].low, 3.0);
+    EXPECT_DOUBLE_EQ(out[0].high, 4.0);
+    EXPECT_DOUBLE_EQ(out[0].last, 4.0);
+    EXPECT_DOUBLE_EQ(out[1].low, 5.0);
+    EXPECT_DOUBLE_EQ(out[1].high, 6.0);
+    EXPECT_DOUBLE_EQ(out[1].last, 6.0);
+}
+
+TEST(TuiChartCanvasTest, ThemeStyleAndTrackDrawing) {
+    const theme palette = test_theme();
+    const canvas_chart_style derived = canvas_chart_style::from_theme(palette, "block", false);
+    EXPECT_TRUE(same_color(derived.panel, palette.bg));
+    EXPECT_TRUE(same_color(derived.graph_text, palette.muted));
+    EXPECT_TRUE(same_color(derived.cpu_start, palette.success));
+    EXPECT_TRUE(same_color(derived.cpu_mid, palette.warning));
+    EXPECT_TRUE(same_color(derived.cpu_end, palette.danger));
+    EXPECT_EQ(derived.graph_symbol, "block");
+    EXPECT_FALSE(derived.gradient);
+
+    const neforce::color fill = neforce::color::red();
+    const neforce::color track = neforce::color::blue();
+    const screen empty = render_screen(canvas_with(4, 1,
+                                                   [&](canvas_painter& painter) {
+                                                       canvas_track(painter, 0, 0, 0, optional<double>(1.0), 1.0, fill,
+                                                                    track, false);
+                                                   }),
+                                       4, 1, palette);
+    EXPECT_EQ(empty.fast_cell_at(0, 0).character, " ");
+
+    const screen empty_track =
+            render_screen(canvas_with(4, 1,
+                                      [&](canvas_painter& painter) {
+                                          canvas_track(painter, 0, 0, 4, optional<double>(),
+                                                       numeric_traits<double>::quiet_nan(), fill, track, false);
+                                      }),
+                          4, 1, palette);
+    for (int x = 0; x < 4; ++x) {
+        EXPECT_EQ(empty_track.fast_cell_at(x, 0).character, "\xe2\x94\x84");
+        EXPECT_TRUE(same_color(empty_track.fast_cell_at(x, 0).foreground, track));
+    }
+
+    const screen ascii_empty =
+            render_screen(canvas_with(3, 1,
+                                      [&](canvas_painter& painter) {
+                                          canvas_track(painter, 0, 0, 3, optional<double>(0.5), 0.0, fill, track, true);
+                                      }),
+                          3, 1, palette);
+    for (int x = 0; x < 3; ++x) {
+        EXPECT_EQ(ascii_empty.fast_cell_at(x, 0).character, "-");
+        EXPECT_TRUE(same_color(ascii_empty.fast_cell_at(x, 0).foreground, track));
+    }
+
+    const screen partial = render_screen(canvas_with(4, 1,
+                                                     [&](canvas_painter& painter) {
+                                                         canvas_track(painter, 0, 0, 4, optional<double>(0.15), 1.0,
+                                                                      fill, track, false);
+                                                     }),
+                                         4, 1, palette);
+    EXPECT_EQ(partial.fast_cell_at(0, 0).character, "\xe2\x96\x8c");
+    EXPECT_TRUE(same_color(partial.fast_cell_at(0, 0).foreground, fill));
+    for (int x = 1; x < 4; ++x) {
+        EXPECT_EQ(partial.fast_cell_at(x, 0).character, "\xe2\x96\x91");
+        EXPECT_TRUE(same_color(partial.fast_cell_at(x, 0).foreground, track));
+    }
+
+    const screen half = render_screen(canvas_with(4, 1,
+                                                  [&](canvas_painter& painter) {
+                                                      canvas_track(painter, 0, 0, 4, optional<double>(0.5), 1.0, fill,
+                                                                   track, false);
+                                                  }),
+                                      4, 1, palette);
+    EXPECT_EQ(half.fast_cell_at(0, 0).character, "\xe2\x96\x88");
+    EXPECT_EQ(half.fast_cell_at(1, 0).character, "\xe2\x96\x88");
+    EXPECT_EQ(half.fast_cell_at(2, 0).character, "\xe2\x96\x91");
+    EXPECT_TRUE(same_color(half.fast_cell_at(0, 0).foreground, fill));
+
+    const screen clamped_full = render_screen(canvas_with(4, 1,
+                                                          [&](canvas_painter& painter) {
+                                                              canvas_track(painter, 0, 0, 4, optional<double>(5.0), 1.0,
+                                                                           fill, track, false);
+                                                          }),
+                                              4, 1, palette);
+    EXPECT_EQ(clamped_full.fast_cell_at(3, 0).character, "\xe2\x96\x88");
+
+    const screen clamped_empty = render_screen(canvas_with(4, 1,
+                                                           [&](canvas_painter& painter) {
+                                                               canvas_track(painter, 0, 0, 4, optional<double>(-3.0),
+                                                                            1.0, fill, track, false);
+                                                           }),
+                                               4, 1, palette);
+    EXPECT_EQ(clamped_empty.fast_cell_at(0, 0).character, "\xe2\x96\x91");
+
+    const screen ascii_partial = render_screen(canvas_with(4, 1,
+                                                           [&](canvas_painter& painter) {
+                                                               canvas_track(painter, 0, 0, 4, optional<double>(0.15),
+                                                                            1.0, fill, track, true);
+                                                           }),
+                                               4, 1, palette);
+    EXPECT_EQ(ascii_partial.fast_cell_at(0, 0).character, "#");
+    EXPECT_TRUE(same_color(ascii_partial.fast_cell_at(0, 0).foreground, fill));
+    EXPECT_EQ(ascii_partial.fast_cell_at(1, 0).character, "-");
+    EXPECT_TRUE(same_color(ascii_partial.fast_cell_at(1, 0).foreground, track));
+}
+
+TEST(TuiChartCanvasTest, ScrollbarCoversThumbAndTrackStates) {
+    const neforce::color thumb = neforce::color::green();
+    const neforce::color track = neforce::color::blue();
+    const theme palette = test_theme();
+    const screen skipped =
+            render_screen(canvas_with(1, 4,
+                                      [&](canvas_painter& painter) {
+                                          canvas_scrollbar(painter, 0, 0, 0, 10, 2, 0, thumb, track, false);
+                                          canvas_scrollbar(painter, 0, 0, 4, 10, 0, 0, thumb, track, false);
+                                          canvas_scrollbar(painter, 0, 0, 4, 5, 5, 0, thumb, track, false);
+                                      }),
+                          1, 4, palette);
+    for (int y = 0; y < 4; ++y) {
+        EXPECT_EQ(skipped.fast_cell_at(0, y).character, " ");
+    }
+
+    const screen bar = render_screen(canvas_with(1, 4,
+                                                 [&](canvas_painter& painter) {
+                                                     canvas_scrollbar(painter, 0, 0, 4, 10, 2, 4, thumb, track, false);
+                                                 }),
+                                     1, 4, palette);
+    EXPECT_EQ(bar.fast_cell_at(0, 0).character, "\xe2\x96\x91");
+    EXPECT_EQ(bar.fast_cell_at(0, 1).character, "\xe2\x96\x88");
+    EXPECT_TRUE(same_color(bar.fast_cell_at(0, 1).foreground, thumb));
+    EXPECT_TRUE(same_color(bar.fast_cell_at(0, 0).foreground, track));
+    EXPECT_EQ(bar.fast_cell_at(0, 2).character, "\xe2\x96\x91");
+    EXPECT_EQ(bar.fast_cell_at(0, 3).character, "\xe2\x96\x91");
+
+    const screen bar_end =
+            render_screen(canvas_with(1, 4,
+                                      [&](canvas_painter& painter) {
+                                          canvas_scrollbar(painter, 0, 0, 4, 10, 2, 100, thumb, track, false);
+                                      }),
+                          1, 4, palette);
+    EXPECT_EQ(bar_end.fast_cell_at(0, 3).character, "\xe2\x96\x88");
+    EXPECT_EQ(bar_end.fast_cell_at(0, 0).character, "\xe2\x96\x91");
+
+    const screen bar_start =
+            render_screen(canvas_with(1, 4,
+                                      [&](canvas_painter& painter) {
+                                          canvas_scrollbar(painter, 0, 0, 4, 10, 2, 0, thumb, track, false);
+                                      }),
+                          1, 4, palette);
+    EXPECT_EQ(bar_start.fast_cell_at(0, 0).character, "\xe2\x96\x88");
+
+    const screen ascii = render_screen(canvas_with(1, 4,
+                                                   [&](canvas_painter& painter) {
+                                                       canvas_scrollbar(painter, 0, 0, 4, 10, 2, 4, thumb, track, true);
+                                                   }),
+                                       1, 4, palette);
+    EXPECT_EQ(ascii.fast_cell_at(0, 0).character, "-");
+    EXPECT_EQ(ascii.fast_cell_at(0, 1).character, "#");
+    EXPECT_TRUE(same_color(ascii.fast_cell_at(0, 1).foreground, thumb));
+
+    const screen tiny = render_screen(canvas_with(1, 2,
+                                                  [&](canvas_painter& painter) {
+                                                      canvas_scrollbar(painter, 0, 0, 2, 3, 2, 1, thumb, track, false);
+                                                  }),
+                                      1, 2, palette);
+    EXPECT_EQ(tiny.fast_cell_at(0, 0).character, "\xe2\x96\x91");
+    EXPECT_EQ(tiny.fast_cell_at(0, 1).character, "\xe2\x96\x88");
+}
+
+TEST(TuiChartCanvasTest, RasterEarlyReturnsAndEmptySeriesDrawNothing) {
+    canvas_chart_style style = canvas_chart_style::from_theme(test_theme());
+    const screen empty_screen = render_screen(canvas_with(6, 3,
+                                                          [&](canvas_painter& painter) {
+                                                              canvas_chart chart(painter, style);
+                                                              vector<chart_series> series;
+                                                              canvas_chart_window window;
+                                                              chart.raster(0, 0, 0, 3, series, 10.0, window);
+                                                              chart.raster(0, 0, 6, 0, series, 10.0, window);
+                                                              chart.raster(0, 0, 6, 3, series, 10.0, window);
+                                                          }),
+                                              6, 3, test_theme());
+    int x = 0;
+    int y = 0;
+    EXPECT_FALSE(screen_has_nonblank_somewhere(empty_screen, x, y));
+
+    const screen empty_item = render_screen(canvas_with(6, 3,
+                                                        [&](canvas_painter& painter) {
+                                                            canvas_chart chart(painter, style);
+                                                            vector<chart_series> series;
+                                                            series.push_back(chart_series{});
+                                                            canvas_chart_window window;
+                                                            window.samples = 2;
+                                                            chart.raster(0, 0, 6, 3, series, 10.0, window);
+                                                        }),
+                                            6, 3, test_theme());
+    EXPECT_FALSE(screen_has_nonblank_somewhere(empty_item, x, y));
+}
+
+TEST(TuiChartCanvasTest, RasterDrawsSingleSeriesWithGradientAndFill) {
+    canvas_chart_style style = canvas_chart_style::from_theme(test_theme());
+    style.gradient = false;
+    const neforce::color tint = neforce::color::red();
+    vector<double> values;
+    for (int i = 1; i <= 16; ++i) {
+        values.push_back(static_cast<double>(i));
+    }
+    chart_series series = series_of("s", values);
+    series.color = tint;
+    const screen scr = render_screen(canvas_with(8, 4,
+                                                 [&](canvas_painter& painter) {
+                                                     canvas_chart chart(painter, style);
+                                                     vector<chart_series> serieses;
+                                                     serieses.push_back(series);
+                                                     canvas_chart_window window;
+                                                     window.samples = 16;
+                                                     chart.raster(0, 0, 8, 4, serieses, 16.0, window);
+                                                 }),
+                                     8, 4, test_theme());
+    int x = 0;
+    int y = 0;
+    ASSERT_TRUE(screen_has_nonblank_somewhere(scr, x, y));
+    EXPECT_TRUE(is_braille_glyph(scr.fast_cell_at(7, 0).character));
+    EXPECT_TRUE(same_color(scr.fast_cell_at(7, 0).foreground, tint));
+}
+
+TEST(TuiChartCanvasTest, RasterMirroredCpuAndCpuUpperDirections) {
+    canvas_chart_style style;
+    style.panel = neforce::color{10, 10, 10};
+    style.cpu_start = neforce::color::red();
+    style.cpu_mid = neforce::color::green();
+    style.cpu_end = neforce::color::blue();
+    style.graph_symbol = "block";
+    style.gradient = false;
+    vector<double> values;
+    for (int i = 1; i <= 16; ++i) {
+        values.push_back(static_cast<double>(i));
+    }
+    const screen mirrored = render_screen(canvas_with(8, 4,
+                                                      [&](canvas_painter& painter) {
+                                                          canvas_chart chart(painter, style);
+                                                          vector<chart_series> serieses;
+                                                          serieses.push_back(series_of("s", values));
+                                                          canvas_chart_window window;
+                                                          window.samples = 16;
+                                                          chart.raster(0, 0, 8, 4, serieses, 16.0, window, false, 1);
+                                                      }),
+                                          8, 4, test_theme());
+    int x = 0;
+    int y = 0;
+    ASSERT_TRUE(screen_has_nonblank_somewhere(mirrored, x, y));
+    EXPECT_TRUE(screen_has_color(mirrored, neforce::color::red()));
+    EXPECT_TRUE(screen_has_color(mirrored, neforce::color::blue()));
+    EXPECT_EQ(mirrored.fast_cell_at(7, 0).character == " ", false);
+
+    const screen cpu_upper = render_screen(canvas_with(8, 4,
+                                                       [&](canvas_painter& painter) {
+                                                           canvas_chart chart(painter, style);
+                                                           vector<chart_series> serieses;
+                                                           serieses.push_back(series_of("s", values));
+                                                           canvas_chart_window window;
+                                                           window.samples = 16;
+                                                           chart.raster(0, 0, 8, 4, serieses, 16.0, window, false, -1);
+                                                       }),
+                                           8, 4, test_theme());
+    int ux = 0;
+    int uy = 0;
+    ASSERT_TRUE(screen_has_nonblank_somewhere(cpu_upper, ux, uy));
+    EXPECT_TRUE(screen_has_color(cpu_upper, neforce::color::red()));
+    EXPECT_TRUE(screen_has_color(cpu_upper, neforce::color::blue()));
+}
+
+TEST(TuiChartCanvasTest, RasterMultiSeriesLinesGapsAndSymbols) {
+    canvas_chart_style style;
+    style.panel = neforce::color{1, 1, 1};
+    style.cpu_start = neforce::color::red();
+    vector<double> a;
+    vector<double> b;
+    for (int i = 0; i < 16; ++i) {
+        a.push_back(static_cast<double>((i % 5) + 1));
+        b.push_back(static_cast<double>(((15 - i) % 4) + 2));
+    }
+    b[7] = numeric_traits<double>::quiet_nan();
+    for (const char* symbol: {"braille", "block", "tty", "ascii", "unknown"}) {
+        style.graph_symbol = symbol;
+        style.ascii = string(symbol) == "ascii";
+        style.gradient = false;
+        const screen scr = render_screen(canvas_with(8, 4,
+                                                     [&](canvas_painter& painter) {
+                                                         canvas_chart chart(painter, style);
+                                                         vector<chart_series> serieses;
+                                                         serieses.push_back(series_of("a", a));
+                                                         serieses.push_back(series_of("b", b));
+                                                         canvas_chart_window window;
+                                                         window.samples = 16;
+                                                         chart.raster(0, 0, 8, 4, serieses, 8.0, window);
+                                                     }),
+                                         8, 4, test_theme());
+        int px = 0;
+        int py = 0;
+        EXPECT_TRUE(screen_has_nonblank_somewhere(scr, px, py)) << symbol;
+        bool recognized = false;
+        for (int y = 0; y < 4; ++y) {
+            for (int x = 0; x < 8; ++x) {
+                const auto& ch = scr.fast_cell_at(x, y).character;
+                if (ch == " ") {
+                    continue;
+                }
+                if (string_view(symbol) == "block") {
+                    recognized = recognized || ch == "\xe2\x96\x97" || ch == "\xe2\x96\x90" || ch == "\xe2\x96\x96" ||
+                                 ch == "\xe2\x96\x84" || ch == "\xe2\x96\x9f" || ch == "\xe2\x96\x8c" ||
+                                 ch == "\xe2\x96\x99" || ch == "\xe2\x96\x88";
+                } else if (string_view(symbol) == "tty") {
+                    recognized = recognized || ch == "\xe2\x96\x91" || ch == "\xe2\x96\x92" || ch == "\xe2\x96\x88";
+                } else if (string_view(symbol) == "ascii") {
+                    recognized = recognized || ch == "." || ch == "-" || ch == "+" || ch == "#";
+                } else {
+                    recognized = recognized || is_braille_glyph(ch);
+                }
+            }
+        }
+        EXPECT_TRUE(recognized) << symbol;
+    }
+}
+
+TEST(TuiChartCanvasTest, RasterSupportsStreamAndSpecOverload) {
+    canvas_chart_style style = canvas_chart_style::from_theme(test_theme(), "braille", false);
+    deque<double> stream;
+    for (int i = 1; i <= 8; ++i) {
+        stream.push_back(static_cast<double>(i));
+    }
+    chart_series series;
+    series.name = "stream";
+    series.stream = &stream;
+    const screen stream_screen = render_screen(canvas_with(6, 3,
+                                                           [&](canvas_painter& painter) {
+                                                               canvas_chart chart(painter, style);
+                                                               vector<chart_series> serieses;
+                                                               serieses.push_back(series);
+                                                               canvas_chart_window window;
+                                                               window.samples = 8;
+                                                               chart.raster(0, 0, 6, 3, serieses, 8.0, window);
+                                                           }),
+                                               6, 3, test_theme());
+    int x = 0;
+    int y = 0;
+    EXPECT_TRUE(screen_has_nonblank_somewhere(stream_screen, x, y));
+
+    chart_spec spec;
+    spec.kind = chart_kind::line;
+    spec.series.push_back(series);
+    spec.stream_samples = 8;
+    const screen spec_screen = render_screen(canvas_with(6, 3,
+                                                         [&](canvas_painter& painter) {
+                                                             canvas_chart chart(painter, style);
+                                                             canvas_chart_window window;
+                                                             chart.raster(0, 0, 6, 3, spec, 8.0, window);
+                                                         }),
+                                             6, 3, test_theme());
+    int sx = 0;
+    int sy = 0;
+    EXPECT_TRUE(screen_has_nonblank_somewhere(spec_screen, sx, sy));
+
+    chart_spec values_spec;
+    values_spec.series.push_back(series_of("v", {1.0, 2.0, 3.0, 4.0}));
+    values_spec.stream_samples = 4;
+    const screen values_screen = render_screen(canvas_with(6, 3,
+                                                           [&](canvas_painter& painter) {
+                                                               canvas_chart chart(painter, style);
+                                                               canvas_chart_window window;
+                                                               chart.raster(0, 0, 6, 3, values_spec, 4.0, window);
+                                                           }),
+                                               6, 3, test_theme());
+    int vx = 0;
+    int vy = 0;
+    EXPECT_TRUE(screen_has_nonblank_somewhere(values_screen, vx, vy));
+
+    values_spec.stream_samples = 0;
+    const screen no_samples = render_screen(canvas_with(6, 3,
+                                                        [&](canvas_painter& painter) {
+                                                            canvas_chart chart(painter, style);
+                                                            canvas_chart_window window;
+                                                            chart.raster(0, 0, 6, 3, values_spec, 4.0, window);
+                                                        }),
+                                            6, 3, test_theme());
+    int nx = 0;
+    int ny = 0;
+    EXPECT_FALSE(screen_has_nonblank_somewhere(no_samples, nx, ny));
 }

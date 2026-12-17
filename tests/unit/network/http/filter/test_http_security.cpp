@@ -155,3 +155,66 @@ TEST(HstsStandards, NegativeMaxAgeSuppressesHeader) {
     filter.post_filter(request, response);
     EXPECT_TRUE(response.header("Strict-Transport-Security").empty());
 }
+
+TEST(SecurityExtra, HstsSubdomainsOmittedAndZeroMaxAgeSuppressed) {
+    security_headers_filter filter;
+    filter.hsts_include_subdomains = false;
+    auto request = make_request(http_method::GET(), "/");
+    request.secure_transport = true;
+    http_response response;
+    filter.post_filter(request, response);
+    EXPECT_EQ(response.header("Strict-Transport-Security"), "max-age=31536000");
+    EXPECT_FALSE(response.header("Strict-Transport-Security").contains("includeSubDomains"));
+
+    security_headers_filter zero_age;
+    zero_age.hsts_max_age = seconds{0};
+    http_response zero_response;
+    zero_age.post_filter(request, zero_response);
+    EXPECT_TRUE(zero_response.header("Strict-Transport-Security").empty());
+}
+
+TEST(SecurityExtra, IndividualSwitchesAndCustomValues) {
+    security_headers_filter filter;
+    filter.enable_hsts = false;
+    filter.enable_frame_options = false;
+    filter.enable_content_type_options = false;
+    filter.enable_csp = true;
+    filter.csp_value.clear();
+    filter.enable_xss_protection = true;
+    filter.enable_referrer_policy = false;
+    filter.enable_permissions_policy = false;
+
+    http_request request;
+    request.secure_transport = true;
+    http_response response;
+    filter.post_filter(request, response);
+
+    EXPECT_TRUE(response.header("Strict-Transport-Security").empty());
+    EXPECT_TRUE(response.header("X-Frame-Options").empty());
+    EXPECT_TRUE(response.header("X-Content-Type-Options").empty());
+    EXPECT_TRUE(response.header("Content-Security-Policy").empty());
+    EXPECT_EQ(response.header("X-XSS-Protection"), "1; mode=block");
+    EXPECT_TRUE(response.header("Referrer-Policy").empty());
+    EXPECT_TRUE(response.header("Permissions-Policy").empty());
+}
+
+TEST(SecurityExtra, CustomHeaderValuesAndPreFilter) {
+    security_headers_filter filter;
+    filter.frame_option_value = "SAMEORIGIN";
+    filter.xss_protection_value = "0";
+    filter.referrer_policy_value = "no-referrer";
+    filter.permissions_policy_value = "camera=()";
+    filter.enable_xss_protection = true;
+
+    http_request request;
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    EXPECT_EQ(filter.name(), "security_headers_filter");
+    filter.post_filter(request, response);
+
+    EXPECT_EQ(response.header("X-Frame-Options"), "SAMEORIGIN");
+    EXPECT_EQ(response.header("X-XSS-Protection"), "0");
+    EXPECT_EQ(response.header("Referrer-Policy"), "no-referrer");
+    EXPECT_EQ(response.header("Permissions-Policy"), "camera=()");
+    filter.do_filter(request, response);
+}

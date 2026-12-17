@@ -1,4 +1,5 @@
 #include <NeForce/core/time/duration.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -42,4 +43,38 @@ TEST(DurationTest, MinZeroAndMaxRespectRepresentation) {
     current = ticks::max();
     EXPECT_EQ((current--).count(), ticks::max().count());
     EXPECT_LT(current.count(), ticks::max().count());
+}
+
+TEST(DurationTest, ZeroAndNegativeSleepForReturnImmediately) {
+    const auto start = steady_clock::now();
+    this_thread::sleep_for(seconds(0));
+    this_thread::sleep_for(milliseconds(-10));
+    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
+    EXPECT_GE(elapsed.count(), 0);
+    EXPECT_LT(elapsed.count(), 1000);
+}
+
+TEST(DurationTest, ArithmeticIncrementAndScalarOperators) {
+    milliseconds value(100);
+    EXPECT_EQ((+value).count(), 100);
+    EXPECT_EQ((-value).count(), -100);
+    EXPECT_EQ((value * 3).count(), 300);
+    EXPECT_EQ((3 * value).count(), 300);
+    EXPECT_EQ((value / 4).count(), 25);
+    EXPECT_EQ((value % 30).count(), 10);
+    EXPECT_EQ((value++).count(), 100);
+    EXPECT_EQ(value.count(), 101);
+    EXPECT_EQ((value--).count(), 101);
+    EXPECT_EQ((++value).count(), 101);
+    EXPECT_EQ((--value).count(), 100);
+    EXPECT_TRUE(value <= milliseconds(100));
+    EXPECT_TRUE(value >= milliseconds(100));
+    EXPECT_FALSE(value != milliseconds(100));
+    EXPECT_TRUE(milliseconds(100) != milliseconds(101));
+    const milliseconds widened = seconds(2);
+    EXPECT_EQ(widened.count(), 2000);
+    EXPECT_EQ(floor<seconds>(milliseconds(2000)).count(), 2);
+    EXPECT_EQ(ceil<seconds>(milliseconds(2000)).count(), 2);
+    EXPECT_EQ(floor<seconds>(milliseconds(0)).count(), 0);
+    EXPECT_EQ(ceil<seconds>(milliseconds(0)).count(), 0);
 }

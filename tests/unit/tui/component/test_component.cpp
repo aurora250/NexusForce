@@ -1,4 +1,5 @@
 #include <NeForce/tui/component/component.hpp>
+#include <NeForce/tui/component/containers.hpp>
 #include <NeForce/tui/component/log_view.hpp>
 #include <NeForce/tui/component/motion.hpp>
 #include <NeForce/tui/component/tool_runner.hpp>
@@ -305,4 +306,149 @@ TEST(TuiFocusTest, IndexInParent) {
     parent->add_child(move(c1));
     EXPECT_EQ(raw0->index(), 0);
     EXPECT_EQ(raw1->index(), 1);
+}
+
+TEST(TuiContainerComponentTest, FactoriesRenderExpectedLayoutKinds) {
+    enum element::kind kinds[4] = {element::kind::vbox, element::kind::hbox, element::kind::hbox,
+                                   element::kind::zstack};
+    for (int index = 0; index < 4; ++index) {
+        vector<unique_ptr<component_base>> children;
+        auto first = make_unique<leaf_component>();
+        first->label = "one";
+        children.push_back(move(first));
+        int selected = 9;
+        unique_ptr<component_base> box;
+        switch (index) {
+            case 0:
+                box = container::vertical(move(children), &selected);
+                break;
+            case 1:
+                box = container::horizontal(move(children), &selected);
+                break;
+            case 2:
+                box = container::tab(move(children), &selected);
+                break;
+            default:
+                box = container::stacked(move(children), &selected);
+                break;
+        }
+        EXPECT_TRUE(box->focusable());
+        EXPECT_EQ(box->child_count(), 1U);
+        EXPECT_EQ(selected, 0);
+        EXPECT_EQ(box->active_child(), box->child_at(0));
+        auto el = box->render();
+        EXPECT_EQ(el.kind(), kinds[index]);
+        ASSERT_EQ(el.children().size(), 1U);
+        EXPECT_EQ(el.children()[0].text(), "one");
+    }
+}
+
+TEST(TuiContainerComponentTest, EmptyContainerKeepsSelectedAndIgnoresKeys) {
+    int selected = 7;
+    auto vertical = container::vertical({}, &selected);
+    EXPECT_EQ(vertical->active_child(), nullptr);
+    EXPECT_EQ(selected, 7);
+    EXPECT_EQ(vertical->render().children().size(), 0U);
+    EXPECT_FALSE(vertical->on_key(make_key(key_event::type::down)));
+    EXPECT_FALSE(vertical->on_key(make_key(key_event::type::up)));
+    EXPECT_FALSE(vertical->on_key(make_key(key_event::type::enter)));
+    EXPECT_EQ(selected, 7);
+
+    auto horizontal = container::horizontal({});
+    EXPECT_FALSE(horizontal->on_key(make_key(key_event::type::right)));
+    auto stacked = container::stacked({});
+    EXPECT_FALSE(stacked->on_key(make_key(key_event::type::down)));
+    int tab_sel = 2;
+    auto tab = container::tab({}, &tab_sel);
+    EXPECT_EQ(tab_sel, 2);
+}
+
+TEST(TuiContainerComponentTest, VerticalNavigationWrapsAndUpdatesSelected) {
+    vector<unique_ptr<component_base>> children;
+    for (int i = 0; i < 3; ++i) {
+        auto leaf = make_unique<leaf_component>();
+        children.push_back(move(leaf));
+    }
+    int selected = 0;
+    auto box = container::vertical(move(children), &selected);
+
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::down)));
+    EXPECT_EQ(selected, 1);
+    EXPECT_EQ(box->active_child(), box->child_at(1));
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::down)));
+    EXPECT_EQ(selected, 2);
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::down)));
+    EXPECT_EQ(selected, 0);
+    EXPECT_EQ(box->active_child(), box->child_at(0));
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::up)));
+    EXPECT_EQ(selected, 2);
+    EXPECT_FALSE(box->on_key(make_key(key_event::type::right)));
+    EXPECT_FALSE(box->on_key(make_key(key_event::type::left)));
+    EXPECT_EQ(selected, 2);
+}
+
+TEST(TuiContainerComponentTest, HorizontalAndTabNavigationWraps) {
+    for (int mode = 0; mode < 2; ++mode) {
+        vector<unique_ptr<component_base>> children;
+        for (int i = 0; i < 3; ++i) {
+            children.push_back(make_unique<leaf_component>());
+        }
+        int selected = 0;
+        auto box = mode == 0 ? container::horizontal(move(children), &selected)
+                             : container::tab(move(children), &selected);
+        EXPECT_TRUE(box->on_key(make_key(key_event::type::right)));
+        EXPECT_EQ(selected, 1);
+        EXPECT_TRUE(box->on_key(make_key(key_event::type::right)));
+        EXPECT_EQ(selected, 2);
+        EXPECT_TRUE(box->on_key(make_key(key_event::type::right)));
+        EXPECT_EQ(selected, 0);
+        EXPECT_TRUE(box->on_key(make_key(key_event::type::left)));
+        EXPECT_EQ(selected, 2);
+        EXPECT_FALSE(box->on_key(make_key(key_event::type::down)));
+        EXPECT_FALSE(box->on_key(make_key(key_event::type::up)));
+        EXPECT_EQ(selected, 2);
+    }
+}
+
+TEST(TuiContainerComponentTest, StackedNavigationAcceptsBothAxes) {
+    vector<unique_ptr<component_base>> children;
+    for (int i = 0; i < 2; ++i) {
+        children.push_back(make_unique<leaf_component>());
+    }
+    int selected = 0;
+    auto box = container::stacked(move(children), &selected);
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::right)));
+    EXPECT_EQ(selected, 1);
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::down)));
+    EXPECT_EQ(selected, 0);
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::left)));
+    EXPECT_EQ(selected, 1);
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::up)));
+    EXPECT_EQ(selected, 0);
+    EXPECT_FALSE(box->on_key(make_key(key_event::type::enter)));
+}
+
+TEST(TuiContainerComponentTest, ActiveChildConsumingKeyPreventsNavigation) {
+    auto consumer = make_unique<leaf_component>();
+    consumer->consume_keys = true;
+    auto* raw = consumer.get();
+    vector<unique_ptr<component_base>> children;
+    children.push_back(move(consumer));
+    children.push_back(make_unique<leaf_component>());
+    int selected = 0;
+    auto box = container::vertical(move(children), &selected);
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::down)));
+    EXPECT_EQ(raw->key_calls, 1);
+    EXPECT_EQ(selected, 0);
+    EXPECT_EQ(box->active_child(), raw);
+}
+
+TEST(TuiContainerComponentTest, ContainerWorksWithoutExternalSelectedPointer) {
+    vector<unique_ptr<component_base>> children;
+    children.push_back(make_unique<leaf_component>());
+    children.push_back(make_unique<leaf_component>());
+    auto box = container::vertical(move(children));
+    EXPECT_TRUE(box->on_key(make_key(key_event::type::down)));
+    EXPECT_EQ(box->active_child(), box->child_at(1));
+    EXPECT_EQ(box->render().children().size(), 2U);
 }

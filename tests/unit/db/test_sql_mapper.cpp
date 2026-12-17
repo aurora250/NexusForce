@@ -6,6 +6,74 @@ using namespace test;
 using namespace neforce;
 using namespace neforce::reflect;
 
+namespace {
+    struct unknown_sql_type {};
+
+    struct unregistered_mapper_type {
+        int value = 0;
+    };
+
+    struct mapper_test_entity {
+        int id = 0;
+        string name;
+        string scratch;
+        string note;
+    };
+
+    void ensure_mapper_test_registered() {
+        static once_flag init;
+        call_once(init, [] {
+            reflect::reflect<mapper_test_entity>("MapperTestEntity")
+                    .property("id", &mapper_test_entity::id, PROP_PRIMARY_KEY)
+                    .property("name", &mapper_test_entity::name)
+                    .property("scratch", &mapper_test_entity::scratch, PROP_TRANSIENT)
+                    .property("note", &mapper_test_entity::note, PROP_READ_ONLY)
+                    .constructor();
+            NEFORCE_REFLECT_RESOLVE_BASES();
+        });
+    }
+
+    struct fake_row_result : idb_tb_result {
+        vector<string_view> names_;
+        vector<string> values_;
+        vector<int32_t> ints_;
+        vector<int64_t> int64s_;
+        vector<bool> bools_;
+        float32_t f32_ = 2.5f;
+        float64_t f64_ = 3.5;
+        bool empty_ = false;
+        size_t remaining_rows_ = 0;
+
+        bool empty() const override { return empty_; }
+        bool next() override {
+            if (remaining_rows_ == 0) {
+                return false;
+            }
+            --remaining_rows_;
+            return true;
+        }
+        size_type row_count() const override { return names_.empty() ? 0u : 1u; }
+        size_type column_count() const override { return names_.size(); }
+        const vector<string_view>& column_names() const override { return names_; }
+        column_meta column_metadata(size_type) const override { return {}; }
+        string_view get(size_type n) const override { return values_[n].view(); }
+        bool get_bool(size_type n) const override { return bools_[n]; }
+        int16_t get_int16(size_type n) const override { return static_cast<int16_t>(ints_[n]); }
+        int32_t get_int32(size_type n) const override { return ints_[n]; }
+        int64_t get_int64(size_type n) const override { return int64s_[n]; }
+        float32_t get_float32(size_type) const override { return f32_; }
+        float64_t get_float64(size_type) const override { return f64_; }
+        decimal_t get_decimal(size_type) const override { return static_cast<decimal_t>(f64_); }
+        vector<char> get_blob(size_type) const override { return {}; }
+        uint64_t get_bit(size_type) const override { return 0; }
+        date get_date(size_type) const override { return {}; }
+        neforce::time get_time(size_type) const override { return {}; }
+        datetime get_datetime(size_type) const override { return {}; }
+        timestamp get_timestamp(size_type) const override { return {}; }
+    };
+} // namespace
+
+
 TEST(CppTypeToSqlType, IntIsInteger) { EXPECT_EQ(cpp_type_to_sql_type(type_id_for<int>()), string("INTEGER")); }
 
 TEST(CppTypeToSqlType, ShortIsSmallint) { EXPECT_EQ(cpp_type_to_sql_type(type_id_for<short>()), string("SMALLINT")); }
@@ -282,4 +350,161 @@ TEST_F(SqlMapperTest, AllPlaceholdersAreDialectConsistentInInsert) {
 
     string oracle_sql = sql_mapper<db_test_product>::insert_sql("", sql_dialect::oracle);
     EXPECT_EQ(oracle_sql.find("?"), string::npos);
+}
+
+TEST(CppTypeToSqlType, UnsignedShortIsSmallint) {
+    EXPECT_EQ(cpp_type_to_sql_type(type_id_for<unsigned short>()), string("SMALLINT"));
+}
+
+TEST(CppTypeToSqlType, LongLongIsBigint) {
+    EXPECT_EQ(cpp_type_to_sql_type(type_id_for<long long>()), string("BIGINT"));
+}
+
+TEST(CppTypeToSqlType, UnsignedLongLongIsBigint) {
+    EXPECT_EQ(cpp_type_to_sql_type(type_id_for<unsigned long long>()), string("BIGINT"));
+}
+
+TEST(CppTypeToSqlType, UnsignedLongMatchesPlatform) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(cpp_type_to_sql_type(type_id_for<unsigned long>()), string("INTEGER"));
+#else
+    EXPECT_EQ(cpp_type_to_sql_type(type_id_for<unsigned long>()), string("BIGINT"));
+#endif
+}
+
+TEST(CppTypeToSqlType, UnknownTypeDefaultsToText) {
+    EXPECT_EQ(cpp_type_to_sql_type(type_id_for<unknown_sql_type>()), string("TEXT"));
+}
+
+TEST(MetaAnyToSqlLiteral, FloatLiteralUsesFloat64) {
+    meta_any val(static_cast<float>(2.5f));
+    EXPECT_EQ(meta_any_to_sql_literal(val), float64(2.5).to_string());
+}
+
+TEST(MetaAnyToSqlLiteral, UnknownTypeReturnsNull) {
+    meta_any val(static_cast<unsigned int>(7));
+    EXPECT_EQ(meta_any_to_sql_literal(val), string("NULL"));
+}
+
+TEST(ReadColumnByType, ConvertsEverySupportedType) {
+    fake_row_result row;
+    row.values_.push_back("hello");
+    row.ints_.push_back(77);
+    row.int64s_.push_back(1234567890123LL);
+    row.bools_.push_back(true);
+    auto int_val = read_column_by_type(row, 0, type_id_for<int>());
+    ASSERT_TRUE(int_val.has_value());
+    EXPECT_EQ(int_val.get<int>(), 77);
+    auto int64_val = read_column_by_type(row, 0, type_id_for<int64_t>());
+    ASSERT_TRUE(int64_val.has_value());
+    EXPECT_EQ(int64_val.get<int64_t>(), 1234567890123LL);
+    auto short_val = read_column_by_type(row, 0, type_id_for<short>());
+    ASSERT_TRUE(short_val.has_value());
+    EXPECT_EQ(short_val.get<short>(), static_cast<short>(77));
+    auto double_val = read_column_by_type(row, 0, type_id_for<double>());
+    ASSERT_TRUE(double_val.has_value());
+    EXPECT_DOUBLE_EQ(double_val.get<double>(), 3.5);
+    auto float_val = read_column_by_type(row, 0, type_id_for<float>());
+    ASSERT_TRUE(float_val.has_value());
+    EXPECT_FLOAT_EQ(float_val.get<float>(), 2.5f);
+    auto bool_val = read_column_by_type(row, 0, type_id_for<bool>());
+    ASSERT_TRUE(bool_val.has_value());
+    EXPECT_TRUE(bool_val.get<bool>());
+    auto string_val = read_column_by_type(row, 0, type_id_for<string>());
+    ASSERT_TRUE(string_val.has_value());
+    EXPECT_EQ(string_val.get<string>(), string("hello"));
+    auto unknown_val = read_column_by_type(row, 0, type_id_for<unknown_sql_type>());
+    ASSERT_TRUE(unknown_val.has_value());
+    EXPECT_EQ(unknown_val.get<string>(), string("hello"));
+}
+
+TEST_F(SqlMapperTest, UnregisteredTypeThrows) {
+    EXPECT_THROW(ignore = sql_mapper<unregistered_mapper_type>::table_name(), value_exception);
+}
+
+TEST_F(SqlMapperTest, TransientAndReadOnlyPropertiesAreHandled) {
+    ensure_mapper_test_registered();
+    string create_sql = sql_mapper<mapper_test_entity>::create_table_sql();
+    EXPECT_NE(create_sql.find("name"), string::npos);
+    EXPECT_EQ(create_sql.find("scratch"), string::npos);
+    EXPECT_NE(create_sql.find("note"), string::npos);
+    string select_sql = sql_mapper<mapper_test_entity>::select_sql();
+    EXPECT_EQ(select_sql.find("scratch"), string::npos);
+    EXPECT_NE(select_sql.find("note"), string::npos);
+    string by_pk = sql_mapper<mapper_test_entity>::select_by_pk_sql();
+    EXPECT_EQ(by_pk.find("scratch"), string::npos);
+    EXPECT_NE(by_pk.find("note"), string::npos);
+    string update_sql = sql_mapper<mapper_test_entity>::update_sql();
+    EXPECT_EQ(update_sql.find("scratch"), string::npos);
+    EXPECT_NE(update_sql.find("note"), string::npos);
+}
+
+TEST_F(SqlMapperTest, FromRowMapsAutoColumnsAndSkipsTransientReadonly) {
+    ensure_mapper_test_registered();
+    fake_row_result row;
+    row.names_ = {"id", "name", "scratch", "note"};
+    row.values_ = {"", "Mapped", "ignored", "readonly"};
+    row.ints_ = {9, 0, 0, 0};
+    row.int64s_ = {0, 0, 0, 0};
+    row.bools_ = {false, false, false, false};
+    mapper_test_entity entity = sql_mapper<mapper_test_entity>::from_row(row);
+    EXPECT_EQ(entity.id, 9);
+    EXPECT_EQ(entity.name, string("Mapped"));
+    EXPECT_TRUE(entity.scratch.empty());
+    EXPECT_TRUE(entity.note.empty());
+}
+
+TEST_F(SqlMapperTest, FromRowUsesExplicitColumnMap) {
+    fake_row_result row;
+    row.names_ = {"ignored"};
+    row.values_ = {"Mapped"};
+    row.ints_ = {0};
+    row.int64s_ = {0};
+    row.bools_ = {false};
+    flat_unordered_map<string, size_t> col_map;
+    col_map["name"] = 0;
+    db_test_user user = sql_mapper<db_test_user>::from_row(row, col_map);
+    EXPECT_EQ(user.name, string("Mapped"));
+    EXPECT_EQ(user.id, 0);
+    EXPECT_TRUE(user.email.empty());
+    EXPECT_EQ(user.age, 0);
+    EXPECT_TRUE(user.active);
+}
+
+TEST_F(SqlMapperTest, FromRowMapsAllUserColumns) {
+    fake_row_result row;
+    row.names_ = {"id", "name", "email", "age", "active"};
+    row.values_ = {"", "Alice", "alice@test.com", "", ""};
+    row.ints_ = {5, 0, 0, 30, 0};
+    row.int64s_ = {0, 0, 0, 0, 0};
+    row.bools_ = {false, false, false, false, true};
+    db_test_user user = sql_mapper<db_test_user>::from_row(row);
+    EXPECT_EQ(user.id, 5);
+    EXPECT_EQ(user.name, string("Alice"));
+    EXPECT_EQ(user.email, string("alice@test.com"));
+    EXPECT_EQ(user.age, 30);
+    EXPECT_TRUE(user.active);
+}
+
+TEST_F(SqlMapperTest, FromResultHandlesNullEmptyAndRows) {
+    auto null_result = sql_mapper<db_test_user>::from_result(nullptr);
+    EXPECT_TRUE(null_result.empty());
+    auto empty_storage = make_unique<fake_row_result>();
+    empty_storage->empty_ = true;
+    auto empty_result = sql_mapper<db_test_user>::from_result(move(empty_storage));
+    EXPECT_TRUE(empty_result.empty());
+    auto storage = make_unique<fake_row_result>();
+    storage->names_ = {"id", "name", "email", "age", "active"};
+    storage->values_ = {"", "Alice", "alice@test.com", "", ""};
+    storage->ints_ = {5, 0, 0, 30, 0};
+    storage->int64s_ = {0, 0, 0, 0, 0};
+    storage->bools_ = {false, false, false, false, true};
+    storage->remaining_rows_ = 1;
+    auto entities = sql_mapper<db_test_user>::from_result(move(storage));
+    ASSERT_EQ(entities.size(), 1u);
+    EXPECT_EQ(entities[0].id, 5);
+    EXPECT_EQ(entities[0].name, string("Alice"));
+    EXPECT_EQ(entities[0].email, string("alice@test.com"));
+    EXPECT_EQ(entities[0].age, 30);
+    EXPECT_TRUE(entities[0].active);
 }

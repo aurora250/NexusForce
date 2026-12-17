@@ -1,4 +1,6 @@
 #include <NeForce/core/container/hashtable.hpp>
+#include <NeForce/core/container/list.hpp>
+#include <NeForce/core/container/vector.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -9,6 +11,7 @@ namespace {
 
     using table_type = hashtable<int, int, constant_hash, identity<int>, equal_to<int>, allocator<hashtable_node<int>>>;
 } // namespace
+
 
 TEST(CoreHashtableTest, ChainedCollisionsSurviveReserveAndMiddleErase) {
     table_type table(0);
@@ -96,4 +99,126 @@ TEST(CoreHashtableTest, ReserveAtLowLoadFactorAvoidsGrowthUpToRequestedSize) {
     table.clear();
     EXPECT_FLOAT_EQ(table.load_factor(), 0.0f);
     EXPECT_TRUE(table.insert_unique(removed).second);
+}
+
+TEST(CoreHashtableTest, EmptyBucketStorageOperationsAreSafe) {
+    table_type empty{allocator<hashtable_node<int>>()};
+    ASSERT_EQ(empty.buckets_size(), 0u);
+    EXPECT_EQ(empty.bucket_index(5), 0u);
+    EXPECT_EQ(empty.erase(5), 0u);
+    EXPECT_EQ(empty.find(5), empty.end());
+    const auto& read_only = empty;
+    EXPECT_EQ(read_only.find(5), read_only.cend());
+    EXPECT_EQ(read_only.count(5), 0u);
+    const auto const_range = read_only.equal_range(5);
+    EXPECT_EQ(const_range.first, read_only.cend());
+    EXPECT_EQ(const_range.second, read_only.cend());
+    const auto mutable_range = empty.equal_range(5);
+    EXPECT_EQ(mutable_range.first, empty.end());
+    EXPECT_EQ(mutable_range.second, empty.end());
+    EXPECT_FLOAT_EQ(empty.load_factor(), 0.0f);
+    EXPECT_FLOAT_EQ(empty.max_load_factor(), 1.0f);
+}
+
+TEST(CoreHashtableTest, ConstAndMutableLookupsOnCollisionChains) {
+    table_type table(0);
+    for (int key: {3, 1, 2}) {
+        table.insert_unique(key);
+    }
+    const auto& read_only = table;
+    EXPECT_NE(read_only.find(2), read_only.end());
+    EXPECT_EQ(read_only.find(99), read_only.end());
+    const auto found_range = read_only.equal_range(1);
+    EXPECT_NE(found_range.first, found_range.second);
+    EXPECT_EQ(*found_range.first, 1);
+    const auto missing_const = read_only.equal_range(42);
+    EXPECT_EQ(missing_const.first, read_only.end());
+    EXPECT_EQ(missing_const.second, read_only.end());
+    auto mutable_range = table.equal_range(1);
+    EXPECT_NE(mutable_range.first, mutable_range.second);
+    const auto missing_mutable = table.equal_range(42);
+    EXPECT_EQ(missing_mutable.first, table.end());
+    EXPECT_EQ(missing_mutable.second, table.end());
+    EXPECT_EQ(table.count(99), 0u);
+    EXPECT_TRUE(table.contains(3));
+    EXPECT_FALSE(table.contains(99));
+}
+
+TEST(CoreHashtableTest, FilteredEqualityDistinguishesDuplicates) {
+    table_type empty{allocator<hashtable_node<int>>()};
+    EXPECT_TRUE(empty.equal_to(empty));
+    table_type left(0);
+    table_type right(0);
+    left.insert_unique({1, 2, 3});
+    right.insert_unique({1, 2});
+    EXPECT_FALSE(left.equal_to(right));
+    right.insert_unique(3);
+    EXPECT_TRUE(left.equal_to(right));
+    EXPECT_TRUE(left.equal_to(left));
+    table_type different(0);
+    different.insert_unique({1, 2, 4});
+    EXPECT_FALSE(left.equal_to(different));
+
+    table_type big_left(0);
+    table_type big_right(0);
+    for (int i = 0; i < 120; ++i) {
+        big_left.insert_unique(i);
+        big_right.insert_unique(i);
+    }
+    EXPECT_TRUE(big_left.equal_to(big_right));
+    big_right.erase(50);
+    big_right.insert_unique(500);
+    EXPECT_FALSE(big_left.equal_to(big_right));
+
+    table_type dup_left(0);
+    table_type dup_right(0);
+    for (int i = 0; i < 118; ++i) {
+        dup_left.insert_unique(i);
+        dup_right.insert_unique(i);
+    }
+    dup_left.insert_equal(5);
+    dup_left.insert_equal(5);
+    dup_right.insert_equal(5);
+    dup_right.insert_equal(6);
+    EXPECT_FALSE(dup_left.equal_to(dup_right));
+}
+
+TEST(CoreHashtableTest, SelfAssignmentSwapAndEraseValidation) {
+    table_type table(0);
+    table.insert_unique({1, 2, 3});
+    table = table;
+    EXPECT_EQ(table.size(), 3u);
+    auto* self = &table;
+    table = move(*self);
+    EXPECT_EQ(table.size(), 3u);
+    table.swap(table);
+    EXPECT_EQ(table.size(), 3u);
+    EXPECT_EQ(table.erase(table.end()), table.end());
+    EXPECT_EQ(table.erase(table.end(), table.end()), table.end());
+    table_type other(0);
+    other.insert_unique(9);
+    EXPECT_EQ(table.erase(other.begin()), table.end());
+    EXPECT_EQ(table.erase(other.begin(), other.end()), table.end());
+    const auto cit = table.cbegin();
+    auto next = table.erase(cit);
+    ASSERT_EQ(table.size(), 2u);
+    EXPECT_NE(next, table.cend());
+}
+
+TEST(CoreHashtableTest, ReserveAndRangeInsertPaths) {
+    table_type table(0);
+    table.insert_unique(1);
+    table.reserve(1);
+    EXPECT_EQ(table.size(), 1u);
+    EXPECT_THROW(table.reserve(static_cast<size_t>(7000000000000000000ULL)), value_exception);
+
+    vector<int> forward_values{2, 3, 4};
+    table.insert_unique(forward_values.begin(), forward_values.end());
+    EXPECT_EQ(table.count(4), 1u);
+    list<int> non_forward{5, 6};
+    table.insert_equal(non_forward.begin(), non_forward.end());
+    EXPECT_EQ(table.count(5), 1u);
+    table.insert_equal(forward_values.begin(), forward_values.end());
+    EXPECT_EQ(table.count(2), 2u);
+    EXPECT_EQ(table.count(3), 2u);
 }

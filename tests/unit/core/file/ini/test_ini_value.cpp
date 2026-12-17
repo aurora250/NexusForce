@@ -1,4 +1,5 @@
 #include <NeForce/core/file/ini/ini_value.hpp>
+#include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -149,4 +150,135 @@ TEST_F(IniValueTest, DocumentToString) {
 TEST_F(IniValueTest, DocumentToStringEmpty) {
     ini_document doc;
     EXPECT_EQ(doc.to_string(), "");
+}
+
+TEST_F(IniValueTest, InvalidSectionAndPropertyViews) {
+    ini_document doc;
+    const ini_section missing = doc.get_section("missing");
+    EXPECT_FALSE(missing.valid());
+    EXPECT_TRUE(missing.get_name().empty());
+    EXPECT_EQ(missing.size(), 0u);
+    EXPECT_TRUE(missing.empty());
+    EXPECT_EQ(missing.begin(), nullptr);
+    EXPECT_EQ(missing.end(), nullptr);
+    EXPECT_EQ(missing.get_property("key"), nullptr);
+    EXPECT_FALSE(missing.has_property("key"));
+    EXPECT_EQ(missing.to_string(), "");
+    EXPECT_EQ(missing.to_document(), "");
+
+    ini_section_mut mut = doc.new_section("s");
+    mut.set_property("k", "123");
+    mut.set_property("d", "1.25");
+    mut.set_property("b", "true");
+    const ini_value property = *doc.get_section("s").get_property("k");
+    EXPECT_FALSE(property.is_section());
+    EXPECT_FALSE(property.as_section().valid());
+    EXPECT_EQ(property.as_section().size(), 0u);
+    EXPECT_EQ(property.as_property().to_string(), "123");
+    EXPECT_EQ(property.as_property().to_document(), "123");
+    EXPECT_EQ(doc.get_section("s").get_int64("k"), 123);
+    EXPECT_EQ(doc.get_section("s").get_int64("missing", 99), 99);
+    EXPECT_EQ(doc.get_int64("s", "d", 7), 1);
+    EXPECT_EQ(doc.get_int64("s", "missing", 7), 7);
+    EXPECT_EQ(doc.get_int64("missing", "k", 8), 8);
+    EXPECT_EQ(doc.get_string("s", "k"), "123");
+}
+
+TEST_F(IniValueTest, InlineAndLongKeysAndValues) {
+    ini_document doc;
+    ini_section_mut mut = doc.global_section_mut();
+    mut.set_property("", "empty-key");
+    mut.set_property("12345678", "inline-key");
+    mut.set_property("123456789", "grouped-key");
+    mut.set_property("abcd", "four");
+    mut.set_property("abcde", "five");
+    mut.set_property("long_key_name_here", "0123456789abcdefghijklmnop");
+    doc.new_section(string_view("static-section-name"), false)
+            .set_property("value", "0123456789abcdefghijklmnopqrstuvwxyz");
+
+    const ini_section global = doc.get_global_section();
+    EXPECT_EQ(global.size(), 6u);
+    EXPECT_EQ(global.get_string(""), "empty-key");
+    EXPECT_EQ(global.get_string("12345678"), "inline-key");
+    EXPECT_EQ(global.get_string("123456789"), "grouped-key");
+    EXPECT_EQ(global.get_string("abcd"), "four");
+    EXPECT_EQ(global.get_string("abcde"), "five");
+    EXPECT_EQ(global.get_string("long_key_name_here"), "0123456789abcdefghijklmnop");
+    EXPECT_EQ(global.get_string("abd"), "");
+    EXPECT_EQ(global.get_string("abcdx"), "");
+    EXPECT_TRUE(global.has_property("long_key_name_here"));
+    EXPECT_FALSE(global.has_property("long_key_name_her"));
+
+    const ini_section named = doc.get_section("static-section-name");
+    ASSERT_TRUE(named.valid());
+    EXPECT_EQ(named.get_string("value"), "0123456789abcdefghijklmnopqrstuvwxyz");
+    EXPECT_TRUE(doc.to_string().contains("[static-section-name]\n"));
+    EXPECT_TRUE(doc.to_string().contains(" = empty-key\n"));
+}
+
+TEST_F(IniValueTest, SectionIndexBuildGrowAndOverwrite) {
+    ini_document doc;
+    ini_section_mut mut = doc.new_section("bulk");
+    for (int i = 0; i < 40; ++i) {
+        mut.set_property("key_" + uinteger32::to_string(static_cast<uint32_t>(i)),
+                         "value_" + uinteger32::to_string(static_cast<uint32_t>(i)));
+    }
+    for (int i = 0; i < 40; i += 3) {
+        mut.set_property("key_" + uinteger32::to_string(static_cast<uint32_t>(i)),
+                         "updated_" + uinteger32::to_string(static_cast<uint32_t>(i)));
+    }
+    const ini_section section = doc.get_section("bulk");
+    EXPECT_EQ(section.size(), 40u);
+    for (int i = 0; i < 40; ++i) {
+        const string key = "key_" + uinteger32::to_string(static_cast<uint32_t>(i));
+        const string expected = i % 3 == 0 ? "updated_" + uinteger32::to_string(static_cast<uint32_t>(i))
+                                           : "value_" + uinteger32::to_string(static_cast<uint32_t>(i));
+        EXPECT_EQ(section.get_string(key.view()), expected) << i;
+    }
+    EXPECT_FALSE(section.has_property("key_40"));
+    EXPECT_FALSE(section.has_property("KEY_0"));
+    for (int i = 0; i < 16; ++i) {
+        mut.set_property("short" + uinteger32::to_string(static_cast<uint32_t>(i)),
+                         uinteger32::to_string(static_cast<uint32_t>(i)));
+    }
+    EXPECT_EQ(section.size(), 56u);
+    EXPECT_EQ(section.get_string("short15"), "15");
+}
+
+TEST_F(IniValueTest, SectionResetGrowthAndDocumentOutput) {
+    ini_document doc;
+    doc.reserve(4096);
+    size_t count = 0;
+    for (int i = 0; i < 10; ++i) {
+        doc.new_section("sec_" + uinteger32::to_string(static_cast<uint32_t>(i)))
+                .set_property("k", uinteger32::to_string(static_cast<uint32_t>(i)));
+        ++count;
+    }
+    EXPECT_EQ(doc.get_sections().size(), count);
+    EXPECT_EQ(doc.get_section("sec_0").get_string("k"), "0");
+    EXPECT_EQ(doc.get_section("sec_9").get_string("k"), "9");
+    EXPECT_FALSE(doc.get_sections().get(100).valid());
+
+    ini_section_mut existing = doc.new_section("sec_3");
+    EXPECT_EQ(existing.size(), 0u);
+    existing.set_property("new", "value");
+    EXPECT_EQ(doc.get_section("sec_3").size(), 1u);
+    EXPECT_EQ(doc.get_section("sec_3").get_string("new"), "value");
+    EXPECT_EQ(doc.get_section("sec_3").get_string("k"), "");
+
+    doc.new_section("sec_3").set_name("renamed");
+    EXPECT_FALSE(doc.get_section("sec_3").valid());
+    EXPECT_EQ(doc.get_section("renamed").get_name(), "renamed");
+    EXPECT_EQ(doc.get_section("renamed").size(), 0u);
+    EXPECT_EQ(doc.get_section("renamed").get_string("new"), "");
+
+    doc.global_section_mut().set_property("g", "1");
+    doc.new_section("").set_property("fresh", "2");
+    EXPECT_TRUE(doc.get_global_section().has_property("fresh"));
+    EXPECT_FALSE(doc.get_global_section().has_property("g"));
+    EXPECT_EQ(doc.to_string(), "fresh = 2\n\n[sec_0]\nk = 0\n\n[sec_1]\nk = 1\n\n[sec_2]\nk = 2\n\n"
+                               "[renamed]\n\n[sec_4]\nk = 4\n\n[sec_5]\nk = 5\n\n[sec_6]\nk = 6\n\n"
+                               "[sec_7]\nk = 7\n\n[sec_8]\nk = 8\n\n[sec_9]\nk = 9\n\n");
+    EXPECT_EQ(doc.get_global_section().to_string(), "fresh = 2\n");
+    EXPECT_EQ(doc.get_section("sec_0").to_document(), "[sec_0]\nk = 0\n");
 }

@@ -1,3 +1,4 @@
+#include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
@@ -152,6 +153,8 @@ namespace {
         const byte_vector der = decode(private_pkcs8_hex);
         return rsa_private_key::parse(der.view());
     }
+
+    size_t modulus_size_of(const rsa_public_key& key) { return key.modulus_size(); }
 } // namespace
 
 
@@ -387,4 +390,136 @@ TEST(RsaDigestTest, SupportsSha384AndSha512) {
     EXPECT_TRUE(public_key.verify_pkcs1(digest_algorithm::sha512, digest512.view(), signature512.view()));
     const byte_vector pss512 = key->sign_pss(digest_algorithm::sha512, digest512.view(), 32);
     EXPECT_TRUE(public_key.verify_pss(digest_algorithm::sha512, digest512.view(), pss512.view(), 32));
+}
+
+TEST(RsaParseTest, RejectsInvalidKeyParametersAndMalformedDer) {
+    auto build_public = [](const byte_vector& modulus_bytes, const uint32_t exponent) {
+        der_writer writer;
+        writer.begin_sequence();
+        writer.write_integer(bigint::from_bytes(const_byte_view(modulus_bytes.data(), modulus_bytes.size())));
+        writer.write_integer(bigint(exponent));
+        writer.end_sequence();
+        return writer.finish();
+    };
+    const byte_vector small_modulus(64, 0xFF);
+    EXPECT_FALSE(rsa_public_key::parse(build_public(small_modulus, 65537).view()).has_value());
+
+    byte_vector even_modulus(128, 0xFF);
+    even_modulus.back() = 0xFE;
+    EXPECT_FALSE(rsa_public_key::parse(build_public(even_modulus, 65537).view()).has_value());
+
+    const byte_vector valid_sized(128, 0xFF);
+    EXPECT_FALSE(rsa_public_key::parse(build_public(valid_sized, 2).view()).has_value());
+    EXPECT_FALSE(rsa_public_key::parse(build_public(valid_sized, 1).view()).has_value());
+    const optional<rsa_public_key> accepted = rsa_public_key::parse(build_public(valid_sized, 65537).view());
+    ASSERT_TRUE(accepted.has_value());
+    EXPECT_TRUE(accepted->is_valid());
+    EXPECT_EQ(accepted->bit_length(), static_cast<size_t>(1024));
+
+    const byte_vector negative_integer = {0x30, 0x06, 0x02, 0x01, 0x80, 0x02, 0x01, 0x03};
+    EXPECT_FALSE(rsa_public_key::parse(const_byte_view(negative_integer.data(), negative_integer.size())).has_value());
+    const byte_vector non_minimal_integer = {0x30, 0x08, 0x02, 0x02, 0x00, 0x01, 0x02, 0x02, 0x00, 0x03};
+    EXPECT_FALSE(
+            rsa_public_key::parse(const_byte_view(non_minimal_integer.data(), non_minimal_integer.size())).has_value());
+    const byte_vector wrong_outer = {0x31, 0x00};
+    EXPECT_FALSE(rsa_public_key::parse(const_byte_view(wrong_outer.data(), wrong_outer.size())).has_value());
+
+    const byte_vector spki = decode(public_spki_hex);
+    byte_vector bad_oid = spki;
+    const byte_t oid_suffix[] = {0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01};
+    for (size_t i = 0; i + sizeof(oid_suffix) <= bad_oid.size(); ++i) {
+        bool equal = true;
+        for (size_t j = 0; j < sizeof(oid_suffix); ++j) {
+            if (bad_oid[i + j] != oid_suffix[j]) {
+                equal = false;
+                break;
+            }
+        }
+        if (equal) {
+            bad_oid[i + sizeof(oid_suffix) - 1] = 0x05;
+            break;
+        }
+    }
+    EXPECT_FALSE(rsa_public_key::parse(bad_oid.view()).has_value());
+}
+
+TEST(RsaParseTest, RejectsMalformedPrivateKeyStructures) {
+    auto build_private = [](const bigint& version, const bigint& private_exponent, const bigint& prime1,
+                            const bigint& prime2, const bigint& coefficient) {
+        der_writer writer;
+        writer.begin_sequence();
+        writer.write_integer(version);
+        writer.write_integer(bigint::from_bytes(const_byte_view(byte_vector(128, 0xFF).data(), 128)));
+        writer.write_integer(bigint(65537));
+        writer.write_integer(private_exponent);
+        writer.write_integer(prime1);
+        writer.write_integer(prime2);
+        writer.write_integer(bigint(1));
+        writer.write_integer(bigint(1));
+        writer.write_integer(coefficient);
+        writer.end_sequence();
+        return writer.finish();
+    };
+    const byte_vector modulus(128, 0xFF);
+    const bigint modulus_value = bigint::from_bytes(const_byte_view(modulus.data(), modulus.size()));
+    const bigint one(1);
+    EXPECT_FALSE(rsa_private_key::parse(build_private(bigint(1), one, bigint(3), bigint(5), one).view()).has_value());
+    EXPECT_FALSE(
+            rsa_private_key::parse(build_private(bigint(0), bigint(0), bigint(3), bigint(5), one).view()).has_value());
+    EXPECT_FALSE(rsa_private_key::parse(build_private(bigint(0), one, bigint(3), bigint(5), one).view()).has_value());
+    const byte_vector non_crt = build_private(bigint(0), one, bigint(0), bigint(0), bigint(0));
+    const optional<rsa_private_key> parsed = rsa_private_key::parse(non_crt.view());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_TRUE(parsed->is_valid());
+    EXPECT_EQ(parsed->bit_length(), static_cast<size_t>(1024));
+    EXPECT_TRUE(parsed->public_key().is_valid());
+    (void) modulus_value;
+
+    der_writer bad_pkcs8;
+    bad_pkcs8.begin_sequence();
+    bad_pkcs8.write_integer(bigint(0));
+    bad_pkcs8.write_octet_string(const_byte_view{});
+    bad_pkcs8.end_sequence();
+    const byte_vector pkcs8 = bad_pkcs8.finish();
+    EXPECT_FALSE(rsa_private_key::parse(pkcs8.view()).has_value());
+}
+
+TEST(RsaVerifyTest, HandlesInvalidDigestsAndOutOfRangeSignatures) {
+    const optional<rsa_public_key> key = load_public_key();
+    ASSERT_TRUE(key.has_value());
+    const byte_vector digest = digest_of(message);
+    const byte_vector signature(modulus_size_of(*key), 0xFF);
+    EXPECT_FALSE(key->verify_pkcs1(digest_algorithm::sha256, digest.view(), signature.view()));
+    EXPECT_FALSE(key->verify_pss(digest_algorithm::sha256, digest.view(), signature.view(), 32));
+    EXPECT_FALSE(key->verify_pkcs1(static_cast<digest_algorithm>(99), digest.view(), digest.view()));
+    EXPECT_FALSE(key->verify_pss(static_cast<digest_algorithm>(99), digest.view(), digest.view(), 0));
+    EXPECT_FALSE(key->verify_pss(digest_algorithm::sha256, digest_algorithm::sha512, digest.view(),
+                                 decode(pss_signature_hex).view(), 32));
+    EXPECT_FALSE(key->verify_pss(digest_algorithm::sha256, digest.view(), signature.view(), 1000));
+    const rsa_public_key invalid;
+    EXPECT_FALSE(invalid.verify_pkcs1(digest_algorithm::sha256, digest.view(), signature.view()));
+    EXPECT_FALSE(invalid.verify_pss(digest_algorithm::sha256, digest.view(), signature.view(), 32));
+}
+
+TEST(RsaPrivateKeyTest, CopyMoveAndInvalidSigningInputs) {
+    const optional<rsa_private_key> key = load_private_key();
+    ASSERT_TRUE(key.has_value());
+    rsa_private_key copied(*key);
+    rsa_private_key assigned;
+    assigned = copied;
+    rsa_private_key moved(move(copied));
+    rsa_private_key move_assigned;
+    move_assigned = move(moved);
+    EXPECT_TRUE(assigned.is_valid());
+    EXPECT_TRUE(move_assigned.is_valid());
+    const byte_vector digest = digest_of(message);
+    EXPECT_THROW(static_cast<void>(assigned.sign_pkcs1(static_cast<digest_algorithm>(99), digest.view())),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(assigned.sign_pss(static_cast<digest_algorithm>(99), digest.view(), 32)),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(assigned.sign_pss(digest_algorithm::sha256, digest.view(), 100000)),
+                 value_exception);
+    const rsa_private_key empty;
+    EXPECT_THROW(static_cast<void>(empty.sign_pkcs1(digest_algorithm::sha256, digest.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(empty.sign_pss(digest_algorithm::sha256, digest.view(), 32)), value_exception);
 }

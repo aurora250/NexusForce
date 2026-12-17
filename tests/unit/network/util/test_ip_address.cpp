@@ -509,3 +509,46 @@ TEST_F(IpAddressTest, EqualityPortComparison) {
     EXPECT_TRUE(addr2.has_value());
     EXPECT_FALSE(*addr1 == *addr2);
 }
+
+TEST_F(IpAddressTest, InvalidAddressAccessorsAndMutations) {
+    ip_address invalid;
+    EXPECT_EQ(invalid.data(), nullptr);
+    EXPECT_EQ(invalid.size(), 0);
+    EXPECT_EQ(invalid.address_family(), ip_family::undef);
+    EXPECT_EQ(invalid.port(), ports::undef);
+    EXPECT_EQ(invalid.to_string(), "");
+    EXPECT_EQ(invalid.to_ip_string(), "");
+    EXPECT_FALSE(ip_address::parse("not-an-ip", ports(80u)).has_value());
+    EXPECT_FALSE(ip_address::parse("999.1.1.1", ports(80u)).has_value());
+
+    auto parsed = ip_address::parse("127.0.0.1", ports(80u));
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_NE(parsed->data(), nullptr);
+    EXPECT_EQ(parsed->size(), static_cast<int>(sizeof(::sockaddr_in)));
+    EXPECT_EQ(parsed->address_family(), ip_family::inet4);
+    EXPECT_EQ(parsed->port(), ports(80u));
+    EXPECT_EQ(parsed->to_ip_string(), "127.0.0.1");
+    EXPECT_NE(const_cast<const ip_address*>(&*parsed)->data(), nullptr);
+}
+
+TEST_F(IpAddressTest, Ipv6FactoriesAndFormatting) {
+    const auto any6 = ip_address::any(ports(5353u), ip_family::inet6);
+    EXPECT_TRUE(any6.is_ipv6());
+    EXPECT_EQ(any6.to_ip_string(), "::");
+    EXPECT_EQ(any6.to_string(), "[::]:5353");
+    EXPECT_EQ(any6.size(), static_cast<int>(sizeof(::sockaddr_in6)));
+    EXPECT_EQ(any6.address_family(), ip_family::inet6);
+
+    const auto loop6 = ip_address::loopback(ports(443u), ip_family::inet6);
+    EXPECT_TRUE(loop6.is_ipv6());
+    EXPECT_EQ(loop6.to_ip_string(), "::1");
+    EXPECT_EQ(loop6.to_string(), "[::1]:443");
+
+    const auto loop4 = ip_address::loopback(ports(80u), ip_family::inet4);
+    EXPECT_EQ(loop4.to_ip_string(), "127.0.0.1");
+    EXPECT_EQ(loop4.to_string(), "127.0.0.1:80");
+
+    ip_address moved;
+    moved = move(loop6);
+    EXPECT_TRUE(moved.is_ipv6());
+}

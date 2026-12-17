@@ -94,3 +94,78 @@ TEST(TuiRecorderTest, RejectsMalformedJson) {
     EXPECT_FALSE(report.ok());
     EXPECT_EQ(report.mismatch_details.size(), 1U);
 }
+
+TEST(TuiRecorderTest, MarkClearAndEmptyInputHandling) {
+    recorder rec("session");
+    rec.begin("session", 12, 3);
+    rec.record_input(""_sv);
+    EXPECT_EQ(rec.input_count(), 0U);
+    rec.record_input("x"_sv);
+    EXPECT_EQ(rec.input_count(), 1U);
+    rec.record_frame("frame\n");
+    rec.mark("checkpoint");
+    EXPECT_EQ(rec.size(), 4U);
+    EXPECT_EQ(rec.name(), "session");
+    const string json = rec.serialize();
+    EXPECT_NE(json.view().find("\"mark\""_sv), string_view::npos);
+    EXPECT_NE(json.view().find("checkpoint"_sv), string_view::npos);
+    EXPECT_NE(json.view().find("\"begin\""_sv), string_view::npos);
+
+    rec.clear();
+    EXPECT_EQ(rec.size(), 0U);
+    EXPECT_EQ(rec.frame_count(), 0U);
+    EXPECT_EQ(rec.input_count(), 0U);
+    const string empty = rec.serialize();
+    EXPECT_EQ(empty.view().find("checkpoint"_sv), string_view::npos);
+    EXPECT_EQ(empty.view().find("\"begin\""_sv), string_view::npos);
+}
+
+TEST(TuiRecorderTest, ReplayNormalizesTrailingNewlinesAndSkipsMarks) {
+    reactor ctx;
+    serial_executor s{ctx};
+    fixed_root holder;
+    holder.content = element::text("x");
+    headless app(&holder, 10, 2);
+    app.render();
+
+    recorder rec("ok");
+    rec.begin("ok", 10, 2);
+    rec.mark("checkpoint");
+    rec.record_input(""_sv);
+    string expected = app.plaintext();
+    expected += "\n\n";
+    rec.record_frame(expected.view());
+    const auto report = recorder::replay(rec.serialize().view(), app);
+    EXPECT_TRUE(report.ok());
+    EXPECT_EQ(report.events, 3U);
+    EXPECT_EQ(report.inputs, 0U);
+    EXPECT_EQ(report.frames, 1U);
+}
+
+TEST(TuiRecorderTest, ReplayValidatesShapeAndSkipsMalformedEntries) {
+    reactor ctx;
+    serial_executor s{ctx};
+    fixed_root holder;
+    holder.content = element::text("x");
+    headless app(&holder, 10, 2);
+    app.render();
+
+    recorder rec("shape");
+    rec.begin("shape");
+    rec.clear();
+    const auto empty_records = recorder::replay(rec.serialize().view(), app);
+    EXPECT_FALSE(empty_records.ok());
+    EXPECT_EQ(empty_records.mismatches, 1U);
+    EXPECT_EQ(empty_records.mismatch_details.size(), 1U);
+
+    const auto empty_object = recorder::replay("{}"_sv, app);
+    EXPECT_FALSE(empty_object.ok());
+    EXPECT_EQ(empty_object.mismatches, 1U);
+
+    const auto sparse = recorder::replay(
+            "{\"records\":[1,{\"t\":\"in\",\"v\":\"a\"},{\"t\":2,\"v\":\"bad\"}],\"name\":\"x\"}"_sv, app);
+    EXPECT_TRUE(sparse.ok());
+    EXPECT_EQ(sparse.events, 2U);
+    EXPECT_EQ(sparse.inputs, 1U);
+    EXPECT_EQ(sparse.frames, 0U);
+}

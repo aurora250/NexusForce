@@ -451,3 +451,101 @@ TEST(RedisRateLimiterTest, FallsBackOnMalformedReply) {
     EXPECT_TRUE(filter.pre_filter(request, response));
     EXPECT_EQ(filter.fallback_count(), 1u);
 }
+
+TEST(TokenBucketExtra, CopyLifecycleRefillBranchesAndOptionalOutputs) {
+    token_bucket bucket(8.0, 2.0);
+    bucket.last_refill = 1000;
+    bucket.tokens = 2.0;
+
+    double remaining = -1.0;
+    uint64_t retry = 0;
+    EXPECT_TRUE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
+    EXPECT_DOUBLE_EQ(remaining, 1.0);
+    EXPECT_EQ(retry, 125u);
+    EXPECT_TRUE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
+    EXPECT_DOUBLE_EQ(remaining, 0.0);
+    EXPECT_EQ(retry, 250u);
+    EXPECT_FALSE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
+    EXPECT_EQ(retry, 125u);
+    EXPECT_FALSE(bucket.try_consume(milliseconds{1000}));
+
+    token_bucket copied(bucket);
+    EXPECT_DOUBLE_EQ(copied.tokens, 0.0);
+    EXPECT_DOUBLE_EQ(copied.capacity, 2.0);
+    token_bucket assigned;
+    assigned = copied;
+    EXPECT_DOUBLE_EQ(assigned.capacity, 2.0);
+    EXPECT_DOUBLE_EQ(assigned.refill_rate, 8.0);
+
+    token_bucket slow(0.5, 1.0);
+    slow.last_refill = 1000;
+    slow.tokens = 0.5;
+    slow.refill(milliseconds{1001});
+    EXPECT_DOUBLE_EQ(slow.tokens, 0.5);
+    EXPECT_EQ(slow.last_refill.count(), 1000);
+    slow.refill(milliseconds{900});
+    EXPECT_DOUBLE_EQ(slow.tokens, 0.5);
+    slow.refill(milliseconds{1000});
+    EXPECT_DOUBLE_EQ(slow.tokens, 0.5);
+
+    token_bucket zero_rate(0.0, 1.0);
+    zero_rate.last_refill = 2000;
+    double zero_remaining = -1.0;
+    uint64_t zero_retry = 0;
+    EXPECT_TRUE(zero_rate.try_consume(milliseconds{2000}, &zero_remaining, &zero_retry));
+    EXPECT_DOUBLE_EQ(zero_remaining, 0.0);
+    EXPECT_EQ(zero_retry, 1000u);
+    EXPECT_FALSE(zero_rate.try_consume(milliseconds{2000}, nullptr, nullptr));
+}
+
+TEST(TokenBucketExtra, LimiterStateCleanupRetentionAndLruEviction) {
+    token_bucket_limiter limiter;
+    limiter.set_default_rate(10.0);
+    limiter.set_default_burst(20.0);
+    token_bucket_limiter::rate_limit_state state;
+    EXPECT_TRUE(limiter.allow("client", 0.0, 0.0, &state));
+    EXPECT_DOUBLE_EQ(state.limit, 20.0);
+    EXPECT_DOUBLE_EQ(state.remaining, 19.0);
+    EXPECT_GE(state.retry_after_seconds, 1u);
+
+    limiter.cleanup_expired(seconds{300});
+    EXPECT_EQ(limiter.size(), 1u);
+
+    token_bucket_limiter bounded;
+    bounded.set_default_rate(100.0);
+    bounded.set_default_burst(100.0);
+    for (size_t i = 0; i < 10000; ++i) {
+        EXPECT_TRUE(bounded.allow("key-" + to_string(i)));
+    }
+    EXPECT_EQ(bounded.size(), 10000u);
+    EXPECT_TRUE(bounded.allow("key-10000"));
+    EXPECT_EQ(bounded.size(), 10000u);
+}
+
+TEST(TokenBucketExtra, FilterPerRouteUserKeyAndSuccessHeaders) {
+    token_bucket_filter filter(1.0, 2.0);
+    filter.per_route = true;
+    filter.emit_rate_limit_headers = true;
+    filter.user_key_resolver = [](const http_request& request) { return string(request.header("X-User")); };
+
+    auto first = make_request(http_method::GET(), "/api/a");
+    first.remote_address = "10.0.0.1";
+    first.set_header("X-User", "alice");
+    http_response first_response;
+    EXPECT_TRUE(filter.pre_filter(first, first_response));
+    EXPECT_EQ(first_response.header("X-RateLimit-Limit"), "2");
+    EXPECT_EQ(first_response.header("X-RateLimit-Remaining"), "1");
+    EXPECT_FALSE(first_response.header("X-RateLimit-Reset").empty());
+
+    auto second = make_request(http_method::GET(), "/api/b");
+    second.remote_address = "10.0.0.2";
+    second.set_header("X-User", "alice");
+    http_response second_response;
+    EXPECT_TRUE(filter.pre_filter(second, second_response));
+
+    auto empty_user = make_request(http_method::GET(), "/api/a");
+    empty_user.remote_address = "10.0.0.3";
+    http_response empty_user_response;
+    EXPECT_TRUE(filter.pre_filter(empty_user, empty_user_response));
+    EXPECT_EQ(filter.name(), "token_bucket_filter");
+}

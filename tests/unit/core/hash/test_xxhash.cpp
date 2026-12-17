@@ -36,3 +36,22 @@ TEST(XxHashTest, Xxh3ShortAndMediumInputsRespectAlignmentAndLength) {
     }
     EXPECT_NE(XXH3_64(aligned, 127), XXH3_64(aligned, 128));
 }
+
+TEST(XxHashTest, Xxh3CanonicalEmptyVector) { EXPECT_EQ(XXH3_64(nullptr, 0), 0x2D06800538D394C2ULL); }
+
+TEST(XxHashTest, Xxh3LongInputsAreDeterministicAndSeedFree) {
+    alignas(64) byte_t aligned[4098]{};
+    alignas(64) byte_t unaligned[4099]{};
+    for (size_t i = 0; i < sizeof(aligned); ++i) {
+        aligned[i] = static_cast<byte_t>((i * 131U + 17U) & 0xFFU);
+        unaligned[i + 1] = aligned[i];
+    }
+    for (const size_t n:
+         {129u, 130u, 191u, 192u, 193u, 239u, 240u, 255u, 256u, 511u, 512u, 1023u, 1024u, 1025u, 2047u, 2048u, 4096u}) {
+        const uint64_t hash = XXH3_64(aligned, n);
+        EXPECT_EQ(hash, XXH3_64(unaligned + 1, n)) << n;
+        aligned[n - 1] = static_cast<byte_t>(aligned[n - 1] ^ 0xFFU);
+        EXPECT_NE(hash, XXH3_64(aligned, n)) << n;
+        aligned[n - 1] = static_cast<byte_t>(aligned[n - 1] ^ 0xFFU);
+    }
+}

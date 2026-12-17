@@ -280,6 +280,101 @@ TEST(ChannelAwaitable, CloseWakesPendingReader) {
     EXPECT_TRUE(closed_seen.load());
 }
 
+TEST(ChannelAwaitable, CancellationWakesPendingWriter) {
+    channel<int> ch(1);
+    ASSERT_TRUE(ch.try_write(1));
+    cancellation_source source;
+    auto body = [&]() -> task<result<void>> { co_return co_await ch.async_write(2); };
+    auto cold = body();
+    cold.set_cancellation_slot(source.signal().slot());
+    auto hot = spawn(any_executor(make_inline_executor()), _NEFORCE move(cold));
+    source.cancel();
+    auto value = sync_wait(_NEFORCE move(hot));
+    ASSERT_FALSE(value.has_value());
+    EXPECT_EQ(value.error(), errc::operation_canceled);
+    int out = 0;
+    EXPECT_TRUE(ch.try_read(out));
+    EXPECT_EQ(out, 1);
+}
+
+TEST(ChannelAwaitable, PreCancelledWriterReportsCancellation) {
+    channel<int> ch(1);
+    ASSERT_TRUE(ch.try_write(1));
+    cancellation_source source;
+    source.cancel();
+    auto body = [&]() -> task<result<void>> { co_return co_await ch.async_write(2); };
+    auto cold = body();
+    cold.set_cancellation_slot(source.signal().slot());
+    auto hot = spawn(any_executor(make_inline_executor()), _NEFORCE move(cold));
+    auto value = sync_wait(_NEFORCE move(hot));
+    ASSERT_FALSE(value.has_value());
+    EXPECT_EQ(value.error(), errc::operation_canceled);
+}
+
+TEST(ChannelAwaitable, CloseWakesPendingWriter) {
+    channel<int> ch(1);
+    ASSERT_TRUE(ch.try_write(1));
+    auto body = [&]() -> task<result<void>> { co_return co_await ch.async_write(2); };
+    auto hot = spawn(any_executor(make_inline_executor()), body());
+    ch.close();
+    auto value = sync_wait(_NEFORCE move(hot));
+    ASSERT_FALSE(value.has_value());
+    EXPECT_EQ(value.error(), errc::operation_canceled);
+    int out = 0;
+    EXPECT_TRUE(ch.try_read(out));
+    EXPECT_EQ(out, 1);
+    EXPECT_FALSE(ch.try_read(out));
+}
+
+TEST(ChannelAwaitable, TryReadRefillsFromQueuedWriter) {
+    channel<int> ch(1);
+    ASSERT_TRUE(ch.try_write(1));
+    auto body = [&]() -> task<result<void>> { co_return co_await ch.async_write(2); };
+    auto hot = spawn(any_executor(make_inline_executor()), body());
+    int out = 0;
+    EXPECT_TRUE(ch.try_read(out));
+    EXPECT_EQ(out, 1);
+    auto write_result = sync_wait(_NEFORCE move(hot));
+    EXPECT_TRUE(write_result.has_value());
+    EXPECT_EQ(ch.size(), 1u);
+    EXPECT_TRUE(ch.try_read(out));
+    EXPECT_EQ(out, 2);
+}
+
+TEST(ChannelAwaitable, ReadRefillsFromQueuedWriter) {
+    channel<int> ch(1);
+    ASSERT_TRUE(ch.try_write(1));
+    auto body = [&]() -> task<result<void>> { co_return co_await ch.async_write(2); };
+    auto hot = spawn(any_executor(make_inline_executor()), body());
+    int out = 0;
+    EXPECT_TRUE(ch.read(out));
+    EXPECT_EQ(out, 1);
+    auto write_result = sync_wait(_NEFORCE move(hot));
+    EXPECT_TRUE(write_result.has_value());
+    EXPECT_TRUE(ch.try_read(out));
+    EXPECT_EQ(out, 2);
+}
+
+TEST(ChannelAwaitable, AwaiterMethodsHandleCancelledAndNullHandles) {
+    channel<int> ch(1);
+    auto reader = ch.async_read();
+    reader.cancel();
+    reader.cancel();
+    reader.wake();
+    auto writer = ch.async_write(5);
+    writer.cancel();
+    writer.cancel();
+    writer.wake();
+    auto active_writer = ch.async_write(8);
+    EXPECT_TRUE(active_writer.claim());
+    EXPECT_FALSE(active_writer.claim());
+    EXPECT_TRUE(active_writer.claimed());
+    int taken = 0;
+    EXPECT_TRUE(active_writer.take_value(taken));
+    EXPECT_EQ(taken, 8);
+    EXPECT_FALSE(active_writer.take_value(taken));
+}
+
 TEST(ChannelSelect, PicksReadyChannel) {
     channel<int> first(2);
     channel<int> second(2);

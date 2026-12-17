@@ -49,3 +49,17 @@ TEST(CoreAtomicTest, WaitReturnsWhenValueDoesNotMatch) {
     ready.wait(false, memory_order_acquire);
     EXPECT_TRUE(ready.load());
 }
+
+TEST(CoreAtomicTest, AssignmentAndVolatileConversion) {
+    atomic<int> value(1);
+    value = 9;
+    EXPECT_EQ(static_cast<int>(value), 9);
+    int read = value;
+    EXPECT_EQ(read, 9);
+
+    volatile atomic<int> volatile_value(3);
+    volatile_value = 4;
+    EXPECT_EQ(static_cast<int>(volatile_value), 4);
+    const volatile atomic<int>& const_volatile = volatile_value;
+    EXPECT_EQ(static_cast<int>(const_volatile), 4);
+}

@@ -675,3 +675,76 @@ TEST_F(CodePointComparisonTest, NotEqualUint32) {
     EXPECT_TRUE(cp != 0x42u);
     EXPECT_FALSE(cp != 0x41u);
 }
+
+TEST(CodepointBulkExtra, BulkTranscodeAcrossTargetEncodings) {
+    const byte_t data[] = {0x41, 0xC3, 0xA9, 0xE4, 0xB8, 0xAD, 0xF0, 0x9F, 0x98, 0x80};
+    const string expected = "A\xC3\xA9\xE4\xB8\xAD\xF0\x9F\x98\x80";
+    string utf8;
+    codepoint::decode_utf8(data, sizeof(data), utf8);
+    EXPECT_EQ(utf8, expected);
+
+    u16string utf16;
+    codepoint::decode_utf8(data, sizeof(data), utf16);
+    ASSERT_EQ(utf16.size(), 5u);
+    EXPECT_EQ(utf16[0], static_cast<char16_t>(0x41));
+    EXPECT_EQ(utf16[1], static_cast<char16_t>(0x00E9));
+    EXPECT_EQ(utf16[2], static_cast<char16_t>(0x4E2D));
+    EXPECT_EQ(utf16[3], static_cast<char16_t>(0xD83D));
+    EXPECT_EQ(utf16[4], static_cast<char16_t>(0xDE00));
+
+    u32string utf32;
+    codepoint::decode_utf8(data, sizeof(data), utf32);
+    ASSERT_EQ(utf32.size(), 4u);
+    EXPECT_EQ(utf32[0], static_cast<char32_t>(0x41));
+    EXPECT_EQ(utf32[1], static_cast<char32_t>(0x00E9));
+    EXPECT_EQ(utf32[2], static_cast<char32_t>(0x4E2D));
+    EXPECT_EQ(utf32[3], static_cast<char32_t>(0x1F600));
+
+    wstring wide;
+    codepoint::decode_utf8(data, sizeof(data), wide);
+    string wide_roundtrip;
+    codepoint::decode_wchar(wide.data(), wide.size(), false, wide_roundtrip);
+    EXPECT_EQ(wide_roundtrip, expected);
+
+    const char32_t cps[] = {0x41, 0x00E9, 0x4E2D, 0x1F600};
+    string encoded8;
+    codepoint::encode_utf32(cps, 4, encoded8);
+    EXPECT_EQ(encoded8, expected);
+    u16string encoded16;
+    codepoint::encode_utf32(cps, 4, encoded16);
+    EXPECT_EQ(encoded16, utf16);
+    u32string encoded32;
+    codepoint::encode_utf32(cps, 4, encoded32);
+    EXPECT_EQ(encoded32, utf32);
+
+    string decoded_from16;
+    codepoint::decode_utf16(utf16.data(), utf16.size(), false, decoded_from16);
+    EXPECT_EQ(decoded_from16, expected);
+    u32string decoded16_to32;
+    codepoint::decode_utf16(utf16.data(), utf16.size(), false, decoded16_to32);
+    EXPECT_EQ(decoded16_to32, utf32);
+    wstring decoded16_to_w;
+    codepoint::decode_utf16(utf16.data(), utf16.size(), false, decoded16_to_w);
+    EXPECT_EQ(decoded16_to_w, wide);
+    string empty_result = "sentinel";
+    codepoint::decode_utf8(data, 0, empty_result);
+    EXPECT_EQ(empty_result, "sentinel");
+    u32string empty16;
+    codepoint::decode_utf16(utf16.data(), 0, false, empty16);
+    EXPECT_TRUE(empty16.empty());
+
+#ifdef NEFORCE_STANDARD_20
+    u8string encoded_u8;
+    codepoint::decode_utf8(data, sizeof(data), encoded_u8);
+    EXPECT_EQ(encoded_u8.size(), 10u);
+    u8string from_utf16_u8;
+    codepoint::decode_utf16(utf16.data(), utf16.size(), false, from_utf16_u8);
+    EXPECT_EQ(from_utf16_u8.size(), 10u);
+    u8string from_wchar_u8;
+    codepoint::decode_wchar(wide.data(), wide.size(), false, from_wchar_u8);
+    EXPECT_EQ(from_wchar_u8.size(), 10u);
+    u8string encoded_utf32_u8;
+    codepoint::encode_utf32(cps, 4, encoded_utf32_u8);
+    EXPECT_EQ(encoded_utf32_u8.size(), 10u);
+#endif
+}

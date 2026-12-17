@@ -121,8 +121,18 @@ void NEFORCE_API futex_notify(void* addr, bool all) noexcept;
 #ifdef NEFORCE_PLATFORM_LINUX
 #    define NEFORCE_FUTEX_HAS_ADVANCED 1
 
-int futex(void* wait_addr, futex_wait_flags flags, int wake_count, void* requeue_addr, int requeue_count,
-          int cmp_value) noexcept;
+/**
+ * @brief 执行原始 Linux futex 系统调用
+ * @param wait_addr     等待的 futex 地址
+ * @param flags         futex 操作码
+ * @param wake_count    唤醒线程数或等待期望值（取决于操作码）
+ * @param requeue_addr  重新排队的目标 futex 地址
+ * @param requeue_count 重新排队的线程数
+ * @param cmp_value     比较值
+ * @return 系统调用返回值，负值表示错误
+ */
+int NEFORCE_API futex(void* wait_addr, futex_wait_flags flags, int wake_count, void* requeue_addr, int requeue_count,
+                      int cmp_value) noexcept;
 
 /**
  * @brief 将部分等待线程转移到另一个 futex
@@ -130,7 +140,7 @@ int futex(void* wait_addr, futex_wait_flags flags, int wake_count, void* requeue
  * @param wake_count    唤醒的线程数（从队列头部）
  * @param requeue_addr  目标 futex 地址
  * @param requeue_count 转移的线程数（唤醒后剩余队列中转移）
- * @return 0 成功；负值错误码（如 -EINVAL）
+ * @return 0 成功，负值错误码
  */
 int NEFORCE_API futex_requeue(void* wait_addr, int wake_count, void* requeue_addr, int requeue_count) noexcept;
 
@@ -143,13 +153,30 @@ int NEFORCE_API futex_requeue(void* wait_addr, int wake_count, void* requeue_add
  * @param op        操作码（FUTEX_OP_* 常量）
  * @param cmp       比较操作（FUTEX_OP_CMP_* 常量）
  * @param cmp_arg   比较参数
- * @return 0 成功；负值错误码
+ * @return 0 成功，负值错误码
  */
 int NEFORCE_API futex_wake_op(void* addr, int wake_count, void* op_addr, int op_arg, int op, int cmp,
                               int cmp_arg) noexcept;
 
+/**
+ * @brief 以优先级继承方式加锁 futex
+ * @param addr futex 地址
+ * @return 0 成功，负值错误码
+ */
 int NEFORCE_API futex_lock_pi(void* addr) noexcept;
+
+/**
+ * @brief 尝试以优先级继承方式加锁 futex
+ * @param addr futex 地址
+ * @return 0 成功，负值错误码
+ */
 int NEFORCE_API futex_trylock_pi(void* addr) noexcept;
+
+/**
+ * @brief 释放以优先级继承方式持有的 futex
+ * @param addr futex 地址
+ * @return 0 成功，负值错误码
+ */
 int NEFORCE_API futex_unlock_pi(void* addr) noexcept;
 
 /**

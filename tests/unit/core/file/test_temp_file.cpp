@@ -594,3 +594,54 @@ TEST_F(TempFileTest, NoOrphanedTempFilesLeftInTempDirectory) {
     }
     EXPECT_EQ(leftovers, 0u);
 }
+
+TEST_F(TempFileTest, ExistingPathMissingThrows) {
+    const path missing = test_dir_ / path("does_not_exist.tmp");
+    EXPECT_THROW(temp_file invalid(missing), system_exception);
+}
+
+TEST_F(TempFileTest, CleanupAllRemovesRegisteredDirectories) {
+    const path directory = test_dir_ / path("registered_dir");
+    ASSERT_TRUE(filesystem::create_directories(directory / path("child")));
+    ASSERT_TRUE(filesystem::create_and_write(directory / path("child") / path("file.txt"), "x"));
+    temp_file::register_for_cleanup(directory);
+    EXPECT_TRUE(directory.exists());
+    temp_file::cleanup_all();
+    EXPECT_FALSE(directory.exists());
+}
+
+TEST_F(TempFileTest, ReplacedPathWithDirectoryIsRemovedRecursively) {
+    const path target = test_dir_ / path("replaced_dir");
+    ASSERT_TRUE(filesystem::create_and_write(target, "file"));
+    {
+        temp_file tf(target);
+        ASSERT_TRUE(filesystem::remove(target));
+        ASSERT_TRUE(filesystem::create_directories(target / path("child")));
+        ASSERT_TRUE(filesystem::create_and_write(target / path("child") / path("f.txt"), "x"));
+    }
+    EXPECT_FALSE(target.exists());
+}
+
+TEST_F(TempFileTest, ExternalRemovalBeforeDestructionIsTolerated) {
+    path target;
+    {
+        temp_file tf("external_remove", ".tmp");
+        target = tf.file().file_path();
+        ASSERT_TRUE(filesystem::remove(target));
+        EXPECT_FALSE(target.exists());
+    }
+    EXPECT_FALSE(target.exists());
+}
+
+TEST_F(TempFileTest, ReleaseWithoutRegistrationAndManualPolicyCleanup) {
+    const path target = test_dir_ / path("manual_release.tmp");
+    ASSERT_TRUE(filesystem::create_and_write(target, "x"));
+    {
+        temp_file tf(target, temp_file::delete_policy::manual_delete);
+        tf.release();
+        EXPECT_EQ(tf.policy(), temp_file::delete_policy::manual_delete);
+        EXPECT_TRUE(tf.file().is_opened());
+    }
+    EXPECT_TRUE(target.exists());
+    ASSERT_TRUE(filesystem::remove(target));
+}

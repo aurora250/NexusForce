@@ -963,7 +963,7 @@ namespace {
             return dkim_error(dkim_status::permerror, domain, selector, "missing h= tag");
         }
         string header_data;
-        for (const string& item: header_list.split(':')) {
+        for (const string& item: header_list.split(':', false)) {
             const string name = item.trim().lowercase();
             if (name.empty()) {
                 return dkim_error(dkim_status::permerror, domain, selector, "empty h= entry");

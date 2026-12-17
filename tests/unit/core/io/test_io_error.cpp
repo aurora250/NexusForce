@@ -28,3 +28,29 @@ TEST(CoreIoErrorTest, UnsetPastAndFutureDeadlinesAreDistinct) {
     EXPECT_TRUE(deadline_expired(sample));
     EXPECT_FALSE(deadline_expired(sample + seconds(100)));
 }
+
+TEST(CoreIoErrorTest, CategoryNameAndMessagesCoverEveryCondition) {
+    const auto& category = io_category();
+    EXPECT_STREQ(category.name(), "io");
+    EXPECT_EQ(make_error_code(io_errc::end_of_stream).message(), "end of stream");
+    EXPECT_EQ(make_error_code(io_errc::would_block).message(), "operation would block");
+    EXPECT_EQ(make_error_code(io_errc::interrupted).message(), "operation interrupted");
+    EXPECT_EQ(make_error_code(io_errc::timed_out).message(), "operation timed out");
+    EXPECT_EQ(make_error_code(io_errc::canceled).message(), "operation canceled");
+    EXPECT_EQ(make_error_code(io_errc::broken_pipe).message(), "broken pipe");
+    EXPECT_EQ(make_error_code(io_errc::not_open).message(), "object is not open");
+    EXPECT_EQ(make_error_code(io_errc::invalid_argument).message(), "invalid argument");
+    EXPECT_EQ(make_error_code(io_errc::message_too_large).message(), "message too large");
+    EXPECT_EQ(make_error_code(io_errc::no_progress).message(), "operation made no progress");
+    EXPECT_EQ(make_error_code(io_errc::protocol_error).message(), "protocol error");
+    EXPECT_EQ(make_error_code(io_errc::unexpected_eof).message(), "unexpected end of stream");
+    EXPECT_EQ(category.message(0), "unknown I/O error");
+    EXPECT_EQ(category.message(999), "unknown I/O error");
+}
+
+TEST(CoreIoErrorTest, ErrorCodeAndConditionCompareThroughCategory) {
+    const error_code ec = make_error_code(io_errc::broken_pipe);
+    EXPECT_TRUE(ec == make_error_code(io_errc::broken_pipe));
+    EXPECT_FALSE(ec == make_error_code(io_errc::timed_out));
+    EXPECT_EQ(ec.message(), "broken pipe");
+}

@@ -1,6 +1,7 @@
 #include <NeForce/core/serialize/binary_serializer.hpp>
 #include <NeForce/core/serialize/serialize_exception.hpp>
 #include <NeForce/core/memory/endian.hpp>
+#include <NeForce/core/memory/memory.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_SERIALIZE__
 
@@ -336,35 +337,60 @@ reflect::meta_any binary_serializer::deserialize(const byte_t* data, const size_
         if (type_tag == 0) {
             prop->set(raw_ptr, reflect::meta_any{});
         } else if (type_tag == 1) {
-            if (cursor + sizeof(uint64_t) > data_end) {
-                break;
-            }
-
             const auto prop_tid = prop->type_id();
-            const auto bits = endian::read_be64(cursor);
-            cursor += sizeof(uint64_t);
-
             if (prop_tid == reflect::type_id_for<bool>()) {
-                prop->set(raw_ptr, reflect::meta_any(bits != 0));
+                if (cursor >= data_end) {
+                    break;
+                }
+                prop->set(raw_ptr, reflect::meta_any(*cursor != 0));
+                ++cursor;
             } else if (prop_tid == reflect::type_id_for<float>()) {
-                const auto as_uint = static_cast<uint32_t>(bits);
-                const auto fval = *reinterpret_cast<const float*>(&as_uint);
+                if (cursor + sizeof(uint32_t) > data_end) {
+                    break;
+                }
+                const uint32_t bits32 = endian::read_be32(cursor);
+                cursor += sizeof(uint32_t);
+                float fval = 0.0F;
+                memory_copy(&fval, &bits32, sizeof(fval));
                 prop->set(raw_ptr, reflect::meta_any(fval));
             } else if (prop_tid == reflect::type_id_for<double>()) {
-                const auto dval = *reinterpret_cast<const double*>(&bits);
+                if (cursor + sizeof(uint64_t) > data_end) {
+                    break;
+                }
+                const uint64_t bits64 = endian::read_be64(cursor);
+                cursor += sizeof(uint64_t);
+                double dval = 0.0;
+                memory_copy(&dval, &bits64, sizeof(dval));
                 prop->set(raw_ptr, reflect::meta_any(dval));
-            } else if (prop_tid == reflect::type_id_for<int>()) {
-                prop->set(raw_ptr, reflect::meta_any(static_cast<int>(bits)));
-            } else if (prop_tid == reflect::type_id_for<unsigned int>()) {
-                prop->set(raw_ptr, reflect::meta_any(static_cast<unsigned int>(bits)));
-            } else if (prop_tid == reflect::type_id_for<short>()) {
-                prop->set(raw_ptr, reflect::meta_any(static_cast<short>(bits)));
-            } else if (prop_tid == reflect::type_id_for<unsigned short>()) {
-                prop->set(raw_ptr, reflect::meta_any(static_cast<unsigned short>(bits)));
-            } else if (prop_tid == reflect::type_id_for<char>()) {
-                prop->set(raw_ptr, reflect::meta_any(static_cast<char>(bits)));
             } else {
-                prop->set(raw_ptr, reflect::meta_any(static_cast<int64_t>(bits)));
+                if (cursor + sizeof(uint64_t) > data_end) {
+                    break;
+                }
+                const uint64_t bits = endian::read_be64(cursor);
+                cursor += sizeof(uint64_t);
+                if (prop_tid == reflect::type_id_for<int>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<int>(bits)));
+                } else if (prop_tid == reflect::type_id_for<unsigned int>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<unsigned int>(bits)));
+                } else if (prop_tid == reflect::type_id_for<short>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<short>(bits)));
+                } else if (prop_tid == reflect::type_id_for<unsigned short>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<unsigned short>(bits)));
+                } else if (prop_tid == reflect::type_id_for<char>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<char>(bits)));
+                } else if (prop_tid == reflect::type_id_for<long>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<long>(bits)));
+                } else if (prop_tid == reflect::type_id_for<unsigned long>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<unsigned long>(bits)));
+                } else if (prop_tid == reflect::type_id_for<long long>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<long long>(bits)));
+                } else if (prop_tid == reflect::type_id_for<unsigned long long>()) {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<unsigned long long>(bits)));
+                } else if (prop_tid == reflect::type_id_for<uint64_t>()) {
+                    prop->set(raw_ptr, reflect::meta_any(bits));
+                } else {
+                    prop->set(raw_ptr, reflect::meta_any(static_cast<int64_t>(bits)));
+                }
             }
         } else if (type_tag == 2) {
             if (cursor + sizeof(uint32_t) > data_end) {

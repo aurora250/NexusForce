@@ -100,3 +100,69 @@ TEST(TuiKeymapTest, HintsAndCountsTrackBindings) {
     map.clear(shortcut_layer::global);
     EXPECT_EQ(map.count(), 1U);
 }
+
+TEST(TuiKeymapTest, ConstantLayersAndHintsSkipEmptyDescriptions) {
+    keymap map;
+    map.bind(shortcut_layer::global,
+             key_binding{key_event::type::enter, key_modifier::none, key_modifier::none, 0, nullptr, "enter"});
+    map.bind(shortcut_layer::global,
+             key_binding{key_event::type::escape, key_modifier::none, key_modifier::none, 0, nullptr, ""});
+    map.bind(shortcut_layer::overlay,
+             key_binding{key_event::type::tab, key_modifier::none, key_modifier::none, 0, nullptr, "tab"});
+    map.bind(shortcut_layer::focus,
+             key_binding{key_event::type::up, key_modifier::none, key_modifier::none, 0, nullptr, "up"});
+    const keymap& cmap = map;
+    EXPECT_EQ(cmap.count(shortcut_layer::global), 2U);
+    EXPECT_EQ(cmap.count(shortcut_layer::overlay), 1U);
+    EXPECT_EQ(cmap.count(shortcut_layer::focus), 1U);
+    const auto global_hints = cmap.hints(shortcut_layer::global);
+    ASSERT_EQ(global_hints.size(), 1U);
+    EXPECT_EQ(global_hints[0], "enter");
+    EXPECT_EQ(cmap.hints(shortcut_layer::overlay)[0], "tab");
+    EXPECT_EQ(cmap.hints(shortcut_layer::focus)[0], "up");
+
+    map.clear();
+    EXPECT_EQ(map.count(), 0U);
+    EXPECT_EQ(map.count(shortcut_layer::overlay), 0U);
+    EXPECT_EQ(map.count(shortcut_layer::focus), 0U);
+}
+
+TEST(TuiKeymapTest, MatchesCharacterOnlyKeysAndForbiddenModifiers) {
+    keymap map;
+    int char_calls = 0;
+    map.bind(key_binding{key_event::type::unknown, key_modifier::none, key_modifier::none, U'a',
+                         [&char_calls](const key_event&) {
+                             ++char_calls;
+                             return true;
+                         },
+                         "char a"});
+    EXPECT_TRUE(map.dispatch(make_char(U'a')));
+    EXPECT_EQ(char_calls, 1);
+    EXPECT_FALSE(map.dispatch(make_char(U'b')));
+    EXPECT_FALSE(map.dispatch(make_key(key_event::type::enter)));
+    EXPECT_EQ(char_calls, 1);
+
+    keymap forbidden;
+    int enter_calls = 0;
+    forbidden.bind(key_binding{key_event::type::enter, key_modifier::none, key_modifier::ctrl, 0,
+                               [&enter_calls](const key_event&) {
+                                   ++enter_calls;
+                                   return true;
+                               },
+                               "plain enter"});
+    EXPECT_FALSE(forbidden.dispatch(make_key(key_event::type::enter, key_modifier::ctrl)));
+    EXPECT_TRUE(forbidden.dispatch(make_key(key_event::type::enter)));
+    EXPECT_EQ(enter_calls, 1);
+
+    keymap null_handler;
+    bool fallback = false;
+    null_handler.bind(key_binding{key_event::type::enter, key_modifier::none, key_modifier::none, 0,
+                                  [&fallback](const key_event&) {
+                                      fallback = true;
+                                      return true;
+                                  },
+                                  "real"});
+    null_handler.bind(key_binding{key_event::type::enter, key_modifier::none, key_modifier::none, 0, nullptr, "null"});
+    EXPECT_TRUE(null_handler.dispatch(make_key(key_event::type::enter)));
+    EXPECT_TRUE(fallback);
+}

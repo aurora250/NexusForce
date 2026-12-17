@@ -32,3 +32,20 @@ TEST(DropWhileViewTest, EmptySourceDoesNotInvokePredicate) {
 }
 
 #endif
+
+TEST(DropWhileViewTest, IteratorAccessAndIncrement) {
+    vector<int> source{2, 4, 1, 8};
+    auto view = ranges::drop_while_view{ranges::all(source), [](int value) { return value % 2 == 0; }};
+    auto begin = view.begin();
+    ASSERT_NE(begin, view.end());
+    EXPECT_EQ(begin.operator->(), &source[2]);
+    auto previous = begin++;
+    EXPECT_EQ(*previous, 1);
+    EXPECT_EQ(*begin, 8);
+    EXPECT_EQ(begin, begin);
+    EXPECT_FALSE(begin != begin);
+    auto end = view.end();
+    EXPECT_EQ(end, view.end());
+    --end;
+    EXPECT_NE(end, view.end());
+}

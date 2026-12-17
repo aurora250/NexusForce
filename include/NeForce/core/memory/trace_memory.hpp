@@ -181,19 +181,20 @@ public:
      * 释放由allocate分配的内存，并从追踪表中移除记录。
      */
     void deallocate(pointer p, const size_type n) noexcept {
-        if (p != nullptr) {
-            try {
-                auto it = traces().find(p);
-                if (it != traces().end()) {
-                    traces().erase(it);
-                }
-                // NOLINTNEXTLINE(bugprone-empty-catch)
-            } catch (const exception& e) {
-                NEFORCE_REPORT_EXCEPTION(e);
-                // NOLINTNEXTLINE(bugprone-empty-catch)
-            } catch (...) {
-                // ignore
+        if (p == nullptr) {
+            return;
+        }
+        try {
+            auto it = traces().find(p);
+            if (it != traces().end()) {
+                traces().erase(it);
             }
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
         }
         traces_.get_base().deallocate(p, n);
     }

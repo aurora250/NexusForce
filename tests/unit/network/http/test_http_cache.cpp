@@ -737,3 +737,185 @@ TEST(RedisCacheFilterTest, VaryResponsesStayLocalOnly) {
     EXPECT_EQ(shared.stats().writes, 0u);
     EXPECT_EQ(local.size(), 1u);
 }
+
+TEST_F(ResponseCacheTest, DefaultMaxAgeFallbackAndEvictionStats) {
+    http_response resp;
+    resp.body = "a";
+    cache_->default_max_age = seconds{30};
+    cache_->max_entries = 2;
+    cache_->put("k1", resp, seconds{0});
+    auto first = cache_->get("k1");
+    ASSERT_TRUE(first.has_value());
+    EXPECT_EQ(first->max_age, seconds{30});
+    cache_->put("k2", resp, seconds{0});
+    cache_->put("k3", resp, seconds{0});
+    EXPECT_EQ(cache_->size(), 2U);
+    auto stats = cache_->stats();
+    EXPECT_EQ(stats.evictions, 1U);
+    EXPECT_EQ(stats.entries, 2U);
+    EXPECT_EQ(stats.bytes, 2U);
+    EXPECT_EQ(stats.hits, 1U);
+}
+
+TEST_F(ResponseCacheTest, VaryVariantsWildcardAndSpecChanges) {
+    http_response wildcard;
+    wildcard.body = "x";
+    wildcard.set_header("Vary", "*");
+    http_request req;
+    cache_->put_variant("base", req, wildcard, 60_s);
+    EXPECT_EQ(cache_->size(), 0U);
+
+    http_response english;
+    english.body = "en";
+    english.set_header("Vary", " Accept-Language , Accept-Language ");
+    http_request en_request;
+    en_request.set_header("Accept-Language", "en");
+    cache_->put_variant("base", en_request, english, seconds{0});
+    EXPECT_EQ(cache_->size(), 1U);
+    auto hit = cache_->get_variant("base", en_request);
+    ASSERT_TRUE(hit.has_value());
+    EXPECT_EQ(hit->body, "en");
+    EXPECT_EQ(cache_->stats().variant_hits, 1U);
+
+    http_request fr_request;
+    fr_request.set_header("Accept-Language", "fr");
+    EXPECT_FALSE(cache_->get_variant("base", fr_request).has_value());
+
+    http_response compressed;
+    compressed.body = "gz";
+    compressed.set_header("Vary", "Accept-Encoding");
+    http_request gz_request;
+    gz_request.set_header("Accept-Encoding", "gzip");
+    cache_->put_variant("base", gz_request, compressed, 60_s);
+    EXPECT_EQ(cache_->size(), 1U);
+    EXPECT_FALSE(cache_->get_variant("base", en_request).has_value());
+
+    http_response too_large;
+    too_large.body = string(cache_->max_body_size.bytes() + 1, 'x');
+    too_large.set_header("Vary", "Accept-Language");
+    cache_->put_variant("big", en_request, too_large, 60_s);
+    EXPECT_FALSE(cache_->get("big").has_value());
+
+    cache_->remove("base");
+    EXPECT_EQ(cache_->size(), 0U);
+}
+
+TEST_F(ResponseCacheTest, CleanupAndExpiredLookupAccumulateStaleStats) {
+    cache_->default_max_age = seconds{0};
+    http_response resp;
+    resp.body = "z";
+    cache_->put("k", resp, seconds{0});
+    cache_->cleanup();
+    auto stats = cache_->stats();
+    EXPECT_EQ(stats.stale, 1U);
+    EXPECT_EQ(stats.entries, 0U);
+
+    cache_->put("k2", resp, seconds{0});
+    EXPECT_FALSE(cache_->get("k2").has_value());
+    stats = cache_->stats();
+    EXPECT_EQ(stats.stale, 2U);
+    EXPECT_EQ(stats.misses, 1U);
+    cache_->reset_stats();
+    stats = cache_->stats();
+    EXPECT_EQ(stats.stale, 0U);
+    EXPECT_EQ(stats.misses, 0U);
+    EXPECT_EQ(stats.entries, 0U);
+}
+
+TEST(CacheFilterExtra, DisabledUnboundAndFilterGuards) {
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/x";
+    http_response response;
+    cache_filter unbound;
+    EXPECT_TRUE(unbound.pre_filter(request, response));
+    unbound.post_filter(request, response);
+    auto unbound_stats = unbound.stats();
+    EXPECT_EQ(unbound_stats.entries, 0U);
+    auto shared_stats = unbound.shared_stats();
+    EXPECT_EQ(shared_stats.hits, 0U);
+    EXPECT_EQ(shared_stats.misses, 0U);
+    EXPECT_EQ(shared_stats.errors, 0U);
+    EXPECT_EQ(shared_stats.writes, 0U);
+    EXPECT_EQ(shared_stats.redirects, 0U);
+
+    response_cache cache;
+    cache_filter filter(&cache);
+    filter.enabled = false;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    filter.post_filter(request, response);
+    EXPECT_EQ(cache.size(), 0U);
+    filter.enabled = true;
+
+    http_request post;
+    post.method = http_method::POST();
+    post.path = "/p";
+    post.body = "x";
+    http_response ok_response;
+    ok_response.status = http_status::ok;
+    ok_response.body = "ok";
+    ok_response.set_header("Cache-Control", "max-age=60");
+    filter.post_filter(post, ok_response);
+    EXPECT_EQ(cache.size(), 0U);
+    filter.cache_only_get = false;
+    filter.post_filter(post, ok_response);
+    EXPECT_EQ(cache.size(), 1U);
+    http_request post_hit = post;
+    http_response post_hit_response;
+    EXPECT_FALSE(filter.pre_filter(post_hit, post_hit_response));
+    EXPECT_EQ(post_hit_response.body, "ok");
+
+    http_request auth = post;
+    auth.path = "/auth";
+    auth.set_header("Authorization", "Bearer token");
+    filter.post_filter(auth, ok_response);
+    EXPECT_EQ(cache.size(), 1U);
+    http_response auth_response;
+    EXPECT_TRUE(filter.pre_filter(auth, auth_response));
+
+    http_request other = post;
+    other.path = "/created";
+    http_response created;
+    created.status = http_status::created;
+    created.body = "x";
+    filter.post_filter(other, created);
+    EXPECT_EQ(cache.size(), 1U);
+
+    other.path = "/cookie";
+    http_response cookie_response;
+    cookie_response.status = http_status::ok;
+    cookie_response.body = "x";
+    cookie_response.set_header("Set-Cookie", "a=b");
+    filter.post_filter(other, cookie_response);
+    EXPECT_EQ(cache.size(), 1U);
+
+    other.path = "/no-store";
+    http_response no_store;
+    no_store.status = http_status::ok;
+    no_store.body = "x";
+    no_store.set_header("Cache-Control", "no-store");
+    filter.post_filter(other, no_store);
+    EXPECT_EQ(cache.size(), 1U);
+
+    filter.cache_only_get = true;
+    http_request head;
+    head.method = http_method::HEAD();
+    head.path = "/head";
+    filter.post_filter(head, ok_response);
+    EXPECT_EQ(cache.size(), 1U);
+
+    http_request revalidate;
+    revalidate.method = http_method::GET();
+    revalidate.path = "/p";
+    revalidate.set_header("Cache-Control", "no-cache");
+    http_response revalidate_response;
+    EXPECT_TRUE(filter.pre_filter(revalidate, revalidate_response));
+    EXPECT_EQ(revalidate_response.header("X-Cache"), "MISS");
+
+    http_request auth_get;
+    auth_get.method = http_method::GET();
+    auth_get.path = "/p";
+    auth_get.set_header("Authorization", "Bearer token");
+    http_response auth_get_response;
+    EXPECT_TRUE(filter.pre_filter(auth_get, auth_get_response));
+}

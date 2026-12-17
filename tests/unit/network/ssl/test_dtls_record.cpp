@@ -231,3 +231,112 @@ TEST(DtlsReassemblerTest, MalformedFragmentIsRejected) {
     message[11] = 90;
     EXPECT_EQ(reassembler.feed(message.view()), dtls_handshake_reassembler::feed_result::invalid);
 }
+
+TEST(DtlsRecordTest, LayerResetRestoresSequenceAndReplayWindow) {
+    dtls_traffic_keys keys = make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256);
+    dtls_record_layer sender;
+    sender.init(1, keys);
+    const byte_vector first = sender.seal(tls_content_type::application_data, text_bytes("reset").view());
+    ASSERT_FALSE(first.empty());
+    EXPECT_EQ(sender.next_sequence(), 1u);
+    sender.reset();
+    EXPECT_EQ(sender.next_sequence(), 0u);
+    const byte_vector again = sender.seal(tls_content_type::application_data, text_bytes("reset").view());
+    ASSERT_FALSE(again.empty());
+    const optional<dtls_record_header> header = dtls_parse_record_header(again.view());
+    ASSERT_TRUE(header.has_value());
+    EXPECT_EQ(header->sequence, 0u);
+    dtls_record_layer receiver;
+    receiver.init(1, keys);
+    tls_content_type type{};
+    EXPECT_TRUE(open_datagram(receiver, first, type).has_value());
+    receiver.reset();
+    EXPECT_TRUE(open_datagram(receiver, first, type).has_value());
+}
+
+TEST(DtlsRecordTest, SealRejectsMalformedKeyMaterial) {
+    dtls_traffic_keys keys = make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256);
+    keys.iv.assign(3, 0x22);
+    dtls_record_layer bad_iv;
+    bad_iv.init(1, keys);
+    EXPECT_TRUE(bad_iv.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+
+    dtls_traffic_keys short_key = make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256);
+    short_key.key.assign(8, 0x11);
+    dtls_record_layer bad_key;
+    bad_key.init(1, short_key);
+    EXPECT_TRUE(bad_key.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+
+    dtls_traffic_keys wrong_suite = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    dtls_record_layer non_dtls;
+    non_dtls.init(1, wrong_suite);
+    EXPECT_TRUE(non_dtls.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+
+    dtls_traffic_keys good = make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256);
+    dtls_record_layer sender;
+    sender.init(1, good);
+    const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("payload").view());
+    const optional<dtls_record_header> header = dtls_parse_record_header(record.view());
+    ASSERT_TRUE(header.has_value());
+    const_byte_view body(record.data() + dtls_record_header_size, record.size() - dtls_record_header_size);
+    tls_content_type type{};
+    dtls_record_layer wrong_epoch;
+    wrong_epoch.init(2, good);
+    EXPECT_FALSE(wrong_epoch.open(*header, body, type).has_value());
+    dtls_record_layer bad_iv_open;
+    bad_iv_open.init(1, short_key);
+    EXPECT_FALSE(bad_iv_open.open(*header, body, type).has_value());
+    EXPECT_FALSE(bad_iv_open.open(*header, const_byte_view(body.data(), 10), type).has_value());
+    dtls_record_header mismatched = *header;
+    mismatched.length = static_cast<uint16_t>(mismatched.length + 1);
+    EXPECT_FALSE(bad_iv_open.open(mismatched, body, type).has_value());
+
+    dtls_record_layer plain;
+    plain.init_plaintext(0);
+    const byte_vector plain_record = plain.seal(tls_content_type::handshake, text_bytes("abc").view());
+    const optional<dtls_record_header> plain_header = dtls_parse_record_header(plain_record.view());
+    ASSERT_TRUE(plain_header.has_value());
+    dtls_record_header plain_wrong = *plain_header;
+    plain_wrong.length = 2;
+    EXPECT_FALSE(plain.open(plain_wrong, text_bytes("abc").view(), type).has_value());
+    EXPECT_FALSE(plain.open(plain_wrong, text_bytes("abc").view(), type).has_value());
+    EXPECT_TRUE(plain.open(*plain_header, text_bytes("abc").view(), type).has_value());
+    EXPECT_EQ(type, tls_content_type::handshake);
+}
+
+TEST(DtlsRecordTest, SerializeFragmentRejectsOutOfBoundsRanges) {
+    const byte_vector body = text_bytes("fragment");
+    EXPECT_TRUE(dtls_serialize_fragment(1, 0, body.view(), body.size() + 1, 1).empty());
+    EXPECT_TRUE(dtls_serialize_fragment(1, 0, body.view(), 4, body.size()).empty());
+    const byte_vector fragment = dtls_serialize_fragment(1, 0, body.view(), 3, 2);
+    ASSERT_EQ(fragment.size(), 12u + 2u);
+    EXPECT_EQ(fragment[12], 'g');
+    EXPECT_EQ(fragment[13], 'm');
+}
+
+TEST(DtlsReassemblerTest, RejectsShortConflictingAndOversizedFragments) {
+    dtls_handshake_reassembler reassembler;
+    reassembler.reset();
+    EXPECT_EQ(reassembler.feed(const_byte_view()), dtls_handshake_reassembler::feed_result::invalid);
+    const byte_vector short_message(11, 0x00);
+    EXPECT_EQ(reassembler.feed(short_message.view()), dtls_handshake_reassembler::feed_result::invalid);
+
+    byte_vector first = dtls_serialize_fragment(11, 0, text_bytes("abcd").view(), 0, 2);
+    EXPECT_EQ(reassembler.feed(first.view()), dtls_handshake_reassembler::feed_result::accepted);
+    byte_vector conflicting = first;
+    conflicting[0] = 12;
+    EXPECT_EQ(reassembler.feed(conflicting.view()), dtls_handshake_reassembler::feed_result::invalid);
+
+    byte_vector wrong_length = dtls_serialize_fragment(11, 0, text_bytes("abcde").view(), 2, 2);
+    wrong_length[1] = 0;
+    wrong_length[2] = 0;
+    wrong_length[3] = 6;
+    EXPECT_EQ(reassembler.feed(wrong_length.view()), dtls_handshake_reassembler::feed_result::invalid);
+
+    byte_vector bad_type = dtls_serialize_handshake(25, 0, text_bytes("x").view());
+    EXPECT_EQ(reassembler.feed(bad_type.view()), dtls_handshake_reassembler::feed_result::invalid);
+    byte_vector hello_request_with_body = dtls_serialize_handshake(0, 0, text_bytes("x").view());
+    EXPECT_EQ(reassembler.feed(hello_request_with_body.view()), dtls_handshake_reassembler::feed_result::invalid);
+    EXPECT_EQ(reassembler.next_sequence(), 0u);
+    EXPECT_FALSE(reassembler.next().has_value());
+}

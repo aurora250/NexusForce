@@ -37,8 +37,10 @@ ftp_socket& ftp_socket::operator=(ftp_socket&& other) noexcept {
     ctrl_ssl_ = move(other.ctrl_ssl_);
     ssl_ctx_ = exchange(other.ssl_ctx_, nullptr);
     data_tls_ = exchange(other.data_tls_, false);
+    const size_t source_buffer_size = other.buffer_size_;
     buffer_pos_ = exchange(other.buffer_pos_, 0);
     buffer_size_ = exchange(other.buffer_size_, 0);
+    memory_copy(buffer_, other.buffer_, source_buffer_size);
     max_line_length_ = exchange(other.max_line_length_, max_line_length);
     return *this;
 }

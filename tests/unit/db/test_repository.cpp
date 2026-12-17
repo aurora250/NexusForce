@@ -2,6 +2,7 @@
 #include <NeForce/core/reflect/property.hpp>
 #include <NeForce/core/reflect/registry.hpp>
 #include <NeForce/db/repository.hpp>
+#include <NeForce/db/sqlite/sqlite_connect.hpp>
 #include <gtest/gtest.h>
 #include <helper/db.hpp>
 using namespace test;
@@ -268,3 +269,74 @@ TEST_F(RepositoryProductTest, RemoveWithInt64Pk) {
     string sql = conn.last_sql();
     EXPECT_NE(sql.find("WHERE product_id = 200"), string::npos);
 }
+
+TEST_F(RepositoryTest, UpdateWithoutPrimaryKeyThrows) {
+    repository<db_test_no_pk, mock_tb_connect> nopk_repo{conn};
+    db_test_no_pk obj;
+    obj.data = "value";
+    EXPECT_THROW(ignore = nopk_repo.update(obj), value_exception);
+}
+
+TEST_F(RepositoryTest, RemoveWithoutPrimaryKeyThrows) {
+    repository<db_test_no_pk, mock_tb_connect> nopk_repo{conn};
+    db_test_no_pk obj;
+    obj.data = "value";
+    EXPECT_THROW(ignore = nopk_repo.remove(obj), value_exception);
+}
+
+TEST_F(RepositoryTest, FindByIdWithoutPrimaryKeyReturnsNull) {
+    repository<db_test_no_pk, mock_tb_connect> nopk_repo{conn};
+    auto found = nopk_repo.find_by_id(meta_any(1));
+    EXPECT_EQ(found, nullptr);
+    EXPECT_TRUE(conn.sql_history.empty());
+}
+
+#ifdef NEFORCE_SUPPORT_SQLITE3
+TEST_F(RepositoryTest, SqliteCrudRoundTrip) {
+    sqlite_connect sqlite_conn;
+    ASSERT_TRUE(sqlite_conn.connect(db_config::for_sqlite(":memory:")));
+    ASSERT_TRUE(sqlite_conn.update("CREATE TABLE tbl_users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, "
+                                   "email TEXT UNIQUE, age INTEGER, active INTEGER)"));
+    repository<db_test_user, sqlite_connect> sqlite_repo{sqlite_conn};
+    db_test_user user;
+    user.name = "Alice";
+    user.email = "alice@test.com";
+    user.age = 30;
+    user.active = true;
+    EXPECT_TRUE(sqlite_repo.insert(user));
+    EXPECT_EQ(sqlite_repo.count(), 1u);
+    EXPECT_TRUE(sqlite_repo.table_exists());
+    auto all = sqlite_repo.find_all();
+    ASSERT_EQ(all.size(), 1u);
+    EXPECT_EQ(all[0].id, 1);
+    EXPECT_EQ(all[0].name, string("Alice"));
+    EXPECT_EQ(all[0].email, string("alice@test.com"));
+    EXPECT_EQ(all[0].age, 30);
+    EXPECT_TRUE(all[0].active);
+    auto found = sqlite_repo.find_by_id(meta_any(1));
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found->name, string("Alice"));
+    auto missing = sqlite_repo.find_by_id(meta_any(999));
+    EXPECT_EQ(missing, nullptr);
+    auto filtered = sqlite_repo.find_where("age > 25");
+    ASSERT_EQ(filtered.size(), 1u);
+    EXPECT_EQ(filtered[0].name, string("Alice"));
+    auto paged = sqlite_repo.find_page(1, 10, "name");
+    ASSERT_EQ(paged.size(), 1u);
+    user.id = 1;
+    user.name = "Alice Updated";
+    user.age = 31;
+    user.active = false;
+    EXPECT_TRUE(sqlite_repo.update(user));
+    auto updated = sqlite_repo.find_by_id(meta_any(1));
+    ASSERT_NE(updated, nullptr);
+    EXPECT_EQ(updated->name, string("Alice Updated"));
+    EXPECT_EQ(updated->age, 31);
+    EXPECT_FALSE(updated->active);
+    EXPECT_TRUE(sqlite_repo.remove(user));
+    EXPECT_EQ(sqlite_repo.count(), 0u);
+    EXPECT_TRUE(sqlite_repo.table_exists());
+    EXPECT_TRUE(sqlite_repo.drop_table());
+    EXPECT_FALSE(sqlite_repo.table_exists());
+}
+#endif

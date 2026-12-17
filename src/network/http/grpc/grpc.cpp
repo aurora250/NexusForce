@@ -601,7 +601,7 @@ void grpc_handler::process_unary(http_request& request, http_response& response,
                 request_message, result,
                 [&handler](const grpc_message& incoming, grpc_message& outgoing) {
                     outgoing = handler(incoming);
-                    return outgoing.compressed ? grpc_status::internal : grpc_status::ok;
+                    return grpc_status::ok;
                 },
                 &chain_error);
         if (chain_status != grpc_status::ok) {

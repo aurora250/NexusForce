@@ -300,3 +300,101 @@ TEST(DNSServerPool, ConcurrentHealthUpdates) {
     EXPECT_EQ(failures.load(), 0);
     EXPECT_EQ(pool.snapshot().size(), 4u);
 }
+
+TEST(DNSServerPool, RejectsInvalidConfigurationValues) {
+    dns_server_pool::config negative_isolation;
+    negative_isolation.isolation_time = milliseconds{-1};
+    EXPECT_THROW(dns_server_pool pool(negative_isolation), value_exception);
+    dns_server_pool::config low_probe;
+    low_probe.probe_probability = -0.1;
+    EXPECT_THROW(dns_server_pool pool(low_probe), value_exception);
+    dns_server_pool::config high_probe;
+    high_probe.probe_probability = 1.1;
+    EXPECT_THROW(dns_server_pool pool(high_probe), value_exception);
+    dns_server_pool::config negative_min;
+    negative_min.min_timeout = milliseconds{-1};
+    EXPECT_THROW(dns_server_pool pool(negative_min), value_exception);
+    dns_server_pool::config bad_range;
+    bad_range.min_timeout = milliseconds{500};
+    bad_range.max_timeout = milliseconds{100};
+    EXPECT_THROW(dns_server_pool pool(bad_range), value_exception);
+    dns_server_pool::config negative_default;
+    negative_default.default_timeout = milliseconds{-1};
+    EXPECT_THROW(dns_server_pool pool(negative_default), value_exception);
+}
+
+TEST(DNSServerPool, AddServerRecordAndSetServersVector) {
+    dns_server_pool pool;
+    dns_server first;
+    first.address = "a";
+    first.port = ports{5353};
+    first.successes = 3;
+    first.rtt_ema = milliseconds{25};
+    pool.add_server(first);
+    ASSERT_EQ(pool.size(), 1u);
+    EXPECT_EQ(pool.snapshot()[0].successes, 3u);
+    EXPECT_EQ(pool.timeout_for("a").count(), 250);
+
+    dns_server replacement;
+    replacement.address = "a";
+    replacement.port = ports{5354};
+    pool.add_server(replacement);
+    ASSERT_EQ(pool.size(), 1u);
+    EXPECT_EQ(pool.snapshot()[0].port.value(), 5354);
+    EXPECT_EQ(pool.snapshot()[0].successes, 0u);
+
+    dns_server empty;
+    empty.address = "";
+    EXPECT_THROW(pool.add_server(empty), value_exception);
+
+    vector<dns_server> servers;
+    servers.push_back(first);
+    dns_server second;
+    second.address = "b";
+    servers.push_back(second);
+    servers.push_back(first);
+    pool.set_servers(servers);
+    EXPECT_EQ(pool.size(), 2u);
+    EXPECT_TRUE(pool.candidates().size() >= 2u);
+    servers.push_back(empty);
+    EXPECT_THROW(pool.set_servers(servers), value_exception);
+    EXPECT_EQ(pool.size(), 2u);
+    pool.record_success("missing", milliseconds{1});
+    pool.record_failure("missing");
+}
+
+TEST(DNSServerPool, SortTieBreakersForLastUsedAndIsolation) {
+    dns_server_pool::config config;
+    config.max_failures = 1;
+    config.isolation_time = seconds{10};
+    config.probe_probability = 1.0;
+    dns_server_pool pool(config);
+    const auto future = steady_clock::now() + seconds{5};
+    dns_server older;
+    older.address = "old";
+    older.last_used = steady_clock::now() - seconds{2};
+    dns_server newer;
+    newer.address = "new";
+    newer.last_used = steady_clock::now() - seconds{1};
+    dns_server isolated_one;
+    isolated_one.address = "iso1";
+    isolated_one.isolation_until = future;
+    dns_server isolated_two;
+    isolated_two.address = "iso2";
+    isolated_two.isolation_until = future;
+    dns_server isolated_later;
+    isolated_later.address = "iso3";
+    isolated_later.isolation_until = future + seconds{1};
+    pool.add_server(older);
+    pool.add_server(newer);
+    pool.add_server(isolated_one);
+    pool.add_server(isolated_two);
+    pool.add_server(isolated_later);
+    const auto candidates = pool.candidates();
+    ASSERT_EQ(candidates.size(), 5u);
+    EXPECT_EQ(candidates[0].address, "old");
+    EXPECT_EQ(candidates[1].address, "new");
+    EXPECT_EQ(candidates[2].address, "iso1");
+    EXPECT_EQ(candidates[3].address, "iso2");
+    EXPECT_EQ(candidates[4].address, "iso3");
+}

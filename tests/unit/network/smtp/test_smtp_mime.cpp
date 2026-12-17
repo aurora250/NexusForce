@@ -641,3 +641,298 @@ TEST(SmtpMimeTest, ConvertFromSmtpMessage) {
     EXPECT_EQ(round_trip.body, "legacy body");
     EXPECT_FALSE(round_trip.is_html);
 }
+
+TEST(SmtpMimeTest, HeaderAndMailboxValidationErrors) {
+    {
+        smtp_mime_message message = make_basic_message();
+        message.from.name = "Named";
+        message.from.address.clear();
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.from = smtp_mailbox{};
+        message.to.clear();
+        message.to.push_back(smtp_mailbox{});
+        message.text_body = "body";
+        const string raw = message.format();
+        EXPECT_EQ(raw.find("From:"), string::npos);
+        EXPECT_EQ(raw.find("To:"), string::npos);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.headers[""] = "value";
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.headers["Bad Header"] = "value";
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.headers["X-Test"] = string(1, static_cast<char>(1));
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.subject = string("bad") + static_cast<char>(2);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.to[0].address = string("bad") + static_cast<char>(1);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+        message.to[0].address = "bad<address>";
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+        message.to[0].address = "bob@example.com";
+        message.to[0].name = "bad\r\nname";
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        smtp_attachment attachment =
+                make_attachment("bad" + string(1, static_cast<char>(1)), "application/octet-stream", {1});
+        message.attachments.push_back(attachment);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.attachments.push_back(make_attachment("a.bin", "textplain", {1}));
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.attachments.push_back(make_attachment("a.bin", "text/ plain", {1}));
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        smtp_attachment attachment = make_attachment("a.bin", "application/octet-stream", {1});
+        attachment.content_id = "bad id";
+        message.attachments.push_back(attachment);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_basic_message();
+        message.text_body = "inline";
+        smtp_attachment attachment = make_attachment("logo.png", "image/png", {1, 2, 3});
+        attachment.inline_content = true;
+        message.attachments.push_back(attachment);
+        const string raw = message.format();
+        EXPECT_NE(raw.find("Content-ID: <"), string::npos);
+        EXPECT_NE(raw.find("@nexusforce.local>"), string::npos);
+        const smtp_mime_message parsed = smtp_mime_message::parse(raw.view());
+        ASSERT_EQ(parsed.attachments.size(), static_cast<size_t>(1));
+        EXPECT_FALSE(parsed.attachments[0].content_id.empty());
+        EXPECT_TRUE(parsed.attachments[0].inline_content);
+    }
+}
+
+TEST(SmtpMimeTest, Rfc2047AndQuotedPrintableEdgeCases) {
+    EXPECT_EQ(encode_rfc2047(""), "");
+    EXPECT_THROW((void) encode_rfc2047("你好", "bad charset"), smtp_mime_exception);
+    EXPECT_THROW((void) encode_rfc2047("你好", string(80, 'a').view()), smtp_mime_exception);
+    const string non_utf8_input(200, static_cast<char>(0xE9));
+    const string latin = encode_rfc2047(non_utf8_input.view(), "ISO-8859-1");
+    EXPECT_NE(latin.find("=?ISO-8859-1?B?"), string::npos);
+    EXPECT_EQ(count_occurrences(latin, "=?ISO-8859-1?B?"), static_cast<size_t>(5));
+    const string utf8_alias = encode_rfc2047("你好", "UTF8");
+    EXPECT_NE(utf8_alias.find("=?UTF8?B?"), string::npos);
+    EXPECT_EQ(encode_rfc2047("plain % ascii", "ISO-8859-1"), "plain % ascii");
+
+    EXPECT_EQ(decode_rfc2047("no encoded = ?"), "no encoded = ?");
+    EXPECT_EQ(decode_rfc2047("=?"), "=?");
+    EXPECT_EQ(decode_rfc2047("=?UTF-8?X?abc?="), "=?UTF-8?X?abc?=");
+    EXPECT_EQ(decode_rfc2047("=?UTF-8?B?abcdef"), "=?UTF-8?B?abcdef");
+    EXPECT_EQ(decode_rfc2047("=?UTF-8?B?"
+                             "?="),
+              "");
+    EXPECT_EQ(decode_rfc2047("=?utf-8?q?hello_world?="), "hello world");
+    EXPECT_EQ(decode_rfc2047("=?utf-8?b?aGk=?="), "hi");
+    EXPECT_EQ(decode_rfc2047("=?UTF-8?B?aGk=?=   =?UTF-8?B?dGhlcmU=?="), "hithere");
+    EXPECT_THROW((void) decode_rfc2047("=?UTF-8?B?!!!?="), smtp_mime_exception);
+
+    EXPECT_EQ(quote_printable_encode(""), "");
+    const string ending = quote_printable_encode("line\r\n");
+    EXPECT_TRUE(ending.ends_with("line\r\n"));
+    EXPECT_EQ(quote_printable_decode("a=\nb"), "ab");
+    EXPECT_EQ(quote_printable_decode("a=\r\nb"), "ab");
+    EXPECT_THROW((void) quote_printable_decode("a=\rb"), smtp_mime_exception);
+    EXPECT_EQ(quote_printable_decode("a\rb\nc"), "a\r\nb\r\nc");
+    EXPECT_EQ(quote_printable_decode("=41=42"), "AB");
+    EXPECT_THROW((void) quote_printable_decode("a=\rX"), smtp_mime_exception);
+    EXPECT_THROW((void) quote_printable_decode("a=ZZ"), smtp_mime_exception);
+    EXPECT_THROW((void) quote_printable_decode("a="), smtp_mime_exception);
+}
+
+TEST(SmtpMimeTest, ParseRejectsMalformedHeadersAndParameters) {
+    const auto expect_failure = [](const string& raw, const string& fragment) {
+        try {
+            static_cast<void>(smtp_mime_message::parse(raw.view()));
+            FAIL() << "parse should fail";
+        } catch (const smtp_mime_exception& error) {
+            EXPECT_NE(string(error.what()).find(fragment), string::npos) << error.what();
+        }
+    };
+    expect_failure("X: " + string(70000, 'a') + "\r\n\r\nbody", "too large");
+    expect_failure("\tfolded\r\n\r\nbody", "continuation without a preceding field");
+    expect_failure("NoColon\r\n\r\nbody", "missing a colon");
+    expect_failure("Bad Name: value\r\n\r\nbody", "invalid character in MIME header name");
+    expect_failure("Content-Type: \r\n\r\nbody", "MIME header value is empty");
+    expect_failure("Content-Type: textplain\r\n\r\nbody", "must contain a slash");
+    expect_failure("Content-Type: te xt/plain\r\n\r\nbody", "invalid MIME content type");
+    expect_failure("Content-Type: text/plain; charset\r\n\r\nbody", "missing '='");
+    expect_failure("Content-Type: text/plain; =utf-8\r\n\r\nbody", "invalid MIME parameter name");
+    expect_failure("Content-Type: text/plain; name=\"abc\r\n\r\nbody", "unterminated quoted MIME parameter");
+    expect_failure("Content-Type: text/plain; name=\"abc\"x\r\n\r\nbody", "garbage after quoted MIME parameter");
+    expect_failure("Content-Type: text/plain; name=\"abc\\\r\n\r\nbody", "unterminated quoted MIME parameter");
+    expect_failure("Content-Type: application/octet-stream; name*=UTF-8''%ZZ\r\n\r\nbody",
+                   "invalid percent-encoded MIME parameter");
+    expect_failure("Content-Type: multipart/mixed\r\n\r\nbody", "missing a boundary");
+    expect_failure("Content-Type: multipart/mixed; boundary=\"bad@boundary\"\r\n\r\nbody", "invalid MIME boundary");
+    expect_failure("Content-Type: multipart/mixed; boundary=\"\"\r\n\r\nbody", "invalid MIME boundary");
+    smtp_message malformed_mailbox;
+    malformed_mailbox.from = "<missing@example.com";
+    EXPECT_THROW(static_cast<void>(smtp_mime_message::from_smtp_message(malformed_mailbox)), smtp_mime_exception);
+
+    const smtp_mime_message trailing = smtp_mime_message::parse("Content-Type: text/plain; \r\n\r\nbody");
+    EXPECT_EQ(trailing.text_body, "body");
+    const smtp_mime_message escaped = smtp_mime_message::parse("Content-Type: text/plain; name=\"a\\\"b\"\r\n\r\nbody");
+    ASSERT_EQ(escaped.attachments.size(), static_cast<size_t>(1));
+    EXPECT_EQ(escaped.attachments[0].filename, "a\"b");
+    const smtp_mime_message malformed_suffix =
+            smtp_mime_message::parse("Content-Type: application/octet-stream; name*foo=bar\r\n\r\nbody");
+    ASSERT_EQ(malformed_suffix.attachments.size(), static_cast<size_t>(1));
+    EXPECT_TRUE(malformed_suffix.attachments[0].filename.empty());
+    const smtp_mime_message double_star =
+            smtp_mime_message::parse("Content-Type: application/octet-stream; name**=bar\r\n\r\nbody");
+    ASSERT_EQ(double_star.attachments.size(), static_cast<size_t>(1));
+    EXPECT_TRUE(double_star.attachments[0].filename.empty());
+}
+
+TEST(SmtpMimeTest, ParseLimitsAndRepeatedBodyParts) {
+    {
+        string nested = "Content-Type: text/plain\r\n\r\nleaf";
+        for (int index = 0; index < 34; ++index) {
+            const string boundary = "b" + to_string(index);
+            string wrapped = "Content-Type: multipart/mixed; boundary=" + boundary + "\r\n\r\n--" + boundary + "\r\n" +
+                             nested + "\r\n--" + boundary + "--\r\n";
+            nested = move(wrapped);
+        }
+        EXPECT_THROW((void) smtp_mime_message::parse(nested.view()), smtp_mime_exception);
+    }
+    {
+        string raw = "Content-Type: multipart/mixed; boundary=b\r\n\r\n";
+        for (int index = 0; index < 1030; ++index) {
+            raw += "--b\r\nContent-Type: text/plain\r\n\r\nx\r\n";
+        }
+        raw += "--b--\r\n";
+        EXPECT_THROW((void) smtp_mime_message::parse(raw.view()), smtp_mime_exception);
+    }
+    {
+        const string raw = "Content-Type: multipart/mixed; boundary=b\r\n\r\n"
+                           "--b\r\nContent-Type: text/plain\r\n\r\none\r\n"
+                           "--b\r\nContent-Type: text/plain\r\n\r\ntwo\r\n"
+                           "--b\r\nContent-Type: text/html\r\n\r\n<p>1</p>\r\n"
+                           "--b\r\nContent-Type: text/html\r\n\r\n<p>2</p>\r\n"
+                           "--b--\r\n";
+        const smtp_mime_message parsed = smtp_mime_message::parse(raw.view());
+        EXPECT_EQ(parsed.text_body, "one\r\ntwo");
+        EXPECT_EQ(parsed.html_body, "<p>1</p>\r\n<p>2</p>");
+    }
+    {
+        const string raw = "From: \"Display \\\"Quote\\\"\" <a@b>\r\n"
+                           "To: plain@example.com, \"Q\" <q@example.com>\r\n"
+                           "Subject: folded\r\n\tvalue\r\n\r\nbody";
+        const smtp_mime_message parsed = smtp_mime_message::parse(raw.view());
+        EXPECT_EQ(parsed.from.name, "Display \"Quote\"");
+        EXPECT_EQ(parsed.from.address, "a@b");
+        ASSERT_EQ(parsed.to.size(), static_cast<size_t>(2));
+        EXPECT_EQ(parsed.to[0].address, "plain@example.com");
+        EXPECT_EQ(parsed.to[1].name, "Q");
+        EXPECT_EQ(parsed.subject, "folded value");
+    }
+}
+
+TEST(SmtpMimeTest, AttachmentFromFileExtensionsAndConversions) {
+    EXPECT_THROW((void) smtp_attachment::from_file(""), smtp_mime_exception);
+    const vector<pair<string, string>> extensions = {
+            {"txt", "text/plain"},
+            {"log", "text/plain"},
+            {"html", "text/html"},
+            {"htm", "text/html"},
+            {"css", "text/css"},
+            {"csv", "text/csv"},
+            {"json", "application/json"},
+            {"xml", "application/xml"},
+            {"pdf", "application/pdf"},
+            {"png", "image/png"},
+            {"jpg", "image/jpeg"},
+            {"jpeg", "image/jpeg"},
+            {"gif", "image/gif"},
+            {"svg", "image/svg+xml"},
+            {"webp", "image/webp"},
+            {"zip", "application/zip"},
+            {"unknown", "application/octet-stream"},
+            {"", "application/octet-stream"},
+    };
+    for (const auto& item: extensions) {
+        const string name =
+                item.first.empty() ? string("nexusforce_smtp_mime_noext") : "nexusforce_smtp_mime_guess." + item.first;
+        const path file_path = path::temp_directory_path() / name.view();
+        ASSERT_TRUE(filesystem::create_and_write(file_path, "data"));
+        const smtp_attachment attachment = smtp_attachment::from_file(file_path.to_string());
+        EXPECT_EQ(attachment.content_type, item.second);
+        EXPECT_EQ(attachment.filename, name);
+        ignore = filesystem::remove(file_path);
+    }
+    {
+        const path file_path = path::temp_directory_path() / "nexusforce_smtp_mime_override.TXT";
+        ASSERT_TRUE(filesystem::create_and_write(file_path, "data"));
+        const smtp_attachment attachment = smtp_attachment::from_file(file_path.to_string(), "text/custom");
+        EXPECT_EQ(attachment.content_type, "text/custom");
+        EXPECT_THROW((void) smtp_attachment::from_file(file_path.to_string(), "invalid"), smtp_mime_exception);
+        ignore = filesystem::remove(file_path);
+    }
+    {
+        smtp_message legacy;
+        legacy.to.push_back("");
+        legacy.to.push_back("bob@example.com");
+        legacy.cc.push_back("");
+        legacy.bcc.push_back("");
+        legacy.bcc.push_back("carol@example.com");
+        legacy.subject = "html";
+        legacy.body = "<p>html</p>";
+        legacy.is_html = true;
+        const smtp_mime_message converted = smtp_mime_message::from_smtp_message(legacy);
+        EXPECT_EQ(converted.text_body, "");
+        EXPECT_EQ(converted.html_body, "<p>html</p>");
+        ASSERT_EQ(converted.to.size(), static_cast<size_t>(1));
+        ASSERT_EQ(converted.bcc.size(), static_cast<size_t>(1));
+        EXPECT_TRUE(converted.cc.empty());
+    }
+    {
+        smtp_mime_message html_message;
+        html_message.from.address = "alice@example.com";
+        smtp_mailbox empty;
+        smtp_mailbox bob;
+        bob.address = "bob@example.com";
+        html_message.to.push_back(empty);
+        html_message.to.push_back(bob);
+        html_message.cc.push_back(empty);
+        html_message.bcc.push_back(empty);
+        html_message.bcc.push_back(bob);
+        html_message.subject = "html only";
+        html_message.html_body = "<p>only html</p>";
+        const smtp_message converted = html_message.to_smtp_message();
+        ASSERT_EQ(converted.to.size(), static_cast<size_t>(1));
+        EXPECT_EQ(converted.to[0], "bob@example.com");
+        EXPECT_TRUE(converted.cc.empty());
+        ASSERT_EQ(converted.bcc.size(), static_cast<size_t>(1));
+        EXPECT_EQ(converted.bcc[0], "bob@example.com");
+        EXPECT_EQ(converted.body, "<p>only html</p>");
+        EXPECT_TRUE(converted.is_html);
+        EXPECT_FALSE(converted.raw_content.empty());
+    }
+}

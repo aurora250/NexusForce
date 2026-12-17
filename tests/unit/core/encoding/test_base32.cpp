@@ -102,3 +102,19 @@ TEST(Base32Test, RejectsPaddingAfterCompleteGroupAndDataAfterPaddedGroup) {
     EXPECT_THROW(base32_decode("MY======MZXW6YTB"), value_exception);
     EXPECT_EQ(base32_decode(" \t\r\n"), "");
 }
+
+TEST(Base32Test, ConvenienceWrappersCoverAllInputTypes) {
+    const byte_vector data{static_cast<byte_t>('f'), static_cast<byte_t>('o'), static_cast<byte_t>('o')};
+    EXPECT_EQ(base32_encode(data), "MZXW6===");
+    EXPECT_EQ(base32_encode(string_view("foo")), "MZXW6===");
+    EXPECT_EQ(base32_encode(string("foo")), "MZXW6===");
+    EXPECT_EQ(base32_encode(const_byte_view()), "");
+    EXPECT_EQ(base32_encode(byte_vector{}), "");
+    EXPECT_EQ(base32_decode("MZXW6==="), "foo");
+    EXPECT_EQ(base32_decode(""), "");
+    EXPECT_EQ(base32_hex_encode(data.view()), "CPNMU===");
+    EXPECT_EQ(base32_hex_decode("CPNMU==="), data);
+    EXPECT_EQ(base32_hex_decode(""), byte_vector{});
+    EXPECT_THROW(static_cast<void>(base32_decode("!!!!")), value_exception);
+    EXPECT_THROW(static_cast<void>(base32_hex_decode("MZXW6===")), value_exception);
+}

@@ -274,3 +274,46 @@ TEST(ScopeFailTest, CalledExactlyOnce) {
     }
     EXPECT_EQ(counter, 1);
 }
+
+TEST(ScopeExitTest, DestructorSwallowsNeForceException) {
+    bool called = false;
+    {
+        auto guard = scope_exit([&called] {
+            called = true;
+            NEFORCE_THROW_EXCEPTION(value_exception("scope exit failure"));
+        });
+    }
+    EXPECT_TRUE(called);
+}
+
+TEST(ScopeGuardConstructionExceptionBranches, FailAndSuccessRunFunctionWhenFuncCopyThrows) {
+    struct throwing_copy {
+        bool* called;
+        explicit throwing_copy(bool* ptr) :
+        called(ptr) {}
+        throwing_copy(const throwing_copy&) { throw value_exception("copy failed"); }
+        throwing_copy(throwing_copy&&) noexcept = default;
+        void operator()() { *called = true; }
+    };
+    bool fail_called = false;
+    throwing_copy fail_func(&fail_called);
+    bool fail_threw = false;
+    try {
+        scope_fail<throwing_copy> guard(fail_func);
+    } catch (...) {
+        fail_threw = true;
+    }
+    EXPECT_TRUE(fail_threw);
+    EXPECT_TRUE(fail_called);
+
+    bool success_called = false;
+    throwing_copy success_func(&success_called);
+    bool success_threw = false;
+    try {
+        scope_success<throwing_copy> guard(success_func);
+    } catch (...) {
+        success_threw = true;
+    }
+    EXPECT_TRUE(success_threw);
+    EXPECT_TRUE(success_called);
+}

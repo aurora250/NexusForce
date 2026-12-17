@@ -1,4 +1,8 @@
+#include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/environment.hpp>
+#include <NeForce/core/system/process.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
@@ -9,6 +13,31 @@
 #    include <fcntl.h>
 #endif
 using namespace neforce;
+
+namespace {
+    struct env_snapshot {
+        string name;
+        bool existed;
+        string value;
+
+        explicit env_snapshot(const string& var_name) :
+        name(var_name),
+        existed(environment::exists(var_name)) {
+            if (existed) {
+                value = environment::get(var_name);
+            }
+        }
+
+        ~env_snapshot() {
+            if (existed) {
+                environment::set(name, value);
+            } else {
+                environment::unset(name);
+            }
+        }
+    };
+} // namespace
+
 
 class EnvironmentTest : public ::testing::Test {
 protected:
@@ -516,5 +545,91 @@ TEST_F(EnvironmentTest, ConfigDirectoryNotEmpty) {
     string dir = environment::config_directory();
 #if defined(NEFORCE_PLATFORM_WINDOWS) || defined(NEFORCE_PLATFORM_LINUX)
     EXPECT_FALSE(dir.empty());
+#endif
+}
+
+TEST_F(EnvironmentTest, CurrentDirectoryThrowsWhenDirectoryWasRemoved) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    GTEST_SKIP() << "POSIX directory removal semantics are required";
+#else
+    const string original_cwd = environment::current_directory();
+    const string directory = environment::temp_directory() + "/neforce_env_cwd_" +
+                             to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                             to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count()));
+    ASSERT_TRUE(filesystem::create_directories(path(directory)));
+    ASSERT_EQ(::chdir(directory.data()), 0);
+    const bool removed = filesystem::remove_directory(path(directory));
+    EXPECT_TRUE(removed);
+    EXPECT_THROW(static_cast<void>(environment::current_directory()), system_exception);
+    ASSERT_EQ(::chdir(original_cwd.data()), 0);
+    EXPECT_EQ(environment::current_directory(), original_cwd);
+#endif
+}
+
+TEST_F(EnvironmentTest, CurrentUserFallsBackToUsernameAndEmptyWhenUnset) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_FALSE(environment::current_user().empty());
+#else
+    env_snapshot user("USER");
+    env_snapshot username("USERNAME");
+    environment::unset("USER");
+    environment::set("USERNAME", "fallback_user");
+    EXPECT_EQ(environment::current_user(), "fallback_user");
+    environment::unset("USERNAME");
+    EXPECT_TRUE(environment::current_user().empty());
+    environment::set("USER", "primary_user");
+    EXPECT_EQ(environment::current_user(), "primary_user");
+#endif
+}
+
+TEST_F(EnvironmentTest, TempAndHomeDirectoryUseEnvironmentFallbacks) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_FALSE(environment::temp_directory().empty());
+#else
+    env_snapshot tmpdir("TMPDIR");
+    env_snapshot temp("TEMP");
+    env_snapshot tmp("TMP");
+    env_snapshot home("HOME");
+    environment::unset("TMPDIR");
+    environment::unset("TEMP");
+    environment::unset("TMP");
+    EXPECT_EQ(environment::temp_directory(), "/tmp");
+    environment::set("TMP", "/custom/tmp");
+    EXPECT_EQ(environment::temp_directory(), "/custom/tmp");
+    environment::set("TEMP", "/custom/temp");
+    EXPECT_EQ(environment::temp_directory(), "/custom/temp");
+    environment::set("TMPDIR", "/custom/tmpdir");
+    EXPECT_EQ(environment::temp_directory(), "/custom/tmpdir");
+
+    environment::unset("HOME");
+    EXPECT_TRUE(environment::home_directory().empty());
+    environment::set("HOME", "/custom/home");
+    EXPECT_EQ(environment::home_directory(), "/custom/home");
+#endif
+}
+
+TEST_F(EnvironmentTest, AppAndConfigDirectoriesRespectXdgAndHome) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    GTEST_SKIP() << "XDG and HOME environment variables are POSIX only";
+#else
+    env_snapshot data_home("XDG_DATA_HOME");
+    env_snapshot config_home("XDG_CONFIG_HOME");
+    env_snapshot home("HOME");
+    environment::set("HOME", "/custom/home");
+
+    environment::set("XDG_DATA_HOME", "/custom/data");
+    EXPECT_EQ(environment::app_data_directory(), "/custom/data");
+    environment::set("XDG_DATA_HOME", "");
+    EXPECT_EQ(environment::app_data_directory(), "/custom/home/.local/share");
+    environment::set("HOME", "");
+    EXPECT_TRUE(environment::app_data_directory().empty());
+
+    environment::set("HOME", "/custom/home");
+    environment::set("XDG_CONFIG_HOME", "/custom/config");
+    EXPECT_EQ(environment::config_directory(), "/custom/config");
+    environment::set("XDG_CONFIG_HOME", "");
+    EXPECT_EQ(environment::config_directory(), "/custom/home/.config");
+    environment::set("HOME", "");
+    EXPECT_TRUE(environment::config_directory().empty());
 #endif
 }

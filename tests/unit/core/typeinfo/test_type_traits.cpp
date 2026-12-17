@@ -58,3 +58,23 @@ TEST(TypeTraitsTest, CompletenessAndEnumerationRespectTypeBoundaries) {
     static_assert(!is_enum_v<unsigned short>, "the underlying integer is not an enum");
     static_assert(is_same_v<underlying_type_t<wire_code>, unsigned short>, "explicit underlying integer type");
 }
+
+TEST(TypeTraitsTest, SwapArraysAndInitializeDefaultValues) {
+    int first[] = {1, 2, 3};
+    int second[] = {4, 5, 6};
+    swap(first, first);
+    EXPECT_EQ(first[0], 1);
+    EXPECT_EQ(first[2], 3);
+    swap(first, second);
+    EXPECT_EQ(first[0], 4);
+    EXPECT_EQ(second[2], 3);
+    EXPECT_EQ(initialize<int>(), 0);
+    complete initialized = initialize<complete>();
+    (void) initialized;
+    EXPECT_EQ(initialize<double>(), 0.0);
+    int scalar_a = 1;
+    int scalar_b = 2;
+    swap(scalar_a, scalar_b);
+    EXPECT_EQ(scalar_a, 2);
+    EXPECT_EQ(scalar_b, 1);
+}

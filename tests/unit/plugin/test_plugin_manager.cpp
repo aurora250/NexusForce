@@ -165,3 +165,36 @@ TEST_F(PluginManagerTest, LoadPluginsLoadsEveryLibraryInDirectory) {
     plugin_manager::instance().shutdown_all();
     filesystem::remove_all(dir);
 }
+
+TEST_F(PluginManagerTest, LoadPluginsSkipsSubdirectoryNamedLikeLibrary) {
+    const path dir = path::temp_directory_path() / path("neforce_plugin_subdir_dir");
+    filesystem::remove_all(dir);
+    ASSERT_TRUE(filesystem::create_directories(dir));
+    ASSERT_TRUE(filesystem::create_directories(dir / path("nested.so")));
+
+    EXPECT_EQ(plugin_manager::instance().load_plugins(dir.to_string()), 0U);
+
+    filesystem::remove_all(dir);
+}
+
+TEST_F(PluginManagerTest, LoadingSamePluginNameFromDifferentPathThrows) {
+    if (environment::get("NEFORCE_DARLING") == "1") {
+        GTEST_SKIP() << "copied modules cannot resolve their @rpath dependencies under Darling";
+    }
+    const path dir = path::temp_directory_path() / path("neforce_plugin_dup_dir");
+    filesystem::remove_all(dir);
+    ASSERT_TRUE(filesystem::create_directories(dir));
+
+    const path source(plugin_path().view());
+    const path duplicate = dir / source.filename();
+    ASSERT_TRUE(filesystem::copy(source, duplicate));
+
+    auto& manager = plugin_manager::instance();
+    manager.load_plugin(plugin_path().view());
+    EXPECT_THROW(manager.load_plugin(duplicate.to_string().view()), system_exception);
+    EXPECT_NE(manager.get_plugin(plugin_name), nullptr);
+    EXPECT_EQ(manager.list_plugins().size(), 1U);
+
+    manager.shutdown_all();
+    filesystem::remove_all(dir);
+}

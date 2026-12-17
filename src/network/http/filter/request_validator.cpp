@@ -22,7 +22,7 @@ namespace {
 
     void add_error(request_validation_result& result, const string& field, string_view code, string reason) {
         result.valid = false;
-        result.errors.emplace_back(field, code, move(reason));
+        result.errors.push_back(request_validation_error{field, code, move(reason)});
     }
 
     void check_field_definition(const request_field_schema& field) {

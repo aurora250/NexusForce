@@ -340,3 +340,162 @@ TEST(X509Test, RejectsOuterInnerSignatureAlgorithmMismatch) {
     const byte_vector der = tlv(0x30, body);
     EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
 }
+
+TEST(X509Test, DefaultConstructedAccessorsAreSafe) {
+    const x509_cert certificate;
+    EXPECT_FALSE(certificate.is_valid());
+    EXPECT_TRUE(certificate.der().empty());
+    EXPECT_TRUE(certificate.pem().empty());
+    EXPECT_TRUE(certificate.raw().empty());
+    EXPECT_EQ(certificate.version(), 0u);
+    EXPECT_TRUE(certificate.serial_number().empty());
+    EXPECT_TRUE(certificate.subject().is_empty());
+    EXPECT_TRUE(certificate.issuer().is_empty());
+    EXPECT_TRUE(certificate.subject_public_key_info().empty());
+    EXPECT_FALSE(certificate.has_subject_alt_name());
+    EXPECT_FALSE(certificate.has_key_usage());
+    EXPECT_FALSE(certificate.key_cert_sign());
+    EXPECT_FALSE(certificate.has_path_len_constraint());
+    EXPECT_EQ(certificate.path_len_constraint(), 0u);
+    EXPECT_FALSE(certificate.has_unknown_critical_extension());
+    EXPECT_TRUE(certificate.dns_names().empty());
+    EXPECT_TRUE(certificate.ip_addresses().empty());
+    EXPECT_TRUE(certificate.email_addresses().empty());
+    EXPECT_TRUE(certificate.uri_names().empty());
+    EXPECT_FALSE(certificate.has_extended_key_usage());
+    EXPECT_TRUE(certificate.permits_purpose(x509_purpose::server_auth));
+    EXPECT_FALSE(certificate.has_name_constraints());
+    EXPECT_FALSE(certificate.permits_certificate(certificate));
+    EXPECT_FALSE(certificate.is_ca());
+    EXPECT_FALSE(certificate.is_self_signed());
+    EXPECT_FALSE(certificate.verify_signature(certificate));
+}
+
+TEST(X509Test, RejectsMalformedCertificateFields) {
+    const byte_vector algorithm = sha256_rsa_algorithm();
+    auto build = [&algorithm](const vector<byte_vector>& tbs_parts, const byte_vector& outer_signature = {}) {
+        byte_vector body;
+        const byte_vector tbs = sequence(tbs_parts);
+        for (const byte_t value: tbs) {
+            body.push_back(value);
+        }
+        for (const byte_t value: algorithm) {
+            body.push_back(value);
+        }
+        const byte_vector signature = outer_signature.empty() ? tlv(0x03, {0x00, 0x01, 0x02}) : outer_signature;
+        for (const byte_t value: signature) {
+            body.push_back(value);
+        }
+        return tlv(0x30, body);
+    };
+    auto standard_parts = [&algorithm]() {
+        vector<byte_vector> parts;
+        parts.push_back(tlv(0xA0, tlv(0x02, {0x02})));
+        parts.push_back(tlv(0x02, {0x01}));
+        parts.push_back(algorithm);
+        parts.push_back(sequence({}));
+        parts.push_back(sequence({time_element(0x17, "261130221904Z"), time_element(0x17, "361127221904Z")}));
+        parts.push_back(sequence({}));
+        parts.push_back(sequence({}));
+        return parts;
+    };
+    const byte_vector baseline = build(standard_parts());
+    ASSERT_TRUE(x509_cert::parse(const_byte_view(baseline.data(), baseline.size())).has_value());
+
+    {
+        auto parts = standard_parts();
+        parts[0] = tlv(0xA0, tlv(0x02, {0x03}));
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts[0] = tlv(0x80, {0x02, 0x01, 0x02});
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts[0] = tlv(0xA0, tlv(0x04, {0x02}));
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts[0] = tlv(0xA0, tlv(0x02, {0x00, 0x02}));
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    for (const byte_vector& serial: {tlv(0x02, {0x00}), tlv(0x02, {0x80}), tlv(0x02, {})}) {
+        auto parts = standard_parts();
+        parts[1] = serial;
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts[3] = tlv(0x30, tlv(0x02, {0x01}));
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts[4] = sequence({time_element(0x17, "361127221904Z"), time_element(0x17, "261130221904Z")});
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts.push_back(tlv(0xA2, tlv(0x30, {})));
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts.push_back(tlv(0xA3, sequence({})));
+        parts.push_back(tlv(0xA3, sequence({})));
+        const byte_vector der = build(parts);
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        const vector<byte_vector> parts = standard_parts();
+        const byte_vector der = build(parts, tlv(0x03, {0x01, 0x00}));
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        const byte_vector valid = build(standard_parts());
+        byte_vector trailing = valid;
+        const byte_vector extra = tlv(0x05, {});
+        trailing.insert(trailing.end(), extra.begin(), extra.end());
+        EXPECT_FALSE(x509_cert::parse(const_byte_view(trailing.data(), trailing.size())).has_value());
+    }
+    EXPECT_FALSE(x509_cert::parse_pem(string_view("-----BEGIN CERTIFICATE-----\n@@@\n-----END CERTIFICATE-----"))
+                         .has_value());
+}
+
+TEST(X509Test, ParsesMalformedExtensionStructuresAsInvalid) {
+    const byte_vector oid = from_hex("551d11").value();
+    auto parse_with_ext = [](const vector<byte_vector>& extensions) {
+        const byte_vector der =
+                certificate_with(time_element(0x17, "261130221904Z"), time_element(0x17, "361127221904Z"), extensions);
+        return x509_cert::parse(const_byte_view(der.data(), der.size()));
+    };
+    EXPECT_FALSE(parse_with_ext({sequence({oid_tlv(oid)})}).has_value());
+    EXPECT_FALSE(parse_with_ext({sequence({oid_tlv(oid), tlv(0x01, {0x00, 0x00}), tlv(0x04, {})})}).has_value());
+    EXPECT_FALSE(parse_with_ext({sequence({oid_tlv(oid), tlv(0x05, {}), tlv(0x04, {})})}).has_value());
+    const optional<x509_cert> empty_oid = parse_with_ext({sequence({oid_tlv({}), tlv(0x04, {})})});
+    ASSERT_TRUE(empty_oid.has_value());
+    EXPECT_FALSE(empty_oid->has_unknown_critical_extension());
+    const byte_vector valid_san = sequence({tlv(0x82, ascii("example.com"))});
+    const optional<x509_cert> san_cert = parse_with_ext({sequence({oid_tlv(oid), tlv(0x04, valid_san)})});
+    ASSERT_TRUE(san_cert.has_value());
+    const optional<x509_cert> duplicate_san = parse_with_ext(
+            {sequence({oid_tlv(oid), tlv(0x04, valid_san)}), sequence({oid_tlv(oid), tlv(0x04, valid_san)})});
+    ASSERT_TRUE(duplicate_san.has_value());
+    EXPECT_EQ(duplicate_san->dns_names().size(), 2u);
+    const byte_vector unknown_oid = from_hex("551d63").value();
+    const optional<x509_cert> unknown_critical =
+            parse_with_ext({sequence({oid_tlv(unknown_oid), tlv(0x01, {0xFF}), tlv(0x04, tlv(0x05, {}))})});
+    ASSERT_TRUE(unknown_critical.has_value());
+    EXPECT_TRUE(unknown_critical->has_unknown_critical_extension());
+}

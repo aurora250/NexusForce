@@ -1,4 +1,5 @@
 #include <NeForce/core/exception/exception.hpp>
+#include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -63,3 +64,60 @@ TEST(ExceptionTest, DerivedHierarchy) {
 }
 
 TEST(UncaughtExceptionsTest, ZeroOutsideExceptionHandling) { EXPECT_EQ(uncaught_exceptions(), 0); }
+
+TEST(ExceptionTest, ReportWithStackPrintsAndDoesNotThrow) {
+    EXPECT_NO_THROW(report_with_stack(value_exception("report probe")));
+}
+
+TEST(ExceptionTest, ThrowWithStackPrintsAndThrowsOriginalType) {
+    bool caught = false;
+    try {
+        neforce::throw_with_stack(value_exception("stack probe"));
+    } catch (const neforce::exception& e) {
+        caught = true;
+        EXPECT_STREQ(e.what(), "stack probe");
+    }
+    EXPECT_TRUE(caught);
+}
+
+TEST(ExceptionTest, DerivedExceptionClonePreservesDynamicTypeAndInfo) {
+    const value_exception original("clone me");
+    unique_ptr<exception> cloned(original.clone());
+    ASSERT_NE(cloned, nullptr);
+    EXPECT_STREQ(cloned->type(), "value_exception");
+    EXPECT_STREQ(cloned->what(), "clone me");
+    bool rethrown = false;
+    try {
+        cloned->rethrow();
+    } catch (const value_exception& e) {
+        rethrown = true;
+        EXPECT_STREQ(e.what(), "clone me");
+    }
+    EXPECT_TRUE(rethrown);
+}
+
+TEST(ExceptionTest, UncaughtExceptionsTracksNestedThrows) {
+    struct uncaught_probe {
+        int* observed;
+        ~uncaught_probe() { *observed = uncaught_exceptions(); }
+    };
+    EXPECT_EQ(uncaught_exceptions(), 0);
+    int during_unwind = 0;
+    try {
+        EXPECT_EQ(uncaught_exceptions(), 0);
+        uncaught_probe probe{&during_unwind};
+        throw value_exception("outer");
+    } catch (...) {
+        EXPECT_EQ(during_unwind, 1);
+        EXPECT_EQ(uncaught_exceptions(), 0);
+        int inner_unwind = 0;
+        try {
+            uncaught_probe probe{&inner_unwind};
+            throw value_exception("inner");
+        } catch (...) {
+            EXPECT_EQ(inner_unwind, 1);
+            EXPECT_EQ(uncaught_exceptions(), 0);
+        }
+    }
+    EXPECT_EQ(uncaught_exceptions(), 0);
+}

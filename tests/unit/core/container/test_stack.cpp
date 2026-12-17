@@ -241,3 +241,11 @@ TEST_F(StackTest, RecursivePop) {
     }
     EXPECT_EQ(expected, -1);
 }
+
+TEST_F(StackTest, SelfSwapKeepsTopElement) {
+    stack<int> values;
+    values.push(5);
+    values.swap(values);
+    EXPECT_EQ(values.size(), 1u);
+    EXPECT_EQ(values.top(), 5);
+}

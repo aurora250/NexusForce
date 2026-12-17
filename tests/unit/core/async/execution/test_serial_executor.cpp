@@ -167,3 +167,45 @@ TEST(SerialExecutorTest, StrandFactoryCreatesSerialDomain) {
     EXPECT_TRUE(static_cast<bool>(serial.base()));
     EXPECT_EQ(serial.base(), base);
 }
+
+TEST(SerialExecutorExtra, QueuedKnownExceptionStillRunsFollowingTasks) {
+    reactor ctx;
+    serial_executor serial(ctx);
+    int ran = 0;
+    ignore = serial.post([] { NEFORCE_THROW_EXCEPTION(value_exception("queued failure")); });
+    ignore = serial.post([&ran] { ++ran; });
+    ctx.run();
+    EXPECT_EQ(ran, 1);
+}
+
+TEST(SerialExecutorExtra, ScheduleAtAndContextAccessors) {
+    reactor ctx;
+    serial_executor serial(ctx);
+    int ran = 0;
+    EXPECT_FALSE(serial.running_in_this_thread());
+    EXPECT_EQ(&serial.context(), &ctx);
+    EXPECT_TRUE(static_cast<bool>(serial.base()));
+    EXPECT_EQ(serial.base().context(), &ctx);
+    EXPECT_TRUE(serial == serial);
+    serial_executor other(ctx);
+    EXPECT_FALSE(serial == other);
+    EXPECT_TRUE(serial.get_executor().execute([&ran] { ++ran; }));
+    ctx.run();
+    EXPECT_EQ(ran, 1);
+
+    int scheduled = 0;
+    EXPECT_TRUE(serial.schedule_at(steady_clock::now(), [&scheduled] { ++scheduled; }));
+    for (int i = 0; i < 50 && scheduled == 0; ++i) {
+        static_cast<void>(ctx.run_one(10));
+    }
+    EXPECT_EQ(scheduled, 1);
+}
+
+TEST(SerialExecutorExtra, RejectedBaseExecuteClearsScheduledFlag) {
+    serial_executor detached(any_executor{});
+    int ran = 0;
+    EXPECT_TRUE(detached.execute([&ran] { ++ran; }));
+    EXPECT_EQ(ran, 0);
+    EXPECT_FALSE(detached.running_in_this_thread());
+    EXPECT_FALSE(static_cast<bool>(detached.base()));
+}

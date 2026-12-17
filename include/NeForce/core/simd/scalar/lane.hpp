@@ -51,9 +51,14 @@ NEFORCE_ALWAYS_INLINE_INLINE const byte_t* lane_bytes(const V& v) noexcept {
  */
 template <typename Lane, typename V>
 NEFORCE_ALWAYS_INLINE_INLINE Lane lane_get(const V& v, const size_t index) noexcept {
-    const byte_t* src = lane_bytes(v) + (index * sizeof(Lane));
     Lane value{};
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    const auto* src = reinterpret_cast<const volatile byte_t*>(lane_bytes(v) + (index * sizeof(Lane)));
+    auto* dst = reinterpret_cast<volatile byte_t*>(&value);
+#else
+    const byte_t* src = lane_bytes(v) + (index * sizeof(Lane));
     auto* dst = reinterpret_cast<byte_t*>(&value);
+#endif
     for (size_t i = 0; i < sizeof(Lane); ++i) {
         dst[i] = src[i];
     }
@@ -70,7 +75,11 @@ NEFORCE_ALWAYS_INLINE_INLINE Lane lane_get(const V& v, const size_t index) noexc
  */
 template <typename Lane, typename V>
 NEFORCE_ALWAYS_INLINE_INLINE void lane_set(V& v, const size_t index, const Lane value) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    auto* dst = reinterpret_cast<volatile byte_t*>(lane_bytes(v) + (index * sizeof(Lane)));
+#else
     auto* dst = lane_bytes(v) + (index * sizeof(Lane));
+#endif
     const auto* src = reinterpret_cast<const byte_t*>(&value);
     for (size_t i = 0; i < sizeof(Lane); ++i) {
         dst[i] = src[i];

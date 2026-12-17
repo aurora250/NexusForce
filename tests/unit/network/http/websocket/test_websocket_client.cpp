@@ -961,3 +961,251 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsInvalidSubprotocolToken) {
     EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
     EXPECT_FALSE(client.is_open());
 }
+
+TEST_F(WebsocketClientIoTest, ConnectValidatesOptionsAndTimeouts) {
+    websocket_client client(ctx_);
+    {
+        auto opts = fast_options();
+        opts.connect_timeout = milliseconds(0);
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.send_timeout = milliseconds(-1);
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.receive_timeout = milliseconds(0);
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.close_timeout = milliseconds(0);
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.max_message_size = 0_B;
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.origin = "https://example.com\r\nX-Injected: 1";
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.user_agent = "agent\ninjected";
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.headers.emplace("", "value");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.headers.emplace("Bad:Name", "value");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.headers.emplace("X-Test", "value\r\nInjected: 1");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.subprotocols.push_back("");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.subprotocols.push_back("bad,protocol");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.subprotocols.push_back("bad protocol");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.subprotocols.push_back("bad\tprotocol");
+        EXPECT_THROW(client.connect("ws://127.0.0.1:9/", opts), value_exception);
+    }
+    {
+        auto opts = fast_options();
+        opts.headers.emplace("X-Custom", "ok");
+        opts.origin = "https://example.com";
+        opts.user_agent = "nexus-test";
+        EXPECT_THROW(client.connect("http://127.0.0.1:9/", opts), websocket_exception);
+    }
+}
+
+TEST_F(WebsocketClientIoTest, ConnectRejectsMalformedHandshakeResponses) {
+    const string responses[] = {
+            "garbage\r\n\r\n",
+            "HTTP/1.0 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n",
+            "HTTP/1.1\r\n\r\n",
+            "HTTP/1.1 abc\r\n\r\n",
+            "HTTP/1.1 101\r\n\r\n",
+            "HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\n"
+            "Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n",
+            "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n"
+            "Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n",
+            "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n",
+    };
+    for (const auto& response: responses) {
+        loopback_ws_server server;
+        ASSERT_NE(0u, server.port().value());
+        string server_error;
+        thread server_thread([&] {
+            try {
+                tcp_socket sock = server.accept();
+                static_cast<void>(read_request_head(sock));
+                raw_send(sock, response.view());
+            } catch (const exception& e) {
+                server_error = e.what();
+            }
+        });
+        thread_joiner joiner(server_thread);
+        websocket_client client(ctx_);
+        EXPECT_THROW(client.connect(server.url("/")), websocket_exception) << response.data();
+        EXPECT_FALSE(client.is_open());
+        server_thread.join();
+        EXPECT_TRUE(server_error.empty()) << server_error.data();
+    }
+}
+
+TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
+    {
+        loopback_ws_server server;
+        ASSERT_NE(0u, server.port().value());
+        string server_error;
+        thread server_thread([&] {
+            try {
+                tcp_socket sock = server.accept();
+                const string request = read_request_head(sock);
+                const auto headers = parse_request_headers(request);
+                string response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                                  "Sec-WebSocket-Accept: ";
+                response += compute_websocket_accept(header_value(headers, "sec-websocket-key").view());
+                response += "\r\nSec-WebSocket-Protocol: chat, superchat\r\n\r\n";
+                raw_send(sock, response.view());
+            } catch (const exception& e) {
+                server_error = e.what();
+            }
+        });
+        thread_joiner joiner(server_thread);
+        websocket_client client(ctx_);
+        auto opts = fast_options();
+        opts.subprotocols.push_back("chat");
+        opts.subprotocols.push_back("superchat");
+        EXPECT_THROW(client.connect(server.url("/"), opts), websocket_exception);
+        server_thread.join();
+        EXPECT_TRUE(server_error.empty()) << server_error.data();
+    }
+    {
+        loopback_ws_server server;
+        ASSERT_NE(0u, server.port().value());
+        string server_error;
+        thread server_thread([&] {
+            try {
+                tcp_socket sock = server.accept();
+                const string request = read_request_head(sock);
+                const auto headers = parse_request_headers(request);
+                string response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                                  "Sec-WebSocket-Accept: ";
+                response += compute_websocket_accept(header_value(headers, "sec-websocket-key").view());
+                response += "\r\nSec-WebSocket-Extensions: permessage-deflate, permessage-deflate\r\n\r\n";
+                raw_send(sock, response.view());
+            } catch (const exception& e) {
+                server_error = e.what();
+            }
+        });
+        thread_joiner joiner(server_thread);
+        websocket_client client(ctx_);
+        EXPECT_THROW(client.connect(server.url("/"), fast_options()), websocket_exception);
+        server_thread.join();
+        EXPECT_TRUE(server_error.empty()) << server_error.data();
+    }
+    {
+        loopback_ws_server server;
+        ASSERT_NE(0u, server.port().value());
+        string server_error;
+        thread server_thread([&] {
+            try {
+                tcp_socket sock = server.accept();
+                const string request = read_request_head(sock);
+                const auto headers = parse_request_headers(request);
+                string response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                                  "Sec-WebSocket-Accept: ";
+                response += compute_websocket_accept(header_value(headers, "sec-websocket-key").view());
+                response += "\r\nSec-WebSocket-Extensions: permessage-deflate; server_max_window_bits=12\r\n\r\n";
+                raw_send(sock, response.view());
+            } catch (const exception& e) {
+                server_error = e.what();
+            }
+        });
+        thread_joiner joiner(server_thread);
+        websocket_client client(ctx_);
+        EXPECT_THROW(client.connect(server.url("/"), fast_options()), websocket_exception);
+        server_thread.join();
+        EXPECT_TRUE(server_error.empty()) << server_error.data();
+    }
+}
+
+TEST_F(WebsocketClientIoTest, ConnectAcceptsCaseInsensitiveAndDuplicateHeaders) {
+    loopback_ws_server server;
+    ASSERT_NE(0u, server.port().value());
+    string server_error;
+    thread server_thread([&] {
+        try {
+            tcp_socket sock = server.accept();
+            const string request = read_request_head(sock);
+            const auto headers = parse_request_headers(request);
+            string response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: WebSocket\r\n"
+                              "Connection: keep-alive, Upgrade\r\nUpgrade: websocket\r\n"
+                              "Sec-WebSocket-Accept:   ";
+            response += compute_websocket_accept(header_value(headers, "sec-websocket-key").view());
+            response += "  \r\n\r\n";
+            raw_send(sock, response.view());
+        } catch (const exception& e) {
+            server_error = e.what();
+        }
+    });
+    thread_joiner joiner(server_thread);
+    websocket_client client(ctx_);
+    string error;
+    ASSERT_TRUE(connect_ok(client, server.url("/"), fast_options(), error)) << error.data();
+    EXPECT_TRUE(client.is_open());
+    server_thread.join();
+    EXPECT_TRUE(server_error.empty()) << server_error.data();
+}
+
+TEST_F(WebsocketClientIoTest, ConnectRejectsSecondConnectWhileOpen) {
+    loopback_ws_server server;
+    ASSERT_NE(0u, server.port().value());
+    atomic<bool> release{false};
+    string server_error;
+    thread server_thread([&] {
+        try {
+            tcp_socket sock = server.accept();
+            static_cast<void>(accept_handshake(sock));
+            while (!release.load(memory_order_relaxed)) {
+                this_thread::sleep_for_ms(2);
+            }
+        } catch (const exception& e) {
+            server_error = e.what();
+        }
+    });
+    thread_joiner joiner(server_thread);
+    websocket_client client(ctx_);
+    string error;
+    ASSERT_TRUE(connect_ok(client, server.url("/"), fast_options(), error)) << error.data();
+    EXPECT_THROW(client.connect(server.url("/"), fast_options()), value_exception);
+    release.store(true, memory_order_relaxed);
+    server_thread.join();
+    EXPECT_TRUE(server_error.empty()) << server_error.data();
+}

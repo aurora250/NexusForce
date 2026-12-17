@@ -1264,3 +1264,308 @@ TEST(DnsZoneTransfer, TsigSignsIxfrRequest) {
     EXPECT_EQ(result.deleted[0].data, "192.0.2.10");
     EXPECT_EQ(result.added[1].data, "192.0.2.30");
 }
+
+TEST(DnsZoneTransfer, ValidatesTimeoutAndTsigConfiguration) {
+    dns_zone_transfer::config negative_total;
+    negative_total.total_timeout = milliseconds(-1);
+    EXPECT_THROW(dns_zone_transfer client(negative_total), dns_exception);
+    dns_zone_transfer::config name_only;
+    name_only.tsig_key_name = "key.example";
+    EXPECT_THROW(dns_zone_transfer client(name_only), dns_exception);
+    dns_zone_transfer::config secret_only;
+    secret_only.tsig_secret = byte_vector(16, 0x11);
+    EXPECT_THROW(dns_zone_transfer client(secret_only), dns_exception);
+    dns_zone_transfer::config negative_fudge;
+    negative_fudge.tsig_key_name = "key.example";
+    negative_fudge.tsig_secret = byte_vector(16, 0x11);
+    negative_fudge.tsig_fudge = seconds(-1);
+    EXPECT_THROW(dns_zone_transfer client(negative_fudge), dns_exception);
+    dns_zone_transfer::config huge_fudge;
+    huge_fudge.tsig_key_name = "key.example";
+    huge_fudge.tsig_secret = byte_vector(16, 0x11);
+    huge_fudge.tsig_fudge = seconds(70000);
+    EXPECT_THROW(dns_zone_transfer client(huge_fudge), dns_exception);
+    dns_zone_transfer::config bad_algorithm;
+    bad_algorithm.tsig_key_name = "key.example";
+    bad_algorithm.tsig_secret = byte_vector(16, 0x11);
+    bad_algorithm.tsig_algorithm = "hmac-md4";
+    EXPECT_THROW(dns_zone_transfer client(bad_algorithm), dns_exception);
+    dns_zone_transfer::config default_algorithm;
+    default_algorithm.tsig_key_name = "key.example";
+    default_algorithm.tsig_secret = byte_vector(16, 0x11);
+    default_algorithm.tsig_algorithm = "";
+    EXPECT_NO_THROW(dns_zone_transfer client(default_algorithm));
+
+    dns_zone_transfer::config invalid_server;
+    invalid_server.server = "not-an-ip";
+    invalid_server.port = ports{1};
+    invalid_server.timeout = milliseconds(200);
+    dns_zone_transfer client(invalid_server);
+    EXPECT_THROW({ static_cast<void>(client.axfr("example.com")); }, dns_exception);
+}
+
+TEST(DnsZoneTransfer, RejectsMalformedResponsesAndQuestionLayouts) {
+    const string zone = "example.com";
+    {
+        mock_zone_server server([](const mock_query& /* query */) { return vector<byte_vector>{byte_vector(5, 0)}; });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone](const mock_query& query) {
+            vector<byte_vector> answers;
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 42)));
+            return vector<byte_vector>{make_message(query.id, 0x8600, query.question, answers)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone](const mock_query& query) {
+            return vector<byte_vector>{make_message(query.id, 0x8400, query.question, {})};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone](const mock_query& query) {
+            vector<byte_vector> answers;
+            answers.push_back(make_rr("www." + zone, 1, make_a_rdata("192.0.2.1")));
+            return vector<byte_vector>{make_message(query.id, 0x8400, query.question, answers)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([](const mock_query& query) {
+            return vector<byte_vector>{neforce::test::make_header(query.id, 0x8400, 0)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([](const mock_query& query) {
+            byte_vector body = neforce::test::make_header(query.id, 0x8400, 1);
+            return vector<byte_vector>{body};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+}
+
+TEST(DnsZoneTransfer, RejectsBrokenIxfrDeltaSequences) {
+    const string zone = "example.com";
+    struct delta_case {
+        vector<uint32_t> serials;
+        int layout;
+    };
+    const vector<delta_case> cases = {
+            {{102, 100, 102}, 0}, {{102, 100, 100, 102}, 1}, {{102, 100, 101, 102}, 2}, {{102, 100, 100, 102}, 3}};
+    for (const auto& item: cases) {
+        SCOPED_TRACE(item.layout);
+        mock_zone_server server([&zone, &item](const mock_query& query) {
+            vector<byte_vector> answers;
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, item.serials[0])));
+            if (item.layout == 0) {
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 100)));
+                answers.push_back(make_rr("host." + zone, 1, make_a_rdata("192.0.2.9")));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 102)));
+            } else if (item.layout == 1) {
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 100)));
+                answers.push_back(make_rr("host." + zone, 1, make_a_rdata("192.0.2.9")));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 100)));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 102)));
+            } else if (item.layout == 2) {
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 100)));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 101)));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 102)));
+            } else {
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 100)));
+                answers.push_back(make_rr("host." + zone, 1, make_a_rdata("192.0.2.9")));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 100)));
+                answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 102)));
+            }
+            return vector<byte_vector>{make_message(query.id, 0x8400, query.question, answers)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.ixfr_fallback_to_axfr = false;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.ixfr(zone.view(), 100)); }, dns_exception);
+        server.stop();
+    }
+}
+
+TEST(DnsZoneTransfer, TsigRejectsMismatchedKeyAlgorithmIdAndMacLengths) {
+    const string zone = "tsig.example";
+    const test_tsig_key key;
+    const auto run_case = [&](const uint16_t error_code) {
+        mock_zone_server server([&zone, &key, error_code](const mock_query& query) {
+            byte_vector message = make_message(query.id, 0x8400, query.question, {});
+            return vector<byte_vector>{test_append_tsig(message, key, byte_vector(), test_now_seconds(), error_code)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.tsig_key_name = key.key_name;
+        cfg.tsig_algorithm = "hmac-sha256";
+        cfg.tsig_secret = key.secret;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    };
+    for (const uint16_t error_code: {uint16_t(16), uint16_t(17), uint16_t(18), uint16_t(22), uint16_t(99)}) {
+        SCOPED_TRACE(error_code);
+        run_case(error_code);
+    }
+
+    {
+        mock_zone_server server([&zone, &key](const mock_query& query) {
+            byte_vector request_mac;
+            static_cast<void>(test_verify_request_tsig(query.raw, key, request_mac));
+            test_tsig_key wrong_name = key;
+            wrong_name.key_name = "other-key.example.";
+            vector<byte_vector> answers;
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 7)));
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 7)));
+            byte_vector mac;
+            return vector<byte_vector>{test_sign_message(make_message(query.id, 0x8400, query.question, answers),
+                                                         wrong_name, request_mac, true, test_now_seconds(), mac)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.tsig_key_name = key.key_name;
+        cfg.tsig_algorithm = "hmac-sha256";
+        cfg.tsig_secret = key.secret;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone, &key](const mock_query& query) {
+            byte_vector request_mac;
+            static_cast<void>(test_verify_request_tsig(query.raw, key, request_mac));
+            test_tsig_key wrong_algorithm = key;
+            wrong_algorithm.algorithm = "hmac-sha1.";
+            vector<byte_vector> answers;
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 7)));
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 7)));
+            byte_vector mac;
+            return vector<byte_vector>{test_sign_message(make_message(query.id, 0x8400, query.question, answers),
+                                                         wrong_algorithm, request_mac, true, test_now_seconds(), mac)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.tsig_key_name = key.key_name;
+        cfg.tsig_algorithm = "hmac-sha256";
+        cfg.tsig_secret = key.secret;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone, &key](const mock_query& query) {
+            byte_vector request_mac;
+            static_cast<void>(test_verify_request_tsig(query.raw, key, request_mac));
+            vector<byte_vector> answers;
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 7)));
+            answers.push_back(make_rr(zone, 6, make_soa_rdata("ns1." + zone, "admin." + zone, 7)));
+            byte_vector mac;
+            return vector<byte_vector>{test_sign_message(
+                    make_message(static_cast<uint16_t>(query.id + 1u), 0x8400, query.question, answers), key,
+                    request_mac, true, test_now_seconds(), mac)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.tsig_key_name = key.key_name;
+        cfg.tsig_algorithm = "hmac-sha256";
+        cfg.tsig_secret = key.secret;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone, &key](const mock_query& query) {
+            byte_vector message = make_message(query.id, 0x8400, query.question, {});
+            return vector<byte_vector>{test_append_tsig(message, key, byte_vector(33, 0x11), test_now_seconds(), 0)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.tsig_key_name = key.key_name;
+        cfg.tsig_algorithm = "hmac-sha256";
+        cfg.tsig_secret = key.secret;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+    {
+        mock_zone_server server([&zone, &key](const mock_query& query) {
+            byte_vector message = make_message(query.id, 0x8400, query.question, {});
+            return vector<byte_vector>{test_append_tsig(message, key, byte_vector(5, 0x11), test_now_seconds(), 0)};
+        });
+        ASSERT_TRUE(server.start());
+        dns_zone_transfer::config cfg;
+        cfg.server = "127.0.0.1";
+        cfg.port = server.port();
+        cfg.timeout = milliseconds(1000);
+        cfg.tsig_key_name = key.key_name;
+        cfg.tsig_algorithm = "hmac-sha256";
+        cfg.tsig_secret = key.secret;
+        dns_zone_transfer client{cfg};
+        EXPECT_THROW({ static_cast<void>(client.axfr(zone.view())); }, dns_exception);
+        server.stop();
+    }
+}

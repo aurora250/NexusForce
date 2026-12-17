@@ -87,20 +87,26 @@ namespace {
 
     dns_query_result request_tcp(const ip_address& endpoint, const byte_vector& wire, const milliseconds timeout,
                                  const dns_opcode opcode) {
-        tcp_socket socket;
-        socket.open(endpoint.is_ipv4() ? ip_family::inet4 : ip_family::inet6);
-        if (!socket.connect(endpoint, timeout)) {
-            update_error("DNS UPDATE TCP connection failed");
+        try {
+            tcp_socket socket;
+            socket.open(endpoint.is_ipv4() ? ip_family::inet4 : ip_family::inet6);
+            if (!socket.connect(endpoint, timeout)) {
+                update_error("DNS UPDATE TCP connection failed");
+            }
+            socket.set_receive_timeout(timeout);
+            socket.set_send_timeout(timeout);
+            byte_vector framed(wire.size() + 2);
+            framed[0] = static_cast<byte_t>((wire.size() >> 8) & 0xFF);
+            framed[1] = static_cast<byte_t>(wire.size() & 0xFF);
+            memory_copy(framed.data() + 2, wire.data(), wire.size());
+            socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
+            const auto response = read_tcp_message(socket, timeout);
+            return parse_update_response(response, static_cast<uint16_t>((wire[0] << 8) | wire[1]), opcode);
+        } catch (const dns_exception&) {
+            throw;
+        } catch (...) {
+            update_error("DNS UPDATE TCP request failed");
         }
-        socket.set_receive_timeout(timeout);
-        socket.set_send_timeout(timeout);
-        byte_vector framed(wire.size() + 2);
-        framed[0] = static_cast<byte_t>((wire.size() >> 8) & 0xFF);
-        framed[1] = static_cast<byte_t>(wire.size() & 0xFF);
-        memory_copy(framed.data() + 2, wire.data(), wire.size());
-        socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
-        const auto response = read_tcp_message(socket, timeout);
-        return parse_update_response(response, static_cast<uint16_t>((wire[0] << 8) | wire[1]), opcode);
     }
 
     dns_update_result exchange(const dns_update_client::config& config, const dns_message& message) {

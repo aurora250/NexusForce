@@ -234,6 +234,8 @@ md_inline markdown_document::clone_inline(const md_inline& inline_node) {
             link->destination = copy_string(arena_, inline_node.destination());
             link->title = copy_string(arena_, inline_node.title());
             link->reference = copy_string(arena_, inline_node.reference());
+            link->alt = string_view();
+            link->children = md_list<md_inline>();
             if (inline_node.kind == md_inline_kind::image) {
                 link->alt = copy_string(arena_, inline_node.alt());
             } else {
@@ -306,6 +308,9 @@ md_block markdown_document::clone_block(const md_block& block) {
         case md_block_kind::table: {
             auto* table =
                     static_cast<md_table_data*>(arena_.allocate(1, sizeof(md_table_data), alignof(md_table_data)));
+            table->alignments = md_list<md_align>();
+            table->header = md_list<md_inlines>();
+            table->rows = md_list<md_list<md_inlines>>();
             table->alignments.reserve(block.alignments().size());
             for (const auto alignment: block.alignments()) {
                 table->alignments.push_back(alignment);
@@ -357,7 +362,7 @@ const md_reference* markdown_document::find_reference(const string_view label) c
                 const_cast<bump_arena&>(arena_).allocate(capacity, sizeof(uint32_t), alignof(uint32_t)));
         memory_zero(slots, capacity * sizeof(uint32_t));
         for (size_t i = 0; i < references.size(); ++i) {
-            size_t slot = static_cast<size_t>(hash_label(references[i].normalized)) & (capacity - 1);
+            size_t slot = static_cast<size_t>(normalised_hash(references[i].normalized)) & (capacity - 1);
             while (slots[slot] != 0) {
                 slot = (slot + 1) & (capacity - 1);
             }

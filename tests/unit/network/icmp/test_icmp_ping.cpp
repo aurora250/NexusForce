@@ -116,3 +116,26 @@ TEST(IcmpPingTest, ValidatesBounds) {
     icmp_ping engine(socket);
     EXPECT_THROW(ignore = engine.run(loopback4(), zero_count), value_exception);
 }
+
+TEST(IcmpPingTest, UnopenedSocketEngineDelegation) {
+    icmp_socket socket;
+    const auto loopback = loopback4();
+    ping_options options;
+    options.count = 1;
+    options.timeout = milliseconds(100);
+    icmp_ping engine(socket);
+    EXPECT_THROW(ignore = engine.ping(loopback, options), value_exception);
+    EXPECT_THROW(ignore = engine.run(loopback, options), value_exception);
+
+    ping_options bad_payload;
+    bad_payload.timeout = milliseconds(100);
+    bad_payload.payload_size = 65508;
+    EXPECT_THROW(ignore = engine.run(loopback, bad_payload), value_exception);
+
+    traceroute_options trace_options;
+    trace_options.max_hops = 1;
+    trace_options.probes_per_hop = 1;
+    trace_options.probe_timeout = milliseconds(100);
+    icmp_traceroute tracer(socket);
+    EXPECT_THROW(ignore = tracer.run(loopback, trace_options), value_exception);
+}

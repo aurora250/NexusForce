@@ -22,3 +22,21 @@ TEST(ConcatViewTest, ConstIterationCrossesBoundaryAndAliasesBothInputs) {
 }
 
 #endif
+
+TEST(ConcatViewTest, IteratorEqualityWithinEachSegment) {
+    vector<int> left{1, 2};
+    vector<int> right{3};
+    const ranges::concat_view view{ranges::all(left), ranges::all(right)};
+    auto begin = view.begin();
+    auto same = begin;
+    EXPECT_TRUE(begin == same);
+    EXPECT_FALSE(begin != same);
+    EXPECT_FALSE(begin == view.end());
+    ++begin;
+    ++begin;
+    auto second = begin;
+    EXPECT_TRUE(begin == second);
+    ++begin;
+    EXPECT_FALSE(begin == second);
+    EXPECT_TRUE(begin == view.end());
+}

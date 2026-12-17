@@ -2,6 +2,7 @@
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/string/string.hpp>
+#include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -777,3 +778,185 @@ TEST_F(DequeTest, BackOnEmpty) {
 }
 
 #endif
+
+TEST_F(DequeTest, LargeFillInitializeAndForwardRange) {
+    deque<int> filled(3000, 7);
+    ASSERT_EQ(filled.size(), 3000u);
+    EXPECT_EQ(filled.front(), 7);
+    EXPECT_EQ(filled.back(), 7);
+    EXPECT_EQ(filled[1500], 7);
+    vector<int> source(2500);
+    for (int i = 0; i < 2500; ++i) {
+        source[static_cast<size_t>(i)] = i;
+    }
+    deque<int> copied(source.begin(), source.end());
+    ASSERT_EQ(copied.size(), 2500u);
+    EXPECT_EQ(copied.front(), 0);
+    EXPECT_EQ(copied[1024], 1024);
+    EXPECT_EQ(copied.back(), 2499);
+}
+
+TEST_F(DequeTest, AssignGrowsAndShrinksWithForwardRange) {
+    deque<int> dq = {1, 2, 3};
+    dq.assign(6, 9);
+    ASSERT_EQ(dq.size(), 6u);
+    for (size_t i = 0; i < dq.size(); ++i) {
+        EXPECT_EQ(dq[i], 9);
+    }
+    vector<int> smaller = {4, 5};
+    dq.assign(smaller.begin(), smaller.end());
+    ASSERT_EQ(dq.size(), 2u);
+    EXPECT_EQ(dq[0], 4);
+    EXPECT_EQ(dq[1], 5);
+    vector<int> larger = {6, 7, 8, 9};
+    dq.assign(larger.begin(), larger.end());
+    ASSERT_EQ(dq.size(), 4u);
+    EXPECT_EQ(dq[3], 9);
+}
+
+TEST_F(DequeTest, PushFrontGrowsMapAndPreservesOrder) {
+    deque<int> dq;
+    for (int i = 0; i < 5000; ++i) {
+        dq.push_front(i);
+    }
+    ASSERT_EQ(dq.size(), 5000u);
+    EXPECT_EQ(dq.front(), 4999);
+    EXPECT_EQ(dq.back(), 0);
+    EXPECT_EQ(dq[2500], 2499);
+}
+
+TEST_F(DequeTest, ForwardRangeInsertCoversAllSplitPaths) {
+    deque<int> small_left;
+    for (int i = 0; i < 6000; ++i) {
+        small_left.push_back(i);
+    }
+    vector<int> tiny = {10, 20, 30};
+    small_left.insert(small_left.begin() + 10, tiny.begin(), tiny.end());
+    ASSERT_EQ(small_left.size(), 6003u);
+    EXPECT_EQ(small_left[10], 10);
+    EXPECT_EQ(small_left[12], 30);
+    EXPECT_EQ(small_left[13], 10);
+
+    deque<int> large_left;
+    for (int i = 0; i < 6000; ++i) {
+        large_left.push_back(i);
+    }
+    vector<int> medium(2000);
+    for (int i = 0; i < 2000; ++i) {
+        medium[static_cast<size_t>(i)] = 10000 + i;
+    }
+    large_left.insert(large_left.begin() + 2500, medium.begin(), medium.end());
+    ASSERT_EQ(large_left.size(), 8000u);
+    EXPECT_EQ(large_left[2499], 2499);
+    EXPECT_EQ(large_left[2500], 10000);
+    EXPECT_EQ(large_left[4499], 11999);
+    EXPECT_EQ(large_left[4500], 2500);
+
+    deque<int> right_many;
+    for (int i = 0; i < 6000; ++i) {
+        right_many.push_back(i);
+    }
+    vector<int> thousand(1000);
+    for (int i = 0; i < 1000; ++i) {
+        thousand[static_cast<size_t>(i)] = 20000 + i;
+    }
+    right_many.insert(right_many.begin() + 3500, thousand.begin(), thousand.end());
+    ASSERT_EQ(right_many.size(), 7000u);
+    EXPECT_EQ(right_many[3500], 20000);
+    EXPECT_EQ(right_many[4499], 20999);
+    EXPECT_EQ(right_many[4500], 3500);
+
+    deque<int> right_few;
+    for (int i = 0; i < 6000; ++i) {
+        right_few.push_back(i);
+    }
+    vector<int> big(3000);
+    for (int i = 0; i < 3000; ++i) {
+        big[static_cast<size_t>(i)] = 30000 + i;
+    }
+    right_few.insert(right_few.begin() + 5000, big.begin(), big.end());
+    ASSERT_EQ(right_few.size(), 9000u);
+    EXPECT_EQ(right_few[5000], 30000);
+    EXPECT_EQ(right_few[7999], 32999);
+    EXPECT_EQ(right_few[8000], 5000);
+}
+
+TEST_F(DequeTest, InsertNValuesBranches) {
+    deque<int> dq;
+    for (int i = 0; i < 100; ++i) {
+        dq.push_back(i);
+    }
+    dq.insert(dq.begin() + 10, 3, 7);
+    ASSERT_EQ(dq.size(), 103u);
+    EXPECT_EQ(dq[10], 7);
+    EXPECT_EQ(dq[13], 10);
+    dq.insert(dq.begin() + 2, 10, 5);
+    ASSERT_EQ(dq.size(), 113u);
+    EXPECT_EQ(dq[2], 5);
+    EXPECT_EQ(dq[12], 2);
+    dq.insert(dq.begin() + 60, 10, 8);
+    ASSERT_EQ(dq.size(), 123u);
+    EXPECT_EQ(dq[60], 8);
+    EXPECT_EQ(dq[70], 47);
+}
+
+TEST_F(DequeTest, NonTrivialStringCrossBufferClearAndInsert) {
+    deque<string> dq;
+    for (int i = 0; i < 1500; ++i) {
+        dq.push_back(integer32(i).to_string());
+    }
+    ASSERT_EQ(dq.size(), 1500u);
+    EXPECT_EQ(dq.front(), string("0"));
+    EXPECT_EQ(dq.back(), string("1499"));
+    dq.erase(dq.begin() + 500);
+    ASSERT_EQ(dq.size(), 1499u);
+    EXPECT_EQ(dq[500], string("501"));
+    dq.insert(dq.begin() + 700, string("inserted"));
+    ASSERT_EQ(dq.size(), 1500u);
+    EXPECT_EQ(dq[700], string("inserted"));
+    dq.clear();
+    EXPECT_TRUE(dq.empty());
+    dq.push_back(string("after"));
+    EXPECT_EQ(dq.front(), string("after"));
+}
+
+TEST_F(DequeTest, PopBackAtBufferBoundary) {
+    deque<int> dq;
+    for (int i = 0; i < 1024; ++i) {
+        dq.push_back(i);
+    }
+    ASSERT_EQ(dq.size(), 1024u);
+    dq.pop_back();
+    ASSERT_EQ(dq.size(), 1023u);
+    EXPECT_EQ(dq.back(), 1022);
+    dq.push_back(9999);
+    ASSERT_EQ(dq.size(), 1024u);
+    EXPECT_EQ(dq.back(), 9999);
+}
+
+TEST_F(DequeTest, EraseFromFrontAndShrinkReclaimsNodes) {
+    deque<int> dq;
+    for (int i = 0; i < 5000; ++i) {
+        dq.push_back(i);
+    }
+    dq.erase(dq.begin(), dq.begin() + 2000);
+    ASSERT_EQ(dq.size(), 3000u);
+    EXPECT_EQ(dq.front(), 2000);
+    EXPECT_EQ(dq.back(), 4999);
+    dq.shrink_to_fit();
+    ASSERT_EQ(dq.size(), 3000u);
+    EXPECT_EQ(dq.front(), 2000);
+    EXPECT_EQ(dq.back(), 4999);
+}
+
+TEST_F(DequeTest, InsertInLeftHalfUsesLeftAuxPath) {
+    deque<int> dq;
+    for (int i = 0; i < 10; ++i) {
+        dq.push_back(i);
+    }
+    auto pos = dq.insert(dq.begin() + 2, 99);
+    ASSERT_EQ(dq.size(), 11u);
+    EXPECT_EQ(*pos, 99);
+    EXPECT_EQ(dq[2], 99);
+    EXPECT_EQ(dq[3], 2);
+}

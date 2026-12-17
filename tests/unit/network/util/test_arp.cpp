@@ -94,3 +94,26 @@ TEST_F(ArpTest, ResolveWithZeroTimeout) {
 #endif
     resolver.close();
 }
+
+TEST_F(ArpTest, OpenInvalidInterfaceFailsAndResolveTimeoutZero) {
+    arp resolver;
+    EXPECT_FALSE(resolver.open("nexusforce-no-such-interface"));
+    resolver.close();
+
+    auto loopback = ip_address::loopback(ports::undef, ip_family::inet4);
+    const auto result = resolver.resolve(loopback, milliseconds(0));
+    EXPECT_FALSE(result.has_value());
+    resolver.close();
+
+    ip_address invalid;
+    EXPECT_FALSE(resolver.resolve(invalid, milliseconds(0)).has_value());
+}
+
+TEST_F(ArpTest, MoveSemantics) {
+    arp first;
+    arp moved(move(first));
+    EXPECT_NO_THROW(moved.close());
+    arp target;
+    target = move(moved);
+    EXPECT_NO_THROW(target.close());
+}

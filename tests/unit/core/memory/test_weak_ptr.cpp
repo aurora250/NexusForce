@@ -357,3 +357,45 @@ TEST(AtomicWeakPtrTest, ImplicitConversionOperator) {
     weak_ptr<int> wp = atom;
     EXPECT_EQ(wp.lock(), sp);
 }
+
+TEST(WeakPtrExtraTest, AssignmentsReplaceExistingOwners) {
+    auto sp1 = make_shared<int>(1);
+    auto sp2 = make_shared<int>(2);
+    weak_ptr<int> first(sp1);
+    weak_ptr<int> second(sp2);
+    first = second;
+    EXPECT_EQ(first.lock(), sp2);
+    EXPECT_EQ(sp1.use_count(), 1);
+    first = move(second);
+    EXPECT_EQ(first.lock(), sp2);
+    EXPECT_TRUE(second.expired());
+    first = sp1;
+    EXPECT_EQ(first.lock(), sp1);
+
+    auto derived_sp = make_shared<weak_test_derived>(3, 4);
+    weak_ptr<weak_test_base> base_wp(sp1 ? make_shared<weak_test_base>(8) : nullptr);
+    weak_ptr<weak_test_derived> derived_wp(derived_sp);
+    base_wp = derived_wp;
+    EXPECT_EQ(base_wp.lock(), derived_sp);
+    weak_ptr<weak_test_derived> derived_move(derived_sp);
+    weak_ptr<weak_test_base> base_move(sp1 ? make_shared<weak_test_base>(9) : nullptr);
+    base_move = move(derived_move);
+    EXPECT_FALSE(base_move.expired());
+    EXPECT_TRUE(derived_move.expired());
+    base_wp = weak_ptr<weak_test_derived>();
+    EXPECT_TRUE(base_wp.expired());
+    base_move = weak_ptr<weak_test_derived>();
+    EXPECT_TRUE(base_move.expired());
+}
+
+TEST(WeakPtrExtraTest, UnownedEnableSharedFromThisWeakFromThis) {
+    weak_test_base* probe_base = nullptr;
+    (void) probe_base;
+    struct unowned_enable : enable_shared_from_this<unowned_enable> {};
+    unowned_enable object;
+    auto weak = object.weak_from_this();
+    EXPECT_TRUE(weak.expired());
+    const unowned_enable& const_object = object;
+    auto const_weak = const_object.weak_from_this();
+    EXPECT_TRUE(const_weak.expired());
+}

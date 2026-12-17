@@ -1914,3 +1914,211 @@ TEST(TimestampTest, OperatorLessThan) {
     EXPECT_TRUE(ts1 >= ts1);
     EXPECT_TRUE(ts2 > ts1);
 }
+
+TEST(DatetimeTest, LessThanUsesTimezoneOnlyWhenDateAndTimeMatch) {
+    const datetime early(2024, 1, 1, 12, 0, 0, 3600);
+    const datetime late(2024, 1, 1, 12, 0, 0, 7200);
+    const datetime same(2024, 1, 1, 12, 0, 0, 3600);
+    const datetime naive(2024, 1, 1, 12, 0, 0);
+    EXPECT_TRUE(early < late);
+    EXPECT_FALSE(late < early);
+    EXPECT_FALSE(early < same);
+    EXPECT_TRUE(early <= same);
+    EXPECT_TRUE(early >= same);
+    EXPECT_TRUE(early == same);
+    EXPECT_FALSE(early != same);
+    EXPECT_FALSE(early < naive);
+    EXPECT_FALSE(naive < early);
+}
+
+TEST(DatetimeTest, FromUtcNormalizesNonZeroInputOffset) {
+    const datetime with_offset(2024, 3, 1, 12, 0, 0, 3600);
+    const datetime local = datetime::from_UTC(with_offset, 7200);
+    EXPECT_EQ(local.year(), 2024);
+    EXPECT_EQ(local.month(), 3);
+    EXPECT_EQ(local.day(), 1);
+    EXPECT_EQ(local.hours(), 13);
+    EXPECT_EQ(local.minutes(), 0);
+    EXPECT_EQ(local.seconds(), 0);
+    EXPECT_TRUE(local.has_timezone());
+    EXPECT_EQ(local.offset_seconds(), 7200);
+    const datetime utc = local.to_UTC();
+    EXPECT_EQ(utc.hours(), 11);
+    EXPECT_EQ(utc.offset_seconds(), 0);
+    EXPECT_TRUE(utc.has_timezone());
+
+    const datetime naive(2024, 3, 1, 12, 0, 0);
+    const datetime local_naive = datetime::from_UTC(naive, 5400);
+    EXPECT_EQ(local_naive.hours(), 13);
+    EXPECT_EQ(local_naive.minutes(), 30);
+    EXPECT_EQ(local_naive.offset_seconds(), 5400);
+}
+
+TEST(DatetimeTest, ParseRfc3339RejectsMissingZoneAfterFractionAndUnknownZone) {
+    EXPECT_THROW(ignore = datetime::parse_RFC3339("2024-06-15T14:30:45.123"), value_exception);
+    EXPECT_THROW(ignore = datetime::parse_RFC3339("2024-06-15T14:30:45X"), value_exception);
+}
+
+TEST(DatetimeTest, ParseRfc1123RejectsBadLayoutAndUnknownMonth) {
+    EXPECT_THROW(ignore = datetime::parse_RFC1123("Mon 15 Jan 2024 12:00:00 GMT"), value_exception);
+    EXPECT_THROW(ignore = datetime::parse_RFC1123("Mon, 15 Xxx 2024 12:00:00 GMT"), value_exception);
+    EXPECT_THROW(ignore = datetime::parse_RFC1123("Mon, 15 Jan 2024 12:00:00"), value_exception);
+}
+
+TEST(DatetimeTest, ArithmeticCrossesMidnightAndComparesWithOffsets) {
+    datetime dt(2024, 1, 2, 0, 0, 0);
+    dt -= 1;
+    EXPECT_EQ(dt.year(), 2024);
+    EXPECT_EQ(dt.month(), 1);
+    EXPECT_EQ(dt.day(), 1);
+    EXPECT_EQ(dt.hours(), 23);
+    EXPECT_EQ(dt.minutes(), 59);
+    EXPECT_EQ(dt.seconds(), 59);
+    dt += 1;
+    EXPECT_EQ(dt.day(), 2);
+    EXPECT_EQ(dt.hours(), 0);
+    dt -= -3600;
+    EXPECT_EQ(dt.hours(), 1);
+    dt += 2 * 86400;
+    EXPECT_EQ(dt.day(), 4);
+    EXPECT_EQ(dt.hours(), 1);
+    dt -= 90001;
+    EXPECT_EQ(dt.year(), 2024);
+    EXPECT_EQ(dt.month(), 1);
+    EXPECT_EQ(dt.day(), 2);
+    EXPECT_EQ(dt.hours(), 23);
+    EXPECT_EQ(dt.minutes(), 59);
+    EXPECT_EQ(dt.seconds(), 59);
+    const datetime lhs(2024, 1, 1, 12, 0, 0, 3600);
+    const datetime rhs(2024, 1, 1, 10, 0, 0, 0);
+    EXPECT_EQ(lhs - rhs, 3600);
+    EXPECT_EQ(rhs - lhs, -3600);
+}
+
+TEST(DatetimeTest, MoveConstructorsAndAssignmentsClearRvalueDateAndTime) {
+    date d(2024, 6, 15);
+    neforce::time t(10, 20, 30);
+    datetime dt(move(d), move(t));
+    EXPECT_EQ(d.year(), 1970);
+    EXPECT_EQ(d.month(), 1);
+    EXPECT_EQ(d.day(), 1);
+    EXPECT_EQ(t.hours(), 0);
+    EXPECT_EQ(t.minutes(), 0);
+    EXPECT_EQ(t.seconds(), 0);
+    EXPECT_EQ(dt.year(), 2024);
+    EXPECT_EQ(dt.hours(), 10);
+
+    date d2(2023, 2, 3);
+    datetime target;
+    target = move(d2);
+    EXPECT_EQ(target.year(), 2023);
+    EXPECT_EQ(d2.year(), 1970);
+    neforce::time t2(4, 5, 6);
+    target = move(t2);
+    EXPECT_EQ(target.hours(), 4);
+    EXPECT_EQ(t2.hours(), 0);
+
+    date d3(2020, 7, 8);
+    neforce::time t3(9, 10, 11);
+    datetime combo(move(d3), move(t3), 7200);
+    EXPECT_EQ(combo.offset_seconds(), 7200);
+    EXPECT_TRUE(combo.has_timezone());
+    EXPECT_EQ(d3.year(), 1970);
+    EXPECT_EQ(t3.hours(), 0);
+}
+
+TEST(DatetimeTest, FormattingHandlesOffsetsAndNaiveValues) {
+    const datetime positive(2024, 6, 15, 14, 30, 45, 19800);
+    EXPECT_EQ(positive.to_RFC3339(), "2024-06-15T14:30:45+05:30");
+    EXPECT_EQ(positive.to_offset_string(), "+05:30");
+    const datetime negative(2024, 6, 15, 14, 30, 45, -1800);
+    EXPECT_EQ(negative.to_RFC3339(), "2024-06-15T14:30:45-00:30");
+    EXPECT_EQ(negative.to_offset_string(), "-00:30");
+    const datetime utc_zero(2024, 6, 15, 14, 30, 45, 0);
+    EXPECT_EQ(utc_zero.to_offset_string(), "Z");
+    const datetime naive(2024, 6, 15, 14, 30, 45);
+    EXPECT_TRUE(naive.to_offset_string().empty());
+    EXPECT_EQ(naive.to_RFC3339(), "2024-06-15T14:30:45Z");
+    EXPECT_EQ(positive.to_string(), "2024-06-15 14:30:45");
+}
+
+TEST(DateTest, LeapYearsAndBoundaries) {
+    EXPECT_FALSE(date::is_leap_year(1900));
+    EXPECT_TRUE(date::is_leap_year(2000));
+    EXPECT_TRUE(date::is_leap_year(2024));
+    EXPECT_FALSE(date::is_leap_year(2023));
+    EXPECT_TRUE(date::is_valid(2024, 2, 29));
+    EXPECT_FALSE(date::is_valid(2023, 2, 29));
+    EXPECT_FALSE(date::is_valid(1899, 1, 1));
+    EXPECT_FALSE(date::is_valid(10000, 1, 1));
+    EXPECT_FALSE(date::is_valid(2024, 0, 1));
+    EXPECT_FALSE(date::is_valid(2024, 13, 1));
+    EXPECT_FALSE(date::is_valid(2024, 1, 0));
+    EXPECT_FALSE(date::is_valid(2024, 4, 31));
+    const date fallback(1899, 1, 1);
+    EXPECT_EQ(fallback.year(), 1970);
+    EXPECT_EQ(fallback.month(), 1);
+    EXPECT_EQ(fallback.day(), 1);
+    const date epoch = date::epoch();
+    EXPECT_EQ(epoch.year(), 1970);
+    EXPECT_EQ(epoch.month(), 1);
+    EXPECT_EQ(epoch.day(), 1);
+    EXPECT_EQ(epoch.days_of_year(), 1);
+    const date leap(2024, 3, 1);
+    EXPECT_EQ(leap.days_of_year(), 61);
+    EXPECT_EQ(date(2022, 12, 21).days_of_week(), 3);
+    EXPECT_EQ(date(1970, 1, 1).days_of_week(), 4);
+    const date roundtrip = date::from_julian_day(leap.to_julian_day());
+    EXPECT_EQ(roundtrip, leap);
+    EXPECT_EQ(roundtrip.to_hash(), leap.to_hash());
+    EXPECT_EQ(date(2024, 1, 1) + 400, date(2025, 2, 4));
+    EXPECT_EQ(date(2024, 3, 1) - 1, date(2024, 2, 29));
+    date cursor(2023, 12, 31);
+    ++cursor;
+    EXPECT_EQ(cursor, date(2024, 1, 1));
+    cursor++;
+    EXPECT_EQ(cursor, date(2024, 1, 2));
+    date copy(2024, 1, 2);
+    EXPECT_EQ(copy - date(2024, 1, 1), 1);
+    EXPECT_THROW(ignore = date::parse("2024-1-02"), value_exception);
+    EXPECT_EQ(date::parse("2024-01-02"), copy);
+}
+
+TEST(TimeTest, WrapAroundAndParsing) {
+    neforce::time t(23, 59, 59);
+    t += 2;
+    EXPECT_EQ(t.hours(), 0);
+    EXPECT_EQ(t.minutes(), 0);
+    EXPECT_EQ(t.seconds(), 1);
+    t -= 2;
+    EXPECT_EQ(t.hours(), 23);
+    EXPECT_EQ(t.minutes(), 59);
+    EXPECT_EQ(t.seconds(), 59);
+    t += -3600;
+    EXPECT_EQ(t.hours(), 22);
+    neforce::time earlier(1, 2, 3);
+    EXPECT_TRUE(earlier < neforce::time(1, 2, 4));
+    EXPECT_FALSE(neforce::time(2, 0, 0) < earlier);
+    EXPECT_EQ(neforce::time(1, 2, 3).to_hash(), earlier.to_hash());
+    EXPECT_EQ(earlier.to_seconds(), 3723);
+    EXPECT_EQ(earlier - neforce::time(0, 0, 3), 3720);
+    neforce::time copy = earlier;
+    copy.swap(t);
+    EXPECT_EQ(t.hours(), 1);
+    EXPECT_EQ(copy.hours(), 22);
+    const neforce::time invalid_time(24, 0, 0);
+    EXPECT_EQ(invalid_time.hours(), 0);
+    EXPECT_THROW(ignore = neforce::time::parse("1:02:03"), value_exception);
+    EXPECT_EQ(neforce::time::parse("01:02:03"), earlier);
+}
+
+TEST(TimestampTest, MoveOperationsClearSourceTimestamp) {
+    timestamp first(1234567890);
+    timestamp moved(move(first));
+    EXPECT_EQ(moved.value(), 1234567890);
+    EXPECT_EQ(first.value(), 0);
+    timestamp assigned(42);
+    assigned = move(moved);
+    EXPECT_EQ(assigned.value(), 1234567890);
+    EXPECT_EQ(moved.value(), 0);
+}

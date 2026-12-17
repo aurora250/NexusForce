@@ -346,14 +346,11 @@ namespace {
             }
             case element::kind::panel:
             case element::kind::band: {
-                using padding = struct style::padding;
-                const padding pad = style.padding.value_or(padding{});
                 const int border_w = (k == element::kind::panel && style.border.has_value() &&
                                       style.border.value() != style::border::none)
                                              ? 2
                                              : 0;
-                content_w = (el.children().empty() ? 0 : measure_element_width(el.children()[0])) + pad.left +
-                            pad.right + border_w;
+                content_w = (el.children().empty() ? 0 : measure_element_width(el.children()[0])) + border_w;
                 break;
             }
             case element::kind::each:
@@ -524,14 +521,11 @@ namespace {
             }
             case element::kind::panel:
             case element::kind::band: {
-                using padding = struct style::padding;
-                const padding pad = style.padding.value_or(padding{});
                 const int border_h = (k == element::kind::panel && style.border.has_value() &&
                                       style.border.value() != style::border::none)
                                              ? 2
                                              : 0;
-                content_h = (el.children().empty() ? 0 : measure_element_height(el.children()[0])) + pad.top +
-                            pad.bottom + border_h;
+                content_h = (el.children().empty() ? 0 : measure_element_height(el.children()[0])) + border_h;
                 break;
             }
             case element::kind::each:
@@ -717,7 +711,7 @@ namespace {
                 if (do_wrap) {
                     struct line {
                         vector<size_t> indices;
-                        int line_size;
+                        int line_size = 0;
                     };
                     vector<line> lines;
                     int main_available = is_row ? content_w : content_h;

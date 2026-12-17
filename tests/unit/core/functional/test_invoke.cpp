@@ -372,3 +372,22 @@ TEST_F(InvokeTest, InvokeResultWithBaseClass) {
     int result = invoke(&Base::value, d);
     EXPECT_EQ(result, 10);
 }
+
+TEST_F(InvokeTest, PointerObjectsConstAndInvokeRValueConversions) {
+    invoke_test_struct obj(12);
+    invoke_test_struct* const pointer = &obj;
+    EXPECT_EQ(invoke(&invoke_test_struct::multiply, pointer, 2), 24);
+    const invoke_test_struct* const const_pointer = &obj;
+    EXPECT_EQ(invoke(&invoke_test_struct::multiply, const_pointer, 3), 36);
+    EXPECT_EQ(invoke(&invoke_test_struct::value, obj), 12);
+    EXPECT_EQ(invoke(&invoke_test_struct::value, &obj), 12);
+    unique_ptr<invoke_test_struct> owned(new invoke_test_struct(5));
+    EXPECT_EQ(invoke(&invoke_test_struct::multiply, owned, 4), 20);
+    EXPECT_EQ(invoke(&invoke_test_struct::value, owned), 5);
+    shared_ptr<invoke_test_struct> shared = make_shared<invoke_test_struct>(7);
+    EXPECT_EQ(invoke(&invoke_test_struct::multiply, shared, 2), 14);
+    EXPECT_EQ(invoke_r<int>(free_func2, 1, 2), 3);
+    int out = 0;
+    invoke_r<void>(void_free_func2, out, 31);
+    EXPECT_EQ(out, 31);
+}

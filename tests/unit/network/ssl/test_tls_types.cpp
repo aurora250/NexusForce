@@ -1,3 +1,4 @@
+#include <NeForce/network/ssl/ssl_exception.hpp>
 #include <NeForce/network/ssl/tls/tls_types.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -72,4 +73,71 @@ TEST(TlsTypesTest, WireValuesMatchIanaRegistry) {
     EXPECT_EQ(static_cast<uint8_t>(tls_alert::no_application_protocol), 120);
     EXPECT_EQ(static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256), 0x1301);
     EXPECT_EQ(static_cast<uint16_t>(tls_cipher_suite::tls_ecdhe_ecdsa_aes_128_gcm_sha256), 0xC02B);
+}
+
+TEST(TlsTypesTest, TlsErrorCategoryCoversEveryKnownError) {
+    struct error_case {
+        tls_errc error;
+        const char* message;
+    };
+    const error_case cases[] = {{tls_errc::protocol_error, "TLS protocol error"},
+                                {tls_errc::unexpected_message, "TLS unexpected handshake message"},
+                                {tls_errc::decode_error, "TLS decode error"},
+                                {tls_errc::decrypt_error, "TLS decrypt error"},
+                                {tls_errc::bad_record_mac, "TLS record authentication failed"},
+                                {tls_errc::record_overflow, "TLS record overflow"},
+                                {tls_errc::handshake_failure, "TLS handshake failure"},
+                                {tls_errc::bad_certificate, "TLS bad certificate"},
+                                {tls_errc::certificate_expired, "TLS certificate expired"},
+                                {tls_errc::unknown_ca, "TLS unknown CA"},
+                                {tls_errc::hostname_mismatch, "TLS hostname mismatch"},
+                                {tls_errc::no_application_protocol, "TLS no application protocol"},
+                                {tls_errc::unsupported_version, "TLS unsupported version"},
+                                {tls_errc::unsupported_cipher, "TLS unsupported cipher suite"},
+                                {tls_errc::unsupported_group, "TLS unsupported key exchange group"},
+                                {tls_errc::would_block, "TLS operation would block"},
+                                {tls_errc::closed, "TLS connection closed"}};
+    for (const auto& item: cases) {
+        EXPECT_EQ(tls_category().message(static_cast<int32_t>(item.error)), string(item.message));
+    }
+    EXPECT_EQ(tls_category().message(0), "Unknown TLS error");
+    EXPECT_EQ(tls_category().message(9999), "Unknown TLS error");
+}
+
+TEST(TlsTypesTest, SslErrorCategoryDelegatesToTlsCategory) {
+    EXPECT_STREQ(ssl_category().name(), "ssl");
+    EXPECT_EQ(ssl_category().message(0), "");
+    EXPECT_EQ(ssl_category().message(static_cast<int32_t>(tls_errc::decode_error)), "TLS decode error");
+    EXPECT_EQ(ssl_category().message(static_cast<int32_t>(tls_errc::unknown_ca)), "TLS unknown CA");
+}
+
+TEST(TlsTypesTest, SslExceptionConstructorsCarryCodeAndType) {
+    const ssl_exception by_default;
+    EXPECT_STREQ(by_default.what(), "SSL Operation Failed.");
+    EXPECT_STREQ(by_default.type(), "ssl_exception");
+    EXPECT_EQ(by_default.code().value(), 0);
+    EXPECT_EQ(&by_default.code().category(), &ssl_category());
+
+    const ssl_exception by_code(static_cast<int>(tls_errc::bad_certificate));
+    EXPECT_STREQ(by_code.what(), "TLS bad certificate");
+    EXPECT_EQ(by_code.code().value(), static_cast<int>(tls_errc::bad_certificate));
+    EXPECT_EQ(&by_code.code().category(), &ssl_category());
+
+    const ssl_exception with_info("custom ssl failure", static_cast<int>(tls_errc::closed));
+    EXPECT_STREQ(with_info.what(), "custom ssl failure");
+    EXPECT_EQ(with_info.code().value(), static_cast<int>(tls_errc::closed));
+
+    const value_exception source("wrapped");
+    const ssl_exception wrapped(source);
+    EXPECT_STREQ(wrapped.what(), "wrapped");
+    EXPECT_STREQ(wrapped.type(), "ssl_exception");
+}
+
+TEST(TlsTypesTest, LastSslAndTlsErrorsAreEmptySslCodes) {
+    const error_code ssl_error = ssl_exception::last_ssl_error();
+    EXPECT_EQ(ssl_error.value(), 0);
+    EXPECT_EQ(&ssl_error.category(), &ssl_category());
+    const error_code tls_error = ssl_exception::last_tls_error();
+    EXPECT_EQ(tls_error.value(), 0);
+    EXPECT_EQ(&tls_error.category(), &ssl_category());
 }

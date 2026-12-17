@@ -50,3 +50,50 @@ TEST(CoreSharedMutexTest, ExclusiveLockExcludesAReaderAndMoveKeepsOwnership) {
     EXPECT_FALSE(moved.owns_lock());
     EXPECT_TRUE(moved.try_lock());
 }
+
+TEST(CoreSharedMutexTest, SharedLockUnmanagedAndQuietOperations) {
+    shared_lock<shared_mutex> empty;
+    EXPECT_FALSE(empty.owns_lock());
+    EXPECT_EQ(empty.mutex(), nullptr);
+    EXPECT_NO_THROW(empty.lock());
+    EXPECT_FALSE(empty.owns_lock());
+    EXPECT_NO_THROW(empty.unlock());
+    EXPECT_FALSE(empty.try_lock());
+    EXPECT_EQ(empty.release(), nullptr);
+
+    shared_mutex mtx;
+    shared_lock<shared_mutex> deferred(mtx, lock_defer_tag{});
+    deferred.unlock();
+    EXPECT_FALSE(deferred.owns_lock());
+    deferred.lock();
+    EXPECT_TRUE(deferred.owns_lock());
+    deferred.lock();
+    EXPECT_TRUE(deferred.owns_lock());
+    EXPECT_TRUE(deferred.try_lock());
+    deferred.unlock();
+    EXPECT_FALSE(deferred.owns_lock());
+    deferred.unlock();
+    EXPECT_FALSE(deferred.owns_lock());
+    EXPECT_TRUE(deferred.try_lock());
+    deferred.unlock();
+
+    shared_lock<shared_mutex> quiet(mtx, lock_quiet_tag{});
+    EXPECT_TRUE(quiet.owns_lock());
+    shared_lock<shared_mutex> assigned;
+    assigned = move(quiet);
+    EXPECT_TRUE(assigned.owns_lock());
+    EXPECT_FALSE(quiet.owns_lock());
+    assigned = move(assigned);
+    EXPECT_TRUE(assigned.owns_lock());
+    shared_lock<shared_mutex> other(mtx, lock_defer_tag{});
+    other.lock();
+    assigned.unlock();
+    assigned = move(other);
+    EXPECT_TRUE(assigned.owns_lock());
+    EXPECT_FALSE(other.owns_lock());
+    shared_mutex* released = assigned.release();
+    EXPECT_EQ(released, &mtx);
+    EXPECT_FALSE(assigned.owns_lock());
+    EXPECT_TRUE(mtx.try_lock_shared());
+    mtx.unlock_shared();
+}

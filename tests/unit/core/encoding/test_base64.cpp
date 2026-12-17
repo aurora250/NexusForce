@@ -422,3 +422,25 @@ TEST(Base64Test, DecoderAlphabetsAreDistinctAndPaddingMustTerminateInput) {
     EXPECT_THROW(base64::decode("Zg==Zm9v"), value_exception);
     EXPECT_THROW(base64::decode_url("Zg==Zm9v"), value_exception);
 }
+
+TEST(Base64Test, ConvenientEmptyOverloadsReturnEmpty) {
+    const byte_vector empty_bytes;
+    EXPECT_TRUE(base64_encode(empty_bytes).empty());
+    EXPECT_TRUE(base64_encode(const_byte_view{}).empty());
+    EXPECT_TRUE(base64_decode(string_view{}).empty());
+    EXPECT_TRUE(base64_decode(empty_bytes).empty());
+    EXPECT_EQ(base64_decode(string{}), "");
+    EXPECT_TRUE(base64::decode(" \t\r\n\f\v").empty());
+    EXPECT_TRUE(base64::decode_url(" \t\r\n\f\v").empty());
+}
+
+TEST(Base64Test, DecodeRejectsPaddingInMiddleAndNonCanonicalTrailingBits) {
+    EXPECT_THROW(base64::decode("QQ==QQ=="), value_exception);
+    EXPECT_THROW(base64::decode_url("QQ==QQ=="), value_exception);
+    EXPECT_THROW(base64::decode("=AAA"), value_exception);
+    EXPECT_THROW(base64::decode_url("=AAA"), value_exception);
+    EXPECT_EQ(base64::decode("QQ=="), (byte_vector{static_cast<byte_t>('A')}));
+    EXPECT_EQ(base64::decode_url("QQ"), (byte_vector{static_cast<byte_t>('A')}));
+    EXPECT_THROW(base64::decode("A"), value_exception);
+    EXPECT_THROW(base64::decode_url("A"), value_exception);
+}

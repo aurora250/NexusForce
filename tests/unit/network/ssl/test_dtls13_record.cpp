@@ -125,3 +125,171 @@ TEST(Dtls13RecordTest, MalformedAckIsRejected) {
     body.push_back(0x10);
     EXPECT_FALSE(dtls13_record_layer::parse_ack(body.view()).has_value());
 }
+
+TEST(Dtls13RecordTest, PlaintextOpenRejectsShortAndTruncatedDatagrams) {
+    size_t consumed = 123;
+    tls_content_type type{};
+    uint16_t epoch = 0;
+    uint64_t sequence = 0;
+    byte_vector payload;
+    const byte_vector short_datagram(12, 0x17);
+    EXPECT_FALSE(dtls13_open_plaintext(short_datagram.view(), consumed, type, epoch, sequence, payload).has_value());
+    byte_vector record = dtls13_seal_plaintext(tls_content_type::handshake, 0, 1, text_bytes("body").view());
+    ASSERT_GT(record.size(), 13u);
+    record.resize(record.size() - 1);
+    EXPECT_FALSE(dtls13_open_plaintext(record.view(), consumed, type, epoch, sequence, payload).has_value());
+    const byte_vector empty_payload = dtls13_seal_plaintext(tls_content_type::alert, 1, 2, const_byte_view());
+    const optional<size_t> opened =
+            dtls13_open_plaintext(empty_payload.view(), consumed, type, epoch, sequence, payload);
+    ASSERT_TRUE(opened.has_value());
+    EXPECT_EQ(*opened, empty_payload.size());
+    EXPECT_EQ(type, tls_content_type::alert);
+    EXPECT_EQ(epoch, 1);
+    EXPECT_EQ(sequence, 2u);
+    EXPECT_TRUE(payload.empty());
+}
+
+TEST(Dtls13RecordTest, LayerRejectsUninitializedAndUnsupportedSuites) {
+    dtls13_record_layer layer;
+    EXPECT_TRUE(layer.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+    size_t consumed = 0;
+    tls_content_type type{};
+    EXPECT_FALSE(layer.open(text_bytes("x").view(), consumed, type).has_value());
+
+    const byte_vector secret(32, 0x11);
+    const byte_vector key = byte_vector(16, 0x22);
+    const byte_vector iv = byte_vector(12, 0x33);
+    dtls13_record_layer unsupported;
+    unsupported.init(2, tls_cipher_suite::tls_chacha20_poly1305_sha256, secret.view(), key.view(), iv.view());
+    EXPECT_TRUE(unsupported.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+    EXPECT_FALSE(unsupported.open(text_bytes("x").view(), consumed, type).has_value());
+
+    dtls13_record_layer invalid_iv;
+    invalid_iv.init(2, tls_cipher_suite::tls_aes_128_gcm_sha256, secret.view(), key.view(),
+                    byte_vector(11, 0x33).view());
+    EXPECT_TRUE(invalid_iv.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+    EXPECT_FALSE(invalid_iv.open(byte_vector(32, 0x44).view(), consumed, type).has_value());
+
+    dtls13_record_layer big;
+    big.init(2, tls_cipher_suite::tls_aes_128_gcm_sha256, secret.view(), key.view(), iv.view());
+    const byte_vector oversized(dtls13_max_plaintext + 1, 0x55);
+    EXPECT_TRUE(big.seal(tls_content_type::application_data, oversized.view()).empty());
+}
+
+TEST(Dtls13RecordTest, ResetRestoresSequenceAndReplayState) {
+    dtls13_record_layer sender = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    dtls13_record_layer receiver = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("reset").view());
+    ASSERT_FALSE(record.empty());
+    EXPECT_EQ(sender.next_sequence(), 1u);
+    EXPECT_EQ(sender.epoch(), 3u);
+    sender.reset();
+    receiver.reset();
+    EXPECT_EQ(sender.next_sequence(), 0u);
+    const byte_vector again = sender.seal(tls_content_type::application_data, text_bytes("reset").view());
+    size_t consumed = 0;
+    tls_content_type type{};
+    EXPECT_TRUE(open_record(receiver, again, type, consumed).has_value());
+    receiver.reset();
+    EXPECT_TRUE(open_record(receiver, again, type, consumed).has_value());
+}
+
+TEST(Dtls13RecordTest, ParsesHeaderVariantsAndRejectsInvalidFlags) {
+    const byte_vector payload = text_bytes("hdr");
+    const byte_vector with_length = dtls13_seal_plaintext(tls_content_type::handshake, 0, 5, payload.view());
+    size_t consumed = 0;
+    tls_content_type type{};
+    uint16_t epoch = 0;
+    uint64_t sequence = 0;
+    byte_vector opened;
+    ASSERT_TRUE(dtls13_open_plaintext(with_length.view(), consumed, type, epoch, sequence, opened).has_value());
+    EXPECT_EQ(consumed, with_length.size());
+    EXPECT_EQ(type, tls_content_type::handshake);
+    EXPECT_EQ(epoch, 0);
+    EXPECT_EQ(sequence, 5u);
+    EXPECT_EQ(opened, payload);
+
+    const byte_vector empty_payload = dtls13_seal_plaintext(tls_content_type::alert, 2, 9, const_byte_view());
+    ASSERT_EQ(empty_payload.size(), 13u);
+    ASSERT_TRUE(dtls13_open_plaintext(empty_payload.view(), consumed, type, epoch, sequence, opened).has_value());
+    EXPECT_EQ(consumed, 13u);
+    EXPECT_EQ(type, tls_content_type::alert);
+    EXPECT_EQ(epoch, 2);
+    EXPECT_EQ(sequence, 9u);
+    EXPECT_TRUE(opened.empty());
+
+    const byte_vector high_fields =
+            dtls13_seal_plaintext(tls_content_type::application_data, 0x1234, 0x010203040506ULL, payload.view());
+    ASSERT_TRUE(dtls13_open_plaintext(high_fields.view(), consumed, type, epoch, sequence, opened).has_value());
+    EXPECT_EQ(consumed, high_fields.size());
+    EXPECT_EQ(type, tls_content_type::application_data);
+    EXPECT_EQ(epoch, 0x1234);
+    EXPECT_EQ(sequence, 0x010203040506ULL);
+    EXPECT_EQ(opened, payload);
+
+    byte_vector truncated_header = with_length;
+    truncated_header.resize(12);
+    EXPECT_FALSE(dtls13_open_plaintext(truncated_header.view(), consumed, type, epoch, sequence, opened).has_value());
+    byte_vector length_overrun = with_length;
+    length_overrun[11] = 0x00;
+    length_overrun[12] = 0x04;
+    EXPECT_FALSE(dtls13_open_plaintext(length_overrun.view(), consumed, type, epoch, sequence, opened).has_value());
+    byte_vector truncated_payload = with_length;
+    truncated_payload.resize(truncated_payload.size() - 1);
+    EXPECT_FALSE(dtls13_open_plaintext(truncated_payload.view(), consumed, type, epoch, sequence, opened).has_value());
+
+    dtls13_record_layer layer = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    byte_vector no_length{0x2B, 0x00, 0x00};
+    no_length.insert(no_length.end(), 16, 0x00);
+    EXPECT_FALSE(layer.open(no_length.view(), consumed, type).has_value());
+    byte_vector bad_flags(19, 0x00);
+    EXPECT_FALSE(layer.open(bad_flags.view(), consumed, type).has_value());
+    byte_vector reserved_flag(19, 0x00);
+    reserved_flag[0] = 0x30;
+    EXPECT_FALSE(layer.open(reserved_flag.view(), consumed, type).has_value());
+    const byte_vector truncated_encrypted(2, 0x20);
+    EXPECT_FALSE(layer.open(truncated_encrypted.view(), consumed, type).has_value());
+}
+
+TEST(Dtls13RecordTest, EncryptedOpenRejectsTruncatedEmptyAndReplayedRecords) {
+    dtls13_record_layer sender = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    dtls13_record_layer receiver = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("payload").view());
+    ASSERT_FALSE(record.empty());
+    size_t consumed = 0;
+    tls_content_type type{};
+    byte_vector truncated(record.begin(), record.begin() + 10);
+    EXPECT_FALSE(open_record(receiver, truncated, type, consumed).has_value());
+    byte_vector short_header = record;
+    short_header[0] = static_cast<byte_t>(0xA0);
+    EXPECT_FALSE(open_record(receiver, short_header, type, consumed).has_value());
+    byte_vector wrong_epoch = record;
+    wrong_epoch[0] = static_cast<byte_t>(0xA0 | 2);
+    EXPECT_FALSE(open_record(receiver, wrong_epoch, type, consumed).has_value());
+    uint64_t record_number = 0;
+    const optional<byte_vector> opened = receiver.open(record.view(), consumed, type, &record_number);
+    ASSERT_TRUE(opened.has_value());
+    EXPECT_EQ(record_number, 0u);
+    EXPECT_EQ(*opened, text_bytes("payload"));
+    EXPECT_FALSE(open_record(receiver, record, type, consumed).has_value());
+}
+
+TEST(Dtls13RecordTest, AckParsingRejectsTruncatedAndOddLengths) {
+    byte_vector empty;
+    EXPECT_FALSE(dtls13_record_layer::parse_ack(empty.view()).has_value());
+    byte_vector odd{0x00, 0x0F};
+    EXPECT_FALSE(dtls13_record_layer::parse_ack(odd.view()).has_value());
+    byte_vector overrun{0x00, 0x10, 0x00};
+    EXPECT_FALSE(dtls13_record_layer::parse_ack(overrun.view()).has_value());
+    byte_vector zero{0x00, 0x00};
+    const optional<vector<dtls13_record_number>> none = dtls13_record_layer::parse_ack(zero.view());
+    ASSERT_TRUE(none.has_value());
+    EXPECT_TRUE(none->empty());
+    vector<dtls13_record_number> many;
+    many.push_back(dtls13_record_number{1, 2});
+    const byte_vector body = dtls13_record_layer::serialize_ack(many);
+    byte_vector truncated_body(body.begin(), body.end() - 1);
+    byte_vector declared{0x00, 0x10};
+    declared.insert(declared.end(), truncated_body.begin() + 2, truncated_body.end());
+    EXPECT_FALSE(dtls13_record_layer::parse_ack(declared.view()).has_value());
+}

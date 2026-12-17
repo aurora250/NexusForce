@@ -320,3 +320,11 @@ TEST_F(PriorityQueueTest, DuplicateElements) {
     pq.pop();
     EXPECT_EQ(pq.top(), 3);
 }
+
+TEST_F(PriorityQueueTest, SelfSwapKeepsTopElement) {
+    priority_queue<int> values;
+    values.push(7);
+    values.swap(values);
+    EXPECT_EQ(values.size(), 1u);
+    EXPECT_EQ(values.top(), 7);
+}

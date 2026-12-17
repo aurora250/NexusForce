@@ -48,6 +48,21 @@ TEST(MDCTest, Snapshot) {
     mdc::clear();
 }
 
+TEST(MDCTest, OverwriteRemoveMissingAndSnapshotIsolation) {
+    mdc::clear();
+    mdc::put("key", "first");
+    mdc::put("key", "second");
+    EXPECT_EQ(mdc::get("key"), "second");
+    auto snapshot = mdc::snapshot();
+    mdc::put("key", "third");
+    EXPECT_EQ(snapshot["key"], "second");
+    EXPECT_EQ(mdc::get("key"), "third");
+    mdc::remove("missing");
+    EXPECT_EQ(mdc::get("missing"), "");
+    mdc::clear();
+    EXPECT_TRUE(mdc::empty());
+}
+
 class OverflowPolicyTest : public ::testing::Test {
 protected:
     void SetUp() override {

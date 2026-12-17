@@ -1,8 +1,47 @@
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/container/vector.hpp>
+#include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+
+namespace {
+    struct list_throwing_value {
+        static int copies_before_throw;
+        int value = 0;
+
+        list_throwing_value() = default;
+
+        explicit list_throwing_value(const int v) :
+        value(v) {}
+
+        list_throwing_value(const list_throwing_value& other) :
+        value(other.value) {
+            if (copies_before_throw == 0) {
+                throw value_exception("list copy failure");
+            }
+            if (copies_before_throw > 0) {
+                --copies_before_throw;
+            }
+        }
+
+        list_throwing_value& operator=(const list_throwing_value& other) {
+            value = other.value;
+            return *this;
+        }
+
+        list_throwing_value(list_throwing_value&& other) noexcept :
+        value(other.value) {}
+
+        list_throwing_value& operator=(list_throwing_value&& other) noexcept {
+            value = other.value;
+            return *this;
+        }
+    };
+
+    int list_throwing_value::copies_before_throw = -1;
+} // namespace
+
 
 class ListTest : public ::testing::Test {
 protected:
@@ -818,4 +857,71 @@ TEST_F(ListTest, IteratorContainer) {
     list<int> l;
     auto it = l.begin();
     EXPECT_EQ(it.container(), &l);
+}
+
+TEST_F(ListTest, ConstEndMatchesCend) {
+    const list<int> l = {1, 2, 3};
+    EXPECT_EQ(l.end(), l.cend());
+    EXPECT_EQ(l.begin(), l.cbegin());
+    EXPECT_EQ(*l.begin(), 1);
+}
+
+TEST_F(ListTest, TransferSamePositionIsNoOp) {
+    list<int> l = {1, 2, 3};
+    l.transfer(l.end(), l.begin(), l.end());
+    ASSERT_EQ(l.size(), 3u);
+    auto it = l.begin();
+    EXPECT_EQ(*it++, 1);
+    EXPECT_EQ(*it++, 2);
+    EXPECT_EQ(*it++, 3);
+}
+
+TEST_F(ListTest, SpliceNoOpsPreserveList) {
+    list<int> l1 = {1, 2};
+    list<int> l2 = {3, 4};
+    l1.splice(l1.begin(), l2, l2.begin(), l2.begin());
+    EXPECT_EQ(l1.size(), 2u);
+    EXPECT_EQ(l2.size(), 2u);
+    l1.splice(l1.begin(), l1, l1.begin());
+    EXPECT_EQ(l1.size(), 2u);
+    EXPECT_EQ(*l1.begin(), 1);
+}
+
+TEST_F(ListTest, ThrowingConstructorRollsBack) {
+    list_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW((list<list_throwing_value>(3, list_throwing_value(4))), value_exception);
+    list_throwing_value::copies_before_throw = 1;
+    list<list_throwing_value> source;
+    source.emplace_back(1);
+    source.emplace_back(2);
+    list_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW((list<list_throwing_value>(source.begin(), source.end())), value_exception);
+    list_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW((list<list_throwing_value>(source, allocator<list_node<list_throwing_value>>())), value_exception);
+    list_throwing_value::copies_before_throw = -1;
+}
+
+TEST_F(ListTest, ThrowingAssignmentAndInsertsRollBack) {
+    list<list_throwing_value> source;
+    source.emplace_back(1);
+    source.emplace_back(2);
+    source.emplace_back(3);
+    list<list_throwing_value> target;
+    target.emplace_back(99);
+    list_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW(target = source, value_exception);
+    EXPECT_TRUE(target.empty());
+
+    target.emplace_back(10);
+    list_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW(target.insert(target.end(), source.begin(), source.end()), value_exception);
+    ASSERT_EQ(target.size(), 1u);
+    EXPECT_EQ(target.front().value, 10);
+
+    list_throwing_value value(7);
+    list_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW(target.insert(target.end(), 3, value), value_exception);
+    ASSERT_EQ(target.size(), 1u);
+    EXPECT_EQ(target.front().value, 10);
+    list_throwing_value::copies_before_throw = -1;
 }

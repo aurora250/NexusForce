@@ -327,3 +327,156 @@ TEST(LoggerRegistryTest, FlushAllWithCrossLoggerSink) {
     source->clear_sinks();
     target->clear_sinks();
 }
+
+TEST_F(LoggerTest, RemoveMissingContextIsNoOp) {
+    auto log = root();
+    log->set_level(log_level::INFO);
+    log->add_context("keep", "yes");
+    log->remove_context("absent");
+    NEFORCE_LOG_INFO("context check");
+    ASSERT_EQ(mock_->events.size(), 1u);
+    ASSERT_NE(mock_->events[0].context, nullptr);
+    EXPECT_EQ(mock_->events[0].context->size(), 1u);
+    EXPECT_EQ(mock_->events[0].context->at("keep"), "yes");
+}
+
+TEST_F(LoggerTest, MdcOverridesLoggerContext) {
+    auto log = root();
+    log->set_level(log_level::INFO);
+    log->add_context("shared", "logger");
+    log->add_context("only_logger", "kept");
+    mdc::put("shared", "mdc");
+    mdc::put("trace", "t-1");
+    NEFORCE_LOG_INFO("mdc check");
+    mdc::clear();
+    ASSERT_EQ(mock_->events.size(), 1u);
+    ASSERT_NE(mock_->events[0].context, nullptr);
+    EXPECT_EQ(mock_->events[0].context->at("shared"), "mdc");
+    EXPECT_EQ(mock_->events[0].context->at("only_logger"), "kept");
+    EXPECT_EQ(mock_->events[0].context->at("trace"), "t-1");
+}
+
+TEST_F(LoggerTest, ReenableAsyncReplacesPreviousMode) {
+    auto log = root();
+    log->set_level(log_level::INFO);
+    log->enable_async(nullptr, 16, overflow_policy::block);
+    NEFORCE_LOG_INFO("first async");
+    log->enable_async(nullptr, 16, overflow_policy::discard);
+    NEFORCE_LOG_INFO("second async");
+    log->flush();
+    log->disable_async();
+    ASSERT_EQ(mock_->events.size(), 2u);
+    EXPECT_EQ(mock_->events[0].message, "first async");
+    EXPECT_EQ(mock_->events[1].message, "second async");
+}
+
+TEST_F(LoggerTest, StoppedPoolFallsBackToDirectWrite) {
+    auto log = root();
+    log->set_level(log_level::INFO);
+    auto pool = make_shared<thread_pool>();
+    ASSERT_TRUE(pool->start(1));
+    log->enable_async(pool, 8, overflow_policy::block);
+    pool->stop();
+    NEFORCE_LOG_INFO("after stop");
+    log->disable_async();
+    ASSERT_EQ(mock_->events.size(), 1u);
+    EXPECT_EQ(mock_->events[0].message, "after stop");
+}
+
+TEST(LoggerAsyncBlockTest, FullQueueBlocksUntilDrained) {
+    auto log = root();
+    log->disable_async();
+    log->clear_sinks();
+    log->set_level(log_level::INFO);
+    log->set_filter({});
+    log->clear_context();
+    auto sink = make_shared<mock_sink>();
+    log->add_sink(sink);
+
+    auto pool = make_shared<thread_pool>();
+    ASSERT_TRUE(pool->start(1));
+    atomic<bool> blocker_entered{false};
+    atomic<bool> release{false};
+    pool->submit_task([&] {
+        blocker_entered.store(true);
+        while (!release.load()) {
+            this_thread::yield();
+        }
+    });
+    while (!blocker_entered.load()) {
+        this_thread::yield();
+    }
+    log->enable_async(pool, 1, overflow_policy::block);
+    log->log(log_level::INFO, "first", source_location{"test.cpp", "test", 1});
+    atomic<bool> started{false};
+    thread producer([&] {
+        started.store(true);
+        log->log(log_level::INFO, "second", source_location{"test.cpp", "test", 1});
+    });
+    while (!started.load()) {
+        this_thread::yield();
+    }
+    this_thread::sleep_for(milliseconds(20));
+    release.store(true);
+    producer.join();
+    log->disable_async();
+    ASSERT_EQ(sink->events.size(), 2u);
+    EXPECT_EQ(sink->events[0].message, "first");
+    EXPECT_EQ(sink->events[1].message, "second");
+    pool->stop();
+    log->clear_sinks();
+}
+
+TEST(LoggerSinkErrorTest, SinkExceptionsAreContained) {
+    class throwing_sink final : public log_sink {
+    public:
+        void log(const log_event&) override { throw value_exception("sink log failure"); }
+
+        void flush() override { throw value_exception("sink flush failure"); }
+    };
+
+    auto log = root();
+    log->disable_async();
+    log->clear_sinks();
+    log->set_level(log_level::TRACE);
+    log->set_filter({});
+    auto healthy = make_shared<mock_sink>();
+    log->add_sink(healthy);
+    log->add_sink(make_shared<throwing_sink>());
+    EXPECT_NO_THROW(log->log(log_level::INFO, "sync", source_location{"test.cpp", "test", 1}));
+    EXPECT_NO_THROW(log->flush());
+    EXPECT_EQ(healthy->events.size(), 1u);
+    EXPECT_EQ(healthy->flush_count, 1u);
+
+    healthy->events.clear();
+    healthy->flush_count = 0;
+    log->enable_async(nullptr, 32, overflow_policy::block);
+    EXPECT_NO_THROW(log->log(log_level::INFO, "async", source_location{"test.cpp", "test", 1}));
+    EXPECT_NO_THROW(log->flush());
+    log->disable_async();
+    EXPECT_EQ(healthy->events.size(), 1u);
+    EXPECT_EQ(healthy->events[0].message, "async");
+    EXPECT_GE(healthy->flush_count, 1u);
+    log->clear_sinks();
+}
+
+TEST(LoggerRegistryTest, EmptyAndRootNamesReturnRootLogger) {
+    auto& registry = logger_registry::instance();
+    EXPECT_EQ(registry.get_logger(""), registry.root_logger());
+    EXPECT_EQ(registry.get_logger("root"), registry.root_logger());
+}
+
+TEST(HierarchicalLoggerTest, DeepInheritancePropagates) {
+    auto& registry = logger_registry::instance();
+    auto top = registry.get_logger("deep_level");
+    auto mid = registry.get_logger("deep_level.mid");
+    auto leaf = registry.get_logger("deep_level.mid.leaf");
+    top->set_level(log_level::ERROR);
+    EXPECT_EQ(mid->effective_level(), log_level::ERROR);
+    EXPECT_EQ(leaf->effective_level(), log_level::ERROR);
+    top->set_level(log_level::DEBUG);
+    EXPECT_EQ(mid->effective_level(), log_level::DEBUG);
+    EXPECT_EQ(leaf->effective_level(), log_level::DEBUG);
+    mid->set_level(logger::INHERIT);
+    leaf->set_level(logger::INHERIT);
+}

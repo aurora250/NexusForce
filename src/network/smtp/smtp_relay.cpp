@@ -97,10 +97,11 @@ namespace {
         vector<mx_host> hosts;
         hosts.reserve(records.size());
         for (const auto& record: records) {
-            const string trimmed = record.trim();
-            if (trimmed.empty()) {
+            if (record.trim().empty()) {
                 continue;
             }
+            string trimmed = record;
+            trimmed.trim_left();
             uint32_t priority = 0;
             string host = trimmed;
             const size_t space = trimmed.find(' ');

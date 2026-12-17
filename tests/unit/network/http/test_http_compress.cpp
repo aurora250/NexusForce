@@ -272,4 +272,333 @@ TEST_F(HttpCompressFilterTest, BrotliOnlyWithIdentityRejectedIsNotAcceptable) {
 #    endif
 }
 
+TEST_F(HttpCompressFilterTest, DisabledFilterDoesNothing) {
+    compress_filter filter;
+    filter.enabled = false;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+    EXPECT_EQ(resp.body.size(), 2048u);
+}
+
+TEST_F(HttpCompressFilterTest, HeadRequestIsNotCompressed) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.method = http_method::HEAD();
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+    EXPECT_EQ(resp.body.size(), 2048u);
+}
+
+TEST_F(HttpCompressFilterTest, NonOkStatusIsNotCompressed) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::partial_content;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.status, http_status::partial_content);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+}
+
+TEST_F(HttpCompressFilterTest, ExistingContentEncodingIsPreserved) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.set_header("Content-Encoding", "br");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "br");
+    EXPECT_EQ(resp.body.size(), 2048u);
+}
+
+TEST_F(HttpCompressFilterTest, EmptyBodyWithZeroMinSizeIsNotCompressed) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body.clear();
+
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+    EXPECT_TRUE(resp.body.empty());
+}
+
+TEST_F(HttpCompressFilterTest, EmptyContentTypeIsCompressible) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.headers.clear();
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+}
+
+TEST_F(HttpCompressFilterTest, AdditionalBinaryContentTypesAreSkipped) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.body = string(2048, 'A');
+    const char* skipped[] = {"video/mp4",        "audio/mpeg",        "application/zip",
+                             "application/gzip", "application/x-tar", "application/octet-stream",
+                             "font/woff2"};
+    for (const char* type: skipped) {
+        resp.set_content_type(string(type));
+        resp.set_header("Content-Encoding", "");
+        resp.body = string(2048, 'A');
+        filter.post_filter(req, resp);
+        EXPECT_TRUE(resp.header("Content-Encoding").empty()) << type;
+    }
+}
+
+TEST_F(HttpCompressFilterTest, InvalidQualityFallsBackToUncompressed) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    req.set_header("Accept-Encoding", "gzip;q=abc");
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+
+    req.set_header("Accept-Encoding", "gzip;q=2");
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+
+    req.set_header("Accept-Encoding", "gzip;q=-1");
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+}
+
+TEST_F(HttpCompressFilterTest, ExtraQualityParametersAreIgnored) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip;level=9");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+
+    req.set_header("Accept-Encoding", "gzip;foo=bar;q=0.5");
+    resp.set_header("Content-Encoding", "");
+    resp.body = string(2048, 'A');
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+}
+
+TEST_F(HttpCompressFilterTest, DeflateSelectedWhenHighestQuality) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "deflate;q=0.9, gzip;q=0.8");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "deflate");
+    EXPECT_EQ(resp.header("Content-Length"), to_string(resp.body.size()));
+}
+
+TEST_F(HttpCompressFilterTest, IdentityOnlyLeavesBodyUnchanged) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "identity");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+    EXPECT_EQ(resp.body.size(), 2048u);
+}
+
+TEST_F(HttpCompressFilterTest, AllCodingsRejectedReturnsNotAcceptable) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "identity;q=0");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.status_message = "OK";
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.status, http_status::not_acceptable);
+    EXPECT_EQ(resp.status_message, "Not Acceptable");
+    EXPECT_TRUE(resp.body.empty());
+    EXPECT_EQ(resp.header("Vary"), "Accept-Encoding");
+
+    req.set_header("Accept-Encoding", "*;q=0");
+    resp.status = http_status::ok;
+    resp.body = string(2048, 'A');
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.status, http_status::not_acceptable);
+}
+
+TEST_F(HttpCompressFilterTest, IdentityRejectedButGzipAllowed) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "identity;q=0, gzip;q=0.4");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+}
+
+TEST_F(HttpCompressFilterTest, ChunkedResponseDropsContentLength) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.chunked_encoding = true;
+    resp.set_content_type("text/plain");
+    resp.set_header("Content-Length", "2048");
+    resp.set_header("X-Keep", "yes");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+    EXPECT_TRUE(resp.header("Content-Length").empty());
+    EXPECT_EQ(resp.header("X-Keep"), "yes");
+}
+
+TEST_F(HttpCompressFilterTest, StrongEtagBecomesWeak) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.set_header("ETag", "\"abc\"");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("ETag"), "W/\"abc\"");
+}
+
+TEST_F(HttpCompressFilterTest, WeakEtagIsPreserved) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.set_header("ETag", "W/\"abc\"");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("ETag"), "W/\"abc\"");
+}
+
+TEST_F(HttpCompressFilterTest, VaryHeaderIsMergedAndDeduplicated) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "gzip");
+
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.set_header("Vary", "Origin");
+    resp.body = string(2048, 'A');
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Vary"), "Origin, Accept-Encoding");
+
+    resp.status = http_status::ok;
+    resp.set_header("Content-Encoding", "");
+    resp.set_header("Vary", "Origin, Accept-Encoding");
+    resp.body = string(2048, 'A');
+    filter.post_filter(req, resp);
+    EXPECT_EQ(resp.header("Vary"), "Origin, Accept-Encoding");
+}
+
+TEST_F(HttpCompressFilterTest, StarQualityWithExplicitOverride) {
+    compress_filter filter;
+    filter.min_size = 0_KB;
+
+    http_request req;
+    req.set_header("Accept-Encoding", "*;q=1, gzip;q=0.2");
+    http_response resp;
+    resp.status = http_status::ok;
+    resp.set_content_type("text/plain");
+    resp.body = string(2048, 'A');
+
+    filter.post_filter(req, resp);
+#    ifdef NEFORCE_SUPPORT_BROTLI
+    EXPECT_EQ(resp.header("Content-Encoding"), "br");
+#    else
+    EXPECT_EQ(resp.header("Content-Encoding"), "deflate");
+#    endif
+}
+
 #endif

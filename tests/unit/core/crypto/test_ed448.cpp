@@ -126,3 +126,46 @@ TEST(Ed448Test, SignVerifyRoundTrip) {
     const byte_t tampered[] = {0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEE};
     EXPECT_FALSE(ed448::verify(public_key, const_byte_view{tampered, 8}, {signature.data(), 114}));
 }
+
+TEST(Ed448Test, RejectsMalformedPublicKeysAndSignatures) {
+    const ed448_private_key seed = ed448::generate_private();
+    const ed448_public_key public_key = ed448::public_from_private(seed);
+    const ed448_signature signature = ed448::sign(seed, const_byte_view());
+
+    ed448_public_key bad_bits = public_key;
+    bad_bits[56] = static_cast<byte_t>(bad_bits[56] | 0x01U);
+    EXPECT_FALSE(ed448::verify(bad_bits, const_byte_view(), {signature.data(), 114}));
+
+    ed448_public_key oversized{};
+    for (size_t i = 0; i < 56; ++i) {
+        oversized[i] = 0xFF;
+    }
+    oversized[56] = 0x00;
+    EXPECT_FALSE(ed448::verify(oversized, const_byte_view(), {signature.data(), 114}));
+
+    ed448_public_key zero_x_negative{};
+    zero_x_negative[0] = 0x01;
+    zero_x_negative[56] = 0x80;
+    EXPECT_FALSE(ed448::verify(zero_x_negative, const_byte_view(), {signature.data(), 114}));
+
+    ed448_public_key all_zero{};
+    EXPECT_FALSE(ed448::verify(all_zero, const_byte_view(), {signature.data(), 114}));
+
+    ed448_signature bad_r = signature;
+    for (size_t i = 0; i < 57; ++i) {
+        bad_r[i] = 0xFF;
+    }
+    EXPECT_FALSE(ed448::verify(public_key, const_byte_view(), {bad_r.data(), 114}));
+
+    ed448_signature zero_s = signature;
+    for (size_t i = 57; i < 114; ++i) {
+        zero_s[i] = 0x00;
+    }
+    EXPECT_FALSE(ed448::verify(public_key, const_byte_view(), {zero_s.data(), 114}));
+
+    EXPECT_EQ(to_hex(byte_vector(ed448::public_from_private(seed).data(), 57)),
+              to_hex(byte_vector(ed448::public_from_private(seed).data(), 57)));
+    const ed448_signature second = ed448::sign(seed, const_byte_view());
+    EXPECT_EQ(to_hex(byte_vector(signature.data(), 114)), to_hex(byte_vector(second.data(), 114)));
+    EXPECT_FALSE(public_key.empty());
+}

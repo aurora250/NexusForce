@@ -550,13 +550,13 @@ public:
      * @brief 解析待解析的基类名称
      * @param reg 注册表指针
      */
-    void resolve_bases(registry* reg);
+    NEFORCE_API void resolve_bases(registry* reg);
 
     /**
      * @brief 无锁解析待解析的基类名称
      * @param reg 注册表指针
      */
-    void resolve_bases_unlocked(registry* reg);
+    NEFORCE_API void resolve_bases_unlocked(registry* reg);
 
     /**
      * @brief 是否有待解析的基类

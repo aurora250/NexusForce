@@ -339,4 +339,39 @@ TEST_F(StreamDecompressorTest, Statistics) {
     EXPECT_NEAR(sd.expansion_ratio(), static_cast<double>(result.size()) / compressed_.size(), 1e-9);
 }
 
+TEST_F(StreamCompressorTest, FinishMarksStreamFinishedAndEmptyBlocks) {
+    lz4_compressor::stream_compressor sc;
+    EXPECT_TRUE(sc.compress(const_byte_view{}, false).empty());
+    auto block = sc.compress(const_byte_view(original_.data(), original_.size()), false);
+    EXPECT_FALSE(block.empty());
+    EXPECT_TRUE(sc.finish().empty());
+    EXPECT_THROW(sc.compress(const_byte_view(original_.data(), 1)), lz4_exception);
+
+    lz4_compressor::stream_compressor moved(move(sc));
+    EXPECT_THROW(sc.finish(), lz4_exception);
+}
+
+TEST_F(StreamDecompressorTest, FinishAndEmptyInput) {
+    lz4_compressor::stream_decompressor sd;
+    EXPECT_TRUE(sd.decompress(byte_view{}).empty());
+    const auto dec = sd.decompress(compressed_.view());
+    const auto tail = sd.finish();
+    EXPECT_TRUE(tail.empty());
+    EXPECT_EQ(dec, original_);
+    EXPECT_THROW(sd.decompress(compressed_.view(0, 1)), lz4_exception);
+
+    lz4_compressor::stream_decompressor moved(move(sd));
+    EXPECT_THROW(sd.finish(), lz4_exception);
+}
+
+TEST(Lz4Compressor, NegativeAndVeryHighLevels) {
+    auto original = make_sample_vector();
+    for (const int level: {-5, -1, 13, 100}) {
+        const auto compressed = lz4_compressor::compress(original.begin(), original.end(), level);
+        ASSERT_FALSE(compressed.empty()) << "level=" << level;
+        const auto decompressed = lz4_compressor::decompress(compressed.begin(), compressed.end());
+        EXPECT_EQ(decompressed, original) << "level=" << level;
+    }
+}
+
 #endif

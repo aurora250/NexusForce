@@ -7,6 +7,10 @@ using neforce::test::read_control_line;
 using namespace neforce::ftp;
 
 namespace {
+    void send_text(tcp_socket& socket, const string_view text) {
+        socket.send_all(memory_view<const char>(text.data(), text.size()));
+    }
+
     class testable_ftp_socket : public ftp_socket {
     public:
         explicit testable_ftp_socket(tcp_socket&& sock) :
@@ -33,6 +37,25 @@ namespace {
         tcp_socket server = acceptor.accept();
         return {move(client), move(server)};
     }
+
+    class extended_ftp_socket : public ftp_socket {
+    public:
+        extended_ftp_socket() = default;
+
+        explicit extended_ftp_socket(tcp_socket&& sock) :
+        ftp_socket(sock.release()) {}
+
+        using ftp_socket::clear_buffer;
+        using ftp_socket::ctrl_read_line;
+        using ftp_socket::ctrl_recv;
+        using ftp_socket::ctrl_send;
+        using ftp_socket::drop_control_tls;
+        using ftp_socket::export_tls_session;
+        using ftp_socket::read_response;
+        using ftp_socket::reset_tls;
+        using ftp_socket::send_multiline_response;
+        using ftp_socket::send_response;
+    };
 } // namespace
 
 
@@ -40,7 +63,7 @@ TEST(FtpSocket, ReadAndWriteResponseOverTcp) {
     auto pair = make_tcp_pair();
     testable_ftp_socket socket{move(pair.server)};
 
-    pair.client.send_all("220 Hello\r\n");
+    send_text(pair.client, "220 Hello\r\n");
     const auto hello = socket.read_response();
     EXPECT_EQ(hello.code, 220);
     EXPECT_EQ(hello.message, "Hello");
@@ -53,7 +76,7 @@ TEST(FtpSocket, ReadMultilineAndRejectOverlongLine) {
     {
         auto pair = make_tcp_pair();
         testable_ftp_socket socket{move(pair.server)};
-        pair.client.send_all("211-Features:\r\n UTF8\r\n MDTM\r\n211 End\r\n");
+        send_text(pair.client, "211-Features:\r\n UTF8\r\n MDTM\r\n211 End\r\n");
         const auto response = socket.read_response();
         EXPECT_EQ(response.code, 211);
         EXPECT_EQ(response.message, "Features:\n UTF8\n MDTM\nEnd");
@@ -65,5 +88,167 @@ TEST(FtpSocket, ReadMultilineAndRejectOverlongLine) {
         line += "\r\n";
         pair.client.send_all(memory_view<const char>(line.data(), line.size()));
         EXPECT_THROW(socket.read_response(), ftp_exception);
+    }
+}
+
+TEST(FtpSocket, ReadLineAndBufferState) {
+    auto pair = make_tcp_pair();
+    extended_ftp_socket socket{move(pair.server)};
+
+    send_text(pair.client, "one\r\n");
+    string line;
+    EXPECT_TRUE(socket.ctrl_read_line(line));
+    EXPECT_EQ(line, "one");
+
+    send_text(pair.client, "two\n");
+    EXPECT_TRUE(socket.ctrl_read_line(line));
+    EXPECT_EQ(line, "two");
+
+    char probe = 0;
+    EXPECT_EQ(socket.ctrl_recv(&probe, 0), 0);
+
+    pair.client.close();
+    EXPECT_FALSE(socket.ctrl_read_line(line));
+    EXPECT_TRUE(line.empty());
+
+    extended_ftp_socket idle;
+    EXPECT_EQ(idle.ctrl_recv(&probe, 1), -1);
+    EXPECT_FALSE(idle.ctrl_read_line(line));
+}
+
+TEST(FtpSocket, LineLengthLimitAndOverlongResponse) {
+    auto pair = make_tcp_pair();
+    extended_ftp_socket socket{move(pair.server)};
+    socket.set_max_line_length(byte_size{4});
+    send_text(pair.client, "12345\r\n");
+    string line;
+    EXPECT_THROW(static_cast<void>(socket.ctrl_read_line(line)), ftp_exception);
+
+    socket.clear_buffer();
+    socket.set_max_line_length(byte_size{0});
+    send_text(pair.client, "123456789\r\n");
+    EXPECT_TRUE(socket.ctrl_read_line(line));
+    EXPECT_EQ(line, "123456789");
+}
+
+TEST(FtpSocket, ResponseErrorsAndConnectionClose) {
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        pair.client.close();
+        EXPECT_THROW(static_cast<void>(socket.read_response()), ftp_exception);
+    }
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        send_text(pair.client, "220-\r\n220 done\r\n");
+        const auto response = socket.read_response(2);
+        EXPECT_EQ(response.code, 220);
+        EXPECT_EQ(response.message, "\ndone");
+        send_text(pair.client, "220-\r\nsecond\r\n220 done\r\n");
+        EXPECT_THROW(static_cast<void>(socket.read_response(2)), ftp_exception);
+    }
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        send_text(pair.client, "220 One\r\n");
+        const auto response = socket.read_response();
+        EXPECT_EQ(response.code, 220);
+        EXPECT_EQ(response.message, "One");
+        socket.clear_buffer();
+    }
+}
+
+TEST(FtpSocket, SendResponseValidationAndMultiline) {
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        EXPECT_THROW(socket.send_response(99, "bad"), ftp_exception);
+        EXPECT_THROW(socket.send_response(600, "bad"), ftp_exception);
+        EXPECT_THROW(socket.send_response(200, "bad\rtext"), ftp_exception);
+        EXPECT_THROW(socket.send_response(200, "bad\ntext"), ftp_exception);
+
+        ftp_response response;
+        response.code = 250;
+        response.message = "Done";
+        socket.send_response(response);
+        EXPECT_EQ(read_control_line(pair.client), "250 Done");
+    }
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        EXPECT_THROW(socket.send_multiline_response(99, {"a", "b"}), ftp_exception);
+        EXPECT_THROW(socket.send_multiline_response(211, {"only"}), ftp_exception);
+        EXPECT_THROW(socket.send_multiline_response(211, {"bad\r", "b"}), ftp_exception);
+        EXPECT_THROW(socket.send_multiline_response(211, {"a", "bad\n", "end"}), ftp_exception);
+        EXPECT_THROW(socket.send_multiline_response(211, {"a", "end\r"}), ftp_exception);
+
+        socket.send_multiline_response(211, {"First", "Middle", "Last"});
+        EXPECT_EQ(read_control_line(pair.client), "211-First");
+        EXPECT_EQ(read_control_line(pair.client), "Middle");
+        EXPECT_EQ(read_control_line(pair.client), "211 Last");
+    }
+}
+
+TEST(FtpSocket, TlsStateAndMoveSemantics) {
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        EXPECT_FALSE(socket.is_tls_active());
+        EXPECT_FALSE(socket.is_data_protected());
+        const auto info = socket.get_tls_info();
+        EXPECT_FALSE(info.active);
+        EXPECT_FALSE(info.data_channel);
+        EXPECT_FALSE(info.peer_verified);
+        EXPECT_EQ(socket.export_tls_session(), nullptr);
+
+        socket.drop_control_tls();
+        EXPECT_FALSE(socket.is_tls_active());
+        socket.reset_tls();
+        EXPECT_FALSE(socket.is_tls_active());
+        EXPECT_FALSE(socket.is_data_protected());
+    }
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        send_text(pair.client, "200 One\r\n200 Two\r\n");
+        const auto first = socket.read_response();
+        EXPECT_EQ(first.message, "One");
+        extended_ftp_socket moved{move(socket)};
+        const auto second = moved.read_response();
+        EXPECT_EQ(second.message, "Two");
+
+        auto other_pair = make_tcp_pair();
+        extended_ftp_socket other{move(other_pair.server)};
+        send_text(other_pair.client, "201 Other\r\n");
+        other = move(moved);
+        send_text(pair.client, "202 Moved\r\n");
+        const auto after = other.read_response();
+        EXPECT_EQ(after.code, 202);
+        EXPECT_EQ(after.message, "Moved");
+    }
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket first{move(pair.server)};
+        send_text(pair.client, "210 A\r\n210 B\r\n");
+        EXPECT_EQ(first.read_response().code, 210);
+        extended_ftp_socket second{move(first)};
+        auto third_pair = make_tcp_pair();
+        extended_ftp_socket third{move(third_pair.server)};
+        second = move(third);
+        send_text(third_pair.client, "203 Moved\r\n");
+        EXPECT_EQ(second.read_response().code, 203);
+    }
+    {
+        auto source_pair = make_tcp_pair();
+        extended_ftp_socket source{move(source_pair.server)};
+        send_text(source_pair.client, "204 A\r\n204 B\r\n");
+        ASSERT_EQ(source.read_response().code, 204);
+        auto target_pair = make_tcp_pair();
+        extended_ftp_socket target{move(target_pair.server)};
+        target = move(source);
+        const auto buffered = target.read_response();
+        EXPECT_EQ(buffered.code, 204);
+        EXPECT_EQ(buffered.message, "B");
     }
 }

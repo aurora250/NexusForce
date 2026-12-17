@@ -170,3 +170,30 @@ TEST(BufferTest, EmptyScatterGather) {
 }
 
 #endif
+
+TEST(BufferTest, SingleBufferSequencesAndEmptyOperations) {
+    char data[4]{'a', 'b', 'c', 'd'};
+    mutable_buffers mutable_single(mutable_buffer(data, 4));
+    EXPECT_EQ(mutable_single.size(), 1U);
+    EXPECT_FALSE(mutable_single.empty());
+    EXPECT_EQ(mutable_single[0].size(), 4U);
+    mutable_buffers empty_mutable;
+    EXPECT_TRUE(empty_mutable.empty());
+    empty_mutable.push_back(mutable_buffer(data, 2));
+    EXPECT_EQ(empty_mutable.size(), 1U);
+    const_buffers const_single(const_buffer(data, 4));
+    EXPECT_EQ(const_single.size(), 1U);
+    EXPECT_FALSE(const_single.empty());
+    const_buffers empty_const;
+    EXPECT_TRUE(empty_const.empty());
+    empty_const.push_back(const_buffer(data, 3));
+    EXPECT_EQ(empty_const.size(), 1U);
+
+    dynamic_buffer buffer;
+    auto writable = buffer.prepare(0);
+    EXPECT_EQ(writable[0].size(), 0U);
+    buffer.commit(0);
+    EXPECT_EQ(buffer.size(), 0U);
+    auto grown = buffer.prepare(8);
+    EXPECT_EQ(grown[0].size(), 8U);
+}

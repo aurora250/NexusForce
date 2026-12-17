@@ -513,3 +513,15 @@ TEST_F(SparseMapTest, ShrinkToFit) {
     m.shrink_to_fit();
     EXPECT_LE(m.capacity(), 100);
 }
+
+TEST_F(SparseMapTest, IndexInsertionAndConstAtMissingThrow) {
+    sparse_map<int, int> values;
+    values[5] = 50;
+    EXPECT_EQ(values[5], 50);
+    values[1] = 10;
+    EXPECT_EQ(values.at(1), 10);
+    const auto& const_values = values;
+    EXPECT_EQ(const_values.at(5), 50);
+    EXPECT_THROW(static_cast<void>(const_values.at(2)), value_exception);
+    EXPECT_THROW(static_cast<void>(values.at(2)), value_exception);
+}

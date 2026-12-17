@@ -292,4 +292,78 @@ TEST_F(ZlibStreamDecompressorTest, Statistics) {
     EXPECT_NEAR(sd.expansion_ratio(), static_cast<double>(result.size()) / compressed_.size(), 1e-9);
 }
 
+TEST(ZlibCompressor, EmptyInputAndTruncatedStream) {
+    auto empty_compressed = zlib_compressor::compress(string_view{});
+    ASSERT_FALSE(empty_compressed.empty());
+    const auto empty_plain = zlib_compressor::decompress(empty_compressed.view());
+    EXPECT_TRUE(empty_plain.empty());
+
+    const string original{"truncated zlib stream content content content"};
+    auto compressed = zlib_compressor::compress(original.view());
+    ASSERT_GT(compressed.size(), 4U);
+    EXPECT_THROW((void) zlib_compressor::decompress(compressed.view(0, compressed.size() / 2)), zlib_exception);
+}
+
+TEST_F(ZlibStreamCompressorTest, FinishAndSoftReset) {
+    {
+        zlib_compressor::stream_compressor sc;
+        auto part = sc.compress(const_byte_view(original_.data(), 10));
+        auto tail = sc.finish();
+        byte_vector all = part;
+        all.insert(all.end(), tail.begin(), tail.end());
+        zlib_compressor::stream_decompressor sd;
+        const auto dec = sd.decompress(all.view(), true);
+        EXPECT_EQ(dec, byte_vector(original_.begin(), original_.begin() + 10));
+    }
+    {
+        zlib_compressor::stream_compressor sc;
+        auto first_block = sc.compress(const_byte_view(original_.data(), original_.size()), true);
+        EXPECT_EQ(sc.bytes_input(), original_.size());
+        sc.soft_reset();
+        EXPECT_EQ(sc.bytes_input(), 0U);
+        EXPECT_EQ(sc.bytes_output(), 0U);
+        auto second_block = sc.compress(const_byte_view(original_.data(), 10), true);
+
+        zlib_compressor::stream_decompressor sd;
+        const auto first_dec = sd.decompress(first_block.view(), true);
+        EXPECT_EQ(first_dec, original_);
+        sd.soft_reset();
+        EXPECT_EQ(sd.bytes_input(), 0U);
+        EXPECT_EQ(sd.bytes_output(), 0U);
+        const auto second_dec = sd.decompress(second_block.view(), true);
+        EXPECT_EQ(second_dec, byte_vector(original_.begin(), original_.begin() + 10));
+    }
+    {
+        zlib_compressor::stream_compressor sc;
+        zlib_compressor::stream_compressor moved(move(sc));
+        EXPECT_NO_THROW(sc.soft_reset());
+        EXPECT_THROW(sc.compress(const_byte_view(original_.data(), 1)), zlib_exception);
+        zlib_compressor::stream_decompressor sd;
+        zlib_compressor::stream_decompressor moved_decompressor(move(sd));
+        EXPECT_NO_THROW(sd.soft_reset());
+        EXPECT_THROW(sd.decompress(byte_view{}), zlib_exception);
+    }
+}
+
+TEST_F(ZlibStreamDecompressorTest, FinishAndFormatReset) {
+    {
+        zlib_compressor::stream_decompressor sd;
+        const auto dec = sd.decompress(compressed_.view());
+        const auto tail = sd.finish();
+        byte_vector result = dec;
+        result.insert(result.end(), tail.begin(), tail.end());
+        EXPECT_EQ(result, original_);
+    }
+    for (const auto fmt: {compress_format::zlib, compress_format::gzip, compress_format::deflate}) {
+        auto compressed = zlib_compressor::compress(original_, compress_level::default_level,
+                                                    compress_strategy::default_strategy, fmt);
+        zlib_compressor::stream_decompressor sd(fmt);
+        const auto dec = sd.decompress(compressed.view(), true);
+        EXPECT_EQ(dec, original_);
+        sd.reset(fmt);
+        const auto again = sd.decompress(compressed.view(), true);
+        EXPECT_EQ(again, original_);
+    }
+}
+
 #endif

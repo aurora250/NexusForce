@@ -562,3 +562,49 @@ TEST_F(FunctionTest, FunctionWithNoArgsAndVoidReturn) {
     f();
     EXPECT_EQ(counter, 3);
 }
+
+TEST_F(FunctionTest, LargeCallableManagerOperationsAndAssignments) {
+    struct large_callable {
+        int base;
+        char padding[96];
+        int operator()(int x) const { return x + base + static_cast<int>(padding[0]); }
+    };
+    large_callable large{5, {}};
+    large.padding[0] = 2;
+    function<int(int)> f(large);
+    EXPECT_EQ(f(3), 10);
+    EXPECT_NE(f.target_type(), typeid(void));
+    const auto* target = f.target<large_callable>();
+    ASSERT_NE(target, nullptr);
+    EXPECT_EQ(target->base, 5);
+    function<int(int)> copy(f);
+    EXPECT_EQ(copy(4), 11);
+    EXPECT_EQ(copy.target_type(), f.target_type());
+    function<int(int)> assigned;
+    assigned = copy;
+    EXPECT_EQ(assigned(1), 8);
+    assigned = f;
+    EXPECT_EQ(assigned(2), 9);
+    test_functor_with_state functor{3};
+    assigned = ref(functor);
+    EXPECT_EQ(assigned(2), 6);
+    assigned = nullptr;
+    EXPECT_FALSE(assigned);
+    assigned = nullptr;
+    EXPECT_FALSE(assigned);
+    assigned.swap(assigned);
+    EXPECT_FALSE(assigned);
+    f.swap(copy);
+    EXPECT_EQ(f(1), 8);
+    EXPECT_EQ(copy(1), 8);
+    const function<int(int)> const_f = copy;
+    EXPECT_EQ(const_f.target_type(), typeid(large_callable));
+}
+
+TEST_F(FunctionTest, EmptyCallThrowsAndBoolOperators) {
+    function<int(int)> empty;
+    EXPECT_THROW((void) empty(1), memory_exception);
+    EXPECT_FALSE(static_cast<bool>(empty));
+    function<void()> void_empty;
+    EXPECT_THROW(void_empty(), memory_exception);
+}

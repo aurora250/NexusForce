@@ -1428,7 +1428,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
     const tls_hash hash = suite_hash();
     const size_t hash_length = tls_hash_size(hash);
     const byte_vector zeros(hash_length, 0);
-    const const_byte_view psk_ikm = psk_mode_ ? psk_.view() : zeros.view();
+    const const_byte_view psk_ikm = psk_mode_ ? const_byte_view(psk_.view()) : const_byte_view(zeros.view());
     early_secret_ = tls_hkdf_extract(hash, zeros.view(), psk_ikm);
     const byte_vector derived =
             tls_hkdf_expand_label(hash, early_secret_.view(), "derived", const_byte_view(), hash_length);
@@ -1830,7 +1830,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
     const tls_hash hash = suite_hash();
     const size_t hash_length = tls_hash_size(hash);
     const byte_vector zeros(hash_length, 0);
-    const const_byte_view psk_ikm = psk_mode_ ? psk_.view() : zeros.view();
+    const const_byte_view psk_ikm = psk_mode_ ? const_byte_view(psk_.view()) : const_byte_view(zeros.view());
     early_secret_ = tls_hkdf_extract(hash, zeros.view(), psk_ikm);
     const byte_vector derived =
             tls_hkdf_expand_label(hash, early_secret_.view(), "derived", const_byte_view(), hash_length);

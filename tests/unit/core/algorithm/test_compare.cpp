@@ -366,3 +366,73 @@ TEST(MinInitializerList, SingleElement) {
     auto result = min({42});
     EXPECT_EQ(result, 42);
 }
+
+TEST(CompareExtra, MedianAndMinMaxBoundaries) {
+    EXPECT_EQ(median(1, 2, 3), 2);
+    EXPECT_EQ(median(3, 2, 1), 2);
+    EXPECT_EQ(median(1, 3, 2), 2);
+    EXPECT_EQ(median(3, 1, 2), 2);
+    EXPECT_EQ(median(2, 3, 1), 2);
+    EXPECT_EQ(median(2, 1, 3), 2);
+    EXPECT_EQ(median(5, 5, 5), 5);
+    EXPECT_EQ(median(5, 5, 1), 5);
+    EXPECT_EQ(median(1, 5, 5), 5);
+    EXPECT_EQ(median(5, 1, 5), 5);
+    EXPECT_EQ(median(1, 2, 3, greater<>{}), 2);
+
+    vector<int> two{2, 1};
+    auto pair2 = minmax_element(two.begin(), two.end());
+    EXPECT_EQ(*pair2.first, 1);
+    EXPECT_EQ(*pair2.second, 2);
+    vector<int> two_rev{1, 2};
+    auto pair2_rev = minmax_element(two_rev.begin(), two_rev.end());
+    EXPECT_EQ(*pair2_rev.first, 1);
+    EXPECT_EQ(*pair2_rev.second, 2);
+    vector<int> odd{4, 1, 3};
+    auto odd_pair = minmax_element(odd.begin(), odd.end());
+    EXPECT_EQ(*odd_pair.first, 1);
+    EXPECT_EQ(*odd_pair.second, 4);
+    vector<int> even{4, 1, 3, 2};
+    auto even_pair = minmax_element(even.begin(), even.end(), greater<>{});
+    EXPECT_EQ(*even_pair.first, 4);
+    EXPECT_EQ(*even_pair.second, 1);
+
+    EXPECT_EQ(max(3, 5, greater<>{}), 3);
+    EXPECT_EQ(max(5, 3, greater<>{}), 3);
+    EXPECT_EQ(min(3, 5, greater<>{}), 5);
+    EXPECT_EQ(min(5, 3, greater<>{}), 5);
+}
+
+TEST(CompareExtra, MixedSignedIntegralComparisons) {
+    EXPECT_TRUE(compare_equal(1, 1u));
+    EXPECT_TRUE(compare_equal(-1, -1));
+    EXPECT_FALSE(compare_equal(-1, 1u));
+    EXPECT_FALSE(compare_equal(1, -1));
+    EXPECT_TRUE(compare_equal(-1, static_cast<unsigned>(-1)) == false);
+
+    EXPECT_TRUE(compare_not_equal(-1, 1u));
+    EXPECT_FALSE(compare_not_equal(4, 4u));
+
+    EXPECT_TRUE(compare_less(-1, 1u));
+    EXPECT_TRUE(compare_less(1, 2u));
+    EXPECT_TRUE(compare_less(-1, static_cast<unsigned>(-1)));
+    EXPECT_FALSE(compare_less(2, 1u));
+    EXPECT_TRUE(compare_less(-1, -2) == false);
+    EXPECT_TRUE(compare_less(-2, -1));
+    EXPECT_TRUE(compare_less(1u, -1) == false);
+    EXPECT_TRUE(compare_less(1u, 2));
+    EXPECT_TRUE(compare_less(3u, 2) == false);
+
+    EXPECT_TRUE(compare_greater(1u, -1));
+    EXPECT_TRUE(compare_greater(-1, -2));
+    EXPECT_FALSE(compare_greater(-2, -1));
+    EXPECT_TRUE(compare_greater(2u, 1));
+    EXPECT_TRUE(compare_greater(1u, 2) == false);
+
+    EXPECT_TRUE(compare_less_equal(-1, 1u));
+    EXPECT_TRUE(compare_less_equal(2, 2u));
+    EXPECT_FALSE(compare_less_equal(3, 2u));
+    EXPECT_TRUE(compare_greater_equal(1u, 1));
+    EXPECT_TRUE(compare_greater_equal(-1, -1));
+    EXPECT_FALSE(compare_greater_equal(-2, -1));
+}

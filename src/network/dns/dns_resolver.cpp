@@ -3319,9 +3319,12 @@ dns_query_result dns_resolver::query_with_pool(const string& candidate, const dn
         const auto& server = servers.front();
         const string key = server_key(server);
         const bool use_edns = config_.use_edns && edns_available(key);
+        const auto outer_endpoint = ip_address::parse(config_.server, config_.port);
+        const bool use_outer = use_edns && outer_endpoint.has_value() && server.address == config_.server &&
+                               outer_endpoint->port() == server.port;
         const auto start = steady_clock::now();
         try {
-            auto result = use_edns ? query_single(candidate.view(), type, qclass) : run_server(server, false);
+            auto result = use_outer ? query_single(candidate.view(), type, qclass) : run_server(server, use_edns);
             bool result_used_edns = use_edns;
             if (use_edns && config_.edns_fallback && is_edns_error(result)) {
                 mark_edns_unsupported(key);
@@ -3330,6 +3333,9 @@ dns_query_result dns_resolver::query_with_pool(const string& candidate, const dn
             }
             if (result_used_edns && !is_edns_error(result)) {
                 mark_edns_supported(key);
+            }
+            if (!use_outer) {
+                update_cache(create_cache_key(candidate.view(), type, qclass, &edns_options_), result);
             }
             server_pool_->record_success(server.address, time_cast<milliseconds>(steady_clock::now() - start));
             return result;
@@ -3807,15 +3813,21 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
     }
 
     ssl_socket socket;
-    socket.open();
-    if (config_.tcp_fastopen) {
-        enable_tcp_fastopen(socket);
-    }
-    if (!socket.connect(*address, config_.timeout)) {
+    try {
+        socket.open();
+        if (config_.tcp_fastopen) {
+            enable_tcp_fastopen(socket);
+        }
+        if (!socket.connect(*address, config_.timeout)) {
+            NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH connection failed"));
+        }
+        socket.set_receive_timeout(config_.timeout);
+        socket.set_send_timeout(config_.timeout);
+    } catch (const dns_exception&) {
+        throw;
+    } catch (const exception&) {
         NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH connection failed"));
     }
-    socket.set_receive_timeout(config_.timeout);
-    socket.set_send_timeout(config_.timeout);
     ssl_context context(ssl_method::tls_client);
     try {
         context.set_verify_mode(config_.doh_verify ? ssl_verify::peer : ssl_verify::none);

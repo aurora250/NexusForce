@@ -706,3 +706,191 @@ TEST_F(UrlTest, ParseQueryWithFragmentMarkerNotPresent) {
     EXPECT_EQ(params.size(), 1u);
     EXPECT_EQ(params["key"], "value");
 }
+
+TEST_F(UrlTest, ParseErrorAndEdgeCases) {
+    EXPECT_THROW((void) url::parse(""), network_exception);
+    EXPECT_THROW((void) url::parse("example.com/path"), network_exception);
+    EXPECT_THROW((void) url::parse("http://"), network_exception);
+    EXPECT_THROW((void) url::parse("http://example.com:/path"), network_exception);
+    EXPECT_THROW((void) url::parse("http://example.com:abc/path"), network_exception);
+    EXPECT_THROW((void) url::parse("http://example.com:0/path"), network_exception);
+    EXPECT_THROW((void) url::parse("http://example.com:999999999/path"), network_exception);
+    EXPECT_THROW((void) url::parse("http://[::1/path"), network_exception);
+    EXPECT_THROW((void) url::parse("http://:80/path"), network_exception);
+
+    const auto ipv6 = url::parse("https://[::1]:8443/path?x=1#frag");
+    EXPECT_EQ(ipv6.host, "::1");
+    EXPECT_EQ(ipv6.port, ports(8443u));
+    EXPECT_EQ(ipv6.path, "/path");
+    EXPECT_EQ(ipv6.query, "x=1");
+    EXPECT_EQ(ipv6.fragment, "frag");
+    EXPECT_EQ(ipv6.to_string(), "https://[::1]:8443/path?x=1#frag");
+
+    const auto ipv6_default = url::parse("https://[::1]/");
+    EXPECT_EQ(ipv6_default.port, ports::https);
+    EXPECT_EQ(ipv6_default.to_string(), "https://[::1]/");
+
+    const auto named_port = url::parse("HTTP://Example.COM:https/a?b#c");
+    EXPECT_EQ(named_port.scheme, "http");
+    EXPECT_EQ(named_port.host, "Example.COM");
+    EXPECT_EQ(named_port.port, ports(443u));
+    EXPECT_EQ(named_port.path, "/a");
+    EXPECT_EQ(named_port.to_string(), "http://Example.COM:443/a?b#c");
+
+    const auto no_path = url::parse("http://example.com?query=1");
+    EXPECT_EQ(no_path.path, "/");
+    EXPECT_EQ(no_path.query, "query=1");
+
+    const auto empty_query = url::parse("http://example.com/path?#frag");
+    EXPECT_EQ(empty_query.path, "/path");
+    EXPECT_TRUE(empty_query.query.empty());
+    EXPECT_EQ(empty_query.fragment, "frag");
+
+    const auto trailing_fragment = url::parse("http://example.com/path#");
+    EXPECT_EQ(trailing_fragment.fragment, "");
+    EXPECT_EQ(trailing_fragment.to_string(), "http://example.com/path");
+
+    url custom;
+    custom.scheme = "http";
+    custom.host = "example.com";
+    custom.port = ports(8080u);
+    custom.path.clear();
+    EXPECT_EQ(custom.to_string(), "http://example.com:8080/");
+}
+
+TEST_F(UrlTest, PathAppendAndNormalization) {
+    url u;
+    u.scheme = "https";
+    u.host = "example.com";
+    EXPECT_EQ(u.to_string(), "https://example.com/");
+    u /= "";
+    EXPECT_EQ(u.path, "");
+    u /= "/api";
+    EXPECT_EQ(u.path, "/api");
+    u /= "//v1/";
+    EXPECT_EQ(u.path, "/api/v1/");
+    u /= "items";
+    EXPECT_EQ(u.path, "/api/v1/items");
+    const url copy = u / "child";
+    EXPECT_EQ(copy.path, "/api/v1/items/child");
+
+    url relative;
+    relative.scheme = "https";
+    relative.host = "example.com";
+    relative.path = "../a/./b/../c";
+    const auto normalized = relative.lexically_normal();
+    EXPECT_EQ(normalized.path, "/a/c");
+
+    auto single_dot = relative;
+    single_dot.path = "/.";
+    EXPECT_EQ(single_dot.lexically_normal().path, "/");
+
+    auto dot_dot = relative;
+    dot_dot.path = "/..";
+    EXPECT_EQ(dot_dot.lexically_normal().path, "/");
+
+    auto empty_path = relative;
+    empty_path.path.clear();
+    EXPECT_EQ(empty_path.lexically_normal().path, "/");
+
+    auto plain_dot = relative;
+    plain_dot.path = ".";
+    EXPECT_EQ(plain_dot.lexically_normal().path, "/");
+}
+
+TEST_F(UrlTest, ResolveReferenceVariants) {
+    const auto base = url::parse("https://example.com/dir/page?old=1#old");
+    const auto absolute = base.resolve("http://other.com/x");
+    EXPECT_EQ(absolute.host, "other.com");
+    EXPECT_EQ(absolute.scheme, "http");
+    EXPECT_EQ(absolute.path, "/x");
+
+    const auto network_path = base.resolve("//cdn.com/lib.js?v=2#top");
+    EXPECT_EQ(network_path.scheme, "https");
+    EXPECT_EQ(network_path.host, "cdn.com");
+    EXPECT_EQ(network_path.path, "/lib.js");
+    EXPECT_EQ(network_path.query, "v=2");
+    EXPECT_EQ(network_path.fragment, "top");
+
+    const auto absolute_path = base.resolve("/a/./b/../c?q=2");
+    EXPECT_EQ(absolute_path.path, "/a/c");
+    EXPECT_EQ(absolute_path.query, "q=2");
+    EXPECT_EQ(absolute_path.fragment, "");
+    EXPECT_EQ(absolute_path.host, "example.com");
+
+    const auto relative_path = base.resolve("sub/./x");
+    EXPECT_EQ(relative_path.path, "/dir/sub/x");
+    EXPECT_EQ(relative_path.query, "");
+    EXPECT_EQ(relative_path.fragment, "");
+
+    const auto query_only = base.resolve("?new=2");
+    EXPECT_EQ(query_only.path, "/dir/page");
+    EXPECT_EQ(query_only.query, "new=2");
+    EXPECT_EQ(query_only.fragment, "");
+
+    const auto fragment_only = base.resolve("#newfrag");
+    EXPECT_EQ(fragment_only.path, "/dir/page");
+    EXPECT_EQ(fragment_only.query, "old=1");
+    EXPECT_EQ(fragment_only.fragment, "newfrag");
+
+    const auto empty_ref = base.resolve("");
+    EXPECT_EQ(empty_ref.path, "/dir/page");
+    EXPECT_EQ(empty_ref.fragment, "");
+
+    url invalid;
+    EXPECT_THROW((void) invalid.resolve("/x"), network_exception);
+
+    url no_slash_base;
+    no_slash_base.scheme = "https";
+    no_slash_base.host = "example.com";
+    no_slash_base.path = "/";
+    EXPECT_EQ(no_slash_base.resolve("child").path, "/child");
+
+    url dot_base = base;
+    dot_base.path = "/dir/";
+    EXPECT_EQ(dot_base.resolve(".").path, "/dir/");
+    EXPECT_EQ(dot_base.resolve("..").path, "/");
+}
+
+TEST(NetworkExceptionTest, CategoryMessagesAndExceptionSurface) {
+    const auto& category = network_category();
+    EXPECT_EQ(string_view(category.name()), "network");
+    EXPECT_EQ(category.message(0), "");
+    EXPECT_EQ(category.message(static_cast<int32_t>(network_errc::timeout)), "Network operation timed out");
+    EXPECT_EQ(category.message(static_cast<int32_t>(network_errc::network_error)), "Network error");
+    EXPECT_EQ(category.message(static_cast<int32_t>(network_errc::parse_error)), "Network message parse error");
+    EXPECT_EQ(category.message(static_cast<int32_t>(network_errc::server_failure)), "Remote server failure");
+    EXPECT_EQ(category.message(static_cast<int32_t>(network_errc::truncated)), "Response truncated");
+    EXPECT_EQ(category.message(static_cast<int32_t>(network_errc::no_record)), "No record found");
+    EXPECT_EQ(category.message(99), "unknown network error 99");
+
+    EXPECT_NO_THROW((void) network_exception::last_error());
+
+    network_exception default_ex;
+    EXPECT_EQ(string_view(default_ex.type()), "network_exception");
+    EXPECT_NE(string_view(default_ex.what()).size(), 0U);
+
+    network_exception with_info("custom network failure");
+    EXPECT_EQ(string_view(with_info.what()), "custom network failure");
+
+    const error_code code(static_cast<int32_t>(network_errc::timeout), network_category());
+    network_exception with_code("timed out", code);
+    EXPECT_EQ(with_code.code().value(), static_cast<int32_t>(network_errc::timeout));
+
+    const error_code parse_error(static_cast<int32_t>(network_errc::parse_error), network_category());
+    network_exception from_code(parse_error);
+    EXPECT_EQ(from_code.code().value(), static_cast<int32_t>(network_errc::parse_error));
+
+    network_exception from_string(string{"string failure"});
+    EXPECT_EQ(string_view(from_string.what()), "string failure");
+
+    value_exception source("source failure");
+    network_exception from_exception(source);
+    EXPECT_NE(string_view(from_exception.what()).size(), 0U);
+
+    exception* cloned = with_code.clone();
+    ASSERT_NE(cloned, nullptr);
+    EXPECT_EQ(string_view(cloned->type()), "network_exception");
+    delete cloned;
+    EXPECT_THROW(with_code.rethrow(), network_exception);
+}

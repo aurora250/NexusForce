@@ -690,3 +690,35 @@ TEST_F(DynamicLibraryTest, SymbolLocationNullptr) {
     string loc = dynamic_library::symbol_location(nullptr);
     EXPECT_TRUE(loc.empty());
 }
+
+TEST_F(DynamicLibraryTest, ListSymbols_SelfCoversGnuHashAndFilter) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    dynamic_library lib = dynamic_library::load_self();
+    ASSERT_TRUE(lib.is_open());
+    const vector<string> symbols = lib.list_symbols();
+    for (size_t i = 0; i < symbols.size(); ++i) {
+        EXPECT_FALSE(symbols[i].empty());
+        for (size_t j = i + 1; j < symbols.size(); ++j) {
+            EXPECT_NE(symbols[i], symbols[j]);
+        }
+    }
+    const vector<string> filtered = lib.list_symbols("main");
+    for (const auto& symbol_name: filtered) {
+        EXPECT_NE(symbol_name.find("main"), string::npos);
+    }
+#else
+    GTEST_SKIP() << "GNU hash symbol listing is Linux-specific";
+#endif
+}
+
+TEST_F(DynamicLibraryTest, DefaultConstructedLibraryHasExpectedState) {
+    dynamic_library lib;
+    EXPECT_FALSE(lib.is_open());
+    EXPECT_EQ(lib.native_handle(), nullptr);
+    EXPECT_TRUE(lib.path().empty());
+    EXPECT_EQ(lib.get_load_mode(), dynamic_library::load_mode::default_);
+    EXPECT_FALSE(lib.has_symbol("getpid"));
+    EXPECT_TRUE(lib.list_symbols().empty());
+    lib.unload();
+    EXPECT_FALSE(lib.is_open());
+}

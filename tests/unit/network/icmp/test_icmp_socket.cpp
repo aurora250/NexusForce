@@ -1,4 +1,5 @@
 #include <NeForce/network/icmp/icmp_socket.hpp>
+#include <helper/network_helpers.hpp>
 #include <helper/async.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
@@ -67,7 +68,7 @@ TEST_F(IcmpSocketTest, AsyncPingInvalidIpDeliversError) {
     reactor ioc;
     icmp_socket sock;
     ip_address invalid;
-    const auto outcome = test::run(ioc, sock.async_ping(invalid, milliseconds(100)));
+    const auto outcome = ::test::run(ioc, sock.async_ping(invalid, milliseconds(100)));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -77,7 +78,7 @@ TEST_F(IcmpSocketTest, AsyncPingIpv6DeliversError) {
     icmp_socket sock;
     auto ip = ip_address::parse("::1", ports::undef);
     ASSERT_TRUE(ip.has_value());
-    const auto outcome = test::run(ioc, sock.async_ping(*ip, milliseconds(100)));
+    const auto outcome = ::test::run(ioc, sock.async_ping(*ip, milliseconds(100)));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -86,7 +87,7 @@ TEST_F(IcmpSocketTest, AsyncPingUnopenedSocketDeliversError) {
     reactor ioc;
     icmp_socket sock;
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
-    const auto outcome = test::run(ioc, sock.async_ping(dest, milliseconds(100)));
+    const auto outcome = ::test::run(ioc, sock.async_ping(dest, milliseconds(100)));
     ASSERT_FALSE(outcome);
     EXPECT_TRUE(outcome.error());
 }
@@ -99,7 +100,7 @@ TEST_F(IcmpSocketTest, AsyncPingLoopbackSucceeds) {
     icmp_socket sock;
     sock.open();
     auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
-    const auto outcome = test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
+    const auto outcome = ::test::run(ioc, sock.async_ping(dest, milliseconds(1000)), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_TRUE(outcome->success);
     EXPECT_GE(outcome->rtt.count(), 0);
@@ -114,7 +115,7 @@ TEST_F(IcmpSocketTest, AsyncPingTimeoutReportsUnsuccessful) {
     sock.open();
     auto dest = ip_address::parse("192.0.2.1", ports::undef);
     ASSERT_TRUE(dest.has_value());
-    const auto outcome = test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
+    const auto outcome = ::test::run(ioc, sock.async_ping(*dest, milliseconds(200)), seconds(3));
     ASSERT_TRUE(outcome);
     EXPECT_FALSE(outcome->success);
 }
@@ -130,4 +131,203 @@ TEST_F(IcmpSocketTest, ChecksumProducesValidResult) {
     auto result = sock.ping(dest, milliseconds(500), 0, payload, sizeof(payload));
     EXPECT_TRUE(result.success);
     EXPECT_GT(result.reply_size, 0u);
+}
+
+TEST_F(IcmpSocketTest, NonRootStateAndValidation) {
+    icmp_socket sock;
+    EXPECT_EQ(sock.default_ttl(), 64);
+    EXPECT_EQ(sock.default_tos(), 0);
+    sock.set_default_ttl(1);
+    EXPECT_EQ(sock.default_ttl(), 1);
+    sock.set_default_ttl(255);
+    EXPECT_EQ(sock.default_ttl(), 255);
+    EXPECT_THROW(sock.set_default_ttl(0), value_exception);
+    sock.set_default_tos(0x10);
+    EXPECT_EQ(sock.default_tos(), 0x10);
+
+    EXPECT_THROW(sock.open(ip_family::inet6), value_exception);
+    EXPECT_THROW(sock.open(ip_family::undef), value_exception);
+
+    ip_address invalid;
+    EXPECT_THROW(sock.bind_source(invalid), value_exception);
+    auto ipv6 = ip_address::parse("::1", ports::undef);
+    ASSERT_TRUE(ipv6.has_value());
+    EXPECT_THROW(sock.bind_source(*ipv6), value_exception);
+    auto ipv4 = ip_address::loopback(ports::undef, ip_family::inet4);
+    EXPECT_NO_THROW(sock.bind_source(ipv4));
+    EXPECT_NO_THROW(sock.bind_source(ipv4));
+    EXPECT_NO_THROW(sock.clear_source());
+
+    const auto message = icmp_message::make_echo_request(1, 2);
+    EXPECT_THROW(sock.send(message, ipv4), value_exception);
+    EXPECT_THROW(ignore = sock.receive(ipv4, 1, 2, milliseconds(10)), value_exception);
+    EXPECT_THROW(ignore = sock.ping(ipv4, milliseconds(10)), value_exception);
+    EXPECT_THROW(ignore = sock.traceroute(ipv4), value_exception);
+
+    EXPECT_THROW(ignore = sock.ping(ipv4, milliseconds(10), 0, nullptr, 1), value_exception);
+    byte_vector too_large(65508, byte_t{0});
+    EXPECT_THROW(ignore = sock.ping(ipv4, milliseconds(10), 0, too_large.data(), too_large.size()), value_exception);
+    EXPECT_THROW(ignore = sock.ping(ipv4, milliseconds(0)), value_exception);
+
+    icmp_socket moved(move(sock));
+    EXPECT_EQ(moved.default_ttl(), 255);
+    EXPECT_EQ(moved.default_tos(), 0x10);
+    icmp_socket target;
+    target = move(moved);
+    EXPECT_EQ(target.default_ttl(), 255);
+    EXPECT_FALSE(target.is_open());
+}
+
+TEST_F(IcmpSocketTest, ConditionalRawOpenValidation) {
+    icmp_socket sock;
+    try {
+        sock.open();
+    } catch (const socket_exception&) {
+        EXPECT_FALSE(sock.is_open());
+        return;
+    }
+    ASSERT_TRUE(sock.is_open());
+    auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
+    ip_address invalid;
+    EXPECT_THROW(sock.send(icmp_message::make_echo_request(1, 2), invalid), value_exception);
+    EXPECT_THROW(sock.send(icmp_message::make_echo_request(1, 2), dest, 0, 0), value_exception);
+    byte_vector bad_raw(8, byte_t{0});
+    auto invalid_message = icmp_message::parse(memory_view<const byte_t>(bad_raw.data(), bad_raw.size()));
+    EXPECT_THROW(sock.send(invalid_message, dest), value_exception);
+    EXPECT_FALSE(sock.receive(dest, 1, 2, milliseconds(0)).has_value());
+    EXPECT_NO_THROW(sock.bind_source(dest));
+    sock.clear_source();
+    sock.set_nonblocking(true);
+    EXPECT_TRUE(sock.is_nonblocking());
+    sock.close();
+}
+
+TEST_F(IcmpSocketTest, AcceptsResponseErrorMatchesAndBranches) {
+    const auto target = ip_address::parse("127.0.0.1", ports::undef);
+    ASSERT_TRUE(target.has_value());
+    const auto request = icmp_message::make_echo_request(11, 12);
+    const auto original = neforce::test::ipv4_packet(request);
+
+    const auto parameter =
+            icmp_message::make_parameter_problem(0, 12, memory_view<const byte_t>(original.data(), original.size()));
+    const auto outer = neforce::test::ipv4_packet(parameter, 0, 2, 1);
+    const auto parsed = icmp_packet::parse(memory_view<const byte_t>(outer.data(), outer.size()));
+    EXPECT_TRUE(icmp_socket::accepts_response(parsed, *target, 11, 12));
+    EXPECT_FALSE(icmp_socket::accepts_response(parsed, *target, 11, 12, false));
+
+    auto bad_ip_checksum = outer;
+    bad_ip_checksum[10] ^= 0xFF;
+    const auto bad_packet =
+            icmp_packet::parse(memory_view<const byte_t>(bad_ip_checksum.data(), bad_ip_checksum.size()));
+    EXPECT_FALSE(icmp_socket::accepts_response(bad_packet, *target, 11, 12));
+
+    const auto reply = icmp_message::make_echo_reply(11, 12);
+    const auto reply_bytes = neforce::test::ipv4_packet(reply);
+    const auto reply_packet = icmp_packet::parse(memory_view<const byte_t>(reply_bytes.data(), reply_bytes.size()));
+    icmp_packet invalid_source = reply_packet;
+    invalid_source.source = ip_address{};
+    EXPECT_FALSE(icmp_socket::accepts_response(invalid_source, *target, 11, 12));
+    EXPECT_FALSE(icmp_socket::accepts_response(reply_packet, ip_address{}, 11, 12));
+    const auto ipv6 = ip_address::parse("::1", ports::undef);
+    ASSERT_TRUE(ipv6.has_value());
+    EXPECT_FALSE(icmp_socket::accepts_response(reply_packet, *ipv6, 11, 12));
+
+    const auto time_exceeded =
+            icmp_message::make_time_exceeded(0, memory_view<const byte_t>(original.data(), original.size()));
+    const auto time_outer = neforce::test::ipv4_packet(time_exceeded, 0, 2, 1);
+    const auto time_packet = icmp_packet::parse(memory_view<const byte_t>(time_outer.data(), time_outer.size()));
+    EXPECT_FALSE(icmp_socket::accepts_response(time_packet, *target, 11, 12, false));
+}
+
+TEST_F(IcmpSocketTest, EmbeddedEchoMatchingBranchCoverage) {
+    const auto target = ip_address::parse("127.0.0.1", ports::undef);
+    ASSERT_TRUE(target.has_value());
+    const auto request = icmp_message::make_echo_request(21, 22);
+    const auto valid_original = neforce::test::ipv4_packet(request);
+
+    auto check_original = [&](const byte_vector& original) {
+        byte_vector raw(8 + original.size(), byte_t{0});
+        raw[0] = static_cast<byte_t>(icmp_type::time_exceeded);
+        memory_copy(raw.data() + 8, original.data(), original.size());
+        auto inner = icmp_message::parse(memory_view<const byte_t>(raw.data(), raw.size()));
+        inner.update_checksum();
+        const auto outer = neforce::test::ipv4_packet(inner, 0, 2, 1);
+        const auto packet = icmp_packet::parse(memory_view<const byte_t>(outer.data(), outer.size()));
+        return icmp_socket::accepts_response(packet, *target, 21, 22);
+    };
+    EXPECT_TRUE(check_original(valid_original));
+
+    byte_vector short_original(27, byte_t{0});
+    memory_copy(short_original.data(), valid_original.data(), 27);
+    EXPECT_FALSE(check_original(short_original));
+
+    auto wrong_version = valid_original;
+    wrong_version[0] = 0x65;
+    EXPECT_FALSE(check_original(wrong_version));
+
+    auto small_ihl = valid_original;
+    small_ihl[0] = 0x44;
+    EXPECT_FALSE(check_original(small_ihl));
+
+    auto large_ihl = valid_original;
+    large_ihl[0] = 0x4F;
+    EXPECT_FALSE(check_original(large_ihl));
+
+    auto small_total = valid_original;
+    endian::write_be16(small_total.data() + 2, 24);
+    EXPECT_FALSE(check_original(small_total));
+
+    auto fragment_offset = valid_original;
+    endian::write_be16(fragment_offset.data() + 6, 0x0001);
+    EXPECT_FALSE(check_original(fragment_offset));
+
+    auto more_fragments = valid_original;
+    endian::write_be16(more_fragments.data() + 6, 0x2000);
+    EXPECT_FALSE(check_original(more_fragments));
+
+    auto wrong_protocol = valid_original;
+    wrong_protocol[9] = 6;
+    EXPECT_FALSE(check_original(wrong_protocol));
+
+    auto wrong_destination = valid_original;
+    wrong_destination[19] = 2;
+    EXPECT_FALSE(check_original(wrong_destination));
+
+    auto wrong_inner_type = valid_original;
+    wrong_inner_type[20] = static_cast<byte_t>(icmp_type::echo_reply);
+    EXPECT_FALSE(check_original(wrong_inner_type));
+
+    auto wrong_inner_code = valid_original;
+    wrong_inner_code[21] = 1;
+    EXPECT_FALSE(check_original(wrong_inner_code));
+
+    auto wrong_identifier = valid_original;
+    wrong_identifier[24] = 0;
+    wrong_identifier[25] = 1;
+    EXPECT_FALSE(check_original(wrong_identifier));
+
+    auto wrong_sequence = valid_original;
+    wrong_sequence[26] = 0;
+    wrong_sequence[27] = 1;
+    EXPECT_FALSE(check_original(wrong_sequence));
+}
+
+TEST_F(IcmpSocketTest, AsyncValidationWithoutRawSocket) {
+    reactor ioc;
+    icmp_socket sock;
+    auto dest = ip_address::loopback(ports::undef, ip_family::inet4);
+    const auto null_data = ::test::run(ioc, sock.async_ping(dest, milliseconds(100), 0, nullptr, 1));
+    ASSERT_FALSE(null_data);
+    EXPECT_TRUE(null_data.error());
+
+    byte_vector oversized(65508, byte_t{0});
+    const auto too_large =
+            ::test::run(ioc, sock.async_ping(dest, milliseconds(100), 0, oversized.data(), oversized.size()));
+    ASSERT_FALSE(too_large);
+    EXPECT_TRUE(too_large.error());
+
+    traceroute_options options;
+    const auto route = ::test::run(ioc, sock.async_traceroute(dest, options));
+    ASSERT_FALSE(route);
+    EXPECT_TRUE(route.error());
 }

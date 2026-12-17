@@ -312,3 +312,119 @@ TEST(HttpAuthTest, RbacGrantsRolesAndWildcard) {
     EXPECT_FALSE(rbac.allowed({"user"}, "users:write"));
     EXPECT_TRUE(rbac.allowed({"super"}, "anything"));
 }
+
+TEST(HttpAuthExtra, ParsesBasicBearerAndChallengeEdges) {
+    EXPECT_FALSE(http_parse_basic("").has_value());
+    EXPECT_FALSE(http_parse_basic("Basic ").has_value());
+    EXPECT_FALSE(http_parse_basic("Basic").has_value());
+    EXPECT_FALSE(http_parse_basic("Bearer x").has_value());
+    EXPECT_FALSE(http_parse_basic(("Basic " + base64_encode("nocolon")).view()).has_value());
+    const auto colon_password = http_parse_basic(("Basic " + base64_encode("user:pass:word")).view());
+    ASSERT_TRUE(colon_password.has_value());
+    EXPECT_EQ(colon_password->username, "user");
+    EXPECT_EQ(colon_password->password, "pass:word");
+
+    EXPECT_FALSE(http_parse_bearer("").has_value());
+    EXPECT_FALSE(http_parse_bearer("Bearer ").has_value());
+    EXPECT_FALSE(http_parse_bearer("Bear x").has_value());
+    EXPECT_EQ(http_www_authenticate("Basic", "realm"), "Basic realm=\"realm\"");
+    EXPECT_EQ(http_www_authenticate(vector<string>{}), "");
+    EXPECT_EQ(http_www_authenticate(vector<string>{"", "A", "", "B"}), "A, B");
+}
+
+TEST(HttpAuthExtra, JwksParseRejectsAndSkipsInvalidEntries) {
+    EXPECT_FALSE(http_jwks::parse("").has_value());
+    EXPECT_FALSE(http_jwks::parse("not json").has_value());
+    EXPECT_FALSE(http_jwks::parse("[]").has_value());
+    EXPECT_FALSE(http_jwks::parse("{}").has_value());
+    EXPECT_FALSE(http_jwks::parse(R"({"keys":1})").has_value());
+
+    const auto parsed = http_jwks::parse(R"({"keys":[1,{},{"kty":"RSA","kid":"k1"},{"kid":"missing-kty"}]})");
+    ASSERT_TRUE(parsed.has_value());
+    ASSERT_EQ(parsed->keys.size(), 1u);
+    EXPECT_EQ(parsed->keys[0].kid, "k1");
+    EXPECT_EQ(parsed->find(""), nullptr);
+    EXPECT_NE(parsed->find("k1"), nullptr);
+    EXPECT_EQ(parsed->find("nope"), nullptr);
+}
+
+TEST(HttpAuthExtra, VerifierSettersMalformedTokensAndAudienceLists) {
+    http_jwt_claims claims;
+    const string token = make_hs256("secret", R"({"iss":"issuer","aud":"api","sub":"alice"})");
+    http_jwt_verifier default_verifier;
+    EXPECT_FALSE(default_verifier.verify(token.view(), claims, 1000));
+    EXPECT_FALSE(default_verifier.verify("only.two", claims, 1000));
+
+    http_jwt_verifier verifier;
+    EXPECT_FALSE(verifier.set_jwks_json("{}"));
+    EXPECT_FALSE(verifier.set_jwks_json("not-json"));
+    ASSERT_TRUE(verifier.set_jwks_json(rsa_jwks_json().view()));
+    const auto rsa_key = load_rsa_private_key();
+    ASSERT_TRUE(rsa_key.has_value());
+    const string rs_token =
+            make_rs256(*rsa_key, R"({"iss":"issuer","aud":"api","sub":"bob","exp":2000000000})", "rsa-1");
+    verifier.set_issuer("issuer");
+    verifier.set_audience("api");
+    ASSERT_TRUE(verifier.verify(rs_token.view(), claims, 1500000000));
+    EXPECT_EQ(claims.subject, "bob");
+
+    verifier.set_issuer("other");
+    EXPECT_FALSE(verifier.verify(rs_token.view(), claims, 1500000000));
+    verifier.set_issuer("issuer");
+    verifier.set_audience("wrong");
+    EXPECT_FALSE(verifier.verify(rs_token.view(), claims, 1500000000));
+    verifier.set_audience("api");
+    verifier.set_audiences({"missing", "api"});
+    EXPECT_TRUE(verifier.verify(rs_token.view(), claims, 1500000000));
+    verifier.set_audiences({""});
+    EXPECT_FALSE(verifier.verify(rs_token.view(), claims, 1500000000));
+
+    verifier.set_secret("secret");
+    verifier.set_issuer("issuer");
+    verifier.set_audiences({});
+    verifier.set_audience("api");
+    EXPECT_TRUE(verifier.verify(token.view(), claims, 1000));
+
+    const string unknown_alg = b64url(R"({"alg":"PS256"})") + "." + b64url(R"({})") + "." + b64url("sig");
+    EXPECT_FALSE(verifier.verify(unknown_alg.view(), claims, 1000));
+    const string none_alg = b64url(R"({"alg":"none"})") + "." + b64url(R"({})") + ".";
+    EXPECT_FALSE(verifier.verify(none_alg.view(), claims, 1000));
+    const string no_alg = b64url(R"({"typ":"JWT"})") + "." + b64url(R"({})") + ".";
+    EXPECT_FALSE(verifier.verify(no_alg.view(), claims, 1000));
+    const string bad_header = b64url("notjson") + "." + b64url("payload") + ".c2ln";
+    EXPECT_FALSE(verifier.verify(bad_header.view(), claims, 1000));
+    EXPECT_FALSE(verifier.verify(make_hs256("secret", "not-json").view(), claims, 1000));
+    EXPECT_FALSE(verifier.verify(make_hs256("secret", "[]").view(), claims, 1000));
+    const string bad_signature = b64url(R"({"alg":"HS256"})") + "." + b64url(R"({"sub":"x"})") + ".!!!";
+    EXPECT_FALSE(verifier.verify(bad_signature.view(), claims, 1000));
+
+    const string weird_payload =
+            R"({"iss":"issuer","aud":["missing",5,"api"],"sub":"carol","roles":["admin",7,"user"],"exp":"ignored"})";
+    ASSERT_TRUE(verifier.verify(make_hs256("secret", weird_payload).view(), claims, 1000));
+    EXPECT_EQ(claims.audience, "missing");
+    ASSERT_EQ(claims.audiences.size(), 2u);
+    EXPECT_EQ(claims.audiences[0], "missing");
+    EXPECT_EQ(claims.audiences[1], "api");
+    ASSERT_EQ(claims.roles.size(), 2u);
+    EXPECT_EQ(claims.roles[0], "admin");
+    EXPECT_EQ(claims.roles[1], "user");
+    EXPECT_EQ(claims.expires_at.count(), 0);
+}
+
+TEST(HttpAuthExtra, PasswordHashErrorPaths) {
+    EXPECT_FALSE(http_password_hash::hash("pw", http_password_scheme::pbkdf2_sha256, 10000001).has_value());
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1000$abc"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1000$abc$def$ghi"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$$c2FsdA==$ZGlnZXN0"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$10000001$c2FsdA==$ZGlnZXN0"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1000$$"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1000$!!!$!!!"));
+
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$1000$abc"));
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$abc$c2FsdA==$ZGlnZXN0"));
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$10000001$c2FsdA==$ZGlnZXN0"));
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$1000$$"));
+    EXPECT_TRUE(http_password_hash::needs_rehash("$2a$"));
+    EXPECT_TRUE(http_password_hash::needs_rehash("$2b$12$short"));
+    EXPECT_TRUE(http_password_hash::needs_rehash("not-a-hash"));
+}

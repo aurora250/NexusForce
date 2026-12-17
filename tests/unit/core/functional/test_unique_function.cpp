@@ -7,6 +7,8 @@ namespace {
     int plus_one(int x) { return x + 1; }
     int twice(int x) { return x * 2; }
 
+    int unique_probe_free(int x) { return x + 3; }
+
     struct move_only_adder {
         unique_ptr<int> offset;
 
@@ -236,4 +238,24 @@ TEST(UniqueFunctionTest, FailedInvocationKeepsTargetAndReferenceIdentity) {
     EXPECT_EQ(&function(false), &value);
     function(false) = -9;
     EXPECT_EQ(value, -9);
+}
+
+TEST(UniqueFunctionTest, TargetTypeAndSelfMoveAssignment) {
+    unique_function<int(int)> f = &unique_probe_free;
+    EXPECT_TRUE(static_cast<bool>(f));
+    EXPECT_EQ(f.target_type(), typeid(int (*)(int)));
+    EXPECT_NE(f.target<int (*)(int)>(), nullptr);
+    EXPECT_EQ(f.target<double>(), nullptr);
+    unique_function<int(int)>& alias = f;
+    f = move(alias);
+    EXPECT_TRUE(static_cast<bool>(f));
+    EXPECT_EQ(f(4), 7);
+    unique_function<int(int)> empty;
+    EXPECT_EQ(empty.target_type(), typeid(void));
+    empty = nullptr;
+    EXPECT_FALSE(empty);
+    empty = &unique_probe_free;
+    EXPECT_TRUE(static_cast<bool>(empty));
+    empty = nullptr;
+    EXPECT_FALSE(empty);
 }

@@ -21,3 +21,18 @@ TEST(SliceViewTest, NonCommonBaseProducesUsableIteratorEndpoints) {
 }
 
 #endif
+
+TEST(SliceViewTest, ClampsOutOfRangeBoundsAndAdvancesFromStart) {
+    vector<int> source{10, 20, 30};
+    const auto beyond = ranges::slice_view{ranges::all(source), 10, 20};
+    EXPECT_EQ(beyond.size(), 0u);
+    EXPECT_EQ(beyond.begin(), beyond.end());
+    const auto negative = ranges::slice_view{ranges::all(source), -5, 2};
+    EXPECT_EQ(negative.size(), 2u);
+    vector<int> values(negative.begin(), negative.end());
+    EXPECT_EQ(values, (vector<int>{10, 20}));
+    const auto tail = ranges::slice_view{ranges::all(source), 1, 100};
+    EXPECT_EQ(tail.size(), 2u);
+    vector<int> tail_values(tail.begin(), tail.end());
+    EXPECT_EQ(tail_values, (vector<int>{20, 30}));
+}

@@ -876,3 +876,88 @@ TEST_F(Uint128BuiltinComparisonTest, StaticProperties) {
 
 #    undef __NEFORCE_I128_EQ_PROP
 #endif // NEFORCE_COMPILER_GCC
+
+TEST(Uint128ExtraTest, ShiftZeroHighAmountsAndDiv64Remainder) {
+    uint128_t value(UINT64_C(0x0123456789ABCDEF), UINT64_C(0xFEDCBA9876543210));
+    uint128_t copy = value;
+    copy <<= 0;
+    EXPECT_EQ(copy, value);
+    copy = value;
+    copy >>= 0;
+    EXPECT_EQ(copy, value);
+    copy = value;
+    copy <<= 64;
+    EXPECT_EQ(copy.hi, value.lo);
+    EXPECT_EQ(copy.lo, 0u);
+    copy = value;
+    copy >>= 64;
+    EXPECT_EQ(copy.lo, value.hi);
+    EXPECT_EQ(copy.hi, 0u);
+    copy = value;
+    copy <<= 200;
+    EXPECT_EQ(copy.hi, 0u);
+    EXPECT_EQ(copy.lo, 0u);
+    copy = value;
+    copy >>= 200;
+    EXPECT_EQ(copy.hi, 0u);
+    EXPECT_EQ(copy.lo, 0u);
+    copy = value;
+    copy <<= 5;
+    EXPECT_EQ(copy.lo, value.lo << 5);
+    EXPECT_EQ(copy.hi, (value.hi << 5) | (value.lo >> 59));
+    copy = value;
+    copy >>= 5;
+    EXPECT_EQ(copy.lo, (value.lo >> 5) | (value.hi << 59));
+    EXPECT_EQ(copy.hi, value.hi >> 5);
+
+    uint64_t remainder = 0;
+    uint128_t low_only(0, 100);
+    EXPECT_EQ(low_only.div64(7, &remainder), 14u);
+    EXPECT_EQ(remainder, 2u);
+    EXPECT_EQ(low_only.div64(7), 14u);
+    uint128_t high_part(1, 0);
+    remainder = 99;
+    EXPECT_EQ(high_part.div64(2, &remainder), UINT64_C(0x8000000000000000));
+    EXPECT_EQ(remainder, 0u);
+    uint128_t high_rem(3, 10);
+    remainder = 0;
+    EXPECT_EQ(high_rem.div64(5, &remainder), UINT64_C(0x999999999999999B));
+    EXPECT_EQ(remainder, 3u);
+}
+
+TEST(Int128ExtraTest, ArithmeticShiftAndSignedDivisionModes) {
+    int128_t value(-8);
+    value >>= 0;
+    EXPECT_EQ(value, int128_t(-8));
+    value >>= 1;
+    EXPECT_EQ(value, int128_t(-4));
+    value = int128_t(8);
+    value >>= 1;
+    EXPECT_EQ(value, int128_t(4));
+    value = int128_t(-1);
+    value >>= 200;
+    EXPECT_EQ(value, int128_t(-1));
+    value = int128_t(1);
+    value >>= 200;
+    EXPECT_EQ(value, int128_t(0));
+    value = int128_t(-1024);
+    value >>= 70;
+    EXPECT_EQ(value, int128_t(-1));
+    value = int128_t(1024);
+    value >>= 70;
+    EXPECT_EQ(value, int128_t(0));
+    value = int128_t(-1);
+    value <<= 0;
+    EXPECT_EQ(value, int128_t(-1));
+    value <<= 4;
+    EXPECT_EQ(value, int128_t(-16));
+
+    EXPECT_EQ(int128_t(-7) / int128_t(2), int128_t(-3));
+    EXPECT_EQ(int128_t(-7) % int128_t(2), int128_t(-1));
+    EXPECT_EQ(int128_t(7) / int128_t(-2), int128_t(-3));
+    EXPECT_EQ(int128_t(7) % int128_t(-2), int128_t(1));
+    EXPECT_EQ(int128_t(-7) / int128_t(-2), int128_t(3));
+    EXPECT_EQ(int128_t(-7) % int128_t(-2), int128_t(-1));
+    EXPECT_EQ(int128_t(7) / int128_t(2), int128_t(3));
+    EXPECT_EQ(int128_t(7) % int128_t(2), int128_t(1));
+}

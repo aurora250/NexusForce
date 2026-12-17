@@ -432,3 +432,13 @@ TEST_F(SparseSetTest, Reserve) {
     s.reserve(100);
     EXPECT_GE(s.capacity(), 100);
 }
+
+TEST_F(SparseSetTest, SelfMoveAssignmentKeepsElements) {
+    sparse_set<int> values;
+    values.insert(1);
+    values.insert(2);
+    sparse_set<int>& alias = values;
+    values = move(alias);
+    EXPECT_EQ(values.size(), 2u);
+    EXPECT_EQ(values.count(1), 1u);
+}

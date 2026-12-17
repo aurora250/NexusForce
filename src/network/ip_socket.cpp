@@ -19,7 +19,21 @@ void ip_socket::open_ip(const ip_family f, const type t, const protocol p) {
 ip_socket::ip_socket() = default;
 
 ip_socket::ip_socket(const native_socket_type fd) noexcept :
-socket_base(fd) {}
+socket_base(fd) {
+    if (!is_open()) {
+        return;
+    }
+
+    ::sockaddr_storage storage{};
+    ::socklen_t length = sizeof(storage);
+    if (::getsockname(fd_, reinterpret_cast<::sockaddr*>(&storage), &length) == 0) {
+        if (storage.ss_family == AF_INET) {
+            family_ = ip_family::inet4;
+        } else if (storage.ss_family == AF_INET6) {
+            family_ = ip_family::inet6;
+        }
+    }
+}
 
 ip_socket::ip_socket(ip_socket&&) noexcept = default;
 ip_socket& ip_socket::operator=(ip_socket&&) noexcept = default;

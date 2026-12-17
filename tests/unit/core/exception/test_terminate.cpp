@@ -77,3 +77,103 @@ TEST(TerminateTest, QuickExitDoesNotCallExitHandlers) {
             },
             ::testing::ExitedWithCode(8), "");
 }
+
+TEST(TerminateTest, ExitHandlerRegistrationRejectsNullAndOverflow) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    constexpr int kAbortExit = 3;
+#else
+    constexpr int kAbortExit = 0;
+#endif
+    (void) kAbortExit;
+    EXPECT_EXIT(
+            {
+                if (neforce::set_exit(nullptr) != -1) {
+                    neforce::immediate_exit(11);
+                }
+                for (int i = 0; i < 32; ++i) {
+                    if (neforce::set_exit([]() {}) != 0) {
+                        neforce::immediate_exit(12);
+                    }
+                }
+                if (neforce::set_exit([]() {}) != -1) {
+                    neforce::immediate_exit(13);
+                }
+                neforce::exit(5);
+            },
+            ::testing::ExitedWithCode(5), "");
+}
+
+TEST(TerminateTest, QuickExitHandlerRegistrationRejectsNullAndOverflow) {
+    EXPECT_EXIT(
+            {
+                if (neforce::set_quick_exit(nullptr) != -1) {
+                    neforce::immediate_exit(11);
+                }
+                for (int i = 0; i < 32; ++i) {
+                    if (neforce::set_quick_exit([]() {}) != 0) {
+                        neforce::immediate_exit(12);
+                    }
+                }
+                if (neforce::set_quick_exit([]() {}) != -1) {
+                    neforce::immediate_exit(13);
+                }
+                neforce::quick_exit(6);
+            },
+            ::testing::ExitedWithCode(6), "");
+}
+
+TEST(TerminateTest, ThrowingExitHandlerIsReportedAndExitStatusPreserved) {
+    EXPECT_EXIT(
+            {
+                neforce::set_exit([]() { NEFORCE_THROW_EXCEPTION(value_exception("exit handler failure")); });
+                neforce::exit(9);
+            },
+            ::testing::ExitedWithCode(9), ".*");
+}
+
+TEST(TerminateTest, ThrowingQuickExitHandlerIsReportedAndExitStatusPreserved) {
+    EXPECT_EXIT(
+            {
+                neforce::set_quick_exit(
+                        []() { NEFORCE_THROW_EXCEPTION(value_exception("quick exit handler failure")); });
+                neforce::quick_exit(10);
+            },
+            ::testing::ExitedWithCode(10), ".*");
+}
+
+TEST(TerminateTest, TerminateWithoutHandlerAborts) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EXIT(
+            {
+                neforce::set_terminate(nullptr);
+                neforce::terminate();
+            },
+            ::testing::ExitedWithCode(3), ".*");
+#else
+    EXPECT_EXIT(
+            {
+                neforce::set_terminate(nullptr);
+                neforce::terminate();
+            },
+            ::testing::KilledBySignal(SIGABRT), ".*");
+#endif
+}
+
+TEST(TerminateTest, ThrowingTerminateHandlerStillAborts) {
+    const auto handler = []() { NEFORCE_THROW_EXCEPTION(value_exception("terminate handler failure")); };
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EXIT(
+            {
+                neforce::set_terminate(handler);
+                neforce::terminate();
+            },
+            ::testing::ExitedWithCode(3), ".*");
+#else
+    EXPECT_EXIT(
+            {
+                neforce::set_terminate(handler);
+                neforce::terminate();
+            },
+            ::testing::KilledBySignal(SIGABRT), ".*");
+#endif
+}

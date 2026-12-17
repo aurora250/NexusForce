@@ -42,3 +42,34 @@ TEST(CoreStringTest, AddressStringDistinguishesNullAndHasFixedWidth) {
         EXPECT_TRUE((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'));
     }
 }
+
+TEST(CoreStringTest, EscapeHandlesNamedControlAndUnicodeEscapes) {
+    const string input("\"\'\\\b\f\n\r\t\v\x01\x1f", 11);
+    const string expected("\\\"\\'\\\\\\b\\f\\n\\r\\t\\v\\u0001\\u001f");
+    EXPECT_EQ(escape(input), expected);
+    EXPECT_TRUE(escape("").empty());
+    const string printable("plain A-Z 0-9! ~");
+    EXPECT_EQ(escape(printable), printable);
+}
+
+TEST(CoreStringTest, EscapeHandlesLongBlocksWithAndWithoutSpecialBytes) {
+    string plain_text(40, 'a');
+    EXPECT_EQ(escape(plain_text), plain_text);
+
+    string middle_plain(40, 'a');
+    middle_plain[20] = '\"';
+    const string middle = escape(middle_plain);
+    ASSERT_EQ(middle.size(), 41u);
+    EXPECT_EQ(middle.substr(0, 20), "aaaaaaaaaaaaaaaaaaaa"_sv);
+    EXPECT_EQ(middle[20], '\\');
+    EXPECT_EQ(middle[21], '\"');
+    EXPECT_EQ(middle.substr(22, 20), "aaaaaaaaaaaaaaaaaaa"_sv);
+
+    string leading_plain(40, 'b');
+    leading_plain[0] = '\n';
+    const string leading = escape(leading_plain);
+    ASSERT_EQ(leading.size(), 41u);
+    EXPECT_EQ(leading[0], '\\');
+    EXPECT_EQ(leading[1], 'n');
+    EXPECT_EQ(leading.substr(2, 40), "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"_sv);
+}

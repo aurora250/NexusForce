@@ -237,3 +237,21 @@ TEST(VariantExternalGetTest, ConstRvalueRef) {
     static_assert(is_same_v<decltype(val), const string&&>);
     EXPECT_EQ(val, "tmp");
 }
+
+TEST(VariantTest, ConstGetAndGetIfIndexMismatchThrowOrReturnNull) {
+    const variant<int, double> value(3.14);
+    EXPECT_THROW(value.get<0>(), value_exception);
+    EXPECT_EQ(value.get_if<0>(), nullptr);
+    ASSERT_NE(value.get_if<1>(), nullptr);
+    EXPECT_DOUBLE_EQ(*value.get_if<1>(), 3.14);
+}
+
+TEST(VariantTest, ComparingDifferentActiveIndicesIsNeverEqualOrLess) {
+    variant<int, string> integer_value(3);
+    variant<int, string> string_value(string("three"));
+    EXPECT_FALSE(integer_value.equal_to(string_value));
+    EXPECT_FALSE(integer_value.less_than(string_value));
+    EXPECT_FALSE(integer_value == string_value);
+    EXPECT_FALSE(integer_value < string_value);
+    EXPECT_NE(integer_value, string_value);
+}

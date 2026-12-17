@@ -1,4 +1,9 @@
+#include <NeForce/core/file/file.hpp>
+#include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/process.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/system/signal.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include <gtest/gtest.h>
@@ -1179,4 +1184,139 @@ TEST_F(ProcessTest, SearchPathEmptyReturnsEmpty) {
 TEST_F(ProcessTest, SearchPathNonexistentReturnsEmpty) {
     string path = process::search_path("nonexistent_executable_12345");
     EXPECT_TRUE(path.empty());
+}
+
+TEST_F(ProcessTest, ConfigureAfterStartThrowsForEverySetter) {
+    process p;
+    p.start(get_long_running_executable(), get_long_running_args());
+    neforce::pipe external_in(false);
+    neforce::pipe external_out(false);
+    neforce::pipe external_err(false);
+    EXPECT_THROW(static_cast<void>(p.set_work_dir("/tmp")), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_env("KEY", "VALUE")), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_capture_stdout(true)), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_capture_stderr(true)), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_stdin_data("data")), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_stdout_file("/tmp/unused")), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_stderr_file("/tmp/unused")), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_external_stdin(external_in)), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_external_stdout(external_out)), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_external_stderr(external_err)), process_exception);
+    p.terminate();
+}
+
+TEST_F(ProcessTest, RedirectsStdoutAndStderrToFiles) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    GTEST_SKIP() << "POSIX shell redirection test";
+#else
+    const string base = environment::temp_directory() + "/neforce_proc_redir_" +
+                        to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                        to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_micro().count()));
+    const string stdout_path = base + ".out";
+    const string stderr_path = base + ".err";
+    process p;
+    p.set_stdout_file(stdout_path).set_stderr_file(stderr_path);
+    p.start("/bin/sh", {"-c", "printf out-data; printf err-data >&2"});
+    EXPECT_EQ(p.wait(5000), 0);
+
+    file out_file(path(stdout_path), false, file_access::read);
+    file err_file(path(stderr_path), false, file_access::read);
+    ASSERT_TRUE(out_file.is_opened());
+    ASSERT_TRUE(err_file.is_opened());
+    const string out_data = out_file.read();
+    const string err_data = err_file.read();
+    out_file.close();
+    err_file.close();
+    filesystem::remove(path(stdout_path));
+    filesystem::remove(path(stderr_path));
+    EXPECT_EQ(out_data, "out-data");
+    EXPECT_EQ(err_data, "err-data");
+#endif
+}
+
+TEST_F(ProcessTest, ExternalPipesRedirectInputOutputAndError) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    GTEST_SKIP() << "POSIX pipe redirection test";
+#else
+    neforce::pipe input(false);
+    ASSERT_EQ(input.write("hello", 5), 5);
+    input.close_write();
+    process cat_process;
+    cat_process.set_external_stdin(input).set_capture_stdout(true);
+    cat_process.start("/bin/cat", {});
+    EXPECT_EQ(cat_process.wait(5000), 0);
+    EXPECT_EQ(cat_process.stdout_output(), "hello");
+
+    neforce::pipe out_pipe(false);
+    neforce::pipe err_pipe(false);
+    process echo_process;
+    echo_process.set_external_stdout(out_pipe).set_external_stderr(err_pipe);
+    echo_process.start("/bin/sh", {"-c", "printf out-data; printf err-data >&2"});
+    EXPECT_EQ(echo_process.wait(5000), 0);
+    out_pipe.close_write();
+    err_pipe.close_write();
+    EXPECT_EQ(out_pipe.read_available(), "out-data");
+    EXPECT_EQ(err_pipe.read_available(), "err-data");
+#endif
+}
+
+TEST_F(ProcessTest, RunAndRunCaptureTimeoutTerminateChild) {
+    EXPECT_THROW(static_cast<void>(process::run(get_long_running_executable(), get_long_running_args(), 30)),
+                 process_exception);
+    EXPECT_THROW(static_cast<void>(process::run_capture(get_long_running_executable(), get_long_running_args(), 30)),
+                 process_exception);
+}
+
+TEST_F(ProcessTest, ExecuteShellTimeoutTerminatesAndThrows) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    const string command = "ping -n 10 127.0.0.1 >nul";
+#else
+    const string command = "sleep 10";
+#endif
+    EXPECT_THROW(static_cast<void>(process::execute_shell(command, 30)), process_exception);
+}
+
+TEST_F(ProcessTest, StartElevatedRejectsCaptureAndStdinConfiguration) {
+    process with_stdout;
+    with_stdout.set_capture_stdout(true);
+    EXPECT_THROW(with_stdout.start_elevated(get_test_executable(), get_test_args()), process_exception);
+    EXPECT_FALSE(with_stdout.is_running());
+
+    process with_stderr;
+    with_stderr.set_capture_stderr(true);
+    EXPECT_THROW(with_stderr.start_elevated(get_test_executable(), get_test_args()), process_exception);
+
+    process with_stdin;
+    with_stdin.set_stdin_data("data");
+    EXPECT_THROW(with_stdin.start_elevated(get_test_executable(), get_test_args()), process_exception);
+}
+
+TEST_F(ProcessTest, BuildCommandLineQuotesSpecialArguments) {
+    EXPECT_EQ(process::build_command_line("/bin/echo", {}), "/bin/echo");
+    EXPECT_EQ(process::build_command_line("/bin/echo", {"simple", "two"}), "/bin/echo simple two");
+    EXPECT_EQ(process::build_command_line("", {}), "\"\"");
+    EXPECT_EQ(process::build_command_line("", {"arg"}), "\"\" arg");
+    EXPECT_EQ(process::build_command_line("a b", {}), "\"a b\"");
+    const char* special_chars[] = {"a b", "a\"b", "a%b", "a&b", "a<b", "a>b", "a^b", "a|b", "a\tb"};
+    for (const char* value: special_chars) {
+        const string arg(value);
+        const string line = process::build_command_line("prog", {arg});
+        EXPECT_EQ(line, string("prog \"") + arg + "\"");
+    }
+}
+
+TEST_F(ProcessTest, SearchPathWithSeparatorReturnsInput) {
+    EXPECT_EQ(process::search_path("/bin/sh"), "/bin/sh");
+    EXPECT_EQ(process::search_path("some/dir/program"), "some/dir/program");
+}
+
+TEST_F(ProcessTest, IoPriorityInvalidProcessReportsUnavailable) {
+    const auto info = process::get_io_priority(99999999);
+    EXPECT_FALSE(info.available);
+}
+
+TEST_F(ProcessTest, SetPriorityAndNiceRejectInvalidProcess) {
+    EXPECT_FALSE(process::set_priority(99999999, process::priority::normal));
+    EXPECT_FALSE(process::set_nice(99999999, 5));
+    EXPECT_FALSE(process::set_affinity(process::current_id(), 0));
 }

@@ -224,3 +224,36 @@ TEST(PluginPtrTest, NullPointerDoesNotInvokeTheDeleter) {
     EXPECT_EQ(delete_calls, 0);
     EXPECT_FALSE(static_cast<bool>(owned));
 }
+
+TEST(PluginDeleterTest, NullPluginSkipsConfiguredFunction) {
+    delete_calls = 0;
+    plugin_deleter deleter(&counting_deleter);
+    EXPECT_NO_THROW(deleter(nullptr));
+    EXPECT_EQ(delete_calls, 0);
+}
+
+TEST(PluginDeleterTest, RebindMovesFunctionOutOfSource) {
+    delete_calls = 0;
+    auto* plugin = new mock_plugin();
+    plugin_deleter source(&counting_deleter);
+    plugin_deleter target = _NEFORCE move(source).rebind();
+    target(plugin);
+    EXPECT_EQ(delete_calls, 1);
+    delete_calls = 0;
+    source(nullptr);
+    EXPECT_EQ(delete_calls, 0);
+}
+
+TEST(PluginInfoTest, CopyAndMovePreserveMetadata) {
+    plugin_info original{"name", "1.2.3", "author", "description", "/tmp/lib.so"};
+    plugin_info copied{original};
+    EXPECT_EQ(copied.name, "name");
+    EXPECT_EQ(copied.version, "1.2.3");
+    EXPECT_EQ(copied.library_path, "/tmp/lib.so");
+    plugin_info moved{_NEFORCE move(copied)};
+    EXPECT_EQ(moved.author, "author");
+    EXPECT_EQ(moved.description, "description");
+    plugin_info assigned;
+    assigned = original;
+    EXPECT_EQ(assigned.name, "name");
+}

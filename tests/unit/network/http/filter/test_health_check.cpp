@@ -159,3 +159,62 @@ TEST(HealthCheckStandards, DependencyTimeoutReturns503) {
     EXPECT_TRUE(response.body.contains("\"slow\":\"fail\""));
     this_thread::sleep_for(milliseconds(150));
 }
+
+TEST(HealthCheckExtra, RemoveCheckRestoresHealthyStatus) {
+    health_check_filter filter;
+    filter.add_check("db", [] { return false; });
+    auto request = make_request(http_method::GET(), "/healthz");
+    http_response first;
+    EXPECT_FALSE(filter.pre_filter(request, first));
+    EXPECT_EQ(static_cast<uint16_t>(first.status), 503u);
+    EXPECT_TRUE(first.body.contains("\"db\":\"fail\""));
+
+    filter.remove_check("db");
+    filter.remove_check("missing");
+    http_response second;
+    EXPECT_FALSE(filter.pre_filter(request, second));
+    EXPECT_EQ(static_cast<uint16_t>(second.status), 200u);
+    EXPECT_TRUE(second.body.contains("\"status\":\"ok\""));
+    EXPECT_FALSE(second.body.contains("checks"));
+}
+
+TEST(HealthCheckExtra, EmptyCallbackAndThrowingCallbacksReportFailure) {
+    health_check_filter filter;
+    filter.add_check("empty", health_check_filter::check_callback{});
+    filter.add_check("throws", []() -> bool { NEFORCE_THROW_EXCEPTION(value_exception("boom")); });
+    auto request = make_request(http_method::GET(), "/healthz");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 503u);
+    EXPECT_TRUE(response.body.contains("\"empty\":\"ok\""));
+    EXPECT_TRUE(response.body.contains("\"throws\":\"fail\""));
+    EXPECT_EQ(response.header("Cache-Control"), "no-cache, no-store, must-revalidate");
+    EXPECT_EQ(filter.name(), "health_check_filter");
+    http_request other;
+    other.method = http_method::GET();
+    other.path = "/other";
+    EXPECT_TRUE(filter.pre_filter(other, response));
+}
+
+TEST(HealthCheckExtra, TimeoutWorkerHandlesSuccessFailureAndThrow) {
+    health_check_filter filter;
+    filter.add_check("fast", [] { return true; }, milliseconds{1000});
+    filter.add_check(
+            "async_throw", []() -> bool { NEFORCE_THROW_EXCEPTION(value_exception("async boom")); },
+            milliseconds{1000});
+    auto request = make_request(http_method::GET(), "/healthz");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 503u);
+    EXPECT_TRUE(response.body.contains("\"fast\":\"ok\""));
+    EXPECT_TRUE(response.body.contains("\"async_throw\":\"fail\""));
+    this_thread::sleep_for(milliseconds{20});
+
+    health_check_filter default_timeout;
+    default_timeout.set_check_timeout(milliseconds{1000});
+    default_timeout.add_check("fast", [] { return true; });
+    http_response timeout_response;
+    EXPECT_FALSE(default_timeout.pre_filter(request, timeout_response));
+    EXPECT_EQ(static_cast<uint16_t>(timeout_response.status), 200u);
+    this_thread::sleep_for(milliseconds{20});
+}

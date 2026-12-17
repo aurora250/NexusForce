@@ -46,3 +46,19 @@ TEST(CoreStandardAllocatorTest, ReboundAllocatorsCompareEqual) {
     EXPECT_FALSE(allocator != other);
     EXPECT_TRUE(allocator.select_on_container_copy_construction() == allocator);
 }
+
+TEST(CoreStandardAllocatorTest, SingleElementAllocationAndDeallocation) {
+    using allocator = standard_allocator<int>;
+    int* value = allocator::allocate();
+    ASSERT_NE(value, nullptr);
+    *value = 17;
+    EXPECT_EQ(*value, 17);
+    allocator::deallocate(value);
+
+    using big_allocator = standard_allocator<char>;
+    char* block = big_allocator::allocate(8192);
+    ASSERT_NE(block, nullptr);
+    block[0] = 'x';
+    block[8191] = 'y';
+    big_allocator::deallocate(block, 8192);
+}

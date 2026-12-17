@@ -8,6 +8,75 @@
 using namespace neforce;
 using namespace neforce::http;
 
+namespace {
+    ports reserve_loopback_port() {
+        tcp_acceptor probe;
+        probe.open(ip_address::loopback());
+        const auto bound = probe.local_endpoint();
+        const ports port = bound.has_value() ? bound->port() : ports(0u);
+        probe.close();
+        return port;
+    }
+
+    string raw_http_exchange(const ports port, const string_view request) {
+        tcp_socket socket;
+        socket.open(ip_family::inet4);
+        const auto endpoint = ip_address::parse("127.0.0.1", port);
+        if (!endpoint.has_value()) {
+            return {};
+        }
+        if (!socket.connect(endpoint.value(), milliseconds{3000})) {
+            return {};
+        }
+        socket.set_receive_timeout(milliseconds{10000});
+        socket.send_all(memory_view<const char>(request.data(), request.size()));
+        string response;
+        char buffer[4096];
+        for (;;) {
+            try {
+                const ssize_t received = socket.receive(memory_view<char>(buffer, sizeof(buffer)));
+                if (received <= 0) {
+                    break;
+                }
+                response.append(buffer, static_cast<size_t>(received));
+            } catch (...) {
+                break;
+            }
+        }
+        socket.close();
+        return response;
+    }
+
+    string response_cookie(const string& response, const string& name) {
+        const string marker = "Set-Cookie: " + name + "=";
+        const size_t pos = response.find(marker);
+        if (pos == string::npos) {
+            return {};
+        }
+        const size_t begin = pos + marker.size();
+        size_t end = response.find(';', begin);
+        const size_t crlf = response.find("\r\n", begin);
+        if (end == string::npos || (crlf != string::npos && crlf < end)) {
+            end = crlf;
+        }
+        if (end == string::npos) {
+            return {};
+        }
+        return string(response.view(begin, end - begin));
+    }
+
+    size_t count_occurrences(const string& text, const string_view needle) {
+        size_t count = 0;
+        size_t pos = 0;
+        while ((pos = text.find(needle, pos)) != string::npos) {
+            ++count;
+            pos += needle.size();
+        }
+        return count;
+    }
+} // namespace
+
+
 class HttpServerAlpnTest : public ::testing::Test {
 protected:
     void SetUp() override {}
@@ -310,4 +379,193 @@ TEST(HttpServerHttp3Test, StreamProducerSendsIncrementallyWithoutContentLength) 
     EXPECT_EQ(consumed, 5u + 192u * 1024u);
     EXPECT_EQ(producers.load(), 1);
     EXPECT_TRUE(head.trailers.empty());
+}
+
+class HttpServerCoreTest : public ::testing::Test {
+protected:
+    void TearDown() override {}
+};
+
+TEST_F(HttpServerCoreTest, PlainServerRoutesSessionsMetricsAndPipelining) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.router().get("/hello", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.status_message = "OK";
+        response.body = "hello";
+    });
+    server.router().post("/echo", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = request.body + "|" + request.parameter("q") + "|" + string(request.header("X-Test"));
+    });
+    server.router().get("/login", [](http_request& request, http_response& response) {
+        request.session->set("user", "alice");
+        response.status = http_status::ok;
+        response.body = "logged";
+    });
+    server.router().get("/whoami", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = string(request.session->get("user"));
+    });
+    server.router().head("/headonly", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "abcdef";
+    });
+    EXPECT_FALSE(server.enable_metrics_endpoint(""));
+    EXPECT_FALSE(server.enable_metrics_endpoint("metrics"));
+    EXPECT_TRUE(server.enable_metrics_endpoint("/metrics"));
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        const string response =
+                raw_http_exchange(port, "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(response.contains("Content-Length: 5\r\n"));
+        EXPECT_TRUE(response.ends_with("\r\n\r\nhello"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "GET /missing HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 404"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "POST /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 405"));
+        EXPECT_TRUE(response.contains("Allow:"));
+        EXPECT_TRUE(response.contains("GET"));
+    }
+    {
+        const string response = raw_http_exchange(
+                port, "POST /echo?q=abc HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Test: value\r\nContent-Length: 7\r\n"
+                      "Connection: close\r\n\r\npayload");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(response.ends_with("\r\n\r\npayload|abc|value"));
+    }
+    {
+        const string response = raw_http_exchange(port, "POST /echo?q=abc HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                        "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
+                                                        "5\r\nhello\r\n6\r\n world\r\n0\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(response.ends_with("\r\n\r\nhello world|abc|"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "POST /echo?q=cc HTTP/1.1\r\nHost: 127.0.0.1\r\nExpect: 100-continue\r\n"
+                                        "Content-Length: 7\r\nConnection: close\r\n\r\npayload");
+        EXPECT_TRUE(response.contains("HTTP/1.1 100 Continue"));
+        EXPECT_TRUE(response.contains("HTTP/1.1 200"));
+        EXPECT_TRUE(response.ends_with("\r\n\r\npayload|cc|"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "GET /metrics HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(response.contains("text/plain; version=0.0.4"));
+        EXPECT_TRUE(response.contains("http_server_active_connections"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "HEAD /headonly HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(response.contains("Content-Length: 6\r\n"));
+        EXPECT_TRUE(response.ends_with("\r\n\r\n"));
+        EXPECT_FALSE(response.contains("abcdef"));
+    }
+    {
+        const string first =
+                raw_http_exchange(port, "GET /login HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(first.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(first.ends_with("\r\n\r\nlogged"));
+        const string sid = response_cookie(first, "JSESSIONID");
+        ASSERT_FALSE(sid.empty());
+        const string cookie_request = "GET /whoami HTTP/1.1\r\nHost: 127.0.0.1\r\nCookie: JSESSIONID=" + sid +
+                                      "\r\nConnection: close\r\n\r\n";
+        const string second = raw_http_exchange(port, cookie_request.view());
+        EXPECT_TRUE(second.starts_with("HTTP/1.1 200"));
+        EXPECT_TRUE(second.ends_with("\r\n\r\nalice"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+                                        "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_EQ(count_occurrences(response, "HTTP/1.1 200"), 2u);
+        EXPECT_EQ(count_occurrences(response, "hello"), 2u);
+    }
+    {
+        EXPECT_TRUE(raw_http_exchange(port, "GET /hello HTTP/9.9\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+                            .starts_with("HTTP/1.1 505"));
+        EXPECT_TRUE(raw_http_exchange(port, "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 1\r\n"
+                                            "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n0\r\n\r\n")
+                            .starts_with("HTTP/1.1 400"));
+        EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\nExpect: something\r\n"
+                                            "Content-Length: 1\r\nConnection: close\r\n\r\nx")
+                            .starts_with("HTTP/1.1 417"));
+        EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: abc\r\n"
+                                            "Connection: close\r\n\r\n")
+                            .starts_with("HTTP/1.1 400"));
+        EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                            "Transfer-Encoding: gzip\r\nConnection: close\r\n\r\n0\r\n\r\n")
+                            .starts_with("HTTP/1.1 501"));
+        EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.0\r\nHost: 127.0.0.1\r\n"
+                                            "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n0\r\n\r\n")
+                            .starts_with("HTTP/1.1 400"));
+    }
+    server.stop();
+    EXPECT_FALSE(server.is_running());
+}
+
+TEST_F(HttpServerCoreTest, PlainServerEnforcesHeaderAndBodyLimits) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.max_server_body_size = byte_size{4};
+    server.max_header_count = 3;
+    server.router().post("/echo", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = request.body;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        const string response = raw_http_exchange(
+                port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 7\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 413"));
+    }
+    {
+        const string response = raw_http_exchange(
+                port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\nX-A: 1\r\nX-B: 2\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 431"));
+    }
+    {
+        const string response =
+                raw_http_exchange(port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+        EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+    }
+    server.stop();
+
+    const ports small_header_port = reserve_loopback_port();
+    ASSERT_NE(small_header_port.value(), 0u);
+    reactor small_ioc;
+    http_server small_header_server(small_header_port, small_ioc, 1);
+    small_header_server.max_server_header_size = byte_size{64};
+    small_header_server.router().get("/hello", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "hello";
+    });
+    if (!small_header_server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string oversized = raw_http_exchange(
+            small_header_port, "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Long: "
+                               "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(oversized.starts_with("HTTP/1.1 431"));
+    small_header_server.stop();
 }

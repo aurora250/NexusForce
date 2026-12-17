@@ -1,5 +1,6 @@
 #include <NeForce/core/thread/thread_exit_register.hpp>
 #include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -36,4 +37,15 @@ TEST(CoreThreadExitRegisterTest, InvokesCallbacksOnceInReverseRegistrationOrder)
     EXPECT_EQ(order[0], 3);
     EXPECT_EQ(order[1], 2);
     EXPECT_EQ(order[2], 1);
+}
+
+TEST(CoreThreadExitRegisterTest, ThreadWithoutRegisteredCallbacksExitsCleanly) {
+    atomic<int> completed{0};
+    thread worker([&] {
+        thread worker_inner([&] { completed.fetch_add(1); });
+        worker_inner.join();
+        completed.fetch_add(1);
+    });
+    worker.join();
+    EXPECT_EQ(completed.load(), 2);
 }

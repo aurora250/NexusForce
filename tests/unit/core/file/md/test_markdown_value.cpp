@@ -14,6 +14,25 @@ namespace {
     }
 
     string dump_parse(const string& text) { return dump(parse_doc(text.view())); }
+    md_inline md_text_node(const string_view text) {
+        md_inline node;
+        node.kind = md_inline_kind::text;
+        node.text = text;
+        return node;
+    }
+
+    md_inlines md_single_text(const string_view text) {
+        md_inlines list;
+        list.push_back(md_text_node(text));
+        return list;
+    }
+
+    md_inline md_child_node(const md_inline_kind kind, const string_view text) {
+        md_inline node;
+        node.kind = kind;
+        node.children.push_back(md_text_node(text));
+        return node;
+    }
 } // namespace
 
 
@@ -512,4 +531,420 @@ TEST(MdBuildTest, LooseListKeepsBlankLines) {
 
     EXPECT_NE(build.find("\n\n"), string::npos) << build.data();
     EXPECT_EQ(dump(parse_doc(build.view())), dump(document));
+}
+
+TEST(MdValueTest, PlainTextCoversEveryInlineKind) {
+    md_link_data link_data{};
+    link_data.destination = "/link";
+    link_data.title = "Link Title";
+    link_data.reference = "ref";
+    link_data.children.push_back(md_text_node("L"));
+    md_link_data image_data{};
+    image_data.destination = "/image.png";
+    image_data.alt = "I";
+
+    md_inlines inlines;
+    inlines.push_back(md_text_node("T"));
+    inlines.push_back(md_child_node(md_inline_kind::strong, "S"));
+    inlines.push_back(md_child_node(md_inline_kind::emphasis, "E"));
+    inlines.push_back(md_child_node(md_inline_kind::strikethrough, "X"));
+    md_inline code;
+    code.kind = md_inline_kind::code;
+    code.text = "C";
+    inlines.push_back(code);
+    md_inline autolink;
+    autolink.kind = md_inline_kind::autolink;
+    autolink.text = "A";
+    inlines.push_back(autolink);
+    md_inline html;
+    html.kind = md_inline_kind::html;
+    html.text = "H";
+    inlines.push_back(html);
+    md_inline line_break;
+    line_break.kind = md_inline_kind::line_break;
+    inlines.push_back(line_break);
+    md_inline link;
+    link.kind = md_inline_kind::link;
+    link.link = &link_data;
+    inlines.push_back(link);
+    md_inline image;
+    image.kind = md_inline_kind::image;
+    image.link = &image_data;
+    inlines.push_back(image);
+
+    EXPECT_EQ(md_plain_text(inlines), "TSEXCAH\nLI");
+    EXPECT_EQ(md_plain_text(inlines).size(), 10u);
+    EXPECT_EQ(md_plain_text(md_inlines{}), "");
+}
+
+TEST(MdValueTest, PlainTextCoversEveryBlockKind) {
+    md_block paragraph;
+    paragraph.kind = md_block_kind::paragraph;
+    paragraph.inlines.push_back(md_text_node("para"));
+    EXPECT_EQ(md_plain_text(paragraph), "para\n");
+
+    md_block heading;
+    heading.kind = md_block_kind::heading;
+    heading.level = 2;
+    heading.inlines.push_back(md_text_node("head"));
+    EXPECT_EQ(md_plain_text(heading), "head\n");
+
+    markdown_document doc;
+    md_block code_block;
+    code_block.kind = md_block_kind::code_block;
+    auto* code = code_block.make_code(doc.arena());
+    code->literal = "code\n";
+    EXPECT_EQ(md_plain_text(code_block), "code\n");
+    code->literal = "no newline";
+    EXPECT_EQ(md_plain_text(code_block), "no newline\n");
+    code->literal = "";
+    EXPECT_EQ(md_plain_text(code_block), "");
+
+    md_block html_block;
+    html_block.kind = md_block_kind::html_block;
+    auto* html = html_block.make_code(doc.arena());
+    html->literal = "<div>";
+    EXPECT_EQ(md_plain_text(html_block), "<div>\n");
+
+    md_block break_block;
+    break_block.kind = md_block_kind::thematic_break;
+    EXPECT_EQ(md_plain_text(break_block), "");
+
+    md_block quote;
+    quote.kind = md_block_kind::block_quote;
+    md_block quoted_para;
+    quoted_para.kind = md_block_kind::paragraph;
+    quoted_para.inlines.push_back(md_text_node("quoted"));
+    quote.children.push_back(quoted_para);
+    EXPECT_EQ(md_plain_text(quote), "quoted\n");
+
+    md_block list;
+    list.kind = md_block_kind::list;
+    md_block item;
+    item.kind = md_block_kind::list_item;
+    md_block item_para;
+    item_para.kind = md_block_kind::paragraph;
+    item_para.inlines.push_back(md_text_node("item"));
+    item.children.push_back(item_para);
+    list.children.push_back(item);
+    EXPECT_EQ(md_plain_text(list), "item\n");
+
+    md_block table;
+    table.kind = md_block_kind::table;
+    auto* table_data = table.make_table(doc.arena());
+    table_data->header.push_back(md_single_text("h1"));
+    table_data->header.push_back(md_single_text("h2"));
+    md_list<md_inlines> row;
+    row.push_back(md_single_text("a"));
+    row.push_back(md_single_text("b"));
+    table_data->rows.push_back(row);
+    EXPECT_EQ(md_plain_text(table), "h1\th2\na\tb\n");
+}
+
+TEST(MdValueTest, CloneCopiesEveryInlineKind) {
+    md_link_data link_data{};
+    link_data.destination = "/link";
+    link_data.title = "Link Title";
+    link_data.reference = "ref";
+    link_data.children.push_back(md_text_node("L"));
+    md_link_data image_data{};
+    image_data.destination = "/image.png";
+    image_data.title = "Img Title";
+    image_data.reference = "iref";
+    image_data.alt = "I";
+
+    md_inlines source;
+    source.push_back(md_text_node(""));
+    source.push_back(md_text_node("T"));
+    source.push_back(md_child_node(md_inline_kind::strong, "S"));
+    source.push_back(md_child_node(md_inline_kind::emphasis, "E"));
+    source.push_back(md_child_node(md_inline_kind::strikethrough, "X"));
+    md_inline code;
+    code.kind = md_inline_kind::code;
+    code.text = "C";
+    source.push_back(code);
+    md_inline autolink;
+    autolink.kind = md_inline_kind::autolink;
+    autolink.text = "A";
+    source.push_back(autolink);
+    md_inline html;
+    html.kind = md_inline_kind::html;
+    html.text = "H";
+    source.push_back(html);
+    md_inline line_break;
+    line_break.kind = md_inline_kind::line_break;
+    source.push_back(line_break);
+    md_inline link;
+    link.kind = md_inline_kind::link;
+    link.link = &link_data;
+    source.push_back(link);
+    md_inline image;
+    image.kind = md_inline_kind::image;
+    image.link = &image_data;
+    source.push_back(image);
+
+    markdown_document doc;
+    const md_inlines cloned = doc.clone(source);
+    ASSERT_EQ(cloned.size(), source.size());
+    EXPECT_EQ(md_plain_text(cloned), "TSEXCAH\nLI");
+    EXPECT_TRUE(cloned[0].text.empty());
+    EXPECT_EQ(cloned[1].text, string_view("T"));
+    EXPECT_EQ(cloned[2].kind, md_inline_kind::strong);
+    EXPECT_EQ(cloned[2].children[0].text, string_view("S"));
+    EXPECT_EQ(cloned[3].kind, md_inline_kind::emphasis);
+    EXPECT_EQ(cloned[3].children[0].text, string_view("E"));
+    EXPECT_EQ(cloned[4].kind, md_inline_kind::strikethrough);
+    EXPECT_EQ(cloned[4].children[0].text, string_view("X"));
+    EXPECT_EQ(cloned[5].kind, md_inline_kind::code);
+    EXPECT_EQ(cloned[5].text, string_view("C"));
+    EXPECT_EQ(cloned[8].kind, md_inline_kind::line_break);
+    EXPECT_EQ(cloned[9].kind, md_inline_kind::link);
+    EXPECT_EQ(cloned[9].destination(), string_view("/link"));
+    EXPECT_EQ(cloned[9].title(), string_view("Link Title"));
+    EXPECT_EQ(cloned[9].reference(), string_view("ref"));
+    EXPECT_EQ(cloned[9].link_children()[0].text, string_view("L"));
+    EXPECT_EQ(cloned[10].kind, md_inline_kind::image);
+    EXPECT_EQ(cloned[10].alt(), string_view("I"));
+    EXPECT_EQ(cloned[10].destination(), string_view("/image.png"));
+    EXPECT_EQ(cloned[10].title(), string_view("Img Title"));
+    EXPECT_EQ(cloned[10].reference(), string_view("iref"));
+    EXPECT_EQ(doc.clone(md_inlines{}).size(), 0u);
+}
+
+TEST(MdValueTest, CloneCopiesEveryBlockKind) {
+    markdown_document source;
+    markdown_document target;
+
+    md_block paragraph;
+    paragraph.kind = md_block_kind::paragraph;
+    paragraph.inlines.push_back(md_text_node("para"));
+    const md_block paragraph_clone = target.clone(paragraph);
+    EXPECT_EQ(paragraph_clone.kind, md_block_kind::paragraph);
+    EXPECT_EQ(md_plain_text(paragraph_clone), "para\n");
+
+    md_block heading;
+    heading.kind = md_block_kind::heading;
+    heading.level = 3;
+    heading.setext = true;
+    heading.inlines.push_back(md_text_node("head"));
+    const md_block heading_clone = target.clone(heading);
+    EXPECT_EQ(heading_clone.kind, md_block_kind::heading);
+    EXPECT_EQ(heading_clone.level, 3);
+    EXPECT_TRUE(heading_clone.setext);
+    EXPECT_EQ(md_plain_text(heading_clone), "head\n");
+
+    md_block code_block;
+    code_block.kind = md_block_kind::code_block;
+    auto* source_code = code_block.make_code(source.arena());
+    source_code->literal = "code\n";
+    source_code->info = "cpp extra";
+    source_code->language = "cpp";
+    source_code->fence_char = '~';
+    source_code->fence_length = 4;
+    source_code->fenced = true;
+    source_code->html_type = 0;
+    const md_block code_clone = target.clone(code_block);
+    EXPECT_EQ(code_clone.kind, md_block_kind::code_block);
+    EXPECT_EQ(code_clone.literal(), string_view("code\n"));
+    EXPECT_EQ(code_clone.info(), string_view("cpp extra"));
+    EXPECT_EQ(code_clone.language(), string_view("cpp"));
+    EXPECT_EQ(code_clone.fence_char(), '~');
+    EXPECT_EQ(code_clone.fence_length(), 4);
+    EXPECT_TRUE(code_clone.fenced());
+    EXPECT_EQ(md_plain_text(code_clone), "code\n");
+
+    md_block html_block;
+    html_block.kind = md_block_kind::html_block;
+    auto* source_html = html_block.make_code(source.arena());
+    source_html->literal = "<div>\n";
+    source_html->html_type = 6;
+    const md_block html_clone = target.clone(html_block);
+    EXPECT_EQ(html_clone.kind, md_block_kind::html_block);
+    EXPECT_EQ(html_clone.literal(), string_view("<div>\n"));
+    EXPECT_EQ(html_clone.html_type(), 6);
+    EXPECT_EQ(md_plain_text(html_clone), "<div>\n");
+
+    md_block break_block;
+    break_block.kind = md_block_kind::thematic_break;
+    const md_block break_clone = target.clone(break_block);
+    EXPECT_EQ(break_clone.kind, md_block_kind::thematic_break);
+    EXPECT_EQ(md_plain_text(break_clone), "");
+
+    md_block item;
+    item.kind = md_block_kind::list_item;
+    item.number = 2;
+    item.task = true;
+    item.checked = true;
+    md_block item_para;
+    item_para.kind = md_block_kind::paragraph;
+    item_para.inlines.push_back(md_text_node("item"));
+    item.children.push_back(item_para);
+
+    md_block list;
+    list.kind = md_block_kind::list;
+    list.ordered = true;
+    list.start = 2;
+    list.delimiter = ')';
+    list.tight = false;
+    list.children.push_back(item);
+    const md_block list_clone = target.clone(list);
+    EXPECT_EQ(list_clone.kind, md_block_kind::list);
+    EXPECT_TRUE(list_clone.ordered);
+    EXPECT_EQ(list_clone.start, 2);
+    EXPECT_EQ(list_clone.delimiter, ')');
+    EXPECT_FALSE(list_clone.tight);
+    ASSERT_EQ(list_clone.children.size(), 1u);
+    EXPECT_EQ(list_clone.children[0].kind, md_block_kind::list_item);
+    EXPECT_EQ(list_clone.children[0].number, 2);
+    EXPECT_TRUE(list_clone.children[0].task);
+    EXPECT_TRUE(list_clone.children[0].checked);
+    EXPECT_EQ(md_plain_text(list_clone), "item\n");
+
+    md_block quote;
+    quote.kind = md_block_kind::block_quote;
+    quote.children.push_back(item_para);
+    const md_block quote_clone = target.clone(quote);
+    EXPECT_EQ(quote_clone.kind, md_block_kind::block_quote);
+    ASSERT_EQ(quote_clone.children.size(), 1u);
+    EXPECT_EQ(md_plain_text(quote_clone), "item\n");
+
+    md_block table;
+    table.kind = md_block_kind::table;
+    auto* source_table = table.make_table(source.arena());
+    source_table->alignments.push_back(md_align::left);
+    source_table->alignments.push_back(md_align::right);
+    source_table->header.push_back(md_single_text("h1"));
+    source_table->header.push_back(md_single_text("h2"));
+    md_list<md_inlines> source_row;
+    source_row.push_back(md_single_text("a"));
+    source_row.push_back(md_single_text("b"));
+    source_table->rows.push_back(source_row);
+    const md_block table_clone = target.clone(table);
+    EXPECT_EQ(table_clone.kind, md_block_kind::table);
+    ASSERT_EQ(table_clone.alignments().size(), 2u);
+    EXPECT_EQ(table_clone.alignments()[0], md_align::left);
+    EXPECT_EQ(table_clone.alignments()[1], md_align::right);
+    ASSERT_EQ(table_clone.header().size(), 2u);
+    EXPECT_EQ(md_plain_text(table_clone.header()[0]), "h1");
+    EXPECT_EQ(md_plain_text(table_clone.header()[1]), "h2");
+    ASSERT_EQ(table_clone.rows().size(), 1u);
+    ASSERT_EQ(table_clone.rows()[0].size(), 2u);
+    EXPECT_EQ(md_plain_text(table_clone.rows()[0][0]), "a");
+    EXPECT_EQ(md_plain_text(table_clone.rows()[0][1]), "b");
+    EXPECT_EQ(md_plain_text(table_clone), "h1\th2\na\tb\n");
+}
+
+TEST(MdValueTest, NormaliseLabelTrimsCollapsesAndLowercases) {
+    EXPECT_EQ(md_normalise_label("  Foo   BAR\tBaz  "), "foo bar baz");
+    EXPECT_EQ(md_normalise_label(""), "");
+    EXPECT_EQ(md_normalise_label("   \t  "), "");
+    EXPECT_EQ(md_normalise_label("ALREADY"), "already");
+    EXPECT_EQ(md_normalise_label("one two"), "one two");
+    EXPECT_EQ(md_normalise_label("x [Y] z"), "x [y] z");
+}
+
+TEST(MdValueTest, FindReferenceCoversNormalizedComparisonBranches) {
+    markdown_document doc;
+    md_reference fallback{};
+    fallback.label = "Foo Bar";
+    fallback.destination = "/fallback";
+    fallback.normalized = "";
+    doc.references.push_back(fallback);
+    const auto* found = md_find_reference(doc, "  foo   bar ");
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found->destination, string_view("/fallback"));
+    EXPECT_EQ(md_find_reference(doc, "foo baz"), nullptr);
+
+    markdown_document normalized_doc;
+    md_reference hyphen{};
+    hyphen.label = "r0";
+    hyphen.normalized = "a-b";
+    normalized_doc.references.push_back(hyphen);
+    md_reference chars{};
+    chars.label = "r1";
+    chars.normalized = "ab";
+    normalized_doc.references.push_back(chars);
+    md_reference spaced{};
+    spaced.label = "r2";
+    spaced.normalized = "hello world";
+    spaced.destination = "/spaced";
+    normalized_doc.references.push_back(spaced);
+    EXPECT_EQ(md_find_reference(normalized_doc, "a b"), nullptr);
+    EXPECT_EQ(md_find_reference(normalized_doc, "az"), nullptr);
+    EXPECT_EQ(md_find_reference(normalized_doc, "abc"), nullptr);
+    const auto* hit = md_find_reference(normalized_doc, "  HELLO   World  ");
+    ASSERT_NE(hit, nullptr);
+    EXPECT_EQ(hit->destination, string_view("/spaced"));
+}
+
+TEST(MdValueTest, FindReferenceBuildsHashIndexForManyReferences) {
+    markdown_document doc;
+    const char* labels[] = {"ref0", "ref1", "ref2", "ref3", "ref4",  "ref5",
+                            "ref6", "ref7", "ref8", "ref9", "ref10", "ref11"};
+    for (int i = 0; i < 12; ++i) {
+        md_reference reference{};
+        reference.label = labels[i];
+        reference.destination = "/dest";
+        reference.normalized = labels[i];
+        doc.references.push_back(reference);
+    }
+    const auto* hit = md_find_reference(doc, "REF7");
+    ASSERT_NE(hit, nullptr);
+    EXPECT_EQ(hit->destination, string_view("/dest"));
+    EXPECT_NE(md_find_reference(doc, "REF7"), nullptr);
+    EXPECT_EQ(md_find_reference(doc, "missing"), nullptr);
+    for (int i = 0; i < 32; ++i) {
+        const string missing_label = "absent" + to_string(i);
+        EXPECT_EQ(md_find_reference(doc, missing_label.view()), nullptr);
+    }
+
+    markdown_document with_empty;
+    for (int i = 0; i < 10; ++i) {
+        md_reference reference{};
+        reference.label = "raw";
+        reference.normalized = i == 5 ? string_view() : string_view("raw");
+        with_empty.references.push_back(reference);
+    }
+    EXPECT_EQ(md_find_reference(with_empty, "raw"), nullptr);
+    EXPECT_FALSE(md_empty(with_empty));
+}
+
+TEST(MdValueTest, SourceSettersAndMovesPreserveDocument) {
+    markdown_document doc;
+    doc.set_source(string_view("short text"));
+    EXPECT_EQ(doc.source(), string_view("short text"));
+    doc.set_source(string_view(""));
+    EXPECT_TRUE(doc.source().empty());
+    const string long_source("a long owned source text that exceeds small string capacity definitely");
+    doc.set_source(string(long_source));
+    EXPECT_EQ(doc.source(), long_source.view());
+    EXPECT_TRUE(md_empty(doc));
+
+    md_block paragraph;
+    paragraph.kind = md_block_kind::paragraph;
+    paragraph.inlines.push_back(md_text_node("moved"));
+    doc.blocks.push_back(paragraph);
+    md_reference reference{};
+    reference.label = "r";
+    reference.normalized = "r";
+    reference.destination = "/d";
+    doc.references.push_back(reference);
+    EXPECT_FALSE(md_empty(doc));
+
+    markdown_document moved(neforce::move(doc));
+    EXPECT_EQ(moved.source(), long_source.view());
+    ASSERT_EQ(moved.blocks.size(), 1u);
+    EXPECT_EQ(md_plain_text(moved.blocks[0]), "moved\n");
+    EXPECT_EQ(md_find_reference(moved, "r")->destination, string_view("/d"));
+
+    markdown_document assigned;
+    assigned = neforce::move(moved);
+    EXPECT_EQ(assigned.source(), long_source.view());
+    ASSERT_EQ(assigned.blocks.size(), 1u);
+    EXPECT_EQ(md_plain_text(assigned.blocks[0]), "moved\n");
+
+    markdown_document& alias = assigned;
+    assigned = neforce::move(alias);
+    ASSERT_EQ(assigned.blocks.size(), 1u);
+    EXPECT_EQ(md_plain_text(assigned.blocks[0]), "moved\n");
 }

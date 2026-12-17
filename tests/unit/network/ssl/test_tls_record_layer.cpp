@@ -95,3 +95,101 @@ TEST(TlsRecordLayerTest, Tls12PrfProducesRequestedLength) {
     EXPECT_EQ(block.size(), 40u);
     EXPECT_NE(master, block);
 }
+
+TEST(TlsRecordLayerTest, TicketAgeValidationWrapsAroundModulus) {
+    EXPECT_FALSE(tls_ticket_age_valid(0, 0, milliseconds(-1), milliseconds(10)));
+    EXPECT_FALSE(tls_ticket_age_valid(0, 0, milliseconds(0), milliseconds(-1)));
+    EXPECT_TRUE(tls_ticket_age_valid(0xFFFFFFF0U, 0, milliseconds(0), milliseconds(20)));
+    EXPECT_TRUE(tls_ticket_age_valid(5, 0, milliseconds(0xFFFFFFFFLL), milliseconds(20)));
+    EXPECT_FALSE(tls_ticket_age_valid(0, 0, milliseconds(100), milliseconds(10)));
+    EXPECT_TRUE(tls_ticket_age_valid(900, 850, milliseconds(50), milliseconds(5)));
+    EXPECT_EQ(tls_obfuscated_ticket_age(100, milliseconds(-50)), 100u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(100, milliseconds(60)), 160u);
+}
+
+TEST(TlsRecordLayerTest, SeedBoundsAndInvalidSuitesAreRejected) {
+    tls_traffic_keys unknown = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    unknown.suite = static_cast<tls_cipher_suite>(0xFFFF);
+    tls_record_layer layer;
+    layer.init(tls_version::tls_1_3, unknown, false);
+    EXPECT_TRUE(layer.seal(tls_content_type::application_data, text_bytes("x").view()).empty());
+    tls_content_type type{};
+    EXPECT_FALSE(layer.open(tls_content_type::application_data, type, byte_vector(32, 0x11).view()).has_value());
+
+    const tls_traffic_keys good = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    tls_record_layer tls13;
+    tls13.init(tls_version::tls_1_3, good, false);
+    EXPECT_TRUE(tls13.seal(tls_content_type::application_data, byte_vector(16385, 0x22).view()).empty());
+    EXPECT_FALSE(tls13.open(tls_content_type::application_data, type, byte_vector(16641, 0x22).view()).has_value());
+    EXPECT_FALSE(tls13.open(tls_content_type::application_data, type, byte_vector(15, 0x22).view()).has_value());
+
+    const byte_vector padded = tls13.seal(tls_content_type::application_data, text_bytes("padding").view());
+    ASSERT_FALSE(padded.empty());
+    tls_record_layer tls13_receiver;
+    tls13_receiver.init(tls_version::tls_1_3, good, false);
+    ASSERT_TRUE(tls13_receiver.open(tls_content_type::application_data, type, padded.view()).has_value());
+    EXPECT_EQ(type, tls_content_type::application_data);
+
+    tls_record_layer zero_type_sender;
+    zero_type_sender.init(tls_version::tls_1_3, good, false);
+    const byte_vector zero_inner = zero_type_sender.seal(static_cast<tls_content_type>(0), const_byte_view());
+    ASSERT_FALSE(zero_inner.empty());
+    tls_record_layer zero_receiver;
+    zero_receiver.init(tls_version::tls_1_3, good, false);
+    EXPECT_FALSE(zero_receiver.open(tls_content_type::application_data, type, zero_inner.view()).has_value());
+}
+
+TEST(TlsRecordLayerTest, Tls12OpenRejectsShortPayloadsAndHonorsExplicitNonce) {
+    const tls_traffic_keys aes = make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256);
+    tls_record_layer sender;
+    sender.init(tls_version::tls_1_2, aes, false);
+    tls_record_layer receiver;
+    receiver.init(tls_version::tls_1_2, aes, false);
+    const byte_vector sealed = sender.seal(tls_content_type::application_data, text_bytes("tls12").view());
+    ASSERT_FALSE(sealed.empty());
+    tls_content_type type{};
+    EXPECT_FALSE(receiver.open(tls_content_type::application_data, type, byte_vector(16, 0x11).view()).has_value());
+    EXPECT_TRUE(receiver.open(tls_content_type::application_data, type, sealed.view()).has_value());
+
+    const tls_traffic_keys chacha = make_keys(tls_cipher_suite::tls_ecdhe_rsa_chacha20_poly1305_sha256);
+    tls_record_layer chacha_receiver;
+    chacha_receiver.init(tls_version::tls_1_2, chacha, false);
+    EXPECT_FALSE(
+            chacha_receiver.open(tls_content_type::application_data, type, byte_vector(8, 0x11).view()).has_value());
+    EXPECT_FALSE(
+            chacha_receiver.open(tls_content_type::application_data, type, byte_vector(16, 0x11).view()).has_value());
+
+    tls_record_layer sha384;
+    sha384.init(tls_version::tls_1_2, make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384), true);
+    const byte_vector sha384_record = sha384.seal(tls_content_type::handshake, text_bytes("sha384").view());
+    ASSERT_FALSE(sha384_record.empty());
+    tls_record_layer sha384_receiver;
+    sha384_receiver.init(tls_version::tls_1_2, make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384), false);
+    ASSERT_TRUE(sha384_receiver.open(tls_content_type::handshake, type, sha384_record.view()).has_value());
+    EXPECT_EQ(type, tls_content_type::handshake);
+}
+
+TEST(TlsRecordLayerTest, ExtensionParsingRejectsMalformedBlocksAndFindsValues) {
+    const byte_vector valid = byte_vector{0x00, 0x0A, 0x00, 0x02, 0x00, 0x1D};
+    const optional<vector<tls_extension>> parsed = tls_parse_extensions(valid.view());
+    ASSERT_TRUE(parsed.has_value());
+    ASSERT_EQ(parsed->size(), 1u);
+    const_byte_view value{};
+    EXPECT_TRUE(tls_find_extension(*parsed, 0x000A, value));
+    EXPECT_EQ(value.size(), 2u);
+    EXPECT_EQ(value[0], 0x00);
+    EXPECT_EQ(value[1], 0x1D);
+    EXPECT_FALSE(tls_find_extension(*parsed, 0x000B, value));
+
+    const byte_vector truncated_header = byte_vector{0x00, 0x0A, 0x00};
+    EXPECT_FALSE(tls_parse_extensions(truncated_header.view()).has_value());
+    const byte_vector overrun = byte_vector{0x00, 0x0A, 0x00, 0x04, 0x00, 0x1D};
+    EXPECT_FALSE(tls_parse_extensions(overrun.view()).has_value());
+    const byte_vector duplicate = byte_vector{0x00, 0x0A, 0x00, 0x02, 0x00, 0x1D, 0x00, 0x0A, 0x00, 0x00};
+    EXPECT_FALSE(tls_parse_extensions(duplicate.view()).has_value());
+    const optional<vector<tls_extension>> empty = tls_parse_extensions(const_byte_view());
+    ASSERT_TRUE(empty.has_value());
+    EXPECT_TRUE(empty->empty());
+    EXPECT_EQ(tls_hash_size(tls_hash::sha256), 32u);
+    EXPECT_EQ(tls_hash_size(tls_hash::sha384), 48u);
+}

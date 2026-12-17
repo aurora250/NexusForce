@@ -519,3 +519,57 @@ TEST(OptionalTraitsTest, IsOptional) {
     EXPECT_FALSE(is_optional_v<int>);
     EXPECT_FALSE(is_optional_v<none_t>);
 }
+
+TEST(OptionalTest, ConversionAssignCoversValueEmptyAndMoveBranches) {
+    optional<int> source(5);
+    optional<long> target;
+    target = source;
+    ASSERT_TRUE(target.has_value());
+    EXPECT_EQ(target.value(), 5L);
+    target = source;
+    EXPECT_EQ(target.value(), 5L);
+    target = optional<int>();
+    EXPECT_FALSE(target.has_value());
+
+    optional<int> move_source(7);
+    optional<long> move_target;
+    move_target = move(move_source);
+    ASSERT_TRUE(move_target.has_value());
+    EXPECT_EQ(move_target.value(), 7L);
+    optional<int> move_source2(8);
+    move_target = move(move_source2);
+    EXPECT_EQ(move_target.value(), 8L);
+    move_target = move(optional<int>());
+    EXPECT_FALSE(move_target.has_value());
+}
+
+TEST(OptionalTest, MonadicEmptyConstAndRvalueBranches) {
+    const optional<int> empty_const;
+    EXPECT_EQ(empty_const.and_then([](const int& value) { return value * 2; }), 0);
+    auto transformed_const = empty_const.transform([](const int& value) { return value * 2; });
+    EXPECT_FALSE(transformed_const.has_value());
+    const optional<int> empty_const_rvalue;
+    EXPECT_EQ(move(empty_const_rvalue).and_then([](const int& value) { return value; }), 0);
+
+    optional<int> empty_rvalue;
+    EXPECT_EQ(move(empty_rvalue).and_then([](int&& value) { return value + 1; }), 0);
+    optional<int> empty_rvalue2;
+    auto transformed_rvalue = move(empty_rvalue2).transform([](int&& value) { return value + 1; });
+    EXPECT_FALSE(transformed_rvalue.has_value());
+}
+
+TEST(OptionalTest, SwapHandlesEmptyLeftAndSelfAndOptionalRefValueThrows) {
+    optional<int> empty;
+    optional<int> full(9);
+    empty.swap(full);
+    ASSERT_TRUE(empty.has_value());
+    EXPECT_EQ(empty.value(), 9);
+    EXPECT_FALSE(full.has_value());
+    empty.swap(empty);
+    EXPECT_EQ(empty.value(), 9);
+
+    optional<int&> empty_ref;
+    EXPECT_THROW(empty_ref.value(), optional_exception);
+    const optional<int&> const_empty_ref;
+    EXPECT_THROW(const_empty_ref.value(), optional_exception);
+}

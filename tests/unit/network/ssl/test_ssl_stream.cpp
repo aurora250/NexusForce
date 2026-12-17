@@ -1,4 +1,5 @@
 #include <NeForce/network/ssl/ssl_stream.hpp>
+#include <NeForce/network/udp_socket.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -213,4 +214,83 @@ TEST_F(SslStreamTest, WriteAllZeroSizeReturnsTrue) {
     ssl_context ctx(ssl_method::tls_client);
     ssl_stream stream(ctx);
     EXPECT_TRUE(stream.write_all("test", 0));
+}
+
+TEST_F(SslStreamTest, DtlsAccessorsExposeConnectionState) {
+    ssl_context ctx(ssl_method::dtls_client);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream stream(ctx);
+    EXPECT_TRUE(stream.is_dtls());
+    EXPECT_FALSE(stream.is_dtls13());
+    EXPECT_NO_THROW(stream.set_fd(socket.native_handle()));
+    EXPECT_TRUE(stream.is_dtls());
+    EXPECT_EQ(stream.pending(), 0);
+    EXPECT_FALSE(stream.verify_peer());
+    EXPECT_FALSE(stream.peer_certificate().is_valid());
+    EXPECT_EQ(stream.version(), "DTLSv1.2");
+    EXPECT_EQ(stream.protocol_version(), tls_version::tls_1_2);
+    EXPECT_FALSE(stream.cipher_name().empty());
+    EXPECT_TRUE(stream.alpn_negotiated().empty());
+    EXPECT_FALSE(stream.session_reused());
+    EXPECT_FALSE(stream.session_resumable());
+    EXPECT_FALSE(static_cast<bool>(stream.session()));
+    EXPECT_EQ(stream.export_session(), nullptr);
+    EXPECT_NE(stream.native_handle(), nullptr);
+    EXPECT_NO_THROW(stream.set_sni_hostname("example.com"));
+    EXPECT_NO_THROW(stream.set_peer_identity("example.com"));
+    EXPECT_NO_THROW(stream.set_io_deadline(none));
+    EXPECT_NO_THROW(stream.set_server_sni(nullptr));
+    EXPECT_NO_THROW(stream.poll_session_tickets());
+    EXPECT_NO_THROW(stream.import_session(nullptr));
+    EXPECT_EQ(ssl_stream::duplicate_session(nullptr), nullptr);
+    ssl_stream::free_session(nullptr);
+    EXPECT_FALSE(stream.write_early_data("abc", 3));
+    EXPECT_FALSE(stream.early_data_accepted());
+    char data[4];
+    EXPECT_EQ(stream.read(data, sizeof(data)), -1);
+    EXPECT_EQ(stream.write(data, sizeof(data)), -1);
+    EXPECT_TRUE(stream.read_all(8).empty());
+    EXPECT_FALSE(stream.write_all(data, sizeof(data)));
+    stream.shutdown();
+    stream.close();
+    EXPECT_FALSE(stream.is_valid());
+    EXPECT_EQ(stream.pending(), 0);
+    EXPECT_EQ(stream.cipher_name(), "");
+    EXPECT_EQ(stream.version(), "");
+    EXPECT_EQ(stream.protocol_version(), ctx.max_version());
+}
+
+TEST_F(SslStreamTest, Dtls13StreamSupportsEarlyDataGuards) {
+    ssl_context ctx(ssl_method::dtls_client);
+    ctx.set_max_version(tls_version::tls_1_3);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream stream(ctx);
+    EXPECT_TRUE(stream.is_dtls());
+    EXPECT_TRUE(stream.is_dtls13());
+    stream.set_fd(socket.native_handle());
+    EXPECT_FALSE(stream.write_early_data(nullptr, 0));
+    EXPECT_FALSE(stream.write_early_data("abc", 3));
+    EXPECT_FALSE(stream.early_data_accepted());
+    EXPECT_FALSE(static_cast<bool>(stream.session()));
+    stream.close();
+}
+
+TEST_F(SslStreamTest, DtlsNullAndZeroIoArgumentsFollowStreamContract) {
+    ssl_context ctx(ssl_method::dtls_client);
+    ssl_stream stream(ctx);
+    EXPECT_EQ(stream.read(nullptr, 4), -1);
+    EXPECT_EQ(stream.read(nullptr, 0), 0);
+    EXPECT_EQ(stream.write(nullptr, 0), 0);
+    EXPECT_EQ(stream.write(nullptr, 4), -1);
+    char data[4] = {};
+    EXPECT_EQ(stream.write(data, 0), 0);
+    EXPECT_TRUE(stream.write_all(data, 0));
+    EXPECT_THROW(stream.accept(), ssl_exception);
+    EXPECT_FALSE(stream.connect());
+    EXPECT_NE(stream.last_error(), "");
+    EXPECT_EQ(stream.read(data, sizeof(data)), -1);
+    EXPECT_EQ(stream.write(data, sizeof(data)), -1);
+    stream.close();
 }

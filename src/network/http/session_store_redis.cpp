@@ -151,7 +151,9 @@ namespace {
         return escaped;
     }
 
-    string endpoint_key(const redis_endpoint& endpoint) { return endpoint.host + ":" + to_string(endpoint.port); }
+    string endpoint_key(const redis_endpoint& endpoint) {
+        return endpoint.host + ":" + to_string(endpoint.port.value());
+    }
 
     redis_reply transport_failure(string message) { return redis_reply::make_transport_failure(move(message)); }
 

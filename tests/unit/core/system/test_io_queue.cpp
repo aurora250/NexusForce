@@ -208,4 +208,154 @@ TEST_F(LinuxIoQueueTest, CloseDropsPendingWork) {
     EXPECT_EQ(calls, 0);
 }
 
+TEST_F(LinuxIoQueueTest, SmallAndZeroEntryCountsOpenSuccessfully) {
+    if (!io_queue::available()) {
+        GTEST_SKIP();
+    }
+    io_queue single(1);
+    EXPECT_TRUE(single.is_open());
+    io_queue zero(0);
+    EXPECT_TRUE(zero.is_open());
+    EXPECT_EQ(zero.pending(), 0u);
+}
+
+TEST_F(LinuxIoQueueTest, ReadyAndBoundedDrainConsumeCompletions) {
+    if (!io_queue::available()) {
+        GTEST_SKIP();
+    }
+    io_queue queue;
+    ASSERT_TRUE(queue.is_open());
+    char first[4]{};
+    char second[4]{};
+    int calls = 0;
+    const auto first_token = queue.submit_read(-1, first, sizeof(first), 0, [&](error_code, size_t) { ++calls; });
+    const auto second_token = queue.submit_read(-1, second, sizeof(second), 0, [&](error_code, size_t) { ++calls; });
+    ASSERT_NE(first_token, 0u);
+    ASSERT_NE(second_token, 0u);
+    EXPECT_EQ(queue.pending(), 2u);
+
+    for (int i = 0; i < 1000 && queue.ready() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(1));
+    }
+    EXPECT_GT(queue.ready(), 0u);
+    const size_t first_drained = queue.drain(1);
+    EXPECT_EQ(first_drained, 1u);
+    EXPECT_EQ(queue.pending(), 1u);
+    for (int i = 0; i < 1000 && queue.pending() != 0; ++i) {
+        (void) queue.drain(1);
+        if (queue.pending() != 0) {
+            this_thread::sleep_for(milliseconds(1));
+        }
+    }
+    EXPECT_EQ(queue.pending(), 0u);
+    EXPECT_EQ(calls, 2);
+}
+
+TEST_F(LinuxIoQueueTest, FixedBufferReadWriteAndInvalidRegistrations) {
+    if (!io_queue::available()) {
+        GTEST_SKIP();
+    }
+    io_queue queue;
+    ASSERT_TRUE(queue.is_open());
+    char fixed_data[3] = {'X', 'Y', 'Z'};
+    const void* buffers[1] = {fixed_data};
+    size_t sizes[1] = {sizeof(fixed_data)};
+    EXPECT_FALSE(queue.register_buffers(nullptr, sizes, 1));
+    EXPECT_FALSE(queue.register_buffers(buffers, nullptr, 1));
+    EXPECT_FALSE(queue.register_buffers(buffers, sizes, 0));
+    ASSERT_TRUE(queue.register_buffers(buffers, sizes, 1));
+
+    error_code write_error{make_error_code(errc::io_error)};
+    size_t written = 0;
+    const auto write_token = queue.submit_write_fixed(fd_, fixed_data, sizeof(fixed_data), 0, 0,
+                                                      [&](const error_code error, const size_t count) {
+                                                          write_error = error;
+                                                          written = count;
+                                                      });
+    ASSERT_NE(write_token, 0u);
+    ASSERT_EQ(drain_with_poll(queue, 2000), 1);
+    EXPECT_FALSE(write_error);
+    EXPECT_EQ(written, 3u);
+
+    error_code read_error{make_error_code(errc::io_error)};
+    size_t read_bytes = 0;
+    const auto read_token = queue.submit_read_fixed(fd_, fixed_data, sizeof(fixed_data), 0, 0,
+                                                    [&](const error_code error, const size_t count) {
+                                                        read_error = error;
+                                                        read_bytes = count;
+                                                    });
+    ASSERT_NE(read_token, 0u);
+    ASSERT_EQ(drain_with_poll(queue, 2000), 1);
+    EXPECT_FALSE(read_error);
+    EXPECT_EQ(read_bytes, 3u);
+    EXPECT_EQ(string(fixed_data, 3), "XYZ");
+}
+
+TEST_F(LinuxIoQueueTest, AcceptAndConnectReportCompletionErrors) {
+    if (!io_queue::available()) {
+        GTEST_SKIP();
+    }
+    io_queue queue;
+    ASSERT_TRUE(queue.is_open());
+
+    bool accept_called = false;
+    error_code accept_error;
+    size_t accept_bytes = 99;
+    const auto accept_token = queue.submit_accept(-1, [&](const error_code error, const size_t count) {
+        accept_called = true;
+        accept_error = error;
+        accept_bytes = count;
+    });
+    ASSERT_NE(accept_token, 0u);
+    for (int i = 0; i < 50 && !accept_called; ++i) {
+        drain_with_poll(queue, 100);
+    }
+    EXPECT_TRUE(accept_called);
+    EXPECT_TRUE(accept_error);
+    EXPECT_EQ(accept_bytes, 0u);
+
+    char address[16]{};
+    bool connect_called = false;
+    error_code connect_error;
+    size_t connect_bytes = 99;
+    const auto connect_token =
+            queue.submit_connect(-1, address, sizeof(address), [&](const error_code error, const size_t count) {
+                connect_called = true;
+                connect_error = error;
+                connect_bytes = count;
+            });
+    ASSERT_NE(connect_token, 0u);
+    for (int i = 0; i < 50 && !connect_called; ++i) {
+        drain_with_poll(queue, 100);
+    }
+    EXPECT_TRUE(connect_called);
+    EXPECT_TRUE(connect_error);
+    EXPECT_EQ(connect_bytes, 0u);
+}
+
+TEST_F(LinuxIoQueueTest, CancelUnknownTokenAndClosedQueueQueries) {
+    if (!io_queue::available()) {
+        GTEST_SKIP();
+    }
+    io_queue queue;
+    ASSERT_TRUE(queue.is_open());
+    EXPECT_FALSE(queue.cancel(0x123456789ULL));
+    EXPECT_EQ(queue.ready(), 0u);
+    EXPECT_EQ(queue.drain(0), 0u);
+
+    char buffer[4]{};
+    const auto token = queue.submit_read(fd_, buffer, sizeof(buffer), 0, [](error_code, size_t) {});
+    ASSERT_NE(token, 0u);
+    EXPECT_TRUE(queue.cancel(token));
+    queue.close();
+    EXPECT_FALSE(queue.is_open());
+    EXPECT_EQ(queue.native_handle(), -1);
+    EXPECT_EQ(queue.pending(), 0u);
+    EXPECT_EQ(queue.ready(), 0u);
+    EXPECT_EQ(queue.drain(), 0u);
+    EXPECT_FALSE(queue.cancel(token));
+    EXPECT_EQ(queue.submit_read(fd_, buffer, sizeof(buffer), 0, [](error_code, size_t) {}), 0u);
+    EXPECT_EQ(queue.submit_write(fd_, buffer, sizeof(buffer), 0, [](error_code, size_t) {}), 0u);
+}
+
 #endif // NEFORCE_PLATFORM_LINUX

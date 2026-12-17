@@ -123,3 +123,16 @@ TEST_F(IpSocketTest, OpenIpInvalidFamilyThrows) {
     udp_socket sock;
     EXPECT_THROW(sock.open(ip_family::undef), value_exception);
 }
+
+TEST_F(IpSocketTest, NativeHandleAndDatagramConnect) {
+    ip_socket invalid_handle(static_cast<native_socket_type>(-1));
+    EXPECT_FALSE(invalid_handle.is_open());
+    EXPECT_EQ(invalid_handle.address_family(), ip_family::undef);
+
+    udp_socket sock;
+    sock.open();
+    const auto endpoint = ip_address::loopback(ports(12345u), ip_family::inet4);
+    EXPECT_NO_THROW(sock.connect(endpoint));
+    sock.close();
+    EXPECT_EQ(sock.address_family(), ip_family::undef);
+}

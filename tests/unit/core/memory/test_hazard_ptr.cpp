@@ -247,3 +247,84 @@ TEST(HazardPointerDomain, DestructorCleansRecords) {
     domain->acquire_record();
     delete domain;
 }
+
+TEST(HazardPointerRetireList, ClearAndMoveSemantics) {
+    atomic<bool> destroyed{false};
+    retire_list list;
+    list.add(new test_obj(&destroyed));
+    EXPECT_EQ(list.count, 1u);
+    retire_list moved(move(list));
+    EXPECT_EQ(list.count, 0u);
+    EXPECT_EQ(moved.count, 1u);
+    moved.clear();
+    EXPECT_EQ(moved.count, 0u);
+    EXPECT_TRUE(destroyed.load());
+
+    atomic<bool> other_destroyed{false};
+    retire_list target;
+    retire_list source;
+    source.add(new test_obj(&other_destroyed));
+    target = move(source);
+    EXPECT_EQ(target.count, 1u);
+    EXPECT_EQ(source.count, 0u);
+    target = move(target);
+    EXPECT_EQ(target.count, 1u);
+    target.clear();
+    EXPECT_TRUE(other_destroyed.load());
+}
+
+TEST(HazardPointer, DefaultMovedFromAndSelfAssignment) {
+    hazard_pointer empty;
+    EXPECT_FALSE(static_cast<bool>(empty));
+    atomic<int*> source{nullptr};
+    int value = 1;
+    source.store(&value);
+    EXPECT_EQ(empty.protect(source), nullptr);
+    int* protected_ptr = nullptr;
+    EXPECT_FALSE(empty.try_protect(protected_ptr, source));
+    EXPECT_EQ(protected_ptr, nullptr);
+
+    hazard_pointer_domain domain;
+    hazard_pointer first(domain);
+    ASSERT_TRUE(static_cast<bool>(first));
+    first.protect(source);
+    hazard_pointer second(domain);
+    second.protect(source);
+    second = move(first);
+    EXPECT_TRUE(static_cast<bool>(second));
+    EXPECT_FALSE(static_cast<bool>(first));
+    second = move(second);
+    EXPECT_TRUE(static_cast<bool>(second));
+
+    hazard_pointer third(domain);
+    third.protect(source);
+    third.swap(second);
+    EXPECT_TRUE(static_cast<bool>(third));
+    EXPECT_TRUE(static_cast<bool>(second));
+}
+
+TEST(HazardPointerDomain, ReclaimWithEmptyActiveRecordAndNullRetire) {
+    hazard_pointer_domain domain;
+    auto* rec = domain.acquire_record();
+    ASSERT_NE(rec, nullptr);
+    EXPECT_EQ(rec->get_protected(), nullptr);
+    domain.reclaim();
+    rec->release();
+    auto* reused = domain.acquire_record();
+    EXPECT_EQ(reused, rec);
+    reused->release();
+    domain.retire(static_cast<test_obj*>(nullptr));
+    domain.reclaim();
+}
+
+TEST(HazardPointerHolder, DefaultHolderAndNullProtect) {
+    hazard_pointer_holder<int> holder;
+    EXPECT_EQ(holder.get(), nullptr);
+    EXPECT_FALSE(static_cast<bool>(holder));
+    holder.reset();
+    hazard_pointer_domain domain;
+    hazard_pointer_holder<int> domain_holder(domain);
+    atomic<int*> src{nullptr};
+    EXPECT_EQ(domain_holder.protect(src), nullptr);
+    EXPECT_FALSE(static_cast<bool>(domain_holder));
+}

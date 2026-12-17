@@ -1,5 +1,6 @@
 #include <NeForce/core/locale/locale.hpp>
 #include <NeForce/core/time/datetime.hpp>
+#include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 #ifdef NEFORCE_SUPPORT_LOCALE
@@ -973,6 +974,97 @@ TEST_F(LocaleTest, RoundTripThroughCopyAndMoveKeepsFormatting) {
     EXPECT_EQ(assigned.format_number(1234.5, 2), "1.234,50");
     EXPECT_EQ(move(copy).format_number(1234.5, 2), "1.234,50");
     EXPECT_EQ(en.format_number(1234.5, 2), "1,234.50");
+}
+
+TEST_F(LocaleTest, DateAndTimeStyleCoverage) {
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+    const locale loc("en-US");
+    const locale::date_style date_styles[] = {locale::date_style::full,           locale::date_style::long_fmt,
+                                              locale::date_style::medium,         locale::date_style::short_fmt,
+                                              locale::date_style::none,           locale::date_style::relative,
+                                              static_cast<locale::date_style>(99)};
+    for (const auto style: date_styles) {
+        EXPECT_FALSE(loc.format_datetime(fixed, style, locale::time_style::medium).empty());
+    }
+    const locale::time_style time_styles[] = {locale::time_style::full,           locale::time_style::long_fmt,
+                                              locale::time_style::medium,         locale::time_style::short_fmt,
+                                              locale::time_style::none,           locale::time_style::relative,
+                                              static_cast<locale::time_style>(99)};
+    for (const auto style: time_styles) {
+        EXPECT_FALSE(loc.format_datetime(fixed, locale::date_style::medium, style).empty());
+    }
+    const datetime zoned = datetime::parse_RFC3339("2024-06-15T12:00:00+02:00");
+    EXPECT_FALSE(loc.format_datetime(zoned, locale::date_style::full, locale::time_style::long_fmt).empty());
+}
+
+TEST_F(LocaleTest, CollationStrengthsIncludingFallback) {
+    const locale loc("en-US");
+    const locale::collate_strength strengths[] = {
+            locale::collate_strength::primary,   locale::collate_strength::secondary,
+            locale::collate_strength::tertiary,  locale::collate_strength::quaternary,
+            locale::collate_strength::identical, static_cast<locale::collate_strength>(99)};
+    for (const auto strength: strengths) {
+        EXPECT_EQ(loc.compare("abc", "abc", strength), 0);
+        EXPECT_LT(loc.compare("a", "b", strength), 0);
+        EXPECT_GT(loc.compare("b", "a", strength), 0);
+    }
+}
+
+TEST_F(LocaleTest, UiLanguagesParentChainForEnglish) {
+    const locale loc("en-US");
+    const auto languages = loc.ui_languages();
+    ASSERT_FALSE(languages.empty());
+    EXPECT_EQ(languages[0], "en-US");
+    EXPECT_EQ(languages.back(), "en");
+}
+
+TEST_F(LocaleTest, MovedFromLocaleFallbackPaths) {
+    locale source("en-US");
+    locale moved(move(source));
+
+    EXPECT_TRUE(source.ui_languages().empty());
+    EXPECT_TRUE(source.native_country_name().empty());
+    EXPECT_EQ(source.compare("same", "same"), 0);
+    EXPECT_LT(source.compare("a", "b"), 0);
+    EXPECT_GT(source.compare("b", "a"), 0);
+    EXPECT_EQ(source.collation_key("Mixed Case"), "Mixed Case");
+
+    const auto numeric_info = source.numeric();
+    EXPECT_EQ(numeric_info.decimal_point, ".");
+    EXPECT_EQ(numeric_info.thousands_sep, ",");
+    EXPECT_TRUE(numeric_info.grouping.empty());
+    EXPECT_EQ(numeric_info.percent_sign, "%");
+    EXPECT_EQ(numeric_info.minus_sign, "-");
+    EXPECT_EQ(numeric_info.plus_sign, "+");
+    EXPECT_EQ(numeric_info.exponential, "E");
+    EXPECT_EQ(numeric_info.nan_symbol, "NaN");
+    EXPECT_EQ(numeric_info.infinity_symbol, "\xE2\x88\x9E");
+
+    const string int_text = source.format_number(static_cast<int64_t>(1234));
+    EXPECT_TRUE(int_text.contains("1234"));
+    const string double_text = source.format_number(1234.5, 2);
+    EXPECT_DOUBLE_EQ(float64::parse(double_text.view()).value(), 1234.5);
+
+    const u32string original = U"h\xE9llo \x4E16\x754C \x1F600";
+    const string encoded = source.to_multibyte(original);
+    EXPECT_EQ(encoded, "h\xC3\xA9llo \xE4\xB8\x96\xE7\x95\x8C \xF0\x9F\x98\x80");
+    EXPECT_EQ(source.to_ucs4(encoded), original);
+    EXPECT_TRUE(source.to_multibyte(u32string()).empty());
+    EXPECT_TRUE(source.to_ucs4("").empty());
+
+    u32string expected_two;
+    expected_two.push_back(0x4E00);
+    EXPECT_EQ(source.to_ucs4(string("\xE4\xB8", 2)), expected_two);
+    u32string expected_three;
+    expected_three.push_back(0x1F600);
+    EXPECT_EQ(source.to_ucs4(string("\xF0\x9F\x98", 3)), expected_three);
+    u32string expected_lone;
+    expected_lone.push_back(0xC0);
+    EXPECT_EQ(source.to_ucs4(string("\xC3", 1)), expected_lone);
+    u32string expected_mixed;
+    expected_mixed.push_back(0x4E16);
+    expected_mixed.push_back(0xC0);
+    EXPECT_EQ(source.to_ucs4(string("\xE4\xB8\x96\xC3", 4)), expected_mixed);
 }
 
 #endif // NEFORCE_SUPPORT_LOCALE

@@ -162,3 +162,38 @@ TEST(ScopeThread, MemberFunctionWithCancellationSlot) {
     }
     EXPECT_TRUE(completed.load());
 }
+
+TEST(ScopeThread, MoveAssignmentOverActiveThreadCancelsReplacedThread) {
+    atomic<bool> replaced_finished{false};
+    atomic<bool> replacement_stopped{false};
+    scope_thread replacement([&](cancellation_slot slot) {
+        while (!slot.is_cancelled()) {
+            this_thread::sleep_for(milliseconds(1));
+        }
+        replacement_stopped.store(true);
+    });
+    scope_thread target([&replaced_finished] {
+        this_thread::sleep_for(milliseconds(20));
+        replaced_finished.store(true);
+    });
+    target = move(replacement);
+    EXPECT_TRUE(replaced_finished.load());
+    EXPECT_TRUE(target.joinable());
+    target.cancel();
+    target.join();
+    EXPECT_TRUE(replacement_stopped.load());
+    EXPECT_FALSE(target.joinable());
+}
+
+TEST(ScopeThread, JoinableFalseAfterJoinAndSwapWithEmpty) {
+    scope_thread empty;
+    scope_thread worker([] {});
+    const auto id = worker.get_id();
+    worker.swap(empty);
+    EXPECT_FALSE(worker.joinable());
+    EXPECT_TRUE(empty.joinable());
+    EXPECT_EQ(empty.get_id(), id);
+    empty.join();
+    EXPECT_FALSE(empty.joinable());
+    EXPECT_EQ(empty.get_id(), id);
+}

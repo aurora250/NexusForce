@@ -1023,3 +1023,474 @@ TEST(SmtpSecurityDmarc, AggregateReportXmlEscaping) {
     EXPECT_NE(xml.find("<pct>50</pct>"), string::npos);
     EXPECT_EQ(xml.find("<org_name>A&B"), string::npos);
 }
+
+TEST(SmtpSecuritySpf, MalformedRecordsOptionsAndIpv6) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("q.example.com", "v=spf1 +ip4:192.0.2.1 ?ip4:192.0.2.2 ~ip4:192.0.2.3 -all");
+    store.txt("bad.example.com", "v=spf1 unknownmechanism -all");
+    store.txt("badip.example.com", "v=spf1 ip4:999.1.1.1 -all");
+    store.txt("ip6.example.com", "v=spf1 ip6:2001:db8::/32 -all");
+    store.txt("cidr.example.com", "v=spf1 a:mail.cidr.example.com/24 -all");
+    store.a("mail.cidr.example.com", "203.0.113.10");
+    store.txt("hostonly.example.com", "v=spf1 a -all");
+    store.a("hostonly.example.com", "203.0.113.20");
+    store.txt("empty.example.com", "v=spf1");
+    store.txt("loop1.example.com", "v=spf1 include:loop2.example.com -all");
+    store.txt("loop2.example.com", "v=spf1 include:loop1.example.com -all");
+    store.txt("throw.example.com", "v=spf1 -all");
+    store.txt("filtered.example.com", "not spf\nv=spf1 -all");
+    store.txt("dupredirect.example.com", "v=spf1 redirect=a.example.com redirect=b.example.com");
+    store.txt("dupexp.example.com", "v=spf1 exp=a.example.com exp=b.example.com -all");
+    store.txt("includevoid.example.com", "v=spf1 include:missing.example.com -all");
+    store.txt("redirectvoid.example.com", "v=spf1 redirect=missing.example.com");
+    store.txt("bada.example.com", "v=spf1 a:host.example.com/33 -all");
+    store.txt("bada2.example.com", "v=spf1 a:host.example.com/bad -all");
+    store.txt("badptr.example.com", "v=spf1 ptr:host.example.com/24 -all");
+    store.txt("badmacro.example.com", "v=spf1 exists:%{d -all");
+    store.txt("badescape.example.com", "v=spf1 exists:%z.%{d} -all");
+    store.txt("zeromacro.example.com", "v=spf1 exists:%{d0}.%{d} -all");
+    store.txt("delimmacro.example.com", "v=spf1 exists:%{d!}.%{d} -all");
+    store.txt("explainmacro.example.com", "v=spf1 exists:%{c}.%{d} -all");
+    store.txt("exp.example.com", "v=spf1 -all exp=explain.exp.example.com");
+    store.txt("explain.exp.example.com", "line one\nline two");
+    store.txt("badip4cidr.example.com", "v=spf1 ip4:192.0.2.0/33 -all");
+    store.txt("badip4.example.com", "v=spf1 ip6:192.0.2.1 -all");
+    store.txt("throwterm.example.com", "v=spf1 a:throwterm.example.com -all");
+
+    const spf_record_provider base = spf_provider(store);
+    spf_checker checker(resolver, [&](const string_view name, const dns_record::raw type) -> optional<string> {
+        if (name == "throw.example.com" && type == dns_record::TXT) {
+            throw value_exception("provider failure");
+        }
+        if (name == "throwterm.example.com" && type == dns_record::A) {
+            throw value_exception("address lookup failure");
+        }
+        return base(name, type);
+    });
+    EXPECT_EQ(checker.check("not-an-ip", "helo", "user@example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@").status, spf_status::none);
+    EXPECT_EQ(checker.check("192.0.2.1", "", "<>").status, spf_status::none);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@q.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("192.0.2.2", "helo", "user@q.example.com").status, spf_status::neutral);
+    EXPECT_EQ(checker.check("192.0.2.3", "helo", "user@q.example.com").status, spf_status::softfail);
+    EXPECT_EQ(checker.check("192.0.2.4", "helo", "user@q.example.com").status, spf_status::fail);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@bad.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@badip.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("2001:db8::1", "helo", "user@ip6.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("2001:db9::1", "helo", "user@ip6.example.com").status, spf_status::fail);
+    EXPECT_EQ(checker.check("203.0.113.10", "helo", "user@cidr.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("203.0.113.20", "helo", "user@hostonly.example.com").status, spf_status::pass);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@empty.example.com").status, spf_status::neutral);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@loop1.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@throw.example.com").status, spf_status::temperror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@filtered.example.com").status, spf_status::fail);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@dupredirect.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@dupexp.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@includevoid.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@redirectvoid.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@bada.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@bada2.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@badptr.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@badmacro.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@badescape.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@zeromacro.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@delimmacro.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@explainmacro.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@badip4cidr.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("2001:db8::1", "helo", "user@badip4.example.com").status, spf_status::permerror);
+    EXPECT_EQ(checker.check("192.0.2.1", "helo", "user@throwterm.example.com").status, spf_status::temperror);
+    const spf_result multi_line_exp = checker.check("192.0.2.1", "helo", "user@exp.example.com");
+    EXPECT_EQ(multi_line_exp.status, spf_status::fail);
+    EXPECT_NE(multi_line_exp.explanation.find("SPF fail"), string::npos);
+
+    spf_options options = checker.options();
+    options.max_dns_lookups = 0;
+    checker.set_options(options);
+    EXPECT_EQ(checker.options().max_dns_lookups, 0);
+    spf_options disabled;
+    disabled.enable_exp = false;
+    spf_checker disabled_checker(resolver, base, disabled);
+    EXPECT_EQ(disabled_checker.check("192.0.2.1", "helo", "user@exp.example.com").status, spf_status::fail);
+    spf_checker default_checker(resolver);
+    EXPECT_EQ(default_checker.options().max_dns_lookups, 10);
+}
+
+TEST(SmtpSecurityDkim, MalformedSignatureTagsAndKeyRecords) {
+    const signed_message base =
+            make_signed_message("relaxed-hello", "example.com", "sel", "Hello world\r\n", true, false, false);
+    dns_resolver resolver;
+    record_store store;
+    store.txt("sel._domainkey.example.com", public_key_record());
+    const dkim_verifier verifier(resolver, dkim_provider(store));
+    const auto replace_first = [](string text, const string& from, const string& to) {
+        const size_t position = text.find(from);
+        if (position == string::npos) {
+            return text;
+        }
+        return text.substr(0, position) + to + text.tail(position + from.size());
+    };
+    const auto replace_tag = [](string text, const string& tag, const string& value) {
+        const size_t position = text.find(tag);
+        if (position == string::npos) {
+            return text;
+        }
+        const size_t start = position + tag.size();
+        size_t end = text.find(';', start);
+        if (end == string::npos) {
+            end = text.find("\r\n", start);
+        }
+        if (end == string::npos) {
+            end = text.size();
+        }
+        return text.substr(0, start) + value + text.substr(end);
+    };
+    const auto expect_result = [&](const string& message, const dkim_status expected, const char* fragment) {
+        const dkim_result result = verifier.verify(message.view());
+        EXPECT_EQ(result.status, expected);
+        if (fragment != nullptr) {
+            EXPECT_NE(result.reason.find(fragment), string::npos);
+        }
+    };
+
+    expect_result(replace_first(base.message, "v=1;", "v=1;broken;"), dkim_status::permerror,
+                  "malformed DKIM-Signature tags");
+    expect_result(replace_first(base.message, "v=1;", "v=1; v=1;"), dkim_status::permerror,
+                  "malformed DKIM-Signature tags");
+    expect_result(replace_first(base.message, "v=1", "v=2"), dkim_status::permerror, "unsupported DKIM version");
+    expect_result(replace_first(base.message, "a=rsa-sha256", "a=rsa-md5"), dkim_status::permerror,
+                  "unsupported signature algorithm");
+    expect_result(replace_tag(base.message, "; s=", ""), dkim_status::permerror, "missing d= or s= tag");
+    expect_result(replace_tag(base.message, "; d=", ""), dkim_status::permerror, "missing d= or s= tag");
+    expect_result(replace_first(base.message, "c=relaxed/relaxed", "c=relaxed/relaxed/x"), dkim_status::permerror,
+                  "malformed c= tag");
+    expect_result(replace_first(base.message, "c=relaxed/relaxed", "c=bad/relaxed"), dkim_status::permerror,
+                  "unsupported canonicalization");
+    expect_result(replace_first(base.message, "v=1;", "v=1; q=file;"), dkim_status::permerror,
+                  "unsupported key query method");
+    expect_result(replace_first(base.message, "; bh=", "; l=abc; bh="), dkim_status::permerror, "invalid l= tag");
+    expect_result(replace_first(base.message, "; bh=", "; l=999999; bh="), dkim_status::fail,
+                  "l= exceeds canonical body length");
+    expect_result(replace_first(base.message, "; bh=", "; x=abc; bh="), dkim_status::permerror, "invalid x= tag");
+    expect_result(replace_first(base.message, "; bh=", "; x=1; bh="), dkim_status::fail, "signature expired");
+    expect_result(replace_tag(base.message, "; t=", "abc"), dkim_status::permerror, "invalid t= tag");
+    expect_result(replace_first(base.message, "; bh=", "; i=user@other.com; bh="), dkim_status::permerror,
+                  "i= domain is outside d=");
+    expect_result(replace_first(base.message, "bh=", "xx="), dkim_status::permerror, "invalid bh= tag");
+    expect_result(replace_tag(base.message, "bh=", "!!!"), dkim_status::permerror, "invalid bh= tag");
+    expect_result(replace_tag(base.message, "; b=", "!!!"), dkim_status::permerror, "invalid b= tag");
+    expect_result(replace_tag(base.message, "; b=", ""), dkim_status::permerror, "empty b= tag");
+    expect_result(replace_tag(base.message, "; b=", "AAAA"), dkim_status::fail, "signature verification failed");
+    expect_result(replace_tag(base.message, "; h=", ""), dkim_status::permerror, "missing h= tag");
+    expect_result(replace_tag(base.message, "; h=", "from::subject"), dkim_status::permerror, "empty h= entry");
+
+    const size_t p_position = public_key_record().find("p=");
+    const string p_part = public_key_record().substr(p_position);
+    const auto verify_custom = [&](const optional<string>& record, const string& message) {
+        return dkim_verifier(resolver, [record](string_view) { return record; }).verify(message.view());
+    };
+    const dkim_result not_found = verify_custom(optional<string>(), base.message);
+    EXPECT_EQ(not_found.status, dkim_status::permerror);
+    EXPECT_NE(not_found.reason.find("key record not found"), string::npos);
+    const dkim_result provider_error = dkim_verifier(resolver, [](string_view) -> optional<string> {
+                                           throw value_exception("lookup failed");
+                                       }).verify(base.message.view());
+    EXPECT_EQ(provider_error.status, dkim_status::temperror);
+    EXPECT_NE(provider_error.reason.find("key record lookup failed"), string::npos);
+    const dkim_result no_p = verify_custom(optional<string>("v=DKIM1; k=rsa"), base.message);
+    EXPECT_EQ(no_p.status, dkim_status::permerror);
+    EXPECT_NE(no_p.reason.find("key record has no p= tag"), string::npos);
+    const dkim_result malformed_key = verify_custom(optional<string>("v=DKIM1; broken; " + p_part), base.message);
+    EXPECT_EQ(malformed_key.status, dkim_status::permerror);
+    EXPECT_NE(malformed_key.reason.find("malformed key record"), string::npos);
+    const dkim_result bad_version = verify_custom(optional<string>("v=DKIM2; " + p_part), base.message);
+    EXPECT_EQ(bad_version.status, dkim_status::permerror);
+    EXPECT_NE(bad_version.reason.find("unsupported key record version"), string::npos);
+    const dkim_result bad_kind = verify_custom(optional<string>("v=DKIM1; k=ecdsa; " + p_part), base.message);
+    EXPECT_EQ(bad_kind.status, dkim_status::permerror);
+    EXPECT_NE(bad_kind.reason.find("unsupported key type"), string::npos);
+    const dkim_result kind_mismatch = verify_custom(optional<string>("v=DKIM1; k=ed25519; " + p_part), base.message);
+    EXPECT_EQ(kind_mismatch.status, dkim_status::permerror);
+    EXPECT_NE(kind_mismatch.reason.find("key type does not match algorithm"), string::npos);
+    const dkim_result hash_not_allowed =
+            verify_custom(optional<string>("v=DKIM1; k=rsa; h=sha1; " + p_part), base.message);
+    EXPECT_EQ(hash_not_allowed.status, dkim_status::permerror);
+    EXPECT_NE(hash_not_allowed.reason.find("hash algorithm not allowed by key record"), string::npos);
+    const dkim_result invalid_p = verify_custom(optional<string>("v=DKIM1; p=!!!"), base.message);
+    EXPECT_EQ(invalid_p.status, dkim_status::permerror);
+    EXPECT_NE(invalid_p.reason.find("invalid p= public key"), string::npos);
+    const dkim_result revoked_p = verify_custom(optional<string>("v=DKIM1; p="), base.message);
+    EXPECT_EQ(revoked_p.status, dkim_status::permerror);
+    EXPECT_NE(revoked_p.reason.find("revoked public key"), string::npos);
+    const string strict_message = replace_first(base.message, "; bh=", "; i=user@sub.example.com; bh=");
+    const dkim_result strict_violation =
+            verify_custom(optional<string>("v=DKIM1; k=rsa; t=s; " + p_part), strict_message);
+    EXPECT_EQ(strict_violation.status, dkim_status::permerror);
+    EXPECT_NE(strict_violation.reason.find("strict identity flag violation"), string::npos);
+
+    const string quoted_record = "\"" + public_key_record() + "\"";
+    EXPECT_EQ(verify_custom(optional<string>(quoted_record), base.message).status, dkim_status::pass);
+    const string multiline_record = "v=DKIM1;\r\nk=rsa; " + p_part;
+    EXPECT_EQ(verify_custom(optional<string>(multiline_record), base.message).status, dkim_status::pass);
+
+    dkim_verifier default_verifier(resolver);
+    const dkim_result none_result = default_verifier.verify("Subject: plain\r\n\r\nbody");
+    EXPECT_EQ(none_result.status, dkim_status::none);
+    EXPECT_EQ(verify_dkim("Subject: plain\r\n\r\nbody", resolver).status, dkim_status::none);
+}
+
+TEST(SmtpSecurityDkim, SignerOptionAndMoveValidation) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("rsa._domainkey.example.com", public_key_record());
+    const string pem = load_fixture_text("smtp_dkim/rsa-2048-private.pkcs8.txt");
+    ASSERT_FALSE(pem.empty());
+    EXPECT_THROW(dkim_signer(string_view{}), value_exception);
+    dkim_signer signer(pem.view());
+    EXPECT_TRUE(signer.valid());
+    EXPECT_EQ(signer.algorithm(), "rsa-sha256");
+    dkim_signer moved(move(signer));
+    EXPECT_TRUE(moved.valid());
+    EXPECT_FALSE(signer.valid());
+    const dkim_signing_options defaults = make_signing_options("example.com", "rsa", true);
+    EXPECT_THROW((void) signer.sign_header(plain_message("body\r\n").view(), defaults), value_exception);
+    dkim_signing_options bad_domain = defaults;
+    bad_domain.domain.clear();
+    EXPECT_THROW((void) moved.sign_header(plain_message("body\r\n").view(), bad_domain), value_exception);
+    dkim_signing_options bad_selector = defaults;
+    bad_selector.selector.clear();
+    EXPECT_THROW((void) moved.sign_header(plain_message("body\r\n").view(), bad_selector), value_exception);
+    dkim_signing_options bad_identity = defaults;
+    bad_identity.identity = "user@other.com";
+    EXPECT_THROW((void) moved.sign_header(plain_message("body\r\n").view(), bad_identity), value_exception);
+    dkim_signing_options empty_header = defaults;
+    empty_header.signed_headers.push_back("From");
+    empty_header.signed_headers.push_back("");
+    EXPECT_THROW((void) moved.sign_header(plain_message("body\r\n").view(), empty_header), value_exception);
+    dkim_signing_options missing_from = defaults;
+    missing_from.signed_headers.push_back("To");
+    EXPECT_THROW((void) moved.sign_header(plain_message("body\r\n").view(), missing_from), value_exception);
+    dkim_signing_options missing_header = defaults;
+    missing_header.signed_headers.push_back("From");
+    missing_header.signed_headers.push_back("X-Not-Present");
+    EXPECT_NO_THROW((void) moved.sign_header(plain_message("body\r\n").view(), missing_header));
+    dkim_signing_options no_from_in_message = defaults;
+    no_from_in_message.signed_headers.clear();
+    no_from_in_message.signed_headers.push_back("From");
+    EXPECT_THROW((void) moved.sign_header("Subject: no from\r\n\r\nbody", no_from_in_message), value_exception);
+    dkim_signing_options too_long = defaults;
+    too_long.body_length = static_cast<uint64_t>(100000);
+    EXPECT_THROW((void) moved.sign_header(plain_message("body\r\n").view(), too_long), value_exception);
+    dkim_signing_options extra_options = defaults;
+    extra_options.include_timestamp = false;
+    extra_options.expiration = static_cast<uint64_t>(1900000000);
+    extra_options.identity = "user@example.com";
+    const string header = moved.sign_header(plain_message("body\r\n").view(), extra_options);
+    EXPECT_NE(header.find("x=1900000000"), string::npos);
+    EXPECT_NE(header.find("i=user@example.com"), string::npos);
+    EXPECT_EQ(header.find(" t="), string::npos);
+    const string signed_message_text = moved.sign(plain_message("body\r\n").view(), defaults);
+    EXPECT_EQ(dkim_verifier(resolver, dkim_provider(store)).verify(signed_message_text.view()).status,
+              dkim_status::pass);
+    dkim_signer reassigned(pem.view());
+    reassigned = move(moved);
+    EXPECT_TRUE(reassigned.valid());
+}
+
+TEST(SmtpSecurityDmarc, RecordParsingFallbacksAndOptions) {
+    dns_resolver resolver;
+    record_store store;
+    store.txt("_dmarc.multi.example", "v=DMARC1; p=reject\nv=DMARC1; p=none");
+    store.txt("_dmarc.invalidp.example", "v=DMARC1; p=bogus; rua=mailto:a@invalidp.example");
+    store.txt("_dmarc.badp.example", "v=DMARC1; p=bogus");
+    store.txt("_dmarc.badtag.example", "v=DMARC1; p=reject; broken");
+    store.txt("_dmarc.filtered.example", "v=DMARC1x; p=reject");
+    store.txt("_dmarc.nosemi.example", "v=DMARC1;p=reject");
+    store.txt("_dmarc.tags.example",
+              "v=DMARC1; p=reject; sp=bogus; adkim=x; aspf=x; pct=101; fo=bad; rf=AFRF:IODEF; ri=notnum; "
+              "rua=mailto:a@tags.example,mailto:b@tags.example; ruf=mailto:f@tags.example");
+    store.txt("_dmarc.sp.example", "v=DMARC1; p=reject; sp=none; fo=0:s; rf=; ri=4294967296");
+    store.txt("_dmarc.localhost", "v=DMARC1; p=reject");
+
+    spf_result spf;
+    spf.status = spf_status::pass;
+    spf.domain = "example.com";
+    dkim_result dkim;
+    dkim.status = dkim_status::fail;
+
+    const auto aligned_spf = [&](const string_view domain) {
+        spf_result value = spf;
+        value.domain = string(domain);
+        return value;
+    };
+    const dmarc_evaluator evaluator(resolver, dmarc_provider(store));
+    EXPECT_EQ(evaluator.evaluate("", spf, dkim).reason, "empty From domain");
+    EXPECT_EQ(evaluator.evaluate("<>", spf, dkim).reason, "empty From domain");
+
+    const dmarc_result multiple = evaluator.evaluate("multi.example", spf, dkim);
+    EXPECT_EQ(multiple.policy, dmarc_policy::none);
+    EXPECT_EQ(multiple.reason, "multiple DMARC records");
+
+    const dmarc_result invalid_p = evaluator.evaluate("invalidp.example", aligned_spf("invalidp.example"), dkim);
+    EXPECT_EQ(invalid_p.policy, dmarc_policy::none);
+    EXPECT_EQ(invalid_p.rua.size(), static_cast<size_t>(1));
+    EXPECT_NE(invalid_p.reason.find("aligned"), string::npos);
+
+    const dmarc_result bad_p = evaluator.evaluate("badp.example", aligned_spf("badp.example"), dkim);
+    EXPECT_EQ(bad_p.reason, "no DMARC record");
+
+    const dmarc_result bad_tag = evaluator.evaluate("badtag.example", aligned_spf("badtag.example"), dkim);
+    EXPECT_EQ(bad_tag.reason, "no DMARC record");
+
+    const dmarc_result filtered = evaluator.evaluate("filtered.example", spf, dkim);
+    EXPECT_EQ(filtered.reason, "no DMARC record");
+
+    const dmarc_result nosemi = evaluator.evaluate("nosemi.example", spf, dkim);
+    EXPECT_EQ(nosemi.policy, dmarc_policy::reject);
+
+    const dmarc_result tags = evaluator.evaluate("tags.example", aligned_spf("tags.example"), dkim);
+    EXPECT_EQ(tags.policy, dmarc_policy::reject);
+    EXPECT_EQ(tags.pct, static_cast<uint8_t>(100));
+    EXPECT_TRUE(tags.fo.on_all_fail);
+    ASSERT_EQ(tags.rf.size(), static_cast<size_t>(2));
+    EXPECT_EQ(tags.rf[0], "afrf");
+    EXPECT_EQ(tags.rf[1], "iodef");
+    EXPECT_EQ(tags.ri, seconds(86400));
+    EXPECT_EQ(tags.dkim_alignment, dmarc_alignment_mode::relaxed);
+    EXPECT_EQ(tags.spf_alignment, dmarc_alignment_mode::relaxed);
+    EXPECT_NE(tags.reason.find("aligned"), string::npos);
+    EXPECT_EQ(tags.domain, "tags.example");
+
+    const dmarc_result sp = evaluator.evaluate("sp.example", aligned_spf("sp.example"), dkim);
+    EXPECT_EQ(sp.policy, dmarc_policy::reject);
+    EXPECT_TRUE(sp.fo.on_all_fail);
+    EXPECT_TRUE(sp.fo.on_spf_fail);
+    EXPECT_EQ(sp.ri, seconds(86400));
+    ASSERT_EQ(sp.rf.size(), static_cast<size_t>(1));
+    EXPECT_EQ(sp.rf[0], "afrf");
+
+    const dmarc_result localhost = evaluator.evaluate("localhost", aligned_spf("localhost"), dkim);
+    EXPECT_EQ(localhost.organizational_domain, "localhost");
+    EXPECT_EQ(localhost.policy, dmarc_policy::reject);
+
+    const dmarc_result lookup_failed = dmarc_evaluator(resolver, [](string_view) -> optional<string> {
+                                           throw value_exception("dns failure");
+                                       }).evaluate("sub.example.com", spf, dkim);
+    EXPECT_EQ(lookup_failed.reason, "DMARC record lookup failed");
+
+    dmarc_options throwing_suffix;
+    throwing_suffix.public_suffix = [](string_view) -> optional<string> { throw value_exception("psl failure"); };
+    const dmarc_result suffix_fallback =
+            dmarc_evaluator(resolver, dmarc_provider(store), throwing_suffix).evaluate("sp.example", spf, dkim);
+    EXPECT_EQ(suffix_fallback.organizational_domain, "sp.example");
+
+    dmarc_options empty_suffix;
+    empty_suffix.public_suffix = [](string_view) { return optional<string>(""); };
+    const dmarc_result empty_suffix_result =
+            dmarc_evaluator(resolver, dmarc_provider(store), empty_suffix).evaluate("sp.example", spf, dkim);
+    EXPECT_EQ(empty_suffix_result.organizational_domain, "sp.example");
+
+    dmarc_options owned_options;
+    owned_options.pct_sampler = []() { return 0u; };
+    dmarc_evaluator settable(resolver, owned_options);
+    EXPECT_TRUE(static_cast<bool>(settable.options().pct_sampler));
+    dmarc_options replacement;
+    settable.set_options(replacement);
+    EXPECT_FALSE(static_cast<bool>(settable.options().pct_sampler));
+    const dmarc_result empty_domain = settable.evaluate("", spf, dkim);
+    EXPECT_EQ(empty_domain.reason, "empty From domain");
+}
+
+TEST(SmtpSecurityDmarc, ReportOptionalFields) {
+    dmarc_aggregate_report report;
+    report.org_name = "Org";
+    report.email = "org@example.com";
+    report.extra_contact_info = "https://example.com/contact";
+    report.report_id = "id";
+    report.domain = "example.com";
+    report.policy = dmarc_policy::none;
+    report.subdomain_policy = dmarc_policy::quarantine;
+    dmarc_report_record record;
+    record.source_ip = "192.0.2.1";
+    record.count = 1;
+    record.disposition = dmarc_policy::quarantine;
+    record.dkim_result = "none";
+    record.spf_result = "none";
+    record.header_from = "example.com";
+    dmarc_report_dkim_auth dkim_auth;
+    dkim_auth.domain = "example.com";
+    dkim_auth.result = "none";
+    record.dkim_auth.push_back(dkim_auth);
+    report.records.push_back(record);
+    const string xml = build_dmarc_aggregate_report_xml(report);
+    EXPECT_NE(xml.find("<extra_contact_info>https://example.com/contact</extra_contact_info>"), string::npos);
+    EXPECT_EQ(xml.find("<selector>"), string::npos);
+    EXPECT_NE(xml.find("<sp>quarantine</sp>"), string::npos);
+    EXPECT_NE(xml.find("<p>none</p>"), string::npos);
+    EXPECT_NE(xml.find("<disposition>quarantine</disposition>"), string::npos);
+    EXPECT_NE(xml.find("<auth_results>"), string::npos);
+    EXPECT_NE(xml.find("</feedback>"), string::npos);
+}
+
+TEST(SmtpSecuritySpam, ScoringBranchesAndBlocklists) {
+    {
+        smtp_transaction transaction;
+        transaction.from = "sender@example.com";
+        transaction.recipients.push_back("receiver@example.com");
+        transaction.data = "From: sender@example.com\r\nSubject: BUY NOW\r\n\r\nBody";
+        spam_filter filter;
+        EXPECT_GE(filter.score(transaction), 4);
+        EXPECT_TRUE(filter.is_spam(transaction));
+    }
+    {
+        smtp_transaction transaction;
+        transaction.from = "sender@example.com";
+        transaction.recipients.push_back("receiver@example.com");
+        transaction.data = "From: sender@example.com\r\nDate: Tue, 01 Dec 2026 00:00:00 +0000\r\n"
+                           "Message-ID: <x@example.com>\r\nContent-Type: application/octet-stream; "
+                           "name=payload.BAT\r\n\r\nBody";
+        spam_filter::config config;
+        config.dangerous_extensions.push_back("");
+        config.spam_threshold = 100;
+        spam_filter filter(config);
+        EXPECT_GE(filter.score(transaction), 3);
+        EXPECT_FALSE(filter.is_spam(transaction));
+    }
+    {
+        smtp_transaction transaction;
+        transaction.from = "sender@example.com";
+        transaction.recipients.push_back("blocked@example.com");
+        transaction.helo_domain = "bad.example";
+        transaction.data = spam_header("normal");
+        smtp_transaction helo_blocked = transaction;
+        helo_blocked.recipients = {"ok@example.com"};
+        spam_filter::config config;
+        config.blocked_domains.push_back("BAD.example");
+        config.blocked_addresses.push_back("blocked@example.com");
+        config.spam_threshold = 100;
+        spam_filter filter(config);
+        EXPECT_TRUE(filter.is_spam(transaction));
+        EXPECT_TRUE(filter.is_spam(helo_blocked));
+        EXPECT_GE(filter.score(helo_blocked), 10);
+    }
+    {
+        smtp_transaction transaction;
+        transaction.from = "sender@example.com";
+        transaction.recipients.push_back("receiver@example.com");
+        transaction.data = spam_header("normal");
+        spam_filter::config config;
+        config.missing_date_score = -5;
+        config.missing_message_id_score = -5;
+        config.excess_recipients_score = -5;
+        config.uppercase_subject_score = -5;
+        config.dangerous_attachment_score = -5;
+        config.keyword_score = -5;
+        config.blocked_score = -5;
+        config.max_recipients = 0;
+        config.keywords.push_back("normal");
+        config.spam_threshold = 0;
+        spam_filter filter(config);
+        EXPECT_EQ(filter.score(transaction), 0);
+        EXPECT_TRUE(filter.is_spam(transaction));
+    }
+}

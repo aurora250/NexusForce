@@ -64,7 +64,7 @@ struct http_client_pool::impl {
     reactor* ioc = nullptr;
     http_client_pool_config config;
     http_client::config client_config;
-    mutable mutex mutex;
+    mutable mutex mutex_;
     flat_unordered_map<string, host_pool> hosts;
     flat_unordered_map<string, unique_ptr<http_circuit_breaker>> breakers;
     http_client_pool_stats stats;
@@ -155,7 +155,7 @@ impl_(make_unique<impl>()) {
 http_client_pool::~http_client_pool() = default;
 
 void http_client_pool::prune() {
-    lock<mutex> lk(impl_->mutex);
+    lock<mutex> lk(impl_->mutex_);
     impl_->evict_all_expired_locked();
     impl_->refresh_totals_locked();
 }
@@ -163,7 +163,7 @@ void http_client_pool::prune() {
 http_client_response http_client_pool::request(const http_client_request& request) {
     http_client* leased = nullptr;
     {
-        lock<mutex> lk(impl_->mutex);
+        lock<mutex> lk(impl_->mutex_);
         auto& breaker = impl_->breaker_for(request.host);
         if (!breaker.allow()) {
             ++impl_->stats.rejected_circuit;
@@ -205,14 +205,14 @@ http_client_response http_client_pool::request(const http_client_request& reques
         response = leased->request(request);
         succeeded = static_cast<uint16_t>(response.status) < 500;
     } catch (...) {
-        lock<mutex> lk(impl_->mutex);
+        lock<mutex> lk(impl_->mutex_);
         impl_->breaker_for(request.host).on_failure();
         impl_->release_locked(request.host, unique_ptr<http_client>(leased), false);
         impl_->refresh_totals_locked();
         throw;
     }
     {
-        lock<mutex> lk(impl_->mutex);
+        lock<mutex> lk(impl_->mutex_);
         if (succeeded) {
             impl_->breaker_for(request.host).on_success();
         } else {
@@ -225,13 +225,13 @@ http_client_response http_client_pool::request(const http_client_request& reques
 }
 
 http_client_pool_stats http_client_pool::stats() const {
-    lock<mutex> lk(impl_->mutex);
+    lock<mutex> lk(impl_->mutex_);
     impl_->refresh_totals_locked();
     return impl_->stats;
 }
 
 http_circuit_state http_client_pool::state(const string& host) {
-    lock<mutex> lk(impl_->mutex);
+    lock<mutex> lk(impl_->mutex_);
     return impl_->breaker_for(host).state();
 }
 

@@ -2,6 +2,7 @@
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -547,4 +548,125 @@ TEST(CRLTest, LoadsCrlFile) {
     EXPECT_TRUE(store.load_crl_file(*candidate));
     EXPECT_EQ(store.crl_count(), 1u);
     EXPECT_FALSE(store.load_crl_file(path{"tests/resource/crypto/missing.crl"}));
+}
+
+TEST(CRLTest, DefaultConstructedAccessorsAreSafe) {
+    crl list;
+    EXPECT_FALSE(list.is_valid());
+    EXPECT_TRUE(list.der().empty());
+    EXPECT_TRUE(list.raw().empty());
+    EXPECT_EQ(list.version(), 0u);
+    EXPECT_TRUE(list.issuer_name().empty());
+    EXPECT_TRUE(list.issuer_der().empty());
+    EXPECT_FALSE(list.has_next_update());
+    EXPECT_TRUE(list.revoked_certificates().empty());
+    EXPECT_EQ(list.revoked_count(), 0u);
+    EXPECT_TRUE(list.extensions().empty());
+    EXPECT_FALSE(list.is_revoked("01"));
+    EXPECT_FALSE(list.is_revoked(string_view("")));
+    EXPECT_FALSE(list.is_revoked(x509_cert()));
+    EXPECT_FALSE(list.is_delta());
+    EXPECT_FALSE(list.crl_number().has_value());
+    EXPECT_FALSE(list.base_crl_number().has_value());
+    EXPECT_FALSE(list.has_issuing_distribution_point());
+    EXPECT_FALSE(list.scope().has_value());
+    EXPECT_FALSE(list.has_freshest_crl());
+    EXPECT_EQ(list.freshest_crl_count(), 0u);
+    EXPECT_FALSE(list.applies_to(x509_cert()));
+    EXPECT_TRUE(list.covers_all_revocation_reasons());
+    EXPECT_FALSE(list.is_delta_compatible(list));
+    EXPECT_FALSE(list.is_revoked_with_delta(x509_cert(), list).has_value());
+    EXPECT_FALSE(list.issued_by(x509_cert()));
+    EXPECT_FALSE(list.has_unknown_critical_extension());
+    EXPECT_FALSE(list.is_time_valid(system_clock::now()));
+    EXPECT_FALSE(list.verify_signature(x509_cert()));
+}
+
+TEST(CRLTest, ParsesMinimalCrlAndRejectsMalformedFields) {
+    auto tlv = [](const byte_t tag, const byte_vector& content) {
+        byte_vector out;
+        out.push_back(tag);
+        if (content.size() < 0x80) {
+            out.push_back(static_cast<byte_t>(content.size()));
+        } else {
+            out.push_back(static_cast<byte_t>(0x81));
+            out.push_back(static_cast<byte_t>(content.size()));
+        }
+        for (const byte_t value: content) {
+            out.push_back(value);
+        }
+        return out;
+    };
+    auto concat = [](const vector<byte_vector>& parts) {
+        byte_vector out;
+        for (const auto& part: parts) {
+            for (const byte_t value: part) {
+                out.push_back(value);
+            }
+        }
+        return out;
+    };
+    auto seq = [&](const vector<byte_vector>& parts) { return tlv(0x30, concat(parts)); };
+    const byte_vector oid = from_hex("06092a864886f70d01010b").value();
+    const byte_vector null_value = {0x05, 0x00};
+    const byte_vector alg = seq({oid, null_value});
+    const byte_vector issuer = seq({});
+    const byte_vector this_update =
+            tlv(0x17, {0x32, 0x36, 0x31, 0x31, 0x33, 0x30, 0x32, 0x32, 0x31, 0x39, 0x30, 0x34, 0x5A});
+    const byte_vector next_update =
+            tlv(0x17, {0x33, 0x36, 0x31, 0x31, 0x32, 0x37, 0x32, 0x32, 0x31, 0x39, 0x30, 0x34, 0x5A});
+    auto build = [&](const byte_vector& tbs, const byte_vector&, const byte_vector& outer_alg,
+                     const byte_vector& signature) { return seq({tbs, outer_alg, signature}); };
+    const byte_vector signature = tlv(0x03, {0x00, 0x01, 0x02});
+    const byte_vector valid_tbs = seq({alg, issuer, this_update});
+    const byte_vector valid_der = build(valid_tbs, alg, alg, signature);
+    const optional<crl> parsed = crl::parse(valid_der.view());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->version(), 1u);
+    EXPECT_FALSE(parsed->has_next_update());
+    EXPECT_EQ(parsed->revoked_count(), 0u);
+    EXPECT_TRUE(crl::parse_pem(pem_encode("CRL", valid_der.view()).view()).has_value());
+    EXPECT_TRUE(crl::parse_pem(pem_encode("X509 CRL", valid_der.view()).view()).has_value());
+    EXPECT_FALSE(crl::parse_pem(pem_encode("CERTIFICATE", valid_der.view()).view()).has_value());
+
+    const optional<crl> with_dates =
+            crl::parse(seq({seq({alg, issuer, this_update, next_update}), alg, signature}).view());
+    ASSERT_TRUE(with_dates.has_value());
+    EXPECT_TRUE(with_dates->has_next_update());
+
+    EXPECT_FALSE(crl::parse(seq({seq({alg, issuer, this_update}), alg, signature, tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(seq({seq({alg, issuer, this_update}), alg, tlv(0x03, {0x01, 0x01})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(seq({seq({alg, issuer, this_update}), seq({oid}), signature}).view()).has_value());
+    EXPECT_FALSE(crl::parse(seq({seq({alg, tlv(0x30, tlv(0x02, {0x01})), this_update}), alg, signature}).view())
+                         .has_value());
+    EXPECT_FALSE(crl::parse(seq({seq({alg, issuer, tlv(0x17, {0x32, 0x36})}), alg, signature}).view()).has_value());
+    EXPECT_FALSE(crl::parse(seq({seq({alg, issuer, this_update,
+                                      tlv(0x17, {0x32, 0x35, 0x31, 0x31, 0x33, 0x30, 0x32, 0x32, 0x31, 0x39, 0x30, 0x34,
+                                                 0x5A})}),
+                                 alg, signature})
+                                    .view())
+                         .has_value());
+
+    const byte_vector v2 = tlv(0x02, {0x01});
+    const byte_vector bad_entry = seq({v2, alg, issuer, this_update, seq({tlv(0x04, {0x01})})});
+    EXPECT_FALSE(crl::parse(build(bad_entry, alg, alg, signature).view()).has_value());
+    const byte_vector zero_serial = seq({v2, alg, issuer, this_update, seq({seq({tlv(0x02, {0x00}), this_update})})});
+    EXPECT_FALSE(crl::parse(build(zero_serial, alg, alg, signature).view()).has_value());
+    const byte_vector negative_serial =
+            seq({v2, alg, issuer, this_update, seq({seq({tlv(0x02, {0x80}), this_update})})});
+    EXPECT_FALSE(crl::parse(build(negative_serial, alg, alg, signature).view()).has_value());
+    const byte_vector bad_date =
+            seq({v2, alg, issuer, this_update, seq({seq({tlv(0x02, {0x01}), tlv(0x17, {0x32})})})});
+    EXPECT_FALSE(crl::parse(build(bad_date, alg, alg, signature).view()).has_value());
+    const byte_vector v1_entry_extension = seq(
+            {alg, issuer, this_update, seq({seq({tlv(0x02, {0x01}), this_update, seq({seq({tlv(0x06, {0x2B})})})})})});
+    EXPECT_FALSE(crl::parse(build(v1_entry_extension, alg, alg, signature).view()).has_value());
+    const byte_vector v1_crl_extension = seq({alg, issuer, this_update, tlv(0xA0, seq({}))});
+    EXPECT_FALSE(crl::parse(build(v1_crl_extension, alg, alg, signature).view()).has_value());
+    const byte_vector bad_inner_alg = seq({seq({seq({oid}), issuer, this_update}), alg, signature});
+    EXPECT_FALSE(crl::parse(bad_inner_alg.view()).has_value());
+    const byte_vector trailing = concat({valid_der, tlv(0x05, {})});
+    EXPECT_FALSE(crl::parse(trailing.view()).has_value());
+    const byte_vector too_many_outer = concat({seq({valid_tbs, alg, signature}), tlv(0x05, {})});
+    EXPECT_FALSE(crl::parse(too_many_outer.view()).has_value());
 }

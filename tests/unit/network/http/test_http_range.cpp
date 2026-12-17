@@ -74,3 +74,92 @@ TEST_F(HttpRangeTest, BuildMultipartRanges) {
     EXPECT_TRUE(body.contains("chunk_200_299"));
     EXPECT_TRUE(body.ends_with("--BOUNDARY--\r\n"));
 }
+
+TEST_F(HttpRangeTest, ParseWhitespaceAndUnknownFormsAreIgnored) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes 0-1", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("items=0-1", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("   ", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=-", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=0-1,,2-3", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=01", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=0-1-2", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=a-b", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=abc-5", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=5-xyz", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=-xyz", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=184467440737095516159-", 100, ranges), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+}
+
+TEST_F(HttpRangeTest, ParseTrailingCommaKeepsSatisfiableRanges) {
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=0-1,", 100, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[0].end, 1u);
+}
+
+TEST_F(HttpRangeTest, ParseUnsatisfiableCases) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes=-10", 0, ranges), range_parse_result::unsatisfiable);
+    EXPECT_EQ(parse_ranges_ex("bytes=0-10", 0, ranges), range_parse_result::unsatisfiable);
+    EXPECT_EQ(parse_ranges_ex("bytes=0-0", 0, ranges), range_parse_result::unsatisfiable);
+    EXPECT_EQ(parse_ranges_ex("bytes=-0", 100, ranges), range_parse_result::unsatisfiable);
+    EXPECT_EQ(parse_ranges_ex("bytes=100-200", 100, ranges), range_parse_result::unsatisfiable);
+    EXPECT_EQ(parse_ranges_ex("bytes=10-5", 100, ranges), range_parse_result::unsatisfiable);
+    EXPECT_TRUE(ranges.empty());
+}
+
+TEST_F(HttpRangeTest, ParseClampsRangesToFileSize) {
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=5-100", 10, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 5u);
+    EXPECT_EQ(ranges[0].end, 9u);
+
+    ASSERT_EQ(parse_ranges_ex("bytes=-100", 10, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[0].end, 9u);
+
+    ASSERT_EQ(parse_ranges_ex("bytes=-10", 10, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[0].end, 9u);
+}
+
+TEST_F(HttpRangeTest, ParseAcceptsWhitespaceAndCaseInsensitiveUnit) {
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex(" bytes = 0 - 3 ", 10, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[0].end, 3u);
+
+    ASSERT_EQ(parse_ranges_ex("BYTES=7-", 10, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 7u);
+    EXPECT_EQ(ranges[0].end, 9u);
+}
+
+TEST_F(HttpRangeTest, ParseRejectsTooManyRanges) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes=0-1,3-4", 100, ranges, 1), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+    EXPECT_EQ(parse_ranges_ex("bytes=0-1", 100, ranges, 0), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+}
+
+TEST_F(HttpRangeTest, BuildEmptyMultipartRanges) {
+    const string body = build_multipart_ranges({}, "text/plain", "B", [](const byte_range&) -> string { return ""; });
+    EXPECT_EQ(body, "--B--\r\n");
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=2-4", 10, ranges), range_parse_result::ok);
+    const string with_total = build_multipart_ranges(
+            ranges, "text/plain", "BOUND",
+            [](const byte_range& r) -> string { return to_string(r.start) + "-" + to_string(r.end); }, 10);
+    EXPECT_TRUE(with_total.contains("Content-Range: bytes 2-4/10\r\n"));
+    EXPECT_TRUE(with_total.contains("\r\n\r\n2-4\r\n--BOUND--\r\n"));
+    EXPECT_EQ(build_content_range(byte_range{0, 0}, 0), "bytes 0-0/0");
+}

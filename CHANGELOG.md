@@ -631,6 +631,10 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 Linux 上无超时 `futex_wait_until` 在值不匹配时错误返回 `false` 的问题，并为 `futex()` 补充 `NEFORCE_API` 导出
+- 修复 `request_validation_error` 用 C++20 聚合 `emplace_back` 构造导致 C++14/17 编译失败的问题，同时修复 DTLS 侧 `memory_view` 条件表达式在 C++14 下的类型不一致
+- 修复 `http_client_pool` 的 `mutex` 成员名遮蔽类型名导致的 GCC 编译错误
+- 修复 MSVC ARM64 上标量 SIMD 通道读取被错误优化的问题：该平台下 `lane_get`/`lane_set` 改用 volatile 字节访问
 - 修复 `__udiv128` 在除数归一化后商最高位进位时错误返回零的问题，并覆盖进位、借位及接近 64 位上限的商和余数
 - 修复 `static_gcd<0, 0>` 同时匹配两个偏特化的问题，按零值规则返回 0。
 - 修复 `byte_reader` 按位读取跨越字节边界的 64 位值时丢失高位的问题，并保护缓存容量及失败时的读取位置。

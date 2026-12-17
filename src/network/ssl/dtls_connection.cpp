@@ -261,7 +261,7 @@ bool ssl_context::dtls_connection::send_datagram(const byte_vector& datagram, co
     if (datagram.empty()) {
         return fail("empty DTLS datagram");
     }
-    const int sent = ::send(fd_, reinterpret_cast<const char*>(datagram.data()), static_cast<int>(datagram.size()), 0);
+    const auto sent = ::send(fd_, reinterpret_cast<const char*>(datagram.data()), static_cast<int>(datagram.size()), 0);
     if (sent < 0) {
         if (transient_ok && is_transient_datagram_error(last_datagram_error())) {
             // The datagram is lost; DTLS retransmission is responsible for recovery.
@@ -297,7 +297,7 @@ int ssl_context::dtls_connection::wait_datagram(byte_vector& datagram, const uns
             return -1;
         }
         byte_t buffer[dtls_datagram_buffer_size];
-        const int received = ::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0);
+        const ssize_t received = ::recv(fd_, reinterpret_cast<char*>(buffer), static_cast<int>(sizeof(buffer)), 0);
         if (received < 0) {
             if (is_transient_datagram_error(last_datagram_error())) {
                 // A stray ICMP error (e.g. ECONNREFUSED) must not tear the handshake down.

@@ -1,6 +1,17 @@
 #include <NeForce/core/exception/error_code.hpp>
+#include <NeForce/core/string/to_string.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+
+namespace {
+    class custom_error_category final : public error_category {
+    public:
+        const char* name() const noexcept override { return "custom"; }
+
+        string message(const int32_t) const override { return "custom error"; }
+    };
+} // namespace
+
 
 TEST(ErrorCategoryTest, GenericSingletonIdentity) {
     const error_category& g1 = generic_category();
@@ -70,4 +81,48 @@ TEST(ErrorCategoryTest, SystemMessageUnknownFallsBack) {
     const string msg = system_category().message(999999);
     EXPECT_FALSE(msg.empty());
     EXPECT_TRUE(msg.find("error") != string::npos);
+}
+
+TEST(ErrorCategoryTest, BaseCategoryDefaultsUseDerivedIdentityAndMessage) {
+    custom_error_category custom;
+    const error_condition condition = custom.default_error_condition(7);
+    EXPECT_EQ(condition.value(), 7);
+    EXPECT_EQ(&condition.category(), &custom);
+    EXPECT_TRUE(custom.equivalent(7, condition));
+    EXPECT_FALSE(custom.equivalent(8, condition));
+
+    const error_code code(7, custom);
+    EXPECT_TRUE(custom.equivalent(code, 7));
+    EXPECT_FALSE(custom.equivalent(code, 8));
+    EXPECT_FALSE(generic_category().equivalent(code, 7));
+    EXPECT_FALSE(custom.equal_to(generic_category()));
+    EXPECT_TRUE(custom.equal_to(custom));
+    EXPECT_NE(custom.less_than(custom), true);
+    EXPECT_TRUE(custom.less_than(generic_category()) || generic_category().less_than(custom));
+    EXPECT_EQ(custom.message(7), "custom error");
+    EXPECT_STREQ(custom.name(), "custom");
+}
+
+TEST(ErrorCategoryTest, SystemDefaultConditionMapsToGenericCategory) {
+    const int ev = static_cast<int>(errc::permission_denied);
+    const error_condition condition = system_category().default_error_condition(ev);
+#ifndef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(condition.value(), ev);
+    EXPECT_EQ(&condition.category(), &generic_category());
+    EXPECT_EQ(condition, make_error_condition(errc::permission_denied));
+#endif
+    EXPECT_TRUE(system_category().equivalent(ev, condition));
+}
+
+TEST(ErrorCategoryTest, GenericAndSystemMessagesHandleUnknownAndZeroValues) {
+    const string generic_unknown = generic_category().message(999999);
+    EXPECT_FALSE(generic_unknown.empty());
+    EXPECT_NE(generic_unknown.find("error"), string::npos);
+    EXPECT_FALSE(generic_category().message(0).empty());
+    EXPECT_FALSE(system_category().message(999999).empty());
+    EXPECT_TRUE(system_category().equivalent(error_code(static_cast<int>(errc::broken_pipe), system_category()),
+                                             static_cast<int>(errc::broken_pipe)));
+    EXPECT_FALSE(system_category().equivalent(error_code(static_cast<int>(errc::broken_pipe), generic_category()),
+                                              static_cast<int>(errc::broken_pipe)));
+    EXPECT_FALSE(generic_category().equivalent(make_error_code(errc::broken_pipe), static_cast<int>(errc::io_error)));
 }

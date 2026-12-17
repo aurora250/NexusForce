@@ -167,14 +167,14 @@ private:
  * @brief 获取进程级默认运行时
  * @return 默认运行时引用
  */
-runtime& default_runtime();
+NEFORCE_API runtime& default_runtime();
 
 /**
  * @brief 配置默认运行时
  * @param opts 配置
  * @note 必须在首次调用 default_runtime() 之前调用
  */
-void configure_default_runtime(runtime::options opts);
+NEFORCE_API void configure_default_runtime(runtime::options opts);
 
 
 #ifdef NEFORCE_STANDARD_20

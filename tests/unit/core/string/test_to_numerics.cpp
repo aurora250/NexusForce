@@ -409,3 +409,99 @@ TEST_F(ToUint8Test, NegativeOverflow) { EXPECT_THROW(ignore = to_uint8("-1"), ty
 TEST_F(ToUint8Test, EmptyString) { EXPECT_THROW(ignore = to_uint8(""), typecast_exception); }
 
 TEST_F(ToUint8Test, InvalidString) { EXPECT_THROW(ignore = to_uint8("abc"), typecast_exception); }
+
+TEST_F(ToFloat64Test, ExactParserRejectsMalformedLiterals) {
+    const char* invalid[] = {"",   "+",   "-",   ".",    "1.",   "1e",  "1e+", "1e-",  "12x",   " 1",
+                             "1 ", "--1", "+-2", "1..2", "1e2x", "abc", ".5",  "1e2.", "1e+2.5"};
+    for (const char* text: invalid) {
+        double value = 123.5;
+        EXPECT_FALSE(inner::parse_double_exact(string_view(text), value)) << text;
+        EXPECT_DOUBLE_EQ(value, 123.5) << text;
+    }
+}
+
+TEST_F(ToFloat64Test, ExactParserHandlesLongAndBoundaryLiterals) {
+    struct item {
+        string_view text;
+        uint64_t bits;
+    };
+    const item cases[] = {
+            {"+0", 0ULL},
+            {"-0.0", 0x8000000000000000ULL},
+            {"000000000000000000000001.5", 0x3FF8000000000000ULL},
+            {"0.12345678901234567890123456789", 0x3FBF9ADD3746F65FULL},
+            {"123456789012345678901234567890", 0x45F8EE90FF6C373EULL},
+            {"1.00000000000000011102230246251565404236316680908203125", 0x3FF0000000000000ULL},
+            {"1.000000000000000111022302462515654042363166809082031251", 0x3FF0000000000001ULL},
+            {"0.500000000000000055511151231257827021181583404541015625", 0x3FE0000000000000ULL},
+            {"0.500000000000000055511151231257827021181583404541015626", 0x3FE0000000000001ULL},
+            {"1e999999999999999", 0x7FF0000000000000ULL},
+            {"1e-999999999999999", 0ULL},
+    };
+    for (const item& entry: cases) {
+        double value = 0.0;
+        ASSERT_TRUE(inner::parse_double_exact(entry.text, value)) << entry.text.data();
+        uint64_t bits = 0;
+        memory_copy(&bits, &value, sizeof(bits));
+        EXPECT_EQ(bits, entry.bits) << entry.text.data();
+    }
+
+    const string long_inf = "1" + string(400, '0');
+    double value = 0.0;
+    ASSERT_TRUE(inner::parse_double_exact(long_inf.view(), value));
+    uint64_t bits = 0;
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x7FF0000000000000ULL);
+
+    const string long_zero = "0." + string(400, '0') + "1";
+    ASSERT_TRUE(inner::parse_double_exact(long_zero.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0ULL);
+
+    const string ones = "1." + string(410, '1');
+    ASSERT_TRUE(inner::parse_double_exact(ones.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x3FF1C71C71C71C72ULL);
+
+    const string fraction = "0." + string(410, '1');
+    ASSERT_TRUE(inner::parse_double_exact(fraction.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x3FBC71C71C71C71CULL);
+
+    const string halfway = "1.00000000000000011102230246251565404236316680908203125";
+    const string padded = halfway + string(360, '0');
+    ASSERT_TRUE(inner::parse_double_exact(padded.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x3FF0000000000000ULL);
+
+    const string padded_up = padded + "1";
+    ASSERT_TRUE(inner::parse_double_exact(padded_up.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x3FF0000000000001ULL);
+
+    const string below = halfway.substr(0, halfway.size() - 1) + "4" + string(360, '0');
+    ASSERT_TRUE(inner::parse_double_exact(below.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x3FF0000000000000ULL);
+
+    const string above = halfway.substr(0, halfway.size() - 1) + "6" + string(360, '0');
+    ASSERT_TRUE(inner::parse_double_exact(above.view(), value));
+    memory_copy(&bits, &value, sizeof(bits));
+    EXPECT_EQ(bits, 0x3FF0000000000001ULL);
+}
+
+TEST_F(ToFloat64Test, MalformedExponentStopsBeforeMarker) {
+    size_t index = 0;
+    EXPECT_DOUBLE_EQ(to_float64("1e", &index), 1.0);
+    EXPECT_EQ(index, 1u);
+    EXPECT_DOUBLE_EQ(to_float64("1e+", &index), 1.0);
+    EXPECT_EQ(index, 1u);
+    EXPECT_DOUBLE_EQ(to_float64("1e-", &index), 1.0);
+    EXPECT_EQ(index, 1u);
+    EXPECT_DOUBLE_EQ(to_float64("1e+2x", &index), 100.0);
+    EXPECT_EQ(index, 4u);
+    const string huge = "1" + string(400, '0');
+    const string tiny = "0." + string(400, '0') + "1";
+    EXPECT_TRUE(is_infinity(to_float64(huge.view())));
+    EXPECT_DOUBLE_EQ(to_float64(tiny.view()), 0.0);
+}

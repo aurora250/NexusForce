@@ -238,3 +238,228 @@ TEST(CsrfStandards, OptionalSameOriginEnforcement) {
     http_response accepted;
     EXPECT_TRUE(filter.pre_filter(same_origin, accepted));
 }
+
+TEST(CsrfExtra, ReadsFormDataAndUrlEncodedBodyFields) {
+    csrf_filter filter;
+    http_session session;
+    session.id = "session-form";
+    const string token = filter.rotate_token(session);
+
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.form_data["_csrf"] = token;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.set_header("Content-Type", "application/x-www-form-urlencoded");
+        request.body = "a=1&_csrf=" + token;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.set_header("Content-Type", "application/x-www-form-urlencoded; charset=utf-8");
+        request.body = "_csrf=" + token + "&b=2";
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.set_header("Content-Type", "application/x-www-form-urlencoded");
+        request.body = "a=1&_c%73rf=" + token;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.set_header("Content-Type", "application/x-www-form-urlencoded");
+        request.body = "a=1&b=2";
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 403u);
+    }
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.set_header("Content-Type", "application/x-www-form-urlencoded");
+        request.body = "_csrf";
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/submit");
+        request.session = &session;
+        request.set_header("Content-Type", "application/x-www-form-urlencoded");
+        request.body = "plain body";
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+    }
+}
+
+TEST(CsrfExtra, CustomFieldNamesAndHostPrefixAlreadyPresent) {
+    csrf_filter filter;
+    filter.use_host_prefix = true;
+    filter.cookie_name = "__Host-CUSTOM";
+    filter.form_field_name = "token";
+    http_session session;
+    session.id = "session-custom";
+    const string token = filter.rotate_token(session);
+
+    auto request = make_request(http_method::POST(), "/submit");
+    request.session = &session;
+    request.set_header("Content-Type", "application/x-www-form-urlencoded");
+    request.body = "token=" + token;
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    ASSERT_EQ(response.cookies.size(), 1u);
+    EXPECT_EQ(response.cookies.back().name.to_string(), "__Host-CUSTOM");
+    EXPECT_TRUE(response.cookies.back().secure);
+    EXPECT_EQ(filter.name(), "csrf_filter");
+}
+
+TEST(CsrfExtra, SessionTokenLifecycleAndExpiry) {
+    csrf_filter filter;
+    http_session session;
+    session.id = "session-life";
+
+    {
+        auto request = make_request(http_method::GET(), "/");
+        request.session = &session;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        ASSERT_EQ(response.cookies.size(), 1u);
+        const string token = session.get("_csrf_token");
+        EXPECT_FALSE(token.empty());
+        EXPECT_EQ(response.cookies.back().value, token);
+        EXPECT_FALSE(session.get("_csrf_token_issued").empty());
+    }
+    {
+        filter.token_max_age = seconds{0};
+        auto request = make_request(http_method::GET(), "/");
+        request.session = &session;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.cookies.back().value, session.get("_csrf_token"));
+    }
+    {
+        filter.token_max_age = seconds{3600};
+        session.set("_csrf_token", "stale-token");
+        session.set("_csrf_token_issued", "not-a-timestamp");
+        auto request = make_request(http_method::GET(), "/");
+        request.session = &session;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_NE(response.cookies.back().value, "stale-token");
+        EXPECT_EQ(response.cookies.back().value, session.get("_csrf_token"));
+    }
+    {
+        filter.token_max_age = seconds{1};
+        session.set("_csrf_token", "expired-token");
+        session.set("_csrf_token_issued", "0");
+        auto request = make_request(http_method::GET(), "/");
+        request.session = &session;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_NE(response.cookies.back().value, "expired-token");
+        filter.token_max_age = seconds{3600};
+    }
+    {
+        session.set("_csrf_token", "kept-token");
+        session.set("_csrf_token_issued", "");
+        auto request = make_request(http_method::GET(), "/");
+        request.session = &session;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.cookies.back().value, "kept-token");
+    }
+}
+
+TEST(CsrfExtra, DoubleSubmitCookieReuseAndMismatchedLengths) {
+    {
+        csrf_filter filter;
+        auto request = make_request(http_method::GET(), "/");
+        request.cookies["XSRF-TOKEN"] = "existing-token";
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        ASSERT_EQ(response.cookies.size(), 1u);
+        EXPECT_EQ(response.cookies.back().value, "existing-token");
+        EXPECT_EQ(response.cookies.back().path, "/");
+    }
+    {
+        csrf_filter filter;
+        http_session session;
+        session.id = "s";
+        const string valid = filter.rotate_token(session);
+        auto request = make_request(http_method::POST(), "/x");
+        request.session = &session;
+        request.set_header("X-CSRF-Token", valid + "x");
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        request.set_header("X-CSRF-Token", valid.substr(0, valid.size() - 1));
+        http_response short_response;
+        EXPECT_FALSE(filter.pre_filter(request, short_response));
+    }
+}
+
+TEST(CsrfExtra, SameOriginRefererValidation) {
+    csrf_filter filter;
+    filter.enforce_same_origin = true;
+    http_session session;
+    session.id = "session-referer";
+    const string token = filter.rotate_token(session);
+
+    {
+        auto request = make_request(http_method::POST(), "/account");
+        request.session = &session;
+        request.set_header("Host", "example.com");
+        request.set_header("Referer", "http://example.com/page");
+        request.set_header("X-CSRF-Token", token);
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/account");
+        request.session = &session;
+        request.set_header("Host", "example.com");
+        request.set_header("Referer", "http://example.com");
+        request.set_header("X-CSRF-Token", token);
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/account");
+        request.session = &session;
+        request.set_header("Host", "example.com");
+        request.set_header("Referer", "example.com/page");
+        request.set_header("X-CSRF-Token", token);
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 403u);
+    }
+    {
+        auto request = make_request(http_method::POST(), "/account");
+        request.session = &session;
+        request.set_header("Host", "example.com");
+        request.set_header("X-CSRF-Token", token);
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+    {
+        auto request = make_request(http_method::POST(), "/account");
+        request.session = &session;
+        request.secure_transport = true;
+        request.set_header("Host", "example.com");
+        request.set_header("Origin", "https://example.com");
+        request.set_header("Referer", "https://evil.example/page");
+        request.set_header("X-CSRF-Token", token);
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
+}

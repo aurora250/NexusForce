@@ -1,6 +1,42 @@
+#include <NeForce/core/file/file.hpp>
+#include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/cmdline.hpp>
+#include <NeForce/core/system/environment.hpp>
+#include <NeForce/core/system/process.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+
+namespace {
+    struct temporary_config_file {
+        string path_;
+        static int next_id() {
+            static int id = 0;
+            return ++id;
+        }
+
+        temporary_config_file(const string& extension, const string& content) {
+            path_ = environment::temp_directory() + "/neforce_cmdline_cfg_" +
+                    to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                    to_string(static_cast<int64_t>(next_id())) + extension;
+            file output(path(path_), false, file_access::write, file_shared::share_read_write,
+                        file_creation::create_force);
+            if (output.is_opened()) {
+                output.write(content);
+                output.flush();
+                output.close();
+            }
+        }
+
+        ~temporary_config_file() {
+            if (!path_.empty()) {
+                filesystem::remove(path(path_));
+            }
+        }
+    };
+} // namespace
+
 
 class CmdlineTest : public ::testing::Test {
 protected:
@@ -744,3 +780,174 @@ TEST_F(CmdlineTest, RegexValidatorFails) {
     cmdline_.add_regex_validator("email", "^[a-z]+@[a-z]+\\.[a-z]+$");
     EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--email=invalid"}), cmdline_exception);
 }
+
+TEST_F(CmdlineTest, AddOption_EmptyLongNameFallsBackToShortName) {
+    cmdline_.add_option("", 'x', "Short only fallback");
+    cmdline_.parse(vector<string>{"program", "-x"});
+    EXPECT_TRUE(cmdline_.has("x"));
+    EXPECT_EQ(cmdline_.count("x"), 1u);
+    EXPECT_EQ(cmdline_.get("x"), "1");
+}
+
+TEST_F(CmdlineTest, PrintHelp_LongNamePaddingAndFlags) {
+    cmdline_.add_option("this_is_a_very_long_option_name_over_thirty_characters", 0, "Long option description", true,
+                        true, "default-long");
+    cmdline_.add_option("short", 's', "Short description", false, true);
+    EXPECT_NO_THROW(cmdline_.print_help());
+}
+
+TEST_F(CmdlineTest, AddDependency_WarningAndIgnoreBehaviors) {
+    cmdline_.add_option("alpha", 0, "Alpha");
+    cmdline_.add_option("beta", 0, "Beta");
+    cmdline_.add_dependency("alpha", "beta");
+    cmdline_.set_conflict_behavior(cmdline::conflict_behavior::warning);
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--alpha"}));
+    EXPECT_TRUE(cmdline_.has("alpha"));
+    EXPECT_FALSE(cmdline_.has("beta"));
+
+    cmdline_.set_conflict_behavior(cmdline::conflict_behavior::ignore);
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--alpha"}));
+}
+
+TEST_F(CmdlineTest, ValidatorsRejectUnknownOptions) {
+    EXPECT_THROW(cmdline_.add_range_validator("missing", 0, 10), cmdline_exception);
+    EXPECT_THROW(cmdline_.add_regex_validator("missing", "[a-z]+"), cmdline_exception);
+}
+
+TEST_F(CmdlineTest, RangeValidatorHandlesOtherOptionsAndInvalidValues) {
+    cmdline_.add_option("count", 0, "Count", true);
+    cmdline_.add_option("name", 0, "Name", true);
+    cmdline_.add_range_validator("count", 1, 10);
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--name=ignored"}));
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--count=abc"}), cmdline_exception);
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--count=11"}), cmdline_exception);
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--count=10"}));
+    EXPECT_EQ(cmdline_.get("count"), "10");
+}
+
+TEST_F(CmdlineTest, RegexValidatorHandlesOtherOptionsAndInvalidValues) {
+    cmdline_.add_option("email", 0, "Email", true);
+    cmdline_.add_option("name", 0, "Name", true);
+    cmdline_.add_regex_validator("email", "[a-z]+");
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--name=123"}));
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--email=123"}), cmdline_exception);
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--email=abc"}));
+    EXPECT_EQ(cmdline_.get("email"), "abc");
+}
+
+TEST_F(CmdlineTest, LoadConfigIniSectionsAndGlobalSection) {
+    temporary_config_file config(".ini", "global_key = gv\n[sec]\nkey = value\nnum = 42\n");
+    cmdline_.add_option("key", 0, "Key", true);
+    cmdline_.add_option("num", 0, "Number", true);
+    cmdline_.add_option("global_key", 0, "Global", true);
+    cmdline_.add_option("absent", 0, "Absent", true);
+    cmdline_.load_config(config.path_, "sec");
+    EXPECT_EQ(cmdline_.get("key"), "value");
+    EXPECT_EQ(cmdline_.get("num"), "42");
+    EXPECT_FALSE(cmdline_.has("global_key"));
+    EXPECT_FALSE(cmdline_.has("absent"));
+
+    cmdline global_only;
+    global_only.add_option("global_key", 0, "Global", true);
+    global_only.add_option("key", 0, "Key", true);
+    global_only.load_config(config.path_, "");
+    EXPECT_EQ(global_only.get("global_key"), "gv");
+    EXPECT_FALSE(global_only.has("key"));
+
+    cmdline missing_section;
+    missing_section.add_option("key", 0, "Key", true);
+    missing_section.load_config(config.path_, "no_such_section");
+    EXPECT_FALSE(missing_section.has("key"));
+}
+
+TEST_F(CmdlineTest, LoadConfigJsonSupportsSectionsAndQuotedStrings) {
+    temporary_config_file config(".json", "{\"key\":\"text\",\"num\":42,\"nested\":{\"inner\":\"deep\"},"
+                                          "\"flag\":true}");
+    cmdline root;
+    root.add_option("key", 0, "Key", true);
+    root.add_option("num", 0, "Num", true);
+    root.add_option("flag", 0, "Flag", true);
+    root.load_config(config.path_, "");
+    EXPECT_EQ(root.get("key"), "text");
+    EXPECT_EQ(root.get("num"), "42");
+    EXPECT_EQ(root.get("flag"), "true");
+
+    cmdline nested;
+    nested.add_option("inner", 0, "Inner", true);
+    nested.load_config(config.path_, "nested");
+    EXPECT_EQ(nested.get("inner"), "deep");
+
+    cmdline precedence;
+    precedence.add_option("key", 0, "Key", true);
+    precedence.parse(vector<string>{"program", "--key=cli"});
+    precedence.load_config(config.path_, "");
+    EXPECT_EQ(precedence.get("key"), "cli");
+}
+
+TEST_F(CmdlineTest, LoadConfigTomlSupportsSectionsAndRoot) {
+    temporary_config_file config(".toml", "key = \"text\"\nnum = 42\n[sec]\ninner = \"deep\"\n");
+    cmdline root;
+    root.add_option("key", 0, "Key", true);
+    root.add_option("num", 0, "Num", true);
+    root.load_config(config.path_, "");
+    EXPECT_EQ(root.get("key"), "text");
+    EXPECT_EQ(root.get("num"), "42");
+
+    cmdline section;
+    section.add_option("inner", 0, "Inner", true);
+    section.load_config(config.path_, "sec");
+    EXPECT_EQ(section.get("inner"), "deep");
+
+    cmdline missing_section;
+    missing_section.add_option("key", 0, "Key", true);
+    missing_section.load_config(config.path_, "missing");
+    EXPECT_EQ(missing_section.get("key"), "text");
+}
+
+TEST_F(CmdlineTest, LoadConfigYamlSupportsYamlAndYmlExtensions) {
+    temporary_config_file yaml_config(".yaml", "key: text\nnum: 42\nsec:\n  inner: deep\n");
+    temporary_config_file yml_config(".yml", "key: plain\n");
+    cmdline root;
+    root.add_option("key", 0, "Key", true);
+    root.add_option("num", 0, "Num", true);
+    root.load_config(yaml_config.path_, "");
+    EXPECT_EQ(root.get("key"), "text");
+    EXPECT_EQ(root.get("num"), "42");
+
+    cmdline section;
+    section.add_option("inner", 0, "Inner", true);
+    section.load_config(yaml_config.path_, "sec");
+    EXPECT_EQ(section.get("inner"), "deep");
+
+    cmdline yml;
+    yml.add_option("key", 0, "Key", true);
+    yml.load_config(yml_config.path_, "");
+    EXPECT_EQ(yml.get("key"), "plain");
+}
+
+TEST_F(CmdlineTest, LoadConfigEnvLoadsVariables) {
+    temporary_config_file config(".env", "FIRST=alpha\nSECOND=beta\n");
+    cmdline_.add_option("FIRST", 0, "First", true);
+    cmdline_.add_option("SECOND", 0, "Second", true);
+    cmdline_.load_config(config.path_, "");
+    EXPECT_EQ(cmdline_.get("FIRST"), "alpha");
+    EXPECT_EQ(cmdline_.get("SECOND"), "beta");
+}
+
+TEST_F(CmdlineTest, LoadConfigRejectsMissingAndUnsupportedFiles) {
+    temporary_config_file config(".txt", "key=value\n");
+    EXPECT_THROW(cmdline_.load_config(config.path_, ""), cmdline_exception);
+    EXPECT_THROW(cmdline_.load_config(environment::temp_directory() + "/neforce_missing_cmdline_config_xyz.toml", ""),
+                 cmdline_exception);
+}
+
+#ifdef NEFORCE_PLATFORM_LINUX
+TEST_F(CmdlineTest, ParseOsArgsReadsCurrentProcessCommandLine) {
+    cmdline parsed;
+    try {
+        parsed.parse_os_args();
+    } catch (const cmdline_exception&) {
+    }
+    EXPECT_FALSE(parsed.program_name().empty());
+}
+#endif

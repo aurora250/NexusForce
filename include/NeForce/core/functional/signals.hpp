@@ -394,8 +394,9 @@ private:
      */
     template <typename Self, typename MemFn>
     auto bind(Self self, MemFn memfn, nshot_t n) {
-        return [self = _NEFORCE move(self), memfn, n = static_cast<size_t>(n)](Types... args) mutable {
-            if (n == 0) {
+        auto remaining = make_shared<size_t>(static_cast<size_t>(n));
+        return [self = _NEFORCE move(self), memfn, remaining](Types... args) {
+            if (*remaining == 0) {
                 return callback_result::erase;
             }
             auto ptr = signal::lock_if_weak(self);
@@ -403,8 +404,8 @@ private:
                 return callback_result::erase;
             }
             ((*ptr).*memfn)(_NEFORCE forward<Types>(args)...);
-            --n;
-            if (n == 0) {
+            --(*remaining);
+            if (*remaining == 0) {
                 return callback_result::erase;
             }
             return callback_result::keep;

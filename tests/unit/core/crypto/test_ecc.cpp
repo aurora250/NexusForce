@@ -180,3 +180,95 @@ TEST(EcdsaTest, DigestShapes) {
         }
     }
 }
+
+TEST(EcdsaTest, DefaultPublicKeyAndMalformedPointsAreRejected) {
+    const ec_public_key empty;
+    EXPECT_FALSE(empty.is_valid());
+    EXPECT_EQ(empty.curve(), ec_curve::secp256r1);
+    EXPECT_TRUE(empty.encode().empty());
+    const ecdsa_signature signature{bigint(1), bigint(1)};
+    EXPECT_FALSE(empty.verify(const_byte_view(), signature));
+
+    const ec_private_key key = ec_private_key::generate(ec_curve::secp256r1);
+    const byte_vector valid = key.public_key().encode();
+    byte_vector wrong_prefix = valid;
+    wrong_prefix[0] = 0x05;
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, wrong_prefix.view()).has_value());
+    EXPECT_FALSE(
+            ec_public_key::parse(ec_curve::secp256r1, const_byte_view(valid.data(), valid.size() - 1)).has_value());
+    byte_vector all_ff(valid.size(), 0xFF);
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, all_ff.view()).has_value());
+    byte_vector zeros(valid.size(), 0);
+    zeros[0] = 0x04;
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, zeros.view()).has_value());
+
+    byte_vector compressed(33, 0xFF);
+    compressed[0] = 0x02;
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, compressed.view()).has_value());
+    const byte_vector wrong_curve_point = key.public_key().encode();
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp384r1, wrong_curve_point.view()).has_value());
+    const byte_vector truncated_point(10, 0);
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, truncated_point.view()).has_value());
+}
+
+TEST(EcdsaTest, ParsesAndRejectsPrivateKeyShapes) {
+    EXPECT_FALSE(ec_private_key::parse(const_byte_view()).has_value());
+    EXPECT_FALSE(ec_private_key::parse(const_byte_view(), ec_curve::secp256r1).has_value());
+    const byte_vector garbage = {0x01, 0x02, 0x03};
+    EXPECT_FALSE(ec_private_key::parse(garbage.view()).has_value());
+    EXPECT_FALSE(ec_private_key::parse(garbage.view(), ec_curve::secp256r1).has_value());
+
+    const byte_vector zero_scalar(32, 0x00);
+    const byte_vector max_scalar(32, 0xFF);
+    auto sec1 = [](const int version, const byte_vector& scalar) {
+        der_writer writer;
+        writer.begin_sequence();
+        writer.write_integer(bigint(version));
+        writer.write_octet_string(const_byte_view(scalar.data(), scalar.size()));
+        writer.end_sequence();
+        return writer.finish();
+    };
+    const byte_vector zero_der = sec1(1, zero_scalar);
+    const byte_vector max_der = sec1(1, max_scalar);
+    const byte_vector bad_version = sec1(2, zero_scalar);
+    const byte_vector good_scalar(32, 0);
+    byte_vector one_scalar(32, 0);
+    one_scalar[31] = 1;
+    const byte_vector one_der = sec1(1, one_scalar);
+    EXPECT_FALSE(ec_private_key::parse(zero_der.view(), ec_curve::secp256r1).has_value());
+    EXPECT_FALSE(ec_private_key::parse(max_der.view(), ec_curve::secp256r1).has_value());
+    EXPECT_FALSE(ec_private_key::parse(bad_version.view(), ec_curve::secp256r1).has_value());
+    EXPECT_FALSE(ec_private_key::parse(one_der.view()).has_value());
+    const optional<ec_private_key> parsed = ec_private_key::parse(one_der.view(), ec_curve::secp256r1);
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_TRUE(parsed->is_valid());
+    EXPECT_EQ(parsed->curve(), ec_curve::secp256r1);
+
+    ec_private_key copied(*parsed);
+    ec_private_key assigned;
+    assigned = copied;
+    ec_private_key moved(move(copied));
+    ec_private_key move_assigned;
+    move_assigned = move(moved);
+    EXPECT_TRUE(assigned.is_valid());
+    EXPECT_TRUE(move_assigned.is_valid());
+    EXPECT_EQ(move_assigned.public_key().encode(), parsed->public_key().encode());
+    (void) good_scalar;
+}
+
+TEST(EcdsaTest, RejectsCurveMismatchAndOversizedDigests) {
+    const ec_private_key p256 = ec_private_key::generate(ec_curve::secp256r1);
+    const ec_private_key p384 = ec_private_key::generate(ec_curve::secp384r1);
+    EXPECT_THROW(static_cast<void>(p256.exchange(p384.public_key())), value_exception);
+    EXPECT_THROW(static_cast<void>(p384.exchange(p256.public_key())), value_exception);
+
+    const ec_private_key p521 = ec_private_key::generate(ec_curve::secp521r1);
+    const byte_vector long_digest(80, 0xA5);
+    for (const ec_curve curve: {ec_curve::secp256r1, ec_curve::secp384r1, ec_curve::secp521r1}) {
+        const ec_private_key key = ec_private_key::generate(curve);
+        const ecdsa_signature signature = key.sign(long_digest.view());
+        EXPECT_TRUE(key.public_key().verify(long_digest.view(), signature));
+    }
+    const ecdsa_signature signature = p521.sign(const_byte_view());
+    EXPECT_TRUE(p521.public_key().verify(const_byte_view(), signature));
+}

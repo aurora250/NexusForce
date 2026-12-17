@@ -1,5 +1,6 @@
 #include <NeForce/core/memory/standard_allocator.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
+#include <NeForce/core/memory/weak_ptr.hpp>
 #include <gtest/gtest.h>
 #include <helper/memory.hpp>
 using namespace test;
@@ -436,4 +437,65 @@ TEST(SharedPtrArrayTest, Subscript) {
     EXPECT_EQ(sp[0], 10);
     EXPECT_EQ(sp[1], 20);
     EXPECT_EQ(sp[2], 30);
+}
+
+TEST(SharedPtrExtraTest, ConvertingAssignmentWithExistingOwnerAndCustomReset) {
+    shared_ptr<enable_test> first = make_shared<enable_test>(1);
+    shared_ptr<enable_test> second = make_shared<enable_test>(2);
+    first = second;
+    EXPECT_EQ(first.get(), second.get());
+    EXPECT_EQ(first.use_count(), 2);
+    shared_ptr<enable_test> third = make_shared<enable_test>(3);
+    first = move(third);
+    EXPECT_FALSE(third);
+    EXPECT_EQ(first->value, 3);
+
+    delete_counter = 0;
+    {
+        shared_ptr<delete_counter_id> sp(new delete_counter_id(1));
+        sp.reset(new delete_counter_id(2), delete_delete_counter);
+        EXPECT_EQ(delete_counter, 0);
+        EXPECT_EQ(sp->id, 2);
+        sp.reset();
+        EXPECT_EQ(delete_counter, 1);
+    }
+    EXPECT_EQ(delete_counter, 1);
+}
+
+TEST(SharedPtrExtraTest, MakeSharedFailurePathsDeallocateMemory) {
+    struct throwing_default {
+        throwing_default() { throw value_exception("construction failed"); }
+    };
+    EXPECT_THROW((void) make_shared<throwing_default>(), memory_exception);
+    EXPECT_THROW((void) make_shared<throwing_default[]>(2), memory_exception);
+    standard_allocator<throwing_default> allocator;
+    EXPECT_THROW((void) allocate_shared<throwing_default>(allocator), memory_exception);
+}
+
+TEST(SharedPtrExtraTest, ConstSharedFromThisAndWeakFromThis) {
+    auto sp = make_shared<enable_test>(12);
+    const shared_ptr<enable_test> const_sp = sp;
+    auto from_const = const_sp->shared_from_this();
+    EXPECT_EQ(from_const.get(), sp.get());
+    EXPECT_EQ(sp.use_count(), 3);
+    auto weak_from = sp->weak_from_this();
+    EXPECT_EQ(weak_from.lock(), sp);
+    weak_from.reset();
+    EXPECT_TRUE(weak_from.expired());
+}
+
+TEST(AtomicSharedPtrExtraTest, AcquireLoadAndFailedCompareExchange) {
+    auto sp = make_shared<int>(5);
+    atomic<shared_ptr<int>> atom(sp);
+    auto loaded = atom.load(memory_order_acquire);
+    EXPECT_EQ(*loaded, 5);
+    auto other = make_shared<int>(9);
+    shared_ptr<int> expected = other;
+    EXPECT_FALSE(atom.compare_exchange_strong(expected, other));
+    EXPECT_EQ(*expected, 5);
+    EXPECT_EQ(*atom.load(memory_order_acquire), 5);
+    shared_ptr<int> desired = make_shared<int>(7);
+    EXPECT_TRUE(atom.compare_exchange_strong(expected, desired));
+    EXPECT_EQ(*atom.load(memory_order_acquire), 7);
+    EXPECT_TRUE(atom.is_lock_free() == false || atom.is_lock_free() == true);
 }

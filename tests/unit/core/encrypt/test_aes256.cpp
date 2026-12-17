@@ -895,3 +895,99 @@ TEST_F(AES256Test, GcmContextRejectsInvalidParameters) {
     const AES256_gcm_context context(key.view(), iv.view());
     EXPECT_EQ(context.max_invocations(), AES256_gcm_context::default_max_invocations());
 }
+
+TEST_F(AES256Test, RejectsInvalidBlockCipherParameters) {
+    const byte_vector data(16, 0xAA);
+    const byte_vector short_key(16, 0x01);
+    const byte_vector bad_data(15, 0xAA);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_ecb(data.view(), short_key.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb(data.view(), short_key.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_ecb(bad_data.view(), key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb(bad_data.view(), key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_cbc(data.view(), short_key.view(), iv_16.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc(data.view(), short_key.view(), iv_16.view())), value_exception);
+    const byte_vector bad_iv(15, 0x02);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_cbc(data.view(), key_32.view(), bad_iv.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc(data.view(), key_32.view(), bad_iv.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_cbc(bad_data.view(), key_32.view(), iv_16.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc(bad_data.view(), key_32.view(), iv_16.view())), value_exception);
+    EXPECT_THROW(AES256::decrypt_ecb_hex("00", string_view("00")), value_exception);
+}
+
+TEST_F(AES256Test, RejectsInvalidPkcs7Padding) {
+    const byte_vector block_zero(16, 0x00);
+    const byte_vector block_too_large(16, 0x11);
+    const byte_vector block_mismatch = [] {
+        byte_vector block(16, 0x02);
+        block[14] = 0x01;
+        return block;
+    }();
+    const byte_vector block_mismatch2 = [] {
+        byte_vector block(16, 0x03);
+        block[13] = 0x02;
+        return block;
+    }();
+    const byte_vector cipher_zero = AES256::encrypt_ecb(block_zero.view(), key_32.view());
+    const byte_vector cipher_large = AES256::encrypt_ecb(block_too_large.view(), key_32.view());
+    const byte_vector cipher_mismatch = AES256::encrypt_ecb(block_mismatch.view(), key_32.view());
+    const byte_vector cipher_mismatch2 = AES256::encrypt_ecb(block_mismatch2.view(), key_32.view());
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb_pkcs7(cipher_zero.view(), key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb_pkcs7(cipher_large.view(), key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb_pkcs7(cipher_mismatch.view(), key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb_pkcs7(cipher_mismatch2.view(), key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc_pkcs7(cipher_zero.view(), key_32.view(), iv_16.view())),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc_pkcs7(cipher_large.view(), key_32.view(), iv_16.view())),
+                 value_exception);
+    EXPECT_TRUE(AES256::decrypt_ecb_pkcs7(const_byte_view{}, key_32.view()).empty());
+    EXPECT_TRUE(AES256::decrypt_cbc_pkcs7(const_byte_view{}, key_32.view(), iv_16.view()).empty());
+}
+
+TEST_F(AES256Test, RejectsInvalidGcmParametersAndContextLifecycle) {
+    const byte_vector data(4, 0x55);
+    const byte_vector short_key(16, 0x01);
+    const byte_vector empty_iv;
+    byte_t tag[16]{};
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_gcm(data.view(), short_key.view(), iv_12.view(), const_byte_view(),
+                                                       tag, sizeof(tag))),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_gcm(data.view(), key_32.view(), empty_iv.view(), const_byte_view(),
+                                                       tag, sizeof(tag))),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::encrypt_gcm(data.view(), key_32.view(), iv_12.view(), const_byte_view(),
+                                                       nullptr, sizeof(tag))),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(
+                         AES256::encrypt_gcm(data.view(), key_32.view(), iv_12.view(), const_byte_view(), tag, 11)),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(
+                         AES256::encrypt_gcm(data.view(), key_32.view(), iv_12.view(), const_byte_view(), tag, 17)),
+                 value_exception);
+    const byte_vector tag_bytes(16, 0x00);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_gcm(data.view(), short_key.view(), iv_12.view(), const_byte_view(),
+                                                       tag_bytes.view(), 16)),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_gcm(data.view(), key_32.view(), empty_iv.view(), const_byte_view(),
+                                                       tag_bytes.view(), 16)),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_gcm(data.view(), key_32.view(), iv_12.view(), const_byte_view(),
+                                                       tag_bytes.view(), 11)),
+                 value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_gcm(data.view(), key_32.view(), iv_12.view(), const_byte_view(),
+                                                       const_byte_view(tag_bytes.data(), 4), 16)),
+                 value_exception);
+
+    AES256_gcm_context original(key_32.view(), iv_12.view(), 2);
+    AES256_gcm_context moved(move(original));
+    EXPECT_THROW(static_cast<void>(original.encrypt(data.view(), const_byte_view(), tag, 16)), value_exception);
+    EXPECT_THROW(static_cast<void>(original.decrypt(data.view(), const_byte_view(), tag_bytes.view(), 16)),
+                 value_exception);
+    const byte_vector ciphertext = moved.encrypt(data.view(), const_byte_view(), tag, 16);
+    EXPECT_EQ(moved.invocations(), 1u);
+    AES256_gcm_context target(key_32.view(), iv_12.view(), 5);
+    target = move(moved);
+    EXPECT_EQ(target.invocations(), 1u);
+    EXPECT_EQ(target.max_invocations(), 2u);
+    const byte_vector plaintext = target.decrypt(ciphertext.view(), const_byte_view(), const_byte_view(tag, 16), 16);
+    EXPECT_EQ(to_hex(plaintext), to_hex(data));
+}

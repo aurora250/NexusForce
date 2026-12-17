@@ -334,3 +334,123 @@ TEST_F(SmtpQueueTest, LegacySpoolFileStillLoads) {
     ASSERT_TRUE(loaded.has_value());
     EXPECT_EQ(loaded->message.from, "alice@example.com");
 }
+
+TEST_F(SmtpQueueTest, CraftedSpoolFilesReportSpecificDamageReasons) {
+    smtp_queue queue(queue_config());
+    struct damaged_case {
+        string name;
+        string content;
+        string expected;
+    };
+    const string magic = "NEFORCE-SMTP-SPOOL 1\n";
+    const string valid_tail = "attempts=0\ncreated=1700000000\nnext_retry=1700000000\nfrom=alice@example.com\n"
+                              "body_length=0\n\n";
+    vector<damaged_case> cases;
+    cases.push_back({"badmagic", "WRONG MAGIC\nid=x\n\n", "unknown spool format"});
+    cases.push_back({"malformed", magic + "malformedline\n\n", "malformed header line"});
+    cases.push_back({"escape", magic + "id=bad%ZZ\n\n", "invalid escape sequence in header"});
+    cases.push_back({"attempts", magic + "id=attempts\nattempts=abc\n\n", "invalid attempts field"});
+    cases.push_back({"attempts_overflow", magic + "id=attempts_overflow\nattempts=999999999999999999999999x\n\n",
+                     "invalid attempts field"});
+    cases.push_back({"created", magic + "id=created\ncreated=abc\n\n", "invalid created field"});
+    cases.push_back({"nextretry", magic + "id=nextretry\nnext_retry=abc\n\n", "invalid next_retry field"});
+    cases.push_back({"bounce_status_number", magic + "id=bounce_status_number\nbounce_status=abc\n\n",
+                     "invalid bounce_status field"});
+    cases.push_back({"bounce_status_tail", magic + "id=bounce_status_tail\nbounce_status=1x\n\n",
+                     "invalid bounce_status field"});
+    cases.push_back(
+            {"bounce_created", magic + "id=bounce_created\nbounce_created=abc\n\n", "invalid bounce_created field"});
+    cases.push_back({"hvalue", magic + "id=hvalue\nh_value=orphan\n\n", "extra header value without name"});
+    cases.push_back({"hname", magic + "id=hname\nh_name=orphan\n\n", "extra header name without value"});
+    cases.push_back({"required", magic + "id=required\nfrom=a@b\n\n", "missing required spool field"});
+    cases.push_back({"bodylength", magic + "id=bodylength\nfrom=a@b\nbody_length=10\n\n", "body length mismatch"});
+    cases.push_back(
+            {"badbodylength", magic + "id=badbodylength\nfrom=a@b\nbody_length=abc\n\n", "invalid body_length field"});
+    cases.push_back({"rawlength", magic + "id=rawlength\nfrom=a@b\nraw_length=abc\nbody_length=0\n\n",
+                     "invalid raw_length field"});
+    for (const auto& item: cases) {
+        const path file = directory_ / (item.name + ".msg").view();
+        ASSERT_TRUE(filesystem::create_and_write(file, item.content));
+        vector<smtp_queue::damage> damaged;
+        const auto entries = queue.list(&damaged);
+        EXPECT_TRUE(entries.empty());
+        ASSERT_EQ(damaged.size(), static_cast<size_t>(1));
+        EXPECT_NE(damaged[0].reason.find(item.expected), string::npos);
+        EXPECT_NE(damaged[0].file.find(item.name), string::npos);
+        ignore = filesystem::remove(file);
+    }
+    const path mismatch = directory_ / "mismatch.msg";
+    ASSERT_TRUE(filesystem::create_and_write(mismatch, magic + "id=other\n" + valid_tail));
+    vector<smtp_queue::damage> mismatch_damage;
+    EXPECT_TRUE(queue.list(&mismatch_damage).empty());
+    ASSERT_EQ(mismatch_damage.size(), static_cast<size_t>(1));
+    EXPECT_NE(mismatch_damage[0].reason.find("entry id does not match file name"), string::npos);
+    ignore = filesystem::remove(mismatch);
+}
+
+TEST_F(SmtpQueueTest, InvalidIdsAndDirectoryConfigurationErrors) {
+    smtp_queue queue(queue_config());
+    const auto now = system_clock::now();
+    EXPECT_THROW(static_cast<void>(queue.enqueue(make_test_message(), "", "bad:id")), value_exception);
+    EXPECT_THROW(static_cast<void>(queue.enqueue(make_test_message(), "", "bad id")), value_exception);
+    EXPECT_THROW(static_cast<void>(queue.enqueue(make_test_message(), "", string(129, 'a'))), value_exception);
+    EXPECT_THROW(queue.remove("bad:id"), value_exception);
+    EXPECT_THROW(queue.mark_attempt("bad:id", "error", now), value_exception);
+    EXPECT_THROW(static_cast<void>(queue.claim("bad:id", seconds(10), now)), value_exception);
+    EXPECT_THROW(queue.release("bad:id"), value_exception);
+    smtp_queue::entry invalid;
+    invalid.id = "bad/id";
+    EXPECT_THROW(queue.update(invalid), value_exception);
+
+    smtp_queue::config empty;
+    EXPECT_THROW(smtp_queue{empty}, value_exception);
+
+    const path blocker = directory_ / "blocker";
+    ASSERT_TRUE(filesystem::create_and_write(blocker, "not a directory"));
+    smtp_queue::config nested = queue_config();
+    nested.directory = blocker / "sub";
+    EXPECT_THROW(queue.set_config(nested), file_exception);
+
+    smtp_queue::config not_directory = queue_config();
+    not_directory.directory = blocker;
+    EXPECT_THROW(queue.set_config(not_directory), value_exception);
+}
+
+TEST_F(SmtpQueueTest, DamagedLoadAndMarkAttemptReturnFalse) {
+    smtp_queue queue(queue_config());
+    const string bad = "NEFORCE-SMTP-SPOOL 1\nmalformed\n\n";
+    ASSERT_TRUE(filesystem::create_and_write(directory_ / "badload.msg", bad));
+    ASSERT_TRUE(filesystem::create_and_write(directory_ / "badmark.msg", bad));
+    EXPECT_FALSE(queue.load("badload").has_value());
+    EXPECT_FALSE(queue.mark_attempt("badmark", "error", system_clock::now()));
+
+    const path occupied = directory_ / "occupied.msg";
+    ASSERT_TRUE(filesystem::create_directories(occupied));
+    ASSERT_TRUE(filesystem::create_and_write(occupied / "child", "x"));
+    EXPECT_THROW(static_cast<void>(queue.enqueue(make_test_message(), "", "occupied")), file_exception);
+}
+
+TEST_F(SmtpQueueTest, ListAndDueTieBreakByEntryId) {
+    smtp_queue queue(queue_config());
+    const string magic = "NEFORCE-SMTP-SPOOL 1\n";
+    const string tail = "attempts=0\ncreated=1700000000\nnext_retry=1700000000\nfrom=alice@example.com\n"
+                        "body_length=0\n\n";
+    ASSERT_TRUE(filesystem::create_and_write(directory_ / "tie-b.msg", magic + "id=tie-b\n" + tail));
+    ASSERT_TRUE(filesystem::create_and_write(directory_ / "tie-a.msg", magic + "id=tie-a\n" + tail));
+    const auto entries = queue.list();
+    ASSERT_EQ(entries.size(), static_cast<size_t>(2));
+    EXPECT_EQ(entries[0].id, "tie-a");
+    EXPECT_EQ(entries[1].id, "tie-b");
+
+    ignore = filesystem::remove(directory_ / "tie-a.msg");
+    ignore = filesystem::remove(directory_ / "tie-b.msg");
+    queue.enqueue(make_test_message(), "", "due-b");
+    queue.enqueue(make_test_message(), "", "due-a");
+    const auto now = system_clock::now();
+    EXPECT_TRUE(queue.mark_attempt("due-a", "first", now));
+    EXPECT_TRUE(queue.mark_attempt("due-b", "second", now));
+    const auto due = queue.due(now, 0);
+    ASSERT_EQ(due.size(), static_cast<size_t>(2));
+    EXPECT_EQ(due[0].id, "due-a");
+    EXPECT_EQ(due[1].id, "due-b");
+}

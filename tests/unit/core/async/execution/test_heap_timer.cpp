@@ -94,3 +94,43 @@ TEST(HeapTimer, SameDeadlineKeepsInsertionOrder) {
     EXPECT_EQ(out[1].payload, 2u);
     EXPECT_EQ(out[2].payload, 3u);
 }
+
+TEST(HeapTimer, DrainRejectsNullOutputAndZeroLimit) {
+    heap_timer timers;
+    const auto now = steady_clock::now();
+    timers.insert(now + 10_ms, 1);
+    heap_timer::expired_entry out[2];
+    EXPECT_EQ(timers.drain_expired(now + 100_ms, nullptr, 8), 0u);
+    EXPECT_EQ(timers.drain_expired(now + 100_ms, out, 0), 0u);
+    EXPECT_EQ(timers.size(), 1u);
+    EXPECT_FALSE(timers.cancel(99999));
+}
+
+TEST(HeapTimer, CancelCompactsLargeCancelledBacklog) {
+    heap_timer timers;
+    const auto now = steady_clock::now();
+    vector<heap_timer::token> tokens;
+    tokens.reserve(100);
+    for (int i = 0; i < 100; ++i) {
+        tokens.push_back(timers.insert(now + milliseconds(i + 1), static_cast<uintptr_t>(i)));
+    }
+    EXPECT_FALSE(timers.cancel(heap_timer::token{0}));
+    for (int i = 15; i < 100; ++i) {
+        EXPECT_TRUE(timers.cancel(tokens[static_cast<size_t>(i)]));
+    }
+    EXPECT_EQ(timers.size(), 15u);
+    EXPECT_TRUE(timers.contains(tokens[0]));
+    EXPECT_FALSE(timers.contains(tokens[15]));
+    steady_clock::time_point next;
+    ASSERT_TRUE(timers.next_deadline(next));
+    EXPECT_EQ(next, now + 1_ms);
+
+    heap_timer::expired_entry out[32];
+    ASSERT_EQ(timers.drain_expired(now + 50_ms, out, 32), 15u);
+    for (int i = 0; i < 15; ++i) {
+        EXPECT_EQ(out[i].payload, static_cast<uintptr_t>(i));
+    }
+    EXPECT_TRUE(timers.empty());
+    EXPECT_FALSE(timers.next_deadline(next));
+    EXPECT_EQ(timers.next_deadline_ns(), 0);
+}

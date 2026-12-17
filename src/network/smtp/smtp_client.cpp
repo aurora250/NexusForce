@@ -143,8 +143,11 @@ namespace {
 
 
 smtp_response smtp_client::send_command(const string& cmd) {
-    write_all(cmd.view());
-    write_all("\r\n");
+    string line;
+    line.reserve(cmd.size() + 2);
+    line += cmd;
+    line += "\r\n";
+    write_all(line.view());
     return read_tracked();
 }
 
@@ -690,8 +693,16 @@ void smtp_client::send_bdat_content(const smtp_message& envelope, const string& 
     while (offset < content.size()) {
         const size_t length = min(chunk_size, content.size() - offset);
         const bool last = offset + length >= content.size();
-        write_all(("BDAT " + to_string(length) + (last ? " LAST" : "") + "\r\n").view());
-        write_all(content.view(offset, length));
+        string chunk;
+        chunk.reserve(32 + length);
+        chunk += "BDAT ";
+        chunk += to_string(length);
+        if (last) {
+            chunk += " LAST";
+        }
+        chunk += "\r\n";
+        chunk += content.view(offset, length);
+        write_all(chunk.view());
         read_expect(250, "BDAT");
         offset += length;
     }

@@ -332,22 +332,23 @@ private:
         const size_t n = _NEFORCE distance(first, last);
 
         if (static_cast<size_t>(pair_.value - finish_) >= n) {
-            const size_t elems_after = end() - position;
-            iterator old_finish = end();
+            pointer pos = position.base();
+            const auto elems_after = static_cast<size_t>(finish_ - pos);
+            pointer old_finish = finish_;
 
             if (elems_after > n) {
-                _NEFORCE uninitialized_copy(finish_ - n, finish_, finish_);
+                _NEFORCE uninitialized_copy(old_finish - n, old_finish, old_finish);
                 finish_ += n;
-                _NEFORCE copy_backward(position, old_finish - n, old_finish);
-                _NEFORCE copy(first, last, position);
+                _NEFORCE copy_backward(pos, old_finish - n, old_finish);
+                _NEFORCE copy(first, last, pos);
             } else {
                 Iterator mid = first;
                 _NEFORCE advance(mid, elems_after);
                 _NEFORCE uninitialized_copy(mid, last, finish_);
                 finish_ += (n - elems_after);
-                _NEFORCE uninitialized_move(position, old_finish, finish_);
+                _NEFORCE uninitialized_move(pos, old_finish, finish_);
                 finish_ += elems_after;
-                _NEFORCE copy(first, mid, position);
+                _NEFORCE copy(first, mid, pos);
             }
         } else {
             const size_type old_size = size();
@@ -1392,20 +1393,21 @@ public:
         }
 
         if (static_cast<size_type>(pair_.value - finish_) >= n) {
-            const size_type elems_after = end() - position;
-            iterator old_finish = end();
+            pointer pos = position.base();
+            const auto elems_after = static_cast<size_type>(finish_ - pos);
+            pointer old_finish = finish_;
 
             if (elems_after > n) {
                 _NEFORCE uninitialized_move(old_finish - n, old_finish, old_finish);
                 finish_ += n;
-                _NEFORCE move_backward(position, old_finish - n, old_finish);
-                _NEFORCE fill_n(position, n, value);
+                _NEFORCE move_backward(pos, old_finish - n, old_finish);
+                _NEFORCE fill_n(pos, n, value);
             } else {
                 _NEFORCE uninitialized_fill_n(finish_, n - elems_after, value);
                 finish_ += n - elems_after;
-                _NEFORCE uninitialized_move(position, old_finish, finish_);
+                _NEFORCE uninitialized_move(pos, old_finish, finish_);
                 finish_ += elems_after;
-                _NEFORCE fill(position, old_finish, value);
+                _NEFORCE fill(pos, old_finish, value);
             }
         } else {
             const size_type old_size = size();

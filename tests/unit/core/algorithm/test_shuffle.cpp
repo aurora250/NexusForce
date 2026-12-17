@@ -52,3 +52,14 @@ TEST(CoreShuffleTest, DefaultGeneratorPreservesMultiplicityAndGuards) {
         EXPECT_EQ(values[i + 1], expected[i]) << i;
     }
 }
+
+TEST(CoreShuffleTest, DefaultShuffleEmptyAndSingletonAreNoops) {
+    int values[] = {7};
+    shuffle(values, values);
+    shuffle(values, values + 1);
+    EXPECT_EQ(values[0], 7);
+    int single = 9;
+    auto pick = [](ptrdiff_t) { return 0; };
+    shuffle(&single, &single + 1, pick);
+    EXPECT_EQ(single, 9);
+}

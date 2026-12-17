@@ -383,3 +383,119 @@ TEST_F(FilesystemTest, ResizeFile) {
     EXPECT_EQ(filesystem::size(resized).bytes(), 8u);
     EXPECT_FALSE(filesystem::resize(test_dir_ / path("missing.txt"), 1));
 }
+
+TEST_F(FilesystemTest, CreateDirectoriesThroughBlockedOrTooLongComponent) {
+    const auto blocker = get_test_path("blocker_file.txt");
+    ASSERT_TRUE(filesystem::create_and_write(blocker, "x"));
+    EXPECT_FALSE(filesystem::create_directories(blocker / path("child")));
+    EXPECT_TRUE(filesystem::create_and_write(blocker, "y", true));
+
+    const string long_name(300, 'a');
+    EXPECT_FALSE(filesystem::create_directories(get_test_path(long_name) / path("child")));
+    EXPECT_FALSE(filesystem::create_directories(get_test_path("missing_parent") / path(long_name)));
+}
+
+TEST_F(FilesystemTest, CreateAndWriteFailurePaths) {
+    const auto directory = get_test_path("write_dir");
+    ASSERT_TRUE(filesystem::create_directories(directory));
+    EXPECT_FALSE(filesystem::create_and_write(directory, "data"));
+
+    const auto nested = get_test_path("blocked") / path("child") / path("file.txt");
+    ASSERT_TRUE(filesystem::create_and_write(get_test_path("blocked"), "file"));
+    EXPECT_FALSE(filesystem::create_and_write(nested, "data"));
+    EXPECT_FALSE(nested.exists());
+}
+
+TEST_F(FilesystemTest, CopyEdgePathsAndNestedParents) {
+    const auto src = get_test_path("copy_edge_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src, "payload"));
+    const auto directory = get_test_path("copy_dir_src");
+    ASSERT_TRUE(filesystem::create_directories(directory));
+
+    EXPECT_FALSE(filesystem::copy(directory, get_test_path("copy_dir_dst_out")));
+    EXPECT_FALSE(filesystem::copy(get_test_path("missing_src"), get_test_path("dst.txt")));
+
+    const auto nested = get_test_path("nested/a/b/copied.txt");
+    ASSERT_TRUE(filesystem::copy(src, nested, false));
+    EXPECT_TRUE(nested.exists());
+    file copied(nested);
+    EXPECT_EQ(copied.read(), "payload");
+
+    ASSERT_TRUE(filesystem::create_and_write(get_test_path("copy_blocked_file"), "x"));
+    EXPECT_FALSE(filesystem::copy(src, get_test_path("copy_blocked_file") / path("out.txt")));
+
+    const auto target_dir = get_test_path("copy_target_dir");
+    ASSERT_TRUE(filesystem::create_directories(target_dir));
+    const auto existing = target_dir / path("copy_edge_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(existing, "old"));
+    EXPECT_FALSE(filesystem::copy(src, target_dir, false));
+    EXPECT_TRUE(filesystem::copy(src, target_dir, true));
+    file replaced(existing);
+    EXPECT_EQ(replaced.read(), "payload");
+}
+
+TEST_F(FilesystemTest, MoveDirectoryAndFileExoticFailures) {
+    const auto src_dir = get_test_path("mv_exotic_dir");
+    ASSERT_TRUE(filesystem::create_directories(src_dir));
+    ASSERT_TRUE(filesystem::create_and_write(src_dir / path("a.txt"), "A"));
+    const auto dst_file = get_test_path("mv_exotic_file.txt");
+    ASSERT_TRUE(filesystem::create_and_write(dst_file, "F"));
+    EXPECT_FALSE(filesystem::move(src_dir, dst_file, true));
+    EXPECT_TRUE(src_dir.exists());
+    EXPECT_TRUE(dst_file.exists());
+
+    const auto src_file = get_test_path("mv_exotic_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src_file, "S"));
+    const auto dst_dir = get_test_path("mv_exotic_target_dir");
+    ASSERT_TRUE(filesystem::create_directories(dst_dir));
+    ASSERT_TRUE(filesystem::create_and_write(dst_dir / path("old.txt"), "O"));
+    EXPECT_FALSE(filesystem::move(src_file, dst_dir, true));
+    EXPECT_TRUE(src_file.exists());
+
+    EXPECT_TRUE(filesystem::move(src_dir, dst_dir, true));
+    EXPECT_FALSE(src_dir.exists());
+    EXPECT_FALSE((dst_dir / path("old.txt")).exists());
+    file moved_a(dst_dir / path("a.txt"));
+    EXPECT_EQ(moved_a.read(), "A");
+
+    const auto moved = get_test_path("mv_exotic_moved.txt");
+    EXPECT_TRUE(filesystem::move(src_file, moved, true));
+    EXPECT_TRUE(moved.exists());
+    EXPECT_FALSE(src_file.exists());
+}
+
+TEST_F(FilesystemTest, CopyDirectoryMergesAndHandlesExistingFiles) {
+    const auto src = get_test_path("cd_src");
+    const auto dest = get_test_path("cd_dest");
+    ASSERT_TRUE(filesystem::create_directories(src / path("nested")));
+    ASSERT_TRUE(filesystem::create_and_write(src / path("top.txt"), "top"));
+    ASSERT_TRUE(filesystem::create_and_write(src / path("nested") / path("deep.txt"), "deep"));
+    ASSERT_TRUE(filesystem::create_directories(dest));
+    ASSERT_TRUE(filesystem::create_and_write(dest / path("top.txt"), "old-top"));
+
+    EXPECT_FALSE(filesystem::copy_directory(src, dest, false));
+    EXPECT_TRUE(filesystem::copy_directory(src, dest, true));
+    file top(dest / path("top.txt"));
+    file deep(dest / path("nested") / path("deep.txt"));
+    EXPECT_EQ(top.read(), "top");
+    EXPECT_EQ(deep.read(), "deep");
+
+    const auto src_file = get_test_path("cd_not_dir.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src_file, "x"));
+    EXPECT_FALSE(filesystem::copy_directory(src_file, get_test_path("cd_out2"), true));
+}
+
+TEST_F(FilesystemTest, RemoveAllTwiceAndSpecialDirectories) {
+    const auto dir = get_test_path("rm_twice");
+    ASSERT_TRUE(filesystem::create_directories(dir / path("a/b")));
+    ASSERT_TRUE(filesystem::create_and_write(dir / path("a/b/file.txt"), "x"));
+    EXPECT_TRUE(filesystem::remove_all(dir));
+    EXPECT_FALSE(dir.exists());
+    EXPECT_FALSE(filesystem::remove_all(dir));
+
+    EXPECT_TRUE(filesystem::temp_directory().is_directory());
+    EXPECT_FALSE(filesystem::temp_directory().empty());
+    EXPECT_FALSE(filesystem::home_directory().empty());
+    EXPECT_FALSE(filesystem::app_data_directory().empty());
+    EXPECT_FALSE(filesystem::config_directory().empty());
+}

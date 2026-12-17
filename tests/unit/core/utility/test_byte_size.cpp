@@ -301,3 +301,23 @@ TEST(ByteSizeTest, FromValueUnit_NearMaxUint64) {
     byte_size bs(static_cast<uint64_t>(expected));
     EXPECT_EQ(bs.bytes(), expected);
 }
+
+TEST(ByteSizeTest, IntegerComparisonsRespectBoundaries) {
+    const byte_size four(4ULL);
+    EXPECT_TRUE(four > 3);
+    EXPECT_FALSE(four > 4);
+    EXPECT_TRUE(3 < four);
+    EXPECT_FALSE(4 < four);
+    EXPECT_TRUE(four >= 4);
+    EXPECT_FALSE(four >= 5);
+    EXPECT_TRUE(4 >= four);
+    EXPECT_FALSE(3 >= four);
+    EXPECT_TRUE(four <= 4);
+    EXPECT_FALSE(four <= 3);
+    EXPECT_TRUE(4 <= four);
+    EXPECT_FALSE(5 <= four);
+    EXPECT_TRUE(four == 4);
+    EXPECT_TRUE(4 == four);
+    EXPECT_TRUE(four != 5);
+    EXPECT_TRUE(5 != four);
+}

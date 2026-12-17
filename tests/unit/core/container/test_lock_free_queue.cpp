@@ -754,6 +754,46 @@ TEST(LockFreeQueue, TokenInvalidAfterQueueDestruction) {
     EXPECT_FALSE(pt.valid());
 }
 
+TEST(LockFreeQueue, SelfMoveAndSwapAreNoOps) {
+    lock_free_queue<int> queue;
+    ASSERT_TRUE(queue.enqueue(1));
+    ASSERT_TRUE(queue.enqueue(2));
+    auto* self = &queue;
+    queue = move(*self);
+    EXPECT_EQ(queue.size_approx(), 2u);
+    queue.swap(queue);
+    EXPECT_EQ(queue.size_approx(), 2u);
+    int value = 0;
+    EXPECT_TRUE(queue.try_dequeue(value));
+    EXPECT_EQ(value, 1);
+    EXPECT_TRUE(queue.try_dequeue(value));
+    EXPECT_EQ(value, 2);
+}
+
+TEST(LockFreeQueue, ImplicitProducerHashResizeMigrationAndMove) {
+    lock_free_queue<int> queue;
+    ASSERT_TRUE(queue.enqueue(1000));
+    vector<thread> producers;
+    for (int i = 0; i < 20; ++i) {
+        producers.emplace_back([&queue, i] { EXPECT_TRUE(queue.enqueue(i)); });
+    }
+    for (auto& producer: producers) {
+        producer.join();
+    }
+    ASSERT_TRUE(queue.enqueue(2000));
+    EXPECT_EQ(queue.size_approx(), 22u);
+
+    lock_free_queue<int> moved(_NEFORCE move(queue));
+    EXPECT_EQ(moved.size_approx(), 22u);
+    int value = 0;
+    size_t count = 0;
+    while (moved.try_dequeue(value)) {
+        ++count;
+    }
+    EXPECT_EQ(count, 22u);
+    EXPECT_TRUE(moved.empty());
+}
+
 TEST(LockFreeQueue, BulkDequeuePreservesOrderAndCount) {
     lock_free_queue<int> queue;
     constexpr int total = 100;

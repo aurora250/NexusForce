@@ -1602,3 +1602,107 @@ TEST_F(SqlBuilderTest, SelectPageOracleDoesNotUseLimit) {
     EXPECT_NE(sql.find("FETCH FIRST 10 ROWS ONLY"), string::npos);
     EXPECT_NE(sql.find("OFFSET 20 ROWS"), string::npos);
 }
+
+TEST_F(SqlBuilderTest, DropTableWithoutIfExists) {
+    builder.drop_table("legacy");
+    EXPECT_EQ(builder.build(), string("DROP TABLE legacy;"));
+}
+
+TEST_F(SqlBuilderTest, SelectWindowWithMultiplePartitionAndOrderColumns) {
+    builder.select_rank("rk", {"dept_id", "team_id"}, {"salary DESC", "id ASC"}).from("employees");
+    string sql = builder.build();
+    EXPECT_NE(sql.find("PARTITION BY dept_id, team_id ORDER BY salary DESC, id ASC"), string::npos);
+}
+
+TEST_F(SqlBuilderTest, UpdateWithMultipleWhereConditions) {
+    builder.update("users").set("name", "'x'").where_eq("id", "1").where_eq("age", "2");
+    string sql = builder.build();
+    EXPECT_NE(sql.find("WHERE id = 1 AND age = 2"), string::npos);
+}
+
+TEST_F(SqlBuilderTest, DeleteWithMultipleWhereConditions) {
+    builder.delete_from("users").where_eq("a", "1").where_eq("b", "2");
+    string sql = builder.build();
+    EXPECT_NE(sql.find("WHERE a = 1 AND b = 2"), string::npos);
+}
+
+TEST_F(SqlBuilderTest, PostgresAutoIncrementBigintAndSmallint) {
+    builder.set_dialect(sql_dialect::postgresql);
+    builder.create_table("big").column_auto_increment("id", "BIGINT");
+    EXPECT_NE(builder.build().find("BIGSERIAL"), string::npos);
+    builder.reset();
+    builder.set_dialect(sql_dialect::postgresql);
+    builder.create_table("small").column_auto_increment("id", "SMALLINT");
+    EXPECT_NE(builder.build().find("SMALLSERIAL"), string::npos);
+    builder.reset();
+    builder.set_dialect(sql_dialect::postgresql);
+    builder.create_table("custom").column_auto_increment("id", "VARCHAR(32)");
+    string sql = builder.build();
+    EXPECT_NE(sql.find("VARCHAR(32)"), string::npos);
+    EXPECT_EQ(sql.find("SERIAL"), string::npos);
+}
+
+TEST_F(SqlBuilderTest, CreateViewWithoutQueryThrows) {
+    builder.create_view("empty_view", "");
+    EXPECT_THROW(ignore = builder.build(), value_exception);
+}
+
+TEST_F(SqlBuilderTest, CompositePrimaryKeyConstraints) {
+    builder.create_table("pairs").column("a", "INTEGER").column("b", "INTEGER").table_primary_key({"a", "b"});
+    EXPECT_NE(builder.build().find("PRIMARY KEY (a, b)"), string::npos);
+    builder.reset();
+    builder.alter_table("pairs").add_primary_key({"a", "b"});
+    EXPECT_NE(builder.build().find("ADD PRIMARY KEY (a, b)"), string::npos);
+}
+
+TEST_F(SqlBuilderTest, CopyConstructorPreservesEveryPayload) {
+    builder.update("users").set("name", "'x'");
+    sql_builder update_copy{builder};
+    EXPECT_EQ(update_copy.build(), string("UPDATE users SET name = 'x';"));
+    builder.reset();
+    builder.create_view("v", "SELECT 1");
+    sql_builder view_copy{builder};
+    string view_sql = view_copy.build();
+    EXPECT_NE(view_sql.find("CREATE VIEW v"), string::npos);
+    EXPECT_NE(view_sql.find("SELECT 1"), string::npos);
+    builder.reset();
+    builder.alter_table("users").add_column("age", "INTEGER");
+    sql_builder alter_copy{builder};
+    EXPECT_EQ(alter_copy.build(), string("ALTER TABLE users ADD COLUMN age INTEGER;"));
+    builder.reset();
+    builder.create_index("idx", "users", {"name"});
+    sql_builder index_copy{builder};
+    EXPECT_EQ(index_copy.build(), string("CREATE INDEX idx ON users (name);"));
+}
+
+TEST_F(SqlBuilderTest, CopyAssignmentPreservesEveryPayload) {
+    sql_builder target;
+    builder.update("users").set("name", "'x'");
+    target = builder;
+    EXPECT_EQ(target.build(), string("UPDATE users SET name = 'x';"));
+    builder.reset();
+    builder.create_table("t").column("id", "INTEGER");
+    target = builder;
+    EXPECT_NE(target.build().find("CREATE TABLE t"), string::npos);
+    builder.reset();
+    builder.create_view("v", "SELECT 1");
+    target = builder;
+    EXPECT_NE(target.build().find("CREATE VIEW v"), string::npos);
+    builder.reset();
+    builder.alter_table("users").add_column("age", "INTEGER");
+    target = builder;
+    EXPECT_EQ(target.build(), string("ALTER TABLE users ADD COLUMN age INTEGER;"));
+    builder.reset();
+    builder.create_index("idx", "users", {"name"});
+    target = builder;
+    EXPECT_EQ(target.build(), string("CREATE INDEX idx ON users (name);"));
+}
+
+TEST_F(SqlBuilderTest, CaseExpressionsWithoutElse) {
+    vector<pair<string, string>> simple;
+    simple.emplace_back(string("'a'"), string("'A'"));
+    EXPECT_EQ(sql_builder::make_case_simple("status", move(simple)), string("CASE status WHEN 'a' THEN 'A' END"));
+    vector<pair<string, string>> searched;
+    searched.emplace_back(string("x > 1"), string("'big'"));
+    EXPECT_EQ(sql_builder::make_case_searched(move(searched)), string("CASE WHEN x > 1 THEN 'big' END"));
+}

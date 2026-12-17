@@ -89,3 +89,18 @@ TEST(CoreSparseVectorTest, RangeEraseReturnsFollowingElementAndKeepsRemainingRan
     values.emplace_unique(4, 400);
     EXPECT_EQ(values.begin()->second, 400);
 }
+
+TEST(CoreSparseVectorTest, SelfAssignmentAndSelfSwapKeepElements) {
+    sparse_type values;
+    values.emplace_unique(1, 10);
+    values.emplace_unique(2, 20);
+    const sparse_type& const_alias = values;
+    values = const_alias;
+    EXPECT_EQ(values.size(), 2u);
+    sparse_type& alias = values;
+    values = move(alias);
+    EXPECT_EQ(values.size(), 2u);
+    values.swap(values);
+    EXPECT_EQ(values.size(), 2u);
+    EXPECT_EQ(values.find(1)->second, 10);
+}

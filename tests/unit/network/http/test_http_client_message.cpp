@@ -86,3 +86,84 @@ TEST(HttpClientResponseTest, IsServerErrorRange) {
     resp.status = http_status::ok;
     EXPECT_FALSE(resp.is_server_error());
 }
+
+TEST(HttpClientResponseTest, HeaderHelpersHandleMultipleValuesAndCaseInsensitiveKeys) {
+    http_client_response resp;
+    EXPECT_TRUE(resp.header("X-Missing").empty());
+    EXPECT_TRUE(resp.headers_all("X-Missing").empty());
+    EXPECT_FALSE(resp.has_header("X-Missing"));
+
+    resp.headers["X-Multi"] = vector<string>{"first", "second"};
+    EXPECT_EQ(resp.header("x-multi"), "first");
+    const auto& all = resp.headers_all("X-MULTI");
+    ASSERT_EQ(all.size(), 2U);
+    EXPECT_EQ(all[0], "first");
+    EXPECT_EQ(all[1], "second");
+    EXPECT_TRUE(resp.has_header("X-Multi"));
+
+    resp.set_header("x-multi", "replaced");
+    ASSERT_EQ(resp.headers_all("X-Multi").size(), 1U);
+    EXPECT_EQ(resp.header("X-Multi"), "replaced");
+
+    resp.set_header("Content-Type", "application/json");
+    EXPECT_EQ(resp.content_type(), "application/json");
+    EXPECT_EQ(resp.header("CONTENT-TYPE"), "application/json");
+    EXPECT_TRUE(resp.has_header("content-type"));
+
+    resp.set_header("X-Empty", "");
+    EXPECT_TRUE(resp.has_header("X-Empty"));
+    EXPECT_TRUE(resp.header("X-Empty").empty());
+    EXPECT_EQ(resp.headers_all("X-Empty").size(), 1U);
+}
+
+TEST(HttpClientResponseTest, StreamCompletionParticipatesInSuccessClassification) {
+    http_client_response resp;
+    resp.status = http_status::ok;
+    resp.stream_completion = http_stream_completion::not_streaming;
+    EXPECT_TRUE(resp.is_success());
+    resp.stream_completion = http_stream_completion::complete;
+    EXPECT_TRUE(resp.is_success());
+    resp.stream_completion = http_stream_completion::cancelled;
+    EXPECT_FALSE(resp.is_success());
+    resp.stream_completion = http_stream_completion::timed_out;
+    EXPECT_FALSE(resp.is_success());
+    resp.stream_completion = http_stream_completion::failed;
+    EXPECT_FALSE(resp.is_success());
+
+    resp.stream_completion = http_stream_completion::not_streaming;
+    resp.status = http_status::no_content;
+    EXPECT_TRUE(resp.is_success());
+    resp.status = http_status::not_found;
+    EXPECT_TRUE(resp.is_client_error());
+    EXPECT_FALSE(resp.is_redirect());
+    resp.status = http_status::found;
+    EXPECT_TRUE(resp.is_redirect());
+    EXPECT_FALSE(resp.is_client_error());
+    resp.status = http_status::service_unavailable;
+    EXPECT_TRUE(resp.is_server_error());
+    EXPECT_FALSE(resp.is_success());
+}
+
+TEST(HttpClientRequestTest, QueryParamsAndHeadersEdgeCases) {
+    http_client_request req;
+    req.path = "/api/search";
+    EXPECT_EQ(req.scheme, "http");
+    EXPECT_EQ(req.build_full_path(), "/api/search");
+
+    req.add_query_param("q", "hello world");
+    req.add_query_param("page", "2");
+    const string full = req.build_full_path();
+    EXPECT_TRUE(full.starts_with("/api/search?"));
+    EXPECT_TRUE(full.contains("page=2"));
+    EXPECT_TRUE(full.contains("q="));
+    EXPECT_TRUE(full.contains("%20") || full.contains("+"));
+    EXPECT_FALSE(full.contains("hello world"));
+
+    req.set_header("X-Test", "one");
+    EXPECT_EQ(req.header("x-test"), "one");
+    req.set_header("x-test", "two");
+    EXPECT_EQ(req.header("X-TEST"), "two");
+    EXPECT_TRUE(req.header("X-Missing").empty());
+    req.add_query_param("q", "replaced");
+    EXPECT_TRUE(req.build_full_path().contains("q=replaced"));
+}

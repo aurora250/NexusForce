@@ -194,6 +194,153 @@ namespace {
             ASSERT_LE(position.first + position.second, subject.size());
         }
     }
+#ifndef NEFORCE_REGEX_CONFORMANCE_FILE
+#    define NEFORCE_REGEX_CONFORMANCE_FILE "tests/resource/regex_cases.txt"
+#endif
+
+
+    struct conformance_case {
+        string pattern;
+        string options;
+        string subject;
+        string expected;
+    };
+
+    string unescape_field(const string_view field) {
+        string out;
+        out.reserve(field.size());
+
+        for (size_t index = 0; index < field.size(); ++index) {
+            if (field[index] == '\\' && index + 1 < field.size()) {
+                const char next = field[++index];
+
+                if (next == 't') {
+                    out += '\t';
+                } else if (next == 'n') {
+                    out += '\n';
+                } else if (next == 'r') {
+                    out += '\r';
+                } else {
+                    out += next;
+                }
+            } else {
+                out += field[index];
+            }
+        }
+
+        return out;
+    }
+
+    void split_fields(const string_view line, vector<conformance_case>& sink) {
+        size_t start = 0;
+        vector<string_view> fields;
+
+        while (start <= line.size()) {
+            size_t separator = line.find('\t', start);
+
+            if (separator == string::npos) {
+                separator = line.size();
+            }
+
+            fields.push_back(line.substr(start, separator - start));
+            start = separator + 1;
+        }
+
+        if (fields.size() != 4) {
+            return;
+        }
+
+        conformance_case entry;
+        entry.pattern = unescape_field(fields[0]);
+        entry.options = unescape_field(fields[1]);
+        entry.subject = unescape_field(fields[2]);
+        entry.expected = string(fields[3].data(), fields[3].size());
+        sink.push_back(move(entry));
+    }
+
+    vector<conformance_case> load_cases() {
+        vector<conformance_case> result;
+
+        const char* const candidates[] = {
+                NEFORCE_REGEX_CONFORMANCE_FILE,
+                "tests/resource/regex_cases.txt",
+                "../../../tests/resource/regex_cases.txt",
+                "../../../../tests/resource/regex_cases.txt",
+        };
+
+        for (const char* candidate: candidates) {
+            try {
+                file input{path(candidate)};
+
+                for (auto it = input.begin_lines(); it != file::line_iterator(); ++it) {
+                    const string& raw = *it;
+                    const size_t length = !raw.empty() && raw[raw.size() - 1] == '\r' ? raw.size() - 1 : raw.size();
+                    const string_view line = raw.view(0, length);
+
+                    if (line.empty() || line[0] == '#') {
+                        continue;
+                    }
+
+                    split_fields(line, result);
+                }
+
+                if (!result.empty()) {
+                    break;
+                }
+            } catch (...) {
+            }
+        }
+
+        return result;
+    }
+
+    regex_option to_options(const string& options) {
+        regex_option result = regex_option::none;
+
+        for (const char option: options) {
+            if (option == 'i') {
+                result = result | regex_option::caseless;
+            } else if (option == 'm') {
+                result = result | regex_option::multiline;
+            } else if (option == 's') {
+                result = result | regex_option::dotall;
+            } else if (option == 'x') {
+                result = result | regex_option::extended;
+            } else if (option == 'U') {
+                result = result | regex_option::ungreedy;
+            } else if (option == 'u') {
+                result = result | regex_option::utf;
+            } else if (option == 'p') {
+                result = result | regex_option::ucp;
+            } else if (option == 'l') {
+                result = result | regex_option::literal;
+            } else if (option == 'd') {
+                result = result | regex_option::dollar_endonly;
+            }
+        }
+
+        return result;
+    }
+
+    string describe(const match_result& result) {
+        if (!result.matched()) {
+            return "N";
+        }
+
+        string out;
+
+        for (size_t index = 0; index < result.size(); ++index) {
+            const auto position = result.position(index);
+
+            if (position.first == string::npos) {
+                out += "-;";
+            } else {
+                out += to_string(position.first) + "," + to_string(position.second) + ";";
+            }
+        }
+
+        return out;
+    }
 } // namespace
 
 
@@ -1017,156 +1164,6 @@ TEST_F(RegexApiTest, SplitTreatsAnyNewlineConvention) {
     EXPECT_EQ(parts[2], "c");
 }
 
-#ifndef NEFORCE_REGEX_CONFORMANCE_FILE
-#    define NEFORCE_REGEX_CONFORMANCE_FILE "tests/resource/regex_cases.txt"
-#endif
-
-namespace {
-
-    struct conformance_case {
-        string pattern;
-        string options;
-        string subject;
-        string expected;
-    };
-
-    string unescape_field(const string_view field) {
-        string out;
-        out.reserve(field.size());
-
-        for (size_t index = 0; index < field.size(); ++index) {
-            if (field[index] == '\\' && index + 1 < field.size()) {
-                const char next = field[++index];
-
-                if (next == 't') {
-                    out += '\t';
-                } else if (next == 'n') {
-                    out += '\n';
-                } else if (next == 'r') {
-                    out += '\r';
-                } else {
-                    out += next;
-                }
-            } else {
-                out += field[index];
-            }
-        }
-
-        return out;
-    }
-
-    void split_fields(const string_view line, vector<conformance_case>& sink) {
-        size_t start = 0;
-        vector<string_view> fields;
-
-        while (start <= line.size()) {
-            size_t separator = line.find('\t', start);
-
-            if (separator == string::npos) {
-                separator = line.size();
-            }
-
-            fields.push_back(line.substr(start, separator - start));
-            start = separator + 1;
-        }
-
-        if (fields.size() != 4) {
-            return;
-        }
-
-        conformance_case entry;
-        entry.pattern = unescape_field(fields[0]);
-        entry.options = unescape_field(fields[1]);
-        entry.subject = unescape_field(fields[2]);
-        entry.expected = string(fields[3].data(), fields[3].size());
-        sink.push_back(move(entry));
-    }
-
-    vector<conformance_case> load_cases() {
-        vector<conformance_case> result;
-
-        const char* const candidates[] = {
-                NEFORCE_REGEX_CONFORMANCE_FILE,
-                "tests/resource/regex_cases.txt",
-                "../../../tests/resource/regex_cases.txt",
-                "../../../../tests/resource/regex_cases.txt",
-        };
-
-        for (const char* candidate: candidates) {
-            try {
-                file input{path(candidate)};
-
-                for (auto it = input.begin_lines(); it != file::line_iterator(); ++it) {
-                    const string& raw = *it;
-                    const size_t length = !raw.empty() && raw[raw.size() - 1] == '\r' ? raw.size() - 1 : raw.size();
-                    const string_view line = raw.view(0, length);
-
-                    if (line.empty() || line[0] == '#') {
-                        continue;
-                    }
-
-                    split_fields(line, result);
-                }
-
-                if (!result.empty()) {
-                    break;
-                }
-            } catch (...) {
-            }
-        }
-
-        return result;
-    }
-
-    regex_option to_options(const string& options) {
-        regex_option result = regex_option::none;
-
-        for (const char option: options) {
-            if (option == 'i') {
-                result = result | regex_option::caseless;
-            } else if (option == 'm') {
-                result = result | regex_option::multiline;
-            } else if (option == 's') {
-                result = result | regex_option::dotall;
-            } else if (option == 'x') {
-                result = result | regex_option::extended;
-            } else if (option == 'U') {
-                result = result | regex_option::ungreedy;
-            } else if (option == 'u') {
-                result = result | regex_option::utf;
-            } else if (option == 'p') {
-                result = result | regex_option::ucp;
-            } else if (option == 'l') {
-                result = result | regex_option::literal;
-            } else if (option == 'd') {
-                result = result | regex_option::dollar_endonly;
-            }
-        }
-
-        return result;
-    }
-
-    string describe(const match_result& result) {
-        if (!result.matched()) {
-            return "N";
-        }
-
-        string out;
-
-        for (size_t index = 0; index < result.size(); ++index) {
-            const auto position = result.position(index);
-
-            if (position.first == string::npos) {
-                out += "-;";
-            } else {
-                out += to_string(position.first) + "," + to_string(position.second) + ";";
-            }
-        }
-
-        return out;
-    }
-
-} // namespace
 
 class RegexConformanceTest : public ::testing::Test {
 protected:
@@ -2370,3 +2367,371 @@ TEST_F(RegexSemanticsTest, PosixExtendedDotMatchesNewline) {
 }
 
 TEST_F(RegexApiTest, UnknownVerbRejectedAtCompile) { EXPECT_THROW(regex re("(*THEN)"), regex_exception); }
+
+TEST(RegexEdgeTest, UnicodeCategoryPropertiesAllNames) {
+    const regex_option options = unicode_mode;
+    struct category_case {
+        const char* short_name;
+        const char* long_name;
+        const char* sample;
+    };
+    const category_case cases[] = {
+            {"L", "Letter", "A"},
+            {"Lu", "Uppercase_Letter", "A"},
+            {"Ll", "Lowercase_Letter", "a"},
+            {"Lt", "Titlecase_Letter", "\xC7\x85"},
+            {"Lm", "Modifier_Letter", "\xCA\xB0"},
+            {"Lo", "Other_Letter", "\xE4\xB8\xAD"},
+            {"Lc", "Cased_Letter", "A"},
+            {"M", "Mark", "\xCC\x81"},
+            {"Mn", "Nonspacing_Mark", "\xCC\x81"},
+            {"Mc", "Spacing_Mark", "\xE0\xA4\x83"},
+            {"Me", "Enclosing_Mark", "\xE2\x83\x9D"},
+            {"N", "Number", "5"},
+            {"Nd", "Decimal_Number", "5"},
+            {"Nl", "Letter_Number", "\xE2\x85\xA0"},
+            {"No", "Other_Number", "\xC2\xB2"},
+            {"P", "Punctuation", "!"},
+            {"Pc", "Connector_Punctuation", "_"},
+            {"Pd", "Dash_Punctuation", "-"},
+            {"Ps", "Open_Punctuation", "("},
+            {"Pe", "Close_Punctuation", ")"},
+            {"Pi", "Initial_Punctuation", "\xE2\x80\x98"},
+            {"Pf", "Final_Punctuation", "\xE2\x80\x99"},
+            {"Po", "Other_Punctuation", "!"},
+            {"S", "Symbol", "+"},
+            {"Sm", "Math_Symbol", "+"},
+            {"Sc", "Currency_Symbol", "$"},
+            {"Sk", "Modifier_Symbol", "^"},
+            {"So", "Other_Symbol", "\xC2\xA9"},
+            {"Z", "Separator", " "},
+            {"Zs", "Space_Separator", " "},
+            {"Zl", "Line_Separator", "\xE2\x80\xA8"},
+            {"Zp", "Paragraph_Separator", "\xE2\x80\xA9"},
+            {"C", "Other", "\x01"},
+            {"Cc", "Control", "\x01"},
+            {"Cf", "Format", "\xE2\x80\x8B"},
+            {"Co", "Private_Use", "\xEE\x80\x80"},
+    };
+    for (const auto& entry: cases) {
+        string short_pattern = "\\p{";
+        short_pattern += entry.short_name;
+        short_pattern += "}";
+        string long_pattern = "\\p{";
+        long_pattern += entry.long_name;
+        long_pattern += "}";
+        EXPECT_TRUE(regex(short_pattern, options).search(entry.sample).matched())
+                << entry.short_name << " sample=" << entry.sample;
+        EXPECT_TRUE(regex(long_pattern, options).search(entry.sample).matched())
+                << entry.long_name << " sample=" << entry.sample;
+    }
+    EXPECT_TRUE(regex("\\p{Cs}", options).valid());
+    EXPECT_FALSE(regex("\\p{Cs}", options).search("a").matched());
+    EXPECT_TRUE(regex("\\p{Cn}", options).valid());
+    EXPECT_FALSE(regex("\\p{Cn}", options).search("a").matched());
+}
+
+TEST(RegexEdgeTest, UnicodeScriptAndAliasProperties) {
+    struct script_case {
+        const char* name;
+        const char* sample;
+    };
+    const script_case cases[] = {
+            {"Han", "\xE4\xB8\xAD"},
+            {"Hiragana", "\xE3\x81\x82"},
+            {"Katakana", "\xE3\x82\xA2"},
+            {"Hangul", "\xEA\xB0\x80"},
+            {"Latin", "a"},
+            {"Greek", "\xCE\xB1"},
+            {"Cyrillic", "\xD0\xB0"},
+            {"Arabic", "\xD8\xA7"},
+            {"Thai", "\xE0\xB8\x81"},
+            {"Devanagari", "\xE0\xA4\x85"},
+            {"Armenian", "\xD4\xB1"},
+            {"Hebrew", "\xD7\x90"},
+            {"Common", "!"},
+            {"Zyyy", "!"},
+            {"Inherited", "\xCC\x81"},
+            {"Zinh", "\xCC\x81"},
+    };
+    for (const auto& entry: cases) {
+        string pattern = "\\p{";
+        pattern += entry.name;
+        pattern += "}";
+        EXPECT_TRUE(regex(pattern, unicode_mode).search(entry.sample).matched()) << entry.name;
+    }
+    EXPECT_TRUE(regex(R"(\p{sc=Han})", unicode_mode).search("\xE4\xB8\xAD").matched());
+    EXPECT_TRUE(regex(R"(\p{Script_Extensions=Latin})", unicode_mode).search("a").matched());
+    EXPECT_FALSE(regex(R"(\p{sc=Han})", unicode_mode).search("a").matched());
+}
+
+TEST(RegexEdgeTest, UnicodeBinaryPropertiesAndNegation) {
+    const regex_option options = unicode_mode;
+    struct binary_case {
+        const char* name;
+        const char* yes;
+        const char* no;
+    };
+    const binary_case cases[] = {
+            {"xan", "a", "!"},          {"alnum", "5", "!"},
+            {"xwd", "_", "!"},          {"word", "a", "!"},
+            {"xsp", " ", "a"},          {"space", "\t", "a"},
+            {"alpha", "a", "5"},        {"digit", "5", "a"},
+            {"upper", "A", "a"},        {"lower", "a", "A"},
+            {"punct", "!", "a"},        {"graph", "!", " "},
+            {"print", " ", "\x01"},     {"blank", "\t", "a"},
+            {"cntrl", "\x01", "a"},     {"xdigit", "f", "g"},
+            {"alphabetic", "a", "5"},   {"whitespace", " ", "a"},
+            {"xps", "\t", "a"},         {"emoji", "\xF0\x9F\x98\x80", "a"},
+            {"any", "\n", ""},          {"xuc", "a", ""},
+            {"ascii", "a", "\xC3\xA9"},
+    };
+    for (const auto& entry: cases) {
+        string pattern = "\\p{";
+        pattern += entry.name;
+        pattern += "}";
+        EXPECT_TRUE(regex(pattern, options).search(entry.yes).matched()) << entry.name;
+        if (entry.no[0] != '\0') {
+            EXPECT_FALSE(regex(pattern, options).search(entry.no).matched()) << entry.name;
+        }
+    }
+    EXPECT_TRUE(regex(R"(\P{L})", options).search("5").matched());
+    EXPECT_FALSE(regex(R"(\P{L})", options).search("A").matched());
+    EXPECT_TRUE(regex(R"([\p{Lu}\p{Nd}]+)", options).search("A1").matched());
+    EXPECT_FALSE(regex(R"([^\p{Lu}])", options).search("A").matched());
+    EXPECT_TRUE(regex(R"(\pL)", options).search("A").matched());
+    EXPECT_TRUE(regex(R"(\PL)", options).search("5").matched());
+    EXPECT_THROW(regex(R"(\p{Zzzz})", options), regex_exception);
+    EXPECT_THROW(regex(R"(\p{})", options), regex_exception);
+    EXPECT_THROW(regex(R"(\p)", options), regex_exception);
+    EXPECT_THROW(regex(R"(\p{InLatin})", options), regex_exception);
+}
+
+TEST(RegexEdgeTest, PosixCharacterClassesAllNames) {
+    struct posix_case {
+        const char* name;
+        const char* yes;
+        const char* no;
+    };
+    const posix_case cases[] = {
+            {"alpha", "a", "1"},  {"digit", "5", "a"},        {"alnum", "Z", "!"},  {"lower", "a", "A"},
+            {"upper", "A", "a"},  {"space", " ", "a"},        {"blank", "\t", "a"}, {"cntrl", "\x01", "a"},
+            {"graph", "!", " "},  {"print", " ", "\x01"},     {"punct", "!", "a"},  {"word", "_", "!"},
+            {"xdigit", "f", "g"}, {"ascii", "a", "\xC3\xA9"},
+    };
+    for (const auto& entry: cases) {
+        string pattern = "[[:";
+        pattern += entry.name;
+        pattern += ":]]";
+        EXPECT_TRUE(regex(pattern).search(entry.yes).matched()) << entry.name;
+        EXPECT_FALSE(regex(pattern).search(entry.no).matched()) << entry.name;
+        EXPECT_TRUE(regex(pattern, unicode_mode).search(entry.yes).matched()) << entry.name;
+    }
+    EXPECT_TRUE(regex("[[:alpha:]]", unicode_mode).search("\xE4\xB8\xAD").matched());
+    EXPECT_FALSE(regex("[[:alpha:]]").search("\xE4\xB8\xAD").matched());
+    EXPECT_TRUE(regex("[[:digit:]]", unicode_mode).search("\xD9\xA3").matched());
+    EXPECT_TRUE(regex("[[:upper:]]", unicode_mode).search("\xCE\x91").matched());
+    EXPECT_TRUE(regex("[[:lower:]]", unicode_mode).search("\xCE\xB1").matched());
+    EXPECT_TRUE(regex("[[:alnum:]]", unicode_mode).search("\xCE\xB1").matched());
+    EXPECT_TRUE(regex("[^[:digit:]]").search("a").matched());
+    EXPECT_THROW(regex("[[:bogus:]]"), regex_exception);
+}
+
+TEST(RegexEdgeTest, EscapeFormsAndErrors) {
+    EXPECT_TRUE(regex(R"(\o{141})").match("a"));
+    EXPECT_TRUE(regex(R"(\o{101})").match("A"));
+    EXPECT_TRUE(regex(R"(\a)").search("\x07").matched());
+    EXPECT_TRUE(regex(R"(\f)").search("\x0C").matched());
+    EXPECT_TRUE(regex(R"(\r)").search("\r").matched());
+    EXPECT_TRUE(regex(R"(\cA)").search("\x01").matched());
+    EXPECT_TRUE(regex(R"(\cZ)").search("\x1A").matched());
+    EXPECT_TRUE(regex(R"(\x41)").match("A"));
+    EXPECT_TRUE(regex(R"(\x{4E2D})", utf_mode).match("\xE4\xB8\xAD"));
+    EXPECT_TRUE(regex(R"(\u0041)", regex_option::alt_bsux).match("A"));
+    EXPECT_TRUE(regex(R"(\u{41})", regex_option::alt_bsux).match("A"));
+    EXPECT_TRUE(regex(R"(\u0041)", regex_option::ecmascript).match("A"));
+    EXPECT_THROW(regex(R"(\u0041)"), regex_exception);
+    EXPECT_THROW(regex(R"(\x)"), regex_exception);
+    EXPECT_THROW(regex(R"(\x{})"), regex_exception);
+    EXPECT_THROW(regex(R"(\x{110000})"), regex_exception);
+    EXPECT_THROW(regex(R"(\x{1234567})"), regex_exception);
+    EXPECT_THROW(regex(R"(\x{41)"), regex_exception);
+    EXPECT_THROW(regex(R"(\o{})"), regex_exception);
+    EXPECT_THROW(regex(R"(\o{8})"), regex_exception);
+    EXPECT_THROW(regex(R"(\o{141)"), regex_exception);
+    EXPECT_THROW(regex(R"(\o{7777777})"), regex_exception);
+    EXPECT_THROW(regex(R"(\c)"), regex_exception);
+    EXPECT_THROW(regex(R"(\u{110000})", regex_option::alt_bsux), regex_exception);
+    EXPECT_THROW(regex(R"(\N{U263A})"), regex_exception);
+    EXPECT_THROW(regex(R"(\N{})"), regex_exception);
+    EXPECT_TRUE(regex(R"(\X)").search("a").matched());
+    EXPECT_THROW(regex(R"([\G])"), regex_exception);
+    EXPECT_THROW(regex(R"([\K])"), regex_exception);
+    EXPECT_THROW(regex(R"([\R])"), regex_exception);
+    EXPECT_THROW(regex(R"([\B])"), regex_exception);
+    EXPECT_THROW(regex(R"([\X])"), regex_exception);
+    EXPECT_THROW(regex(R"(\b{1})"), regex_exception);
+    EXPECT_TRUE(regex(R"(a\Rb)").search("a\r\nb").matched());
+    EXPECT_TRUE(regex(R"(a\Rb)").search("a\nb").matched());
+    EXPECT_FALSE(regex(R"(\P{L})").search("A").matched());
+    EXPECT_TRUE(regex(R"([\b])").search(string_view("\x08", 1)).matched());
+}
+
+TEST(RegexEdgeTest, GroupVariantsAndCallSyntax) {
+    regex py_named(R"((?P<word>\w+)-(?P=word))");
+    EXPECT_TRUE(py_named.match("hi-hi"));
+    EXPECT_FALSE(py_named.match("hi-ho"));
+
+    regex quote_named(R"((?'item'[a-z]+))");
+    EXPECT_EQ(quote_named.search("abc").data(), "abc");
+
+    regex angle_call(R"((?(DEFINE)(?<d>\d+))(?&d))");
+    EXPECT_EQ(angle_call.search("123456").data(), "123456");
+
+    regex py_call(R"((?(DEFINE)(?P<d>\d+))(?P>d))");
+    EXPECT_TRUE(py_call.search("12").matched());
+
+    regex numeric_call(R"((?(DEFINE)(a))(?1))");
+    EXPECT_TRUE(numeric_call.match("a"));
+
+    regex recursive(R"(a(?R)?b)");
+    EXPECT_TRUE(recursive.match("ab"));
+    EXPECT_TRUE(recursive.match("aabb"));
+
+    regex g_brace_num(R"((a)\g{1})");
+    EXPECT_TRUE(g_brace_num.match("aa"));
+    regex g_brace_name(R"((?<x>a)\g{x})");
+    EXPECT_TRUE(g_brace_name.match("aa"));
+    regex g_angle_num(R"((?(DEFINE)(a))\g<1>)");
+    EXPECT_TRUE(g_angle_num.match("a"));
+    regex g_angle_name(R"((?(DEFINE)(?<x>a))\g<x>)");
+    EXPECT_TRUE(g_angle_name.match("a"));
+    regex g_quote_name(R"((?(DEFINE)(?<x>a))\g'x')");
+    EXPECT_TRUE(g_quote_name.match("a"));
+    regex k_brace(R"((?<x>a)\k{x})");
+    EXPECT_TRUE(k_brace.match("aa"));
+    regex k_quote(R"((?<x>a)\k'x')");
+    EXPECT_TRUE(k_quote.match("aa"));
+
+    EXPECT_THROW(regex(R"(a\g)"), regex_exception);
+    EXPECT_THROW(regex(R"((a)\g{2})"), regex_exception);
+    EXPECT_THROW(regex(R"((a)\g<2>)"), regex_exception);
+    EXPECT_THROW(regex(R"((a)\g{1a})"), regex_exception);
+    EXPECT_THROW(regex(R"((a)\g<1)"), regex_exception);
+    EXPECT_THROW(regex(R"((a)\g{-0})"), regex_exception);
+    EXPECT_THROW(regex(R"((a)\g{x})"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?P=missing))"), regex_exception);
+    EXPECT_THROW(regex(R"((?P<d>\d)(?P>missing))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?&missing))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?P))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?<>b))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?<n a>b))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?'n a'b))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)(?P<n>a)(?P<n>b))"), regex_exception);
+    EXPECT_THROW(regex(R"((?<x>a)"), regex_exception);
+    EXPECT_THROW(regex(R"((?'x'a)"), regex_exception);
+    EXPECT_THROW(regex(R"((?P<x>a)"), regex_exception);
+    EXPECT_THROW(regex(R"((?P)"), regex_exception);
+    EXPECT_THROW(regex(R"((?P<)"), regex_exception);
+    EXPECT_THROW(regex(R"((?R)"), regex_exception);
+    EXPECT_THROW(regex(R"((?&)"), regex_exception);
+    EXPECT_THROW(regex(R"((?1)"), regex_exception);
+}
+
+TEST(RegexEdgeTest, InlineFlagsBranchResetAndConditionals) {
+    regex caseless(R"((?i)abc)");
+    EXPECT_TRUE(caseless.match("ABC"));
+    regex mixed_flags(R"((?i)a(?-i)b)");
+    EXPECT_TRUE(mixed_flags.match("Ab"));
+    EXPECT_FALSE(mixed_flags.match("AB"));
+    regex reset_flags(R"((?i)a(?^)b)");
+    EXPECT_TRUE(reset_flags.match("Ab"));
+    EXPECT_FALSE(reset_flags.match("AB"));
+    regex ungreedy(R"((?U)a+)");
+    EXPECT_EQ(ungreedy.search("aaa").data(), "a");
+    regex multiline(R"((?m)^b$)");
+    EXPECT_TRUE(multiline.search("a\nb\nc").matched());
+    regex dotall(R"((?s).)");
+    EXPECT_TRUE(dotall.match("\n"));
+    regex extended(R"((?x)a b #comment
+c)");
+    EXPECT_TRUE(extended.match("abc"));
+    regex scoped(R"((?i:ab)c)");
+    EXPECT_TRUE(scoped.match("ABc"));
+    EXPECT_FALSE(scoped.match("ABC"));
+    regex branch_reset(R"((?|(a)|(b)))");
+    auto result = branch_reset.search("b");
+    ASSERT_TRUE(result.matched());
+    EXPECT_EQ(result[1], "b");
+    regex conditional_num(R"((a)(?(1)b|c))");
+    EXPECT_TRUE(conditional_num.match("ab"));
+    regex conditional_name(R"((?<flag>a)?(?(flag)b|c))");
+    EXPECT_TRUE(conditional_name.match("ab"));
+    EXPECT_TRUE(conditional_name.search("c").matched());
+    regex define_call(R"((?(DEFINE)(?<digits>\d+))(?&digits))");
+    EXPECT_TRUE(define_call.match("123"));
+
+    EXPECT_THROW(regex(R"((?q))"), regex_exception);
+    EXPECT_THROW(regex(R"((?i)"), regex_exception);
+    EXPECT_THROW(regex(R"((?-)"), regex_exception);
+    EXPECT_THROW(regex(R"((?-)a)"), regex_exception);
+    EXPECT_THROW(regex(R"((?i:a)"), regex_exception);
+    EXPECT_THROW(regex(R"((?z))"), regex_exception);
+    EXPECT_THROW(regex(R"((?(missing)a|b))"), regex_exception);
+    EXPECT_THROW(regex(R"((?(?x)a|b))"), regex_exception);
+    EXPECT_THROW(regex(R"((?(1)a|b)"), regex_exception);
+    EXPECT_THROW(regex(R"((?|(a)"), regex_exception);
+    EXPECT_THROW(regex("(?#comment"), regex_exception);
+    EXPECT_TRUE(regex("(?#comment)a").match("a"));
+    EXPECT_THROW(regex(R"((?<=a+)b)"), regex_exception);
+    EXPECT_THROW(regex(R"(a**)"), regex_exception);
+    EXPECT_TRUE(regex(R"(a*+)").match("aaa"));
+    EXPECT_THROW(regex(R"(a{70000})"), regex_exception);
+    EXPECT_THROW(regex(R"(a{2,70000})"), regex_exception);
+    EXPECT_THROW(regex(R"(a{5,2})"), regex_exception);
+    EXPECT_THROW(regex(R"(*a)"), regex_exception);
+    EXPECT_THROW(regex(R"(+a)"), regex_exception);
+    EXPECT_THROW(regex(R"((?a))"), regex_exception);
+    EXPECT_THROW(regex(R"(a))"), regex_exception);
+    EXPECT_THROW(regex(R"([z-a])"), regex_exception);
+    EXPECT_THROW(regex(R"([a)"), regex_exception);
+    EXPECT_TRUE(regex(R"(a{2}{3})").match("aa{3}"));
+}
+
+TEST(RegexEdgeTest, ErrorMessagesAndInvalidOptionsAndUtf8) {
+    auto expect_message = [](const char* pattern, const char* expected,
+                             const regex_option options = regex_option::none) {
+        try {
+            regex re(pattern, options);
+            ADD_FAILURE() << "expected failure for pattern: " << pattern;
+        } catch (const regex_exception& error) {
+            const string message = error.what();
+            EXPECT_NE(message.find(expected), string::npos) << message.data() << " pattern=" << pattern;
+        }
+    };
+    expect_message("(a", "missing closing parenthesis");
+    expect_message("a)", "unmatched closing parenthesis");
+    expect_message("*a", "quantifier does not follow a repeatable item");
+    expect_message("[abc", "missing terminating ] for character class");
+    expect_message("[z-a]", "range out of order in character class");
+    expect_message("(?q)", "unrecognized character after (? or (?-");
+    expect_message("a{70000}", "number too big in {} quantifier");
+    expect_message(R"(\q)", "unrecognized character follows backslash");
+    expect_message(R"(\x{})", "invalid hexadecimal escape sequence");
+    expect_message(R"(\q{})", "unrecognized character follows backslash");
+    expect_message(R"(\g)", "invalid back reference");
+    expect_message(R"((a)\g{2})", "reference to a non-existent subpattern");
+    expect_message("(?<=a+)b", "lookbehind assertion is not bounded");
+    expect_message(R"(\b{1})", "pattern uses a construct the builtin engine does not support");
+    expect_message(R"(\p{NoSuch})", "unknown property name after \\P or \\p");
+    expect_message("(?<n a>a)", "invalid subpattern name");
+    expect_message(R"(\x{110000})", "code point value is greater than the maximum");
+    expect_message(R"(\o{7777777})", "code point value is greater than the maximum");
+    expect_message("a**", "nested quantifier");
+    expect_message("(*NOPE)", "unsupported backtracking verb");
+    expect_message("(?<=\\Ka)", "\\K is not allowed in lookaround assertions");
+    expect_message("[]", "missing terminating ] for character class");
+    expect_message(string_view("\xFF", 1).data(), "invalid UTF-8 sequence in pattern", utf_mode);
+    expect_message("[[:bogus:]]", "missing terminating ] for character class");
+    expect_message("a", "unsupported regular expression option", static_cast<regex_option>(0x10000000U));
+}

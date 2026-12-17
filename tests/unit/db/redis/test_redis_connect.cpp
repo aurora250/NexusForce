@@ -83,6 +83,34 @@ TEST_F(RedisConnectTest, CommitBeforeConnectReturnsFalse) { EXPECT_FALSE(conn.co
 
 TEST_F(RedisConnectTest, RollbackBeforeConnectReturnsFalse) { EXPECT_FALSE(conn.rollback()); }
 
+TEST_F(RedisConnectTest, InitialErrorStateIsEmpty) {
+    EXPECT_TRUE(conn.get_error().empty());
+    EXPECT_EQ(conn.get_errno(), 0u);
+}
+
+TEST_F(RedisConnectTest, ConnectToUnavailablePortFails) {
+    db_config cfg = db_config::for_redis("0");
+    cfg.host = "127.0.0.1";
+    cfg.port = ports(static_cast<uint16_t>(1));
+    cfg.password = "secret";
+    EXPECT_FALSE(conn.connect(cfg));
+    EXPECT_FALSE(conn.connected());
+    EXPECT_EQ(conn.native_handle(), nullptr);
+    EXPECT_FALSE(conn.get_error().empty());
+    EXPECT_NE(conn.get_errno(), 0u);
+}
+
+TEST_F(RedisConnectTest, ReconnectToUnavailablePortFails) {
+    db_config cfg = db_config::for_redis("0");
+    cfg.host = "127.0.0.1";
+    cfg.port = ports(static_cast<uint16_t>(1));
+    EXPECT_FALSE(conn.reconnect(cfg));
+    EXPECT_FALSE(conn.connected());
+    EXPECT_EQ(conn.native_handle(), nullptr);
+    EXPECT_FALSE(conn.get_error().empty());
+    EXPECT_NE(conn.get_errno(), 0u);
+}
+
 class RedisFactoryTest : public ::testing::Test {
 protected:
     db_config config{db_config::for_redis("0")};
@@ -98,6 +126,14 @@ TEST_F(RedisFactoryTest, CreateResultWithNullCreatesValidResult) {
     auto* result = factory.create_result(nullptr);
     ASSERT_NE(result, nullptr);
     delete result;
+}
+
+TEST_F(RedisFactoryTest, CreateConnectFailureReturnsNull) {
+    db_config bad = config;
+    bad.host = "127.0.0.1";
+    bad.port = ports(static_cast<uint16_t>(1));
+    redis_factory factory{bad};
+    EXPECT_EQ(factory.create_connect(), nullptr);
 }
 
 #endif

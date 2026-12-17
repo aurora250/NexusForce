@@ -188,3 +188,93 @@ TEST(TuiFocusManagerTest, MarkChainDirty) {
     fm.mark_chain_dirty();
     EXPECT_TRUE(fm.is_chain_dirty());
 }
+
+TEST(TuiFocusManagerTest, RebuildChainWithNullRootClearsDirtyFlag) {
+    focus_manager fm;
+    fm.rebuild_chain(nullptr);
+    EXPECT_FALSE(fm.is_chain_dirty());
+    EXPECT_TRUE(fm.chain().empty());
+
+    struct holder : component<> {
+        element render() override { return element::empty(); }
+        NEFORCE_NODISCARD bool focusable() const override { return false; }
+    };
+
+    holder root;
+    root.add_child(unique_ptr<component_base>(new focusable_leaf()));
+    fm.rebuild_chain(&root);
+    EXPECT_TRUE(fm.chain().empty());
+    fm.mark_chain_dirty();
+    fm.rebuild_chain(&root);
+    EXPECT_EQ(fm.chain().size(), 1U);
+}
+
+TEST(TuiFocusManagerTest, NextAndPrevWrapAndHandleUnknownFocus) {
+    focus_manager fm;
+    fm.focus_next();
+    fm.focus_prev();
+    EXPECT_EQ(fm.focused(), nullptr);
+
+    struct holder : component<> {
+        element render() override { return element::empty(); }
+        NEFORCE_NODISCARD bool focusable() const override { return false; }
+    };
+
+    holder root;
+    auto* a = new focusable_leaf();
+    auto* b = new focusable_leaf();
+    auto* c = new focusable_leaf();
+    root.add_child(unique_ptr<component_base>(a));
+    root.add_child(unique_ptr<component_base>(b));
+    root.add_child(unique_ptr<component_base>(c));
+    fm.rebuild_chain(&root);
+    ASSERT_EQ(fm.chain().size(), 3U);
+
+    fm.focus_next();
+    EXPECT_EQ(fm.focused(), a);
+    fm.focus_next();
+    EXPECT_EQ(fm.focused(), b);
+    fm.focus_next();
+    EXPECT_EQ(fm.focused(), c);
+    fm.focus_next();
+    EXPECT_EQ(fm.focused(), a);
+    fm.focus_prev();
+    EXPECT_EQ(fm.focused(), c);
+    fm.focus_prev();
+    EXPECT_EQ(fm.focused(), b);
+    fm.focus_prev();
+    EXPECT_EQ(fm.focused(), a);
+
+    test_component external;
+    fm.set_focus(&external);
+    fm.focus_next();
+    EXPECT_EQ(fm.focused(), a);
+    fm.set_focus(&external);
+    fm.focus_prev();
+    EXPECT_EQ(fm.focused(), c);
+}
+
+TEST(TuiFocusManagerTest, ValidateFocusKeepsMemberAndNullNoop) {
+    focus_manager fm;
+    fm.validate_focus();
+    EXPECT_EQ(fm.focused(), nullptr);
+
+    struct holder : component<> {
+        element render() override { return element::empty(); }
+        NEFORCE_NODISCARD bool focusable() const override { return false; }
+    };
+
+    holder root;
+    auto* leaf = new focusable_leaf();
+    root.add_child(unique_ptr<component_base>(leaf));
+    fm.rebuild_chain(&root);
+    fm.set_focus(leaf);
+    fm.validate_focus();
+    EXPECT_EQ(fm.focused(), leaf);
+
+    test_component external;
+    fm.set_focus(&external);
+    fm.validate_focus();
+    EXPECT_EQ(fm.focused(), nullptr);
+    EXPECT_FALSE(external.has_focus());
+}

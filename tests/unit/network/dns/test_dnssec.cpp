@@ -1557,3 +1557,261 @@ TEST(DnssecNegativeCache, ExpiresCachedDenial) {
     EXPECT_FALSE(second.bogus);
     EXPECT_EQ(second.reason, "insecure");
 }
+
+TEST(DnssecKeys, RejectsMalformedWireAndTextRecords) {
+    dns_record dnskey;
+    dnskey.type = dns_record::DNSKEY;
+    dnskey.rdata = {0, 1, 2, 8};
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    dnskey.rdata = {0, 1, 3, 8};
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    dnskey.rdata = {0x01, 0x01, 2, 8, 0xAA};
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    dnskey.rdata.clear();
+    dnskey.data = "257 3 8";
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    dnskey.data = "70000 3 8 AQID";
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    dnskey.data = "257 300 8 AQID";
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    dnskey.data = "257 3 8 !!!";
+    EXPECT_FALSE(dnssec_validator::parse_dnskey(dnskey).has_value());
+    EXPECT_EQ(dnssec_validator::key_tag(dnskey), 0);
+
+    dns_record ds;
+    ds.type = dns_record::DS;
+    ds.rdata = {0, 1, 8, 2};
+    EXPECT_FALSE(dnssec_validator::parse_ds(ds).has_value());
+    ds.rdata = {0, 1, 8, 2, 0xAA};
+    EXPECT_TRUE(dnssec_validator::parse_ds(ds).has_value());
+    ds.rdata.clear();
+    ds.data = "1 2 3";
+    EXPECT_FALSE(dnssec_validator::parse_ds(ds).has_value());
+    ds.data = "70000 8 2 AABB";
+    EXPECT_FALSE(dnssec_validator::parse_ds(ds).has_value());
+    ds.data = "1 8 2 !!!";
+    EXPECT_FALSE(dnssec_validator::parse_ds(ds).has_value());
+    ds.data = "1 8 2 AABB";
+    const auto parsed_ds = dnssec_validator::parse_ds(ds);
+    ASSERT_TRUE(parsed_ds.has_value());
+    ASSERT_EQ(parsed_ds->digest.size(), 2u);
+    EXPECT_EQ(parsed_ds->digest[0], 0xAA);
+
+    dns_record rrsig;
+    rrsig.type = dns_record::RRSIG;
+    rrsig.rdata = byte_vector(19, 0);
+    EXPECT_FALSE(dnssec_validator::parse_rrsig(rrsig).has_value());
+    byte_vector bad_signer(20, 0);
+    bad_signer[18] = 5;
+    bad_signer[19] = 'a';
+    rrsig.rdata = bad_signer;
+    EXPECT_FALSE(dnssec_validator::parse_rrsig(rrsig).has_value());
+    byte_vector root_no_signature(19, 0);
+    rrsig.rdata = root_no_signature;
+    EXPECT_FALSE(dnssec_validator::parse_rrsig(rrsig).has_value());
+    rrsig.rdata.clear();
+    rrsig.data = "1 8 2 300 200 100 1234";
+    EXPECT_FALSE(dnssec_validator::parse_rrsig(rrsig).has_value());
+    rrsig.data = "1 8 2 300 200 100 70000 signer.example AQID";
+    EXPECT_FALSE(dnssec_validator::parse_rrsig(rrsig).has_value());
+    rrsig.data = "1 8 2 300 200 100 1234 signer.example !!!";
+    EXPECT_FALSE(dnssec_validator::parse_rrsig(rrsig).has_value());
+    rrsig.data = "1 8 2 300 200 100 1234 AQID";
+    const auto parsed_root = dnssec_validator::parse_rrsig(rrsig);
+    ASSERT_TRUE(parsed_root.has_value());
+    EXPECT_TRUE(parsed_root->signer.empty());
+    EXPECT_EQ(parsed_root->signature.size(), 3u);
+}
+
+TEST(DnssecRrsig, RejectsStructuralRRsetErrors) {
+    const test_key key = make_rsa_key(8);
+    ASSERT_TRUE(key.valid());
+    const vector<byte_vector> rdatas = {{192, 0, 2, 1}};
+    const dns_record dnskey = make_dnskey_record("example.com", key);
+    rrsig_params valid_params;
+    valid_params.owner = "www.example.com";
+    valid_params.signer = "example.com";
+    valid_params.type = dns_record::A;
+    valid_params.class_type = dns_class::internet;
+    valid_params.key_tag = key.tag();
+    valid_params.algorithm = key.algorithm;
+    valid_params.labels = 3;
+    valid_params.original_ttl = seconds{3600};
+    valid_params.expiration = test_now + 3600;
+    valid_params.inception = test_now - 3600;
+    valid_params.signature = {1, 2, 3, 4};
+    const dns_record valid_sig = make_rrsig_record(valid_params);
+    vector<dns_record> rrset = {make_record("www.example.com", dns_record::A, rdatas.front())};
+    string error;
+
+    dns_record invalid_sig;
+    invalid_sig.type = dns_record::RRSIG;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, invalid_sig, dnskey, test_now, &error));
+    EXPECT_NE(error.find("invalid RRSIG"), string::npos);
+
+    const test_key ec = make_ec_key(13, "P-256");
+    ASSERT_TRUE(ec.valid());
+    EXPECT_FALSE(
+            dnssec_validator::verify_rrsig(rrset, valid_sig, make_dnskey_record("example.com", ec), test_now, &error));
+    EXPECT_NE(error.find("algorithm"), string::npos);
+
+    dns_record malformed_key;
+    malformed_key.type = dns_record::DNSKEY;
+    malformed_key.rdata = {0, 1};
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, valid_sig, malformed_key, test_now, &error));
+    EXPECT_NE(error.find("invalid DNSKEY"), string::npos);
+
+    rrsig_params wrong_type_params;
+    wrong_type_params.owner = "www.example.com";
+    wrong_type_params.signer = "example.com";
+    wrong_type_params.type = dns_record::AAAA;
+    wrong_type_params.key_tag = key.tag();
+    wrong_type_params.algorithm = key.algorithm;
+    wrong_type_params.labels = 3;
+    wrong_type_params.expiration = test_now + 3600;
+    wrong_type_params.inception = test_now - 3600;
+    wrong_type_params.signature = {1, 2, 3, 4};
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, make_rrsig_record(wrong_type_params), dnskey, test_now, &error));
+    EXPECT_NE(error.find("type covered"), string::npos);
+
+    vector<dns_record> mixed_type = rrset;
+    mixed_type.push_back(make_record("www.example.com", dns_record::AAAA, rdatas.front()));
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(mixed_type, valid_sig, dnskey, test_now, &error));
+    EXPECT_NE(error.find("mixed record types"), string::npos);
+
+    vector<dns_record> mixed_class = rrset;
+    mixed_class.push_back(make_record("www.example.com", dns_record::A, rdatas.front()));
+    mixed_class.back().class_type = dns_class::chaos;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(mixed_class, valid_sig, dnskey, test_now, &error));
+    EXPECT_NE(error.find("mixed DNS classes"), string::npos);
+
+    vector<dns_record> mixed_owner = rrset;
+    mixed_owner.push_back(make_record("other.example.com", dns_record::A, rdatas.front()));
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(mixed_owner, valid_sig, dnskey, test_now, &error));
+    EXPECT_NE(error.find("mixed owner names"), string::npos);
+
+    rrsig_params params;
+    params.owner = "www.example.com";
+    params.signer = "example.com";
+    params.type = dns_record::A;
+    params.key_tag = key.tag();
+    params.algorithm = key.algorithm;
+    params.labels = 3;
+    params.expiration = test_now + 3600;
+    params.inception = test_now - 3600;
+    params.signature = {1, 2, 3, 4};
+    rrsig_params bad_signer = params;
+    bad_signer.signer = "other.com";
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, make_rrsig_record(bad_signer), dnskey, test_now, &error));
+    EXPECT_NE(error.find("signer"), string::npos);
+
+    rrsig_params few_labels = params;
+    few_labels.labels = 1;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, make_rrsig_record(few_labels), dnskey, test_now, &error));
+    EXPECT_NE(error.find("labels"), string::npos);
+
+    rrsig_params too_many_labels = params;
+    too_many_labels.labels = 5;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(rrset, make_rrsig_record(too_many_labels), dnskey, test_now, &error));
+    EXPECT_NE(error.find("labels"), string::npos);
+
+    vector<dns_record> no_rdata = {make_record("www.example.com", dns_record::A, {})};
+    dns_record no_rdata_sig = make_rrsig_record(params);
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(no_rdata, no_rdata_sig, dnskey, test_now, &error));
+    EXPECT_NE(error.find("canonical RDATA"), string::npos);
+
+    vector<dns_record> bad_owner = {make_record("a..b", dns_record::A, rdatas.front())};
+    rrsig_params root_signer = params;
+    root_signer.owner = "a..b";
+    root_signer.signer = "";
+    root_signer.labels = 3;
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(bad_owner, make_rrsig_record(root_signer), dnskey, test_now, &error));
+    EXPECT_NE(error.find("owner name"), string::npos);
+
+    vector<dns_record> huge_rdata = {make_record("www.example.com", dns_record::A, byte_vector(65536, 0x01))};
+    EXPECT_FALSE(dnssec_validator::verify_rrsig(huge_rdata, make_rrsig_record(params), dnskey, test_now, &error));
+    EXPECT_NE(error.find("RDATA"), string::npos);
+}
+
+TEST(DnssecDs, RejectsMalformedInputsAndDigestLengthMismatch) {
+    const test_key key = make_rsa_key(8);
+    ASSERT_TRUE(key.valid());
+    const dns_record dnskey = make_dnskey_record("example.com", key);
+    dns_record malformed_ds;
+    malformed_ds.type = dns_record::DS;
+    malformed_ds.rdata = {0, 1};
+    EXPECT_FALSE(dnssec_validator::verify_ds(malformed_ds, dnskey));
+    dns_record malformed_key;
+    malformed_key.type = dns_record::DNSKEY;
+    malformed_key.rdata = {0, 1};
+    EXPECT_FALSE(dnssec_validator::verify_ds(make_ds_record("example.com", key), malformed_key));
+
+    byte_vector rdata;
+    byte_writer writer(rdata);
+    writer.write_be16(key.tag());
+    rdata.push_back(8);
+    rdata.push_back(2);
+    rdata.push_back(0xAA);
+    dns_record short_digest;
+    short_digest.type = dns_record::DS;
+    short_digest.rdata = rdata;
+    EXPECT_FALSE(dnssec_validator::verify_ds(short_digest, dnskey));
+}
+
+TEST(DnssecChain, ValidatorRejectsInvalidJobsAndEmptyResponses) {
+    dnssec_validator validator([](const string_view, const dns_record::raw) { return dns_query_result{}; });
+    dns_query_result failure;
+    failure.response_code = dns_response::server_failure;
+    const auto failed = validator.validate(failure, "www.example.com", dns_record::A);
+    EXPECT_FALSE(failed.secure);
+    EXPECT_FALSE(failed.bogus);
+    EXPECT_NE(failed.reason.find("upstream"), string::npos);
+
+    const auto empty_name = validator.validate(dns_query_result{}, "", dns_record::A);
+    EXPECT_FALSE(empty_name.secure);
+    EXPECT_FALSE(empty_name.bogus);
+    EXPECT_NE(empty_name.reason.find("empty"), string::npos);
+
+    dns_query_result nxdomain;
+    nxdomain.response_code = dns_response::name_error;
+    const auto denial = validator.validate(nxdomain, "missing.example.com", dns_record::A);
+    EXPECT_FALSE(denial.secure);
+}
+
+TEST(DnssecTrustAnchorStore, SkipsMalformedAndDuplicateInitialAnchors) {
+    const test_key key = make_rsa_key(8);
+    ASSERT_TRUE(key.valid());
+    const dns_record valid_ds = make_ds_record("", key);
+    const test_key ec = make_ec_key(13, "P-256");
+    ASSERT_TRUE(ec.valid());
+    const dns_record valid_key = make_dnskey_record("", ec);
+    dns_record bad_ds;
+    bad_ds.type = dns_record::DS;
+    bad_ds.rdata = {0, 1};
+    dns_record bad_key;
+    bad_key.type = dns_record::DNSKEY;
+    bad_key.rdata = {0, 1};
+    vector<dns_record> anchors;
+    anchors.push_back(bad_ds);
+    anchors.push_back(bad_key);
+    anchors.push_back(valid_ds);
+    anchors.push_back(valid_ds);
+    anchors.push_back(valid_key);
+    anchors.push_back(valid_key);
+    dns_trust_anchor_store store(seconds{60}, anchors);
+    ASSERT_EQ(store.anchors().size(), 2u);
+    const auto state = store.state_for(key.tag(), key.algorithm);
+    EXPECT_EQ(state, dns_trust_anchor_store::anchor_state::valid);
+    EXPECT_EQ(store.state_for(ec.tag(), ec.algorithm), dns_trust_anchor_store::anchor_state::valid);
+    EXPECT_EQ(store.state_for(static_cast<uint16_t>(key.tag() + 1), key.algorithm),
+              dns_trust_anchor_store::anchor_state::removed);
+
+    vector<dns_record> observed;
+    dns_record non_key;
+    non_key.type = dns_record::A;
+    non_key.rdata = {192, 0, 2, 1};
+    observed.push_back(non_key);
+    observed.push_back(bad_key);
+    const auto active = store.observe(observed, 1000);
+    EXPECT_EQ(active.size(), 2u);
+}

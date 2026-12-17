@@ -580,3 +580,100 @@ TEST(MemoryConstantTimeEqual, DetectsEveryDifferingPosition) {
         rhs[index] = 0;
     }
 }
+
+TEST(StringCopy, CountOverloadRejectsNullPointers) {
+    char buf[8] = {};
+    const char src[] = "abc";
+    EXPECT_EQ(string_copy<char>(nullptr, src, 3), nullptr);
+    EXPECT_EQ(string_copy<char>(buf, nullptr, 3), nullptr);
+}
+
+TEST(StringCopyOffset, NullptrsAndZeroPadding) {
+    char buf[8] = {};
+    const char src[] = "hi";
+    EXPECT_EQ(string_copy_offset<char>(nullptr, src), nullptr);
+    EXPECT_EQ(string_copy_offset<char>(buf, nullptr), nullptr);
+    EXPECT_EQ(string_copy_offset<char>(nullptr, src, 4), nullptr);
+    EXPECT_EQ(string_copy_offset<char>(buf, nullptr, 4), nullptr);
+    char out[6] = {'X', 'X', 'X', 'X', 'X', 'X'};
+    char* end = string_copy_offset(out, src, 4);
+    EXPECT_EQ(end, out + 4);
+    EXPECT_EQ(out[0], 'h');
+    EXPECT_EQ(out[1], 'i');
+    EXPECT_EQ(out[2], '\0');
+    EXPECT_EQ(out[3], '\0');
+}
+
+TEST(StringCompareIgnoreCase, NullptrsAndOrdering) {
+    EXPECT_EQ(string_compare_ignore_case<char>(nullptr, nullptr), 0);
+    EXPECT_LT(string_compare_ignore_case<char>(nullptr, "a"), 0);
+    EXPECT_GT(string_compare_ignore_case<char>("a", nullptr), 0);
+    EXPECT_LT(string_compare_ignore_case("a", "B"), 0);
+    EXPECT_GT(string_compare_ignore_case("B", "a"), 0);
+    EXPECT_EQ(string_compare_ignore_case<char>(nullptr, nullptr, 5), 0);
+    EXPECT_LT(string_compare_ignore_case<char>(nullptr, "abc", 5), 0);
+    EXPECT_GT(string_compare_ignore_case<char>("abc", nullptr, 5), 0);
+    EXPECT_EQ(string_compare_ignore_case("abc", "xyz", 0), 0);
+    EXPECT_LT(string_compare_ignore_case("a", "B", 2), 0);
+    EXPECT_GT(string_compare_ignore_case("B", "a", 2), 0);
+    EXPECT_GT(string_compare_ignore_case("abc", "ab", 5), 0);
+    EXPECT_LT(string_compare_ignore_case("ab", "abc", 5), 0);
+}
+
+TEST(StringFindLast, NullptrIsSafe) { EXPECT_EQ(string_find_last<char>(nullptr, 'a'), nullptr); }
+
+TEST(StringFindPattern, NullptrInputsAreSafe) {
+    EXPECT_EQ(string_find_pattern<char>(nullptr, "a"), nullptr);
+    EXPECT_EQ(string_find_pattern<char>("a", nullptr), nullptr);
+}
+
+TEST(StringFindPatternIgnoredCase, NullptrsEmptyAndMatch) {
+    EXPECT_EQ(string_find_pattern_ignored_case<char>(nullptr, "a"), nullptr);
+    EXPECT_EQ(string_find_pattern_ignored_case<char>("a", nullptr), nullptr);
+    const char text[] = "Hello World";
+    EXPECT_EQ(string_find_pattern_ignored_case(text, ""), text);
+    const char* found = string_find_pattern_ignored_case(text, "WORLD");
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found, text + 6);
+    EXPECT_EQ(string_find_pattern_ignored_case(text, "absent"), nullptr);
+}
+
+TEST(StringSpanIn, NullAndFullConsumption) {
+    EXPECT_EQ(string_span_in<char>(nullptr, "abc"), 0u);
+    EXPECT_EQ(string_span_in<char>("", "abc"), 0u);
+    EXPECT_EQ(string_span_in<char>("abc", nullptr), 0u);
+    EXPECT_EQ(string_span_in("abcabc", "abc"), 6u);
+    EXPECT_EQ(string_span_in("abz", "ab"), 2u);
+}
+
+TEST(StringSpanNotIn, NullAndEmptyInputs) {
+    EXPECT_EQ(string_span_not_in<char>(nullptr, "abc"), 0u);
+    EXPECT_EQ(string_span_not_in<char>("", "abc"), 0u);
+    EXPECT_EQ(string_span_not_in<char>("abc", nullptr), 3u);
+    EXPECT_EQ(string_span_not_in("abc", ""), 3u);
+    EXPECT_EQ(string_span_not_in("abc123", "123"), 3u);
+    EXPECT_EQ(string_span_not_in("123abc", "123"), 0u);
+}
+
+TEST(StringSet, CountZeroAndNullKeepInput) {
+    char text[] = "abc";
+    EXPECT_EQ(string_set(text, 'X', 0), text);
+    EXPECT_EQ(text[0], 'a');
+    EXPECT_EQ(string_set<char>(nullptr, 'X', 3), nullptr);
+    char partial[] = "abcd";
+    EXPECT_EQ(string_set(partial, 'Z', 2), partial);
+    EXPECT_EQ(partial[0], 'Z');
+    EXPECT_EQ(partial[1], 'Z');
+    EXPECT_EQ(partial[2], 'c');
+}
+
+TEST(StringConcatenate, CountOverloadNullsAndZero) {
+    char buf[16] = "abc";
+    const char src[] = "def";
+    EXPECT_EQ(string_concatenate<char>(nullptr, src, 2), nullptr);
+    EXPECT_EQ(string_concatenate<char>(buf, nullptr, 2), nullptr);
+    EXPECT_EQ(string_concatenate(buf, src, 0), buf);
+    EXPECT_STREQ(buf, "abc");
+    EXPECT_EQ(string_concatenate(buf, src, 2), buf);
+    EXPECT_STREQ(buf, "abcde");
+}

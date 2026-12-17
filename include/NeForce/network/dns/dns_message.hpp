@@ -67,6 +67,8 @@ public:
     }
 
     NEFORCE_NODISCARD const char* type() const noexcept override { return "dns_exception"; }
+    NEFORCE_NODISCARD exception* clone() const override { return new dns_exception(*this); }
+    NEFORCE_NORETURN void rethrow() const override { throw *this; }
 };
 
 /** @} */ // Exceptions

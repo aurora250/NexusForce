@@ -1,4 +1,6 @@
 #include <NeForce/network/ssl/tls/tls_session.hpp>
+#include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -139,4 +141,135 @@ TEST(TlsSessionTest, CopiesShareImmutableData) {
     ASSERT_TRUE(copy.is_valid());
     EXPECT_EQ(copy.serialize().size(), session->serialize().size());
     EXPECT_EQ(copy.secret().size(), session->secret().size());
+}
+
+TEST(TlsSessionTest, InvalidSessionGettersReturnDefaults) {
+    const tls_session session;
+    EXPECT_EQ(session.version(), tls_version::tls_1_2);
+    EXPECT_EQ(session.cipher_suite(), tls_cipher_suite::tls_aes_128_gcm_sha256);
+    EXPECT_FALSE(session.extended_master_secret());
+    EXPECT_EQ(session.age_add(), 0u);
+    EXPECT_TRUE(session.client_certificate_fingerprint().empty());
+    EXPECT_EQ(session.created(), system_clock::time_point());
+    EXPECT_EQ(session.lifetime(), seconds(0));
+    EXPECT_EQ(session.expires(), system_clock::time_point());
+}
+
+TEST(TlsSessionTest, DeserializeRejectsTruncatedSectionsWithValidChecksum) {
+    const auto signed_blob = [](byte_vector& body) -> byte_vector {
+        const byte_vector digest = SHA256::hash(const_byte_view(body.data(), body.size()));
+        body.insert(body.end(), digest.begin(), digest.begin() + 16);
+        return body;
+    };
+    byte_vector no_ticket_length;
+    {
+        byte_writer writer(no_ticket_length);
+        writer.write_u8(1);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_2));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(1);
+        writer.write_u8(0x11);
+        writer.write_be16(1);
+        writer.write_u8(0x22);
+    }
+    const byte_vector signed_no_ticket = signed_blob(no_ticket_length);
+    EXPECT_FALSE(
+            tls_session::deserialize(const_byte_view(signed_no_ticket.data(), signed_no_ticket.size())).has_value());
+
+    byte_vector missing_ticket;
+    {
+        byte_writer writer(missing_ticket);
+        writer.write_u8(1);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_2));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(1);
+        writer.write_u8(0x11);
+        writer.write_be16(1);
+        writer.write_u8(0x22);
+        writer.write_be16(1);
+    }
+    const byte_vector signed_missing_ticket = signed_blob(missing_ticket);
+    EXPECT_FALSE(tls_session::deserialize(const_byte_view(signed_missing_ticket.data(), signed_missing_ticket.size()))
+                         .has_value());
+
+    byte_vector missing_ems;
+    {
+        byte_writer writer(missing_ems);
+        writer.write_u8(2);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_2));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(0);
+        writer.write_be16(1);
+        writer.write_u8(0x22);
+        writer.write_be16(0);
+    }
+    const byte_vector signed_missing_ems = signed_blob(missing_ems);
+    EXPECT_FALSE(tls_session::deserialize(const_byte_view(signed_missing_ems.data(), signed_missing_ems.size()))
+                         .has_value());
+
+    byte_vector missing_fingerprint;
+    {
+        byte_writer writer(missing_fingerprint);
+        writer.write_u8(3);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_3));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(0);
+        writer.write_be16(1);
+        writer.write_u8(0x22);
+        writer.write_be16(0);
+        writer.write_u8(1);
+        writer.write_be32(7);
+        writer.write_u8(32);
+    }
+    const byte_vector signed_missing_fingerprint = signed_blob(missing_fingerprint);
+    EXPECT_FALSE(tls_session::deserialize(
+                         const_byte_view(signed_missing_fingerprint.data(), signed_missing_fingerprint.size()))
+                         .has_value());
+}
+
+TEST(TlsSessionTest, DeserializesFormatOneWithoutEmsAndFormatTwoWithEms) {
+    const byte_vector secret = byte_vector(32, 0x66);
+    const auto make_blob = [&secret](const uint8_t format, const uint8_t ems) -> byte_vector {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_u8(format);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_2));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(1);
+        writer.write_u8(0x33);
+        writer.write_be16(static_cast<uint16_t>(secret.size()));
+        writer.write_bytes(secret);
+        writer.write_be16(2);
+        writer.write_u8(0x44);
+        writer.write_u8(0x55);
+        if (format >= 2) {
+            writer.write_u8(ems);
+        }
+        const byte_vector digest = SHA256::hash(const_byte_view(body.data(), body.size()));
+        body.insert(body.end(), digest.begin(), digest.begin() + 16);
+        return body;
+    };
+    const byte_vector format_one = make_blob(1, 0);
+    const optional<tls_session> parsed_one =
+            tls_session::deserialize(const_byte_view(format_one.data(), format_one.size()));
+    ASSERT_TRUE(parsed_one.has_value());
+    EXPECT_FALSE(parsed_one->extended_master_secret());
+    EXPECT_EQ(parsed_one->ticket().size(), 2u);
+    const byte_vector format_two = make_blob(2, 1);
+    const optional<tls_session> parsed_two =
+            tls_session::deserialize(const_byte_view(format_two.data(), format_two.size()));
+    ASSERT_TRUE(parsed_two.has_value());
+    EXPECT_TRUE(parsed_two->extended_master_secret());
+    EXPECT_EQ(parsed_two->age_add(), 0u);
+    EXPECT_TRUE(parsed_two->client_certificate_fingerprint().empty());
 }

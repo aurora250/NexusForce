@@ -1,6 +1,68 @@
 #include <NeForce/logging/log_sink.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+
+namespace {
+    class probe_sink final : public log_sink {
+    public:
+        string last;
+        size_t flushes = 0;
+
+        void log(const log_event& event) override { last = format_event(event); }
+
+        void flush() override { ++flushes; }
+
+        log_event make_event(const log_level level, const string& message) const {
+            log_event ev;
+            ev.dt = datetime::now();
+            ev.level = level;
+            ev.message = message;
+            ev.loc = source_location{"test.cpp", "test", 1};
+            ev.context = make_shared<flat_unordered_map<string, string>>();
+            return ev;
+        }
+    };
+} // namespace
+
+
+TEST(LogSinkTest, DefaultFormatterAndCustomFormatter) {
+    probe_sink sink;
+    log_event ev = sink.make_event(log_level::INFO, "hello");
+    sink.log(ev);
+    EXPECT_EQ(sink.last, "[INFO] hello");
+    sink.set_formatter(make_unique<log_formatter>("<{level}> {message}"));
+    sink.log(ev);
+    EXPECT_EQ(sink.last, "<INFO> hello");
+    sink.set_formatter(nullptr);
+    sink.log(ev);
+    EXPECT_EQ(sink.last, "[INFO] hello");
+}
+
+TEST(LogSinkTest, AutoFlushIntervalConfiguration) {
+    probe_sink sink;
+    EXPECT_FALSE(sink.should_auto_flush());
+    sink.set_flush_interval(0);
+    EXPECT_FALSE(sink.should_auto_flush());
+    sink.set_flush_interval(-5);
+    EXPECT_FALSE(sink.should_auto_flush());
+    sink.set_flush_interval(1);
+    EXPECT_FALSE(sink.should_auto_flush());
+}
+
+TEST(LogSinkTest, LevelColorsDistinctAndDefault) {
+    const color& trace = level_color(log_level::TRACE);
+    const color& debug = level_color(log_level::DEBUG);
+    const color& info = level_color(log_level::INFO);
+    const color& warn = level_color(log_level::WARN);
+    const color& error = level_color(log_level::ERROR);
+    const color& fatal = level_color(log_level::FATAL);
+    const color& fallback = level_color(log_level::OFF);
+    EXPECT_NE(trace.to_string(), debug.to_string());
+    EXPECT_NE(info.to_string(), warn.to_string());
+    EXPECT_NE(error.to_string(), fatal.to_string());
+    EXPECT_EQ(fallback.to_string(), color::white().to_string());
+}
+
 #ifdef NEFORCE_PLATFORM_LINUX
 
 TEST(ConsoleSinkTest, FormatAndOutput) {
@@ -21,6 +83,19 @@ TEST(ConsoleSinkTest, FormatAndOutput) {
 TEST(ConsoleSinkTest, FlushDoesNotThrow) {
     console_sink sink;
     EXPECT_NO_THROW(sink.flush());
+}
+
+TEST(ConsoleSinkTest, LogsEveryLevelAndInvalidFallback) {
+    console_sink sink;
+    for (int i = 0; i <= 6; ++i) {
+        log_event ev;
+        ev.dt = datetime::now();
+        ev.level = static_cast<log_level>(i);
+        ev.message = "level message";
+        ev.loc = source_location{"test.cpp", "test", 1};
+        ev.context = make_shared<flat_unordered_map<string, string>>();
+        EXPECT_NO_THROW(sink.log(ev));
+    }
 }
 
 TEST(SyslogSinkTest, CreateAndLog) {
@@ -45,6 +120,23 @@ TEST(SyslogSinkTest, Formatting) {
     ev.loc = source_location{"test.cpp", "test", 1};
     ev.context = make_shared<flat_unordered_map<string, string>>();
     EXPECT_NO_THROW(sink.log(ev));
+}
+
+TEST(SyslogSinkTest, EmptyIdentAndAllPriorityLevels) {
+    {
+        syslog_sink sink;
+        for (int i = 0; i <= 6; ++i) {
+            log_event ev;
+            ev.dt = datetime::now();
+            ev.level = static_cast<log_level>(i);
+            ev.message = "priority message";
+            ev.loc = source_location{"test.cpp", "test", 1};
+            ev.context = make_shared<flat_unordered_map<string, string>>();
+            EXPECT_NO_THROW(sink.log(ev));
+        }
+    }
+    syslog_sink second("second_ident", syslog_facility::local0);
+    EXPECT_NO_THROW(second.flush());
 }
 
 #endif

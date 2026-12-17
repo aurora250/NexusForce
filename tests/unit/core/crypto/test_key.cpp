@@ -1,4 +1,5 @@
 #include <NeForce/core/crypto/key.hpp>
+#include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
@@ -228,4 +229,102 @@ TEST(KeyTest, VerifyRejectsUnknownAlgorithmEnumeration) {
     ASSERT_TRUE(public_value.is_valid());
     const byte_vector signature = key->sign(signature_algorithm::rsa_pkcs1_sha256, const_byte_view());
     EXPECT_FALSE(public_value.verify(static_cast<signature_algorithm>(0xFF), const_byte_view(), signature.view()));
+}
+
+TEST(KeyTest, DefaultConstructedKeysAreInvalid) {
+    const public_key public_value;
+    EXPECT_FALSE(public_value.is_valid());
+    EXPECT_EQ(public_value.type(), public_key::algorithm::rsa);
+    EXPECT_FALSE(public_value.as_rsa().has_value());
+    EXPECT_FALSE(public_value.as_ec().has_value());
+    EXPECT_FALSE(public_value.as_ed25519().has_value());
+    EXPECT_FALSE(public_value.verify(signature_algorithm::rsa_pkcs1_sha256, const_byte_view(), const_byte_view()));
+    EXPECT_FALSE(public_value.verify(signature_algorithm::ed25519, const_byte_view(), const_byte_view()));
+
+    private_key private_value;
+    EXPECT_FALSE(private_value.is_valid());
+    EXPECT_EQ(private_value.type(), public_key::algorithm::rsa);
+    EXPECT_FALSE(private_value.corresponding_public_key().is_valid());
+    EXPECT_THROW(ignore = private_value.sign(signature_algorithm::rsa_pkcs1_sha256, const_byte_view()),
+                 value_exception);
+    EXPECT_THROW(ignore = private_value.sign(static_cast<signature_algorithm>(0xFF), const_byte_view()),
+                 value_exception);
+
+    private_key moved(move(private_value));
+    EXPECT_FALSE(moved.is_valid());
+    private_key assigned;
+    assigned = move(moved);
+    EXPECT_FALSE(assigned.is_valid());
+
+    const rsa_public_key invalid_rsa;
+    const ec_public_key invalid_ec;
+    EXPECT_FALSE(public_key::from_rsa(invalid_rsa).has_value());
+    EXPECT_FALSE(public_key::from_ec(invalid_ec).has_value());
+    ed25519_public_key ed_key{};
+    const optional<public_key> ed_public = public_key::from_ed25519(ed_key);
+    ASSERT_TRUE(ed_public.has_value());
+    EXPECT_TRUE(ed_public->is_valid());
+    EXPECT_EQ(ed_public->type(), public_key::algorithm::ed25519);
+    EXPECT_FALSE(ed_public->as_rsa().has_value());
+    EXPECT_FALSE(ed_public->as_ec().has_value());
+    EXPECT_TRUE(ed_public->as_ed25519().has_value());
+}
+
+TEST(KeyTest, RejectsMalformedSpkiStructures) {
+    const byte_vector rsa_oid = from_hex("2a864886f70d010101").value();
+    const byte_vector rsa_algorithm = tlv(0x30, concat({tlv(0x06, rsa_oid), tlv(0x05, {})}));
+    const byte_vector bad_rsa_algorithm = tlv(0x30, concat({tlv(0x06, rsa_oid), tlv(0x04, {})}));
+    const byte_vector ec_oid = from_hex("2a8648ce3d0201").value();
+    const byte_vector bad_curve_oid = from_hex("2a8648ce3d030199").value();
+    const byte_vector bad_ec_algorithm = tlv(0x30, concat({tlv(0x06, ec_oid), tlv(0x06, bad_curve_oid)}));
+    const byte_vector missing_curve = tlv(0x30, tlv(0x06, ec_oid));
+    const byte_vector unknown_algorithm = tlv(0x30, tlv(0x06, from_hex("2b6571").value()));
+    const byte_vector empty_bit_string = tlv(0x03, {});
+    const byte_vector nonzero_unused = tlv(0x03, {0x01, 0x00, 0x01});
+    const byte_vector wrong_bit_string = tlv(0x03, {0x00, 0x30, 0x00});
+
+    EXPECT_FALSE(public_key::parse(const_byte_view()).has_value());
+    const byte_vector garbage = {0x01, 0x02, 0x03};
+    EXPECT_FALSE(public_key::parse(garbage.view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, tlv(0x04, {0x01})).view()).has_value());
+    EXPECT_FALSE(
+            public_key::parse(tlv(0x30, concat({tlv(0x30, tlv(0x04, {0x01})), empty_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({tlv(0x30, {}), wrong_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({bad_rsa_algorithm, wrong_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({rsa_algorithm, empty_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({rsa_algorithm, nonzero_unused})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({rsa_algorithm, wrong_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({missing_curve, wrong_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({bad_ec_algorithm, wrong_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({unknown_algorithm, wrong_bit_string})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(
+                         tlv(0x30, concat({tlv(0x30, tlv(0x06, from_hex("2b6570").value())), wrong_bit_string})).view())
+                         .has_value());
+    const byte_vector short_ed_key =
+            tlv(0x30, concat({tlv(0x30, tlv(0x06, from_hex("2b6570").value())), tlv(0x03, {0x00, 0x01})}));
+    EXPECT_FALSE(public_key::parse(short_ed_key.view()).has_value());
+}
+
+TEST(KeyTest, RejectsWrongPemLabelsAndUnsupportedAlgorithms) {
+    const byte_vector key_pem = read_file("tests/resource/test-server.key");
+    const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
+    if (key_pem.empty() || cert_pem.empty()) {
+        GTEST_SKIP();
+    }
+    const optional<private_key> key =
+            private_key::parse_pem(string_view(reinterpret_cast<const char*>(key_pem.data()), key_pem.size()));
+    ASSERT_TRUE(key.has_value());
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(cert_pem.data()), cert_pem.size()));
+    ASSERT_TRUE(certificate.has_value());
+    const byte_vector garbage = {0x01, 0x02, 0x03};
+    EXPECT_FALSE(private_key::parse_pem(pem_encode("PRIVATE KEY", garbage.view()).view()).has_value());
+    EXPECT_FALSE(private_key::parse_pem(pem_encode("EC PRIVATE KEY", garbage.view()).view()).has_value());
+    const byte_t message[] = {1};
+    EXPECT_THROW(ignore = key->sign(static_cast<signature_algorithm>(0xFE), const_byte_view(message, 1)),
+                 value_exception);
+    const public_key public_value = certificate->subject_public_key();
+    ASSERT_TRUE(public_value.is_valid());
+    EXPECT_FALSE(public_value.verify(static_cast<signature_algorithm>(0xFE), const_byte_view(message, 1),
+                                     const_byte_view(message, 1)));
 }

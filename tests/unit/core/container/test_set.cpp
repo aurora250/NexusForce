@@ -506,3 +506,11 @@ TEST_F(SetTest, RangeBasedForLoop) {
     }
     EXPECT_EQ(sum, 15);
 }
+
+TEST_F(SetTest, SelfMoveAssignmentKeepsElements) {
+    set<int> values = {1, 2, 3};
+    set<int>& alias = values;
+    values = move(alias);
+    EXPECT_EQ(values.size(), 3u);
+    EXPECT_EQ(values.count(2), 1u);
+}

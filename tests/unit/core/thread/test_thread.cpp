@@ -47,6 +47,16 @@ namespace {
 
     void multi_hook_a(thread::hook::point, thread::id) { ++g_multi_count_a; }
     void multi_hook_b(thread::hook::point, thread::id) { ++g_multi_count_b; }
+
+    atomic<int> g_throw_hook_point{-1};
+    atomic<int> g_throw_hook_calls{0};
+
+    void throwing_hook(thread::hook::point p, thread::id) {
+        if (static_cast<int>(p) == g_throw_hook_point.load()) {
+            g_throw_hook_calls.fetch_add(1);
+            NEFORCE_THROW_EXCEPTION(value_exception("hook failure"));
+        }
+    }
 } // namespace
 
 
@@ -281,4 +291,80 @@ TEST(ThreadHookTest, MultipleHooks) {
     thread::hook::invoke(thread::hook::point::after_create, thread::id{});
     EXPECT_EQ(g_multi_count_a, 1);
     EXPECT_EQ(g_multi_count_b, 2);
+}
+
+TEST(ThreadTest, SetNameOnNonJoinableThrows) {
+    thread t;
+    EXPECT_THROW(t.set_name("invalid"), thread_exception);
+    thread joined([] {});
+    joined.join();
+    EXPECT_THROW(joined.set_name("invalid"), thread_exception);
+}
+
+TEST(ThreadTest, NameStaticRejectsSmallBuffer) {
+    char small[8] = {};
+#ifndef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_FALSE(thread::name(this_thread::handle(), small, sizeof(small)));
+    thread t([] {});
+    EXPECT_FALSE(t.name(small, sizeof(small)));
+    t.join();
+#else
+    thread t([] {});
+    static_cast<void>(thread::name(this_thread::handle(), small, sizeof(small)));
+    static_cast<void>(t.name(small, sizeof(small)));
+    t.join();
+#endif
+}
+
+TEST(ThreadTest, MoveAndSwapWithEmptyThreads) {
+    thread empty;
+    thread worker([] {});
+    const auto worker_id = worker.get_id();
+    thread target;
+    target = move(worker);
+    EXPECT_EQ(target.get_id(), worker_id);
+    EXPECT_FALSE(worker.joinable());
+    EXPECT_EQ(worker.get_id(), thread::id{});
+    target.swap(empty);
+    EXPECT_FALSE(target.joinable());
+    EXPECT_TRUE(empty.joinable());
+    EXPECT_EQ(empty.get_id(), worker_id);
+    empty.join();
+    thread other;
+    thread moved_into(move(other));
+    EXPECT_FALSE(moved_into.joinable());
+}
+
+TEST(ThreadHookTest, HookExceptionDuringThreadEndIsContained) {
+    g_throw_hook_point.store(static_cast<int>(thread::hook::point::thread_end));
+    g_throw_hook_calls.store(0);
+    thread::hook::add_hook(throwing_hook);
+    {
+        thread worker([] {});
+        worker.join();
+    }
+    thread::hook::remove_hook(throwing_hook);
+    EXPECT_GE(g_throw_hook_calls.load(), 1);
+}
+
+TEST(ThreadHookTest, HookExceptionDuringDestroyIsContained) {
+    g_throw_hook_point.store(static_cast<int>(thread::hook::point::before_destroy));
+    g_throw_hook_calls.store(0);
+    thread::hook::add_hook(throwing_hook);
+    {
+        thread worker([] {});
+        worker.join();
+    }
+    thread::hook::remove_hook(throwing_hook);
+    EXPECT_GE(g_throw_hook_calls.load(), 1);
+}
+
+TEST(ThreadHookTest, RemovingAbsentHookIsNoop) {
+    g_hook_call_count = 0;
+    thread::hook::remove_hook(test_hook_func);
+    thread::hook::add_hook(test_hook_func);
+    thread::hook::remove_hook(test_hook_func);
+    thread::hook::remove_hook(test_hook_func);
+    thread::hook::invoke(thread::hook::point::before_create, thread::id{});
+    EXPECT_EQ(g_hook_call_count, 0);
 }

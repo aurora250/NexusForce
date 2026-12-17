@@ -88,3 +88,20 @@ TEST(TtlCacheTest, GetUpdatesEvictionOrderAndContainsDoesNot) {
     EXPECT_TRUE(cache.contains(4));
     EXPECT_EQ(cache.size(), 3u);
 }
+
+TEST(TtlCacheTest, BackgroundCleanupThreadRemovesExpiredEntries) {
+    ttl_cache<int, int> cache(4);
+    cache.enable_cleanup(milliseconds(5));
+    cache.enable_cleanup(milliseconds(5));
+    cache.put(1, 10, seconds(-60));
+    cache.put(2, 20, seconds(60));
+    for (int i = 0; i < 200 && cache.size() > 1; ++i) {
+        this_thread::sleep_for(milliseconds(2));
+    }
+    EXPECT_EQ(cache.size(), 1u);
+    EXPECT_FALSE(cache.contains(1));
+    EXPECT_TRUE(cache.contains(2));
+    cache.disable_cleanup();
+    cache.disable_cleanup();
+    EXPECT_EQ(cache.size(), 1u);
+}

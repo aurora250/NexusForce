@@ -146,3 +146,92 @@ TEST_F(TcpSocketTest, MoveConstructorTransfersState) {
     EXPECT_FALSE(sock1.is_open());
     sock2.close();
 }
+
+TEST_F(TcpSocketTest, ConnectedDataTransferPaths) {
+    tcp_acceptor listener;
+    listener.open(ip_address::loopback(ports(0u), ip_family::inet4));
+    const auto endpoint = listener.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    tcp_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds{2000}));
+    tcp_socket server = listener.accept();
+    ASSERT_TRUE(server.set_receive_timeout(milliseconds{1000}));
+    ASSERT_TRUE(client.set_send_timeout(milliseconds{1000}));
+
+    EXPECT_EQ(client.send(memory_view<const char>("hello", 5), milliseconds{1000}), 5);
+    char buffer[64]{};
+    EXPECT_EQ(server.receive(memory_view<char>(buffer, sizeof(buffer))), 5);
+    EXPECT_EQ(string_view(buffer, 5), "hello");
+
+    client.send_all(memory_view<const char>("abc", 3));
+    const auto received_all = server.receive_all(3);
+    ASSERT_EQ(received_all.size(), 3U);
+    EXPECT_EQ(string_view(received_all.data(), received_all.size()), "abc");
+
+    server.send_all(memory_view<const char>("xy", 2));
+    const auto status = client.receive_with_status(memory_view<char>(buffer, sizeof(buffer)));
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, 2);
+    EXPECT_EQ(string_view(buffer, 2), "xy");
+
+    server.send_all(memory_view<const char>("abcdef", 6));
+    const auto part = client.receive_all(3);
+    ASSERT_EQ(part.size(), 3U);
+    EXPECT_EQ(string_view(part.data(), 3), "abc");
+    const auto remaining = client.receive_all(3);
+    ASSERT_EQ(remaining.size(), 3U);
+    EXPECT_EQ(string_view(remaining.data(), 3), "def");
+
+    client.close();
+    server.close();
+}
+
+TEST_F(TcpSocketTest, EmptyOperationsAndReceiveAllLimit) {
+    tcp_acceptor listener;
+    listener.open(ip_address::loopback(ports(0u), ip_family::inet4));
+    const auto endpoint = listener.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    tcp_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds{2000}));
+    tcp_socket server = listener.accept();
+
+    EXPECT_NO_THROW(client.send_all(memory_view<const char>()));
+    EXPECT_TRUE(client.receive_all(0).empty());
+    server.send_all(memory_view<const char>("hello", 5));
+    server.close();
+    const auto received = client.receive_all(10);
+    EXPECT_EQ(string_view(received.data(), received.size()), "hello");
+    client.close();
+    EXPECT_TRUE(server.is_open() == false);
+}
+
+TEST_F(TcpSocketTest, NonblockingConnectAndParameterErrors) {
+    {
+        tcp_acceptor listener;
+        listener.open(ip_address::loopback(ports(0u), ip_family::inet4));
+        const auto endpoint = listener.local_endpoint();
+        ASSERT_TRUE(endpoint.has_value());
+        tcp_socket client;
+        client.open();
+        ASSERT_TRUE(client.set_nonblocking(true));
+        EXPECT_TRUE(client.connect(*endpoint, milliseconds{2000}));
+        EXPECT_TRUE(client.is_nonblocking());
+        tcp_socket server = listener.accept();
+        client.close();
+        server.close();
+    }
+    {
+        tcp_socket sock;
+        char buf[4]{};
+        EXPECT_THROW(sock.receive_with_status(memory_view<char>(buf, sizeof(buf))), value_exception);
+        EXPECT_THROW(sock.send(memory_view<const char>("x", 1), milliseconds{100}), value_exception);
+        sock.open(ip_family::inet4);
+        EXPECT_THROW(sock.receive_with_status(memory_view<char>()), value_exception);
+        EXPECT_NO_THROW(sock.send_all(memory_view<const char>()));
+        EXPECT_TRUE(sock.receive_all(0).empty());
+        EXPECT_EQ(sock.send(memory_view<const char>(), milliseconds{100}), 0);
+        sock.close();
+    }
+}

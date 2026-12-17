@@ -74,12 +74,14 @@ bool tcp_client_base::reconnect_if_needed() {
 
     bool success = false;
     current_reconnect_attempt_ = 0;
+    const string host = connected_host_;
+    const ports port = connected_port_;
 
     for (int i = 0; i < reconnect_attempts_; ++i) {
         current_reconnect_attempt_ = i + 1;
 
         try {
-            if (connect(connected_host_, connected_port_)) {
+            if (connect(host, port)) {
                 success = true;
                 break;
             }

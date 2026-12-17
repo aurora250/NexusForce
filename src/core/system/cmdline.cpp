@@ -183,7 +183,7 @@ vector<string> cmdline::get_os_argv() {
     }
     ::LocalFree(static_cast<void*>(argv_wide));
 #else
-    file cmdline_file(path{"/proc/self/cmdline"});
+    file cmdline_file(path{"/proc/self/cmdline"}, false, file_access::read);
     if (!cmdline_file.is_opened()) {
         NEFORCE_THROW_EXCEPTION(cmdline_exception("Failed to open /proc/self/cmdline"));
     }
@@ -328,7 +328,7 @@ void cmdline::load_config(const string& config_path, const string& section) {
     flat_unordered_map<string, string> config_values;
     const string ext = path{config_path}.extension();
 
-    if (ext == ".ini") {
+    if (ext == "ini") {
         ini_parser parser(content);
         ini_document doc = parser.parse();
         const ini_section sec = section.empty() ? doc.get_global_section() : doc.get_section(section);
@@ -338,7 +338,7 @@ void cmdline::load_config(const string& config_path, const string& section) {
                         string(entry.value.as_property().data(), entry.value.as_property().size());
             }
         }
-    } else if (ext == ".json") {
+    } else if (ext == "json") {
         json_parser parser(content.view());
         json_document root = parser.parse();
         const json_value* current = root.get();
@@ -362,7 +362,7 @@ void cmdline::load_config(const string& config_path, const string& section) {
                 }
             }
         }
-    } else if (ext == ".toml") {
+    } else if (ext == "toml") {
         toml_parser parser(content.view());
         toml_document root = parser.parse();
         const toml_value* current = root.get();
@@ -383,7 +383,7 @@ void cmdline::load_config(const string& config_path, const string& section) {
                 }
             }
         }
-    } else if (ext == ".yaml" || ext == ".yml") {
+    } else if (ext == "yaml" || ext == "yml") {
         yaml_parser parser(content.view());
         yaml_document root = parser.parse();
         const yaml_value* current = &root.root();
@@ -404,7 +404,7 @@ void cmdline::load_config(const string& config_path, const string& section) {
                 }
             }
         }
-    } else if (ext == ".env") {
+    } else if (ext == "env") {
         env_parser parser(content);
         env_document doc = parser.parse();
         for (const env_member& entry: doc.get_variables()) {

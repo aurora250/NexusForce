@@ -1,6 +1,7 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/smtp/smtp_relay.hpp>
+#include <NeForce/network/smtp/smtp_transport_policy.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
@@ -200,6 +201,12 @@ namespace {
 
         void set_reject_auth(const bool reject) { reject_auth_.store(reject); }
 
+        void set_hold(const bool hold) { hold_.store(hold); }
+
+        void set_drop_quit(const bool drop) { drop_quit_.store(drop); }
+
+        size_t active_handlers() const { return active_handlers_.load(); }
+
         vector<captured_message> messages() const {
             lock<mutex> guard(mutex_);
             return messages_;
@@ -236,6 +243,14 @@ namespace {
         void handle(tcp_socket& socket) {
             ignore = socket.set_receive_timeout(milliseconds(3000));
             ignore = socket.set_send_timeout(milliseconds(3000));
+            if (hold_.load()) {
+                active_handlers_.fetch_add(1);
+                const auto deadline = steady_clock::now() + seconds(5);
+                while (hold_.load() && steady_clock::now() < deadline) {
+                    this_thread::sleep_for(milliseconds(1));
+                }
+                active_handlers_.fetch_sub(1);
+            }
             send_line(socket, "220 mock ESMTP\r\n");
 
             string mail_from;
@@ -308,7 +323,9 @@ namespace {
                     recipients.clear();
                     send_line(socket, "250 OK\r\n");
                 } else if (line.head(4).compare_ignore_case("QUIT") == 0) {
-                    send_line(socket, "221 bye\r\n");
+                    if (!drop_quit_.load()) {
+                        send_line(socket, "221 bye\r\n");
+                    }
                     return;
                 } else if (line.head(4).compare_ignore_case("RSET") == 0 ||
                            line.head(4).compare_ignore_case("NOOP") == 0) {
@@ -325,10 +342,23 @@ namespace {
         atomic<bool> running_{false};
         atomic<bool> reject_{false};
         atomic<bool> reject_auth_{false};
+        atomic<bool> hold_{false};
+        atomic<bool> drop_quit_{false};
+        atomic<size_t> active_handlers_{0};
         mutable mutex mutex_;
         vector<captured_message> messages_;
         vector<string> auth_commands_;
     };
+
+    dns_resolver::config iterative_dns_config(const ports dns_port) {
+        dns_resolver::config cfg;
+        cfg.iterative = true;
+        cfg.root_servers = {"127.0.0.1"};
+        cfg.port = dns_port;
+        cfg.timeout = milliseconds(2000);
+        cfg.use_hosts = false;
+        return cfg;
+    }
 } // namespace
 
 
@@ -904,4 +934,560 @@ TEST(SmtpRelayTls, ExternalContextAndCaOptions) {
 
     cfg.ca_file = path(make_temp_path() + ".pem");
     EXPECT_THROW(smtp_relay{cfg}, ssl_exception);
+}
+
+TEST(SmtpRelayConfig, RejectsInvalidPortAndSupportsDefaultConstructor) {
+    smtp_relay defaults;
+    EXPECT_EQ(defaults.get_config().hostname, "localhost");
+    EXPECT_EQ(defaults.get_config().max_hops, 5u);
+    EXPECT_EQ(defaults.get_config().mode, tls_mode::none);
+
+    smtp_relay::config cfg;
+    cfg.hostname = "relay.test";
+    cfg.port = ports{0};
+    EXPECT_THROW(smtp_relay{cfg}, value_exception);
+}
+
+TEST_F(SmtpRelayTest, DeliveryResultEnvelopeAndHopValidation) {
+    {
+        smtp_relay::config cfg = relay_config();
+        smtp_relay relay(cfg);
+        const auto result = relay.deliver_with_result(make_test_message());
+        EXPECT_EQ(result.status, smtp_relay::delivery_status::tempfail);
+        EXPECT_NE(result.error.find("DNS resolver required for MX delivery"), string::npos);
+        EXPECT_EQ(result.failed_recipients.size(), 4u);
+    }
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        smtp_relay relay(cfg);
+        smtp_message message = make_test_message();
+        message.from.clear();
+        const auto no_sender = relay.deliver_with_result(message);
+        EXPECT_EQ(no_sender.status, smtp_relay::delivery_status::permfail);
+        EXPECT_EQ(no_sender.error, "empty envelope sender");
+        EXPECT_EQ(no_sender.failed_recipients.size(), 4u);
+
+        smtp_message no_recipients;
+        no_recipients.from = "alice@example.com";
+        no_recipients.subject = "empty";
+        no_recipients.body = "body";
+        const auto empty = relay.deliver_with_result(no_recipients);
+        EXPECT_EQ(empty.status, smtp_relay::delivery_status::permfail);
+        EXPECT_EQ(empty.error, "no recipients");
+        EXPECT_TRUE(empty.failed_recipients.empty());
+
+        smtp_message hop_message = make_test_message();
+        hop_message.extra_headers["X-NeForce-Relay-Hops"] = "5";
+        const auto hop = relay.deliver_with_result(hop_message);
+        EXPECT_EQ(hop.status, smtp_relay::delivery_status::permfail);
+        EXPECT_EQ(hop.error, "SMTP relay hop limit reached");
+    }
+    {
+        dns_resolver resolver;
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        smtp_relay relay(cfg);
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.to = {"user@"};
+        message.subject = "no domain";
+        message.body = "body";
+        const auto result = relay.deliver_with_result(message);
+        EXPECT_EQ(result.status, smtp_relay::delivery_status::permfail);
+        EXPECT_NE(result.error.find("recipient without domain"), string::npos);
+        ASSERT_EQ(result.failed_recipients.size(), 1u);
+        EXPECT_EQ(result.failed_recipients[0], "user@");
+    }
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        smtp_relay relay(cfg);
+        smtp_message bad = make_test_message();
+        bad.extra_headers["X-NeForce-Relay-Hops"] = "not-a-number";
+        EXPECT_TRUE(relay.deliver(bad));
+        smtp_message partial = make_test_message();
+        partial.extra_headers["x-neforce-relay-hops"] = "3x";
+        EXPECT_TRUE(relay.deliver(partial));
+        smtp_message existing = make_test_message();
+        existing.extra_headers["x-neforce-relay-hops"] = "1";
+        EXPECT_TRUE(relay.deliver(existing));
+        const auto captured = server_.messages();
+        ASSERT_EQ(captured.size(), 3u);
+        EXPECT_NE(captured[0].data.find("X-NeForce-Relay-Hops: 1"), string::npos);
+        EXPECT_NE(captured[1].data.find("x-neforce-relay-hops: 1"), string::npos);
+        EXPECT_NE(captured[2].data.find("x-neforce-relay-hops: 2"), string::npos);
+    }
+}
+
+TEST_F(SmtpRelayTest, SmarthostResolutionFailures) {
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "mail.host.test";
+        smtp_relay relay(cfg);
+        const auto result = relay.deliver_with_result(make_test_message());
+        EXPECT_EQ(result.status, smtp_relay::delivery_status::tempfail);
+        EXPECT_NE(result.error.find("DNS resolver required to resolve mail.host.test"), string::npos);
+    }
+    {
+        mock_dns_server dns([](const byte_vector& query) -> byte_vector { return make_header(query, 0x8400, 1); });
+        ASSERT_TRUE(dns.start());
+        dns_resolver resolver;
+        resolver.set_config(iterative_dns_config(dns.port()));
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "mail.host.test";
+        cfg.dns = &resolver;
+        smtp_relay relay(cfg);
+        const auto result = relay.deliver_with_result(make_test_message());
+        EXPECT_EQ(result.status, smtp_relay::delivery_status::tempfail);
+        EXPECT_NE(result.error.find("DNS lookup failed for mail.host.test"), string::npos);
+        dns.stop();
+    }
+    {
+        mock_dns_server dns([](const byte_vector& query) -> byte_vector {
+            const string name = question_name(query);
+            const uint16_t type = question_type(query);
+            if (type == 15 && name == "nomx.test") {
+                byte_vector response = make_header(query, 0x8400, 1);
+                add_mx_record(response, name.view(), 10, "mx.nomx.test");
+                return response;
+            }
+            if (type == 1) {
+                return make_header(query, 0x8400, 0);
+            }
+            return make_header(query, 0x8403, 0);
+        });
+        ASSERT_TRUE(dns.start());
+        dns_resolver resolver;
+        resolver.set_config(iterative_dns_config(dns.port()));
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        smtp_relay relay(cfg);
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.to = {"user@nomx.test"};
+        message.subject = "no address";
+        message.body = "body";
+        const auto result = relay.deliver_with_result(message);
+        EXPECT_EQ(result.status, smtp_relay::delivery_status::tempfail);
+        EXPECT_NE(result.error.find("no address resolved for mx.nomx.test"), string::npos);
+        dns.stop();
+    }
+}
+
+TEST_F(SmtpRelayTest, MxGroupingPromotionAndMixedFailures) {
+    mock_dns_server dns([](const byte_vector& query) -> byte_vector {
+        const string name = question_name(query);
+        const uint16_t type = question_type(query);
+        if (type == 15 && (name == "ok.test" || name == "ok2.test")) {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_mx_record(response, name.view(), 10, ("mx." + name).view());
+            return response;
+        }
+        if (type == 1 && (name == "mx.ok.test" || name == "mx.ok2.test")) {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.1");
+            return response;
+        }
+        if (type == 1 && (name == "down.test" || name == "fail.test")) {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.2");
+            return response;
+        }
+        if (type == 1 && name == "up.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.1");
+            return response;
+        }
+        if (type == 15 && name == "tier.test") {
+            byte_vector response = make_header(query, 0x8400, 2);
+            add_mx_record(response, name.view(), 10, "down.test");
+            add_mx_record(response, name.view(), 20, "up.test");
+            return response;
+        }
+        if (type == 15 && name == "fail.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_mx_record(response, name.view(), 10, "down.test");
+            return response;
+        }
+        if (type == 15 && name == "nullmx.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_mx_record(response, name.view(), 0, ".");
+            return response;
+        }
+        return make_header(query, 0x8400, 0);
+    });
+    ASSERT_TRUE(dns.start());
+    dns_resolver resolver;
+    resolver.set_config(iterative_dns_config(dns.port()));
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        cfg.max_per_domain = 1;
+        smtp_relay relay(cfg);
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.cc = {"cc@ok.test"};
+        message.bcc = {"bcc@ok2.test"};
+        message.subject = "promote";
+        message.body = "body";
+        const auto result = relay.deliver_with_result(message);
+        EXPECT_TRUE(result.succeeded());
+        const auto captured = server_.messages();
+        ASSERT_EQ(captured.size(), 2u);
+        ASSERT_EQ(captured[0].recipients.size(), 1u);
+        EXPECT_EQ(captured[0].recipients[0], "cc@ok.test");
+        ASSERT_EQ(captured[1].recipients.size(), 1u);
+        EXPECT_EQ(captured[1].recipients[0], "bcc@ok2.test");
+    }
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        smtp_relay relay(cfg);
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.to = {"a@bad1.test"};
+        message.cc = {"b@bad2.test"};
+        message.bcc = {"c@bad3.test"};
+        message.subject = "all fail";
+        message.body = "body";
+        const auto result = relay.deliver_with_result(message);
+        EXPECT_EQ(result.status, smtp_relay::delivery_status::permfail);
+        EXPECT_NE(result.error.find("no MX record for bad1.test"), string::npos);
+        EXPECT_NE(result.error.find("; no MX record for bad2.test"), string::npos);
+        EXPECT_NE(result.error.find("; no MX record for bad3.test"), string::npos);
+        EXPECT_EQ(result.failed_recipients.size(), 3u);
+        EXPECT_EQ(result.failed_recipients[0], "a@bad1.test");
+        EXPECT_EQ(result.failed_recipients[1], "b@bad2.test");
+        EXPECT_EQ(result.failed_recipients[2], "c@bad3.test");
+    }
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        cfg.timeout = milliseconds(1000);
+        smtp_relay relay(cfg);
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.to = {"user@tier.test"};
+        message.subject = "tier fallback";
+        message.body = "body";
+        const auto result = relay.deliver_with_result(message);
+        EXPECT_TRUE(result.succeeded());
+        const auto captured = server_.messages();
+        ASSERT_GE(captured.size(), 1u);
+        EXPECT_EQ(captured.back().recipients[0], "user@tier.test");
+
+        smtp_message failing;
+        failing.from = "alice@example.com";
+        failing.to = {"user@fail.test"};
+        failing.subject = "all mx fail";
+        failing.body = "body";
+        const auto failed_result = relay.deliver_with_result(failing);
+        EXPECT_EQ(failed_result.status, smtp_relay::delivery_status::tempfail);
+        EXPECT_NE(failed_result.error.find("MX delivery failed for fail.test"), string::npos);
+        ASSERT_EQ(failed_result.failed_recipients.size(), 1u);
+        EXPECT_EQ(failed_result.failed_recipients[0], "user@fail.test");
+
+        smtp_message null_mx;
+        null_mx.from = "alice@example.com";
+        null_mx.to = {"user@nullmx.test"};
+        null_mx.subject = "null mx";
+        null_mx.body = "body";
+        const auto null_result = relay.deliver_with_result(null_mx);
+        EXPECT_EQ(null_result.status, smtp_relay::delivery_status::permfail);
+        EXPECT_NE(null_result.error.find("no MX record for nullmx.test"), string::npos);
+    }
+    {
+        mock_dns_server broken([](const byte_vector& query) -> byte_vector {
+            if (question_type(query) == 15) {
+                return make_header(query, 0x8400, 1);
+            }
+            return make_header(query, 0x8403, 0);
+        });
+        ASSERT_TRUE(broken.start());
+        dns_resolver broken_resolver;
+        broken_resolver.set_config(iterative_dns_config(broken.port()));
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &broken_resolver;
+        smtp_relay relay(cfg);
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.to = {"user@broken.test"};
+        message.subject = "broken dns";
+        message.body = "body";
+        const auto result = relay.deliver_with_result(message);
+        EXPECT_NE(result.error.find("MX lookup failed for broken.test"), string::npos);
+        broken.stop();
+    }
+    dns.stop();
+}
+
+TEST_F(SmtpRelayTest, MtaStsPolicyEnforcement) {
+    mock_dns_server dns([](const byte_vector& query) -> byte_vector {
+        const string name = question_name(query);
+        const uint16_t type = question_type(query);
+        if (type == 15) {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_mx_record(response, name.view(), 10, ("mx." + name).view());
+            return response;
+        }
+        if (type == 1) {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.1");
+            return response;
+        }
+        return make_header(query, 0x8403, 0);
+    });
+    ASSERT_TRUE(dns.start());
+    dns_resolver resolver;
+    resolver.set_config(iterative_dns_config(dns.port()));
+    bool txt_available = true;
+    string policy_mode = "enforce";
+    string policy_mx = "mx.example.test";
+    mta_sts_resolver sts(
+            resolver,
+            [&](string_view) {
+                if (!txt_available) {
+                    return vector<string>{};
+                }
+                return vector<string>{"v=STSv1; id=1"};
+            },
+            [&](string_view) {
+                mta_sts_http_response response;
+                response.status_code = 200;
+                response.body =
+                        "version: STSv1\r\nmode: " + policy_mode + "\r\nmx: " + policy_mx + "\r\nmax_age: 86400\r\n";
+                return response;
+            });
+
+    auto make_message = [](const string& domain) {
+        smtp_message message;
+        message.from = "alice@example.com";
+        message.to = {"user@" + domain};
+        message.subject = "sts";
+        message.body = "body";
+        return message;
+    };
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        cfg.mta_sts = &sts;
+        cfg.timeout = milliseconds(2000);
+        smtp_relay relay(cfg);
+        sts.clear_cache();
+        txt_available = true;
+        policy_mode = "enforce";
+        policy_mx = "mx.enforce.test";
+        const auto allowed = relay.deliver_with_result(make_message("enforce.test"));
+        EXPECT_TRUE(allowed.succeeded());
+
+        sts.clear_cache();
+        policy_mode = "enforce";
+        policy_mx = "mx.allowed.test";
+        const auto blocked = relay.deliver_with_result(make_message("blocked.test"));
+        EXPECT_EQ(blocked.status, smtp_relay::delivery_status::tempfail);
+        EXPECT_NE(blocked.error.find("MTA-STS policy permits no MX for blocked.test"), string::npos);
+
+        sts.clear_cache();
+        policy_mode = "testing";
+        policy_mx = "mx.unrelated.test";
+        const auto testing = relay.deliver_with_result(make_message("testing.test"));
+        EXPECT_TRUE(testing.succeeded());
+
+        sts.clear_cache();
+        txt_available = false;
+        const auto optional = relay.deliver_with_result(make_message("optional.test"));
+        EXPECT_TRUE(optional.succeeded());
+    }
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.dns = &resolver;
+        cfg.mta_sts = &sts;
+        cfg.require_mta_sts = true;
+        smtp_relay relay(cfg);
+        sts.clear_cache();
+        txt_available = false;
+        const auto result = relay.deliver_with_result(make_message("required.test"));
+        EXPECT_FALSE(result.succeeded());
+        EXPECT_NE(result.error.find("MTA-STS policy unavailable for required.test"), string::npos);
+    }
+    dns.stop();
+}
+
+TEST_F(SmtpRelayTest, RetryFallbackBouncesAndDisconnectHandling) {
+    const auto retry_queue_config = [this](const char* name) {
+        smtp_queue::config cfg = queue_config();
+        cfg.directory = directory_ / name;
+        return cfg;
+    };
+    {
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        smtp_relay relay(cfg);
+        EXPECT_EQ(relay.retry_once(), 0u);
+        EXPECT_EQ(relay.retry_due(0), 0u);
+    }
+    {
+        smtp_queue queue(retry_queue_config("retry-success"));
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        cfg.queue = &queue;
+        cfg.timeout = milliseconds(1000);
+        smtp_relay relay(cfg);
+        EXPECT_FALSE(queue.enqueue(make_test_message(), "127.0.0.2").empty());
+        EXPECT_EQ(relay.retry_once(), 1u);
+        EXPECT_EQ(queue.size(), 0u);
+        ASSERT_EQ(server_.messages().size(), 1u);
+    }
+    {
+        smtp_queue queue(retry_queue_config("retry-fallback"));
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.3";
+        cfg.queue = &queue;
+        cfg.timeout = milliseconds(1000);
+        smtp_relay relay(cfg);
+        EXPECT_FALSE(queue.enqueue(make_test_message(), "127.0.0.2").empty());
+        EXPECT_EQ(relay.retry_once(), 1u);
+        ASSERT_EQ(queue.size(), 1u);
+        auto entries = queue.list();
+        ASSERT_EQ(entries.size(), 1u);
+        EXPECT_NE(entries[0].last_error.find("; smarthost fallback failed: "), string::npos);
+    }
+    {
+        smtp_queue queue(retry_queue_config("retry-both-fail"));
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.2";
+        cfg.queue = &queue;
+        cfg.timeout = milliseconds(1000);
+        smtp_relay relay(cfg);
+        EXPECT_FALSE(queue.enqueue(make_test_message(), "127.0.0.2").empty());
+        EXPECT_EQ(relay.retry_once(), 1u);
+        auto entries = queue.list();
+        ASSERT_EQ(entries.size(), 1u);
+        EXPECT_EQ(entries[0].last_error.find("smarthost fallback failed"), string::npos);
+    }
+    {
+        smtp_queue queue(retry_queue_config("retry-hops"));
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        cfg.max_hops = 3;
+        cfg.queue = &queue;
+        cfg.timeout = milliseconds(1000);
+        smtp_relay relay(cfg);
+        smtp_message message = make_test_message();
+        message.extra_headers["X-NeForce-Relay-Hops"] = "2";
+        EXPECT_FALSE(queue.enqueue(message, "127.0.0.2").empty());
+        EXPECT_EQ(relay.retry_once(), 1u);
+        auto entries = queue.list();
+        ASSERT_EQ(entries.size(), 1u);
+        EXPECT_EQ(entries[0].last_error.find("smarthost fallback failed"), string::npos);
+    }
+    {
+        smtp_queue::config queue_cfg = retry_queue_config("retry-bounce");
+        queue_cfg.max_attempts = 1;
+        smtp_queue queue(queue_cfg);
+        const string id = queue.enqueue(make_test_message());
+        const string long_error = "550 " + string(1500, 'x');
+        EXPECT_TRUE(queue.mark_attempt(id, long_error, system_clock::now()));
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        cfg.queue = &queue;
+        smtp_relay relay(cfg);
+        EXPECT_EQ(relay.retry_due(0), 1u);
+        const auto entries = queue.list();
+        ASSERT_EQ(entries.size(), 1u);
+        ASSERT_TRUE(entries[0].bounce.has_value());
+        EXPECT_EQ(entries[0].bounce->reason.size(), static_cast<size_t>(1024));
+        EXPECT_EQ(entries[0].bounce->status, 550);
+    }
+    {
+        server_.set_drop_quit(true);
+        smtp_relay::config cfg = relay_config();
+        cfg.smarthost = "127.0.0.1";
+        smtp_relay relay(cfg);
+        const size_t messages_before = server_.messages().size();
+        EXPECT_TRUE(relay.deliver(make_test_message()));
+        EXPECT_EQ(server_.messages().size(), messages_before + 1u);
+        server_.set_drop_quit(false);
+    }
+}
+
+TEST_F(SmtpRelayTest, DomainConcurrencyLimitAndRelease) {
+    server_.set_hold(true);
+    mock_dns_server dns([](const byte_vector& query) -> byte_vector {
+        const string name = question_name(query);
+        const uint16_t type = question_type(query);
+        if (type == 15 && name == "same.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_mx_record(response, name.view(), 10, "mx.same.test");
+            return response;
+        }
+        if (type == 1 && name == "mx.same.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.1");
+            return response;
+        }
+        return make_header(query, 0x8403, 0);
+    });
+    ASSERT_TRUE(dns.start());
+    dns_resolver resolver;
+    resolver.set_config(iterative_dns_config(dns.port()));
+    smtp_relay::config cfg = relay_config();
+    cfg.dns = &resolver;
+    cfg.max_per_domain = 1;
+    cfg.timeout = milliseconds(3000);
+    smtp_relay relay(cfg);
+    smtp_message message;
+    message.from = "alice@example.com";
+    message.to = {"user@same.test"};
+    message.subject = "concurrent";
+    message.body = "body";
+    atomic<bool> first_result{false};
+    thread worker([&] { first_result.store(relay.deliver(message)); });
+    const auto deadline = steady_clock::now() + seconds(3);
+    while (server_.active_handlers() == 0 && steady_clock::now() < deadline) {
+        this_thread::sleep_for(milliseconds(1));
+    }
+    const bool handler_started = server_.active_handlers() > 0;
+    const auto second = relay.deliver_with_result(message);
+    server_.set_hold(false);
+    worker.join();
+    EXPECT_TRUE(handler_started);
+    EXPECT_FALSE(second.succeeded());
+    EXPECT_NE(second.error.find("domain concurrency limit reached for same.test"), string::npos);
+    EXPECT_EQ(second.failed_recipients.size(), 1u);
+    EXPECT_TRUE(first_result.load());
+    EXPECT_EQ(server_.messages().size(), 1u);
+    dns.stop();
+}
+
+TEST_F(SmtpRelayTest, ClientConnectsThroughDnsWithAddressFallback) {
+    mock_dns_server dns([](const byte_vector& query) -> byte_vector {
+        const string name = question_name(query);
+        const uint16_t type = question_type(query);
+        if (type == 1 && name == "client.test") {
+            byte_vector response = make_header(query, 0x8400, 2);
+            add_a_record(response, name.view(), "127.0.0.2");
+            add_a_record(response, name.view(), "127.0.0.1");
+            return response;
+        }
+        if (type == 1 && name == "unreachable.test") {
+            byte_vector response = make_header(query, 0x8400, 1);
+            add_a_record(response, name.view(), "127.0.0.2");
+            return response;
+        }
+        return make_header(query, 0x8400, 0);
+    });
+    ASSERT_TRUE(dns.start());
+    dns_resolver resolver;
+    resolver.set_config(iterative_dns_config(dns.port()));
+    smtp_client client;
+    EXPECT_NO_THROW(client.connect("client.test", server_.port(), "client.test", tls_mode::none, &resolver));
+    EXPECT_TRUE(client.is_connected());
+    client.disconnect();
+    EXPECT_THROW(client.connect("empty.test", server_.port(), "client.test", tls_mode::none, &resolver),
+                 smtp_exception);
+    EXPECT_THROW(client.connect("unreachable.test", server_.port(), "client.test", tls_mode::none, &resolver),
+                 socket_exception);
+    dns.stop();
 }

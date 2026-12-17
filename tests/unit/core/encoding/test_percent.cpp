@@ -72,3 +72,18 @@ TEST(PercentTest, MalformedEscapeDoesNotDiscardAdjacentValidEscape) {
     EXPECT_EQ(percent::decode_tolerant("pre%2G%41%"), "pre%2GA%");
     EXPECT_EQ(percent::decode_tolerant("%%2B+"), "%+ ");
 }
+
+TEST(PercentTest, ConvenienceWrappersAndEmptyInputs) {
+    EXPECT_EQ(percent_encode(const_byte_view()), "");
+    EXPECT_EQ(percent_encode_form(const_byte_view()), "");
+    EXPECT_TRUE(percent_decode("").empty());
+    EXPECT_EQ(percent_encode(const_byte_view{reinterpret_cast<const byte_t*>("a/b"), 3}), "a%2Fb");
+    EXPECT_EQ(percent_encode(const_byte_view{reinterpret_cast<const byte_t*>("a/b"), 3}, false), "a/b");
+    EXPECT_EQ(percent_encode_form(const_byte_view{reinterpret_cast<const byte_t*>("a b"), 3}), "a+b");
+    EXPECT_EQ(percent_decode("a%20b"), (byte_vector{'a', ' ', 'b'}));
+    EXPECT_TRUE(percent::decode_tolerant("").empty());
+    EXPECT_EQ(percent::decode_tolerant("%"), "%");
+    EXPECT_EQ(percent::decode_tolerant("%2"), "%2");
+    EXPECT_EQ(percent::decode_tolerant("abc+def"), "abc def");
+    EXPECT_FALSE(percent::try_decode("%4").has_value());
+}

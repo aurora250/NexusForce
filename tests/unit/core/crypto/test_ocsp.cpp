@@ -2,6 +2,7 @@
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -497,7 +498,7 @@ TEST(OCSPTest, VerifyResponseClassifiesErrors) {
     if (!issuer || !leaf) {
         GTEST_SKIP() << "crypto fixture not found";
     }
-    const optional<ocsp_request> request = ocsp_request::create(*leaf, *issuer);
+    optional<ocsp_request> request = ocsp_request::create(*leaf, *issuer);
     ASSERT_TRUE(request.has_value());
 
     const optional<ocsp_response> corrupted = fixture_ocsp("ocsp_badsig.der");
@@ -528,4 +529,179 @@ TEST(OCSPTest, LoadsOcspResponseFile) {
     EXPECT_TRUE(store.load_ocsp_response_file(*candidate));
     EXPECT_EQ(store.ocsp_response_count(), 1u);
     EXPECT_FALSE(store.load_ocsp_response_file(path{"tests/resource/crypto/missing.der"}));
+}
+
+TEST(OCSPTest, DefaultConstructedObjectsAreSafe) {
+    const ocsp_response response;
+    EXPECT_FALSE(response.is_valid());
+    EXPECT_FALSE(response.is_successful());
+    EXPECT_TRUE(response.der().empty());
+    EXPECT_TRUE(response.raw().empty());
+    EXPECT_EQ(response.status(), ocsp_response_status::unknown);
+    EXPECT_TRUE(response.responses().empty());
+    EXPECT_TRUE(response.certificates().empty());
+    EXPECT_FALSE(response.has_unknown_critical_extension());
+    EXPECT_FALSE(response.has_contradictory_responses());
+    EXPECT_FALSE(response.verify_signature(x509_cert()));
+    EXPECT_FALSE(response.verify_signature(x509_cert(), vector<x509_cert>{}));
+    EXPECT_FALSE(response.has_nonce());
+    EXPECT_TRUE(response.nonce().empty());
+    EXPECT_FALSE(response.find_status(x509_cert(), x509_cert()).has_value());
+    const ocsp_verify_result verified = response.verify_response(ocsp_request(), x509_cert());
+    EXPECT_EQ(verified.error, ocsp_verify_error::invalid_response);
+    EXPECT_FALSE(static_cast<bool>(verified));
+
+    ocsp_request request;
+    EXPECT_FALSE(request.is_valid());
+    EXPECT_TRUE(request.der().empty());
+    EXPECT_TRUE(request.cert_ids().empty());
+    EXPECT_TRUE(request.nonce().empty());
+    EXPECT_FALSE(request.has_nonce());
+    EXPECT_FALSE(request.set_nonce(const_byte_view{}));
+    ocsp_single_response single{};
+    single.this_update = system_clock::now();
+    single.next_update = single.this_update + seconds(10);
+    single.has_next_update = true;
+    EXPECT_TRUE(single.is_time_valid(single.this_update));
+    EXPECT_FALSE(single.is_time_valid(single.this_update - seconds(1)));
+    EXPECT_TRUE(single.is_time_valid(single.next_update));
+    EXPECT_FALSE(single.is_time_valid(single.next_update + seconds(1)));
+    single.has_next_update = false;
+    EXPECT_TRUE(single.is_time_valid(single.this_update + seconds(100)));
+}
+
+TEST(OCSPTest, RequestNonceAndCreateValidation) {
+    const optional<x509_cert> issuer = fixture_cert("revocation_intermediate.crt");
+    const optional<x509_cert> leaf = fixture_cert("revocation_leaf_good.crt");
+    ASSERT_TRUE(issuer.has_value());
+    ASSERT_TRUE(leaf.has_value());
+    optional<ocsp_request> request = ocsp_request::create(*leaf, *issuer);
+    ASSERT_TRUE(request.has_value());
+    EXPECT_TRUE(request->is_valid());
+    const byte_vector der = request->der();
+    EXPECT_FALSE(der.empty());
+    const optional<ocsp_request> reparsed = ocsp_request::parse(der.view());
+    ASSERT_TRUE(reparsed.has_value());
+    EXPECT_EQ(reparsed->cert_ids().size(), 1u);
+    EXPECT_FALSE(reparsed->has_nonce());
+
+    const byte_vector empty_nonce;
+    const byte_vector max_nonce(64, 0x5A);
+    const byte_vector too_large_nonce(65, 0x5A);
+    const byte_vector tiny_nonce{0x01};
+    EXPECT_FALSE(request->set_nonce(empty_nonce.view()));
+    EXPECT_FALSE(request->set_nonce(too_large_nonce.view()));
+    EXPECT_TRUE(request->set_nonce(tiny_nonce.view()));
+    EXPECT_TRUE(request->has_nonce());
+    EXPECT_EQ(request->nonce().size(), 1u);
+    EXPECT_TRUE(request->set_nonce(max_nonce.view()));
+    EXPECT_EQ(request->nonce().size(), 64u);
+    const optional<ocsp_request> with_nonce = ocsp_request::parse(request->der().view());
+    ASSERT_TRUE(with_nonce.has_value());
+    EXPECT_TRUE(with_nonce->has_nonce());
+    EXPECT_EQ(with_nonce->nonce().size(), 64u);
+
+    EXPECT_TRUE(ocsp_request::parse_pem(pem_encode("OCSP REQUEST", const_byte_view(der.data(), der.size())).view())
+                        .has_value());
+    EXPECT_FALSE(ocsp_request::parse_pem(pem_encode("OCSP RESPONSE", const_byte_view(der.data(), der.size())).view())
+                         .has_value());
+    EXPECT_FALSE(ocsp_request::parse_pem(string_view("not pem")).has_value());
+    EXPECT_FALSE(ocsp_request::create(x509_cert(), *issuer).has_value());
+    EXPECT_FALSE(ocsp_request::create(*leaf, x509_cert()).has_value());
+    EXPECT_FALSE(ocsp_request::create(*leaf, *issuer, static_cast<digest_algorithm>(99)).has_value());
+}
+
+TEST(OCSPTest, ParsesAndRejectsStructuredRequestDer) {
+    const vector<byte_t> digest32(32, 0xAA);
+    auto tlv = [](const byte_t tag, const byte_vector& content) {
+        byte_vector out;
+        out.push_back(tag);
+        if (content.size() < 0x80) {
+            out.push_back(static_cast<byte_t>(content.size()));
+        } else {
+            out.push_back(static_cast<byte_t>(0x81));
+            out.push_back(static_cast<byte_t>(content.size()));
+        }
+        for (const byte_t value: content) {
+            out.push_back(value);
+        }
+        return out;
+    };
+    auto concat = [](const vector<byte_vector>& parts) {
+        byte_vector out;
+        for (const auto& part: parts) {
+            for (const byte_t value: part) {
+                out.push_back(value);
+            }
+        }
+        return out;
+    };
+    auto seq = [&](const vector<byte_vector>& parts) { return tlv(0x30, concat(parts)); };
+    const byte_vector sha256_oid = from_hex("0609608648016503040201").value();
+    const byte_vector null_value = {0x05, 0x00};
+    const byte_vector alg = seq({sha256_oid, null_value});
+    const byte_vector name_hash = tlv(0x04, digest32);
+    const byte_vector key_hash = tlv(0x04, digest32);
+    const byte_vector serial = tlv(0x02, {0x01});
+    auto certid = [&](const byte_vector& algorithm, const byte_vector& name, const byte_vector& key,
+                      const byte_vector& serial_value) { return seq({algorithm, name, key, serial_value}); };
+    auto request_der = [&](const byte_vector& tbs) { return seq({tbs}); };
+    const byte_vector valid = request_der(seq({seq({seq({certid(alg, name_hash, key_hash, serial)})})}));
+    const optional<ocsp_request> parsed = ocsp_request::parse(valid.view());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->cert_ids().size(), 1u);
+    EXPECT_EQ(parsed->cert_ids()[0].serial_number, "01");
+
+    const byte_vector version_zero = tlv(0xA0, tlv(0x02, {0x00}));
+    const byte_vector version_one = tlv(0xA0, tlv(0x02, {0x01}));
+    const byte_vector requestor_name = tlv(0xA1, tlv(0x81, {0x61, 0x40, 0x62}));
+    const byte_vector bad_requestor_name = tlv(0x81, {0x61});
+    const byte_vector request_list = seq({seq({certid(alg, name_hash, key_hash, serial)})});
+    const byte_vector nonce_oid = {0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x30, 0x01, 0x02};
+    const byte_vector nonce_extension = seq({tlv(0x06, nonce_oid), tlv(0x04, tlv(0x04, {0x01, 0x02}))});
+    const byte_vector extensions = seq({nonce_extension});
+    const byte_vector request_extensions = tlv(0xA2, extensions);
+
+    const optional<ocsp_request> with_fields = ocsp_request::parse(
+            request_der(seq({version_zero, requestor_name, request_list, request_extensions})).view());
+    ASSERT_TRUE(with_fields.has_value());
+    EXPECT_TRUE(with_fields->has_nonce());
+    EXPECT_EQ(with_fields->nonce().size(), 2u);
+
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({version_one, request_list})).view()).has_value());
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({tlv(0xA0, tlv(0x02, {0x00, 0x00})), request_list})).view())
+                         .has_value());
+    EXPECT_FALSE(
+            ocsp_request::parse(request_der(seq({tlv(0xA0, tlv(0x04, {0x00})), request_list})).view()).has_value());
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({bad_requestor_name, request_list})).view()).has_value());
+    EXPECT_FALSE(
+            ocsp_request::parse(
+                    request_der(seq({tlv(0xA1, concat({tlv(0x81, {0x61}), tlv(0x81, {0x62})})), request_list})).view())
+                    .has_value());
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({seq({})})).view()).has_value());
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({seq({tlv(0x04, {0x01})})})).view()).has_value());
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({seq({seq({})})})).view()).has_value());
+
+    EXPECT_FALSE(ocsp_request::parse(request_der(seq({seq({seq({tlv(0x04, {0x01})})})})).view()).has_value());
+    const byte_vector bad_certid_length = seq({seq({seq({certid(alg, tlv(0x04, {0x01}), key_hash, serial)})})});
+    EXPECT_FALSE(ocsp_request::parse(request_der(bad_certid_length).view()).has_value());
+    const byte_vector zero_serial = seq({seq({seq({certid(alg, name_hash, key_hash, tlv(0x02, {0x00}))})})});
+    EXPECT_FALSE(ocsp_request::parse(request_der(zero_serial).view()).has_value());
+    const byte_vector negative_serial = seq({seq({seq({certid(alg, name_hash, key_hash, tlv(0x02, {0x80}))})})});
+    EXPECT_FALSE(ocsp_request::parse(request_der(negative_serial).view()).has_value());
+    const byte_vector bad_alg = seq({seq({seq({certid(seq({tlv(0x06, {0x2A})}), name_hash, key_hash, serial)})})});
+    EXPECT_FALSE(ocsp_request::parse(request_der(bad_alg).view()).has_value());
+    const byte_vector bad_certid_tag = seq({seq({seq({tlv(0x04, {0x01})})})});
+    EXPECT_FALSE(ocsp_request::parse(request_der(bad_certid_tag).view()).has_value());
+    const byte_vector trailing_outer = concat({valid, tlv(0x05, {})});
+    EXPECT_FALSE(ocsp_request::parse(trailing_outer.view()).has_value());
+    const byte_vector explicit_signature = seq({seq({seq({certid(alg, name_hash, key_hash, serial)})}), tlv(0xA0, {})});
+    EXPECT_FALSE(ocsp_request::parse(explicit_signature.view()).has_value());
+    EXPECT_FALSE(ocsp_request::parse(
+                         request_der(seq({version_zero, requestor_name, request_list, tlv(0xA1, extensions)})).view())
+                         .has_value());
+    EXPECT_FALSE(
+            ocsp_request::parse(
+                    request_der(seq({version_zero, requestor_name, request_list, tlv(0xA2, tlv(0xA0, {}))})).view())
+                    .has_value());
 }

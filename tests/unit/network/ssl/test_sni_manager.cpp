@@ -68,3 +68,39 @@ TEST_F(SniManagerTest, CaseInsensitiveMatch) {
     sni.add_host("Example.COM", ssl_context{});
     EXPECT_TRUE(sni.has_host("example.com"));
 }
+
+TEST_F(SniManagerTest, DefaultContextFallsBackWhenNoExactOrWildcardMatch) {
+    sni_manager sni;
+    EXPECT_EQ(sni.select_context("example.com"), nullptr);
+    ssl_context expected(ssl_method::tls_server);
+    sni.set_default_context(move(expected));
+    const ssl_context* selected = sni.select_context("unknown.example");
+    ASSERT_NE(selected, nullptr);
+    EXPECT_TRUE(selected->is_valid());
+    const ssl_context* empty_name = sni.select_context("");
+    ASSERT_NE(empty_name, nullptr);
+    EXPECT_EQ(empty_name, selected);
+    EXPECT_NE(sni.select_ssl_ctx("unknown.example"), nullptr);
+    const optional<ssl_context> shared = sni.share_context("unknown.example");
+    ASSERT_TRUE(shared.has_value());
+    EXPECT_EQ(shared->native_handle(), selected->native_handle());
+    const optional<ssl_context> fallback = sni.share_context("other.example");
+    ASSERT_TRUE(fallback.has_value());
+    EXPECT_EQ(fallback->native_handle(), selected->native_handle());
+    sni_manager empty;
+    EXPECT_FALSE(empty.share_context("other.example").has_value());
+}
+
+TEST_F(SniManagerTest, WildcardEdgeCasesAndShortPatterns) {
+    sni_manager sni;
+    sni.add_host("*.example.com", ssl_context{});
+    sni.add_host("*invalid", ssl_context{});
+    sni.add_host("*", ssl_context{});
+    EXPECT_EQ(sni.select_context("example.com"), nullptr);
+    EXPECT_EQ(sni.select_context(".example.com"), nullptr);
+    EXPECT_EQ(sni.select_context("deep.sub.example.com"), nullptr);
+    EXPECT_NE(sni.select_context("WWW.EXAMPLE.COM"), nullptr);
+    EXPECT_EQ(sni.select_context("invalid"), nullptr);
+    sni.remove_host("missing.example");
+    EXPECT_EQ(sni.host_count(), 3u);
+}

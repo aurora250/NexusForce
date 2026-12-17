@@ -273,3 +273,30 @@ TEST(DNSCache, ConcurrentAccessIsConsistent) {
     const auto stats = cache.stats();
     EXPECT_EQ(stats.hits + stats.misses + stats.stale_hits, static_cast<uint64_t>(thread_count * iterations));
 }
+
+TEST(DNSCache, InvalidConfigurationIsRejected) {
+    dns_cache_config capacity;
+    capacity.capacity = 0_B;
+    EXPECT_THROW(dns_cache cache(capacity), value_exception);
+    dns_cache_config max_ttl;
+    max_ttl.max_ttl = seconds{-1};
+    EXPECT_THROW(dns_cache cache(max_ttl), value_exception);
+    dns_cache_config stale;
+    stale.serve_stale = seconds{-1};
+    EXPECT_THROW(dns_cache cache(stale), value_exception);
+    dns_cache_config prefetch;
+    prefetch.prefetch_threshold = seconds{-1};
+    EXPECT_THROW(dns_cache cache(prefetch), value_exception);
+}
+
+TEST(DNSCache, DisabledCacheSkipsPrefetchQueries) {
+    dns_cache_config config;
+    config.enabled = false;
+    config.serve_stale = seconds{5};
+    config.prefetch_threshold = seconds{5};
+    dns_cache cache(config);
+    cache.put("a", make_result("192.0.2.70"), seconds{1});
+    EXPECT_TRUE(cache.keys_needing_prefetch().empty());
+    EXPECT_FALSE(cache.needs_prefetch("a"));
+    EXPECT_EQ(cache.ecs_scope("a"), none);
+}

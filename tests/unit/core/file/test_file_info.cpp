@@ -20,3 +20,60 @@ TEST(CoreFileInfoTest, SizeObservesChangesOnTheSameHandle) {
     file_info moved(neforce::move(info));
     EXPECT_EQ(moved.size(), 3u);
 }
+
+TEST(CoreFileInfoTest, AttributesCanBeQueriedAndChangedOnOpenHandle) {
+    temp_file temporary;
+    auto& opened = temporary.file();
+    ASSERT_TRUE(opened.is_opened());
+    file_info info(opened.native_handle());
+    const auto initial = info.attributes();
+    EXPECT_NE(static_cast<native_id_type>(initial), 0);
+    EXPECT_TRUE(info.set_attributes(file_attri::readonly));
+    const auto readonly_attr = static_cast<native_id_type>(info.attributes());
+    EXPECT_EQ(readonly_attr & 0777, 0444);
+    EXPECT_TRUE(info.set_attributes(file_attri::normal));
+    const auto normal_attr = static_cast<native_id_type>(info.attributes());
+    EXPECT_NE(normal_attr & 0200, 0);
+}
+
+TEST(CoreFileInfoTest, AccessAndWriteTimesRoundTripThroughOpenHandle) {
+    temp_file temporary;
+    auto& opened = temporary.file();
+    ASSERT_TRUE(opened.is_opened());
+    file_info info(opened.native_handle());
+    const auto before_write = info.last_write_time();
+    const datetime access_time(2021, 5, 6, 7, 8, 9);
+    const datetime write_time(2022, 6, 7, 8, 9, 10);
+    EXPECT_TRUE(info.set_last_access_time(access_time));
+    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time).value());
+    EXPECT_TRUE(info.set_last_write_time(write_time));
+    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time).value());
+    EXPECT_EQ(timestamp(info.last_access_time()).to_datetime().year(), 2021);
+    EXPECT_NE(timestamp(info.last_write_time()).value(), timestamp(before_write).value());
+    const datetime access_time2(2023, 1, 2, 3, 4, 5);
+    const datetime write_time2(2024, 2, 3, 4, 5, 6);
+    EXPECT_TRUE(info.set_all_times(access_time2, write_time2));
+    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time2).value());
+    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time2).value());
+}
+
+TEST(CoreFileInfoTest, InvalidHandleReportsDefaultFailures) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    file_info invalid(nullptr);
+#else
+    file_info invalid(static_cast<file_info::native_handle_type>(-1));
+#endif
+    EXPECT_EQ(invalid.attributes(), file_attri::others);
+    EXPECT_FALSE(invalid.set_attributes(file_attri::normal));
+    EXPECT_EQ(invalid.size64(), 0u);
+    EXPECT_EQ(invalid.size(), 0u);
+    file_info::size_type out = 99;
+    EXPECT_FALSE(invalid.size(out));
+    EXPECT_EQ(out, 0u);
+    EXPECT_EQ(invalid.last_access_time().to_UTC(), datetime::epoch().to_UTC());
+    EXPECT_EQ(invalid.last_write_time().to_UTC(), datetime::epoch().to_UTC());
+    const datetime target(2020, 1, 1, 0, 0, 0);
+    EXPECT_FALSE(invalid.set_last_access_time(target));
+    EXPECT_FALSE(invalid.set_last_write_time(target));
+    EXPECT_FALSE(invalid.set_all_times(target, target));
+}

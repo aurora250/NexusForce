@@ -66,6 +66,19 @@ namespace {
         content.append(report.message);
         static_cast<void>(filesystem::create_and_write(g_death_marker, content, false));
     }
+
+    path g_nested_directory;
+    crash_dump::result g_nested_result;
+    int g_nested_calls = 0;
+
+    void reentrant_crash_callback(const crash_dump::report&, void*) noexcept {
+        ++g_nested_calls;
+        crash_dump::options nested;
+        nested.directory = g_nested_directory;
+        nested.file_prefix = "nested";
+        nested.include_memory = false;
+        g_nested_result = crash_dump::write(nested);
+    }
 } // namespace
 
 
@@ -497,4 +510,60 @@ TEST_F(CrashDumpTest, TerminateWritesCore) {
 #else
     GTEST_SKIP() << "skip in non-POSIX platform";
 #endif
+}
+
+TEST_F(CrashDumpTest, ManualDumpEmptyAndOversizedPrefixes) {
+    crash_dump::options empty_prefix;
+    empty_prefix.directory = directory_;
+    empty_prefix.file_prefix = "";
+    empty_prefix.include_memory = false;
+    const auto empty_result = crash_dump::write(empty_prefix);
+    ASSERT_EQ(empty_result.written, native_writer_available());
+    if (empty_result.written) {
+        EXPECT_TRUE(empty_result.file.filename().contains("nexusforce-"));
+    }
+
+    crash_dump::options long_prefix;
+    long_prefix.directory = directory_;
+    long_prefix.file_prefix = string(130, 'a');
+    long_prefix.include_memory = false;
+    const auto long_result = crash_dump::write(long_prefix);
+    ASSERT_EQ(long_result.written, native_writer_available());
+    if (long_result.written) {
+        const string filename = long_result.file.filename();
+        EXPECT_EQ(filename.find(string(95, 'a')), 0u);
+        EXPECT_EQ(filename.find(string(96, 'a')), string::npos);
+    }
+}
+
+TEST_F(CrashDumpTest, ReentrantWriteFromCallbackReturnsBusy) {
+    g_nested_directory = directory_;
+    g_nested_result = crash_dump::result{};
+    g_nested_calls = 0;
+    crash_dump::options options;
+    options.directory = directory_;
+    options.file_prefix = "outer";
+    options.include_memory = false;
+    options.callback = reentrant_crash_callback;
+    const auto outer_result = crash_dump::write(options);
+    EXPECT_EQ(g_nested_calls, 1);
+    EXPECT_FALSE(g_nested_result.written);
+    EXPECT_NE(g_nested_result.error, 0);
+    EXPECT_EQ(g_nested_result.file.empty(), true);
+    EXPECT_EQ(outer_result.written, native_writer_available());
+    if (outer_result.written) {
+        EXPECT_TRUE(outer_result.file.exists());
+    }
+}
+
+TEST_F(CrashDumpTest, InstallHandlersRejectsOversizedDirectory) {
+    crash_dump::options options;
+    options.directory = path(string(2100, 'd'));
+    options.install_terminate_handler = false;
+    options.install_signal_handlers = false;
+    options.install_exception_filter = false;
+    EXPECT_FALSE(crash_dump::install_handlers(options));
+    EXPECT_FALSE(crash_dump::handlers_installed());
+    crash_dump::uninstall_handlers();
+    EXPECT_FALSE(crash_dump::handlers_installed());
 }

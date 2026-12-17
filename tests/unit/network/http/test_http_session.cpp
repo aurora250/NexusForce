@@ -364,3 +364,235 @@ TEST_F(SessionRegenerateTest, TouchOnRegenerate) {
     s.regenerate_id();
     EXPECT_GE(s.last_access, before);
 }
+
+TEST_F(HttpCookieTest, ParseAttributeEdgeCases) {
+    auto c = http_cookie::parse("a=b; Domain=; Path=; Unknown=1; HttpOnly");
+    EXPECT_EQ(c.name.cookie_name(), "a");
+    EXPECT_EQ(c.value, "b");
+    EXPECT_TRUE(c.domain.empty());
+    EXPECT_TRUE(c.host_only);
+    EXPECT_TRUE(c.path.empty());
+    EXPECT_TRUE(c.http_only);
+    EXPECT_FALSE(c.secure);
+    EXPECT_EQ(c.same_site, "Strict");
+
+    auto bad = http_cookie::parse("a=b; Max-Age=not-a-number");
+    EXPECT_EQ(bad.max_age, seconds{-1});
+
+    auto negative = http_cookie::parse("a=b; Max-Age=-5");
+    EXPECT_EQ(negative.max_age, seconds{0});
+    EXPECT_TRUE(negative.is_expired());
+    EXPECT_FALSE(negative.is_valid());
+
+    auto custom = http_cookie::parse("a=b; SameSite=None; Secure");
+    EXPECT_EQ(custom.same_site, "None");
+    EXPECT_TRUE(custom.secure);
+
+    auto flag_only = http_cookie::parse("flag; Secure");
+    EXPECT_TRUE(flag_only.secure);
+    EXPECT_TRUE(flag_only.value.empty());
+}
+
+TEST_F(HttpCookieTest, ExpiresParsingAndExpirationPrecedence) {
+    auto expired = http_cookie::parse("a=b; Expires=Wed, 21 Oct 2015 07:28:00 GMT");
+    EXPECT_EQ(expired.max_age, seconds{-1});
+    EXPECT_TRUE(expired.is_expired());
+    EXPECT_FALSE(expired.is_valid());
+
+    auto future = http_cookie::parse("a=b; Expires=Wed, 21 Oct 2099 07:28:00 GMT");
+    EXPECT_FALSE(future.is_expired());
+    EXPECT_TRUE(future.is_valid());
+
+    auto invalid_expires = http_cookie::parse("a=b; Expires=not a date");
+    EXPECT_FALSE(invalid_expires.is_expired());
+
+    http_cookie max_age_wins;
+    max_age_wins.name = http_cookie_name{"s"};
+    max_age_wins.value = "v";
+    max_age_wins.max_age = seconds{3600};
+    max_age_wins.max_age_start = datetime::now();
+    max_age_wins.expires = datetime::epoch();
+    EXPECT_FALSE(max_age_wins.is_expired());
+    EXPECT_TRUE(max_age_wins.is_valid());
+
+    http_cookie elapsed;
+    elapsed.name = http_cookie_name{"s"};
+    elapsed.value = "v";
+    elapsed.max_age = seconds{1};
+    elapsed.max_age_start = datetime::now() - 10;
+    EXPECT_TRUE(elapsed.is_expired());
+    EXPECT_FALSE(elapsed.is_valid());
+
+    http_cookie wildcard;
+    wildcard.name = http_cookie_name{"s"};
+    wildcard.value = "v";
+    wildcard.max_age = seconds{3600};
+    wildcard.max_age_start = datetime::now();
+    EXPECT_FALSE(wildcard.is_expired());
+}
+
+TEST_F(HttpCookieTest, ToStringCoversAllAttributesAndEmptyName) {
+    http_cookie c;
+    c.name = http_cookie_name{"sid"};
+    c.value = "v";
+    c.domain = "example.com";
+    c.path = "/app";
+    c.max_age = seconds{120};
+    c.max_age_start = datetime::now();
+    c.expires = datetime::now() + 3600;
+    c.secure = true;
+    c.http_only = true;
+    c.same_site = "Lax";
+    const string text = c.to_string();
+    EXPECT_TRUE(text.contains("sid=v"));
+    EXPECT_TRUE(text.contains("; Domain=example.com"));
+    EXPECT_TRUE(text.contains("; Path=/app"));
+    EXPECT_TRUE(text.contains("; Max-Age=120"));
+    EXPECT_TRUE(text.contains("; Expires="));
+    EXPECT_TRUE(text.contains("; Secure"));
+    EXPECT_TRUE(text.contains("; HttpOnly"));
+    EXPECT_TRUE(text.contains("; SameSite=Lax"));
+
+    http_cookie anonymous;
+    anonymous.name = http_cookie_name{""};
+    EXPECT_EQ(anonymous.to_string(), "");
+
+    http_cookie nonpositive;
+    nonpositive.name = http_cookie_name{"x"};
+    nonpositive.value = "1";
+    nonpositive.set_expires_from_now(seconds{0});
+    EXPECT_EQ(nonpositive.max_age, seconds{0});
+    EXPECT_TRUE(nonpositive.is_expired());
+    EXPECT_FALSE(nonpositive.is_valid());
+    nonpositive.set_expires_from_now(seconds{-5});
+    EXPECT_TRUE(nonpositive.is_expired());
+
+    http_cookie future;
+    future.name = http_cookie_name{"y"};
+    future.value = "2";
+    future.set_expires_from_now(seconds{60});
+    EXPECT_EQ(future.max_age, seconds{60});
+    EXPECT_FALSE(future.is_expired());
+    EXPECT_TRUE(future.is_valid());
+    EXPECT_GT(future.expires, datetime::epoch());
+}
+
+TEST_F(HttpSessionTest, ToStringCloneSnapshotAndTiming) {
+    http_session s;
+    s.id = "abc";
+    s.set("k", "v");
+    const string before = s.to_string();
+    EXPECT_TRUE(before.contains("Session ID: [abc]"));
+    EXPECT_TRUE(before.contains("Data:"));
+    EXPECT_TRUE(before.contains("  k = v"));
+    EXPECT_TRUE(before.contains("Is New: false"));
+    EXPECT_TRUE(before.contains("Valid: true"));
+
+    s.max_age = seconds{120};
+    s.last_access = datetime::now() - 5;
+    const auto snapshot = s.data_snapshot();
+    EXPECT_EQ(snapshot.size(), 1U);
+    auto copy = s.clone();
+    EXPECT_EQ(copy.session_id(), "abc");
+    EXPECT_EQ(copy.get("k"), "v");
+    EXPECT_EQ(copy.max_age, seconds{120});
+    copy.set("k", "copy");
+    EXPECT_EQ(s.get("k"), "v");
+    EXPECT_EQ(copy.get("k"), "copy");
+    copy.invalidate();
+    EXPECT_FALSE(copy.is_valid());
+    EXPECT_TRUE(s.is_valid());
+    EXPECT_GE(s.age().count(), 0);
+    EXPECT_GE(s.idle_time().count(), 5);
+
+    s.invalidate();
+    const string invalid_text = s.to_string();
+    EXPECT_TRUE(invalid_text.contains("Valid: false"));
+    EXPECT_FALSE(invalid_text.contains("  k = v"));
+}
+
+TEST_F(HttpSessionTest, ExpirationEdgeCasesAndStateSetters) {
+    http_session s;
+    s.id = "test";
+    s.max_age = seconds{0};
+    s.last_access = datetime::now() - 100;
+    EXPECT_FALSE(s.expired());
+    EXPECT_TRUE(s.is_valid());
+
+    s.set_max_age(seconds{30});
+    s.set_last_access(datetime::now() - 100);
+    EXPECT_TRUE(s.expired(seconds{10}));
+    EXPECT_TRUE(s.expired());
+    s.set_last_access(datetime::now());
+    EXPECT_FALSE(s.expired(seconds{10}));
+
+    s.id.clear();
+    EXPECT_FALSE(s.is_valid());
+    s.id = "restored";
+    s.is_new = true;
+    EXPECT_TRUE(s.is_new_session());
+    s.touch();
+    EXPECT_FALSE(s.is_new_session());
+    EXPECT_TRUE(s.is_valid());
+
+    s.set("a", "1");
+    s.set("b", "2");
+    EXPECT_EQ(s.data_snapshot().size(), 2U);
+    s.regenerate_id();
+    EXPECT_NE(s.session_id(), "restored");
+    EXPECT_EQ(s.get("a"), "1");
+}
+
+TEST_F(HttpSessionTest, SessionHandleSharedPtrAndLazyResolvers) {
+    auto owned = make_shared<http_session>();
+    owned->id = "shared";
+    owned->is_new = false;
+    http_session_handle handle;
+    handle = owned;
+    EXPECT_TRUE(handle.created());
+    EXPECT_EQ(handle.materialized(), owned.get());
+    EXPECT_EQ(handle.get(), owned.get());
+    EXPECT_TRUE(handle != nullptr);
+    EXPECT_EQ(handle->id, "shared");
+    EXPECT_EQ((*handle).id, "shared");
+    handle.reset();
+    EXPECT_FALSE(handle);
+    EXPECT_TRUE(handle == nullptr);
+    EXPECT_FALSE(handle.created());
+
+    auto fresh = make_shared<http_session>();
+    fresh->id = "fresh";
+    int shared_calls = 0;
+    handle.set_shared_resolver([&] {
+        ++shared_calls;
+        return fresh;
+    });
+    EXPECT_EQ(handle.materialized(), nullptr);
+    EXPECT_EQ(handle.get(), fresh.get());
+    EXPECT_EQ(shared_calls, 1);
+    EXPECT_TRUE(handle.created());
+    EXPECT_EQ(handle.get(), fresh.get());
+    EXPECT_EQ(shared_calls, 1);
+    handle.reset();
+
+    int resolver_calls = 0;
+    handle.set_resolver([&] {
+        ++resolver_calls;
+        return fresh.get();
+    });
+    EXPECT_EQ(handle.get(), fresh.get());
+    EXPECT_EQ(resolver_calls, 1);
+    EXPECT_TRUE(handle.created());
+    EXPECT_EQ(handle.get(), fresh.get());
+    EXPECT_EQ(resolver_calls, 1);
+    handle.reset();
+
+    handle.set_shared_resolver([&] { return shared_ptr<http_session>(); });
+    EXPECT_EQ(handle.get(), nullptr);
+    EXPECT_FALSE(handle.created());
+
+    http_session_handle null_handle;
+    EXPECT_EQ(null_handle.get(), nullptr);
+    EXPECT_FALSE(null_handle.created());
+    EXPECT_EQ(null_handle.materialized(), nullptr);
+}

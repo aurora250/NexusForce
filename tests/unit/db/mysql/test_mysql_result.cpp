@@ -12,4 +12,11 @@ TEST_F(MysqlResultTest, DefaultConstructorCreatesEmpty) {
     EXPECT_EQ(result.column_count(), 0);
 }
 
+TEST_F(MysqlResultTest, DefaultNextReturnsFalse) {
+    mysql_result result;
+    EXPECT_FALSE(result.next());
+    EXPECT_TRUE(result.column_names().empty());
+    EXPECT_TRUE(result.column_types().empty());
+}
+
 #endif

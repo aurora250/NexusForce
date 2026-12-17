@@ -104,3 +104,63 @@ TEST(TuiToolRunnerTest, OutputRingDropsOldestLines) {
 
     EXPECT_EQ(runner->output(), "l3\nl4\nl5");
 }
+
+TEST(TuiToolRunnerTest, UnsetupRunnerIsSafeAndBuffersOutput) {
+    reactor ctx;
+    serial_executor s{ctx};
+    tool_runner_option opt;
+    opt.card.title = "bash";
+    tool_runner runner(ctx, s, opt);
+    EXPECT_FALSE(runner.running());
+    EXPECT_EQ(runner.exit_code(), -1);
+    EXPECT_EQ(runner.render().kind(), element::kind::empty);
+    EXPECT_FALSE(runner.on_key(make_key(key_event::type::enter)));
+    EXPECT_FALSE(runner.on_mouse(mouse_event{}));
+    EXPECT_FALSE(runner.start("echo hi"));
+    runner.interrupt();
+    runner.append_output(""_sv);
+    runner.append_output("abc"_sv);
+    runner.on_animation(16);
+    EXPECT_EQ(runner.output(), "abc");
+    runner.on_animation(16);
+    EXPECT_EQ(runner.output(), "abc");
+    runner.cleanup();
+}
+
+TEST(TuiToolRunnerTest, SetupCardDelegationAndOutputTrim) {
+    host_root holder;
+    headless app(&holder, 40, 8);
+    tool_runner_option opt;
+    opt.card.title = "bash";
+    opt.card.collapsed = false;
+    opt.max_output_lines = 3;
+    auto owned = make_unique<tool_runner>(app.context(), app.executor(), opt);
+    tool_runner* runner = owned.get();
+    holder.add_child(move(owned));
+    app.render();
+    EXPECT_EQ(runner->render().kind(), runner->card().render().kind());
+    EXPECT_FALSE(runner->on_key(make_key(key_event::type::F1)));
+    EXPECT_FALSE(runner->on_mouse(mouse_event{}));
+
+    runner->append_output("l1\nl2\nl3\nl4\nl5"_sv);
+    runner->on_animation(16);
+    EXPECT_EQ(runner->output(), "l3\nl4\nl5");
+    runner->on_animation(16);
+    EXPECT_EQ(runner->output(), "l3\nl4\nl5");
+    EXPECT_EQ(runner->exit_code(), -1);
+}
+
+TEST(TuiToolRunnerTest, UnlimitedOutputAndFactory) {
+    host_root holder;
+    headless app(&holder, 40, 8);
+    tool_runner_option opt;
+    opt.card.title = "bash";
+    opt.max_output_lines = 0;
+    auto owned = tool_runner_component(app.context(), app.executor(), opt);
+    tool_runner* runner = static_cast<tool_runner*>(owned.get());
+    holder.add_child(move(owned));
+    app.render();
+    runner->append_output("a\nb\nc\nd\ne"_sv);
+    runner->on_animation(16);
+    EXPECT_EQ(runner->output(), "a\nb\nc\nd\ne");
+}

@@ -6,27 +6,84 @@
 #include <NeForce/core/container/queue.hpp>
 #include <NeForce/core/container/set.hpp>
 #include <NeForce/core/container/stack.hpp>
+#include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
 #include <NeForce/core/container/vector.hpp>
 
 using namespace neforce;
 
-#ifdef NEFORCE_STATE_DEBUG
+namespace {
+    struct nested_vector_value {
+        vector<string> items;
+    };
 
+    struct incomplete_graph_node;
 
-#endif
+    struct incomplete_graph_holder {
+        vector<incomplete_graph_node> children;
+        vector<incomplete_graph_node, std::allocator<incomplete_graph_node>> children_std_alloc;
+        incomplete_graph_holder* parent = nullptr;
+    };
 
+    struct incomplete_graph_node {
+        int value = 0;
+        incomplete_graph_holder kids;
+    };
 
-#ifdef NEFORCE_STATE_DEBUG
+    struct vector_throwing_value {
+        static int copies_before_throw;
+        static int moves_before_throw;
+        static int defaults_before_throw;
+        int value = 0;
 
+        vector_throwing_value() {
+            if (defaults_before_throw == 0) {
+                throw value_exception("vector default failure");
+            }
+            if (defaults_before_throw > 0) {
+                --defaults_before_throw;
+            }
+        }
 
-#endif
+        explicit vector_throwing_value(const int v) :
+        value(v) {}
 
+        vector_throwing_value(const vector_throwing_value& other) :
+        value(other.value) {
+            if (copies_before_throw == 0) {
+                throw value_exception("vector copy failure");
+            }
+            if (copies_before_throw > 0) {
+                --copies_before_throw;
+            }
+        }
 
-#ifndef NDEBUG
+        vector_throwing_value& operator=(const vector_throwing_value& other) {
+            value = other.value;
+            return *this;
+        }
 
-#endif
+        vector_throwing_value(vector_throwing_value&& other) :
+        value(other.value) {
+            if (moves_before_throw == 0) {
+                throw value_exception("vector move failure");
+            }
+            if (moves_before_throw > 0) {
+                --moves_before_throw;
+            }
+        }
+
+        vector_throwing_value& operator=(vector_throwing_value&& other) {
+            value = other.value;
+            return *this;
+        }
+    };
+
+    int vector_throwing_value::copies_before_throw = -1;
+    int vector_throwing_value::moves_before_throw = -1;
+    int vector_throwing_value::defaults_before_throw = -1;
+} // namespace
 
 
 class VectorTest : public ::testing::Test {
@@ -895,12 +952,6 @@ TEST_F(VectorTest, ByteVector) {
 }
 
 
-namespace {
-    struct nested_vector_value {
-        vector<string> items;
-    };
-} // namespace
-
 TEST_F(VectorTest, CopyAssignmentKeepsNestedBuffersIndependent) {
     vector<nested_vector_value> first;
     nested_vector_value value;
@@ -921,23 +972,6 @@ TEST_F(VectorTest, CopyAssignmentKeepsNestedBuffersIndependent) {
     EXPECT_EQ(target[0].items[0], string{"a"});
     EXPECT_EQ(target[0].items[1], string{"b"});
 }
-
-
-namespace {
-    struct incomplete_graph_node;
-
-    struct incomplete_graph_holder {
-        vector<incomplete_graph_node> children;
-        vector<incomplete_graph_node, std::allocator<incomplete_graph_node>> children_std_alloc;
-        incomplete_graph_holder* parent = nullptr;
-    };
-
-    struct incomplete_graph_node {
-        int value = 0;
-        incomplete_graph_holder kids;
-    };
-
-} // namespace
 
 
 TEST_F(VectorTest, AcceptsIncompleteElementType) {
@@ -985,4 +1019,115 @@ TEST_F(VectorTest, StdAllocatorAssignmentAndSwap) {
     ASSERT_EQ(swapped.size(), 2U);
     ASSERT_EQ(copied.size(), 1U);
     EXPECT_EQ(copied[0], 9);
+}
+
+TEST_F(VectorTest, InitializerListAssignWithinCapacity) {
+    vector<int> v = {1, 2, 3, 4, 5};
+    v.resize(2);
+    v = {10, 20, 30, 40};
+    ASSERT_EQ(v.size(), 4u);
+    EXPECT_LE(v.capacity(), 5u);
+    EXPECT_EQ(v[0], 10);
+    EXPECT_EQ(v[3], 40);
+}
+
+TEST_F(VectorTest, InsertBranchesWithSpareCapacity) {
+    vector<int> v;
+    v.reserve(10);
+    for (int i = 1; i <= 5; ++i) {
+        v.push_back(i);
+    }
+    v.insert(v.begin() + 1, 2, 9);
+    ASSERT_EQ(v.size(), 7u);
+    EXPECT_EQ(v[0], 1);
+    EXPECT_EQ(v[1], 9);
+    EXPECT_EQ(v[2], 9);
+    EXPECT_EQ(v[3], 2);
+    EXPECT_EQ(v[6], 5);
+
+    const int copy_value = 4;
+    v.insert(v.end(), copy_value);
+    v.insert(v.end(), 8);
+    ASSERT_EQ(v.size(), 9u);
+    EXPECT_EQ(v[7], 4);
+    EXPECT_EQ(v[8], 8);
+
+    vector<string> words;
+    words.reserve(4);
+    words.push_back("a");
+    words.push_back("c");
+    words.insert(words.begin() + 1, string("b"));
+    ASSERT_EQ(words.size(), 3u);
+    EXPECT_EQ(words[0], string("a"));
+    EXPECT_EQ(words[1], string("b"));
+    EXPECT_EQ(words[2], string("c"));
+}
+
+TEST_F(VectorTest, ShrinkToFitClearedVectorReleasesStorage) {
+    vector<int> v = {1, 2, 3};
+    ASSERT_GT(v.capacity(), 0u);
+    v.clear();
+    v.shrink_to_fit();
+    EXPECT_TRUE(v.empty());
+    EXPECT_EQ(v.capacity(), 0u);
+    EXPECT_EQ(v.data(), nullptr);
+}
+
+TEST_F(VectorTest, AssignWithSpareCapacityFillsWithoutAllocation) {
+    vector<int> v;
+    v.reserve(5);
+    const size_t cap = v.capacity();
+    v.assign(3, 7);
+    ASSERT_EQ(v.size(), 3u);
+    EXPECT_EQ(v.capacity(), cap);
+    EXPECT_EQ(v[0], 7);
+    EXPECT_EQ(v[2], 7);
+}
+
+TEST_F(VectorTest, ThrowingCopyPathsRollBack) {
+    vector<vector_throwing_value> source;
+    source.emplace_back(1);
+    source.emplace_back(2);
+    vector_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW((vector<vector_throwing_value>(source.begin(), source.end())), value_exception);
+    vector<vector_throwing_value> target;
+    target.emplace_back(9);
+    vector_throwing_value::copies_before_throw = 1;
+    EXPECT_THROW(target = source, value_exception);
+    ASSERT_EQ(target.size(), 1u);
+    EXPECT_EQ(target[0].value, 9);
+    vector_throwing_value fill_value(5);
+    vector_throwing_value::copies_before_throw = 1;
+    vector<vector_throwing_value> empty;
+    EXPECT_THROW(empty.assign(3, fill_value), value_exception);
+    EXPECT_TRUE(empty.empty());
+    vector_throwing_value::copies_before_throw = -1;
+}
+
+TEST_F(VectorTest, ThrowingMovePathsRollBack) {
+    vector<vector_throwing_value> v;
+    v.emplace_back(1);
+    v.emplace_back(2);
+    vector_throwing_value::moves_before_throw = 1;
+    EXPECT_THROW(v.reserve(10), value_exception);
+    ASSERT_EQ(v.size(), 2u);
+    EXPECT_EQ(v[0].value, 1);
+    vector_throwing_value::moves_before_throw = 1;
+    EXPECT_THROW(v.emplace(v.begin(), 99), value_exception);
+    ASSERT_EQ(v.size(), 2u);
+    EXPECT_EQ(v[1].value, 2);
+    vector_throwing_value::moves_before_throw = -1;
+    v.reserve(4);
+    vector_throwing_value::moves_before_throw = 1;
+    EXPECT_THROW(v.shrink_to_fit(), value_exception);
+    ASSERT_EQ(v.size(), 2u);
+    vector_throwing_value::moves_before_throw = -1;
+}
+
+TEST_F(VectorTest, ThrowingDefaultConstructionRollsBack) {
+    vector_throwing_value::defaults_before_throw = 1;
+    EXPECT_THROW((vector<vector_throwing_value>(3)), value_exception);
+    vector_throwing_value::defaults_before_throw = 1;
+    EXPECT_THROW((vector<vector_throwing_value>(3, allocator<vector_throwing_value>())), value_exception);
+    vector_throwing_value::defaults_before_throw = -1;
 }

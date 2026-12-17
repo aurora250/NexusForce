@@ -156,6 +156,24 @@ namespace {
     }
 
     void append_raw(byte_vector& out, const string& text) { out.insert(out.end(), text.begin(), text.end()); }
+
+    byte_vector message_with_record(const string& owner, const uint16_t type, const uint32_t ttl,
+                                    const byte_vector& rdata) {
+        byte_vector wire = make_header(0x4242, 0x8180, 0, 1);
+        append_record(wire, owner, type, ttl, rdata);
+        return wire;
+    }
+
+    dns_record make_record_with_rdata(const dns_record::raw type, const byte_vector& rdata) {
+        dns_record record;
+        record.name = "example.com";
+        record.type = type;
+        record.class_type = dns_class::internet;
+        record.ttl = seconds{60};
+        record.rdata = rdata;
+        return record;
+    }
+
 } // namespace
 
 
@@ -1943,4 +1961,424 @@ TEST(DnsMessageWire, MaxLengthNameRoundTripsWithoutTruncation) {
     const dns_message parsed = dns_message::parse(message.serialize());
     ASSERT_EQ(parsed.questions.size(), 1U);
     EXPECT_EQ(parsed.questions[0].name, name);
+}
+
+TEST(DnsMessageWire, SerializeRecordFromTextCoversAllTypedRecords) {
+    struct case_info {
+        dns_record::raw type;
+        const char* text;
+        const char* expected;
+    };
+    const string long_txt(300, 'x');
+    const case_info cases[] = {
+            {dns_record::AAAA, "2001:db8::1", "2001:db8::1"},
+            {dns_record::NS, "ns.example", "ns.example"},
+            {dns_record::CNAME, "target.example", "target.example"},
+            {dns_record::PTR, "ptr.example", "ptr.example"},
+            {dns_record::HINFO, "x86_64 linux", "x86_64 linux"},
+            {dns_record::MX, "10 mail.example", "10 mail.example"},
+            {dns_record::TXT, "hello world", "hello world"},
+            {dns_record::SOA, "ns.example hostmaster.example 1 2 3 4 5", "ns.example hostmaster.example 1 2 3 4 5"},
+            {dns_record::DNSKEY, "257 3 8 AQID", "257 3 8 AQID"},
+            {dns_record::DS, "12345 8 2 deadbeef", "12345 8 2 deadbeef"},
+            {dns_record::SIG, "1 8 2 300 200 100 1234 signer.example AQID",
+             "1 8 2 300 200 100 1234 signer.example AQID"},
+            {dns_record::RRSIG, "1 8 2 300 200 100 1234 signer.example AQID",
+             "1 8 2 300 200 100 1234 signer.example AQID"},
+            {dns_record::NSEC, "next.example 0001", "next.example 0001"},
+            {dns_record::CAA, "0 issue ca.example", "0 issue ca.example"},
+            {dns_record::NAPTR, "10 20 s SIP+D2U !regex! replacement.example",
+             "10 20 s SIP+D2U !regex! replacement.example"},
+            {dns_record::TLSA, "3 1 1 deadbeef", "3 1 1 deadbeef"},
+            {dns_record::SVCB, "1 svc.example 0003000201bb", "1 svc.example 0003000201bb"},
+            {dns_record::HTTPS, "1 svc.example -", "1 svc.example "},
+            {dns_record::SSHFP, "1 2 deadbeef", "1 2 deadbeef"},
+            {dns_record::URI, "10 20 https://example", "10 20 https://example"},
+            {dns_record::NSEC3, "1 0 2 aabb ccdd 4001", "1 0 2 aabb ccdd 4001"},
+            {dns_record::NSEC3PARAM, "1 0 2 aabb", "1 0 2 aabb"},
+            {dns_record::TXT, long_txt.data(), long_txt.data()}};
+    for (const auto& entry: cases) {
+        SCOPED_TRACE(static_cast<int>(entry.type));
+        dns_record record("example.com", entry.type, dns_class::internet, 60, entry.text);
+        const byte_vector wire = dns_record::serialize_record(record);
+        byte_vector full = make_header(0x5151, 0x8180, 0, 1);
+        full.insert(full.end(), wire.begin(), wire.end());
+        const dns_message parsed = dns_message::parse(full);
+        ASSERT_EQ(parsed.answers.size(), 1u);
+        EXPECT_EQ(parsed.answers[0].data, entry.expected);
+        EXPECT_EQ(parsed.answers[0].effective_type(), static_cast<uint16_t>(entry.type));
+    }
+    dns_record empty_txt("example.com", dns_record::TXT, dns_class::internet, 60, "");
+    const byte_vector empty_wire = dns_record::serialize_record(empty_txt);
+    byte_vector empty_full = make_header(0x5152, 0x8180, 0, 1);
+    empty_full.insert(empty_full.end(), empty_wire.begin(), empty_wire.end());
+    const dns_message parsed_empty = dns_message::parse(empty_full);
+    ASSERT_EQ(parsed_empty.answers.size(), 1u);
+    EXPECT_EQ(parsed_empty.answers[0].data, "");
+}
+
+TEST(DnsMessageWire, SerializeRecordRejectsMalformedText) {
+    struct bad_case {
+        dns_record::raw type;
+        string text;
+    };
+    const string too_long_tag(256, 'a');
+    const string too_long_string(256, 'b');
+    const string big_hex(512, 'a');
+    vector<bad_case> cases;
+    cases.push_back({dns_record::A, "not-an-ip"});
+    cases.push_back({dns_record::A, "1.2.3.4 5.6.7.8"});
+    cases.push_back({dns_record::AAAA, "not-v6"});
+    cases.push_back({dns_record::AAAA, "2001:db8::1 extra"});
+    cases.push_back({dns_record::NS, "a b"});
+    cases.push_back({dns_record::HINFO, "only-cpu"});
+    cases.push_back({dns_record::HINFO, too_long_string + " os"});
+    cases.push_back({dns_record::MX, "10"});
+    cases.push_back({dns_record::MX, "70000 mail.example"});
+    cases.push_back({dns_record::SRV, "1 2 3"});
+    cases.push_back({dns_record::SRV, "1 2 70000 target.example"});
+    cases.push_back({dns_record::SOA, "m r 1 2 3 4"});
+    cases.push_back({dns_record::SOA, "m r 1 2 3 4 x"});
+    cases.push_back({dns_record::DNSKEY, "257 3 8"});
+    cases.push_back({dns_record::DNSKEY, "257 3 8 !!!notbase64!!!"});
+    cases.push_back({dns_record::DS, "1 2 3"});
+    cases.push_back({dns_record::DS, "1 2 3 zzzz"});
+    cases.push_back({dns_record::SIG, "1 2 3 4 5 6 7 8"});
+    cases.push_back({dns_record::SIG, "1 2 3 4 5 6 7 signer.example !!!"});
+    cases.push_back({dns_record::NSEC, "next.example"});
+    cases.push_back({dns_record::NSEC, "next.example zzzz"});
+    cases.push_back({dns_record::CAA, "0 issue"});
+    cases.push_back({dns_record::CAA, "0 " + too_long_tag + " value"});
+    cases.push_back({dns_record::CAA, "0 is-sue value"});
+    cases.push_back({dns_record::NAPTR, "1 2 a b c"});
+    cases.push_back({dns_record::NAPTR, "1 2 " + too_long_string + " b c target.example"});
+    cases.push_back({dns_record::TLSA, "3 1 1"});
+    cases.push_back({dns_record::TLSA, "3 1 1 zz"});
+    cases.push_back({dns_record::SVCB, "1 target.example"});
+    cases.push_back({dns_record::SVCB, "1 target.example zz"});
+    cases.push_back({dns_record::SSHFP, "1 2"});
+    cases.push_back({dns_record::SSHFP, "1 2 zz"});
+    cases.push_back({dns_record::URI, "1 2"});
+    cases.push_back({dns_record::NSEC3, "1 0 2 - -"});
+    cases.push_back({dns_record::NSEC3, "1 0 2 " + big_hex + " - -"});
+    cases.push_back({dns_record::NSEC3, "1 0 2 - " + big_hex + " -"});
+    cases.push_back({dns_record::NSEC3PARAM, "1 0 2"});
+    cases.push_back({dns_record::NSEC3PARAM, "1 0 2 " + big_hex});
+    for (const auto& entry: cases) {
+        SCOPED_TRACE(static_cast<int>(entry.type));
+        dns_record record("example.com", entry.type, dns_class::internet, 60, entry.text);
+        EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception) << entry.text.data();
+    }
+}
+
+TEST(DnsMessageWire, SerializeRecordRejectsInvalidNamesTtlAndLength) {
+    dns_record record("a..b", dns_record::A, dns_class::internet, 60, "192.0.2.1");
+    EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception);
+    record.name = string(64, 'a') + ".example";
+    EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception);
+    record.name = "example.com";
+    record.ttl = seconds{-1};
+    EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception);
+    record.ttl = seconds{static_cast<int64_t>(0x100000000LL)};
+    EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception);
+    record.ttl = seconds{60};
+    record.rdata = byte_vector(65536, 0x00);
+    EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception);
+    record.rdata.clear();
+    string too_long_name;
+    for (int label = 0; label < 4; ++label) {
+        if (!too_long_name.empty()) {
+            too_long_name.push_back('.');
+        }
+        too_long_name += string(63, 'a');
+    }
+    record.name = too_long_name;
+    EXPECT_THROW(static_cast<void>(dns_record::serialize_record(record)), dns_exception);
+}
+
+TEST(DnsMessageWire, ParseRejectsMalformedTypedRecords) {
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 28, 60, byte_vector(4, 0)))),
+                 dns_exception);
+    byte_vector trailing_domain = encode_name("target.example");
+    trailing_domain.push_back(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 5, 60, trailing_domain))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 15, 60, byte_vector{0}))),
+                 dns_exception);
+    byte_vector trailing_mx;
+    byte_writer mx_writer(trailing_mx);
+    mx_writer.write_be16(10);
+    const byte_vector mail = encode_name("mail.example");
+    mx_writer.write_bytes(mail).write_u8(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 15, 60, trailing_mx))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 33, 60, byte_vector(6, 0)))),
+                 dns_exception);
+    byte_vector trailing_srv(6, 0);
+    const byte_vector srv_name = encode_name("target.example");
+    trailing_srv.insert(trailing_srv.end(), srv_name.begin(), srv_name.end());
+    trailing_srv.push_back(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 33, 60, trailing_srv))),
+                 dns_exception);
+    byte_vector short_soa{0, 0};
+    short_soa.resize(21, 0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 6, 60, short_soa))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 48, 60, byte_vector(3, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 43, 60, byte_vector(3, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 46, 60, byte_vector(17, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 24, 60, byte_vector(17, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 257, 60, byte_vector{0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 257, 60, byte_vector{0, 0}))),
+                 dns_exception);
+    EXPECT_THROW(
+            static_cast<void>(dns_message::parse(message_with_record("example.com", 257, 60, byte_vector{0, 5, 'a'}))),
+            dns_exception);
+    byte_vector bad_caa_tag{0, 1, '-'};
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 257, 60, bad_caa_tag))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 35, 60, byte_vector(3, 0)))),
+                 dns_exception);
+    byte_vector bad_naptr;
+    byte_writer naptr_writer(bad_naptr);
+    naptr_writer.write_be16(1).write_be16(2).write_u8(5).write_u8('a');
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 35, 60, bad_naptr))),
+                 dns_exception);
+    byte_vector trailing_naptr;
+    byte_writer trailing_naptr_writer(trailing_naptr);
+    trailing_naptr_writer.write_be16(1).write_be16(2).write_u8(0).write_u8(0).write_u8(0).write_u8(0).write_u8(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 35, 60, trailing_naptr))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 52, 60, byte_vector(2, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 64, 60, byte_vector{0, 1}))),
+                 dns_exception);
+    byte_vector params;
+    byte_writer param_writer(params);
+    param_writer.write_be16(3).write_be16(2).write_be16(443);
+    param_writer.write_be16(1).write_be16(1).write_u8('h');
+    byte_vector bad_svcb;
+    byte_writer svcb_writer(bad_svcb);
+    svcb_writer.write_be16(1).write_u8(0);
+    svcb_writer.write_bytes(params);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 64, 60, bad_svcb))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 13, 60, byte_vector{5, 'a'}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 44, 60, byte_vector{1}))),
+                 dns_exception);
+    EXPECT_THROW(
+            static_cast<void>(dns_message::parse(message_with_record("example.com", 256, 60, byte_vector{0, 1, 0}))),
+            dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 50, 60, byte_vector(4, 0)))),
+                 dns_exception);
+    byte_vector nsec3_bad_salt{1, 0, 0, 2, 5, 0};
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 50, 60, nsec3_bad_salt))),
+                 dns_exception);
+    byte_vector nsec3_missing_next{1, 0, 0, 2, 0};
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 50, 60, nsec3_missing_next))),
+                 dns_exception);
+    byte_vector nsec3_bad_next{1, 0, 0, 2, 0, 5, 0};
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 50, 60, nsec3_bad_next))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message_with_record("example.com", 51, 60, byte_vector(4, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(
+                         dns_message::parse(message_with_record("example.com", 51, 60, byte_vector{1, 0, 0, 2, 5, 0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(
+                         message_with_record("example.com", 51, 60, byte_vector{1, 0, 0, 2, 1, 0, 0}))),
+                 dns_exception);
+}
+
+TEST(DnsMessageWire, ParseOptionsAndSerializeValidation) {
+    dns_message message;
+    message.id = 5;
+    message.add_question("example.com", dns_record::A);
+    dns_parse_options options;
+    options.check_id = 6;
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message.serialize(), options)), dns_exception);
+    options.check_id = 5;
+    options.expected_question = "other.example";
+    EXPECT_THROW(static_cast<void>(dns_message::parse(message.serialize(), options)), dns_exception);
+    options.expected_question = "example.com.";
+    EXPECT_NO_THROW(dns_message::parse(message.serialize(), options));
+    dns_message no_question;
+    dns_parse_options expected_only;
+    expected_only.expected_question = "example.com";
+    EXPECT_THROW(static_cast<void>(dns_message::parse(no_question.serialize(), expected_only)), dns_exception);
+
+    dns_message bad_rcode;
+    bad_rcode.rcode = static_cast<dns_response>(0x20);
+    EXPECT_THROW(static_cast<void>(bad_rcode.serialize()), dns_exception);
+    dns_message bad_opcode;
+    bad_opcode.opcode = static_cast<dns_opcode>(0x20);
+    EXPECT_THROW(static_cast<void>(bad_opcode.serialize()), dns_exception);
+
+    dns_message edns;
+    edns.set_edns(100, 0, false, {});
+    const dns_message clamped_low = dns_message::parse(edns.serialize());
+    EXPECT_TRUE(clamped_low.edns_present);
+    EXPECT_EQ(clamped_low.edns_udp_payload, 512u);
+    edns.set_edns(9999, 0, true, {edns::make_padding(4)});
+    const dns_message clamped_high = dns_message::parse(edns.serialize());
+    EXPECT_EQ(clamped_high.edns_udp_payload, 4096u);
+    EXPECT_TRUE(clamped_high.edns_do);
+    ASSERT_EQ(clamped_high.edns_options.size(), 1u);
+    EXPECT_FALSE(edns.find_opt().has_value() == false);
+    const optional<dns_record> opt = edns.find_opt();
+    ASSERT_TRUE(opt.has_value());
+    EXPECT_EQ(opt->effective_type(), edns::opt_type);
+    dns_message no_edns;
+    EXPECT_FALSE(no_edns.find_opt().has_value());
+    dns_message default_payload;
+    default_payload.set_edns(0, 0, false, {});
+    const optional<dns_record> default_opt = default_payload.find_opt();
+    ASSERT_TRUE(default_opt.has_value());
+    EXPECT_EQ(static_cast<uint16_t>(default_opt->class_type), edns::default_udp_payload);
+
+    dns_record opt_record;
+    opt_record.name = "";
+    opt_record.type = dns_record::RAW_RR;
+    opt_record.wire_type = edns::opt_type;
+    opt_record.class_type = static_cast<dns_class>(1232);
+    opt_record.ttl = seconds{0};
+    edns.add_record(dns_section::additional, opt_record);
+    const byte_vector edns_wire = edns.serialize();
+    const dns_message parsed_edns = dns_message::parse(edns_wire);
+    EXPECT_TRUE(parsed_edns.additionals.empty());
+    EXPECT_TRUE(parsed_edns.edns_present);
+
+    dns_message huge_options;
+    dns_edns_option huge;
+    huge.code = edns::padding;
+    huge.data.assign(65532, 0);
+    huge_options.set_edns(1232, 0, false, vector<dns_edns_option>{huge});
+    EXPECT_THROW(static_cast<void>(huge_options.serialize()), dns_exception);
+
+    dns_message bad_section;
+    EXPECT_THROW(bad_section.add_record(static_cast<dns_section>(99), dns_record()), dns_exception);
+
+    dns_message parse_errors;
+    byte_vector answer_opt = make_header(1, 0x8180, 0, 1);
+    append_opt_record(answer_opt, 1232, 0, 0, false);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(answer_opt)), dns_exception);
+    byte_vector opt_non_root = make_header(1, 0x8180, 0, 0, 0, 1);
+    append_name(opt_non_root, "example.com");
+    byte_writer non_root_writer(opt_non_root);
+    non_root_writer.write_be16(41).write_be16(1232).write_be32(0).write_be16(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(opt_non_root)), dns_exception);
+    byte_vector opt_bad_type = make_header(1, 0x8180, 0, 0, 0, 1);
+    opt_bad_type.push_back(0);
+    byte_writer bad_type_writer(opt_bad_type);
+    bad_type_writer.write_be16(1).write_be16(1232).write_be32(0).write_be16(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(opt_bad_type)), dns_exception);
+    byte_vector opt_truncated_option = make_header(1, 0x8180, 0, 0, 0, 1);
+    opt_truncated_option.push_back(0);
+    byte_writer truncated_option_writer(opt_truncated_option);
+    truncated_option_writer.write_be16(41).write_be16(1232).write_be32(0).write_be16(2).write_bytes(byte_vector{0, 12});
+    EXPECT_THROW(static_cast<void>(dns_message::parse(opt_truncated_option)), dns_exception);
+    byte_vector opt_option_overrun = make_header(1, 0x8180, 0, 0, 0, 1);
+    opt_option_overrun.push_back(0);
+    byte_writer overrun_writer(opt_option_overrun);
+    overrun_writer.write_be16(41).write_be16(1232).write_be32(0).write_be16(5);
+    overrun_writer.write_be16(12).write_be16(9).write_u8(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(opt_option_overrun)), dns_exception);
+    byte_vector opt_rdata_overrun = make_header(1, 0x8180, 0, 0, 0, 1);
+    opt_rdata_overrun.push_back(0);
+    byte_writer rdata_overrun_writer(opt_rdata_overrun);
+    rdata_overrun_writer.write_be16(41).write_be16(1232).write_be32(0).write_be16(100);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(opt_rdata_overrun)), dns_exception);
+    byte_vector additional_truncated = make_header(1, 0x8180, 0, 0, 0, 1);
+    additional_truncated.push_back(0);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(additional_truncated)), dns_exception);
+}
+
+TEST(DnsEdnsOptions, ConstructsIpv6SubnetAndValidatesCookieAndPadding) {
+    const dns_edns_option v6 = edns::make_client_subnet("2001:db8::1", 64);
+    EXPECT_EQ(v6.code, edns::client_subnet);
+    ASSERT_EQ(v6.data.size(), 12u);
+    EXPECT_EQ(v6.data[0], 0);
+    EXPECT_EQ(v6.data[1], 2);
+    EXPECT_EQ(v6.data[2], 64);
+    EXPECT_EQ(v6.data[3], 0);
+    const dns_edns_option v6_masked = edns::make_client_subnet("2001:db8:0:ff::", 63);
+    EXPECT_EQ(v6_masked.data.size(), 12u);
+    EXPECT_EQ(v6_masked.data[11], 0xFE);
+    EXPECT_THROW(static_cast<void>(edns::make_client_subnet("2001:db8::1", 129)), dns_exception);
+    EXPECT_THROW(static_cast<void>(edns::make_client_subnet("2001:db8::zz", 64)), dns_exception);
+    EXPECT_THROW(static_cast<void>(edns::make_client_subnet("192.0.2.1", 33)), dns_exception);
+    EXPECT_THROW(static_cast<void>(edns::make_client_subnet("not-an-ip", 24)), dns_exception);
+    const dns_edns_option v4_zero = edns::make_client_subnet("192.0.2.1", 0);
+    EXPECT_EQ(v4_zero.data.size(), 4u);
+    const dns_edns_option v4_partial = edns::make_client_subnet("192.0.255.1", 21);
+    EXPECT_EQ(v4_partial.data.size(), 7u);
+    EXPECT_EQ(v4_partial.data.back(), 0xF8);
+
+    const byte_vector client_cookie{1, 2, 3, 4, 5, 6, 7, 8};
+    const dns_edns_option cookie = edns::make_cookie(client_cookie);
+    EXPECT_EQ(cookie.code, edns::cookie);
+    EXPECT_EQ(cookie.data.size(), 8u);
+    EXPECT_THROW(static_cast<void>(edns::make_cookie(byte_vector(7, 0))), dns_exception);
+    EXPECT_THROW(static_cast<void>(edns::make_cookie(client_cookie, byte_vector(7, 0))), dns_exception);
+    EXPECT_THROW(static_cast<void>(edns::make_cookie(client_cookie, byte_vector(33, 0))), dns_exception);
+    const dns_edns_option padding = edns::make_padding(12);
+    EXPECT_EQ(padding.code, edns::padding);
+    EXPECT_EQ(padding.data.size(), 12u);
+}
+
+TEST(DnsTypedRecords, RejectsMalformedRdataAndRawRecordFallback) {
+    EXPECT_THROW(
+            static_cast<void>(records::parse_hinfo(make_record_with_rdata(dns_record::HINFO, byte_vector{1, 'a'}))),
+            dns_exception);
+    EXPECT_THROW(
+            static_cast<void>(records::parse_hinfo(make_record_with_rdata(dns_record::HINFO, byte_vector{5, 'a'}))),
+            dns_exception);
+    byte_vector trailing_hinfo{1, 'a', 1, 'b', 'x'};
+    EXPECT_THROW(static_cast<void>(records::parse_hinfo(make_record_with_rdata(dns_record::HINFO, trailing_hinfo))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_sshfp(make_record_with_rdata(dns_record::SSHFP, byte_vector{1}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_uri(make_record_with_rdata(dns_record::URI, byte_vector{1, 2, 3}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_nsec3(make_record_with_rdata(dns_record::NSEC3, byte_vector(4, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_nsec3(
+                         make_record_with_rdata(dns_record::NSEC3, byte_vector{1, 0, 0, 2, 5, 0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(
+                         records::parse_nsec3(make_record_with_rdata(dns_record::NSEC3, byte_vector{1, 0, 0, 2, 0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_nsec3(
+                         make_record_with_rdata(dns_record::NSEC3, byte_vector{1, 0, 0, 2, 0, 5, 0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(
+                         records::parse_nsec3param(make_record_with_rdata(dns_record::NSEC3PARAM, byte_vector(4, 0)))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_nsec3param(
+                         make_record_with_rdata(dns_record::NSEC3PARAM, byte_vector{1, 0, 0, 2, 5, 0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_nsec3param(
+                         make_record_with_rdata(dns_record::NSEC3PARAM, byte_vector{1, 0, 0, 2, 1, 0, 0}))),
+                 dns_exception);
+    EXPECT_THROW(static_cast<void>(records::parse_sig(make_record_with_rdata(dns_record::SIG, byte_vector(17, 0)))),
+                 dns_exception);
+
+    const dns_record raw =
+            dns_record::raw_record("host.example", 1, dns_class::internet, seconds{60}, byte_vector{192, 0, 2, 9});
+    EXPECT_EQ(raw.data, "192.0.2.9");
+    EXPECT_EQ(raw.effective_type(), 1u);
+    const dns_record empty = dns_record::raw_record("host.example", 1, dns_class::internet, seconds{60}, byte_vector());
+    EXPECT_TRUE(empty.data.empty());
+    const dns_record fallback =
+            dns_record::raw_record("host.example", 1, dns_class::internet, seconds{60}, byte_vector{1, 2});
+    EXPECT_EQ(fallback.data, "0102");
+    const dns_record unknown =
+            dns_record::raw_record("host.example", 9999, dns_class::internet, seconds{60}, byte_vector{0xAA, 0xBB});
+    EXPECT_EQ(unknown.data, "aabb");
 }

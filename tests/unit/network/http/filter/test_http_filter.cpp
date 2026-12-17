@@ -91,6 +91,117 @@ namespace {
     request_field_schema body_field(const string& name, const request_field_type type) {
         return request_field_schema{name, request_field_source::body, type};
     }
+
+    class throwing_post_filter final : public http_filter {
+    public:
+        void do_filter(http_request&, http_response&) override {}
+        void post_filter(http_request&, http_response&) override {
+            NEFORCE_THROW_EXCEPTION(value_exception("post boom"));
+        }
+        NEFORCE_NODISCARD string name() const override { return "throwing_post_filter"; }
+    };
+
+    class throwing_do_filter final : public http_filter {
+    public:
+        void do_filter(http_request&, http_response&) override { NEFORCE_THROW_EXCEPTION(value_exception("do boom")); }
+        NEFORCE_NODISCARD string name() const override { return "throwing_do_filter"; }
+    };
+
+    class unknown_pre_filter final : public http_filter {
+    public:
+        bool pre_filter(http_request&, http_response&) override { throw 7; }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "unknown_pre_filter"; }
+    };
+
+    class unknown_post_filter final : public http_filter {
+    public:
+        void do_filter(http_request&, http_response&) override {}
+        void post_filter(http_request&, http_response&) override { throw 7; }
+        NEFORCE_NODISCARD string name() const override { return "unknown_post_filter"; }
+    };
+
+    class unknown_do_filter final : public http_filter {
+    public:
+        void do_filter(http_request&, http_response&) override { throw 7; }
+        NEFORCE_NODISCARD string name() const override { return "unknown_do_filter"; }
+    };
+
+    class header_do_filter final : public http_filter {
+    public:
+        void do_filter(http_request&, http_response& response) override { response.set_header("X-Do-After", "ran"); }
+        NEFORCE_NODISCARD string name() const override { return "header_do_filter"; }
+    };
+
+    class async_pre_modify_filter final : public async_filter {
+    public:
+        bool allow = true;
+        void pre_filter_async(http_request&, http_response& response, http_context&, next_callback next) override {
+            response.set_header("X-Async-Pre", "yes");
+            next(allow);
+        }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_pre_modify_filter"; }
+    };
+
+    class async_pre_throwing_filter final : public async_filter {
+    public:
+        void pre_filter_async(http_request&, http_response&, http_context&, next_callback) override {
+            NEFORCE_THROW_EXCEPTION(value_exception("async pre boom"));
+        }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_pre_throwing_filter"; }
+    };
+
+    class async_pre_unknown_filter final : public async_filter {
+    public:
+        void pre_filter_async(http_request&, http_response&, http_context&, next_callback) override { throw 9; }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_pre_unknown_filter"; }
+    };
+
+    class async_post_modify_filter final : public async_filter {
+    public:
+        void post_filter_async(http_request&, http_response& response, http_context&, next_callback next) override {
+            response.set_header("X-Async-Post", "yes");
+            next(true);
+        }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_post_modify_filter"; }
+    };
+
+    class async_post_throwing_filter final : public async_filter {
+    public:
+        void post_filter_async(http_request&, http_response&, http_context&, next_callback) override {
+            NEFORCE_THROW_EXCEPTION(value_exception("async post boom"));
+        }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_post_throwing_filter"; }
+    };
+
+    class async_post_unknown_filter final : public async_filter {
+    public:
+        void post_filter_async(http_request&, http_response&, http_context&, next_callback) override { throw 11; }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_post_unknown_filter"; }
+    };
+
+    class async_post_duplicate_filter final : public async_filter {
+    public:
+        void post_filter_async(http_request&, http_response&, http_context&, next_callback next) override {
+            next(true);
+            next(true);
+        }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "async_post_duplicate_filter"; }
+    };
+
+    class deny_pre_filter final : public http_filter {
+    public:
+        bool pre_filter(http_request&, http_response&) override { return false; }
+        void do_filter(http_request&, http_response&) override {}
+        NEFORCE_NODISCARD string name() const override { return "deny_pre_filter"; }
+    };
 } // namespace
 
 
@@ -1037,4 +1148,1008 @@ TEST_F(StaticFileFilterPrecompressedTest, CanDisablePrecompressedSidecars) {
     EXPECT_TRUE(response.header("Content-Encoding").empty());
     EXPECT_EQ(response.body, "original-body");
     EXPECT_EQ(response.header("Vary"), "");
+}
+
+TEST(HttpFilterChainExtra, NullFiltersAndReferenceOwnership) {
+    http_filter_chain chain;
+    chain.add_filter(unique_ptr<http_filter>{});
+    chain.add_filter_ref(nullptr);
+    EXPECT_TRUE(chain.empty());
+
+    TestTrackingFilter local;
+    chain.add_filter_ref(&local);
+    EXPECT_EQ(chain.size(), 1u);
+    http_request req;
+    http_response resp;
+    EXPECT_TRUE(chain.execute_pre_filters(req, resp));
+    EXPECT_TRUE(local.pre_called);
+    chain.clear();
+    EXPECT_TRUE(chain.empty());
+    chain.clear();
+    EXPECT_TRUE(local.pre_filter(req, resp));
+}
+
+TEST(HttpFilterChainExtra, UnknownExceptionHandlerReceivesValueException) {
+    http_filter_chain chain;
+    int handler_calls = 0;
+    chain.set_exception_handler([&](http_request&, http_response& resp, const exception& e) {
+        ++handler_calls;
+        resp.status = http_status::bad_request;
+        resp.status_message = "Bad Request";
+        resp.body = e.what();
+    });
+    chain.add_filter(make_unique<unknown_pre_filter>());
+
+    http_request req;
+    http_response resp;
+    EXPECT_FALSE(chain.execute_pre_filters(req, resp));
+    EXPECT_EQ(handler_calls, 1);
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 400u);
+    EXPECT_FALSE(resp.body.empty());
+}
+
+TEST(HttpFilterChainExtra, KnownPreFilterExceptionUsesHandler) {
+    http_filter_chain chain;
+    int handler_calls = 0;
+    chain.set_exception_handler([&](http_request&, http_response& resp, const exception& e) {
+        ++handler_calls;
+        resp.status = http_status::bad_request;
+        resp.body = e.what();
+    });
+    chain.add_filter(make_unique<throwing_pre_filter>());
+    http_request req;
+    http_response resp;
+    EXPECT_FALSE(chain.execute_pre_filters(req, resp));
+    EXPECT_EQ(handler_calls, 1);
+    EXPECT_EQ(resp.body, "pre-filter boom");
+}
+
+TEST(HttpFilterChainExtra, PostFilterKnownExceptionHandlerAndContinue) {
+    http_filter_chain chain;
+    vector<int> post_order;
+    int handler_calls = 0;
+    chain.set_exception_handler([&](http_request&, http_response& resp, const exception& e) {
+        ++handler_calls;
+        resp.set_header("X-Error", e.what());
+    });
+    chain.add_filter(make_unique<recording_filter>(1, true, nullptr, &post_order));
+    chain.add_filter(make_unique<throwing_post_filter>());
+    chain.add_filter(make_unique<recording_filter>(2, true, nullptr, &post_order));
+
+    http_request req;
+    http_response resp;
+    chain.execute_post_filters(req, resp);
+    EXPECT_EQ(handler_calls, 1);
+    EXPECT_EQ(resp.header("X-Error"), "post boom");
+    ASSERT_EQ(post_order.size(), 2u);
+    EXPECT_EQ(post_order[0], 2);
+    EXPECT_EQ(post_order[1], 1);
+}
+
+TEST(HttpFilterChainExtra, DoFilterKnownExceptionHandlerAndContinue) {
+    http_filter_chain chain;
+    int handler_calls = 0;
+    chain.set_exception_handler([&](http_request&, http_response& resp, const exception&) {
+        ++handler_calls;
+        resp.status = http_status::bad_gateway;
+    });
+    chain.add_filter(make_unique<throwing_do_filter>());
+    chain.add_filter(make_unique<header_do_filter>());
+
+    http_request req;
+    http_response resp;
+    chain.execute_filters(req, resp);
+    EXPECT_EQ(handler_calls, 1);
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 502u);
+    EXPECT_EQ(resp.header("X-Do-After"), "ran");
+}
+
+TEST(HttpFilterChainExtra, KnownExceptionsWithoutHandlerBecome500) {
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<throwing_pre_filter>());
+        http_request req;
+        http_response resp;
+        EXPECT_FALSE(chain.execute_pre_filters(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+        EXPECT_EQ(resp.status_message, "Internal Server Error");
+        EXPECT_EQ(resp.body, "Internal Server Error");
+        EXPECT_EQ(resp.header("Content-Type"), "text/plain");
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<throwing_post_filter>());
+        http_request req;
+        http_response resp;
+        chain.execute_post_filters(req, resp);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<throwing_do_filter>());
+        http_request req;
+        http_response resp;
+        chain.execute_filters(req, resp);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+}
+
+TEST(HttpFilterChainExtra, UnknownExceptionsBecome500AndRunHandler) {
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<unknown_pre_filter>());
+        http_request req;
+        http_response resp;
+        EXPECT_FALSE(chain.execute_pre_filters(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+        EXPECT_EQ(resp.body, "Internal Server Error");
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<unknown_post_filter>());
+        http_request req;
+        http_response resp;
+        chain.execute_post_filters(req, resp);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<unknown_do_filter>());
+        http_request req;
+        http_response resp;
+        chain.execute_filters(req, resp);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+    {
+        http_filter_chain chain;
+        int handler_calls = 0;
+        chain.set_exception_handler([&](http_request&, http_response& resp, const exception&) {
+            ++handler_calls;
+            resp.body = "handled unknown";
+        });
+        chain.add_filter(make_unique<unknown_pre_filter>());
+        http_request req;
+        http_response resp;
+        EXPECT_FALSE(chain.execute_pre_filters(req, resp));
+        EXPECT_EQ(handler_calls, 1);
+        EXPECT_EQ(resp.body, "handled unknown");
+    }
+    {
+        http_filter_chain chain;
+        chain.set_exception_handler([](http_request&, http_response&, const exception&) {
+            NEFORCE_THROW_EXCEPTION(value_exception("handler failed"));
+        });
+        chain.add_filter(make_unique<unknown_post_filter>());
+        http_request req;
+        http_response resp;
+        chain.execute_post_filters(req, resp);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+        EXPECT_EQ(resp.body, "Internal Server Error");
+    }
+}
+
+TEST(HttpFilterChainExtra, AsyncPreFiltersMigrateState) {
+    http_filter_chain chain;
+    vector<int> pre_order;
+    auto async = make_unique<async_pre_modify_filter>();
+    auto* async_ptr = async.get();
+    chain.add_filter(move(async));
+    chain.add_filter(make_unique<recording_filter>(5, true, &pre_order, nullptr));
+
+    http_request req;
+    http_response resp;
+    http_context ctx;
+    bool called = false;
+    bool result = false;
+    chain.execute_pre_filters_async(req, resp, ctx, [&](bool ok) {
+        called = true;
+        result = ok;
+    });
+    EXPECT_TRUE(called);
+    EXPECT_TRUE(result);
+    EXPECT_EQ(resp.header("X-Async-Pre"), "yes");
+    ASSERT_EQ(pre_order.size(), 1u);
+    EXPECT_EQ(pre_order[0], 5);
+
+    async_ptr->allow = false;
+    pre_order.clear();
+    called = false;
+    result = true;
+    http_response denied_resp;
+    chain.execute_pre_filters_async(req, denied_resp, ctx, [&](bool ok) {
+        called = true;
+        result = ok;
+    });
+    EXPECT_TRUE(called);
+    EXPECT_FALSE(result);
+    EXPECT_EQ(denied_resp.header("X-Async-Pre"), "yes");
+    EXPECT_TRUE(pre_order.empty());
+}
+
+TEST(HttpFilterChainExtra, AsyncPreFiltersHandleSyncDenyAndExceptions) {
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<deny_pre_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        bool called = false;
+        bool result = true;
+        chain.execute_pre_filters_async(req, resp, ctx, [&](bool ok) {
+            called = true;
+            result = ok;
+        });
+        EXPECT_TRUE(called);
+        EXPECT_FALSE(result);
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<throwing_pre_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        bool called = false;
+        bool result = true;
+        chain.execute_pre_filters_async(req, resp, ctx, [&](bool ok) {
+            called = true;
+            result = ok;
+        });
+        EXPECT_TRUE(called);
+        EXPECT_FALSE(result);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+    {
+        http_filter_chain chain;
+        chain.set_exception_handler([](http_request&, http_response& resp, const exception& e) {
+            resp.status = http_status::bad_request;
+            resp.body = e.what();
+        });
+        chain.add_filter(make_unique<throwing_pre_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        bool called = false;
+        chain.execute_pre_filters_async(req, resp, ctx, [&](bool) { called = true; });
+        EXPECT_TRUE(called);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 400u);
+        EXPECT_EQ(resp.body, "pre-filter boom");
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<async_pre_throwing_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        bool called = false;
+        bool result = true;
+        chain.execute_pre_filters_async(req, resp, ctx, [&](bool ok) {
+            called = true;
+            result = ok;
+        });
+        EXPECT_TRUE(called);
+        EXPECT_FALSE(result);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+    {
+        http_filter_chain chain;
+        int handler_calls = 0;
+        chain.set_exception_handler([&](http_request&, http_response& resp, const exception&) {
+            ++handler_calls;
+            resp.status = http_status::bad_gateway;
+        });
+        chain.add_filter(make_unique<async_pre_unknown_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        bool called = false;
+        bool result = true;
+        chain.execute_pre_filters_async(req, resp, ctx, [&](bool ok) {
+            called = true;
+            result = ok;
+        });
+        EXPECT_TRUE(called);
+        EXPECT_FALSE(result);
+        EXPECT_EQ(handler_calls, 1);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 502u);
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<async_pre_unknown_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        bool called = false;
+        chain.execute_pre_filters_async(req, resp, ctx, [&](bool) { called = true; });
+        EXPECT_TRUE(called);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+}
+
+TEST(HttpFilterChainExtra, AsyncPostFiltersRunInReverseAndMigrateState) {
+    http_filter_chain chain;
+    chain.add_filter(make_unique<async_post_modify_filter>());
+    vector<int> order;
+    chain.add_filter(make_unique<recording_async_filter>(1, &order));
+    chain.add_filter(make_unique<recording_async_filter>(2, &order));
+
+    http_request req;
+    http_response resp;
+    http_context ctx;
+    int calls = 0;
+    chain.execute_post_filters_async(req, resp, ctx, [&] { ++calls; });
+    EXPECT_EQ(calls, 1);
+    EXPECT_EQ(resp.header("X-Async-Post"), "yes");
+    ASSERT_EQ(order.size(), 2u);
+    EXPECT_EQ(order[0], 2);
+    EXPECT_EQ(order[1], 1);
+
+    int empty_calls = 0;
+    http_filter_chain empty_chain;
+    empty_chain.execute_post_filters_async(req, resp, ctx, [&] { ++empty_calls; });
+    EXPECT_EQ(empty_calls, 1);
+}
+
+TEST(HttpFilterChainExtra, AsyncPostFiltersHandleExceptionsAndDuplicates) {
+    {
+        http_filter_chain chain;
+        int handler_calls = 0;
+        chain.set_exception_handler([&](http_request&, http_response& resp, const exception& e) {
+            ++handler_calls;
+            resp.set_header("X-Error", e.what());
+        });
+        vector<int> order;
+        chain.add_filter(make_unique<recording_async_filter>(1, &order));
+        chain.add_filter(make_unique<throwing_post_filter>());
+        chain.add_filter(make_unique<async_post_throwing_filter>());
+        chain.add_filter(make_unique<recording_async_filter>(2, &order));
+
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        int calls = 0;
+        chain.execute_post_filters_async(req, resp, ctx, [&] { ++calls; });
+        EXPECT_EQ(calls, 1);
+        EXPECT_EQ(handler_calls, 2);
+        ASSERT_EQ(order.size(), 2u);
+        EXPECT_EQ(order[0], 2);
+        EXPECT_EQ(order[1], 1);
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<unknown_post_filter>());
+        chain.add_filter(make_unique<async_post_unknown_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        int calls = 0;
+        chain.execute_post_filters_async(req, resp, ctx, [&] { ++calls; });
+        EXPECT_EQ(calls, 1);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 500u);
+    }
+    {
+        http_filter_chain chain;
+        int handler_calls = 0;
+        chain.set_exception_handler([&](http_request&, http_response& resp, const exception&) {
+            ++handler_calls;
+            resp.status = http_status::bad_gateway;
+        });
+        chain.add_filter(make_unique<unknown_post_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        int calls = 0;
+        chain.execute_post_filters_async(req, resp, ctx, [&] { ++calls; });
+        EXPECT_EQ(calls, 1);
+        EXPECT_EQ(handler_calls, 1);
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 502u);
+    }
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<async_post_duplicate_filter>());
+        http_request req;
+        http_response resp;
+        http_context ctx;
+        int calls = 0;
+        chain.execute_post_filters_async(req, resp, ctx, [&] { ++calls; });
+        EXPECT_EQ(calls, 1);
+    }
+}
+
+TEST(CorsExtra, PreflightWildcardHeadersAndEmptyRequestedHeaders) {
+    {
+        cors_filter filter("https://example.com");
+        filter.allowed_headers = "*";
+        auto request = make_request(http_method::OPTIONS(), "/api");
+        request.set_header("Origin", "https://example.com");
+        request.set_header("Access-Control-Request-Method", "GET");
+        request.set_header("Access-Control-Request-Headers", "X-Anything, X-Other");
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 204u);
+        EXPECT_EQ(response.header("Access-Control-Allow-Headers"), "*");
+        EXPECT_FALSE(response.header("Access-Control-Max-Age").empty());
+        EXPECT_EQ(response.header("Access-Control-Allow-Origin"), "https://example.com");
+    }
+    {
+        cors_filter filter("https://example.com");
+        auto request = make_request(http_method::OPTIONS(), "/api");
+        request.set_header("Origin", "https://example.com");
+        request.set_header("Access-Control-Request-Method", "GET");
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 204u);
+        EXPECT_EQ(response.header("Access-Control-Allow-Headers"), filter.allowed_headers);
+    }
+}
+
+TEST(CorsExtra, PreflightAllowsTrailingCommaHeaderList) {
+    cors_filter filter("https://example.com");
+    auto request = make_request(http_method::OPTIONS(), "/api");
+    request.set_header("Origin", "https://example.com");
+    request.set_header("Access-Control-Request-Method", "GET");
+    request.set_header("Access-Control-Request-Headers", "Content-Type,");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 204u);
+}
+
+TEST(CorsExtra, RejectedPreflightClearsCorsHeadersCaseInsensitively) {
+    cors_filter filter("https://example.com");
+    auto request = make_request(http_method::OPTIONS(), "/api");
+    request.set_header("Origin", "https://example.com");
+    request.set_header("Access-Control-Request-Method", "BREW");
+    http_response response;
+    response.set_header("Access-Control-Allow-Origin", "https://old.example");
+    response.set_header("access-control-max-age", "10");
+    response.set_header("Access-Control-Allow-Credentials", "true");
+    response.set_header("X-Other", "keep");
+
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 403u);
+    EXPECT_TRUE(response.header("Access-Control-Allow-Origin").empty());
+    EXPECT_TRUE(response.header("access-control-max-age").empty());
+    EXPECT_TRUE(response.header("Access-Control-Allow-Credentials").empty());
+    EXPECT_EQ(response.header("X-Other"), "keep");
+}
+
+TEST(CorsExtra, NonPreflightOptionsAndNonOptionsWithRequestMethod) {
+    {
+        cors_filter filter("https://example.com");
+        auto request = make_request(http_method::OPTIONS(), "/api");
+        request.set_header("Origin", "https://example.com");
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("Access-Control-Allow-Origin"), "https://example.com");
+        EXPECT_TRUE(response.header("Access-Control-Allow-Methods").empty());
+    }
+    {
+        cors_filter filter("https://example.com");
+        auto request = make_request(http_method::GET(), "/api");
+        request.set_header("Origin", "https://example.com");
+        request.set_header("Access-Control-Request-Method", "DELETE");
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("Access-Control-Allow-Origin"), "https://example.com");
+        EXPECT_TRUE(response.header("Access-Control-Allow-Methods").empty());
+    }
+}
+
+TEST(CorsExtra, CredentialsDisabledOmitsHeader) {
+    cors_filter filter("https://example.com");
+    filter.allow_credentials = false;
+    auto request = make_request(http_method::GET(), "/api");
+    request.set_header("Origin", "https://example.com");
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("Access-Control-Allow-Origin"), "https://example.com");
+    EXPECT_TRUE(response.header("Access-Control-Allow-Credentials").empty());
+}
+
+TEST(LoggingFilterExtra, PreFilterLogsQueryHeadersAndTruncatedBody) {
+    logging_filter filter;
+    filter.log_headers = true;
+    filter.log_body = true;
+    filter.max_body_log_size = byte_size{4};
+    http_request req;
+    req.query = "page=2";
+    req.set_header("X-Custom", "value");
+    req.body = "0123456789";
+    http_response res;
+    EXPECT_TRUE(filter.pre_filter(req, res));
+    EXPECT_EQ(filter.name(), "logging_filter");
+
+    http_request short_req;
+    short_req.body = "abc";
+    EXPECT_TRUE(filter.pre_filter(short_req, res));
+}
+
+TEST(LoggingFilterExtra, PostFilterCoversHeadersTruncationAndEmptyMessage) {
+    logging_filter filter;
+    filter.log_headers = true;
+    filter.log_body = true;
+    filter.max_body_log_size = byte_size{4};
+    http_request req;
+    http_response res;
+    res.status_message.clear();
+    res.set_header("X-Resp", "1");
+    res.body = "0123456789";
+    filter.post_filter(req, res);
+
+    res.status_message = "OK";
+    res.body.clear();
+    filter.post_filter(req, res);
+}
+
+TEST(AuthFilterExtra, IncludedPathsExclusionsAndName) {
+    authentication_filter filter([](const http_request& req) { return req.path == "/admin/ok"; });
+    EXPECT_EQ(filter.name(), "authentication_filter");
+    filter.add_included_path("/admin");
+    filter.add_excluded_path("/admin/public");
+
+    http_request req;
+    http_response resp;
+    req.path = "/public/home";
+    EXPECT_TRUE(filter.pre_filter(req, resp));
+    req.path = "/admin/public/doc";
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    req.path = "/admin/secret";
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 401u);
+    req.path = "/admin/ok";
+    EXPECT_TRUE(filter.pre_filter(req, resp));
+
+    filter.clear_included_paths();
+    req.path = "/admin/public/doc";
+    EXPECT_TRUE(filter.pre_filter(req, resp));
+    filter.clear_excluded_paths();
+    req.path = "/any";
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+
+    authentication_filter default_filter;
+    EXPECT_EQ(default_filter.name(), "authentication_filter");
+    filter.set_auth_validator([](const http_request&) { return true; });
+    EXPECT_TRUE(filter.pre_filter(req, resp));
+}
+
+TEST(AuthFilterExtra, ValidatorExceptionPropagatesToChain) {
+    http_router router;
+    auto filter = make_unique<authentication_filter>(
+            [](const http_request&) -> bool { NEFORCE_THROW_EXCEPTION(value_exception("validator failed")); });
+    router.use(move(filter));
+    auto request = make_request(http_method::GET(), "/private");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 500u);
+}
+
+class StaticFileFilterCoverageTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        root_ = path::temp_directory_path() / path("nexusforce_static_coverage_test");
+        if (root_.exists()) {
+            filesystem::remove_all(root_);
+        }
+        filesystem::create_directories(root_);
+        filesystem::create_and_write(root_ / path("index.html"), string("<html>home</html>"));
+        filesystem::create_and_write(root_ / path("data.txt"), string("0123456789"));
+        filesystem::create_and_write(root_ / path("image.png"), string("PNGDATA"));
+        string binary;
+        binary += 'B';
+        binary += '\0';
+        binary += 'X';
+        filesystem::create_and_write(root_ / path("blob.png"), binary);
+        filesystem::create_and_write(root_ / path("app.js"), string("original-code"));
+        filesystem::create_and_write(root_ / path("app.js.br"), string("brotli-content-body-0123456789abcdef"));
+        filesystem::create_and_write(root_ / path("app.js.gz"), string("gzip-body"));
+    }
+
+    void TearDown() override {
+        if (root_.exists()) {
+            filesystem::remove_all(root_);
+        }
+    }
+
+    static http_request make_request_for(const string& file_path, const http_method& method = http_method::GET()) {
+        http_request request;
+        request.method = method;
+        request.path = file_path;
+        return request;
+    }
+
+    path root_;
+};
+
+TEST_F(StaticFileFilterCoverageTest, ServesTextFileHeadersAndHead) {
+    static_file_filter filter(root_.to_string());
+    http_request req = make_request_for("/data.txt");
+    http_response resp;
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 200u);
+    EXPECT_EQ(resp.status_message, "OK");
+    EXPECT_EQ(resp.body, "0123456789");
+    EXPECT_EQ(resp.header("Content-Type"), "text/plain");
+    EXPECT_EQ(resp.header("Accept-Ranges"), "bytes");
+    EXPECT_EQ(resp.header("Cache-Control"), "public, max-age=3600");
+
+    http_request head = make_request_for("/data.txt", http_method::HEAD());
+    http_response head_resp;
+    EXPECT_FALSE(filter.pre_filter(head, head_resp));
+    EXPECT_EQ(head_resp.body, "0123456789");
+    EXPECT_EQ(head_resp.header("Content-Type"), "text/plain");
+}
+
+TEST_F(StaticFileFilterCoverageTest, ServesBinaryAndCustomMimeTypes) {
+    static_file_filter filter(root_.to_string());
+    http_request req = make_request_for("/blob.png");
+    http_response resp;
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_EQ(resp.header("Content-Type"), "image/png");
+    EXPECT_EQ(resp.body.size(), 3u);
+    EXPECT_EQ(resp.body[1], '\0');
+
+    filter.add_mime_type("", http_content::JSON_APP());
+    filter.add_mime_type(".custom", http_content::JSON_APP());
+    auto mime = filter.get_mime_type("/file.custom");
+    ASSERT_TRUE(mime.has_value());
+    EXPECT_EQ(mime->to_string(), "application/json");
+    EXPECT_EQ(filter.get_mime_type("/file.mjs")->to_string(), "application/javascript");
+    EXPECT_EQ(filter.get_mime_type("/file.jpeg")->to_string(), "image/jpeg");
+    EXPECT_EQ(filter.get_mime_type("/file.webp")->to_string(), "image/webp");
+    EXPECT_EQ(filter.get_mime_type("/file.bmp")->to_string(), "image/bmp");
+    EXPECT_EQ(filter.get_mime_type("/file.xml")->to_string(), "text/xml");
+    EXPECT_EQ(filter.get_mime_type("/file.htm")->to_string(), "text/html");
+}
+
+TEST_F(StaticFileFilterCoverageTest, RangeSingleMultipartAndErrors) {
+    static_file_filter filter(root_.to_string());
+    {
+        http_request req = make_request_for("/data.txt");
+        req.set_header("Range", "bytes=2-4");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 206u);
+        EXPECT_EQ(resp.status_message, "Partial Content");
+        EXPECT_EQ(resp.body, "234");
+        EXPECT_EQ(resp.header("Content-Range"), "bytes 2-4/10");
+    }
+    {
+        http_request req = make_request_for("/data.txt");
+        req.set_header("Range", "bytes=0-1,5-6");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 206u);
+        EXPECT_EQ(resp.status_message, "Partial Content");
+        EXPECT_TRUE(resp.header("Content-Type").starts_with("multipart/byteranges; boundary="));
+        EXPECT_TRUE(resp.body.contains("Content-Range: bytes 0-1/10"));
+        EXPECT_TRUE(resp.body.contains("Content-Range: bytes 5-6/10"));
+        EXPECT_TRUE(resp.body.starts_with("--NEXUSFORCE_"));
+        EXPECT_TRUE(resp.body.ends_with("--\r\n"));
+    }
+    {
+        http_request req = make_request_for("/data.txt");
+        req.set_header("Range", "bytes=abc");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 200u);
+        EXPECT_EQ(resp.status_message, "OK");
+        EXPECT_EQ(resp.body, "0123456789");
+    }
+    {
+        http_request req = make_request_for("/data.txt");
+        req.set_header("Range", "bytes=100-200");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 416u);
+        EXPECT_EQ(resp.status_message, "Range Not Satisfiable");
+        EXPECT_EQ(resp.header("Content-Range"), "bytes */10");
+        EXPECT_TRUE(resp.body.empty());
+    }
+    {
+        http_request req = make_request_for("/data.txt");
+        req.set_header("Range", "bytes=2-4");
+        req.set_header("If-Range", "\"etag\"");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 200u);
+        EXPECT_EQ(resp.body, "0123456789");
+    }
+}
+
+TEST_F(StaticFileFilterCoverageTest, RangeAndCacheCanBeDisabled) {
+    static_file_filter filter(root_.to_string());
+    filter.set_enable_range(false);
+    filter.set_enable_cache(false);
+    http_request req = make_request_for("/data.txt");
+    req.set_header("Range", "bytes=2-4");
+    http_response resp;
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 200u);
+    EXPECT_TRUE(resp.header("Accept-Ranges").empty());
+    EXPECT_TRUE(resp.header("Cache-Control").empty());
+    EXPECT_EQ(resp.body, "0123456789");
+}
+
+TEST_F(StaticFileFilterCoverageTest, FileTooLargeAndUnsafePathAreRejected) {
+    {
+        static_file_filter filter(root_.to_string());
+        filter.set_max_file_size(byte_size{4});
+        http_request req = make_request_for("/data.txt");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 413u);
+        EXPECT_EQ(resp.status_message, "Payload Too Large");
+        EXPECT_EQ(resp.body, "File too large");
+    }
+    {
+        static_file_filter filter(root_.to_string());
+        http_request req = make_request_for("/../secret");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 403u);
+        EXPECT_EQ(resp.status_message, "Forbidden");
+        EXPECT_EQ(resp.body, "Access denied");
+    }
+    {
+        static_file_filter filter(root_.to_string());
+        http_request req = make_request_for("/%2e%2e/secret");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(static_cast<uint16_t>(resp.status), 403u);
+    }
+}
+
+TEST_F(StaticFileFilterCoverageTest, SpaFallbackAndExclusions) {
+    static_file_filter filter(root_.to_string());
+    EXPECT_FALSE(filter.is_spa_fallback_enabled());
+    filter.set_spa_fallback("index.html");
+    EXPECT_TRUE(filter.is_spa_fallback_enabled());
+    EXPECT_EQ(filter.spa_fallback(), "index.html");
+
+    http_request req = make_request_for("/dashboard");
+    http_response resp;
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 200u);
+    EXPECT_EQ(resp.body, "<html>home</html>");
+    EXPECT_EQ(resp.header("Content-Type"), "text/html");
+
+    http_request missing_asset = make_request_for("/missing.js");
+    http_response asset_resp;
+    EXPECT_FALSE(filter.pre_filter(missing_asset, asset_resp));
+    EXPECT_EQ(asset_resp.body, "<html>home</html>");
+
+    filter.add_spa_exclude_path("");
+    filter.add_spa_exclude_path("/api");
+    http_request excluded = make_request_for("/api/users");
+    http_response excluded_resp;
+    EXPECT_TRUE(filter.pre_filter(excluded, excluded_resp));
+    EXPECT_TRUE(excluded_resp.body.empty());
+
+    filter.set_spa_fallback("");
+    EXPECT_FALSE(filter.is_spa_fallback_enabled());
+    EXPECT_TRUE(filter.spa_fallback().empty());
+    http_response disabled_resp;
+    EXPECT_TRUE(filter.pre_filter(req, disabled_resp));
+    EXPECT_TRUE(disabled_resp.body.empty());
+
+    filter.set_spa_fallback("index.unknown");
+    http_response unknown_resp;
+    EXPECT_TRUE(filter.pre_filter(req, unknown_resp));
+}
+
+TEST_F(StaticFileFilterCoverageTest, PrecompressedQualityParsingEdges) {
+    static_file_filter filter(root_.to_string());
+    const char* identity_cases[] = {"gzip;q=abc", "gzip;q=1.5", "br;q=0, gzip;q=0", ""};
+    for (const char* accept: identity_cases) {
+        http_request req = make_request_for("/app.js");
+        if (accept[0] != '\0') {
+            req.set_header("Accept-Encoding", string(accept));
+        }
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_TRUE(resp.header("Content-Encoding").empty()) << accept;
+        EXPECT_EQ(resp.body, "original-code") << accept;
+        EXPECT_EQ(resp.header("Vary"), "Accept-Encoding");
+        EXPECT_EQ(resp.header("Cache-Control"), "public, max-age=3600");
+    }
+    {
+        http_request req = make_request_for("/app.js");
+        req.set_header("Accept-Encoding", "gzip;x=y");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+        EXPECT_EQ(resp.body, "gzip-body");
+    }
+    {
+        http_request req = make_request_for("/app.js");
+        req.set_header("Accept-Encoding", "br;q=0.5, gzip;q=0.5");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(resp.header("Content-Encoding"), "br");
+        EXPECT_EQ(resp.body, "brotli-content-body-0123456789abcdef");
+    }
+    {
+        http_request req = make_request_for("/app.js");
+        req.set_header("Accept-Encoding", "br;q=abc, gzip");
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+    }
+}
+
+TEST_F(StaticFileFilterCoverageTest, PrecompressedCandidateSizeLimitFallsBackToIdentity) {
+    static_file_filter filter(root_.to_string());
+    filter.set_max_file_size(byte_size{20});
+    http_request req = make_request_for("/app.js");
+    req.set_header("Accept-Encoding", "br");
+    http_response resp;
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_TRUE(resp.header("Content-Encoding").empty());
+    EXPECT_EQ(resp.body, "original-code");
+    EXPECT_EQ(resp.header("Vary"), "Accept-Encoding");
+    EXPECT_EQ(static_cast<uint16_t>(resp.status), 200u);
+}
+
+TEST_F(StaticFileFilterCoverageTest, PrecompressedDisablesCacheHeader) {
+    static_file_filter filter(root_.to_string());
+    filter.set_enable_cache(false);
+    http_request req = make_request_for("/app.js");
+    req.set_header("Accept-Encoding", "gzip");
+    http_response resp;
+    EXPECT_FALSE(filter.pre_filter(req, resp));
+    EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+    EXPECT_TRUE(resp.header("Cache-Control").empty());
+}
+
+TEST(RequestValidatorExtra, NegativeIntegerAndMalformedNumbers) {
+    request_validator validator;
+    validator.add_field(query_field("n", request_field_type::integer));
+    auto request = make_request(http_method::GET(), "/api", "n=-42");
+    const auto result = validator.validate(request);
+    EXPECT_TRUE(result.valid);
+    EXPECT_EQ(result.values.at("n"), "-42");
+
+    for (const char* bad: {"n=12abc", "n=", "n=-", "n=--1"}) {
+        auto bad_request = make_request(http_method::GET(), "/api", bad);
+        const auto bad_result = validator.validate(bad_request);
+        EXPECT_FALSE(bad_result.valid) << bad;
+    }
+}
+
+TEST(RequestValidatorExtra, NumberAndBooleanQueryParsing) {
+    request_validator validator;
+    validator.add_field(query_field("ratio", request_field_type::number));
+    validator.add_field(query_field("flag", request_field_type::boolean));
+
+    auto request = make_request(http_method::GET(), "/api", "ratio=1.5&flag=TRUE");
+    const auto result = validator.validate(request);
+    EXPECT_TRUE(result.valid);
+    EXPECT_EQ(result.values.at("ratio"), "1.5");
+    EXPECT_EQ(result.values.at("flag"), "true");
+
+    auto false_request = make_request(http_method::GET(), "/api", "ratio=-0.25&flag=False");
+    const auto false_result = validator.validate(false_request);
+    EXPECT_TRUE(false_result.valid);
+    EXPECT_EQ(false_result.values.at("flag"), "false");
+
+    for (const char* bad: {"ratio=abc&flag=true", "ratio=1.5x&flag=true", "ratio=1.5&flag=yes"}) {
+        auto bad_request = make_request(http_method::GET(), "/api", bad);
+        const auto bad_result = validator.validate(bad_request);
+        EXPECT_FALSE(bad_result.valid) << bad;
+    }
+}
+
+TEST(RequestValidatorExtra, JsonBodyTypesNullsAndDefaults) {
+    request_validator validator;
+    request_field_schema name_field = body_field("name", request_field_type::string);
+    name_field.required = true;
+    request_field_schema count_field = body_field("count", request_field_type::integer);
+    request_field_schema ratio_field = body_field("ratio", request_field_type::number);
+    request_field_schema flag_field = body_field("flag", request_field_type::boolean);
+    request_field_schema default_field = body_field("mode", request_field_type::string);
+    default_field.default_value = "standard";
+    validator.set_schema({name_field, count_field, ratio_field, flag_field, default_field});
+
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":"demo","count":3.0,"ratio":1.5,"flag":true})";
+        const auto result = validator.validate(request);
+        EXPECT_TRUE(result.valid);
+        EXPECT_EQ(result.values.at("name"), "demo");
+        EXPECT_EQ(result.values.at("count"), "3");
+        EXPECT_EQ(result.values.at("ratio"), "1.5");
+        EXPECT_EQ(result.values.at("flag"), "true");
+        EXPECT_EQ(result.values.at("mode"), "standard");
+        EXPECT_FALSE(request.has_header("mode"));
+        EXPECT_TRUE(request.parameters.empty());
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":null})";
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+        bool found_name_required = false;
+        for (const auto& error: result.errors) {
+            if (error.field == "body.name" && error.code == "required") {
+                found_name_required = true;
+            }
+        }
+        EXPECT_TRUE(found_name_required);
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":1})";
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+        EXPECT_EQ(result.errors[0].field, "body.name");
+        EXPECT_EQ(result.errors[0].code, "type");
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":"ok","count":1.5})";
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":"ok","count":1e20})";
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":"ok","ratio":"nan"})";
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":"ok","flag":1})";
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+        EXPECT_EQ(result.errors[0].field, "body.flag");
+    }
+    {
+        auto request = make_request(http_method::POST(), "/api");
+        request.body = R"({"name":"ok","count":-2,"ratio":2})";
+        const auto result = validator.validate(request);
+        EXPECT_TRUE(result.valid);
+        EXPECT_EQ(result.values.at("count"), "-2");
+        EXPECT_EQ(result.values.at("ratio"), "2");
+    }
+}
+
+TEST(RequestValidatorExtra, HeaderDefaultsAndPrepopulatedParameters) {
+    {
+        request_validator validator;
+        request_field_schema header = header_field("X-Mode", request_field_type::string);
+        header.default_value = "fast";
+        validator.add_field(header);
+        auto request = make_request(http_method::GET(), "/api");
+        const auto result = validator.validate(request);
+        EXPECT_TRUE(result.valid);
+        EXPECT_EQ(result.values.at("X-Mode"), "fast");
+        EXPECT_EQ(request.header("X-Mode"), "fast");
+    }
+    {
+        request_validator validator;
+        request_field_schema field = query_field("page", request_field_type::integer);
+        field.required = true;
+        validator.add_field(field);
+        auto request = make_request(http_method::GET(), "/api", "ignored=1");
+        request.set_parameter("page", "7");
+        const auto result = validator.validate(request);
+        EXPECT_TRUE(result.valid);
+        EXPECT_EQ(result.values.at("page"), "7");
+        EXPECT_EQ(request.parameter("ignored"), "");
+    }
+    {
+        request_validator validator;
+        request_field_schema field = query_field("page", request_field_type::integer);
+        field.required = true;
+        validator.add_field(field);
+        auto request = make_request(http_method::GET(), "/api");
+        const auto result = validator.validate(request);
+        EXPECT_FALSE(result.valid);
+        EXPECT_EQ(result.errors[0].code, "required");
+        EXPECT_EQ(validator.name(), "request_validator");
+    }
 }

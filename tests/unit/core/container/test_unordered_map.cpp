@@ -413,3 +413,11 @@ TEST_F(UnorderedMapTest, InsertAfterMoveKeepsWorking) {
     EXPECT_EQ(assigned.count(0), 1u);
     EXPECT_EQ(assigned.count(1000), 1u);
 }
+
+TEST_F(UnorderedMapTest, ConstAtMissingKeyThrows) {
+    unordered_map<int, int> values;
+    values[1] = 10;
+    const auto& const_values = values;
+    EXPECT_EQ(const_values.at(1), 10);
+    EXPECT_THROW(static_cast<void>(const_values.at(2)), iterator_exception);
+}

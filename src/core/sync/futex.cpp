@@ -194,7 +194,7 @@ bool futex_wait_until(void* addr, platform_wait_t value, const bool has_timeout,
     }
 
     const auto ret = ::syscall(SYS_futex, addr, oper, value, nullptr, nullptr, FUTEX_BITSET_MATCH_ANY);
-    return ret != -1 || errno != EAGAIN;
+    return ret != -1 || errno != ETIMEDOUT;
 #endif
 }
 

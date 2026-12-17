@@ -899,3 +899,149 @@ TEST_F(NamedPipeTest, RemoveFifo) {
 }
 
 #endif
+
+TEST_F(PipeTest, ReadNullBufferWithPositiveSizeReturnsMinusOne) {
+    neforce::pipe p(false);
+    EXPECT_EQ(p.read(nullptr, 4), -1);
+}
+
+#ifdef NEFORCE_PLATFORM_POSIX
+
+TEST_F(PipeTest, NonblockingLargeWriteReturnsPartialOrError) {
+    neforce::pipe p(false, true);
+    const string payload(1U << 20U, 'Z');
+    const int written = p.write(payload.data(), payload.size());
+    EXPECT_GT(written, 0);
+    EXPECT_LE(written, static_cast<int>(payload.size()));
+}
+
+TEST_F(PipeTest, SetNonblockingFailsWhenUnderlyingReadHandleIsClosed) {
+    neforce::pipe p(false);
+    const int read_fd = p.native_read_handle();
+    ASSERT_GE(read_fd, 0);
+    ::close(read_fd);
+    const bool result = p.set_nonblocking(true);
+    p.close_read();
+    EXPECT_FALSE(result);
+}
+
+TEST_F(PipeTest, SetNonblockingFailsWhenUnderlyingWriteHandleIsClosed) {
+    neforce::pipe p(false);
+    const int write_fd = p.native_write_handle();
+    ASSERT_GE(write_fd, 0);
+    ::close(write_fd);
+    const bool result = p.set_nonblocking(true);
+    p.close_write();
+    EXPECT_FALSE(result);
+}
+
+TEST_F(NamedPipeTest, DefaultConstructedPipeRejectsOperations) {
+    named_pipe pipe;
+    EXPECT_FALSE(pipe.is_valid());
+    EXPECT_FALSE(pipe.is_nonblocking());
+    EXPECT_TRUE(pipe.name().empty());
+    EXPECT_EQ(pipe.native_handle(), -1);
+    char buffer[4]{};
+    EXPECT_EQ(pipe.read(buffer, sizeof(buffer)), -1);
+    EXPECT_EQ(pipe.read(nullptr, sizeof(buffer)), -1);
+    EXPECT_EQ(pipe.read(buffer, 0), 0);
+    EXPECT_EQ(pipe.write("x", 1), -1);
+    EXPECT_FALSE(pipe.set_nonblocking(true));
+    EXPECT_FALSE(pipe.wait_for_client());
+
+    pipe.close();
+    EXPECT_FALSE(pipe.is_valid());
+    EXPECT_FALSE(pipe.is_nonblocking());
+    EXPECT_TRUE(pipe.name().empty());
+    EXPECT_EQ(pipe.native_handle(), -1);
+}
+
+TEST_F(NamedPipeTest, MovedFromPipeRejectsCreateConnectAndWait) {
+    named_pipe original;
+    named_pipe moved(neforce::move(original));
+    EXPECT_FALSE(moved.is_valid());
+    EXPECT_FALSE(moved.is_nonblocking());
+    EXPECT_TRUE(moved.name().empty());
+    EXPECT_EQ(moved.native_handle(), -1);
+    EXPECT_FALSE(original.is_valid());
+    EXPECT_FALSE(original.is_nonblocking());
+    EXPECT_TRUE(original.name().empty());
+    EXPECT_EQ(original.native_handle(), -1);
+    EXPECT_FALSE(original.create("/tmp/neforce_moved_from_pipe.fifo", false));
+    EXPECT_FALSE(original.connect("/tmp/neforce_moved_from_pipe.fifo", 0));
+    EXPECT_FALSE(original.wait_for_client());
+    original.close();
+    named_pipe assigned;
+    assigned = neforce::move(moved);
+    EXPECT_FALSE(assigned.is_valid());
+    EXPECT_TRUE(assigned.name().empty());
+    EXPECT_FALSE(moved.create("/tmp/neforce_moved_from_pipe.fifo", false));
+    EXPECT_FALSE(moved.connect("/tmp/neforce_moved_from_pipe.fifo", 0));
+    EXPECT_FALSE(moved.wait_for_client());
+    moved.close();
+}
+
+TEST_F(NamedPipeTest, CreateConnectReadWriteAndRecreate) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_io.fifo";
+    named_pipe::remove(fifo_path);
+
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, true));
+    EXPECT_TRUE(pipe.is_valid());
+    EXPECT_TRUE(pipe.is_nonblocking());
+    EXPECT_EQ(pipe.name(), fifo_path);
+    EXPECT_GE(pipe.native_handle(), 0);
+    EXPECT_TRUE(pipe.wait_for_client());
+
+    char empty_buffer[4]{};
+    EXPECT_EQ(pipe.read(empty_buffer, sizeof(empty_buffer)), 0);
+    EXPECT_EQ(pipe.write("hello", 5), 5);
+    EXPECT_EQ(pipe.write("hello", 0), 0);
+    char buffer[8]{};
+    EXPECT_EQ(pipe.read(buffer, 5), 5);
+    EXPECT_EQ(string(buffer, 5), "hello");
+
+    EXPECT_TRUE(pipe.set_nonblocking(false));
+    EXPECT_FALSE(pipe.is_nonblocking());
+    EXPECT_TRUE(pipe.set_nonblocking(true));
+    EXPECT_TRUE(pipe.is_nonblocking());
+
+    const string large(1U << 20U, 'q');
+    const int written = pipe.write(large.data(), large.size());
+    EXPECT_GT(written, 0);
+    EXPECT_LE(written, static_cast<int>(large.size()));
+
+    ASSERT_TRUE(pipe.create(fifo_path, false));
+    EXPECT_TRUE(pipe.is_valid());
+    EXPECT_FALSE(pipe.is_nonblocking());
+    ASSERT_TRUE(pipe.connect(fifo_path, 0));
+    EXPECT_TRUE(pipe.is_valid());
+    pipe.close();
+    EXPECT_FALSE(pipe.is_valid());
+    EXPECT_TRUE(pipe.name().empty());
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(NamedPipeTest, CreateAndConnectMissingDirectoryThrow) {
+    named_pipe pipe;
+    EXPECT_THROW(pipe.create("/nonexistent_neforce_pipe_directory/fifo_xyz", false), pipe_exception);
+    EXPECT_FALSE(pipe.is_valid());
+    EXPECT_THROW(pipe.connect("/nonexistent_neforce_pipe_directory/fifo_xyz", 0), pipe_exception);
+    EXPECT_FALSE(pipe.is_valid());
+}
+
+TEST_F(NamedPipeTest, SetNonblockingFailsOnClosedHandle) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_stale.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, false));
+    const int fd = pipe.native_handle();
+    ASSERT_GE(fd, 0);
+    ::close(fd);
+    const bool result = pipe.set_nonblocking(true);
+    pipe.close();
+    named_pipe::remove(fifo_path);
+    EXPECT_FALSE(result);
+}
+
+#endif

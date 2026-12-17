@@ -286,3 +286,135 @@ TEST(TuiVirtualListTest, LargeTranscriptSnapshotsWindow) {
     app.render();
     NEFORCE_EXPECT_SNAPSHOT("virtual_list_tail", app.plaintext().view().data());
 }
+
+TEST(TuiVirtualListComponentTest, DefaultStateBeforeAndAfterSetup) {
+    virtual_list_option opt;
+    opt.item_count = 4;
+    opt.render_item = [](const size_t) { return element::text("x"); };
+    auto owned = make_unique<virtual_list_view>(opt);
+    virtual_list_view* view = owned.get();
+    EXPECT_TRUE(view->focusable());
+    EXPECT_EQ(view->render().kind(), element::kind::empty);
+    EXPECT_EQ(view->viewport_rows(), 0);
+    EXPECT_EQ(view->viewport_rect().w, 0);
+    EXPECT_EQ(view->scroll_offset(), 0);
+    EXPECT_TRUE(view->at_bottom());
+    EXPECT_EQ(view->measured_height(0), 0);
+    EXPECT_EQ(view->measured_height(99), 0);
+    EXPECT_EQ(view->measured_count(), 0U);
+    EXPECT_EQ(view->content_rows(), 4);
+    view->scroll_to(3);
+    view->scroll_by(-2);
+    view->scroll_to_item(2);
+    view->scroll_to_bottom();
+    view->set_item_count(4);
+    EXPECT_EQ(view->item_count(), 4U);
+    view->set_item_height(1);
+    EXPECT_EQ(view->item_height(), 1);
+    view->set_item_height(0);
+    EXPECT_EQ(view->item_height(), 1);
+    view->set_item_height(3);
+    EXPECT_EQ(view->item_height(), 3);
+    EXPECT_EQ(view->content_rows(), 12);
+    view->set_variable_height(true);
+    EXPECT_TRUE(view->variable_height());
+    view->set_variable_height(true);
+    EXPECT_TRUE(view->variable_height());
+    view->set_variable_height(false);
+    view->set_item_renderer([](const size_t) { return element::text("y"); });
+    view->set_auto_follow(false);
+    EXPECT_FALSE(view->auto_follow());
+    view->set_auto_follow(true);
+    EXPECT_TRUE(view->auto_follow());
+    EXPECT_TRUE(view->on_key(make_key(key_event::type::up)));
+    EXPECT_TRUE(view->on_key(make_key(key_event::type::down)));
+    EXPECT_TRUE(view->on_key(make_key(key_event::type::page_up)));
+    EXPECT_TRUE(view->on_key(make_key(key_event::type::page_down)));
+    EXPECT_TRUE(view->on_key(make_key(key_event::type::home)));
+    EXPECT_TRUE(view->on_key(make_key(key_event::type::end)));
+    EXPECT_FALSE(view->on_key(make_key(key_event::type::escape)));
+
+    view->setup();
+    EXPECT_EQ(view->scroll_state().value(), 0);
+    view->scroll_to(-5);
+    EXPECT_EQ(view->scroll_offset(), 0);
+    view->scroll_to_item(3);
+    EXPECT_EQ(view->scroll_offset(), 9);
+    view->scroll_to_bottom();
+    EXPECT_EQ(view->scroll_offset(), 12);
+    EXPECT_TRUE(view->auto_follow());
+    view->scroll_to(0);
+    EXPECT_FALSE(view->auto_follow());
+    view->invalidate_heights();
+    EXPECT_EQ(view->measured_count(), 0U);
+}
+
+TEST(TuiVirtualListComponentTest, ItemHeightChangesAndVariableHeightInvalidation) {
+    reactor ctx;
+    serial_executor s{ctx};
+    host_root holder;
+    holder.bind(s, ctx);
+
+    virtual_list_option opt;
+    opt.item_count = 3;
+    opt.item_height = 1;
+    opt.render_item = [](const size_t index) { return element::text(to_string(static_cast<int64_t>(index))); };
+    opt.style.height = style::size_hint{style::size_hint::fixed, 4};
+
+    auto view = make_unique<virtual_list_view>(opt);
+    virtual_list_view* list = view.get();
+    holder.add_child(move(view));
+    headless app(&holder, 10, 4);
+    app.render();
+    EXPECT_EQ(list->item_height(), 1);
+    EXPECT_EQ(list->content_rows(), 3);
+
+    list->set_item_height(1);
+    EXPECT_EQ(list->item_height(), 1);
+    list->set_item_height(3);
+    EXPECT_EQ(list->item_height(), 3);
+    EXPECT_EQ(list->content_rows(), 9);
+    app.tick();
+    EXPECT_EQ(list->scroll_offset(), 5);
+
+    list->set_variable_height(true);
+    EXPECT_TRUE(list->variable_height());
+    EXPECT_EQ(list->measured_count(), 0U);
+    list->invalidate_heights();
+    EXPECT_EQ(list->measured_count(), 0U);
+    app.tick();
+    app.tick();
+    EXPECT_GE(list->measured_count(), 1U);
+    list->set_variable_height(false);
+    EXPECT_FALSE(list->variable_height());
+}
+
+TEST(TuiVirtualListComponentTest, UpAndPageUpKeysAndUnhandledKeys) {
+    reactor ctx;
+    serial_executor s{ctx};
+    host_root holder;
+    holder.bind(s, ctx);
+    virtual_list_option opt;
+    opt.item_count = 20;
+    opt.render_item = [](const size_t index) { return element::text(to_string(static_cast<int64_t>(index))); };
+    opt.style.height = style::size_hint{style::size_hint::fixed, 4};
+    auto view = make_unique<virtual_list_view>(opt);
+    virtual_list_view* list = view.get();
+    holder.add_child(move(view));
+    headless app(&holder, 10, 4);
+    app.render();
+    list->set_has_focus(true);
+    EXPECT_TRUE(list->on_key(make_key(key_event::type::end)));
+    EXPECT_EQ(list->scroll_offset(), 16);
+    EXPECT_TRUE(list->on_key(make_key(key_event::type::up)));
+    EXPECT_EQ(list->scroll_offset(), 15);
+    EXPECT_TRUE(list->on_key(make_key(key_event::type::page_up)));
+    EXPECT_EQ(list->scroll_offset(), 11);
+    EXPECT_TRUE(list->on_key(make_key(key_event::type::home)));
+    EXPECT_EQ(list->scroll_offset(), 0);
+    EXPECT_TRUE(list->on_key(make_key(key_event::type::up)));
+    EXPECT_EQ(list->scroll_offset(), 0);
+    EXPECT_TRUE(list->on_key(make_key(key_event::type::page_up)));
+    EXPECT_EQ(list->scroll_offset(), 0);
+    EXPECT_FALSE(list->on_key(make_key(key_event::type::escape)));
+}

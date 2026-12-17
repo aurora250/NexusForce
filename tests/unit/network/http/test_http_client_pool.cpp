@@ -118,3 +118,66 @@ TEST(HttpClientPoolTest, RejectsWhenCircuitOpens) {
     EXPECT_EQ(rejected.body, "circuit open");
     EXPECT_GE(pool.stats().rejected_circuit, 1U);
 }
+
+TEST(HttpCircuitBreakerTest, ZeroConfigClampsAndTransitionsThroughHalfOpen) {
+    http_circuit_breaker breaker(0, milliseconds(0), 0);
+    EXPECT_EQ(breaker.state(), http_circuit_state::closed);
+    EXPECT_EQ(breaker.failures(), 0U);
+    EXPECT_TRUE(breaker.allow());
+    breaker.on_failure();
+    EXPECT_EQ(breaker.state(), http_circuit_state::open);
+    EXPECT_EQ(breaker.failures(), 1U);
+    EXPECT_TRUE(breaker.allow());
+    EXPECT_EQ(breaker.state(), http_circuit_state::half_open);
+    EXPECT_FALSE(breaker.allow());
+    breaker.on_failure();
+    EXPECT_EQ(breaker.state(), http_circuit_state::open);
+    EXPECT_TRUE(breaker.allow());
+    EXPECT_EQ(breaker.state(), http_circuit_state::half_open);
+    breaker.on_success();
+    EXPECT_EQ(breaker.state(), http_circuit_state::closed);
+    EXPECT_EQ(breaker.failures(), 0U);
+    EXPECT_TRUE(breaker.allow());
+}
+
+TEST(HttpCircuitBreakerTest, OpenRejectsUntilDurationAndSuccessResets) {
+    http_circuit_breaker breaker(2, milliseconds(60000));
+    EXPECT_TRUE(breaker.allow());
+    breaker.on_failure();
+    EXPECT_EQ(breaker.failures(), 1U);
+    EXPECT_EQ(breaker.state(), http_circuit_state::closed);
+    EXPECT_TRUE(breaker.allow());
+    breaker.on_failure();
+    EXPECT_EQ(breaker.state(), http_circuit_state::open);
+    EXPECT_FALSE(breaker.allow());
+    breaker.on_failure();
+    EXPECT_EQ(breaker.state(), http_circuit_state::open);
+    breaker.on_success();
+    EXPECT_EQ(breaker.state(), http_circuit_state::closed);
+    EXPECT_EQ(breaker.failures(), 0U);
+    EXPECT_TRUE(breaker.allow());
+}
+
+TEST(HttpClientPoolTest, EmptyPoolStatsPruneAndStateQueries) {
+    reactor ioc;
+    http_client_pool pool(ioc, 0);
+    EXPECT_EQ(pool.state("127.0.0.1"), http_circuit_state::closed);
+    pool.prune();
+    auto stats = pool.stats();
+    EXPECT_EQ(stats.requests, 0U);
+    EXPECT_EQ(stats.reuses, 0U);
+    EXPECT_EQ(stats.created, 0U);
+    EXPECT_EQ(stats.evicted_idle, 0U);
+    EXPECT_EQ(stats.rejected_pool, 0U);
+    EXPECT_EQ(stats.rejected_circuit, 0U);
+    EXPECT_EQ(stats.hosts, 0U);
+    EXPECT_EQ(stats.idle_connections, 0U);
+    EXPECT_EQ(stats.total_connections, 0U);
+
+    http_client_pool_config config;
+    config.max_connections_per_host = 0;
+    http_client_pool configured(ioc, config);
+    EXPECT_EQ(configured.state("example.com"), http_circuit_state::closed);
+    configured.prune();
+    EXPECT_EQ(configured.stats().total_connections, 0U);
+}

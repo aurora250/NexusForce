@@ -1,4 +1,5 @@
 #include <NeForce/core/file/env/env_value.hpp>
+#include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -227,4 +228,117 @@ TEST_F(EnvValueTest, EnvDocumentToString) {
 TEST_F(EnvValueTest, EnvDocumentToStringEmpty) {
     env_document doc;
     EXPECT_EQ(doc.to_string(), "");
+}
+
+TEST_F(EnvValueTest, InlineAndLongNamesValuesAndQuotes) {
+    env_document doc;
+    doc.set_variable("", "empty-name");
+    doc.set_variable("a", "one");
+    doc.set_variable("ab", "two");
+    doc.set_variable("abc", "three");
+    doc.set_variable("abcd", "four");
+    doc.set_variable("eightchr", "0123456789abcd");
+    doc.set_variable("long_variable_name_over_8", "0123456789abcde");
+    doc.set_variable("SINGLE_QUOTE", "it's", env_variable::Single);
+    doc.set_variable("EXPORTED_DOUBLE", "value", env_variable::Double, true);
+    doc.set_variable("UNKNOWN_QUOTE", "plain", static_cast<env_variable::quote_type>(99));
+
+    EXPECT_EQ(doc.get_string(""), "empty-name");
+    EXPECT_EQ(doc.get_string("a"), "one");
+    EXPECT_EQ(doc.get_string("ab"), "two");
+    EXPECT_EQ(doc.get_string("abc"), "three");
+    EXPECT_EQ(doc.get_string("abcd"), "four");
+    EXPECT_EQ(doc.get_string("eightchr"), "0123456789abcd");
+    EXPECT_EQ(doc.get_string("long_variable_name_over_8"), "0123456789abcde");
+    EXPECT_EQ(doc.get_variable("SINGLE_QUOTE")->to_string(), "'it'\\''s'");
+    EXPECT_EQ(doc.get_variable("EXPORTED_DOUBLE")->to_string(), "export \"value\"");
+    EXPECT_EQ(doc.get_variable("UNKNOWN_QUOTE")->as_variable().get_quote_type(), env_variable::None);
+    EXPECT_EQ(doc.get_variable("UNKNOWN_QUOTE")->to_document(), "plain");
+    EXPECT_EQ(doc.get_variable("EXPORTED_DOUBLE")->as_variable().get_int(9), 9);
+    EXPECT_EQ(doc.get_variable("EXPORTED_DOUBLE")->as_variable().get_int64(8), 8);
+    EXPECT_DOUBLE_EQ(doc.get_variable("EXPORTED_DOUBLE")->as_variable().get_double(7.5), 7.5);
+    EXPECT_TRUE(doc.get_variable("EXPORTED_DOUBLE")->as_variable().get_bool(true));
+
+    const env_value direct = env_value::make_variable("0123456789abcdefghij", env_quote::single, true);
+    EXPECT_TRUE(direct.is_variable());
+    EXPECT_EQ(direct.element_count(), 20u);
+    EXPECT_EQ(direct.to_string(), "export '0123456789abcdefghij'");
+    EXPECT_EQ(direct.to_document(), "export '0123456789abcdefghij'");
+}
+
+TEST_F(EnvValueTest, IndexBuildGrowOverwriteAndRemove) {
+    env_document doc;
+    for (int i = 0; i < 40; ++i) {
+        const string index_text = uinteger32::to_string(static_cast<uint32_t>(i));
+        doc.set_variable("VAR_" + index_text, "value_" + index_text);
+    }
+    for (int i = 0; i < 40; i += 4) {
+        const string index_text = uinteger32::to_string(static_cast<uint32_t>(i));
+        doc.set_variable("VAR_" + index_text, "updated_" + index_text, env_variable::Single);
+    }
+    EXPECT_EQ(doc.get_variables().size(), 40u);
+    for (int i = 0; i < 40; ++i) {
+        const string index_text = uinteger32::to_string(static_cast<uint32_t>(i));
+        const string key = "VAR_" + index_text;
+        const string expected = i % 4 == 0 ? "updated_" + index_text : "value_" + index_text;
+        EXPECT_EQ(doc.get_string(key.view()), expected) << i;
+    }
+    EXPECT_FALSE(doc.has_variable("var_0"));
+    EXPECT_FALSE(doc.has_variable("VAR_40"));
+
+    doc.remove_variable("DOES_NOT_EXIST");
+    EXPECT_EQ(doc.get_variables().size(), 40u);
+    doc.remove_variable("VAR_0");
+    EXPECT_FALSE(doc.has_variable("VAR_0"));
+    EXPECT_EQ(doc.get_variables().size(), 39u);
+    EXPECT_TRUE(doc.has_variable("VAR_39"));
+    doc.remove_variable("VAR_39");
+    EXPECT_FALSE(doc.has_variable("VAR_39"));
+    EXPECT_EQ(doc.get_string("VAR_20"), "updated_20");
+    EXPECT_EQ(doc.get_variables().size(), 38u);
+    const env_variables variables = doc.get_variables();
+    EXPECT_EQ(variables.get(100), nullptr);
+    EXPECT_EQ(variables.begin()->key(), "VAR_1");
+
+    env_document rebuilt;
+    for (int i = 0; i < 20; ++i) {
+        const string index_text = uinteger32::to_string(static_cast<uint32_t>(i));
+        rebuilt.set_variable("ITEM_" + index_text, index_text);
+    }
+    rebuilt.remove_variable("ITEM_5");
+    rebuilt.set_variable("REBUILT", "yes");
+    EXPECT_EQ(rebuilt.get_variables().size(), 20u);
+    EXPECT_EQ(rebuilt.get_string("REBUILT"), "yes");
+    EXPECT_FALSE(rebuilt.has_variable("ITEM_5"));
+    EXPECT_EQ(rebuilt.get_string("ITEM_19"), "19");
+}
+
+TEST_F(EnvValueTest, CommentsGrowthAndOutputFormatting) {
+    env_document doc;
+    EXPECT_TRUE(doc.get_comments().empty());
+    EXPECT_EQ(doc.get_comments().begin(), nullptr);
+    EXPECT_EQ(doc.get_comments().end(), nullptr);
+    EXPECT_TRUE(doc.get_variables().empty());
+    EXPECT_EQ(doc.get_variables().get(0), nullptr);
+    EXPECT_EQ(doc.to_string(), "");
+
+    doc.reserve(1024);
+    for (int i = 0; i < 20; ++i) {
+        doc.add_comment("comment_" + uinteger32::to_string(static_cast<uint32_t>(i)));
+    }
+    doc.add_comment("");
+    doc.set_variable("KEY", "value");
+    doc.set_variable("QUOTED", "a b", env_variable::Single);
+    doc.set_variable("EXPORT", "v", env_variable::None, true);
+    const env_comments comments = doc.get_comments();
+    EXPECT_EQ(comments.size(), 21u);
+    EXPECT_EQ(comments[0], "comment_0");
+    EXPECT_EQ(comments[20], "");
+
+    const string text = doc.to_string();
+    EXPECT_TRUE(text.starts_with("# comment_0\n# comment_1\n"));
+    EXPECT_TRUE(text.contains("# \n\nKEY=value\n"));
+    EXPECT_TRUE(text.contains("QUOTED='a b'\n"));
+    EXPECT_TRUE(text.contains("export EXPORT=v\n"));
+    EXPECT_EQ(doc.get_variable("KEY")->as_variable().to_string(), "value");
 }

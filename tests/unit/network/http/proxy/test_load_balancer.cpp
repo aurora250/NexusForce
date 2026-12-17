@@ -277,3 +277,134 @@ TEST(LoadBalancerStandards, FailoverDoesNotRetryNonIdempotent) {
     EXPECT_FALSE(ok);
     EXPECT_EQ(attempts, 1);
 }
+
+TEST(LoadBalancerStandards, NullReleaseAndUnknownRemovalAreSafe) {
+    load_balancer lb;
+    lb.mark_failure(nullptr);
+    lb.release_backend(nullptr);
+    lb.add_backend({"h1", ports(8080)});
+    lb.remove_backend("missing", ports(8080));
+    lb.remove_backend("h1", ports(9090));
+    EXPECT_EQ(lb.backend_count(), 1u);
+    EXPECT_EQ(lb.lb_strategy(), load_balancer::strategy::round_robin);
+    lb.set_strategy(load_balancer::strategy::random);
+    EXPECT_EQ(lb.lb_strategy(), load_balancer::strategy::random);
+}
+
+TEST(LoadBalancerStandards, UnavailableBackendsReturnNullAcrossStrategies) {
+    for (const auto strategy: {load_balancer::strategy::round_robin, load_balancer::strategy::least_connections,
+                               load_balancer::strategy::weighted, load_balancer::strategy::random}) {
+        load_balancer lb;
+        lb.set_strategy(strategy);
+        lb.set_max_failures(1);
+        lb.add_backend({"h1", ports(8080), "http", 1});
+        auto backend = lb.acquire_backend();
+        ASSERT_NE(backend, nullptr);
+        lb.mark_failure(backend);
+        lb.release_backend(backend);
+        EXPECT_FALSE(lb.acquire_backend()) << static_cast<int>(strategy);
+    }
+
+    load_balancer weighted;
+    weighted.set_strategy(load_balancer::strategy::weighted);
+    weighted.add_backend({"zero", ports(8080), "http", 0});
+    EXPECT_FALSE(weighted.acquire_backend());
+}
+
+TEST(LoadBalancerStandards, RandomAndWeightedSelectHealthyBackends) {
+    load_balancer random_lb;
+    random_lb.set_strategy(load_balancer::strategy::random);
+    random_lb.add_backend({"h1", ports(8080)});
+    random_lb.add_backend({"h2", ports(8081)});
+    auto selected = random_lb.acquire_backend();
+    ASSERT_NE(selected, nullptr);
+    EXPECT_TRUE(selected->host == "h1" || selected->host == "h2");
+    EXPECT_EQ(selected->active_connections.load(), 1u);
+    random_lb.release_backend(selected);
+    EXPECT_EQ(selected->active_connections.load(), 0u);
+
+    load_balancer weighted;
+    weighted.set_strategy(load_balancer::strategy::weighted);
+    weighted.add_backend({"only", ports(8080), "http", 5});
+    auto picked = weighted.acquire_backend();
+    ASSERT_NE(picked, nullptr);
+    EXPECT_EQ(picked->host, "only");
+    weighted.release_backend(picked);
+}
+
+TEST(LoadBalancerStandards, LeastConnectionsPrefersIdleBackend) {
+    load_balancer lb;
+    lb.set_strategy(load_balancer::strategy::least_connections);
+    lb.add_backend({"busy", ports(8080)});
+    lb.add_backend({"idle", ports(8080)});
+    auto first = lb.acquire_backend();
+    ASSERT_NE(first, nullptr);
+    const string first_host = first->host;
+    auto second = lb.acquire_backend();
+    ASSERT_NE(second, nullptr);
+    EXPECT_NE(second->host, first_host);
+    lb.release_backend(first);
+    lb.release_backend(second);
+}
+
+TEST(LoadBalancerStandards, HealthCheckRejectsThrowingProbe) {
+    load_balancer lb;
+    lb.set_max_failures(1);
+    lb.add_backend({"h1", ports(8080)});
+    auto backend = lb.acquire_backend();
+    ASSERT_NE(backend, nullptr);
+    lb.release_backend(backend);
+    lb.set_health_check_interval(milliseconds{0});
+    lb.set_health_check_timeout(milliseconds{0});
+    lb.set_health_check([](const load_balancer::backend&) -> bool { throw exception("probe failed"); });
+    lb.run_health_checks();
+    EXPECT_FALSE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 1u);
+
+    lb.set_health_check_timeout(milliseconds{50});
+    lb.set_health_check([](const load_balancer::backend&) -> bool { throw exception("probe failed"); });
+    lb.run_health_checks();
+    EXPECT_FALSE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 2u);
+}
+
+TEST(LoadBalancerStandards, FailoverHandlesMissingHandlerAndExceptions) {
+    load_balancer lb;
+    lb.add_backend({"h1", ports(8080)});
+    EXPECT_FALSE(lb.execute_with_failover(http_method::GET(), 2, load_balancer::failover_attempt_handler{}));
+
+    shared_ptr<load_balancer::backend> seen;
+    EXPECT_THROW(static_cast<void>(lb.execute_with_failover(
+                         http_method::GET(), 1,
+                         [&seen](const shared_ptr<load_balancer::backend>& backend, bool&) -> bool {
+                             seen = backend;
+                             throw exception("attempt failed");
+                         })),
+                 exception);
+    ASSERT_NE(seen, nullptr);
+    EXPECT_EQ(seen->active_connections.load(), 0u);
+
+    int attempts = 0;
+    EXPECT_FALSE(lb.execute_with_failover(
+            http_method::GET(), 0, [&attempts](const shared_ptr<load_balancer::backend>&, bool& connection_failed) {
+                ++attempts;
+                connection_failed = true;
+                return false;
+            }));
+    EXPECT_EQ(attempts, 1);
+
+    attempts = 0;
+    EXPECT_TRUE(lb.execute_with_failover(
+            http_method::POST(), 2,
+            [&attempts](const shared_ptr<load_balancer::backend>&, bool& connection_failed) {
+                ++attempts;
+                connection_failed = true;
+                return attempts > 1;
+            },
+            true));
+    EXPECT_EQ(attempts, 2);
+
+    load_balancer empty;
+    EXPECT_FALSE(empty.execute_with_failover(http_method::GET(), 2,
+                                             [](const shared_ptr<load_balancer::backend>&, bool&) { return true; }));
+}

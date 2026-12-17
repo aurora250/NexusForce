@@ -185,3 +185,138 @@ TEST(DnsUpdate, NotifyEncodesOpcodeAndSoa) {
     ASSERT_EQ(received.answers.size(), 1U);
     EXPECT_EQ(received.answers[0].type, dns_record::SOA);
 }
+
+TEST(DnsUpdate, ValidatesClientConfigurationAndRequireRecord) {
+    dns_update_client::config empty;
+    empty.server = "";
+    EXPECT_THROW(dns_update_client client(empty), dns_exception);
+    dns_update_client::config zero;
+    zero.timeout = milliseconds(0);
+    EXPECT_THROW(dns_update_client client(zero), dns_exception);
+    dns_update_client::config negative;
+    negative.timeout = milliseconds(-1);
+    EXPECT_THROW(dns_update_client client(negative), dns_exception);
+
+    dns_update update("example.com", dns_class::chaos, 7);
+    update.require_record(dns_record("www.example.com", dns_record::A, dns_class::any, 99, "192.0.2.5"));
+    const auto message = update.build();
+    ASSERT_EQ(message.authorities.size(), 1u);
+    EXPECT_EQ(message.authorities[0].class_type, dns_class::internet);
+    EXPECT_EQ(message.authorities[0].ttl.count(), 0);
+    EXPECT_EQ(message.id, 7);
+    EXPECT_EQ(message.questions[0].qclass, dns_class::chaos);
+
+    dns_update_client::config cfg;
+    cfg.server = "not-an-ip";
+    cfg.timeout = milliseconds(200);
+    dns_update_client client(cfg);
+    EXPECT_THROW(static_cast<void>(client.send(update)), dns_exception);
+}
+
+TEST(DnsUpdate, RejectsNonResponseOpcodeAndClosedTcp) {
+    udp_socket server;
+    server.open();
+    const auto bind = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind);
+    server.bind(*bind);
+    const auto endpoint = server.local_endpoint();
+    ASSERT_TRUE(endpoint);
+    server.set_receive_timeout(milliseconds(2000));
+
+    thread worker([&]() {
+        byte_vector request(65535);
+        const auto peer =
+                server.receive_from(memory_view<char>(reinterpret_cast<char*>(request.data()), request.size()));
+        if (peer.first <= 0) {
+            return;
+        }
+        request.resize(static_cast<size_t>(peer.first));
+        const auto received = dns_message::parse(request);
+        dns_message response;
+        response.id = received.id;
+        response.qr = false;
+        response.opcode = dns_opcode::update;
+        const auto wire = response.serialize();
+        server.send_to(memory_view<const char>(reinterpret_cast<const char*>(wire.data()), wire.size()), peer.second);
+    });
+    dns_update_client::config cfg;
+    cfg.server = "127.0.0.1";
+    cfg.port = endpoint->port();
+    cfg.timeout = milliseconds(1000);
+    dns_update_client client(cfg);
+    dns_update update("example.com");
+    EXPECT_THROW(static_cast<void>(client.send(update)), dns_exception);
+    worker.join();
+
+    tcp_acceptor acceptor;
+    const auto listen = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(listen);
+    acceptor.open(*listen, 4);
+    const auto tcp_endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(tcp_endpoint);
+    acceptor.set_nonblocking(true);
+    thread closer([&]() {
+        const auto deadline = steady_clock::now() + seconds(2);
+        while (steady_clock::now() < deadline) {
+            try {
+                auto peer = acceptor.accept_nonblock();
+                if (!peer) {
+                    this_thread::sleep_for(milliseconds(5));
+                    continue;
+                }
+                this_thread::sleep_for(milliseconds(20));
+                peer->close();
+                return;
+            } catch (...) {
+                return;
+            }
+        }
+    });
+    cfg.use_tcp = true;
+    cfg.port = tcp_endpoint->port();
+    dns_update_client tcp_client(cfg);
+    EXPECT_THROW(static_cast<void>(tcp_client.send(update)), dns_exception);
+    closer.join();
+
+    acceptor.close();
+    cfg.port = tcp_endpoint->port();
+    dns_update_client refused(cfg);
+    EXPECT_THROW(static_cast<void>(refused.notify("example.com")), dns_exception);
+}
+
+TEST(DnsUpdate, NotifyWithoutSerialOmitsSoa) {
+    udp_socket server;
+    server.open();
+    server.bind(*ip_address::parse("127.0.0.1", ports(0)));
+    const auto endpoint = server.local_endpoint();
+    ASSERT_TRUE(endpoint);
+    server.set_receive_timeout(milliseconds(2000));
+    dns_message received;
+    thread worker([&]() {
+        byte_vector request(65535);
+        const auto peer =
+                server.receive_from(memory_view<char>(reinterpret_cast<char*>(request.data()), request.size()));
+        if (peer.first <= 0) {
+            return;
+        }
+        request.resize(static_cast<size_t>(peer.first));
+        received = dns_message::parse(request);
+        dns_message response;
+        response.id = received.id;
+        response.qr = true;
+        response.opcode = dns_opcode::notify;
+        response.questions = received.questions;
+        const auto wire = response.serialize();
+        server.send_to(memory_view<const char>(reinterpret_cast<const char*>(wire.data()), wire.size()), peer.second);
+    });
+    dns_update_client::config cfg;
+    cfg.server = "127.0.0.1";
+    cfg.port = endpoint->port();
+    cfg.timeout = milliseconds(1000);
+    dns_update_client client(cfg);
+    const auto result = client.notify("example.com", 0);
+    worker.join();
+    EXPECT_TRUE(result.success);
+    EXPECT_EQ(received.opcode, dns_opcode::notify);
+    EXPECT_TRUE(received.answers.empty());
+}
