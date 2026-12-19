@@ -1,7 +1,9 @@
 #include <NeForce/network/ssl/tls/tls_session.hpp>
+#include <NeForce/core/crypto/x509.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -11,12 +13,17 @@ namespace {
     constexpr size_t checksum_size = 16;
     constexpr uint8_t session_format_version = 3;
     constexpr size_t client_certificate_fingerprint_size = 32;
+    constexpr auto max_peer_certificate_count = 32_B;
+    constexpr auto max_peer_certificate_size = 1_MB;
+    constexpr auto max_peer_certificate_total = 16_MB;
 
     bool valid_version(const tls_version version) noexcept {
         return version == tls_version::tls_1_2 || version == tls_version::tls_1_3;
     }
 
     bool valid_suite(const tls_cipher_suite suite) noexcept { return cipher_traits(suite).key_length != 0; }
+
+    const vector<byte_vector> empty_peer_certificates;
 } // namespace
 
 
@@ -31,6 +38,7 @@ struct tls_session::data {
     bool extended_master_secret{false};
     uint32_t age_add{0};
     byte_vector client_certificate_fingerprint;
+    vector<byte_vector> peer_certificates;
 };
 
 tls_session::tls_session() noexcept = default;
@@ -58,7 +66,7 @@ optional<tls_session> tls_session::create(const tls_version version, const tls_c
     if (lifetime.count() <= 0 || lifetime.count() > 0xFFFFFFFFLL) {
         return none;
     }
-    shared_ptr<data> value(new data{});
+    shared_ptr<data> value(new data);
     value->version = version;
     value->suite = suite;
     value->id.assign(id.data(), id.data() + id.size());
@@ -95,6 +103,31 @@ const_byte_view tls_session::client_certificate_fingerprint() const noexcept {
                             : const_byte_view();
 }
 
+const vector<byte_vector>& tls_session::peer_certificates() const noexcept {
+    return data_ != nullptr ? data_->peer_certificates : empty_peer_certificates;
+}
+
+tls_session tls_session::with_peer_certificates(const vector<byte_vector>& certificates) const {
+    if (data_ == nullptr || certificates.size() > max_peer_certificate_count) {
+        return tls_session();
+    }
+    size_t total = 0;
+    for (const byte_vector& certificate: certificates) {
+        if (certificate.empty() || certificate.size() > max_peer_certificate_size ||
+            certificate.size() > max_peer_certificate_total - total) {
+            return tls_session();
+        }
+        const optional<x509_cert> parsed = x509_cert::parse(const_byte_view(certificate.data(), certificate.size()));
+        if (!parsed) {
+            return tls_session();
+        }
+        total += certificate.size();
+    }
+    shared_ptr<data> value(new data(*data_));
+    value->peer_certificates = certificates;
+    return tls_session(shared_ptr<const data>(move(value)));
+}
+
 system_clock::time_point tls_session::created() const {
     return data_ != nullptr ? data_->created : system_clock::time_point();
 }
@@ -112,7 +145,8 @@ byte_vector tls_session::serialize() const {
         return {};
     }
     byte_writer writer;
-    writer.write_u8(session_format_version);
+    const uint8_t format = data_->peer_certificates.empty() ? session_format_version : 4;
+    writer.write_u8(format);
     writer.write_be16(static_cast<uint16_t>(data_->version));
     writer.write_be16(static_cast<uint16_t>(data_->suite));
     const int64_t created_seconds = system_clock::to_seconds(data_->created).count();
@@ -128,6 +162,13 @@ byte_vector tls_session::serialize() const {
     writer.write_be32(data_->age_add);
     writer.write_u8(static_cast<uint8_t>(data_->client_certificate_fingerprint.size()));
     writer.write_bytes(data_->client_certificate_fingerprint.view());
+    if (format >= 4) {
+        writer.write_u8(static_cast<uint8_t>(data_->peer_certificates.size()));
+        for (const byte_vector& certificate: data_->peer_certificates) {
+            writer.write_be32(static_cast<uint32_t>(certificate.size()));
+            writer.write_bytes(certificate.view());
+        }
+    }
 
     const byte_vector digest = SHA256::hash(writer.view());
     writer.write_bytes(digest.data(), checksum_size);
@@ -151,7 +192,7 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
 
     byte_reader reader(data.data(), body_size);
     const optional<uint8_t> format = reader.read_u8();
-    if (!format || (*format != 1 && *format != 2 && *format != session_format_version)) {
+    if (!format || (*format != 1 && *format != 2 && *format != session_format_version && *format != 4)) {
         return none;
     }
     const bool has_ems_field = *format >= 2;
@@ -213,12 +254,46 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
         age_add = *stored_age_add;
         fingerprint = *stored_fingerprint;
     }
+    vector<byte_vector> peer_certificates;
+    if (*format >= 4) {
+        const optional<uint8_t> certificate_count = reader.read_u8();
+        if (!certificate_count || *certificate_count == 0 || *certificate_count > max_peer_certificate_count) {
+            return none;
+        }
+        size_t total = 0;
+        peer_certificates.reserve(*certificate_count);
+        for (uint8_t index = 0; index < *certificate_count; ++index) {
+            const optional<uint32_t> certificate_length = reader.read_be32();
+            if (!certificate_length || *certificate_length == 0 || *certificate_length > max_peer_certificate_size ||
+                *certificate_length > max_peer_certificate_total - total) {
+                return none;
+            }
+            const optional<const_byte_view> certificate = reader.read_bytes(*certificate_length);
+            if (!certificate) {
+                return none;
+            }
+            total += *certificate_length;
+            peer_certificates.emplace_back(certificate->data(), certificate->data() + certificate->size());
+        }
+    }
     if (!reader.exhausted()) {
         return none;
     }
-    return create(version, suite, *id, *secret, *ticket,
-                  system_clock::from_seconds(seconds(static_cast<int64_t>(*created_seconds))),
-                  seconds(static_cast<int64_t>(*lifetime_seconds)), extended_master_secret, age_add, fingerprint);
+    optional<tls_session> session =
+            create(version, suite, *id, *secret, *ticket,
+                   system_clock::from_seconds(seconds(static_cast<int64_t>(*created_seconds))),
+                   seconds(static_cast<int64_t>(*lifetime_seconds)), extended_master_secret, age_add, fingerprint);
+    if (!session) {
+        return none;
+    }
+    if (!peer_certificates.empty()) {
+        tls_session with_chain = session->with_peer_certificates(peer_certificates);
+        if (!with_chain.is_valid()) {
+            return none;
+        }
+        return with_chain;
+    }
+    return session;
 }
 
 NEFORCE_END_NAMESPACE__

@@ -1315,9 +1315,12 @@ void websocket_session::start() {
     } else {
         try {
             socket_->set_nonblocking(false);
-            read_thread_.start(&websocket_session::read_loop, this);
+            // Start the writer before the reader:
+            // the reader may immediately detect a protocol error and stop the session,
+            // which must not race with writer startup.
             write_thread_.start(&websocket_session::write_loop, this);
             heartbeat_thread_.start(&websocket_session::heartbeat_loop, this);
+            read_thread_.start(&websocket_session::read_loop, this);
         } catch (const exception& e1) {
             if (on_error_) {
                 try {

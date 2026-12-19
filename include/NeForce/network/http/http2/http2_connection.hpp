@@ -141,6 +141,7 @@ private:
     bool io_registered_ = false;
     bool awaiting_peer_settings_ = true;
     bool peer_goaway_received_ = false;
+    bool peer_goaway_closes_connection_ = false;
     uint32_t peer_last_stream_id_ = 0xFFFFFFFF;
     bool draining_ = false;
     uint32_t drain_last_stream_id_ = 0;
@@ -172,6 +173,8 @@ private:
     void dispatch_application(http_request request, function<void(http_response)> callback);
     byte_size stream_backpressure_limit_{64_KB};
 
+    NEFORCE_NODISCARD bool priority_update_exceeds_limit(uint32_t stream_id,
+                                                         const http2_priority& priority) const noexcept;
     void route_stream(uint32_t stream_id, const vector<hpack_header_field>& headers,
                       const vector<hpack_header_field>& trailers, const byte_t* data, size_t data_len, bool end_stream);
     bool write_stream_data(uint32_t stream_id, string_view chunk);

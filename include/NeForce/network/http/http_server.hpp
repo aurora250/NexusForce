@@ -88,6 +88,16 @@ public:
     using socket_type = tcp_socket; ///< Socket类型
 
     /**
+     * @brief 请求体读取前的预处理回调类型
+     * @param request 请求
+     * @param response 相应
+     *
+     * 回调在请求行和头部解析完成后、`Expect: 100-continue` 与请求体读取前调用。
+     * 返回 false 时使用 response 作为响应并关闭连接。
+     */
+    using pre_body_handler = function<bool(http_request& request, http_response& response)>;
+
+    /**
      * @struct http3_server_config
      * @brief HTTP/3 QUIC over UDP 监听配置
      */
@@ -182,6 +192,7 @@ private:
     http_cookie_name cookie_name_{http_cookie_name::JSESSIONID()}; ///< 会话Cookie名称
     unique_ptr<http::session_store> session_store_;                ///< 可插拔会话存储后端
     session_event_handler session_event_handler_;                  ///< 会话事件回调
+    pre_body_handler pre_body_handler_;                            ///< 请求体读取前的预处理回调
 
     struct http3_listener;
     unique_ptr<http3_listener> http3_listener_; ///< HTTP/3 UDP 监听器
@@ -211,7 +222,8 @@ private:
     void prepare_dispatch(http_request& request);
     void finish_dispatch(http_request& request, http_response& response);
     static http_request parse_request(tcp_socket* client_socket, byte_size max_header_size, byte_size max_body_size,
-                                      size_t max_header_count, milliseconds body_read_timeout, string& pending);
+                                      size_t max_header_count, milliseconds body_read_timeout, string& pending,
+                                      const pre_body_handler& pre_body_handler);
 
 public:
     byte_size max_server_header_size{16_KB}; ///< 最大请求头大小
@@ -384,6 +396,13 @@ public:
      * WebSocket 升级处理器已默认注册（当 enable_websocket 为 true 时）。
      */
     void set_upgrade_handler(string protocol, function<bool(http_request&, tcp_socket*)> handler);
+
+    /**
+     * @brief 设置请求体读取前的预处理回调
+     * @param handler 回调，为空表示关闭该钩子
+     * @note 设置该回调时，异步 HTTP/1 事件路径会回退到同步处理以保证钩子时机
+     */
+    void set_pre_body_handler(pre_body_handler handler);
 
     /**
      * @brief 获取监听端口

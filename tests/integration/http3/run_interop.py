@@ -2,8 +2,9 @@
 """Run external HTTP/3 interop suites against NexusForceHttp3ServerExample.
 
 The script starts the example server (TCP 8080 + UDP h3 port) and then runs
-`h3spec` against the UDP port. Install h3spec (https://github.com/h3spec/h3spec)
-or provide --h3spec. Exit code 77 means "tool not installed, skipped".
+`h3spec` against the UDP port. Install h3spec
+(https://github.com/kazu-yamamoto/h3spec) or provide --h3spec. Exit code 77
+means "tool not installed, skipped".
 
 Examples:
     python tests/integration/http3/run_interop.py --binary build/bin/NexusForceHttp3ServerExample
@@ -31,17 +32,28 @@ def free_udp_port() -> int:
         return sock.getsockname()[1]
 
 
-def wait_for_udp(port: int, timeout: float = 10.0) -> bool:
+def wait_for_udp(port: int, server: subprocess.Popen, timeout: float = 10.0) -> bool:
+    # Do not send a probe datagram: an unauthenticated packet enters the QUIC
+    # accept path and can consume the first handshake timeout.
     deadline = time.time() + timeout
+    proc_udp = Path("/proc/net/udp")
     while time.time() < deadline:
-        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
-            sock.settimeout(0.2)
+        if server.poll() is not None:
+            return False
+        if proc_udp.exists():
             try:
-                sock.connect(("127.0.0.1", port))
-                sock.send(b"\x00")
-                return True
-            except OSError:
-                time.sleep(0.1)
+                for line in proc_udp.read_text().splitlines()[1:]:
+                    fields = line.split()
+                    if len(fields) > 1:
+                        local_port = int(fields[1].split(":")[1], 16)
+                        if local_port == port:
+                            return True
+            except (OSError, ValueError, IndexError):
+                pass
+            time.sleep(0.05)
+        else:
+            time.sleep(0.5)
+            return server.poll() is None
     return False
 
 
@@ -80,11 +92,11 @@ def main() -> int:
         text=True,
     )
     try:
-        if not wait_for_udp(port):
+        if not wait_for_udp(port, server):
             print("server did not start", file=sys.stderr)
             return 1
         result = subprocess.run(
-            [str(h3spec), "--host", "127.0.0.1", "--port", str(port)],
+            [str(h3spec), "-n", "-t", "2000", "127.0.0.1", str(port)],
             cwd=str(ROOT),
             timeout=300,
         )

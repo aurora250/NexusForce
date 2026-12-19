@@ -2473,17 +2473,14 @@ dns_resolver::~dns_resolver() {
     }
     {
         lock<mutex> lk(tls_session_mutex_);
-        for (auto& entry: tls_sessions_) {
-            ssl_stream::free_session(entry.second);
-        }
         tls_sessions_.clear();
     }
 }
 
-void* dns_resolver::duplicate_tls_session(const string& key) {
+shared_ptr<tls_session> dns_resolver::find_tls_session(const string& key) {
     lock<mutex> lk(tls_session_mutex_);
     const auto entry = tls_sessions_.find(key);
-    return entry == tls_sessions_.end() ? nullptr : ssl_stream::duplicate_session(entry->second);
+    return entry == tls_sessions_.end() ? shared_ptr<tls_session>() : entry->second;
 }
 
 void dns_resolver::store_tls_session(const string& key, ssl_socket& socket) {
@@ -2493,22 +2490,12 @@ void dns_resolver::store_tls_session(const string& key, ssl_socket& socket) {
     } catch (...) {
         // ignore
     }
-    void* session = socket.get_ssl_stream().export_session();
-    if (session == nullptr) {
-        return;
-    }
-    void* copy = ssl_stream::duplicate_session(session);
-    if (copy == nullptr) {
+    shared_ptr<tls_session> session = socket.get_ssl_stream().session();
+    if (!session) {
         return;
     }
     lock<mutex> lk(tls_session_mutex_);
-    const auto existing = tls_sessions_.find(key);
-    if (existing != tls_sessions_.end()) {
-        ssl_stream::free_session(existing->second);
-        existing->second = copy;
-    } else {
-        tls_sessions_.emplace(key, copy);
-    }
+    tls_sessions_[key] = move(session);
 }
 
 void dns_resolver::ensure_io_started() {
@@ -2584,19 +2571,14 @@ task<result<dns_query_result>> dns_resolver::async_tls_query(const string domain
         context.set_verify_mode(config_.verify_tls ? ssl_verify::peer : ssl_verify::none);
         context.enable_session_reuse(true);
         const string session_key = cookie_key();
-        void* session = duplicate_tls_session(session_key);
+        shared_ptr<tls_session> session = find_tls_session(session_key);
         try {
             socket->prepare_client_ssl(context,
                                        config_.tls_server_name.empty() ? config_.server : config_.tls_server_name);
-            if (session != nullptr) {
-                socket->get_ssl_stream().import_session(session);
-                ssl_stream::free_session(session);
-                session = nullptr;
+            if (session) {
+                socket->get_ssl_stream().set_session(move(session));
             }
         } catch (...) {
-            if (session != nullptr) {
-                ssl_stream::free_session(session);
-            }
             socket->close();
             co_return unexpected(error_code{static_cast<int>(network_errc::network_error), network_category()});
         }
@@ -3627,18 +3609,7 @@ dns_query_result dns_resolver::query_tcp_sync(const string_view domain, const dn
                     const string& server_name =
                             config_.tls_server_name.empty() ? config_.server : config_.tls_server_name;
                     const string session_key = cookie_key();
-                    void* session = duplicate_tls_session(session_key);
-                    try {
-                        secure->init_client_ssl(context, server_name, session);
-                    } catch (...) {
-                        if (session != nullptr) {
-                            ssl_stream::free_session(session);
-                        }
-                        throw;
-                    }
-                    if (session != nullptr) {
-                        ssl_stream::free_session(session);
-                    }
+                    secure->init_client_ssl(context, server_name, find_tls_session(session_key));
                     store_tls_session(session_key, *secure);
                     tcp_pool_ = move(secure);
                 } catch (...) {

@@ -29,6 +29,11 @@ NEFORCE_BEGIN_HTTP__
 namespace {
     constexpr int max_forward_count = 5;
 
+    struct pre_body_response_exception {
+        http_request request;
+        http_response response;
+    };
+
     void erase_header_ci(flat_unordered_map<string, string>& headers, const string_view name) {
         for (auto it = headers.begin(); it != headers.end();) {
             if (it->first.compare_ignore_case(name) == 0) {
@@ -782,13 +787,16 @@ void http_server::set_upgrade_handler(string protocol, function<bool(http_reques
     upgrade_handlers_[move(protocol)] = move(handler);
 }
 
+void http_server::set_pre_body_handler(pre_body_handler handler) { pre_body_handler_ = move(handler); }
+
 ports http_server::port() const noexcept { return server_->port(); }
 
 bool http_server::is_running() const noexcept { return server_->is_running() || http3_running(); }
 
 http_request http_server::parse_request(tcp_socket* client_socket, const byte_size max_header_size,
                                         const byte_size max_body_size, const size_t max_header_count,
-                                        const milliseconds body_read_timeout, string& pending) {
+                                        const milliseconds body_read_timeout, string& pending,
+                                        const pre_body_handler& pre_body_handler) {
 
     const auto original_timeout = client_socket->get_receive_timeout();
 
@@ -883,6 +891,7 @@ http_request http_server::parse_request(tcp_socket* client_socket, const byte_si
         bool is_chunked = false;
         if (has_transfer_encoding) {
             size_t pos = 0;
+            bool seen_chunked = false;
             string_view last_coding;
             while (pos <= transfer_encoding.size()) {
                 size_t comma = transfer_encoding.find(',', pos);
@@ -890,10 +899,15 @@ http_request http_server::parse_request(tcp_socket* client_socket, const byte_si
                     comma = transfer_encoding.size();
                 }
                 const string_view coding = http_trim_ows(transfer_encoding.view(pos, comma - pos));
+                if (seen_chunked) {
+                    // RFC 9112 §6.1: chunked must be the final coding and must not be applied twice.
+                    throw_status_error(http_status::bad_request, "Duplicate chunked transfer coding");
+                }
                 if (!http_iequals(coding, "chunked")) {
                     // This server only decodes chunked; any other coding cannot be safely passed through (RFC 9112 §6.1).
                     throw_status_error(http_status::not_implemented, "Unsupported transfer coding");
                 }
+                seen_chunked = true;
                 last_coding = coding;
                 pos = comma + 1;
                 if (comma == transfer_encoding.size()) {
@@ -910,10 +924,20 @@ http_request http_server::parse_request(tcp_socket* client_socket, const byte_si
             throw_status_error(http_status::bad_request, "Chunked transfer encoding requires HTTP/1.1");
         }
 
+        if (pre_body_handler) {
+            http_response early_response;
+            if (!pre_body_handler(request, early_response)) {
+                early_response.version = request.version;
+                early_response.close_after_send = true;
+                early_response.set_header(http_key::Connection(), "close");
+                throw pre_body_response_exception{move(request), move(early_response)};
+            }
+        }
+
         const size_t body_start = header_end + 4;
         size_t consumed = 0;
 
-        if (expect_continue && (content_length > 0 || is_chunked) && request.version == "HTTP/1.1") {
+        if (expect_continue && request.version == "HTTP/1.1") {
             if (has_content_length && content_length > max_body_size.bytes()) {
                 throw_status_error(http_status::payload_too_large, "Request body too large");
             }
@@ -1133,7 +1157,11 @@ public:
         try {
             request = http_server::parse_request(socket_.get(), server_.max_server_header_size,
                                                  server_.max_server_body_size, server_.max_header_count,
-                                                 server_.body_read_timeout, pending_);
+                                                 server_.body_read_timeout, pending_, server_.pre_body_handler_);
+        } catch (const pre_body_response_exception& e) {
+            keep_alive_ = false;
+            send_response(e.response, !e.request.method.is_head(), true, e.request.version);
+            return;
         } catch (const http_exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
             const auto code =
@@ -1483,7 +1511,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
     }
 
 #ifdef NEFORCE_STANDARD_20
-    if (enable_async_http1 && max_connections_per_ip == 0 && !client_socket->is_ssl()) {
+    if (enable_async_http1 && max_connections_per_ip == 0 && !client_socket->is_ssl() && !pre_body_handler_) {
         detach_socket();
         handle_client_async(unique_ptr<tcp_socket>(client_socket.release()));
         return;
@@ -1497,7 +1525,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
     while (keep_alive && (max_keep_alive_requests == 0 || processed < max_keep_alive_requests)) {
         try {
             http_request request = parse_request(client_socket.get(), max_server_header_size, max_server_body_size,
-                                                 max_header_count, body_read_timeout, pending);
+                                                 max_header_count, body_read_timeout, pending, pre_body_handler_);
 
             if (client_socket->is_ssl()) {
                 request.set_header(http_key::X_Forwarded_Proto(), "https");
@@ -1528,7 +1556,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
                        (max_keep_alive_requests == 0 || processed < max_keep_alive_requests) &&
                        has_complete_request(pending, max_server_header_size.bytes())) {
                     http_request next = parse_request(client_socket.get(), max_server_header_size, max_server_body_size,
-                                                      max_header_count, body_read_timeout, pending);
+                                                      max_header_count, body_read_timeout, pending, pre_body_handler_);
                     if (client_socket->is_ssl()) {
                         next.set_header(http_key::X_Forwarded_Proto(), "https");
                     }
@@ -1554,6 +1582,9 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             if (response.close_after_send) {
                 keep_alive = false;
             }
+        } catch (const pre_body_response_exception& e) {
+            static_cast<void>(send_response(client_socket.get(), e.response, !e.request.method.is_head()));
+            keep_alive = false;
         } catch (const http_exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
             const auto code =

@@ -215,6 +215,7 @@ public:
      * @param msg MIME 消息
      * @throws smtp_exception 发送失败时抛出
      * @throws smtp_mime_exception 消息格式化失败时抛出
+     * @throws value_exception 邮箱或邮件组成员地址为空、非法 UTF-8 时抛出
      */
     void send(const smtp_mime_message& msg);
 
@@ -232,6 +233,7 @@ public:
      * @param msg MIME 消息
      * @param chunk_size 每个 BDAT 块大小
      * @throws smtp_exception 服务器不支持 CHUNKING 或发送失败时抛出
+     * @throws value_exception 邮箱或邮件组成员地址为空、非法 UTF-8 时抛出
      */
     void send_bdat(const smtp_mime_message& msg, size_t chunk_size = 4096);
 

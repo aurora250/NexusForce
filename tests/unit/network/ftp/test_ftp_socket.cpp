@@ -200,7 +200,7 @@ TEST(FtpSocket, TlsStateAndMoveSemantics) {
         EXPECT_FALSE(info.active);
         EXPECT_FALSE(info.data_channel);
         EXPECT_FALSE(info.peer_verified);
-        EXPECT_EQ(socket.export_tls_session(), nullptr);
+        EXPECT_FALSE(static_cast<bool>(socket.export_tls_session()));
 
         socket.drop_control_tls();
         EXPECT_FALSE(socket.is_tls_active());

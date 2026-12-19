@@ -221,7 +221,7 @@ void ftp_socket::reset_tls() noexcept {
     data_tls_ = false;
 }
 
-void* ftp_socket::export_tls_session() const noexcept { return ctrl_ssl_.export_session(); }
+shared_ptr<tls_session> ftp_socket::export_tls_session() const noexcept { return ctrl_ssl_.session(); }
 
 ftp_socket::~ftp_socket() = default;
 

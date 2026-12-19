@@ -54,18 +54,19 @@ public:
      * @brief 以客户端身份启动数据通道 TLS
      * @param ctx TLS 上下文
      * @param sni_hostname SNI 主机名，可为空
-     * @param session 控制连接导出的可复用会话，可为空
+     * @param session 控制连接导出的可复用会话
      * @throws ssl_exception 握手失败时抛出
      */
-    void start_tls_client(const ssl_context& ctx, const string& sni_hostname = "", void* session = nullptr);
+    void start_tls_client(const ssl_context& ctx, const string& sni_hostname = "",
+                          shared_ptr<tls_session> session = nullptr);
 
     /**
      * @brief 以服务端身份启动数据通道 TLS
      * @param ctx TLS 上下文
-     * @param session 控制连接导出的可复用会话，可为空
+     * @param session 控制连接导出的可复用会话
      * @throws ssl_exception 握手失败时抛出
      */
-    void start_tls_server(const ssl_context& ctx, void* session = nullptr);
+    void start_tls_server(const ssl_context& ctx, shared_ptr<tls_session> session = nullptr);
 
     /**
      * @brief 读取数据连接全部内容
@@ -123,13 +124,14 @@ public:
     /**
      * @brief 异步以客户端身份启动数据通道 TLS
      */
-    task<result<void>> async_start_tls_client(const ssl_context& ctx, const string& sni_hostname, void* session,
-                                              cancellation_slot slot = {});
+    task<result<void>> async_start_tls_client(const ssl_context& ctx, const string& sni_hostname,
+                                              shared_ptr<tls_session> session, cancellation_slot slot = {});
 
     /**
      * @brief 异步以服务端身份启动数据通道 TLS
      */
-    task<result<void>> async_start_tls_server(const ssl_context& ctx, void* session, cancellation_slot slot = {});
+    task<result<void>> async_start_tls_server(const ssl_context& ctx, shared_ptr<tls_session> session,
+                                              cancellation_slot slot = {});
 
     /**
      * @brief 异步读取数据连接全部内容

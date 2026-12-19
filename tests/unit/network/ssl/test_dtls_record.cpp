@@ -146,7 +146,7 @@ TEST(DtlsRecordTest, OutOfOrderRecordsWithinWindowAreAccepted) {
     EXPECT_TRUE(open_datagram(receiver, first, type).has_value());
 }
 
-TEST(DtlsRecordTest, ReplayWindowSlidesOverSixtyFourRecords) {
+TEST(DtlsRecordTest, ReplayWindowSlidesOverTwoHundredFiftySixRecords) {
     dtls_replay_window window;
     window.reset();
     EXPECT_TRUE(window.accepts(5));
@@ -158,9 +158,79 @@ TEST(DtlsRecordTest, ReplayWindowSlidesOverSixtyFourRecords) {
     window.reset();
     EXPECT_TRUE(window.accepts(100));
     EXPECT_TRUE(window.accepts(40));
-    EXPECT_FALSE(window.accepts(36));
+    EXPECT_TRUE(window.accepts(36));
     EXPECT_TRUE(window.accepts(37));
     EXPECT_FALSE(window.is_fresh(100));
+}
+
+TEST(DtlsRecordTest, ReplayWindowCoversFullTwoHundredFiftySixRecordWindow) {
+    EXPECT_GE(dtls_replay_window_size, static_cast<size_t>(256));
+    dtls_replay_window window;
+    window.reset();
+    const uint64_t highest = 4096;
+    EXPECT_TRUE(window.accepts(highest));
+    for (size_t distance = 1; distance < dtls_replay_window_size; ++distance) {
+        const uint64_t sequence = highest - static_cast<uint64_t>(distance);
+        EXPECT_TRUE(window.is_fresh(sequence)) << distance;
+        EXPECT_TRUE(window.accepts(sequence)) << distance;
+        EXPECT_FALSE(window.accepts(sequence)) << distance;
+    }
+    EXPECT_FALSE(window.is_fresh(highest));
+    EXPECT_FALSE(window.accepts(highest));
+    const uint64_t expired = highest - dtls_replay_window_size.bytes();
+    EXPECT_FALSE(window.is_fresh(expired));
+    EXPECT_FALSE(window.accepts(expired));
+}
+
+TEST(DtlsRecordTest, ReplayWindowAcceptsRecord255BelowHighest) {
+    dtls_replay_window window;
+    window.reset();
+    EXPECT_TRUE(window.accepts(500));
+    EXPECT_TRUE(window.accepts(500 - 255));
+    EXPECT_FALSE(window.accepts(500 - 255));
+    EXPECT_FALSE(window.accepts(500 - 256));
+    EXPECT_FALSE(window.is_fresh(500 - 256));
+}
+
+TEST(DtlsRecordTest, ReplayWindowAdvancesOnNonMonotonicSequences) {
+    dtls_replay_window window;
+    window.reset();
+    EXPECT_TRUE(window.accepts(100));
+    EXPECT_TRUE(window.accepts(50));
+    EXPECT_TRUE(window.accepts(90));
+    EXPECT_FALSE(window.accepts(50));
+    EXPECT_FALSE(window.accepts(90));
+    EXPECT_FALSE(window.accepts(100));
+    EXPECT_TRUE(window.accepts(500));
+    EXPECT_FALSE(window.accepts(100));
+    EXPECT_FALSE(window.accepts(90));
+    EXPECT_TRUE(window.accepts(500 - 255));
+    EXPECT_FALSE(window.accepts(500 - 256));
+    EXPECT_FALSE(window.accepts(500 - 255));
+}
+
+TEST(DtlsRecordTest, ReplayWindowHandlesSequenceWrapNearUint64Max) {
+    constexpr uint64_t max_sequence = 0xFFFFFFFFFFFFFFFFULL;
+    dtls_replay_window window;
+    window.reset();
+    EXPECT_TRUE(window.accepts(max_sequence));
+    EXPECT_TRUE(window.accepts(0));
+    EXPECT_TRUE(window.accepts(1));
+    EXPECT_FALSE(window.accepts(0));
+    EXPECT_FALSE(window.accepts(max_sequence));
+    EXPECT_TRUE(window.accepts(max_sequence - 253));
+    EXPECT_FALSE(window.accepts(max_sequence - 254));
+    EXPECT_FALSE(window.is_fresh(max_sequence - 254));
+
+    window.reset();
+    EXPECT_TRUE(window.accepts(max_sequence - 10));
+    EXPECT_TRUE(window.accepts(max_sequence - 5));
+    EXPECT_TRUE(window.accepts(2));
+    EXPECT_FALSE(window.accepts(max_sequence - 5));
+    EXPECT_FALSE(window.accepts(max_sequence - 10));
+    EXPECT_TRUE(window.accepts(max_sequence - 252));
+    EXPECT_FALSE(window.accepts(max_sequence - 253));
+    EXPECT_FALSE(window.is_fresh(max_sequence - 253));
 }
 
 TEST(DtlsReassemblerTest, ReordersFragmentsAndReassemblesMessage) {

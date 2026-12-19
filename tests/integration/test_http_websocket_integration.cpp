@@ -13,6 +13,8 @@ namespace {
         explicit ws_wire(tcp_client& socket) :
         socket_(socket) {}
 
+        bool read_head(string& response) { return read_until_head(response); }
+
         bool handshake(const ports port, const string& path, const string& extra_headers, string& response) {
             const string request =
                     "GET " + path + " HTTP/1.1\r\nHost: 127.0.0.1:" + to_string(port.value()) +
@@ -181,6 +183,32 @@ TEST(HttpWebSocketIntegration, HandshakeSubprotocolAndTextEcho) {
     wire.send_frame(0x8, string("\x03\xE8", 2));
     ASSERT_TRUE(wire.read_frame(opcode, payload, fin));
     EXPECT_EQ(opcode, 0x8);
+    socket.disconnect();
+    server->stop();
+    this_thread::sleep_for(milliseconds(100));
+}
+
+TEST(HttpWebSocketIntegration, ExpectContinuePrecedesUpgrade) {
+    reactor ctx;
+    ports port(0u);
+    auto server = make_websocket_server(ctx, port);
+    ASSERT_NE(0u, port.value());
+
+    reactor client_ctx;
+    tcp_client socket(client_ctx);
+    ASSERT_TRUE(socket.connect("127.0.0.1", port));
+    ws_wire wire(socket);
+    const string request = "GET /echo HTTP/1.1\r\nHost: 127.0.0.1:" + to_string(port.value()) +
+                           "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                           "Sec-WebSocket-Key: bmVmb3JjZS13cy10ZXN0IQ==\r\nSec-WebSocket-Version: 13\r\n"
+                           "Expect: 100-continue\r\n\r\n";
+    socket.send_all(request.view());
+    string interim;
+    string response;
+    ASSERT_TRUE(wire.read_head(interim));
+    EXPECT_TRUE(interim.contains(" 100 "));
+    ASSERT_TRUE(wire.read_head(response));
+    EXPECT_TRUE(response.contains(" 101 "));
     socket.disconnect();
     server->stop();
     this_thread::sleep_for(milliseconds(100));

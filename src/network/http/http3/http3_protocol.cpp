@@ -149,8 +149,16 @@ bool http3_frame_codec::decode_settings(const string_view payload, http3_setting
     flat_unordered_map<uint64_t, bool> seen;
     while (!cursor.exhausted()) {
         const auto id = quic_varint_decode(cursor);
+        if (!id) {
+            error = http3_error::frame_error;
+            return false;
+        }
         const auto value = quic_varint_decode(cursor);
-        if (!id || !value || *id == 0 || (*id >= 0x02 && *id <= 0x05) || seen.contains(*id)) {
+        if (!value) {
+            error = http3_error::frame_error;
+            return false;
+        }
+        if (*id == 0 || (*id >= 0x02 && *id <= 0x05) || seen.contains(*id)) {
             error = http3_error::settings_error;
             return false;
         }
@@ -369,7 +377,8 @@ bool http3_message_codec::decode_head(const uint64_t stream_id, const string_vie
         }
     } else if (!method_seen || !http_is_token(head.method.view()) ||
                (head.method == "CONNECT" ? (!authority_seen || head.authority.empty() || scheme_seen || path_seen)
-                                         : (!scheme_seen || head.scheme.empty() || !path_seen || head.path.empty()))) {
+                                         : (!authority_seen || head.authority.empty() || !scheme_seen ||
+                                            head.scheme.empty() || !path_seen || head.path.empty()))) {
         return fail(error, http3_error::message_error);
     }
     error = http3_error::no_error;
@@ -429,6 +438,22 @@ bool http3_stream_assembler::next(http3_frame& frame, http3_error& error) {
 }
 
 size_t http3_stream_assembler::buffered_bytes() const noexcept { return buffer_.size(); }
+
+optional<uint64_t> http3_stream_assembler::pending_frame_length() const noexcept {
+    if (buffer_.empty()) {
+        return none;
+    }
+    byte_reader cursor(buffer_.data(), buffer_.size());
+    const auto type = quic_varint_decode(cursor);
+    if (!type) {
+        return none;
+    }
+    auto length = quic_varint_decode(cursor);
+    if (!length) {
+        return none;
+    }
+    return length;
+}
 
 void http3_stream_assembler::clear() noexcept { buffer_.clear(); }
 
@@ -558,6 +583,9 @@ bool http3_peer_control::feed(const uint64_t stream_id, const byte_t* data, size
             return fail(error, http3_error::excessive_load);
         }
         control_.feed(data, len);
+        if (const auto pending = control_.pending_frame_length(); pending && *pending > max_control_buffer) {
+            return fail(error, http3_error::excessive_load);
+        }
         http3_frame frame;
         while (control_.next(frame, error)) {
             if (!parse_control_frame(frame, error)) {
@@ -572,10 +600,44 @@ bool http3_peer_control::feed(const uint64_t stream_id, const byte_t* data, size
         }
     } else if (encoder_id_ && *encoder_id_ == stream_id) {
         // With advertised capacity zero only Set Dynamic Table Capacity(0) is valid.
-        for (size_t i = 0; i < len; ++i) {
-            if (data[i] != 0x20) {
+        constexpr size_t max_encoder_instruction = 16;
+        if (len > max_encoder_instruction - encoder_pending_.size()) {
+            return fail(error, http3_error::qpack_encoder_stream_error);
+        }
+        encoder_pending_.insert(encoder_pending_.end(), data, data + len);
+        while (!encoder_pending_.empty()) {
+            const auto first = encoder_pending_.front();
+            if (first == 0x20) {
+                encoder_pending_.erase(encoder_pending_.begin());
+                continue;
+            }
+            if (first < 0x21 || first > 0x3f) {
                 return fail(error, http3_error::qpack_encoder_stream_error);
             }
+            auto value = static_cast<size_t>(first & 0x1fU);
+            size_t consumed = 1;
+            bool complete = value < 0x1fU;
+            while (!complete) {
+                if (consumed >= encoder_pending_.size()) {
+                    break;
+                }
+                const auto byte = static_cast<uint8_t>(encoder_pending_[consumed++]);
+                value += static_cast<size_t>(byte & 0x7fU) << (7 * (consumed - 2));
+                if ((byte & 0x80U) == 0) {
+                    complete = true;
+                }
+            }
+            if (!complete) {
+                if (fin) {
+                    return fail(error, http3_error::closed_critical_stream);
+                }
+                break;
+            }
+            if (value != 0) {
+                return fail(error, http3_error::qpack_encoder_stream_error);
+            }
+            encoder_pending_.erase(encoder_pending_.begin(),
+                                   encoder_pending_.begin() + static_cast<ptrdiff_t>(consumed));
         }
     } else {
         auto instruction_error = qpack_error::none;

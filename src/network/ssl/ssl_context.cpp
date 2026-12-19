@@ -1,5 +1,6 @@
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/core/crypto/key.hpp>
+#include <NeForce/core/crypto/ocsp.hpp>
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
@@ -7,6 +8,8 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    constexpr size_t max_ocsp_stapling_response_size = 0xFFFFU - 8U;
+
     bool is_dtls(const ssl_method method) noexcept {
         return method == ssl_method::dtls_server || method == ssl_method::dtls_client;
     }
@@ -48,6 +51,41 @@ namespace {
                 suites.push_back(*mapped);
             }
         }
+    }
+
+    void parse_certificate_material(const string& cert_pem, const string& key_pem, vector<x509_cert>& chain,
+                                    private_key& key) {
+        if (cert_pem.empty() || key_pem.empty()) {
+            NEFORCE_THROW_EXCEPTION(value_exception("Certificate or key PEM data is empty"));
+        }
+        chain.clear();
+        string_view cursor(cert_pem.view());
+        while (!cursor.empty()) {
+            const size_t previous = cursor.size();
+            const optional<pem_block> block = pem_decode_next(cursor);
+            if (!block) {
+                if (cursor.size() >= previous) {
+                    break;
+                }
+                continue;
+            }
+            if (block->label != "CERTIFICATE") {
+                continue;
+            }
+            const optional<x509_cert> certificate = x509_cert::parse(block->der.view());
+            if (!certificate) {
+                continue;
+            }
+            chain.push_back(*certificate);
+        }
+        if (chain.empty()) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("No certificate found in PEM data"));
+        }
+        optional<private_key> parsed_key = private_key::parse_pem(key_pem.view());
+        if (!parsed_key) {
+            NEFORCE_THROW_EXCEPTION(ssl_exception("Failed to parse PEM private key"));
+        }
+        key = move(*parsed_key);
     }
 } // namespace
 
@@ -128,31 +166,50 @@ void ssl_context::load_certificate_memory(const string& cert_pem, const string& 
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
     vector<x509_cert> chain;
-    string_view cursor(cert_pem.view());
-    while (true) {
-        const optional<pem_block> block = pem_decode_next(cursor);
-        if (!block) {
-            break;
-        }
-        if (block->label != "CERTIFICATE") {
-            continue;
-        }
-        const optional<x509_cert> certificate = x509_cert::parse(block->der.view());
-        if (!certificate) {
-            NEFORCE_THROW_EXCEPTION(ssl_exception("Failed to parse PEM certificate"));
-        }
-        chain.push_back(*certificate);
-    }
-    if (chain.empty()) {
-        NEFORCE_THROW_EXCEPTION(ssl_exception("No certificate found in PEM data"));
-    }
-    optional<private_key> key = private_key::parse_pem(key_pem.view());
-    if (!key) {
-        NEFORCE_THROW_EXCEPTION(ssl_exception("Failed to parse PEM private key"));
-    }
+    private_key key;
+    parse_certificate_material(cert_pem, key_pem, chain, key);
     config_->certificate_chain = move(chain);
-    config_->certificate_key = move(*key);
+    config_->certificate_key = move(key);
     cert_loaded_ = true;
+}
+
+bool ssl_context::add_certificate(const path& cert_file, const path& key_file) {
+    return add_certificate(cert_file.str(), key_file.str());
+}
+
+bool ssl_context::add_certificate(const string& cert_file, const string& key_file) {
+    file cert_input;
+    if (!cert_input.open(path(cert_file), false, file_access::read)) {
+        return false;
+    }
+    file key_input;
+    if (!key_input.open(path(key_file), false, file_access::read)) {
+        return false;
+    }
+    add_certificate_memory(cert_input.read_binary(), key_input.read_binary());
+    return true;
+}
+
+void ssl_context::add_certificate_memory(const string& cert_pem, const string& key_pem) {
+    if (cert_pem.empty() || key_pem.empty()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Certificate or key PEM data is empty"));
+    }
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    vector<x509_cert> chain;
+    private_key key;
+    parse_certificate_material(cert_pem, key_pem, chain, key);
+    if (config_->certificate_chain.empty() || !config_->certificate_key.is_valid()) {
+        config_->certificate_chain = move(chain);
+        config_->certificate_key = move(key);
+        cert_loaded_ = true;
+        return;
+    }
+    tls_context_config::credential entry;
+    entry.certificate_chain = move(chain);
+    entry.certificate_key = move(key);
+    config_->additional_certificates.push_back(move(entry));
 }
 
 bool ssl_context::load_verify_locations(const path& ca_file, const path& ca_path) {
@@ -239,6 +296,43 @@ void ssl_context::set_ciphersuites(const string& ciphersuites) {
     if (!suites.empty()) {
         config_->suites = move(suites);
     }
+}
+
+void ssl_context::set_ocsp_stapling_responses(const vector<byte_vector>& responses) {
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    vector<byte_vector> validated;
+    validated.reserve(responses.size());
+    for (const byte_vector& response: responses) {
+        if (response.empty()) {
+            validated.push_back(byte_vector());
+            continue;
+        }
+        if (response.size() > max_ocsp_stapling_response_size) {
+            NEFORCE_THROW_EXCEPTION(value_exception("OCSP stapling response is too large"));
+        }
+        if (!ocsp_response::parse(const_byte_view(response.data(), response.size()))) {
+            NEFORCE_THROW_EXCEPTION(value_exception("Invalid OCSP stapling response"));
+        }
+        validated.push_back(response);
+    }
+    config_->ocsp_responses = move(validated);
+}
+
+void ssl_context::set_ocsp_response(const const_byte_view der) {
+    vector<byte_vector> responses;
+    if (!der.empty()) {
+        responses.push_back(byte_vector(der.data(), der.size()));
+    }
+    set_ocsp_stapling_responses(responses);
+}
+
+void ssl_context::enable_ocsp_stapling(const bool enable) {
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    config_->ocsp_stapling = enable;
 }
 
 void ssl_context::set_groups(const vector<string>& groups) {
@@ -381,7 +475,8 @@ ssl_context::operator bool() const noexcept { return config_ != nullptr; }
 bool ssl_context::is_valid() const noexcept { return config_ != nullptr; }
 
 bool ssl_context::has_certificate() const noexcept {
-    return config_ != nullptr && !config_->certificate_chain.empty() && config_->certificate_key.is_valid();
+    return config_ != nullptr && ((!config_->certificate_chain.empty() && config_->certificate_key.is_valid()) ||
+                                  !config_->additional_certificates.empty());
 }
 
 void ssl_context::reset(void* ctx) noexcept {

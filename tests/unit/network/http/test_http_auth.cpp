@@ -411,6 +411,19 @@ TEST(HttpAuthExtra, VerifierSettersMalformedTokensAndAudienceLists) {
     EXPECT_EQ(claims.expires_at.count(), 0);
 }
 
+TEST(HttpAuthExtra, Pbkdf2IterationBounds) {
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$0$c2FsdA==$ZGlnZXN0"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$0000$c2FsdA==$ZGlnZXN0"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$10000001$c2FsdA==$ZGlnZXN0"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$4294967295$c2FsdA==$ZGlnZXN0"));
+    EXPECT_FALSE(http_password_hash::hash("pw", http_password_scheme::pbkdf2_sha256, 10000001).has_value());
+    EXPECT_FALSE(http_password_hash::needs_rehash("pbkdf2_sha256$10000000$c2FsdA==$ZGlnZXN0", 10000000));
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$10000000$c2FsdA==$ZGlnZXN0", 10000001));
+    const auto small = http_password_hash::hash("pw", http_password_scheme::pbkdf2_sha256, 1);
+    ASSERT_TRUE(small.has_value());
+    EXPECT_TRUE(http_password_hash::verify("pw", small->view()));
+}
+
 TEST(HttpAuthExtra, PasswordHashErrorPaths) {
     EXPECT_FALSE(http_password_hash::hash("pw", http_password_scheme::pbkdf2_sha256, 10000001).has_value());
     EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1000$abc"));

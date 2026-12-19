@@ -64,13 +64,15 @@ NEFORCE_API bool quic_unprotect_packet(const quic_packet_keys& keys, const_byte_
  * @param largest_received 同一包号空间中已认证的最大包号
  * @param consumed 输出单个包的边界
  * @param short_cid_length 短首部目的连接 ID 长度
+ * @param key_phase
+ * @param reserved_bits_invalid
  * @return 认证并解密成功时返回 true
  */
 NEFORCE_API bool quic_unprotect_packet(const quic_packet_keys& keys, const_byte_view packet, bool& long_header,
                                        uint8_t& long_type, byte_vector& dcid, byte_vector& scid,
                                        uint64_t& packet_number, byte_vector& payload,
                                        optional<uint64_t> largest_received, size_t* consumed, size_t short_cid_length,
-                                       bool* key_phase = nullptr);
+                                       bool* key_phase = nullptr, bool* reserved_bits_invalid = nullptr);
 
 NEFORCE_END_HTTP__
 NEFORCE_END_NAMESPACE__

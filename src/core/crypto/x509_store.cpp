@@ -126,7 +126,7 @@ namespace {
             }
             return false;
         }
-        const string content = input.read_binary();
+        string content = input.read_binary();
         if (content.empty()) {
             if (statistics != nullptr) {
                 ++statistics->file_errors;
@@ -134,6 +134,7 @@ namespace {
             }
             return false;
         }
+        const inner::scrub_guard content_guard(content.data(), content.size());
         size_t loaded = 0;
         const string_view text(content.view());
         if (text.contains("-----BEGIN ")) {
@@ -478,6 +479,34 @@ void x509_store::add_certificate(x509_cert certificate) {
 
 size_t x509_store::size() const noexcept { return certificates_.size(); }
 
+void x509_store::add_distrusted_certificate(const x509_cert& certificate) {
+    if (!certificate.is_valid()) {
+        return;
+    }
+    for (const x509_cert& existing: distrusted_) {
+        if (inner::same_der(existing, certificate)) {
+            return;
+        }
+    }
+    distrusted_.push_back(certificate);
+}
+
+void x509_store::clear_distrusted_certificates() noexcept { distrusted_.clear(); }
+
+size_t x509_store::distrusted_count() const noexcept { return distrusted_.size(); }
+
+bool x509_store::is_distrusted(const x509_cert& certificate) const {
+    if (!certificate.is_valid()) {
+        return false;
+    }
+    for (const x509_cert& distrusted: distrusted_) {
+        if (inner::same_der(distrusted, certificate)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void x509_store::add_crl(crl value) {
     if (value.is_valid()) {
         crls_.push_back(move(value));
@@ -602,6 +631,9 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
     if (chain.empty() || !chain[0].is_valid()) {
         return make_result(x509_verify_error::invalid_chain, "certificate chain is empty");
     }
+    if (is_distrusted(chain[0])) {
+        return make_result(x509_verify_error::distrusted, "certificate is distrusted");
+    }
     const system_clock::time_point now = system_clock::now();
     vector<const x509_cert*> path;
     path.push_back(chain.data());
@@ -673,6 +705,9 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
         if (issuer == nullptr) {
             return make_result(x509_verify_error::bad_signature, "certificate signature verification failed");
         }
+        if (is_distrusted(*issuer)) {
+            return make_result(x509_verify_error::distrusted, "certificate is distrusted");
+        }
         path.push_back(issuer);
         current = issuer;
         if (path.size() > max_depth + 2) {
@@ -685,6 +720,9 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
     }
     for (size_t depth = 0; depth < path.size(); ++depth) {
         const x509_cert& certificate = *path[depth];
+        if (is_distrusted(certificate)) {
+            return make_result(x509_verify_error::distrusted, "certificate chain contains a distrusted certificate");
+        }
         if (now < certificate.not_before()) {
             return make_result(x509_verify_error::not_yet_valid, "certificate is not valid yet");
         }

@@ -235,16 +235,13 @@ TEST_F(SslStreamTest, DtlsAccessorsExposeConnectionState) {
     EXPECT_FALSE(stream.session_reused());
     EXPECT_FALSE(stream.session_resumable());
     EXPECT_FALSE(static_cast<bool>(stream.session()));
-    EXPECT_EQ(stream.export_session(), nullptr);
     EXPECT_NE(stream.native_handle(), nullptr);
     EXPECT_NO_THROW(stream.set_sni_hostname("example.com"));
     EXPECT_NO_THROW(stream.set_peer_identity("example.com"));
     EXPECT_NO_THROW(stream.set_io_deadline(none));
     EXPECT_NO_THROW(stream.set_server_sni(nullptr));
     EXPECT_NO_THROW(stream.poll_session_tickets());
-    EXPECT_NO_THROW(stream.import_session(nullptr));
-    EXPECT_EQ(ssl_stream::duplicate_session(nullptr), nullptr);
-    ssl_stream::free_session(nullptr);
+    EXPECT_NO_THROW(stream.set_session(nullptr));
     EXPECT_FALSE(stream.write_early_data("abc", 3));
     EXPECT_FALSE(stream.early_data_accepted());
     char data[4];
@@ -293,4 +290,84 @@ TEST_F(SslStreamTest, DtlsNullAndZeroIoArgumentsFollowStreamContract) {
     EXPECT_EQ(stream.read(data, sizeof(data)), -1);
     EXPECT_EQ(stream.write(data, sizeof(data)), -1);
     stream.close();
+}
+
+TEST_F(SslStreamTest, SetSniHostnameRejectsInvalidSyntax) {
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_stream stream(ctx);
+    const string cases[] = {string("bad host"),     string("example.com/"), string("-bad.example"),
+                            string("bad-.example"), string("a..b"),         string(64, 'a') + string(".example"),
+                            string(256, 'a'),       string("127.0.0.1"),    string("."),
+                            string("example.com..")};
+    for (const string& hostname: cases) {
+        EXPECT_THROW(stream.set_sni_hostname(hostname), value_exception) << hostname.data();
+    }
+    const string valid[] = {string("localhost"), string("example.com"), string("example.com."), string("a-b.example"),
+                            string("123.example")};
+    for (const string& hostname: valid) {
+        EXPECT_NO_THROW(stream.set_sni_hostname(hostname)) << hostname.data();
+    }
+}
+
+TEST_F(SslStreamTest, DtlsSessionAccessorsRouteToDtlsConnection) {
+    ssl_context ctx(ssl_method::dtls_client);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream stream(ctx);
+    stream.set_fd(socket.native_handle());
+    EXPECT_FALSE(stream.session_reused());
+    EXPECT_FALSE(stream.session_resumable());
+    EXPECT_FALSE(static_cast<bool>(stream.session()));
+    EXPECT_NO_THROW(stream.set_session(nullptr));
+    EXPECT_NO_THROW(stream.poll_session_tickets());
+    EXPECT_FALSE(static_cast<bool>(stream.session()));
+    stream.close();
+}
+
+TEST_F(SslStreamTest, ResetClearsPreviousTlsSessionState) {
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_stream stream(ctx);
+    const byte_vector secret(32, 0x11);
+    const optional<tls_session> session = tls_session::create(
+            tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+            const_byte_view(secret.data(), secret.size()), const_byte_view(), system_clock::now(), seconds(60));
+    ASSERT_TRUE(session.has_value());
+    stream.set_session(make_shared<tls_session>(*session));
+    ASSERT_NE(stream.session(), nullptr);
+    stream.reset(ctx);
+    EXPECT_EQ(stream.session(), nullptr);
+    EXPECT_FALSE(stream.session_reused());
+    EXPECT_FALSE(stream.session_resumable());
+}
+
+TEST_F(SslStreamTest, ExportKeyingMaterialRejectsUninitializedAndDtls) {
+    const byte_t context[2] = {1, 2};
+    const const_byte_view view(context, sizeof(context));
+    ssl_stream stream;
+    EXPECT_THROW(stream.export_keying_material("label", view, 16), ssl_exception);
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_stream tls_stream(ctx);
+    EXPECT_THROW(tls_stream.export_keying_material("label", view, 16), ssl_exception);
+    ssl_context dtls_ctx(ssl_method::dtls_client);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream dtls_stream(dtls_ctx);
+    dtls_stream.set_fd(socket.native_handle());
+    EXPECT_THROW(dtls_stream.export_keying_material("label", view, 16), ssl_exception);
+    dtls_stream.close();
+}
+
+TEST_F(SslStreamTest, PeerOcspResponsesEmptyBeforeHandshakeAndForDtls) {
+    ssl_stream stream;
+    EXPECT_TRUE(stream.peer_ocsp_responses().empty());
+    ssl_context tls_ctx(ssl_method::tls_client);
+    ssl_stream tls_stream(tls_ctx);
+    EXPECT_TRUE(tls_stream.peer_ocsp_responses().empty());
+    ssl_context dtls_ctx(ssl_method::dtls_client);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream dtls_stream(dtls_ctx);
+    dtls_stream.set_fd(socket.native_handle());
+    EXPECT_TRUE(dtls_stream.peer_ocsp_responses().empty());
+    dtls_stream.close();
 }

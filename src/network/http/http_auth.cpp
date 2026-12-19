@@ -558,7 +558,7 @@ bool http_password_hash::verify(const string_view password, const string_view en
                     return false;
                 }
                 uint32_t iterations = 0;
-                if (!parse_uint32(parts[1], iterations) || iterations == 0) {
+                if (!parse_uint32(parts[1], iterations) || iterations == 0 || iterations > MAX_PBKDF2_ITERATIONS) {
                     return false;
                 }
                 const byte_vector salt = base64::decode(parts[2]);

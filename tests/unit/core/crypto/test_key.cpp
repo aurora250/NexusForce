@@ -163,6 +163,76 @@ TEST(KeyTest, EcSec1KeyAndSpkiRoundTrip) {
             spki->verify(signature_algorithm::ecdsa_secp256r1_sha256, const_byte_view(message, 3), signature.view()));
 }
 
+TEST(KeyTest, RejectsTrailingDataInSpkiAndPrivateKeys) {
+    byte_vector scalar(32, 0);
+    scalar[31] = 1;
+    const byte_vector sec1 =
+            tlv(0x30, concat({tlv(0x02, byte_vector{0x01}), tlv(0x04, scalar), tlv(0xA0, tlv(0x06, oid_p256()))}));
+    const byte_vector sec1_with_public =
+            tlv(0x30, concat({tlv(0x02, byte_vector{0x01}), tlv(0x04, scalar), tlv(0xA0, tlv(0x06, oid_p256())),
+                              tlv(0xA1, tlv(0x03, {0x00, 0x01, 0x02}))}));
+    EXPECT_TRUE(ec_private_key::parse(sec1_with_public.view()).has_value());
+    EXPECT_FALSE(private_key::parse(concat({sec1, tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(tlv(0x30, concat({tlv(0x02, byte_vector{0x01}), tlv(0x04, scalar),
+                                                      tlv(0xA0, tlv(0x06, oid_p256())), tlv(0x05, {})}))
+                                            .view())
+                         .has_value());
+
+    const byte_vector point = from_hex("046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe"
+                                       "1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5")
+                                      .value();
+    byte_vector bit_string{0x00};
+    for (byte_t b: point) {
+        bit_string.push_back(b);
+    }
+    const byte_vector ec_algorithm = tlv(0x30, concat({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256())}));
+    const byte_vector spki = tlv(0x30, concat({ec_algorithm, tlv(0x03, bit_string)}));
+    ASSERT_TRUE(public_key::parse(spki.view()).has_value());
+    EXPECT_FALSE(public_key::parse(concat({spki, tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, concat({ec_algorithm, tlv(0x03, bit_string), tlv(0x05, {})})).view())
+                         .has_value());
+    byte_vector trailing_bit_string = bit_string;
+    trailing_bit_string.push_back(0x00);
+    EXPECT_FALSE(
+            public_key::parse(tlv(0x30, concat({ec_algorithm, tlv(0x03, trailing_bit_string)})).view()).has_value());
+
+    const ed25519_private_key seed = [] {
+        ed25519_private_key value{};
+        for (size_t i = 0; i < 32; ++i) {
+            value[i] = byte_t(i + 1);
+        }
+        return value;
+    }();
+    const byte_vector seed_bytes(seed.data(), seed.size());
+    const byte_vector ed_algorithm = tlv(0x30, tlv(0x06, oid_ed25519()));
+    const byte_vector pkcs8 = tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), ed_algorithm, tlv(0x04, seed_bytes)}));
+    ASSERT_TRUE(private_key::parse(pkcs8.view()).has_value());
+    EXPECT_FALSE(private_key::parse(concat({pkcs8, tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), ed_algorithm, tlv(0x04, seed_bytes),
+                                                      tlv(0x05, {})}))
+                                            .view())
+                         .has_value());
+    byte_vector trailing_seed = seed_bytes;
+    trailing_seed.push_back(0x00);
+    EXPECT_FALSE(
+            private_key::parse(
+                    tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), ed_algorithm, tlv(0x04, trailing_seed)})).view())
+                    .has_value());
+
+    const byte_vector ec_algorithm_full = tlv(0x30, concat({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256())}));
+    const byte_vector ec_pkcs8 = tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), ec_algorithm_full, tlv(0x04, sec1)}));
+    ASSERT_TRUE(private_key::parse(ec_pkcs8.view()).has_value());
+    EXPECT_FALSE(private_key::parse(concat({ec_pkcs8, tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), ec_algorithm_full, tlv(0x04, sec1),
+                                                      tlv(0x05, {})}))
+                                            .view())
+                         .has_value());
+    EXPECT_FALSE(private_key::parse(tlv(0x30, concat({tlv(0x02, byte_vector{0x00}), ec_algorithm_full,
+                                                      tlv(0x04, concat({sec1, tlv(0x05, {})}))}))
+                                            .view())
+                         .has_value());
+}
+
 TEST(KeyTest, RejectsGarbageAndMismatchedAlgorithm) {
     EXPECT_FALSE(private_key::parse(const_byte_view()).has_value());
     EXPECT_FALSE(private_key::parse_pem(string_view("not a pem")).has_value());

@@ -1,4 +1,5 @@
 #include "../../../../src/network/ssl/dtls13_record.hpp"
+#include "../../../../src/network/ssl/ssl_internal.hpp"
 #include "../../../../src/network/ssl/tls_crypto.hpp"
 #include <helper/bytes.hpp>
 #include <gtest/gtest.h>
@@ -7,10 +8,15 @@ using neforce::test::text_bytes;
 using namespace neforce::inner;
 
 namespace {
+    byte_vector initial_secret(const tls_cipher_suite suite) {
+        const size_t length = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? 48 : 32;
+        return byte_vector(length, 0x11);
+    }
+
     dtls13_record_layer make_layer(const uint64_t epoch, const tls_cipher_suite suite) {
         const tls_hash hash = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? tls_hash::sha384 : tls_hash::sha256;
         const size_t key_length = suite == tls_cipher_suite::tls_aes_256_gcm_sha384 ? 32 : 16;
-        byte_vector secret(tls_hash_size(hash), 0x11);
+        const byte_vector secret = initial_secret(suite);
         const byte_vector key = tls_hkdf_expand_label(hash, secret.view(), "key", const_byte_view(), key_length);
         const byte_vector iv = tls_hkdf_expand_label(hash, secret.view(), "iv", const_byte_view(), 12);
         dtls13_record_layer layer;
@@ -292,4 +298,133 @@ TEST(Dtls13RecordTest, AckParsingRejectsTruncatedAndOddLengths) {
     byte_vector declared{0x00, 0x10};
     declared.insert(declared.end(), truncated_body.begin() + 2, truncated_body.end());
     EXPECT_FALSE(dtls13_record_layer::parse_ack(declared.view()).has_value());
+}
+
+TEST(Dtls13RecordTest, RekeyPreservesSequenceAndSwitchesKeys) {
+    const tls_cipher_suite suites[] = {tls_cipher_suite::tls_aes_128_gcm_sha256,
+                                       tls_cipher_suite::tls_aes_256_gcm_sha384};
+    for (const tls_cipher_suite suite: suites) {
+        dtls13_record_layer sender = make_layer(3, suite);
+        dtls13_record_layer receiver = make_layer(3, suite);
+        const byte_vector old_secret = initial_secret(suite);
+        const byte_vector new_secret = dtls13_update_traffic_secret(suite, old_secret.view());
+        ASSERT_FALSE(new_secret.empty());
+        const byte_vector before = sender.seal(tls_content_type::application_data, text_bytes("before").view());
+        const byte_vector stale = sender.seal(tls_content_type::application_data, text_bytes("stale").view());
+        size_t consumed = 0;
+        tls_content_type type{};
+        ASSERT_TRUE(open_record(receiver, before, type, consumed).has_value());
+        const uint64_t sequence = sender.next_sequence();
+        ASSERT_TRUE(sender.rekey(new_secret.view()));
+        ASSERT_TRUE(receiver.rekey(new_secret.view()));
+        EXPECT_EQ(sender.next_sequence(), sequence);
+        EXPECT_EQ(sender.epoch(), 3u);
+        EXPECT_EQ(receiver.epoch(), 3u);
+        const byte_vector after = sender.seal(tls_content_type::application_data, text_bytes("after").view());
+        ASSERT_FALSE(after.empty());
+        EXPECT_EQ(sender.next_sequence(), sequence + 1);
+        EXPECT_TRUE(open_record(receiver, after, type, consumed).has_value());
+        EXPECT_FALSE(open_record(receiver, after, type, consumed).has_value());
+        EXPECT_FALSE(open_record(receiver, stale, type, consumed).has_value());
+    }
+}
+
+TEST(Dtls13RecordTest, RekeyPreservesReplayWindow) {
+    dtls13_record_layer sender = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    dtls13_record_layer receiver = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("once").view());
+    size_t consumed = 0;
+    tls_content_type type{};
+    ASSERT_TRUE(open_record(receiver, record, type, consumed).has_value());
+    const byte_vector old_secret = initial_secret(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    const byte_vector new_secret =
+            dtls13_update_traffic_secret(tls_cipher_suite::tls_aes_128_gcm_sha256, old_secret.view());
+    ASSERT_FALSE(new_secret.empty());
+    ASSERT_TRUE(receiver.rekey(new_secret.view()));
+    ASSERT_TRUE(receiver.rekey(old_secret.view()));
+    EXPECT_FALSE(open_record(receiver, record, type, consumed).has_value());
+}
+
+TEST(Dtls13RecordTest, RekeyRejectsInvalidSecrets) {
+    dtls13_record_layer layer = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    EXPECT_FALSE(layer.rekey(const_byte_view()));
+    const byte_vector short_secret(16, 0x22);
+    EXPECT_FALSE(layer.rekey(short_secret.view()));
+    dtls13_record_layer uninitialized;
+    EXPECT_FALSE(uninitialized.rekey(initial_secret(tls_cipher_suite::tls_aes_128_gcm_sha256).view()));
+    dtls13_record_layer unsupported;
+    const byte_vector secret(32, 0x11);
+    const byte_vector key(16, 0x22);
+    const byte_vector iv(12, 0x33);
+    unsupported.init(2, tls_cipher_suite::tls_chacha20_poly1305_sha256, secret.view(), key.view(), iv.view());
+    EXPECT_FALSE(unsupported.rekey(secret.view()));
+    dtls13_record_layer sender = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    dtls13_record_layer receiver = make_layer(3, tls_cipher_suite::tls_aes_128_gcm_sha256);
+    ASSERT_FALSE(receiver.rekey(short_secret.view()));
+    const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("still old").view());
+    size_t consumed = 0;
+    tls_content_type type{};
+    EXPECT_TRUE(open_record(receiver, record, type, consumed).has_value());
+}
+
+TEST(Dtls13RecordTest, TrafficUpdateAndKeyUpdateParsing) {
+    const tls_cipher_suite suites[] = {tls_cipher_suite::tls_aes_128_gcm_sha256,
+                                       tls_cipher_suite::tls_aes_256_gcm_sha384};
+    for (const tls_cipher_suite suite: suites) {
+        const byte_vector current = initial_secret(suite);
+        const byte_vector next = dtls13_update_traffic_secret(suite, current.view());
+        ASSERT_EQ(next.size(), current.size());
+        EXPECT_NE(next, current);
+    }
+    EXPECT_TRUE(dtls13_update_traffic_secret(tls_cipher_suite::tls_chacha20_poly1305_sha256,
+                                             initial_secret(tls_cipher_suite::tls_aes_128_gcm_sha256).view())
+                        .empty());
+    EXPECT_TRUE(dtls13_update_traffic_secret(tls_cipher_suite::tls_aes_256_gcm_sha384,
+                                             initial_secret(tls_cipher_suite::tls_aes_128_gcm_sha256).view())
+                        .empty());
+    uint8_t request_update = 0xFF;
+    EXPECT_FALSE(dtls13_parse_key_update(const_byte_view(), request_update));
+    const byte_vector empty;
+    EXPECT_FALSE(dtls13_parse_key_update(empty.view(), request_update));
+    const byte_vector two{0, 1};
+    EXPECT_FALSE(dtls13_parse_key_update(two.view(), request_update));
+    const byte_vector invalid{2};
+    EXPECT_FALSE(dtls13_parse_key_update(invalid.view(), request_update));
+    const byte_vector update_not_requested{0};
+    ASSERT_TRUE(dtls13_parse_key_update(update_not_requested.view(), request_update));
+    EXPECT_EQ(request_update, 0u);
+    const byte_vector update_requested{1};
+    ASSERT_TRUE(dtls13_parse_key_update(update_requested.view(), request_update));
+    EXPECT_EQ(request_update, 1u);
+}
+
+TEST(Dtls13RecordTest, KeyUpdateRecordAdvancesReceiverKeys) {
+    const tls_cipher_suite suites[] = {tls_cipher_suite::tls_aes_128_gcm_sha256,
+                                       tls_cipher_suite::tls_aes_256_gcm_sha384};
+    for (const tls_cipher_suite suite: suites) {
+        dtls13_record_layer sender = make_layer(3, suite);
+        dtls13_record_layer receiver = make_layer(3, suite);
+        const byte_vector body{1};
+        const byte_vector message = dtls_serialize_handshake(handshake_key_update, 0, body.view());
+        const byte_vector record = sender.seal(tls_content_type::handshake, message.view());
+        size_t consumed = 0;
+        tls_content_type type{};
+        const optional<byte_vector> opened = open_record(receiver, record, type, consumed);
+        ASSERT_TRUE(opened.has_value());
+        EXPECT_EQ(type, tls_content_type::handshake);
+        ASSERT_GE(opened->size(), 13u);
+        EXPECT_EQ((*opened)[0], handshake_key_update);
+        uint8_t request_update = 0;
+        ASSERT_TRUE(dtls13_parse_key_update(const_byte_view(opened->data() + 12, 1), request_update));
+        EXPECT_EQ(request_update, 1u);
+        const byte_vector old_secret = initial_secret(suite);
+        const byte_vector new_secret = dtls13_update_traffic_secret(suite, old_secret.view());
+        ASSERT_FALSE(new_secret.empty());
+        ASSERT_TRUE(sender.rekey(new_secret.view()));
+        ASSERT_TRUE(receiver.rekey(new_secret.view()));
+        const byte_vector next = sender.seal(tls_content_type::application_data, text_bytes("post").view());
+        const optional<byte_vector> next_opened = open_record(receiver, next, type, consumed);
+        ASSERT_TRUE(next_opened.has_value());
+        EXPECT_EQ(*next_opened, text_bytes("post"));
+    }
 }

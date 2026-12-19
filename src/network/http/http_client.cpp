@@ -1,5 +1,6 @@
 #include <NeForce/core/async/future/future.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/core/utility/scope.hpp>
@@ -594,7 +595,7 @@ string http_client::build_request_str(const http_client_request& req, const url&
         // RFC 9110 §7.2: a forward proxy receives absolute-form request-target.
         request_target = "http://" + host_header;
         if (req.port != 80) {
-            request_target += ":" + to_string(req.port);
+            request_target += ":" + to_string(req.port.value());
         }
         request_target += full_path;
     }
@@ -603,7 +604,7 @@ string http_client::build_request_str(const http_client_request& req, const url&
 
     req_str += "Host: " + host_header;
     if ((req_url.scheme == "http" && req.port != 80) || (req_url.scheme == "https" && req.port != 443)) {
-        req_str += ":" + to_string(req.port);
+        req_str += ":" + to_string(req.port.value());
     }
     req_str += http_split;
 
@@ -615,6 +616,24 @@ string http_client::build_request_str(const http_client_request& req, const url&
         }
         return false;
     };
+    const auto has_request_or_persistent_header = [&](const string_view name) {
+        if (has_request_header(name)) {
+            return true;
+        }
+        for (const auto& entry: persistent_headers_) {
+            if (entry.first.compare_ignore_case(name) == 0) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if (use_http_proxy) {
+        const string proxy_auth = proxy_authorization();
+        if (!proxy_auth.empty() && !has_request_or_persistent_header(http_key::Proxy_Authorization().view())) {
+            req_str += "Proxy-Authorization: " + proxy_auth + http_split;
+        }
+    }
 
     // Cookie header (jar-managed)
     const string cookie_header = build_cookie_header(req_url);
@@ -699,7 +718,6 @@ bool http_client::send_request(const string_view request_str, time_point& send_s
 
 optional<http_client_response> http_client::read_response(time_point& receive_start, const string& request_host,
                                                           const string& request_path, const bool expect_body) {
-
     receive_start = steady_clock::now();
 
     string response_data;
@@ -857,12 +875,23 @@ bool http_client::ensure_connected(const string& host, const ports port, const b
     }
 }
 
+string http_client::proxy_authorization() const {
+    if (config_.proxy_username.empty() && config_.proxy_password.empty()) {
+        return {};
+    }
+    return "Basic " + base64_encode(config_.proxy_username + ":" + config_.proxy_password);
+}
+
 bool http_client::establish_proxy_tunnel(const string& host, const ports port) {
     string authority = host.contains(':') && !host.starts_with("[") ? "[" + host + "]" : host;
     authority += ":" + to_string(port.value());
 
-    const string connect_request =
-            "CONNECT " + authority + " HTTP/1.1\r\nHost: " + authority + "\r\nProxy-Connection: keep-alive\r\n\r\n";
+    string connect_request = "CONNECT " + authority + " HTTP/1.1\r\nHost: " + authority + "\r\n";
+    const string proxy_auth = proxy_authorization();
+    if (!proxy_auth.empty()) {
+        connect_request += "Proxy-Authorization: " + proxy_auth + "\r\n";
+    }
+    connect_request += "Proxy-Connection: keep-alive\r\n\r\n";
     if (!client_.send_all(connect_request.view())) {
         return false;
     }
@@ -2330,6 +2359,11 @@ void http_client::set_proxy(string host, const ports port) {
     config_.proxy_port = port;
 }
 
+void http_client::set_proxy(string host, const ports port, string username, string password) {
+    set_proxy(move(host), port);
+    set_proxy_auth(move(username), move(password));
+}
+
 void http_client::clear_proxy() {
     if (client_.is_connected()) {
         client_.disconnect();
@@ -2337,6 +2371,16 @@ void http_client::clear_proxy() {
     proxy_tunnel_active_ = false;
     config_.proxy_host.clear();
     config_.proxy_port = ports::undef;
+}
+
+void http_client::set_proxy_auth(string username, string password) {
+    config_.proxy_username = move(username);
+    config_.proxy_password = move(password);
+}
+
+void http_client::clear_proxy_auth() {
+    config_.proxy_username.clear();
+    config_.proxy_password.clear();
 }
 
 void http_client::set_progress_callback(progress_callback_t callback) { progress_callback_ = move(callback); }

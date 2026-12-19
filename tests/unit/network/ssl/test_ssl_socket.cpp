@@ -382,3 +382,17 @@ TEST_F(SslSocketTest, PeerCertificateInfoAndAlpnAfterTlsHandshake) {
     client.close();
     server_thread.join();
 }
+
+TEST_F(SslSocketTest, ExportKeyingMaterialWithoutSslThrows) {
+    ssl_socket socket;
+    const byte_t context[2] = {1, 2};
+    EXPECT_THROW(socket.export_keying_material("label", const_byte_view(context, sizeof(context)), 16), ssl_exception);
+}
+
+TEST_F(SslSocketTest, PeerOcspResponsesWithoutSslReturnsEmpty) {
+    ssl_socket socket;
+    EXPECT_TRUE(socket.peer_ocsp_responses().empty());
+    socket.open();
+    EXPECT_TRUE(socket.peer_ocsp_responses().empty());
+    socket.close();
+}

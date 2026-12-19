@@ -256,27 +256,28 @@ bool quic_tls13_verify_peer(const vector<byte_vector>& certificate_chain, const 
 bool quic_certificate_chain_to_der(const string_view certificate_pem, vector<byte_vector>& certificate_chain) {
     certificate_chain.clear();
     string_view cursor = certificate_pem;
-    while (true) {
+    while (!cursor.empty()) {
+        const size_t previous = cursor.size();
         const optional<pem_block> block = pem_decode_next(cursor);
         if (!block.has_value()) {
-            break;
+            if (cursor.size() >= previous) {
+                break;
+            }
+            continue;
         }
         if (block->label != "CERTIFICATE") {
             continue;
         }
         if (block->der.empty()) {
-            certificate_chain.clear();
-            return false;
+            continue;
         }
         const optional<x509_cert> certificate = x509_cert::parse(block->der.view());
         if (!certificate.has_value() || !certificate->is_valid()) {
-            certificate_chain.clear();
-            return false;
+            continue;
         }
         const byte_vector der = certificate->der();
         if (der.empty()) {
-            certificate_chain.clear();
-            return false;
+            continue;
         }
         certificate_chain.push_back(der);
     }

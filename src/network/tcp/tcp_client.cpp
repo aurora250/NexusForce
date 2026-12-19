@@ -2,20 +2,6 @@
 #include <NeForce/network/tcp/tcp_client.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
-namespace {
-    struct session_guard {
-        explicit session_guard(void* value) noexcept :
-        value_(value) {}
-        ~session_guard() { ssl_stream::free_session(value_); }
-        session_guard(const session_guard&) = delete;
-        session_guard& operator=(const session_guard&) = delete;
-
-    private:
-        void* value_;
-    };
-} // namespace
-
-
 void tcp_client_base::ensure_dns() const {
     if (!dns_) {
         dns_ = make_unique<dns::dns_resolver>(dns_config_, *dns_ctx_, dns_use_tcp_);
@@ -584,17 +570,16 @@ bool ssl_client::post_connect() {
         socket_->set_tcp_nodelay(true);
 
         const string& hostname = connected_host();
-        void* previous_session = nullptr;
+        shared_ptr<tls_session> previous_session;
         if (session_cache_) {
             if (!verify_peer_ && sni_hostname_.empty()) {
                 previous_session = session_cache_->acquire(hostname, connected_port());
             }
         }
-        session_guard session_holder(previous_session);
 
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
         auto* ssl_sock = static_cast<ssl_socket*>(socket_.get());
-        ssl_sock->init_client_ssl(*ssl_ctx_, hostname, previous_session, connect_timeout(), sni_hostname_);
+        ssl_sock->init_client_ssl(*ssl_ctx_, hostname, move(previous_session), connect_timeout(), sni_hostname_);
 
         if (verify_peer_) {
             // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
@@ -801,8 +786,8 @@ void ssl_client::cache_session() {
         return;
     }
     const string& hostname = sni_hostname_.empty() ? connected_host() : sni_hostname_;
-    if (void* session = ssl_sock->get_ssl_stream().export_session()) {
-        session_cache_->store(hostname, connected_port(), session);
+    if (shared_ptr<tls_session> session = ssl_sock->get_ssl_stream().session()) {
+        session_cache_->store(hostname, connected_port(), move(session));
     }
 }
 

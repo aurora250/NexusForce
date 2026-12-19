@@ -137,18 +137,13 @@ namespace {
 ftp_session::ftp_session(tcp_socket&& sock) :
 ftp_socket(sock.release()) {}
 
-ftp_session::~ftp_session() {
-    if (ctrl_session_ != nullptr) {
-        ssl_stream::free_session(ctrl_session_);
-        ctrl_session_ = nullptr;
-    }
-}
+ftp_session::~ftp_session() = default;
 
 ftp_session::ftp_session(ftp_session&& other) noexcept :
 ftp_socket(move(other)),
 config_(move(other.config_)),
 passive_listener_(move(other.passive_listener_)),
-ctrl_session_(other.ctrl_session_),
+ctrl_session_(move(other.ctrl_session_)),
 tls_ctx_(other.tls_ctx_),
 authenticator_(move(other.authenticator_)),
 last_data_session_reused_(other.last_data_session_reused_),
@@ -165,21 +160,16 @@ explicit_tls_pending_(other.explicit_tls_pending_),
 active_pending_(other.active_pending_),
 active_extended_(other.active_extended_),
 active_argument_(move(other.active_argument_)),
-transfer_mode_(other.transfer_mode_) {
-    other.ctrl_session_ = nullptr;
-}
+transfer_mode_(other.transfer_mode_) {}
 
 ftp_session& ftp_session::operator=(ftp_session&& other) noexcept {
     if (addressof(other) == this) {
         return *this;
     }
-    if (ctrl_session_ != nullptr) {
-        ssl_stream::free_session(ctrl_session_);
-    }
     ftp_socket::operator=(move(other));
     config_ = move(other.config_);
     passive_listener_ = move(other.passive_listener_);
-    ctrl_session_ = other.ctrl_session_;
+    ctrl_session_ = move(other.ctrl_session_);
     tls_ctx_ = other.tls_ctx_;
     authenticator_ = move(other.authenticator_);
     last_data_session_reused_ = other.last_data_session_reused_;
@@ -197,7 +187,6 @@ ftp_session& ftp_session::operator=(ftp_session&& other) noexcept {
     active_extended_ = other.active_extended_;
     active_argument_ = move(other.active_argument_);
     transfer_mode_ = other.transfer_mode_;
-    other.ctrl_session_ = nullptr;
     return *this;
 }
 
@@ -209,13 +198,7 @@ void ftp_session::set_authenticator(authenticator_handler auth) { authenticator_
 
 void ftp_session::set_tls_context(const ssl_context& ctx) noexcept { tls_ctx_ = &ctx; }
 
-void ftp_session::refresh_ctrl_session() noexcept {
-    if (ctrl_session_ != nullptr) {
-        ssl_stream::free_session(ctrl_session_);
-        ctrl_session_ = nullptr;
-    }
-    ctrl_session_ = export_tls_session();
-}
+void ftp_session::refresh_ctrl_session() noexcept { ctrl_session_ = export_tls_session(); }
 
 void ftp_session::run() {
     config_.root = server_root();
@@ -1311,18 +1294,7 @@ void ftp_session::start_data_tls(ftp_data_channel& channel) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("TLS context is not available"));
     }
 
-    void* session = ctrl_session_ != nullptr ? ssl_stream::duplicate_session(ctrl_session_) : nullptr;
-    try {
-        channel.start_tls_server(*ssl_ctx_, session);
-    } catch (...) {
-        if (session != nullptr) {
-            ssl_stream::free_session(session);
-        }
-        throw;
-    }
-    if (session != nullptr) {
-        ssl_stream::free_session(session);
-    }
+    channel.start_tls_server(*ssl_ctx_, ctrl_session_);
 
     last_data_session_reused_ = channel.session_reused();
     data_tls_ = true;
@@ -1401,11 +1373,7 @@ task<result<void>> ftp_session::async_start_data_tls(ftp_data_channel& channel, 
     if (ssl_ctx_ == nullptr) {
         co_return unexpected(make_error_code(errc::not_connected));
     }
-    void* session = ctrl_session_ != nullptr ? ssl_stream::duplicate_session(ctrl_session_) : nullptr;
-    const auto handshake = co_await channel.async_start_tls_server(*ssl_ctx_, session, slot);
-    if (session != nullptr) {
-        ssl_stream::free_session(session);
-    }
+    const auto handshake = co_await channel.async_start_tls_server(*ssl_ctx_, ctrl_session_, slot);
     if (!handshake) {
         co_return unexpected(handshake.error());
     }

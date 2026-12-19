@@ -3,6 +3,7 @@
 #include "dtls13_connection.hpp"
 #include "dtls_connection.hpp"
 #include "dtls_interface.hpp"
+#include "ssl_internal.hpp"
 #include "tls_connection.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -33,7 +34,11 @@ void ssl_stream::reset(const ssl_context& ctx) {
         }
     } else {
         dtls_.reset();
-        connection_.reset(new ssl_context::tls_connection(config_, -1));
+        if (connection_) {
+            connection_->reset(config_, -1);
+        } else {
+            connection_.reset(new ssl_context::tls_connection(config_, -1));
+        }
     }
     last_error_.clear();
 }
@@ -54,7 +59,11 @@ void ssl_stream::set_fd(const native_socket_type fd) {
         }
     } else {
         dtls_.reset();
-        connection_.reset(new ssl_context::tls_connection(config_, static_cast<int>(fd)));
+        if (connection_) {
+            connection_->reset(config_, static_cast<int>(fd));
+        } else {
+            connection_.reset(new ssl_context::tls_connection(config_, static_cast<int>(fd)));
+        }
     }
     last_error_.clear();
 }
@@ -187,6 +196,9 @@ void ssl_stream::set_sni_hostname(const string& hostname) {
     if (hostname.empty()) {
         NEFORCE_THROW_EXCEPTION(value_exception("SNI hostname is empty"));
     }
+    if (!inner::is_valid_sni_hostname(hostname.view())) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid SNI hostname"));
+    }
     if (dtls_) {
         dtls_->set_sni_hostname(hostname);
     } else {
@@ -230,6 +242,13 @@ bool ssl_stream::verify_peer() const {
     return connection_ ? connection_->verify_peer() : false;
 }
 
+vector<ocsp_response> ssl_stream::peer_ocsp_responses() const {
+    if (connection_) {
+        return connection_->peer_ocsp_responses();
+    }
+    return vector<ocsp_response>();
+}
+
 string ssl_stream::cipher_name() const {
     if (dtls_) {
         return dtls_->cipher_name();
@@ -259,6 +278,17 @@ string ssl_stream::alpn_negotiated() const {
         return dtls_->alpn_negotiated();
     }
     return connection_ ? connection_->alpn_negotiated() : string();
+}
+
+byte_vector ssl_stream::export_keying_material(const string_view label, const const_byte_view context,
+                                               const size_t length) const {
+    if (dtls_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("DTLS keying material export is not supported"));
+    }
+    if (!connection_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL stream is not initialized"));
+    }
+    return connection_->export_keying_material(label, context, length);
 }
 
 const string& ssl_stream::last_error() const { return last_error_; }
@@ -295,55 +325,48 @@ void* ssl_stream::release() noexcept {
 }
 
 shared_ptr<tls_session> ssl_stream::session() const {
-    if (dtls_ || !connection_) {
+    if (dtls_) {
+        return dtls_->session();
+    }
+    if (!connection_) {
         return shared_ptr<tls_session>();
     }
     return connection_->session();
 }
 
 void ssl_stream::set_session(shared_ptr<tls_session> session) {
+    if (dtls_) {
+        dtls_->set_session(move(session));
+        return;
+    }
     if (connection_) {
         connection_->set_session(move(session));
     }
 }
 
 void ssl_stream::poll_session_tickets() {
+    if (dtls_) {
+        dtls_->poll_session_tickets();
+        return;
+    }
     if (connection_) {
         connection_->poll_session_tickets();
     }
 }
 
-bool ssl_stream::session_reused() const noexcept { return connection_ && connection_->session_reused(); }
-
-bool ssl_stream::session_resumable() const noexcept { return connection_ && connection_->session_resumable(); }
-
-void* ssl_stream::export_session() const noexcept {
-    const shared_ptr<tls_session> value = session();
-    try {
-        return value ? static_cast<void*>(new shared_ptr<tls_session>(value)) : nullptr;
-    } catch (...) {
-        return nullptr;
+bool ssl_stream::session_reused() const noexcept {
+    if (dtls_) {
+        return dtls_->session_reused();
     }
+    return connection_ && connection_->session_reused();
 }
 
-void ssl_stream::import_session(void* session) noexcept {
-    if (session != nullptr) {
-        set_session(*static_cast<shared_ptr<tls_session>*>(session));
+bool ssl_stream::session_resumable() const noexcept {
+    if (dtls_) {
+        return dtls_->session_resumable();
     }
+    return connection_ && connection_->session_resumable();
 }
-
-void* ssl_stream::duplicate_session(void* session) noexcept {
-    if (session == nullptr) {
-        return nullptr;
-    }
-    try {
-        return static_cast<void*>(new shared_ptr<tls_session>(*static_cast<shared_ptr<tls_session>*>(session)));
-    } catch (...) {
-        return nullptr;
-    }
-}
-
-void ssl_stream::free_session(void* session) noexcept { delete static_cast<shared_ptr<tls_session>*>(session); }
 
 #ifdef NEFORCE_STANDARD_20
 

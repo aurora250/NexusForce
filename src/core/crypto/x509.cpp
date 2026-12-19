@@ -4,10 +4,12 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 struct x509_name_access {
-    static void set(x509_name& target, const_byte_view raw, string text, string common_name) {
+    static void set(x509_name& target, const_byte_view raw, string text, string common_name,
+                    vector<vector<string>> canonical_rdns) {
         target.raw_.assign(raw.begin(), raw.end());
         target.text_ = move(text);
         target.common_name_ = move(common_name);
+        target.canonical_rdns_ = move(canonical_rdns);
     }
 };
 
@@ -28,10 +30,11 @@ namespace {
     bool parse_name(const_byte_view der, x509_name& name) {
         string text;
         string common_name;
-        if (!inner::format_distinguished_name(der, text, &common_name)) {
+        vector<vector<string>> canonical_rdns;
+        if (!inner::format_distinguished_name(der, text, &common_name, &canonical_rdns)) {
             return false;
         }
-        x509_name_access::set(name, der, move(text), move(common_name));
+        x509_name_access::set(name, der, move(text), move(common_name), move(canonical_rdns));
         return true;
     }
 
@@ -122,7 +125,62 @@ namespace {
 
     bool looks_like_email(const string_view value) { return value.contains('@'); }
 
+    bool is_valid_domain_name(const string_view value) {
+        if (value.empty()) {
+            return false;
+        }
+        string_view name = value;
+        if (name.back() == '.') {
+            name = name.substr(0, name.size() - 1);
+        }
+        if (name.empty()) {
+            return false;
+        }
+        size_t label_start = 0;
+        for (size_t i = 0; i <= name.size(); ++i) {
+            if (i == name.size() || name[i] == '.') {
+                if (i == label_start) {
+                    return false;
+                }
+                label_start = i + 1;
+            }
+        }
+        return true;
+    }
+
+    bool is_valid_domain_constraint(const string_view value) {
+        if (value.empty()) {
+            return false;
+        }
+        if (value[0] == '.') {
+            return is_valid_domain_name(value.substr(1));
+        }
+        return is_valid_domain_name(value);
+    }
+
+    bool is_valid_email_address(const string_view value) {
+        const size_t at = value.find('@');
+        if (at == string_view::npos || at == 0 || at + 1 >= value.size()) {
+            return false;
+        }
+        return is_valid_domain_name(value.substr(at + 1));
+    }
+
+    bool is_valid_email_constraint(const string_view value) {
+        const size_t at = value.find('@');
+        if (at == string_view::npos) {
+            return is_valid_domain_constraint(value);
+        }
+        if (at == 0 || at + 1 >= value.size()) {
+            return false;
+        }
+        return is_valid_domain_name(value.substr(at + 1));
+    }
+
     bool domain_constraint_matches(const string_view host_value, const string_view constraint_value) {
+        if (!is_valid_domain_name(host_value) || !is_valid_domain_constraint(constraint_value)) {
+            return false;
+        }
         const string_view host = inner::trim_trailing_dot(host_value);
         const string_view constraint = inner::trim_trailing_dot(constraint_value);
         if (host.empty() || constraint.empty()) {
@@ -147,6 +205,9 @@ namespace {
     }
 
     bool email_constraint_matches(const string_view address, const string_view constraint) {
+        if (!is_valid_email_address(address) || !is_valid_email_constraint(constraint)) {
+            return false;
+        }
         if (constraint.contains('@')) {
             const size_t address_at = address.find('@');
             const size_t constraint_at = constraint.find('@');
@@ -183,6 +244,9 @@ namespace {
 
     email_match_result eai_domain_constraint_matches(const string_view domain_value,
                                                      const string_view constraint_value) {
+        if (!is_valid_domain_name(domain_value) || !is_valid_domain_constraint(constraint_value)) {
+            return email_match_result::unknown;
+        }
         const string_view domain = inner::trim_trailing_dot(domain_value);
         const string_view constraint = inner::trim_trailing_dot(constraint_value);
         if (domain.empty() || constraint.empty()) {
@@ -274,29 +338,9 @@ namespace {
     }
 
     // RFC 5280 §4.2.1.10: a directoryName constraint matches when the subject distinguished name
-    // begins with the constraint name, compared RDN by RDN in DER order.
+    // begins with the constraint name, compared RDN by RDN using RFC 5280 §7.1 name matching.
     bool name_der_prefix_matches(const_byte_view subject_der, const_byte_view constraint_der) {
-        der_reader subject_reader(subject_der);
-        der_reader constraint_reader(constraint_der);
-        asn1_element subject_sequence;
-        asn1_element constraint_sequence;
-        if (!subject_reader.next(subject_sequence) || subject_sequence.tag != asn1_tag::sequence ||
-            !constraint_reader.next(constraint_sequence) || constraint_sequence.tag != asn1_tag::sequence ||
-            !subject_reader.enter(subject_sequence) || !constraint_reader.enter(constraint_sequence)) {
-            return false;
-        }
-        asn1_element constraint_rdn;
-        while (constraint_reader.next(constraint_rdn)) {
-            if (constraint_rdn.tag != asn1_tag::set) {
-                return false;
-            }
-            asn1_element subject_rdn;
-            if (!subject_reader.next(subject_rdn) || subject_rdn.tag != asn1_tag::set ||
-                !inner::bytes_equal(subject_rdn.raw, constraint_rdn.raw)) {
-                return false;
-            }
-        }
-        return true;
+        return inner::distinguished_name_prefix_matches(subject_der, constraint_der);
     }
 
     // Strictly decodes an otherName entry. Only the SmtpUTF8Mailbox form is semantically used;
@@ -341,6 +385,9 @@ namespace {
                 return false;
             }
         }
+        if (!is_valid_email_address(decoded.view())) {
+            return false;
+        }
         mailbox = move(decoded);
         return true;
     }
@@ -368,14 +415,22 @@ namespace {
                 if (!is_printable_ia5(name.value, false)) {
                     return false;
                 }
-                emails.push_back(string(reinterpret_cast<const char*>(name.value.data()), name.value.size()));
+                string text(reinterpret_cast<const char*>(name.value.data()), name.value.size());
+                if (!is_valid_email_address(text.view())) {
+                    return false;
+                }
+                emails.push_back(move(text));
                 return true;
             }
             case GENERAL_NAME_DNS: {
                 if (!is_printable_ia5(name.value, false)) {
                     return false;
                 }
-                dns.push_back(string(reinterpret_cast<const char*>(name.value.data()), name.value.size()));
+                string text(reinterpret_cast<const char*>(name.value.data()), name.value.size());
+                if (!is_valid_domain_name(text.view())) {
+                    return false;
+                }
+                dns.push_back(move(text));
                 return true;
             }
             case GENERAL_NAME_URI: {
@@ -439,12 +494,19 @@ namespace {
             switch (base.tag_number) {
                 case GENERAL_NAME_EMAIL:
                 case GENERAL_NAME_DNS:
-                case GENERAL_NAME_URI:
+                case GENERAL_NAME_URI: {
                     if (base.constructed || !is_printable_ia5(base.value, false)) {
                         return false;
                     }
                     entry.text = string(reinterpret_cast<const char*>(base.value.data()), base.value.size());
+                    if (base.tag_number == GENERAL_NAME_EMAIL && !is_valid_email_constraint(entry.text.view())) {
+                        return false;
+                    }
+                    if (base.tag_number == GENERAL_NAME_DNS && !is_valid_domain_constraint(entry.text.view())) {
+                        return false;
+                    }
                     break;
+                }
                 case GENERAL_NAME_IP:
                     if (base.constructed || (base.value.size() != 8 && base.value.size() != 32)) {
                         return false;
@@ -584,6 +646,11 @@ struct x509_cert::impl {
     bool has_path_len{false};
     uint32_t path_len{0};
     bool has_unknown_critical{false};
+    bool has_crl_distribution_points{false};
+    bool crl_dp_missing_name{false};
+    bool crl_dp_duplicate{false};
+    bool crl_dp_unsupported{false};
+    vector<distribution_point_name> crl_dp_names;
     bool has_eku{false};
     bool eku_server_auth{false};
     bool eku_client_auth{false};
@@ -683,6 +750,16 @@ bool x509_cert::parse_extension(const asn1_element& extension, x509_cert::impl* 
     if (inner::view_equals(extension_oid.value, inner::OID_EKU, sizeof(inner::OID_EKU))) {
         return parse_extended_key_usage(value, data->has_eku, data->eku_server_auth, data->eku_client_auth,
                                         data->eku_any);
+    }
+    if (inner::view_equals(extension_oid.value, inner::OID_CRL_DISTRIBUTION_POINTS,
+                           sizeof(inner::OID_CRL_DISTRIBUTION_POINTS))) {
+        if (data->has_crl_distribution_points) {
+            data->crl_dp_duplicate = true;
+            return true;
+        }
+        data->has_crl_distribution_points = true;
+        return inner::parse_crl_distribution_points(value, data->crl_dp_names, data->crl_dp_missing_name,
+                                                    data->crl_dp_duplicate, data->crl_dp_unsupported);
     }
     if (critical) {
         data->has_unknown_critical = true;
@@ -834,6 +911,28 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
     return make_unique<impl>(move(data));
 }
 
+bool x509_cert_access::has_crl_distribution_points(const x509_cert& certificate) noexcept {
+    return certificate.impl_ && certificate.impl_->has_crl_distribution_points;
+}
+
+bool x509_cert_access::crl_distribution_points_missing(const x509_cert& certificate) noexcept {
+    return !certificate.impl_ || !certificate.impl_->has_crl_distribution_points ||
+           certificate.impl_->crl_dp_missing_name;
+}
+
+bool x509_cert_access::crl_distribution_points_duplicate(const x509_cert& certificate) noexcept {
+    return certificate.impl_ && certificate.impl_->crl_dp_duplicate;
+}
+
+bool x509_cert_access::crl_distribution_points_unsupported(const x509_cert& certificate) noexcept {
+    return certificate.impl_ && certificate.impl_->crl_dp_unsupported;
+}
+
+const vector<distribution_point_name>& x509_cert_access::crl_distribution_points(const x509_cert& certificate) {
+    static const vector<distribution_point_name> empty;
+    return certificate.impl_ ? certificate.impl_->crl_dp_names : empty;
+}
+
 x509_name::x509_name() noexcept = default;
 
 string x509_name::to_string() const { return text_; }
@@ -841,15 +940,7 @@ string x509_name::to_string() const { return text_; }
 string x509_name::common_name() const { return common_name_; }
 
 bool x509_name::equals(const x509_name& other) const noexcept {
-    if (raw_.size() != other.raw_.size()) {
-        return false;
-    }
-    for (size_t i = 0; i < raw_.size(); ++i) {
-        if (raw_[i] != other.raw_[i]) {
-            return false;
-        }
-    }
-    return true;
+    return inner::canonical_rdns_equal(canonical_rdns_, other.canonical_rdns_);
 }
 
 bool x509_name::is_empty() const noexcept { return raw_.empty(); }
@@ -906,6 +997,13 @@ public_key x509_cert::subject_public_key() const { return impl_ ? impl_->spki : 
 
 byte_vector x509_cert::subject_public_key_info() const { return impl_ ? impl_->spki_der : byte_vector(); }
 
+optional<signature_algorithm> x509_cert::certificate_signature_algorithm() const {
+    if (!impl_ || !impl_->signature_info.valid) {
+        return none;
+    }
+    return impl_->signature_info.algorithm;
+}
+
 bool x509_cert::has_subject_alt_name() const { return impl_ && impl_->has_san; }
 
 bool x509_cert::has_key_usage() const { return impl_ && impl_->has_key_usage; }
@@ -957,6 +1055,21 @@ bool x509_cert::permits_certificate(const x509_cert& subordinate) const {
     const impl& leaf = *subordinate.impl_;
     if (constraints.unsupported_name_constraints) {
         return false;
+    }
+    for (const string& name: leaf.dns) {
+        if (!is_valid_domain_name(name.view())) {
+            return false;
+        }
+    }
+    for (const string& name: leaf.emails) {
+        if (!is_valid_email_address(name.view())) {
+            return false;
+        }
+    }
+    for (const string& name: leaf.eai_emails) {
+        if (!is_valid_email_address(name.view())) {
+            return false;
+        }
     }
     auto matches = [](const general_subtree& entry, const string_view name) -> bool {
         switch (entry.type) {
@@ -1036,6 +1149,12 @@ bool x509_cert::permits_certificate(const x509_cert& subordinate) const {
             type = GENERAL_NAME_EMAIL;
         } else if (common_name.view().find("://") != string_view::npos) {
             type = GENERAL_NAME_URI;
+        }
+        if (type == GENERAL_NAME_DNS && !is_valid_domain_name(common_name.view())) {
+            return false;
+        }
+        if (type == GENERAL_NAME_EMAIL && !is_valid_email_address(common_name.view())) {
+            return false;
         }
         if (!permitted_matches(type, common_name.view())) {
             return false;

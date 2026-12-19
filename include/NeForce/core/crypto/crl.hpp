@@ -236,8 +236,12 @@ public:
     /**
      * @brief 判断 CRL 是否覆盖指定证书
      * @param certificate 被检查证书
-     * @return IDP 的证书类型约束允许该证书时返回 true
-     * @note distributionPoint 名称匹配与 onlySomeReasons 覆盖需由调用方另行处理
+     * @return IDP 的证书类型约束与 distributionPoint 名称均允许该证书时返回 true
+     *
+     * 证书携带 CRL Distribution Points 且 CRL 携带 IDP distributionPoint 时，必须存在匹配的 fullName。
+     * 缺失名称、重复名称、相对名称或不支持的 GeneralName 均按 fail-closed 返回 false。
+     *
+     * @note onlySomeReasons 覆盖仍需由调用方另行处理
      */
     NEFORCE_NODISCARD bool applies_to(const x509_cert& certificate) const;
 

@@ -611,7 +611,7 @@ TEST(RedisCacheTest, FollowsMovedRedirect) {
     };
 
     redis_transport_factory factory = [registry](const redis_endpoint& endpoint) -> shared_ptr<redis_transport> {
-        const string key = endpoint.host + ":" + to_string(endpoint.port);
+        const string key = endpoint.host + ":" + to_string(endpoint.port.value());
         const auto it = registry->find(key);
         return it == registry->end() ? shared_ptr<redis_transport>{} : it->second;
     };
@@ -643,7 +643,7 @@ TEST(RedisCacheTest, SendsAskingBeforeAskRetry) {
     };
 
     redis_transport_factory factory = [registry](const redis_endpoint& endpoint) -> shared_ptr<redis_transport> {
-        const string key = endpoint.host + ":" + to_string(endpoint.port);
+        const string key = endpoint.host + ":" + to_string(endpoint.port.value());
         const auto it = registry->find(key);
         return it == registry->end() ? shared_ptr<redis_transport>{} : it->second;
     };

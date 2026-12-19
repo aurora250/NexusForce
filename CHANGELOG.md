@@ -15,6 +15,12 @@
 
 ### 🚀 New Features
 
+- HTTP 正向代理支持 Basic 认证，`http_client` 新增 `set_proxy_auth` / `clear_proxy_auth` 与带凭据的 `set_proxy` 重载，HTTP 代理请求和 HTTPS CONNECT 隧道都会发送 `Proxy-Authorization`。
+- HTTP 服务端新增 `set_pre_body_handler`，在请求行/头部解析完成后、`Expect: 100-continue` 和请求体读取前执行预处理/认证，可提前生成响应并关闭连接，异步 HTTP/1 配置下回退到同步路径。
+- SMTP `smtp_mime_message` 支持 RFC 5322 邮件组地址，新增 `smtp_mail_group` 与 `to_groups`/`cc_groups`/`bcc_groups`，支持组地址解析、格式化，并在 SMTP 信封中将组成员展开为 RCPT 收件人
+- TLS 导出密钥材料，新增 `ssl_stream::export_keying_material` / `ssl_socket::export_keying_material`，按 RFC 8446 §7.5（TLS 1.3）与 RFC 5705（TLS 1.2）导出，并校验标签/上下文/长度边界
+- TLS OCSP stapling，新增 `ssl_context::enable_ocsp_stapling`、`set_ocsp_stapling_responses`/`set_ocsp_response` 与 `ssl_stream::peer_ocsp_responses`，支持 TLS 1.3 按证书链索引的 CertificateEntry 扩展、TLS 1.2 `CertificateStatus` 及严格响应校验
+- TLS 多证书凭据选择，`ssl_context` 新增 `add_certificate`/`add_certificate_memory`，服务端按 `signature_algorithms`/`signature_algorithms_cert` 选择兼容的证书链与私钥
 - QUIC 增加 Retry 接续、1-RTT 密钥更新和关闭排空。HTTP 客户端、服务器及底层传输相关类型发生 ABI 变更，下游需重新编译。
 - QUIC 服务端接受带有合法未使用扩展的 TLS ClientHello，恢复与 quic-go v0.54.1 客户端的 HTTP/3 互操作。
 - 新增 `byte_reader` / `byte_writer` 对称字节级读写组件，大/小端 8–64 位整数、字节块、字符串、位流与越界补丁
@@ -324,7 +330,8 @@
 
 ### 🔧 Improvements
 
-- `bigint` 模运算改为恒定时间实现：模加/模减/模乘/模幂/模逆按公开模数位宽固定循环，Montgomery 进位传播改为固定轮次，指数位用掩码选择，奇数模数模逆改用固定轮次二进制扩展欧几里得
+- `bigint` 改为严格恒定时间实现，固定公开宽度表示与循环，掩码化访问器/归约/mod_exp/mod_inverse，补充宽度不变性与差分回归测试
+- TLS 1.2 客户端/服务端套件选择改为遵循 `ssl_context::set_cipher_list` 配置，并支持 SNI 严格语法校验、TLS 1.2 downgrade sentinel 与按失败原因映射 TLS alert
 - 有栈协程上下文切换改为寄存器传值 ABI，返回方式由 `ret` 改为帧内继续地址的间接跳转以避开跨栈返回地址预测失配；FP 控制寄存器仅在控制位不同时恢复以避开 `ldmxcsr` 流水线冲刷；`resume`/`suspend` 内联到头文件
 - FTP 回复解析严格校验三位码/`SP`/`-`、多行结束与行长行数上限；PASV 仅取端口并按控制连接对端重建数据地址，服务端 PORT/EPRT 增加防反弹校验；EPSV 严格校验分隔符；SIZE/REST 限定二进制模式；传输结束码收敛为 226/250；控制命令拒绝 CR/LF
 - HTTP/1.1 客户端修复 chunked 响应 CL 冲突、`Content-Length: 0` 流式完成、1xx 跳过、重定向、chunked CRLF/大小写与 async trailer readiness
@@ -631,6 +638,34 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 TLS 记录头与握手输入的严格校验，读取 5 字节记录头后立即校验版本与内容类型白名单。
+- 明文 HTTP/非 TLS 输入立即以 protocol_version/unexpected_message 告警失败，拒绝 ClientHello 前未知/意外记录类型。
+- TLS 1.2 客户端强制要求服务端 ChangeCipherSpec，不支持的 ClientHello/ServerHello 版本改用 protocol_version。
+- 修复 `smtp_mime_message::headers` 头字段名大小写敏感的问题，新增大小写不敏感比较器 `smtp_header_less`，使额外头部按 RFC 5322 以忽略大小写的方式查询与更新，并补充回归测试。
+- 修复 X.509 名称字段字符集处理，UTF8String、BMPString、UniversalString、PrintableString、IA5String、T61String 等严格解码为 UTF-8 输出，拒绝非法 UTF-8/UTF-16/UTF-32 与越界字符串。
+- 修复 CRL Distribution Points 与 Issuing Distribution Point 的 distributionPoint 名称匹配，匹配 URI/directoryName，缺失、重复、相对名称或不支持的 GeneralName 按 fail-closed 处理。
+- 修复 X.509 DN 比较，按 RFC 5280 §7.1 允许同一 RDN 内属性顺序无关，并对 DirectoryString 执行 ASCII 大小写与空白规范化，保留原始 DER 编码。
+- 修复 TLS 服务端未严格遵循客户端 `signature_algorithms`/`signature_algorithms_cert` 扩展，在无兼容证书或签名方案时仍回退主证书完成握手的问题。
+- 修复 AES-256 PKCS#7 去填充按填充长度分支并提前抛出异常导致的填充时序 oracle。
+- 修复 RSA PKCS#1 v1.5 验签拒绝省略 AlgorithmIdentifier `NULL` 参数的合法 DigestInfo 编码。
+- 修复 TLS 会话恢复后对端证书链丢失，客户端 TLS 1.2/1.3 恢复与服务端 TLS 1.2 缓存恢复会从 `tls_session` 重建 `peer_chain_`，并在会话序列化中保留证书链。
+- 将 DTLS 重放窗口从 64 提升到 256，使用按 word 位图处理跨字移位与序号回绕，并同步更新 DTLS 差分向量。
+- 修复 WebSocket 阻塞模式会话启动时读线程先于写线程启动，导致握手后立即出现协议错误时 Close 帧可能丢失的竞态，写线程与心跳线程先于读线程启动。
+- 修复 HTTP/1.1 请求路径规范化会把 `+` 转为空格的问题，路径百分号解码改为保留加号，并在解码后将 URL 编码的 CR/LF 替换为空格。
+- 修复 HTTP 响应头可注入 CR/LF 的问题，`set_header` 校验头名称与字段值，响应序列化额外校验状态行、重定向 `Location`、Cookie 与 Trailer 头，阻止 HTTP response splitting。
+- 修复 WebSocket permessage-deflate 在对端以 `BFINAL=1` 结束压缩流后未重置 inflate 上下文、导致后续消息失败的问题。
+- 修复 TLS 1.3 后握手 `read()` 路径缺少空 handshake 记录拒绝与握手缓冲上限检查。
+- 修复 TLS 1.3 服务端解析客户端 Certificate 时接受非空 per-certificate 扩展，以及 CertificateRequest 未校验 `certificate_authorities`/`oid_filters` 结构。
+- 修复 `ssl_context::load_certificate_memory` 与 QUIC 证书链加载遇到坏 PEM 块即中断后续证书的问题。
+- 修复 TLS 1.2 时间解析接受无秒 UTCTime/GeneralizedTime、`tls_connection::reset` 未清理记录层、SNI 通配符之外仍接受非法 SNI 语法的问题。
+- 修复私钥临时副本与证书加载文件缓冲未清零、`bigint` 释放容量计算错误与 moved-from 为零不变式，以及密钥解析未拒绝 DER 尾随数据。
+- 修复 CRL 解析接受重复吊销条目、未解释的 critical 条目/CRL 扩展未触发未知 critical 处理，以及 EAI/email 多尾点名称约束绕过。
+- 修复 DTLS 1.3 HRR 后客户端第二个 ClientHello 仍带 early_data、DTLS 1.3 忽略 `set_ciphersuites` 配置，并补充 DTLS 1.3 ACK 与瞬时数据报错误重传行为
+- 修复 HTTP PBKDF2 verify 路径缺少迭代次数上限校验。
+- 修复 HTTP/1.1 服务端接受重复 `Transfer-Encoding: chunked` 的问题，对 `Expect: 100-continue` 与 WebSocket Upgrade 按 RFC 7230/9110 顺序先返回 100 Continue。
+- 修复 HTTP/3/QUIC 外部一致性缺陷，拒绝仅客户端可用的传输参数、校验初始源连接 ID、处理 QUIC 帧编码与包空间错误、流状态/流控错误、保留位、未发送包号 ACK、TLS 加密级错误，以及 HTTP/3 缺失伪首部、截断 SETTINGS、超长控制帧和编码器流中途关闭。
+- 修复 HTTP/2 对端 GOAWAY 后过早关闭连接、错误 PING 关闭时发送 RST 的问题。
+- 修复 HTTP/2 `PRIORITY` 帧绕过 `max_priority_nodes_` 限制导致优先级树节点无界增长，HEADERS 携带优先级时同时计入新流与占位依赖节点，并补充 PRIORITY 帧、依赖占位与 Rapid Reset 上限回归测试。
 - 修复 Linux 上无超时 `futex_wait_until` 在值不匹配时错误返回 `false` 的问题，并为 `futex()` 补充 `NEFORCE_API` 导出
 - 修复 `request_validation_error` 用 C++20 聚合 `emplace_back` 构造导致 C++14/17 编译失败的问题，同时修复 DTLS 侧 `memory_view` 条件表达式在 C++14 下的类型不一致
 - 修复 `http_client_pool` 的 `mutex` 成员名遮蔽类型名导致的 GCC 编译错误

@@ -66,7 +66,7 @@ public:
 private:
     config config_{};
     optional<ftp_data_listener> passive_listener_;
-    void* ctrl_session_{nullptr};
+    shared_ptr<tls_session> ctrl_session_;
     const ssl_context* tls_ctx_{nullptr};
     authenticator_handler authenticator_;
     bool last_data_session_reused_{false};

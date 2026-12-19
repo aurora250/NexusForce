@@ -89,7 +89,8 @@ namespace {
         return true;
     }
 
-    bool parse_idp(const const_byte_view value, crl_scope& scope) {
+    bool parse_idp(const const_byte_view value, crl_scope& scope, distribution_point_name& distribution_point) {
+        distribution_point = distribution_point_name();
         der_reader reader(value);
         asn1_element top;
         if (!reader.next(top) || top.tag != asn1_tag::sequence || !reader.enter(top)) {
@@ -114,9 +115,7 @@ namespace {
                 if (dp_seen || !element.constructed) {
                     return false;
                 }
-                der_reader name_reader(element.value);
-                asn1_element name_element;
-                if (!name_reader.next(name_element) || !name_reader.empty()) {
+                if (!inner::parse_distribution_point_name(element, distribution_point)) {
                     return false;
                 }
                 scope.distribution_point.assign(element.value.begin(), element.value.end());
@@ -276,12 +275,23 @@ namespace {
     };
 
     bool is_crl_level_known(const string_view dotted) noexcept {
-        return dotted == "2.5.29.20" || dotted == "2.5.29.27" || dotted == "2.5.29.28" || dotted == "2.5.29.35" ||
-               dotted == "2.5.29.46";
+        return dotted == "2.5.29.20" || dotted == "2.5.29.27" || dotted == "2.5.29.28" || dotted == "2.5.29.46";
     }
 
     bool is_entry_level_known(const string_view dotted) noexcept {
-        return dotted == "2.5.29.21" || dotted == "2.5.29.23" || dotted == "2.5.29.24" || dotted == "2.5.29.29";
+        return dotted == "2.5.29.21" || dotted == "2.5.29.29";
+    }
+
+    bool same_serial_text(const string_view lhs, const string_view rhs) noexcept {
+        size_t left = 0;
+        while (left + 1 < lhs.size() && lhs[left] == '0') {
+            ++left;
+        }
+        size_t right = 0;
+        while (right + 1 < rhs.size() && rhs[right] == '0') {
+            ++right;
+        }
+        return lhs.substr(left).compare_ignore_case(rhs.substr(right)) == 0;
     }
 
     bool parse_extension_sequence(const asn1_element& element, const bool entry_level, extension_scan& scan) {
@@ -376,6 +386,7 @@ struct crl::impl {
     optional<uint64_t> crl_number;
     optional<uint64_t> base_crl_number;
     crl_scope scope;
+    distribution_point_name idp_name;
     size_t freshest_count{0};
     uint32_t version{1};
     bool has_next_update{false};
@@ -402,7 +413,7 @@ bool crl::interpret_crl_extensions(impl& data) {
             data.is_delta = true;
             data.base_crl_number = number;
         } else if (extension.oid == "2.5.29.28") {
-            if (data.has_idp || !parse_idp(extension.value.view(), data.scope)) {
+            if (data.has_idp || !parse_idp(extension.value.view(), data.scope, data.idp_name)) {
                 return false;
             }
             data.has_idp = true;
@@ -571,6 +582,13 @@ unique_ptr<crl::impl> crl::parse_certificate_list(const_byte_view der) {
                 revoked.certificate_issuer = current_issuer;
                 revoked.certificate_issuer_der = current_issuer_der;
                 data.entry_has_certificate_issuer = data.entry_has_certificate_issuer || explicit_issuer;
+                for (const crl_revoked_certificate& existing: data.revoked) {
+                    if (same_serial_text(revoked.serial_number.view(), existing.serial_number.view()) &&
+                        inner::bytes_equal(revoked.certificate_issuer_der, existing.certificate_issuer_der.view())) {
+                        // RFC 5280 5.2.4: a CRL must not contain duplicate entries for the same issuer.
+                        return {};
+                    }
+                }
                 data.revoked.push_back(move(revoked));
             }
             if (!entry_reader.leave() || !entry_reader.empty()) {
@@ -726,7 +744,30 @@ bool crl::applies_to(const x509_cert& certificate) const {
     if (impl_->scope.only_contains_ca_certs && !certificate.is_ca()) {
         return false;
     }
-    return true;
+    if (impl_->idp_name.kind == distribution_point_name_kind::none) {
+        return true;
+    }
+    if (impl_->idp_name.kind != distribution_point_name_kind::full_name || impl_->idp_name.unsupported ||
+        impl_->idp_name.duplicate) {
+        return false;
+    }
+    if (!x509_cert_access::has_crl_distribution_points(certificate) ||
+        x509_cert_access::crl_distribution_points_missing(certificate) ||
+        x509_cert_access::crl_distribution_points_duplicate(certificate) ||
+        x509_cert_access::crl_distribution_points_unsupported(certificate)) {
+        return false;
+    }
+    bool matched = false;
+    const vector<distribution_point_name>& names = x509_cert_access::crl_distribution_points(certificate);
+    for (const distribution_point_name& name: names) {
+        if (name.kind != distribution_point_name_kind::full_name || name.unsupported || name.duplicate) {
+            return false;
+        }
+        if (inner::distribution_point_names_match(impl_->idp_name, name)) {
+            matched = true;
+        }
+    }
+    return matched;
 }
 
 bool crl::covers_all_revocation_reasons() const noexcept {

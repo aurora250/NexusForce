@@ -390,6 +390,38 @@ TEST(QuicTls13Test, CertificateMessageUsesTls13Encoding) {
     EXPECT_EQ(byte_vector(certificate.begin() + 11, certificate.begin() + 11 + der_length), chain.front());
 }
 
+TEST(QuicTls13Test, CertificateChainSkipsMalformedPemBlocks) {
+    path cert_path;
+    path key_path;
+    if (!resolve_test_certificate(cert_path, key_path)) {
+        GTEST_SKIP() << "test certificate unavailable";
+    }
+    const string cert_pem = read_text_file(cert_path);
+    vector<byte_vector> baseline;
+    ASSERT_TRUE(quic_certificate_chain_to_der(cert_pem.view(), baseline));
+    ASSERT_FALSE(baseline.empty());
+    const string bad_blocks[] = {
+            "-----BEGIN CERTIFICATE-----\n!!!!\n-----END CERTIFICATE-----\n",
+            "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n",
+    };
+    for (const string& bad: bad_blocks) {
+        vector<byte_vector> chain;
+        const string bad_first = bad + cert_pem;
+        ASSERT_TRUE(quic_certificate_chain_to_der(bad_first.view(), chain));
+        ASSERT_EQ(chain.size(), baseline.size());
+        EXPECT_EQ(chain.front(), baseline.front());
+
+        const string bad_middle = cert_pem + bad + cert_pem;
+        ASSERT_TRUE(quic_certificate_chain_to_der(bad_middle.view(), chain));
+        ASSERT_EQ(chain.size(), baseline.size() * 2);
+        EXPECT_EQ(chain.front(), baseline.front());
+        EXPECT_EQ(chain[baseline.size()], baseline.front());
+
+        EXPECT_FALSE(quic_certificate_chain_to_der(bad.view(), chain));
+        EXPECT_TRUE(chain.empty());
+    }
+}
+
 TEST(QuicTls13Test, EmptyCertificateChainIsRejected) {
     path cert_path;
     path key_path;

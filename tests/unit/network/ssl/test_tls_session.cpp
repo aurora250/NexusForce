@@ -1,7 +1,9 @@
 #include <NeForce/network/ssl/tls/tls_session.hpp>
+#include <NeForce/core/crypto/x509.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <helper/bytes.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::text_bytes;
@@ -272,4 +274,78 @@ TEST(TlsSessionTest, DeserializesFormatOneWithoutEmsAndFormatTwoWithEms) {
     EXPECT_TRUE(parsed_two->extended_master_secret());
     EXPECT_EQ(parsed_two->age_add(), 0u);
     EXPECT_TRUE(parsed_two->client_certificate_fingerprint().empty());
+}
+
+TEST(TlsSessionTest, SerializesAndRestoresPeerCertificateChain) {
+    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    if (pem.empty()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt not found";
+    }
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(pem.data()), pem.size()));
+    ASSERT_TRUE(certificate.has_value());
+    const byte_vector der = certificate->der();
+    ASSERT_FALSE(der.empty());
+
+    const optional<tls_session> base = make_session();
+    ASSERT_TRUE(base.has_value());
+    vector<byte_vector> chain;
+    chain.push_back(der);
+    const tls_session attached = base->with_peer_certificates(chain);
+    ASSERT_TRUE(attached.is_valid());
+    ASSERT_EQ(attached.peer_certificates().size(), 1u);
+    EXPECT_EQ(attached.peer_certificates().front(), der);
+
+    const byte_vector serialized = attached.serialize();
+    ASSERT_FALSE(serialized.empty());
+    EXPECT_EQ(serialized.front(), 4U);
+    const optional<tls_session> restored =
+            tls_session::deserialize(const_byte_view(serialized.data(), serialized.size()));
+    ASSERT_TRUE(restored.has_value());
+    ASSERT_EQ(restored->peer_certificates().size(), 1u);
+    EXPECT_EQ(restored->peer_certificates().front(), der);
+    EXPECT_EQ(restored->serialize(), serialized);
+}
+
+TEST(TlsSessionTest, RejectsInvalidPeerCertificateChain) {
+    const optional<tls_session> base = make_session();
+    ASSERT_TRUE(base.has_value());
+
+    vector<byte_vector> invalid;
+    invalid.push_back(byte_vector{0x01, 0x02, 0x03});
+    EXPECT_FALSE(base->with_peer_certificates(invalid).is_valid());
+    vector<byte_vector> empty_certificate;
+    empty_certificate.push_back(byte_vector());
+    EXPECT_FALSE(base->with_peer_certificates(empty_certificate).is_valid());
+
+    const auto make_chain_blob = [](const uint8_t certificate_count, const byte_vector& certificate_der) {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_u8(4);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_3));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(0);
+        const byte_vector secret(32, 0x11);
+        writer.write_be16(static_cast<uint16_t>(secret.size()));
+        writer.write_bytes(secret);
+        writer.write_be16(0);
+        writer.write_u8(0);
+        writer.write_be32(0);
+        writer.write_u8(0);
+        writer.write_u8(certificate_count);
+        if (certificate_count != 0) {
+            writer.write_be32(static_cast<uint32_t>(certificate_der.size()));
+            writer.write_bytes(certificate_der);
+        }
+        const byte_vector digest = SHA256::hash(const_byte_view(body.data(), body.size()));
+        body.insert(body.end(), digest.begin(), digest.begin() + 16);
+        return body;
+    };
+
+    const byte_vector malformed = make_chain_blob(1, byte_vector{0x01, 0x02, 0x03});
+    EXPECT_FALSE(tls_session::deserialize(const_byte_view(malformed.data(), malformed.size())).has_value());
+    const byte_vector empty_chain = make_chain_blob(0, byte_vector());
+    EXPECT_FALSE(tls_session::deserialize(const_byte_view(empty_chain.data(), empty_chain.size())).has_value());
 }

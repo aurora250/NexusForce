@@ -256,6 +256,62 @@ TEST(EcdsaTest, ParsesAndRejectsPrivateKeyShapes) {
     (void) good_scalar;
 }
 
+TEST(EcdsaTest, RejectsTrailingPrivateKeyData) {
+    byte_vector scalar(32, 0);
+    scalar[31] = 1;
+    der_writer sec1_writer;
+    sec1_writer.begin_sequence();
+    sec1_writer.write_integer(bigint(1));
+    sec1_writer.write_octet_string(const_byte_view(scalar.data(), scalar.size()));
+    sec1_writer.end_sequence();
+    const byte_vector sec1 = sec1_writer.finish();
+    ASSERT_TRUE(ec_private_key::parse(sec1.view(), ec_curve::secp256r1).has_value());
+
+    der_writer trailing_inner_writer;
+    trailing_inner_writer.begin_sequence();
+    trailing_inner_writer.write_integer(bigint(1));
+    trailing_inner_writer.write_octet_string(const_byte_view(scalar.data(), scalar.size()));
+    trailing_inner_writer.write_integer(bigint(0));
+    trailing_inner_writer.end_sequence();
+    const byte_vector trailing_inner = trailing_inner_writer.finish();
+    EXPECT_FALSE(ec_private_key::parse(trailing_inner.view(), ec_curve::secp256r1).has_value());
+
+    byte_vector trailing_top_level = sec1;
+    trailing_top_level.push_back(0x05);
+    trailing_top_level.push_back(0x00);
+    EXPECT_FALSE(ec_private_key::parse(trailing_top_level.view(), ec_curve::secp256r1).has_value());
+    EXPECT_FALSE(ec_private_key::parse(trailing_top_level.view()).has_value());
+
+    const byte_vector ec_public_key_oid = from_hex("2a8648ce3d0201").value();
+    const byte_vector p256_oid = from_hex("2a8648ce3d030107").value();
+    auto make_pkcs8 = [&](const byte_vector& inner, const bool trailing_element) {
+        der_writer writer;
+        writer.begin_sequence();
+        writer.write_integer(bigint(0));
+        writer.begin_sequence();
+        writer.write_oid(const_byte_view(ec_public_key_oid.data(), ec_public_key_oid.size()));
+        writer.write_oid(const_byte_view(p256_oid.data(), p256_oid.size()));
+        writer.end_sequence();
+        writer.write_octet_string(const_byte_view(inner.data(), inner.size()));
+        if (trailing_element) {
+            writer.write_integer(bigint(0));
+        }
+        writer.end_sequence();
+        return writer.finish();
+    };
+    const byte_vector pkcs8 = make_pkcs8(sec1, false);
+    ASSERT_TRUE(ec_private_key::parse(pkcs8.view()).has_value());
+    const byte_vector pkcs8_trailing_inner = make_pkcs8(sec1, true);
+    EXPECT_FALSE(ec_private_key::parse(pkcs8_trailing_inner.view()).has_value());
+    const byte_vector pkcs8_trailing_sec1 = make_pkcs8(trailing_inner, false);
+    EXPECT_FALSE(ec_private_key::parse(pkcs8_trailing_sec1.view()).has_value());
+    byte_vector pkcs8_top_level = pkcs8;
+    pkcs8_top_level.push_back(0x05);
+    pkcs8_top_level.push_back(0x00);
+    EXPECT_FALSE(ec_private_key::parse(pkcs8_top_level.view()).has_value());
+    EXPECT_FALSE(ec_private_key::parse(pkcs8_top_level.view(), ec_curve::secp256r1).has_value());
+}
+
 TEST(EcdsaTest, RejectsCurveMismatchAndOversizedDigests) {
     const ec_private_key p256 = ec_private_key::generate(ec_curve::secp256r1);
     const ec_private_key p384 = ec_private_key::generate(ec_curve::secp384r1);

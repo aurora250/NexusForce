@@ -20,10 +20,12 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    using inner::contains_suite;
     using inner::dtls13_version;
     using inner::dtls_datagram_buffer_size;
     using inner::extension_alpn;
     using inner::extension_cookie;
+    using inner::extension_early_data;
     using inner::extension_key_share;
     using inner::extension_server_name;
     using inner::extension_signature_algorithms;
@@ -35,7 +37,9 @@ namespace {
     using inner::handshake_client_hello;
     using inner::handshake_encrypted_extensions;
     using inner::handshake_finished;
+    using inner::handshake_key_update;
     using inner::handshake_message_hash;
+    using inner::handshake_new_session_ticket;
     using inner::handshake_server_hello;
     using inner::has_extension;
     using inner::hash_for_suite;
@@ -48,6 +52,29 @@ namespace {
     using inner::preferred_signature_code;
     using inner::random_fill;
     using inner::steady_milliseconds;
+
+    bool supported_dtls13_suite(const tls_cipher_suite suite) noexcept {
+        return suite == tls_cipher_suite::tls_aes_128_gcm_sha256 || suite == tls_cipher_suite::tls_aes_256_gcm_sha384;
+    }
+
+    bool suite_offered(const const_byte_view suites, const tls_cipher_suite suite) noexcept {
+        for (size_t index = 0; index + 1 < suites.size(); index += 2) {
+            const auto offered = static_cast<uint16_t>((suites[index] << 8) | suites[index + 1]);
+            if (offered == static_cast<uint16_t>(suite)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    uint16_t select_dtls13_suite(const vector<tls_cipher_suite>& configured, const const_byte_view offered) noexcept {
+        for (const tls_cipher_suite candidate: configured) {
+            if (suite_offered(offered, candidate)) {
+                return static_cast<uint16_t>(candidate);
+            }
+        }
+        return 0;
+    }
 
     bool parse_signature_header(const const_byte_view body, uint16_t& scheme, const_byte_view& signature) {
         byte_reader input(body);
@@ -235,8 +262,21 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
     handshake_write_ = dtls13_record_layer();
     application_read_ = dtls13_record_layer();
     application_write_ = dtls13_record_layer();
+    early_read_ = dtls13_record_layer();
+    early_write_ = dtls13_record_layer();
     handshake_keys_ready_ = false;
     application_keys_ready_ = false;
+    early_data_accepted_ = false;
+    early_keys_ready_ = false;
+    early_data_sent_ = false;
+    early_candidate_ = false;
+    early_offer_age_ = 0;
+    early_offer_ticket_.clear();
+    early_ticket_session_.reset();
+    client_hello_transcript_.clear();
+    client_early_secret_.clear();
+    early_bytes_ = 0;
+    pending_early_records_.clear();
     reassembler_.reset();
     next_send_sequence_ = 0;
     plain_sequence_ = 0;
@@ -338,6 +378,10 @@ bool ssl_context::dtls13_connection::write_early_data(const void* buffer, const 
     if (session_ == nullptr || !session_->resumable() || session_->version() != tls_version::tls_1_3) {
         return false;
     }
+    if (!supported_dtls13_suite(session_->cipher_suite()) ||
+        !contains_suite(configured_suites(), session_->cipher_suite())) {
+        return fail("configured cipher suites do not allow session resumption");
+    }
     if (client_random_.empty()) {
         random_fill(client_random_, 32);
     }
@@ -354,7 +398,7 @@ bool ssl_context::dtls13_connection::write_early_data(const void* buffer, const 
     early_data_offered_ = true;
     begin_flight();
     byte_vector hello = make_client_hello();
-    if (!apply_psk_binder(hello)) {
+    if (hello.empty() || !apply_psk_binder(hello)) {
         return false;
     }
     add_handshake(handshake_client_hello, hello.view(), 0);
@@ -438,6 +482,22 @@ int ssl_context::dtls13_connection::wait_datagram(byte_vector& datagram, const u
 }
 
 tls_hash ssl_context::dtls13_connection::suite_hash() const { return hash_for_suite(suite_); }
+
+vector<tls_cipher_suite> ssl_context::dtls13_connection::configured_suites() const {
+    vector<tls_cipher_suite> suites;
+    if (config_ == nullptr || config_->suites.empty()) {
+        suites.push_back(tls_cipher_suite::tls_aes_128_gcm_sha256);
+        suites.push_back(tls_cipher_suite::tls_aes_256_gcm_sha384);
+        return suites;
+    }
+    for (const tls_cipher_suite candidate: config_->suites) {
+        if (!supported_dtls13_suite(candidate) || contains_suite(suites, candidate)) {
+            continue;
+        }
+        suites.push_back(candidate);
+    }
+    return suites;
+}
 
 byte_vector ssl_context::dtls13_connection::transcript_hash() const {
     return tls_hash_digest(suite_hash(), transcript_.view());
@@ -835,6 +895,9 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                     }
                     position += message_size;
                 }
+                if (established_ && !process_post_handshake()) {
+                    return false;
+                }
             } else if (inner == tls_content_type::alert) {
                 if (payload.size() == 2) {
                     if (payload[1] == static_cast<uint8_t>(tls_alert::close_notify)) {
@@ -939,6 +1002,9 @@ ssize_t ssl_context::dtls13_connection::read(void* buffer, const size_t size) {
         if (!process_datagram(datagram.view(), duplicate, ack_received)) {
             return -1;
         }
+        if (established_ && !process_post_handshake()) {
+            return -1;
+        }
         if (duplicate && !respond_to_duplicate()) {
             return -1;
         }
@@ -1029,6 +1095,13 @@ byte_vector ssl_context::dtls13_connection::cookie_for(const const_byte_view cli
 }
 
 byte_vector ssl_context::dtls13_connection::make_client_hello() {
+    const vector<tls_cipher_suite> offered_suites = configured_suites();
+    if (offered_suites.empty()) {
+        (void) fail("no supported DTLS 1.3 cipher suite configured");
+        return {};
+    }
+    psk_binder_offset_ = 0;
+    const bool offer_psk = !psk_.empty() && contains_suite(offered_suites, suite_);
     byte_vector body;
     byte_writer body_writer(body);
     body_writer.write_be16(dtls13_legacy_version);
@@ -1036,9 +1109,10 @@ byte_vector ssl_context::dtls13_connection::make_client_hello() {
     body_writer.write_u8(0);
     body_writer.write_u8(static_cast<uint8_t>(cookie_.size()));
     body_writer.write_bytes(cookie_);
-    body_writer.write_be16(4);
-    body_writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256));
-    body_writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_aes_256_gcm_sha384));
+    body_writer.write_be16(static_cast<uint16_t>(offered_suites.size() * 2));
+    for (const tls_cipher_suite candidate: offered_suites) {
+        body_writer.write_be16(static_cast<uint16_t>(candidate));
+    }
     body_writer.write_u8(1);
     body_writer.write_u8(0);
     byte_vector extensions;
@@ -1113,7 +1187,7 @@ byte_vector ssl_context::dtls13_connection::make_client_hello() {
         extensions_writer.write_bytes(make_extension(extension_alpn, data));
     }
     size_t psk_hash_length = 0;
-    if (!psk_.empty()) {
+    if (offer_psk) {
         byte_vector modes;
         byte_writer modes_writer(modes);
         modes_writer.write_u8(1);
@@ -1148,7 +1222,7 @@ byte_vector ssl_context::dtls13_connection::make_client_hello() {
     }
     body_writer.write_be16(static_cast<uint16_t>(extensions.size()));
     body_writer.write_bytes(extensions);
-    if (!psk_.empty()) {
+    if (offer_psk) {
         psk_binder_offset_ = body.size() - psk_hash_length - 3;
     }
     return body;
@@ -1275,12 +1349,20 @@ bool ssl_context::dtls13_connection::handshake_client() {
         psk_ticket_.clear();
         session_reused_ = false;
         if (session_ && session_->resumable() && session_->version() == tls_version::tls_1_3 &&
-            !session_->secret().empty() && !session_->ticket().empty()) {
+            !session_->secret().empty() && !session_->ticket().empty() &&
+            supported_dtls13_suite(session_->cipher_suite()) &&
+            contains_suite(configured_suites(), session_->cipher_suite())) {
             psk_.assign(session_->secret().begin(), session_->secret().end());
             psk_ticket_.assign(session_->ticket().begin(), session_->ticket().end());
             psk_mode_ = true;
             suite_ = session_->cipher_suite();
         }
+    }
+    if (psk_mode_ && !contains_suite(configured_suites(), suite_)) {
+        psk_.clear();
+        psk_ticket_.clear();
+        psk_mode_ = false;
+        session_reused_ = false;
     }
     if (client_private_.empty()) {
         const x25519_private_key client_private = x25519::generate_private();
@@ -1292,7 +1374,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
         begin_flight();
         {
             byte_vector hello = make_client_hello();
-            if (!apply_psk_binder(hello)) {
+            if (hello.empty() || !apply_psk_binder(hello)) {
                 return false;
             }
             add_handshake(handshake_client_hello, hello.view(), 0);
@@ -1318,6 +1400,14 @@ bool ssl_context::dtls13_connection::handshake_client() {
                 return fail("unexpected second HelloRetryRequest");
             }
             hrr_received_ = true;
+            // RFC 8446 4.1.4: a second ClientHello must not offer early_data and 0-RTT keys are discarded.
+            early_data_offered_ = false;
+            early_data_accepted_ = false;
+            early_keys_ready_ = false;
+            early_read_ = dtls13_record_layer();
+            early_write_ = dtls13_record_layer();
+            client_early_secret_.clear();
+            pending_early_records_.clear();
             byte_reader input(body.view());
             const optional<uint16_t> legacy = input.read_be16();
             const optional<const_byte_view> random = input.read_bytes(32);
@@ -1336,12 +1426,22 @@ bool ssl_context::dtls13_connection::handshake_client() {
             if (!extensions) {
                 return fail("malformed HelloRetryRequest");
             }
-            suite_ = static_cast<tls_cipher_suite>(*cipher);
-            if (suite_ != tls_cipher_suite::tls_aes_128_gcm_sha256 &&
-                suite_ != tls_cipher_suite::tls_aes_256_gcm_sha384) {
+            const auto selected_hrr_suite = static_cast<tls_cipher_suite>(*cipher);
+            if (!supported_dtls13_suite(selected_hrr_suite)) {
                 (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
                 return fail("server selected an unsupported DTLS 1.3 cipher suite");
             }
+            if (!contains_suite(configured_suites(), selected_hrr_suite)) {
+                (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
+                return fail("server selected a cipher suite we did not offer");
+            }
+            if (psk_mode_ && suite_ != selected_hrr_suite) {
+                psk_.clear();
+                psk_ticket_.clear();
+                psk_mode_ = false;
+                session_reused_ = false;
+            }
+            suite_ = selected_hrr_suite;
             const_byte_view cookie_value{};
             if (!find_extension(*extensions, extension_cookie, cookie_value) || cookie_value.size() < 3) {
                 return fail("HelloRetryRequest is missing a cookie");
@@ -1356,7 +1456,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
             begin_flight();
             {
                 byte_vector hello = make_client_hello();
-                if (!apply_psk_binder(hello)) {
+                if (hello.empty() || !apply_psk_binder(hello)) {
                     return false;
                 }
                 add_handshake(handshake_client_hello, hello.view(), 0);
@@ -1385,11 +1485,16 @@ bool ssl_context::dtls13_connection::handshake_client() {
         if (!extensions) {
             return fail("malformed ServerHello");
         }
-        suite_ = static_cast<tls_cipher_suite>(*cipher);
-        if (suite_ != tls_cipher_suite::tls_aes_128_gcm_sha256 && suite_ != tls_cipher_suite::tls_aes_256_gcm_sha384) {
+        const auto selected_suite = static_cast<tls_cipher_suite>(*cipher);
+        if (!supported_dtls13_suite(selected_suite)) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
             return fail("server selected an unsupported DTLS 1.3 cipher suite");
         }
+        if (!contains_suite(configured_suites(), selected_suite)) {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
+            return fail("server selected a cipher suite we did not offer");
+        }
+        suite_ = selected_suite;
         const_byte_view versions{};
         if (!find_extension(*extensions, extension_supported_versions, versions) || versions.size() != 2 ||
             static_cast<uint16_t>((versions[0] << 8) | versions[1]) != dtls13_version) {
@@ -1407,7 +1512,19 @@ bool ssl_context::dtls13_connection::handshake_client() {
             psk_mode_ = false;
             psk_.clear();
             psk_ticket_.clear();
+            early_data_offered_ = false;
+            early_data_accepted_ = false;
+            early_keys_ready_ = false;
+            early_read_ = dtls13_record_layer();
+            early_write_ = dtls13_record_layer();
+        } else if (!psk_mode_) {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::illegal_parameter));
+            return fail("server selected an unoffered pre_shared_key");
         } else {
+            if (session_ != nullptr && suite_ != session_->cipher_suite()) {
+                (void) send_alert(2, static_cast<uint8_t>(tls_alert::illegal_parameter));
+                return fail("server selected a cipher suite inconsistent with pre_shared_key");
+            }
             session_reused_ = true;
         }
         server_random_.assign(random->begin(), random->end());
@@ -1466,6 +1583,10 @@ bool ssl_context::dtls13_connection::handshake_client() {
             }
             const_byte_view early_extension{};
             if (find_extension(*extensions, 0x002a, early_extension)) {
+                if (!early_data_offered_ || !early_data_sent_ || !psk_mode_) {
+                    (void) send_alert(2, static_cast<uint8_t>(tls_alert::illegal_parameter));
+                    return fail("server sent an unsolicited early_data extension");
+                }
                 early_data_accepted_ = true;
             }
             append_received(type, sequence, body.view());
@@ -1638,7 +1759,9 @@ bool ssl_context::dtls13_connection::handshake_server() {
         const psk_offer offer = locate_psk(body.view(), first.extensions);
         if (offer.valid) {
             const shared_ptr<tls_session> cached = lookup_ticket(offer.ticket);
-            if (cached != nullptr) {
+            if (cached != nullptr && supported_dtls13_suite(cached->cipher_suite()) &&
+                contains_suite(configured_suites(), cached->cipher_suite()) &&
+                suite_offered(first.suites, cached->cipher_suite())) {
                 const tls_hash psk_hash = hash_for_suite(cached->cipher_suite());
                 const byte_vector finished_key = tls_hkdf_expand_label(psk_hash, cached->secret(), "finished",
                                                                        const_byte_view(), tls_hash_size(psk_hash));
@@ -1650,11 +1773,13 @@ bool ssl_context::dtls13_connection::handshake_server() {
                     psk_mode_ = true;
                     suite_ = cached->cipher_suite();
                     session_reused_ = true;
-                    early_candidate_ = has_extension(first.extensions, 0x002a);
-                    early_offer_age_ = offer.age;
-                    early_offer_ticket_.assign(offer.ticket.begin(), offer.ticket.end());
-                    early_ticket_session_ = cached;
-                    client_hello_transcript_ = transcript_;
+                    if (has_extension(first.extensions, 0x002a)) {
+                        early_candidate_ = true;
+                        early_offer_age_ = offer.age;
+                        early_offer_ticket_.assign(offer.ticket.begin(), offer.ticket.end());
+                        early_ticket_session_ = cached;
+                        client_hello_transcript_ = transcript_;
+                    }
                 }
             }
         }
@@ -1667,24 +1792,22 @@ bool ssl_context::dtls13_connection::handshake_server() {
                                    constant_time_equal(first.cookie, expected_cookie.view()));
     client_hello_view hello = first;
     if (!cookie_ok) {
-        uint16_t chosen = 0;
-        for (size_t index = 0; index + 1 < first.suites.size() && chosen == 0; index += 2) {
-            const auto offered = static_cast<uint16_t>((first.suites[index] << 8) | first.suites[index + 1]);
-            if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256)) {
-                chosen = offered;
-            }
-        }
-        for (size_t index = 0; index + 1 < first.suites.size() && chosen == 0; index += 2) {
-            const auto offered = static_cast<uint16_t>((first.suites[index] << 8) | first.suites[index + 1]);
-            if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_256_gcm_sha384)) {
-                chosen = offered;
-            }
-        }
+        const uint16_t chosen = select_dtls13_suite(configured_suites(), first.suites);
         if (chosen == 0) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
             return fail("no common DTLS 1.3 cipher suite");
         }
         suite_ = static_cast<tls_cipher_suite>(chosen);
+        psk_.clear();
+        psk_ticket_.clear();
+        psk_mode_ = false;
+        session_reused_ = false;
+        early_candidate_ = false;
+        early_offer_age_ = 0;
+        early_offer_ticket_.clear();
+        early_ticket_session_.reset();
+        client_hello_transcript_.clear();
+        pending_early_records_.clear();
         byte_vector extensions;
         byte_writer extensions_writer(extensions);
         {
@@ -1728,6 +1851,10 @@ bool ssl_context::dtls13_connection::handshake_server() {
         if (!parse_client_hello(body.view(), second)) {
             return fail("malformed ClientHello");
         }
+        if (has_extension(second.extensions, extension_early_data)) {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::illegal_parameter));
+            return fail("early_data is not allowed after HelloRetryRequest");
+        }
         if (second.cookie.size() != expected_cookie.size() ||
             !constant_time_equal(second.cookie, expected_cookie.view())) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
@@ -1737,19 +1864,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
         hello = second;
     }
     if (!hrr_sent_ && !psk_mode_) {
-        uint16_t chosen = 0;
-        for (size_t index = 0; index + 1 < hello.suites.size() && chosen == 0; index += 2) {
-            const auto offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
-            if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_128_gcm_sha256)) {
-                chosen = offered;
-            }
-        }
-        for (size_t index = 0; index + 1 < hello.suites.size() && chosen == 0; index += 2) {
-            const auto offered = static_cast<uint16_t>((hello.suites[index] << 8) | hello.suites[index + 1]);
-            if (offered == static_cast<uint16_t>(tls_cipher_suite::tls_aes_256_gcm_sha384)) {
-                chosen = offered;
-            }
-        }
+        const uint16_t chosen = select_dtls13_suite(configured_suites(), hello.suites);
         if (chosen == 0) {
             (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
             return fail("no common DTLS 1.3 cipher suite");
@@ -1761,7 +1876,10 @@ bool ssl_context::dtls13_connection::handshake_server() {
         const psk_offer offer = locate_psk(body.view(), hello.extensions);
         if (offer.valid) {
             const shared_ptr<tls_session> cached = lookup_ticket(offer.ticket);
-            if (cached != nullptr) {
+            if (cached != nullptr && supported_dtls13_suite(cached->cipher_suite()) &&
+                contains_suite(configured_suites(), cached->cipher_suite()) &&
+                suite_offered(hello.suites, cached->cipher_suite()) &&
+                (!hrr_sent_ || cached->cipher_suite() == suite_)) {
                 const tls_hash psk_hash = hash_for_suite(cached->cipher_suite());
                 const byte_vector finished_key = tls_hkdf_expand_label(psk_hash, cached->secret(), "finished",
                                                                        const_byte_view(), tls_hash_size(psk_hash));
@@ -2169,6 +2287,84 @@ bool ssl_context::dtls13_connection::parse_new_session_ticket(const const_byte_v
     return true;
 }
 
+bool ssl_context::dtls13_connection::process_post_handshake() {
+    while (true) {
+        optional<dtls_handshake_message> message = reassembler_.next();
+        if (!message) {
+            break;
+        }
+        if (message->type == handshake_new_session_ticket) {
+            if (is_server_) {
+                (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
+                return fail("unexpected NewSessionTicket from client");
+            }
+            if (!parse_new_session_ticket(message->body.view())) {
+                return false;
+            }
+        } else if (message->type == handshake_key_update) {
+            if (!handle_key_update(message->body.view())) {
+                return false;
+            }
+        } else {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
+            return fail("unexpected post-handshake message");
+        }
+    }
+    return true;
+}
+
+bool ssl_context::dtls13_connection::handle_key_update(const const_byte_view body) {
+    uint8_t request_update = 0;
+    if (!dtls13_parse_key_update(body, request_update)) {
+        (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
+        return fail("malformed KeyUpdate");
+    }
+    if (!update_application_keys(false)) {
+        return false;
+    }
+    if (request_update == 1) {
+        if (!send_key_update(0)) {
+            return false;
+        }
+        if (!update_application_keys(true)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool ssl_context::dtls13_connection::send_key_update(const uint8_t request_update) {
+    if (!application_keys_ready_) {
+        return fail("DTLS 1.3 application keys are not ready");
+    }
+    const byte_t body[1] = {request_update};
+    const byte_vector encoded =
+            dtls_serialize_handshake(handshake_key_update, next_send_sequence_++, const_byte_view(body, 1));
+    const byte_vector record = application_write_.seal(tls_content_type::handshake, encoded.view());
+    if (record.empty() || !send_datagram(record)) {
+        return fail("failed to send DTLS 1.3 KeyUpdate");
+    }
+    return true;
+}
+
+bool ssl_context::dtls13_connection::update_application_keys(const bool write_side) {
+    byte_vector& secret = write_side ? (is_server_ ? server_application_secret_ : client_application_secret_)
+                                     : (is_server_ ? client_application_secret_ : server_application_secret_);
+    dtls13_record_layer& layer = write_side ? application_write_ : application_read_;
+    if (secret.empty()) {
+        return fail("application traffic secret is missing");
+    }
+    const byte_vector updated = dtls13_update_traffic_secret(suite_, secret.view());
+    if (updated.empty()) {
+        return fail("failed to update DTLS 1.3 traffic secret");
+    }
+    if (!layer.rekey(updated.view())) {
+        return fail("failed to update DTLS 1.3 traffic keys");
+    }
+    secret = updated;
+    return true;
+}
+
 void ssl_context::dtls13_connection::collect_session_ticket(const unsigned int timeout_ms) {
     const int64_t deadline = steady_milliseconds() + static_cast<int64_t>(timeout_ms);
     while (session_ == nullptr && steady_milliseconds() < deadline) {
@@ -2189,17 +2385,11 @@ void ssl_context::dtls13_connection::collect_session_ticket(const unsigned int t
         if (!process_datagram(datagram.view(), duplicate, ack_received)) {
             return;
         }
+        if (!process_post_handshake()) {
+            return;
+        }
         if (duplicate) {
             (void) respond_to_duplicate();
-        }
-        while (true) {
-            optional<dtls_handshake_message> message = reassembler_.next();
-            if (!message) {
-                break;
-            }
-            if (message->type == 4 && !is_server_) {
-                (void) parse_new_session_ticket(message->body.view());
-            }
         }
         // Acknowledge the NewSessionTicket (and any retransmitted handshake records).
         (void) send_ack();

@@ -1,0 +1,40 @@
+{
+  "BUG": {
+    "9": {
+      "name": "configure: also check for clockgettime()",
+      "state": "NOT EXIST",
+      "reason": "liboping 的 autoconf 脚本只对 nanosleep 检查 -lrt，未对 clock_gettime 做同样探测。NexusForce 使用 CMake（CMakeLists.txt、cmake/NexusForceSystemLibraries.cmake），没有 configure/AC_SEARCH_LIBS 流程；其时间实现 src/core/time/clocks.cpp 在 Linux glibc、FreeBSD libc 与 macOS libSystem 上直接使用 clock_gettime，不存在该 configure 探测缺失的路径。",
+      "regression": {}
+    },
+    "10": {
+      "name": "Fixed wrong icmp header length",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/icmp/test_icmp_message.cpp": [
+          "IcmpMessageTest.EchoRoundTripAndOddPayload"
+        ]
+      }
+    },
+    "14": {
+      "name": "clock_gettime needs librt",
+      "state": "NOT EXIST",
+      "reason": "该链接错误源于 liboping 仅在 nanosleep 时链接 librt。NexusForce 没有 liboping 的 configure 库探测，也没有显式 librt 链接项；src/core/time/clocks.cpp 的 clock_gettime 在支持的 Linux/macOS/FreeBSD 平台由 libc/libSystem 提供，不存在仅因 nanosleep 检查而导致 clock_gettime 未链接的构建路径。",
+      "regression": {}
+    },
+    "16": {
+      "name": "ported to OS X",
+      "state": "NOT EXIST",
+      "reason": "liboping 为缺少 clock_gettime 的旧版 OS X 增加 gettimeofday 回退。NexusForce 的 macOS 支持矩阵为现代 x86_64/ARM64 Clang，src/core/time/clocks.cpp 直接使用 CLOCK_REALTIME/CLOCK_MONOTONIC 的 clock_gettime（该接口自 macOS 10.12 起由 libSystem 提供），不需要 OS X 特定回退路径。",
+      "regression": {}
+    },
+    "54": {
+      "name": "commit c768cc2270d49247 leads to endless looping",
+      "state": "NOT EXIST",
+      "reason": "liboping 在 ping_send 中对发送失败重试，BSD 上 ARP 失败返回 EHOSTDOWN 时会无间隔循环。NexusForce 的 icmp_socket::send() 在 sendto 失败时立即抛出 socket_exception（src/network/icmp/icmp_socket.cpp），阻塞路径 ping_impl/icmp_ping::run 直接向外传播异常，异步路径 async_ping 将异常转为 error_code，不会重试或循环发送 EHOSTDOWN。",
+      "regression": {}
+    }
+  },
+  "FEATURE": [],
+  "QUESTION": []
+}

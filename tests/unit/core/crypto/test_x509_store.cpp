@@ -1,5 +1,6 @@
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/file/filesystem.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -232,6 +233,23 @@ TEST(X509StoreTest, MatchesCanonicalIpAddresses) {
     EXPECT_EQ(verify_one(store, *ipv4, string_view("192.168.0.2")).error, x509_verify_error::hostname_mismatch);
 }
 
+TEST(X509StoreTest, LoadsCertificateBundleContainingPrivateKeyText) {
+    const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
+    const byte_vector key_pem = read_file("tests/resource/test-server.key");
+    if (cert_pem.empty() || key_pem.empty()) {
+        GTEST_SKIP() << "fixture not found";
+    }
+    string content(reinterpret_cast<const char*>(cert_pem.data()), cert_pem.size());
+    content.append(reinterpret_cast<const char*>(key_pem.data()), key_pem.size());
+    const path temporary = path::temp_directory_path() / path("neforce_x509_store_private_key_bundle.pem");
+    ASSERT_TRUE(filesystem::create_and_write(temporary, content));
+    x509_store store;
+    const bool loaded = store.load_file(temporary);
+    static_cast<void>(filesystem::remove(temporary));
+    EXPECT_TRUE(loaded);
+    EXPECT_EQ(store.size(), 1u);
+}
+
 TEST(X509StoreTest, SkipsMalformedPemBlocksWhenLoading) {
     x509_store store;
     if (!store.load_file(path{"tests/resource/crypto/bad_pem_bundle.pem"})) {
@@ -432,4 +450,78 @@ TEST(X509StoreTest, LoadStatisticsStartsEmpty) {
     EXPECT_EQ(stats.store_errors, 0u);
     EXPECT_EQ(stats.file_errors, 0u);
     EXPECT_TRUE(stats.complete);
+}
+
+TEST(X509StoreTest, DistrustsTrustAnchorAndDeduplicates) {
+    const optional<x509_cert> root = read_fixture("root_nc2.crt");
+    const optional<x509_cert> intermediate = read_fixture("nc_intermediate.crt");
+    const optional<x509_cert> leaf = read_fixture("nc_chain_good.crt");
+    if (!root || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    x509_store store;
+    store.add_certificate(*root);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_TRUE(store.verify(chain, string_view("ok.example.com")));
+    EXPECT_EQ(store.distrusted_count(), 0u);
+    EXPECT_FALSE(store.is_distrusted(*root));
+
+    store.add_distrusted_certificate(*root);
+    store.add_distrusted_certificate(*root);
+    EXPECT_EQ(store.distrusted_count(), 1u);
+    EXPECT_TRUE(store.is_distrusted(*root));
+    EXPECT_EQ(store.verify(chain, string_view("ok.example.com")).error, x509_verify_error::distrusted);
+
+    store.clear_distrusted_certificates();
+    EXPECT_EQ(store.distrusted_count(), 0u);
+    EXPECT_FALSE(store.is_distrusted(*root));
+    EXPECT_TRUE(store.verify(chain, string_view("ok.example.com")));
+}
+
+TEST(X509StoreTest, DistrustsLeafAndIntermediateCertificates) {
+    const optional<x509_cert> root = read_fixture("root_nc2.crt");
+    const optional<x509_cert> intermediate = read_fixture("nc_intermediate.crt");
+    const optional<x509_cert> leaf = read_fixture("nc_chain_good.crt");
+    if (!root || !intermediate || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    const vector<x509_cert> chain{*leaf, *intermediate};
+
+    x509_store leaf_store;
+    leaf_store.add_certificate(*root);
+    leaf_store.add_distrusted_certificate(*leaf);
+    EXPECT_EQ(leaf_store.verify(chain, string_view("ok.example.com")).error, x509_verify_error::distrusted);
+
+    x509_store intermediate_store;
+    intermediate_store.add_certificate(*root);
+    intermediate_store.add_distrusted_certificate(*intermediate);
+    EXPECT_EQ(intermediate_store.verify(chain, string_view("ok.example.com")).error, x509_verify_error::distrusted);
+}
+
+TEST(X509StoreTest, DistrustOverridesTrust) {
+    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    if (pem.empty()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt not found";
+    }
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(pem.data()), pem.size()));
+    ASSERT_TRUE(certificate.has_value());
+    x509_store store;
+    store.add_certificate(*certificate);
+    store.add_distrusted_certificate(*certificate);
+    EXPECT_EQ(store.size(), 1u);
+    EXPECT_EQ(store.distrusted_count(), 1u);
+    const vector<x509_cert> chain{*certificate};
+    EXPECT_EQ(store.verify(chain, string_view("localhost")).error, x509_verify_error::distrusted);
+}
+
+TEST(X509StoreTest, DistrustApiOnEmptyStore) {
+    x509_store store;
+    EXPECT_EQ(store.distrusted_count(), 0u);
+    store.clear_distrusted_certificates();
+    EXPECT_EQ(store.distrusted_count(), 0u);
+    const x509_cert invalid;
+    EXPECT_FALSE(store.is_distrusted(invalid));
+    store.add_distrusted_certificate(invalid);
+    EXPECT_EQ(store.distrusted_count(), 0u);
 }

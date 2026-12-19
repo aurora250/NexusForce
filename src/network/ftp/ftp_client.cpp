@@ -106,7 +106,7 @@ void ftp_client::do_ctrl_tls_handshake(const ssl_context& ctx) {
     prepare_client_tls(ctx, sni_host_);
     connect_tls();
     tls_established_ = true;
-    ctrl_session_.reset(export_tls_session());
+    ctrl_session_ = export_tls_session();
 }
 
 void ftp_client::do_post_connect() {
@@ -475,7 +475,7 @@ void ftp_client::start_data_tls(ftp_data_channel& channel) {
     }
 
     try {
-        channel.start_tls_client(*ssl_ctx_, sni_host_, ctrl_session_.value);
+        channel.start_tls_client(*ssl_ctx_, sni_host_, ctrl_session_);
     } catch (...) {
         channel.close();
         throw;
@@ -710,7 +710,7 @@ task<result<void>> ftp_client::async_do_ctrl_tls_handshake(const ssl_context& ct
     }
     tls_active_ = true;
     tls_established_ = true;
-    ctrl_session_.reset(export_tls_session());
+    ctrl_session_ = export_tls_session();
     co_return result<void>{};
 }
 
@@ -1141,7 +1141,7 @@ task<result<void>> ftp_client::async_start_data_tls(ftp_data_channel& channel, c
     if (ssl_ctx_ == nullptr) {
         co_return unexpected(make_error_code(errc::not_connected));
     }
-    const auto handshake = co_await channel.async_start_tls_client(*ssl_ctx_, sni_host_, ctrl_session_.value, slot);
+    const auto handshake = co_await channel.async_start_tls_client(*ssl_ctx_, sni_host_, ctrl_session_, slot);
     if (!handshake) {
         channel.close();
         co_return unexpected(handshake.error());

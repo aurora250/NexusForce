@@ -139,6 +139,33 @@ namespace {
         }
         NEFORCE_THROW_EXCEPTION(smtp_exception("SCRAM server-final message is missing"));
     }
+
+    void append_mime_recipients(const vector<smtp_mailbox>& mailboxes, const vector<smtp_mail_group>& groups,
+                                vector<string>& output) {
+        for (const auto& mailbox: mailboxes) {
+            if (mailbox.address.empty()) {
+                NEFORCE_THROW_EXCEPTION(value_exception("MIME mailbox address is empty"));
+            }
+            if (!inner::is_valid_utf8(mailbox.address.view())) {
+                NEFORCE_THROW_EXCEPTION(value_exception("MIME mailbox address is not valid UTF-8"));
+            }
+            output.push_back(mailbox.address);
+        }
+        for (const auto& group: groups) {
+            if (group.name.empty()) {
+                NEFORCE_THROW_EXCEPTION(value_exception("MIME mail group name is empty"));
+            }
+            for (const auto& mailbox: group.members) {
+                if (mailbox.address.empty()) {
+                    NEFORCE_THROW_EXCEPTION(value_exception("MIME mail group member address is empty"));
+                }
+                if (!inner::is_valid_utf8(mailbox.address.view())) {
+                    NEFORCE_THROW_EXCEPTION(value_exception("MIME mail group member address is not valid UTF-8"));
+                }
+                output.push_back(mailbox.address);
+            }
+        }
+    }
 } // namespace
 
 
@@ -542,26 +569,9 @@ void smtp_client::send(const smtp_mime_message& msg) {
     }
     smtp_message envelope;
     envelope.from = msg.from.address;
-    const vector<smtp_mailbox>* const lists[] = {&msg.to, &msg.cc, &msg.bcc};
-    for (const auto* list: lists) {
-        for (const auto& mailbox: *list) {
-            if (mailbox.address.empty()) {
-                NEFORCE_THROW_EXCEPTION(value_exception("MIME mailbox address is empty"));
-            }
-            if (!inner::is_valid_utf8(mailbox.address.view())) {
-                NEFORCE_THROW_EXCEPTION(value_exception("MIME mailbox address is not valid UTF-8"));
-            }
-        }
-    }
-    for (const auto& mailbox: msg.to) {
-        envelope.to.push_back(mailbox.address);
-    }
-    for (const auto& mailbox: msg.cc) {
-        envelope.cc.push_back(mailbox.address);
-    }
-    for (const auto& mailbox: msg.bcc) {
-        envelope.bcc.push_back(mailbox.address);
-    }
+    append_mime_recipients(msg.to, msg.to_groups, envelope.to);
+    append_mime_recipients(msg.cc, msg.cc_groups, envelope.cc);
+    append_mime_recipients(msg.bcc, msg.bcc_groups, envelope.bcc);
     envelope.smtp_utf8 = !ascii_text(envelope.from.view());
     for (const auto* list: {&envelope.to, &envelope.cc, &envelope.bcc}) {
         for (const auto& address: *list) {
@@ -652,15 +662,9 @@ void smtp_client::send_bdat(const smtp_mime_message& msg, const size_t chunk_siz
     }
     smtp_message envelope;
     envelope.from = msg.from.address;
-    for (const auto& mailbox: msg.to) {
-        envelope.to.push_back(mailbox.address);
-    }
-    for (const auto& mailbox: msg.cc) {
-        envelope.cc.push_back(mailbox.address);
-    }
-    for (const auto& mailbox: msg.bcc) {
-        envelope.bcc.push_back(mailbox.address);
-    }
+    append_mime_recipients(msg.to, msg.to_groups, envelope.to);
+    append_mime_recipients(msg.cc, msg.cc_groups, envelope.cc);
+    append_mime_recipients(msg.bcc, msg.bcc_groups, envelope.bcc);
     envelope.smtp_utf8 = !ascii_text(envelope.from.view());
     for (const auto* list: {&envelope.to, &envelope.cc, &envelope.bcc}) {
         for (const auto& address: *list) {

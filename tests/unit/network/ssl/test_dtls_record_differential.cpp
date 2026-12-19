@@ -231,9 +231,9 @@ TEST(DtlsRecordDifferentialTest, OversizedAndEmptyRecordsAreBounded) {
     keys.iv.assign(4, 0x44);
     dtls_record_layer layer;
     layer.init(1, keys);
-    const byte_vector oversized(dtls_max_record_size + 1, 0x55);
+    const byte_vector oversized(dtls_max_record_size.bytes() + 1, 0x55);
     EXPECT_TRUE(layer.seal(tls_content_type::application_data, oversized.view()).empty());
-    const byte_vector at_limit(dtls_max_record_size, 0x66);
+    const byte_vector at_limit(dtls_max_record_size.bytes(), 0x66);
     const byte_vector sealed = layer.seal(tls_content_type::application_data, at_limit.view());
     ASSERT_FALSE(sealed.empty());
     EXPECT_EQ(sealed.size(), dtls_record_header_size + 8 + 16 + at_limit.size());

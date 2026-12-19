@@ -27,6 +27,29 @@ namespace {
     constexpr uint64_t gcm_max_plaintext_bytes = (static_cast<uint64_t>(1) << 36) - 32;
     constexpr uint64_t gcm_max_blocks = (static_cast<uint64_t>(1) << 32) - 2;
 
+    size_t AES256_pkcs7_padding_length(const const_byte_view decrypted) noexcept {
+        const size_t block_size = decrypted.size();
+        const uint32_t padding = decrypted[block_size - 1];
+
+        // Invalid when padding is 0 or greater than 16.
+        const uint32_t invalid_range = ((padding - 1U) >> 31U) | ((((padding - 17U) >> 31U) ^ 1U));
+        const uint32_t length_ok = invalid_range ^ 1U;
+        uint32_t bad = invalid_range;
+
+        // Always inspect the final 16 bytes and mask out bytes outside the padding.
+        for (uint32_t index = 0; index < 16; ++index) {
+            const uint32_t in_padding = ((padding - 1U - index) >> 31U) ^ 1U;
+            const uint32_t mask = 0U - in_padding;
+            const uint32_t difference = decrypted[block_size - 1 - index] ^ padding;
+            bad |= difference & mask;
+        }
+
+        const uint32_t nonzero = (bad | (0U - bad)) >> 31U;
+        const uint32_t valid = length_ok & (nonzero ^ 1U);
+        const size_t mask = static_cast<size_t>(0) - static_cast<size_t>(valid);
+        return static_cast<size_t>(padding) & mask;
+    }
+
     NEFORCE_OPTIMIZE("O3") byte_t AES256_gf_mult(byte_t a, byte_t b) noexcept {
         byte_t result = 0;
         for (int i = 0; i < 8; ++i) {
@@ -1163,21 +1186,13 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb_pkcs7(const const_byte_vi
         return decrypted;
     }
 
-    const byte_t padding_len = decrypted.back();
     const size_t original_size = decrypted.size();
-
-    if (padding_len == 0 || padding_len > 16 || padding_len > original_size) {
-        NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding (invalid length)"));
+    const size_t padding_len = AES256_pkcs7_padding_length(decrypted.view());
+    if (padding_len == 0) {
+        decrypted.resize(0);
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding"));
     }
-
-    const size_t new_size = original_size - padding_len;
-    for (size_t i = new_size; i < original_size; ++i) {
-        if (decrypted[i] != padding_len) {
-            NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding (mismatched value)"));
-        }
-    }
-
-    decrypted.resize(new_size);
+    decrypted.resize(original_size - padding_len);
     return decrypted;
 }
 
@@ -1343,19 +1358,13 @@ byte_vector AES256::decrypt_cbc_pkcs7(const_byte_view data, const_byte_view key,
         return decrypted;
     }
 
-    const byte_t padding_len = decrypted.back();
     const size_t original_size = decrypted.size();
-
-    if (padding_len == 0 || padding_len > 16 || padding_len > original_size) {
+    const size_t padding_len = AES256_pkcs7_padding_length(decrypted.view());
+    if (padding_len == 0) {
+        decrypted.resize(0);
         NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding"));
     }
-    const size_t new_size = original_size - padding_len;
-    for (size_t i = new_size; i < original_size; ++i) {
-        if (decrypted[i] != padding_len) {
-            NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding"));
-        }
-    }
-    decrypted.resize(new_size);
+    decrypted.resize(original_size - padding_len);
     return decrypted;
 }
 

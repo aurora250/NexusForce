@@ -230,6 +230,17 @@ TEST_F(HttpRequestParseTest, PercentDecodedUnreservedPathIsAccepted) {
     EXPECT_EQ(req.path, "/café");
 }
 
+TEST_F(HttpRequestParseTest, PathPlusSignIsPreserved) {
+    auto req = http_request::parse("GET /files/a+b?q=x+y HTTP/1.1\r\nHost: test\r\n\r\n");
+    EXPECT_EQ(req.path, "/files/a+b");
+    EXPECT_EQ(req.query, "q=x+y");
+}
+
+TEST_F(HttpRequestParseTest, EncodedNewlinesInPathBecomeSpaces) {
+    auto req = http_request::parse("GET /files/a%0d%0ab HTTP/1.1\r\nHost: test\r\n\r\n");
+    EXPECT_EQ(req.path, "/files/a  b");
+}
+
 TEST_F(HttpRequestParseTest, PercentDecodedQueryString) {
     auto req = http_request::parse("GET /search?q=hello%20world HTTP/1.1\r\nHost: test\r\n\r\n");
     EXPECT_EQ(req.path, "/search");
@@ -243,6 +254,11 @@ TEST_F(HttpRequestParseTest, IsKeepAliveDefaultForHttp11) {
 
 TEST_F(HttpRequestParseTest, CloseForHttp11WithConnectionClose) {
     auto req = http_request::parse("GET / HTTP/1.1\r\nHost: test\r\nConnection: close\r\n\r\n");
+    EXPECT_FALSE(req.is_keep_alive());
+}
+
+TEST_F(HttpRequestParseTest, IsKeepAliveConsidersRepeatedConnectionFields) {
+    auto req = http_request::parse("GET / HTTP/1.1\r\nHost: test\r\nConnection: upgrade\r\nConnection: close\r\n\r\n");
     EXPECT_FALSE(req.is_keep_alive());
 }
 
@@ -1070,4 +1086,22 @@ TEST_F(ProblemDetailsTest, ClearsPreviousBodyAndStreamingState) {
     const string wire = response.to_string();
     EXPECT_FALSE(wire.contains("Transfer-Encoding: chunked"));
     EXPECT_TRUE(wire.contains("Content-Length: "));
+}
+
+TEST_F(HttpResponseTest, RejectsHeaderInjection) {
+    http_response response;
+    EXPECT_THROW(response.set_header("X-Test", "ok\r\nInjected: yes"), http_exception);
+
+    http_response direct;
+    direct.headers["X-Test"] = "ok\r\nInjected: yes";
+    EXPECT_THROW(static_cast<void>(direct.build_header_string()), http_exception);
+
+    http_response redirect;
+    redirect.redirect_url = "https://example.com/\r\nInjected: yes";
+    EXPECT_THROW(static_cast<void>(redirect.build_header_string()), http_exception);
+
+    http_response trailer;
+    trailer.chunked_encoding = true;
+    trailer.trailers["X-Test"] = "ok\r\nInjected: yes";
+    EXPECT_THROW(static_cast<void>(trailer.to_string()), http_exception);
 }

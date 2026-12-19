@@ -22,6 +22,7 @@ private:
     http3_settings peer_settings_;
     http3_stream_assembler control_;
     qpack_encoder static_encoder_{0_B, 0};
+    byte_vector encoder_pending_;
     flat_unordered_map<uint64_t, stream_prefix> prefixes_;
     flat_unordered_map<uint64_t, bool> ignored_;
 

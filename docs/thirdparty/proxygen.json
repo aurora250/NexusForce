@@ -1,0 +1,1874 @@
+{
+    "BUG": {
+        "7": {
+            "name": "Update comment",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "12": {
+            "name": "Missing ax_prefix_config_h.m4",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "13": {
+            "name": "Include files missed during install",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "14": {
+            "name": "Wrong namespace of gflags (in test code).",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "19": {
+            "name": "Connection reset problem on Echo sample",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "21": {
+            "name": "Use of angle brackets around file names for include statements",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "22": {
+            "name": "./deps.sh hangs up on libevent",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "25": {
+            "name": "Unable to install Proxygen",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "26": {
+            "name": "It's impossible to upgrade connection asynchroniously",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "27": {
+            "name": "Gitter chat room",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "33": {
+            "name": "Calling deps.sh twice causes an error.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "36": {
+            "name": "Build Issues",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "37": {
+            "name": "PIC register clobbered by 'ebx' in 'asm'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "38": {
+            "name": "Make fails gen_HTTPCommonHeaders.cpp.sh: command not found",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "39": {
+            "name": "Testsuite for proxygen 19.0 fails",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "41": {
+            "name": "Builds are failing on ubuntu",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "44": {
+            "name": "The example 'echo' code does not compile.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "45": {
+            "name": "[Mac] gen_HTTPCommonHeaders.*.sh require GNU sed",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "47": {
+            "name": "Host header",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "48": {
+            "name": "build error on ubuntu 15.04",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "50": {
+            "name": "Check failed: worker != workers_.end() when using SSLContextConfig",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "51": {
+            "name": "Body sent on HEAD request",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_client.cpp": [
+                    "Http2ClientStandards.HeadResponseHasNoBody"
+                ],
+                "tests/integration/test_http.cpp": [
+                    "HttpServerIntegrationTest.HeadPreservesContentLengthWithoutBody",
+                    "HttpServerStatusIntegration.HeadResponseHasNoBody"
+                ]
+            }
+        },
+        "52": {
+            "name": "folly undefined reference link error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "53": {
+            "name": "build error on ubuntu 14.04",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "58": {
+            "name": "The use of __attribute__((__constructor__))",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "60": {
+            "name": "patches for centos ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "61": {
+            "name": "deps.sh needs to pull in unzip",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "62": {
+            "name": "deps.sh meet compile error in Ubuntu 14.10",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "65": {
+            "name": "SSL  errors",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "71": {
+            "name": "Run curl/echo sample ERROR",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "72": {
+            "name": "Installation is not copying HTTP2PriorityQueue.h to /usr/local/include",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "73": {
+            "name": "Cannot build the echo server on Ubuntu 14.04.3",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "74": {
+            "name": "SPDYCodecTest.HeaderWithManyValues test fails on Ubuntu > 14",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "75": {
+            "name": "Cannot build echo server (ubuntu 14.04)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "76": {
+            "name": "Build error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "78": {
+            "name": "boost_thread not found",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "79": {
+            "name": "Testsuite for folly (master HEAD) fails",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "80": {
+            "name": "Error building CurlClient",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "81": {
+            "name": "Failure in session test suite (DanglingQueueTest.max)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "83": {
+            "name": "Getting errors with compression set to true",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "84": {
+            "name": "Building proxygenlib as shared library",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "85": {
+            "name": "Build failing with error: 'folly::AsyncTransport::ReplaySafetyCallback' has not been declared",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "86": {
+            "name": "Doesn't compile on 2GB machine",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "87": {
+            "name": "Wangle tests fail. Proxygen cannot build",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "88": {
+            "name": "void HTTPSession::scheduleWrite() does not run in EventBaseThread",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "91": {
+            "name": "Bug in curl sample",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "92": {
+            "name": "Sakse",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "95": {
+            "name": "Armhf ?(Embedded Platform)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "96": {
+            "name": "`sudo: command not found` When building Docker image",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "102": {
+            "name": "Missing file \"lib/ssl/Makefile.in\"",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "103": {
+            "name": "Multipart form parser",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "104": {
+            "name": "Undefined References in `google` Namespace",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "105": {
+            "name": "HTTP Client SSL Request",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "107": {
+            "name": "Server & Client duplicate singleton registration of folly::Singleton proxygen::SharedWheelTimer",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "109": {
+            "name": "commits from Aug5 break make check",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "110": {
+            "name": "Build failed in Fedora 24",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "111": {
+            "name": "Build Failed wangle has changed  member variable name in Aug.19",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "112": {
+            "name": "GMock dependency is broken",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "115": {
+            "name": "make aborts when compiling AsyncTimeoutSet.cpp",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "117": {
+            "name": "Problem installing proxygen on Ubuntu 16.04",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "119": {
+            "name": "/usr/bin/ld: EchoHandler.o: undefined reference to symbol '_ZNSt3__18ios_base5clearEj'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "120": {
+            "name": "Build failed on Ubuntu 16.04",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "121": {
+            "name": "Install Problem similar to #25 which is closed",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "124": {
+            "name": "wangle lib not included",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "126": {
+            "name": "large post data process",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "128": {
+            "name": "[Segnalation] Mix issues during the installation and the compilation",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "130": {
+            "name": "Too many open files",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "131": {
+            "name": "Segfault making SSL request ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "132": {
+            "name": "Versioning & Dependency Issue",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "133": {
+            "name": "random \"Failed to resolve address Exception\" after several successful resolutions ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "134": {
+            "name": "SIGSEGV proxygen::HTTPMessage::dumpMessage() occasionally ",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Proxygen HTTPMessage::dumpMessage() 调试 API；消息使用值类型并有 to_string，无需实现该调试转储接口。",
+            "regression": {}
+        },
+        "135": {
+            "name": "Window.cpp:20 Check failed setCapacity(capactity) ocassionally ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "136": {
+            "name": "Idle timeout offset by +5000 ms ( 5 secs)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "137": {
+            "name": "munmap_chunk(): invalid pointer on free() in ~HTTPHeaders()",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Proxygen HTTPHeaders 类及定制分配/析构路径，头字段存储为 flat_unordered_map<string, string>。",
+            "regression": {}
+        },
+        "138": {
+            "name": "Error building latest release",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "142": {
+            "name": "build fails on httpserver proxy sample",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "143": {
+            "name": "Buffer Overflow ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "144": {
+            "name": "Issues in using libproxygenhttpserver and facebook libthrift ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "150": {
+            "name": "Connection Pooling doesn't work",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "151": {
+            "name": "Buildline for ECHO in Readme uses C++11 but requires C++14",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "152": {
+            "name": "High CPU usage with Proxygen",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "158": {
+            "name": "HTTP2/ssl errors",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "159": {
+            "name": "Example on consuming external web service within request handler",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "161": {
+            "name": "Latency spikes",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "162": {
+            "name": "Problems with httpserver push sample",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "164": {
+            "name": "configure error in release 2017.04.03.00",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "165": {
+            "name": "TestSuite fail in WSL(ubuntu 16.04)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "167": {
+            "name": "Not able to compile this with GCC version 4.9.2. ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "171": {
+            "name": "Crash while running EchoServer (built with g++ 4.9.2)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "172": {
+            "name": "failed to compile with openssl-1.1.0",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "173": {
+            "name": "CONNECT method has defined body?",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/integration/test_http.cpp": [
+                    "HttpServerStatusIntegration.ConnectTunnelEnforcesAllowlistAndRelays",
+                    "HttpServerStatusIntegration.HeadResponseHasNoBody"
+                ]
+            }
+        },
+        "178": {
+            "name": "folly::init()",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "179": {
+            "name": "Consider removing ./deps.sh reliance on sudo",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "180": {
+            "name": "Git Submodules",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "181": {
+            "name": "\"Send in chunks\" will cache all chunks in memory?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "183": {
+            "name": "wrong implementation on \" stream dependent on a not exists parent\"",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_protocol.cpp": [
+                    "Http2PriorityTree.IdleDependencyCreatesPlaceholder",
+                    "Http2PriorityTree.DependencyCycleMovesDependencyToFormerParent"
+                ]
+            }
+        },
+        "184": {
+            "name": "Ubuntu 14.04 Installation Failure",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "185": {
+            "name": "Proxygen Performance",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "187": {
+            "name": "Initializer Lists for HTTPHeaders",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "189": {
+            "name": "http client performance issue? ('Invalid transition tried: EOMQueued sendHeaders')",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "191": {
+            "name": "autoreconf failed: possibly undefined macro: AC_MSG_ERROR",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "192": {
+            "name": "successful built proxygen, but failt to make echo.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "194": {
+            "name": "Memory leak in HTTPConnector on connectSuccess?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "199": {
+            "name": "HTTPMethod PATCH is not supported.",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_constants.cpp": [
+                    "HttpMethodTest.StaticMethodsHaveCorrectStrings"
+                ]
+            }
+        },
+        "201": {
+            "name": "Wiki page has malformed text.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "203": {
+            "name": "deps-centos.sh shall use \"yum -y install\"  instead of \"yum install\" to avoid input \"y\" duing docker img build",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "204": {
+            "name": "Wrong response from previous request",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.SkipsInformationalResponses",
+                    "HttpClientStreamIoTest.RawReturnsFinalResponseAfterEarlyHints"
+                ]
+            }
+        },
+        "210": {
+            "name": "Logging for ResponseBuilder",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "211": {
+            "name": "Is there a way to get more details on what part of the header is invalid",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "214": {
+            "name": "Consistent Cloudfront 403s with curl sample client",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "215": {
+            "name": "proxygen curlclient is storing the Entire File in the IOBufQueue . How to avoid this ?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "216": {
+            "name": "Return session idle time in actual milliseconds instead of rounding to seconds",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "219": {
+            "name": "lib/http fails to compile with  \"undefined reference to jump_fcontext\"",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "220": {
+            "name": "CodecTest segfaults on SPDYCodecTest.JunkSPDY test case.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "222": {
+            "name": "这是什么",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "225": {
+            "name": "Ubuntu16.04 complile \"proxygen\"(master version) get DSO error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "227": {
+            "name": "_ZN5folly12BadFormatArgD1Ev",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "231": {
+            "name": "Question on security",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "236": {
+            "name": "Proxy sample - request_.getHost() returning empty string",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "239": {
+            "name": "Ubuntu 14.04 LTS unable to find boost_context ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "241": {
+            "name": "Session handling data after shutdown",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "247": {
+            "name": "POSTing content from a string instead of from a file.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "248": {
+            "name": "deps.sh missing fizz",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "250": {
+            "name": "httpserver push push_server",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "252": {
+            "name": "Detect client close from a RequestHandler",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "256": {
+            "name": "Build Broken (due to fizz?)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "257": {
+            "name": "can't curl -v http://127.0.0.1:port/ on docker ubuntu",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "258": {
+            "name": "dist tarballs missing build files (e.g. CMakeLists.txt)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "262": {
+            "name": "deps.sh dead svn repos",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "264": {
+            "name": "Problems with HttpServer not stopping on stop call",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerAlpnTest.StopUnblocksKeepAliveConnection"
+                ]
+            }
+        },
+        "265": {
+            "name": "FD's are in SYN_RECV state after 4 hours load test",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "267": {
+            "name": "Failed to build when using --with-quic for deps.sh ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "269": {
+            "name": "Docker file for proxygen",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "270": {
+            "name": "install script doesn't work after move to CMake",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "271": {
+            "name": "'make install' should not install 'samples'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "272": {
+            "name": "Why Assertion `event_.ev_base != nullptr' failed?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "273": {
+            "name": "[HTTP/3] Element Dependency ID absented PRIORITY frame causes HTTP_MALFORMED_FRAME_PRIORITY",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP/3 不采用 Proxygen 的 HTTP/3 priority frame 依赖处理模型，无对应代码路径。",
+            "regression": {}
+        },
+        "277": {
+            "name": "Folding HQ/H3 into HTTPServer",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "278": {
+            "name": "HTTP/2 DOS VULNERABILITIES",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_connection.cpp": [
+                    "Http2ConnectionStandards.HeaderBlockLimitRejectsRequest",
+                    "Http2ConnectionStandards.RequestBodyLimitRejectsOversizedData",
+                    "Http2ConnectionStandards.PriorityFrameNodeLimitRejectsNewNodes",
+                    "Http2ConnectionStandards.PriorityDependencyCountsTowardNodeLimit",
+                    "Http2ConnectionStandards.RapidResetLimitRejectsExcessResets"
+                ]
+            }
+        },
+        "279": {
+            "name": "Build fails on httpproxy static sample",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "280": {
+            "name": "Will there be a stmt on HTTP2 DOS bulletin ?",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_connection.cpp": [
+                    "Http2ConnectionStandards.HeaderBlockLimitRejectsRequest",
+                    "Http2ConnectionStandards.RequestBodyLimitRejectsOversizedData",
+                    "Http2ConnectionStandards.RapidResetLimitRejectsExcessResets"
+                ]
+            }
+        },
+        "282": {
+            "name": "Crash from Samsung KNOX Summer 2019 Security Patches ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "286": {
+            "name": "2019.09.23 MacOS unit test failures",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "289": {
+            "name": "Lifetime entanglement between HTTPSession and \"child\" HTTPMessage",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "294": {
+            "name": "The speed problem",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "297": {
+            "name": "Cannot upload files with large volume using mothod POST",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "298": {
+            "name": "Filter::sendHeaders  core dump",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 过滤器在完整 http_response 上执行 pre/do/post，不提供 Proxygen Filter::sendHeaders 的流式钩子；架构无需实现该接口。",
+            "regression": {}
+        },
+        "300": {
+            "name": "Issue Building QUIC Sample",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "301": {
+            "name": "proxygen is available for mobile APP http clinet?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "304": {
+            "name": "http_parser.data bingding issue",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "305": {
+            "name": "when sending empty body, coredump",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用值类型请求/响应与 string 正文，不存在 Proxygen IOBuf 空指针解引用路径；空正文路径有 ContentLengthZeroCompletesWithoutWaitingForClose 等测试覆盖。",
+            "regression": {}
+        },
+        "306": {
+            "name": "ndk build error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "307": {
+            "name": "Transfer large files after modifying some codes",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "308": {
+            "name": "windows vs2017 build error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "310": {
+            "name": "macOS: Build fails with various jemalloc redefiniton errors",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "312": {
+            "name": "folly/lang/Pretty.h:30:14: error: size of array is negative",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "314": {
+            "name": "SessionPool how to change enable shared  between threads.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "315": {
+            "name": "GSO issue among different Linux kernel versions",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "316": {
+            "name": "isInEventBaseThread error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "320": {
+            "name": "When I use responseBuilder, how can I change http1.1 to http1.0?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "321": {
+            "name": "Missing dependency in proxygen/httpserver/tests/CMakeLists.txt",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "322": {
+            "name": "32 bit system- SessionPool - bug",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "326": {
+            "name": "SocketState check compatibility on VCC",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "328": {
+            "name": "Compiling Proxygen on Ubuntu 20.04 gives python is required error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "329": {
+            "name": "CTests failures on Ubuntu 20.04 MATE",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "331": {
+            "name": "Error Building EchoServer",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "332": {
+            "name": "Client SSL handshake issue?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "333": {
+            "name": "Til",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "334": {
+            "name": "undefined reference to folly::FunctionScheduler::addFunction",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "335": {
+            "name": "proxygen doesn't respect cmake's BUILD_SHARED_LIBS variable",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "336": {
+            "name": "Installs a file with %%CMAKE_BUILD_TYPE%% in its name",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "337": {
+            "name": "No. Is there a misprint in `(messageID * 1048576) & 0xFFFFFFFFL`?cria:skia-tricium-whitelist",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "339": {
+            "name": "2020.09.21.00 fails to build: The imported target \"mvfst::mvfst_d6d_state_functions\" references the file \"/usr/local/lib/libmvfst_d6d_state_functions.a\" but this file does not exist.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "343": {
+            "name": "Performance Testing",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "345": {
+            "name": "HQ client/server with migration seems to not be working",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "346": {
+            "name": "configure fails: add_library cannot create imported target \"sodium\" because another target",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "348": {
+            "name": "QUIC support building errors",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "349": {
+            "name": "Building succeed ,but testing failed !",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "350": {
+            "name": "CMake find_package(proxygen REQUIRED) could not find fmtConfig.cmake",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "351": {
+            "name": "Using proxygen in CMake project cause `add_library cannot create imported target \"sodium\" error`.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "352": {
+            "name": "Linking to proxygen library cause `/usr/bin/ld: cannot find -lgflags_shared` error.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "361": {
+            "name": "2021.05.10.00 fails: error: /usr/local/lib/libfolly.so.0.58.0-dev: undefined reference to typeinfo for snappy::Source",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "362": {
+            "name": "Build fails for Ubuntu 18.04",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "364": {
+            "name": "Build error: ISO C++17 does not allow 'register' storage class specifier",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "366": {
+            "name": "Cmake error: _add_library cannot create imported target \"sodium\" because another target with the same name already exists.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "369": {
+            "name": "Incorrect handling of websocket handshake",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.HandshakeCarriesRequiredHeadersPathAndSubprotocols"
+                ],
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpCoreStandards.HeaderLookupIsCaseInsensitive"
+                ]
+            }
+        },
+        "370": {
+            "name": "mac os cannot build: Undefined symbols for architecture x86_64 _mallctl",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "372": {
+            "name": "Build failed at Ubuntu 16.04 - error: use of undeclared identifier 'uselocale'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "388": {
+            "name": "Proxygen HTTP server example with fizz",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "395": {
+            "name": "build issue ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "396": {
+            "name": "Does that proxygen's dependency is wrong? depends mvfst?",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "404": {
+            "name": "Build is successful, but tests failed!",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "405": {
+            "name": "v2022.03.21.00 can't be built because mvfst doesn't build with folly-2022.03.21.00",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "408": {
+            "name": "Frame restriction after receiving the HTTP/2 connection preface",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_connection.cpp": [
+                    "Http2ConnectionStandards.PrefaceMustBeFollowedBySettings",
+                    "Http2ConnectionStandards.FirstFrameMustBeSettings"
+                ]
+            }
+        },
+        "410": {
+            "name": "fetchcontent fail",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "411": {
+            "name": "Undefined reference to `google::kLogSiteUninitialized'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "416": {
+            "name": "MISSING quic/codec/QuicInteger.h  while using \"build.sh\"(./proxygen/build.sh) compile the repository.",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "417": {
+            "name": "HTTP3 and QUIC server/client",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "418": {
+            "name": "Running demo HTTP/3 server via browser",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "419": {
+            "name": "undefined reference to folly::detail::base64_detail::base64Decode_SSE4_2(char const*, char const*, char*)",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "420": {
+            "name": "install.sh fails",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "425": {
+            "name": "what's the behavior of reserved frame type in proxygen",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_protocol.cpp": [
+                    "Http2FrameStandards.UnknownFrameTypeIsIgnored"
+                ]
+            }
+        },
+        "432": {
+            "name": "StreamError details",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有异常/错误模型，不提供 Proxygen StreamError 细节回调。",
+            "regression": {}
+        },
+        "434": {
+            "name": "Build fails if liburing is installed",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "435": {
+            "name": "Build failed with quic",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "445": {
+            "name": "Persistent Connection not working",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientRetryIoTest.KeepAliveReusesTheConnectionForConsecutiveRequests"
+                ]
+            }
+        },
+        "447": {
+            "name": "ClientHello Message",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "448": {
+            "name": "HTTP2 WINDOW_UPDATE",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_protocol.cpp": [
+                    "Http2FlowControlStandards.ZeroWindowUpdateRejected",
+                    "Http2FlowControlStandards.WindowUpdateOverflowRejected"
+                ]
+            }
+        },
+        "449": {
+            "name": "HTTP2 using Proxygen",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "450": {
+            "name": "[3.3.7 regression] ld: error: /usr/local/lib/libfizz.so.1.0.0: undefined reference to softaes_block_encrypt [--no-allow-shlib-undefined]",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "451": {
+            "name": "Upstream HTTP2",
+            "state": "NOT SUPPORT",
+            "reason": "NexusForce HTTP/2 客户端当前为单请求顺序复用，未实现同连接多路复用；该问题依赖尚未实现的客户端多路复用 API，无法审查。",
+            "regression": {}
+        },
+        "454": {
+            "name": "Deploying HTTP Server on Windows in 2023",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "455": {
+            "name": "removed",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "458": {
+            "name": "Forward Proxy",
+            "state": "NOT SUPPORT",
+            "reason": "NexusForce 未实现 Forward Proxy 服务端 API，当前仅提供反向代理与 CONNECT 隧道；需要补齐 Forward Proxy 能力才能审查。",
+            "regression": {}
+        },
+        "459": {
+            "name": "SessionPooling",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "460": {
+            "name": "hq: undefined symbol: _ZN6google10LogMessageC1EPKciimMS0_FvvE",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "461": {
+            "name": "Detaching Socket",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Proxygen Detaching Socket 的会话内部 API。",
+            "regression": {}
+        },
+        "463": {
+            "name": "Error while replacing HTTPConnector",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "464": {
+            "name": "[2023.10.02.00 regression] error: no member named 'QuicAsyncUDPSocketWrapperImpl' in namespace 'quic'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "465": {
+            "name": "Bandwidth Utilization",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "467": {
+            "name": "This resolves CVE-2023-44487.",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_connection.cpp": [
+                    "Http2ConnectionStandards.RapidResetLimitRejectsExcessResets"
+                ]
+            }
+        },
+        "471": {
+            "name": "Building Proxygen in Windows",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "472": {
+            "name": "HTTP3 Server and Client from samples",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "476": {
+            "name": "Transferring Sessions between threads for Http Client Connection Pool ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "477": {
+            "name": "DetachThreadLocals() fails CHECK",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "479": {
+            "name": "Homebrew build of proxygen failing",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "481": {
+            "name": "ServerIdleSessionConroller:getIdleSession() returns session already in thread",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "483": {
+            "name": "Websocket Key Mismatch",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientAcceptKey.MatchesRfc6455Example",
+                    "WebsocketClientIoTest.HandshakeRejectsInvalidAccept"
+                ]
+            }
+        },
+        "484": {
+            "name": "Connection Close Reason SHUTDOWN",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自己的连接关闭状态，不提供 Proxygen Connection Close Reason SHUTDOWN 枚举/API。",
+            "regression": {}
+        },
+        "485": {
+            "name": "`EchoHandler` in `proxygen/httpserver/samples/echo/EchoHandler.h` has unnecessary `body_` member",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "486": {
+            "name": "Request smuggling vulnerability in Proxygen",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.RejectsChunkWithoutCrlfAfterData",
+                    "HttpClientStreamIoTest.RawChunkedTransferEncodingIsCaseInsensitive",
+                    "HttpClientStreamIoTest.ResponseReadersAgreeOnConflictingFraming"
+                ],
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpResponseTest.ChunkedResponseDropsContentLength"
+                ],
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PlainServerRoutesSessionsMetricsAndPipelining"
+                ]
+            }
+        },
+        "487": {
+            "name": "websocket client with SSL problem: Server replied to me \"Bad Request\"",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "488": {
+            "name": "proxygen fails to build when a newer glog package is installed",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "489": {
+            "name": "Proxygen for iOS",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "490": {
+            "name": "httpserver/samples/websocket",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "491": {
+            "name": "Ingress Error and drain()",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "492": {
+            "name": "httpserver/samples/websocket",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "493": {
+            "name": "Segfault in HQ server",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "496": {
+            "name": "Build problems, segfault UT",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "498": {
+            "name": "HTTP2 Protocol Error ",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "499": {
+            "name": "Proxygen For Windows",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "502": {
+            "name": "ld: error: undefined reference due to --no-allow-shlib-undefined: vtable for fizz::openssl::OpenSSLECKeyExchange",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "503": {
+            "name": "Link fails: ld: error: undefined reference due to --no-allow-shlib-undefined: typeinfo for snappy::Source",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "504": {
+            "name": "TLS Renegotiation for Client Certificate",
+            "state": "NOT EXIST",
+            "reason": "当前 TLS 1.3 栈不支持客户端证书重协商，无需实现 Proxygen 的重协商 API。",
+            "regression": {}
+        },
+        "505": {
+            "name": "HTTP2 Protocol Handling",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_protocol.cpp": [
+                    "Http2FrameEncodeTest.EncodeGoawayFrameKeepsHttp11RequiredCode"
+                ]
+            }
+        },
+        "507": {
+            "name": "HTTP Parsing Issue",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpRequestParseTest.ParseInvalidRequestLineThrows"
+                ],
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.RawReturnsFinalResponseAfterEarlyHints"
+                ]
+            }
+        },
+        "510": {
+            "name": "getdeps.sh fails on windows when applying patch to boost",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "520": {
+            "name": "Sodium cmake error",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "522": {
+            "name": "VCPKG proxygen client site library",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "524": {
+            "name": "Proxy-Authorization",
+            "state": "NOT SUPPORT",
+            "reason": "NexusForce 未实现 Proxy-Authorization/代理认证（407）API；需要补齐代理认证后才能审查。",
+            "regression": {}
+        },
+        "527": {
+            "name": "ClientSilent",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Proxygen ClientSilent 回调/状态 API。",
+            "regression": {}
+        },
+        "528": {
+            "name": "CMake error of folly",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "533": {
+            "name": "Mac OS build issue",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "537": {
+            "name": "Error linking with folly when building Proxygen on Mac OS",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "549": {
+            "name": "invalid websocket frame",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket.cpp": [
+                    "WebSocketFrameParse.RejectsMaskedServerFrame",
+                    "WebSocketFrameParse.RejectsUnmaskedClientFrame",
+                    "WebSocketFrameParse.RejectsReservedBits"
+                ]
+            }
+        },
+        "551": {
+            "name": "Client Non-blocking",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 客户端为同步/异步请求模型，不提供 Proxygen Client Non-blocking API。",
+            "regression": {}
+        },
+        "554": {
+            "name": "HTTPSessionAcceptor::getController() should return a raw pointer, instead of std::shared_ptr",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "556": {
+            "name": "HEAD request and Content-Lenght",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_client.cpp": [
+                    "Http2ClientStandards.HeadResponseHasNoBody"
+                ],
+                "tests/integration/test_http.cpp": [
+                    "HttpServerIntegrationTest.HeadPreservesContentLengthWithoutBody"
+                ]
+            }
+        },
+        "559": {
+            "name": "Build fails: fallthrough annotation does not directly precede switch label",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "566": {
+            "name": "Build fails:  build httpclient->samble->curl fail",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "573": {
+            "name": "Build failure - undefined reference errors during linking - proxygen->cares",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "579": {
+            "name": "hq crashes immediately if IPv6 is not available",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "582": {
+            "name": "Need DestructorGuard in HQSession::handleWriteError(HQStreamTransportBase* hqStream, quic::QuicErrorCode err)?",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Proxygen HQSession DestructorGuard 内部 API。",
+            "regression": {}
+        },
+        "589": {
+            "name": "Chunked Response Issue",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpResponseTest.ChunkedResponseDropsContentLength"
+                ],
+                "tests/unit/network/http/test_http_compress.cpp": [
+                    "HttpCompressFilterTest.ChunkedResponseDropsContentLength"
+                ],
+                "tests/integration/test_http.cpp": [
+                    "HttpServerIntegrationTest.ChunkedResponseIsCompleteAndDecoded"
+                ]
+            }
+        },
+        "592": {
+            "name": "RequestHandler::onRequest not called",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "595": {
+            "name": "getdeps.sh - broken dependency",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "596": {
+            "name": "getdeps.sh - broken dependency",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "597": {
+            "name": "Reduce proxygen CMake dependencies",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "599": {
+            "name": "Building shared library has been broken after 82e2ac1 / D91009064",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "608": {
+            "name": "Proxygen Question",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "609": {
+            "name": "Certain issue with Proxygen",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "627": {
+            "name": "Raspbery pi 5 build",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "642": {
+            "name": "HTTPClient POST body helper can dereference a released unique_ptr",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 的 http_client_request::body 是值类型 string，不存在 Proxygen 的 unique_ptr/release 参数求值顺序表达式。",
+            "regression": {}
+        },
+        "649": {
+            "name": "2026.10.05.00: error: cannot initialize a parameter of type 'ares_callback'",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "651": {
+            "name": "WT: server advertises SETTINGS_WT_ENABLED but rejects :protocol webtransport-h3 (400)",
+            "state": "NOT SUPPORT",
+            "reason": "NexusForce 未实现 WebTransport（HTTP/3 扩展）API；需要补齐 WebTransport 支持后才能审查。",
+            "regression": {}
+        },
+        "677": {
+            "name": "CMake: proxygen_utils_trace does not list proxygen_utils_trace_event_types as a dependency",
+            "state": "NOT EXIST",
+            "reason": "Proxygen 特定的构建/平台/实现/API 问题，NexusForce 无对应代码路径。",
+            "regression": {}
+        },
+        "678": {
+            "name": "QPACKDecoder accepts invalid Encoded Required Insert Count = 1 (RFC 9204 §4.5.1.1)",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http3/test_qpack.cpp": [
+                    "qpack_standard.rejects_encoded_required_insert_count_one_without_inserts"
+                ]
+            }
+        }
+    },
+    "FEATURE": [
+        "3",
+        "4",
+        "9",
+        "20",
+        "32",
+        "59",
+        "63",
+        "77",
+        "89",
+        "93",
+        "127",
+        "154",
+        "156",
+        "168",
+        "169",
+        "182",
+        "193",
+        "206",
+        "209",
+        "217",
+        "290",
+        "303",
+        "319",
+        "327",
+        "371",
+        "392",
+        "409",
+        "423",
+        "424",
+        "427",
+        "446",
+        "475",
+        "482",
+        "497",
+        "508",
+        "531",
+        "534",
+        "548"
+    ],
+    "QUESTION": [
+        "141",
+        "160",
+        "166",
+        "174",
+        "186",
+        "224",
+        "234",
+        "235",
+        "237",
+        "240",
+        "242",
+        "243",
+        "244",
+        "251",
+        "283",
+        "293",
+        "295",
+        "296",
+        "299",
+        "302",
+        "313",
+        "317",
+        "318",
+        "323",
+        "324",
+        "325",
+        "330",
+        "353",
+        "354",
+        "360",
+        "393",
+        "412",
+        "415",
+        "421",
+        "511",
+        "530",
+        "571"
+    ]
+}

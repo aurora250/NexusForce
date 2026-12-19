@@ -341,11 +341,49 @@ namespace {
         return byte_vector(packet.data() + 6, packet.data() + 6 + dcid_length);
     }
 
-    vector<quic_frame> decode_payload(const byte_vector& payload) {
+    bool decode_payload(const byte_vector& payload, vector<quic_frame>& frames) {
         try {
-            return quic_decode_frames(const_byte_view(payload.data(), payload.size()));
+            frames = quic_decode_frames(const_byte_view(payload.data(), payload.size()));
+            return true;
         } catch (...) {
-            return {};
+            return false;
+        }
+    }
+
+    bool frame_allowed_in_space(const quic_packet_space space, const quic_frame_type type) noexcept {
+        if (space == quic_packet_space::application) {
+            return true;
+        }
+        switch (type) {
+            case quic_frame_type::padding:
+            case quic_frame_type::ping:
+            case quic_frame_type::ack:
+            case quic_frame_type::ack_ecn:
+            case quic_frame_type::crypto:
+            case quic_frame_type::connection_close_transport:
+            case quic_frame_type::connection_close_application:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    uint64_t transport_error_code(const quic_connection_error error) noexcept {
+        switch (error) {
+            case quic_connection_error::stream_limit:
+                return 0x04;
+            case quic_connection_error::stream_flow_control:
+            case quic_connection_error::connection_flow_control:
+                return 0x03;
+            case quic_connection_error::invalid_stream:
+            case quic_connection_error::stream_state:
+                return 0x05;
+            case quic_connection_error::final_size:
+                return 0x06;
+            case quic_connection_error::frame_error:
+                return 0x07;
+            default:
+                return 0;
         }
     }
 
@@ -426,6 +464,9 @@ struct quic_udp_transport::impl {
     optional<uint64_t> initial_largest_;
     optional<uint64_t> handshake_largest_;
     optional<uint64_t> application_largest_;
+    optional<uint64_t> initial_largest_sent_;
+    optional<uint64_t> handshake_largest_sent_;
+    optional<uint64_t> application_largest_sent_;
     quic_packet_keys initial_send;
     quic_packet_keys initial_receive;
     quic_packet_keys handshake_send;
@@ -603,6 +644,14 @@ struct quic_udp_transport::impl {
         }
         connected = false;
         send_changed_.notify_all();
+    }
+
+    void abort_connection_error_locked(const quic_connection_error error) {
+        const uint64_t code = transport_error_code(error);
+        if (code == 0) {
+            return;
+        }
+        abort_connection_locked(code, false);
     }
 
     void enter_draining_locked() {
@@ -857,6 +906,15 @@ struct quic_udp_transport::impl {
         if ((ack_eliciting && sent_records.size() >= max_sent_records.bytes()) || !send_datagram(packet)) {
             return false;
         }
+        if (space == quic_packet_space::initial) {
+            initial_largest_sent_ = initial_largest_sent_ ? max(*initial_largest_sent_, packet_number) : packet_number;
+        } else if (space == quic_packet_space::handshake) {
+            handshake_largest_sent_ =
+                    handshake_largest_sent_ ? max(*handshake_largest_sent_, packet_number) : packet_number;
+        } else {
+            application_largest_sent_ =
+                    application_largest_sent_ ? max(*application_largest_sent_, packet_number) : packet_number;
+        }
         ++packet_number_for(space);
         if (!client && !path_validated_) {
             pre_validation_sent_ += packet.size();
@@ -1049,6 +1107,13 @@ struct quic_udp_transport::impl {
     }
 
     void process_ack_locked(const quic_packet_space space, const quic_frame& frame, const milliseconds now) {
+        const optional<uint64_t>& largest_sent = space == quic_packet_space::initial     ? initial_largest_sent_
+                                                 : space == quic_packet_space::handshake ? handshake_largest_sent_
+                                                                                         : application_largest_sent_;
+        if (!largest_sent || frame.largest_acknowledged > *largest_sent) {
+            abort_connection_locked(0x0a, false);
+            return;
+        }
         const vector<quic_ack_range>& ranges = frame.ack_ranges;
         uint64_t acked_bytes = 0;
         loss_for(space).on_ack(ranges, now, ack_delay_of(frame), acked_bytes);
@@ -1255,18 +1320,49 @@ struct quic_udp_transport::impl {
         }
     }
 
+    static bool tls_message_complete(const byte_vector& data) noexcept {
+        if (data.size() < 4) {
+            return false;
+        }
+        size_t offset = 0;
+        while (offset < data.size()) {
+            if (offset + 4 > data.size()) {
+                return false;
+            }
+            const size_t length = (static_cast<size_t>(data[offset + 1]) << 16) |
+                                  (static_cast<size_t>(data[offset + 2]) << 8) | data[offset + 3];
+            if (offset + 4 + length > data.size()) {
+                return false;
+            }
+            offset += 4 + length;
+        }
+        return true;
+    }
+
     bool parse_peer_parameters(const byte_vector& message, const bool from_client_hello) {
         byte_vector encoded;
         const bool found = from_client_hello ? extract_client_hello_transport_parameters(message, encoded)
                                              : extract_server_flight_transport_parameters(message, encoded);
         if (!found) {
+            lock<mutex> guard(send_mutex);
+            abort_connection_locked(0x128, false);
             return false;
         }
         try {
             peer_parameters = quic_decode_transport_parameters(encoded.view());
-            if (peer_parameters.initial_source_connection_id != dcid ||
-                (!from_client_hello && (peer_parameters.original_destination_connection_id != original_dcid_ ||
-                                        peer_parameters.retry_source_connection_id != retry_scid_))) {
+            bool valid = peer_parameters.initial_source_connection_id == dcid;
+            if (from_client_hello) {
+                valid = valid && peer_parameters.original_destination_connection_id.empty() &&
+                        !peer_parameters.has_preferred_address && peer_parameters.retry_source_connection_id.empty() &&
+                        peer_parameters.stateless_reset_token.empty();
+            } else {
+                valid = valid && peer_parameters.original_destination_connection_id == original_dcid_ &&
+                        peer_parameters.retry_source_connection_id == retry_scid_;
+            }
+            if (!valid) {
+                peer_parameters_received = false;
+                lock<mutex> guard(send_mutex);
+                abort_connection_locked(0x08, false);
                 return false;
             }
             peer_parameters_received = true;
@@ -1274,6 +1370,8 @@ struct quic_udp_transport::impl {
             return true;
         } catch (...) {
             peer_parameters_received = false;
+            lock<mutex> guard(send_mutex);
+            abort_connection_locked(0x08, false);
             return false;
         }
     }
@@ -1314,13 +1412,22 @@ struct quic_udp_transport::impl {
         } else if (space == quic_packet_space::handshake) {
             buffer = &crypto_handshake_rx;
         }
+        if (space == quic_packet_space::application) {
+            if (!frame.data.empty() && frame.data[0] == 24) {
+                abort_connection_locked(0x128, false);
+            }
+            return;
+        }
         if (!handshake_complete_ && buffer != nullptr && !buffer->add(frame.offset.bytes(), frame.data)) {
-            connected = false;
-            stop = true;
+            abort_connection_locked(0x0d, false);
         }
     }
 
     void handle_max_streams(const quic_frame& frame, const bool bidirectional) {
+        if (frame.maximum_streams > quic_max_stream_count) {
+            abort_connection_locked(0x07, false);
+            return;
+        }
         if (bidirectional) {
             send_max_streams_bidi = max(send_max_streams_bidi, byte_size{frame.maximum_streams});
         } else {
@@ -1344,10 +1451,21 @@ struct quic_udp_transport::impl {
         sent_since_receive_ = false;
         bool ack_eliciting = false;
         for (const quic_frame& frame: frames) {
+            if (frame.type == quic_frame_type::unknown) {
+                abort_connection_locked(0x07, false);
+                return {};
+            }
+            if (!frame_allowed_in_space(space, frame.type)) {
+                abort_connection_locked(0x0a, false);
+                return {};
+            }
             switch (frame.type) {
                 case quic_frame_type::ack:
                 case quic_frame_type::ack_ecn:
                     process_ack_locked(space, frame, now);
+                    if (stop || closing_deadline_) {
+                        return {};
+                    }
                     break;
                 case quic_frame_type::padding:
                     break;
@@ -1365,27 +1483,32 @@ struct quic_udp_transport::impl {
                     if (space != quic_packet_space::application) {
                         break;
                     }
-                    quic_connection_error error = quic_connection_error::none;
-                    if (connection->receive_stream(frame, error)) {
-                        auto* stream = connection->find_stream(frame.stream_id);
-                        if (stream->discard_receive_) {
-                            release_discarded_credit_locked(*stream);
-                            break;
-                        }
-                        quic_connection_error limit_error = quic_connection_error::none;
-                        static_cast<void>(connection->receive_max_stream_data(
-                                frame.stream_id, byte_size{stream_send_limit(frame.stream_id)}, limit_error));
-                        byte_vector output;
-                        bool fin = false;
-                        if (connection->read_stream(frame.stream_id, output, fin, error)) {
-                            stream_delivery delivery;
-                            delivery.stream_id = frame.stream_id;
-                            delivery.unidirectional = (frame.stream_id & 0x02U) != 0;
-                            delivery.data = move(output);
-                            delivery.fin = fin;
-                            if (!delivery.data.empty() || delivery.fin) {
-                                deliveries.push_back(move(delivery));
-                            }
+                    auto error = quic_connection_error::none;
+                    if (!connection->receive_stream(frame, error)) {
+                        abort_connection_error_locked(error);
+                        return {};
+                    }
+                    auto* stream = connection->find_stream(frame.stream_id);
+                    if (stream->discard_receive_) {
+                        release_discarded_credit_locked(*stream);
+                        break;
+                    }
+                    auto limit_error = quic_connection_error::none;
+                    if (!connection->receive_max_stream_data(
+                                frame.stream_id, byte_size{stream_send_limit(frame.stream_id)}, limit_error)) {
+                        abort_connection_error_locked(limit_error);
+                        return {};
+                    }
+                    byte_vector output;
+                    bool fin = false;
+                    if (connection->read_stream(frame.stream_id, output, fin, error)) {
+                        stream_delivery delivery;
+                        delivery.stream_id = frame.stream_id;
+                        delivery.unidirectional = (frame.stream_id & 0x02U) != 0;
+                        delivery.data = move(output);
+                        delivery.fin = fin;
+                        if (!delivery.data.empty() || delivery.fin) {
+                            deliveries.push_back(move(delivery));
                         }
                     }
                     break;
@@ -1394,21 +1517,23 @@ struct quic_udp_transport::impl {
                     if (space != quic_packet_space::application) {
                         break;
                     }
-                    quic_connection_error error = quic_connection_error::none;
+                    auto error = quic_connection_error::none;
                     const auto* previous = connection->find_stream(frame.stream_id);
                     const bool ended = previous != nullptr && previous->fin_received;
-                    if (connection->receive_reset_stream(frame, error)) {
-                        auto* stream = connection->find_stream(frame.stream_id);
-                        if (!ended) {
-                            if (!stream->discard_receive_) {
-                                stream_delivery report;
-                                report.stream_id = frame.stream_id;
-                                report.error_ = frame.application_error_code;
-                                deliveries.push_back(move(report));
-                            }
-                            stream->discard_receive_ = true;
-                            release_discarded_credit_locked(*stream);
+                    if (!connection->receive_reset_stream(frame, error)) {
+                        abort_connection_error_locked(error);
+                        return {};
+                    }
+                    auto* stream = connection->find_stream(frame.stream_id);
+                    if (!ended) {
+                        if (!stream->discard_receive_) {
+                            stream_delivery report;
+                            report.stream_id = frame.stream_id;
+                            report.error_ = frame.application_error_code;
+                            deliveries.push_back(move(report));
                         }
+                        stream->discard_receive_ = true;
+                        release_discarded_credit_locked(*stream);
                     }
                     break;
                 }
@@ -1417,8 +1542,11 @@ struct quic_udp_transport::impl {
                         break;
                     }
                     auto* stream = connection->find_stream(frame.stream_id);
-                    if (stream != nullptr && !stream->fin_sent &&
-                        (stream->bidirectional || stream->locally_initiated)) {
+                    if (stream == nullptr || (!stream->bidirectional && !stream->locally_initiated)) {
+                        abort_connection_locked(0x05, false);
+                        return {};
+                    }
+                    if (!stream->fin_sent && (stream->bidirectional || stream->locally_initiated)) {
                         vector<quic_frame> reset;
                         abort_stream_send_locked(*stream, frame.application_error_code, reset);
                         send_control_locked(reset);
@@ -1434,10 +1562,18 @@ struct quic_udp_transport::impl {
                     static_cast<void>(connection->receive_max_data(byte_size{frame.maximum_data}));
                     break;
                 case quic_frame_type::max_stream_data: {
+                    const auto* stream = connection->find_stream(frame.stream_id);
+                    if (stream == nullptr || (!stream->bidirectional && !stream->locally_initiated)) {
+                        abort_connection_locked(0x05, false);
+                        return {};
+                    }
                     const uint64_t limit = max(stream_send_limit(frame.stream_id), frame.maximum_stream_data);
+                    auto error = quic_connection_error::none;
+                    if (!connection->receive_max_stream_data(frame.stream_id, byte_size{limit}, error)) {
+                        abort_connection_error_locked(error);
+                        return {};
+                    }
                     stream_send_limits[frame.stream_id] = limit;
-                    quic_connection_error error = quic_connection_error::none;
-                    static_cast<void>(connection->receive_max_stream_data(frame.stream_id, byte_size{limit}, error));
                     break;
                 }
                 case quic_frame_type::max_streams_bidi:
@@ -1449,6 +1585,28 @@ struct quic_udp_transport::impl {
                 case quic_frame_type::handshake_done:
                     if (client && space == quic_packet_space::application) {
                         handshake_confirmed_ = true;
+                    } else {
+                        abort_connection_locked(0x0a, false);
+                        return {};
+                    }
+                    break;
+                case quic_frame_type::new_token:
+                    if (!client) {
+                        abort_connection_locked(0x0a, false);
+                        return {};
+                    }
+                    break;
+                case quic_frame_type::streams_blocked_bidi:
+                case quic_frame_type::streams_blocked_uni:
+                    if (frame.streams_limit > quic_max_stream_count) {
+                        abort_connection_locked(0x04, false);
+                        return {};
+                    }
+                    break;
+                case quic_frame_type::retire_connection_id:
+                    if (frame.sequence_number > 0) {
+                        abort_connection_locked(0x0a, false);
+                        return {};
                     }
                     break;
                 case quic_frame_type::crypto:
@@ -1571,7 +1729,8 @@ struct quic_udp_transport::impl {
     }
 
     bool decrypt_packet(const byte_vector& packet, const ip_address* from, quic_packet_space& space,
-                        uint64_t& packet_number, byte_vector& payload) {
+                        uint64_t& packet_number, byte_vector& payload, bool& reserved_bits_invalid) {
+        reserved_bits_invalid = false;
         if (packet.empty()) {
             return false;
         }
@@ -1615,7 +1774,7 @@ struct quic_udp_transport::impl {
         const auto open = [&](const quic_packet_keys& candidate) {
             return quic_unprotect_packet(candidate, const_byte_view(packet.data(), packet.size()), long_header,
                                          long_type, parsed_dcid, parsed_scid, packet_number, payload, largest,
-                                         &consumed, scid.size(), &phase);
+                                         &consumed, scid.size(), &phase, &reserved_bits_invalid);
         };
         bool opened = open(*keys);
         bool advance_receive = false;
@@ -1688,13 +1847,28 @@ struct quic_udp_transport::impl {
 
     void handle_incoming(const byte_vector& packet, const ip_address* from = nullptr) {
         try {
-            quic_packet_space space = quic_packet_space::application;
+            auto space = quic_packet_space::application;
             uint64_t packet_number = 0;
             byte_vector payload;
-            if (!decrypt_packet(packet, from, space, packet_number, payload)) {
+            bool reserved_bits_invalid = false;
+            if (!decrypt_packet(packet, from, space, packet_number, payload, reserved_bits_invalid)) {
+                if (reserved_bits_invalid) {
+                    lock<mutex> guard(send_mutex);
+                    abort_connection_locked(0x0a, false);
+                }
                 return;
             }
-            const auto frames = decode_payload(payload);
+            vector<quic_frame> frames;
+            if (!decode_payload(payload, frames)) {
+                lock<mutex> guard(send_mutex);
+                abort_connection_locked(0x07, false);
+                return;
+            }
+            if (frames.empty()) {
+                lock<mutex> guard(send_mutex);
+                abort_connection_locked(0x0a, false);
+                return;
+            }
             deliver(process_frames(space, packet_number, frames));
             // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
@@ -2098,34 +2272,47 @@ shared_ptr<quic_udp_transport> quic_udp_server::accept(milliseconds timeout) {
             const byte_vector& hello = state.crypto_initial_rx.contiguous();
             byte_vector server_hello;
             byte_vector flight;
-            if (state.tls_server->accept_client_hello(
-                        string_view(reinterpret_cast<const char*>(hello.data()), hello.size()), server_hello, flight)) {
-                if (!state.parse_peer_parameters(hello, true)) {
+            if (state.tls_message_complete(hello)) {
+                if (state.tls_server->accept_client_hello(
+                            string_view(reinterpret_cast<const char*>(hello.data()), hello.size()), server_hello,
+                            flight)) {
+                    if (!state.parse_peer_parameters(hello, true)) {
+                        return {};
+                    }
+                    state.handshake_send = state.tls_server->server_handshake_keys();
+                    state.handshake_receive = state.tls_server->client_handshake_keys();
+                    if (!state.send_crypto(false, server_hello) || !state.send_crypto(true, flight)) {
+                        return {};
+                    }
+                    hello_sent = true;
+                } else {
+                    lock<mutex> guard(state.send_mutex);
+                    state.abort_connection_locked(0x128, false);
                     return {};
                 }
-                state.handshake_send = state.tls_server->server_handshake_keys();
-                state.handshake_receive = state.tls_server->client_handshake_keys();
-                if (!state.send_crypto(false, server_hello) || !state.send_crypto(true, flight)) {
-                    return {};
-                }
-                hello_sent = true;
             }
         }
         if (hello_sent && !state.crypto_handshake_rx.contiguous().empty()) {
             const byte_vector& flight = state.crypto_handshake_rx.contiguous();
-            if (state.tls_server->accept_client_finished(
-                        string_view(reinterpret_cast<const char*>(flight.data()), flight.size()))) {
-                state.install_application_secrets(state.tls_server->key_schedule());
-                state.connected = true;
-                quic_frame confirmed;
-                confirmed.type = quic_frame_type::handshake_done;
-                const vector<quic_frame> frames{confirmed};
-                if (!state.send_packet_locked(quic_packet_space::application, quic_encode_frame(confirmed), true,
-                                              frames)) {
+            if (state.tls_message_complete(flight)) {
+                if (state.tls_server->accept_client_finished(
+                            string_view(reinterpret_cast<const char*>(flight.data()), flight.size()))) {
+                    state.install_application_secrets(state.tls_server->key_schedule());
+                    state.connected = true;
+                    quic_frame confirmed;
+                    confirmed.type = quic_frame_type::handshake_done;
+                    const vector<quic_frame> frames{confirmed};
+                    if (!state.send_packet_locked(quic_packet_space::application, quic_encode_frame(confirmed), true,
+                                                  frames)) {
+                        return {};
+                    }
+                    complete = true;
+                    break;
+                } else {
+                    lock<mutex> guard(state.send_mutex);
+                    state.abort_connection_locked(0x128, false);
                     return {};
                 }
-                complete = true;
-                break;
             }
         }
         byte_vector packet;

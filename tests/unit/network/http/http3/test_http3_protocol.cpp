@@ -132,6 +132,14 @@ TEST(Http3SettingsTest, InvalidBooleanSettingIsRejected) {
     EXPECT_EQ(error, http3_error::settings_error);
 }
 
+TEST(Http3SettingsTest, TruncatedSettingValueIsFrameError) {
+    const char payload[] = {0x01};
+    http3_settings settings;
+    http3_error error = http3_error::no_error;
+    EXPECT_FALSE(http3_frame_codec::decode_settings(string_view(payload, sizeof(payload)), settings, error));
+    EXPECT_EQ(error, http3_error::frame_error);
+}
+
 TEST(Http3SettingsTest, ReservedSettingsAreRejected) {
     for (const char id: {0x00, 0x02, 0x03, 0x04, 0x05}) {
         const char payload[] = {id, 0};
@@ -179,6 +187,18 @@ TEST(Http3MessageTest, MissingMethodIsRejected) {
     http3_message_codec codec;
     qpack_encoder encoder(0_B, 0);
     const auto section = encoder.encode({{":scheme", "https"}, {":path", "/"}, {":authority", "a"}}, 0);
+    http3_request_head head;
+    http3_error error = http3_error::no_error;
+    EXPECT_FALSE(codec.decode_request_head(
+            0, string_view(reinterpret_cast<const char*>(section.field_section.data()), section.field_section.size()),
+            head, error));
+    EXPECT_EQ(error, http3_error::message_error);
+}
+
+TEST(Http3MessageTest, MissingAuthorityIsRejected) {
+    http3_message_codec codec;
+    qpack_encoder encoder(0_B, 0);
+    const auto section = encoder.encode({{":method", "GET"}, {":scheme", "https"}, {":path", "/"}}, 0);
     http3_request_head head;
     http3_error error = http3_error::no_error;
     EXPECT_FALSE(codec.decode_request_head(
@@ -441,6 +461,27 @@ TEST(Http3PeerControlTest, CriticalStreamsRejectDuplicatesFinAndReset) {
         EXPECT_FALSE(reset.reset_stream(3, error));
         EXPECT_EQ(error, http3_error::closed_critical_stream);
     }
+}
+
+TEST(Http3PeerControlTest, OverlongControlFrameIsExcessiveLoad) {
+    neforce::http::inner::http3_peer_control peer(false);
+    http3_error error = http3_error::no_error;
+    const byte_t control_type = 0;
+    ASSERT_TRUE(peer.feed(3, &control_type, 1, false, error));
+    const byte_vector overlong{0x07, 0xc0, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00};
+    EXPECT_FALSE(peer.feed(3, overlong.data(), overlong.size(), false, error));
+    EXPECT_EQ(error, http3_error::excessive_load);
+}
+
+TEST(Http3PeerControlTest, EncoderStreamClosedInsideInstructionIsClosedCriticalStream) {
+    neforce::http::inner::http3_peer_control peer(false);
+    http3_error error = http3_error::no_error;
+    const byte_t encoder_type = 2;
+    ASSERT_TRUE(peer.feed(3, &encoder_type, 1, false, error));
+    const byte_t prefix = 0x3f;
+    ASSERT_TRUE(peer.feed(3, &prefix, 1, false, error));
+    EXPECT_FALSE(peer.feed(3, nullptr, 0, true, error));
+    EXPECT_EQ(error, http3_error::closed_critical_stream);
 }
 
 TEST(Http3PeerControlTest, StaticQpackAcceptsZeroCapacityAndCancellation) {

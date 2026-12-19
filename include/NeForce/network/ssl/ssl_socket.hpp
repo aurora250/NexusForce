@@ -114,11 +114,12 @@ public:
      * @brief 初始化客户端端 SSL
      * @param ctx 已加载 CA 证书的 SSL 上下文
      * @param hostname 服务器主机名
-     * @param session SSL 会话
+     * @param session 可复用会话
      * @throws ssl_exception SSL 握手失败时抛出
      * @throws value_exception socket 未打开时抛出
      */
-    void init_client_ssl(const ssl_context& ctx, const string& hostname = "", void* session = nullptr);
+    void init_client_ssl(const ssl_context& ctx, const string& hostname = "",
+                         shared_ptr<tls_session> session = nullptr);
 
     /**
      * @brief 在指定时限内完成客户端 TLS 握手。
@@ -129,8 +130,8 @@ public:
      * @param sni_override 可选 SNI 覆盖，不改变证书校验身份
      * @throws ssl_exception 握手失败或超时，连接将被关闭
      */
-    void init_client_ssl(const ssl_context& ctx, const string& hostname, void* session, milliseconds timeout,
-                         const string& sni_override = {});
+    void init_client_ssl(const ssl_context& ctx, const string& hostname, shared_ptr<tls_session> session,
+                         milliseconds timeout, const string& sni_override = {});
 
     /**
      * @brief 准备服务器端 SSL
@@ -197,10 +198,28 @@ public:
     NEFORCE_NODISCARD string peer_certificate_info() const;
 
     /**
+     * @brief 获取当前 TLS 连接收到的 OCSP stapling 响应
+     * @return 按证书链索引排列的 OCSP 响应，未握手、未收到或 DTLS 返回空
+     */
+    NEFORCE_NODISCARD vector<ocsp_response> peer_ocsp_responses() const;
+
+    /**
      * @brief 获取 ALPN 协商的协议名称
      * @return 协议名称字符串
      */
     NEFORCE_NODISCARD string get_alpn_negotiated() const;
+
+    /**
+     * @brief 导出当前 TLS 会话的密钥材料
+     * @param label 导出标签
+     * @param context 上下文数据
+     * @param length 导出长度，不能超过当前套件哈希长度乘以 255
+     * @return 导出的密钥材料
+     * @throws value_exception 标签、上下文或长度非法时抛出
+     * @throws ssl_exception SSL 未初始化、握手未完成、DTLS 不支持或导出状态不可用时抛出
+     */
+    NEFORCE_NODISCARD byte_vector export_keying_material(string_view label, const_byte_view context,
+                                                         size_t length) const;
 
     /**
      * @brief 发送加密数据

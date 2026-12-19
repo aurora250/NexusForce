@@ -936,3 +936,179 @@ TEST(SmtpMimeTest, AttachmentFromFileExtensionsAndConversions) {
         EXPECT_FALSE(converted.raw_content.empty());
     }
 }
+
+TEST(SmtpMimeTest, HeaderNamesAreCaseInsensitive) {
+    smtp_mime_message message = make_basic_message();
+    message.text_body = "body";
+    message.headers["X-Custom"] = "alpha";
+    message.headers["x-custom"] = "beta";
+    EXPECT_EQ(message.headers.size(), static_cast<size_t>(1));
+    const auto updated = message.headers.find("X-CUSTOM");
+    ASSERT_NE(updated, message.headers.end());
+    EXPECT_EQ(updated->second, "beta");
+
+    const string raw = message.format();
+    const smtp_mime_message parsed = smtp_mime_message::parse(raw.view());
+    const auto found = parsed.headers.find("x-custom");
+    ASSERT_NE(found, parsed.headers.end());
+    EXPECT_EQ(found->second, "beta");
+    const auto upper = parsed.headers.find("X-CuStOm");
+    ASSERT_NE(upper, parsed.headers.end());
+    EXPECT_EQ(upper->second, "beta");
+    EXPECT_EQ(parsed.headers.count("x-custom"), static_cast<size_t>(1));
+
+    const smtp_mime_message lower = smtp_mime_message::parse("x-custom: gamma\r\n\r\nbody");
+    const auto lower_found = lower.headers.find("X-Custom");
+    ASSERT_NE(lower_found, lower.headers.end());
+    EXPECT_EQ(lower_found->second, "gamma");
+}
+
+TEST(SmtpMimeTest, MailGroupFormatAndParse) {
+    smtp_mime_message message;
+    message.from = {"Sender", "sender@example.com"};
+    message.subject = "groups";
+    message.text_body = "group body";
+
+    smtp_mail_group team;
+    team.name = "Team";
+    team.members.push_back({"Alice", "alice@example.com"});
+    team.members.push_back({"", "bob@example.com"});
+    message.to_groups.push_back(team);
+
+    smtp_mail_group watchers;
+    watchers.name = "Watchers";
+    watchers.members.push_back({"", "carol@example.com"});
+    message.cc_groups.push_back(watchers);
+
+    smtp_mail_group hidden;
+    hidden.name = "Hidden";
+    hidden.members.push_back({"", "hidden@example.com"});
+    message.bcc_groups.push_back(hidden);
+
+    const string raw = message.format();
+    EXPECT_NE(raw.find("To: Team: Alice <alice@example.com>, bob@example.com;\r\n"), string::npos);
+    EXPECT_NE(raw.find("Cc: Watchers: carol@example.com;\r\n"), string::npos);
+    EXPECT_EQ(raw.find("Hidden"), string::npos);
+    EXPECT_EQ(raw.find("hidden@example.com"), string::npos);
+
+    const smtp_mime_message parsed = smtp_mime_message::parse(raw.view());
+    ASSERT_EQ(parsed.to_groups.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.to_groups[0].name, "Team");
+    ASSERT_EQ(parsed.to_groups[0].members.size(), static_cast<size_t>(2));
+    EXPECT_EQ(parsed.to_groups[0].members[0].name, "Alice");
+    EXPECT_EQ(parsed.to_groups[0].members[0].address, "alice@example.com");
+    EXPECT_EQ(parsed.to_groups[0].members[1].address, "bob@example.com");
+    ASSERT_EQ(parsed.cc_groups.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.cc_groups[0].name, "Watchers");
+    ASSERT_EQ(parsed.cc_groups[0].members.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.cc_groups[0].members[0].address, "carol@example.com");
+    EXPECT_TRUE(parsed.bcc_groups.empty());
+
+    const smtp_message envelope = message.to_smtp_message();
+    ASSERT_EQ(envelope.to.size(), static_cast<size_t>(2));
+    EXPECT_EQ(envelope.to[0], "alice@example.com");
+    EXPECT_EQ(envelope.to[1], "bob@example.com");
+    ASSERT_EQ(envelope.cc.size(), static_cast<size_t>(1));
+    EXPECT_EQ(envelope.cc[0], "carol@example.com");
+    ASSERT_EQ(envelope.bcc.size(), static_cast<size_t>(1));
+    EXPECT_EQ(envelope.bcc[0], "hidden@example.com");
+    EXPECT_NE(envelope.raw_content.find("To: Team: Alice <alice@example.com>, bob@example.com;\r\n"), string::npos);
+}
+
+TEST(SmtpMimeTest, MailGroupParseEdgeCases) {
+    const string raw = "From: sender@example.com\r\n"
+                       "To: Team: Alice <alice@example.com>, bob@example.com;, carol@example.com\r\n"
+                       "Cc: undisclosed-recipients:;\r\n"
+                       "Subject: groups\r\n"
+                       "\r\n"
+                       "body";
+    const smtp_mime_message parsed = smtp_mime_message::parse(raw.view());
+    ASSERT_EQ(parsed.to.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.to[0].address, "carol@example.com");
+    ASSERT_EQ(parsed.to_groups.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.to_groups[0].name, "Team");
+    ASSERT_EQ(parsed.to_groups[0].members.size(), static_cast<size_t>(2));
+    ASSERT_EQ(parsed.cc_groups.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.cc_groups[0].name, "undisclosed-recipients");
+    EXPECT_TRUE(parsed.cc_groups[0].members.empty());
+
+    smtp_mime_message message;
+    message.from.address = "sender@example.com";
+    smtp_mail_group group;
+    group.name = "研发, 一组";
+    group.members.push_back({"", "dev@example.com"});
+    message.to_groups.push_back(group);
+    message.text_body = "body";
+    const string formatted = message.format();
+    const smtp_mime_message reparsed = smtp_mime_message::parse(formatted.view());
+    ASSERT_EQ(reparsed.to_groups.size(), static_cast<size_t>(1));
+    EXPECT_EQ(reparsed.to_groups[0].name, "研发, 一组");
+    ASSERT_EQ(reparsed.to_groups[0].members.size(), static_cast<size_t>(1));
+    EXPECT_EQ(reparsed.to_groups[0].members[0].address, "dev@example.com");
+
+    smtp_mime_message quoted;
+    quoted.from.address = "sender@example.com";
+    smtp_mail_group quoted_group;
+    quoted_group.name = "Team, A";
+    quoted_group.members.push_back({"", "dev@example.com"});
+    quoted.to_groups.push_back(quoted_group);
+    quoted.text_body = "body";
+    const string quoted_raw = quoted.format();
+    EXPECT_NE(quoted_raw.find("\"Team, A\": dev@example.com;"), string::npos);
+    const smtp_mime_message quoted_parsed = smtp_mime_message::parse(quoted_raw.view());
+    ASSERT_EQ(quoted_parsed.to_groups.size(), static_cast<size_t>(1));
+    EXPECT_EQ(quoted_parsed.to_groups[0].name, "Team, A");
+
+    EXPECT_THROW((void) smtp_mime_message::parse("To: Team: a@example.com\r\n\r\nbody"), smtp_mime_exception);
+    EXPECT_THROW((void) smtp_mime_message::parse("To: : a@example.com;\r\n\r\nbody"), smtp_mime_exception);
+    EXPECT_THROW((void) smtp_mime_message::parse("To: Outer: Inner: a@example.com;;\r\n\r\nbody"), smtp_mime_exception);
+}
+
+TEST(SmtpMimeTest, MailGroupValidationRejectsInjection) {
+    const auto make_message = []() {
+        smtp_mime_message message;
+        message.from.address = "sender@example.com";
+        message.text_body = "body";
+        return message;
+    };
+    {
+        smtp_mime_message message = make_message();
+        smtp_mail_group group;
+        group.name = "bad\r\nBcc: evil@example.com";
+        group.members.push_back({"", "dev@example.com"});
+        message.to_groups.push_back(group);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_message();
+        smtp_mail_group group;
+        group.name = "Team";
+        group.members.push_back({"", "bad\r\nBcc: evil@example.com"});
+        message.to_groups.push_back(group);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_message();
+        smtp_mail_group group;
+        group.members.push_back({"", "dev@example.com"});
+        message.to_groups.push_back(group);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+    {
+        smtp_mime_message message = make_message();
+        smtp_mail_group group;
+        group.name = "Team";
+        group.members.push_back({"name", ""});
+        message.to_groups.push_back(group);
+        EXPECT_THROW((void) message.format(), smtp_mime_exception);
+    }
+}
+
+TEST(SmtpMimeTest, EncodedWordSeparatorsInAddress) {
+    const smtp_mime_message parsed =
+            smtp_mime_message::parse("To: =?UTF-8?Q?Team:_Sales,_APAC?= <team@example.com>\r\n\r\nbody");
+    ASSERT_EQ(parsed.to.size(), static_cast<size_t>(1));
+    EXPECT_EQ(parsed.to[0].name, "Team: Sales, APAC");
+    EXPECT_EQ(parsed.to[0].address, "team@example.com");
+    EXPECT_TRUE(parsed.to_groups.empty());
+}

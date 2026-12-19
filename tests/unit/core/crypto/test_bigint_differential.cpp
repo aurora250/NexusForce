@@ -1,4 +1,5 @@
 #include <NeForce/core/crypto/bigint.hpp>
+#include <NeForce/core/utility/hexadecimal.hpp>
 #include <helper/vec_crypto_util.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -243,4 +244,143 @@ TEST(BigintDifferentialTest, ModulusOneIsZero) {
         EXPECT_EQ(value.mod_exp(bigint(0), bigint(1)).compare(bigint(0)), 0);
         EXPECT_THROW(static_cast<void>(value.mod_exp(bigint(0), bigint(0))), value_exception);
     }
+}
+
+TEST(BigintDifferentialTest, EncodingWidthInvariance) {
+    uint64_t state = 0xD1B54A32D192ED03ULL;
+    const size_t lengths[] = {size_t(1),  size_t(2),  size_t(8),   size_t(16),
+                              size_t(32), size_t(64), size_t(128), size_t(256)};
+    const size_t prefixes[] = {size_t(0), size_t(1), size_t(17)};
+    const bigint modulus(1000000007);
+    const bigint even_modulus(1000000006);
+    const bigint exponent(65537);
+    const bigint addend(0x123456789ULL);
+    const bigint factor(0x10001);
+    for (const size_t length: lengths) {
+        byte_vector data(length, 0);
+        for (size_t i = 0; i < length; ++i) {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            data[i] = static_cast<byte_t>(state & 0xFFU);
+        }
+        size_t start = 0;
+        while (start + 1 < length && data[start] == 0) {
+            ++start;
+        }
+        const byte_vector minimal(data.begin() + start, data.end());
+        const bigint reference = bigint::from_bytes(minimal.view());
+        for (const size_t prefix: prefixes) {
+            byte_vector encoded(prefix, 0);
+            encoded.insert(encoded.end(), minimal.begin(), minimal.end());
+            const bigint value = bigint::from_bytes(encoded.view());
+            EXPECT_EQ(value.compare(reference), 0);
+            EXPECT_EQ(value.bit_length(), reference.bit_length());
+            EXPECT_EQ(to_hex(value.to_bytes()), to_hex(reference.to_bytes()));
+            EXPECT_EQ(value.add(addend).compare(reference.add(addend)), 0);
+            if (reference.compare(addend) >= 0) {
+                EXPECT_EQ(value.sub(addend).compare(reference.sub(addend)), 0);
+            }
+            EXPECT_EQ(value.mul(factor).compare(reference.mul(factor)), 0);
+            EXPECT_EQ(value.mod(modulus).compare(reference.mod(modulus)), 0);
+            EXPECT_EQ(value.mod_add(addend, modulus).compare(reference.mod_add(addend, modulus)), 0);
+            EXPECT_EQ(value.mod_sub(addend, modulus).compare(reference.mod_sub(addend, modulus)), 0);
+            EXPECT_EQ(value.mod_mul(factor, modulus).compare(reference.mod_mul(factor, modulus)), 0);
+            EXPECT_EQ(value.mod_mul(factor, even_modulus).compare(reference.mod_mul(factor, even_modulus)), 0);
+            EXPECT_EQ(value.mod_exp(exponent, modulus).compare(reference.mod_exp(exponent, modulus)), 0);
+            const optional<bigint> inverse = value.mod_inverse(modulus);
+            const optional<bigint> reference_inverse = reference.mod_inverse(modulus);
+            ASSERT_EQ(inverse.has_value(), reference_inverse.has_value());
+            if (inverse) {
+                EXPECT_EQ(inverse->compare(*reference_inverse), 0);
+            }
+            bigint quotient;
+            bigint remainder;
+            bigint::div_mod(value, modulus, quotient, remainder);
+            bigint reference_quotient;
+            bigint reference_remainder;
+            bigint::div_mod(reference, modulus, reference_quotient, reference_remainder);
+            EXPECT_EQ(quotient.compare(reference_quotient), 0);
+            EXPECT_EQ(remainder.compare(reference_remainder), 0);
+            EXPECT_EQ(value.shl(11).compare(reference.shl(11)), 0);
+            EXPECT_EQ(value.shr(11).compare(reference.shr(11)), 0);
+        }
+    }
+}
+
+TEST(BigintDifferentialTest, AllZeroAndFullWidthInputs) {
+    const size_t lengths[] = {size_t(0), size_t(1), size_t(8), size_t(32), size_t(256), size_t(512), size_t(2048)};
+    for (const size_t length: lengths) {
+        const byte_vector zeros(length, 0);
+        const bigint zero = bigint::from_bytes(zeros.view());
+        EXPECT_TRUE(zero.is_zero());
+        EXPECT_EQ(zero.bit_length(), 0u);
+        EXPECT_EQ(to_hex(zero.to_bytes()), "00");
+        EXPECT_EQ(zero.compare(bigint(0)), 0);
+        if (length >= 1) {
+            const byte_vector full(length, 0xFF);
+            const bigint value = bigint::from_bytes(full.view());
+            EXPECT_EQ(value.bit_length(), length * 8);
+            EXPECT_TRUE(value.is_odd());
+            EXPECT_EQ(value.bit(length * 8 - 1), length >= 1);
+            EXPECT_FALSE(value.bit(length * 8));
+            EXPECT_EQ(to_hex(value.to_bytes(length)), to_hex(full));
+            EXPECT_EQ(value.shr(length * 8).compare(bigint(0)), 0);
+        }
+    }
+    EXPECT_THROW(static_cast<void>(bigint::from_bytes(byte_vector(2049, 0).view())), value_exception);
+}
+
+TEST(BigintDifferentialTest, LargeNumberAlgebraicIdentities) {
+    uint64_t state = 0x9E3779B97F4A7C15ULL;
+    auto next_byte = [&state]() {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        return static_cast<byte_t>(state & 0xFFU);
+    };
+    byte_vector a_bytes(512, 0);
+    byte_vector b_bytes(384, 0);
+    byte_vector m_bytes(64, 0);
+    for (size_t i = 0; i < a_bytes.size(); ++i) {
+        a_bytes[i] = next_byte();
+    }
+    for (size_t i = 0; i < b_bytes.size(); ++i) {
+        b_bytes[i] = next_byte();
+    }
+    for (size_t i = 0; i < m_bytes.size(); ++i) {
+        m_bytes[i] = next_byte();
+    }
+    a_bytes[0] |= 0x80;
+    b_bytes[0] |= 0x40;
+    m_bytes[0] |= 0xC0;
+    m_bytes.back() |= 0x01;
+    const bigint a = bigint::from_bytes(a_bytes.view());
+    const bigint b = bigint::from_bytes(b_bytes.view());
+    const bigint modulus = bigint::from_bytes(m_bytes.view());
+    bigint quotient;
+    bigint remainder;
+    bigint::div_mod(a, modulus, quotient, remainder);
+    EXPECT_EQ(quotient.mul(modulus).add(remainder).compare(a), 0);
+    EXPECT_LT(remainder.compare(modulus), 0);
+    EXPECT_EQ(a.mod(modulus).compare(remainder), 0);
+    const bigint reduced_a = a.mod(modulus);
+    const bigint reduced_b = b.mod(modulus);
+    EXPECT_EQ(a.mod_mul(b, modulus).compare(reduced_a.mod_mul(reduced_b, modulus)), 0);
+    EXPECT_EQ(a.mod_add(b, modulus).compare(a.add(b).mod(modulus)), 0);
+    EXPECT_EQ(a.mod_sub(b, modulus).compare(reduced_a.add(modulus).sub(reduced_b).mod(modulus)), 0);
+    const bigint base = a.mod(modulus);
+    const bigint b2 = base.mod_mul(base, modulus);
+    const bigint b4 = b2.mod_mul(b2, modulus);
+    const bigint b8 = b4.mod_mul(b4, modulus);
+    const bigint manual = b8.mod_mul(b4, modulus).mod_mul(base, modulus);
+    EXPECT_EQ(a.mod_exp(bigint(13), modulus).compare(manual), 0);
+    const bigint prime = bigint(1).shl(521).sub(bigint(1));
+    bigint small = a.mod(prime);
+    if (small.is_zero()) {
+        small = bigint(1);
+    }
+    const optional<bigint> inverse = small.mod_inverse(prime);
+    ASSERT_TRUE(inverse.has_value());
+    EXPECT_EQ(small.mod_mul(*inverse, prime).compare(bigint(1)), 0);
 }

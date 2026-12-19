@@ -873,18 +873,27 @@ def gen_dtls_record():
 
 
 class ReplayWindow:
-    """Reference model of the RFC 6347 4.1.2.6 sliding window."""
+    """Reference model of the RFC 6347 4.1.2.6 sliding window (256 entries)."""
+
+    WINDOW = 256
+    MASK = (1 << 64) - 1
 
     def __init__(self):
         self.initialized = False
         self.highest = 0
         self.bitmap = 0
 
-    def is_fresh(self, sequence):
-        if not self.initialized or sequence > self.highest:
+    def _is_ahead(self, sequence):
+        if not self.initialized:
             return True
-        distance = self.highest - sequence
-        if distance >= 64:
+        difference = (sequence - self.highest) & self.MASK
+        return difference != 0 and difference < (1 << 63)
+
+    def is_fresh(self, sequence):
+        if not self.initialized or self._is_ahead(sequence):
+            return True
+        distance = (self.highest - sequence) & self.MASK
+        if distance >= self.WINDOW:
             return False
         return (self.bitmap & (1 << distance)) == 0
 
@@ -894,13 +903,13 @@ class ReplayWindow:
             self.highest = sequence
             self.bitmap = 1
             return
-        if sequence > self.highest:
-            shift = sequence - self.highest
-            self.bitmap = 1 if shift >= 64 else ((self.bitmap << shift) | 1) & 0xFFFFFFFFFFFFFFFF
+        if self._is_ahead(sequence):
+            shift = (sequence - self.highest) & self.MASK
+            self.bitmap = 1 if shift >= self.WINDOW else (((self.bitmap << shift) | 1) & ((1 << self.WINDOW) - 1))
             self.highest = sequence
             return
-        distance = self.highest - sequence
-        if distance < 64:
+        distance = (self.highest - sequence) & self.MASK
+        if distance < self.WINDOW:
             self.bitmap |= 1 << distance
 
     def accepts(self, sequence):

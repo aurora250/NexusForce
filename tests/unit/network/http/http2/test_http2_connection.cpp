@@ -428,6 +428,71 @@ TEST(Http2ConnectionStandards, SplitResponseHeadersKeepEndStreamOnHeaders) {
     EXPECT_NE(frames.back().flags & http2_flag::end_headers, http2_flag::none);
 }
 
+TEST(Http2ConnectionStandards, PriorityFrameNodeLimitRejectsNewNodes) {
+    connection_harness harness;
+    harness.conn->set_max_priority_nodes(4_B);
+    harness.start();
+    harness.feed_handshake();
+    harness.take_frames();
+
+    for (uint32_t stream_id = 1; stream_id <= 7; stream_id += 2) {
+        http2_priority priority{0, 15, false};
+        harness.feed(http2_framer::encode_priority_frame(stream_id, priority));
+    }
+    harness.take_frames();
+
+    http2_priority priority{0, 15, false};
+    harness.feed(http2_framer::encode_priority_frame(9, priority));
+    http2_error code = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    EXPECT_TRUE(find_goaway(harness.take_frames(), code, last_stream_id));
+    EXPECT_EQ(code, http2_error::enhance_your_calm);
+}
+
+TEST(Http2ConnectionStandards, PriorityDependencyCountsTowardNodeLimit) {
+    connection_harness harness;
+    harness.conn->set_max_priority_nodes(1_B);
+    harness.start();
+    harness.feed_handshake();
+    harness.take_frames();
+
+    auto headers = request_headers_2("GET", "/");
+    http2_priority priority{3, 15, false};
+    auto block = encode_headers_block(headers);
+    http2_headers_frame frame;
+    frame.stream_id = 1;
+    frame.header_block = block;
+    frame.priority = priority;
+    frame.has_priority = true;
+    frame.end_headers = true;
+    frame.end_stream = true;
+    harness.feed(http2_framer::encode_headers_frame(frame));
+    http2_error code = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    EXPECT_TRUE(find_goaway(harness.take_frames(), code, last_stream_id));
+    EXPECT_EQ(code, http2_error::enhance_your_calm);
+}
+
+TEST(Http2ConnectionStandards, RapidResetLimitRejectsExcessResets) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2("GET", "/"), true));
+    harness.take_frames();
+
+    const auto reset = make_rst_stream(1, http2_error::cancel);
+    for (int i = 0; i < 1000; ++i) {
+        harness.feed(reset);
+    }
+    harness.take_frames();
+
+    harness.feed(reset);
+    http2_error code = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    EXPECT_TRUE(find_goaway(harness.take_frames(), code, last_stream_id));
+    EXPECT_EQ(code, http2_error::enhance_your_calm);
+}
+
 TEST(Http2ConnectionStandards, HeaderBlockLimitRejectsRequest) {
     connection_harness harness;
     harness.conn->set_max_header_block_size(64_B);

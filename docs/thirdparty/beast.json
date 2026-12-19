@@ -1,0 +1,973 @@
+{
+    "BUG": {
+        "38": {
+            "name": "SSL short read not handled correctly",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有 TLS 栈，不经过 Boost.Asio ssl_stream 的 short_read 错误传播路径。",
+            "regression": {}
+        },
+        "114": {
+            "name": "Reader concept typo",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 没有 Boost.Beast 的 Reader 概念/模板检查。",
+            "regression": {}
+        },
+        "115": {
+            "name": "send small packet cause long delay on windows",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/test_socket_base.cpp": [
+                    "SocketBaseTest.SetTcpNodelayOnOpenSocket"
+                ]
+            }
+        },
+        "163": {
+            "name": "websocket close from server is not handled by client async_read",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.ReceivesCloseFrameAndEchoesStatus",
+                    "WebsocketClientIoTest.ReceiveReturnsClosedWhenPeerDropsConnection"
+                ]
+            }
+        },
+        "196": {
+            "name": "Not able to capture beast::http::response in lambda",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 的 http_request/http_response 是值类型，没有 Beast message 的转发构造模板误匹配问题。",
+            "regression": {}
+        },
+        "201": {
+            "name": "[GCC] UB Sanitizer Runtime error in async_write()",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不基于 Boost.Asio 与 lexical_cast 组合，不存在该 async_write UB 路径。",
+            "regression": {}
+        },
+        "215": {
+            "name": "Implement the Asio deallocation-before-invocation guarantee",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不使用 Boost.Asio 的 handler 分配/去分配回调用协议。",
+            "regression": {}
+        },
+        "224": {
+            "name": "Reader requirements not met",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 没有 Beast 的 Reader 概念要求。",
+            "regression": {}
+        },
+        "240": {
+            "name": "Check permessage-deflate offer when reading response",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.ConnectRejectsMalformedHandshakeResponses",
+                    "WebsocketClientIoTest.HandshakeRejectsUnrequestedExtension",
+                    "WebsocketClientIoTest.ConnectRejectsMultipleSubprotocolsAndExtensions"
+                ]
+            }
+        },
+        "241": {
+            "name": "Implement read_message_max for compressed streams",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket.cpp": [
+                    "WebSocketMessageAssembler.RejectsCompressionBomb",
+                    "WebSocketMessageAssembler.MaxMessageSizeUpdatesAndLimits"
+                ],
+                "tests/unit/network/http/websocket/test_websocket_deflate.cpp": [
+                    "WebSocketDeflateStream.EnforcesDecompressionLimit"
+                ]
+            }
+        },
+        "242": {
+            "name": "handler_ptr issues",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Boost.Beast 的 handler_ptr 类型。",
+            "regression": {}
+        },
+        "252": {
+            "name": "Cannot compile using Intel C++ Compiler",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 Intel C++ 编译问题不适用于 NexusForce 的独立实现。",
+            "regression": {}
+        },
+        "257": {
+            "name": "Parser non-deterministically fails to read body",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PlainServerRoutesSessionsMetricsAndPipelining",
+                    "HttpServerCoreTest.PlainServerEnforcesHeaderAndBodyLimits"
+                ]
+            }
+        },
+        "258": {
+            "name": "Misleading syntax allowed in HTTP fields",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast fields 的下标代理；头字段通过 set_header/headers 写入，不存在编译通过但空操作的表达式。",
+            "regression": {}
+        },
+        "261": {
+            "name": "Failed assertion in read_frame_op",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 使用自有帧状态机，不存在 Beast read_frame_op 的 wr_block_ 断言路径。",
+            "regression": {}
+        },
+        "264": {
+            "name": "rfc7230 websocket upgrade compliance",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/integration/test_http_websocket_integration.cpp": [
+                    "HttpWebSocketIntegration.ExpectContinuePrecedesUpgrade"
+                ]
+            }
+        },
+        "267": {
+            "name": "Compile fails with MS Visual C++ 2015",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 MSVC 2015 编译问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "287": {
+            "name": "Fix is_Reader for new concepts",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 没有 Beast is_Reader 概念特征。",
+            "regression": {}
+        },
+        "291": {
+            "name": "[http branch] async_read of http::request<http::string_body> has empty body",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast message_parser/http::async_read 组合接口，解析结果由 http_request::parse 返回。",
+            "regression": {}
+        },
+        "297": {
+            "name": "async_read: Transport endpoint is not connected",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 使用阻塞 socket/事件循环，不返回 Beast 的 Transport endpoint is not connected 错误状态。",
+            "regression": {}
+        },
+        "313": {
+            "name": "Client should close with 1010 if permessage-deflate offer is rejected",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 没有强制要求 permessage-deflate 的客户端选项；服务端未接受扩展时关闭压缩，不会产生 1010 关闭分支。",
+            "regression": {}
+        },
+        "359": {
+            "name": "questions about beast::websocket::close_reason",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用独立的 websocket_status/关闭 API，不提供 Beast close_reason 构造函数。",
+            "regression": {}
+        },
+        "376": {
+            "name": "Reducing/controlling dynamic memory allocations - async_read",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Boost.Asio 分配器与 composed operation 的动态分配控制接口。",
+            "regression": {}
+        },
+        "430": {
+            "name": "bug when reading chunked on \"slow\" stream",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.ChunkedStreamDeliversBodyIncrementally",
+                    "HttpClientStreamIoTest.ChunkBoundariesSplitAcrossReadsAreReassembled"
+                ],
+                "tests/integration/test_http.cpp": [
+                    "HttpServerIntegrationTest.ChunkedResponseIsCompleteAndDecoded"
+                ]
+            }
+        },
+        "431": {
+            "name": "HTTPS bad chunk when reading response",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.ChunkedStreamDeliversBodyIncrementally",
+                    "HttpClientStreamIoTest.ChunkBoundariesSplitAcrossReadsAreReassembled"
+                ],
+                "tests/integration/test_http.cpp": [
+                    "HttpServerIntegrationTest.ChunkedResponseIsCompleteAndDecoded"
+                ]
+            }
+        },
+        "436": {
+            "name": "Fix file_body::get() not setting the more flag correctly",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用 core/file 读取文件并通过 http_response::stream_body 发送；不提供 Beast file_body Body Concept，也不存在 file_body::get() 的 more 标志路径。",
+            "regression": {}
+        },
+        "437": {
+            "name": "Implicit fallthroughs",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的隐式 fallthrough 编译告警不适用于 NexusForce 的源码。",
+            "regression": {}
+        },
+        "452": {
+            "name": "`handshake_op` causes infinite loop in HTTP parser",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 没有 Beast handshake_op/basic_parser 的递归状态机路径。",
+            "regression": {}
+        },
+        "458": {
+            "name": "Fix multi_buffer move constructor with alloc",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast multi_buffer 及带分配器的移动构造函数。",
+            "regression": {}
+        },
+        "461": {
+            "name": "Integrate Beast interface target",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自己的 CMake 构建，不提供 Beast interface target。",
+            "regression": {}
+        },
+        "469": {
+            "name": "dynamic_body<flat_buffer> size limit ignored by http::async_read()",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 dynamic_body<flat_buffer> 正文类型；请求正文上限由 http_server 独立配置。",
+            "regression": {}
+        },
+        "478": {
+            "name": "sync io operations should reset error codes",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 同步 I/O 使用异常，不接收可复用的 error_code 出参。",
+            "regression": {}
+        },
+        "553": {
+            "name": "buffer overflow handling for string_body and mutable_body",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 mutable_body/string_body 的 Beast Body concept，正文使用 string/byte_vector。",
+            "regression": {}
+        },
+        "665": {
+            "name": "skip empty buffers in buffers_suffix",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast buffers_suffix 缓冲区适配器。",
+            "regression": {}
+        },
+        "775": {
+            "name": "has_lowest_layer trait",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast has_lowest_layer/下一代流包装接口。",
+            "regression": {}
+        },
+        "793": {
+            "name": "utf8 file names ",
+            "state": "NOT EXIST",
+            "reason": "core/file 负责文件 I/O，HTTP 文件响应由 static_file_filter/stream_body 完成；不存在 Beast file_body/file_mode 的 UTF-8 文件名 API 路径。",
+            "regression": {}
+        },
+        "800": {
+            "name": "Build error of boost/beast/core/file_posix.hpp on Android ",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 Android file_posix 构建问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "818": {
+            "name": "Problems with fields, does not overwrite them but adds new every update on http-session.",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpCoreStandards.SetHeaderOverwritesSameNameIgnoringCase"
+                ]
+            }
+        },
+        "907": {
+            "name": "Use iterator wrapper in detail::buffers_range",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast buffers_range 迭代器适配器。",
+            "regression": {}
+        },
+        "912": {
+            "name": "CVE: Insecure generation of mask keys for websocket clients",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.SendsMaskedTextFrame",
+                    "WebsocketClientIoTest.SendsFragmentedBinaryMessageWithMask"
+                ]
+            }
+        },
+        "923": {
+            "name": "Handle WebSocket permessage-deflate blocks with BFINAL=1",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_deflate.cpp": [
+                    "WebSocketDeflateStream.HandlesBFinalBlockWithContextTakeover"
+                ]
+            }
+        },
+        "954": {
+            "name": "WebSocket control callback invoked in the wrong context",
+            "state": "NOT EXIST",
+            "reason": "功能缺失/不支持：NexusForce 未提供 Boost.Beast 对应的该 API/类型，当前没有可比实现。",
+            "regression": {}
+        },
+        "982": {
+            "name": "file_mode::write_new fails on windows",
+            "state": "NOT EXIST",
+            "reason": "core/file 使用 file_access/file_creation/file_attri 表达打开与创建方式，不提供 Beast file_mode::write_new 枚举路径。",
+            "regression": {}
+        },
+        "992": {
+            "name": "Example http_server_async.cpp size() on moved away object?",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 示例中移动后调用 size() 的问题与 NexusForce 示例/接口无关。",
+            "regression": {}
+        },
+        "999": {
+            "name": "file_mode::write_new available only on C++17 or later",
+            "state": "NOT EXIST",
+            "reason": "core/file 不依赖 Beast file_mode 的 C++17 条件 API；该 Beast 专用枚举无需在本库实现。",
+            "regression": {}
+        },
+        "1010": {
+            "name": "Support utf8 filenames",
+            "state": "NOT EXIST",
+            "reason": "文件响应由 core/file 与 stream_body 提供，不存在 Beast file_body/file_win32 的 UTF-8 文件名 API。",
+            "regression": {}
+        },
+        "1030": {
+            "name": "Websocket client broken on big endian",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.SendsMaskedTextFrame"
+                ]
+            }
+        },
+        "1043": {
+            "name": "HTTP POST query string duplication when keep alive is true",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PlainServerRoutesSessionsMetricsAndPipelining"
+                ],
+                "tests/integration/test_http.cpp": [
+                    "HttpServerStatusIntegration.PipelinedRequestsAreAnsweredInOneConnection"
+                ]
+            }
+        },
+        "1076": {
+            "name": "Composed operations need executor_work_guard",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不使用 Boost.Asio executor_work_guard。",
+            "regression": {}
+        },
+        "1078": {
+            "name": "http-crawl example hangs",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast http-crawl 示例与对应会话池。",
+            "regression": {}
+        },
+        "1091": {
+            "name": "websocket advanced servers, incorrect handling of timeouts",
+            "state": "NOT EXIST",
+            "reason": "功能缺失/不支持：NexusForce 未提供 Boost.Beast 对应的该 API/类型，当前没有可比实现。",
+            "regression": {}
+        },
+        "1100": {
+            "name": "Reuse of `parser` with `http::async_read()` gives incorrect results",
+            "state": "NOT EXIST",
+            "reason": "功能缺失/不支持：NexusForce 未提供 Boost.Beast 对应的该 API/类型，当前没有可比实现。",
+            "regression": {}
+        },
+        "1113": {
+            "name": "http::write signatures should use non-const reference to message",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast http::write 的 const/non-const message 序列化签名。",
+            "regression": {}
+        },
+        "1160": {
+            "name": "Memory Exception unhandled by asio",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast advanced_server 示例的释放后继续 async_shutdown 路径不适用于 NexusForce 会话模型。",
+            "regression": {}
+        },
+        "1223": {
+            "name": "async_read() on body doesn't return bytes_transferred when need_buffer is set",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast async_read(buffer_body) 的 need_buffer 回调接口。",
+            "regression": {}
+        },
+        "1253": {
+            "name": "possible crash in server-flex example ",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast advanced_server_flex 示例的流所有权崩溃路径不适用于 NexusForce 的会话升级模型。",
+            "regression": {}
+        },
+        "1260": {
+            "name": "Changing file position is advised in http::file_body but no methods provided for it",
+            "state": "NOT EXIST",
+            "reason": "core/file 提供 seek/tell，文件响应通过 stream_body 按块发送；不存在 Beast file_body 的文件位置 API。",
+            "regression": {}
+        },
+        "1265": {
+            "name": "Qualify calls to avoid ADL",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 ADL 限定问题属于其模板实现细节，NexusForce 不使用对应调用结构。",
+            "regression": {}
+        },
+        "1279": {
+            "name": "Explicit instantation of websocket::stream fails",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast websocket::stream 的显式实例化接口。",
+            "regression": {}
+        },
+        "1284": {
+            "name": "Boost Beast CppCon2018 Websockets example - runaway infinite loop on socket close",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast CppCon2018 示例的读错误后无限重试问题不属于 NexusForce 示例。",
+            "regression": {}
+        },
+        "1303": {
+            "name": "Properly cancel the timer in timeout_service",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast timeout_service。",
+            "regression": {}
+        },
+        "1329": {
+            "name": "Use of invalidated allocator in flat_stream::write_op",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast flat_stream 及其写操作分配器生命周期。",
+            "regression": {}
+        },
+        "1333": {
+            "name": "ADL tidying",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 ADL 整理不适用于 NexusForce 的缓冲适配器实现。",
+            "regression": {}
+        },
+        "1349": {
+            "name": "Build errors with BOOST_ASIO_NO_EXTENSIONS defined",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不依赖 BOOST_ASIO_NO_EXTENSIONS 构建开关。",
+            "regression": {}
+        },
+        "1358": {
+            "name": "Pausation abandoning test",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不使用 Boost.Asio timeout_socket 的暂停/丢弃操作语义。",
+            "regression": {}
+        },
+        "1359": {
+            "name": "Handle operations being abandoned in timeout_socket",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不使用 Boost.Asio timeout_socket 的 saved handler 语义。",
+            "regression": {}
+        },
+        "1383": {
+            "name": "prevent unintended ADL",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 的 HTTP 类型不依赖 Boost.Beast 的 ADL 防护结构。",
+            "regression": {}
+        },
+        "1408": {
+            "name": "Session allocator should be thread-safe",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast 示例的线程安全会话分配器。",
+            "regression": {}
+        },
+        "1435": {
+            "name": "Assertion failed: cannot dereference end string_view iterator in rfc7230.ipp with MSVC std::string_view",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast rfc7230 字段解析器与 std::string_view 迭代器路径。",
+            "regression": {}
+        },
+        "1450": {
+            "name": "I/O executor work guard in echo_op example is excessive",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast composed operation 示例的 work guard 讨论不适用于 NexusForce。",
+            "regression": {}
+        },
+        "1460": {
+            "name": "Buffer overflow exception during websocket handshake",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 握手头使用动态缓冲并按上限读取，不存在 Beast 固定 1536 字节 rd_buf 的溢出路径。",
+            "regression": {}
+        },
+        "1464": {
+            "name": "fix file_win32_write_op",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 文件读写使用自有跨平台实现，不存在 Beast file_win32_write_op 路径。",
+            "regression": {}
+        },
+        "1476": {
+            "name": "Handle large HTTP requests in websocket accept",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 握手使用动态缓冲，不存在 Beast 固定大小握手缓冲限制。",
+            "regression": {}
+        },
+        "1488": {
+            "name": "gcc-8 maybe-uninitialized warning with websocket::stream and `multi_buffer`",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 gcc-8 maybe-uninitialized 警告不适用于 NexusForce 的帧组装实现。",
+            "regression": {}
+        },
+        "1581": {
+            "name": "Strange behavior using basic_dynamic_body with flat_static_buffer for request body",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 basic_dynamic_body/flat_static_buffer 正文组合。",
+            "regression": {}
+        },
+        "1582": {
+            "name": "unreachable code in asio/buffer.hpp with optimizations",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast/Asio 的 unreachable code 编译告警不适用于 NexusForce。",
+            "regression": {}
+        },
+        "1630": {
+            "name": "Diagnosing WebSocket partial_deflate_block errors",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 使用 zlib raw inflate，不提供 Beast partial_deflate_block 错误码/状态机。",
+            "regression": {}
+        },
+        "1663": {
+            "name": "checking zs.total_out against its value before calling inflate, rathe…",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 的 websocket_deflate 使用独立的 zlib 流循环，不依据 z_stream::total_out 判定输出进度。",
+            "regression": {}
+        },
+        "1673": {
+            "name": "Boost/beast failed due to error C2039 under /permissive- + VS PREVIEW Edition",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 MSVC /permissive- 编译问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "1688": {
+            "name": "Exception in basic_stream destructor",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 的流对象析构不通过 Asio socket 抛出异常。",
+            "regression": {}
+        },
+        "1734": {
+            "name": "Buffer leak in basic_parser::put",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_parser 的缓冲泄漏路径。",
+            "regression": {}
+        },
+        "1767": {
+            "name": "Tidy up error declarations",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast 错误码声明结构。",
+            "regression": {}
+        },
+        "1809": {
+            "name": "CircleCI, Azure Pipeline scripts",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 CircleCI/Azure Pipeline 脚本不属于 NexusForce 构建配置。",
+            "regression": {}
+        },
+        "1811": {
+            "name": "http_server_fast.cpp example crashes with Visual Studio 2017 Release x86 and /std:c++17",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast http_server_fast 示例的崩溃问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "1816": {
+            "name": "refactor cmake file",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 CMakeLists 重构不属于 NexusForce。",
+            "regression": {}
+        },
+        "1853": {
+            "name": "boost::beast::ostream makes the DynamicBuffer twice as big as it should",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast ostream/buffer 适配器。",
+            "regression": {}
+        },
+        "1854": {
+            "name": "beast functions called on user defined types should be namespace qualified to prevent ADL",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的用户类型 ADL 问题不适用于 NexusForce 的 HTTP API。",
+            "regression": {}
+        },
+        "1897": {
+            "name": "Inapropriate error::body_limit, parsing chunked and multipart reponses",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_parser 的 need_more/body_limit 回调组合，正文上限在 http_server 中独立检查。",
+            "regression": {}
+        },
+        "1907": {
+            "name": "Latest Asio breaks build",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 对 OpenSSL/Asio 版本的要求不适用于 NexusForce 的 TLS 栈。",
+            "regression": {}
+        },
+        "1916": {
+            "name": "Use BOOST_ASIO_COMPLETION_TOKEN_FOR",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不使用 BOOST_ASIO_COMPLETION_TOKEN_FOR。",
+            "regression": {}
+        },
+        "1917": {
+            "name": "why basic_stream not using default move ctor?",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_stream 的移动构造实现。",
+            "regression": {}
+        },
+        "1924": {
+            "name": "std::is_pod is deprecated in C++20",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 is_pod/span_body 编译问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "1925": {
+            "name": "Build error on msvc 14.25.28610 with /std:c++latest",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast 的 MSVC /std:c++latest 编译问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "1942": {
+            "name": "Fix http async_read_some",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast http::async_read_some/read_some 接口。",
+            "regression": {}
+        },
+        "1943": {
+            "name": "basic_stream::expires_after() should use net::steady_timer::duration instead of std::chrono::nanoseconds",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_stream::expires_after。",
+            "regression": {}
+        },
+        "2002": {
+            "name": "websocket_client_async_ssl_system_executor sample exits before connecting",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast system_executor 示例的提前退出问题不属于 NexusForce。",
+            "regression": {}
+        },
+        "2006": {
+            "name": "WSS Examples Currently Don't Set TLS SNI",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.ConnectsOverTlsAndExchangesMessages"
+                ]
+            }
+        },
+        "2015": {
+            "name": "Getting \"partial message\" error on http_client_async",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.PreservesResponseHeadWhenFixedLengthBodyIsTruncated",
+                    "HttpClientStreamIoTest.ContentLengthStreamStopsAtDeclaredLength",
+                    "HttpClientStreamIoTest.ReportsIdleTimeoutInsteadOfCloseDelimitedSuccess"
+                ]
+            }
+        },
+        "2065": {
+            "name": "Assert on zero-sized read operation from beast::tcp_stream while using beast::ssl_stream",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast tcp_stream/ssl_stream 的零字节读断言路径。",
+            "regression": {}
+        },
+        "2070": {
+            "name": "Error body_limit when body_limit is set to none",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast body_limit(none) 设置，正文上限是 http_server 配置。",
+            "regression": {}
+        },
+        "2081": {
+            "name": "Can not read file name with umlauts in boost::beast::http::file_body",
+            "state": "NOT EXIST",
+            "reason": "文件正文由 core/file 与 stream_body 提供，不存在 Beast file_body 的变音文件名读取路径。",
+            "regression": {}
+        },
+        "2085": {
+            "name": "string_param API change results in crash passing literal 0",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 的 set_header 接收 string/string_view，不提供 Beast string_param 的 nullptr 重载。",
+            "regression": {}
+        },
+        "2087": {
+            "name": "关于解析器中的body_limit设置提问",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast parser body_limit 设置，chunked 与非 chunked 正文上限由 http_server 统一检查。",
+            "regression": {}
+        },
+        "2115": {
+            "name": "http::read_some reports zero bytes_transferred after reading a chunk",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast http::read_some/buffer_body 接口。",
+            "regression": {}
+        },
+        "2152": {
+            "name": "MSVC warning about unused variable",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast websocket/ssl 的未使用变量警告不适用于 NexusForce。",
+            "regression": {}
+        },
+        "2172": {
+            "name": "Undefined behavior in parser",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_parser 完成后的 put 状态机。",
+            "regression": {}
+        },
+        "2221": {
+            "name": "Assertion failure \"Incrementing a default-constructed iterator\" when moving http::response_serializer",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast http::response_serializer。",
+            "regression": {}
+        },
+        "2264": {
+            "name": "Assertion failure ec == net::error::operation_aborted in websocket/impl/read.hpp",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 不使用 Beast/Asio 的读取断言状态机。",
+            "regression": {}
+        },
+        "2282": {
+            "name": "undefined behavior in boost::beast::detail::base64::decode",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/core/encoding/test_base64.cpp": [
+                    "Base64Test.DecodeInvalidLengthThrows",
+                    "Base64Test.DecodeInvalidCharacterThrows",
+                    "Base64Test.DecodeInvalidPaddingThrows"
+                ]
+            }
+        },
+        "2340": {
+            "name": "permessage-deflate client offer rejected",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.NegotiatesPerMessageDeflateAndRoundTrips"
+                ],
+                "tests/unit/network/http/websocket/test_websocket_deflate.cpp": [
+                    "WebsocketDeflateConfigTest.NegotiatePermessageDeflate",
+                    "WebSocketDeflateNegotiation.RejectsInvalidWindowBits"
+                ]
+            }
+        },
+        "2345": {
+            "name": "tcp_stream causing SIGABRT | Boost 1.73.0",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast tcp_stream，连接由阻塞 tcp_socket/reactor 管理。",
+            "regression": {}
+        },
+        "2364": {
+            "name": "Response not correctly set on handshake failure?",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 客户端失败时直接抛出异常，不提供 Beast 的 handshake response 回调对象。",
+            "regression": {}
+        },
+        "2459": {
+            "name": "beasts buffers_adaptor leads to compile errors during request of Iterator to buffer",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast buffers_adaptor。",
+            "regression": {}
+        },
+        "2517": {
+            "name": "Misplaced static_assert in basic_field's move-assignment operator",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 头字段使用 flat_unordered_map/string，不提供 Beast basic_fields 的移动赋值静态断言。",
+            "regression": {}
+        },
+        "2602": {
+            "name": "Error using basic_stream with another executor",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_stream 与任意执行器组合。",
+            "regression": {}
+        },
+        "2644": {
+            "name": "NVCC errors while compiling the boost headers",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast/NVCC 头文件编译问题不适用于 NexusForce。",
+            "regression": {}
+        },
+        "2678": {
+            "name": "unreachable code in asio/buffer.hpp with optimizations",
+            "state": "NOT EXIST",
+            "reason": "Boost.Beast/Asio 的 unreachable code 编译告警不适用于 NexusForce。",
+            "regression": {}
+        },
+        "2879": {
+            "name": "Fix buffer overflow handling in dynamic_buffer_prepare",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket.cpp": [
+                    "WebSocketMessageAssembler.RejectsCompressionBomb",
+                    "WebSocketMessageAssembler.RejectsOversizedFragmentTotal"
+                ]
+            }
+        },
+        "2880": {
+            "name": "Error in Websocket client async_write handler (transferred length data)",
+            "state": "NOT EXIST",
+            "reason": "NexusForce WebSocket 不提供 Beast async_write 完成的 bytes_transferred 回调签名。",
+            "regression": {}
+        },
+        "2925": {
+            "name": "Moving *this before calling get_immediate_executor() causes undefined behavior",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_stream 的 get_immediate_executor 移动路径。",
+            "regression": {}
+        },
+        "3032": {
+            "name": "http_serializer with buffer_body emits zero-sized chunk surprisingly, breaking HTTP framing",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast http_serializer/buffer_body 组合序列化器。",
+            "regression": {}
+        },
+        "3034": {
+            "name": "Compilation Error:  use of deleted function of std::pmr::polymorphic_allocator in basic_multy_buffer on Boost 1.89.0",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast basic_multi_buffer 的 std::pmr 分配器移动路径。",
+            "regression": {}
+        },
+        "3047": {
+            "name": "async_base::complete dispatches handler without using the operation's associated executor",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不使用 Boost.Beast async_base 的关联执行器派发。",
+            "regression": {}
+        },
+        "3123": {
+            "name": "http: parser accepts malformed Transfer-Encoding values as chunked framing",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PlainServerRoutesSessionsMetricsAndPipelining"
+                ]
+            }
+        },
+        "3124": {
+            "name": "http::message::keep_alive disagrees with the parser for repeated Connection fields",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpRequestParseTest.IsKeepAliveConsidersRepeatedConnectionFields"
+                ]
+            }
+        },
+        "3128": {
+            "name": "http::async_read sometimes fails to respect cancellation",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.AbortFromAnotherThreadUnblocksTheStream",
+                    "HttpClientStreamIoTest.ReturningFalseFromCallbackStopsTheStream"
+                ]
+            }
+        },
+        "3135": {
+            "name": "Moving an empty saved_handler causes segmentation fault",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 不提供 Beast saved_handler 类型。",
+            "regression": {}
+        }
+    },
+    "FEATURE": [
+        "21",
+        "102",
+        "112",
+        "154",
+        "165",
+        "195",
+        "199",
+        "203",
+        "212",
+        "226",
+        "227",
+        "228",
+        "248",
+        "271",
+        "322",
+        "331",
+        "368",
+        "407",
+        "410",
+        "445",
+        "447",
+        "448",
+        "451",
+        "457",
+        "471",
+        "536",
+        "550",
+        "685",
+        "701",
+        "705",
+        "723",
+        "760",
+        "772",
+        "781",
+        "784",
+        "787",
+        "799",
+        "829",
+        "869",
+        "883",
+        "893",
+        "899",
+        "908",
+        "910",
+        "1007",
+        "1094",
+        "1098",
+        "1112",
+        "1122",
+        "1132",
+        "1133",
+        "1143",
+        "1177",
+        "1184",
+        "1201",
+        "1227",
+        "1231",
+        "1243",
+        "1281",
+        "1305",
+        "1345",
+        "1363",
+        "1364",
+        "1387",
+        "1395",
+        "1400",
+        "1406",
+        "1410",
+        "1425",
+        "1440",
+        "1494",
+        "1503",
+        "1512",
+        "1543",
+        "1668",
+        "1710",
+        "1719",
+        "1731",
+        "1756",
+        "1757",
+        "1773",
+        "1784",
+        "1787",
+        "1803",
+        "1838",
+        "1910",
+        "2033",
+        "2080",
+        "2322",
+        "2649"
+    ],
+    "QUESTION": []
+}

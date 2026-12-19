@@ -5,7 +5,13 @@
 ## 前置条件
 
 - 构建 `NexusForceHttp3ServerExample`
-- 安装 [h3spec](https://github.com/h3spec/h3spec)（可选：nghttp3 的 `h3client`）
+- 安装 [h3spec](https://github.com/kazu-yamamoto/h3spec)（可选：nghttp3 的 `h3client`）
+- 外部一致性与互操作测试所需的其他工具：
+  - `h2spec`（设置 `H2SPEC` 或加入 PATH）
+  - `nghttp`（设置 `NGHTTP2` 或加入 PATH；Windows 可通过 WSL 提供）
+  - `curl`（需支持 HTTP/2）
+  - Python `aioquic`、`h2`、`grpcio`、`websockets`
+  - Go 1.23+，用于构建 `quic-go` 客户端夹具
 
 ## 运行
 
@@ -14,12 +20,17 @@ python tests/integration/http3/run_interop.py \
   --binary cmake-build-debug-msvc-x64/bin/Debug/NexusForceHttp3ServerExample.exe
 ```
 
-未安装 h3spec 时脚本跳过。
+未安装 h3spec 时脚本跳过。脚本使用自签名测试证书，因此以 `-n` 跳过证书校验；
+C++ 测试会从 `H3SPEC` 环境变量或 PATH 查找 h3spec，并针对 `NexusForceHttpInteropTest`
+启动的 HTTP/3 监听器运行完整 h3spec 套件。
 
 ## 覆盖范围
 
-- h3spec：HTTP/3 控制流、SETTINGS、请求流字段段、错误处理
+- h3spec：QUIC 传输参数、帧编码、流状态、TLS 加密级错误，以及 HTTP/3 控制流、
+  SETTINGS、请求流字段段、QPACK 与错误处理
 - 手工 nghttp3：`h3client https://127.0.0.1:<port>/`，用于 QPACK 与真实客户端互操作
+- `NexusForceHttpInteropTest` 中的 `H2SpecConformance`、`Nghttp2TlsClientConformance`、
+  `CurlHttp2TlsClientAgainstNeForceServer` 与 h3spec 用例可通过同一组环境变量运行
 
 示例服务器通过共享 UDP socket 并发处理多个 QUIC 连接。`NexusForceHttpInteropTest` 通过 `process` 运行 aioquic：两个客户端并发请求同一监听器，分别覆盖 TLS 和双向 TLS；反向用例由 aioquic 校验 NeForce 客户端的证书身份，并等待客户端消费第一段正文后才发送剩余正文和尾部字段。
 
@@ -48,6 +59,11 @@ python tests/integration/http3/run_interop.py \
 ```powershell
 go -C tests/integration/http3/quic-go build -o ../../../../.tmp/quic-go-h3.exe .
 $env:QUICGO_H3 = (Resolve-Path .tmp/quic-go-h3.exe).Path
+```
+
+```bash
+go -C tests/integration/http3/quic-go build -o ../../../../.tmp/quic-go-h3 .
+QUICGO_H3="$PWD/.tmp/quic-go-h3" ./cmake-build-release-clang-x64/bin/Release/NexusForceHttpInteropTest
 ```
 
 随后运行 `NexusForceHttpInteropTest` 的 `QuicGoClientVerifiesCertificateAndReusesHttp3Connection` 用例。此用例校验测试 CA 和 IP 身份，检查同一客户端上的两次 HTTP/3 请求；未设置工具路径时将明确跳过。

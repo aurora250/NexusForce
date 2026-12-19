@@ -184,6 +184,8 @@ public:
         string user_agent{"NexusForce HTTP Client/1.0"};    ///< User-Agent
         string proxy_host;                                  ///< 代理主机
         ports proxy_port{ports::undef};                     ///< 代理端口
+        string proxy_username;                              ///< 代理认证用户名
+        string proxy_password;                              ///< 代理认证密码
         retry_policy retry;                                 ///< 重试策略
         protocol_preference preferred{protocol_preference::http1_1}; ///< 协议偏好
         bool fallback_to_http1{true};                                ///< 首选协议连接失败时是否回退 HTTP/1.1
@@ -239,6 +241,7 @@ private:
     NEFORCE_NODISCARD raw_response read_raw_response(bool head);
     bool prepare_connection(const string& scheme, const string& host, ports port);
     bool establish_proxy_tunnel(const string& host, ports port);
+    NEFORCE_NODISCARD string proxy_authorization() const;
     bool send_request(string_view request_str, time_point& send_start);
 
     optional<http_client_response> read_response(time_point& receive_start, const string& request_host,
@@ -384,9 +387,33 @@ public:
     void set_proxy(string host, ports port);
 
     /**
+     * @brief 设置 HTTP 正向代理及 Basic 认证凭据
+     * @param host 代理主机
+     * @param port 代理端口
+     * @param username 用户名
+     * @param password 密码
+     */
+    void set_proxy(string host, ports port, string username, string password);
+
+    /**
      * @brief 清除代理设置
      */
     void clear_proxy();
+
+    /**
+     * @brief 设置代理 Basic 认证凭据
+     * @param username 用户名
+     * @param password 密码
+     *
+     * 凭据会在 HTTP 代理请求与 HTTPS CONNECT 隧道中生成 `Proxy-Authorization: Basic ...`，
+     * 用户已显式设置 `Proxy-Authorization` 头时不会覆盖。
+     */
+    void set_proxy_auth(string username, string password);
+
+    /**
+     * @brief 清除代理认证凭据
+     */
+    void clear_proxy_auth();
 
     /**
      * @brief 设置进度回调

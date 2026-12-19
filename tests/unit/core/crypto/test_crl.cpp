@@ -33,6 +33,127 @@ namespace {
     }
 
     vector<x509_cert> single(const x509_cert& certificate) { return vector<x509_cert>{certificate}; }
+
+    byte_vector crl_tlv(const byte_t tag, const byte_vector& content) {
+        byte_vector out;
+        out.push_back(tag);
+        if (content.size() < 0x80) {
+            out.push_back(static_cast<byte_t>(content.size()));
+        } else {
+            out.push_back(static_cast<byte_t>(0x81));
+            out.push_back(static_cast<byte_t>(content.size()));
+        }
+        for (const byte_t value: content) {
+            out.push_back(value);
+        }
+        return out;
+    }
+
+    byte_vector crl_concat(const vector<byte_vector>& parts) {
+        byte_vector out;
+        for (const byte_vector& part: parts) {
+            for (const byte_t value: part) {
+                out.push_back(value);
+            }
+        }
+        return out;
+    }
+
+    byte_vector crl_seq(const vector<byte_vector>& parts) { return crl_tlv(0x30, crl_concat(parts)); }
+
+    byte_vector crl_ascii(const string_view text) {
+        byte_vector out;
+        for (size_t i = 0; i < text.size(); ++i) {
+            out.push_back(static_cast<byte_t>(text[i]));
+        }
+        return out;
+    }
+
+    byte_vector crl_algorithm() { return crl_seq({from_hex("06092a864886f70d01010b").value(), crl_tlv(0x05, {})}); }
+
+    byte_vector crl_extension_tlv(const byte_vector& oid, const byte_vector& value, const bool critical) {
+        vector<byte_vector> parts;
+        parts.push_back(crl_tlv(0x06, oid));
+        if (critical) {
+            parts.push_back(crl_tlv(0x01, {0xFF}));
+        }
+        parts.push_back(crl_tlv(0x04, value));
+        return crl_seq(parts);
+    }
+
+    byte_vector crl_wrap(const byte_vector& tbs) {
+        const byte_vector algorithm = crl_algorithm();
+        return crl_seq({tbs, algorithm, crl_tlv(0x03, {0x00, 0x01, 0x02})});
+    }
+
+    const byte_vector& crl_issuer() {
+        static const byte_vector value = crl_seq({});
+        return value;
+    }
+
+    const byte_vector& crl_this_update() {
+        static const byte_vector value = crl_tlv(0x17, crl_ascii("261130221904Z"));
+        return value;
+    }
+
+    byte_vector certificate_with_crl_dp_extensions(const vector<byte_vector>& extensions) {
+        const byte_vector algorithm = crl_algorithm();
+        vector<byte_vector> tbs_parts;
+        tbs_parts.push_back(crl_tlv(0xA0, crl_tlv(0x02, {0x02})));
+        tbs_parts.push_back(crl_tlv(0x02, {0x01}));
+        tbs_parts.push_back(algorithm);
+        tbs_parts.push_back(crl_issuer());
+        tbs_parts.push_back(
+                crl_seq({crl_tlv(0x17, crl_ascii("261130221904Z")), crl_tlv(0x17, crl_ascii("361127221904Z"))}));
+        tbs_parts.push_back(crl_issuer());
+        tbs_parts.push_back(crl_seq({}));
+        if (!extensions.empty()) {
+            byte_vector encoded;
+            for (const byte_vector& extension: extensions) {
+                for (const byte_t value: extension) {
+                    encoded.push_back(value);
+                }
+            }
+            tbs_parts.push_back(crl_tlv(0xA3, crl_seq({encoded})));
+        }
+        return crl_seq({crl_seq(tbs_parts), algorithm, crl_tlv(0x03, {0x00, 0x01, 0x02})});
+    }
+
+    optional<x509_cert> parse_crl_dp_certificate(const vector<byte_vector>& extensions) {
+        const byte_vector der = certificate_with_crl_dp_extensions(extensions);
+        return x509_cert::parse(const_byte_view(der.data(), der.size()));
+    }
+
+    const byte_vector& crl_dp_extension_oid() {
+        static const byte_vector value = from_hex("551d1f").value();
+        return value;
+    }
+
+    const byte_vector& crl_idp_extension_oid() {
+        static const byte_vector value = from_hex("551d1c").value();
+        return value;
+    }
+
+    byte_vector crl_full_name(const string_view uri) { return crl_tlv(0xA0, crl_tlv(0x86, crl_ascii(uri))); }
+
+    byte_vector crl_dp_extension_value(const string_view uri) {
+        return crl_seq({crl_seq({crl_tlv(0xA0, crl_full_name(uri))})});
+    }
+
+    byte_vector crl_idp_extension_value(const string_view uri) { return crl_seq({crl_tlv(0xA0, crl_full_name(uri))}); }
+
+    byte_vector crl_with_idp_extension_value(const byte_vector& idp_value) {
+        const byte_vector v2 = crl_tlv(0x02, {0x01});
+        const byte_vector extensions =
+                crl_tlv(0xA0, crl_seq({crl_extension_tlv(crl_idp_extension_oid(), idp_value, true)}));
+        return crl_wrap(crl_seq({v2, crl_algorithm(), crl_issuer(), crl_this_update(), extensions}));
+    }
+
+    byte_vector crl_directory_name(const string_view common_name) {
+        const byte_vector attribute =
+                crl_seq({crl_tlv(0x06, from_hex("550403").value()), crl_tlv(0x0C, crl_ascii(common_name))});
+        return crl_seq({crl_tlv(0x31, attribute)});
+    }
 } // namespace
 
 
@@ -669,4 +790,211 @@ TEST(CRLTest, ParsesMinimalCrlAndRejectsMalformedFields) {
     EXPECT_FALSE(crl::parse(trailing.view()).has_value());
     const byte_vector too_many_outer = concat({seq({valid_tbs, alg, signature}), tlv(0x05, {})});
     EXPECT_FALSE(crl::parse(too_many_outer.view()).has_value());
+}
+
+TEST(CRLTest, RejectsDuplicateRevokedEntries) {
+    const byte_vector v2 = crl_tlv(0x02, {0x01});
+    const byte_vector algorithm = crl_algorithm();
+    const byte_vector signature = crl_tlv(0x03, {0x00, 0x01, 0x02});
+    const byte_vector entry_one = crl_seq({crl_tlv(0x02, {0x01}), crl_this_update()});
+    const byte_vector entry_two = crl_seq({crl_tlv(0x02, {0x01}), crl_this_update()});
+    const byte_vector duplicate =
+            crl_seq({crl_seq({v2, algorithm, crl_issuer(), crl_this_update(), crl_seq({entry_one, entry_two})}),
+                     algorithm, signature});
+    EXPECT_FALSE(crl::parse(duplicate.view()).has_value());
+
+    const byte_vector entry_leading_zero = crl_seq({crl_tlv(0x02, {0x00, 0x01}), crl_this_update()});
+    const byte_vector duplicate_encoding = crl_seq(
+            {crl_seq({v2, algorithm, crl_issuer(), crl_this_update(), crl_seq({entry_one, entry_leading_zero})}),
+             algorithm, signature});
+    EXPECT_FALSE(crl::parse(duplicate_encoding.view()).has_value());
+
+    const byte_vector distinct =
+            crl_seq({crl_seq({v2, algorithm, crl_issuer(), crl_this_update(),
+                              crl_seq({entry_one, crl_seq({crl_tlv(0x02, {0x02}), crl_this_update()})})}),
+                     algorithm, signature});
+    const optional<crl> parsed = crl::parse(distinct.view());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->revoked_count(), 2u);
+}
+
+TEST(CRLTest, RejectsCriticalUnhandledExtensions) {
+    const byte_vector v2 = crl_tlv(0x02, {0x01});
+    const byte_vector algorithm = crl_algorithm();
+    const byte_vector signature = crl_tlv(0x03, {0x00, 0x01, 0x02});
+    const byte_vector hold_instruction = from_hex("551d17").value();
+    const byte_vector invalidity_date = from_hex("551d18").value();
+    const byte_vector authority_key_id = from_hex("551d23").value();
+
+    auto entry_crl = [&](const byte_vector& oid, const bool critical) {
+        const byte_vector entry_extensions = crl_seq({crl_extension_tlv(oid, crl_tlv(0x05, {}), critical)});
+        const byte_vector entry = crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), entry_extensions});
+        return crl_seq(
+                {crl_seq({v2, algorithm, crl_issuer(), crl_this_update(), crl_seq({entry})}), algorithm, signature});
+    };
+    auto crl_level = [&](const byte_vector& oid, const bool critical) {
+        const byte_vector extensions = crl_tlv(0xA0, crl_seq({crl_extension_tlv(oid, crl_tlv(0x05, {}), critical)}));
+        return crl_seq({crl_seq({v2, algorithm, crl_issuer(), crl_this_update(), extensions}), algorithm, signature});
+    };
+
+    const optional<crl> critical_hold = crl::parse(entry_crl(hold_instruction, true).view());
+    ASSERT_TRUE(critical_hold.has_value());
+    EXPECT_TRUE(critical_hold->has_unknown_critical_extension());
+    const optional<crl> critical_invalidity = crl::parse(entry_crl(invalidity_date, true).view());
+    ASSERT_TRUE(critical_invalidity.has_value());
+    EXPECT_TRUE(critical_invalidity->has_unknown_critical_extension());
+    const optional<crl> noncritical_hold = crl::parse(entry_crl(hold_instruction, false).view());
+    ASSERT_TRUE(noncritical_hold.has_value());
+    EXPECT_FALSE(noncritical_hold->has_unknown_critical_extension());
+    const optional<crl> noncritical_invalidity = crl::parse(entry_crl(invalidity_date, false).view());
+    ASSERT_TRUE(noncritical_invalidity.has_value());
+    EXPECT_FALSE(noncritical_invalidity->has_unknown_critical_extension());
+
+    const optional<crl> critical_authority = crl::parse(crl_level(authority_key_id, true).view());
+    ASSERT_TRUE(critical_authority.has_value());
+    EXPECT_TRUE(critical_authority->has_unknown_critical_extension());
+    const optional<crl> noncritical_authority = crl::parse(crl_level(authority_key_id, false).view());
+    ASSERT_TRUE(noncritical_authority.has_value());
+    EXPECT_FALSE(noncritical_authority->has_unknown_critical_extension());
+}
+
+TEST(CRLTest, RejectsTimesWithoutSeconds) {
+    const byte_vector v2 = crl_tlv(0x02, {0x01});
+    const byte_vector algorithm = crl_algorithm();
+    const byte_vector signature = crl_tlv(0x03, {0x00, 0x01, 0x02});
+    const byte_vector utc_without_seconds = crl_tlv(0x17, crl_ascii("2611302219Z"));
+    const byte_vector generalized_without_seconds = crl_tlv(0x18, crl_ascii("202611302219Z"));
+    EXPECT_FALSE(
+            crl::parse(crl_seq({crl_seq({algorithm, crl_issuer(), utc_without_seconds}), algorithm, signature}).view())
+                    .has_value());
+    EXPECT_FALSE(
+            crl::parse(crl_seq({crl_seq({algorithm, crl_issuer(), generalized_without_seconds}), algorithm, signature})
+                               .view())
+                    .has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({crl_seq({algorithm, crl_issuer(), crl_this_update(), utc_without_seconds}),
+                                     algorithm, signature})
+                                    .view())
+                         .has_value());
+    const byte_vector bad_entry_date =
+            crl_seq({v2, algorithm, crl_issuer(), crl_this_update(),
+                     crl_seq({crl_seq({crl_tlv(0x02, {0x01}), generalized_without_seconds})})});
+    EXPECT_FALSE(crl::parse(crl_wrap(bad_entry_date).view()).has_value());
+}
+
+TEST(CRLTest, MatchesCrlDistributionPointNames) {
+    const string uri_text = "http://crl.example.com/a.crl";
+    const string other_uri_text = "http://crl.example.com/other.crl";
+    const auto certificate = parse_crl_dp_certificate(
+            {crl_extension_tlv(crl_dp_extension_oid(), crl_dp_extension_value(uri_text.view()), false)});
+    ASSERT_TRUE(certificate.has_value());
+
+    const optional<crl> matching =
+            crl::parse(crl_with_idp_extension_value(crl_idp_extension_value(uri_text.view())).view());
+    ASSERT_TRUE(matching.has_value());
+    EXPECT_TRUE(matching->has_issuing_distribution_point());
+    EXPECT_TRUE(matching->applies_to(*certificate));
+
+    const optional<crl> different =
+            crl::parse(crl_with_idp_extension_value(crl_idp_extension_value(other_uri_text.view())).view());
+    ASSERT_TRUE(different.has_value());
+    EXPECT_FALSE(different->applies_to(*certificate));
+
+    const optional<crl> no_name = crl::parse(crl_with_idp_extension_value(crl_seq({crl_tlv(0x81, {0xFF})})).view());
+    ASSERT_TRUE(no_name.has_value());
+    EXPECT_TRUE(no_name->applies_to(*certificate));
+}
+
+TEST(CRLTest, RejectsMissingCrlDistributionPointNames) {
+    const string uri_text = "http://crl.example.com/a.crl";
+    const optional<crl> idp = crl::parse(crl_with_idp_extension_value(crl_idp_extension_value(uri_text.view())).view());
+    ASSERT_TRUE(idp.has_value());
+
+    const auto no_extension = parse_crl_dp_certificate({});
+    ASSERT_TRUE(no_extension.has_value());
+    EXPECT_FALSE(idp->applies_to(*no_extension));
+
+    const byte_vector missing_name = crl_seq({crl_seq({})});
+    const auto with_missing_name =
+            parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), missing_name, false)});
+    ASSERT_TRUE(with_missing_name.has_value());
+    EXPECT_FALSE(idp->applies_to(*with_missing_name));
+}
+
+TEST(CRLTest, FailsClosedOnDuplicateRelativeAndUnsupportedDistributionPoints) {
+    const string uri_text = "http://crl.example.com/a.crl";
+    const byte_vector uri = crl_ascii(uri_text.view());
+    const optional<crl> idp = crl::parse(crl_with_idp_extension_value(crl_idp_extension_value(uri_text.view())).view());
+    ASSERT_TRUE(idp.has_value());
+
+    const byte_vector duplicate_extension_value = crl_dp_extension_value(uri_text.view());
+    const auto duplicate_extension =
+            parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), duplicate_extension_value, false),
+                                      crl_extension_tlv(crl_dp_extension_oid(), duplicate_extension_value, false)});
+    ASSERT_TRUE(duplicate_extension.has_value());
+    EXPECT_FALSE(idp->applies_to(*duplicate_extension));
+
+    const byte_vector duplicate_dp_entries = crl_seq({crl_seq({crl_tlv(0xA0, crl_full_name(uri_text.view()))}),
+                                                      crl_seq({crl_tlv(0xA0, crl_full_name(uri_text.view()))})});
+    const auto duplicate_entries =
+            parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), duplicate_dp_entries, false)});
+    ASSERT_TRUE(duplicate_entries.has_value());
+    EXPECT_FALSE(idp->applies_to(*duplicate_entries));
+
+    const byte_vector duplicate_general_name_value =
+            crl_seq({crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_concat({crl_tlv(0x86, uri), crl_tlv(0x86, uri)})))})});
+    const auto duplicate_general_name =
+            parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), duplicate_general_name_value, false)});
+    ASSERT_TRUE(duplicate_general_name.has_value());
+    EXPECT_FALSE(idp->applies_to(*duplicate_general_name));
+
+    const byte_vector relative_value = crl_seq({crl_seq({crl_tlv(0xA0, crl_tlv(0xA1, {}))})});
+    const auto relative = parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), relative_value, false)});
+    ASSERT_TRUE(relative.has_value());
+    EXPECT_FALSE(idp->applies_to(*relative));
+
+    const byte_vector unsupported_value =
+            crl_seq({crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_tlv(0x82, crl_ascii("example.com"))))})});
+    const auto unsupported =
+            parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), unsupported_value, false)});
+    ASSERT_TRUE(unsupported.has_value());
+    EXPECT_FALSE(idp->applies_to(*unsupported));
+
+    const byte_vector relative_idp_value = crl_seq({crl_tlv(0xA0, crl_tlv(0xA1, {}))});
+    const optional<crl> relative_idp = crl::parse(crl_with_idp_extension_value(relative_idp_value).view());
+    ASSERT_TRUE(relative_idp.has_value());
+    const auto relative_idp_certificate = parse_crl_dp_certificate(
+            {crl_extension_tlv(crl_dp_extension_oid(), crl_dp_extension_value(uri_text.view()), false)});
+    ASSERT_TRUE(relative_idp_certificate.has_value());
+    EXPECT_FALSE(relative_idp->applies_to(*relative_idp_certificate));
+
+    const byte_vector unsupported_idp_value =
+            crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_tlv(0x82, crl_ascii("example.com"))))});
+    const optional<crl> unsupported_idp = crl::parse(crl_with_idp_extension_value(unsupported_idp_value).view());
+    ASSERT_TRUE(unsupported_idp.has_value());
+    const auto unsupported_idp_certificate = parse_crl_dp_certificate(
+            {crl_extension_tlv(crl_dp_extension_oid(), crl_dp_extension_value(uri_text.view()), false)});
+    ASSERT_TRUE(unsupported_idp_certificate.has_value());
+    EXPECT_FALSE(unsupported_idp->applies_to(*unsupported_idp_certificate));
+}
+
+TEST(CRLTest, MatchesDirectoryNameDistributionPoints) {
+    const byte_vector cert_name = crl_directory_name("CRL Name");
+    const byte_vector idp_name = crl_directory_name("  crl   name ");
+    const byte_vector other_name = crl_directory_name("Other CRL");
+    const byte_vector cert_general_name = crl_tlv(0xA4, cert_name);
+    const byte_vector idp_general_name = crl_tlv(0xA4, idp_name);
+    const byte_vector other_general_name = crl_tlv(0xA4, other_name);
+    const byte_vector cert_value = crl_seq({crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, cert_general_name))})});
+    const auto certificate = parse_crl_dp_certificate({crl_extension_tlv(crl_dp_extension_oid(), cert_value, false)});
+    ASSERT_TRUE(certificate.has_value());
+
+    const byte_vector idp_value = crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, idp_general_name))});
+    const optional<crl> idp = crl::parse(crl_with_idp_extension_value(idp_value).view());
+    ASSERT_TRUE(idp.has_value());
+    EXPECT_TRUE(idp->applies_to(*certificate));
+
+    const byte_vector other_value = crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, other_general_name))});
+    const optional<crl> other = crl::parse(crl_with_idp_extension_value(other_value).view());
+    ASSERT_TRUE(other.has_value());
+    EXPECT_FALSE(other->applies_to(*certificate));
 }

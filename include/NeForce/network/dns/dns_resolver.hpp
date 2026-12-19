@@ -158,7 +158,7 @@ private:
     mutable mutex dnssec_pool_mutex_;                  ///< 保护验证线程池创建
 
     shared_ptr<cookie_store> cookies_{make_shared<cookie_store>()};                 ///< 可与子解析器共享的 Cookie 存储
-    flat_unordered_map<string, void*> tls_sessions_;                                ///< DoT TLS 会话缓存
+    flat_unordered_map<string, shared_ptr<tls_session>> tls_sessions_;              ///< DoT TLS 会话缓存
     mutable mutex tls_session_mutex_;                                               ///< 保护 TLS 会话缓存
     mutable flat_unordered_map<string, steady_clock::time_point> edns_unsupported_; ///< 已知不支持 EDNS 的上游
     mutable mutex edns_state_mutex_;                                                ///< 保护 EDNS 能力状态
@@ -215,7 +215,7 @@ private:
     NEFORCE_NODISCARD bool edns_available(const string& server_key) const;
     void mark_edns_unsupported(const string& server_key);
     void mark_edns_supported(const string& server_key);
-    void* duplicate_tls_session(const string& key);
+    shared_ptr<tls_session> find_tls_session(const string& key);
     void store_tls_session(const string& key, ssl_socket& socket);
     void close_tcp_pool() noexcept;
     vector<string> search_candidates(string_view domain) const;

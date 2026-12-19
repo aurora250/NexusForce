@@ -216,7 +216,8 @@ ftp_data_channel& ftp_data_channel::operator=(ftp_data_channel&& other) noexcept
 
 ftp_data_channel::~ftp_data_channel() { close(); }
 
-void ftp_data_channel::start_tls_client(const ssl_context& ctx, const string& sni_hostname, void* session) {
+void ftp_data_channel::start_tls_client(const ssl_context& ctx, const string& sni_hostname,
+                                        shared_ptr<tls_session> session) {
     if (!socket_.is_open()) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Data channel is not connected"));
     }
@@ -224,8 +225,8 @@ void ftp_data_channel::start_tls_client(const ssl_context& ctx, const string& sn
     try {
         tls_.reset(ctx);
         tls_.set_fd(fd);
-        if (session != nullptr) {
-            tls_.import_session(session);
+        if (session) {
+            tls_.set_session(move(session));
         }
         if (!sni_hostname.empty()) {
             tls_.set_sni_hostname(sni_hostname);
@@ -241,7 +242,7 @@ void ftp_data_channel::start_tls_client(const ssl_context& ctx, const string& sn
     open_ = true;
 }
 
-void ftp_data_channel::start_tls_server(const ssl_context& ctx, void* session) {
+void ftp_data_channel::start_tls_server(const ssl_context& ctx, shared_ptr<tls_session> session) {
     if (!socket_.is_open()) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Data channel is not connected"));
     }
@@ -249,8 +250,8 @@ void ftp_data_channel::start_tls_server(const ssl_context& ctx, void* session) {
     try {
         tls_.reset(ctx);
         tls_.set_fd(fd);
-        if (session != nullptr) {
-            tls_.import_session(session);
+        if (session) {
+            tls_.set_session(move(session));
         }
         tls_.accept();
     } catch (...) {
@@ -352,7 +353,7 @@ bool ftp_data_listener::is_open() const noexcept { return acceptor_.is_open(); }
 
 #ifdef NEFORCE_STANDARD_20
 task<result<void>> ftp_data_channel::async_start_tls_client(const ssl_context& ctx, const string& sni_hostname,
-                                                            void* session, cancellation_slot slot) {
+                                                            shared_ptr<tls_session> session, cancellation_slot slot) {
     if (!socket_.is_open()) {
         co_return unexpected(make_error_code(errc::bad_file_descriptor));
     }
@@ -365,8 +366,8 @@ task<result<void>> ftp_data_channel::async_start_tls_client(const ssl_context& c
     tls_.reset(ctx);
     tls_.set_fd(fd);
     tls_.bind_reactor(*reactor_ctx);
-    if (session != nullptr) {
-        tls_.import_session(session);
+    if (session) {
+        tls_.set_session(move(session));
     }
     if (!sni_hostname.empty()) {
         tls_.set_sni_hostname(sni_hostname);
@@ -383,7 +384,7 @@ task<result<void>> ftp_data_channel::async_start_tls_client(const ssl_context& c
     co_return result<void>{};
 }
 
-task<result<void>> ftp_data_channel::async_start_tls_server(const ssl_context& ctx, void* session,
+task<result<void>> ftp_data_channel::async_start_tls_server(const ssl_context& ctx, shared_ptr<tls_session> session,
                                                             cancellation_slot slot) {
     if (!socket_.is_open()) {
         co_return unexpected(make_error_code(errc::bad_file_descriptor));
@@ -397,8 +398,8 @@ task<result<void>> ftp_data_channel::async_start_tls_server(const ssl_context& c
     tls_.reset(ctx);
     tls_.set_fd(fd);
     tls_.bind_reactor(*reactor_ctx);
-    if (session != nullptr) {
-        tls_.import_session(session);
+    if (session) {
+        tls_.set_session(move(session));
     }
     const auto handshake = co_await tls_.async_handshake(slot);
     if (!handshake) {

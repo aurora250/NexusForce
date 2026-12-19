@@ -14,6 +14,46 @@ namespace {
     constexpr size_t dtls_fixed_iv_size = 4;
     constexpr size_t dtls_handshake_header_size = 12;
     constexpr uint32_t dtls_max_handshake_size = 65535;
+    constexpr auto dtls_replay_window_words = (dtls_replay_window_size + 63) / 64;
+
+    bool replay_sequence_is_ahead(const uint64_t sequence, const uint64_t highest) noexcept {
+        const uint64_t difference = sequence - highest;
+        return difference != 0 && difference < (uint64_t{1} << 63);
+    }
+
+    bool replay_bit_test(const uint64_t* bitmap, const size_t distance) noexcept {
+        return (bitmap[distance / 64] & (uint64_t{1} << (distance % 64))) != 0;
+    }
+
+    void replay_bit_set(uint64_t* bitmap, const size_t distance) noexcept {
+        bitmap[distance / 64] |= (uint64_t{1} << (distance % 64));
+    }
+
+    void replay_bitmap_clear(uint64_t* bitmap) noexcept {
+        for (size_t index = 0; index < dtls_replay_window_words; ++index) {
+            bitmap[index] = 0;
+        }
+    }
+
+    void replay_bitmap_shift_left(uint64_t* bitmap, const size_t shift) noexcept {
+        if (shift >= dtls_replay_window_size) {
+            replay_bitmap_clear(bitmap);
+            return;
+        }
+        const size_t word_shift = shift / 64;
+        const size_t bit_shift = shift % 64;
+        for (size_t index = dtls_replay_window_words.bytes(); index > 0; --index) {
+            const size_t target = index - 1;
+            uint64_t value = 0;
+            if (target >= word_shift) {
+                value = bitmap[target - word_shift] << bit_shift;
+                if (bit_shift != 0 && target > word_shift) {
+                    value |= bitmap[target - word_shift - 1] >> (64 - bit_shift);
+                }
+            }
+            bitmap[target] = value;
+        }
+    }
 } // namespace
 
 
@@ -54,36 +94,42 @@ byte_vector dtls_build_record_header(const dtls_record_header& header) {
 void dtls_replay_window::reset() noexcept {
     initialized_ = false;
     highest_ = 0;
-    bitmap_ = 0;
+    replay_bitmap_clear(bitmap_);
 }
 
 bool dtls_replay_window::is_fresh(const uint64_t sequence) const noexcept {
-    if (!initialized_ || sequence > highest_) {
+    if (!initialized_ || replay_sequence_is_ahead(sequence, highest_)) {
         return true;
     }
     const uint64_t distance = highest_ - sequence;
     if (distance >= dtls_replay_window_size) {
         return false;
     }
-    return (bitmap_ & (1ULL << distance)) == 0;
+    return !replay_bit_test(bitmap_, static_cast<size_t>(distance));
 }
 
 void dtls_replay_window::mark(const uint64_t sequence) noexcept {
     if (!initialized_) {
         initialized_ = true;
         highest_ = sequence;
-        bitmap_ = 1;
+        replay_bitmap_clear(bitmap_);
+        replay_bit_set(bitmap_, 0);
         return;
     }
-    if (sequence > highest_) {
+    if (replay_sequence_is_ahead(sequence, highest_)) {
         const uint64_t shift = sequence - highest_;
-        bitmap_ = shift >= dtls_replay_window_size ? 1 : ((bitmap_ << shift) | 1);
+        if (shift >= dtls_replay_window_size) {
+            replay_bitmap_clear(bitmap_);
+        } else {
+            replay_bitmap_shift_left(bitmap_, static_cast<size_t>(shift));
+        }
+        replay_bit_set(bitmap_, 0);
         highest_ = sequence;
         return;
     }
     const uint64_t distance = highest_ - sequence;
     if (distance < dtls_replay_window_size) {
-        bitmap_ |= (1ULL << distance);
+        replay_bit_set(bitmap_, static_cast<size_t>(distance));
     }
 }
 

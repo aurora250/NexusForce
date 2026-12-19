@@ -4311,3 +4311,70 @@ TEST_F(SmtpSocketTest, AsyncClientConnectImplicitAndStarttlsTls) {
         server.stop();
     }
 }
+
+TEST_F(SmtpSocketTest, ClientExpandsMailGroupsInEnvelope) {
+    reactor ctx;
+    smtp_server server(ports{0u}, ctx, 1);
+    mutex mutex_guard;
+    vector<smtp_transaction> delivered;
+    server.set_message_handler([&](const smtp_transaction& transaction) {
+        lock<mutex> guard(mutex_guard);
+        delivered.push_back(transaction);
+    });
+    ASSERT_TRUE(server.start());
+    smtp_client client;
+    client.connect(ip_address::loopback(server.port()), "client.test");
+
+    smtp_mime_message mime;
+    mime.from.address = "alice@example.com";
+    smtp_mail_group to_group;
+    to_group.name = "Team";
+    to_group.members.push_back({"", "bob@example.com"});
+    to_group.members.push_back({"", "carol@example.com"});
+    mime.to_groups.push_back(to_group);
+    smtp_mail_group cc_group;
+    cc_group.name = "CcTeam";
+    cc_group.members.push_back({"", "dave@example.com"});
+    mime.cc_groups.push_back(cc_group);
+    smtp_mail_group bcc_group;
+    bcc_group.name = "BccTeam";
+    bcc_group.members.push_back({"", "erin@example.com"});
+    mime.bcc_groups.push_back(bcc_group);
+    mime.subject = "group send";
+    mime.text_body = "group body";
+
+    smtp_mime_message bad_member;
+    bad_member.from.address = "alice@example.com";
+    smtp_mail_group bad_member_group;
+    bad_member_group.name = "Team";
+    bad_member_group.members.push_back({"", ""});
+    bad_member.to_groups.push_back(bad_member_group);
+    EXPECT_THROW(client.send(bad_member), value_exception);
+    EXPECT_THROW(client.send_bdat(bad_member, 32), value_exception);
+
+    smtp_mime_message unnamed_group;
+    unnamed_group.from.address = "alice@example.com";
+    smtp_mail_group unnamed;
+    unnamed.members.push_back({"", "bob@example.com"});
+    unnamed_group.to_groups.push_back(unnamed);
+    EXPECT_THROW(client.send(unnamed_group), value_exception);
+
+    client.send(mime);
+    client.send_bdat(mime, 32);
+    client.disconnect();
+    EXPECT_TRUE(wait_until([&] { return server.active_sessions() == 0; }));
+    server.stop();
+
+    ASSERT_EQ(delivered.size(), static_cast<size_t>(2));
+    for (const auto& transaction: delivered) {
+        ASSERT_EQ(transaction.recipients.size(), static_cast<size_t>(4));
+        EXPECT_EQ(transaction.recipients[0], "bob@example.com");
+        EXPECT_EQ(transaction.recipients[1], "carol@example.com");
+        EXPECT_EQ(transaction.recipients[2], "dave@example.com");
+        EXPECT_EQ(transaction.recipients[3], "erin@example.com");
+        EXPECT_NE(transaction.data.find("To: Team: bob@example.com, carol@example.com;\r\n"), string::npos);
+        EXPECT_NE(transaction.data.find("Cc: CcTeam: dave@example.com;\r\n"), string::npos);
+        EXPECT_EQ(transaction.data.find("BccTeam"), string::npos);
+        EXPECT_EQ(transaction.data.find("erin@example.com"), string::npos);
+    }
+}

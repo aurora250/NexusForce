@@ -15,6 +15,32 @@
 #include <NeForce/core/time/datetime.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 NEFORCE_BEGIN_NAMESPACE__
+
+enum class distribution_point_name_kind : uint8_t {
+    none,
+    full_name,
+    relative_name,
+    unsupported
+};
+
+struct distribution_point_name {
+    distribution_point_name_kind kind{distribution_point_name_kind::none}; ///< 名称形式
+    vector<string> uris;                                                   ///< fullName 中的 URI
+    vector<byte_vector> directory_names;                                   ///< fullName 中的 directoryName DER
+    byte_vector encoded;                                                   ///< 原始 DistributionPointName DER
+    bool duplicate{false};                                                 ///< fullName 或名称列表中出现重复项
+    bool unsupported{false};                                               ///< 含不支持的 GeneralName
+};
+
+struct x509_cert_access {
+    NEFORCE_NODISCARD static bool has_crl_distribution_points(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static bool crl_distribution_points_missing(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static bool crl_distribution_points_duplicate(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static bool crl_distribution_points_unsupported(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static const vector<distribution_point_name>&
+    crl_distribution_points(const x509_cert& certificate);
+};
+
 NEFORCE_BEGIN_INNER__
 
 constexpr byte_t OID_CN[] = {0x55, 0x04, 0x03};
@@ -49,6 +75,7 @@ constexpr byte_t OID_P521[] = {0x2B, 0x81, 0x04, 0x00, 0x23};
 constexpr byte_t OID_BASIC_CONSTRAINTS[] = {0x55, 0x1D, 0x13};
 constexpr byte_t OID_KEY_USAGE[] = {0x55, 0x1D, 0x0F};
 constexpr byte_t OID_SAN[] = {0x55, 0x1D, 0x11};
+constexpr byte_t OID_CRL_DISTRIBUTION_POINTS[] = {0x55, 0x1D, 0x1F};
 constexpr byte_t OID_NAME_CONSTRAINTS[] = {0x55, 0x1D, 0x1E};
 constexpr byte_t OID_EKU[] = {0x55, 0x1D, 0x25};
 constexpr byte_t OID_SERVER_AUTH[] = {0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x03, 0x01};
@@ -58,6 +85,26 @@ constexpr byte_t OID_ANY_EKU[] = {0x55, 0x1D, 0x25, 0x00};
 constexpr byte_t OID_SMTP_UTF8_MAILBOX[] = {0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x08, 0x09};
 
 constexpr size_t pss_default_salt_length = 20;
+
+class scrub_guard {
+public:
+    scrub_guard(void* data, const size_t size) noexcept :
+    data_(data),
+    size_(size) {}
+
+    scrub_guard(const scrub_guard&) = delete;
+    scrub_guard& operator=(const scrub_guard&) = delete;
+
+    ~scrub_guard() {
+        if (data_ != nullptr && size_ != 0) {
+            memory_zero(data_, size_);
+        }
+    }
+
+private:
+    void* data_;
+    size_t size_;
+};
 
 NEFORCE_ALWAYS_INLINE_INLINE bool view_equals(const const_byte_view value, const byte_t* expected,
                                               const size_t length) noexcept {
@@ -231,6 +278,264 @@ inline string_view short_attribute_name(const string_view dotted) noexcept {
     return dotted;
 }
 
+inline void append_utf8_codepoint(string& out, const uint32_t codepoint) {
+    if (codepoint <= 0x7FU) {
+        out.push_back(static_cast<char>(codepoint));
+    } else if (codepoint <= 0x7FFU) {
+        out.push_back(static_cast<char>(0xC0U | (codepoint >> 6)));
+        out.push_back(static_cast<char>(0x80U | (codepoint & 0x3FU)));
+    } else if (codepoint <= 0xFFFFU) {
+        out.push_back(static_cast<char>(0xE0U | (codepoint >> 12)));
+        out.push_back(static_cast<char>(0x80U | ((codepoint >> 6) & 0x3FU)));
+        out.push_back(static_cast<char>(0x80U | (codepoint & 0x3FU)));
+    } else {
+        out.push_back(static_cast<char>(0xF0U | (codepoint >> 18)));
+        out.push_back(static_cast<char>(0x80U | ((codepoint >> 12) & 0x3FU)));
+        out.push_back(static_cast<char>(0x80U | ((codepoint >> 6) & 0x3FU)));
+        out.push_back(static_cast<char>(0x80U | (codepoint & 0x3FU)));
+    }
+}
+
+inline bool decode_utf8_strict(const const_byte_view value, string& out) {
+    out.clear();
+    size_t index = 0;
+    while (index < value.size()) {
+        const byte_t first = value[index++];
+        uint32_t codepoint = 0;
+        if (first <= 0x7FU) {
+            codepoint = first;
+        } else if (first >= 0xC2U && first <= 0xDFU) {
+            if (index >= value.size()) {
+                return false;
+            }
+            const byte_t second = value[index];
+            if ((second & 0xC0U) != 0x80U) {
+                return false;
+            }
+            ++index;
+            codepoint = (static_cast<uint32_t>(first & 0x1FU) << 6) | (second & 0x3FU);
+        } else if (first >= 0xE0U && first <= 0xEFU) {
+            if (index + 1 >= value.size()) {
+                return false;
+            }
+            const byte_t second = value[index];
+            const byte_t third = value[index + 1];
+            if ((second & 0xC0U) != 0x80U || (third & 0xC0U) != 0x80U) {
+                return false;
+            }
+            index += 2;
+            codepoint = (static_cast<uint32_t>(first & 0x0FU) << 12) | (static_cast<uint32_t>(second & 0x3FU) << 6) |
+                        (third & 0x3FU);
+            if (codepoint < 0x800U || (codepoint >= 0xD800U && codepoint <= 0xDFFFU)) {
+                return false;
+            }
+        } else if (first >= 0xF0U && first <= 0xF4U) {
+            if (index + 2 >= value.size()) {
+                return false;
+            }
+            const byte_t second = value[index];
+            const byte_t third = value[index + 1];
+            const byte_t fourth = value[index + 2];
+            if ((second & 0xC0U) != 0x80U || (third & 0xC0U) != 0x80U || (fourth & 0xC0U) != 0x80U) {
+                return false;
+            }
+            index += 3;
+            codepoint = (static_cast<uint32_t>(first & 0x07U) << 18) | (static_cast<uint32_t>(second & 0x3FU) << 12) |
+                        (static_cast<uint32_t>(third & 0x3FU) << 6) | (fourth & 0x3FU);
+            if (codepoint < 0x10000U || codepoint > 0x10FFFFU) {
+                return false;
+            }
+        } else {
+            return false;
+        }
+        append_utf8_codepoint(out, codepoint);
+    }
+    return true;
+}
+
+inline bool decode_utf16be_strict(const const_byte_view value, string& out) {
+    out.clear();
+    if ((value.size() % 2U) != 0U) {
+        return false;
+    }
+    for (size_t index = 0; index < value.size(); index += 2) {
+        const uint32_t unit = (static_cast<uint32_t>(value[index]) << 8) | value[index + 1];
+        uint32_t codepoint = unit;
+        if (unit >= 0xD800U && unit <= 0xDBFFU) {
+            if (index + 2 >= value.size()) {
+                return false;
+            }
+            const uint32_t low = (static_cast<uint32_t>(value[index + 2]) << 8) | value[index + 3];
+            if (low < 0xDC00U || low > 0xDFFFU) {
+                return false;
+            }
+            codepoint = 0x10000U + ((unit - 0xD800U) << 10) + (low - 0xDC00U);
+            index += 2;
+        } else if (unit >= 0xDC00U && unit <= 0xDFFFU) {
+            return false;
+        }
+        append_utf8_codepoint(out, codepoint);
+    }
+    return true;
+}
+
+inline bool decode_utf32be_strict(const const_byte_view value, string& out) {
+    out.clear();
+    if ((value.size() % 4U) != 0U) {
+        return false;
+    }
+    for (size_t index = 0; index < value.size(); index += 4) {
+        const uint32_t codepoint = (static_cast<uint32_t>(value[index]) << 24) |
+                                   (static_cast<uint32_t>(value[index + 1]) << 16) |
+                                   (static_cast<uint32_t>(value[index + 2]) << 8) | value[index + 3];
+        if (codepoint > 0x10FFFFU || (codepoint >= 0xD800U && codepoint <= 0xDFFFU)) {
+            return false;
+        }
+        append_utf8_codepoint(out, codepoint);
+    }
+    return true;
+}
+
+inline void decode_latin1(const const_byte_view value, string& out) {
+    out.clear();
+    for (const byte_t character: value) {
+        append_utf8_codepoint(out, character);
+    }
+}
+
+inline bool is_printable_string_character(const byte_t character) noexcept {
+    return (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z') ||
+           (character >= '0' && character <= '9') || character == ' ' || character == '\'' || character == '(' ||
+           character == ')' || character == '+' || character == ',' || character == '-' || character == '.' ||
+           character == '/' || character == ':' || character == '=' || character == '?';
+}
+
+inline bool is_allowed_ia5(const const_byte_view value) noexcept {
+    for (const byte_t character: value) {
+        if (character > 0x7FU) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool is_allowed_numeric_string(const const_byte_view value) noexcept {
+    for (const byte_t character: value) {
+        if ((character < '0' || character > '9') && character != ' ') {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool is_allowed_visible_string(const const_byte_view value) noexcept {
+    for (const byte_t character: value) {
+        if (character < 0x20U || character > 0x7EU) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline string normalize_directory_string(const string_view value) {
+    string result;
+    bool pending_space = false;
+    for (const char raw: value) {
+        const auto character = static_cast<unsigned char>(raw);
+        if (character == ' ' || character == '\t' || character == '\n' || character == '\r' || character == '\f' ||
+            character == '\v') {
+            if (!result.empty()) {
+                pending_space = true;
+            }
+            continue;
+        }
+        if (pending_space) {
+            result.push_back(' ');
+            pending_space = false;
+        }
+        if (character >= 'A' && character <= 'Z') {
+            result.push_back(static_cast<char>(character - 'A' + 'a'));
+        } else {
+            result.push_back(static_cast<char>(character));
+        }
+    }
+    return result;
+}
+
+inline bool decode_name_value(const asn1_element& attribute_value, string& decoded, string& canonical_value) {
+    if (attribute_value.tag_class != asn1_class::universal || attribute_value.constructed) {
+        return false;
+    }
+    bool known_string = true;
+    switch (attribute_value.tag) {
+        case asn1_tag::utf8_string:
+            if (!decode_utf8_strict(attribute_value.value, decoded)) {
+                return false;
+            }
+            break;
+        case asn1_tag::bmp_string:
+            if (!decode_utf16be_strict(attribute_value.value, decoded)) {
+                return false;
+            }
+            break;
+        case asn1_tag::universal_string:
+            if (!decode_utf32be_strict(attribute_value.value, decoded)) {
+                return false;
+            }
+            break;
+        case asn1_tag::printable_string:
+            if (attribute_value.value.empty()) {
+                decoded.clear();
+                break;
+            }
+            for (const byte_t character: attribute_value.value) {
+                if (!is_printable_string_character(character)) {
+                    return false;
+                }
+            }
+            decoded.assign(reinterpret_cast<const char*>(attribute_value.value.data()), attribute_value.value.size());
+            break;
+        case asn1_tag::ia5_string:
+            if (!is_allowed_ia5(attribute_value.value)) {
+                return false;
+            }
+            decoded.assign(reinterpret_cast<const char*>(attribute_value.value.data()), attribute_value.value.size());
+            break;
+        case asn1_tag::numeric_string:
+            if (!is_allowed_numeric_string(attribute_value.value)) {
+                return false;
+            }
+            decoded.assign(reinterpret_cast<const char*>(attribute_value.value.data()), attribute_value.value.size());
+            break;
+        case asn1_tag::visible_string:
+            if (!is_allowed_visible_string(attribute_value.value)) {
+                return false;
+            }
+            decoded.assign(reinterpret_cast<const char*>(attribute_value.value.data()), attribute_value.value.size());
+            break;
+        case asn1_tag::t61_string:
+        case asn1_tag::videotex_string:
+        case asn1_tag::graphic_string:
+        case asn1_tag::general_string:
+            decode_latin1(attribute_value.value, decoded);
+            break;
+        default:
+            known_string = false;
+            decoded.assign(reinterpret_cast<const char*>(attribute_value.value.data()), attribute_value.value.size());
+            break;
+    }
+    canonical_value.clear();
+    if (known_string) {
+        canonical_value.push_back('s');
+        canonical_value += normalize_directory_string(decoded.view());
+    } else {
+        canonical_value.push_back('r');
+        canonical_value.push_back(static_cast<char>(static_cast<uint8_t>(attribute_value.tag)));
+        canonical_value.append(decoded.data(), decoded.size());
+    }
+    return true;
+}
+
 inline string escape_name_value(const const_byte_view value) {
     string result;
     for (size_t index = 0; index < value.size(); ++index) {
@@ -247,18 +552,33 @@ inline string escape_name_value(const const_byte_view value) {
     return result;
 }
 
-inline bool format_distinguished_name(const const_byte_view der, string& text, string* common_name) {
+inline void sort_canonical_attributes(vector<string>& attributes) {
+    for (size_t index = 1; index < attributes.size(); ++index) {
+        string current = move(attributes[index]);
+        size_t position = index;
+        while (position > 0 && current < attributes[position - 1]) {
+            attributes[position] = move(attributes[position - 1]);
+            --position;
+        }
+        attributes[position] = move(current);
+    }
+}
+
+inline bool format_distinguished_name(const const_byte_view der, string& text, string* common_name,
+                                      vector<vector<string>>* canonical_rdns = nullptr) {
     der_reader reader(der);
     asn1_element top;
     if (!reader.next(top) || top.tag != asn1_tag::sequence || !reader.enter(top)) {
         return false;
     }
     vector<string> parts;
+    vector<vector<string>> canonical;
     asn1_element set;
     while (reader.next(set)) {
         if (set.tag != asn1_tag::set || !reader.enter(set)) {
             return false;
         }
+        vector<string> canonical_rdn;
         asn1_element attribute;
         while (reader.next(attribute)) {
             if (attribute.tag != asn1_tag::sequence || !reader.enter(attribute)) {
@@ -270,7 +590,13 @@ inline bool format_distinguished_name(const const_byte_view der, string& text, s
                 return false;
             }
             const string dotted = oid_to_text(attribute_oid.value);
-            const string displayed = escape_name_value(attribute_value.raw.view(attribute_value.header_size));
+            string decoded;
+            string canonical_value;
+            if (!decode_name_value(attribute_value, decoded, canonical_value)) {
+                return false;
+            }
+            const string displayed =
+                    escape_name_value(const_byte_view(reinterpret_cast<const byte_t*>(decoded.data()), decoded.size()));
             const string_view short_name = short_attribute_name(dotted.view());
             string part(short_name.data(), short_name.size());
             part.push_back('=');
@@ -279,13 +605,24 @@ inline bool format_distinguished_name(const const_byte_view der, string& text, s
             if (common_name != nullptr && dotted == "2.5.4.3") {
                 *common_name = displayed;
             }
-            if (!reader.leave() || !reader.empty()) {
+            string canonical_attribute = dotted;
+            canonical_attribute.push_back('\0');
+            canonical_attribute += canonical_value;
+            canonical_rdn.push_back(move(canonical_attribute));
+            if (!reader.empty() || !reader.leave()) {
                 return false;
             }
         }
         if (!reader.leave()) {
             return false;
         }
+        if (canonical_rdns != nullptr) {
+            sort_canonical_attributes(canonical_rdn);
+            canonical.push_back(move(canonical_rdn));
+        }
+    }
+    if (canonical_rdns != nullptr) {
+        *canonical_rdns = move(canonical);
     }
     text.clear();
     for (size_t index = parts.size(); index-- > 0;) {
@@ -295,6 +632,241 @@ inline bool format_distinguished_name(const const_byte_view der, string& text, s
         text += parts[index];
     }
     return true;
+}
+
+inline bool canonical_rdn_equal(const vector<string>& lhs, const vector<string>& rhs) noexcept {
+    if (lhs.size() != rhs.size()) {
+        return false;
+    }
+    for (size_t index = 0; index < lhs.size(); ++index) {
+        const string& left = lhs[index];
+        const string& right = rhs[index];
+        if (left.size() != right.size()) {
+            return false;
+        }
+        for (size_t i = 0; i < left.size(); ++i) {
+            if (left[i] != right[i]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+inline bool canonical_rdns_equal(const vector<vector<string>>& lhs, const vector<vector<string>>& rhs) noexcept {
+    if (lhs.size() != rhs.size()) {
+        return false;
+    }
+    for (size_t index = 0; index < lhs.size(); ++index) {
+        if (!canonical_rdn_equal(lhs[index], rhs[index])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool distinguished_name_equal(const const_byte_view lhs, const const_byte_view rhs) {
+    string left_text;
+    string right_text;
+    vector<vector<string>> left_rdns;
+    vector<vector<string>> right_rdns;
+    if (!format_distinguished_name(lhs, left_text, nullptr, &left_rdns) ||
+        !format_distinguished_name(rhs, right_text, nullptr, &right_rdns)) {
+        return false;
+    }
+    return canonical_rdns_equal(left_rdns, right_rdns);
+}
+
+inline bool distinguished_name_prefix_matches(const const_byte_view subject, const const_byte_view constraint) {
+    string subject_text;
+    string constraint_text;
+    vector<vector<string>> subject_rdns;
+    vector<vector<string>> constraint_rdns;
+    if (!format_distinguished_name(subject, subject_text, nullptr, &subject_rdns) ||
+        !format_distinguished_name(constraint, constraint_text, nullptr, &constraint_rdns)) {
+        return false;
+    }
+    if (subject_rdns.size() < constraint_rdns.size()) {
+        return false;
+    }
+    for (size_t index = 0; index < constraint_rdns.size(); ++index) {
+        if (!canonical_rdn_equal(subject_rdns[index], constraint_rdns[index])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool distribution_point_name_identical(const distribution_point_name& lhs,
+                                              const distribution_point_name& rhs) noexcept {
+    if (lhs.kind != rhs.kind || lhs.unsupported != rhs.unsupported || lhs.duplicate != rhs.duplicate) {
+        return false;
+    }
+    return bytes_equal(lhs.encoded, rhs.encoded.view());
+}
+
+inline bool parse_distribution_full_name(const const_byte_view value, distribution_point_name& out) {
+    der_reader reader(value);
+    asn1_element name;
+    bool any = false;
+    while (reader.next(name)) {
+        any = true;
+        if (name.tag_class != asn1_class::context) {
+            return false;
+        }
+        if (name.tag_number == 6) {
+            if (name.constructed || name.value.empty() || !is_allowed_ia5(name.value)) {
+                return false;
+            }
+            string uri(reinterpret_cast<const char*>(name.value.data()), name.value.size());
+            for (const string& existing: out.uris) {
+                if (existing == uri) {
+                    out.duplicate = true;
+                }
+            }
+            out.uris.push_back(move(uri));
+        } else if (name.tag_number == 4) {
+            if (!name.constructed) {
+                return false;
+            }
+            string formatted;
+            if (!format_distinguished_name(name.value, formatted, nullptr)) {
+                return false;
+            }
+            const byte_vector der(name.value.begin(), name.value.end());
+            for (const byte_vector& existing: out.directory_names) {
+                if (bytes_equal(existing, der.view())) {
+                    out.duplicate = true;
+                }
+            }
+            out.directory_names.push_back(der);
+        } else {
+            out.unsupported = true;
+        }
+    }
+    return any && reader.empty();
+}
+
+inline bool parse_distribution_point_name(const asn1_element& wrapper, distribution_point_name& out) {
+    out = distribution_point_name();
+    if (wrapper.tag_class != asn1_class::context || wrapper.tag_number != 0 || !wrapper.constructed) {
+        return false;
+    }
+    out.encoded.assign(wrapper.value.begin(), wrapper.value.end());
+    der_reader reader(wrapper.value);
+    asn1_element choice;
+    if (!reader.next(choice) || !reader.empty() || choice.tag_class != asn1_class::context) {
+        return false;
+    }
+    if (choice.tag_number == 0) {
+        if (!choice.constructed) {
+            return false;
+        }
+        out.kind = distribution_point_name_kind::full_name;
+        return parse_distribution_full_name(choice.value, out);
+    }
+    if (choice.tag_number == 1) {
+        if (!choice.constructed) {
+            return false;
+        }
+        out.kind = distribution_point_name_kind::relative_name;
+        return true;
+    }
+    out.kind = distribution_point_name_kind::unsupported;
+    out.unsupported = true;
+    return true;
+}
+
+inline bool parse_crl_distribution_points(const const_byte_view value, vector<distribution_point_name>& out,
+                                          bool& missing, bool& duplicate, bool& unsupported) {
+    out.clear();
+    missing = false;
+    duplicate = false;
+    unsupported = false;
+    der_reader reader(value);
+    asn1_element top;
+    if (!reader.next(top) || top.tag != asn1_tag::sequence || !reader.enter(top)) {
+        return false;
+    }
+    asn1_element distribution_point;
+    size_t count = 0;
+    while (reader.next(distribution_point)) {
+        if (distribution_point.tag != asn1_tag::sequence) {
+            return false;
+        }
+        distribution_point_name name;
+        bool has_name = false;
+        bool has_reasons = false;
+        bool has_issuer = false;
+        der_reader fields(distribution_point.value);
+        asn1_element field;
+        while (fields.next(field)) {
+            if (field.tag_class != asn1_class::context) {
+                return false;
+            }
+            if (field.tag_number == 0) {
+                if (has_name || !field.constructed) {
+                    return false;
+                }
+                has_name = true;
+                if (!parse_distribution_point_name(field, name)) {
+                    return false;
+                }
+            } else if (field.tag_number == 1) {
+                if (has_reasons || field.constructed || field.value.empty() || field.value[0] > 7) {
+                    return false;
+                }
+                has_reasons = true;
+            } else if (field.tag_number == 2) {
+                if (has_issuer || !field.constructed) {
+                    return false;
+                }
+                has_issuer = true;
+            } else {
+                return false;
+            }
+        }
+        if (!has_name) {
+            name.kind = distribution_point_name_kind::none;
+            missing = true;
+        }
+        if (name.kind == distribution_point_name_kind::relative_name ||
+            name.kind == distribution_point_name_kind::unsupported || name.unsupported) {
+            unsupported = true;
+        }
+        for (const distribution_point_name& existing: out) {
+            if (distribution_point_name_identical(existing, name)) {
+                duplicate = true;
+            }
+        }
+        out.push_back(move(name));
+        ++count;
+    }
+    return reader.leave() && reader.empty() && count != 0;
+}
+
+inline bool distribution_point_names_match(const distribution_point_name& idp,
+                                           const distribution_point_name& certificate) {
+    if (idp.kind != distribution_point_name_kind::full_name ||
+        certificate.kind != distribution_point_name_kind::full_name || idp.unsupported || certificate.unsupported ||
+        idp.duplicate || certificate.duplicate) {
+        return false;
+    }
+    for (const string& idp_uri: idp.uris) {
+        for (const string& cert_uri: certificate.uris) {
+            if (idp_uri == cert_uri) {
+                return true;
+            }
+        }
+    }
+    for (const byte_vector& idp_name: idp.directory_names) {
+        for (const byte_vector& cert_name: certificate.directory_names) {
+            if (distinguished_name_equal(idp_name.view(), cert_name.view())) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 inline bool read_decimal(const const_byte_view data, const size_t offset, const size_t count, int32_t& value) {
@@ -322,7 +894,7 @@ inline optional<system_clock::time_point> parse_time(const asn1_element& element
     const bool generalized = element.tag == asn1_tag::generalized_time;
     const size_t year_digits = generalized ? 4 : 2;
     const size_t expected = year_digits + 11;
-    if (data.size() != expected && data.size() != expected - 2) {
+    if (data.size() != expected) {
         return none;
     }
     int32_t year = 0;
@@ -342,7 +914,7 @@ inline optional<system_clock::time_point> parse_time(const asn1_element& element
         !read_decimal(data, offset + 4, 2, hour) || !read_decimal(data, offset + 6, 2, minute)) {
         return none;
     }
-    if (data.size() == expected && !read_decimal(data, offset + 8, 2, second)) {
+    if (!read_decimal(data, offset + 8, 2, second)) {
         return none;
     }
     if (!date::is_valid(year, month, day) || !time::is_valid(hour, minute, second)) {

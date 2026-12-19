@@ -70,6 +70,25 @@ TEST(QuicPacketProtectionTest, ShortPacketRoundtripAndTamperRejected) {
                                        parsed_dcid, parsed_scid, packet_number, decrypted));
 }
 
+TEST(QuicPacketProtectionTest, ReportsReservedBitsViolation) {
+    const quic_packet_keys keys{};
+    const byte_vector dcid(8, 0x22);
+    auto packet = quic_protect_packet(keys, false, 0, dcid, {}, 1, {0x01});
+    ASSERT_FALSE(packet.empty());
+    packet[0] ^= 0x08;
+    bool long_header = false;
+    uint8_t long_type = 0;
+    byte_vector destination;
+    byte_vector source;
+    uint64_t packet_number = 0;
+    byte_vector payload;
+    bool reserved_bits_invalid = false;
+    EXPECT_FALSE(quic_unprotect_packet(keys, const_byte_view(packet.data(), packet.size()), long_header, long_type,
+                                       destination, source, packet_number, payload, none, nullptr, dcid.size(), nullptr,
+                                       &reserved_bits_invalid));
+    EXPECT_TRUE(reserved_bits_invalid);
+}
+
 TEST(QuicPacketProtectionTest, SingleByteControlPacketIsPaddedAndAuthenticated) {
     const quic_packet_keys keys{};
     const byte_vector dcid(8, 0x16);

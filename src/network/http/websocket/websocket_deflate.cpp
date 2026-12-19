@@ -408,6 +408,7 @@ websocket_deflate::result websocket_deflate::process(const string_view data, con
     }
 
     byte_t buffer[deflate_chunk_size.bytes()];
+    bool stream_ended = false;
     while (true) {
         stream.next_out = buffer;
         stream.avail_out = static_cast<::uInt>(sizeof(buffer));
@@ -429,6 +430,7 @@ websocket_deflate::result websocket_deflate::process(const string_view data, con
         }
 
         if (code == Z_STREAM_END) {
+            stream_ended = true;
             break;
         }
         if (stream.avail_out != 0 && stream.avail_in == 0) {
@@ -453,7 +455,11 @@ websocket_deflate::result websocket_deflate::process(const string_view data, con
         out.resize(out.size() - 4);
     }
 
-    if (is_final && impl_->no_context_takeover) {
+    if (!impl_->compress && stream_ended) {
+        // A peer may end a DEFLATE stream with BFINAL=1 even when context takeover was negotiated;
+        // the next message starts a fresh stream.
+        reset_context();
+    } else if (is_final && impl_->no_context_takeover) {
         reset_context();
     }
 #else

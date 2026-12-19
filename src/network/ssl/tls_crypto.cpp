@@ -8,8 +8,6 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-    constexpr uint64_t max_records_per_key = 1ULL << 24;
-
     byte_vector hash_digest(const tls_hash hash, const const_byte_view data) {
         return hash == tls_hash::sha384 ? SHA384::hash(data) : SHA256::hash(data);
     }
@@ -199,11 +197,22 @@ bool tls_ticket_age_valid(const uint32_t obfuscated_age, const uint32_t age_add,
 }
 
 void tls_record_layer::init(const tls_version version, const tls_traffic_keys& keys, const bool is_server) {
+    reset();
     version_ = version;
     keys_ = keys;
     is_server_ = is_server;
+}
+
+void tls_record_layer::reset() noexcept {
+    keys_ = tls_traffic_keys{};
+    version_ = tls_version::tls_1_3;
+    is_server_ = false;
     sequence_ = 0;
 }
+
+uint64_t tls_record_layer::sequence() const noexcept { return sequence_; }
+
+void tls_record_layer::set_sequence(const uint64_t sequence) noexcept { sequence_ = sequence; }
 
 byte_vector tls_record_layer::nonce() const {
     if (version_ == tls_version::tls_1_3) {
@@ -218,7 +227,7 @@ byte_vector tls_record_layer::nonce() const {
 }
 
 byte_vector tls_record_layer::seal(const tls_content_type type, const const_byte_view plaintext) {
-    if (sequence_ >= max_records_per_key) {
+    if (keys_.key.empty() || keys_.iv.empty() || sequence_ >= tls_max_records_per_key) {
         return {};
     }
     const tls_cipher_traits traits = cipher_traits(keys_.suite);
@@ -267,7 +276,7 @@ byte_vector tls_record_layer::seal(const tls_content_type type, const const_byte
 
 optional<byte_vector> tls_record_layer::open(const tls_content_type record, tls_content_type& type,
                                              const const_byte_view payload) {
-    if (sequence_ >= max_records_per_key) {
+    if (keys_.key.empty() || keys_.iv.empty() || sequence_ >= tls_max_records_per_key) {
         return none;
     }
     const tls_cipher_traits traits = cipher_traits(keys_.suite);

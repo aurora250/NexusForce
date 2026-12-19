@@ -94,6 +94,48 @@ void dtls13_record_layer::init(const uint64_t epoch, const tls_cipher_suite suit
     replay_.reset();
 }
 
+bool dtls13_record_layer::rekey(const const_byte_view traffic_secret) {
+    if (!initialized_ || !supported_suite(suite_)) {
+        return false;
+    }
+    const tls_hash hash = hash_for_suite(suite_);
+    const size_t key_length = key_size_for_suite(suite_);
+    if (traffic_secret.size() != tls_hash_size(hash)) {
+        return false;
+    }
+    const byte_vector key = tls_hkdf_expand_label(hash, traffic_secret, "key", const_byte_view(), key_length);
+    const byte_vector iv = tls_hkdf_expand_label(hash, traffic_secret, "iv", const_byte_view(), dtls13_iv_size);
+    const byte_vector sn_key = tls_hkdf_expand_label(hash, traffic_secret, "sn", const_byte_view(), key_length);
+    if (key.size() != key_length || iv.size() != dtls13_iv_size || sn_key.size() != key_length) {
+        return false;
+    }
+    traffic_secret_.assign(traffic_secret);
+    key_ = key;
+    iv_ = iv;
+    sn_key_ = sn_key;
+    return true;
+}
+
+byte_vector dtls13_update_traffic_secret(const tls_cipher_suite suite, const const_byte_view traffic_secret) {
+    if (!supported_suite(suite)) {
+        return {};
+    }
+    const tls_hash hash = hash_for_suite(suite);
+    const size_t hash_length = tls_hash_size(hash);
+    if (traffic_secret.size() != hash_length) {
+        return {};
+    }
+    return tls_hkdf_expand_label(hash, traffic_secret, "traffic upd", const_byte_view(), hash_length);
+}
+
+bool dtls13_parse_key_update(const const_byte_view body, uint8_t& request_update) {
+    if (body.size() != 1 || (body[0] != 0 && body[0] != 1)) {
+        return false;
+    }
+    request_update = body[0];
+    return true;
+}
+
 void dtls13_record_layer::reset() noexcept {
     sequence_ = 0;
     highest_ = 0;

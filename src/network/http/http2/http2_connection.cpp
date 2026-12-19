@@ -434,12 +434,11 @@ void http2_connection::handle_headers_frame(http2_flag flags, uint32_t stream_id
 
         streams_[stream_id] = make_unique<http2_stream>(stream_id);
         pending_[stream_id] = move(ps);
-        if (!pending_[stream_id].refused && !priority_tree_.contains(stream_id) &&
-            priority_tree_.size() >= max_priority_nodes_.bytes()) {
-            connection_error(http2_error::enhance_your_calm, "too many priority nodes");
-            return;
-        }
         if (!pending_[stream_id].refused && (parsed.has_priority || !priority_tree_.contains(stream_id))) {
+            if (priority_update_exceeds_limit(stream_id, stream_priority)) {
+                connection_error(http2_error::enhance_your_calm, "too many priority nodes");
+                return;
+            }
             priority_tree_.update(stream_id, stream_priority);
         }
     } else {
@@ -454,6 +453,10 @@ void http2_connection::handle_headers_frame(http2_flag flags, uint32_t stream_id
             return;
         }
         if (parsed.has_priority) {
+            if (priority_update_exceeds_limit(stream_id, stream_priority)) {
+                connection_error(http2_error::enhance_your_calm, "too many priority nodes");
+                return;
+            }
             priority_tree_.update(stream_id, stream_priority);
         }
     }
@@ -574,6 +577,19 @@ void http2_connection::handle_continuation_frame(http2_flag flags, uint32_t stre
     }
 }
 
+bool http2_connection::priority_update_exceeds_limit(const uint32_t stream_id,
+                                                     const http2_priority& priority) const noexcept {
+    size_t additions = 0;
+    if (!priority_tree_.contains(stream_id)) {
+        ++additions;
+    }
+    if (priority.stream_dependency != 0 && priority.stream_dependency != stream_id &&
+        !priority_tree_.contains(priority.stream_dependency)) {
+        ++additions;
+    }
+    return priority_tree_.size() + additions > max_priority_nodes_.bytes();
+}
+
 void http2_connection::handle_priority_frame(uint32_t stream_id, const byte_t* payload, size_t len) {
     // RFC 7540 §6.3: PRIORITY is never valid on the connection stream.
     if (stream_id == 0) {
@@ -600,6 +616,10 @@ void http2_connection::handle_priority_frame(uint32_t stream_id, const byte_t* p
     priority.stream_dependency = dependency;
     priority.weight = *weight_opt;
     priority.exclusive = (*dependency_opt & 0x80000000) != 0;
+    if (priority_update_exceeds_limit(stream_id, priority)) {
+        connection_error(http2_error::enhance_your_calm, "too many priority nodes");
+        return;
+    }
     priority_tree_.update(stream_id, priority);
 }
 
@@ -684,6 +704,7 @@ void http2_connection::handle_goaway_frame(const byte_t* payload, size_t len) {
     }
 
     peer_goaway_received_ = true;
+    peer_goaway_closes_connection_ = !streams_.empty() || !pending_.empty() || !outbound_.empty();
     const uint32_t last_stream_id = *stream_opt & 0x7FFFFFFF;
     peer_last_stream_id_ = min(last_stream_id, peer_last_stream_id_);
 
@@ -701,8 +722,6 @@ void http2_connection::handle_goaway_frame(const byte_t* payload, size_t len) {
         request_meta_.erase(id);
         priority_tree_.remove(id);
     }
-
-    maybe_close_after_goaway();
 }
 
 void http2_connection::handle_rst_stream_frame(uint32_t stream_id, const byte_t* /*payload*/, size_t len) {
@@ -1503,6 +1522,9 @@ void http2_connection::maybe_close_after_goaway() {
     if (!peer_goaway_received_ && !draining_) {
         return;
     }
+    if (peer_goaway_received_ && !draining_ && !peer_goaway_closes_connection_) {
+        return;
+    }
     if (!streams_.empty() || !pending_.empty() || !outbound_.empty()) {
         return;
     }
@@ -1755,6 +1777,9 @@ void http2_connection::close_connection(http2_error error) {
     cancel_drain_timer();
 
     flush_writes();
+    if (socket_ && socket_->is_open()) {
+        static_cast<void>(socket_->shutdown_send());
+    }
 
     unregister_io();
 

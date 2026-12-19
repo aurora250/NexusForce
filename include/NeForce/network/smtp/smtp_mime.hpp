@@ -46,6 +46,34 @@ struct NEFORCE_API smtp_mailbox {
 };
 
 /**
+ * @struct smtp_mail_group
+ * @brief RFC 5322 邮件组地址
+ */
+struct NEFORCE_API smtp_mail_group {
+    string name;                  ///< 组显示名
+    vector<smtp_mailbox> members; ///< 组成员邮箱
+};
+
+/**
+ * @struct smtp_header_less
+ * @brief 邮件头字段名的大小写不敏感比较器
+ */
+struct NEFORCE_API smtp_header_less {
+    /**
+     * @brief 忽略大小写比较两个头字段名
+     * @param lhs 左侧字段名
+     * @param rhs 右侧字段名
+     * @return lhs 忽略大小写后小于 rhs 时返回 true
+     */
+    NEFORCE_NODISCARD bool operator()(const string& lhs, const string& rhs) const noexcept;
+};
+
+inline bool smtp_header_less::operator()(const string& lhs, const string& rhs) const noexcept {
+    return lhs.compare_ignore_case(rhs.view()) < 0;
+}
+
+
+/**
  * @struct smtp_attachment
  * @brief MIME 附件或内嵌资源
  */
@@ -71,7 +99,7 @@ struct NEFORCE_API smtp_attachment {
  * @class smtp_mime_message
  * @brief RFC 5322/MIME 邮件消息
  *
- * 支持纯文本正文、HTML 正文、普通附件与内嵌资源：
+ * 支持纯文本正文、HTML 正文、普通附件与内嵌资源、邮件组地址：
  * - 无附件且同时存在 text/html 正文时生成 multipart/alternative
  * - 存在普通附件时生成 multipart/mixed
  * - 存在内嵌资源时生成 multipart/related，普通附件与内嵌资源同时存在时外层使用 multipart/mixed
@@ -79,20 +107,23 @@ struct NEFORCE_API smtp_attachment {
  */
 class NEFORCE_API smtp_mime_message {
 public:
-    smtp_mailbox from;                   ///< 发件人
-    vector<smtp_mailbox> to;             ///< 主收件人列表
-    vector<smtp_mailbox> cc;             ///< 抄送列表
-    vector<smtp_mailbox> bcc;            ///< 密送列表
-    string subject;                      ///< 邮件主题
-    string text_body;                    ///< 纯文本正文
-    string html_body;                    ///< HTML 正文
-    vector<smtp_attachment> attachments; ///< 附件与内嵌资源
-    map<string, string> headers;         ///< 额外头部
+    smtp_mailbox from;                             ///< 发件人
+    vector<smtp_mailbox> to;                       ///< 主收件人列表
+    vector<smtp_mailbox> cc;                       ///< 抄送列表
+    vector<smtp_mailbox> bcc;                      ///< 密送列表
+    vector<smtp_mail_group> to_groups;             ///< 主收件人邮件组列表
+    vector<smtp_mail_group> cc_groups;             ///< 抄送邮件组列表
+    vector<smtp_mail_group> bcc_groups;            ///< 密送邮件组列表
+    string subject;                                ///< 邮件主题
+    string text_body;                              ///< 纯文本正文
+    string html_body;                              ///< HTML 正文
+    vector<smtp_attachment> attachments;           ///< 附件与内嵌资源
+    map<string, string, smtp_header_less> headers; ///< 额外头部，大小写不敏感
 
     /**
      * @brief 生成 RFC 5322/MIME 消息
      * @return 以 CRLF 作为换行的完整消息文本
-     * @throws smtp_mime_exception 地址、主题、文件名、Content-ID 或额外头部包含 CR/LF、
+     * @throws smtp_mime_exception 地址、组名、主题、文件名、Content-ID 或额外头部包含 CR/LF、
      *                             控制字符或非法 MIME 类型时抛出
      * @note 额外头部中与结构化字段同名的条目会被忽略，避免与消息对象中的字段冲突，Date 与 Message-ID 除外
      */
@@ -104,7 +135,6 @@ public:
      * @return 解析出的消息对象
      * @throws smtp_mime_exception 头部缺少冒号、multipart 缺少 boundary、缺少终止 boundary、
      *                             传输编码无法识别、base64/quoted-printable 内容损坏或嵌套层级/部件数量超限时抛出
-     * @note 头部折行会先按 RFC 5322 展开，Subject 与显示名会解码 RFC 2047 encoded-word
      */
     NEFORCE_NODISCARD static smtp_mime_message parse(string_view raw);
 
@@ -119,7 +149,8 @@ public:
     /**
      * @brief 转换为 SMTP 客户端消息
      * @return 仅包含裸地址、主题、正文与额外头部的 smtp_message
-     * @note Bcc 地址会保留在返回对象中，由调用方决定是否加入 SMTP 信封
+     *
+     * Bcc 地址会保留在返回对象中，由调用方决定是否加入 SMTP 信封。邮件组成员会展开为裸地址。
      */
     NEFORCE_NODISCARD smtp_message to_smtp_message() const;
 };

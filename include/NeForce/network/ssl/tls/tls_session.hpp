@@ -6,6 +6,7 @@
  * @brief 不可变 TLS 会话票据
  */
 
+#include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/network/ssl/tls/tls_types.hpp"
@@ -102,6 +103,19 @@ public:
      * @return 32 字节指纹，建链时未使用客户端证书返回空
      */
     NEFORCE_NODISCARD const_byte_view client_certificate_fingerprint() const noexcept;
+
+    /**
+     * @brief 获取建链时保存的对端证书链
+     * @return 按 DER 编码保存的证书链，空会话或无对端证书返回空
+     */
+    NEFORCE_NODISCARD const vector<byte_vector>& peer_certificates() const noexcept;
+
+    /**
+     * @brief 返回附带对端证书链的会话副本
+     * @param certificates 按 DER 编码保存的对端证书链
+     * @return 附带证书链的会话，证书数量或大小非法时返回空会话
+     */
+    NEFORCE_NODISCARD tls_session with_peer_certificates(const vector<byte_vector>& certificates) const;
 
     /**
      * @brief 获取创建时间

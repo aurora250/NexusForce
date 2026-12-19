@@ -7,6 +7,8 @@
 #include <NeForce/network/ssl/tls/tls_types.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
+NEFORCE_INLINE17 constexpr uint64_t tls_max_records_per_key = 1ULL << 24;
+
 enum class tls_hash : uint8_t {
     sha256,
     sha384
@@ -30,53 +32,28 @@ struct tls_traffic_keys {
     byte_vector iv;
 };
 
-/**
- * @brief TLS 扩展
- */
 struct tls_extension {
-    uint16_t type{0};      ///< 扩展类型
-    const_byte_view value; ///< 扩展数据
+    uint16_t type{0};
+    const_byte_view value;
 };
 
-/**
- * @brief 严格解析扩展块
- * @param extensions 扩展块
- * @return 扩展项列表，长度越界、尾随字节或重复扩展类型时返回空
- */
 NEFORCE_NODISCARD optional<vector<tls_extension>> tls_parse_extensions(const_byte_view extensions);
-
-/**
- * @brief 在已解析扩展中查找指定类型
- * @param extensions 扩展项列表
- * @param type 扩展类型
- * @param value 输出扩展数据
- * @return 找到返回 true
- */
 NEFORCE_NODISCARD bool tls_find_extension(const vector<tls_extension>& extensions, uint16_t type,
                                           const_byte_view& value) noexcept;
 
-/**
- * @brief 计算 RFC 8446 obfuscated_ticket_age
- * @param age_add 票据 age_add
- * @param elapsed 自接收到票据起的毫秒数，负数按 0 处理
- * @return 混淆后的 32 位票据年龄
- */
 NEFORCE_NODISCARD uint32_t tls_obfuscated_ticket_age(uint32_t age_add, milliseconds elapsed) noexcept;
 
-/**
- * @brief 校验 obfuscated_ticket_age 是否落在合理窗口内
- * @param obfuscated_age 客户端上报的混淆年龄
- * @param age_add 票据 age_add
- * @param expected 服务端计算的票据年龄
- * @param window 允许的偏差窗口
- * @return 偏差在窗口内返回 true
- */
 NEFORCE_NODISCARD bool tls_ticket_age_valid(uint32_t obfuscated_age, uint32_t age_add, milliseconds expected,
                                             milliseconds window) noexcept;
 
 class tls_record_layer {
 public:
     void init(tls_version version, const tls_traffic_keys& keys, bool is_server);
+    void reset() noexcept;
+
+    NEFORCE_NODISCARD uint64_t sequence() const noexcept;
+    void set_sequence(uint64_t sequence) noexcept;
+
     NEFORCE_NODISCARD byte_vector seal(tls_content_type type, const_byte_view plaintext);
     NEFORCE_NODISCARD optional<byte_vector> open(tls_content_type record, tls_content_type& type,
                                                  const_byte_view payload);

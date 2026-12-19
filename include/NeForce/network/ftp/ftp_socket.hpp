@@ -113,7 +113,7 @@ protected:
      */
     void drop_control_tls() noexcept;
 
-    NEFORCE_NODISCARD void* export_tls_session() const noexcept;
+    NEFORCE_NODISCARD shared_ptr<tls_session> export_tls_session() const noexcept;
 
 #ifdef NEFORCE_STANDARD_20
     task<result<size_t>> async_ctrl_send(memory_view<const char> data, cancellation_slot slot);

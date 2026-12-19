@@ -6,6 +6,8 @@ NEFORCE_BEGIN_NAMESPACE__
 namespace {
     constexpr byte_t OID_RSA_ENCRYPTION[] = {0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01};
 
+    bool finish_sequence(der_reader& reader) { return reader.empty() && reader.leave() && reader.empty(); }
+
     optional<ec_curve> curve_for_signature(const signature_algorithm algorithm) {
         switch (algorithm) {
             case signature_algorithm::ecdsa_secp256r1_sha256:
@@ -48,7 +50,7 @@ namespace {
             }
             const optional<rsa_public_key> key =
                     rsa_public_key::parse(const_byte_view(bit_string.value.data() + 1, bit_string.value.size() - 1));
-            if (!key) {
+            if (!key || !finish_sequence(reader)) {
                 return none;
             }
             return public_key::from_rsa(*key);
@@ -69,7 +71,7 @@ namespace {
             }
             const optional<ec_public_key> key = ec_public_key::parse(
                     *curve, const_byte_view(bit_string.value.data() + 1, bit_string.value.size() - 1));
-            if (!key) {
+            if (!key || !finish_sequence(reader)) {
                 return none;
             }
             return public_key::from_ec(*key);
@@ -87,6 +89,9 @@ namespace {
             ed25519_public_key raw{};
             for (size_t i = 0; i < 32; ++i) {
                 raw[i] = bit_string.value[i + 1];
+            }
+            if (!finish_sequence(reader)) {
+                return none;
             }
             return public_key::from_ed25519(raw);
         }
@@ -165,7 +170,7 @@ namespace {
                 return none;
             }
             const optional<rsa_private_key> key = rsa_private_key::parse(inner.value);
-            if (!key) {
+            if (!key || !finish_sequence(reader)) {
                 return none;
             }
             return private_material{public_key::algorithm::rsa, *key, none, none};
@@ -187,7 +192,7 @@ namespace {
             if (!key) {
                 key = ec_private_key::parse(inner.value, *curve);
             }
-            if (!key) {
+            if (!key || !finish_sequence(reader)) {
                 return none;
             }
             return private_material{public_key::algorithm::ec, none, *key, none};
@@ -211,6 +216,10 @@ namespace {
             ed25519_private_key seed;
             for (size_t i = 0; i < 32; ++i) {
                 seed[i] = raw[i];
+            }
+            const inner::scrub_guard seed_guard(seed.data(), seed.size());
+            if (!finish_sequence(reader)) {
+                return none;
             }
             return private_material{public_key::algorithm::ed25519, none, none, seed};
         }
@@ -378,14 +387,18 @@ optional<private_key> private_key::parse(const_byte_view der) {
     result.rsa_ = material->rsa;
     result.ec_ = material->ec;
     result.ed_ = material->ed;
+    if (material->ed.has_value()) {
+        memory_zero(material->ed->data(), material->ed->size());
+    }
     return result;
 }
 
 optional<private_key> private_key::parse_pem(const string_view pem) {
-    const optional<pem_block> block = pem_decode(pem);
+    optional<pem_block> block = pem_decode(pem);
     if (!block) {
         return none;
     }
+    const inner::scrub_guard der_guard(block->der.data(), block->der.size());
     return parse(const_byte_view(block->der.data(), block->der.size()));
 }
 

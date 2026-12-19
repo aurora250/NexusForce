@@ -283,6 +283,30 @@ namespace {
         return true;
     }
 
+    bool parse_digest_info(const digest_algorithm algorithm, const const_byte_view data,
+                           const const_byte_view expected_digest) {
+        if (digest_size(algorithm) == 0 || expected_digest.size() != digest_size(algorithm)) {
+            return false;
+        }
+        der_reader reader(data);
+        asn1_element sequence;
+        if (!reader.next(sequence) || sequence.tag != asn1_tag::sequence || !reader.enter(sequence)) {
+            return false;
+        }
+        asn1_element identifier;
+        if (!reader.next(identifier) || identifier.tag != asn1_tag::sequence) {
+            return false;
+        }
+        digest_algorithm parsed{};
+        if (!inner::parse_digest_algorithm_identifier(identifier.raw, parsed) || parsed != algorithm) {
+            return false;
+        }
+        asn1_element digest_octets;
+        return reader.next(digest_octets) && digest_octets.tag == asn1_tag::octet_string &&
+               digest_octets.value.size() == expected_digest.size() &&
+               constant_time_equal(digest_octets.value, expected_digest) && reader.empty();
+    }
+
     byte_vector mgf1(const digest_algorithm algorithm, const const_byte_view seed, const size_t length) {
         if (digest_size(algorithm) == 0) {
             return {};
@@ -340,6 +364,7 @@ namespace {
         const size_t excess = bytes * 8 - bits;
         for (;;) {
             byte_vector buffer(bytes);
+            const inner::scrub_guard buffer_guard(buffer.data(), buffer.size());
             fill_random(buffer);
             if (excess != 0) {
                 buffer[0] = static_cast<byte_t>(buffer[0] & (0xFFU >> excess));
@@ -355,6 +380,7 @@ namespace {
     // the value itself is fresh for every private operation.
     bigint random_blinding_multiplier() {
         byte_vector buffer(8);
+        const inner::scrub_guard buffer_guard(buffer.data(), buffer.size());
         fill_random(buffer);
         buffer[0] = static_cast<byte_t>(buffer[0] | 0x80U);
         buffer[7] = static_cast<byte_t>(buffer[7] | 0x01U);
@@ -450,6 +476,7 @@ namespace {
         const bigint one(1);
         for (;;) {
             byte_vector candidate(bytes);
+            const inner::scrub_guard candidate_guard(candidate.data(), candidate.size());
             fill_random(candidate);
             if (excess != 0) {
                 candidate[0] = static_cast<byte_t>(candidate[0] & (0xFFU >> excess));
@@ -514,14 +541,7 @@ bool rsa_public_key::verify_pkcs1(const digest_algorithm algorithm, const const_
             return false;
         }
         const size_t modulus_bytes = modulus_size_;
-        if (signature.size() != modulus_bytes) {
-            return false;
-        }
-        byte_vector digest_info;
-        if (!build_digest_info(algorithm, digest, digest_info)) {
-            return false;
-        }
-        if (modulus_bytes < digest_info.size() + 11) {
+        if (signature.size() != modulus_bytes || modulus_bytes < 11) {
             return false;
         }
         const bigint signature_value = bigint::from_bytes(signature);
@@ -530,18 +550,18 @@ bool rsa_public_key::verify_pkcs1(const digest_algorithm algorithm, const const_
         }
         const bigint message = signature_value.mod_exp_public(exponent_, modulus_);
         const byte_vector encoded = message.to_bytes(modulus_bytes);
-        const size_t padding_length = modulus_bytes - digest_info.size() - 3;
-        byte_vector expected(modulus_bytes, 0);
-        expected[0] = 0x00;
-        expected[1] = 0x01;
-        for (size_t i = 0; i < padding_length; ++i) {
-            expected[2 + i] = 0xFF;
+        if (encoded.size() < 11 || encoded[0] != 0x00 || encoded[1] != 0x01) {
+            return false;
         }
-        expected[2 + padding_length] = 0x00;
-        for (size_t i = 0; i < digest_info.size(); ++i) {
-            expected[3 + padding_length + i] = digest_info[i];
+        size_t separator = 2;
+        while (separator < encoded.size() && encoded[separator] == 0xFF) {
+            ++separator;
         }
-        return constant_time_equal(encoded.view(), expected.view());
+        if (separator < 10 || separator >= encoded.size() || encoded[separator] != 0x00) {
+            return false;
+        }
+        const const_byte_view digest_info(encoded.data() + separator + 1, encoded.size() - separator - 1);
+        return parse_digest_info(algorithm, digest_info, digest);
     } catch (...) {
         return false;
     }

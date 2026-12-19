@@ -210,19 +210,68 @@ TEST_F(HttpProcessInteropTest, H2SpecTlsConformance) {
     EXPECT_EQ(result.exit_code, 0) << "h2spec report:\n" << result.output.data() << "\n" << result.error.data();
 }
 
-TEST_F(HttpProcessInteropTest, Nghttp2TlsClientConformance) {
-    const path wsl = find_executable("WSL", "wsl");
-    if (wsl.empty()) {
-        GTEST_SKIP() << "wsl not found";
+TEST_F(HttpProcessInteropTest, H3SpecConformance) {
+    const path h3spec = find_executable("H3SPEC", "h3spec");
+    if (h3spec.empty()) {
+        GTEST_SKIP() << "h3spec not found: add it to PATH or set H3SPEC to the executable path";
     }
-    captured_process probe;
+    if (!tool_responds(h3spec, {"--help"}, "Usage:")) {
+        GTEST_SKIP() << "h3spec at " << h3spec.str().data() << " is not runnable";
+    }
+    const tls_credentials credentials = resolve_tls_credentials();
+    if (!credentials.available()) {
+        GTEST_SKIP() << "TLS certificate is not available; see docs/http-external-suites.md";
+    }
+
+    reactor server_ioc;
+    http_server server(ports(0u), server_ioc, 2);
+    http_server::http3_server_config configuration;
+    configuration.certificate_pem = file(credentials.certificate, false, file_access::read).read();
+    configuration.private_key_pem = file(credentials.private_key, false, file_access::read).read();
+    server.router().get("/", [](http_request&, http_response& res) { res.body = "h3spec"; });
     try {
-        probe = run_capture(wsl.str(), {"-d", "Ubuntu", "-e", "sh", "-c", "command -v nghttp"}, 15000);
-    } catch (const exception&) {
-        GTEST_SKIP() << "wsl is not runnable";
+        ASSERT_TRUE(server.enable_http3(move(configuration)));
+    } catch (const exception& e) {
+        FAIL() << "enable_http3 failed: " << e.what();
     }
-    if (probe.exit_code != 0) {
-        GTEST_SKIP() << "nghttp not found inside WSL Ubuntu (install nghttp2-client)";
+    ASSERT_TRUE(server.start());
+
+    captured_process result;
+    try {
+        result = run_capture(h3spec.str(), {"-n", "-t", "2000", "127.0.0.1", to_string(server.http3_port().value())},
+                             180000);
+    } catch (const exception& e) {
+        server.stop();
+        GTEST_SKIP() << "failed to execute h3spec: " << e.what();
+    }
+    server.stop();
+    EXPECT_EQ(result.exit_code, 0) << "h3spec report:\n" << result.output.data() << "\n" << result.error.data();
+}
+
+TEST_F(HttpProcessInteropTest, Nghttp2TlsClientConformance) {
+    path tool;
+    vector<string> prefix;
+    const path wsl = find_executable("WSL", "wsl");
+    if (!wsl.empty()) {
+        captured_process probe;
+        try {
+            probe = run_capture(wsl.str(), {"-d", "Ubuntu", "-e", "sh", "-c", "command -v nghttp"}, 15000);
+        } catch (const exception&) {
+            GTEST_SKIP() << "wsl is not runnable";
+        }
+        if (probe.exit_code != 0) {
+            GTEST_SKIP() << "nghttp not found inside WSL Ubuntu (install nghttp2-client)";
+        }
+        tool = wsl;
+        prefix = {"-d", "Ubuntu", "-e", "nghttp"};
+    } else {
+        tool = find_executable("NGHTTP2", "nghttp");
+        if (tool.empty()) {
+            GTEST_SKIP() << "nghttp not found: install nghttp2-client or set NGHTTP2";
+        }
+        if (!tool_responds(tool, {"--version"}, "nghttp2/")) {
+            GTEST_SKIP() << "nghttp at " << tool.str().data() << " is not runnable";
+        }
     }
 
     const tls_credentials credentials = resolve_tls_credentials();
@@ -243,7 +292,11 @@ TEST_F(HttpProcessInteropTest, Nghttp2TlsClientConformance) {
     captured_process result;
     try {
         const string url = "https://127.0.0.1:" + to_string(server.port().value()) + "/nghttp2";
-        result = run_capture(wsl.str(), {"-d", "Ubuntu", "-e", "nghttp", "-nv", "-y", url}, 60000);
+        vector<string> args = prefix;
+        args.push_back("-nv");
+        args.push_back("-y");
+        args.push_back(url);
+        result = run_capture(tool.str(), args, 60000);
     } catch (const exception&) {
         server.stop();
         GTEST_SKIP();
@@ -316,6 +369,30 @@ TEST_F(HttpProcessInteropTest, CurlClientAgainstNeForceServer) {
 
     server.stop();
     this_thread::sleep_for(milliseconds(300));
+}
+
+TEST_F(HttpProcessInteropTest, CurlHttp2TlsClientAgainstNeForceServer) {
+    const tls_credentials credentials = resolve_tls_credentials();
+    if (!credentials.available()) {
+        GTEST_SKIP() << "TLS certificate is not available; see docs/http-external-suites.md";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(credentials.certificate, credentials.private_key));
+    reactor server_ioc;
+    http_server server(ports(0u), server_ioc, move(server_ctx), 2);
+    server.router().get("/curl-h2", [](http_request&, http_response& res) {
+        res.status = http_status::ok;
+        res.status_message = "OK";
+        res.body = "curl-h2-ok";
+    });
+    ASSERT_TRUE(server.start());
+
+    const string url = "https://127.0.0.1:" + to_string(server.port().value()) + "/curl-h2";
+    const auto result = run_capture("curl", {"-sS", "--http2", "-k", "-D", "-", "-o", "-", url}, 30000);
+    server.stop();
+    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    EXPECT_TRUE(result.output.contains("HTTP/2 200"));
+    EXPECT_TRUE(result.output.contains("curl-h2-ok"));
 }
 
 TEST_F(HttpProcessInteropTest, NeForceClientAgainstPythonServer) {
@@ -581,7 +658,7 @@ TEST_F(HttpProcessInteropTest, QuicGoClientVerifiesCertificateAndReusesHttp3Conn
     server.router().get("/quic-go", [](http_request&, http_response& response) { response.body = "quic-go-ok"; });
     ASSERT_TRUE(server.enable_http3(move(configuration)));
     ASSERT_TRUE(server.start());
-    const auto address = "https://127.0.0.1:" + to_string(server.http3_port()) + "/quic-go";
+    const auto address = "https://127.0.0.1:" + to_string(server.http3_port().value()) + "/quic-go";
     const auto result = run_capture(client.str(), {cert.str(), address, address}, 12000);
     server.stop();
     ASSERT_EQ(result.exit_code, 0) << result.error.data();
@@ -677,7 +754,7 @@ logging.basicConfig(level=logging.WARNING)
 asyncio.run(asyncio.wait_for(exercise(int(sys.argv[1])), timeout=12))
 )PY";
     const auto result = run_python_script(script,
-                                          {to_string(server.http3_port()), client_cert.str(), client_key.str(),
+                                          {to_string(server.http3_port().value()), client_cert.str(), client_key.str(),
                                            GetParam() ? "mtls" : "tls", ca.str()},
                                           30000);
     EXPECT_EQ(result.exit_code, 0) << result.error.data() << result.output.data();
@@ -1119,8 +1196,9 @@ async def one(index):
         echoed = await ws.recv()
         await ws.send([b"frag", b"ment"])
         binary = await ws.recv()
-        extensions = str(ws.extensions)
-        return echoed == ("echo:" + payload) and binary == b"echo:fragment" and "PerMessageDeflate" in extensions
+        extensions = [getattr(extension, "name", "") for extension in ws.protocol.extensions]
+        return echoed == ("echo:" + payload) and binary == b"echo:fragment" and any(
+            "permessage-deflate" in name for name in extensions)
 
 async def main():
     results = await asyncio.gather(*[one(i) for i in range(8)])

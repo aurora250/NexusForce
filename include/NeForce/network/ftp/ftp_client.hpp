@@ -50,38 +50,6 @@ private:
         ftp_data_listener listener;
     };
 
-    struct control_session {
-        void* value{nullptr};
-
-        control_session() = default;
-        ~control_session() {
-            if (value != nullptr) {
-                ssl_stream::free_session(value);
-            }
-        }
-
-        control_session(const control_session&) = delete;
-        control_session& operator=(const control_session&) = delete;
-
-        control_session(control_session&& other) noexcept :
-        value(exchange(other.value, nullptr)) {}
-
-        control_session& operator=(control_session&& other) noexcept {
-            if (addressof(other) != this) {
-                reset();
-                value = exchange(other.value, nullptr);
-            }
-            return *this;
-        }
-
-        void reset(void* session = nullptr) noexcept {
-            if (value != nullptr) {
-                ssl_stream::free_session(value);
-            }
-            value = session;
-        }
-    };
-
     bool connected_{false};
     bool tls_established_{false};
     tls_mode tls_mode_{tls_mode::none};
@@ -97,7 +65,7 @@ private:
     vector<string> features_;
     bool features_known_{false};
     bool last_data_session_reused_{false};
-    control_session ctrl_session_;
+    shared_ptr<tls_session> ctrl_session_;
 
     ftp_response send_command_once(const string& cmd);
     ftp_response send_command(const string& cmd);

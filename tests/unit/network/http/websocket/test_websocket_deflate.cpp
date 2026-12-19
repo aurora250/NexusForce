@@ -1,5 +1,8 @@
 #include <NeForce/network/http/websocket/websocket_deflate.hpp>
 #include <gtest/gtest.h>
+#ifdef NEFORCE_SUPPORT_ZLIB
+#    include <zlib.h>
+#endif
 using namespace neforce;
 using namespace neforce::http;
 
@@ -477,6 +480,49 @@ TEST(WebSocketDeflateNegotiation, ResponseHeaderSingleDigitWindowBits) {
 }
 
 #ifdef NEFORCE_SUPPORT_ZLIB
+
+namespace {
+    string raw_deflate_with_final_block(const string& input) {
+        ::z_stream stream{};
+        if (::deflateInit2(&stream, Z_DEFAULT_COMPRESSION, Z_DEFLATED, -15, 8, Z_DEFAULT_STRATEGY) != Z_OK) {
+            return {};
+        }
+        stream.next_in = reinterpret_cast<::Bytef*>(const_cast<char*>(input.data()));
+        stream.avail_in = static_cast<::uInt>(input.size());
+        string output;
+        byte_t buffer[1024];
+        for (;;) {
+            stream.next_out = buffer;
+            stream.avail_out = static_cast<::uInt>(sizeof(buffer));
+            const int code = ::deflate(&stream, Z_FINISH);
+            const size_t produced = sizeof(buffer) - stream.avail_out;
+            output.append(reinterpret_cast<const char*>(buffer), produced);
+            if (code == Z_STREAM_END) {
+                break;
+            }
+            if (code != Z_OK && code != Z_BUF_ERROR) {
+                ::deflateEnd(&stream);
+                return {};
+            }
+        }
+        ::deflateEnd(&stream);
+        return output;
+    }
+} // namespace
+
+
+TEST(WebSocketDeflateStream, HandlesBFinalBlockWithContextTakeover) {
+    websocket_deflate decompressor(false, 15, false);
+    string restored;
+    ASSERT_EQ(decompressor.process(raw_deflate_with_final_block("first").view(), true, 0_B, restored),
+              websocket_deflate::result::ok);
+    EXPECT_EQ(restored, "first");
+    restored.clear();
+    ASSERT_EQ(decompressor.process(raw_deflate_with_final_block("second").view(), true, 0_B, restored),
+              websocket_deflate::result::ok);
+    EXPECT_EQ(restored, "second");
+}
+
 TEST(WebSocketDeflateStream, ResetBeforeInitAndCompressionOutputLimit) {
     websocket_deflate fresh(true, 15, true);
     fresh.reset_context();

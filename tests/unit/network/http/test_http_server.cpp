@@ -270,7 +270,7 @@ TEST(HttpServerHttp3Test, ClientAuthenticationIsolatesTcpAndRotatesTrust) {
     options.connect_timeout = milliseconds(1500);
     options.receive_timeout = milliseconds(1500);
     config.port = server.http3_port();
-    const auto url = "https://localhost:" + to_string(config.port) + "/private";
+    const auto url = "https://localhost:" + to_string(config.port.value()) + "/private";
     http_client client(client_ioc, options);
     ASSERT_EQ(client.get(url).body, "authenticated");
     EXPECT_EQ(calls.load(), 1);
@@ -511,6 +511,9 @@ TEST_F(HttpServerCoreTest, PlainServerRoutesSessionsMetricsAndPipelining) {
         EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\n"
                                             "Transfer-Encoding: gzip\r\nConnection: close\r\n\r\n0\r\n\r\n")
                             .starts_with("HTTP/1.1 501"));
+        EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                            "Transfer-Encoding: chunked, chunked\r\nConnection: close\r\n\r\n0\r\n\r\n")
+                            .starts_with("HTTP/1.1 400"));
         EXPECT_TRUE(raw_http_exchange(port, "POST /echo HTTP/1.0\r\nHost: 127.0.0.1\r\n"
                                             "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n0\r\n\r\n")
                             .starts_with("HTTP/1.1 400"));
@@ -568,4 +571,93 @@ TEST_F(HttpServerCoreTest, PlainServerEnforcesHeaderAndBodyLimits) {
                                "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\r\nConnection: close\r\n\r\n");
     EXPECT_TRUE(oversized.starts_with("HTTP/1.1 431"));
     small_header_server.stop();
+}
+
+TEST_F(HttpServerCoreTest, PreBodyHandlerRejectsBeforeReadingBody) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    atomic<bool> called{false};
+    atomic<bool> body_empty{false};
+    atomic<bool> routed{false};
+    server.set_pre_body_handler([&](http_request& request, http_response& response) {
+        called = true;
+        body_empty = request.body.empty();
+        response.status = http_status::unauthorized;
+        response.status_message = "Unauthorized";
+        response.body = "denied";
+        return false;
+    });
+    server.router().post("/upload", [&](http_request&, http_response& response) {
+        routed = true;
+        response.status = http_status::ok;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    const string response =
+            raw_http_exchange(port, "POST /upload HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 100\r\n"
+                                    "Expect: 100-continue\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 401"));
+    EXPECT_FALSE(response.contains("100 Continue"));
+    EXPECT_TRUE(called);
+    EXPECT_TRUE(body_empty);
+    EXPECT_FALSE(routed);
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, PreBodyHandlerAllowsRequestBodyRead) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    atomic<bool> called{false};
+    server.set_pre_body_handler([&](http_request& request, http_response&) {
+        called = true;
+        return request.header("X-Auth") == "allow";
+    });
+    server.router().post("/upload", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = request.body;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    const string response =
+            raw_http_exchange(port, "POST /upload HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 5\r\nX-Auth: allow\r\n"
+                                    "Connection: close\r\n\r\nhello");
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
+    EXPECT_TRUE(response.ends_with("\r\n\r\nhello"));
+    EXPECT_TRUE(called);
+    server.stop();
+}
+
+
+TEST_F(HttpServerCoreTest, PreBodyHandlerRejectsWhenAsyncHttp1Configured) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.enable_async_http1 = true;
+    atomic<bool> called{false};
+    server.set_pre_body_handler([&](http_request&, http_response& response) {
+        called = true;
+        response.status = http_status::unauthorized;
+        response.status_message = "Unauthorized";
+        return false;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    const string response =
+            raw_http_exchange(port, "POST /upload HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 100\r\n"
+                                    "Expect: 100-continue\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 401"));
+    EXPECT_FALSE(response.contains("100 Continue"));
+    EXPECT_TRUE(called);
+    server.stop();
 }

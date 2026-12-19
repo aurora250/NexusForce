@@ -39,21 +39,38 @@ namespace {
         bool psk_modes{false};
         bool pre_shared_key{false};
         bool compression_list{true};
+        bool include_sni{false};
+        byte_vector sni_data;
+        bool include_signature_algorithms{false};
+        byte_vector signature_algorithms_data;
+        bool include_signature_algorithms_cert{false};
+        byte_vector signature_algorithms_cert_data;
         uint8_t session_id_length{0};
         vector<uint16_t> suites{0x1301, 0x1303};
 
         byte_vector build() const {
             byte_vector extensions;
+            if (include_sni) {
+                append_extension(extensions, 0x0000, sni_data.data(), sni_data.size());
+            }
             if (supported_versions) {
                 const byte_t data[3] = {0x02, 0x03, 0x04};
                 append_extension(extensions, 0x002b, data, sizeof(data));
+            }
+            if (include_signature_algorithms) {
+                append_extension(extensions, 0x000d, signature_algorithms_data.data(),
+                                 signature_algorithms_data.size());
+            }
+            if (include_signature_algorithms_cert) {
+                append_extension(extensions, 0x0032, signature_algorithms_cert_data.data(),
+                                 signature_algorithms_cert_data.size());
             }
             {
                 const byte_t data[2] = {0x00, 0x1d};
                 append_extension(extensions, 0x001d, data, sizeof(data));
             }
             if (key_share) {
-                byte_vector data{0x00, 0x1d, 0x00, 0x20};
+                byte_vector data{0x00, 0x24, 0x00, 0x1d, 0x00, 0x20};
                 const byte_vector share = byte_vector(32, 0x55);
                 data.insert(data.end(), share.begin(), share.end());
                 append_extension(extensions, 0x0033, data.data(), data.size());
@@ -246,6 +263,65 @@ TEST(TlsHandshakeMalformedTest, ServerRejectsMalformedClientHello) {
         builder.psk_modes = true;
         builder.pre_shared_key = true;
         cases.push_back({"bogus_psk_binder", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_sni = true;
+        builder.sni_data = {0x00, 0x03, 0x00, 0x00, 0x00};
+        cases.push_back({"empty_sni_hostname", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_sni = true;
+        const char* name = "bad host";
+        builder.sni_data = {0x00, 0x0B, 0x00, 0x00, 0x08};
+        for (const char* chr = name; *chr != '\0'; ++chr) {
+            builder.sni_data.push_back(static_cast<byte_t>(*chr));
+        }
+        cases.push_back({"invalid_sni_characters", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_sni = true;
+        builder.sni_data = {0x00, 0x04, 0x00, 0x00, 0x00};
+        cases.push_back({"sni_list_length_mismatch", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_sni = true;
+        builder.sni_data = {0x00, 0x08, 0x00, 0x00, 0x01, 'a', 0x00, 0x00, 0x01, 'b'};
+        cases.push_back({"duplicate_sni_hostname", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_signature_algorithms = true;
+        builder.signature_algorithms_data = {0x00, 0x03, 0x04, 0x03, 0x08};
+        cases.push_back({"signature_algorithms_odd_length", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_signature_algorithms = true;
+        builder.signature_algorithms_data = {0x00, 0x02, 0x04, 0x03, 0x00};
+        cases.push_back({"signature_algorithms_trailing", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_signature_algorithms = true;
+        builder.signature_algorithms_data = {0x00, 0x04, 0x04, 0x03, 0x04, 0x03};
+        cases.push_back({"signature_algorithms_duplicate", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_signature_algorithms = true;
+        builder.signature_algorithms_data = {0x00, 0x00};
+        cases.push_back({"signature_algorithms_empty", wrap_record(tls_content_type::handshake, builder.build())});
+    }
+    {
+        client_hello_builder builder = valid;
+        builder.include_signature_algorithms_cert = true;
+        builder.signature_algorithms_cert_data = {0x00, 0x03, 0x04, 0x03};
+        cases.push_back(
+                {"signature_algorithms_cert_odd_length", wrap_record(tls_content_type::handshake, builder.build())});
     }
     cases.push_back({"garbage_record", wrap_record(tls_content_type::handshake, byte_vector(64, 0xAB))});
     cases.push_back({"application_data_first", wrap_record(tls_content_type::application_data, byte_vector(32, 0xCD))});

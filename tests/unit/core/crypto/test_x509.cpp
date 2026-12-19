@@ -120,6 +120,59 @@ namespace {
         return tlv(0x30, all);
     }
 
+    byte_vector name_attribute(const byte_vector& encoded_oid, const byte_t tag, const byte_vector& value) {
+        return sequence({oid_tlv(encoded_oid), tlv(tag, value)});
+    }
+
+    byte_vector name_rdn(const vector<byte_vector>& attributes) {
+        byte_vector content;
+        for (const byte_vector& attribute: attributes) {
+            for (const byte_t value: attribute) {
+                content.push_back(value);
+            }
+        }
+        return tlv(0x31, content);
+    }
+
+    byte_vector utf16be_ascii(const string_view text) {
+        byte_vector out;
+        for (const char character: text) {
+            out.push_back(0);
+            out.push_back(static_cast<byte_t>(character));
+        }
+        return out;
+    }
+
+    byte_vector certificate_with_subject_name(const byte_vector& subject_name) {
+        const byte_vector algorithm = sha256_rsa_algorithm();
+        vector<byte_vector> tbs_parts;
+        tbs_parts.push_back(tlv(0xA0, tlv(0x02, {0x02})));
+        tbs_parts.push_back(tlv(0x02, {0x01}));
+        tbs_parts.push_back(algorithm);
+        tbs_parts.push_back(sequence({}));
+        tbs_parts.push_back(sequence({time_element(0x17, "261130221904Z"), time_element(0x17, "361127221904Z")}));
+        tbs_parts.push_back(subject_name);
+        tbs_parts.push_back(sequence({}));
+        byte_vector all;
+        const byte_vector tbs = sequence(tbs_parts);
+        for (const byte_t value: tbs) {
+            all.push_back(value);
+        }
+        for (const byte_t value: algorithm) {
+            all.push_back(value);
+        }
+        const byte_vector signature = tlv(0x03, {0x00, 0x01, 0x02});
+        for (const byte_t value: signature) {
+            all.push_back(value);
+        }
+        return tlv(0x30, all);
+    }
+
+    optional<x509_cert> parse_with_subject_name(const byte_vector& subject_name) {
+        const byte_vector der = certificate_with_subject_name(subject_name);
+        return x509_cert::parse(const_byte_view(der.data(), der.size()));
+    }
+
     optional<x509_cert> parse_with_times(const byte_t tag, const string_view not_before, const string_view not_after) {
         const byte_vector der = certificate_with(time_element(tag, not_before), time_element(tag, not_after));
         return x509_cert::parse(const_byte_view(der.data(), der.size()));
@@ -130,6 +183,16 @@ namespace {
     optional<x509_cert> parse_with_san(const byte_vector& san_sequence) {
         static const byte_vector san_oid = from_hex("551d11").value();
         const byte_vector ext = extension(san_oid, san_sequence, false);
+        const byte_vector der =
+                certificate_with(time_element(0x17, "261130221904Z"), time_element(0x17, "361127221904Z"), {ext});
+        return x509_cert::parse(const_byte_view(der.data(), der.size()));
+    }
+
+    optional<x509_cert> parse_with_excluded_name_constraint(const byte_t base_tag, const string_view base_text) {
+        static const byte_vector name_constraints_oid = from_hex("551d1e").value();
+        const byte_vector subtree = sequence({tlv(base_tag, ascii(base_text))});
+        const byte_vector constraints = sequence({tlv(0xA1, subtree)});
+        const byte_vector ext = extension(name_constraints_oid, constraints, true);
         const byte_vector der =
                 certificate_with(time_element(0x17, "261130221904Z"), time_element(0x17, "361127221904Z"), {ext});
         return x509_cert::parse(const_byte_view(der.data(), der.size()));
@@ -169,6 +232,129 @@ TEST(X509Test, ParsesRepositoryCertificate) {
     ASSERT_EQ(certificate->ip_addresses().size(), 1u);
     EXPECT_EQ(certificate->ip_addresses()[0], string_view("127.0.0.1"));
     EXPECT_TRUE(certificate->verify_signature(*certificate));
+}
+
+TEST(X509Test, DecodesDistinguishedNameCharacterSets) {
+    const byte_vector cn_oid = from_hex("550403").value();
+    const byte_vector email_oid = from_hex("2a864886f70d010901").value();
+    const byte_vector utf8_chinese = from_hex("e5bca0e4b889").value();
+    const byte_vector bmp_chinese = from_hex("5f204e09").value();
+    const byte_vector universal_zurich = from_hex("0000005a000000fc00000072000000690000006300000068").value();
+    const byte_vector t61_cafe = {0x63, 0x61, 0x66, 0xE9};
+
+    const auto parse_name = [&](const byte_vector& oid, const byte_t tag, const byte_vector& value) {
+        return parse_with_subject_name(sequence({name_rdn({name_attribute(oid, tag, value)})}));
+    };
+    const auto expected = [](const char* prefix, const byte_vector& value) {
+        string result(prefix);
+        result.append(reinterpret_cast<const char*>(value.data()), value.size());
+        return result;
+    };
+
+    const auto utf8_cert = parse_name(cn_oid, 0x0C, utf8_chinese);
+    ASSERT_TRUE(utf8_cert.has_value());
+    EXPECT_EQ(utf8_cert->subject().common_name(), expected("", utf8_chinese));
+    EXPECT_EQ(utf8_cert->subject().to_string(), expected("CN=", utf8_chinese));
+
+    const auto bmp_cert = parse_name(cn_oid, 0x1E, bmp_chinese);
+    ASSERT_TRUE(bmp_cert.has_value());
+    EXPECT_EQ(bmp_cert->subject().common_name(), expected("", utf8_chinese));
+    EXPECT_EQ(bmp_cert->subject().to_string(), expected("CN=", utf8_chinese));
+
+    const byte_vector universal_expected = from_hex("5ac3bc72696368").value();
+    const auto universal_cert = parse_name(cn_oid, 0x1C, universal_zurich);
+    ASSERT_TRUE(universal_cert.has_value());
+    EXPECT_EQ(universal_cert->subject().common_name(), expected("", universal_expected));
+    EXPECT_EQ(universal_cert->subject().to_string(), expected("CN=", universal_expected));
+
+    const byte_vector cafe_expected = from_hex("636166c3a9").value();
+    const auto t61_cert = parse_name(cn_oid, 0x14, t61_cafe);
+    ASSERT_TRUE(t61_cert.has_value());
+    EXPECT_EQ(t61_cert->subject().common_name(), expected("", cafe_expected));
+    EXPECT_EQ(t61_cert->subject().to_string(), expected("CN=", cafe_expected));
+
+    const auto printable_cert = parse_name(cn_oid, 0x13, ascii("Alice"));
+    ASSERT_TRUE(printable_cert.has_value());
+    EXPECT_EQ(printable_cert->subject().common_name(), string_view("Alice"));
+
+    const auto ia5_cert = parse_name(email_oid, 0x16, ascii("user@example.com"));
+    ASSERT_TRUE(ia5_cert.has_value());
+    EXPECT_EQ(ia5_cert->subject().to_string(), string_view("emailAddress=user@example.com"));
+}
+
+TEST(X509Test, RejectsInvalidDistinguishedNameCharacterSets) {
+    const byte_vector cn_oid = from_hex("550403").value();
+    const auto parse_value = [&](const byte_t tag, const byte_vector& value) {
+        return parse_with_subject_name(sequence({name_rdn({name_attribute(cn_oid, tag, value)})}));
+    };
+    EXPECT_FALSE(parse_value(0x0C, {0xC0, 0x80}).has_value());
+    EXPECT_FALSE(parse_value(0x0C, {0xE4, 0xBD}).has_value());
+    EXPECT_FALSE(parse_value(0x0C, {0xED, 0xA0, 0x80}).has_value());
+    EXPECT_FALSE(parse_value(0x0C, {0xF4, 0x90, 0x80, 0x80}).has_value());
+    EXPECT_FALSE(parse_value(0x1E, {0x00}).has_value());
+    EXPECT_FALSE(parse_value(0x1E, {0xD8, 0x00, 0x00, 0x41}).has_value());
+    EXPECT_FALSE(parse_value(0x1E, {0xDC, 0x00}).has_value());
+    EXPECT_FALSE(parse_value(0x1C, {0x00, 0x00, 0x00}).has_value());
+    EXPECT_FALSE(parse_value(0x1C, {0x00, 0x11, 0x00, 0x00}).has_value());
+    EXPECT_FALSE(parse_value(0x1C, {0x00, 0x00, 0xD8, 0x00}).has_value());
+    EXPECT_FALSE(parse_value(0x13, {0x40}).has_value());
+    EXPECT_FALSE(parse_value(0x16, {0x80}).has_value());
+}
+
+TEST(X509Test, ComparesDistinguishedNamesByRfc5280) {
+    const byte_vector cn_oid = from_hex("550403").value();
+    const byte_vector ou_oid = from_hex("55040b").value();
+    const byte_vector o_oid = from_hex("55040a").value();
+    const auto parse_name = [&](const byte_vector& name) {
+        const byte_vector der = certificate_with_subject_name(name);
+        const optional<x509_cert> certificate = x509_cert::parse(const_byte_view(der.data(), der.size()));
+        return certificate;
+    };
+    const byte_vector dn_case_whitespace_a =
+            sequence({name_rdn({name_attribute(cn_oid, 0x0C, ascii("  Alice   Smith  "))}),
+                      name_rdn({name_attribute(o_oid, 0x0C, ascii("Example"))})});
+    const byte_vector dn_case_whitespace_b =
+            sequence({name_rdn({name_attribute(cn_oid, 0x13, ascii("alice smith"))}),
+                      name_rdn({name_attribute(o_oid, 0x1E, utf16be_ascii("example"))})});
+    const byte_vector certificate_der_a = certificate_with_subject_name(dn_case_whitespace_a);
+    const byte_vector certificate_der_b = certificate_with_subject_name(dn_case_whitespace_b);
+    const auto cert_a = x509_cert::parse(const_byte_view(certificate_der_a.data(), certificate_der_a.size()));
+    const auto cert_b = x509_cert::parse(const_byte_view(certificate_der_b.data(), certificate_der_b.size()));
+    ASSERT_TRUE(cert_a.has_value());
+    ASSERT_TRUE(cert_b.has_value());
+    EXPECT_TRUE(cert_a->subject().equals(cert_b->subject()));
+    EXPECT_NE(cert_a->subject().to_string(), cert_b->subject().to_string());
+    EXPECT_EQ(to_hex(cert_a->der()), to_hex(certificate_der_a));
+    EXPECT_EQ(to_hex(cert_b->der()), to_hex(certificate_der_b));
+
+    const byte_vector multi_rdn_a =
+            name_rdn({name_attribute(cn_oid, 0x0C, ascii("Alice")), name_attribute(ou_oid, 0x0C, ascii("Dev"))});
+    const byte_vector multi_rdn_b =
+            name_rdn({name_attribute(ou_oid, 0x13, ascii(" dev ")), name_attribute(cn_oid, 0x0C, ascii("ALICE"))});
+    const byte_vector dn_multi_a = sequence({multi_rdn_a, name_rdn({name_attribute(o_oid, 0x0C, ascii("Org"))})});
+    const byte_vector dn_multi_b = sequence({multi_rdn_b, name_rdn({name_attribute(o_oid, 0x0C, ascii("org"))})});
+    const auto cert_multi_a = parse_name(dn_multi_a);
+    const auto cert_multi_b = parse_name(dn_multi_b);
+    ASSERT_TRUE(cert_multi_a.has_value());
+    ASSERT_TRUE(cert_multi_b.has_value());
+    EXPECT_TRUE(cert_multi_a->subject().equals(cert_multi_b->subject()));
+
+    const byte_vector dn_order_reversed =
+            sequence({name_rdn({name_attribute(o_oid, 0x0C, ascii("Org"))}), multi_rdn_a});
+    const auto cert_order = parse_name(dn_order_reversed);
+    ASSERT_TRUE(cert_order.has_value());
+    EXPECT_FALSE(cert_multi_a->subject().equals(cert_order->subject()));
+
+    const byte_vector dn_missing_rdn = sequence({multi_rdn_a});
+    const auto cert_missing = parse_name(dn_missing_rdn);
+    ASSERT_TRUE(cert_missing.has_value());
+    EXPECT_FALSE(cert_multi_a->subject().equals(cert_missing->subject()));
+
+    const byte_vector dn_different_value =
+            sequence({multi_rdn_a, name_rdn({name_attribute(o_oid, 0x0C, ascii("Other"))})});
+    const auto cert_different = parse_name(dn_different_value);
+    ASSERT_TRUE(cert_different.has_value());
+    EXPECT_FALSE(cert_multi_a->subject().equals(cert_different->subject()));
 }
 
 TEST(X509Test, TimeValidityIsOrdered) {
@@ -220,7 +406,6 @@ TEST(X509Test, RejectsMalformedData) {
 
 TEST(X509Test, AcceptsStrictUtcAndGeneralizedTimes) {
     EXPECT_TRUE(parse_with_times(0x17, "261130221904Z", "361127221904Z").has_value());
-    EXPECT_TRUE(parse_with_times(0x17, "2611302219Z", "3611272219Z").has_value());
     EXPECT_TRUE(parse_with_times(0x18, "20261130221904Z", "20361127221904Z").has_value());
     EXPECT_TRUE(parse_with_times(0x18, "20240229221904Z", "20240301221904Z").has_value());
 }
@@ -239,11 +424,51 @@ TEST(X509Test, RejectsMalformedTimes) {
             "2611302219Z0",   // Z in the wrong place
             "20261130221904", // GeneralizedTime without Z
             "20261130221904ZZ", "20261330221904Z", "2026113022190Z",
+            "2611302219Z", // UTCTime without seconds
     };
     for (const string_view value: invalid) {
         const byte_t tag = value.size() >= 15 ? 0x18 : 0x17;
         EXPECT_FALSE(parse_with_times(tag, value, value).has_value()) << string(value.data(), value.size()).data();
     }
+    EXPECT_FALSE(parse_with_times(0x17, "2611302219Z", "2611302219Z").has_value());
+    EXPECT_FALSE(parse_with_times(0x18, "202611302219Z", "202611302219Z").has_value());
+}
+
+TEST(X509Test, RejectsMalformedDnsAndEmailNames) {
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x82, ascii("evil.test.."))})).has_value());
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x82, ascii("evil..test"))})).has_value());
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x82, ascii(".test"))})).has_value());
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x81, ascii("evil@evil.test.."))})).has_value());
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x81, ascii("evil@evil..test"))})).has_value());
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x81, ascii("evil@.test"))})).has_value());
+    const optional<x509_cert> trailing = parse_with_san(sequence({tlv(0x82, ascii("example.com."))}));
+    ASSERT_TRUE(trailing.has_value());
+    ASSERT_EQ(trailing->dns_names().size(), 1u);
+    EXPECT_EQ(trailing->dns_names()[0], string_view("example.com."));
+    const optional<x509_cert> email_trailing = parse_with_san(sequence({tlv(0x81, ascii("user@example.com."))}));
+    ASSERT_TRUE(email_trailing.has_value());
+}
+
+TEST(X509Test, ExcludedNameConstraintsRejectMalformedNames) {
+    const optional<x509_cert> dns_ca = parse_with_excluded_name_constraint(0x82, ".test");
+    ASSERT_TRUE(dns_ca.has_value());
+    const optional<x509_cert> dns_leaf = parse_with_san(sequence({tlv(0x82, ascii("evil.test"))}));
+    ASSERT_TRUE(dns_leaf.has_value());
+    EXPECT_FALSE(dns_ca->permits_certificate(*dns_leaf));
+    const optional<x509_cert> trailing_leaf = parse_with_san(sequence({tlv(0x82, ascii("evil.test."))}));
+    ASSERT_TRUE(trailing_leaf.has_value());
+    EXPECT_FALSE(dns_ca->permits_certificate(*trailing_leaf));
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x82, ascii("evil.test.."))})).has_value());
+
+    const optional<x509_cert> email_ca = parse_with_excluded_name_constraint(0x81, ".test");
+    ASSERT_TRUE(email_ca.has_value());
+    const optional<x509_cert> email_leaf = parse_with_san(sequence({tlv(0x81, ascii("evil@evil.test"))}));
+    ASSERT_TRUE(email_leaf.has_value());
+    EXPECT_FALSE(email_ca->permits_certificate(*email_leaf));
+    const optional<x509_cert> trailing_email_leaf = parse_with_san(sequence({tlv(0x81, ascii("evil@evil.test."))}));
+    ASSERT_TRUE(trailing_email_leaf.has_value());
+    EXPECT_FALSE(email_ca->permits_certificate(*trailing_email_leaf));
+    EXPECT_FALSE(parse_with_san(sequence({tlv(0x81, ascii("evil@evil.test.."))})).has_value());
 }
 
 TEST(X509Test, SubjectAltNameValidation) {
@@ -498,4 +723,28 @@ TEST(X509Test, ParsesMalformedExtensionStructuresAsInvalid) {
             parse_with_ext({sequence({oid_tlv(unknown_oid), tlv(0x01, {0xFF}), tlv(0x04, tlv(0x05, {}))})});
     ASSERT_TRUE(unknown_critical.has_value());
     EXPECT_TRUE(unknown_critical->has_unknown_critical_extension());
+}
+
+
+TEST(X509Test, ExposesCertificateSignatureAlgorithm) {
+    const x509_cert invalid;
+    EXPECT_FALSE(invalid.certificate_signature_algorithm().has_value());
+    const byte_vector rsa_pem = read_file("tests/resource/test-server.crt");
+    if (!rsa_pem.empty()) {
+        const optional<x509_cert> rsa_cert =
+                x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(rsa_pem.data()), rsa_pem.size()));
+        ASSERT_TRUE(rsa_cert.has_value());
+        const optional<signature_algorithm> algorithm = rsa_cert->certificate_signature_algorithm();
+        ASSERT_TRUE(algorithm.has_value());
+        EXPECT_EQ(*algorithm, signature_algorithm::rsa_pkcs1_sha256);
+    }
+    const byte_vector ec_pem = read_file("tests/resource/crypto/ecc-dtls/server-ec.crt");
+    if (!ec_pem.empty()) {
+        const optional<x509_cert> ec_cert =
+                x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(ec_pem.data()), ec_pem.size()));
+        ASSERT_TRUE(ec_cert.has_value());
+        const optional<signature_algorithm> algorithm = ec_cert->certificate_signature_algorithm();
+        ASSERT_TRUE(algorithm.has_value());
+        EXPECT_EQ(*algorithm, signature_algorithm::ecdsa_secp256r1_sha256);
+    }
 }

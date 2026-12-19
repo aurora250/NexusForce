@@ -9,6 +9,26 @@
 using namespace neforce;
 using neforce::test::resource_path;
 
+namespace {
+    byte_vector read_ocsp_fixture() {
+        file input;
+        if (!input.open(resource_path("crypto/ocsp_good_sha256.der"), false, file_access::read)) {
+            return {};
+        }
+        const string content = input.read_binary();
+        return byte_vector(reinterpret_cast<const byte_t*>(content.data()), content.size());
+    }
+
+    shared_ptr<tls_session> make_cache_session() {
+        const byte_vector secret = byte_vector(32, 0x11);
+        const optional<tls_session> created = tls_session::create(
+                tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+                const_byte_view(secret.data(), secret.size()), const_byte_view(), system_clock::now(), seconds(60));
+        return created ? make_shared<tls_session>(*created) : shared_ptr<tls_session>();
+    }
+} // namespace
+
+
 class SslContextTest : public ::testing::Test {
 protected:
     void SetUp() override {}
@@ -43,8 +63,8 @@ TEST_F(SslContextTest, Tls12ShortConnectionAccelerationIsReversible) {
 
 TEST_F(SslContextTest, SessionCacheConsumesEachTicketOncePerEndpoint) {
     ssl_session_cache cache;
-    auto* first = new shared_ptr<tls_session>();
-    auto* second = new shared_ptr<tls_session>();
+    const shared_ptr<tls_session> first = make_cache_session();
+    const shared_ptr<tls_session> second = make_cache_session();
     ASSERT_NE(first, nullptr);
     ASSERT_NE(second, nullptr);
 
@@ -61,9 +81,6 @@ TEST_F(SslContextTest, SessionCacheConsumesEachTicketOncePerEndpoint) {
     EXPECT_EQ(stats.misses, 2);
     EXPECT_EQ(stats.stored, 2);
     EXPECT_EQ(stats.evicted, 0);
-
-    ssl_stream::free_session(first);
-    ssl_stream::free_session(second);
 }
 
 TEST_F(SslContextTest, DefaultConstructDtlsServer) {
@@ -327,6 +344,33 @@ TEST_F(SslContextTest, CertificateLoadingFromFilesAndMemory) {
     EXPECT_FALSE(ctx.load_certificate(path{"/nonexistent/missing.crt"}, resource_path("test-server.key")));
 }
 
+TEST_F(SslContextTest, CertificateLoadingSkipsMalformedPemBlocks) {
+    ASSERT_TRUE(resource_path("test-server.crt").exists());
+    ASSERT_TRUE(resource_path("test-server.key").exists());
+    file cert_file;
+    ASSERT_TRUE(cert_file.open(resource_path("test-server.crt"), false, file_access::read));
+    const string cert_pem = cert_file.read_binary();
+    cert_file.close();
+    file key_file;
+    ASSERT_TRUE(key_file.open(resource_path("test-server.key"), false, file_access::read));
+    const string key_pem = key_file.read_binary();
+    key_file.close();
+    const string bad_blocks[] = {
+            "-----BEGIN CERTIFICATE-----\n!!!!\n-----END CERTIFICATE-----\n",
+            "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n",
+    };
+    for (const string& bad: bad_blocks) {
+        ssl_context bad_first(ssl_method::tls_server);
+        EXPECT_NO_THROW(bad_first.load_certificate_memory(bad + cert_pem, key_pem));
+        EXPECT_TRUE(bad_first.has_certificate());
+        ssl_context bad_middle(ssl_method::tls_server);
+        EXPECT_NO_THROW(bad_middle.load_certificate_memory(cert_pem + bad + cert_pem, key_pem));
+        EXPECT_TRUE(bad_middle.has_certificate());
+        ssl_context only_bad(ssl_method::tls_server);
+        EXPECT_THROW(only_bad.load_certificate_memory(bad, key_pem), ssl_exception);
+    }
+}
+
 TEST_F(SslContextTest, TrustStoreLoadsPemBundle) {
     ssl_context ctx(ssl_method::tls_client);
     EXPECT_TRUE(ctx.load_verify_locations(resource_path("cacert.pem"), path{}));
@@ -396,37 +440,30 @@ TEST_F(SslContextTest, ShareAndCloneShareUnderlyingConfig) {
     EXPECT_FALSE(reset_target.is_valid());
 }
 
-TEST_F(SslContextTest, SessionCacheHandleOwnershipAndNullStore) {
+TEST_F(SslContextTest, SessionCacheIgnoresNullStoreAndReturnsOwnership) {
     ssl_session_cache cache;
-    cache.store("host", ports(443), static_cast<void*>(nullptr));
+    cache.store("host", ports(443), shared_ptr<tls_session>());
     EXPECT_EQ(cache.get_stats().stored, 0u);
 
-    auto* raw = new shared_ptr<tls_session>();
-    cache.store("host", ports(443), ssl_session_cache::session_handle(raw));
-    ssl_session_cache::session_handle handle = cache.acquire_handle("host", ports(443));
-    ASSERT_TRUE(static_cast<bool>(handle));
-    EXPECT_NE(handle.get(), nullptr);
-    void* moved_handle = ssl_session_cache::session_handle(move(handle)).release();
-    EXPECT_NE(moved_handle, nullptr);
-    EXPECT_EQ(handle.get(), nullptr);
-    ssl_stream::free_session(moved_handle);
-    EXPECT_FALSE(static_cast<bool>(cache.acquire_handle("host", ports(443))));
+    const shared_ptr<tls_session> session = make_cache_session();
+    ASSERT_NE(session, nullptr);
+    cache.store("host", ports(443), session);
+    const shared_ptr<tls_session> acquired = cache.acquire("host", ports(443));
+    ASSERT_NE(acquired, nullptr);
+    EXPECT_EQ(acquired, session);
+    EXPECT_FALSE(static_cast<bool>(cache.acquire("host", ports(443))));
 }
 
 TEST_F(SslContextTest, SessionCacheEvictsAndPurgesExpiredSessions) {
     ssl_session_cache cache;
     const byte_vector secret = byte_vector(16, 0x33);
-    const auto make_holder = [&secret](const bool expired) -> void* {
+    const auto make_holder = [&secret](const bool expired) -> shared_ptr<tls_session> {
         const auto created = tls_session::create(
                 tls_version::tls_1_2, tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256, const_byte_view(),
                 const_byte_view(secret.data(), secret.size()), const_byte_view(),
                 expired ? system_clock::now() - time_cast<system_clock::duration>(seconds(120)) : system_clock::now(),
                 seconds(60));
-        auto* holder = new shared_ptr<tls_session>();
-        if (created) {
-            *holder = make_shared<tls_session>(*created);
-        }
-        return holder;
+        return created ? make_shared<tls_session>(*created) : shared_ptr<tls_session>();
     };
     for (size_t index = 0; index < 33; ++index) {
         cache.store("evict", ports(443), make_holder(false));
@@ -440,11 +477,103 @@ TEST_F(SslContextTest, SessionCacheEvictsAndPurgesExpiredSessions) {
     EXPECT_EQ(cache.get_stats().expired, 0u);
     cache.store("purge", ports(443), make_holder(false));
     EXPECT_EQ(cache.get_stats().expired, 1u);
-    void* first = cache.acquire("purge", ports(443));
+    const shared_ptr<tls_session> first = cache.acquire("purge", ports(443));
     ASSERT_NE(first, nullptr);
-    const auto* session_holder = static_cast<const shared_ptr<tls_session>*>(first);
-    ASSERT_NE(*session_holder, nullptr);
-    EXPECT_TRUE((*session_holder)->resumable());
-    ssl_stream::free_session(first);
+    EXPECT_TRUE(first->resumable());
     cache.clear();
+}
+
+TEST_F(SslContextTest, OcspStaplingSettersValidateResponses) {
+    const byte_vector good = read_ocsp_fixture();
+    ASSERT_FALSE(good.empty());
+    ssl_context ctx(ssl_method::tls_server);
+    EXPECT_NO_THROW(ctx.set_ocsp_stapling_responses({good}));
+    EXPECT_NO_THROW(ctx.set_ocsp_stapling_responses({byte_vector(), good}));
+    EXPECT_THROW(ctx.set_ocsp_stapling_responses({byte_vector{1, 2, 3}}), value_exception);
+    EXPECT_THROW(ctx.set_ocsp_stapling_responses({byte_vector{0x30, 0x00}}), value_exception);
+    EXPECT_NO_THROW(ctx.set_ocsp_response(const_byte_view(good.data(), good.size())));
+    EXPECT_THROW(ctx.set_ocsp_response(const_byte_view(good.data(), 3)), value_exception);
+    EXPECT_NO_THROW(ctx.set_ocsp_response(const_byte_view()));
+    EXPECT_NO_THROW(ctx.enable_ocsp_stapling());
+    EXPECT_NO_THROW(ctx.enable_ocsp_stapling(false));
+    EXPECT_NO_THROW(ctx.clone());
+
+    ssl_context source(ssl_method::tls_server);
+    ssl_context moved(move(source));
+    EXPECT_THROW(source.set_ocsp_stapling_responses({good}), ssl_exception);
+    EXPECT_THROW(source.set_ocsp_response(const_byte_view(good.data(), good.size())), ssl_exception);
+    EXPECT_THROW(source.enable_ocsp_stapling(), ssl_exception);
+}
+
+TEST_F(SslContextTest, AddCertificateLoadsPrimaryWhenEmpty) {
+    const path ec_cert = resource_path("crypto/ecc-dtls/server-ec.crt");
+    const path ec_key = resource_path("crypto/ecc-dtls/server-ec.key");
+    if (!ec_cert.exists() || !ec_key.exists()) {
+        GTEST_SKIP() << "EC certificate fixtures are missing";
+    }
+    ssl_context ctx(ssl_method::tls_server);
+    EXPECT_FALSE(ctx.has_certificate());
+    EXPECT_TRUE(ctx.add_certificate(ec_cert, ec_key));
+    EXPECT_TRUE(ctx.has_certificate());
+    ssl_context shared = ctx.share();
+    EXPECT_TRUE(shared.has_certificate());
+    ssl_context moved = move(ctx);
+    EXPECT_TRUE(moved.has_certificate());
+    ssl_context assigned(ssl_method::tls_server);
+    assigned = move(moved);
+    EXPECT_TRUE(assigned.has_certificate());
+}
+
+TEST_F(SslContextTest, AddCertificateAppendsAdditionalCredentials) {
+    const path rsa_cert = resource_path("test-server.crt");
+    const path rsa_key = resource_path("test-server.key");
+    const path ec_cert = resource_path("crypto/ecc-dtls/server-ec.crt");
+    const path ec_key = resource_path("crypto/ecc-dtls/server-ec.key");
+    if (!rsa_cert.exists() || !rsa_key.exists() || !ec_cert.exists() || !ec_key.exists()) {
+        GTEST_SKIP() << "certificate fixtures are missing";
+    }
+    ssl_context ctx(ssl_method::tls_server);
+    ASSERT_TRUE(ctx.load_certificate(rsa_cert, rsa_key));
+    EXPECT_TRUE(ctx.add_certificate(ec_cert, ec_key));
+    EXPECT_TRUE(ctx.has_certificate());
+    ssl_context shared = ctx.share();
+    EXPECT_TRUE(shared.has_certificate());
+    ssl_context cloned = ctx.clone();
+    EXPECT_TRUE(cloned.has_certificate());
+    EXPECT_FALSE(ctx.add_certificate(path{"/nonexistent/cert.pem"}, path{"/nonexistent/key.pem"}));
+    EXPECT_FALSE(ctx.add_certificate(path{"/nonexistent/cert.pem"}, ec_key));
+    EXPECT_THROW(ctx.add_certificate(ec_cert, resource_path("cacert.pem")), ssl_exception);
+    EXPECT_THROW(ctx.add_certificate_memory("", ""), value_exception);
+    EXPECT_THROW(ctx.add_certificate_memory("not-valid-pem", "not-valid-pem"), ssl_exception);
+}
+
+TEST_F(SslContextTest, AddCertificateMemorySharesConfigAcrossInstances) {
+    const path rsa_cert = resource_path("test-server.crt");
+    const path rsa_key = resource_path("test-server.key");
+    if (!rsa_cert.exists() || !rsa_key.exists()) {
+        GTEST_SKIP() << "certificate fixtures are missing";
+    }
+    file cert_file;
+    ASSERT_TRUE(cert_file.open(rsa_cert, false, file_access::read));
+    const string cert_pem = cert_file.read_binary();
+    cert_file.close();
+    file key_file;
+    ASSERT_TRUE(key_file.open(rsa_key, false, file_access::read));
+    const string key_pem = key_file.read_binary();
+    key_file.close();
+    ssl_context base(ssl_method::tls_server);
+    EXPECT_FALSE(base.has_certificate());
+    ssl_context shared = base.share();
+    EXPECT_NO_THROW(shared.add_certificate_memory(cert_pem, key_pem));
+    EXPECT_TRUE(shared.has_certificate());
+    EXPECT_TRUE(base.has_certificate());
+    EXPECT_NO_THROW(base.add_certificate_memory(cert_pem, key_pem));
+    EXPECT_TRUE(shared.has_certificate());
+    ssl_context invalid = move(base);
+    ssl_context invalid_ctx(ssl_method::tls_server);
+    ssl_context moved_away = move(invalid_ctx);
+    EXPECT_FALSE(invalid_ctx.has_certificate());
+    EXPECT_THROW(invalid_ctx.add_certificate_memory(cert_pem, key_pem), ssl_exception);
+    (void) invalid;
+    (void) moved_away;
 }

@@ -59,7 +59,7 @@ TEST(Http3PublicApiTest, HttpClientSelectsHttp3OverUdp) {
     http_client client(ioc);
     client.set_preference(http_client::protocol_preference::http3);
     client.set_verify_ssl(false);
-    const string url = "https://127.0.0.1:" + to_string(server.port()) + "/hello";
+    const string url = "https://127.0.0.1:" + to_string(server.port().value()) + "/hello";
     const auto response = client.get(url);
 
     EXPECT_EQ(static_cast<uint16_t>(response.status), 200U);
@@ -107,7 +107,7 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerServesRequest) {
     client.set_preference(http_client::protocol_preference::http3);
     client.set_verify_ssl(false);
     const auto response =
-            client.get("https://127.0.0.1:" + to_string(h3_port) + "/h3?message=served-by-http3-listener");
+            client.get("https://127.0.0.1:" + to_string(h3_port.value()) + "/h3?message=served-by-http3-listener");
     EXPECT_EQ(static_cast<uint16_t>(response.status), 200U);
     EXPECT_EQ(response.http_version_major, 3U);
     EXPECT_EQ(response.redirect_count, 1);
@@ -143,7 +143,7 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerAcceptsConcurrentConnectionsAfterRe
     ASSERT_TRUE(server.start());
     ASSERT_TRUE(server.enable_http3(config));
     ASSERT_TRUE(server.http3_running());
-    const string url = "https://127.0.0.1:" + to_string(server.http3_port()) + "/parallel";
+    const string url = "https://127.0.0.1:" + to_string(server.http3_port().value()) + "/parallel";
 
     reactor first_ioc;
     reactor second_ioc;
@@ -205,7 +205,7 @@ TEST(Http3PublicApiTest, HttpServerStopsHttp3FromRequestCallbackThenRestarts) {
     client_config.fallback_to_http1 = false;
     client_config.receive_timeout = milliseconds(1500);
     client.set_config(client_config);
-    const auto first_url = "https://127.0.0.1:" + to_string(server.http3_port());
+    const auto first_url = "https://127.0.0.1:" + to_string(server.http3_port().value());
     ASSERT_EQ(client.get(first_url + "/ready").body, "ready");
     const auto completed = client.get(first_url + "/stop");
     EXPECT_EQ(completed.http_version_major, 3u);
@@ -222,7 +222,7 @@ TEST(Http3PublicApiTest, HttpServerStopsHttp3FromRequestCallbackThenRestarts) {
 
     ASSERT_TRUE(server.enable_http3(config));
     ASSERT_TRUE(server.start());
-    const auto next_url = "https://127.0.0.1:" + to_string(server.http3_port());
+    const auto next_url = "https://127.0.0.1:" + to_string(server.http3_port().value());
     EXPECT_EQ(client.get(next_url + "/ready").body, "ready");
     client.close();
     server.stop();
@@ -262,7 +262,7 @@ TEST(Http3PublicApiTest, SequentialRequestsReuseOneQuicConnection) {
     http_client client(ioc);
     client.set_preference(http_client::protocol_preference::http3);
     client.set_verify_ssl(false);
-    const string url = "https://127.0.0.1:" + to_string(server.port()) + "/seq";
+    const string url = "https://127.0.0.1:" + to_string(server.port().value()) + "/seq";
     for (int index = 1; index <= 16; ++index) {
         const auto response = client.get(url);
         ASSERT_EQ(static_cast<uint16_t>(response.status), 200U) << "request " << index;
@@ -354,7 +354,8 @@ TEST(Http3PublicApiTest, MutualTlsAuthenticatesBeforeDispatchingAStream) {
     });
     server.router().get("/cross-origin", [&](http_request&, http_response& response) {
         response.status = http_status::found;
-        response.set_header("location", "https://127.0.0.1:" + to_string(server.http3_port()) + "/authenticated");
+        response.set_header("location",
+                            "https://127.0.0.1:" + to_string(server.http3_port().value()) + "/authenticated");
     });
     http_server::http3_server_config server_config;
     server_config.certificate_pem = read_text_file(cert);
@@ -370,7 +371,7 @@ TEST(Http3PublicApiTest, MutualTlsAuthenticatesBeforeDispatchingAStream) {
     config.fallback_to_http1 = false;
     config.http3_trust_store = trust;
     config.connect_timeout = milliseconds(1200);
-    const auto target = "https://localhost:" + to_string(server.http3_port()) + "/authenticated";
+    const auto target = "https://localhost:" + to_string(server.http3_port().value()) + "/authenticated";
     http_client anonymous(client_ioc, config);
     EXPECT_EQ(anonymous.get(target).status, http_status::internal_server_error);
     EXPECT_EQ(calls.load(), 0);
@@ -419,7 +420,7 @@ TEST(Http3PublicApiTest, MutualTlsAuthenticatesBeforeDispatchingAStream) {
     EXPECT_EQ(refused.status, http_status::found);
     EXPECT_EQ(refused.redirect_count, 0);
     EXPECT_EQ(calls.load(), 2);
-    EXPECT_EQ(client.get("https://localhost:" + to_string(server.http3_port()) + request.path).status,
+    EXPECT_EQ(client.get("https://localhost:" + to_string(server.http3_port().value()) + request.path).status,
               http_status::found);
     EXPECT_EQ(calls.load(), 2);
 

@@ -301,6 +301,12 @@ public:
 
     NEFORCE_NODISCARD size_t buffered_bytes() const noexcept;
 
+    /**
+     * @brief 读取缓冲中尚未完成的帧声明长度
+     * @return 已包含完整类型与长度字段时返回长度，否则返回空
+     */
+    NEFORCE_NODISCARD optional<uint64_t> pending_frame_length() const noexcept;
+
     void clear() noexcept;
 };
 

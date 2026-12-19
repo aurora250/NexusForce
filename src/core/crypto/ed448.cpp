@@ -222,7 +222,9 @@ ed448_public_key ed448::public_from_private(const ed448_private_key& private_key
         NEFORCE_THROW_EXCEPTION(value_exception("Ed448 private key seed is not initialized"));
     }
     const byte_vector expanded = SHAKE256::hash({private_key.data(), 57}, ED448_HASH_SIZE);
+    const inner::scrub_guard expanded_guard(const_cast<byte_t*>(expanded.data()), expanded.size());
     byte_t scalar[57];
+    const inner::scrub_guard scalar_guard(scalar, sizeof(scalar));
     for (size_t i = 0; i < 57; ++i) {
         scalar[i] = expanded[i];
     }
@@ -245,7 +247,9 @@ ed448_signature ed448::sign(const ed448_private_key& private_key, const_byte_vie
         NEFORCE_THROW_EXCEPTION(value_exception("Ed448 private key seed is not initialized"));
     }
     const byte_vector expanded = SHAKE256::hash({private_key.data(), 57}, ED448_HASH_SIZE);
+    const inner::scrub_guard expanded_guard(const_cast<byte_t*>(expanded.data()), expanded.size());
     byte_t scalar[57];
+    const inner::scrub_guard scalar_guard(scalar, sizeof(scalar));
     for (size_t i = 0; i < 57; ++i) {
         scalar[i] = expanded[i];
     }
@@ -258,6 +262,7 @@ ed448_signature ed448::sign(const ed448_private_key& private_key, const_byte_vie
     nonce_input.insert(nonce_input.end(), const_byte_view{ED448_DOM4, 10});
     nonce_input.insert(nonce_input.end(), const_byte_view{expanded.data() + 57, 57});
     nonce_input.insert(nonce_input.end(), message);
+    const inner::scrub_guard nonce_input_guard(nonce_input.data(), nonce_input.size());
     const bigint nonce = hash_to_scalar(nonce_input);
     const byte_vector nonce_bytes = point_encode(point_scalar_multiply(base_point(), nonce));
 

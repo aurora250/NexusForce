@@ -51,7 +51,7 @@ void ssl_socket::prepare_client_ssl(const ssl_context& ctx, const string& hostna
     ssl_->set_fd(native_handle());
     if (!hostname.empty()) {
         ssl_->set_peer_identity(hostname);
-        if (ssl_->is_dtls() || !ip_address::parse(hostname)) {
+        if (!ip_address::parse(hostname)) {
             ssl_->set_sni_hostname(hostname);
         }
     }
@@ -82,16 +82,16 @@ void ssl_socket::init_server_ssl(const ssl_context& ctx, const milliseconds time
     }
 }
 
-void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname, void* session) {
-    init_client_ssl(ctx, hostname, session, milliseconds(5000));
+void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname, shared_ptr<tls_session> session) {
+    init_client_ssl(ctx, hostname, move(session), milliseconds(5000));
 }
 
-void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname, void* session,
+void ssl_socket::init_client_ssl(const ssl_context& ctx, const string& hostname, shared_ptr<tls_session> session,
                                  const milliseconds timeout, const string& sni_override) {
     const bool was_nonblocking = is_nonblocking();
     try {
         prepare_client_ssl(ctx, hostname);
-        ssl_->import_session(session);
+        ssl_->set_session(move(session));
         if (!sni_override.empty()) {
             ssl_->set_sni_hostname(sni_override);
         }
@@ -152,6 +152,21 @@ string ssl_socket::get_alpn_negotiated() const {
         return "";
     }
     return ssl_->alpn_negotiated();
+}
+
+vector<ocsp_response> ssl_socket::peer_ocsp_responses() const {
+    if (!ssl_) {
+        return vector<ocsp_response>();
+    }
+    return ssl_->peer_ocsp_responses();
+}
+
+byte_vector ssl_socket::export_keying_material(const string_view label, const const_byte_view context,
+                                               const size_t length) const {
+    if (!ssl_ || !ssl_->is_valid()) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL stream not initialized"));
+    }
+    return ssl_->export_keying_material(label, context, length);
 }
 
 void ssl_socket::drain_session_tickets() {

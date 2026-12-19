@@ -89,7 +89,10 @@ bool quic_unprotect_packet(const quic_packet_keys& keys, const_byte_view packet,
 bool quic_unprotect_packet(const quic_packet_keys& keys, const_byte_view packet, bool& long_header, uint8_t& long_type,
                            byte_vector& dcid, byte_vector& scid, uint64_t& packet_number, byte_vector& payload,
                            const optional<uint64_t> largest_received, size_t* consumed, const size_t short_cid_length,
-                           bool* key_phase) {
+                           bool* key_phase, bool* reserved_bits_invalid) {
+    if (reserved_bits_invalid != nullptr) {
+        *reserved_bits_invalid = false;
+    }
     if (consumed != nullptr) {
         *consumed = 0;
     }
@@ -155,6 +158,9 @@ bool quic_unprotect_packet(const quic_packet_keys& keys, const_byte_view packet,
     buffer[0] ^= static_cast<byte_t>(mask[0] & (long_header ? 0x0F : 0x1F));
     const size_t pn_length = (buffer[0] & 0x03) + 1;
     if ((buffer[0] & (long_header ? 0x0c : 0x18)) != 0) {
+        if (reserved_bits_invalid != nullptr) {
+            *reserved_bits_invalid = true;
+        }
         return false;
     }
     uint64_t truncated = 0;

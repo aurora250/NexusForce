@@ -193,3 +193,49 @@ TEST(TlsRecordLayerTest, ExtensionParsingRejectsMalformedBlocksAndFindsValues) {
     EXPECT_EQ(tls_hash_size(tls_hash::sha256), 32u);
     EXPECT_EQ(tls_hash_size(tls_hash::sha384), 48u);
 }
+
+TEST(TlsRecordLayerTest, ResetClearsKeysAndSequence) {
+    const tls_traffic_keys keys = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    tls_record_layer layer;
+    layer.init(tls_version::tls_1_3, keys, false);
+    const byte_vector sealed = layer.seal(tls_content_type::application_data, text_bytes("before reset").view());
+    ASSERT_FALSE(sealed.empty());
+    EXPECT_EQ(layer.sequence(), 1u);
+    layer.reset();
+    EXPECT_EQ(layer.sequence(), 0u);
+    EXPECT_TRUE(layer.seal(tls_content_type::application_data, text_bytes("after reset").view()).empty());
+    tls_content_type type{};
+    EXPECT_FALSE(layer.open(tls_content_type::application_data, type, sealed.view()).has_value());
+
+    tls_record_layer fresh;
+    EXPECT_TRUE(fresh.seal(tls_content_type::application_data, text_bytes("fresh").view()).empty());
+    EXPECT_FALSE(fresh.open(tls_content_type::application_data, type, sealed.view()).has_value());
+    fresh.reset();
+    EXPECT_EQ(fresh.sequence(), 0u);
+}
+
+TEST(TlsRecordLayerTest, RecordSequenceLimitRejectsFurtherRecords) {
+    const tls_traffic_keys keys = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    tls_record_layer sender;
+    sender.init(tls_version::tls_1_3, keys, false);
+    sender.set_sequence(tls_max_records_per_key - 1);
+    tls_record_layer receiver;
+    receiver.init(tls_version::tls_1_3, keys, false);
+    receiver.set_sequence(tls_max_records_per_key - 1);
+    const byte_vector last = sender.seal(tls_content_type::application_data, text_bytes("last").view());
+    ASSERT_FALSE(last.empty());
+    EXPECT_EQ(sender.sequence(), tls_max_records_per_key);
+    EXPECT_TRUE(sender.seal(tls_content_type::application_data, text_bytes("over").view()).empty());
+    tls_content_type type{};
+    const optional<byte_vector> opened = receiver.open(tls_content_type::application_data, type, last.view());
+    ASSERT_TRUE(opened.has_value());
+    EXPECT_EQ(*opened, text_bytes("last"));
+    EXPECT_EQ(receiver.sequence(), tls_max_records_per_key);
+    EXPECT_FALSE(receiver.open(tls_content_type::application_data, type, last.view()).has_value());
+
+    tls_record_layer exhausted;
+    exhausted.init(tls_version::tls_1_3, keys, false);
+    exhausted.set_sequence(tls_max_records_per_key);
+    EXPECT_TRUE(exhausted.seal(tls_content_type::application_data, text_bytes("exhausted").view()).empty());
+    EXPECT_FALSE(exhausted.open(tls_content_type::application_data, type, last.view()).has_value());
+}

@@ -1,0 +1,741 @@
+{
+    "BUG": {
+        "3": {
+            "name": "Ignore url path with '..' (parent directory).",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/filter/test_http_filter.cpp": [
+                    "StaticFileFilterTest.IsSafePathRejectsPathTraversal",
+                    "StaticFileFilterTest.IsSafePathRejectsEncodedTraversal"
+                ]
+            }
+        },
+        "73": {
+            "name": "Keep alive connection doesn't work on Linux",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientRetryIoTest.KeepAliveReusesTheConnectionForConsecutiveRequests"
+                ]
+            }
+        },
+        "147": {
+            "name": "Support wildcard when verifying server certificate",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/core/crypto/test_x509_store.cpp": [
+                    "X509StoreTest.RestrictsWildcardsToMultiLabelSuffixes"
+                ]
+            }
+        },
+        "150": {
+            "name": "SSL_read timeout doesn't work on unstable network connection",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.ReportsIdleTimeoutInsteadOfCloseDelimitedSuccess"
+                ]
+            }
+        },
+        "188": {
+            "name": "Httpclient calls with OpenSSL 1.0.1e crash",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有 TLS/证书实现，不依赖 cpp-httplib 的 OpenSSL/NetSSL 路径。",
+            "regression": {}
+        },
+        "196": {
+            "name": "Solution to #139 breaks large gzipped responses",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 客户端不自动执行该 gzip/inflate 解压路径，问题不适用。",
+            "regression": {}
+        },
+        "203": {
+            "name": "Unit tests fail on 32 bit Windows build",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "230": {
+            "name": "HTTP/2 Connection Preface problem",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_connection.cpp": [
+                    "Http2ConnectionStandards.PrefaceMustBeFollowedBySettings"
+                ]
+            }
+        },
+        "273": {
+            "name": "Decompressor problem ",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 客户端不自动执行该 gzip/inflate 解压路径，问题不适用。",
+            "regression": {}
+        },
+        "349": {
+            "name": "Expect: 100-Continue support",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/integration/test_http.cpp": [
+                    "HttpServerStatusIntegration.ExpectContinueSendsInterimResponse"
+                ]
+            }
+        },
+        "382": {
+            "name": "Request path with + not accepted.",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpRequestParseTest.PathPlusSignIsPreserved"
+                ]
+            }
+        },
+        "407": {
+            "name": "Handler called when error occurred",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PlainServerEnforcesHeaderAndBodyLimits"
+                ]
+            }
+        },
+        "425": {
+            "name": "set_redirect & set_header are susceptible to http response splitting attack",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpResponseTest.RejectsHeaderInjection"
+                ]
+            }
+        },
+        "431": {
+            "name": "303 response to a POST request needs a GET request for redirection",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.StreamFollowsRedirect"
+                ]
+            }
+        },
+        "454": {
+            "name": "Requests from browsers seem to freeze server on Windows",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "459": {
+            "name": "select_write doesn't check if connection has been closed by peer",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 网络层采用自有 socket/reactor 模型，cpp-httplib 特定 Net 路径不存在。",
+            "regression": {}
+        },
+        "466": {
+            "name": "Authentication header issue",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_auth.cpp": [
+                    "HttpAuthTest.ParsesBasicAndBearerAndChallenge"
+                ]
+            }
+        },
+        "661": {
+            "name": "parse error when server has two responses (first response code is 100)",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.SkipsInformationalResponses"
+                ]
+            }
+        },
+        "700": {
+            "name": "Null exception",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_multipart_parser.cpp": [
+                    "MultipartStandards.OnlyLineStartDelimitersTerminateParts"
+                ]
+            }
+        },
+        "705": {
+            "name": "[oss-fuzz] issue-26453  Invalid value of Range header",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_range.cpp": [
+                    "HttpRangeTest.ParseInvalidRangeIsIgnored"
+                ]
+            }
+        },
+        "718": {
+            "name": "Issues from oss-fuzz",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "731": {
+            "name": "Digest auth proxy connection problem.",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 认证/代理认证 API 与 cpp-httplib 不同，该特定认证状态机路径不存在。",
+            "regression": {}
+        },
+        "754": {
+            "name": "Stack smashing due to misuse of select (*** stack smashing detected ***: <unknown> terminated)",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 网络层采用自有 socket/reactor 模型，cpp-httplib 特定 Net 路径不存在。",
+            "regression": {}
+        },
+        "771": {
+            "name": "Memory leaks in initialize_ssl",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有 TLS/证书实现，不依赖 cpp-httplib 的 OpenSSL/NetSSL 路径。",
+            "regression": {}
+        },
+        "820": {
+            "name": "Error handler DataSink sends extra data after every <<",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "874": {
+            "name": "Issue 31420: cpp-httplib:server_fuzzer: Timeout in server_fuzzer",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 使用独立的值类型、解析器与流式实现，cpp-httplib 特定 HTTP 路径/状态机不存在。",
+            "regression": {}
+        },
+        "889": {
+            "name": "Download a file with Redirection corrupts the file data",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.StreamFollowsRedirect"
+                ]
+            }
+        },
+        "900": {
+            "name": "How to set timeout for sink.write() in chunked response?",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 使用独立的值类型、解析器与流式实现，cpp-httplib 特定 HTTP 路径/状态机不存在。",
+            "regression": {}
+        },
+        "979": {
+            "name": "Handling for URLs containing IPv6 addresses broken",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/util/test_url.cpp": [
+                    "UrlTest.ParseIpv6Host",
+                    "UrlTest.ToStringIpv6AddsBrackets"
+                ]
+            }
+        },
+        "990": {
+            "name": "DoS/Segfault when request path contains more than 387 characters",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 使用独立的值类型、解析器与流式实现，cpp-httplib 特定 HTTP 路径/状态机不存在。",
+            "regression": {}
+        },
+        "1037": {
+            "name": "Digest auth causes std::out_of_range",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 认证/代理认证 API 与 cpp-httplib 不同，该特定认证状态机路径不存在。",
+            "regression": {}
+        },
+        "1041": {
+            "name": "Client keep-alive support is broken",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientRetryIoTest.KeepAliveReusesTheConnectionForConsecutiveRequests"
+                ]
+            }
+        },
+        "1045": {
+            "name": "Latest commit doesn't correctly authenticate with digests",
+            "state": "NOT EXIST",
+            "reason": "NexusForce HTTP 认证/代理认证 API 与 cpp-httplib 不同，该特定认证状态机路径不存在。",
+            "regression": {}
+        },
+        "1121": {
+            "name": "Can't properly stop server when using huge max keep alives",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerAlpnTest.StopUnblocksKeepAliveConnection"
+                ]
+            }
+        },
+        "1166": {
+            "name": "\"opaque\" is missing.",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "1212": {
+            "name": "upload unicode file name bug",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_multipart_parser.cpp": [
+                    "MultipartStandards.BoundaryProtectsFilenameStar"
+                ]
+            }
+        },
+        "1214": {
+            "name": "URL match problem",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/util/test_url.cpp": [
+                    "UrlTest.ParseWithFragment"
+                ]
+            }
+        },
+        "1251": {
+            "name": "CMake fails after commit 33f6738",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "1317": {
+            "name": "class MultipartFormDataParser cannot handle content starts with 2 CRLF",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_multipart_parser.cpp": [
+                    "MultipartStandards.OnlyLineStartDelimitersTerminateParts"
+                ]
+            }
+        },
+        "1481": {
+            "name": "detail::is_socket_alive() is not work for https connection",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.ReceiveReturnsClosedWhenPeerDropsConnection"
+                ]
+            }
+        },
+        "1486": {
+            "name": "Trailing headers not handled",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/integration/test_http.cpp": [
+                    "HttpServerStatusIntegration.ChunkedRequestWithTrailerIsAccepted"
+                ]
+            }
+        },
+        "1527": {
+            "name": "Fix #1481 (with content provider)",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/websocket/test_websocket_client.cpp": [
+                    "WebsocketClientIoTest.ConnectsOverTlsAndExchangesMessages"
+                ]
+            }
+        },
+        "1545": {
+            "name": "Using set_content_provider with length of 0 makes it infinitely loop",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "1590": {
+            "name": "HTTP Client POST operation hangs in case of proxy error \"Proxy Authentication Required\"",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.ProxyBasicAuthHeaderIsSentToHttpProxy",
+                    "HttpClientStreamIoTest.ProxyBasicAuthHeaderIsSentOnConnectTunnel"
+                ]
+            }
+        },
+        "1665": {
+            "name": "Request to Consider Ignoring Unsupported Headers in Multipart/Form-Data Requests",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_multipart_parser.cpp": [
+                    "MultipartStandards.BoundaryProtectsFilenameStar"
+                ]
+            }
+        },
+        "1713": {
+            "name": "Fix: Query parameter including query delimiter ('?') not being parsed properly",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpRequestParseTest.ParseRequestWithQueryString"
+                ]
+            }
+        },
+        "1738": {
+            "name": "POST with no POST data returns HTTP 400",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/http2/test_http2_connection.cpp": [
+                    "Http2ConnectionStandards.DispatchesEmptyPostOnHeadersEndStream"
+                ]
+            }
+        },
+        "1763": {
+            "name": "detail::is_valid_path returns true for paths with embedded NULs",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpRequestParseTest.EncodedPathSeparatorIsRejected"
+                ]
+            }
+        },
+        "1766": {
+            "name": " Malicious requests for many overlapping byte ranges of large files risk OOM ",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_range.cpp": [
+                    "HttpRangeTest.ParseRejectsTooManyRanges"
+                ]
+            }
+        },
+        "1772": {
+            "name": "Breaking change in handling requests with Range in v0.15.1 and v0.15.2",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/filter/test_http_filter.cpp": [
+                    "AuthFilterTest.FailedAuthReturns401",
+                    "StaticFileFilterCoverageTest.RangeSingleMultipartAndErrors"
+                ]
+            }
+        },
+        "1798": {
+            "name": "`SSLClientServerTest.*` tests fail with OpenSSL 3.2.1",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有 TLS/证书实现，不依赖 cpp-httplib 的 OpenSSL/NetSSL 路径。",
+            "regression": {}
+        },
+        "1805": {
+            "name": "about the `:` in path param ",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_router.cpp": [
+                    "HttpRoutingStandards.StaticBeatsParamBeatsWildcard"
+                ]
+            }
+        },
+        "1808": {
+            "name": "Incorrect handling of `Expect: 100-continue` during large file uploads",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/integration/test_http.cpp": [
+                    "HttpServerStatusIntegration.ExpectContinueSendsInterimResponse"
+                ]
+            }
+        },
+        "1848": {
+            "name": "Incorrect usage of urls ending without '/' in static file server (Windows only)",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "1878": {
+            "name": "set_connection_timeout() unexpected results",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.DefaultConfigEnablesKeepAliveAndRetryPolicy"
+                ]
+            }
+        },
+        "1908": {
+            "name": "Header parser incorrectly accepts NUL and CR within header values",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpCoreStandards.ObsoleteLineFoldingIsRejected"
+                ]
+            }
+        },
+        "1933": {
+            "name": "ServerTest.GetEmptyFile test fails on Windows",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "1959": {
+            "name": "Keep alive is slowing down shutdown",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerAlpnTest.StopUnblocksKeepAliveConnection"
+                ]
+            }
+        },
+        "1980": {
+            "name": "SSLClientReconnection fails on Windows",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有 TLS/证书实现，不依赖 cpp-httplib 的 OpenSSL/NetSSL 路径。",
+            "regression": {}
+        },
+        "1997": {
+            "name": "Regression: Client keep-alive subsequent requests very slow",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientRetryIoTest.KeepAliveReusesTheConnectionForConsecutiveRequests"
+                ]
+            }
+        },
+        "1998": {
+            "name": "304 Not Modified response stalls until timeout",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpResponseTest.NotModifiedResponseOmitsBody"
+                ]
+            }
+        },
+        "2011": {
+            "name": "Port/Address re-use",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/test_socket_base.cpp": [
+                    "SocketBaseTest.SetReuseAddressOnOpenSocket"
+                ]
+            }
+        },
+        "2014": {
+            "name": "Invalid `Content-Length` values should be rejected",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PlainServerEnforcesHeaderAndBodyLimits"
+                ]
+            }
+        },
+        "2033": {
+            "name": "Allow URL-encoded newlines by replacing CR/LF with spaces in httplib",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server_message.cpp": [
+                    "HttpRequestParseTest.EncodedNewlinesInPathBecomeSpaces"
+                ]
+            }
+        },
+        "2109": {
+            "name": "Question the behavior of method read_content_without_length",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "2113": {
+            "name": "MaxTimeoutTest.ContentStream has started to fail on x86_64",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "2157": {
+            "name": "Ranges that are not in the form 0-n do not work.",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_range.cpp": [
+                    "HttpRangeTest.ParseSingleRange"
+                ]
+            }
+        },
+        "2185": {
+            "name": "Fails to download an asset from github release page",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_client.cpp": [
+                    "HttpClientStreamIoTest.PersistentCredentialsDoNotFollowCrossOriginRedirect"
+                ]
+            }
+        },
+        "2187": {
+            "name": "Build fails with -fno-exceptions",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "2189": {
+            "name": "error: undefined symbol: public: void __cdecl httplib::Client::set_max_timeout(__int64)",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "2284": {
+            "name": "undefined reference to 'vtable for httplib::detail::nocompressor'",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "2301": {
+            "name": "SSL/TLS connection fails in v0.27.0 (works in v0.26.0)",
+            "state": "NOT EXIST",
+            "reason": "NexusForce 使用自有 TLS/证书实现，不依赖 cpp-httplib 的 OpenSSL/NetSSL 路径。",
+            "regression": {}
+        },
+        "2325": {
+            "name": "USE_NON_BLOCKING_GETADDRINFO on linux without anl",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 的构建、平台或编译器适配路径；NexusForce 的构建与平台实现不同，问题不适用。",
+            "regression": {}
+        },
+        "2333": {
+            "name": "Client SSL hostname verification is case-sensitive",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/core/crypto/test_x509_store.cpp": [
+                    "X509StoreTest.VerifiesTrustedSelfSignedCertificate"
+                ]
+            }
+        },
+        "2340": {
+            "name": "unguarded use of try when exceptions are disabled",
+            "state": "NOT EXIST",
+            "reason": "该问题属于 cpp-httplib 特定实现/平台路径；NexusForce 无对应代码路径，问题不适用。",
+            "regression": {}
+        },
+        "2470": {
+            "name": "Feature Request: Execute request body handling after executing pre_request_handler callback",
+            "state": "FIXED",
+            "reason": "",
+            "regression": {
+                "tests/unit/network/http/test_http_server.cpp": [
+                    "HttpServerCoreTest.PreBodyHandlerRejectsBeforeReadingBody",
+                    "HttpServerCoreTest.PreBodyHandlerAllowsRequestBodyRead",
+                    "HttpServerCoreTest.PreBodyHandlerRejectsWhenAsyncHttp1Configured"
+                ]
+            }
+        }
+    },
+    "FEATURE": [
+        "1",
+        "2",
+        "5",
+        "11",
+        "21",
+        "26",
+        "28",
+        "33",
+        "36",
+        "38",
+        "45",
+        "87",
+        "106",
+        "121",
+        "127",
+        "139",
+        "154",
+        "170",
+        "211",
+        "241",
+        "262",
+        "266",
+        "267",
+        "276",
+        "285",
+        "357",
+        "369",
+        "400",
+        "464",
+        "482",
+        "484",
+        "498",
+        "499",
+        "503",
+        "531",
+        "557",
+        "578",
+        "582",
+        "655",
+        "658",
+        "664",
+        "678",
+        "764",
+        "807",
+        "831",
+        "847",
+        "857",
+        "870",
+        "978",
+        "1030",
+        "1040",
+        "1065",
+        "1066",
+        "1081",
+        "1168",
+        "1172",
+        "1379",
+        "1389",
+        "1416",
+        "1431",
+        "1551",
+        "1578",
+        "1587",
+        "1601",
+        "1656",
+        "1680",
+        "1704",
+        "1762",
+        "1793",
+        "1796",
+        "1818",
+        "1892",
+        "1894",
+        "1906",
+        "1948",
+        "1971",
+        "1978",
+        "2017",
+        "2034",
+        "2082",
+        "2101",
+        "2150",
+        "2154",
+        "2162",
+        "2242",
+        "2261",
+        "2269",
+        "2309",
+        "2368",
+        "2369",
+        "2395",
+        "2415"
+    ],
+    "QUESTION": []
+}

@@ -53,6 +53,11 @@ namespace {
         string encoding;
     };
 
+    struct parsed_addresses {
+        vector<smtp_mailbox> mailboxes;
+        vector<smtp_mail_group> groups;
+    };
+
     NEFORCE_NODISCARD int hex_value(const char ch) noexcept {
         if (ch >= '0' && ch <= '9') {
             return ch - '0';
@@ -874,18 +879,43 @@ namespace {
         return result;
     }
 
+    NEFORCE_NODISCARD string format_display_name(const string& name) {
+        string display = encode_rfc2047(name.view());
+        if (display == name && needs_display_name_quotes(display.view())) {
+            display = quote_display_name(display.view());
+        }
+        return display;
+    }
+
     NEFORCE_NODISCARD string format_mailbox(const smtp_mailbox& mailbox) {
         if (mailbox.name.empty()) {
             return mailbox.address;
         }
-        string display = encode_rfc2047(mailbox.name.view());
-        if (display == mailbox.name && needs_display_name_quotes(display.view())) {
-            display = quote_display_name(display.view());
-        }
-        return display + " <" + mailbox.address + ">";
+        return format_display_name(mailbox.name) + " <" + mailbox.address + ">";
     }
 
-    NEFORCE_NODISCARD string format_mailbox_list(const vector<smtp_mailbox>& mailboxes) {
+    NEFORCE_NODISCARD string format_mail_group(const smtp_mail_group& group) {
+        string result = format_display_name(group.name);
+        result += ':';
+        bool first = true;
+        for (const auto& member: group.members) {
+            if (member.address.empty()) {
+                continue;
+            }
+            if (first) {
+                result += ' ';
+                first = false;
+            } else {
+                result += ", ";
+            }
+            result += format_mailbox(member);
+        }
+        result += ';';
+        return result;
+    }
+
+    NEFORCE_NODISCARD string format_address_list(const vector<smtp_mailbox>& mailboxes,
+                                                 const vector<smtp_mail_group>& groups) {
         string result;
         bool first = true;
         for (const auto& mailbox: mailboxes) {
@@ -897,6 +927,13 @@ namespace {
             }
             first = false;
             result += format_mailbox(mailbox);
+        }
+        for (const auto& group: groups) {
+            if (!first) {
+                result += ", ";
+            }
+            first = false;
+            result += format_mail_group(group);
         }
         return result;
     }
@@ -1107,6 +1144,23 @@ namespace {
         return parts;
     }
 
+    NEFORCE_NODISCARD string parse_display_name(const string_view text) {
+        const string trimmed = text.trim_if(is_blank<char>);
+        string display = trimmed;
+        if (display.size() >= 2 && display[0] == '"' && display[display.size() - 1] == '"') {
+            string unquoted;
+            unquoted.reserve(display.size() - 2);
+            for (size_t index = 1; index + 1 < display.size(); ++index) {
+                if (display[index] == '\\' && index + 2 < display.size()) {
+                    ++index;
+                }
+                unquoted += display[index];
+            }
+            display = move(unquoted);
+        }
+        return decode_rfc2047(display.view());
+    }
+
     NEFORCE_NODISCARD smtp_mailbox parse_mailbox(const string_view text) {
         const string trimmed = text.trim_if(is_blank<char>);
         smtp_mailbox result;
@@ -1117,19 +1171,7 @@ namespace {
                 NEFORCE_THROW_EXCEPTION(smtp_mime_exception("malformed mailbox: missing '>'"));
             }
             result.address = trimmed.view(left + 1, right - left - 1).trim_if(is_blank<char>);
-            string display = trimmed.view(0, left).trim_if(is_blank<char>);
-            if (display.size() >= 2 && display[0] == '"' && display[display.size() - 1] == '"') {
-                string unquoted;
-                unquoted.reserve(display.size() - 2);
-                for (size_t index = 1; index + 1 < display.size(); ++index) {
-                    if (display[index] == '\\' && index + 2 < display.size()) {
-                        ++index;
-                    }
-                    unquoted += display[index];
-                }
-                display = unquoted;
-            }
-            result.name = decode_rfc2047(display.view());
+            result.name = parse_display_name(trimmed.view(0, left));
         } else {
             result.address = trimmed;
         }
@@ -1141,6 +1183,7 @@ namespace {
         size_t start = 0;
         bool in_quote = false;
         size_t angle_depth = 0;
+        size_t bracket_depth = 0;
 
         for (size_t index = 0; index <= value.size(); ++index) {
             const bool at_end = index == value.size();
@@ -1154,6 +1197,16 @@ namespace {
                     in_quote = !in_quote;
                     continue;
                 }
+                if (in_quote) {
+                    continue;
+                }
+                if (ch == '=' && index + 1 < value.size() && value[index + 1] == '?') {
+                    const size_t encoded_end = value.find("?=", index + 2);
+                    if (encoded_end != string_view::npos) {
+                        index = encoded_end + 1;
+                        continue;
+                    }
+                }
                 if (ch == '<') {
                     ++angle_depth;
                     continue;
@@ -1162,13 +1215,162 @@ namespace {
                     --angle_depth;
                     continue;
                 }
+                if (ch == '[') {
+                    ++bracket_depth;
+                    continue;
+                }
+                if (ch == ']' && bracket_depth > 0) {
+                    --bracket_depth;
+                    continue;
+                }
             }
-            if (!in_quote && angle_depth == 0 && (at_end || ch == ',')) {
+            if (!in_quote && angle_depth == 0 && bracket_depth == 0 && (at_end || ch == ',')) {
                 const string token = value.view(start, index - start).trim_if(is_blank<char>);
                 if (!token.empty()) {
                     result.push_back(parse_mailbox(token.view()));
                 }
                 start = index + 1;
+            }
+        }
+        return result;
+    }
+
+    NEFORCE_NODISCARD parsed_addresses parse_address_list(const string_view value) {
+        parsed_addresses result;
+        size_t position = 0;
+        while (position < value.size()) {
+            while (position < value.size() && (is_blank(value[position]) || value[position] == ',')) {
+                ++position;
+            }
+            if (position >= value.size()) {
+                break;
+            }
+            const size_t start = position;
+            bool in_quote = false;
+            size_t angle_depth = 0;
+            size_t bracket_depth = 0;
+            size_t separator = string_view::npos;
+            bool group = false;
+            for (size_t cursor = position; cursor < value.size(); ++cursor) {
+                const char ch = value[cursor];
+                if (ch == '\\' && in_quote) {
+                    ++cursor;
+                    continue;
+                }
+                if (ch == '"') {
+                    in_quote = !in_quote;
+                    continue;
+                }
+                if (in_quote) {
+                    continue;
+                }
+                if (ch == '=' && cursor + 1 < value.size() && value[cursor + 1] == '?') {
+                    const size_t encoded_end = value.find("?=", cursor + 2);
+                    if (encoded_end != string_view::npos) {
+                        cursor = encoded_end + 1;
+                        continue;
+                    }
+                }
+                if (ch == '<') {
+                    ++angle_depth;
+                    continue;
+                }
+                if (ch == '>' && angle_depth > 0) {
+                    --angle_depth;
+                    continue;
+                }
+                if (ch == '[') {
+                    ++bracket_depth;
+                    continue;
+                }
+                if (ch == ']' && bracket_depth > 0) {
+                    --bracket_depth;
+                    continue;
+                }
+                if (angle_depth > 0 || bracket_depth > 0) {
+                    continue;
+                }
+                if (ch == ':') {
+                    separator = cursor;
+                    group = true;
+                    break;
+                }
+                if (ch == ',') {
+                    separator = cursor;
+                    break;
+                }
+            }
+            if (group) {
+                in_quote = false;
+                angle_depth = 0;
+                bracket_depth = 0;
+                size_t group_end = string_view::npos;
+                for (size_t cursor = separator + 1; cursor < value.size(); ++cursor) {
+                    const char ch = value[cursor];
+                    if (ch == '\\' && in_quote) {
+                        ++cursor;
+                        continue;
+                    }
+                    if (ch == '"') {
+                        in_quote = !in_quote;
+                        continue;
+                    }
+                    if (in_quote) {
+                        continue;
+                    }
+                    if (ch == '=' && cursor + 1 < value.size() && value[cursor + 1] == '?') {
+                        const size_t encoded_end = value.find("?=", cursor + 2);
+                        if (encoded_end != string_view::npos) {
+                            cursor = encoded_end + 1;
+                            continue;
+                        }
+                    }
+                    if (ch == '<') {
+                        ++angle_depth;
+                        continue;
+                    }
+                    if (ch == '>' && angle_depth > 0) {
+                        --angle_depth;
+                        continue;
+                    }
+                    if (ch == '[') {
+                        ++bracket_depth;
+                        continue;
+                    }
+                    if (ch == ']' && bracket_depth > 0) {
+                        --bracket_depth;
+                        continue;
+                    }
+                    if (angle_depth > 0 || bracket_depth > 0) {
+                        continue;
+                    }
+                    if (ch == ':') {
+                        NEFORCE_THROW_EXCEPTION(smtp_mime_exception("nested mail groups are not supported"));
+                    }
+                    if (ch == ';') {
+                        group_end = cursor;
+                        break;
+                    }
+                }
+                if (group_end == string_view::npos) {
+                    NEFORCE_THROW_EXCEPTION(smtp_mime_exception("mail group is missing the terminating ';'"));
+                }
+                const string name = string(value.substr(start, separator - start)).trim_if(is_blank<char>);
+                if (name.empty()) {
+                    NEFORCE_THROW_EXCEPTION(smtp_mime_exception("mail group name must not be empty"));
+                }
+                smtp_mail_group mail_group;
+                mail_group.name = parse_display_name(name.view());
+                mail_group.members = parse_mailbox_list(value.substr(separator + 1, group_end - separator - 1));
+                result.groups.push_back(move(mail_group));
+                position = group_end + 1;
+            } else {
+                const size_t item_end = separator == string_view::npos ? value.size() : separator;
+                const string token = string(value.substr(start, item_end - start)).trim_if(is_blank<char>);
+                if (!token.empty()) {
+                    result.mailboxes.push_back(parse_mailbox(token.view()));
+                }
+                position = item_end == value.size() ? value.size() : item_end + 1;
             }
         }
         return result;
@@ -1314,7 +1516,8 @@ namespace {
         return make_multipart_entity("mixed", boundary.view(), parts, string_view());
     }
 
-    NEFORCE_NODISCARD string find_extra_header(const map<string, string>& headers, const string_view name) {
+    NEFORCE_NODISCARD string find_extra_header(const map<string, string, smtp_header_less>& headers,
+                                               const string_view name) {
         for (const auto& header: headers) {
             if (header.first.compare_ignore_case(name) == 0) {
                 return header.second;
@@ -1344,6 +1547,16 @@ namespace {
         validate_header_value(mailbox.name.view(), field);
     }
 
+    void validate_mail_group(const smtp_mail_group& group, const char* field) {
+        if (group.name.empty()) {
+            NEFORCE_THROW_EXCEPTION(smtp_mime_exception(string(field) + " mail group name must not be empty"));
+        }
+        validate_header_value(group.name.view(), field);
+        for (const auto& member: group.members) {
+            validate_mailbox(member, field);
+        }
+    }
+
     NEFORCE_NODISCARD bool is_plain_text_media_type(const string_view full) noexcept {
         return full == "text/plain" || full == "text/html";
     }
@@ -1368,13 +1581,19 @@ namespace {
                 }
             }
             if (const header_field* field = find_header(head.fields, "To")) {
-                message.to = parse_mailbox_list(field->value.view());
+                parsed_addresses parsed = parse_address_list(field->value.view());
+                message.to = move(parsed.mailboxes);
+                message.to_groups = move(parsed.groups);
             }
             if (const header_field* field = find_header(head.fields, "Cc")) {
-                message.cc = parse_mailbox_list(field->value.view());
+                parsed_addresses parsed = parse_address_list(field->value.view());
+                message.cc = move(parsed.mailboxes);
+                message.cc_groups = move(parsed.groups);
             }
             if (const header_field* field = find_header(head.fields, "Bcc")) {
-                message.bcc = parse_mailbox_list(field->value.view());
+                parsed_addresses parsed = parse_address_list(field->value.view());
+                message.bcc = move(parsed.mailboxes);
+                message.bcc_groups = move(parsed.groups);
             }
             if (const header_field* field = find_header(head.fields, "Subject")) {
                 message.subject = decode_rfc2047(field->value.view());
@@ -1615,6 +1834,15 @@ string smtp_mime_message::format() const {
     for (const auto& mailbox: bcc) {
         validate_mailbox(mailbox, "Bcc");
     }
+    for (const auto& group: to_groups) {
+        validate_mail_group(group, "To");
+    }
+    for (const auto& group: cc_groups) {
+        validate_mail_group(group, "Cc");
+    }
+    for (const auto& group: bcc_groups) {
+        validate_mail_group(group, "Bcc");
+    }
     validate_header_value(subject.view(), "Subject");
 
     for (const auto& header: headers) {
@@ -1655,15 +1883,15 @@ string smtp_mime_message::format() const {
         output += fold_header("From", format_mailbox(from).view());
         output += crlf;
     }
-    if (!to.empty()) {
-        const string value = format_mailbox_list(to);
+    if (!to.empty() || !to_groups.empty()) {
+        const string value = format_address_list(to, to_groups);
         if (!value.empty()) {
             output += fold_header("To", value.view());
             output += crlf;
         }
     }
-    if (!cc.empty()) {
-        const string value = format_mailbox_list(cc);
+    if (!cc.empty() || !cc_groups.empty()) {
+        const string value = format_address_list(cc, cc_groups);
         if (!value.empty()) {
             output += fold_header("Cc", value.view());
             output += crlf;
@@ -1727,7 +1955,9 @@ smtp_mime_message smtp_mime_message::from_smtp_message(const smtp_message& msg) 
     } else {
         message.text_body = msg.body;
     }
-    message.headers = msg.extra_headers;
+    for (const auto& header: msg.extra_headers) {
+        message.headers[header.first] = header.second;
+    }
     return message;
 }
 
@@ -1749,6 +1979,27 @@ smtp_message smtp_mime_message::to_smtp_message() const {
             message.bcc.push_back(mailbox.address);
         }
     }
+    for (const auto& group: to_groups) {
+        for (const auto& mailbox: group.members) {
+            if (!mailbox.address.empty()) {
+                message.to.push_back(mailbox.address);
+            }
+        }
+    }
+    for (const auto& group: cc_groups) {
+        for (const auto& mailbox: group.members) {
+            if (!mailbox.address.empty()) {
+                message.cc.push_back(mailbox.address);
+            }
+        }
+    }
+    for (const auto& group: bcc_groups) {
+        for (const auto& mailbox: group.members) {
+            if (!mailbox.address.empty()) {
+                message.bcc.push_back(mailbox.address);
+            }
+        }
+    }
     message.subject = subject;
     if (!text_body.empty()) {
         message.body = text_body;
@@ -1757,7 +2008,9 @@ smtp_message smtp_mime_message::to_smtp_message() const {
         message.body = html_body;
         message.is_html = true;
     }
-    message.extra_headers = headers;
+    for (const auto& header: headers) {
+        message.extra_headers[header.first] = header.second;
+    }
     message.raw_content = format();
     return message;
 }

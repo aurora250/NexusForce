@@ -6,6 +6,7 @@
  * @brief X.509 证书解析与签名验证
  */
 
+#include "NeForce/core/container/vector.hpp"
 #include "NeForce/core/crypto/asn1.hpp"
 #include "NeForce/core/crypto/key.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
@@ -39,19 +40,25 @@ public:
     /**
      * @brief 转换为 RFC 2253 字符串
      * @return 形如 "CN=example.com,O=Example,C=US" 的文本
+     *
+     * 名称字段中的 UTF8String、BMPString、UniversalString、PrintableString、IA5String、T61String 等
+     * 会按 ASN.1 编码规则解码为 UTF-8，非法字符串编码使证书解析失败。
      */
     NEFORCE_NODISCARD string to_string() const;
 
     /**
      * @brief 获取 Common Name
-     * @return CN 值；不存在时返回空字符串
+     * @return CN 经过 RFC 2253 转义的 UTF-8 文本，不存在时返回空字符串
      */
     NEFORCE_NODISCARD string common_name() const;
 
     /**
-     * @brief 比较两个名称的 DER 编码
+     * @brief 按 RFC 5280 §7.1 比较两个名称
      * @param other 另一个名称
-     * @return 完全相同返回 true
+     * @return 名称等价时返回 true
+     *
+     * RDN 顺序必须一致，同一 RDN 内属性顺序无关。
+     * DirectoryString 等字符串值按大小写不敏感和 ASCII 空白规范化比较，同时保留原始 DER 编码与序列化结果。
      */
     NEFORCE_NODISCARD bool equals(const x509_name& other) const noexcept;
 
@@ -64,6 +71,7 @@ private:
     byte_vector raw_;
     string text_;
     string common_name_;
+    vector<vector<string>> canonical_rdns_;
 };
 
 /**
@@ -131,6 +139,12 @@ public:
      * @return 公钥信息的完整 DER 编码
      */
     NEFORCE_NODISCARD byte_vector subject_public_key_info() const;
+
+    /**
+     * @brief 获取证书签名算法
+     * @return 证书外层签名算法，证书无效或签名算法不受支持时返回空
+     */
+    NEFORCE_NODISCARD optional<signature_algorithm> certificate_signature_algorithm() const;
 
     /**
      * @brief 是否包含 subjectAltName 扩展
@@ -232,6 +246,8 @@ public:
     NEFORCE_NODISCARD bool verify_signature(const x509_cert& issuer) const;
 
 private:
+    friend struct x509_cert_access;
+
     struct impl;
     shared_ptr<const impl> impl_;
 

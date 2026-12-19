@@ -166,6 +166,38 @@ public:
     void load_certificate_memory(const string& cert_pem, const string& key_pem);
 
     /**
+     * @brief 加载主服务端证书或追加备用服务端证书
+     * @param cert_file PEM 证书链文件路径
+     * @param key_file PEM 私钥文件路径
+     * @return 文件打开成功返回 true，任一文件打开失败返回 false
+     * @throws value_exception 证书或密钥数据为空时抛出
+     * @throws ssl_exception 上下文无效或 PEM 解析失败时抛出
+     * @note 已加载主证书时作为备用凭据追加
+     */
+    bool add_certificate(const path& cert_file, const path& key_file);
+
+    /**
+     * @brief 加载主服务端证书或追加备用服务端证书
+     * @param cert_file 证书链文件路径
+     * @param key_file 私钥文件路径
+     * @return 文件打开成功返回 true，任一文件打开失败返回 false
+     * @throws value_exception 证书或密钥数据为空时抛出
+     * @throws ssl_exception 上下文无效或 PEM 解析失败时抛出
+     * @note 已加载主证书时作为备用凭据追加
+     */
+    bool add_certificate(const string& cert_file, const string& key_file);
+
+    /**
+     * @brief 从 PEM 内存加载主服务端证书或追加备用服务端证书
+     * @param cert_pem PEM 证书链数据
+     * @param key_pem PEM 私钥数据
+     * @throws value_exception 证书或密钥数据为空时抛出
+     * @throws ssl_exception 上下文无效或 PEM 解析失败时抛出
+     * @note 已加载主证书时作为备用凭据追加
+     */
+    void add_certificate_memory(const string& cert_pem, const string& key_pem);
+
+    /**
      * @brief 加载 CA 证书用于验证
      * @param ca_file CA 证书文件路径
      * @param ca_path CA 证书目录路径
@@ -219,6 +251,31 @@ public:
      * 格式如 "TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256"
      */
     void set_ciphersuites(const string& ciphersuites);
+
+    /**
+     * @brief 设置服务端 OCSP stapling 响应列表
+     * @param responses 按证书链索引排列的 DER 编码 OCSPResponse，索引 0 为叶子证书，空的 byte_vector 表示该索引不发送 stapling
+     * @throws ssl_exception SSL 上下文为空时抛出
+     * @throws value_exception 非空响应无法通过严格解析或超出可编码长度时抛出
+     * @note 仅 TLS 1.2/1.3 握手使用
+     */
+    void set_ocsp_stapling_responses(const vector<byte_vector>& responses);
+
+    /**
+     * @brief 设置叶子证书的 OCSP stapling 响应
+     * @param der DER 编码的 OCSPResponse，为空表示清除所有 stapling 响应
+     * @throws ssl_exception SSL 上下文为空时抛出
+     * @throws value_exception 响应无法通过严格解析或超出可编码长度时抛出
+     */
+    void set_ocsp_response(const_byte_view der);
+
+    /**
+     * @brief 启用客户端请求 OCSP stapling
+     * @param enable 是否启用，默认启用
+     * @throws ssl_exception SSL 上下文为空时抛出
+     * @note 默认关闭，开启后在 TLS 1.2/1.3 ClientHello 中携带 status_request 扩展
+     */
+    void enable_ocsp_stapling(bool enable = true);
 
     /**
      * @brief 设置安全的默认选项

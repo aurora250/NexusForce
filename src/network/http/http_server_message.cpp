@@ -136,6 +136,11 @@ namespace {
         builder.end_object();
         return builder.build().root().to_string();
     }
+    void validate_response_header(const string_view name, const string_view value) {
+        if (!http_is_token(name) || !http_is_valid_field_value(value)) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid response header"));
+        }
+    }
 } // namespace
 
 
@@ -146,7 +151,12 @@ void normalize_request(http_request& request) {
     parse_cookies(request.header_ci("cookie"), request);
     if (request.path != "*" && request.method.method() != "CONNECT") {
         validate_raw_path(request.path.view());
-        request.path = url::decode_tolerant(request.path.view());
+        request.path = url::decode(request.path.view()).value_or(string(request.path.view()));
+        for (auto& c: request.path) {
+            if (c == '\r' || c == '\n') {
+                c = ' ';
+            }
+        }
         reject_dot_segments(request.path.view());
     }
 }
@@ -545,6 +555,13 @@ string http_request::to_string() const {
 }
 
 string http_response::build_header_string() const {
+    if (!http_is_valid_field_value(version.view()) || !http_is_valid_field_value(status_message.view())) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid response status line"));
+    }
+    if (!redirect_url.empty() && !http_is_valid_field_value(redirect_url.view())) {
+        NEFORCE_THROW_EXCEPTION(http_exception("Invalid redirect URL header value"));
+    }
+
     string result;
     result.reserve(1024);
 
@@ -566,6 +583,7 @@ string http_response::build_header_string() const {
     const bool use_chunked = redirect_url.empty() && (chunked_encoding || streaming) && allows_body() &&
                              !version.starts_with("HTTP/1.0") && !has_header(http_key::Transfer_Encoding());
     for (const auto& header: headers) {
+        validate_response_header(header.first.view(), header.second.view());
         if ((use_chunked || streaming) && header.first.compare_ignore_case(http_key::Content_Length().view()) == 0) {
             // RFC 9112 §6.1: Transfer-Encoding and Content-Length must not both appear.
             continue;
@@ -584,6 +602,9 @@ string http_response::build_header_string() const {
 
     for (const auto& cookie: cookies) {
         const auto cs = cookie.to_string();
+        if (!http_is_valid_field_value(cs.view())) {
+            NEFORCE_THROW_EXCEPTION(http_exception("Invalid Set-Cookie header value"));
+        }
         result += "Set-Cookie: ";
         result += cs;
         result += "\r\n";
@@ -614,6 +635,7 @@ string_view http_server_response::header(const string& name) const {
 }
 
 void http_server_response::set_header(const string& name, string value) {
+    validate_response_header(name.view(), value.view());
     for (auto& entry: headers) {
         if (entry.first.compare_ignore_case(name.view()) == 0) {
             entry.second = move(value);
@@ -686,6 +708,7 @@ string http_server_response::to_string() const {
             }
             result += "0\r\n";
             for (const auto& trailer: trailers) {
+                validate_response_header(trailer.first.view(), trailer.second.view());
                 result += trailer.first + ": " + trailer.second + "\r\n";
             }
             result += "\r\n";

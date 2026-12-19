@@ -82,6 +82,17 @@ TEST_F(HttpClientConfigUnit, ProxySetAndClear) {
     EXPECT_EQ(client.get_config().proxy_port, ports::undef);
 }
 
+TEST_F(HttpClientConfigUnit, ProxyAuthSetAndClear) {
+    http_client client(ctx_);
+    client.set_proxy_auth("user", "pass");
+    EXPECT_EQ(client.get_config().proxy_username, "user");
+    EXPECT_EQ(client.get_config().proxy_password, "pass");
+
+    client.clear_proxy_auth();
+    EXPECT_TRUE(client.get_config().proxy_username.empty());
+    EXPECT_TRUE(client.get_config().proxy_password.empty());
+}
+
 TEST_F(HttpClientConfigUnit, VerifySslSetterUpdatesConfig) {
     http_client client(ctx_);
     client.set_verify_ssl(false);
@@ -190,6 +201,67 @@ TEST_F(HttpClientStreamIoTest, ContentLengthZeroCompletesWithoutWaitingForClose)
     server_thread.join();
     EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
     EXPECT_LT(elapsed.count(), 1000);
+}
+
+TEST_F(HttpClientStreamIoTest, HostHeaderIncludesNumericNonDefaultPort) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+    string request_head;
+    thread server_thread([&server, &request_head] {
+        tcp_socket sock = server.accept();
+        request_head = read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+        sock.close();
+    });
+    http_client client(ctx_);
+    const auto response = client.get(server.base_url() + "host");
+    server_thread.join();
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_NE(request_head.find("Host: 127.0.0.1:" + to_string(server.port().value()) + "\r\n"), string::npos);
+}
+
+TEST_F(HttpClientStreamIoTest, ProxyBasicAuthHeaderIsSentToHttpProxy) {
+    loopback_http_server proxy;
+    ASSERT_NE(0u, proxy.port().value());
+    string request_head;
+    thread proxy_thread([&proxy, &request_head] {
+        tcp_socket sock = proxy.accept();
+        request_head = read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+        sock.close();
+    });
+    http_client client(ctx_);
+    client.set_proxy("127.0.0.1", proxy.port(), "user", "pass");
+    http_client_request req;
+    req.method = http_method::GET();
+    req.host = "origin.example";
+    req.port = ports(80);
+    req.scheme = "http";
+    req.path = "/resource";
+    const auto response = client.request(req);
+    proxy_thread.join();
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_NE(request_head.find("GET http://origin.example/resource HTTP/1.1\r\n"), string::npos);
+    EXPECT_NE(request_head.find("Proxy-Authorization: Basic dXNlcjpwYXNz\r\n"), string::npos);
+}
+
+TEST_F(HttpClientStreamIoTest, ProxyBasicAuthHeaderIsSentOnConnectTunnel) {
+    loopback_http_server proxy;
+    ASSERT_NE(0u, proxy.port().value());
+    string request_head;
+    thread proxy_thread([&proxy, &request_head] {
+        tcp_socket sock = proxy.accept();
+        request_head = read_request_head(sock);
+        raw_send(sock, "HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=\"test\"\r\n"
+                       "Content-Length: 0\r\n\r\n");
+        sock.close();
+    });
+    http_client client(ctx_);
+    client.set_proxy("127.0.0.1", proxy.port(), "user", "pass");
+    static_cast<void>(client.get("https://origin.example/secure"));
+    proxy_thread.join();
+    EXPECT_NE(request_head.find("CONNECT origin.example:443 HTTP/1.1\r\n"), string::npos);
+    EXPECT_NE(request_head.find("Proxy-Authorization: Basic dXNlcjpwYXNz\r\n"), string::npos);
 }
 
 TEST_F(HttpClientStreamIoTest, SkipsInformationalResponses) {

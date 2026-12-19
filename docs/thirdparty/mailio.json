@@ -1,0 +1,798 @@
+{
+  "BUG": {
+    "1": {
+      "name": "Exception with CJK characters",
+      "state": "NOT EXIST",
+      "reason": "mailio 侧异常出现在 Boost.Asio SSL 路径（context: asio.ssl error），评论区未定位到库缺陷。NexusForce 的 smtp_client 使用自有 ssl_stream/TLS 栈，不存在 asio.ssl 异常路径；CJK 主题/正文由 smtp_mime_message 的 RFC 2047/quoted-printable 编码承载。",
+      "regression": {}
+    },
+    "5": {
+      "name": "make examples",
+      "state": "NOT EXIST",
+      "reason": "这是 mailio Makefile 示例的库链接顺序问题。NexusForce 使用 CMake（选项由 config.json 决定）构建，没有 mailio 的 Makefile/examples 目标路径。",
+      "regression": {}
+    },
+    "7": {
+      "name": "Message parser chocking on charset-encoded addresses",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 parse_mailbox 按 '<' 定位地址，不要求显示名与尖括号之间必须有空格；显示名由 decode_rfc2047 解码（UTF-8/US-ASCII/Latin-1，未知字符集原样保留）。不存在 mailio 严格模式/HEADER_VALUE_REGEX 导致 Q 编码显示名被拒绝的路径。",
+      "regression": {}
+    },
+    "9": {
+      "name": "Default Date header is wrong when sending emails",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 format_date 与 build_message 固定用 gmtime 生成 UTC 时间并附加 +0000，不读取进程/服务器本地时区；不存在 mailio 默认 Date 随本地时区偏移的路径。",
+      "regression": {}
+    },
+    "21": {
+      "name": "Segmentation fault when sending more than one mail",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_socket.cpp": [
+          "SmtpSocketTest.ClientFormatsMessageHeadersAndMimeEnvelopes"
+        ]
+      }
+    },
+    "24": {
+      "name": "Won't Compile",
+      "state": "NOT EXIST",
+      "reason": "mailio 的 dialog.hpp 缺少 boost::asio::io_context 包含导致编译失败。NexusForce 不依赖 Boost.Asio，smtp_client/smtp_socket 基于自有 socket 与 ssl_stream，无该头文件/类型路径。",
+      "regression": {}
+    },
+    "26": {
+      "name": "error when mail with attachment without content",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 build_body_entity 在存在附件时始终生成 multipart/mixed 并保留独立正文文本部件（正文为空时也生成空 text/plain 部件），解析端按 Content-Disposition/filename 识别附件。不存在 mailio 将附件当作正文展示的路径。",
+      "regression": {}
+    },
+    "27": {
+      "name": "Windows version crashes when timeout is not zero",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio dialog 在 Windows 下使用 Boost.Asio 异步定时器的超时路径。NexusForce 的 smtp_client 以阻塞 ::connect 建连，没有 dialog/异步定时器；读写超时通过 ip_socket 的 socket 选项设置，不存在该崩溃路径。",
+      "regression": {}
+    },
+    "28": {
+      "name": "Wrong content_type_t when adding an attachment",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.MixedInlineAndRegularAttachments"
+        ]
+      }
+    },
+    "33": {
+      "name": "explicitly defaulted copy constructor is implicitly deleted",
+      "state": "NOT EXIST",
+      "reason": "告警来自 mailio dialog_ssl 默认拷贝构造因基类 dialog 删除拷贝而被隐式删除。NexusForce 没有 dialog/dialog_ssl 类，smtp_socket/smtp_client 显式删除拷贝并支持移动，不存在该告警路径。",
+      "regression": {}
+    },
+    "37": {
+      "name": "Question - SMTP send exception",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_socket.cpp": [
+          "SmtpSocketInternals.LineProtocolReadsAndWritesMultiLineResponses",
+          "SmtpSocketTest.ClientFormatsMessageHeadersAndMimeEnvelopes"
+        ]
+      }
+    },
+    "38": {
+      "name": "Wrong mail header and contents on Ubuntu 20.04",
+      "state": "NOT EXIST",
+      "reason": "问题根因是 mailio 跨编译单元静态初始化顺序（codec::CRLF 与 mime::END_OF_LINE）。NexusForce 的 CRLF 等为 constexpr string_view 并在函数内构造，不存在跨 TU 静态初始化依赖。",
+      "regression": {}
+    },
+    "40": {
+      "name": "Passing an empty string as password causes a segfault",
+      "state": "NOT EXIST",
+      "reason": "mailio 在 dialog::send 中对空口令调用引发空指针解引用。NexusForce 的 smtp_client::authenticate 使用 string 与 base64::encode 处理用户名/口令，不存在空 string 的空指针路径（空口令仍由服务器按认证失败处理）。",
+      "regression": {}
+    },
+    "41": {
+      "name": "UB in static variables initialization",
+      "state": "NOT EXIST",
+      "reason": "同为 mailio 的静态初始化顺序问题（CRLF/END_OF_LINE）。NexusForce 使用 constexpr 常量与函数局部静态，不存在依赖其他 TU 静态对象初始化的路径。",
+      "regression": {}
+    },
+    "43": {
+      "name": " INSTALL cannot find build/docs/html",
+      "state": "NOT EXIST",
+      "reason": "问题在 mailio CMake 的文档安装目标（build/docs/html）。NexusForce 使用独立 CMake 配置与文档目标布局，不存在该安装路径。",
+      "regression": {}
+    },
+    "45": {
+      "name": "'Line policy overflow in a header.' exception thrown for every message in the mailbox.",
+      "state": "NOT EXIST",
+      "reason": "异常来自 mailio 的 line_len_policy_t::RECOMMENDED 头部行长度策略。NexusForce 的 parse_head 不提供 line_len_policy，仅限制 64KB 头部块总大小，不存在按 78 字节行策略抛出 'Line policy overflow' 的路径。",
+      "regression": {}
+    },
+    "47": {
+      "name": "message::parse_many_ids() fails to parse ID lists without spaces",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 smtp_mime_message::parse 不解析 Message-ID/References 列表（无 mailio parse_many_ids 对应 API），头部值仅作为字符串保存，不会因 ID 列表缺少空格而抛异常。",
+      "regression": {}
+    },
+    "49": {
+      "name": "UTF-8 encoded Subject value causes exception",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 parse_head 不对头部值做 7bit/ASCII 正则校验，raw UTF-8 Subject 会被原样保留；format 时由 encode_rfc2047 编码。不存在 mailio 'Format failure of the header value' 异常路径。",
+      "regression": {}
+    },
+    "50": {
+      "name": "Empty values of 'References' and 'In-Reply-To' headers cause exceptions",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 不解析 References/In-Reply-To/Message-ID 的 ID 列表，也不校验空 ID，仅把头部原样存入 headers；不存在 mailio parse_many_ids 空值抛异常的路径。",
+      "regression": {}
+    },
+    "51": {
+      "name": "Possible bug: header name doesn't get regex-matched in non-strict mode if the corresponding value is empty",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 不提供 mailio 的 strict_mode/non-strict 模式开关；parse_head 对所有头部字段无条件调用 validate_header_name，与值是否为空无关，不存在该跳过校验的路径。",
+      "regression": {}
+    },
+    "58": {
+      "name": "build error on mac and the message is: ld: library not found for -licudata",
+      "state": "NOT EXIST",
+      "reason": "链接错误来自 mailio 依赖 Boost.Locale/ICU（-licudata）。NexusForce 不依赖 Boost/ICU，字符集处理使用自有 codepoint/utf 组件，不存在该依赖路径。",
+      "regression": {}
+    },
+    "59": {
+      "name": "Define or delete MAILIO_EXPORT if it's not needed",
+      "state": "NOT EXIST",
+      "reason": "MAILIO_EXPORT 由 mailio 的 export.hpp/CMake 生成。NexusForce 使用自有 NEFORCE_API 导出宏，不存在 MAILIO_EXPORT 定义或缺失路径。",
+      "regression": {}
+    },
+    "64": {
+      "name": "Parsing failure.",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP fetch 的 message::parse 解析失败。NexusForce 未提供 IMAP 客户端（无 imap/imaps 类及 fetch 路径），不适用。",
+      "regression": {}
+    },
+    "65": {
+      "name": "Fail to build with msvc",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio 在 MSVC + Boost 1.75 下的编译适配。NexusForce 不依赖 Boost，且使用自身跨平台构建配置，不存在该编译路径。",
+      "regression": {}
+    },
+    "67": {
+      "name": "Line handling",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.CrlfNormalization",
+          "SmtpMimeTest.QuotedPrintableRoundTrip"
+        ]
+      }
+    },
+    "68": {
+      "name": "Documentation failing to build/install",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio CMake 文档生成/安装目标。NexusForce 使用独立文档/构建配置，不存在该安装路径。",
+      "regression": {}
+    },
+    "74": {
+      "name": "Lots of Warnings on Windows",
+      "state": "NOT EXIST",
+      "reason": "告警是 mailio 导出类中 std::string 静态常量的 MSVC C4251 以及 Boost 头文件告警。NexusForce 使用自有 NEFORCE_API 导出与字符串类型，不沿用 mailio 的 DLL 导出布局，问题不适用。",
+      "regression": {}
+    },
+    "77": {
+      "name": "Just a typo",
+      "state": "NOT EXIST",
+      "reason": "该拼写错误位于 mailio IMAP 的 tag_result_response_t::to_string()。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "78": {
+      "name": "Examples fail to compile in C++20 mode",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 SMTP API 统一使用 string（char），不计划提供 C++20 u8string/char8_t 字面量到 string 接口的隐式转换重载，调用方需显式转换；这属于设计差异，无需实现相关 API。",
+      "regression": {}
+    },
+    "79": {
+      "name": "search specified conditions mail failed",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP search 条件解析。NexusForce 未提供 IMAP 客户端及 search API，路径不存在。",
+      "regression": {}
+    },
+    "81": {
+      "name": "HTML Email with an attachment.",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.MixedInlineAndRegularAttachments"
+        ]
+      }
+    },
+    "83": {
+      "name": "html content rendered strangely",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.QuotedPrintableRoundTrip",
+          "SmtpMimeTest.EightBitAndQuotedPrintableBodyParse"
+        ]
+      }
+    },
+    "84": {
+      "name": "Mail group recipient rejection",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.MailGroupFormatAndParse",
+          "SmtpMimeTest.MailGroupParseEdgeCases",
+          "SmtpMimeTest.MailGroupValidationRejectsInjection"
+        ],
+        "tests/unit/network/smtp/test_smtp_socket.cpp": [
+          "SmtpSocketTest.ClientExpandsMailGroupsInEnvelope"
+        ]
+      }
+    },
+    "85": {
+      "name": "References Id Parse Error",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 不解析 Message-ID/References 的 ID 语法，headers 仅按普通字段保存；不存在 mailio parse_many_ids 对该格式报错、或需要非严格模式兼容的路径。",
+      "regression": {}
+    },
+    "86": {
+      "name": "cannot fetch list of messages from GMail",
+      "state": "NOT EXIST",
+      "reason": "问题发生在 mailio IMAP fetch 以及头部值正则校验。NexusForce 未提供 IMAP 客户端，且 MIME 头部解析不使用 mailio 的 HEADER_VALUE_REGEX，路径不适用。",
+      "regression": {}
+    },
+    "89": {
+      "name": "GMail: parsing headers with value sometimes fails",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 parse_head 不做头部值 UTF-8/字符集断言；decode_rfc2047 对不支持字符集保留原文。不存在 mailio is_utf8_string 断言导致解析失败的路径。",
+      "regression": {}
+    },
+    "90": {
+      "name": "LNK2001 Unresolved external symbol \"public: __cdecl mailio::mime::content_type_t::content_type_t(enum mailio::mime::media_type_t,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)\"",
+      "state": "NOT EXIST",
+      "reason": "LNK2001 指向 mailio::mime::content_type_t 构造函数未被导出。NexusForce 没有 mailio::mime::content_type_t 类，smtp_attachment 为自身值类型，不存在该链接符号路径。",
+      "regression": {}
+    },
+    "93": {
+      "name": "Static folder delimiter",
+      "state": "NOT EXIST",
+      "reason": "缺陷位于 mailio IMAP folder_delimiter() 的静态存储。NexusForce 未提供 IMAP 组件，路径不存在。",
+      "regression": {}
+    },
+    "94": {
+      "name": "encoding problems  - v2",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.Rfc2047AndQuotedPrintableEdgeCases",
+          "SmtpMimeTest.FoldedHeaderAndPreambleParse"
+        ]
+      }
+    },
+    "95": {
+      "name": "problem parsing a header body",
+      "state": "NOT EXIST",
+      "reason": "失败来自 mailio HEADER_VALUE_REGEX 对 Received 值中 ':/' 的校验。NexusForce 的 parse_head 只要求字段名合法且含冒号，不校验头部值字符集，不存在该异常路径。",
+      "regression": {}
+    },
+    "100": {
+      "name": "Unexpected spaces in mail content",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.QuotedPrintableRoundTrip"
+        ]
+      }
+    },
+    "101": {
+      "name": "Missing file export.hpp ",
+      "state": "NOT EXIST",
+      "reason": "问题来自 mailio 安装后缺少 CMake 生成的 export.hpp。NexusForce 的导出宏与安装布局不同，不存在 export.hpp 依赖路径。",
+      "regression": {}
+    },
+    "104": {
+      "name": "Horizontal tabs in header bodies",
+      "state": "NOT EXIST",
+      "reason": "异常来自 mailio HEADER_VALUE_REGEX 未允许水平制表符。NexusForce 的 parse_head 不按字符集正则校验头部值（制表符保留），format 的 validate_header_value 也显式允许 \\t，不存在该路径。",
+      "regression": {}
+    },
+    "107": {
+      "name": "imap::append failing",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP append 对附件邮件的处理。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "108": {
+      "name": "Reserved identifiers",
+      "state": "NOT EXIST",
+      "reason": "建议针对 mailio 源码中的前导下划线成员名。NexusForce 成员变量统一使用尾随下划线（如 server_domain_），且不沿用 mailio 源码，不存在该保留标识符命名路径。",
+      "regression": {}
+    },
+    "110": {
+      "name": "Unknown Signal Exception After Sending Email",
+      "state": "NOT EXIST",
+      "reason": "评论确认这是 MinGW 环境未链接 OpenSSL/winsock 库导致。NexusForce 不依赖 Boost/OpenSSL 链接库且不支持 MinGW 目标，问题路径不适用。",
+      "regression": {}
+    },
+    "114": {
+      "name": "smtps_attachment.cpp wont work",
+      "state": "NOT EXIST",
+      "reason": "LNK2019 与 #90 同为 mailio content_type_t 构造函数的导出/链接问题。NexusForce 无 mailio::mime::content_type_t 类，路径不存在。",
+      "regression": {}
+    },
+    "119": {
+      "name": "BUG: accept IMAP unsolicited responses",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP 对未请求响应（如 EXISTS）的处理。NexusForce 未提供 IMAP 客户端及其响应/推送机制，路径不存在。",
+      "regression": {}
+    },
+    "120": {
+      "name": "Segmentation fault due to mailio::smtps conn(smtp_server, smtp_server_port);",
+      "state": "NOT EXIST",
+      "reason": "报告为 mailio smtps 构造在 Ubuntu 上段错误、Windows 正常，评论未定位到具体库缺陷。NexusForce 的 smtp_client 不使用 mailio 的 smtps/dialog + Boost.Asio 构造路径，问题不适用。",
+      "regression": {}
+    },
+    "122": {
+      "name": "Segfault in dialog constructor",
+      "state": "NOT EXIST",
+      "reason": "崩溃位于 mailio dialog 构造函数的 Boost.Asio 异常路径。NexusForce 没有 dialog 类，smtp_client 直接使用 sockaddr 阻塞连接，不存在该路径。",
+      "regression": {}
+    },
+    "126": {
+      "name": "Missing version.hpp during installation",
+      "state": "NOT EXIST",
+      "reason": "安装错误来自 mailio CMake 使用 ${CMAKE_BINARY_DIR} 安装 version.hpp。NexusForce 的 CMake 安装目标布局不同，路径不存在。",
+      "regression": {}
+    },
+    "132": {
+      "name": "IMAP list folder, encoding error ?",
+      "state": "NOT EXIST",
+      "reason": "编码问题位于 mailio IMAP list_folders 的修改版 UTF-7 文件夹名解析。NexusForce 未提供 IMAP 组件，路径不存在。",
+      "regression": {}
+    },
+    "133": {
+      "name": "Switching to SSL failed",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio POP3S 的 dialog_ssl 默认 SSL 选项。NexusForce 未提供 POP3/POP3S 组件，且 TLS 配置由调用方的 ssl_context 决定，路径不存在。",
+      "regression": {}
+    },
+    "134": {
+      "name": "send imap quoted string",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP LOGIN 的 quoted string 编码。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "135": {
+      "name": "imap fetch command response parsing",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP FETCH 响应（UID 与 RFC822 顺序）解析。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "136": {
+      "name": "parsing imap quoted string",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP 响应中的 quoted string 解析。NexusForce 未提供 IMAP 组件，路径不存在。",
+      "regression": {}
+    },
+    "137": {
+      "name": "segmentation fault in imap fetch function",
+      "state": "NOT EXIST",
+      "reason": "段错误位于 mailio IMAP fetch 在无结果时解引用 found_messages.begin()。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "138": {
+      "name": "parsing imap resp-text",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP resp-text 解析。NexusForce 未提供 IMAP 组件，路径不存在。",
+      "regression": {}
+    },
+    "146": {
+      "name": "add_bcc_recipient",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.BccHeaderParsedButNotFormatted",
+          "SmtpMimeTest.EmptyAttachmentAndBccPrivacy"
+        ]
+      }
+    },
+    "148": {
+      "name": "Switching to SSL failed",
+      "state": "NOT EXIST",
+      "reason": "问题源于 mailio 0.23 在 dialog_ssl::ssl_options_t 中默认启用严格校验。NexusForce 的 smtp_client 不内置 ssl_options_t 默认值，TLS 校验策略由调用方传入的 ssl_context 控制，不存在该默认策略路径。",
+      "regression": {}
+    },
+    "149": {
+      "name": "Parsing failure.",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP fetch 的解析（未读/已读邮件差异）。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "153": {
+      "name": "when parsing the header of this mime crashed!",
+      "state": "NOT EXIST",
+      "reason": "崩溃位于 mailio parse_header_value_attributes 对 RFC 2231 属性（如 name*=）的处理。NexusForce 的 parse_parameter_list/resolve_extended_parameter 按 token/percent 解码并在非法输入时抛出 smtp_mime_exception，不存在该崩溃路径。",
+      "regression": {}
+    },
+    "154": {
+      "name": "mailio stop working with vcpkg?",
+      "state": "NOT EXIST",
+      "reason": "与 #148 相同，为 mailio 0.23 默认 SSL 校验过严导致。NexusForce 的 TLS 上下文由调用方提供 ssl_context，不包含该默认校验路径。",
+      "regression": {}
+    },
+    "159": {
+      "name": "Tests fail to link: ld: error: undefined symbol: main",
+      "state": "NOT EXIST",
+      "reason": "链接失败属于 mailio 测试目标与 Boost 测试框架的链接方式。NexusForce 使用自有单元测试目标与构建配置，路径不存在。",
+      "regression": {}
+    },
+    "160": {
+      "name": "Tests fail: error: in \"format_attachment_utf8\": check ... has failed",
+      "state": "NOT EXIST",
+      "reason": "失败是 mailio 测试对附件文件名 RFC 2047 编码格式的期望。NexusForce 附件文件名使用 RFC 2231（见 LongFilenameRfc2231 等测试），不存在该测试断言/编码路径。",
+      "regression": {}
+    },
+    "161": {
+      "name": "problem with static library version",
+      "state": "NOT EXIST",
+      "reason": "问题为 mailio 静态库链接配置导致的运行期崩溃。NexusForce 的构建/链接方式不同且不提供 mailio 静态库，路径不存在。",
+      "regression": {}
+    },
+    "162": {
+      "name": "error when linking statically",
+      "state": "NOT EXIST",
+      "reason": "链接错误属于 mailio 静态链接与 MSVC 运行库/OpenSSL 库配置。NexusForce 使用自有构建配置且不支持 MinGW，路径不存在。",
+      "regression": {}
+    },
+    "163": {
+      "name": "It looks like a problem with the SSL verification.",
+      "state": "NOT EXIST",
+      "reason": "与 #148 相同，问题为 mailio 0.23 默认 SSL 校验过严。NexusForce 由调用方提供 ssl_context 控制校验策略，不存在该默认路径。",
+      "regression": {}
+    },
+    "164": {
+      "name": "Problem when linking the \"simple smtp message\" example with mingw.",
+      "state": "NOT EXIST",
+      "reason": "问题为 MinGW 下 mailio 示例的链接顺序/静态库配置。NexusForce 不支持 MinGW 目标且不链接 Boost/OpenSSL 库，路径不存在。",
+      "regression": {}
+    },
+    "166": {
+      "name": "Line policy overflow in a header (mime.cpp)",
+      "state": "NOT EXIST",
+      "reason": "异常来自 mailio decoder_line_policy_=RECOMMENDED 的头部行长度检查。NexusForce 的 parse_head 无行长度策略（仅 64KB 头部总上限），不存在该路径。",
+      "regression": {}
+    },
+    "169": {
+      "name": "select folder failed ",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio IMAP select/folder 路径（与 IMAP ID 命令相关）。NexusForce 未提供 IMAP 客户端，路径不存在。",
+      "regression": {}
+    },
+    "170": {
+      "name": "the mime format problem",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.Rfc2231SplitPercentTriplet",
+          "SmtpMimeTest.LongFilenameRfc2231"
+        ]
+      }
+    },
+    "171": {
+      "name": " Incomplete type ‘mailio::codec’",
+      "state": "NOT EXIST",
+      "reason": "编译错误来自 mailio codec.hpp 的 String 模板在 codec 定义前使用 codec::CHARSET_ASCII。NexusForce 没有 mailio 的 codec/String 模板结构，路径不存在。",
+      "regression": {}
+    },
+    "172": {
+      "name": "CMake Error when using with vcpkg",
+      "state": "NOT EXIST",
+      "reason": "CMake 错误属于 mailio 的 vcpkg/Boost 依赖导出配置。NexusForce 不使用 vcpkg 的 mailio 包与 Boost 组件，路径不存在。",
+      "regression": {}
+    },
+    "177": {
+      "name": "pop3 to connect the server but no response!",
+      "state": "NOT EXIST",
+      "reason": "问题位于 mailio POP3 的超时/等待响应逻辑。NexusForce 未提供 POP3 组件，路径不存在。",
+      "regression": {}
+    },
+    "178": {
+      "name": "parsing the mime format crashed",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.ParseRejectsMalformedHeadersAndParameters"
+        ]
+      }
+    },
+    "180": {
+      "name": "Looking forward to 0.24.0 vcpkg due to linking issues",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio CMake 将 Boost 单元测试框架依赖引入主配置。NexusForce 的测试构建配置不同，路径不存在。",
+      "regression": {}
+    },
+    "181": {
+      "name": "‘mailio::codec::codec_type’ has not been declared",
+      "state": "NOT EXIST",
+      "reason": "错误来自 mailio u8string 重载中误用 codec::codec_type。NexusForce 没有 mailio codec 类型及该重载，路径不存在。",
+      "regression": {}
+    },
+    "182": {
+      "name": "Possible missing `<vector>` include in `percent.hpp`",
+      "state": "NOT EXIST",
+      "reason": "编译问题来自 mailio percent.hpp 缺少 <vector> 包含。NexusForce 的 percent 头文件包含结构不同，路径不存在。",
+      "regression": {}
+    },
+    "185": {
+      "name": "Incompatible with Boost 1.87",
+      "state": "NOT EXIST",
+      "reason": "问题为 mailio 对 Boost 1.87 弃用 deadline_timer 的适配。NexusForce 不依赖 Boost.Asio，路径不存在。",
+      "regression": {}
+    },
+    "186": {
+      "name": "DateTime parsing problem",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 smtp_mime_message 不解析/校验 Date 时间戳（仅保存原始头部），不存在 mailio parse_date 对缺失时区偏移返回 not_a_date_time 的路径。",
+      "regression": {}
+    },
+    "188": {
+      "name": "Tests fail",
+      "state": "NOT EXIST",
+      "reason": "测试失败是 mailio 测试需要工作目录中的 cv.txt/aleph0.png 资源。NexusForce 的测试资源与断言独立，路径不存在。",
+      "regression": {}
+    },
+    "189": {
+      "name": "[CMake] Documentation installed to `/usr/docs/mailio/`",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio CMake 将文档安装到 /usr/docs/mailio/。NexusForce 的安装布局不同，路径不存在。",
+      "regression": {}
+    },
+    "190": {
+      "name": "[CMake] Tests not found with `ctest`",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio CMake 测试未注册 ctest。NexusForce 使用自有 CTest 配置，路径不存在。",
+      "regression": {}
+    },
+    "191": {
+      "name": "[CMake] `find_package(\"Boost\" REQUIRED COMPONENTS \"regex\")` missing",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio CMake 缺少 Boost::regex 的 find_package 声明。NexusForce 不依赖 Boost，路径不存在。",
+      "regression": {}
+    },
+    "192": {
+      "name": "[CMake] Exported target name \"mailio\" ambiguous and uncommon",
+      "state": "NOT EXIST",
+      "reason": "问题属于 mailio CMake 导出 target 名 mailio 的歧义。NexusForce 的 CMake 目标命名不同，路径不存在。",
+      "regression": {}
+    },
+    "194": {
+      "name": "Message header fields are case sensitive, but shouldn't be",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.HeaderNamesAreCaseInsensitive"
+        ]
+      }
+    },
+    "195": {
+      "name": "STARTTLS is treated, as if it were an authentication method.",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_socket.cpp": [
+          "SmtpSocketTest.ServerStarttlsUpgradesSessionAndMetadata",
+          "SmtpSocketTest.AsyncClientConnectImplicitAndStarttlsTls"
+        ]
+      }
+    },
+    "196": {
+      "name": "Won't build with all compilers",
+      "state": "NOT EXIST",
+      "reason": "编译错误来自 mailio quoted_printable.cpp 对临时 std::stringstream 调用 .str()。NexusForce 使用自有字符串/编码实现且无该语句，路径不存在。",
+      "regression": {}
+    },
+    "205": {
+      "name": "when using the imap to received the mails but failed",
+      "state": "NOT EXIST",
+      "reason": "异常位于 mailio IMAP parse_response 对空 atom 调用 back()。NexusForce 未提供 IMAP 组件，路径不存在。",
+      "regression": {}
+    },
+    "208": {
+      "name": "parsed the msg sender crashed !",
+      "state": "NOT EXIST",
+      "reason": "断言崩溃来自 mailio message.cpp 对 8bit 字符调用 isdigit。NexusForce 的 parse_mailbox 不逐字符调用 <cctype> 分类，直接按 '<' 切分并做 RFC 2047 解码，不存在该断言/崩溃路径。",
+      "regression": {}
+    },
+    "210": {
+      "name": "Subject parsing problem - whitespace removal when unfolding subject",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.FoldedHeaderAndPreambleParse",
+          "SmtpMimeTest.ParseLimitsAndRepeatedBodyParts"
+        ]
+      }
+    },
+    "212": {
+      "name": "[New version required] Build error with Boost 1.89.0",
+      "state": "NOT EXIST",
+      "reason": "构建问题为 mailio 对 Boost 1.89 移除 system 组件的适配。NexusForce 不依赖 Boost，路径不存在。",
+      "regression": {}
+    },
+    "216": {
+      "name": "Long password or long usernames breaks auth_login",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 smtp_client::authenticate 使用 base64_encode 一次性编码完整用户名/口令，不存在 mailio 按 line_len_policy（78 字符）分片 Base64 后只取首行的路径。",
+      "regression": {}
+    },
+    "220": {
+      "name": "SegFault on imap connections with timeout",
+      "state": "NOT EXIST",
+      "reason": "崩溃位于 mailio IMAP + dialog 超时取消 async_write 的逻辑。NexusForce 未提供 IMAP 组件，且异步路径不使用 dialog/共享 io_context，路径不存在。",
+      "regression": {}
+    },
+    "221": {
+      "name": "Build fails When install via vcpkg on Visual Studio 2017",
+      "state": "NOT EXIST",
+      "reason": "构建问题属于 mailio 在 vcpkg + VS2017 下 percent.cpp 的 isxdigit 解析。NexusForce 不使用 vcpkg 的 mailio 端口与 VS2017 配置，路径不存在。",
+      "regression": {}
+    },
+    "222": {
+      "name": "[SMTP] Endless loop or segmentation fault (incompatibility between mailio C++17 and C++26)",
+      "state": "NOT EXIST",
+      "reason": "问题经评论确认是 mailio（C++17）与宿主程序（C++26）混用 Boost.Asio 的 std::atomic_wait 兼容性问题。NexusForce 不依赖 Boost.Asio，路径不存在。",
+      "regression": {}
+    },
+    "223": {
+      "name": "Stale async handler crash in timeout + dialog copy scenario",
+      "state": "NOT EXIST",
+      "reason": "崩溃位于 mailio dialog 超时后遗留异步 handler 且 dialog 拷贝共享 socket/io_context。NexusForce 没有 dialog 拷贝语义和共享 io_context，异步 API 由 reactor/cancellation_slot 管理，路径不存在。",
+      "regression": {}
+    },
+    "225": {
+      "name": "SIGSEGV in mailio::mime::parse_by_line() when parsing malformed multipart MIME message",
+      "state": "NOT EXIST",
+      "reason": "段错误位于 mailio mime::parse_by_line 的逐行部件状态机；NexusForce 的 parse_entity/split_multipart 按 boundary 行切片，提前闭合的内层 boundary 只会得到空部件列表，不存在该迭代器/状态机路径。",
+      "regression": {}
+    },
+    "226": {
+      "name": "segfault with boost::asio::io_context",
+      "state": "NOT EXIST",
+      "reason": "与 #222 相同，为 mailio 与宿主程序 C++ 标准不一致导致的 Boost.Asio std::atomic_wait 问题。NexusForce 不依赖 Boost.Asio，路径不存在。",
+      "regression": {}
+    },
+    "227": {
+      "name": "[Security] split_qc_string find(npos+2) wraparound -> infinite loop in Q-encoded address parsing, CPU DoS (message.cpp:1556)",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.Rfc2047AndQuotedPrintableEdgeCases"
+        ]
+      }
+    },
+    "228": {
+      "name": "Undefined functions (mime::boundary)",
+      "state": "NOT EXIST",
+      "reason": "链接错误来自 mailio mime::boundary 声明迁移到 content_type_t 后的遗留声明。NexusForce 没有 mime::boundary API（boundary 由 build_body_entity 内部生成），无需该接口，路径不存在。",
+      "regression": {}
+    },
+    "229": {
+      "name": "[Security] Malicious IMAP/POP3 server responses: parse_grammar(\"\") infinite loop + OOB read, three iterator end() dereferences, three empty-list front() dereferences, q_codec line-end OOB read (all ASan-verified)",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.Rfc2047AndQuotedPrintableEdgeCases",
+          "SmtpMimeTest.QuotedPrintableRoundTrip"
+        ]
+      }
+    },
+    "230": {
+      "name": "single-part messages marked as attachments are parsed incorrectly",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/network/smtp/test_smtp_mime.cpp": [
+          "SmtpMimeTest.ParseRejectsMalformedHeadersAndParameters"
+        ]
+      }
+    },
+    "231": {
+      "name": "base64::decode corrupts data depending on line breaks",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/encoding/test_base64.cpp": [
+          "Base64Test.DecodeWithWhitespace",
+          "Base64Test.DecodeMultipleWhitespaceTypes",
+          "Base64Test.DecodeWithVariousWhitespaceCombinations"
+        ]
+      }
+    }
+  },
+  "FEATURE": [
+    "2",
+    "4",
+    "11",
+    "15",
+    "20",
+    "31",
+    "35",
+    "36",
+    "39",
+    "42",
+    "46",
+    "56",
+    "75",
+    "82",
+    "87",
+    "118",
+    "123",
+    "129",
+    "142",
+    "150",
+    "173",
+    "176",
+    "203",
+    "206",
+    "211",
+    "219"
+  ],
+  "QUESTION": [
+    "16",
+    "19",
+    "22",
+    "25",
+    "30",
+    "32",
+    "34",
+    "48",
+    "61",
+    "62",
+    "63",
+    "70",
+    "71",
+    "73",
+    "92",
+    "96",
+    "97",
+    "98",
+    "99",
+    "102",
+    "103",
+    "105",
+    "106",
+    "109",
+    "113",
+    "115",
+    "116",
+    "117",
+    "121",
+    "130",
+    "131",
+    "139",
+    "140",
+    "141",
+    "144",
+    "158",
+    "168",
+    "179",
+    "184",
+    "187",
+    "213",
+    "215"
+  ]
+}

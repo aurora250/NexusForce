@@ -1516,6 +1516,18 @@ TEST_F(Http2FrameEncodeTest, EncodeGoawayFrame) {
     EXPECT_EQ(frame[3], 0x07);    // GOAWAY type
 }
 
+TEST_F(Http2FrameEncodeTest, EncodeGoawayFrameKeepsHttp11RequiredCode) {
+    http2_goaway_frame gf;
+    gf.last_stream_id = 3;
+    gf.error_code = http2_error::http_1_1_required;
+    auto frame = http2_framer::encode_goaway_frame(gf);
+    ASSERT_GE(frame.size(), 17u);
+    EXPECT_EQ(frame[13], 0x00);
+    EXPECT_EQ(frame[14], 0x00);
+    EXPECT_EQ(frame[15], 0x00);
+    EXPECT_EQ(frame[16], 0x0D);
+}
+
 TEST_F(Http2FrameEncodeTest, EncodeRstStreamFrame) {
     http2_rst_stream_frame rf;
     rf.stream_id = 5;

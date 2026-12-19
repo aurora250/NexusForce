@@ -31,7 +31,8 @@ enum class x509_verify_error : uint8_t {
     hostname_mismatch,         ///< 主机名不匹配
     missing_basic_constraints, ///< CA 缺少 basicConstraints
     revoked,                   ///< 已吊销
-    unsupported_algorithm      ///< 不支持的算法
+    unsupported_algorithm,     ///< 不支持的算法
+    distrusted                 ///< 证书位于 distrust 列表
 };
 
 /**
@@ -71,7 +72,7 @@ struct x509_load_statistics {
 
 /**
  * @class x509_store
- * @brief 可信 CA 集合与链校验器
+ * @brief 可信 CA 集合、distrust 列表与链校验器
  */
 class NEFORCE_API x509_store {
 public:
@@ -82,6 +83,31 @@ public:
      * @param certificate 证书
      */
     void add_certificate(x509_cert certificate);
+
+    /**
+     * @brief 添加不受信任证书
+     * @param certificate 证书
+     *
+     * 按 DER 全等匹配，重复添加同一证书不会增加计数，distrust 优先于 trust。
+     */
+    void add_distrusted_certificate(const x509_cert& certificate);
+
+    /**
+     * @brief 清空不受信任证书列表
+     */
+    void clear_distrusted_certificates() noexcept;
+
+    /**
+     * @brief 获取不受信任证书数量
+     */
+    NEFORCE_NODISCARD size_t distrusted_count() const noexcept;
+
+    /**
+     * @brief 判断证书是否位于不受信任列表
+     * @param certificate 证书
+     * @return 证书与列表中某项 DER 全等时返回 true
+     */
+    NEFORCE_NODISCARD bool is_distrusted(const x509_cert& certificate) const;
 
     /**
      * @brief 从文件加载证书
@@ -191,12 +217,14 @@ public:
      * 显式信任锚豁免 basicConstraints 与 keyUsage 检查，
      * 但其 pathLenConstraint、nameConstraints 与 extendedKeyUsage 仍作用于其下的证书。
      * 主机名校验只匹配 subjectAltName 的 dNSName，不回退 commonName。
+     * 链中出现 distrust 列表内的证书时返回 x509_verify_error::distrusted，且 distrust 优先于 trust。
      */
     NEFORCE_NODISCARD x509_verify_result verify(const vector<x509_cert>& chain, string_view hostname,
                                                 size_t max_depth = 8, x509_purpose purpose = x509_purpose::any) const;
 
 private:
     vector<x509_cert> certificates_;
+    vector<x509_cert> distrusted_;
     vector<x509_cert> ocsp_responders_;
     vector<crl> crls_;
     vector<ocsp_response> ocsp_responses_;

@@ -247,6 +247,7 @@ namespace {
         k_(digest_size(algorithm_), 0x00) {
             const bigint z = bits_to_int(digest, cp.n.bit_length()).mod(cp.n);
             const byte_vector x = private_key.to_bytes(rlen_, true);
+            const inner::scrub_guard x_guard(const_cast<byte_t*>(x.data()), x.size());
             const byte_vector z_bytes = z.to_bytes(rlen_, true);
             byte_vector seed = v_;
             seed.push_back(0x00);
@@ -255,6 +256,7 @@ namespace {
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
+            memory_zero(seed.data(), seed.size());
             seed = v_;
             seed.push_back(0x01);
             seed.insert(seed.end(), const_byte_view(x.data(), x.size()));
@@ -262,6 +264,12 @@ namespace {
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
+            memory_zero(seed.data(), seed.size());
+        }
+
+        ~rfc6979_generator() {
+            memory_zero(v_.data(), v_.size());
+            memory_zero(k_.data(), k_.size());
         }
 
         bigint next() {
@@ -273,6 +281,7 @@ namespace {
                     candidate.insert(candidate.end(), const_byte_view(v_.data(), v_.size()));
                 }
                 const bigint value = bits_to_int(const_byte_view(candidate.data(), rlen_), cp_.n.bit_length());
+                memory_zero(candidate.data(), candidate.size());
                 if (!value.is_zero() && value.compare(cp_.n) < 0) {
                     return value;
                 }
@@ -286,6 +295,7 @@ namespace {
             k_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()),
                             const_byte_view(seed.data(), seed.size()));
             v_ = hmac_bytes(algorithm_, const_byte_view(k_.data(), k_.size()), const_byte_view(v_.data(), v_.size()));
+            memory_zero(seed.data(), seed.size());
         }
 
     private:
@@ -307,18 +317,45 @@ namespace {
         return inner::curve_from_oid(value->encoded());
     }
 
-    optional<ec_curve> curve_from_sec1_parameters(const_byte_view remaining) {
-        der_reader reader(remaining);
-        asn1_element parameters;
-        if (!reader.next(parameters) || parameters.tag_class != asn1_class::context || parameters.tag_number != 0 ||
-            !reader.enter(parameters)) {
+    optional<ec_curve> curve_from_sec1_parameters(const asn1_element& parameters) {
+        if (parameters.tag_class != asn1_class::context || parameters.tag_number != 0 || !parameters.constructed) {
+            return none;
+        }
+        der_reader reader(parameters.raw);
+        asn1_element wrapper;
+        if (!reader.next(wrapper) || wrapper.tag_class != asn1_class::context || wrapper.tag_number != 0 ||
+            !reader.enter(wrapper)) {
             return none;
         }
         asn1_element curve_oid;
-        if (!reader.next(curve_oid) || curve_oid.tag != asn1_tag::oid) {
+        if (!reader.next(curve_oid) || curve_oid.tag != asn1_tag::oid || !reader.empty() || !reader.leave() ||
+            !reader.empty()) {
             return none;
         }
         return parse_curve_oid(curve_oid);
+    }
+
+    bool valid_sec1_public_key(const asn1_element& parameters) {
+        if (parameters.tag_class != asn1_class::context || parameters.tag_number != 1) {
+            return false;
+        }
+        // Accept implicit tagging where [1] replaces the BIT STRING tag.
+        if (!parameters.constructed) {
+            return !parameters.value.empty() && parameters.value[0] <= 7;
+        }
+        der_reader reader(parameters.raw);
+        asn1_element wrapper;
+        if (!reader.next(wrapper) || wrapper.tag_class != asn1_class::context || wrapper.tag_number != 1 ||
+            !reader.enter(wrapper)) {
+            return false;
+        }
+        asn1_element bit_string;
+        if (reader.next(bit_string)) {
+            return bit_string.tag == asn1_tag::bit_string && !bit_string.value.empty() && bit_string.value[0] <= 7 &&
+                   reader.empty() && reader.leave() && reader.empty();
+        }
+        // Some encoders place the raw BIT STRING content inside the constructed [1].
+        return !wrapper.value.empty() && wrapper.value[0] <= 7;
     }
 
     struct private_material {
@@ -341,18 +378,42 @@ namespace {
         if (!reader.next(key) || key.tag != asn1_tag::octet_string) {
             return none;
         }
-        if (!known_curve) {
-            known_curve = curve_from_sec1_parameters(reader.remaining());
+        optional<ec_curve> curve = known_curve;
+        bool parameters_seen = false;
+        bool public_seen = false;
+        asn1_element optional_part;
+        while (reader.next(optional_part)) {
+            if (optional_part.tag_class != asn1_class::context) {
+                return none;
+            }
+            if (optional_part.tag_number == 0) {
+                if (parameters_seen || public_seen || !optional_part.constructed) {
+                    return none;
+                }
+                parameters_seen = true;
+                const optional<ec_curve> parsed = curve_from_sec1_parameters(optional_part);
+                if (!parsed || (curve.has_value() && *curve != *parsed)) {
+                    return none;
+                }
+                curve = parsed;
+            } else if (optional_part.tag_number == 1) {
+                if (public_seen || !valid_sec1_public_key(optional_part)) {
+                    return none;
+                }
+                public_seen = true;
+            } else {
+                return none;
+            }
         }
-        if (!known_curve) {
+        if (!curve || !reader.leave() || !reader.empty()) {
             return none;
         }
-        const curve_params& cp = params_for(*known_curve);
+        const curve_params& cp = params_for(*curve);
         const bigint scalar = bigint::from_bytes(key.value);
         if (scalar.is_zero() || scalar.compare(cp.n) >= 0) {
             return none;
         }
-        return private_material{*known_curve, scalar};
+        return private_material{*curve, scalar};
     }
 
     optional<private_material> parse_pkcs8(const_byte_view der) {
@@ -381,14 +442,12 @@ namespace {
             return none;
         }
         const optional<ec_curve> curve = parse_curve_oid(curve_element);
-        if (!curve) {
+        if (!curve || !reader.empty() || !reader.leave()) {
             return none;
         }
-        if (!reader.leave()) {
-            return none;
-        }
-        asn1_element key{};
-        if (!reader.next(key) || key.tag != asn1_tag::octet_string) {
+        asn1_element key;
+        if (!reader.next(key) || key.tag != asn1_tag::octet_string || !reader.empty() || !reader.leave() ||
+            !reader.empty()) {
             return none;
         }
         return parse_sec1(key.value, *curve);
@@ -573,6 +632,7 @@ ec_private_key ec_private_key::generate(const ec_curve curve) {
         }
         bytes[0] &= static_cast<byte_t>(0x7F);
         const bigint candidate = bigint::from_bytes(bytes.view());
+        memory_zero(bytes.data(), bytes.size());
         if (!candidate.is_zero() && candidate.compare(cp.n) < 0) {
             ec_private_key result;
             result.curve_ = curve;
@@ -598,6 +658,7 @@ ec_public_key ec_private_key::public_key() const {
     }
     const inner::ct_curve_context& context = ct_params_for(curve_);
     uint32_t d[ct_limbs] = {};
+    const inner::scrub_guard d_guard(d, sizeof(d));
     scalar_to_fixed(scalar_, context, d);
     inner::ct_point point;
     scalar_multiply(point, d, context.generator, context);
@@ -620,12 +681,14 @@ ecdsa_signature ec_private_key::sign(const_byte_view digest) const {
     const inner::ct_curve_context& context = ct_params_for(curve_);
     uint32_t e[ct_limbs] = {};
     uint32_t d[ct_limbs] = {};
+    const inner::scrub_guard d_guard(d, sizeof(d));
     digest_to_scalar(e, digest, context);
     scalar_to_fixed(scalar_, context, d);
     rfc6979_generator generator(cp, scalar_, digest);
     while (true) {
         const bigint k = generator.next();
         uint32_t k_fixed[ct_limbs] = {};
+        const inner::scrub_guard k_fixed_guard(k_fixed, sizeof(k_fixed));
         scalar_to_fixed(k, context, k_fixed);
         inner::ct_point point;
         scalar_multiply(point, k_fixed, context.generator, context);
@@ -639,13 +702,17 @@ ecdsa_signature ec_private_key::sign(const_byte_view digest) const {
             continue;
         }
         uint32_t k_inverse[ct_limbs] = {};
+        const inner::scrub_guard k_inverse_guard(k_inverse, sizeof(k_inverse));
         inner::ct_mod_inverse_prime(k_inverse, k_fixed, context.order);
         uint32_t product[ct_limbs] = {};
         uint32_t rd[ct_limbs] = {};
+        const inner::scrub_guard rd_guard(rd, sizeof(rd));
         scalar_product(rd, r, d, context.order);
         uint32_t sum[ct_limbs] = {};
+        const inner::scrub_guard sum_guard(sum, sizeof(sum));
         inner::ct_mod_add(sum, e, rd, context.order);
         uint32_t s[ct_limbs] = {};
+        const inner::scrub_guard s_guard(s, sizeof(s));
         scalar_product(s, k_inverse, sum, context.order);
         if (inner::ct_nonzero(s, context.order.count) == 0) {
             generator.reject();
@@ -674,6 +741,7 @@ byte_vector ec_private_key::exchange(const ec_public_key& peer) const {
     }
     const inner::ct_curve_context& context = ct_params_for(curve_);
     uint32_t d[ct_limbs] = {};
+    const inner::scrub_guard d_guard(d, sizeof(d));
     scalar_to_fixed(scalar_, context, d);
     inner::ct_point peer_point;
     point_from_public(peer.x_, peer.y_, context, peer_point);
@@ -681,6 +749,7 @@ byte_vector ec_private_key::exchange(const ec_public_key& peer) const {
     scalar_multiply(point, d, peer_point, context);
     uint32_t x[ct_limbs] = {};
     uint32_t y[ct_limbs] = {};
+    const inner::scrub_guard x_guard(x, sizeof(x));
     affine_from_jacobian(point, context, x, y);
     byte_vector result(context.field_bytes, 0);
     inner::ct_to_bytes(result.data(), result.size(), x, context.field.count);

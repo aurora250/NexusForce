@@ -10,6 +10,7 @@
 
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/async/io/stream.hpp"
+#include "NeForce/core/crypto/ocsp.hpp"
 #include "NeForce/core/crypto/x509.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/network/ssl/tls/tls_session.hpp"
@@ -194,6 +195,13 @@ public:
     NEFORCE_NODISCARD bool verify_peer() const;
 
     /**
+     * @brief 获取对等方提供的 OCSP stapling 响应
+     * @return 按证书链索引排列的 OCSP 响应，未收到返回空，缺失响应的链位置为无效响应
+     * @note 仅 TLS 1.2/1.3 支持
+     */
+    NEFORCE_NODISCARD vector<ocsp_response> peer_ocsp_responses() const;
+
+    /**
      * @brief 获取密码套件名称
      * @return 密码套件名称
      */
@@ -234,6 +242,18 @@ public:
      * @return TLS 握手期间通过 ALPN 协商确定的应用层协议名称字符串，未协商返回空
      */
     NEFORCE_NODISCARD string alpn_negotiated() const;
+
+    /**
+     * @brief 导出 TLS 密钥材料
+     * @param label 导出标签，RFC 8446 直接使用，RFC 5705 由实现添加 EXPORTER- 前缀
+     * @param context 上下文数据
+     * @param length 导出长度，不能超过当前套件哈希长度乘以 255
+     * @return 导出的密钥材料
+     * @throws value_exception 标签、上下文或长度非法时抛出
+     * @throws ssl_exception 握手未完成、流未初始化、DTLS 不支持或导出状态不可用时抛出
+     */
+    NEFORCE_NODISCARD byte_vector export_keying_material(string_view label, const_byte_view context,
+                                                         size_t length) const;
 
     /**
      * @brief 获取最后错误信息
@@ -288,12 +308,6 @@ public:
     NEFORCE_NODISCARD void* native_handle() const noexcept;
 
     /**
-     * @brief 导出当前会话的独立引用
-     * @return 不透明会话指针，未握手返回 nullptr
-     */
-    NEFORCE_NODISCARD void* export_session() const noexcept;
-
-    /**
      * @brief 当前连接是否复用了已有会话
      * @return 复用了会话返回 true
      */
@@ -304,27 +318,6 @@ public:
      * @return 可复用返回 true
      */
     NEFORCE_NODISCARD bool session_resumable() const noexcept;
-
-    // TODO: impl class ssl_session instead of using raw void*
-
-    /**
-     * @brief 导入会话
-     * @param session SSL_SESSION 指针
-     */
-    void import_session(void* session) noexcept;
-
-    /**
-     * @brief 增加会话引用
-     * @param session SSL_SESSION 指针
-     * @return 新的独立引用
-     */
-    NEFORCE_NODISCARD static void* duplicate_session(void* session) noexcept;
-
-    /**
-     * @brief 释放会话引用
-     * @param session SSL_SESSION 指针
-     */
-    static void free_session(void* session) noexcept;
 
     /**
      * @brief 释放 SSL 对象所有权

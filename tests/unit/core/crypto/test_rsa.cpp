@@ -103,6 +103,15 @@ namespace {
 
     constexpr string_view digest_hex = "546aedf824658353dabbf6cb4533629c5b6cbbce2d3e3f3661bf655fbd6dc9b7";
 
+    constexpr string_view pkcs1_no_null_signature_hex =
+            "4ff0344e780cee01293d2ab1254e055c6803753f653d04f89df287bc743f37feebe3ba6ececa0364e585db3215236b39"
+            "636c4740ce3ff9fa08dd983f0091a444b417c75050827641f017339fd74ef18ab5b5390e89db44df88a0b51e0063e41d"
+            "89399b9d6d0a43508420ca87f83b8290c27fdf6b2e30b48a85288467cf03605fa9acb0ea79db87c74a9c777f36759094"
+            "2f9004bafa80552f1b52f2345613a0e253b689a00a2695c77b4e9fb2cbb95427c7156c17ee772267a545276d124708e9"
+            "7fe1dc7894f586fbede117556fa45faef23408350143a2052d3837d7e61ac2f8349dcdacb2824aaac0d6565f4993c222"
+            "1d7e03d6954ad642a80f8d01767d6142";
+
+
     constexpr string_view rsa1024_public_spki_hex =
             "30819f300d06092a864886f70d010101050003818d0030818902818100d760f2cde072978d1122a8fe82bbe5a888d144"
             "40121f8bd800f2e0f4be13ed95c2894cc6780e6862efdf658161ed3c9859c7c79ea6796c48786a9097c05cb52f092ae3"
@@ -212,6 +221,14 @@ TEST(RsaPkcs1VerifyTest, AcceptsOpensslSignature) {
     const byte_vector digest = digest_of(message);
     EXPECT_EQ(digest, decode(digest_hex));
     const byte_vector signature = decode(pkcs1_signature_hex);
+    EXPECT_TRUE(key->verify_pkcs1(digest_algorithm::sha256, digest.view(), signature.view()));
+}
+
+TEST(RsaPkcs1VerifyTest, AcceptsDigestInfoWithoutNullParameters) {
+    const optional<rsa_public_key> key = load_public_key();
+    ASSERT_TRUE(key.has_value());
+    const byte_vector digest = decode(digest_hex);
+    const byte_vector signature = decode(pkcs1_no_null_signature_hex);
     EXPECT_TRUE(key->verify_pkcs1(digest_algorithm::sha256, digest.view(), signature.view()));
 }
 

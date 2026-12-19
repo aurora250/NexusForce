@@ -64,7 +64,7 @@ namespace {
             } else {
                 value.v[0] += 38 * (carry - 1);
             }
-            value.v[i] -= carry << 16;
+            value.v[i] -= carry * (static_cast<int64_t>(1) << 16);
         }
     }
 
@@ -304,6 +304,7 @@ x25519_public_key x25519::public_from_private(const x25519_private_key& private_
 
 x25519_public_key x25519::exchange(const x25519_private_key& private_key, const x25519_public_key& peer_public) {
     byte_t scalar[32];
+    const inner::scrub_guard scalar_guard(scalar, sizeof(scalar));
     for (size_t i = 0; i < 32; ++i) {
         scalar[i] = private_key[i];
     }
@@ -397,8 +398,10 @@ ed25519_public_key ed25519::public_from_private(const ed25519_private_key& priva
         NEFORCE_THROW_EXCEPTION(value_exception("Ed25519 private key seed is not initialized"));
     }
     byte_t h[64];
+    const inner::scrub_guard h_guard(h, sizeof(h));
     hash_sha512(h, {private_key.data(), 32});
     byte_t scalar[32];
+    const inner::scrub_guard scalar_guard(scalar, sizeof(scalar));
     for (size_t i = 0; i < 32; ++i) {
         scalar[i] = h[i];
     }
@@ -416,8 +419,10 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
         NEFORCE_THROW_EXCEPTION(value_exception("Ed25519 private key seed is not initialized"));
     }
     byte_t h[64];
+    const inner::scrub_guard h_guard(h, sizeof(h));
     hash_sha512(h, {private_key.data(), 32});
     byte_t scalar[32];
+    const inner::scrub_guard scalar_guard(scalar, sizeof(scalar));
     for (size_t i = 0; i < 32; ++i) {
         scalar[i] = h[i];
     }
@@ -434,9 +439,12 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
     nonce_input.reserve(32 + message.size());
     nonce_input.insert(nonce_input.end(), const_byte_view{prefix, 32});
     nonce_input.insert(nonce_input.end(), message);
+    const inner::scrub_guard nonce_input_guard(nonce_input.data(), nonce_input.size());
     byte_t nonce_hash[64];
+    const inner::scrub_guard nonce_hash_guard(nonce_hash, sizeof(nonce_hash));
     hash_sha512(nonce_hash, nonce_input.view());
     byte_t nonce[32];
+    const inner::scrub_guard nonce_guard(nonce, sizeof(nonce));
     scalar_reduce(nonce, nonce_hash);
 
     gf r_point[4];

@@ -85,6 +85,11 @@ private:
     NEFORCE_NODISCARD bool send_new_session_ticket();
     void collect_session_ticket(unsigned int timeout_ms);
     NEFORCE_NODISCARD bool parse_new_session_ticket(const_byte_view body);
+    NEFORCE_NODISCARD bool process_post_handshake();
+    NEFORCE_NODISCARD bool handle_key_update(const_byte_view body);
+    NEFORCE_NODISCARD bool send_key_update(uint8_t request_update);
+    NEFORCE_NODISCARD bool update_application_keys(bool write_side);
+    NEFORCE_NODISCARD vector<tls_cipher_suite> configured_suites() const;
 
     NEFORCE_NODISCARD byte_vector make_client_hello();
     NEFORCE_NODISCARD byte_vector make_server_hello() const;

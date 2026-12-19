@@ -1,14 +1,15 @@
 #ifndef NEFORCE_NETWORK_SSL_DTLS_RECORD_HPP__
 #define NEFORCE_NETWORK_SSL_DTLS_RECORD_HPP__
+#include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/network/ssl/tls/tls_types.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
-constexpr uint16_t dtls12_version = 0xFEFD;
-constexpr size_t dtls_record_header_size = 13;
-constexpr size_t dtls_max_record_size = 16384;
-constexpr size_t dtls_max_ciphertext_size = dtls_max_record_size + 24;
-constexpr size_t dtls_cookie_length = 32;
-constexpr size_t dtls_replay_window_size = 64;
+NEFORCE_INLINE17 constexpr uint16_t dtls12_version = 0xFEFD;
+NEFORCE_INLINE17 constexpr size_t dtls_record_header_size = 13;
+NEFORCE_INLINE17 constexpr auto dtls_max_record_size = 16_KB;
+NEFORCE_INLINE17 constexpr auto dtls_max_ciphertext_size = dtls_max_record_size + 24;
+NEFORCE_INLINE17 constexpr auto dtls_cookie_length = 32_B;
+NEFORCE_INLINE17 constexpr auto dtls_replay_window_size = 256_B;
 
 struct dtls_record_header {
     tls_content_type type{tls_content_type::application_data};
@@ -37,7 +38,7 @@ public:
 private:
     bool initialized_{false};
     uint64_t highest_{0};
-    uint64_t bitmap_{0};
+    uint64_t bitmap_[(dtls_replay_window_size.bytes() + 63) / 64]{};
 };
 
 class dtls_record_layer {
