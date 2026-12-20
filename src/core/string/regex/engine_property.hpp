@@ -130,6 +130,9 @@ NEFORCE_NODISCARD inline int property_script(const string& name) noexcept {
     if (name == "inherited" || name == "zinh") {
         return 14;
     }
+    if (name == "mongolian" || name == "mong") {
+        return 15;
+    }
     return 0;
 }
 
@@ -160,8 +163,8 @@ inline void apply_property(char_class& target, const string& name) {
         return;
     }
     if (name == "xwd" || name == "word") {
-        target.add_categories(cat_letters | cat_numbers);
-        target.add('_', '_');
+        target.add_categories(cat_letters | cat_marks | cat_numbers | cat_pc);
+        target.add(0x200C, 0x200D);
         return;
     }
     if (name == "xsp" || name == "space") {

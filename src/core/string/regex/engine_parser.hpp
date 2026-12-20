@@ -615,8 +615,8 @@ private:
         if (base == 'd') {
             target.add_categories(cat_nd);
         } else if (base == 'w') {
-            target.add_categories(cat_letters | cat_numbers);
-            target.add('_', '_');
+            target.add_categories(cat_letters | cat_marks | cat_numbers | cat_pc);
+            target.add(0x200C, 0x200D);
         } else {
             target.add_categories(cat_separators);
             target.add_ascii_class('s');
@@ -666,7 +666,14 @@ private:
 
     void add_property_to_class(char_class& target, const string& name, const bool negate) {
         char_class temporary;
-        apply_property(temporary, name);
+
+        // In caseless mode PCRE2 treats Lu/Ll/Lt as Lc, so the case-specific category must expand before negation.
+        if (caseless_ && (name == "lu" || name == "uppercaseletter" || name == "ll" || name == "lowercaseletter" ||
+                          name == "lt" || name == "titlecaseletter")) {
+            temporary.add_categories(cat_lu | cat_ll | cat_lt);
+        } else {
+            apply_property(temporary, name);
+        }
         temporary.normalize();
 
         if (negate) {
@@ -793,6 +800,7 @@ private:
                 }
 
                 char_class entry_class;
+                entry_class.caseless = caseless_;
                 try {
                     add_property_to_class(entry_class, normalized, negate);
                 } catch (const compile_failure& failure) {
@@ -939,6 +947,39 @@ private:
             case 'g': {
                 advance();
 
+                if (!eof() && (peek() == '-' || peek() == '+')) {
+                    const bool forward = peek() == '+';
+                    advance();
+
+                    if (eof() || !is_digit(peek())) {
+                        fail(err_bad_backref, start);
+                    }
+
+                    int32_t relative = 0;
+                    while (!eof() && is_digit(peek())) {
+                        relative = relative * 10 + (peek() - '0');
+                        if (relative > 100000) {
+                            fail(err_bad_backref, start);
+                        }
+                        advance();
+                    }
+
+                    if (relative < 1) {
+                        fail(err_bad_backref, start);
+                    }
+
+                    const int32_t number = forward ? capture_count + relative : capture_count - relative + 1;
+                    if (number < 1) {
+                        fail(err_unknown_group_reference, start);
+                    }
+
+                    node entry;
+                    entry.type = node::kind::backref;
+                    entry.group = number;
+                    entry.caseless = caseless_;
+                    return add_node(entry);
+                }
+
                 if (!eof() && peek() == '{') {
                     advance();
                     const size_t begin = pos_;
@@ -950,8 +991,9 @@ private:
                     const auto name = string_view(pattern_ + begin, pos_ - begin - 1);
                     int number = 0;
 
-                    // \g{-1} is a relative reference to the most recently opened group.
-                    if (!name.empty() && name[0] == '-') {
+                    // \g{-n} refers to a previous group; \g{+n} is PCRE2's forward relative reference.
+                    if (!name.empty() && (name[0] == '-' || name[0] == '+')) {
+                        const bool forward = name[0] == '+';
                         int relative = 0;
 
                         for (size_t index = 1; index < name.length(); ++index) {
@@ -962,7 +1004,7 @@ private:
                             relative = relative * 10 + (name[index] - '0');
                         }
 
-                        number = capture_count - relative + 1;
+                        number = forward ? capture_count + relative : capture_count - relative + 1;
 
                         if (relative < 1 || number < 1) {
                             fail(err_unknown_group_reference, start);
@@ -1008,7 +1050,24 @@ private:
                     advance();
 
                     int number = 0;
-                    if (!name.empty() && is_digit(name[0])) {
+                    if (!name.empty() && (name[0] == '-' || name[0] == '+')) {
+                        const bool forward = name[0] == '+';
+                        int relative = 0;
+
+                        for (size_t index = 1; index < name.length(); ++index) {
+                            if (!is_digit(name[index])) {
+                                fail(err_bad_backref, start);
+                            }
+
+                            relative = relative * 10 + (name[index] - '0');
+                        }
+
+                        number = forward ? capture_count + relative : capture_count - relative + 1;
+
+                        if (relative < 1 || number < 1) {
+                            fail(err_unknown_group_reference, start);
+                        }
+                    } else if (!name.empty() && is_digit(name[0])) {
                         for (size_t index = 0; index < name.length(); ++index) {
                             number = number * 10 + (name[index] - '0');
                         }
@@ -1088,7 +1147,7 @@ private:
                 return escape_value(0x07, in_class);
             case 'e':
                 advance();
-                return 0x1B;
+                return escape_value(0x1B, in_class);
             case 'f':
                 advance();
                 return escape_value(0x0C, in_class);
@@ -1502,14 +1561,29 @@ private:
     int32_t parse_conditional(const size_t start) {
         advance(2);
 
-        // (?(?=X)Y|Z) is rewritten as ((?=X)Y|(?!X)Z): the assertion is evaluated again for the else branch,
-        // which keeps the VM free of a conditional opcode.
+        // (?(?=X)Y|Z) and (?(?<=X)Y|Z) are rewritten as alternate branches that evaluate the assertion twice:
+        // positive lookaround for the yes branch and negative lookaround for the else branch.
         if (!eof() && peek() == '?') {
             advance();
 
             bool negative = false;
+            int positive_kind = 1;
+            int negative_kind = 2;
 
-            if (!eof() && peek() == '=') {
+            if (!eof() && peek() == '<') {
+                advance();
+                positive_kind = 3;
+                negative_kind = 4;
+
+                if (!eof() && peek() == '=') {
+                    advance();
+                } else if (!eof() && peek() == '!') {
+                    negative = true;
+                    advance();
+                } else {
+                    fail(err_unrecognized_group, start);
+                }
+            } else if (!eof() && peek() == '=') {
                 advance();
             } else if (!eof() && peek() == '!') {
                 negative = true;
@@ -1537,7 +1611,7 @@ private:
 
             node when_true;
             when_true.type = node::kind::look;
-            when_true.look_kind = negative ? 2 : 1;
+            when_true.look_kind = negative ? negative_kind : positive_kind;
             when_true.offset = start;
             const int32_t true_items[2] = {body};
             when_true.children = make_children(true_items, 1);
@@ -1545,7 +1619,7 @@ private:
 
             node when_false;
             when_false.type = node::kind::look;
-            when_false.look_kind = negative ? 1 : 2;
+            when_false.look_kind = negative ? positive_kind : negative_kind;
             when_false.offset = start;
             when_false.children = make_children(true_items, 1);
             const int32_t when_false_index = add_node(when_false);
@@ -1683,6 +1757,8 @@ private:
                 entry.type = node::kind::prune;
             } else if (verb == "SKIP") {
                 entry.type = node::kind::skip_verb;
+            } else if (verb == "THEN") {
+                entry.type = node::kind::then_verb;
             } else {
                 fail(err_unsupported_verb, start);
             }
@@ -1952,6 +2028,8 @@ private:
                     entry.type = node::kind::prune;
                 } else if (verb == "SKIP") {
                     entry.type = node::kind::skip_verb;
+                } else if (verb == "THEN") {
+                    entry.type = node::kind::then_verb;
                 } else {
                     fail(err_unsupported_verb, start);
                 }

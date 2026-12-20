@@ -635,6 +635,7 @@
 - DTLS 客户端顺序无关地忽略 HelloRequest（修复乱序到达时误终止握手），重组器允许零长度 type 0 分片
 - DTLS 1.3 补齐 ACK 语义（真实 record-number 列表、客户端对 NewSessionTicket/Finished 回 ACK）、握手后丢弃未认证的 epoch 0 明文记录、瞬时数据报错误不再终止握手
 - SHAKE256/Keccak 实现增加栈上状态与临时块清零（RAII + volatile），避免秘密派生状态残留在栈
+- 正则引擎 PCRE2 Mongolian 脚本属性、条件后顾断言 `(?(?<=...))`/`(?(?<!...))`、`(*THEN)` 控制动词、`\g-n`/`\g+n` 相对引用（含花括号与 `\g<>` 子程序调用形式），并为有界贪婪单字符量词增加专用循环以消除 `.{,n}` 在回溯时的组合爆炸
 
 ### 🐛 Bug Fixes
 
@@ -997,6 +998,11 @@
 - 修复 DoH HTTP/2 连接复用，响应已完成时刷出尾部 SETTINGS/WINDOW_UPDATE 失败不再丢弃结果，复用的空闲连接被对端关闭时自动丢弃并重连一次
 - 修复 `reactor` 的 Windows 监控线程并发启停竞争，多个 pool 线程同时 `run()`/`run_one()` 时可能重复启动或提前 join 监控线程，留下 joinable 的 `thread` 在析构时触发 `terminate()`，启动与 join 现由同一把生命周期锁串行化，析构时无条件 join
 - 修复 SIMD 标量浮点比较在 MSVC ARM64 上被错误编译，改为 `lane_get`/`lane_set` 按字节读写
+- 修复正则 `\e`（ESC，0x1B）在字符类外被当作节点下标导致编译期越界或静默错误匹配的问题：`parse_escape()` 现统一通过 `escape_value()` 返回字面量编码
+- 修复正则属性类在 `/i` 下未按 `Lc` 折叠 `\p{Lu}`/`\p{Ll}`/`\p{Lt}`，以及 UCP `\w`/`\b` 遗漏标记、连接标点与 ZWJ/ZWNJ 的问题
+- 修复正则递归与子程序调用的回溯上下文：递归量词可正确回溯（#456），子程序内 `(*ACCEPT)` 只结束当前调用并正确还原捕获，存在递归调用时禁用不安全的自动占有化
+- 修复正则 lookbehind 内原子组/占有量词无法回退到空分支，以及 `\X` 在 Prepend 字符后错误分割字素簇
+- 修复正则 `\g-n` 相对引用与断言内 `(*ACCEPT)` 组合下的捕获语义，并将嵌套 `(*ACCEPT)` 后仍被当作必需字符的预筛条件排除
 
 ### 📚 Documentation
 

@@ -354,6 +354,7 @@ inline int regex_exec(const regex_program* program, const char* subject, const s
     state.undo_value.clear();
     state.frames.clear();
     state.calls.clear();
+    state.active_call = -1;
     ssize_t steps = 0;
     state.steps = 0;
     state.error = 0;

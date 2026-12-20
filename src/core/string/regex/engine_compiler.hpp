@@ -18,6 +18,7 @@ public:
 
     void compile(const int32_t root) {
         code.reserve(48);
+        has_calls_ = has_call_node(root);
         start_valid_ = collect_first(root, start_bits_);
 
         prepare_follow(root);
@@ -51,6 +52,7 @@ public:
     vector<instruction> code;
     int loop_count = 0;
     int lookaround_depth_ = 0;
+    bool has_calls_ = false;
 
 private:
     struct call_fixup {
@@ -59,7 +61,7 @@ private:
     };
 
     int32_t emit(const op kind, const int32_t a = 0, const int32_t b = 0, const int32_t c = 0, const int32_t d = 0,
-                 const int32_t e = 0) {
+                 const int32_t e = 0, const int32_t f = 0) {
         instruction entry;
         entry.code = kind;
         entry.a = a;
@@ -67,6 +69,7 @@ private:
         entry.c = c;
         entry.d = d;
         entry.e = e;
+        entry.f = f;
         code.push_back(entry);
         return static_cast<int32_t>(code.size() - 1);
     }
@@ -215,7 +218,7 @@ private:
         vector<int32_t> jumps;
 
         for (size_t index = 0; index + 1 < entry.children.size(); ++index) {
-            const auto split = emit(op::split);
+            const auto split = emit(op::split, 0, 0, 1);
             const auto branch = static_cast<int32_t>(code.size());
             compile_node(entry.children[index]);
             jumps.push_back(emit(op::jump));
@@ -381,6 +384,10 @@ private:
                     break;
                 }
 
+                if (entry.mode == node::repeat_mode::greedy && entry.maximum >= 0 && emit_bounded_greedy_char(entry)) {
+                    break;
+                }
+
                 if (entry.mode == node::repeat_mode::greedy && entry.maximum < 0 && emit_greedy_char_loop(entry)) {
                     break;
                 }
@@ -397,6 +404,7 @@ private:
 
                 compile_node(entry.children[0]);
                 emit(op::save, slot + 1);
+                emit(op::sub_return, entry.capture);
                 break;
             }
             case node::kind::group:
@@ -450,7 +458,7 @@ private:
                     emit(op::save, 1);
                 }
 
-                emit(op::accept);
+                emit(op::accept, 1);
                 break;
             case node::kind::fail_verb:
                 emit(op::fail);
@@ -460,6 +468,9 @@ private:
                 break;
             case node::kind::skip_verb:
                 emit(op::skip);
+                break;
+            case node::kind::then_verb:
+                emit(op::then);
                 break;
             case node::kind::begin_search:
                 emit(op::begin_search);
@@ -492,7 +503,7 @@ private:
                 break;
             }
             case node::kind::call: {
-                const int32_t slot = emit(op::call);
+                const int32_t slot = emit(op::call, 0, entry.group);
                 call_fixups_.push_back(call_fixup{slot, entry.group});
                 break;
             }
@@ -578,6 +589,42 @@ private:
         void clear() { count = 0; }
     };
 
+    NEFORCE_NODISCARD bool node_may_accept(const int32_t index) const noexcept {
+        const node& entry = nodes_[static_cast<size_t>(index)];
+
+        switch (entry.type) {
+            case node::kind::accept:
+                return true;
+            case node::kind::capture:
+            case node::kind::group:
+            case node::kind::atomic:
+            case node::kind::look:
+                return !entry.children.empty() && node_may_accept(entry.children[0]);
+            case node::kind::concat:
+            case node::kind::alternate:
+                for (const int32_t child: entry.children) {
+                    if (node_may_accept(child)) {
+                        return true;
+                    }
+                }
+                return false;
+            case node::kind::conditional:
+                if (entry.group < 0) {
+                    return false;
+                }
+                for (const int32_t child: entry.children) {
+                    if (node_may_accept(child)) {
+                        return true;
+                    }
+                }
+                return false;
+            case node::kind::repeat:
+                return entry.minimum >= 1 && !entry.children.empty() && node_may_accept(entry.children[0]);
+            default:
+                return false;
+        }
+    }
+
     void collect_required(const int32_t index, mask_list& out) {
         const node& entry = nodes_[static_cast<size_t>(index)];
 
@@ -637,8 +684,8 @@ private:
                 for (const int32_t child: entry.children) {
                     collect_required(child, out);
 
-                    // (*ACCEPT) can end the match here, so nothing after it can be a required byte.
-                    if (nodes_[static_cast<size_t>(child)].type == node::kind::accept) {
+                    // (*ACCEPT) can end the match from a nested group or branch, so nothing after it is required.
+                    if (node_may_accept(child)) {
                         break;
                     }
                 }
@@ -766,6 +813,40 @@ private:
 
         const auto loop = emit(op::repeat_char, 0, 0, flags, kind, value);
         code[static_cast<size_t>(loop)].a = loop;
+        const auto after = static_cast<int32_t>(code.size());
+        code[static_cast<size_t>(loop)].b = after;
+        return true;
+    }
+
+    bool emit_bounded_greedy_char(const node& repeat) {
+        if (repeat.maximum < 0 || repeat.minimum > repeat.maximum) {
+            return false;
+        }
+
+        const node& atom = nodes_[static_cast<size_t>(repeat.children[0])];
+        int32_t kind = 0;
+        int32_t value = 0;
+        int32_t flags = 0;
+
+        switch (atom.type) {
+            case node::kind::literal:
+                kind = 0;
+                value = static_cast<int32_t>(atom.code_point);
+                flags = atom.caseless ? 1 : 0;
+                break;
+            case node::kind::char_class:
+                kind = 1;
+                value = atom.class_index;
+                break;
+            case node::kind::any:
+                kind = 2;
+                flags = atom.dotall ? 2 : 0;
+                break;
+            default:
+                return false;
+        }
+
+        const auto loop = emit(op::repeat_bounded_char, repeat.minimum, 0, flags, kind, value, repeat.maximum);
         const auto after = static_cast<int32_t>(code.size());
         code[static_cast<size_t>(loop)].b = after;
         return true;
@@ -935,8 +1016,29 @@ private:
         return result;
     }
 
+    NEFORCE_NODISCARD bool has_call_node(const int32_t index) const noexcept {
+        const node& entry = nodes_[static_cast<size_t>(index)];
+
+        if (entry.type == node::kind::call) {
+            return true;
+        }
+
+        for (const int32_t child: entry.children) {
+            if (has_call_node(child)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     NEFORCE_NODISCARD bool can_possessify(const int32_t index) {
         const node& entry = nodes_[static_cast<size_t>(index)];
+
+        // Recursion/subroutine calls share bytecode, so a terminal repeat can gain follow context after a call returns.
+        if (has_calls_) {
+            return false;
+        }
 
         if (entry.type != node::kind::repeat || entry.mode != node::repeat_mode::greedy) {
             return false;

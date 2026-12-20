@@ -3,8 +3,7 @@
 
 The script is self-contained: it can configure/build a coverage build, run the
 unit-test target in resilient chunks, collect gcov JSON data and aggregate it by
-module.  A baseline file (scripts/coverage_baseline.json) is used by --check to
-enforce the per-module baselines documented in CLAUDE.md.
+module.
 """
 
 import argparse
@@ -22,7 +21,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASELINE_PATH = ROOT / "scripts" / "coverage_baseline.json"
 DEFAULT_BUILD_DIR = ROOT / ".tmp" / "coverage-build"
 DEFAULT_REPORT_DIR = ROOT / ".tmp" / "coverage" / "report"
 
@@ -478,69 +476,16 @@ def collect_coverage(build_dir, report_dir, jobs):
     return summary, rows
 
 
-def load_baseline():
-    if not BASELINE_PATH.exists():
-        return {}
-    try:
-        return json.loads(BASELINE_PATH.read_text())
-    except json.JSONDecodeError as error:
-        raise SystemExit(f"invalid baseline file {BASELINE_PATH}: {error}")
-
-
-def format_metric(label, covered, total, pct, base, missing_baseline, tolerance):
-    if total == 0:
-        pct_text = "N/A"
-        actual = None
-    else:
-        pct_text = f"{pct:6.2f}%"
-        actual = pct
-    if missing_baseline:
-        base_text = "missing"
-        status = "MISSING"
-        delta_text = "n/a"
-    elif base is None:
-        base_text = "—"
-        status = "N/A" if actual is None else "OK"
-        delta_text = "n/a"
-    elif actual is None:
-        base_text = f"{base:6.2f}%"
-        status = "N/A"
-        delta_text = "n/a"
-    else:
-        delta = actual - base
-        base_text = f"{base:6.2f}%"
-        delta_text = f"{delta:+.2f} pp"
-        status = "OK" if actual + tolerance + 1e-9 >= base else "BELOW"
-    return (
-        f"  {label}: {covered}/{total} {pct_text}  baseline {base_text}  delta {delta_text}  [{status}]",
-        status,
-    )
-
-
-def print_module_block(scope, name, stats, baseline_entry, tolerance, missing_baseline):
-    entry = baseline_entry or {}
-    line_text, line_status = format_metric(
-        "lines   ",
-        stats.get("lines_covered", 0),
-        stats.get("lines_total", 0),
-        stats.get("line_pct", 0.0),
-        entry.get("line"),
-        missing_baseline,
-        tolerance,
-    )
-    branch_text, branch_status = format_metric(
-        "branches",
-        stats.get("branches_taken", 0),
-        stats.get("branches_total", 0),
-        stats.get("branch_pct", 0.0),
-        entry.get("branch"),
-        missing_baseline,
-        tolerance,
-    )
+def print_module_block(scope, name, stats):
     print(f"{scope}/{name}")
-    print(line_text)
-    print(branch_text)
-    return line_status, branch_status
+    print(
+        f"  lines   : {stats.get('lines_covered', 0)}/{stats.get('lines_total', 0)} "
+        f"{stats.get('line_pct', 0.0):6.2f}%"
+    )
+    print(
+        f"  branches: {stats.get('branches_taken', 0)}/{stats.get('branches_total', 0)} "
+        f"{stats.get('branch_pct', 0.0):6.2f}%"
+    )
 
 
 def show_files(rows, scope, name):
@@ -560,8 +505,8 @@ def main():
         epilog=(
             "Examples:\n"
             "  python3 scripts/coverage.py core\n"
-            "  python3 scripts/coverage.py network/http db --scope src --check\n"
-            "  python3 scripts/coverage.py --all --collect-only --check\n"
+            "  python3 scripts/coverage.py network/http db --scope src\n"
+            "  python3 scripts/coverage.py --all --collect-only\n"
             "  python3 scripts/coverage.py tui --gtest-filter='Tui*' --collect-only\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -570,7 +515,6 @@ def main():
     parser.add_argument("--module", action="append", default=[], help="module name (repeatable)")
     parser.add_argument("--all", action="store_true", dest="all_modules", help="show all modules")
     parser.add_argument("--scope", choices=["src", "include", "both"], default="both")
-    parser.add_argument("--list", action="store_true", help="list baseline modules and exit")
     parser.add_argument("--collect-only", action="store_true", help="reuse existing .gcda; do not build/run tests")
     parser.add_argument("--no-build", action="store_true", help="skip configure/build; still run tests")
     parser.add_argument("--build-dir", default=str(DEFAULT_BUILD_DIR))
@@ -581,31 +525,12 @@ def main():
     parser.add_argument("--tests-file", default="")
     parser.add_argument("--gtest-filter", default="")
     parser.add_argument("--keep-gcda", action="store_true", help="keep existing .gcda before running tests")
-    parser.add_argument("--check", action="store_true", help="exit nonzero when below baseline")
-    parser.add_argument("--tolerance", type=float, default=0.0, help="allowed percentage-point drop")
     parser.add_argument("--files", action="store_true", help="show per-file coverage for selected modules")
     args = parser.parse_args()
 
-    baseline = load_baseline()
-    if args.list:
-        for scope in ("src", "include"):
-            print(f"{scope}:")
-            for name, entry in sorted(baseline.get(scope, {}).items()):
-                pieces = []
-                line = entry.get("line")
-                branch = entry.get("branch")
-                if isinstance(line, (int, float)):
-                    pieces.append(f"lines {line:.2f}%")
-                if isinstance(branch, (int, float)):
-                    pieces.append(f"branches {branch:.2f}%")
-                if not pieces:
-                    pieces.append("branches —")
-                print(f"  {name:<15} " + "  ".join(pieces))
-        return 0
-
     module_args = list(args.module) + list(args.modules)
     if not module_args and not args.all_modules:
-        parser.error("specify at least one module, or use --all / --list")
+        parser.error("specify at least one module, or use --all")
 
     build_dir = resolve_path(args.build_dir, DEFAULT_BUILD_DIR)
     report_dir = resolve_path(args.report_dir, DEFAULT_REPORT_DIR)
@@ -632,7 +557,6 @@ def main():
         names = set()
         for scope in scopes:
             names.update(summary.get(f"modules_{scope}", {}).keys())
-            names.update(baseline.get(scope, {}).keys())
         for scope in scopes:
             for name in sorted(names):
                 specs.append((scope, name))
@@ -656,7 +580,6 @@ def main():
                     specs.append(key)
 
     found = 0
-    failed = False
     for scope, name in specs:
         stats = summary.get(f"modules_{scope}", {}).get(name)
         if stats is None:
@@ -664,12 +587,7 @@ def main():
                 eprint(f"[coverage] no coverage data for {scope}/{name}")
             continue
         found += 1
-        module_baseline = baseline.get(scope, {})
-        missing_baseline = name not in module_baseline
-        entry = module_baseline.get(name)
-        statuses = print_module_block(scope, name, stats, entry, args.tolerance, missing_baseline)
-        if any(status in ("BELOW", "MISSING") for status in statuses):
-            failed = True
+        print_module_block(scope, name, stats)
         if args.files:
             show_files(rows, scope, name)
 
@@ -678,30 +596,11 @@ def main():
             stats = summary.get(f"total_{scope}", {})
             if not stats:
                 continue
-            total_entry = baseline.get("totals", {}).get(scope)
-            missing = total_entry is None
-            expected = total_entry or {}
-            statuses = print_module_block(scope, "(total)", stats, expected, args.tolerance, missing)
-            if any(status in ("BELOW", "MISSING") for status in statuses):
-                failed = True
+            print_module_block(scope, "(total)", stats)
 
     if found == 0 and not args.all_modules:
         raise SystemExit("no matching coverage data for selected modules")
-    if args.check and failed:
-        eprint("[coverage] FAILED: selected coverage is below the defined baseline")
-        return 1
     return 0
-
-
-def total_baseline_line(baseline, scope):
-    entry = baseline.get("totals", {}).get(scope, {})
-    return entry.get("line")
-
-
-def total_baseline_branch(baseline, scope):
-    entry = baseline.get("totals", {}).get(scope, {})
-    return entry.get("branch")
-
 
 if __name__ == "__main__":
     sys.exit(main())

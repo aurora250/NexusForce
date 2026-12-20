@@ -1,0 +1,2115 @@
+{
+  "BUG": {
+    "1": {
+      "name": "Test issue",
+      "state": "NOT EXIST",
+      "reason": "Test issue（初始化 issue tracker）不是正则实现缺陷；NexusForce regex 无对应的测试/初始化路径。",
+      "regression": {}
+    },
+    "2": {
+      "name": "pcre2grep should detect symlink recursions",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 不提供 pcre2grep 命令行或递归目录遍历组件，不存在 realpath 防符号链接递归的代码路径。",
+      "regression": {}
+    },
+    "3": {
+      "name": "Case-insensitive search gets exponentially bad with long buffers",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的缺陷在 pcre2_match.c 的 first_cu memchr 结果缓存；NexusForce 使用编译期 required_lut 单遍必需字符预筛及 start bitmap/run 前缀优化，没有按起点重复 memchr 的 fast-scan 状态，因此不存在该指数级回退路径。",
+      "regression": {}
+    },
+    "4": {
+      "name": "Disable \\K in lookarounds",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexLookaroundTest.KeepRejectedInLookbehind",
+          "RegexLookaroundTest.KeepRejectedInLookahead"
+        ]
+      }
+    },
+    "5": {
+      "name": "CMake version needs incrementing",
+      "state": "NOT EXIST",
+      "reason": "这是 PCRE2 自身 CMakeLists.txt 的最低 CMake 版本配置问题；NexusForce 构建系统不依赖 PCRE2。",
+      "regression": {}
+    },
+    "8": {
+      "name": "Incorrect DFA example in documentation",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 文档中的 DFA 示例与 pcre2_dfa_match 的 ovector 语义；NexusForce 未实现 DFA 匹配 API，也没有 PCRE2 文档示例路径。",
+      "regression": {}
+    },
+    "9": {
+      "name": " (*SKIP)(*F) within a subroutine call does not skip position; all control verbs confined to subroutine",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 故意在子程序调用内隔绝 (*COMMIT)/(*PRUNE)/(*SKIP)；NexusForce 自研 VM 的 op::skip/op::prune 直接设置当前 run 的 state.pruned/skip_to，控制动词不会被调用帧隔离，实测 (?(DEFINE)(?<r>a.*(*SKIP)(*F)|b))(?&r)c 在 \"abc\" 上不匹配，说明 SKIP 已推进外层 bumpalong，不存在 PCRE2 的受限路径。",
+      "regression": {}
+    },
+    "10": {
+      "name": "RunGrepTest issue on OpenBSD",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep 的 RunGrepTest 在 OpenBSD 上对 stdin/head 的行为差异；NexusForce 没有 pcre2grep 与 RunGrepTest 测试脚本。",
+      "regression": {}
+    },
+    "11": {
+      "name": "Caseless ASCII matching",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 该匹配是 Unicode 大小写折叠（U+017F→s、U+212A→K）的预期结果，不是 NexusForce 缺陷；NexusForce caseless 字符类使用 to_lower/to_upper 简单映射，实测 [\\x{00FF}-\\x{FFEE}] 在 caseless|utf|ucp 下不匹配 s/k，不存在该 PCRE2 折叠匹配路径；完整 case folding/PCRE2_ASCII_CASELESS 属另行增强。",
+      "regression": {}
+    },
+    "12": {
+      "name": "Another regression in JIT matching",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.37 JIT 对 /\\/([^\\/]+)\\/\\d+/ 的匹配回归；NexusForce 无 JIT 后端，解释器路径无该 JIT 编译缺陷。",
+      "regression": {}
+    },
+    "16": {
+      "name": "[JIT] Performance regression with some regexs",
+      "state": "NOT EXIST",
+      "reason": "该问题只出现在 PCRE2 JIT（10.34 与 10.35+ 的编译差异）；NexusForce 正则引擎没有 JIT 后端。",
+      "regression": {}
+    },
+    "20": {
+      "name": "pcre2.h missing on CentOS 7, even after installing pcre2",
+      "state": "NOT EXIST",
+      "reason": "CentOS 7 的 pcre2 二进制包缺少 pcre2.h；NexusForce 无 PCRE2 C 头文件与发行版打包路径。",
+      "regression": {}
+    },
+    "21": {
+      "name": "10.38 - Jit bug with ungrouped OR",
+      "state": "NOT EXIST",
+      "reason": "JIT 对未分组 OR 的匹配缺陷；NexusForce 没有 JIT 后端。",
+      "regression": {}
+    },
+    "23": {
+      "name": "Inexplicable error -8 while matching certain pattern",
+      "state": "NOT EXIST",
+      "reason": "PCRE2/pcregrep 的 -8 match limit（步数/资源限制）错误；NexusForce 无 pcregrep 错误码体系，实测该模式在步数上限内返回不匹配而非资源错误，且无 PCRE2 match limit 配置 API。",
+      "regression": {}
+    },
+    "24": {
+      "name": "pcregrep Error -46 while using simple recursive regex ",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 -46 递归循环/资源限制错误码；NexusForce 无 pcre2grep -46 错误码或递归循环检测路径，递归模式以 regex_exception 报告步数上限，该 issue 指向 PCRE2 错误码语义。",
+      "regression": {}
+    },
+    "26": {
+      "name": "legacy PCRE: segfault in pcre_exec (pcre_study'ed without PCRE_STUDY_JIT_COMPILE)",
+      "state": "NOT EXIST",
+      "reason": "legacy PCRE1 的 pcre_exec 在非 JIT 递归路径栈溢出；NexusForce 无 PCRE1 C API，VM 使用显式回溯栈与步数限制，不存在 legacy pcre_exec 递归栈路径。",
+      "regression": {}
+    },
+    "34": {
+      "name": "PCRE2_ENDANCHORED option missing?",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 C API 的 PCRE2_ENDANCHORED 选项；NexusForce 没有 PCRE2 C API/编译选项枚举，match()/do_match() 提供整串匹配语义，不存在该选项缺失路径。",
+      "regression": {}
+    },
+    "38": {
+      "name": "ftp.pcre.org is not accessable !",
+      "state": "NOT EXIST",
+      "reason": "ftp.pcre.org 下载服务不可达；NexusForce regex 不依赖 PCRE2 下载/分发。",
+      "regression": {}
+    },
+    "40": {
+      "name": "I use pcre2 to do text postprocessing, and encountered a core problem.",
+      "state": "NOT EXIST",
+      "reason": "用户仅提供截图、缺少可复现模式/API 细节，且问题发生在 PCRE2 使用层；NexusForce 无 PCRE2 C API 与该复现路径。",
+      "regression": {}
+    },
+    "41": {
+      "name": "Missing public key after ftp.pcre.org retirement.",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 发布包 GPG 公钥/签名分发问题；NexusForce 无 PCRE2 下载与签名验证路径。",
+      "regression": {}
+    },
+    "43": {
+      "name": "perl compatible matching of '\\n' with '.' when (*NUL)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_NEWLINE_NUL 与 DOTALL 的新行约定语义；NexusForce 没有 PCRE2 newline 约定配置 API（点号默认排除 LF、dotall 匹配全部），无该配置路径。",
+      "regression": {}
+    },
+    "46": {
+      "name": "pcre2unicode.3 is installed twice when building with CMake",
+      "state": "NOT EXIST",
+      "reason": "pcre2 CMake 安装重复安装 pcre2unicode.3 man page；NexusForce 无 PCRE2 文档/CMake 安装目标。",
+      "regression": {}
+    },
+    "50": {
+      "name": "[Makefile:1018: ossec-agentd]",
+      "state": "NOT EXIST",
+      "reason": "ossec-agentd 集成 PCRE2 的构建/链接问题；NexusForce 无 PCRE2 C API/构建集成路径。",
+      "regression": {}
+    },
+    "56": {
+      "name": "Backwards incompatible change between 10.37 and 10.38",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.37/10.38 编译选项位兼容性与 SONAME 变更；NexusForce 使用自有 regex_option 枚举，无 PCRE2 编译选项位/ABI 兼容路径。",
+      "regression": {}
+    },
+    "57": {
+      "name": "Regex times out and crashes Apache when pcre.jit is enabled",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 Apache/PHP 中的崩溃；NexusForce 无 JIT 后端，无该 JIT 崩溃路径。",
+      "regression": {}
+    },
+    "59": {
+      "name": "pcre2 causes crash with alignment issue (Bus Error) in exim on SPARC",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 C API pcre2_general_context_create 在 SPARC 上的对齐/Bus Error；NexusForce 无 PCRE2 C API/上下文创建路径。",
+      "regression": {}
+    },
+    "61": {
+      "name": "[Conan] Building on Windows 10 x86 - linking error",
+      "state": "NOT EXIST",
+      "reason": "Windows Conan 构建 legacy pcregrep 的 bzip2 链接错误；NexusForce 无 legacy PCRE/pcregrep 构建路径。",
+      "regression": {}
+    },
+    "65": {
+      "name": "RunTests.bat on Windows fails test 8 for me",
+      "state": "NOT EXIST",
+      "reason": "Windows RunTests.bat test 8 的构建/测试脚本失败；NexusForce 无 PCRE2 RunTests 批处理测试框架。",
+      "regression": {}
+    },
+    "75": {
+      "name": "yocto dunfell warning ",
+      "state": "NOT EXIST",
+      "reason": "Yocto 拉取 PCRE2 10.34 GitHub release 失败；NexusForce 不依赖 PCRE2 发布包。",
+      "regression": {}
+    },
+    "77": {
+      "name": "Heap buffer overflow",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 oss-fuzz fuzz target 的 pcre2 内部 heap-buffer-overflow；NexusForce 使用自研解析器/VM，无该 PCRE2 代码路径或 fuzz target。",
+      "regression": {}
+    },
+    "79": {
+      "name": "Install of PDB files does not work (with a possible fix?)",
+      "state": "NOT EXIST",
+      "reason": "MSVC CMake 安装 PDB 文件名错误；NexusForce 无 PCRE2 的 PDB 安装规则。",
+      "regression": {}
+    },
+    "82": {
+      "name": "Matching issue introduced in last version of PCRE2 library ( {x} doesn't match, {X-1,X+1} does )",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 固定重复/字符类优化在特定版本的回归；NexusForce 对 [a]{2} 走固定重复 run_char 路径，实测匹配 aa，无该 PCRE2 优化回归路径。",
+      "regression": {}
+    },
+    "84": {
+      "name": "strange behaviour in matching (bug?)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.38 的字符类排序/量词优化导致 [Rr] 与 [rR] 行为差异；NexusForce 字符类 normalize 排序合并范围，实测两者均匹配 rr，无该排序依赖路径。",
+      "regression": {}
+    },
+    "86": {
+      "name": "Debugging segfault on aarch64 (ARM)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT NEON 在 aarch64 的随机段错误；NexusForce 无 JIT/sljit/NEON 路径。",
+      "regression": {}
+    },
+    "89": {
+      "name": "Missing fix.",
+      "state": "NOT EXIST",
+      "reason": "legacy PCRE 修复在 sljitConfigInternal.h 中的遗漏；NexusForce 无 PCRE/sljit 源码与旧修复路径。",
+      "regression": {}
+    },
+    "90": {
+      "name": "excess element in struct initializer since recent ucd bitset change",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 UCD 生成文件 pcre2_ucd.c 的 struct initializer 多余字段；NexusForce 使用自有 ucd_tables.hpp，无该生成器/源码路径。",
+      "regression": {}
+    },
+    "92": {
+      "name": "pcre2 misdetects __builtin___clear_cache() on some platforms with LLVM",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 sljit 对 LLVM __builtin___clear_cache 的误检测；NexusForce 无 JIT/sljit。",
+      "regression": {}
+    },
+    "101": {
+      "name": "Search is extremely slow when subject string is repeating the start of the search pattern",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 UTF-16 BE + PARTIAL/NO_UTF_CHECK/callout 组合的性能问题；NexusForce 无 UTF-16/32、partial matching、PCRE2 匹配选项和 callout API。",
+      "regression": {}
+    },
+    "103": {
+      "name": "CMake build doesn't check for pthreads",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 CMake 未检查 pthreads；NexusForce 构建系统无该 CMake 规则。",
+      "regression": {}
+    },
+    "104": {
+      "name": "CMake doesn't set -fvisibility=hidden",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 CMake 未设置 -fvisibility=hidden；NexusForce 无该 PCRE2 CMake 目标配置。",
+      "regression": {}
+    },
+    "106": {
+      "name": "Possible docs typo `PCRE2_ERROR_MEMORY`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 文档中的 PCRE2_ERROR_MEMORY 拼写/名称错误；NexusForce 无 PCRE2 C API 错误码与对应文档。",
+      "regression": {}
+    },
+    "108": {
+      "name": "Customer report: `p{Han}` unexpectedly failing to match certain combined-surrogate code points",
+      "state": "NOT EXIST",
+      "reason": "PCRE2-16 的 UTF-16 代理对（surrogate pair）匹配问题；NexusForce 只支持 UTF-8 输入并按码点处理，无 UTF-16 码元/代理对路径。",
+      "regression": {}
+    },
+    "109": {
+      "name": "Unexpected error while building with `PCRE2GREP_SUPPORT_JIT` turned off and targeting 10.15",
+      "state": "NOT EXIST",
+      "reason": "macOS 10.15 下关闭 PCRE2GREP_SUPPORT_JIT 仍编译 sljit 失败；NexusForce 无 sljit/PCRE2 构建配置。",
+      "regression": {}
+    },
+    "112": {
+      "name": "RunGrepTest fails with musl C library",
+      "state": "NOT EXIST",
+      "reason": "musl 下 PCRE2 RunGrepTest 输出差异；NexusForce 无 pcre2grep/RunGrepTest。",
+      "regression": {}
+    },
+    "117": {
+      "name": "brew install pcre2 502 error",
+      "state": "NOT EXIST",
+      "reason": "Homebrew 下载 PCRE2 bottle 的 502 错误；NexusForce 不依赖 Homebrew/PCRE2 分发。",
+      "regression": {}
+    },
+    "118": {
+      "name": "PCRE2_UTF flag detects U+202F as Mongolian",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexUnicodeTest.MongolianScriptProperty"
+        ]
+      }
+    },
+    "119": {
+      "name": "\"regular expression too large\" for seemingly simple regex",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 对 ([A-Z]|[0-9]|[xyz]){1,1025} 的编译期“regular expression too large”限制；NexusForce 无 PCRE2 字节码大小膨胀限制，实测该模式可编译并匹配。",
+      "regression": {}
+    },
+    "121": {
+      "name": "Coverity scan UNINIT CWE on pcre2-10.40",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT/pcre2test 的 Coverity UNINIT 报告；NexusForce 无 JIT/pcre2test 对应代码路径。",
+      "regression": {}
+    },
+    "122": {
+      "name": "Commits fixing the CVE-2022-1587",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 CVE-2022-1587 的 pcre2_compile/pcre2_match 内部安全修复；NexusForce 为独立实现，无该 PCRE2 C 源码路径。",
+      "regression": {}
+    },
+    "123": {
+      "name": "parsing ranges problem",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_compile.c 中 parsed_pattern 与字符类范围排序的内部实现疑问；NexusForce 使用自有解析器/char_class normalize，无 parsed_pattern 编码路径。",
+      "regression": {}
+    },
+    "124": {
+      "name": "Change Log info missing for latest tag'd release",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 release 10.40 的 ChangeLog 缺失；NexusForce 无 PCRE2 release 文档流程。",
+      "regression": {}
+    },
+    "125": {
+      "name": "Minor bug in CMakeLists.txt",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 CMakeLists.txt 中 BUILD_SHARED_LIBS 条件笔误；NexusForce 无该 PCRE2 CMake 文件路径。",
+      "regression": {}
+    },
+    "126": {
+      "name": "ERROR: pcre2-10.36-r0: package mentioned in index not found (try 'apk update')",
+      "state": "NOT EXIST",
+      "reason": "Alpine apk 包索引/pcre2-10.36-r0 安装错误；NexusForce 无 PCRE2 发行包依赖。",
+      "regression": {}
+    },
+    "127": {
+      "name": "tests fail on MSYS2",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 MSYS2 测试环境问题；NexusForce 不提供 pcre2 测试套件，且不兼容 MinGW。",
+      "regression": {}
+    },
+    "130": {
+      "name": "gzip: stdin: not in gzip format 10.40",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.40 下载 URL/gzip 损坏导致的安装失败；NexusForce 不依赖该发布包。",
+      "regression": {}
+    },
+    "131": {
+      "name": "Invalid or corrupted file when trying to access prce2 dll file",
+      "state": "NOT EXIST",
+      "reason": "Windows vcpkg 的 pcre2-16d.dll 损坏/链接错误；NexusForce 无 PCRE2 DLL/Windows 打包路径。",
+      "regression": {}
+    },
+    "133": {
+      "name": "Bug in one or more quantifier since PCRE10.35/PHP7.4.12",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.35+ 量词/替换回归导致 A 块残留；NexusForce 实测 replace_all(\\R{0,2}.+{[^}]*A[^}]*}) 得到预期 B/C 结果，无该量词/替换回归路径。",
+      "regression": {}
+    },
+    "141": {
+      "name": "[Bug report] Endless looping in pcre2test (v10.41, commit id:3a1ad4 )",
+      "state": "NOT EXIST",
+      "reason": "pcre2test 解析 {-10} 输入时的死循环；NexusForce 无 pcre2test 输入解析器/测试工具。",
+      "regression": {}
+    },
+    "144": {
+      "name": "configure: error: PCRE2 library and headers are required, or use --with-pcre1 and PCRE >= 8.32 with UTF-8 support",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 configure 找不到库/头文件的构建错误；NexusForce 无 PCRE2 autotools 构建。",
+      "regression": {}
+    },
+    "145": {
+      "name": "--[en|dis]able-pcre2-[8|16|32] doesn't work!",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 configure 的 --enable-pcre-16/32 旧选项映射问题；NexusForce 无该 configure 选项。",
+      "regression": {}
+    },
+    "146": {
+      "name": "weird behavior of pcre2grepcd ",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep --color 多个 -e 的只着色首个匹配；NexusForce 无 pcre2grep 输出着色实现。",
+      "regression": {}
+    },
+    "147": {
+      "name": "PCRE2 Different Behavior Depending On Optimization Level",
+      "state": "NOT EXIST",
+      "reason": "报告针对直接编译 PCRE2 C 源文件时的优化级别差异；NexusForce 使用自有解析器/编译器/VM，不经过该 PCRE2 构建路径。",
+      "regression": {}
+    },
+    "152": {
+      "name": "PCRE 10.39, gcc, SPARC LP64 mode fails w/ SLJIT_COMPILE_ASSERT(sizeof (PCRE2_SIZE) <= sizeof (sljit_sw), pcre2_size_must_be_lower_than_sljit_sw_size)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2/sljit 在 SPARC LP64 的编译断言失败；NexusForce 无 sljit/JIT 路径。",
+      "regression": {}
+    },
+    "154": {
+      "name": "Migration from Sourceforge is not complete",
+      "state": "NOT EXIST",
+      "reason": "SourceForge 项目迁移/跳转设置；NexusForce 无 PCRE2 项目托管配置。",
+      "regression": {}
+    },
+    "155": {
+      "name": "Line comment bug",
+      "state": "NOT EXIST",
+      "reason": "legacy PCRE 8.30 的 x-mode/LF 行注释解析缺陷；NexusForce skip_ignored 按 \\n 结束注释，实测 (?x)a\\n# comment\\n( 正确报 missing closing parenthesis，无该旧版解析路径。",
+      "regression": {}
+    },
+    "156": {
+      "name": "Simple pattern blows out JIT stack",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 栈溢出；NexusForce 无 JIT 栈。",
+      "regression": {}
+    },
+    "158": {
+      "name": "Compile failure when `LD=lld` or `LD=gold`, but not `LD=mold` or `LD` (unset, using bfd)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 autotools 在 LD=lld/gold 下的编译失败；NexusForce 无 PCRE2 autotools 构建。",
+      "regression": {}
+    },
+    "160": {
+      "name": "Man page man-db cache failure",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 pcre2demo(3) man page 与 man-db 索引问题；NexusForce 不生成/安装 PCRE2 的 man page，也没有 mandb 缓存路径。",
+      "regression": {}
+    },
+    "162": {
+      "name": "--enable-jit-sealloc / sljitProtExecAllocator.c is broken across fork(), without exec()",
+      "state": "NOT EXIST",
+      "reason": "问题在 PCRE2 JIT 的 sljitProtExecAllocator 可执行内存分配器跨 fork() 安全性；NexusForce 没有 JIT/sljit 及该 exec allocator。",
+      "regression": {}
+    },
+    "164": {
+      "name": "Document differences between PCRE and PCRE2",
+      "state": "NOT EXIST",
+      "reason": "请求补充 PCRE 与 PCRE2 差异文档；NexusForce 没有 PCRE/PCRE2 兼容性文档或其构建/安装文档集。",
+      "regression": {}
+    },
+    "173": {
+      "name": "10.41 breaks compilation of MariaDB and other consumers",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.41 的 pcre2.h C API/头文件变更破坏 MariaDB 编译；NexusForce 不提供 pcre2.h/C API，MariaDB 也不链接本库。",
+      "regression": {}
+    },
+    "176": {
+      "name": "An integer overflow in `pcre2_match_data_create` ",
+      "state": "NOT EXIST",
+      "reason": "pcre2_match_data_create 的 oveccount(uint32) 写入 ovecount(uint16) 溢出；NexusForce 没有 pcre2_match_data/ovector C API 结构。",
+      "regression": {}
+    },
+    "178": {
+      "name": "PCRE2 doesn't select the no for positive lookbehind. ",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexLookaroundTest.ConditionalLookbehindAssertions"
+        ]
+      }
+    },
+    "179": {
+      "name": "Continuation of lookahead true vs. false case.",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 行为正确：模式是 lookbehind + alternation，全局匹配会同时返回 if 与 mike；问题是用户误开 /g。NexusForce 支持 lookbehind/alternation，search 返回首个匹配、find_all 显式全局遍历，不存在该缺陷。",
+      "regression": {}
+    },
+    "180": {
+      "name": "PCRE2 JIT crash in 10.38 and 10.42",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 对 [\\w-]+@([\\w-]+.)+[\\w-]+ 的崩溃；NexusForce 没有 JIT，解释器回溯 VM 不经过该生成代码路径。",
+      "regression": {}
+    },
+    "183": {
+      "name": "setting heap_limit could be truncated since PCRE2 10.41",
+      "state": "NOT EXIST",
+      "reason": "问题为 PCRE2 match context 的 heap_limit 从 KB 改为 bytes 后截断；NexusForce 没有该 PCRE2 匹配上下文/堆限制配置 API，使用固定步数上限。",
+      "regression": {}
+    },
+    "185": {
+      "name": "pcre2grep does not set PCRE2_UCP",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep -u 未设置 PCRE2_UCP 的缺陷；NexusForce 不提供 pcre2grep 工具，正则选项通过 regex_option 显式传入。",
+      "regression": {}
+    },
+    "194": {
+      "name": "Refactoring on match_data may increase regression on peak memory usage",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 match_data 重构导致堆内存峰值上升；NexusForce 没有 pcre2_match_data 及其帧缓冲布局/GC 路径。",
+      "regression": {}
+    },
+    "196": {
+      "name": "8-byte Out of Bounds Write onto the Heap",
+      "state": "NOT EXIST",
+      "reason": "问题在 pcre2test 的 process_data 填充 ovector 时 JUNK_OFFSET 越界；NexusForce 没有 pcre2test 测试工具及其 ovector 调试路径。",
+      "regression": {}
+    },
+    "197": {
+      "name": "Heap Corruption in 10.42 (Debian bug 1027952)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.42 的 heap corruption 位于 match_data 重构相关内部路径；NexusForce 不实现 pcre2_match_data/PCRE2 的帧堆实现。",
+      "regression": {}
+    },
+    "205": {
+      "name": "multiple recent changes made to pcre2.h.in without updating pcre2.h.generic",
+      "state": "NOT EXIST",
+      "reason": "pcre2.h.in 与 pcre2.h.generic 未同步；NexusForce 没有 pcre2 头文件生成/同步机制。",
+      "regression": {}
+    },
+    "207": {
+      "name": "Very high security flaws found in PCRE: use memcpy_s if available",
+      "state": "NOT EXIST",
+      "reason": "Veracode 报告的 PCRE2 C 源（pcre2_match.c/pcre2_serialize.c/pcre2_dfa_match.c）栈溢出与整数溢出路径；NexusForce 没有这些 PCRE2 模块或序列化/DFA 实现。",
+      "regression": {}
+    },
+    "210": {
+      "name": "while pcre2 installed by either cmake or configure, apache couldn't find pcre(2)-config",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 通过 cmake/configure 安装后 Apache 找不到 pcre2-config；NexusForce 不提供 pcre2-config、pkg-config 或 PCRE2 安装布局。",
+      "regression": {}
+    },
+    "211": {
+      "name": "the negtive lookahead and negtive lookbehind seems not supported.",
+      "state": "NOT EXIST",
+      "reason": "用户程序错误：PCRE2 支持负向 lookahead/lookbehind且给定模式应按预期过滤 Windows10；NexusForce 同样支持负向断言（RegexLookaroundTest.NegativeLookbehind / NegativeLookahead），实测该模式不匹配 \"this is Windows10\"。",
+      "regression": {}
+    },
+    "212": {
+      "name": "JIT is violating Darwin W^X if not targeting macOS",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 Darwin/iOS 未遵守 W^X 保护；NexusForce 没有 JIT 或可执行内存映射代码。",
+      "regression": {}
+    },
+    "214": {
+      "name": "10.42 and 10.41 breaking metalog",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.41/10.42 破坏 metalog 的调用方回归；NexusForce 没有 PCRE2 C API，也没有 metalog 集成/匹配数据路径。",
+      "regression": {}
+    },
+    "215": {
+      "name": "terminate options ( -- ) produces error (pcre2grep)",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep 把 -- 当成文件名；NexusForce 不提供 pcre2grep 命令行参数解析。",
+      "regression": {}
+    },
+    "217": {
+      "name": "Can't build on macOS < 11.0 with JIT enabled",
+      "state": "NOT EXIST",
+      "reason": "macOS <11 且启用 JIT 时 PCRE2 的 sljit 构建失败；NexusForce 没有 JIT/sljit。",
+      "regression": {}
+    },
+    "218": {
+      "name": "Cannot build with PCRE2_CODE_UNIT_WIDTH=0",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_CODE_UNIT_WIDTH=0 多宽度构建编译错误；NexusForce 只支持 char/UTF-8 字符串接口，没有 PCRE2 的 8/16/32 位多宽度编译模型。",
+      "regression": {}
+    },
+    "224": {
+      "name": "jit failing to match multi byte characters if PCRE2_MATCH_INVALID_UTF with at least \\D and \\W",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT + PCRE2_MATCH_INVALID_UTF 下 \\D/\\W 不匹配多字节字符；NexusForce 没有 JIT，也没有 MATCH_INVALID_UTF 选项。",
+      "regression": {}
+    },
+    "225": {
+      "name": "The SSH connection fails when pcre2 of the gcov version is used.",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 以 gcov 编译后导致 SSH 连接失败，属于 PCRE2 库的编译/插桩问题；NexusForce 不构建/安装 PCRE2，也无对应 gcov 库路径。",
+      "regression": {}
+    },
+    "229": {
+      "name": "Heap-Buffer-Overflow  in pcre2(src/pcre2_match.c:1753:11 in match)",
+      "state": "NOT EXIST",
+      "reason": "pcre2_match.c 的堆越界读；NexusForce 使用自有 match VM，不包含 PCRE2 的 pcre2_match.c/函数指针/栈布局。",
+      "regression": {}
+    },
+    "230": {
+      "name": "Heap-Buffer-Overflow in pcre2(src/pcre2_extuni.c:101:31 in _pcre2_extuni_8)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 _pcre2_extuni_8 的堆越界读（pcre2_extuni 扩展字素处理）；NexusForce 没有 pcre2_extuni 实现，\\X 走自有 cluster_length/decode_at 路径。",
+      "regression": {}
+    },
+    "231": {
+      "name": "Heap-Buffer-Overflow in pcre2(src/pcre2_match.c:1950:11 in match)",
+      "state": "NOT EXIST",
+      "reason": "pcre2_match.c 堆越界读；NexusForce 没有 PCRE2 pcre2_match.c 匹配帧实现。",
+      "regression": {}
+    },
+    "232": {
+      "name": "Heap-Buffer-Overflow in pcre2(src/pcre2_match.c:2784:13 in match) ",
+      "state": "NOT EXIST",
+      "reason": "pcre2_match.c 堆越界读；NexusForce 没有 PCRE2 pcre2_match.c 匹配帧实现。",
+      "regression": {}
+    },
+    "233": {
+      "name": "Heap-Buffer-Overflow in pcre2(src/pcre2_match.c:6996:27 in pcre2_match_8)",
+      "state": "NOT EXIST",
+      "reason": "pcre2_match_8 堆越界读；NexusForce 没有 PCRE2 C API/pcre2_match_8 匹配入口。",
+      "regression": {}
+    },
+    "234": {
+      "name": "Global-Buffer-Overflow in pcre2(src/pcre2_script_run.c:127:27 in _pcre2_script_run_8)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 _pcre2_script_run_8 全局缓冲区越界；NexusForce 没有 script_run（PCRE2 脚本运行）扩展及其表布局。",
+      "regression": {}
+    },
+    "235": {
+      "name": "Heap-Buffer-Overflow in pcre2(src/pcre2test.c:2945:7 in utf82ord)",
+      "state": "NOT EXIST",
+      "reason": "pcre2test.c 的 utf82ord 堆溢出；NexusForce 没有 pcre2test 工具和其 UTF 输入解析器。",
+      "regression": {}
+    },
+    "236": {
+      "name": "Heap-Buffer-Overflow in pcre2(src/pcre2test.c:5831:5 in process_pattern )",
+      "state": "NOT EXIST",
+      "reason": "pcre2test.c 的 process_pattern 堆溢出；NexusForce 没有 pcre2test 测试工具。",
+      "regression": {}
+    },
+    "239": {
+      "name": "PARTIAL_HARD with MATCH_INVALID_UTF does not give partial match on incomplete multibyte",
+      "state": "NOT EXIST",
+      "reason": "PARTIAL_HARD + MATCH_INVALID_UTF 对不完整多字节序列不返回 partial；NexusForce 没有 partial matching 与 MATCH_INVALID_UTF 选项。",
+      "regression": {}
+    },
+    "240": {
+      "name": "(?R) doesn't seem to meet expectations",
+      "state": "NOT EXIST",
+      "reason": "用户对 (?R) 的理解错误：(a(?R)b) 没有递归终止基例会无限递归，PCRE2 返回 no match 是正确行为；NexusForce 递归同样需要基例（RegexRecursionTest.RecursiveBalancedParentheses 等覆盖）。",
+      "regression": {}
+    },
+    "241": {
+      "name": "build error with Undefined symbols",
+      "state": "NOT EXIST",
+      "reason": "Rust FFI 手工编译 PCRE2 源文件出现未定义符号，属于 PCRE2 C API/构建问题；NexusForce 不提供 PCRE2 C ABI/源文件集合。",
+      "regression": {}
+    },
+    "243": {
+      "name": "MinGW: Failed to build static lib `undefined reference to '__imp_pcre2_regcomp'`",
+      "state": "NOT EXIST",
+      "reason": "MinGW 下静态构建 pcre2 的 __imp_pcre2_regcomp 未定义；NexusForce 不支持 MinGW，也没有 pcre2posix/pcre2 静态库构建。",
+      "regression": {}
+    },
+    "250": {
+      "name": "increasing the limits in a pcre2grep still does not match the regex correctly",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep 调整 limits 后仍漏匹配；NexusForce 不提供 pcre2grep 工具及其匹配限制命令行参数。",
+      "regression": {}
+    },
+    "254": {
+      "name": "commit required to match UCP \\b \\w in grep 3.11",
+      "state": "NOT EXIST",
+      "reason": "grep 3.11 链接 PCRE2 时需要哪个提交才能让 UCP \\w/\\b 生效；NexusForce 不实现 grep/pcre2 集成，且本库 UCP 单词边界由 regex_option::ucp 独立控制。",
+      "regression": {}
+    },
+    "255": {
+      "name": "install failed",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 libtool 安装/relink 失败；NexusForce 不构建 PCRE2 或 libpcre2-posix.la。",
+      "regression": {}
+    },
+    "257": {
+      "name": "Matching a 32 MB binary with mostly NULs freezes on arm64 with JIT",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 arm64 匹配大二进制时卡死；NexusForce 没有 JIT 后端。",
+      "regression": {}
+    },
+    "258": {
+      "name": "internal_dfa_match, a stack overflow occurred due to recursive calls.",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 internal_dfa_match 递归导致栈溢出；NexusForce 没有 DFA 匹配实现/pcre2_dfa_match 路径。",
+      "regression": {}
+    },
+    "261": {
+      "name": "Different PCRE result /w and /wo JIT enabled",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 启用/关闭时 PHP 匹配结果不同；NexusForce 没有 JIT。",
+      "regression": {}
+    },
+    "264": {
+      "name": "`cmake --install`incorrectly installs development binaries in production",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 cmake --install 安装了 JIT/posix 测试二进制；NexusForce 不提供 PCRE2 的 CMake 安装布局。",
+      "regression": {}
+    },
+    "267": {
+      "name": "Can't set PCRE2_BUILD_TESTS and PCRE2_BUILD_PCRE2GREP in CMake when added as dependency",
+      "state": "NOT EXIST",
+      "reason": "作为依赖引入时无法设置 PCRE2_BUILD_TESTS/PCRE2_BUILD_PCRE2GREP 等 CMake 选项；NexusForce 没有这些 PCRE2 CMake 选项。",
+      "regression": {}
+    },
+    "270": {
+      "name": "Inconsistent behaviour for NULL zero length strings",
+      "state": "NOT EXIST",
+      "reason": "pcre2_compile 对 NULL+zero length 与 substitution/match 的行为不一致；NexusForce 没有 pcre2_compile 的 C 指针/长度接口，字符串通过 basic_string 对象传入。",
+      "regression": {}
+    },
+    "271": {
+      "name": "pcre2.exceptions.CompileError: Compilation failed at position 743. Regular expression is too large",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.42/10.43 报告 \"regular expression is too large\" 的代码大小限制；NexusForce 使用 vector 存储 AST/字节码，没有 PCRE2 的 code unit/链接大小限制路径（err_pattern_too_large 亦未抛出）。",
+      "regression": {}
+    },
+    "272": {
+      "name": "Segfault in pcre2_jit_match for MSYS2 and CYGWIN",
+      "state": "NOT EXIST",
+      "reason": "MSYS2/CYGWIN 下 pcre2_jit_match 因 _WIN64 未定义使用错误 ABI；NexusForce 没有 JIT 或 Windows 调用约定相关代码。",
+      "regression": {}
+    },
+    "275": {
+      "name": "AddressSanitizer: heap-buffer-overflow",
+      "state": "NOT EXIST",
+      "reason": "pcre2_fuzzsupport + (*LIMIT_HEAP) 触发 PCRE2 C API/堆分配越界；NexusForce 不提供 pcre2_fuzzsupport、LIMIT_HEAP 或 pcre2_match_data 堆路径。",
+      "regression": {}
+    },
+    "276": {
+      "name": "Arm64 crash on JIT call to incorrect address",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 arm64 JIT 生成调用地址偏移错误；NexusForce 没有 JIT 代码生成器。",
+      "regression": {}
+    },
+    "279": {
+      "name": "Large Input (length : 1 Lakh) and pattern has 3999 capture groups, I think code is going into infinite loop or taking so long time",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_match 在 3999 捕获组、10 万输入上的性能问题；NexusForce 没有 pcre2_match/pcre2_match_data C API 及其 ovector/帧分配实现，该性能路径不存在。",
+      "regression": {}
+    },
+    "280": {
+      "name": "pcre2 incorrectly parses `[.][^.]*$`.",
+      "state": "NOT EXIST",
+      "reason": "问题根因在 ag 使用 PCRE 而非 PCRE2 的解析差异，维护者已确认不是 PCRE2 bug；NexusForce 对 [.] 按普通字符类解析，不存在该缺陷。",
+      "regression": {}
+    },
+    "283": {
+      "name": "For big regex JIT compiler is returning PCRE2_ERROR_NOMEMORY ",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 大模式返回 PCRE2_ERROR_NOMEMORY，询问如何提高 JIT 内存限制；NexusForce 没有 JIT 编译及 JIT 内存限制 API。",
+      "regression": {}
+    },
+    "284": {
+      "name": "testinput10 test failure with default newline other than LF",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 testinput10 在非 LF 默认 newline 下的测试失败；NexusForce 没有该 PCRE2 testdata 测试框架或 #newline_default 机制。",
+      "regression": {}
+    },
+    "293": {
+      "name": "pcre2_match argument start_offset has no effect",
+      "state": "NOT EXIST",
+      "reason": "start_offset 语义说明：PCRE2 的 start_offset 仅改变搜索起点，lookbehind 仍可访问该偏移前文本；用户误解。NexusForce 的 search(str, pos) 同样保留完整 subject 并以 pos 作为起点，实测返回偏移22的空匹配，符合 PCRE2 文档语义。",
+      "regression": {}
+    },
+    "294": {
+      "name": "Heap-buffer-overflow on pcre2_compile_8",
+      "state": "NOT EXIST",
+      "reason": "pcre2_compile_8 解析畸形输入触发堆越界；NexusForce 没有 pcre2_compile_8 C API 及其编译期缓冲布局。",
+      "regression": {}
+    },
+    "295": {
+      "name": "segsegv when filling dfa_workspace with random values",
+      "state": "NOT EXIST",
+      "reason": "随机填充 DFA workspace 时 PCRE2 pcre2_dfa_match 崩溃；NexusForce 没有 DFA 匹配/workspace API。",
+      "regression": {}
+    },
+    "296": {
+      "name": "PCRE2 doesn't build when acquired through conan",
+      "state": "NOT EXIST",
+      "reason": "Conan 构建 pcre2 时 pcre2grep 找不到 bzlib.h；NexusForce 不构建 PCRE2/pcre2grep，也不提供该 Conan 配方。",
+      "regression": {}
+    },
+    "298": {
+      "name": "Potential syntax incompatibility with other engines (ex: Javascript, GO, NET or POSIX) by flexible interpretation in curly brackets",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 从 Perl 接受 {,n} 为 {0,n} 带来的跨引擎语法差异，维护者结论是文档说明即可、非 PCRE2 bug；NexusForce 明确把 {,n} 当作 {0,n}（RegexQuantifierTest.EmptyLowerBoundIsZero），无待修复路径。",
+      "regression": {}
+    },
+    "302": {
+      "name": "heap-buffer-overflow in PHP preg_replace on Mac M1 in Linux",
+      "state": "NOT EXIST",
+      "reason": "PHP preg_replace 的 PCRE2 JIT ARM NEON 堆越界读；NexusForce 没有 JIT/NEON 代码生成器。",
+      "regression": {}
+    },
+    "303": {
+      "name": "Potential integer overflow issue in DFA matching ",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_dfa_match 的 more_workspace 内存分配整数溢出路径。NexusForce regex 只实现回溯 NFA/VM，不提供 DFA 匹配 API 或 workspace/更多工作区扩容逻辑，该路径不存在。",
+      "regression": {}
+    },
+    "318": {
+      "name": "pcre2_regexec is not thread-safe",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2posix 的 regex_t 内嵌 pcre2_match_data 导致 pcre2_regexec 不可跨线程共享。NexusForce 不提供 pcre2_regexec/regex_t POSIX API，也不复用共享 match_data；匹配状态在线程局部执行上下文中创建，该 API 路径不存在。",
+      "regression": {}
+    },
+    "323": {
+      "name": "JIT/non-JIT match difference with newlines when anchored, firstline",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 anchored/firstline 下对换行的差异。NexusForce 无 JIT，firstline/anchored 检查在回溯 VM 中只有单一路径，无 JIT 分支。",
+      "regression": {}
+    },
+    "324": {
+      "name": "JIT/non-JIT match difference with `*+` repeated groups",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 endanchored 下对 (A)*+ 的匹配差异。NexusForce 无 JIT，也不提供 PCRE2_ENDANCHORED 编译选项，该组合路径不存在。",
+      "regression": {}
+    },
+    "325": {
+      "name": "Inconsistent callout behaviour between JIT and not-JIT",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 auto_callout/no_start_optimize 下的 callout 行为差异。NexusForce 无 JIT、无 callout 机制、无这些 PCRE2 选项，路径不存在。",
+      "regression": {}
+    },
+    "326": {
+      "name": "JIT/non-JIT match difference with anchored regexes using (*SKIP)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 anchored 模式下使用 (*SKIP) 的差异。NexusForce 无 JIT/PCRE2_ANCHORED-only 选项组合；(*SKIP) 由 VM op::skip 单一实现，不存在 JIT 的 anchoring 分支。",
+      "regression": {}
+    },
+    "327": {
+      "name": "Installation error from source",
+      "state": "NOT EXIST",
+      "reason": "PCRE1 8.45 源码 ./configure 的安装错误。NexusForce 不构建/安装 PCRE1 或 PCRE2 源码包装，无该 configure/安装路径。",
+      "regression": {}
+    },
+    "329": {
+      "name": "Large lookahead/behind range repetitions use excessive stack during JIT compilation",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 编译器在处理大量 lookahead/lookbehind 量词时耗尽宿主栈。NexusForce 无 JIT 编译器，正则编译由自研 compiler 生成字节码，不存在 JIT 递归编译栈路径。",
+      "regression": {}
+    },
+    "331": {
+      "name": "Inconsistent (?0) behaviour in the presence of endanchored",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 (?0) 递归加 endanchored 下的结果差异。NexusForce 无 JIT 且不提供 PCRE2_ENDANCHORED 选项，递归调用由自有 VM 单一路径处理，无该 JIT 分支差异。",
+      "regression": {}
+    },
+    "332": {
+      "name": "vreverse broken with link-size != 2 (with JIT)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 --with-link-size!=2 配置下的 vreverse 失败。NexusForce 无 JIT，也无 PCRE2 link-size 编译配置/反向匹配表，路径不存在。",
+      "regression": {}
+    },
+    "334": {
+      "name": "Incorrect fix for (?0) with endanchored",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 (?0)+endanchored+ungreedy 下与解释器的递归结果差异。NexusForce 无 JIT/PCRE2_ENDANCHORED，无法进入该组合路径。",
+      "regression": {}
+    },
+    "335": {
+      "name": "Inconsistent matching with repeated backreferences and match_unset_backref",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 对重复空反向引用与 match_unset_backref 的处理差异。NexusForce 无 JIT，match_unset_backref 与反向引用由 VM op::backref 单一解释路径处理，不存在 JIT 单独的空引用重复实现。",
+      "regression": {}
+    },
+    "336": {
+      "name": "JIT match failure for empty capture group",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 对空捕获组（如 (1|)b*1）的匹配失败。NexusForce 无 JIT，捕获组/空匹配由 VM save/回溯单一路径处理，无该 JIT 路径。",
+      "regression": {}
+    },
+    "341": {
+      "name": "libtool is eating my \"-static\" flag",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 autotools/libtool 吞掉 -static 的构建问题。NexusForce 使用 CMake 构建自己的库，不经过 PCRE2 的 libtool/autotools 工具链。",
+      "regression": {}
+    },
+    "343": {
+      "name": "A\\z matches on A<invalid-UTF8>B with PCRE2_UTF|PCRE2_MATCH_INVALID_UTF and no-JIT",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_UTF|PCRE2_MATCH_INVALID_UTF 下 A\\z 对非法 UTF-8 错误匹配且 no-JIT 与 JIT 不同。NexusForce 没有 PCRE2_MATCH_INVALID_UTF 选项，UTF 解码遇到非法序列按不匹配回溯处理；该非法-UTF 宽容匹配状态机不存在。",
+      "regression": {}
+    },
+    "346": {
+      "name": "Inconsistency with negative lookbehinds with ?",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 对 (?<!a?) 负向可变后顾的差异。NexusForce 无 JIT；负向后顾由 lookbehind_check 单一解释路径处理（已有可空负后顾测试），无 JIT 分支。",
+      "regression": {}
+    },
+    "347": {
+      "name": "Inconsistency with ungreedy variable lookaheads",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 对 (?>.+?) 在 endanchored 下的差异。NexusForce 无 JIT 且无 PCRE2_ENDANCHORED 选项，原子组/惰性量词由单一 VM 实现。",
+      "regression": {}
+    },
+    "348": {
+      "name": "Inconsistency with non-atomic lookbehinds",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.43 非原子 lookbehind (?<*...) 的 JIT/non-JIT 差异。NexusForce 无 JIT，且解析器只实现普通 (?<= / (?<! 后顾语法，不支持 (?<* 非原子后顾，无法进入该路径。",
+      "regression": {}
+    },
+    "349": {
+      "name": "Inconsistency with ungreedy unset backrefs",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 对 \\1+?() 这类 ungreedy 未设置反向引用的差异。NexusForce 无 JIT，match_unset_backref/反向引用由单一 VM 回溯路径处理。",
+      "regression": {}
+    },
+    "350": {
+      "name": "Caseless UTF/UCP causes infinite loop in 32-bit mode",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 32 位 code-unit 模式下 caseless/UCP 对 [\\x{ffffffff}] 的无限循环。NexusForce 仅支持 UTF-8 字节模式，不提供 16/32 位 code-unit 编译或该码点折叠查表路径，且拒绝超过 0x10FFFF 的码点。",
+      "regression": {}
+    },
+    "351": {
+      "name": "Inconsistency with * or ? followed by \\x{ffffffff} when caseless,ucp",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 -32 JIT 对 k*\\x{ffffffff} 等 caseless/UCP 模式的差异。NexusForce 无 32 位 code-unit 模式、无 JIT，且解析器拒绝 >0x10FFFF 的码点，路径不存在。",
+      "regression": {}
+    },
+    "352": {
+      "name": "Inconsistency with COMMIT in positive lookaheads",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在正向断言的 (*COMMIT) 上的差异。NexusForce 无 JIT，且控制动词只实现 ACCEPT/FAIL/F/PRUNE/SKIP，未实现 (*COMMIT)，无法进入该路径。",
+      "regression": {}
+    },
+    "353": {
+      "name": "Inconsistency with ACCEPT",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 ACCEPT 配合 endanchored/auto_callout 时的差异。NexusForce 无 JIT，且不提供 PCRE2_ENDANCHORED/auto_callout 选项；ACCEPT 由自有 VM 单一路径执行。",
+      "regression": {}
+    },
+    "354": {
+      "name": "Escaped characters in subsitution replacement not working",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_substitute() 的 PCRE2_SUBSTITUTE_EXTENDED 替换中反斜杠转义不生效。NexusForce 替换 API（match_result::format/replace_all）只解析 $ 替换（$$/$&/$n/${n}），不实现 pcre2_substitute 扩展反斜杠转义，路径不存在。",
+      "regression": {}
+    },
+    "355": {
+      "name": "Incorrect backtracking over lookahead with captures which are later backreferenced",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 正向 lookahead 为原子断言，不会为后续反向引用回溯进入；维护者确认该行为符合预期（非原子应使用非原子 lookahead）。NexusForce 的 lookahead 通过 run() 嵌套执行并在成功后丢弃内部回溯帧，实测该模式同样不匹配，无错误回溯路径。",
+      "regression": {}
+    },
+    "357": {
+      "name": "Edge case of (*ACCEPT) + endanchored fix",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 (*ACCEPT)*a 加 endanchored 下的差异。NexusForce 无 JIT/PCRE2_ENDANCHORED，ACCEPT 与量词由单一 VM 处理。",
+      "regression": {}
+    },
+    "358": {
+      "name": "Inconsistency with variable lookbehinds including `\\z`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在可变后顾包含 \\z 时的差异。NexusForce 无 JIT，后顾由 lookbehind_check 单一路径处理，不存在 JIT 的 auto_callout/断言帧差异。",
+      "regression": {}
+    },
+    "359": {
+      "name": "Edge case with (*THEN) + endanchored",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 在 (*THEN)+endanchored 下的差异。NexusForce 无 JIT/PCRE2_ENDANCHORED，且未实现 (*THEN) 控制动词，路径不存在。",
+      "regression": {}
+    },
+    "360": {
+      "name": "Inconsistent behaviour of character classes + ucp in 16- and 32-bit mode",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 16/32 位模式 + JIT 对字符类与 UCP 的匹配差异。NexusForce 仅支持 UTF-8 模式，无 16/32 位 code-unit 模式和 JIT；字符类由 char_class::contains 单一实现。",
+      "regression": {}
+    },
+    "361": {
+      "name": "The `\\X` matcher doesn't catch all symbols",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 维护者说明 \\X 按 Unicode 扩展字素簇规则把 ☢☎❄ 视为一个簇并非 PCRE2 缺陷；NexusForce 的 cluster_length 采用自己的扩展规则（非 extend/ZWJ 边界拆分），实测该串得到 3 个簇，不存在 PCRE2 的扩展字素簇表/emoji 规则路径。",
+      "regression": {}
+    },
+    "362": {
+      "name": "Regression issue introduced by ce5b604",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 ce5b604 回归导致 |a(?0)b 在 endanchored 下解释器与 JIT 结果不同。NexusForce 无 JIT/PCRE2_ENDANCHORED；(?0) 递归由自有 VM 单一路径执行。",
+      "regression": {}
+    },
+    "363": {
+      "name": "`pcre2grep -M` with anchored pattern matches not on the whole input - or only once",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2grep -M 在锚定多行模式下的匹配输出问题。NexusForce 不提供 pcre2grep 工具或 -M 多行跨行匹配器，路径不存在。",
+      "regression": {}
+    },
+    "367": {
+      "name": "Another recursion inconsistency corner case",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与解释器在递归 (?0) 配合 endanchored 时出现嵌套递归错误差异。NexusForce 无 JIT/PCRE2_ENDANCHORED，递归/回溯循环由自有 VM 处理，不存在 PCRE2 的 error -52 JIT 递归路径。",
+      "regression": {}
+    },
+    "368": {
+      "name": "Malformed pcre2demo(3) man page destroys apropos readability",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2demo(3) man page 的 NAME 段格式错误。NexusForce 不生成/安装 pcre2demo 手册页，路径不存在。",
+      "regression": {}
+    },
+    "369": {
+      "name": "Install fails with `INSTALL_MSVC_PDB=ON` and `-G \"Visual Studio XXX\"`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 CMake 的 INSTALL_MSVC_PDB 与 Visual Studio 生成器安装查找目录错误。NexusForce 不使用 PCRE2 的 CMake/PDB 安装规则。",
+      "regression": {}
+    },
+    "371": {
+      "name": "On Linux, pages are marked as simultaneously writable and executable",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 sljit JIT 在 Linux 上把代码页映射为 RWX。NexusForce 无 JIT/sljit，也不分配可执行 JIT 页。",
+      "regression": {}
+    },
+    "375": {
+      "name": "ld.lld: error: undefined symbol: _pcre2_default_tables_8",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 32 位 ARM 构建时 ld.lld 报缺少 _pcre2_default_tables_8 符号。NexusForce 不构建 PCRE2 库，也无该内部符号/链接布局。",
+      "regression": {}
+    },
+    "376": {
+      "name": "Allocation of a negative number of bytes",
+      "state": "NOT EXIST",
+      "reason": "Exim 使用 pcre2 时向注册的 allocator 请求负数字节；PCRE2 的自定义分配器/内存回调路径存在缺陷。NexusForce 不提供 PCRE2 分配器回调 API，使用自有 allocator，路径不存在。",
+      "regression": {}
+    },
+    "378": {
+      "name": "PCRE2_DISABLE_RECURSELOOP_CHECK missing in pcre2.h.generic",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_DISABLE_RECURSELOOP_CHECK 在 pcre2.h.generic 头文件中缺失。NexusForce 不生成/维护 pcre2.h.generic 或该构建宏。",
+      "regression": {}
+    },
+    "384": {
+      "name": "Loss of data warnings on Visual Studio",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.43 在 MSVC /W3 下 pcre2_compile.c 等源文件出现精度警告。NexusForce 不包含 PCRE2 的 C 源文件/该警告路径。",
+      "regression": {}
+    },
+    "385": {
+      "name": "Website problem: http to https redirections do not configurated",
+      "state": "NOT EXIST",
+      "reason": "pcre.org 网站 http 到 https 重定向未配置。NexusForce 项目不托管 pcre.org 网站。",
+      "regression": {}
+    },
+    "386": {
+      "name": "Several old links on pcre.org website",
+      "state": "NOT EXIST",
+      "reason": "pcre.org 网站存在多个旧 GitHub 链接。NexusForce 项目不托管 pcre.org 网站。",
+      "regression": {}
+    },
+    "387": {
+      "name": "Old files on pcre.org",
+      "state": "NOT EXIST",
+      "reason": "pcre.org 网站存在旧 news.txt/changelog.txt 文件未更新。NexusForce 项目不托管 pcre.org 网站。",
+      "regression": {}
+    },
+    "390": {
+      "name": "MSVC warnings with 10.43",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.43 在 MSVC 2022 x64 下 pcre2_compile.c 出现 C4267 等警告。NexusForce 不包含 PCRE2 的 C 源文件与对应编译配置。",
+      "regression": {}
+    },
+    "392": {
+      "name": "SunOS-5.11-SPARC - \"src/pcre2.h\", line 949: warning: no explicit type given",
+      "state": "NOT EXIST",
+      "reason": "SunOS-5.11-SPARC 下 PCRE2 的 pcre2.h 出现缺少显式类型的警告。NexusForce 不包含 PCRE2 的头文件生成/平台构建配置。",
+      "regression": {}
+    },
+    "399": {
+      "name": "pcre2 makes software crash when GDS mitigation is forced for older CPUs",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在强制 GDS 缓解（禁用 AVX）的旧 CPU 上崩溃。NexusForce 无 JIT/SIMD 正则执行路径，路径不存在。",
+      "regression": {}
+    },
+    "400": {
+      "name": "Invalid size 0 may lead to undefined behavior / infinite loop ",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 C API pcre2_substring_nametable_scan 在 size=0 时未定义行为/死循环。NexusForce 不提供 pcre2_substring_* C API 或名字表扫描函数，路径不存在。",
+      "regression": {}
+    },
+    "401": {
+      "name": "Atomic group must not increase stack depth",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 中原子组增加 JIT 递归栈深度导致栈溢出。NexusForce 无 JIT 栈/递归深度实现，原子组由自有 VM 的 run()/帧栈处理。",
+      "regression": {}
+    },
+    "402": {
+      "name": "Probable thread-safety issue in pcre2 10.43+",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 sljit JIT 分配器在 10.43+ 的锁/next_header 竞争。NexusForce 无 sljit/JIT 分配器，路径不存在。",
+      "regression": {}
+    },
+    "404": {
+      "name": "No load/store-on-condition 2 facility",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 s390x 后端 JIT 缺少 load/store-on-condition 2 设施并 abort。NexusForce 无 JIT、无 s390 后端，路径不存在。",
+      "regression": {}
+    },
+    "409": {
+      "name": "Support W3C xpath spec. weird newline behavior regarding to DOTALL and MULTILINE",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 本身没有为 DOTALL 与 MULTILINE 分别采用两套换行集合的 W3C XPath 模式；维护者建议通过模式内换行配置/字符类改写实现。NexusForce 提供 dotall/multiline 但不提供 PCRE2 newline 选择或 W3C XPath 专用模式，该 W3C 语义路径不存在。",
+      "regression": {}
+    },
+    "410": {
+      "name": "Grapheme cluser (`\\X`) selector capturing multiple character",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.43 的 \\X 在 emoji ZWJ 序列边界上的 GB11 规则实现缺陷（10.44 修复）。NexusForce cluster_length 使用自有扩展规则，实测两个旗帜 ZWJ 序列得到两个独立簇（长度 14/13），不存在 PCRE2 的 \\X 表/GB11 实现路径。",
+      "regression": {}
+    },
+    "412": {
+      "name": "Might be a problem found during the metamorphosis test",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与非 JIT 对该二进制模式的连续匹配次数不同；维护者确认是 JIT 与解释器 match limit 计数差异，非 bug。NexusForce 无 JIT，find_all 使用自有循环与步数限制，路径不存在。",
+      "regression": {}
+    },
+    "415": {
+      "name": "Test suite fails when targeting i686",
+      "state": "NOT EXIST",
+      "reason": "MinGW32/i686 下 PCRE2 测试套件对内部偏移/编译块大小的硬编码不匹配。NexusForce 不运行 PCRE2 RunTest 测试套件，也不支持 MinGW 目标。",
+      "regression": {}
+    },
+    "422": {
+      "name": "Quantifier `a{,7}` not supported",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexQuantifierTest.EmptyLowerBoundIsZero",
+          "RegexQuantifierTest.BareCommaBraceStaysLiteral"
+        ]
+      }
+    },
+    "423": {
+      "name": "Coverity defect: Illegal address computation",
+      "state": "NOT EXIST",
+      "reason": "Coverity 对 PCRE2 10.43 pcre2_compile_8 报告的非法地址计算/CWE-119。NexusForce 正则使用自研 parser/compiler，不包含 pcre2_compile 的该地址计算路径。",
+      "regression": {}
+    },
+    "425": {
+      "name": "PCRE2 10.44 Test 8 (Internal offsets and code size) fails on 32-bit platform",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.44 Test 8 在 32 位平台上因 pcre2_real_code 指针大小导致 expected 内部偏移不匹配。NexusForce 不运行 PCRE2 Test 8，也无该内部结构布局测试。",
+      "regression": {}
+    },
+    "432": {
+      "name": "Case-insensitive \\p{} issue",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexUnicodeTest.CaselessUnicodePropertyCategories"
+        ]
+      }
+    },
+    "434": {
+      "name": "PCRE2 deviates from unicode special case",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_substitute() 的 \\L/\\U 大小写强制转换未实现 Unicode SpecialCasing（如 Greek final sigma）。NexusForce 的替换 API 只支持 $ 转义，不提供 pcre2_substitute 或 \\L/\\U 大小写强制转换，路径不存在。",
+      "regression": {}
+    },
+    "435": {
+      "name": "libpcre2-8-0 10.44 SIGSEGV segfault crash with PHP 8.1.29",
+      "state": "NOT EXIST",
+      "reason": "PHP 8.1 与 PCRE2 10.44 的崩溃栈指向 pcre2_jit_match_8；NexusForce 无 PCRE2 JIT 后端与 PHP 集成，该崩溃路径不存在。",
+      "regression": {}
+    },
+    "436": {
+      "name": "Earlier configure options still available and up-to-date? --enable-utf and --enable-unicode-properties",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 --enable-utf / --enable-unicode-properties configure 开关；NexusForce 的构建系统不提供 PCRE2 的 autotools 选项，且 UTF/UCP 是 regex_option 运行时选项。",
+      "regression": {}
+    },
+    "437": {
+      "name": "`pcre2_jit_compile` returns `PCRE2_ERROR_NOMEMORY` on patterns compiled with `PCRE2_AUTO_CALLOUT`",
+      "state": "NOT EXIST",
+      "reason": "pcre2_jit_compile 在 PCRE2_AUTO_CALLOUT 模式下的 JIT 内存错误；NexusForce 无 JIT 与 callout/AUTO_CALLOUT 机制。",
+      "regression": {}
+    },
+    "438": {
+      "name": "pound reverse proxy compiled with pcre2 segfaults",
+      "state": "NOT EXIST",
+      "reason": "pcre2posix 的线程安全/崩溃问题；NexusForce 不提供 pcre2posix API，regex 使用自有 thread_local program cache，没有 pcre2posix 的全局状态路径。",
+      "regression": {}
+    },
+    "439": {
+      "name": "Error message \"Could NOT find PCRE2: missing: 8BIT\" in response to find_package(..)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 CMake find_package(PCRE2 CONFIG COMPONENTS 8BIT) 导出配置问题；NexusForce 没有 PCRE2 的 CMake package/config 组件发现接口。",
+      "regression": {}
+    },
+    "440": {
+      "name": "Segmentation Fault of `pcre2test`",
+      "state": "NOT EXIST",
+      "reason": "pcre2test 的 DFA 模式崩溃（pcre2_dfa_match）；NexusForce 没有 pcre2test 工具或 DFA 匹配器。",
+      "regression": {}
+    },
+    "453": {
+      "name": "Assert and *THEN",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexGroupTest.ThenControlVerb"
+        ]
+      }
+    },
+    "456": {
+      "name": "Some bug",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexRecursionTest.RecursiveQuantifierLoop"
+        ]
+      }
+    },
+    "469": {
+      "name": "The xclass caseless repetition problem",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 META/xclass 编译期缓冲与 caseless 范围生成问题；NexusForce 的 char_class 直接保存 code_range 并在 contains() 中进行运行时大小写折叠，不存在 META 缓冲/重复 xclass 生成路径。",
+      "regression": {}
+    },
+    "484": {
+      "name": "Make PCRE2_ASSERT work",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_ASSERT 的 __builtin_unreachable 调试宏行为；NexusForce 不使用 PCRE2 的 assert/debug 构建宏，该内部调试路径不存在。",
+      "regression": {}
+    },
+    "497": {
+      "name": "Pattern /[^\\D\\P{Nd}]/utf matches to \\x{1d7cf}",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的字符类 xclass 编译/取补集缺陷；NexusForce 采用 code_range 排序合并 + complement，实测 `[^\\D\\P{Nd}]` 在 UTF 模式下对 U+1D7CF (F0 9D 9F 8F) 不匹配，行为与 issue 期望一致，无对应错误路径。",
+      "regression": {}
+    },
+    "509": {
+      "name": "Empty class 0 repetition",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 把空类重复编译为重复的 OP_FAIL 指令导致 `[]*x` 不匹配；NexusForce 的空类编译为普通 char_class（空 ranges），重复由 loop/backtrack 处理，实测 `[]*x` 对 \"x\" 匹配；现有 RegexClassTest.EmptyClassRepeatsWhenAllowed 也验证 `[]*` 可零次匹配，不存在 OP_FAIL 重复路径。",
+      "regression": {}
+    },
+    "526": {
+      "name": "Bug in char class handling, in caseless mode, with UCP (caused by PR 474)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 xclass 在 caseless+UCP 模式下范围计算缺陷；NexusForce 的 char_class::contains 在 caseless 时对 code_point 做运行时 to_lower/to_upper 折叠，实测 `[a\\x{c1}]` 在 caseless|ucp（UTF 和非 UTF 输入）下可匹配 U+00E1/U+00C1，行为正确，无该范围生成路径。",
+      "regression": {}
+    },
+    "538": {
+      "name": "Perl compat issue: correct scan-ahead for trailing hyphen",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 字符类解析在判断尾部连字符时的扫描前瞻缺陷，会拒绝 `[\\d-\\Q\\E]` 与扩展模式下的 `[\\d-   ]`；NexusForce 字符类解析没有该 PCRE2 前瞻实现，实测两个模式都可接受并匹配连字符，不存在该拒绝路径。",
+      "regression": {}
+    },
+    "545": {
+      "name": "Error offset should be advanced by one character for \"[\\d-z]\" invalid range error",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 对 `[\\d-z]` 报非法范围错误且 erroroff 应后移一字符；NexusForce 解析该模式时把 \\d 作为类转义后继续处理 连字符/z（实测可匹配连字符），不产生 PCRE2 的错误码/偏移路径，因此该 erroroffset 修正无对应路径。",
+      "regression": {}
+    },
+    "549": {
+      "name": "Fix compiler erroroffsets to point consistently to the failing character",
+      "state": "NOT EXIST",
+      "reason": "issue 针对 PCRE2_ERROR_BAD_SUBPATTERN_REFERENCE / DEFINE_TOO_MANY_BRANCHES / BACKSLASH_K_IN_LOOKAROUND 的 erroroffset 一致性；NexusForce parser 使用自有 compile_failure code/offset 约定（regex_exception 文本），不提供 PCRE2 错误码及这些 erroroffset 路径。",
+      "regression": {}
+    },
+    "551": {
+      "name": "RunGrepTest.bat very out-of-date",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 RunGrepTest.bat Windows 测试脚本；NexusForce 没有 RunGrepTest.bat/pcre2grep 的 Windows 批处理测试套件。",
+      "regression": {}
+    },
+    "558": {
+      "name": "scan_prefix has no effective recursion limit",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 scan_prefix 递归前缀扫描没有递归上限；NexusForce 编译器没有 scan_prefix 这一递归分析路径，不存在该栈溢出入口。",
+      "regression": {}
+    },
+    "561": {
+      "name": "Several heap-BoF crashes from pcre2_compile related to parsed_pattern",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_compile 的 parsed_pattern 缓冲区越界（源码行号指向 PCRE2 内部结构）；NexusForce 使用独立 parser::nodes/classes 与 bump_arena，不经过 parsed_pattern，也没有 pcre2_compile C API。",
+      "regression": {}
+    },
+    "565": {
+      "name": "10.44 test failures on armel",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.44 在 armel 上的 JIT/测试失败；NexusForce 无 JIT，也不使用 PCRE2 的 RunTest/pcre2_jit_test 测试框架。",
+      "regression": {}
+    },
+    "574": {
+      "name": "#432 is highly incompatible => add additional flag",
+      "state": "NOT EXIST",
+      "reason": "为 PCRE2 #432 增加恢复旧行为的编译标志；NexusForce 没有 PCRE2 的编译开关与 #432 语义变更历史。",
+      "regression": {}
+    },
+    "576": {
+      "name": "Two minor correctness bugs found by Clang Analyzer",
+      "state": "NOT EXIST",
+      "reason": "Clang Analyzer 报告的 pcre2grep::end_of_line 越界读与 pcre2posix::pcre2_regerror 空指针；NexusForce 没有 pcre2grep/pcre2posix 组件。",
+      "regression": {}
+    },
+    "577": {
+      "name": "pcre2grep(1): Bug when context lines are consecutive",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep 在相邻上下文行时错误输出分隔符；NexusForce 没有 pcre2grep 命令行实现。",
+      "regression": {}
+    },
+    "604": {
+      "name": "fatal error: ../deps/sljit/sljit_src/sljitLir.c: No such file or directory",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 源包中 sljit 依赖文件 ../deps/sljit/sljit_src/sljitLir.c 缺失导致编译失败；NexusForce 不包含 sljit。",
+      "regression": {}
+    },
+    "648": {
+      "name": "EXC_BAD_ACCESS when calling pcre2_substitute without a matched_data.",
+      "state": "NOT EXIST",
+      "reason": "pcre2_substitute 传入 nullptr match_data 导致 EXC_BAD_ACCESS；NexusForce 没有 pcre2_substitute C API 或 match_data 参数契约。",
+      "regression": {}
+    },
+    "653": {
+      "name": "Brittle tool versions: autoconf and groff",
+      "state": "NOT EXIST",
+      "reason": "autoconf/groff 版本导致 src/config.h.generic 与 doc/pcre2.txt 生成差异；NexusForce 不使用这些 PCRE2 工具链/生成文件。",
+      "regression": {}
+    },
+    "654": {
+      "name": "Valgrind errors on amd64",
+      "state": "NOT EXIST",
+      "reason": "Qt/PCRE2 JIT 在 Valgrind 下的未初始化参数报告（sljit 参数结构）；NexusForce 无 JIT/sljit 栈与 JIT match 入口。",
+      "regression": {}
+    },
+    "666": {
+      "name": "Reclaim pcre.org and point it to → pcre2project.github.io",
+      "state": "NOT EXIST",
+      "reason": "回收 pcre.org 域名并改为 pcre2project.github.io；属于 PCRE2 网站/域名运维，NexusForce 没有 pcre.org 对应站点。",
+      "regression": {}
+    },
+    "686": {
+      "name": "Missing licence for SLJIT in the release tarball?",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 发布 tarball 缺少 SLJIT 许可证文件；NexusForce 不打包 sljit。",
+      "regression": {}
+    },
+    "687": {
+      "name": "source tar.gz compile fails because of sljit",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 source tar.gz 启用 JIT 时因 sljit 文件缺失编译失败；NexusForce 不包含 sljit/JIT。",
+      "regression": {}
+    },
+    "691": {
+      "name": "CMake build doesn't set -fvisibility=hidden while Autotools does",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 CMake 构建未设置 -fvisibility=hidden 而 Autotools 设置；NexusForce 没有 PCRE2 的 CMake/Autotools visibility 构建选项。",
+      "regression": {}
+    },
+    "702": {
+      "name": "Typo in documentation",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 文档网站 pcre2api.html 的拼写错误 \"unachored\"；NexusForce 不维护该 PCRE2 文档站点。",
+      "regression": {}
+    },
+    "706": {
+      "name": "Typo in pcre2api.html on the web site",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 网站 pcre2api.html 的拼写错误 \"altertive\"；NexusForce 不维护该文档页面。",
+      "regression": {}
+    },
+    "725": {
+      "name": "heap-buffer-overflow src/pcre2_printint.c:485 in print_map_8",
+      "state": "NOT EXIST",
+      "reason": "pcre2test -d 打印 Unicode 字符类时 pcre2_printint.c 的堆缓冲区溢出；NexusForce 没有 pcre2test/pcre2_printint 调试反汇编器。",
+      "regression": {}
+    },
+    "726": {
+      "name": "SEGV src/pcre2_printint.c:391 in print_char_list_8",
+      "state": "NOT EXIST",
+      "reason": "pcre2test 打印字符列表时 pcre2_printint.c 的 SEGV；NexusForce 没有 pcre2_printint 路径。",
+      "regression": {}
+    },
+    "727": {
+      "name": "global-buffer-overflow src/pcre2_printint.c:1123 in pcre2_printint_8",
+      "state": "NOT EXIST",
+      "reason": "pcre2test 打印时 pcre2_printint.c 的全局缓冲区溢出；NexusForce 没有 pcre2_printint 路径。",
+      "regression": {}
+    },
+    "728": {
+      "name": "FPE src/pcre2test.c:7477 in process_data",
+      "state": "NOT EXIST",
+      "reason": "pcre2test 处理数据时 process_data 的 FPE；NexusForce 没有 pcre2test 输入处理器。",
+      "regression": {}
+    },
+    "736": {
+      "name": "`\\K` in lookbehind/lookahead should be always invalid",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexLookaroundTest.KeepRejectedInLookbehind",
+          "RegexLookaroundTest.KeepRejectedInLookahead"
+        ]
+      }
+    },
+    "741": {
+      "name": "pcre2_grep_test_bat fails on Windows due to lack of \"head\" command",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 RunGrepTest.bat/pcre2grep 测试脚本在 Windows 依赖 head 命令；NexusForce 没有 pcre2grep 工具及该批处理测试。",
+      "regression": {}
+    },
+    "752": {
+      "name": "`PCRE2_STATIC_RUNTIME` no longer works",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_STATIC_RUNTIME 是 PCRE2 CMake 的 MSVC 运行时选项；NexusForce 无该构建选项。",
+      "regression": {}
+    },
+    "759": {
+      "name": "Typo in documentation",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 文档网站 pcre2api.html 的措辞拼写错误 (that/than)；NexusForce 不维护该文档。",
+      "regression": {}
+    },
+    "762": {
+      "name": "Segfault on ppc64 w/ JIT & SEAlloc",
+      "state": "NOT EXIST",
+      "reason": "ppc64 上 PCRE2 JIT 与 SELinux allocator 的段错误；NexusForce 无 JIT/sljit 与对应架构可执行分配器。",
+      "regression": {}
+    },
+    "764": {
+      "name": "EBCDIC build fails a lot of tests",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 EBCDIC 构建与测试；NexusForce 无 EBCDIC 构建目标，字符语义按 ASCII/UTF-8 实现。",
+      "regression": {}
+    },
+    "770": {
+      "name": "PCRE2 10.45 build test fails on Cygwin",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 在 Cygwin 下的 pcre2_grep_test 批处理测试失败；NexusForce 不提供该测试框架。",
+      "regression": {}
+    },
+    "800": {
+      "name": "pcre2_callout_enumerate fails for patterns with Unicode character classes",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 未实现 PCRE2 callout 机制及 pcre2_callout_enumerate API，也不暴露 PCRE2 的 classlists/编译代码布局，故不存在该枚举缺陷。",
+      "regression": {}
+    },
+    "824": {
+      "name": "CMake dependencies _FOUND tests are wrong. CMake variables are case sensitive",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 CMake 中 find_package 变量大小写 _FOUND 错误；NexusForce 没有 PCRE2 的 CMake 依赖检测 CMakeLists。",
+      "regression": {}
+    },
+    "828": {
+      "name": "Docs are not synced",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 网站 pcre2api.html 未同步 `$+` 替换占位符文档；NexusForce 不维护该网站，且没有 PCRE2 的替换占位符 API。",
+      "regression": {}
+    },
+    "831": {
+      "name": "Passing `-march=rv64gcb_zicond` parameter to compiler with JIT  enabled causes tests to fail on RISC-V",
+      "state": "NOT EXIST",
+      "reason": "RISC-V 上 -march=rv64gcb_zicond 与 PCRE2 JIT 一起使用导致测试失败；NexusForce 无 JIT，也不使用 PCRE2 的 pcre2_jit_test 测试套件。",
+      "regression": {}
+    },
+    "833": {
+      "name": "Match failure with character class containing multiple Unicode codepoints",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 在范围列表编译时漏掉 \\x{100}（PCRE2 10.45-10.48 的 classlists 编译缺陷）；NexusForce 的 char_class 使用排序合并的 code_range 与 ASCII 位图，实测该 7 码点字符类在 UTF+UCP 下可正确匹配 U+0100，没有该编译路径。",
+      "regression": {}
+    },
+    "842": {
+      "name": "Compile nginx use --with-pcre=objs/lib/pcre2 error",
+      "state": "NOT EXIST",
+      "reason": "nginx 链接 PCRE2 静态库时缺少 pcre2_compile_* 符号；NexusForce 不提供 PCRE2 C 库/符号表，也没有 nginx 的 --with-pcre 集成路径。",
+      "regression": {}
+    },
+    "845": {
+      "name": "license.txt on web site is 403 forbidden",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 网站 licence.txt 返回 403；NexusForce 不维护 pcre.org 站点。",
+      "regression": {}
+    },
+    "846": {
+      "name": "Can't use PARTIAL_HARD matches with SUBSITUTE_MATCHED",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_PARTIAL_HARD 与 PCRE2_SUBSTITUTE_MATCHED 的 pcre2_substitute 选项校验冲突；NexusForce 无 pcre2_substitute、部分匹配和 SUBSTITUTE_MATCHED 选项。",
+      "regression": {}
+    },
+    "850": {
+      "name": "Possessive repetitions of backreferences consume backtracking stack",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 把 `\\1++` 转成原子块、使用 JIT 栈导致栈耗尽；NexusForce 没有 JIT 栈，VM 使用显式 vector frames，实测 `(.)\\1++` 在 64 个 a 上正常匹配，不存在该 JIT/栈路径。",
+      "regression": {}
+    },
+    "851": {
+      "name": "Adding positive lookahead prevents some optimizations",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 fixed-substring 优化被正向先行断言屏蔽；NexusForce 的 collect_required() 会递归进入 look_kind==1/3 的断言收集 required 字节，由 required_lut 单遍预筛，不依赖 PCRE2 的 scan_prefix/study 优化层，无该被 lookahead 屏蔽的优化路径。",
+      "regression": {}
+    },
+    "854": {
+      "name": "Consecutive escape sequences inside conditional substitutions are mishandled",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 替换接口（match_result::format/replace_all）只解析 $ 转义（$$、$&、$`、$'、$n、${n}），未实现 PCRE2_SUBSTITUTE_EXTENDED 的 ${name:+...} 条件替换和反斜杠转义解析，不存在连续转义的解析路径。",
+      "regression": {}
+    },
+    "864": {
+      "name": "Strange behavior with lookarounds at the begin or end of a regexp",
+      "state": "NOT EXIST",
+      "reason": "issue 是提问而非缺陷：lookaround 本身不消费字符；NexusForce 的 lookaround 同样非消费，实测 `(?<=\\d\\d).+` 在 \"42 ist the answer.\" 上返回 offset=2 的 \" ist the answer.\"，与 PCRE2 一致，不存在该行为错误。",
+      "regression": {}
+    },
+    "866": {
+      "name": "REGRESSION: AUR package fails to build",
+      "state": "NOT EXIST",
+      "reason": "Arch 的 mingw-w64-pcre2 打包因 PCRE2 仓库 GPG 公钥缺失失败；NexusForce 没有该 AUR 打包流程。",
+      "regression": {}
+    },
+    "874": {
+      "name": "JIT matching failure with large patterns",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 的 scan_prefix 重构导致大模式漏匹配；NexusForce 没有 JIT 后端。",
+      "regression": {}
+    },
+    "877": {
+      "name": "PCRE2 v10.47 fails to parse substiution string if `\\E` is included near `}` in a conditional statement",
+      "state": "NOT EXIST",
+      "reason": "pcre2_substitute 在条件替换文本以 \\E 结尾时解析失败；NexusForce 的替换实现仅支持 $ 占位符，未实现 PCRE2_SUBSTITUTE_EXTENDED 的 ${...} 条件替换语法。",
+      "regression": {}
+    },
+    "878": {
+      "name": "10.47 fatal symbol referencing errors on Solaris 11.4",
+      "state": "NOT EXIST",
+      "reason": "Solaris 11.4 上 PCRE2 10.47 的 _lib_version 符号引用错误；NexusForce 不使用 PCRE2 的 autotools/libtool 构建链。",
+      "regression": {}
+    },
+    "905": {
+      "name": "OOB read in pcre2_compile with PCRE2_NO_UTF_CHECK on truncated UTF-8 pattern",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 在 PCRE2_UTF|PCRE2_NO_UTF_CHECK 下对截断 UTF-8 模式的越界读；NexusForce 不暴露 PCRE2_NO_UTF_CHECK 选项，UTF 模式由 parser/decode_literal 校验模式序列，无该未校验 C API 路径。",
+      "regression": {}
+    },
+    "906": {
+      "name": "`pcre2_compile()` erroroffset seems off by 1 in all cases",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.47 的 pcre2_compile() erroroffset 相对 10.44 偏移 +1 的回归；NexusForce 有自己的 parser 错误偏移（实测 abc)def 报 offset 3、*a 报 offset 0，与 issue 所述 10.44 行为一致），不提供 PCRE2 erroroffset API 或 10.47 回归路径。",
+      "regression": {}
+    },
+    "911": {
+      "name": "JIT bug: Mismatch behavior with variable-length lookbehind containing capture group and backreference",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与解释器在变长后顾捕获组/反向引用上的差异（16 位示例）；NexusForce 无 JIT，且不提供 16/32 位 PCRE2 代码单元 API，不能进入该 JIT 差异。",
+      "regression": {}
+    },
+    "913": {
+      "name": "Inconsistent spelling (“Perl Compatible Regular Expressions” vs hyphenated “Perl-compatible regular expressions”)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 官网与手册中的 Perl Compatible/Perl-compatible 拼写不一致；NexusForce 没有 PCRE2 官网/手册，也无该英文命名规范路径。",
+      "regression": {}
+    },
+    "914": {
+      "name": "[RESOLVED] README: Outdated “information about PCRE2” link to Regular-Expressions.info in API Overview",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 README 指向 Regular-Expressions.info PCRE1 页面的过期链接；NexusForce 不维护 PCRE2 README，也没有对应文档链接。",
+      "regression": {}
+    },
+    "918": {
+      "name": "Heap-buffer-overflow WRITE in pcre2_compile_32 (OSS-Fuzz #488713937)",
+      "state": "NOT EXIST",
+      "reason": "pcre2_compile_32 的 OSS-Fuzz 堆写溢出；NexusForce 不提供 32 位 PCRE2 编译 API 或 pcre2_fuzzsupport 路径，且字符串引擎为 8-bit char。",
+      "regression": {}
+    },
+    "920": {
+      "name": "pcre2_jit_match() does not release a PCRE2_COPY_MATCHED_SUBJECT copy on reuse, causing a leak and an invalid free",
+      "state": "NOT EXIST",
+      "reason": "pcre2_jit_match 复用 match_data 时未释放 PCRE2_COPY_MATCHED_SUBJECT 副本；NexusForce 无 JIT match 入口、match_data 对象和 COPY_MATCHED_SUBJECT 选项。",
+      "regression": {}
+    },
+    "924": {
+      "name": "ThreadSanitizer data race in get_page_alignment (sljitUtils.c) during concurrent pcre2_jit_stack_create",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT/sljit 的全局 page_align 惰性初始化数据竞争；NexusForce 没有 JIT/sljit，编译缓存为 thread_local，不存在该共享状态。",
+      "regression": {}
+    },
+    "925": {
+      "name": "Unexpected multiple matches of (*ACCEPT) within a + quantified group",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexBackreferenceTest.SignedRelativeReferences"
+        ]
+      }
+    },
+    "930": {
+      "name": "performance regression for Unicode properties",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 10.45 起 Unicode 属性编译时在 _pcre2_update_classbits_8 上的性能回退；NexusForce 的 char_class 采用 code_range 增删与 normalize() 排序合并，没有 PCRE2 classbits 更新路径。",
+      "regression": {}
+    },
+    "944": {
+      "name": "JIT matching issue with lookbehinds and invalid UTF matching",
+      "state": "NOT EXIST",
+      "reason": "问题依赖 JIT、PCRE2_MATCH_INVALID_UTF 与 (*scs:...) callout；NexusForce 无 JIT、无 MATCH_INVALID_UTF 选项、无 callout，该解释器/JIT 差异路径不存在。",
+      "regression": {}
+    },
+    "952": {
+      "name": "README: “see further:”",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 README 文档措辞问题（“see further:”）；NexusForce 没有 PCRE2 README 及对应文档路径。",
+      "regression": {}
+    },
+    "959": {
+      "name": "alt_extended_class + lookbehind: wrong error 125 and internal error 170 crash",
+      "state": "NOT EXIST",
+      "reason": "依赖 PCRE2_ALT_EXTENDED_CLASS/UTS#18 扩展字符类（--、||、嵌套类）与 PCRE2 check_lookbehinds 路径；NexusForce regex_option 未提供 alt_extended_class，也不支持扩展类语法。",
+      "regression": {}
+    },
+    "960": {
+      "name": "In UTF mode, Nested lookbehind with an optional quantifier: unexpected no match",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexLookaroundTest.NestedLookbehindWithOptionalQuantifier"
+        ]
+      }
+    },
+    "964": {
+      "name": "pcre2grep: Clang static analysis warns about a path leaving a variable uninitialised",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep 的 Clang 静态分析未初始化变量警告；NexusForce 没有 pcre2grep 工具及其 previous_line/上下文扫描路径。",
+      "regression": {}
+    },
+    "965": {
+      "name": "pcre2test: Should silence Coverity warning about fgetc tainted value in CMD_LOAD",
+      "state": "NOT EXIST",
+      "reason": "pcre2test 的 Coverity fgetc/CMD_LOAD 警告；NexusForce 没有 pcre2test 工具。",
+      "regression": {}
+    },
+    "974": {
+      "name": "JIT: discrepancy against interpreter for lookahead within lookbehind",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与解释器在 (?<=a?(?=b))b 上的差异；NexusForce 无 JIT，解释器路径实测在 \"ab\" 的偏移 1 匹配 \"b\"，与 PCRE2 解释器一致，不存在 JIT 差异。",
+      "regression": {}
+    },
+    "976": {
+      "name": "Unexpected trailing callout with `PCRE2_AUTO_CALLOUT`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_AUTO_CALLOUT 产生意外尾随 callout；NexusForce 没有 callout 机制或 PCRE2_AUTO_CALLOUT 选项。",
+      "regression": {}
+    },
+    "984": {
+      "name": "The new x86 JIT start-bitmap scan can read past (at) the subject end",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 x86 JIT 的 start-bitmap scan 越界读；NexusForce 没有 JIT 后端及该原生代码扫描路径。",
+      "regression": {}
+    },
+    "991": {
+      "name": "build.zig: `b.build_root` was removed in Zig 0.17, breaking every `zig build`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 build.zig 适配 Zig 0.17 构建失败；NexusForce 不使用 build.zig，也没有 PCRE2 C 库构建。",
+      "regression": {}
+    },
+    "992": {
+      "name": "pcre2_substitute(): `memcpy()` with NULL destination (UB) when sizing with a NULL, zero-length output buffer",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 没有 pcre2_substitute C API，也没有调用方输出缓冲区与 *outlengthptr 的两阶段 sizing 契约；replace_first/replace_all 直接返回 string，不存在 memcpy(NULL, ..., 0) 路径。",
+      "regression": {}
+    },
+    "1008": {
+      "name": "Interpreter: (*ACCEPT) in a subroutine-called group inside an assertion ends the assertion (wrong captures, or -999 returned)",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexLookaroundTest.AcceptInsideCalledGroup"
+        ]
+      }
+    },
+    "1015": {
+      "name": "JIT much slower than the interpreter where the interpreter's first/required code unit dismissal applies (3 cases, reproduces on 10.48)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在解释器 first/required code unit dismissal 生效的场景比解释器慢；NexusForce 没有 JIT 后端。",
+      "regression": {}
+    },
+    "1016": {
+      "name": "Variant analysis: 1 unfixed sibling safety gap in pcre2",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 JIT/sljit 编译器在 release 构建剥离 232 处 SLJIT_ASSERT 的变体分析；NexusForce 没有 JIT/sljit。",
+      "regression": {}
+    },
+    "1034": {
+      "name": "Auto-possessification gives a different match than full backtracking for a top-level iterator reached through (?R)",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexRecursionTest.RecursiveAlternationBacktracks"
+        ]
+      }
+    },
+    "1038": {
+      "name": "Global match loop is quadratic for a caseless pattern when one case of the first character is absent",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 每次调用 pcre2_match 时双重 memchr 缓存不跨调用，导致全局匹配二次方；NexusForce find_all 在入口只做一次 required_lut 预筛，随后按 start_offset 顺序调用 regex_exec，没有 per-call 双 case memchr 搜索路径。",
+      "regression": {}
+    },
+    "1040": {
+      "name": "\\K produces inconsistent behaviour with pcre2_callout_block->start_match when not using JIT",
+      "state": "NOT EXIST",
+      "reason": "涉及 pcre2_callout_block->start_match 与 \\K 在非 JIT 解释器中的更新；NexusForce 没有 callout API。",
+      "regression": {}
+    },
+    "1041": {
+      "name": "build.zig: Building the library for iOS succeeds, but building the tests then fails",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 build.zig 构建 iOS 测试失败；NexusForce 不使用 build.zig。",
+      "regression": {}
+    },
+    "1045": {
+      "name": "(*ACCEPT) in a subroutine with returned captures causes an internal error",
+      "state": "NOT EXIST",
+      "reason": "本库子程序调用不支持 PCRE2 10.47 的返回捕获参数语法 (?&name(...))（解析阶段报 missing closing parenthesis）；未实现返回捕获参数指令，PCRE2 的内部错误路径在本库不存在。",
+      "regression": {}
+    },
+    "1047": {
+      "name": "JIT keeps a capture returned from an abandoned (*ACCEPT) subroutine attempt",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与返回捕获列表 (?&r(2)) 下被放弃的 (*ACCEPT) 子程序捕获保留；NexusForce 不支持返回捕获列表语法，也没有 JIT。",
+      "regression": {}
+    },
+    "1048": {
+      "name": "Interpreter and JIT return different capture counts when a recursion returns the called group",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 递归返回捕获组时解释器/JIT 的捕获组数量差异，触发语法为 (?&r(2)) 返回捕获列表；NexusForce 不支持该捕获列表返回语法，也无 JIT。",
+      "regression": {}
+    },
+    "1049": {
+      "name": "Substring \"byname\" functions crash when `pcre2_match()` returns early",
+      "state": "NOT EXIST",
+      "reason": "pcre2_substring_* byname API 在 pcre2_match 提前返回时崩溃；NexusForce 没有 pcre2_substring 与 pcre2_match_data C API。",
+      "regression": {}
+    },
+    "1051": {
+      "name": "JIT: variable-length lookbehind under `PCRE2_PARTIAL_HARD` reports a bogus partial match",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 PARTIAL_HARD 下对可变长 lookbehind 的错误 partial match；NexusForce 没有 JIT 或 partial matching。",
+      "regression": {}
+    },
+    "1054": {
+      "name": "JIT: possessive bounded `\\X` repeat under `PCRE2_MATCH_INVALID_UTF` returns a successful match with a corrupt `ovector[1]`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 MATCH_INVALID_UTF 下对 possessive bounded \\X repeat 产生损坏 ovector[1]；NexusForce 没有 JIT 与 PCRE2_MATCH_INVALID_UTF。",
+      "regression": {}
+    },
+    "1067": {
+      "name": "Autotools wrapper scripts export LD_LIBRARY_PATH breaking system binaries",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 autotools 包装脚本导出 LD_LIBRARY_PATH 破坏系统二进制；NexusForce 不使用 PCRE2 autotools 工具链。",
+      "regression": {}
+    },
+    "1072": {
+      "name": "Lookbehind inside (?(DEFINE)) inside a lookbehind is not length-checked; calling it matches wrongly",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 compile_wrapped/measure 会对所有后顾断言（包括 (?(DEFINE) 内的后顾）计算 min/max，实测 (?<=a(?(DEFINE)(?<=b+)))x 与调用形式均以 \"lookbehind assertion is not bounded\" 拒绝，不存在 PCRE2 漏检后在运行期错误匹配的路径。",
+      "regression": {}
+    },
+    "1074": {
+      "name": "MATCH_INVALID_UTF: subject ending in an ill-formed unit loses the end-of-subject match (final empty match in global loops since 10.47)",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 的 regex_option 没有 PCRE2_MATCH_INVALID_UTF，也没有 pcre2_next_match 接口；utf 模式下非法 UTF 序列不会进入 PCRE2 的 invalid-UTF 跳过与末位空匹配重试状态机。",
+      "regression": {}
+    },
+    "1076": {
+      "name": "JIT script run (*sr:\\p{Xuc}) matches invalid UTF and reads past the subject with PCRE2_MATCH_INVALID_UTF",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 与 (*sr:\\p{Xuc}) 脚本 run callout 在 MATCH_INVALID_UTF 下越界；NexusForce 没有 JIT、callout、脚本 run 与 MATCH_INVALID_UTF。",
+      "regression": {}
+    },
+    "1077": {
+      "name": "JIT compile of a possessive group containing `(?R(1))` miscomputes its stack frame; the match jumps into data",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 编译含 (?R(1)) 返回捕获参数的 possessive 组时栈帧计算错误；NexusForce 没有 JIT，且不支持 (?R(n)) 捕获列表参数语法。",
+      "regression": {}
+    },
+    "1078": {
+      "name": "pcre2_substitute reads past the subject when \\\\U case-forces text inserted from an invalid UTF subject",
+      "state": "NOT EXIST",
+      "reason": "NexusForce 无 pcre2_substitute、PCRE2_SUBSTITUTE_EXTENDED 的 \\U 大小写强制转换及 MATCH_INVALID_UTF；替换路径不会从非法 UTF 捕获组越界复制文本，问题路径不存在。",
+      "regression": {}
+    },
+    "1079": {
+      "name": "pcre2_match with an (*scs:) assertion, PARTIAL_HARD and invalid UTF leaves a stale subject end, causing pointer wrap",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 (*scs:) 断言在 PARTIAL_HARD 与 invalid UTF 下留下陈旧 subject end；NexusForce 没有 callout/script run 断言、partial matching 或 MATCH_INVALID_UTF。",
+      "regression": {}
+    },
+    "1092": {
+      "name": "pcre2_dfa_match: PCRE2_DFA_SHORTEST ignores PCRE2_ENDANCHORED and returns a match where no end-anchored match exists",
+      "state": "NOT EXIST",
+      "reason": "pcre2_dfa_match 的 DFA_SHORTEST 忽略 ENDANCHORED；NexusForce 没有 DFA 匹配引擎。",
+      "regression": {}
+    },
+    "1093": {
+      "name": "JIT partial match with PCRE2_MATCH_INVALID_UTF and PCRE2_FIRSTLINE never returns when the byte after the subject is a UTF-8 continuation byte",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 MATCH_INVALID_UTF + FIRSTLINE 下的 partial match 永不返回；NexusForce 没有 JIT、partial matching 或 MATCH_INVALID_UTF。",
+      "regression": {}
+    },
+    "1099": {
+      "name": "Subject length lower bound is too large when a group contains an optional reference to itself in an alternation, so `(a|\\1?)x` fails to match \"x\"",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 subject length lower bound 启动优化对自引用分支长度计算过大；NexusForce 没有该 lower-bound 启动优化路径，实测 (a|\\1?)x 与 (a|\\1*)x 均可在 \"x\" 上匹配且 group1 为空。",
+      "regression": {}
+    },
+    "1100": {
+      "name": "Auto-possessification makes `x?` possessive before an optional possessive group, so `x?(?:y)?+x` fails to match \"x\"",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 auto-possessification 将 x? 误转为 x?+ 的缺陷；NexusForce 实测 x?(?:y)?+x 在 \"x\" 上匹配，can_possessify/follow-set 路径未重现该错误。",
+      "regression": {}
+    },
+    "1101": {
+      "name": "SEGV in jit_machine_stack_exec",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT jit_machine_stack_exec 中的 SEGV；NexusForce 没有 JIT 机器栈。",
+      "regression": {}
+    },
+    "1102": {
+      "name": "heap-buffer-overflow in _pcre2_was_newline_8",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 pcre2_newline.c 的 _pcre2_was_newline_8 堆越界，触发依赖 (*ANYCRLF) 换行模式；NexusForce 未实现 PCRE2 newline 模式与该换行判定路径。",
+      "regression": {}
+    },
+    "1103": {
+      "name": "auto-possessification makes `\\P{So}+` possessive before `\\P{Sm}`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 auto-possessification 将 \\P{So}+ 变为占有并导致 \\P{Sm} 无法匹配；NexusForce 实测 \\P{So}+\\P{Sm} 在 UTF 模式可匹配 \"ab\"，无该优化错误路径。",
+      "regression": {}
+    },
+    "1104": {
+      "name": "nested lookbehind does not see text before the start offset in UTF mode",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 UTF 模式 VREVERSE 在 start_offset 处跳过更早文本的缺陷；NexusForce lookbehind_check 没有 VREVERSE 优化路径，实测 (?<=(?<!a)a)b 在 \"aaab\" offset 3 的 utf/非 utf 均不匹配（符合预期）。",
+      "regression": {}
+    },
+    "1105": {
+      "name": "atomic group in a lookbehind never tries its empty branch",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexLookaroundTest.AtomicAndPossessiveLookbehind"
+        ]
+      }
+    },
+    "1106": {
+      "name": "`\\X` breaks between a Prepend character and an Extended_Pictographic character",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexUnicodeTest.GraphemeClusterPrepend"
+        ]
+      }
+    },
+    "1107": {
+      "name": "JIT misses a match after an alternation whose first branch is a non-ASCII literal",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在可选项第一分支为非 ASCII 字面量时漏匹配；NexusForce 没有 JIT 后端。",
+      "regression": {}
+    },
+    "1108": {
+      "name": "`{0,3}` gives a shorter match than `{0,}` when the group can match empty",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexQuantifierTest.EmptyIterationEndsBoundedRepeat",
+          "RegexQuantifierTest.BoundedAndUnboundedAgree"
+        ]
+      }
+    },
+    "1114": {
+      "name": "JIT fails to match a non-first alternation branch ending in a quantified property class (\\d{2}) under UTF+UCP",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 UTF+UCP 下漏匹配非首分支的量化属性类（\\d{2}）；NexusForce 没有 JIT。",
+      "regression": {}
+    },
+    "1116": {
+      "name": "JIT: wrong result for possessive {n,}+ (n ≥ 2) on a capturing group whose first alternative contains a capture",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 对 ((aa)|a){2,}+ 等 possessive {n,}+ 的捕获结果错误；NexusForce 无 JIT，解释器路径实测 ((aa)|a){2,}+ 匹配 \"aa\" 且 group1=\"a\"，与 PCRE2 解释器期望一致。",
+      "regression": {}
+    },
+    "1122": {
+      "name": "JIT: partial matching fast-forward scan ignores PCRE2_FIRSTLINE and PCRE2_USE_OFFSET_LIMIT bounds, matching past the limit",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT partial matching fast-forward 忽略 PCRE2_FIRSTLINE/PCRE2_USE_OFFSET_LIMIT；NexusForce 没有 JIT、partial matching 或 offset limit 选项。",
+      "regression": {}
+    },
+    "1126": {
+      "name": "JIT: (*COMMIT) discards PCRE2_PARTIAL_SOFT matches and returns PCRE2_ERROR_NOMATCH",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 的 (*COMMIT) 丢弃 PARTIAL_SOFT 匹配；NexusForce 没有 JIT 或 partial matching。",
+      "regression": {}
+    },
+    "1127": {
+      "name": "pcre2grep: -N CR with -B/-C context scans backwards for '\\n' instead of '\\r' in previous_line()",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep -N CR 与 -B/-C 上文的 previous_line() 扫换行错误；NexusForce 没有 pcre2grep。",
+      "regression": {}
+    },
+    "1128": {
+      "name": "pcre2grep: -F (--fixed-strings) fails with \"invalid option bits with PCRE2_LITERAL\" when combined with -u, -U, -M, --posix-digit, or --allow-lookaround-bsk",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep -F 与 -u/-U/-M/--posix-digit/--allow-lookaround-bsk 组合时报 PCRE2_LITERAL 选项位错误；NexusForce 没有 pcre2grep。",
+      "regression": {}
+    },
+    "1129": {
+      "name": "pcre2grep: -t (--total-count) without -c produces empty output when reading from stdin",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep -t 无 -c 从 stdin 读取时输出为空；NexusForce 没有 pcre2grep。",
+      "regression": {}
+    },
+    "1130": {
+      "name": "pcre2_substitute(): \\u and \\U produce lowercase characters for Unicode multi-way case sets (e.g. μ -> µ, ς -> σ) and Titlecase (Lt) letters",
+      "state": "NOT EXIST",
+      "reason": "pcre2_substitute 的 \\u/\\U 对多路 Unicode 大小写集合与 Titlecase 字母错误地小写化；NexusForce 没有 pcre2_substitute 或大小写强制替换。",
+      "regression": {}
+    },
+    "1131": {
+      "name": "doc/pcre2grep.adoc: \"empty string matches are never recognized\" contradicts pcre2grep implementation, -o documentation, and test suite",
+      "state": "NOT EXIST",
+      "reason": "pcre2grep.adoc 关于空字符串匹配的文档与实现/测试矛盾；NexusForce 没有 pcre2grep 及其文档。",
+      "regression": {}
+    },
+    "1141": {
+      "name": "JIT reads _pcre2_utf8_table4 out of bounds for 0xF8-0xFF lead bytes",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 0xF8-0xFF lead bytes 上越界读取 _pcre2_utf8_table4；NexusForce 没有 JIT 或该 JIT UTF 表访问路径。",
+      "regression": {}
+    },
+    "1143": {
+      "name": "JIT reads before _pcre2_utf8_table4 for lead bytes 0x80-0xbf",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 0x80-0xBF lead bytes 上读取 _pcre2_utf8_table4 之前的内存；NexusForce 没有 JIT 或该路径。",
+      "regression": {}
+    },
+    "1145": {
+      "name": "UCP \\w omits Mc/Me (and ZWJ/ZWNJ), unlike Perl — splits most Indic words",
+      "state": "FIXED",
+      "reason": "",
+      "regression": {
+        "tests/unit/core/string/test_regex.cpp": [
+          "RegexUnicodeTest.UcpWordIncludesMarksAndJoinControls"
+        ]
+      }
+    },
+    "1173": {
+      "name": "[bug] PCRE2: `parsed_skip()` reaches an unreachable point for `(?r)(?<=(?1)())` with `PCRE2_ANCHORED`",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 的 compiled-pattern META 解析器 parsed_skip() 在 PCRE2_ANCHORED 下对 (?r)(?<=(?1)()) 触发内部不可达；NexusForce 不支持 (?r) 相对递归语法和 PCRE2_ANCHORED 选项，实测该模式编译即报 unrecognized character，且没有 parsed_skip/get_branchlength 优化路径。",
+      "regression": {}
+    },
+    "1176": {
+      "name": "JIT: an anchored pattern matches although start_offset is greater than the offset limit",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 锚定模式忽略 offset limit；NexusForce 没有 JIT 或 PCRE2_USE_OFFSET_LIMIT。",
+      "regression": {}
+    },
+    "1177": {
+      "name": "PCRE2_INFO_ARGOPTIONS includes PCRE2_UTF for a pattern compiled with only PCRE2_MATCH_INVALID_UTF (Documentation)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2_INFO_ARGOPTIONS 信息 API 对仅编译时使用 PCRE2_MATCH_INVALID_UTF 的模式报告 PCRE2_UTF；NexusForce 没有 pcre2_code_info/ARGOPTIONS API 与 MATCH_INVALID_UTF。",
+      "regression": {}
+    },
+    "1180": {
+      "name": "Interpreter accepts an ENDANCHORED match that stops at an invalid UTF fragment (JIT doesn't)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 解释器在 MATCH_INVALID_UTF 下接受在无效 UTF 片段停止的 ENDANCHORED 匹配；NexusForce 没有 MATCH_INVALID_UTF/ENDANCHORED 选项与该 invalid-UTF 状态机。",
+      "regression": {}
+    },
+    "1181": {
+      "name": "pcre2_compile: in UTF mode, erroroffset of error 111 splits a multi-byte character after (?",
+      "state": "NOT EXIST",
+      "reason": "pcre2_compile 在 UTF 模式下错误码 111 的 erroroffset 切分多字节字符；NexusForce 没有 pcre2_compile/erroroffset C API（regex_exception 仅提供消息文本）。",
+      "regression": {}
+    },
+    "1182": {
+      "name": "JIT matches multiline ^ at an internal MATCH_INVALID_UTF fragment end (interpreter doesn't)",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 在 MATCH_INVALID_UTF 片段内部按 multiline ^ 匹配；NexusForce 没有 JIT 或 MATCH_INVALID_UTF。",
+      "regression": {}
+    },
+    "1183": {
+      "name": "JIT FIRSTLINE with newline=crlf can't start a match at the end of a subject with no CRLF",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT FIRSTLINE 在 newline=crlf 且 subject 末尾无 CRLF 时无法匹配；NexusForce 没有 JIT 或 PCRE2 newline 模式配置。",
+      "regression": {}
+    },
+    "1185": {
+      "name": "`pcre2_jit_match` crashes on `NULL` subject with `length = 0` for a specific pattern",
+      "state": "NOT EXIST",
+      "reason": "pcre2_jit_match 对特定模式在 NULL subject、length=0 时崩溃；NexusForce 没有 pcre2_jit_match/JIT API。",
+      "regression": {}
+    },
+    "1187": {
+      "name": "JIT: extended class with an empty property operand never matches",
+      "state": "NOT EXIST",
+      "reason": "PCRE2 JIT 对含空属性操作数的扩展字符类永不匹配；NexusForce 没有 JIT，也未实现 UTS#18 扩展字符类（如 --/|| 操作数）。",
+      "regression": {}
+    }
+  },
+  "FEATURE": [
+    "6",
+    "7",
+    "13",
+    "14",
+    "15",
+    "25",
+    "39",
+    "54",
+    "115",
+    "128",
+    "129",
+    "137",
+    "140",
+    "150",
+    "163",
+    "187",
+    "189",
+    "242",
+    "268",
+    "269",
+    "282",
+    "316",
+    "337",
+    "391",
+    "406",
+    "411",
+    "417",
+    "442",
+    "500",
+    "514",
+    "532",
+    "536",
+    "537",
+    "541",
+    "555",
+    "564",
+    "572",
+    "587",
+    "588",
+    "589",
+    "590",
+    "601",
+    "617",
+    "627",
+    "640",
+    "650",
+    "651",
+    "652",
+    "659",
+    "674",
+    "685",
+    "699",
+    "722",
+    "730",
+    "761",
+    "763",
+    "766",
+    "769",
+    "779",
+    "793",
+    "803",
+    "804",
+    "823",
+    "837",
+    "844",
+    "847",
+    "853",
+    "861",
+    "862",
+    "865",
+    "867",
+    "871",
+    "899",
+    "915",
+    "931",
+    "975",
+    "993",
+    "995",
+    "1003",
+    "1024",
+    "1025",
+    "1044",
+    "1095",
+    "1148",
+    "1160"
+  ],
+  "QUESTION": [
+    "17",
+    "18",
+    "31",
+    "33",
+    "44",
+    "51",
+    "60",
+    "68",
+    "70",
+    "80",
+    "88",
+    "97",
+    "138",
+    "204",
+    "220",
+    "221",
+    "263",
+    "291",
+    "309",
+    "345",
+    "373",
+    "405",
+    "426",
+    "467",
+    "507",
+    "517",
+    "520",
+    "522",
+    "533",
+    "579",
+    "631",
+    "683",
+    "704",
+    "742",
+    "780",
+    "790",
+    "794",
+    "832",
+    "1156",
+    "1190"
+  ]
+}

@@ -80,11 +80,13 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  * **Unicode（UTS #18 Level 1 / UAX #29）**
  * - `\\p{L}` 等 30 个通用类别与二级类别（`\\p{Lu}` `\\p{Nd}` …）
  * - 脚本名：Han、Hiragana、Katakana、Hangul、Latin、Greek、Cyrillic、Arabic、Thai、Devanagari、
- *   Armenian、Hebrew、Common、Inherited，接受 `\\p{Greek}`、`\\p{Script=Greek}`、`\\p{sc=Greek}`、
+ *   Armenian、Hebrew、Common、Inherited、Mongolian，接受 `\\p{Greek}`、`\\p{Script=Greek}`、`\\p{sc=Greek}`、
  *   `\\p{Script_Extensions=Greek}`、`\\p{gc=Lu}`、`\\p{General_Category=Lu}` 等写法
  * - 二进制属性 `\\p{Alphabetic}` `\\p{White_Space}` `\\p{Xps}` `\\p{Xuc}` `\\p{Emoji}`
  * - 属性别名 `\\p{Any}` `\\p{ASCII}` `\\p{Alnum}` `\\p{Word}` `\\p{Space}` 等
- * - `\\X` 扩展字素簇：组合符、ZWJ 序列、CRLF、Hangul 音节、区域指示符对（国旗）
+ * - `ucp` 下 `\\w`、`\\W`、`\\b`、`\\B` 包含字母、数字、全部组合标记、连接标点与 ZWJ/ZWNJ
+ * - `/i` 下 `\\p{Lu}`、`\\p{Ll}`、`\\p{Lt}` 按 `\\p{Lc}` 折叠
+ * - `\\X` 扩展字素簇：Prepend、组合符、ZWJ 序列、CRLF、Hangul 音节、区域指示符对（国旗）
  * - 字符数据版本 Unicode 13.0.0，由 `scripts/generate_regex_ucd.py` 生成
  *
  * **Perl 扩展（不属于标准）**
@@ -94,9 +96,9 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  * - `\\A \\z \\Z` 锚点、`\\G`（搜索起点锚点）、`\\K`（重置匹配起点）
  * - `\\R` 通用换行：CRLF 作为一个整体，或 LF / VT / FF / CR / NEL / LS / PS
  * - `\\h \\H \\v \\V` 水平 / 垂直空白类，`\\C` 单个码元
- * - `\\g{-1}` `\\g{-2}` 相对反向引用
- * - 条件组 `(?(1)yes|no)`、`(?(name)yes|no)`、`(?(?=...)yes|no)`、`(?(DEFINE)...)`
- * - 回溯控制动词 `(*ACCEPT)`、`(*FAIL)` / `(*F)`、`(*SKIP)`、`(*PRUNE)`
+ * - `\\g{-1}` `\\g-1` 相对反向引用与 `\\g{+1}` `\\g+1` 前向相对引用
+ * - 条件组 `(?(1)yes|no)`、`(?(name)yes|no)`、`(?(?=...)yes|no)`、`(?(?<=...)yes|no)`、`(?(DEFINE)...)`
+ * - 回溯控制动词 `(*ACCEPT)`、`(*FAIL)` / `(*F)`、`(*SKIP)`、`(*PRUNE)`、`(*THEN)`
  *
  * @section differences 与各标准的差异
  *
@@ -129,7 +131,7 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  * - **BRE 未实现**：`\\(` `\\)` `\\{m,n\\}` 这套语法没有独立的解析入口，传入对应选项会抛出 `regex_exception`
  *
  * **Perl 5 / PCRE2**
- * - 未实现：`(*THEN)`、`(*COMMIT)`、callout `(?C...)`、`(?[...])` 扩展字符类、`(??{ })` 运行时代码块、
+ * - 未实现：`(*COMMIT)`、callout `(?C...)`、`(?[...])` 扩展字符类、`(??{ })` 运行时代码块、
  *   `\\b{wb}` 等词界变体、Unicode 块名 `\\p{InGreek}` / `\\p{blk=...}`（PCRE2 亦不支持块名）
  * - 已有 `\\p{Xps}` `\\p{Xuc}` `\\p{Xan}` `\\p{Xwd}` `\\p{Xsp}` `\\p{Any}` `\\p{ASCII}` 等 PCRE2 别名。
  *   `\\p{Script_Extensions=...}` 按脚本主集近似（未区分逐字符扩展集），`\\p{Assigned}` `\\p{Grapheme_Base}`
@@ -142,7 +144,7 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  *
  * 下列语法在编译期抛出 `regex_exception`，不会静默降级为其他语义：
  *
- * - 回溯控制动词 `(*THEN)`、`(*COMMIT)`
+ * - 回溯控制动词 `(*COMMIT)`
  * - callout `(?C...)`
  * - `(?[...])` 扩展字符类、`(??{ })` 运行时代码块、`\\b{wb}` 等词界变体
  * - Unicode 块名 `\\p{InGreek}` / `\\p{blk=...}`、多字符排序元素 `[[.ch.]]`

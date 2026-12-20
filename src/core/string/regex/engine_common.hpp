@@ -281,8 +281,12 @@ NEFORCE_NODISCARD inline bool is_unicode_word(const uint32_t code_point) noexcep
         return is_ascii_word(code_point);
     }
 
+    if (code_point == 0x200CU || code_point == 0x200DU) {
+        return true;
+    }
+
     const uint16_t category = category_of(code_point);
-    return category >= 1 && category <= 11;
+    return category >= 1 && category <= 12;
 }
 
 NEFORCE_NODISCARD inline bool is_unicode_space(const uint32_t code_point) noexcept {

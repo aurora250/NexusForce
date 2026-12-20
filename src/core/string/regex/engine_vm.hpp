@@ -17,6 +17,9 @@ struct match_state {
     vector<size_t> loops;
     struct call_frame {
         int32_t return_ip;
+        int32_t target_group;
+        int32_t parent;
+        int32_t depth;
         vector<size_t> saved_loops;
         size_t saved_start;
         size_t saved_end;
@@ -26,10 +29,12 @@ struct match_state {
         int32_t ip;
         size_t pos;
         size_t undo;
-        size_t ret;
+        int32_t call_index;
+        bool alternation;
     };
 
     vector<call_frame> calls;
+    int32_t active_call = -1;
     vector<size_t> undo_index;
     vector<size_t> undo_value;
     vector<frame> frames;
@@ -110,13 +115,6 @@ inline void rollback(match_state& state, const size_t mark) {
     }
 }
 
-inline void unwind_calls(match_state& state, const size_t mark) {
-    while (state.calls.size() > mark) {
-        state.loops = move(state.calls.back().saved_loops);
-        state.calls.pop_back();
-    }
-}
-
 inline void assign_slot(match_state& state, const size_t index, const size_t value) {
     state.undo_index.push_back(index);
 
@@ -130,6 +128,18 @@ inline void assign_slot(match_state& state, const size_t index, const size_t val
     }
 }
 
+inline void return_from_call(match_state& state, int32_t& ip) {
+    const match_state::call_frame& frame = state.calls[static_cast<size_t>(state.active_call)];
+    ip = frame.return_ip;
+    state.active_call = frame.parent;
+    assign_slot(state, 0, frame.saved_start);
+    assign_slot(state, 1, frame.saved_end);
+
+    for (size_t index = 0; index < frame.saved_loops.size(); ++index) {
+        assign_slot(state, state.slots.size() + index, frame.saved_loops[index]);
+    }
+}
+
 NEFORCE_NODISCARD inline bool is_grapheme_extend(const uint32_t code_point) noexcept {
     const uint16_t category = category_of(code_point);
     return category >= 6 && category <= 8;
@@ -137,6 +147,13 @@ NEFORCE_NODISCARD inline bool is_grapheme_extend(const uint32_t code_point) noex
 
 NEFORCE_NODISCARD inline bool is_regional_indicator(const uint32_t code_point) noexcept {
     return code_point >= 0x1F1E6U && code_point <= 0x1F1FFU;
+}
+
+NEFORCE_NODISCARD inline bool is_prepend(const uint32_t code_point) noexcept {
+    return (code_point >= 0x0600U && code_point <= 0x0605U) || code_point == 0x06DDU || code_point == 0x070FU ||
+           code_point == 0x08E2U || code_point == 0x0D4EU || code_point == 0x110BDU || code_point == 0x110CDU ||
+           (code_point >= 0x111C2U && code_point <= 0x111C3U) || code_point == 0x1193FU || code_point == 0x11941U ||
+           code_point == 0x11A3AU || (code_point >= 0x11A84U && code_point <= 0x11A89U) || code_point == 0x11D46U;
 }
 
 NEFORCE_NODISCARD inline size_t cluster_length(const match_state& state, const size_t pos) noexcept {
@@ -172,12 +189,32 @@ NEFORCE_NODISCARD inline size_t cluster_length(const match_state& state, const s
         }
     }
 
+    bool prepend = is_prepend(code_point);
+
     for (;;) {
         uint32_t next = 0;
         const size_t next_used = decode_at(state, end, next);
 
         if (next_used == 0) {
             break;
+        }
+
+        // GB9b: no break after a Prepend character, including before ZWJ/Extended_Pictographic sequences.
+        if (prepend) {
+            end += next_used;
+            prepend = is_prepend(next);
+
+            if (next == 0x200DU) {
+                uint32_t joined = 0;
+                const size_t joined_used = decode_at(state, end, joined);
+
+                if (joined_used == 0) {
+                    break;
+                }
+
+                end += joined_used;
+            }
+            continue;
         }
 
         if (is_grapheme_extend(next)) {
@@ -249,7 +286,8 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
 
     const size_t base = state.frames.size();
     const size_t entry_undo = state.undo_index.size();
-    const size_t entry_calls = state.calls.size();
+    const int32_t entry_call = state.active_call;
+    const int32_t entry_depth = entry_call >= 0 ? state.calls[static_cast<size_t>(entry_call)].depth : 0;
 
     int32_t ip = entry_ip;
     size_t pos = start_pos;
@@ -266,13 +304,8 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
             case op::fail:
                 goto backtrack;
             case op::match:
-                if (!state.calls.empty()) {
-                    match_state::call_frame frame = move(state.calls.back());
-                    state.calls.pop_back();
-                    ip = frame.return_ip;
-                    assign_slot(state, 0, frame.saved_start);
-                    assign_slot(state, 1, frame.saved_end);
-                    state.loops = move(frame.saved_loops);
+                if (state.active_call >= 0) {
+                    return_from_call(state, ip);
                 } else {
                     if (required_end != invalid_offset && pos != required_end) {
                         goto backtrack;
@@ -300,13 +333,33 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                 state.skip_to = pos;
                 state.frames.resize(base);
                 goto backtrack;
+            case op::then: {
+                size_t target = base;
+
+                for (size_t index = state.frames.size(); index > base; --index) {
+                    if (state.frames[index - 1].alternation) {
+                        target = index;
+                        break;
+                    }
+                }
+
+                state.frames.resize(target);
+                ++ip;
+                break;
+            }
             case op::accept:
+                if (current.a != 0 && state.active_call >= 0 &&
+                    state.calls[static_cast<size_t>(state.active_call)].depth > entry_depth) {
+                    return_from_call(state, ip);
+                    break;
+                }
+
                 if (required_end != invalid_offset && pos != required_end) {
                     goto backtrack;
                 }
 
                 end_pos = pos;
-                unwind_calls(state, entry_calls);
+                state.active_call = entry_call;
                 state.frames.resize(base);
                 return true;
             case op::char_match: {
@@ -438,9 +491,96 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                     break;
                 }
 
-                state.frames.push_back(match_state::frame{current.b, pos, state.undo_index.size(), state.calls.size()});
+                state.frames.push_back(
+                        match_state::frame{current.b, pos, state.undo_index.size(), state.active_call, false});
                 pos += used;
                 ip = current.a;
+                break;
+            }
+            case op::repeat_bounded_char: {
+                size_t count = 0;
+                const auto minimum = static_cast<size_t>(current.a);
+                const auto maximum = static_cast<size_t>(current.f);
+
+                while (count < minimum) {
+                    uint32_t code_point = 0;
+                    const size_t used = decode_at(state, pos, code_point);
+
+                    if (used == 0) {
+                        goto backtrack;
+                    }
+
+                    bool hit = false;
+
+                    switch (current.d) {
+                        case 0: {
+                            const auto expected = static_cast<uint32_t>(current.e);
+                            hit = code_point == expected;
+
+                            if (!hit && (current.c & 1) != 0) {
+                                hit = fold_code_point(state, code_point) == fold_code_point(state, expected);
+                            }
+                            break;
+                        }
+                        case 1: {
+                            const char_class& cls = (*state.classes)[static_cast<size_t>(current.e)];
+                            hit = cls.contains(code_point);
+                            break;
+                        }
+                        default:
+                            hit = (current.c & 2) != 0 || code_point != '\n';
+                            break;
+                    }
+
+                    if (!hit) {
+                        goto backtrack;
+                    }
+
+                    pos += used;
+                    ++count;
+                }
+
+                while (count < maximum) {
+                    uint32_t code_point = 0;
+                    const size_t used = decode_at(state, pos, code_point);
+
+                    if (used == 0) {
+                        break;
+                    }
+
+                    bool hit = false;
+
+                    switch (current.d) {
+                        case 0: {
+                            const auto expected = static_cast<uint32_t>(current.e);
+                            hit = code_point == expected;
+
+                            if (!hit && (current.c & 1) != 0) {
+                                hit = fold_code_point(state, code_point) == fold_code_point(state, expected);
+                            }
+                            break;
+                        }
+                        case 1: {
+                            const char_class& cls = (*state.classes)[static_cast<size_t>(current.e)];
+                            hit = cls.contains(code_point);
+                            break;
+                        }
+                        default:
+                            hit = (current.c & 2) != 0 || code_point != '\n';
+                            break;
+                    }
+
+                    if (!hit) {
+                        break;
+                    }
+
+                    state.frames.push_back(
+                            match_state::frame{current.b, pos, state.undo_index.size(), state.active_call, false});
+                    pos += used;
+                    ++count;
+                }
+
+                ip = current.b;
                 break;
             }
             case op::char_class: {
@@ -460,7 +600,8 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                 break;
             }
             case op::split:
-                state.frames.push_back(match_state::frame{current.b, pos, state.undo_index.size(), state.calls.size()});
+                state.frames.push_back(
+                        match_state::frame{current.b, pos, state.undo_index.size(), state.active_call, current.c != 0});
                 ip = current.a;
                 break;
             case op::jump:
@@ -607,8 +748,12 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
             }
             case op::atomic: {
                 size_t end = 0;
+                const auto next_ip = static_cast<size_t>(current.e);
+                const bool ends_lookbehind = required_end != invalid_offset && next_ip < state.code->size() &&
+                                             (*state.code)[next_ip].code == op::accept && (*state.code)[next_ip].a == 0;
+                const size_t atomic_end = ends_lookbehind ? required_end : invalid_offset;
 
-                if (!run(state, current.a, pos, end, steps, invalid_offset)) {
+                if (!run(state, current.a, pos, end, steps, atomic_end)) {
                     goto backtrack;
                 }
 
@@ -616,14 +761,21 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                 ip = current.e;
                 break;
             }
-            case op::call:
-                if (state.calls.size() >= static_cast<size_t>(maximum_recursion)) {
+            case op::call: {
+                const int32_t parent = state.active_call;
+                const int32_t depth = parent >= 0 ? state.calls[static_cast<size_t>(parent)].depth + 1 : 1;
+
+                if (depth > maximum_recursion) {
                     state.error = match_result_too_complex;
                     goto abort;
                 }
-                state.calls.push_back(match_state::call_frame{ip + 1, state.loops, state.slots[0], state.slots[1]});
+
+                state.calls.push_back(match_state::call_frame{ip + 1, current.b, parent, depth, state.loops,
+                                                              state.slots[0], state.slots[1]});
+                state.active_call = static_cast<int32_t>(state.calls.size() - 1);
                 ip = current.a;
                 break;
+            }
             case op::cluster: {
                 const size_t used = cluster_length(state, pos);
 
@@ -659,6 +811,14 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                     ++ip;
                 }
                 break;
+            case op::sub_return:
+                if (state.active_call >= 0 &&
+                    state.calls[static_cast<size_t>(state.active_call)].target_group == current.a) {
+                    return_from_call(state, ip);
+                } else {
+                    ++ip;
+                }
+                break;
         }
 
         continue;
@@ -666,21 +826,21 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
     backtrack:
         if (state.frames.size() <= base) {
             rollback(state, entry_undo);
-            unwind_calls(state, entry_calls);
+            state.active_call = entry_call;
             return false;
         }
 
         const match_state::frame frame = state.frames.back();
         state.frames.pop_back();
         rollback(state, frame.undo);
-        unwind_calls(state, frame.ret);
+        state.active_call = frame.call_index;
         ip = frame.ip;
         pos = frame.pos;
     }
 
 abort:
     rollback(state, entry_undo);
-    unwind_calls(state, entry_calls);
+    state.active_call = entry_call;
     state.frames.resize(base);
     return false;
 }

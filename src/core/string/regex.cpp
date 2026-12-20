@@ -249,7 +249,7 @@ match_result regex::do_match_borrowed(const void* subject, const size_t length, 
     group_positions.reserve(static_cast<size_t>(rc));
 
     for (ptrdiff_t i = 0; i < rc; ++i) {
-        if (ovector[i * 2] != unset_offset) {
+        if (ovector[i * 2] != unset_offset && ovector[i * 2 + 1] != unset_offset) {
             const size_t start = ovector[i * 2];
             group_positions.emplace_back(start, ovector[i * 2 + 1] - start);
         } else {
@@ -402,7 +402,8 @@ vector<match_result> regex::find_all(const string& str) const {
             block->entries.reserve(static_cast<size_t>(rc));
 
             for (int group = 0; group < rc; ++group) {
-                if (ovector[static_cast<ptrdiff_t>(group) * 2L] != unset_offset) {
+                if (ovector[static_cast<ptrdiff_t>(group) * 2L] != unset_offset &&
+                    ovector[static_cast<ptrdiff_t>(group) * 2L + 1L] != unset_offset) {
                     block->entries.emplace_back(ovector[static_cast<ptrdiff_t>(group) * 2L],
                                                 ovector[static_cast<ptrdiff_t>(group) * 2L + 1L] -
                                                         ovector[static_cast<ptrdiff_t>(group) * 2L]);

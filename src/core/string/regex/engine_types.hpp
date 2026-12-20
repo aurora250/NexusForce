@@ -69,6 +69,7 @@ struct node {
         accept,
         prune,
         skip_verb,
+        then_verb,
         fail_verb,
     };
 
@@ -128,6 +129,9 @@ enum class op : uint8_t {
     branch_group,
     loop_enter,
     loop_check,
+    then,
+    sub_return,
+    repeat_bounded_char,
 };
 
 struct instruction {
@@ -137,6 +141,7 @@ struct instruction {
     int32_t c = 0;
     int32_t d = 0;
     int32_t e = 0;
+    int32_t f = 0;
 };
 
 inline void char_class::normalize() {
@@ -461,6 +466,24 @@ inline void char_class::add_script(const int script) {
             add(0x101FD, 0x101FD);
             add(0x1D167, 0x1D169);
             add(0xE0100, 0xE01EF);
+            break;
+        case 15: // Mongolian
+            add(0x1800, 0x1801);
+            add(0x1804, 0x1804);
+            add(0x1806, 0x1806);
+            add(0x1807, 0x180A);
+            add(0x180B, 0x180D);
+            add(0x180E, 0x180E);
+            add(0x1810, 0x1819);
+            add(0x1820, 0x1842);
+            add(0x1843, 0x1843);
+            add(0x1844, 0x1878);
+            add(0x1880, 0x1884);
+            add(0x1885, 0x1886);
+            add(0x1887, 0x18A8);
+            add(0x18A9, 0x18A9);
+            add(0x18AA, 0x18AA);
+            add(0x11660, 0x1166C);
             break;
         default:
             break;
