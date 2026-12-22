@@ -1,0 +1,137 @@
+# mutation-equivalents.yaml
+# 仅记录已人工确认与原始行为等价的边界变异；不能把难杀或未覆盖的变异列入。
+version: 1
+equivalents:
+  - {file: "src/core/system/sysinfo.cpp", line: 86, column: 23, mutator: "cxx_ge_to_gt", replacement: ">", reason: "find_ignored_case 仅以 ghz/mhz 为 needle，不含 a，折叠 A 的边界无差异"}
+  - {file: "src/core/system/sysinfo.cpp", line: 92, column: 43, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅在 brand 恰为无数字 ghz/mhz（长度相等）时走该边界，公共 API 结果都为 0"}
+  - {file: "src/core/system/sysinfo.cpp", line: 124, column: 19, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "fread 返回 0 时 append(0) 为空操作，后续 EOF/error 判断一致"}
+  - {file: "src/core/system/sysinfo.cpp", line: 128, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "n==缓冲区大小时尚未到 EOF/错误，原流程与继续下一轮读等价"}
+  - {file: "src/core/system/sysinfo.cpp", line: 184, column: 48, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "sll_halen==6 时三元两边都得到 6"}
+  - {file: "src/core/system/sysinfo.cpp", line: 936, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start==ghz_pos 表示无数字前缀，异常被 catch 忽略，结果都为 0"}
+  - {file: "src/core/system/sysinfo.cpp", line: 951, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start==mhz_pos 表示无数字前缀，异常被 catch 忽略，结果都为 0"}
+  - {file: "src/core/system/sysinfo.cpp", line: 1410, column: 38, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "total==previous_total 时 total_delta 为 0，usage 保持 0"}
+  - {file: "src/core/system/sysinfo.cpp", line: 1412, column: 42, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "idle==previous_idle 时 idle_delta 为 0，结果一致"}
+  - {file: "src/core/system/sysinfo.cpp", line: 1413, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "total_delta==idle_delta 时计算出的 usage 为 0，与跳过分支相同"}
+  - {file: "src/core/system/sysinfo.cpp", line: 1762, column: 27, mutator: "cxx_le_to_lt", replacement: "<", reason: "total==previous_total 时 total_delta 为 0，usage 保持 0"}
+  - {file: "src/core/system/sysinfo.cpp", line: 1767, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "total_delta==idle_delta 时 usage 计算结果为 0"}
+  - {file: "src/core/system/sysinfo.cpp", line: 2022, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "guest 增量与 user 增量相等时相减为 0，两支结果一致"}
+  - {file: "src/core/system/sysinfo.cpp", line: 2023, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "guest 增量与 nice 增量相等时相减为 0，两支结果一致"}
+  - {file: "src/core/system/sysinfo.cpp", line: 2574, column: 54, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "now==previous_ms 时 elapsed 为 0，两支结果一致"}
+  - {file: "src/core/system/sysinfo.cpp", line: 2621, column: 32, mutator: "cxx_ge_to_gt", replacement: ">", reason: "read_bytes==上次值 时差值为 0，是否进入分支得到相同默认值"}
+  - {file: "src/core/system/signal.cpp", line: 79, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "posix_handler 只会收到 1..31 的有效信号，sig==0 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 79, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "posix_handler 只会收到 1..31 的有效信号，sig==64 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 83, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "posix_handler 只会收到 1..31 的有效信号，sig==0 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 83, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "posix_handler 只会收到 1..31 的有效信号，sig==64 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 157, column: 23, mutator: "cxx_le_to_lt", replacement: "<", reason: "native_signal 来自有效 signal 枚举，恒大于 0，0 分支不可达"}
+  - {file: "src/core/system/signal.cpp", line: 157, column: 45, mutator: "cxx_ge_to_gt", replacement: ">", reason: "有效 signal 枚举上限 31，native_signal==64 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 188, column: 23, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "restore 只对 installed_ 为 true 的有效信号执行，0 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 188, column: 44, mutator: "cxx_lt_to_le", replacement: "<=", reason: "restore 只对 installed_ 为 true 的有效信号执行，64 不可达"}
+  - {file: "src/core/system/signal.cpp", line: 200, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "restore_all 遍历 1..63，installed_[64] 恒为 false，多检查无差异"}
+  - {file: "src/core/system/signal.cpp", line: 426, column: 41, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "ready==0 时 fd_set 已由 select 清空，FD_ISSET 为假，循环均不执行"}
+  - {file: "src/core/system/signal.cpp", line: 443, column: 32, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "信号管道只写入正信号号或 -1/-2，sig==0 不可达"}
+  - {file: "src/core/system/io_queue.cpp", line: 204, column: 46, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "三元比较相等时两边取同一操作数，ring 大小相同"}
+  - {file: "src/core/system/io_queue.cpp", line: 300, column: 23, mutator: "cxx_le_to_lt", replacement: "<", reason: "to_submit==0 时进入循环但 remaining==0 不执行，仍返回 true"}
+  - {file: "src/core/system/io_queue.cpp", line: 314, column: 40, mutator: "cxx_lt_to_le", replacement: "<=", reason: "consumed==pending_submit 时两分支都减去 pending_submit"}
+  - {file: "src/core/system/io_queue.cpp", line: 527, column: 38, mutator: "cxx_lt_to_le", replacement: "<=", reason: "result==0 时 error_code(-0, system_category) 与 error_code{} 值/类别相同"}
+  - {file: "src/core/system/dynamic_library.cpp", line: 281, column: 58, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "nchain==0 时进入分支后 for(i=1;i<0) 不执行，与跳过相同"}
+  - {file: "src/core/system/process.cpp", line: 2258, column: 16, mutator: "cxx_le_to_lt", replacement: "<", reason: "readlink 返回 0 时 {buffer,0} 与空 string 构造结果相同"}
+  - {file: "src/core/system/process.cpp", line: 2299, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "now==started_at 时两分支都得到 0"}
+  - {file: "src/core/system/process.cpp", line: 2699, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅 u==128 进入分支，此时 hi 掩码 bit0 为 0，不加引号结果一致"}
+  - {file: "src/core/system/process.cpp", line: 2700, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅 u==64 取 lo，此时 lo&63==0 且 hi bit0 为 0，结果一致"}
+  - {file: "src/core/system/process.cpp", line: 2777, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start==size 时多进入一次循环但不追加任何参数"}
+  - {file: "src/core/system/process.cpp", line: 2779, column: 24, mutator: "cxx_lt_to_le", replacement: "<=", reason: "end==size 时 bytes[end] 为字符串尾部 NUL，循环立即结束"}
+  - {file: "src/logging/log_sink.cpp", line: 104, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "source_location 文件名是 NUL 结尾字符串，多访问的结尾 NUL 不是路径分隔符，basename 不变"}
+  - {file: "src/logging/log_sink.cpp", line: 253, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "capacity == 32 时跳过预保留仅可能多一次扩容，格式化输出完全不变"}
+  - {file: "src/logging/log_sink.cpp", line: 258, column: 31, mutator: "cxx_lt_to_le", replacement: "<=", reason: "capacity == reserve_size 时 reserve 不改变容量，行为不变"}
+  - {file: "src/logging/log_sink.cpp", line: 274, column: 16, mutator: "cxx_lt_to_le", replacement: "<=", reason: "pos == pattern_.size() 时 find 返回 npos，仅追加一个空字面量片段，输出不变"}
+  - {file: "src/logging/log_sink.cpp", line: 280, column: 19, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "start == pos 时仅追加一个空字面量片段，格式化输出不变"}
+  - {file: "src/logging/log_sink.cpp", line: 367, column: 27, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "每个析构函数都对应一次构造计数，析构时 syslog_sink_count 至少为 1"}
+  - {file: "src/logging/logger.cpp", line: 363, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "析构函数中当前 logger 一定存在于 live_loggers 列表且找到后立即 break"}
+  - {file: "include/NeForce/logging/logger.hpp", line: 267, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "interval_ms == 0 时即使置位 hot_auto_flush，check_auto_flush 的 interval <= 0 判断仍立即返回"}
+  - {file: "src/core/string/regex.cpp", line: 12, column: 19, mutator: "cxx_ge_to_gt", replacement: ">", reason: "literal_find 在 start == length 时因搜索长度为 0 返回 false，结果相同"}
+  - {file: "src/core/string/regex.cpp", line: 54, column: 26, mutator: "cxx_ge_to_gt", replacement: ">", reason: "跳过短 run 到达 length 时，下一轮同样的长度检查会返回 false"}
+  - {file: "src/core/string/regex.cpp", line: 107, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start == length 时 literal_find 立即因 start >= length 返回 false，循环结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 128, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start == length 时 simple_run_find 立即返回 false，循环结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 256, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "group == size 时 operator[] 同样返回空串，格式化结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 269, column: 49, mutator: "cxx_lt_to_le", replacement: "<=", reason: "group == size 时 operator[] 同样返回空串，格式化结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 369, column: 12, mutator: "cxx_lt_to_le", replacement: "<=", reason: "regex_exec 只会返回负数、-1 或 >=1，rc == 0 路径不可达"}
+  - {file: "src/core/string/regex.cpp", line: 381, column: 12, mutator: "cxx_le_to_lt", replacement: "<", reason: "rc == 1 只表示无捕获组，构造仅含 group0 的捕获块不改变公开结果"}
+  - {file: "src/core/string/regex.cpp", line: 539, column: 33, mutator: "cxx_lt_to_le", replacement: "<=", reason: "length / 4 + 16 等于上限时两个分支取值相同"}
+  - {file: "src/core/string/regex.cpp", line: 548, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start == length 时 literal_find 立即返回 false，循环结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 554, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start == length 时 simple_run_find 立即返回 false，循环结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 586, column: 29, mutator: "cxx_lt_to_le", replacement: "<=", reason: "length / 4 + 16 等于上限时两个分支取值相同"}
+  - {file: "src/core/string/regex.cpp", line: 594, column: 16, mutator: "cxx_lt_to_le", replacement: "<=", reason: "regex_exec 只会返回负数、-1 或 >=1，rc == 0 路径不可达"}
+  - {file: "src/core/string/regex.cpp", line: 607, column: 50, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "进入扩容分支时已至少匹配一次，start_offset 必然大于 0"}
+  - {file: "src/core/string/regex.cpp", line: 610, column: 39, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "此处 consumed 在 1..length 之间，density 不会为 0"}
+  - {file: "src/core/string/regex.cpp", line: 612, column: 26, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "estimate == capacity 时 reserve 等同无操作"}
+  - {file: "src/core/string/regex.cpp", line: 620, column: 16, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "rc == 1 时仅构造 group0 捕获块，公开结果不变"}
+  - {file: "src/core/string/regex.cpp", line: 808, column: 26, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "match.size() == 1 时捕获组循环不会执行"}
+  - {file: "src/core/string/regex.cpp", line: 906, column: 39, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start == end 时空视图与空串行为相同"}
+  - {file: "src/core/string/regex.cpp", line: 920, column: 39, mutator: "cxx_lt_to_le", replacement: "<=", reason: "start == end 时空视图与空串行为相同"}
+  - {file: "src/core/string/regex.cpp", line: 924, column: 35, mutator: "cxx_lt_to_le", replacement: "<=", reason: "last_pos == subject.length 时 tail 返回空串"}
+  - {file: "src/core/string/regex.cpp", line: 945, column: 49, mutator: "cxx_lt_to_le", replacement: "<=", reason: "index == size 时 operator[] 返回空串，与 else 分支相同"}
+  - {file: "src/core/string/regex.cpp", line: 960, column: 49, mutator: "cxx_lt_to_le", replacement: "<=", reason: "index == size 时 operator[] 返回空串，与 else 分支相同"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 124, column: 33, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "required_count == 0 时该分支不生成任何 mask，结果不变"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 205, column: 22, mutator: "cxx_ge_to_gt", replacement: ">", reason: "start_offset == length 时原逻辑和循环都不进入，结果相同"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 236, column: 48, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "code_point == 0xFF 时仅关闭字面量快速路径，回退匹配结果不变"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 263, column: 52, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "code_point == 0xFF 时仅关闭定长快速路径，回退匹配结果不变"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 272, column: 35, mutator: "cxx_lt_to_le", replacement: "<=", reason: "char_class 节点的 class_index 不会为负，边界路径不可达"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 272, column: 60, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "class_index 不会超过 0xFFFF，边界路径不可达"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 281, column: 31, mutator: "cxx_le_to_lt", replacement: "<", reason: "minimum == 0 的定长分析失败后回退普通匹配，行为不变"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 321, column: 59, mutator: "cxx_ge_to_gt", replacement: ">", reason: "minimum == 1 时关闭 run 快速路径，回退匹配结果不变"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 321, column: 79, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 的重复在解析期已拒绝，该分支不可达"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 325, column: 75, mutator: "cxx_ge_to_gt", replacement: ">", reason: "class_index == 0 时关闭 run 快速路径，回退结果不变"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 335, column: 82, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "width == 0 时空定长匹配与普通空匹配结果相同"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 478, column: 24, mutator: "cxx_lt_to_le", replacement: "<=", reason: "cache.clock 单调递增，stamp 不会相等，比较无差异"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 584, column: 39, mutator: "cxx_le_to_lt", replacement: "<", reason: "start_offset == length 时三元表达式两分支值相同"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 614, column: 33, mutator: "cxx_le_to_lt", replacement: "<", reason: "start_offset == length 时三元表达式两分支值相同"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 631, column: 38, mutator: "cxx_ge_to_gt", replacement: ">", reason: "start_run_class == 0 时只关闭起始 run 优化，不影响结果"}
+  - {file: "src/core/string/regex/engine_bridge.hpp", line: 664, column: 53, mutator: "cxx_lt_to_le", replacement: "<=", reason: "相等时 steps + attempt_steps 等于 maximum_steps，取值相同"}
+  - {file: "src/core/string/regex/engine_common.hpp", line: 280, column: 20, mutator: "cxx_lt_to_le", replacement: "<=", reason: "U+0080 经两条路径都返回非 word，结果相同"}
+  - {file: "src/core/string/regex/engine_types.hpp", line: 157, column: 33, mutator: "cxx_le_to_lt", replacement: "<", reason: "相邻区间合并只影响区间表示，不改变匹配集合"}
+  - {file: "src/core/string/regex/engine_types.hpp", line: 173, column: 25, mutator: "cxx_ge_to_gt", replacement: ">", reason: "first == 0x80 时循环上界 0x7F，两种写法都不写入 ASCII 位图"}
+  - {file: "src/core/string/regex/engine_types.hpp", line: 177, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "last == 0x7F 时两种写法都截断到 0x7F"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 208, column: 29, mutator: "cxx_ge_to_gt", replacement: ">", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 594, column: 52, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "separator == 0 时前缀为空，两种写法都落入未知属性异常"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 594, column: 73, mutator: "cxx_lt_to_le", replacement: "<=", reason: "'=' 在末尾时两种写法最终都报未知属性，错误类型与位置一致"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 703, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "class escape 的 kind 只可能是 D/W/S/H/V 及小写，A/Z 边界不可达"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 703, column: 50, mutator: "cxx_le_to_lt", replacement: "<", reason: "class escape 的 kind 只可能是 D/W/S/H/V 及小写，A/Z 边界不可达"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 997, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 1084, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 1138, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 1308, column: 27, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "八进制转义最多三位且首位为 0，value 不会超过 0xFF"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 1729, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 1840, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "capture 只可能是 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 2007, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 2026, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_parser.hpp", line: 2058, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "find_name 只返回 -1 或 >=1，不会等于 0"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 165, column: 48, mutator: "cxx_lt_to_le", replacement: "<=", reason: "child_minimum == minimum 时赋值为同一个值"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 169, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 且 child_maximum >= 0 时两条路径最终写入同一值"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 171, column: 46, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "child_maximum == maximum 时赋值为同一个值"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 204, column: 48, mutator: "cxx_lt_to_le", replacement: "<=", reason: "child_minimum == minimum 时赋值为同一个值"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 208, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 且 child_maximum >= 0 时两条路径最终写入同一值"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 210, column: 46, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "child_maximum == maximum 时赋值为同一个值"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 261, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 的重复已在外层跳过，compile_loop_body 不会收到该边界"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 377, column: 91, mutator: "cxx_le_to_lt", replacement: "<", reason: "minimum == 16 时关闭固定长度展开仅失去优化，匹配结果相同"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 388, column: 39, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 的重复不会进入该分支，边界不可达"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 404, column: 78, mutator: "cxx_ge_to_gt", replacement: ">", reason: "maximum == 0 的重复已在外层跳过，边界不可达"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 408, column: 78, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 的重复不会进入该分支，边界不可达"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 418, column: 56, mutator: "cxx_lt_to_le", replacement: "<=", reason: "capture 是有效组号，始终小于 capture_entry_ 大小"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 696, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "code_point == 0x80 时 required 预筛使用 0x80 字节，匹配结果仍由引擎判定"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 761, column: 88, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "common.count == 0 时循环体不会执行，结果相同"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 796, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "minimum == 1 时跳过收集只削弱 required 预筛，不改变匹配结果"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 801, column: 33, mutator: "cxx_lt_to_le", replacement: "<=", reason: "conditional group == 0 时跳过收集，只削弱 required 预筛"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 801, column: 62, mutator: "cxx_lt_to_le", replacement: "<=", reason: "conditional children.size() == 2 时跳过收集，只削弱 required 预筛"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 880, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "maximum == 0 的重复已被解析器拒绝，边界不可达"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 880, column: 50, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "minimum == maximum 时退回普通循环编译，匹配结果相同"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1009, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "popcount 相等时的交换只改变 required mask 顺序，集合不变"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1009, column: 74, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "popcount 相等时的交换只改变 required mask 顺序，集合不变"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1017, column: 40, mutator: "cxx_lt_to_le", replacement: "<=", reason: "unique.count == 2 时两个分支结果相同"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1050, column: 18, mutator: "cxx_lt_to_le", replacement: "<=", reason: "slot 是有效 node 下标，始终小于 first_state_ 大小"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1066, column: 18, mutator: "cxx_lt_to_le", replacement: "<=", reason: "slot 是有效 node 下标，始终小于 first_state_ 大小"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1105, column: 40, mutator: "cxx_ge_to_gt", replacement: ">", reason: "index 是有效 node 下标，始终小于 follow_ 大小"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1250, column: 24, mutator: "cxx_lt_to_le", replacement: "<=", reason: "边界值 0x800 处两个 lead_byte 分支计算出的首字节相同"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1253, column: 24, mutator: "cxx_lt_to_le", replacement: "<=", reason: "边界值 0x10000 处两个 lead_byte 分支计算出的首字节相同"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1264, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "first == 0x80 时附加 ASCII 展开为空操作"}
+  - {file: "src/core/string/regex/engine_compiler.hpp", line: 1264, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "last == 0x80 时主循环已覆盖 ASCII 首字节，附加展开可省略"}
+  - {file: "src/core/string/regex/engine_vm.hpp", line: 254, column: 28, mutator: "cxx_ge_to_gt", replacement: ">", reason: "pos == maximum 时 lookbehind 下界在两种写法下都为 0"}

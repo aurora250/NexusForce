@@ -1,0 +1,250 @@
+# baseline.yaml
+# 实际最佳目标（target）
+# 继承规则：
+# 1. 未显式列出的 leaf-module 继承所属 module/submodule 的目标。
+# 2. 未显式列出的 submodule 继承所属 module 的目标。
+# 3. 数值后的 + 表示达到该数值后继续追求 100%。
+# 4. 本文件只列需要偏离父级目标的 submodule/leaf-module。
+
+module:
+  compress:
+    branch-coverage: "85"
+    mutation-lethality: "65"
+
+  core:
+    branch-coverage: "90"
+    mutation-lethality: "75"
+    submodule:
+      algorithm:
+        branch-coverage: "95"
+        mutation-lethality: "80"
+
+      async:
+        branch-coverage: "90"
+        mutation-lethality: "70"
+
+      atomic:
+        branch-coverage: "90"
+        mutation-lethality: "70"
+
+      config:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+
+      container:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+        leaf-modules:
+          lock_free_queue: {branch-coverage: "85", mutation-lethality: "65"}
+          ttl_cache: {branch-coverage: "85", mutation-lethality: "65"}
+
+      crypto:
+        branch-coverage: "90"
+        mutation-lethality: "80"
+        leaf-modules:
+          asn1: {branch-coverage: "95", mutation-lethality: "85"}
+          bigint: {branch-coverage: "95", mutation-lethality: "85"}
+          curve25519: {branch-coverage: "95", mutation-lethality: "85"}
+          ecc: {branch-coverage: "95", mutation-lethality: "85"}
+          ed448: {branch-coverage: "95", mutation-lethality: "85"}
+          key: {branch-coverage: "95", mutation-lethality: "85"}
+          rsa: {branch-coverage: "95", mutation-lethality: "85"}
+          signature: {branch-coverage: "95", mutation-lethality: "85"}
+          x509: {branch-coverage: "95", mutation-lethality: "85"}
+          crl: {branch-coverage: "85", mutation-lethality: "70"}
+          ocsp: {branch-coverage: "85", mutation-lethality: "70"}
+          pem: {branch-coverage: "85", mutation-lethality: "70"}
+          x509_store: {branch-coverage: "90", mutation-lethality: "75"}
+
+      encoding:
+        branch-coverage: "90"
+        mutation-lethality: "80"
+
+      encrypt:
+        branch-coverage: "95"
+        mutation-lethality: "85"
+        leaf-modules:
+          encrypt_differential: {branch-coverage: "90", mutation-lethality: "75"}
+
+      exception:
+        branch-coverage: "90"
+        mutation-lethality: "65"
+        leaf-modules:
+          crash_dump: {branch-coverage: "85", mutation-lethality: "60"}
+          terminate: {branch-coverage: "85", mutation-lethality: "60"}
+
+      file:
+        branch-coverage: "90"
+        mutation-lethality: "70"
+        leaf-modules:
+          file_watcher: {branch-coverage: "85", mutation-lethality: "60"}
+        submodule:
+          json:
+            branch-coverage: "95+"
+            mutation-lethality: "80"
+            leaf-modules:
+              json_builder: {branch-coverage: "95+", mutation-lethality: "85"}
+
+      functional:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+
+      hash:
+        branch-coverage: "95"
+        mutation-lethality: "80"
+        leaf-modules:
+          hash: {branch-coverage: "90", mutation-lethality: "75"}
+          hash_differential: {branch-coverage: "90", mutation-lethality: "75"}
+          hmac: {branch-coverage: "90", mutation-lethality: "75"}
+
+      interface:
+        branch-coverage: "90"
+        mutation-lethality: "65"
+
+      io:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+
+      iterator:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+        submodule:
+          ranges:
+            branch-coverage: "90"
+            mutation-lethality: "75"
+
+      kdf:
+        branch-coverage: "95"
+        mutation-lethality: "80"
+        leaf-modules:
+          kdf_differential: {branch-coverage: "90", mutation-lethality: "75"}
+
+      locale:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+
+      memory:
+        branch-coverage: "90"
+        mutation-lethality: "70"
+        leaf-modules:
+          hazard_ptr: {branch-coverage: "85", mutation-lethality: "65"}
+          memory_pool: {branch-coverage: "95", mutation-lethality: "70"}
+
+      numeric:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+        submodule:
+          random:
+            branch-coverage: "90"
+            mutation-lethality: "70"
+
+      reflect:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+
+      serialize:
+        branch-coverage: "90"
+        mutation-lethality: "70"
+
+      simd:
+        branch-coverage: "85"
+        mutation-lethality: "65"
+        submodule:
+          scalar:
+            branch-coverage: "90"
+            mutation-lethality: "75"
+
+      string:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+        leaf-modules:
+          format: {branch-coverage: "95", mutation-lethality: "80"}
+          # regex 的 cxx_boundary 变异通过 mutation-equivalents.yaml 过滤已确认等价变异；
+          # 过滤后实测 198/259 = 76.45%；当前目标保持 60，后续可结合等价审查完善情况评估提高。
+          regex: {branch-coverage: "95", mutation-lethality: "60"}
+          utf: {branch-coverage: "95", mutation-lethality: "80"}
+          utf_iterator: {branch-coverage: "95", mutation-lethality: "80"}
+          to_numerics: {branch-coverage: "95", mutation-lethality: "80"}
+          to_string: {branch-coverage: "95", mutation-lethality: "80"}
+
+      sync:
+        branch-coverage: "90"
+        mutation-lethality: "65"
+        leaf-modules:
+          futex: {branch-coverage: "85", mutation-lethality: "60"}
+          condition_variable: {branch-coverage: "85", mutation-lethality: "60"}
+          named_mutex: {branch-coverage: "85", mutation-lethality: "60"}
+          waitable_event: {branch-coverage: "85", mutation-lethality: "60"}
+
+      system:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+        leaf-modules:
+          cmdline: {branch-coverage: "90", mutation-lethality: "70"}
+          console: {branch-coverage: "90", mutation-lethality: "70"}
+          environment: {branch-coverage: "90", mutation-lethality: "70"}
+          sysinfo: {branch-coverage: "90", mutation-lethality: "70"}
+
+      thread:
+        branch-coverage: "90"
+        mutation-lethality: "65"
+
+      time:
+        branch-coverage: "90"
+        mutation-lethality: "65"
+
+      typeinfo:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+
+      utility:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+
+  db:
+    branch-coverage: "85"
+    mutation-lethality: "60"
+
+  logging:
+    branch-coverage: "80"
+    mutation-lethality: "60"
+
+  network:
+    branch-coverage: "85"
+    mutation-lethality: "60"
+    submodule:
+      dns:
+        branch-coverage: "85"
+        mutation-lethality: "65"
+        leaf-modules:
+          dnssec: {branch-coverage: "90", mutation-lethality: "75"}
+      http:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+        submodule:
+          http2:
+            branch-coverage: "85"
+            mutation-lethality: "65"
+          http3:
+            branch-coverage: "90"
+            mutation-lethality: "75"
+      ssl:
+        branch-coverage: "90"
+        mutation-lethality: "75"
+      tcp:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+      util:
+        branch-coverage: "85"
+        mutation-lethality: "60"
+
+  plugin:
+    branch-coverage: "85"
+    mutation-lethality: "60"
+
+  tui:
+    branch-coverage: "85"
+    mutation-lethality: "60"
+    leaf-modules:
+      input_parser: {branch-coverage: "90", mutation-lethality: "70"}
+      terminal_protocol: {branch-coverage: "90", mutation-lethality: "70"}

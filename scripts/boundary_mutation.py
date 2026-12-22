@@ -3,8 +3,9 @@
 
 The script builds NexusForceUnitTests with a Clang/Mull pass plugin, runs
 mull-runner with only the cxx_boundary mutation group enabled, and aggregates
-the reported mutants by module.  Module names match scripts/coverage.py so the
-two reports can be compared directly.
+the reported mutants by module.  It uses the same module tree and baseline
+target resolution as scripts/coverage.py; leaf modules combine the include hpp
+component with its corresponding src (when present).
 
 Mull mutates LLVM IR at compile time, so the source tree is not modified.
 The instrumented build is kept in a separate build directory.
@@ -13,12 +14,15 @@ Requirements:
   * mull-runner and the mull-ir-frontend-<LLVM major> plugin matching the
     Clang used to build the project (Mull 0.39 or newer is recommended).
   * A Clang toolchain matching the plugin version.
+  * PyYAML for baseline.yaml target resolution and mutation-equivalents.yaml.
 
 Output files in --report-dir:
   * mutation-report.json / mutation-report.html: raw Mull Elements report.
-  * summary.json: per-module and per-scope boundary kill statistics.
-  * files.csv: per-file statistics.
-  * mutants.csv: every selected boundary mutant with its status.
+  * summary.json: per-module and per-scope boundary statistics, baseline comparison and metadata.
+  * files.csv: per-file statistics (includes canonical module node).
+  * mutants.csv: every selected boundary mutant with its status and node.
+  * equivalent-exclusions.csv: selected mutants removed by the equivalent-mutant filter.
+  * modules.csv: one row per module node with baseline target/status.
   * mull-runner.log: output from the mull-runner invocation.
 """
 
@@ -34,10 +38,32 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from metrics_common import (  # noqa: E402
+    ModuleTree,
+    add_baseline_arguments,
+    add_selection_arguments,
+    baseline_metadata,
+    build_selection,
+    compare_with_baseline,
+    comparison_summary,
+    load_baseline_args,
+    print_baseline_comparison,
+    print_module_list,
+    validate_baseline_tree,
+    write_modules_csv,
+)
 DEFAULT_BUILD_DIR = ROOT / ".tmp" / "mutation-build"
 DEFAULT_REPORT_DIR = ROOT / ".tmp" / "mutation" / "report"
 DEFAULT_REPORT_NAME = "mutation-report"
+DEFAULT_EQUIVALENTS = ROOT / "mutation-equivalents.yaml"
 
 MULL_BOUNDARY_GROUP = "cxx_boundary"
 BOUNDARY_MUTATORS = {
@@ -76,36 +102,6 @@ def resolve_path(value, default):
         return default
     path = Path(value)
     return path if path.is_absolute() else (ROOT / path)
-
-
-def module_name(rel):
-    parts = rel.split("/")
-    if rel.startswith("src/"):
-        if len(parts) >= 4 and parts[1] == "core":
-            return "core/" + parts[2]
-        if len(parts) >= 4 and parts[1] == "network":
-            return "/".join(parts[1:3])
-        return parts[1] if len(parts) > 1 else rel
-    if len(parts) >= 4 and parts[1] == "NeForce":
-        if parts[2] == "core" and len(parts) >= 5:
-            return "core/" + parts[3]
-        if parts[2] == "network" and len(parts) >= 5:
-            return "/".join(parts[2:4])
-        return parts[2]
-    return "/".join(parts[1:2])
-
-
-def collect_source_modules():
-    modules = {"src": set(), "include": set()}
-    for scope, base in (("src", ROOT / "src"), ("include", ROOT / "include" / "NeForce")):
-        if not base.is_dir():
-            continue
-        for path in base.rglob("*"):
-            if not path.is_file() or path.suffix.lower() not in SOURCE_SUFFIXES:
-                continue
-            rel = path.relative_to(ROOT).as_posix()
-            modules[scope].add(module_name(rel))
-    return modules
 
 
 def scope_of_relative(rel):
@@ -160,32 +156,6 @@ def run_capture(cmd, timeout=None):
 
 def yaml_quote(value):
     return "'" + str(value).replace("'", "''") + "'"
-
-
-def module_path_pattern(scope, module):
-    base = r"src" if scope == "src" else r"include[\\/]NeForce"
-    module_regex = "".join(
-        r"[\\/]" if char == "/" else re.escape(char) for char in module
-    )
-    pattern = rf"(?:^|[\\/]){base}[\\/]{module_regex}[\\/]"
-    # core and network are the only modules for which module_name() stops at
-    # one path component; nested directories belong to child modules.
-    if "/" not in module and module in ("core", "network"):
-        pattern += r"[^\\/]+$"
-    return pattern
-
-
-def build_include_patterns(specs, scopes, all_modules):
-    patterns = []
-    if all_modules:
-        for scope in scopes:
-            base = r"src" if scope == "src" else r"include[\\/]NeForce"
-            patterns.append(rf"(?:^|[\\/]){base}[\\/]")
-    else:
-        for scope, module in specs:
-            patterns.append(module_path_pattern(scope, module))
-    # Preserve order while removing duplicates.
-    return list(dict.fromkeys(patterns))
 
 
 def write_mull_config(path, compile_commands, include_patterns, exclude_patterns):
@@ -589,7 +559,81 @@ def run_mull(args, report_dir, toolchain, config_path, binary, runner_args):
     return report_path, True
 
 
-def load_boundary_mutants(report_path):
+def load_equivalent_rules(path):
+    if not path.exists():
+        return 0, []
+    if yaml is None:
+        raise SystemExit("PyYAML is required to read the equivalent-mutant exclusion file")
+    data = yaml.safe_load(path.read_text()) or {}
+    version = int(data.get("version", 0)) if isinstance(data, dict) else 0
+    raw_rules = data.get("equivalents", []) if isinstance(data, dict) else []
+    if not isinstance(raw_rules, list):
+        raise SystemExit(f"invalid equivalents file: {path} (expected a list under 'equivalents')")
+
+    rules = []
+    seen = set()
+    for index, raw in enumerate(raw_rules):
+        if not isinstance(raw, dict):
+            raise SystemExit(f"invalid equivalent rule #{index + 1} in {path}: expected a mapping")
+        try:
+            rule = {
+                "file": str(raw["file"]).replace("\\", "/"),
+                "line": int(raw["line"]),
+                "column": int(raw["column"]),
+                "mutator": str(raw["mutator"]),
+                "replacement": str(raw["replacement"]),
+                "reason": str(raw.get("reason", "")).strip(),
+            }
+        except (KeyError, TypeError, ValueError) as error:
+            raise SystemExit(f"invalid equivalent rule #{index + 1} in {path}: {error}") from error
+        if not rule["reason"]:
+            raise SystemExit(f"equivalent rule #{index + 1} in {path} has no reason")
+        key = (rule["file"], rule["line"], rule["column"], rule["mutator"], rule["replacement"])
+        if key in seen:
+            raise SystemExit(f"duplicate equivalent rule in {path}: {key}")
+        seen.add(key)
+        rules.append(rule)
+    return version, rules
+
+
+def mutant_key(mutant):
+    return (
+        mutant["file"],
+        int(mutant["line"]),
+        int(mutant["column"]),
+        mutant["mutator"],
+        mutant["replacement"],
+    )
+
+
+def filter_equivalent_mutants(mutants, rules):
+    rule_by_key = {
+        (rule["file"], rule["line"], rule["column"], rule["mutator"], rule["replacement"]): rule
+        for rule in rules
+    }
+    matched = set()
+    kept = []
+    excluded = []
+
+    for mutant in mutants:
+        key = mutant_key(mutant)
+        rule = rule_by_key.get(key)
+        if rule is None:
+            kept.append(mutant)
+            continue
+        matched.add(key)
+        entry = dict(mutant)
+        entry["reason"] = rule["reason"]
+        excluded.append(entry)
+
+    unmatched = [
+        rule for key, rule in rule_by_key.items()
+        if key not in matched
+    ]
+    return kept, excluded, unmatched
+
+
+def load_boundary_mutants(report_path, tree):
     data = json.loads(report_path.read_text())
     mutants = []
     for filepath, file_info in data.get("files", {}).items():
@@ -609,7 +653,7 @@ def load_boundary_mutants(report_path):
                 {
                     "file": rel,
                     "scope": scope,
-                    "module": module_name(rel),
+                    "node": tree.node_for_file(rel),
                     "line": start.get("line"),
                     "column": start.get("column"),
                     "end_line": end.get("line"),
@@ -655,42 +699,154 @@ def finalize_counts(counts):
     }
 
 
-def aggregate(mutants, scopes, specs, all_modules):
-    file_counts = defaultdict(new_counts)
-    module_counts = {"src": defaultdict(new_counts), "include": defaultdict(new_counts)}
-    scope_counts = {"src": new_counts(), "include": new_counts()}
-    selected = []
-    wanted = set(specs)
-    for mutant in mutants:
-        if mutant["scope"] not in scopes:
-            continue
-        if not all_modules and (mutant["scope"], mutant["module"]) not in wanted:
-            continue
-        selected.append(mutant)
-        key = (mutant["scope"], mutant["module"])
-        add_status(file_counts[mutant["file"]], mutant["status"])
-        add_status(module_counts[mutant["scope"]][mutant["module"]], mutant["status"])
-        add_status(scope_counts[mutant["scope"]], mutant["status"])
-    rows = []
-    for rel, counts in sorted(file_counts.items()):
-        row = {
-            "file": rel,
-            "scope": scope_of_relative(rel),
-            "module": module_name(rel),
-        }
-        row.update(finalize_counts(counts))
-        rows.append(row)
-    modules = {
-        scope: {name: finalize_counts(counts) for name, counts in sorted(values.items())}
-        for scope, values in module_counts.items()
+def build_include_patterns(tree, selection, scopes, all_modules):
+    patterns = []
+    if all_modules:
+        for scope in scopes:
+            base = r"src" if scope == "src" else r"include[\\/]NeForce"
+            patterns.append(rf"(?:^|[\\/]){base}[\\/]")
+    else:
+        for path in selection.paths:
+            effective = selection.effective_scopes(path)
+            files = tree.files_for(path, effective)
+            if tree.kind(path) == "leaf":
+                for rel in files:
+                    parts = rel.split("/")
+                    patterns.append(
+                        r"(?:^|[\\/])" + r"[\\/]".join(
+                            re.escape(part) for part in parts
+                        ) + "$"
+                    )
+            else:
+                directories = sorted({
+                    rel.rsplit("/", 1)[0]
+                    for rel in files
+                    if "/" in rel
+                })
+                for directory in directories:
+                    parts = directory.split("/")
+                    patterns.append(
+                        r"(?:^|[\\/])" + r"[\\/]".join(
+                            re.escape(part) for part in parts
+                        ) + r"[\\/]"
+                    )
+    if not patterns:
+        # A selected leaf with no source files must not turn into "all files".
+        patterns.append(r"(?:^|[\\/])__no_selected_source_files__[\\/]")
+    return list(dict.fromkeys(patterns))
+
+
+def aggregate_node_mutants(mutants, tree):
+    counts = {
+        "src": defaultdict(new_counts),
+        "include": defaultdict(new_counts),
     }
-    totals = {scope: finalize_counts(counts) for scope, counts in scope_counts.items()}
-    return selected, rows, modules, totals
+    files = {
+        "src": defaultdict(set),
+        "include": defaultdict(set),
+    }
+    for mutant in mutants:
+        node = mutant.get("node")
+        scope = mutant.get("scope")
+        if not node or scope not in counts:
+            continue
+        for path in [node] + tree.ancestors(node):
+            add_status(counts[scope][path], mutant["status"])
+            files[scope][path].add(mutant["file"])
+    result = {"src": {}, "include": {}}
+    for scope in ("src", "include"):
+        for path, counts_for_node in counts[scope].items():
+            stats = finalize_counts(counts_for_node)
+            stats["files"] = len(files[scope][path])
+            stats["kind"] = tree.kind(path)
+            result[scope][path] = stats
+    return result
 
 
-def print_stats(label, stats):
-    kill_pct = "N/A" if stats["kill_pct"] is None else f"{stats['kill_pct']:6.2f}%"
-    print(f"{label}")
+def select_mutants(mutants, selection):
+    return [
+        mutant for mutant in mutants
+        if mutant.get("node") and selection.includes(
+            mutant["node"], mutant["scope"]
+        )
+    ]
+
+
+def build_file_rows(mutants):
+    file_counts = defaultdict(new_counts)
+    meta = {}
+    for mutant in mutants:
+        file_counts[mutant["file"]]
+        add_status(file_counts[mutant["file"]], mutant["status"])
+        meta[mutant["file"]] = (mutant["scope"], mutant["node"])
+    rows = []
+    for file in sorted(file_counts):
+        scope, node = meta[file]
+        row = {"file": file, "scope": scope, "node": node}
+        row.update(finalize_counts(file_counts[file]))
+        rows.append(row)
+    return rows
+
+
+def snapshot_mutants(mutants, scope=None):
+    counts = new_counts()
+    files = set()
+    for mutant in mutants:
+        if scope is not None and mutant.get("scope") != scope:
+            continue
+        add_status(counts, mutant["status"])
+        files.add(mutant["file"])
+    stats = finalize_counts(counts)
+    stats["files"] = len(files)
+    return stats
+
+
+def node_kill_current(stats_by_scope, path, scopes):
+    seen = False
+    total = 0
+    killed = 0
+    for scope in scopes:
+        stats = stats_by_scope.get(scope, {}).get(path)
+        if stats is None:
+            continue
+        seen = True
+        total += stats["mutants"]
+        killed += stats["killed"]
+    if not seen or not total:
+        return None
+    return 100.0 * killed / total
+
+
+def build_comparisons(selection, tree, stats_by_scope, baseline):
+    comparisons = {}
+    for path in selection.paths:
+        scopes = [
+            scope for scope in ("src", "include")
+            if scope in selection.effective_scopes(path)
+        ]
+        current = node_kill_current(stats_by_scope, path, scopes)
+        comparison = compare_with_baseline(
+            baseline, path, current, "mutation-lethality"
+        )
+        comparison["kind"] = tree.kind(path)
+        comparison["scope"] = selection.effective_scope_label(path)
+        comparisons[path] = comparison
+    return comparisons
+
+
+def comparison_rows(selection, comparisons):
+    return [
+        {"node": path, **comparisons[path]}
+        for path in selection.paths
+    ]
+
+
+def print_boundary_stats(label, stats):
+    kill_pct = (
+        "N/A" if stats["kill_pct"] is None
+        else f"{stats['kill_pct']:6.2f}%"
+    )
+    print(label)
     print(
         f"  boundary: {stats['killed']}/{stats['mutants']} killed {kill_pct}"
         f"  survived {stats['survived']}  no_coverage {stats['no_coverage']}"
@@ -699,34 +855,61 @@ def print_stats(label, stats):
     )
 
 
-def show_files(rows, scope, name):
-    selected = [row for row in rows if row["scope"] == scope and row["module"] == name]
-    selected.sort(key=lambda row: (row["kill_pct"] if row["kill_pct"] is not None else 100.0, row["file"]))
-    for row in selected:
-        kill_pct = "N/A" if row["kill_pct"] is None else f"{row['kill_pct']:.2f}%"
+def print_node(tree, selection, stats_by_scope, comparisons, path):
+    print(f"{path} [{tree.kind(path)}]")
+    print_baseline_comparison(comparisons[path], "mutation-lethality")
+    shown = False
+    for scope in ("src", "include"):
+        if scope not in selection.effective_scopes(path):
+            continue
+        stats = stats_by_scope.get(scope, {}).get(path)
+        if stats is None:
+            continue
+        shown = True
+        kill_pct = (
+            "N/A" if stats["kill_pct"] is None
+            else f"{stats['kill_pct']:.2f}%"
+        )
         print(
-            f"  {row['file']}: {row['killed']}/{row['mutants']} killed ({kill_pct}), "
-            f"survived {row['survived']}, no_coverage {row['no_coverage']}"
+            f"  {scope}: boundary {stats['killed']}/{stats['mutants']} killed "
+            f"{kill_pct}, survived {stats['survived']}, "
+            f"no_coverage {stats['no_coverage']}, timeout {stats['timeout']}"
+        )
+    if not shown:
+        print("  no mutation data")
+
+
+def show_files(rows, tree, selection, path):
+    scopes = selection.effective_scopes(path)
+    files = set(tree.files_for(path, scopes))
+    selected = [row for row in rows if row["file"] in files]
+    selected.sort(
+        key=lambda row: (
+            row["kill_pct"] if row["kill_pct"] is not None else 100.0,
+            row["file"],
+        )
+    )
+    for row in selected:
+        kill_pct = (
+            "N/A" if row["kill_pct"] is None
+            else f"{row['kill_pct']:.2f}%"
+        )
+        print(
+            f"  {row['file']}: {row['killed']}/{row['mutants']} killed "
+            f"({kill_pct}), survived {row['survived']}, "
+            f"no_coverage {row['no_coverage']}"
         )
 
 
-def write_reports(report_dir, rows, mutants, modules, totals, toolchain, args):
+def write_reports(report_dir, rows, mutants, modules, totals, comparisons,
+                  selection, toolchain, args, baseline, equivalent_exclusions,
+                  equivalents_meta):
     report_dir.mkdir(parents=True, exist_ok=True)
     with open(report_dir / "files.csv", "w", newline="") as f:
         fieldnames = [
-            "file",
-            "scope",
-            "module",
-            "mutants",
-            "killed",
-            "test_failure",
-            "runtime_error",
-            "timeout",
-            "survived",
-            "no_coverage",
-            "other",
-            "kill_pct",
-            "kill_pct_covered",
+            "file", "scope", "node", "mutants", "killed", "test_failure",
+            "runtime_error", "timeout", "survived", "no_coverage", "other",
+            "kill_pct", "kill_pct_covered",
         ]
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
@@ -734,25 +917,37 @@ def write_reports(report_dir, rows, mutants, modules, totals, toolchain, args):
             writer.writerow({name: row.get(name) for name in fieldnames})
     with open(report_dir / "mutants.csv", "w", newline="") as f:
         fieldnames = [
-            "file",
-            "scope",
-            "module",
-            "line",
-            "column",
-            "end_line",
-            "end_column",
-            "id",
-            "mutator",
-            "status",
-            "replacement",
+            "file", "scope", "node", "line", "column", "end_line",
+            "end_column", "id", "mutator", "status", "replacement",
         ]
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        for mutant in sorted(mutants, key=lambda item: (item["file"], item["line"] or 0, item["column"] or 0)):
+        for mutant in sorted(
+            mutants,
+            key=lambda item: (
+                item["file"], item["line"] or 0, item["column"] or 0
+            ),
+        ):
             writer.writerow({name: mutant.get(name) for name in fieldnames})
+    with open(report_dir / "equivalent-exclusions.csv", "w", newline="") as f:
+        fieldnames = [
+            "file", "scope", "node", "line", "column", "end_line",
+            "end_column", "id", "mutator", "status", "replacement", "reason",
+        ]
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for mutant in sorted(
+            equivalent_exclusions,
+            key=lambda item: (
+                item["file"], item["line"] or 0, item["column"] or 0
+            ),
+        ):
+            writer.writerow({name: mutant.get(name) for name in fieldnames})
+
     summary = {
         "source": "边界变异杀伤率（Mull cxx_boundary）",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "metric": "mutation-lethality",
         "tool": {
             "runner": toolchain["runner"] if toolchain else None,
             "mull": toolchain["plugin"]["mull"] if toolchain else None,
@@ -766,9 +961,16 @@ def write_reports(report_dir, rows, mutants, modules, totals, toolchain, args):
             "mutators": sorted(BOUNDARY_MUTATORS),
             "killed_statuses": sorted(KILLED_STATUSES),
             "killed": "Killed + RuntimeError + Timeout",
-            "kill_pct": "killed / boundary mutants * 100",
-            "kill_pct_covered": "killed / (killed + survived) * 100",
+            "kill_pct": "killed / boundary mutants after equivalent-mutant filtering * 100",
+            "kill_pct_covered": "killed / (killed + survived) after equivalent-mutant filtering * 100",
             "no_coverage": "mutants not reached by the selected tests",
+            "equivalent_filter": "mutants matching mutation-equivalents.yaml are excluded",
+            "baseline_metric": "mutation-lethality",
+            "baseline_compare": (
+                "node kill_pct over its effective selected scopes vs the "
+                "resolved baseline target"
+            ),
+            "leaf_module": "include component plus corresponding src (if any)",
         },
         "runtime": {
             "gtest_filter": args.gtest_filter or None,
@@ -777,49 +979,30 @@ def write_reports(report_dir, rows, mutants, modules, totals, toolchain, args):
             "timeout_seconds": args.timeout,
             "workers": args.workers,
             "report_only": args.report_only or bool(args.report_file),
+            "scope": args.scope,
+            "all_modules": args.all_modules,
         },
+        "baseline": baseline_metadata(args, baseline, "mutation-lethality"),
+        "equivalents": equivalents_meta,
         "total_src": totals["src"],
         "total_include": totals["include"],
         "modules_src": modules["src"],
         "modules_include": modules["include"],
+        "overall": totals["overall"],
+        "baseline_comparison": {
+            "metric": "mutation-lethality",
+            "scope": args.scope,
+            "nodes": comparisons,
+            "summary": comparison_summary(comparisons),
+        },
     }
-    # The "overall" block is built from finalized counters; recompute it from
-    # the raw module totals so that statuses remain mutually exclusive.
-    overall_counts = new_counts()
-    for scope in ("src", "include"):
-        overall_counts["total"] += totals[scope]["mutants"]
-        overall_counts["Killed"] += totals[scope]["test_failure"]
-        overall_counts["RuntimeError"] += totals[scope]["runtime_error"]
-        overall_counts["Timeout"] += totals[scope]["timeout"]
-        overall_counts["Survived"] += totals[scope]["survived"]
-        overall_counts["NoCoverage"] += totals[scope]["no_coverage"]
-        overall_counts["Other"] += totals[scope]["other"]
-    summary["overall"] = finalize_counts(overall_counts)
     with open(report_dir / "summary.json", "w") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
+    write_modules_csv(
+        report_dir / "modules.csv",
+        comparison_rows(selection, comparisons),
+    )
     return summary
-
-
-def parse_specs(module_args, scopes):
-    specs = []
-    seen = set()
-    for raw in module_args:
-        name = raw
-        scope_override = None
-        if raw.startswith("src/"):
-            name = raw[4:]
-            scope_override = "src"
-        elif raw.startswith("include/"):
-            name = raw[8:]
-            scope_override = "include"
-        for scope in scopes:
-            if scope_override and scope != scope_override:
-                continue
-            key = (scope, name)
-            if key not in seen:
-                seen.add(key)
-                specs.append(key)
-    return specs
 
 
 def main():
@@ -828,18 +1011,15 @@ def main():
         epilog=(
             "Examples:\n"
             "  python3 scripts/boundary_mutation.py core/string\n"
-            "  python3 scripts/boundary_mutation.py network/http --scope src\n"
-            "  python3 scripts/boundary_mutation.py --all --gtest-filter='Regex*'\n"
-            "  python3 scripts/boundary_mutation.py core/string --report-only\n"
+            "  python3 scripts/boundary_mutation.py core/string/regex\n"
+            "  python3 scripts/boundary_mutation.py --all --report-only\n"
             "  python3 scripts/boundary_mutation.py --all --list\n"
+            "  python3 scripts/boundary_mutation.py core/string/regex --report-only --no-equivalents\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("modules", nargs="*", help="module names, e.g. core, network/http, logging")
-    parser.add_argument("--module", action="append", default=[], help="module name (repeatable)")
-    parser.add_argument("--all", action="store_true", dest="all_modules", help="include all modules")
-    parser.add_argument("--scope", choices=["src", "include", "both"], default="both")
-    parser.add_argument("--list", action="store_true", help="list modules found under src and include and exit")
+    add_selection_arguments(parser)
+    add_baseline_arguments(parser)
     parser.add_argument("--build-dir", default=str(DEFAULT_BUILD_DIR))
     parser.add_argument("--report-dir", default=str(DEFAULT_REPORT_DIR))
     parser.add_argument("--report-name", default=DEFAULT_REPORT_NAME)
@@ -858,6 +1038,16 @@ def main():
     parser.add_argument("--tests-file", default="", help="file with one GTest name per line; overrides --gtest-filter")
     parser.add_argument("--gtest-filter", default="", help="GTest filter passed to NexusForceUnitTests")
     parser.add_argument("--covered-only", action="store_true", help="omit mutants not covered by the selected tests")
+    parser.add_argument(
+        "--equivalents",
+        default="",
+        help="equivalent-mutant exclusion YAML (default: mutation-equivalents.yaml)",
+    )
+    parser.add_argument(
+        "--no-equivalents",
+        action="store_true",
+        help="disable equivalent-mutant filtering",
+    )
     parser.add_argument("--min-kill-rate", type=float, default=None, help="fail if the overall kill rate is below this percentage")
     parser.add_argument("--files", action="store_true", help="show per-file mutation statistics")
     parser.add_argument("--mull-runner", default="", help="path to mull-runner (default: PATH or $MULL_RUNNER)")
@@ -873,35 +1063,46 @@ def main():
     if args.min_kill_rate is not None and not 0.0 <= args.min_kill_rate <= 100.0:
         parser.error("--min-kill-rate must be between 0 and 100")
 
-    known_modules = collect_source_modules()
+    baseline = load_baseline_args(args)
+    tree = ModuleTree(baseline)
+    validate_baseline_tree(baseline, tree, "mutation")
+
     if args.list:
-        for scope in ("src", "include"):
-            print(f"{scope}:")
-            for name in sorted(known_modules[scope]):
-                print(f"  {name}")
+        print_module_list(tree, baseline)
         return 0
 
     module_args = list(args.module) + list(args.modules)
     if not module_args and not args.all_modules:
         parser.error("specify at least one module, or use --all")
     scopes = ["src", "include"] if args.scope == "both" else [args.scope]
-    specs = parse_specs(module_args, scopes)
-    if not args.all_modules:
-        if not specs:
-            raise SystemExit("no modules selected for the requested scope")
-        unknown_specs = [
-            spec for spec in specs if spec[1] not in known_modules[spec[0]]
-        ]
-        for scope, name in unknown_specs:
-            eprint(f"[mutation] warning: {scope}/{name} is not a known source module")
+    selection, warnings = build_selection(
+        tree, module_args, args.all_modules, scopes
+    )
+    if baseline is not None and args.scope != "both":
+        eprint(
+            "[mutation] note: baseline leaf targets are hpp+src pairs; "
+            f"--scope {args.scope} compares only that side"
+        )
+    for warning in warnings:
+        eprint(f"[mutation] warning: {warning}")
+    if not selection.paths:
+        raise SystemExit("no modules selected for the requested scope")
 
     build_dir = resolve_path(args.build_dir, DEFAULT_BUILD_DIR)
     report_dir = resolve_path(args.report_dir, DEFAULT_REPORT_DIR)
+    equivalents_path = None
+    if not args.no_equivalents:
+        configured_equivalents = args.equivalents or str(DEFAULT_EQUIVALENTS)
+        equivalents_path = resolve_path(configured_equivalents, DEFAULT_EQUIVALENTS)
+        if not equivalents_path.exists() and args.equivalents:
+            raise SystemExit(f"equivalent-mutant exclusion file not found: {equivalents_path}")
     report_only = args.report_only or bool(args.report_file)
     toolchain = None
     if report_only:
         if args.report_file:
-            report_path = resolve_path(args.report_file, report_dir / f"{args.report_name}.json")
+            report_path = resolve_path(
+                args.report_file, report_dir / f"{args.report_name}.json"
+            )
         else:
             report_path = report_dir / f"{args.report_name}.json"
         if not report_path.exists():
@@ -922,10 +1123,6 @@ def main():
             configure_build(build_dir, toolchain, args.reconfigure)
             if not compile_commands.exists():
                 raise SystemExit(f"missing compile database: {compile_commands}")
-            # Keep the build configuration independent of the selected modules:
-            # the plugin uses it at compile time, while module filters are only
-            # applied by mull-runner.  This lets module selection change without
-            # recompiling the project.
             build_config_path = build_dir / "mull-build.yml"
             write_mull_config(
                 build_config_path,
@@ -937,7 +1134,9 @@ def main():
         if not compile_commands.exists():
             raise SystemExit(f"missing compile database: {compile_commands}")
 
-        include_patterns = build_include_patterns(specs, scopes, args.all_modules)
+        include_patterns = build_include_patterns(
+            tree, selection, scopes, args.all_modules
+        )
         config_path = build_dir / "mull-run.yml"
         write_mull_config(
             config_path,
@@ -956,46 +1155,115 @@ def main():
             args, report_dir, toolchain, config_path, binary, runner_args
         )
         if not has_report:
-            # Still emit empty reports so callers can consistently inspect
-            # summary.json and files.csv.
             report_path = report_dir / f"{args.report_name}.json"
 
     if report_path.exists():
-        mutants = load_boundary_mutants(report_path)
+        mutants = load_boundary_mutants(report_path, tree)
     else:
         mutants = []
-    selected, rows, modules, totals = aggregate(
-        mutants, scopes, specs, args.all_modules
-    )
-    summary = write_reports(
-        report_dir, rows, selected, modules, totals, toolchain, args
-    )
 
-    if args.all_modules:
-        for scope in scopes:
-            for name, stats in modules[scope].items():
-                print_stats(f"{scope}/{name}", stats)
-                if args.files:
-                    show_files(rows, scope, name)
+    if equivalents_path is not None:
+        equivalents_version, equivalent_rules = load_equivalent_rules(equivalents_path)
     else:
-        for scope, name in specs:
-            stats = modules[scope].get(name)
-            if stats is None:
-                eprint(f"[mutation] no boundary mutants for {scope}/{name}")
+        equivalents_version, equivalent_rules = 0, []
+    equivalent_exclusions = []
+    unmatched_equivalents = []
+    if equivalent_rules:
+        mutants, equivalent_exclusions, unmatched_equivalents = filter_equivalent_mutants(
+            mutants, equivalent_rules
+        )
+        if unmatched_equivalents:
+            eprint(
+                f"[mutation] warning: {len(unmatched_equivalents)} equivalent rules "
+                f"matched no mutant in the report"
+            )
+
+    selected_mutants = select_mutants(mutants, selection)
+    selected_exclusions = select_mutants(equivalent_exclusions, selection)
+    if selected_exclusions:
+        eprint(
+            f"[mutation] excluded {len(selected_exclusions)} equivalent mutants "
+            f"using {equivalents_path}"
+        )
+    stats_by_scope = aggregate_node_mutants(mutants, tree)
+    comparisons = build_comparisons(
+        selection, tree, stats_by_scope, baseline
+    )
+    rows = build_file_rows(selected_mutants)
+
+    modules = {"src": {}, "include": {}}
+    for path in selection.paths:
+        kind = tree.kind(path)
+        for scope in ("src", "include"):
+            if scope not in selection.effective_scopes(path):
                 continue
-            print_stats(f"{scope}/{name}", stats)
-            if args.files:
-                show_files(rows, scope, name)
+            stats = stats_by_scope.get(scope, {}).get(path)
+            if stats is not None:
+                entry = {"kind": kind, "files": stats.get("files", 0)}
+                entry.update(
+                    {key: value for key, value in stats.items()
+                     if key not in ("kind", "files")}
+                )
+                modules[scope][path] = entry
 
-    for scope in scopes:
-        if args.all_modules or modules[scope]:
-            print_stats(f"{scope}/(selected total)", totals[scope])
+    totals = {
+        "src": snapshot_mutants(selected_mutants, "src"),
+        "include": snapshot_mutants(selected_mutants, "include"),
+        "overall": snapshot_mutants(selected_mutants),
+    }
+    equivalents_meta = {
+        "path": str(equivalents_path) if equivalents_path is not None else None,
+        "enabled": equivalents_path is not None,
+        "version": equivalents_version,
+        "rules": len(equivalent_rules),
+        "matched_rules": len(equivalent_rules) - len(unmatched_equivalents),
+        "unmatched_rules": [
+            {
+                "file": rule["file"],
+                "line": rule["line"],
+                "column": rule["column"],
+                "mutator": rule["mutator"],
+                "replacement": rule["replacement"],
+            }
+            for rule in unmatched_equivalents
+        ],
+        "excluded_mutants": len(selected_exclusions),
+        "excluded_mutants_in_report": len(equivalent_exclusions),
+    }
+    summary = write_reports(
+        report_dir, rows, selected_mutants, modules, totals, comparisons,
+        selection, toolchain, args, baseline, selected_exclusions,
+        equivalents_meta,
+    )
+
+    baseline_meta = summary["baseline"]
+    print(
+        f"[mutation] baseline: "
+        f"{baseline_meta['path'] if baseline_meta['loaded'] else 'disabled'}"
+        f" (mutation-lethality)"
+    )
+    for path in selection.paths:
+        print_node(tree, selection, stats_by_scope, comparisons, path)
+        if args.files:
+            show_files(rows, tree, selection, path)
+
+    if "src" in scopes:
+        print_boundary_stats("src/(selected total)", totals["src"])
+    if "include" in scopes:
+        print_boundary_stats("include/(selected total)", totals["include"])
     overall = summary["overall"]
-    if overall["mutants"] == 0:
-        eprint("[mutation] no boundary mutants found for the selected modules")
-    else:
-        print_stats("overall", overall)
+    print_boundary_stats("overall", overall)
 
+    below = [
+        path for path in selection.paths
+        if comparisons[path].get("status") == "below"
+    ]
+    if args.fail_on_baseline and below:
+        eprint(
+            f"[mutation] FAILED: {len(below)} selected module(s) below baseline: "
+            + ", ".join(below)
+        )
+        return 1
     if args.min_kill_rate is not None:
         if overall["kill_pct"] is None:
             eprint("[mutation] FAILED: no mutants to compute a kill rate")

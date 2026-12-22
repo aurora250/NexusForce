@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Measure GCC gcov line and branch coverage for selected project modules.
 
-The script is self-contained: it can configure/build a coverage build, run the
-unit-test target in resilient chunks, collect gcov JSON data and aggregate it by
-module.
+Uses the same module tree and baseline target resolution as
+scripts/boundary_mutation.py.  Leaf modules combine the include hpp component
+with its corresponding src (when present).  The script can configure/build a
+coverage build, run the unit-test target in resilient chunks and aggregate the
+gcov data by module.  Baseline targets are read from baseline.yaml and output
+as target/current/status comparisons in summary.json and modules.csv.  Gcov
+branches flagged as throw edges are excluded from branch coverage because they
+represent implicit exception/unwind paths rather than explicit decisions.
 """
 
 import argparse
@@ -17,10 +22,27 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from metrics_common import (  # noqa: E402
+    ModuleTree,
+    add_baseline_arguments,
+    add_selection_arguments,
+    baseline_metadata,
+    build_selection,
+    compare_with_baseline,
+    comparison_summary,
+    load_baseline_args,
+    print_baseline_comparison,
+    print_module_list,
+    validate_baseline_tree,
+    write_modules_csv,
+)
 DEFAULT_BUILD_DIR = ROOT / ".tmp" / "coverage-build"
 DEFAULT_REPORT_DIR = ROOT / ".tmp" / "coverage" / "report"
 
@@ -34,23 +56,6 @@ def resolve_path(value, default):
         return default
     path = Path(value)
     return path if path.is_absolute() else (ROOT / path)
-
-
-def module_name(rel):
-    parts = rel.split("/")
-    if rel.startswith("src/"):
-        if len(parts) >= 4 and parts[1] == "core":
-            return "core/" + parts[2]
-        if len(parts) >= 4 and parts[1] == "network":
-            return "/".join(parts[1:3])
-        return parts[1] if len(parts) > 1 else rel
-    if len(parts) >= 4 and parts[1] == "NeForce":
-        if parts[2] == "core" and len(parts) >= 5:
-            return "core/" + parts[3]
-        if parts[2] == "network" and len(parts) >= 5:
-            return "/".join(parts[2:4])
-        return parts[2]
-    return "/".join(parts[1:2])
 
 
 def configure_if_needed(build_dir, jobs):
@@ -286,7 +291,7 @@ def run_tests(binary, report_dir, chunk_size, timeout_s, tests_file, gtest_filte
     return results
 
 
-def collect_coverage(build_dir, report_dir, jobs):
+def collect_coverage(build_dir, report_dir, jobs, tree):
     gcov = shutil.which("gcov")
     if not gcov:
         raise SystemExit("gcov not found; GCC --coverage build is required")
@@ -353,12 +358,14 @@ def collect_coverage(build_dir, report_dir, jobs):
                 count = lentry.get("count", 0) or 0
                 branches = lentry.get("branches") or []
                 slot = file_lines[rel].setdefault(
-                    lineno, {"covered": False, "branch_taken": set(), "branch_slots": 0}
+                    lineno,
+                    {"covered": False, "branch_taken": set(), "branch_slots": 0, "branch_throw": []},
                 )
                 if count > 0:
                     slot["covered"] = True
                 if len(branches) > slot["branch_slots"]:
                     slot["branch_slots"] = len(branches)
+                    slot["branch_throw"] = [bool(branch.get("throw", False)) for branch in branches]
                 for index, branch in enumerate(branches):
                     if (branch.get("count", 0) or 0) > 0:
                         slot["branch_taken"].add(index)
@@ -368,17 +375,34 @@ def collect_coverage(build_dir, report_dir, jobs):
     for rel, lines in sorted(file_lines.items()):
         total_lines = len(lines)
         covered_lines = sum(1 for value in lines.values() if value["covered"])
-        total_branches = sum(value["branch_slots"] for value in lines.values())
-        taken_branches = sum(
-            min(len(value["branch_taken"]), value["branch_slots"]) for value in lines.values()
-        )
+        total_branches = 0
+        taken_branches = 0
+        partial_branches = []
+
+        for lineno, value in sorted(lines.items()):
+            throw_flags = value["branch_throw"]
+            nonthrow_slots = [
+                index
+                for index in range(value["branch_slots"])
+                if index >= len(throw_flags) or not throw_flags[index]
+            ]
+            nonthrow_taken = sum(1 for index in nonthrow_slots if index in value["branch_taken"])
+            total_branches += len(nonthrow_slots)
+            taken_branches += nonthrow_taken
+
+            if nonthrow_slots and nonthrow_taken < len(nonthrow_slots):
+                partial_branches.append(
+                    {"line": lineno, "taken": nonthrow_taken, "total": len(nonthrow_slots)}
+                )
+
         line_pct = (100.0 * covered_lines / total_lines) if total_lines else 0.0
         branch_pct = (100.0 * taken_branches / total_branches) if total_branches else 0.0
-        kind = "src" if rel.startswith("src/") else "include"
+        scope = "src" if rel.startswith("src/") else "include"
         rows.append(
             {
                 "file": rel,
-                "kind": kind,
+                "scope": scope,
+                "node": tree.node_for_file(rel),
                 "lines_total": total_lines,
                 "lines_covered": covered_lines,
                 "line_pct": round(line_pct, 2),
@@ -388,15 +412,6 @@ def collect_coverage(build_dir, report_dir, jobs):
             }
         )
         uncovered_lines = sorted(lineno for lineno, value in lines.items() if not value["covered"])
-        partial_branches = [
-            {
-                "line": lineno,
-                "taken": min(len(value["branch_taken"]), value["branch_slots"]),
-                "total": value["branch_slots"],
-            }
-            for lineno, value in sorted(lines.items())
-            if value["branch_slots"] > 0 and len(value["branch_taken"]) < value["branch_slots"]
-        ]
         if uncovered_lines or partial_branches:
             uncovered_map[rel] = {
                 "uncovered_lines": uncovered_lines,
@@ -404,80 +419,130 @@ def collect_coverage(build_dir, report_dir, jobs):
             }
 
     report_dir.mkdir(parents=True, exist_ok=True)
-    with open(report_dir / "files.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["file"])
-        writer.writeheader()
-        writer.writerows(rows)
     with open(report_dir / "uncovered.json", "w") as f:
         json.dump(uncovered_map, f, separators=(",", ":"))
 
-    def aggregate(kind):
-        module_stats = defaultdict(
-            lambda: {
-                "lines_total": 0,
-                "lines_covered": 0,
-                "branches_total": 0,
-                "branches_taken": 0,
-                "files": 0,
-            }
-        )
-        for row in rows:
-            if row["kind"] != kind:
-                continue
-            mod = module_stats[module_name(row["file"])]
-            mod["lines_total"] += row["lines_total"]
-            mod["lines_covered"] += row["lines_covered"]
-            mod["branches_total"] += row["branches_total"]
-            mod["branches_taken"] += row["branches_taken"]
-            mod["files"] += 1
-        modules = {}
-        total = {
-            "files": 0,
-            "lines_total": 0,
-            "lines_covered": 0,
-            "branches_total": 0,
-            "branches_taken": 0,
-        }
-        for name, mod in sorted(module_stats.items()):
-            modules[name] = {
-                "files": mod["files"],
-                "lines_total": mod["lines_total"],
-                "lines_covered": mod["lines_covered"],
-                "line_pct": round(100.0 * mod["lines_covered"] / mod["lines_total"], 2)
-                if mod["lines_total"]
-                else 0.0,
-                "branches_total": mod["branches_total"],
-                "branches_taken": mod["branches_taken"],
-                "branch_pct": round(100.0 * mod["branches_taken"] / mod["branches_total"], 2)
-                if mod["branches_total"]
-                else 0.0,
-            }
-            for key in total:
-                total[key] += mod[key]
-        total["line_pct"] = round(100.0 * total["lines_covered"] / total["lines_total"], 2) if total["lines_total"] else 0.0
-        total["branch_pct"] = (
-            round(100.0 * total["branches_taken"] / total["branches_total"], 2)
-            if total["branches_total"]
-            else 0.0
-        )
-        return modules, total
+    return rows
 
-    src_modules, src_total = aggregate("src")
-    include_modules, include_total = aggregate("include")
-    summary = {
-        "total_src": src_total,
-        "total_include": include_total,
-        "modules_src": src_modules,
-        "modules_include": include_modules,
+
+def coverage_counts():
+    return {
+        "files": 0,
+        "lines_total": 0,
+        "lines_covered": 0,
+        "branches_total": 0,
+        "branches_taken": 0,
     }
-    with open(report_dir / "summary.json", "w") as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
-    eprint(f"[coverage] report written to {report_dir}")
-    return summary, rows
 
 
-def print_module_block(scope, name, stats):
-    print(f"{scope}/{name}")
+def finalize_coverage_counts(counts):
+    result = dict(counts)
+    result["line_pct"] = (
+        round(100.0 * result["lines_covered"] / result["lines_total"], 2)
+        if result["lines_total"]
+        else 0.0
+    )
+    result["branch_pct"] = (
+        round(100.0 * result["branches_taken"] / result["branches_total"], 2)
+        if result["branches_total"]
+        else 0.0
+    )
+    return result
+
+
+def aggregate_coverage(rows, tree):
+    raw = {
+        "src": defaultdict(coverage_counts),
+        "include": defaultdict(coverage_counts),
+    }
+    for row in rows:
+        node = row.get("node")
+        scope = row.get("scope")
+        if not node or scope not in raw:
+            continue
+        for path in [node] + tree.ancestors(node):
+            slot = raw[scope][path]
+            slot["files"] += 1
+            slot["lines_total"] += row["lines_total"]
+            slot["lines_covered"] += row["lines_covered"]
+            slot["branches_total"] += row["branches_total"]
+            slot["branches_taken"] += row["branches_taken"]
+    return {
+        scope: {
+            path: finalize_coverage_counts(counts)
+            for path, counts in modules.items()
+        }
+        for scope, modules in raw.items()
+    }
+
+
+def coverage_total(rows, scope=None):
+    counts = coverage_counts()
+    for row in rows:
+        if scope is not None and row.get("scope") != scope:
+            continue
+        counts["files"] += 1
+        counts["lines_total"] += row["lines_total"]
+        counts["lines_covered"] += row["lines_covered"]
+        counts["branches_total"] += row["branches_total"]
+        counts["branches_taken"] += row["branches_taken"]
+    return finalize_coverage_counts(counts)
+
+
+def coverage_branch_current(stats_by_scope, path, scopes):
+    seen = False
+    taken = 0
+    total = 0
+    for scope in scopes:
+        stats = stats_by_scope.get(scope, {}).get(path)
+        if stats is None:
+            continue
+        seen = True
+        taken += stats["branches_taken"]
+        total += stats["branches_total"]
+    if not seen:
+        return None
+    return (100.0 * taken / total) if total else 0.0
+
+
+def build_comparisons(selection, tree, stats_by_scope, baseline):
+    comparisons = {}
+    for path in selection.paths:
+        scopes = [
+            scope for scope in ("src", "include")
+            if scope in selection.effective_scopes(path)
+        ]
+        current = coverage_branch_current(stats_by_scope, path, scopes)
+        comparison = compare_with_baseline(
+            baseline, path, current, "branch-coverage"
+        )
+        comparison["kind"] = tree.kind(path)
+        comparison["scope"] = selection.effective_scope_label(path)
+        comparisons[path] = comparison
+    return comparisons
+
+
+def comparison_rows(selection, comparisons):
+    return [
+        {"node": path, **comparisons[path]}
+        for path in selection.paths
+    ]
+
+
+def write_files_csv(report_dir, rows):
+    fieldnames = [
+        "file", "scope", "node", "lines_total", "lines_covered",
+        "line_pct", "branches_total", "branches_taken", "branch_pct",
+    ]
+    with open(report_dir / "files.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({name: row.get(name) for name in fieldnames})
+
+
+def print_coverage_total(label, stats):
+    print(label)
     print(
         f"  lines   : {stats.get('lines_covered', 0)}/{stats.get('lines_total', 0)} "
         f"{stats.get('line_pct', 0.0):6.2f}%"
@@ -488,13 +553,39 @@ def print_module_block(scope, name, stats):
     )
 
 
-def show_files(rows, scope, name):
-    selected = [row for row in rows if row["kind"] == scope and module_name(row["file"]) == name]
-    selected.sort(key=lambda row: (row["line_pct"], row["branch_pct"], row["file"]))
+def print_node(tree, selection, stats_by_scope, comparisons, path):
+    print(f"{path} [{tree.kind(path)}]")
+    print_baseline_comparison(comparisons[path], "branch-coverage")
+    shown = False
+    for scope in ("src", "include"):
+        if scope not in selection.effective_scopes(path):
+            continue
+        stats = stats_by_scope.get(scope, {}).get(path)
+        if stats is None:
+            continue
+        shown = True
+        print(
+            f"  {scope}: lines {stats['lines_covered']}/{stats['lines_total']} "
+            f"({stats['line_pct']:.2f}%), branches "
+            f"{stats['branches_taken']}/{stats['branches_total']} "
+            f"({stats['branch_pct']:.2f}%)"
+        )
+    if not shown:
+        print("  no coverage data")
+
+
+def show_files(rows, tree, selection, path):
+    scopes = selection.effective_scopes(path)
+    files = set(tree.files_for(path, scopes))
+    selected = [row for row in rows if row["file"] in files]
+    selected.sort(
+        key=lambda row: (row["line_pct"], row["branch_pct"], row["file"])
+    )
     for row in selected:
         print(
             f"  {row['file']}: lines {row['lines_covered']}/{row['lines_total']} "
-            f"({row['line_pct']:.2f}%), branches {row['branches_taken']}/{row['branches_total']} "
+            f"({row['line_pct']:.2f}%), branches "
+            f"{row['branches_taken']}/{row['branches_total']} "
             f"({row['branch_pct']:.2f}%)"
         )
 
@@ -505,17 +596,16 @@ def main():
         epilog=(
             "Examples:\n"
             "  python3 scripts/coverage.py core\n"
-            "  python3 scripts/coverage.py network/http db --scope src\n"
-            "  python3 scripts/coverage.py --all --collect-only\n"
-            "  python3 scripts/coverage.py tui --gtest-filter='Tui*' --collect-only\n"
+            "  python3 scripts/coverage.py core/string/regex --scope both\n"
+            "  python3 scripts/coverage.py --all --report-only\n"
+            "  python3 scripts/coverage.py --all --list\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("modules", nargs="*", help="module names, e.g. core, network/http, tui")
-    parser.add_argument("--module", action="append", default=[], help="module name (repeatable)")
-    parser.add_argument("--all", action="store_true", dest="all_modules", help="show all modules")
-    parser.add_argument("--scope", choices=["src", "include", "both"], default="both")
-    parser.add_argument("--collect-only", action="store_true", help="reuse existing .gcda; do not build/run tests")
+    add_selection_arguments(parser)
+    add_baseline_arguments(parser)
+    parser.add_argument("--collect-only", "--report-only", action="store_true", dest="collect_only",
+                        help="reuse existing .gcda; do not build/run tests")
     parser.add_argument("--no-build", action="store_true", help="skip configure/build; still run tests")
     parser.add_argument("--build-dir", default=str(DEFAULT_BUILD_DIR))
     parser.add_argument("--report-dir", default=str(DEFAULT_REPORT_DIR))
@@ -528,9 +618,30 @@ def main():
     parser.add_argument("--files", action="store_true", help="show per-file coverage for selected modules")
     args = parser.parse_args()
 
+    baseline = load_baseline_args(args)
+    tree = ModuleTree(baseline)
+    validate_baseline_tree(baseline, tree, "coverage")
+
+    if args.list:
+        print_module_list(tree, baseline)
+        return 0
+
     module_args = list(args.module) + list(args.modules)
     if not module_args and not args.all_modules:
         parser.error("specify at least one module, or use --all")
+    scopes = ["src", "include"] if args.scope == "both" else [args.scope]
+    selection, warnings = build_selection(
+        tree, module_args, args.all_modules, scopes
+    )
+    if baseline is not None and args.scope != "both":
+        eprint(
+            "[coverage] note: baseline leaf targets are hpp+src pairs; "
+            f"--scope {args.scope} compares only that side"
+        )
+    for warning in warnings:
+        eprint(f"[coverage] warning: {warning}")
+    if not selection.paths:
+        raise SystemExit("no matching coverage data for selected modules")
 
     build_dir = resolve_path(args.build_dir, DEFAULT_BUILD_DIR)
     report_dir = resolve_path(args.report_dir, DEFAULT_REPORT_DIR)
@@ -549,58 +660,107 @@ def main():
             args.tests_file,
             args.gtest_filter,
         )
-    summary, rows = collect_coverage(build_dir, report_dir, args.jobs)
+    rows = collect_coverage(build_dir, report_dir, args.jobs, tree)
 
-    scopes = ["src", "include"] if args.scope == "both" else [args.scope]
-    specs = []
-    if args.all_modules:
-        names = set()
-        for scope in scopes:
-            names.update(summary.get(f"modules_{scope}", {}).keys())
-        for scope in scopes:
-            for name in sorted(names):
-                specs.append((scope, name))
-    else:
-        seen = set()
-        for raw in module_args:
-            name = raw
-            scope_override = None
-            if raw.startswith("src/"):
-                name = raw[4:]
-                scope_override = "src"
-            elif raw.startswith("include/"):
-                name = raw[8:]
-                scope_override = "include"
-            for scope in scopes:
-                if scope_override and scope != scope_override:
-                    continue
-                key = (scope, name)
-                if key not in seen:
-                    seen.add(key)
-                    specs.append(key)
+    selected_rows = [
+        row for row in rows
+        if row.get("node") and selection.includes(row["node"], row["scope"])
+    ]
+    stats_by_scope = aggregate_coverage(rows, tree)
+    comparisons = build_comparisons(
+        selection, tree, stats_by_scope, baseline
+    )
 
-    found = 0
-    for scope, name in specs:
-        stats = summary.get(f"modules_{scope}", {}).get(name)
-        if stats is None:
-            if not args.all_modules:
-                eprint(f"[coverage] no coverage data for {scope}/{name}")
-            continue
-        found += 1
-        print_module_block(scope, name, stats)
-        if args.files:
-            show_files(rows, scope, name)
-
-    if args.all_modules:
-        for scope in scopes:
-            stats = summary.get(f"total_{scope}", {})
-            if not stats:
+    modules = {"src": {}, "include": {}}
+    for path in selection.paths:
+        kind = tree.kind(path)
+        for scope in ("src", "include"):
+            if scope not in selection.effective_scopes(path):
                 continue
-            print_module_block(scope, "(total)", stats)
+            stats = stats_by_scope.get(scope, {}).get(path)
+            if stats is not None:
+                modules[scope][path] = {"kind": kind, **stats}
 
-    if found == 0 and not args.all_modules:
-        raise SystemExit("no matching coverage data for selected modules")
+    total_src = coverage_total(selected_rows, "src")
+    total_include = coverage_total(selected_rows, "include")
+    overall = coverage_total(selected_rows)
+    baseline_meta = baseline_metadata(args, baseline, "branch-coverage")
+    summary = {
+        "source": "覆盖率（行/分支，gcov）",
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "metric": "branch-coverage",
+        "tool": {"gcov": shutil.which("gcov")},
+        "definition": {
+            "line_pct": "lines_covered / lines_total * 100",
+            "branch_pct": "non-throw branches_taken / non-throw branches_total * 100",
+            "branch_filter": "exclude gcov branches whose throw flag is true",
+            "baseline_metric": "branch-coverage",
+            "baseline_compare": (
+                "node branch_pct over its effective selected scopes vs the "
+                "resolved baseline target"
+            ),
+            "leaf_module": "include component plus corresponding src (if any)",
+        },
+        "runtime": {
+            "gtest_filter": args.gtest_filter or None,
+            "tests_file": args.tests_file or None,
+            "collect_only": bool(args.collect_only),
+            "scope": args.scope,
+            "all_modules": args.all_modules,
+            "jobs": args.jobs,
+            "chunk_size": args.chunk_size,
+            "timeout_seconds": args.timeout,
+        },
+        "baseline": baseline_meta,
+        "total_src": total_src,
+        "total_include": total_include,
+        "modules_src": modules["src"],
+        "modules_include": modules["include"],
+        "overall": overall,
+        "baseline_comparison": {
+            "metric": "branch-coverage",
+            "scope": args.scope,
+            "nodes": comparisons,
+            "summary": comparison_summary(comparisons),
+        },
+    }
+    report_dir.mkdir(parents=True, exist_ok=True)
+    with open(report_dir / "summary.json", "w") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+    write_files_csv(report_dir, selected_rows)
+    write_modules_csv(
+        report_dir / "modules.csv",
+        comparison_rows(selection, comparisons),
+    )
+
+    print(
+        f"[coverage] baseline: "
+        f"{baseline_meta['path'] if baseline_meta['loaded'] else 'disabled'}"
+        f" (branch-coverage)"
+    )
+    for path in selection.paths:
+        print_node(tree, selection, stats_by_scope, comparisons, path)
+        if args.files:
+            show_files(selected_rows, tree, selection, path)
+
+    if "src" in scopes:
+        print_coverage_total("src/(selected total)", total_src)
+    if "include" in scopes:
+        print_coverage_total("include/(selected total)", total_include)
+    print_coverage_total("overall", overall)
+
+    below = [
+        path for path in selection.paths
+        if comparisons[path].get("status") == "below"
+    ]
+    if args.fail_on_baseline and below:
+        eprint(
+            f"[coverage] FAILED: {len(below)} selected module(s) below baseline: "
+            + ", ".join(below)
+        )
+        return 1
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
