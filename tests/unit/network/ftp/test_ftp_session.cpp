@@ -1092,10 +1092,10 @@ TEST(FtpClient, CommandErrorBranches) {
     EXPECT_EQ(features[0], "SIZE");
 
     EXPECT_EQ(client.syst(), "UNIX Type: L8");
-    EXPECT_THROW(client.syst(), ftp_exception);
+    EXPECT_THROW(ignore = client.syst(), ftp_exception);
     EXPECT_EQ(client.pwd(), "/quoted");
-    EXPECT_THROW(client.pwd(), ftp_exception);
-    EXPECT_THROW(client.pwd(), ftp_exception);
+    EXPECT_THROW(ignore = client.pwd(), ftp_exception);
+    EXPECT_THROW(ignore = client.pwd(), ftp_exception);
 
     client.cwd("/ok");
     EXPECT_THROW(client.cwd("/bad"), ftp_exception);
@@ -1113,16 +1113,16 @@ TEST(FtpClient, CommandErrorBranches) {
     EXPECT_THROW(client.noop(), ftp_exception);
 
     EXPECT_EQ(client.file_size("good"), 123U);
-    EXPECT_THROW(client.file_size("bad"), ftp_exception);
-    EXPECT_THROW(client.file_size("err"), ftp_exception);
+    EXPECT_THROW(ignore = client.file_size("bad"), ftp_exception);
+    EXPECT_THROW(ignore = client.file_size("err"), ftp_exception);
     EXPECT_EQ(client.modified_time("good"), "20240101120000");
-    EXPECT_THROW(client.modified_time("bad"), ftp_exception);
+    EXPECT_THROW(ignore = client.modified_time("bad"), ftp_exception);
 
     const auto mlst_entry = client.mlst("good");
     EXPECT_EQ(mlst_entry.name, "/good");
     EXPECT_EQ(mlst_entry.size, 5_B);
-    EXPECT_THROW(client.mlst("nofact"), ftp_exception);
-    EXPECT_THROW(client.mlst("bad"), ftp_exception);
+    EXPECT_THROW(ignore = client.mlst("nofact"), ftp_exception);
+    EXPECT_THROW(ignore = client.mlst("bad"), ftp_exception);
 
     client.set_utf8(true);
     EXPECT_THROW(client.set_utf8(false), ftp_exception);
@@ -1132,8 +1132,8 @@ TEST(FtpClient, CommandErrorBranches) {
     EXPECT_THROW(client.rename("good", "bad"), ftp_exception);
 
     client.set_transfer_mode(transfer_mode::ascii);
-    EXPECT_THROW(client.file_size("good"), ftp_exception);
-    EXPECT_THROW(client.download_resume("good", 1), ftp_exception);
+    EXPECT_THROW(ignore = client.file_size("good"), ftp_exception);
+    EXPECT_THROW(ignore = client.download_resume("good", 1), ftp_exception);
     EXPECT_THROW(client.upload_resume("good", "x", 1, 1), ftp_exception);
     EXPECT_THROW(client.append("good", "x", 1), ftp_exception);
     client.set_transfer_mode(transfer_mode::binary);
@@ -1205,7 +1205,7 @@ TEST(FtpClient, ServerRoundTripBinaryAndAscii) {
     client.upload("/dir/ascii.txt", "a\nb", 3);
     downloaded = client.download("/dir/ascii.txt");
     EXPECT_EQ(string_from_chars(downloaded), "a\nb");
-    EXPECT_THROW(client.file_size("/dir/ascii.txt"), ftp_exception);
+    EXPECT_THROW(ignore = client.file_size("/dir/ascii.txt"), ftp_exception);
     client.set_transfer_mode(transfer_mode::binary);
 #ifdef NEFORCE_PLATFORM_WINDOWS
     EXPECT_EQ(client.file_size("/dir/ascii.txt"), 4U);
@@ -1276,22 +1276,22 @@ TEST(FtpSession, StandalonePublicApi) {
     EXPECT_THROW(session.set_data_protection(data_protection::private_), ftp_exception);
     EXPECT_THROW(session.reply_pasv(), ftp_exception);
     EXPECT_THROW(session.reply_epsv(), ftp_exception);
-    EXPECT_THROW(session.accept_data(milliseconds{10}), ftp_exception);
-    EXPECT_THROW(session.open_active("127,0,0,1,10,20", false), ftp_exception);
-    EXPECT_THROW(session.open_active("|1|127.0.0.1|2580|", true), ftp_exception);
+    EXPECT_THROW(ignore = session.accept_data(milliseconds{10}), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("127,0,0,1,10,20", false), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("|1|127.0.0.1|2580|", true), ftp_exception);
 
     auto active_cfg = cfg;
     active_cfg.require_data_tls = false;
     active_cfg.allow_active = false;
     session.set_config(active_cfg);
-    EXPECT_THROW(session.open_active("127,0,0,1,10,20", false), ftp_exception);
-    EXPECT_THROW(session.open_active("|1|127.0.0.1|2580|", true), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("127,0,0,1,10,20", false), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("|1|127.0.0.1|2580|", true), ftp_exception);
     auto invalid_cfg = active_cfg;
     invalid_cfg.allow_active = true;
     session.set_config(invalid_cfg);
-    EXPECT_THROW(session.open_active("bad", false), ftp_exception);
-    EXPECT_THROW(session.open_active("bad", true), ftp_exception);
-    EXPECT_THROW(session.open_active("127,0,0,1,0,0", false), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("bad", false), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("bad", true), ftp_exception);
+    EXPECT_THROW(ignore = session.open_active("127,0,0,1,0,0", false), ftp_exception);
 
     auto passive_cfg = active_cfg;
     passive_cfg.allow_passive = false;
@@ -1312,7 +1312,7 @@ TEST(FtpSession, StandalonePublicApi) {
     auto tls_cfg = good_cfg;
     tls_cfg.require_data_tls = true;
     session.set_config(tls_cfg);
-    EXPECT_THROW(session.accept_data(milliseconds{0}), ftp_exception);
+    EXPECT_THROW(ignore = session.accept_data(milliseconds{0}), ftp_exception);
     session.set_config(good_cfg);
     session.reply_epsv();
     const string epsv_reply = read_control_line(pair.client);
@@ -1640,8 +1640,8 @@ TEST(FtpClient, PassiveAndActiveSetupFailures) {
     ftp_client client;
     client.connect("127.0.0.1", fake.port);
     client.login_anonymous();
-    EXPECT_THROW(client.list(), ftp_exception);
-    EXPECT_THROW(client.download_resume("/x", 5), ftp_exception);
+    EXPECT_THROW(ignore = client.list(), ftp_exception);
+    EXPECT_THROW(ignore = client.download_resume("/x", 5), ftp_exception);
     client.set_data_connection_mode(data_connection_mode::active);
     EXPECT_THROW(client.upload("/x", "data", 4), ftp_exception);
     client.disconnect();
@@ -1683,7 +1683,7 @@ TEST(FtpClient, PassiveDataConnectFailureAndTransferErrors) {
         ftp_client client;
         client.connect("127.0.0.1", fake.port);
         client.login_anonymous();
-        EXPECT_THROW(client.list(), socket_exception);
+        EXPECT_THROW(ignore = client.list(), socket_exception);
         client.disconnect();
         fake.stop();
         EXPECT_TRUE(fake.error.empty());
@@ -1743,10 +1743,10 @@ TEST(FtpClient, PassiveDataConnectFailureAndTransferErrors) {
         ftp_client client;
         client.connect("127.0.0.1", fake.port);
         client.login_anonymous();
-        EXPECT_THROW(client.download("/bad"), ftp_exception);
-        EXPECT_THROW(client.download("/finishfail"), ftp_exception);
+        EXPECT_THROW(ignore = client.download("/bad"), ftp_exception);
+        EXPECT_THROW(ignore = client.download("/finishfail"), ftp_exception);
         EXPECT_THROW(client.upload("/x", "u", 1), ftp_exception);
-        EXPECT_THROW(client.download_resume("/x", 5), ftp_exception);
+        EXPECT_THROW(ignore = client.download_resume("/x", 5), ftp_exception);
         client.disconnect();
         fake.stop();
         EXPECT_TRUE(fake.error.empty());

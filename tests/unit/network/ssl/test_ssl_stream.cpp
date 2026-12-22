@@ -346,16 +346,16 @@ TEST_F(SslStreamTest, ExportKeyingMaterialRejectsUninitializedAndDtls) {
     const byte_t context[2] = {1, 2};
     const const_byte_view view(context, sizeof(context));
     ssl_stream stream;
-    EXPECT_THROW(stream.export_keying_material("label", view, 16), ssl_exception);
+    EXPECT_THROW(ignore = stream.export_keying_material("label", view, 16), ssl_exception);
     ssl_context ctx(ssl_method::tls_client);
     ssl_stream tls_stream(ctx);
-    EXPECT_THROW(tls_stream.export_keying_material("label", view, 16), ssl_exception);
+    EXPECT_THROW(ignore = tls_stream.export_keying_material("label", view, 16), ssl_exception);
     ssl_context dtls_ctx(ssl_method::dtls_client);
     udp_socket socket;
     socket.open(ip_family::inet4);
     ssl_stream dtls_stream(dtls_ctx);
     dtls_stream.set_fd(socket.native_handle());
-    EXPECT_THROW(dtls_stream.export_keying_material("label", view, 16), ssl_exception);
+    EXPECT_THROW(ignore = dtls_stream.export_keying_material("label", view, 16), ssl_exception);
     dtls_stream.close();
 }
 

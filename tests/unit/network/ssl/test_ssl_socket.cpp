@@ -386,7 +386,8 @@ TEST_F(SslSocketTest, PeerCertificateInfoAndAlpnAfterTlsHandshake) {
 TEST_F(SslSocketTest, ExportKeyingMaterialWithoutSslThrows) {
     ssl_socket socket;
     const byte_t context[2] = {1, 2};
-    EXPECT_THROW(socket.export_keying_material("label", const_byte_view(context, sizeof(context)), 16), ssl_exception);
+    EXPECT_THROW(ignore = socket.export_keying_material("label", const_byte_view(context, sizeof(context)), 16),
+                 ssl_exception);
 }
 
 TEST_F(SslSocketTest, PeerOcspResponsesWithoutSslReturnsEmpty) {
