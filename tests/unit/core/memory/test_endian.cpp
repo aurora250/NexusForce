@@ -241,3 +241,51 @@ TEST(ReadWriteRoundTrip, BE64) {
     endian::write_be64(buf, original);
     EXPECT_EQ(endian::read_be64(buf), original);
 }
+
+TEST(WriteLETest, Uint32WritesOnlyFourBytes) {
+    byte_t dest[5] = {0x5A, 0x5A, 0x5A, 0x5A, 0x5A};
+    endian::write_le32(dest, 0x12345678);
+    EXPECT_EQ(dest[0], 0x78);
+    EXPECT_EQ(dest[1], 0x56);
+    EXPECT_EQ(dest[2], 0x34);
+    EXPECT_EQ(dest[3], 0x12);
+    EXPECT_EQ(dest[4], 0x5A);
+}
+
+TEST(WriteLETest, Uint64WritesOnlyEightBytes) {
+    byte_t dest[9] = {0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A};
+    endian::write_le64(dest, 0x0123456789ABCDEF);
+    EXPECT_EQ(dest[0], 0xEF);
+    EXPECT_EQ(dest[1], 0xCD);
+    EXPECT_EQ(dest[2], 0xAB);
+    EXPECT_EQ(dest[3], 0x89);
+    EXPECT_EQ(dest[4], 0x67);
+    EXPECT_EQ(dest[5], 0x45);
+    EXPECT_EQ(dest[6], 0x23);
+    EXPECT_EQ(dest[7], 0x01);
+    EXPECT_EQ(dest[8], 0x5A);
+}
+
+TEST(WriteBETest, Uint32WritesOnlyFourBytes) {
+    byte_t dest[5] = {0x5A, 0x5A, 0x5A, 0x5A, 0x5A};
+    endian::write_be32(dest, 0x12345678);
+    EXPECT_EQ(dest[0], 0x12);
+    EXPECT_EQ(dest[1], 0x34);
+    EXPECT_EQ(dest[2], 0x56);
+    EXPECT_EQ(dest[3], 0x78);
+    EXPECT_EQ(dest[4], 0x5A);
+}
+
+TEST(WriteBETest, Uint64WritesOnlyEightBytes) {
+    byte_t dest[9] = {0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A};
+    endian::write_be64(dest, 0x0123456789ABCDEF);
+    EXPECT_EQ(dest[0], 0x01);
+    EXPECT_EQ(dest[1], 0x23);
+    EXPECT_EQ(dest[2], 0x45);
+    EXPECT_EQ(dest[3], 0x67);
+    EXPECT_EQ(dest[4], 0x89);
+    EXPECT_EQ(dest[5], 0xAB);
+    EXPECT_EQ(dest[6], 0xCD);
+    EXPECT_EQ(dest[7], 0xEF);
+    EXPECT_EQ(dest[8], 0x5A);
+}

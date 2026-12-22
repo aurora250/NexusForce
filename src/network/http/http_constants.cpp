@@ -880,11 +880,10 @@ bool http_parse_cookie_date(const string_view value, datetime& out) noexcept {
         return false;
     }
 
-    const datetime parsed(year, month, day, hour, minute, second);
-    if (!parsed.date().is_valid()) {
+    if (!date::is_valid(year, month, day)) {
         return false;
     }
-    out = parsed;
+    out = datetime(year, month, day, hour, minute, second);
     return true;
 }
 

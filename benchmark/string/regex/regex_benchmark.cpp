@@ -240,6 +240,24 @@ static void BM_NfRegex_ReplaceAllLarge(benchmark::State& state) {
 }
 BENCHMARK(BM_NfRegex_ReplaceAllLarge);
 
+static void BM_NfRegex_FindAllLiteral(benchmark::State& state) {
+    regex re("lorem");
+
+    for (auto _: state) {
+        benchmark::DoNotOptimize(re.find_all(large_text()));
+    }
+}
+BENCHMARK(BM_NfRegex_FindAllLiteral);
+
+static void BM_NfRegex_ReplaceAllLiteral(benchmark::State& state) {
+    regex re("lorem");
+
+    for (auto _: state) {
+        benchmark::DoNotOptimize(re.replace_all(large_text(), "x"));
+    }
+}
+BENCHMARK(BM_NfRegex_ReplaceAllLiteral);
+
 // ============================================================
 // 8. Worst case backtracking under the per-attempt budget
 // ============================================================

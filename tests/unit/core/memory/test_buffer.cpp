@@ -197,3 +197,49 @@ TEST(BufferTest, SingleBufferSequencesAndEmptyOperations) {
     auto grown = buffer.prepare(8);
     EXPECT_EQ(grown[0].size(), 8U);
 }
+
+TEST(BufferTest, SequencePushBackReusesSpareCapacity) {
+    char data[8] = {};
+    mutable_buffers buffers(mutable_buffer(data, 8));
+    for (int i = 0; i < 4; ++i) {
+        buffers.push_back(mutable_buffer(data + i, 1));
+    }
+    EXPECT_EQ(buffers.size(), 5u);
+    EXPECT_EQ(buffers[4].data(), data + 3);
+    EXPECT_EQ(buffers[4].size(), 1u);
+
+    const_buffers constants(const_buffer(data, 8));
+    for (int i = 0; i < 4; ++i) {
+        constants.push_back(const_buffer(data + i, 1));
+    }
+    EXPECT_EQ(constants.size(), 5u);
+    EXPECT_EQ(constants[4].data(), data + 3);
+    EXPECT_EQ(constants[4].size(), 1u);
+}
+
+TEST(BufferTest, PrepareExactlyAtRemainingCapacityKeepsStorage) {
+    dynamic_buffer buffer;
+    auto prepared = buffer.prepare(8);
+    const auto capacity = buffer.capacity();
+    buffer.commit(3);
+    auto exact = buffer.prepare(capacity - 3);
+    EXPECT_EQ(buffer.capacity(), capacity);
+    EXPECT_EQ(exact[0].data(), prepared[0].data() + 3);
+    EXPECT_EQ(exact[0].size(), capacity - 3);
+}
+
+TEST(BufferTest, ConsumeExactlyAllWrittenDataResetsToStart) {
+    dynamic_buffer buffer;
+    auto writable = buffer.prepare(4);
+    memory_copy(writable[0].data(), "abcd", 4);
+    buffer.commit(4);
+    const auto capacity = buffer.capacity();
+    buffer.consume(4);
+    EXPECT_EQ(buffer.size(), 0u);
+    EXPECT_EQ(buffer.capacity(), capacity);
+    writable = buffer.prepare(2);
+    writable[0][0] = 'x';
+    writable[0][1] = 'y';
+    buffer.commit(2);
+    EXPECT_EQ(string(buffer.data(), buffer.size()), "xy");
+}

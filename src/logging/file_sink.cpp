@@ -1,138 +1,117 @@
 #include <NeForce/core/exception/system_exception.hpp>
-#include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/file/path.hpp>
+#include <NeForce/core/string/string.hpp>
 #include <NeForce/logging/file_sink.hpp>
+#include <NeForce/logging/logger.hpp>
+#include <ctime>
+#include "logging_gate.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
-void file_sink::open_new_file() {
-    string filename = base_filename_.str();
-
-    if (enable_date_rotation_ && !current_date_.empty()) {
-        filename += "." + current_date_;
-    }
-    if (file_index_ > 0) {
-        filename += "." + to_string(file_index_);
+namespace {
+    vector<file_sink*>& live_file_sinks() {
+        static auto* sinks = new vector<file_sink*>();
+        return *sinks;
     }
 
-    path p(filename);
-
-    filesystem::create_directories(p.parent_path());
-
-    if (!file_.open(move(p), true, file_access::write, file_shared::share_write, file_creation::open_force)) {
-        NEFORCE_THROW_EXCEPTION(file_exception("Failed to open log file"));
+    path resolve_log_filename(path filename) {
+        if (!filename.is_absolute()) {
+            filename = filename.absolute();
+        }
+        return filename;
     }
-    current_size_ = byte_size{file_.size()};
-}
+} // namespace
 
-void file_sink::rotate_file() {
-    file_.close();
-    ++file_index_;
-    open_new_file();
 
-    if (max_files_ > 0 && file_index_ > 0) {
-        cleanup_old_files();
-    }
-}
-
-void file_sink::rotate_by_date(string today) {
-    file_.close();
-
-    if (max_files_ > 0 && !current_date_.empty()) {
-        vector<path> old_files;
-        const string base = base_filename_.str();
-        for (size_t i = 0; i <= static_cast<size_t>(file_index_); ++i) {
-            path p = i == 0 ? path(base + "." + current_date_) : path(base + "." + current_date_ + "." + to_string(i));
-            if (p.exists()) {
-                old_files.push_back(p);
+rotating_file::options file_sink::make_rotating_options(const byte_size max_file_size, const size_t max_files,
+                                                        const bool enable_external_removal_check) {
+    rotating_file::options options;
+    options.max_bytes = max_file_size.bytes();
+    options.max_files = max_files;
+    options.naming = rotating_file::naming::dated;
+    options.append = true;
+    options.append_rotated = true;
+    options.async_cleanup = true;
+    options.max_files_includes_current = true;
+    options.reopen_if_missing = enable_external_removal_check;
+    options.date_provider = [this]() { return current_date_; };
+    if (enable_date_rotation_) {
+        options.rotation_policy = [this](uint64_t, uint64_t) {
+            const seconds now_second(::time(nullptr));
+            if (now_second == last_date_check_) {
+                return false;
             }
-        }
-        if (old_files.size() > max_files_) {
-            const size_t to_remove = old_files.size() - max_files_;
-            for (size_t i = 0; i < to_remove && i < old_files.size(); ++i) {
-                filesystem::remove(old_files[i]);
+            last_date_check_ = now_second;
+            const string today = datetime::now().date().to_string();
+            if (today == current_date_) {
+                return false;
             }
-        }
+            current_date_ = today;
+            return true;
+        };
     }
-
-    current_date_ = move(today);
-    file_index_ = 0;
-    current_size_ = byte_size{};
-    open_new_file();
-}
-
-void file_sink::cleanup_old_files() {
-    const string base = base_filename_.str();
-    vector<path> existing;
-
-    for (int i = 1; i <= file_index_ + 5; ++i) {
-        path p;
-        if (enable_date_rotation_ && !current_date_.empty()) {
-            p = path(base + "." + current_date_ + "." + to_string(i));
-        } else {
-            p = path(base + "." + to_string(i));
-        }
-        if (p.exists()) {
-            existing.push_back(p);
-        }
-    }
-
-    if (existing.size() > max_files_) {
-        const size_t to_remove = existing.size() - max_files_;
-        for (size_t i = 0; i < to_remove && i < existing.size(); ++i) {
-            filesystem::remove(existing[i]);
-        }
-    }
+    return options;
 }
 
 file_sink::file_sink(path filename, const byte_size max_file_size, const bool enable_date_rotation,
-                     const size_t max_files) :
-base_filename_(move(filename)),
-max_file_size_(max_file_size),
-current_size_(0),
-file_index_(0),
+                     const size_t max_files, const bool enable_external_removal_check) :
+current_date_(enable_date_rotation ? datetime::now().date().to_string() : string{}),
 enable_date_rotation_(enable_date_rotation),
-max_files_(max_files) {
-    if (enable_date_rotation_) {
-        current_date_ = datetime::now().date().to_string();
-    }
-    open_new_file();
+writer_(resolve_log_filename(move(filename)),
+        make_rotating_options(max_file_size, max_files, enable_external_removal_check)) {
+    inner::logging_gate_guard gate;
+    logger_registry::instance();
+    live_file_sinks().push_back(this);
+}
 
-    if (max_files_ > 0) {
-        cleanup_old_files();
+file_sink::~file_sink() {
+    inner::logging_gate_guard gate;
+    auto& sinks = live_file_sinks();
+    for (size_t i = 0; i < sinks.size(); ++i) {
+        if (sinks[i] == this) {
+            sinks.erase(sinks.begin() + static_cast<ptrdiff_t>(i));
+            break;
+        }
     }
 }
 
 void file_sink::log(const log_event& event) {
-    const string formatted = format_event(event);
+    inner::logging_gate_guard gate;
     lock<mutex> lock(mutex_);
-
-    if (enable_date_rotation_) {
-        const string today = datetime::now().date().to_string();
-        if (today != current_date_) {
-            rotate_by_date(today);
-        }
+    format_event_into(event, format_buffer_);
+    format_buffer_.push_back('\n');
+    if (!writer_.write(format_buffer_.view())) {
+        NEFORCE_THROW_EXCEPTION(file_exception("Failed to write log file"));
     }
-
-    if (!file_.is_opened()) {
-        open_new_file();
-    }
-
-    const byte_size inc{formatted.size() + 1};
-    if (current_size_ + inc > max_file_size_) {
-        rotate_file();
-    }
-
-    file_.write(formatted + "\n");
-    current_size_ += inc;
 
     if (should_auto_flush()) {
-        last_flush_ = timestamp::now();
-        file_.flush();
+        last_flush_ = steady_clock::now();
+        if (!writer_.flush()) {
+            NEFORCE_THROW_EXCEPTION(file_exception("Failed to flush log file"));
+        }
     }
 }
 
 void file_sink::flush() {
+    inner::logging_gate_guard gate;
     lock<mutex> lock(mutex_);
-    file_.flush();
+    if (!writer_.flush()) {
+        NEFORCE_THROW_EXCEPTION(file_exception("Failed to flush log file"));
+    }
 }
+
+NEFORCE_BEGIN_INNER__
+
+void flush_file_sinks_for_fork() noexcept {
+    for (auto* sink: live_file_sinks()) {
+        try {
+            sink->flush();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // Fork preparation must not throw.
+        }
+    }
+}
+
+NEFORCE_END_INNER__
 
 NEFORCE_END_NAMESPACE__

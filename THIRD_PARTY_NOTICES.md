@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-NexusForce itself is distributed under the MIT License (see [LICENSE](LICENSE)).
+NexusForce itself is distributed under the MIT + NO CLAUDE License, MITNC-1.0 (see [LICENSE](LICENSE)).
 
 This file reproduces the copyright notices and license texts of third-party
 material that is **included in, or linked into, NexusForce binaries**. It exists
-because the MIT License alone does not satisfy the attribution requirements of
+because the MITNC-1.0 License alone does not satisfy the attribution requirements of
 the licenses below, which oblige distributors of *binary* forms (for example a
 shipped `libNexusForce.so`, `NexusForce.dll` or `libNexusForce.dylib`) to
 reproduce the notices as well. Keep this file alongside any binary distribution.

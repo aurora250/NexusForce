@@ -1,6 +1,10 @@
 #include <NeForce/network/http/http_client_pool.hpp>
+#include <NeForce/network/http/http_constants.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <NeForce/core/sync/condition_variable.hpp>
+#include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -180,4 +184,181 @@ TEST(HttpClientPoolTest, EmptyPoolStatsPruneAndStateQueries) {
     EXPECT_EQ(configured.state("example.com"), http_circuit_state::closed);
     configured.prune();
     EXPECT_EQ(configured.stats().total_connections, 0U);
+}
+
+TEST(HttpCircuitBreakerTest, HalfOpenAllowsConfiguredConcurrentProbes) {
+    http_circuit_breaker breaker(1, milliseconds(0), 2);
+    breaker.on_failure();
+    EXPECT_EQ(breaker.state(), http_circuit_state::open);
+    EXPECT_TRUE(breaker.allow());
+    EXPECT_EQ(breaker.state(), http_circuit_state::half_open);
+    EXPECT_TRUE(breaker.allow());
+    EXPECT_FALSE(breaker.allow());
+    breaker.on_success();
+    EXPECT_EQ(breaker.state(), http_circuit_state::closed);
+    EXPECT_EQ(breaker.failures(), 0U);
+}
+
+TEST(HttpClientPoolTest, SizeConstructorClampsZeroAndStartsEmpty) {
+    reactor ioc;
+    http_client_pool pool(ioc, 2);
+    EXPECT_EQ(pool.state("host.example"), http_circuit_state::closed);
+    pool.prune();
+    const auto stats = pool.stats();
+    EXPECT_EQ(stats.requests, 0U);
+    EXPECT_EQ(stats.created, 0U);
+    EXPECT_EQ(stats.hosts, 0U);
+    EXPECT_EQ(stats.total_connections, 0U);
+}
+
+TEST(HttpClientPoolTest, SuccessfulResponseDropsConnectionWhenIdleLimitIsZero) {
+    const ports port = reserve_port();
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.router().get("/zero-idle", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        http_client_pool_config config;
+        config.max_connections_per_host = 1;
+        config.max_idle_connections_per_host = 0;
+        http_client_pool pool(ioc, config);
+        const auto request = make_pool_request(port, "/zero-idle");
+
+        const auto first = pool.request(request);
+        EXPECT_EQ(static_cast<uint16_t>(first.status), 200U);
+        EXPECT_EQ(first.body, "ok");
+        auto stats = pool.stats();
+        EXPECT_EQ(stats.requests, 1U);
+        EXPECT_EQ(stats.created, 1U);
+        EXPECT_EQ(stats.reuses, 0U);
+        EXPECT_EQ(stats.evicted_idle, 0U);
+        EXPECT_EQ(stats.idle_connections, 0U);
+        EXPECT_EQ(stats.total_connections, 0U);
+
+        const auto second = pool.request(request);
+        EXPECT_EQ(static_cast<uint16_t>(second.status), 200U);
+        stats = pool.stats();
+        EXPECT_EQ(stats.requests, 2U);
+        EXPECT_EQ(stats.created, 2U);
+        EXPECT_EQ(stats.idle_connections, 0U);
+        EXPECT_EQ(stats.total_connections, 0U);
+    }
+    server.stop();
+}
+
+TEST(HttpClientPoolTest, TransportExceptionRecordsFailureAndReleasesConnection) {
+    const ports port = reserve_port();
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.router().get("/ok", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        http_client_pool_config config;
+        config.max_connections_per_host = 1;
+        config.max_idle_connections_per_host = 1;
+        config.failure_threshold = 2;
+        http_client_pool pool(ioc, config);
+        auto request = make_pool_request(port, "/ok");
+        request.set_header("X-Bad", "bad\r\nvalue");
+        EXPECT_THROW(pool.request(request), http_exception);
+
+        auto stats = pool.stats();
+        EXPECT_EQ(stats.requests, 1U);
+        EXPECT_EQ(stats.created, 1U);
+        EXPECT_EQ(stats.evicted_idle, 1U);
+        EXPECT_EQ(stats.total_connections, 0U);
+        EXPECT_EQ(stats.idle_connections, 0U);
+        EXPECT_EQ(stats.hosts, 0U);
+        EXPECT_EQ(pool.state("127.0.0.1"), http_circuit_state::closed);
+
+        request.set_header("X-Bad", "valid");
+        const auto response = pool.request(request);
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 200U);
+        EXPECT_EQ(pool.state("127.0.0.1"), http_circuit_state::closed);
+    }
+    server.stop();
+}
+
+TEST(HttpClientPoolTest, PoolExhaustedReturnsServiceUnavailable) {
+    const ports port = reserve_port();
+    reactor ioc;
+    mutex gate_mutex;
+    condition_variable gate_cv;
+    bool handler_entered = false;
+    bool handler_release = false;
+    http_server server(port, ioc, 2);
+    server.router().get("/slow", [&](http_request&, http_response& response) {
+        {
+            unique_lock<mutex> lk(gate_mutex);
+            handler_entered = true;
+        }
+        gate_cv.notify_all();
+        {
+            unique_lock<mutex> lk(gate_mutex);
+            gate_cv.wait(lk, [&handler_release] { return handler_release; });
+        }
+        response.status = http_status::ok;
+        response.body = "slow";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        http_client_pool_config config;
+        config.max_connections_per_host = 1;
+        config.max_idle_connections_per_host = 1;
+        http_client_pool pool(ioc, config);
+        const auto request = make_pool_request(port, "/slow");
+        http_client_response first;
+        thread worker([&pool, &request, &first] { first = pool.request(request); });
+        bool entered = false;
+        {
+            unique_lock<mutex> lk(gate_mutex);
+            entered = gate_cv.wait_for(lk, milliseconds(5000), [&handler_entered] { return handler_entered; });
+        }
+        if (!entered) {
+            {
+                unique_lock<mutex> lk(gate_mutex);
+                handler_release = true;
+            }
+            gate_cv.notify_all();
+            worker.join();
+            FAIL() << "server handler did not start";
+        }
+
+        const auto rejected = pool.request(request);
+        EXPECT_EQ(static_cast<uint16_t>(rejected.status), 503U);
+        EXPECT_EQ(rejected.body, "connection pool exhausted");
+        EXPECT_EQ(pool.stats().rejected_pool, 1U);
+
+        {
+            unique_lock<mutex> lk(gate_mutex);
+            handler_release = true;
+        }
+        gate_cv.notify_all();
+        worker.join();
+
+        EXPECT_EQ(static_cast<uint16_t>(first.status), 200U);
+        EXPECT_EQ(first.body, "slow");
+        const auto stats = pool.stats();
+        EXPECT_EQ(stats.requests, 1U);
+        EXPECT_EQ(stats.created, 1U);
+        EXPECT_EQ(stats.rejected_pool, 1U);
+        EXPECT_EQ(stats.idle_connections, 1U);
+        EXPECT_EQ(stats.total_connections, 1U);
+    }
+    server.stop();
 }

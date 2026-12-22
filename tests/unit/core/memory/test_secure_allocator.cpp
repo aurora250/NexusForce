@@ -37,3 +37,9 @@ TEST(CoreSecureAllocatorTest, RebindAndOverflowFollowStandardAllocator) {
             },
             allocate_exception);
 }
+
+TEST(CoreSecureAllocatorTest, DeallocateNullWithZeroElementsIsSafe) {
+    using allocator = secure_allocator<unsigned>;
+    allocator::deallocate(nullptr, 0);
+    SUCCEED();
+}

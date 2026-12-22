@@ -1,11 +1,15 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/file/path.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/cmdline.hpp>
 #include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <gtest/gtest.h>
+#ifndef NEFORCE_PLATFORM_WINDOWS
+#    include <unistd.h>
+#endif
 using namespace neforce;
 
 namespace {
@@ -676,6 +680,77 @@ TEST_F(CmdlineTest, AddConflict_IgnoreBehavior_NoThrow) {
     EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "-v", "-q"}));
 }
 
+TEST_F(CmdlineTest, AddDependency_NotPresent_Ignored) {
+    cmdline_.add_option("alpha", 0, "Alpha");
+    cmdline_.add_option("beta", 0, "Beta");
+    cmdline_.add_dependency("alpha", "beta");
+
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program"}));
+    EXPECT_FALSE(cmdline_.has("alpha"));
+    EXPECT_FALSE(cmdline_.has("beta"));
+}
+
+TEST_F(CmdlineTest, AddConflict_NeitherPresent_Ignored) {
+    cmdline_.add_option("verbose", 'v', "Enable verbose output");
+    cmdline_.add_option("quiet", 'q', "Enable quiet mode");
+    cmdline_.add_conflict("verbose", "quiet");
+    cmdline_.set_conflict_behavior(cmdline::conflict_behavior::error);
+
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program"}));
+    EXPECT_FALSE(cmdline_.has("verbose"));
+    EXPECT_FALSE(cmdline_.has("quiet"));
+}
+
+TEST_F(CmdlineTest, ManyDependenciesAndConflictsKeepValidation) {
+    string first_trigger;
+    string first_required;
+    string first_conflict;
+    for (int i = 0; i < 8; ++i) {
+        const string suffix = to_string(static_cast<int64_t>(i));
+        const string trigger = "dependency_trigger_option_" + suffix;
+        const string required = "dependency_required_option_" + suffix;
+        const string conflict = "dependency_conflict_option_" + suffix;
+        if (i == 0) {
+            first_trigger = trigger;
+            first_required = required;
+            first_conflict = conflict;
+        }
+        cmdline_.add_option(trigger, 0, "Trigger");
+        cmdline_.add_option(required, 0, "Required");
+        cmdline_.add_option(conflict, 0, "Conflict");
+        cmdline_.add_dependency(trigger, required);
+        cmdline_.add_conflict(trigger, conflict);
+    }
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program"}));
+    string trigger_arg = "--";
+    trigger_arg += first_trigger;
+    string required_arg = "--";
+    required_arg += first_required;
+    string conflict_arg = "--";
+    conflict_arg += first_conflict;
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", trigger_arg, conflict_arg}), cmdline_exception);
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", trigger_arg, required_arg, conflict_arg}), cmdline_exception);
+}
+
+TEST_F(CmdlineTest, ManyPositionalArgumentsReuseStorage) {
+    const string long_argument = string(40, 'p');
+    cmdline without_marker;
+    without_marker.parse(vector<string>{"program", long_argument, "two", "three", "four", "five", "six"});
+    const auto& before = without_marker.positional_args();
+    ASSERT_EQ(before.size(), 6u);
+    EXPECT_EQ(before[0], long_argument);
+    EXPECT_EQ(before[3], "four");
+    EXPECT_EQ(before[5], "six");
+
+    cmdline with_marker;
+    with_marker.parse(vector<string>{"program", "--", long_argument, "two", "three", "four", "five", "six"});
+    const auto& after = with_marker.positional_args();
+    ASSERT_EQ(after.size(), 6u);
+    EXPECT_EQ(after[0], long_argument);
+    EXPECT_EQ(after[3], "four");
+    EXPECT_EQ(after[5], "six");
+}
+
 TEST_F(CmdlineTest, AddDependency_ChainOfTwo_Success) {
     cmdline_.add_option("a", 0, "Option A");
     cmdline_.add_option("b", 0, "Option B");
@@ -814,6 +889,17 @@ TEST_F(CmdlineTest, ValidatorsRejectUnknownOptions) {
     EXPECT_THROW(cmdline_.add_regex_validator("missing", "[a-z]+"), cmdline_exception);
 }
 
+TEST_F(CmdlineTest, RangeValidatorAcceptsExactBoundaryValues) {
+    cmdline_.add_option("count", 0, "Count", true);
+    cmdline_.add_range_validator("count", 1, 10);
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--count=1"}));
+    EXPECT_EQ(cmdline_.get("count"), "1");
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--count=10"}));
+    EXPECT_EQ(cmdline_.get("count"), "10");
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--count=0"}), cmdline_exception);
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--count=11"}), cmdline_exception);
+}
+
 TEST_F(CmdlineTest, RangeValidatorHandlesOtherOptionsAndInvalidValues) {
     cmdline_.add_option("count", 0, "Count", true);
     cmdline_.add_option("name", 0, "Name", true);
@@ -823,6 +909,33 @@ TEST_F(CmdlineTest, RangeValidatorHandlesOtherOptionsAndInvalidValues) {
     EXPECT_THROW(cmdline_.parse(vector<string>{"program", "--count=11"}), cmdline_exception);
     EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", "--count=10"}));
     EXPECT_EQ(cmdline_.get("count"), "10");
+}
+
+TEST_F(CmdlineTest, ValidatorsSupportLongOptionNames) {
+    const string range_name = "long_range_validator_option_name";
+    const string regex_name = "long_regex_validator_option_name";
+    cmdline_.add_option(range_name, 0, "Range", true);
+    cmdline_.add_option(regex_name, 0, "Regex", true);
+    cmdline_.add_range_validator(range_name, 1, 5);
+    cmdline_.add_regex_validator(regex_name, "[a-z]+");
+    string range_arg = "--";
+    range_arg += range_name;
+    range_arg += "=3";
+    string regex_arg = "--";
+    regex_arg += regex_name;
+    regex_arg += "=abc";
+    EXPECT_NO_THROW(cmdline_.parse(vector<string>{"program", range_arg, regex_arg}));
+    EXPECT_EQ(cmdline_.get(range_name), "3");
+    EXPECT_EQ(cmdline_.get(regex_name), "abc");
+}
+
+TEST_F(CmdlineTest, RegexValidatorReportsMatchLimitAsValidationFailure) {
+    cmdline_.add_option("payload", 0, "Payload", true);
+    cmdline_.add_regex_validator("payload", "^(a+)+ab$");
+    string argument = "--payload=";
+    argument += string(40, 'a');
+    argument += "ba";
+    EXPECT_THROW(cmdline_.parse(vector<string>{"program", argument}), cmdline_exception);
 }
 
 TEST_F(CmdlineTest, RegexValidatorHandlesOtherOptionsAndInvalidValues) {
@@ -925,6 +1038,79 @@ TEST_F(CmdlineTest, LoadConfigYamlSupportsYamlAndYmlExtensions) {
     EXPECT_EQ(yml.get("key"), "plain");
 }
 
+TEST_F(CmdlineTest, LoadConfigJsonEmptyQuotedValueStripsQuotes) {
+    temporary_config_file config(".json", "{\"empty\":\"\",\"single\":1,\"other\":\"x\"}");
+    cmdline root;
+    root.add_option("empty", 0, "Empty", true);
+    root.add_option("single", 0, "Single", true);
+    root.add_option("other", 0, "Other", true);
+    root.load_config(config.path_, "");
+    EXPECT_TRUE(root.has("empty"));
+    EXPECT_EQ(root.get("empty"), "");
+    EXPECT_EQ(root.get("single"), "1");
+    EXPECT_EQ(root.get("other"), "x");
+
+    cmdline missing_section;
+    missing_section.add_option("empty", 0, "Empty", true);
+    missing_section.load_config(config.path_, "no_such_section");
+    EXPECT_TRUE(missing_section.has("empty"));
+    EXPECT_EQ(missing_section.get("empty"), "");
+
+    temporary_config_file empty_config(".json", "{}");
+    cmdline empty_root;
+    empty_root.add_option("empty", 0, "Empty", true);
+    empty_root.load_config(empty_config.path_, "");
+    EXPECT_FALSE(empty_root.has("empty"));
+}
+
+TEST_F(CmdlineTest, LoadConfigTomlEmptyQuotedValueStripsQuotes) {
+    temporary_config_file config(".toml", "empty = \"\"\nsingle = 1\nother = \"x\"\nscalar = \"value\"\n");
+    cmdline root;
+    root.add_option("empty", 0, "Empty", true);
+    root.add_option("single", 0, "Single", true);
+    root.add_option("other", 0, "Other", true);
+    root.load_config(config.path_, "");
+    EXPECT_TRUE(root.has("empty"));
+    EXPECT_EQ(root.get("empty"), "");
+    EXPECT_EQ(root.get("single"), "1");
+    EXPECT_EQ(root.get("other"), "x");
+
+    cmdline scalar_section;
+    scalar_section.add_option("scalar", 0, "Scalar", true);
+    scalar_section.load_config(config.path_, "scalar");
+    EXPECT_FALSE(scalar_section.has("scalar"));
+}
+
+TEST_F(CmdlineTest, LoadConfigYamlEmptyQuotedValueStripsQuotes) {
+    temporary_config_file config(".yaml", "empty: \"\"\nsingle: 1\nother: x\nscalar: value\n");
+    cmdline root;
+    root.add_option("empty", 0, "Empty", true);
+    root.add_option("single", 0, "Single", true);
+    root.add_option("other", 0, "Other", true);
+    root.load_config(config.path_, "");
+    EXPECT_TRUE(root.has("empty"));
+    EXPECT_EQ(root.get("empty"), "");
+    EXPECT_EQ(root.get("single"), "1");
+    EXPECT_EQ(root.get("other"), "x");
+
+    cmdline missing_section;
+    missing_section.add_option("empty", 0, "Empty", true);
+    missing_section.load_config(config.path_, "no_such_section");
+    EXPECT_TRUE(missing_section.has("empty"));
+    EXPECT_EQ(missing_section.get("empty"), "");
+
+    cmdline scalar_section;
+    scalar_section.add_option("scalar", 0, "Scalar", true);
+    scalar_section.load_config(config.path_, "scalar");
+    EXPECT_FALSE(scalar_section.has("scalar"));
+
+    temporary_config_file sequence_config(".yaml", "- first\n- second\n");
+    cmdline sequence_root;
+    sequence_root.add_option("item", 0, "Item", true);
+    sequence_root.load_config(sequence_config.path_, "section");
+    EXPECT_FALSE(sequence_root.has("item"));
+}
+
 TEST_F(CmdlineTest, LoadConfigEnvLoadsVariables) {
     temporary_config_file config(".env", "FIRST=alpha\nSECOND=beta\n");
     cmdline_.add_option("FIRST", 0, "First", true);
@@ -941,6 +1127,33 @@ TEST_F(CmdlineTest, LoadConfigRejectsMissingAndUnsupportedFiles) {
                  cmdline_exception);
 }
 
+#ifndef NEFORCE_PLATFORM_WINDOWS
+TEST_F(CmdlineTest, PrintHelpOptionAtThirtyCharactersWrapsDescription) {
+    const string option_name = "abcdefghijklmnopqrstuv";
+    cmdline_.add_option(option_name, 0, "MarkerDescription");
+    int fds[2];
+    ASSERT_EQ(::pipe(fds), 0);
+    const int saved_stdout = ::dup(STDOUT_FILENO);
+    ASSERT_GE(saved_stdout, 0);
+    ASSERT_EQ(::dup2(fds[1], STDOUT_FILENO), STDOUT_FILENO);
+    ::close(fds[1]);
+    cmdline_.print_help();
+    EXPECT_EQ(::dup2(saved_stdout, STDOUT_FILENO), STDOUT_FILENO);
+    ::close(saved_stdout);
+    string output;
+    char buffer[128];
+    ssize_t count = 0;
+    while ((count = ::read(fds[0], buffer, sizeof(buffer))) > 0) {
+        output.append(buffer, static_cast<size_t>(count));
+    }
+    ::close(fds[0]);
+    const string wrapped = option_name + "\n" + string(30, ' ') + "MarkerDescription";
+    const string unwrapped = option_name + "MarkerDescription";
+    EXPECT_NE(output.view().find(wrapped.view()), string_view::npos) << output.data();
+    EXPECT_EQ(output.view().find(unwrapped.view()), string_view::npos) << output.data();
+}
+#endif
+
 #ifdef NEFORCE_PLATFORM_LINUX
 TEST_F(CmdlineTest, ParseOsArgsReadsCurrentProcessCommandLine) {
     cmdline parsed;
@@ -949,5 +1162,67 @@ TEST_F(CmdlineTest, ParseOsArgsReadsCurrentProcessCommandLine) {
     } catch (const cmdline_exception&) {
     }
     EXPECT_FALSE(parsed.program_name().empty());
+}
+
+TEST_F(CmdlineTest, ParseOsArgsDoesNotAppendPhantomPositional) {
+    cmdline parsed;
+    parsed.add_option("gtest_filter", 0, "GTest filter", true);
+    parsed.add_option("gtest_output", 0, "GTest output", true);
+    try {
+        parsed.parse_os_args();
+    } catch (const cmdline_exception&) {
+        GTEST_SKIP() << "unrecognized test runner arguments";
+    }
+    EXPECT_FALSE(parsed.program_name().empty());
+    EXPECT_TRUE(parsed.positional_args().empty());
+}
+
+TEST_F(CmdlineTest, ParseOsArgsReadsSpawnedChildCommandLines) {
+    const string executable = path::current_executable_path().str();
+    if (executable.size() > 3000) {
+        GTEST_SKIP() << "executable path is too long for the command line boundary checks";
+    }
+    const string filter = "CmdlineOsArgsChildTest.ParsesSpawnedCommandLine";
+
+    process short_child;
+    short_child.set_env("GTEST_FILTER", filter);
+    short_child.set_env("GTEST_OUTPUT", "");
+    short_child.set_env("NEFORCE_CMDLINE_CHILD_MODE", "short");
+    short_child.set_capture_stdout(true);
+    short_child.start(executable, {"alpha", "beta", "", "gamma"});
+    EXPECT_EQ(short_child.wait(-1), 0);
+    EXPECT_NE(short_child.stdout_output().view().find("[  PASSED  ]"), string_view::npos)
+            << short_child.stdout_output().data();
+
+    process truncated_child;
+    truncated_child.set_env("GTEST_FILTER", filter);
+    truncated_child.set_env("GTEST_OUTPUT", "");
+    truncated_child.set_env("NEFORCE_CMDLINE_CHILD_MODE", "truncated");
+    truncated_child.set_capture_stdout(true);
+    truncated_child.start(executable, {"alpha", "beta", string(5000, 'x')});
+    EXPECT_EQ(truncated_child.wait(-1), 0);
+    EXPECT_NE(truncated_child.stdout_output().view().find("[  PASSED  ]"), string_view::npos)
+            << truncated_child.stdout_output().data();
+}
+
+TEST(CmdlineOsArgsChildTest, ParsesSpawnedCommandLine) {
+    const string mode = environment::get("NEFORCE_CMDLINE_CHILD_MODE");
+    if (mode.empty()) {
+        GTEST_SKIP() << "only runs in a spawned child process";
+    }
+    cmdline parsed;
+    parsed.parse_os_args();
+    EXPECT_FALSE(parsed.program_name().empty());
+    const auto& positional = parsed.positional_args();
+    ASSERT_EQ(positional.size(), 3u);
+    EXPECT_EQ(positional[0], "alpha");
+    EXPECT_EQ(positional[1], "beta");
+    if (mode == "truncated") {
+        ASSERT_FALSE(positional[2].empty());
+        EXPECT_EQ(positional[2][0], 'x');
+        EXPECT_LT(positional[2].size(), 5000u);
+    } else {
+        EXPECT_EQ(positional[2], "gamma");
+    }
 }
 #endif

@@ -12,6 +12,9 @@
 #include "NeForce/core/memory/memory.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
+class stacktrace;
+
+
 /**
  * @defgroup ExceptionHandling 异常处理
  * @brief 异常处理类与工具
@@ -72,63 +75,41 @@ NEFORCE_BEGIN_NAMESPACE__
  * @struct exception
  * @brief 异常基类
  */
-struct exception {
+struct NEFORCE_API exception {
 private:
-    static constexpr size_t INFO_SIZE = 256; // 异常信息长度
+    static constexpr size_t info_size = 256; // 异常信息长度
 
-    char info_[INFO_SIZE]; // 异常信息
+    char info_[info_size];       // 异常信息
+    stacktrace* trace_{nullptr}; // 可选的抛出点堆栈
+
+    void copy_trace_from(const exception& other) noexcept;
 
 public:
     /**
      * @brief 构造函数
      * @param info 异常信息
      */
-    explicit exception(const char* info = "") {
-        string_copy(info_, info, INFO_SIZE - 1);
-        // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
-        info_[INFO_SIZE - 1] = '\0';
-    }
+    explicit exception(const char* info = "");
 
     /**
      * @brief 复制构造函数
      */
-    exception(const exception& other) noexcept { memory_copy(info_, other.info_, INFO_SIZE); }
+    exception(const exception& other) noexcept;
 
     /**
      * @brief 复制赋值运算符
      */
-    exception& operator=(const exception& other) noexcept {
-        if (_NEFORCE addressof(other) == this) {
-            return *this;
-        }
-
-        memory_copy(info_, other.info_, INFO_SIZE);
-
-        return *this;
-    }
+    exception& operator=(const exception& other) noexcept;
 
     /**
      * @brief 移动构造函数
      */
-    exception(exception&& other) noexcept {
-        memory_copy(info_, other.info_, INFO_SIZE);
-        other.info_[0] = '\0';
-    }
+    exception(exception&& other) noexcept;
 
     /**
      * @brief 移动赋值运算符
      */
-    exception& operator=(exception&& other) noexcept {
-        if (_NEFORCE addressof(other) == this) {
-            return *this;
-        }
-
-        memory_copy(info_, other.info_, INFO_SIZE);
-
-        other.info_[0] = '\0';
-
-        return *this;
-    }
+    exception& operator=(exception&& other) noexcept;
 
     /**
      * @brief 模板构造函数
@@ -139,12 +120,14 @@ public:
      */
     template <typename Error, enable_if_t<is_base_of_v<exception, Error>, int> = 0>
     explicit exception(const Error& error) :
-    exception(error.what()) {}
+    exception(error.what()) {
+        copy_trace_from(static_cast<const exception&>(error));
+    }
 
     /**
      * @brief 虚析构函数
      */
-    virtual ~exception() = default;
+    virtual ~exception();
 
     /**
      * @brief 获取错误信息
@@ -168,6 +151,23 @@ public:
      * @brief 按当前动态类型重新抛出异常
      */
     NEFORCE_NORETURN virtual void rethrow() const { throw *this; }
+
+    /**
+     * @brief 设置可选的抛出点堆栈
+     * @param trace 要保存的堆栈跟踪
+     */
+    void set_trace(const stacktrace& trace);
+
+    /**
+     * @brief 获取已保存的抛出点堆栈
+     * @return 指向已保存堆栈的指针，未设置时返回空指针
+     */
+    NEFORCE_NODISCARD const stacktrace* trace() const noexcept { return trace_; }
+
+    /**
+     * @brief 清除已保存的抛出点堆栈
+     */
+    void clear_trace() noexcept;
 };
 
 /**

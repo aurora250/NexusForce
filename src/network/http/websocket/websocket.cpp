@@ -665,7 +665,11 @@ bool websocket_session::queue_frame(byte_vector frame, const bool is_control) {
     {
         lock<mutex> lk(write_mutex_);
         if (is_control) {
-            if (ctrl_queue_.size() >= max_ctrl_queue_size.bytes()) {
+            size_t queued_bytes = 0;
+            for (const auto& queued: ctrl_queue_) {
+                queued_bytes += queued.size();
+            }
+            if (queued_bytes + frame.size() > max_ctrl_queue_size) {
                 return false;
             }
             ctrl_queue_.push(move(frame));
@@ -1237,6 +1241,11 @@ void websocket_session::do_stop(websocket_status status, const string& reason, c
     }
 
     if (socket_) {
+#ifdef NEFORCE_PLATFORM_POSIX
+        if (socket_->is_open()) {
+            ::shutdown(socket_->native_handle(), SHUT_RDWR);
+        }
+#endif
         socket_->close();
     }
 

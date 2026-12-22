@@ -328,3 +328,20 @@ TEST(HazardPointerHolder, DefaultHolderAndNullProtect) {
     EXPECT_EQ(domain_holder.protect(src), nullptr);
     EXPECT_FALSE(static_cast<bool>(domain_holder));
 }
+
+TEST(HazardPointerDomain, RetireAtExactThresholdReclaimsImmediately) {
+    hazard_pointer_domain domain;
+    domain.reclaim();
+    atomic<int> destroyed{0};
+    auto deleter = [&destroyed](test_obj* obj) {
+        destroyed.fetch_add(1);
+        delete obj;
+    };
+    for (int i = 0; i < 99; ++i) {
+        domain.retire(new test_obj(nullptr), deleter);
+    }
+    EXPECT_EQ(destroyed.load(), 0);
+    domain.retire(new test_obj(nullptr), deleter);
+    EXPECT_EQ(destroyed.load(), 100);
+    domain.reclaim();
+}

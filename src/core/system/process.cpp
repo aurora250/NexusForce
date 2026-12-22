@@ -1,4 +1,6 @@
 #include <NeForce/core/container/flat_unordered_map.hpp>
+#include <NeForce/core/exception/terminate.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/system/process.hpp>
 #include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/system/environment.hpp>
@@ -29,6 +31,8 @@
 #    include <NeForce/core/system/console.hpp>
 #    include <cerrno>
 #    include <csignal>
+#    include <pthread.h>
+#    include <poll.h>
 #    include <ctime>
 #    include <pwd.h>
 #    include <sched.h>
@@ -50,7 +54,45 @@
 #    include <sys/sysctl.h>
 #endif
 NEFORCE_BEGIN_NAMESPACE__
+
 namespace {
+    flat_unordered_map<const pipe*, bool>& chain_output_links() {
+        static flat_unordered_map<const pipe*, bool> links;
+        return links;
+    }
+
+    mutex& chain_output_links_mutex() {
+        static mutex mtx;
+        return mtx;
+    }
+
+    void register_chain_output_link(const pipe* link) {
+        lock<mutex> guard{chain_output_links_mutex()};
+        chain_output_links()[link] = true;
+    }
+
+    bool take_chain_output_link(const pipe* link) {
+        if (link == nullptr) {
+            return false;
+        }
+        lock<mutex> guard{chain_output_links_mutex()};
+        auto& links = chain_output_links();
+        const auto found = links.find(link);
+        if (found == links.end()) {
+            return false;
+        }
+        links.erase(found);
+        return true;
+    }
+
+    void discard_chain_output_link(const pipe* link) {
+        if (link == nullptr) {
+            return;
+        }
+        lock<mutex> guard{chain_output_links_mutex()};
+        chain_output_links().erase(link);
+    }
+
 #ifdef NEFORCE_PLATFORM_WINDOWS
 
     string escape_arg_runas(const string& arg) {
@@ -688,6 +730,69 @@ namespace {
         return info;
     }
 
+    void write_stdin_data_safely(pipe& target, const string& data) noexcept {
+        const int descriptor = target.native_write_handle();
+        if (descriptor < 0) {
+            target.close();
+            return;
+        }
+
+        const int flags = ::fcntl(descriptor, F_GETFL, 0);
+        if (flags >= 0) {
+            (void) ::fcntl(descriptor, F_SETFL, flags | O_NONBLOCK);
+        }
+
+        sigset_t pipe_set{};
+        sigset_t old_set{};
+        ::sigemptyset(&pipe_set);
+        ::sigaddset(&pipe_set, SIGPIPE);
+        const bool masked = ::pthread_sigmask(SIG_BLOCK, &pipe_set, &old_set) == 0;
+
+        constexpr int64_t stall_timeout_ms = 1000;
+        size_t offset = 0;
+        int64_t last_progress = steady_clock::now().since_epoch().to_milli().count();
+        while (offset < data.size()) {
+            const ssize_t written = ::write(descriptor, data.data() + offset, data.size() - offset);
+            if (written > 0) {
+                offset += static_cast<size_t>(written);
+                last_progress = steady_clock::now().since_epoch().to_milli().count();
+                continue;
+            }
+            if (written < 0 && errno == EINTR) {
+                continue;
+            }
+            if (written < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                const int64_t now = steady_clock::now().since_epoch().to_milli().count();
+                if (now - last_progress >= stall_timeout_ms) {
+                    break;
+                }
+                struct pollfd entry{};
+                entry.fd = descriptor;
+                entry.events = POLLOUT;
+                const int ready = ::poll(&entry, 1, 50);
+                if (ready < 0 && errno != EINTR) {
+                    break;
+                }
+                continue;
+            }
+            break;
+        }
+
+        if (flags >= 0) {
+            (void) ::fcntl(descriptor, F_SETFL, flags);
+        }
+        if (masked) {
+            sigset_t pending{};
+            ::sigemptyset(&pending);
+            if (::sigpending(&pending) == 0 && ::sigismember(&pending, SIGPIPE) == 1) {
+                int received = 0;
+                (void) ::sigwait(&pipe_set, &received);
+            }
+            (void) ::pthread_sigmask(SIG_SETMASK, &old_set, nullptr);
+        }
+        target.close();
+    }
+
 #    ifdef NEFORCE_PLATFORM_FREEBSD
     bool freebsd_kinfo(const native_id_type process_id, ::kinfo_proc& out) noexcept {
         const int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, static_cast<int>(process_id)};
@@ -887,7 +992,16 @@ namespace {
 } // namespace
 
 
-process::~process() { close(); }
+process::~process() {
+    if (started_ && !finished_ && !detached_) {
+        try {
+            terminate();
+        } catch (...) {
+            _NEFORCE terminate();
+        }
+    }
+    close();
+}
 
 process::process(process&& other) noexcept :
 process_id_(other.process_id_),
@@ -987,6 +1101,10 @@ process& process::operator=(process&& other) noexcept {
 }
 
 void process::close() noexcept {
+    discard_chain_output_link(external_stdout_pipe_);
+    if (external_stdin_pipe_ != nullptr && external_stdin_pipe_ == &stdin_pipe_) {
+        discard_chain_output_link(&stdin_pipe_);
+    }
     reader_running_ = false;
 
     if (reader_thread_.joinable()) {
@@ -1106,6 +1224,7 @@ process& process::set_external_stdout(pipe& external_pipe) {
     if (started_) {
         NEFORCE_THROW_EXCEPTION(process_exception("Cannot configure after process has been started"));
     }
+    discard_chain_output_link(external_stdout_pipe_);
     external_stdout_pipe_ = &external_pipe;
     return *this;
 }
@@ -1383,9 +1502,15 @@ void process::start(const string& executable, const vector<string>& args) {
         // Setup stdin
         int stdin_fd = -1;
         if (use_stdin_ext && external_stdin_pipe_->native_read_handle() >= 0) {
+            if (external_stdin_pipe_ != external_stdout_pipe_ && external_stdin_pipe_ != external_stderr_pipe_ &&
+                external_stdin_pipe_->native_write_handle() >= 0) {
+                external_stdin_pipe_->close_write();
+            }
             stdin_fd = external_stdin_pipe_->native_read_handle();
         } else if (!stdin_data_.empty() && stdin_pipe_.native_read_handle() >= 0) {
-            stdin_pipe_.close_write();
+            if (stdin_pipe_.native_write_handle() > STDERR_FILENO) {
+                stdin_pipe_.close_write();
+            }
             stdin_fd = stdin_pipe_.native_read_handle();
         }
 
@@ -1396,15 +1521,20 @@ void process::start(const string& executable, const vector<string>& args) {
                 ::write(notify_fds[1], &saved_errno, sizeof(saved_errno));
                 ::_exit(1);
             }
-            if (!use_stdin_ext) {
-                stdin_pipe_.close_read();
+            ::fcntl(STDIN_FILENO, F_SETFD, 0);
+            if (stdin_fd > STDERR_FILENO) {
+                if (use_stdin_ext) {
+                    external_stdin_pipe_->close_read();
+                } else {
+                    stdin_pipe_.close_read();
+                }
             }
         }
 
         // Setup stdout
         int stdout_fd = -1;
         if (!stdout_file_.empty()) {
-            stdout_fd = ::open(stdout_file_.data(), O_CREAT | O_WRONLY | O_TRUNC, 0644);
+            stdout_fd = ::open(stdout_file_.data(), O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC, 0644);
             if (stdout_fd < 0) {
                 const auto error = last_error();
                 const int saved_errno = error.value();
@@ -1412,10 +1542,14 @@ void process::start(const string& executable, const vector<string>& args) {
                 ::_exit(1);
             }
         } else if (use_stdout_ext && external_stdout_pipe_->native_write_handle() >= 0) {
-            external_stdout_pipe_->close_read();
+            if (external_stdout_pipe_->native_read_handle() > STDERR_FILENO) {
+                external_stdout_pipe_->close_read();
+            }
             stdout_fd = external_stdout_pipe_->native_write_handle();
         } else if (capture_stdout_ && stdout_pipe_.native_write_handle() >= 0) {
-            stdout_pipe_.close_read();
+            if (stdout_pipe_.native_read_handle() > STDERR_FILENO) {
+                stdout_pipe_.close_read();
+            }
             stdout_fd = stdout_pipe_.native_write_handle();
         }
 
@@ -1426,15 +1560,13 @@ void process::start(const string& executable, const vector<string>& args) {
                 ::write(notify_fds[1], &saved_errno, sizeof(saved_errno));
                 ::_exit(1);
             }
-            if (!use_stdout_ext) {
-                stdout_pipe_.close_write();
-            }
+            ::fcntl(STDOUT_FILENO, F_SETFD, 0);
         }
 
         // Setup stderr
         int stderr_fd = -1;
         if (!stderr_file_.empty()) {
-            stderr_fd = ::open(stderr_file_.data(), O_CREAT | O_WRONLY | O_TRUNC, 0644);
+            stderr_fd = ::open(stderr_file_.data(), O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC, 0644);
             if (stderr_fd < 0) {
                 const auto error = last_error();
                 const int saved_errno = error.value();
@@ -1442,15 +1574,21 @@ void process::start(const string& executable, const vector<string>& args) {
                 ::_exit(1);
             }
         } else if (use_stderr_ext && external_stderr_pipe_->native_write_handle() >= 0) {
-            external_stderr_pipe_->close_read();
+            if (external_stderr_pipe_->native_read_handle() > STDERR_FILENO) {
+                external_stderr_pipe_->close_read();
+            }
             stderr_fd = external_stderr_pipe_->native_write_handle();
         } else if (capture_stderr_ && stderr_pipe_.native_write_handle() >= 0) {
-            stderr_pipe_.close_read();
+            if (stderr_pipe_.native_read_handle() > STDERR_FILENO) {
+                stderr_pipe_.close_read();
+            }
             stderr_fd = stderr_pipe_.native_write_handle();
         } else if (capture_stdout_ && stdout_fd >= 0) {
             // Merge stderr into stdout
             if (::dup2(stdout_fd, STDERR_FILENO) == -1) {
                 // Non-fatal: stderr merging failed
+            } else {
+                ::fcntl(STDERR_FILENO, F_SETFD, 0);
             }
         }
 
@@ -1461,9 +1599,59 @@ void process::start(const string& executable, const vector<string>& args) {
                 ::write(notify_fds[1], &saved_errno, sizeof(saved_errno));
                 ::_exit(1);
             }
-            if (!use_stderr_ext) {
+            ::fcntl(STDERR_FILENO, F_SETFD, 0);
+        }
+
+        if (stderr_fd > STDERR_FILENO) {
+            if (!stderr_file_.empty()) {
+                ::close(stderr_fd);
+            } else if (use_stderr_ext) {
+                external_stderr_pipe_->close_write();
+            } else {
                 stderr_pipe_.close_write();
             }
+        }
+
+        if (stdout_fd > STDERR_FILENO) {
+            if (!stdout_file_.empty()) {
+                ::close(stdout_fd);
+            } else if (use_stdout_ext) {
+                external_stdout_pipe_->close_write();
+            } else {
+                stdout_pipe_.close_write();
+            }
+        }
+
+        const auto close_standard_alias = [&](const int source) {
+            if (source < 0 || source > STDERR_FILENO) {
+                return;
+            }
+            if (source == STDIN_FILENO && stdin_fd >= 0) {
+                return;
+            }
+            if (source == STDOUT_FILENO && stdout_fd >= 0) {
+                return;
+            }
+            if (source == STDERR_FILENO && (stderr_fd >= 0 || (capture_stdout_ && stdout_fd >= 0))) {
+                return;
+            }
+            ::close(source);
+        };
+        close_standard_alias(stdin_fd);
+        close_standard_alias(stdout_fd);
+        close_standard_alias(stderr_fd);
+        if (use_stdin_ext && external_stdin_pipe_ != nullptr) {
+            close_standard_alias(external_stdin_pipe_->native_read_handle());
+        }
+        if (use_stdout_ext && external_stdout_pipe_ != nullptr) {
+            close_standard_alias(external_stdout_pipe_->native_read_handle());
+        } else if (capture_stdout_) {
+            close_standard_alias(stdout_pipe_.native_read_handle());
+        }
+        if (use_stderr_ext && external_stderr_pipe_ != nullptr) {
+            close_standard_alias(external_stderr_pipe_->native_read_handle());
+        } else if (capture_stderr_) {
+            close_standard_alias(stderr_pipe_.native_read_handle());
         }
 
         if (!work_dir_.empty()) {
@@ -1523,6 +1711,10 @@ void process::start(const string& executable, const vector<string>& args) {
     process_id_ = pid;
 #endif
 
+    if (take_chain_output_link(external_stdout_pipe_)) {
+        external_stdout_pipe_->close_write();
+    }
+
     started_ = true;
 
     if (capture_stdout_ || capture_stderr_) {
@@ -1531,14 +1723,18 @@ void process::start(const string& executable, const vector<string>& args) {
     }
 
     if (!stdin_data_.empty()) {
+        if (!use_stdin_ext) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        ::DWORD written = 0;
-        ::WriteFile(stdin_pipe_.native_write_handle(), stdin_data_.data(), static_cast<::DWORD>(stdin_data_.size()),
-                    &written, nullptr);
+            ::DWORD written = 0;
+            ::WriteFile(stdin_pipe_.native_write_handle(), stdin_data_.data(), static_cast<::DWORD>(stdin_data_.size()),
+                        &written, nullptr);
+            close_stdin();
 #else
-        stdin_pipe_.write(stdin_data_.data(), stdin_data_.size());
+            write_stdin_data_safely(stdin_pipe_, stdin_data_);
 #endif
-        close_stdin();
+        } else {
+            stdin_pipe_.close();
+        }
         stdin_data_.clear();
     }
 }
@@ -1854,15 +2050,19 @@ void process::write_stdin(const string& data) {
     if (!started_ || finished_) {
         NEFORCE_THROW_EXCEPTION(process_exception("Process not running, cannot write to stdin"));
     }
-    if (!stdin_pipe_.is_valid()) {
+
+    pipe& target = external_stdin_pipe_ != nullptr ? *external_stdin_pipe_ : stdin_pipe_;
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    if (target.native_write_handle() == nullptr) {
         NEFORCE_THROW_EXCEPTION(process_exception("stdin pipe not open"));
     }
-
-#ifdef NEFORCE_PLATFORM_WINDOWS
     ::DWORD written = 0;
-    ::WriteFile(stdin_pipe_.native_write_handle(), data.data(), static_cast<::DWORD>(data.size()), &written, nullptr);
+    ::WriteFile(target.native_write_handle(), data.data(), static_cast<::DWORD>(data.size()), &written, nullptr);
 #else
-    stdin_pipe_.write(data.data(), data.size());
+    if (target.native_write_handle() < 0) {
+        NEFORCE_THROW_EXCEPTION(process_exception("stdin pipe not open"));
+    }
+    target.write(data.data(), data.size());
 #endif
 }
 
@@ -2632,6 +2832,7 @@ void process::chain(process& first, process& second) {
     second.stdin_pipe_ = pipe(false);
     first.set_external_stdout(second.stdin_pipe_);
     second.set_external_stdin(second.stdin_pipe_);
+    register_chain_output_link(&second.stdin_pipe_);
 }
 
 void process::chain(const vector<process*>& processes) {
@@ -3026,7 +3227,7 @@ process::socket_owner_scan process::scan_socket_owners(const int timeout_ms) {
 
     try {
         for (const auto& directory: path("/proc").children()) {
-            if (deadline >= 0 && steady_clock::now().since_epoch().to_milli().count() > deadline) {
+            if (deadline >= 0 && steady_clock::now().since_epoch().to_milli().count() >= deadline) {
                 result.complete = false;
                 break;
             }
@@ -3051,7 +3252,7 @@ process::socket_owner_scan process::scan_socket_owners(const int timeout_ms) {
             }
 
             for (const auto& descriptor: descriptors) {
-                if (deadline >= 0 && steady_clock::now().since_epoch().to_milli().count() > deadline) {
+                if (deadline >= 0 && steady_clock::now().since_epoch().to_milli().count() >= deadline) {
                     result.complete = false;
                     break;
                 }

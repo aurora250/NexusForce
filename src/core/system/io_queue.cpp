@@ -4,6 +4,8 @@
 #    include <NeForce/core/container/flat_unordered_map.hpp>
 #    include <NeForce/core/container/vector.hpp>
 #    include <NeForce/core/exception/errc.hpp>
+#    include <NeForce/core/exception/exception_ptr.hpp>
+#    include <NeForce/core/sync/condition_variable.hpp>
 #    include <NeForce/core/sync/mutex.hpp>
 #    include <sys/mman.h>
 #    include <sys/syscall.h>
@@ -28,6 +30,18 @@ namespace {
 #    endif
 
     constexpr native_handle_type invalid_handle = -1;
+
+    thread_local int handler_depth = 0;
+
+    class handler_invocation_scope {
+    public:
+        handler_invocation_scope() noexcept { ++handler_depth; }
+
+        ~handler_invocation_scope() noexcept { --handler_depth; }
+
+        handler_invocation_scope(const handler_invocation_scope&) = delete;
+        handler_invocation_scope& operator=(const handler_invocation_scope&) = delete;
+    };
 
     struct ring_sqe {
         uint8_t opcode;
@@ -147,7 +161,7 @@ struct io_queue::impl {
         int32_t result;
     };
 
-    native_handle_type ring_fd{invalid_handle};
+    atomic<native_handle_type> ring_fd{invalid_handle};
     void* sq_ring{nullptr};
     void* cq_ring{nullptr};
     size_t sq_mapping_size{0};
@@ -170,13 +184,64 @@ struct io_queue::impl {
 
     mutex submit_mutex;
     mutex ops_mutex;
-    mutex drain_mutex;
+    mutable mutex drain_mutex;
+    mutex activity_mutex;
+    condition_variable activity_cv;
+    size_t active_drains{0};
+    size_t active_handlers{0};
+    bool closing{false};
     flat_unordered_map<uint64_t, unique_ptr<op_state>> ops;
     atomic<size_t> pending{0};
 
+    bool begin_drain() noexcept {
+        lock<mutex> guard{activity_mutex};
+        if (closing) {
+            return false;
+        }
+        ++active_drains;
+        return true;
+    }
+
+    void end_drain() noexcept {
+        lock<mutex> guard{activity_mutex};
+        --active_drains;
+        activity_cv.notify_all();
+    }
+
+    void begin_handler() noexcept {
+        lock<mutex> guard{activity_mutex};
+        ++active_handlers;
+    }
+
+    void end_handler() noexcept {
+        lock<mutex> guard{activity_mutex};
+        --active_handlers;
+        activity_cv.notify_all();
+    }
+
+    struct drain_activity_guard {
+        impl* owner;
+
+        explicit drain_activity_guard(impl* owner_) noexcept :
+        owner(owner_) {}
+
+        ~drain_activity_guard() noexcept { owner->end_drain(); }
+    };
+
+    struct handler_activity_guard {
+        impl* owner;
+
+        explicit handler_activity_guard(impl* owner_) noexcept :
+        owner(owner_) {
+            owner->begin_handler();
+        }
+
+        ~handler_activity_guard() noexcept { owner->end_handler(); }
+    };
+
     ~impl() { close(); }
 
-    NEFORCE_NODISCARD bool is_open() const noexcept { return ring_fd >= 0; }
+    NEFORCE_NODISCARD bool is_open() const noexcept { return ring_fd.load(memory_order_acquire) >= 0; }
 
     bool open(const size_t depth) noexcept {
         ring_params params{};
@@ -190,7 +255,8 @@ struct io_queue::impl {
         if (fd < 0) {
             return false;
         }
-        ring_fd = static_cast<int>(fd);
+        const auto native_fd = static_cast<native_handle_type>(fd);
+        ring_fd.store(native_fd, memory_order_release);
         entries = params.sq_entries;
         if (entries == 0) {
             close();
@@ -203,7 +269,7 @@ struct io_queue::impl {
         if ((params.features & feature_single_mmap) != 0) {
             const size_t size = sq_ring_size > cq_ring_size ? sq_ring_size : cq_ring_size;
             void* const mapping =
-                    ::mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, ring_fd, off_sq_ring);
+                    ::mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, native_fd, off_sq_ring);
             if (mapping == MAP_FAILED) {
                 close();
                 return false;
@@ -214,7 +280,7 @@ struct io_queue::impl {
             cq_mapping_size = 0;
         } else {
             void* const sq_mapping = ::mmap(nullptr, sq_ring_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE,
-                                            ring_fd, off_sq_ring);
+                                            native_fd, off_sq_ring);
             if (sq_mapping == MAP_FAILED) {
                 close();
                 return false;
@@ -223,7 +289,7 @@ struct io_queue::impl {
             sq_mapping_size = sq_ring_size;
 
             void* const cq_mapping = ::mmap(nullptr, cq_ring_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE,
-                                            ring_fd, off_cq_ring);
+                                            native_fd, off_cq_ring);
             if (cq_mapping == MAP_FAILED) {
                 close();
                 return false;
@@ -234,7 +300,7 @@ struct io_queue::impl {
 
         const size_t sqes_size = params.sq_entries * sizeof(ring_sqe);
         void* const sqes =
-                ::mmap(nullptr, sqes_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, ring_fd, off_sqes);
+                ::mmap(nullptr, sqes_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, native_fd, off_sqes);
         if (sqes == MAP_FAILED) {
             close();
             return false;
@@ -260,6 +326,21 @@ struct io_queue::impl {
     }
 
     void close() noexcept {
+        const native_handle_type fd = ring_fd.exchange(invalid_handle, memory_order_acq_rel);
+        {
+            unique_lock<mutex> activity_guard{activity_mutex};
+            closing = true;
+            if (handler_depth == 0) {
+                activity_cv.wait(activity_guard, [this]() { return active_drains == 0 && active_handlers == 0; });
+            }
+        }
+        lock<mutex> submit_guard{submit_mutex};
+        lock<mutex> drain_guard{drain_mutex};
+        {
+            lock<mutex> ops_guard{ops_mutex};
+            ops.clear();
+            pending.store(0, memory_order_relaxed);
+        }
         if (sqes_mapping != nullptr) {
             ::munmap(sqes_mapping, sqes_mapping_size);
             sqes_mapping = nullptr;
@@ -279,9 +360,8 @@ struct io_queue::impl {
             cq_ring = nullptr;
             cq_mapping_size = 0;
         }
-        if (ring_fd != invalid_handle) {
-            ::close(ring_fd);
-            ring_fd = invalid_handle;
+        if (fd != invalid_handle) {
+            ::close(fd);
         }
 
         sq_head = nullptr;
@@ -290,10 +370,6 @@ struct io_queue::impl {
         cq_head = nullptr;
         cq_tail = nullptr;
         cqes = nullptr;
-
-        lock<mutex> guard{ops_mutex};
-        ops.clear();
-        pending.store(0, memory_order_relaxed);
     }
 
     NEFORCE_NODISCARD bool submit_locked(const int to_submit) noexcept {
@@ -301,9 +377,9 @@ struct io_queue::impl {
             return true;
         }
         int remaining = to_submit;
+        const native_handle_type fd = ring_fd.load(memory_order_acquire);
         while (remaining > 0) {
-            const long rc =
-                    ::syscall(nr_io_uring_enter, ring_fd, static_cast<unsigned>(remaining), 0U, 0U, nullptr, 0U);
+            const long rc = ::syscall(nr_io_uring_enter, fd, static_cast<unsigned>(remaining), 0U, 0U, nullptr, 0U);
             if (rc == -EINTR) {
                 continue;
             }
@@ -340,12 +416,22 @@ struct io_queue::impl {
         store_release(sq_tail, cached_tail);
     }
 
+    void rollback_published_locked() noexcept {
+        --cached_tail;
+        if (pending_submit > 0) {
+            --pending_submit;
+        }
+        store_release(sq_tail, cached_tail);
+    }
+
     token submit_raw(const uint8_t opcode, const native_handle_type fd, const void* const buffer, const size_t size,
                      const uint64_t offset, const uint16_t buffer_index, completion_handler handler) {
-        if (!is_open()) {
+        if (opcode != op_accept && opcode != op_connect && (buffer == nullptr || size == 0)) {
             return 0;
         }
-        if (opcode != op_accept && opcode != op_connect && (buffer == nullptr || size == 0)) {
+
+        lock<mutex> guard{submit_mutex};
+        if (!is_open()) {
             return 0;
         }
 
@@ -354,12 +440,10 @@ struct io_queue::impl {
         const auto id = reinterpret_cast<token>(state.get());
 
         {
-            lock<mutex> guard{ops_mutex};
+            lock<mutex> ops_guard{ops_mutex};
             ops[id] = move(state);
         }
         pending.fetch_add(1, memory_order_relaxed);
-
-        lock<mutex> guard{submit_mutex};
 
         ring_sqe* const sqe = reserve_locked();
         if (sqe == nullptr) {
@@ -382,6 +466,7 @@ struct io_queue::impl {
         publish_locked();
 
         if (!submit_locked(static_cast<int>(pending_submit))) {
+            rollback_published_locked();
             lock<mutex> ops_guard{ops_mutex};
             ops.erase(id);
             pending.fetch_sub(1, memory_order_relaxed);
@@ -397,16 +482,20 @@ struct io_queue::impl {
 
     token submit_address(const uint8_t opcode, const native_handle_type fd, const void* address,
                          const size_t address_length, const uint64_t offset, completion_handler handler) {
+        lock<mutex> guard{submit_mutex};
+        if (!is_open()) {
+            return 0;
+        }
+
         auto state = make_unique<op_state>();
         state->handler = move(handler);
         const auto id = reinterpret_cast<token>(state.get());
         {
-            lock<mutex> guard{ops_mutex};
+            lock<mutex> ops_guard{ops_mutex};
             ops[id] = move(state);
         }
         pending.fetch_add(1, memory_order_relaxed);
 
-        lock<mutex> guard{submit_mutex};
         ring_sqe* const sqe = reserve_locked();
         if (sqe == nullptr) {
             lock<mutex> ops_guard{ops_mutex};
@@ -423,6 +512,7 @@ struct io_queue::impl {
         sqe->user_data = id;
         publish_locked();
         if (!submit_locked(static_cast<int>(pending_submit))) {
+            rollback_published_locked();
             lock<mutex> ops_guard{ops_mutex};
             ops.erase(id);
             pending.fetch_sub(1, memory_order_relaxed);
@@ -437,7 +527,11 @@ struct io_queue::impl {
     }
 
     bool register_buffers(const void* const* buffers, const size_t* sizes, const size_t count) {
-        if (!is_open() || buffers == nullptr || sizes == nullptr || count == 0) {
+        if (buffers == nullptr || sizes == nullptr || count == 0) {
+            return false;
+        }
+        lock<mutex> guard{submit_mutex};
+        if (!is_open()) {
             return false;
         }
         vector<ring_iovec> iovecs;
@@ -445,27 +539,36 @@ struct io_queue::impl {
         for (size_t i = 0; i < count; ++i) {
             iovecs.push_back(ring_iovec{const_cast<void*>(buffers[i]), sizes[i]});
         }
-        const long rc = ::syscall(nr_io_uring_register, ring_fd, register_buffers_opcode,
+        const native_handle_type fd = ring_fd.load(memory_order_acquire);
+        const long rc = ::syscall(nr_io_uring_register, fd, register_buffers_opcode,
                                   static_cast<const void*>(iovecs.data()), static_cast<unsigned>(count));
         return rc == 0;
     }
 
     bool cancel(const token id) noexcept {
+        lock<mutex> guard{submit_mutex};
         if (!is_open()) {
             return false;
         }
+        bool was_cancelled = false;
         {
-            lock<mutex> guard{ops_mutex};
+            lock<mutex> ops_guard{ops_mutex};
             const auto it = ops.find(id);
             if (it == ops.end()) {
                 return false;
             }
-            it->second->cancelled.store(true, memory_order_release);
+            was_cancelled = it->second->cancelled.exchange(true, memory_order_acq_rel);
         }
 
-        lock<mutex> guard{submit_mutex};
         ring_sqe* const sqe = reserve_locked();
         if (sqe == nullptr) {
+            if (!was_cancelled) {
+                lock<mutex> ops_guard{ops_mutex};
+                const auto it = ops.find(id);
+                if (it != ops.end()) {
+                    it->second->cancelled.store(false, memory_order_release);
+                }
+            }
             return false;
         }
         *sqe = ring_sqe{};
@@ -474,33 +577,44 @@ struct io_queue::impl {
         sqe->address = id;
         sqe->user_data = 0;
         publish_locked();
-        return submit_locked(static_cast<int>(pending_submit));
+        if (!submit_locked(static_cast<int>(pending_submit))) {
+            rollback_published_locked();
+            if (!was_cancelled) {
+                lock<mutex> ops_guard{ops_mutex};
+                const auto it = ops.find(id);
+                if (it != ops.end()) {
+                    it->second->cancelled.store(false, memory_order_release);
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
     size_t drain(const size_t max_count = static_cast<size_t>(-1)) {
-        if (!is_open() || max_count == 0) {
+        if (max_count == 0) {
             return 0;
         }
-
-        const uint32_t head = load_acquire(cq_head);
-        const uint32_t tail = load_acquire(cq_tail);
-        if (head == tail) {
+        if (!begin_drain()) {
             return 0;
         }
-
+        drain_activity_guard drain_guard{this};
         vector<completion_record> done;
         {
             lock<mutex> guard{drain_mutex};
-            const uint32_t current_head = load_acquire(cq_head);
-            const uint32_t current_tail = load_acquire(cq_tail);
-            if (current_head == current_tail) {
+            if (!is_open()) {
                 return 0;
             }
-            const auto available = static_cast<size_t>(current_tail - current_head);
+            const uint32_t head = load_acquire(cq_head);
+            const uint32_t tail = load_acquire(cq_tail);
+            if (head == tail) {
+                return 0;
+            }
+            const auto available = static_cast<size_t>(tail - head);
             const size_t take = available < max_count ? available : max_count;
             done.reserve(take);
-            const uint32_t end = current_head + static_cast<uint32_t>(take);
-            for (uint32_t index = current_head; index != end; ++index) {
+            const uint32_t end = head + static_cast<uint32_t>(take);
+            for (uint32_t index = head; index != end; ++index) {
                 const ring_cqe* const cqe = &cqes[index & cq_mask];
                 done.push_back(completion_record{cqe->user_data, cqe->result});
             }
@@ -508,6 +622,7 @@ struct io_queue::impl {
         }
 
         size_t completed = 0;
+        exception_ptr failure;
         for (const auto& record: done) {
             unique_ptr<op_state> state;
             {
@@ -518,17 +633,29 @@ struct io_queue::impl {
                 }
                 state = move(it->second);
                 ops.erase(it);
+                pending.fetch_sub(1, memory_order_relaxed);
             }
-            pending.fetch_sub(1, memory_order_relaxed);
             ++completed;
 
-            if (state->cancelled.load(memory_order_acquire) || record.result == -ECANCELED) {
-                state->handler(error_code(static_cast<int>(errc::operation_canceled), error_category::generic()), 0);
-            } else if (record.result < 0) {
-                state->handler(error_code(-record.result, error_category::system()), 0);
-            } else {
-                state->handler(error_code{}, static_cast<size_t>(record.result));
+            try {
+                handler_invocation_scope invocation_scope;
+                handler_activity_guard handler_guard{this};
+                if (state->cancelled.load(memory_order_acquire) || record.result == -ECANCELED) {
+                    state->handler(error_code(static_cast<int>(errc::operation_canceled), error_category::generic()),
+                                   0);
+                } else if (record.result < 0) {
+                    state->handler(error_code(-record.result, error_category::system()), 0);
+                } else {
+                    state->handler(error_code{}, static_cast<size_t>(record.result));
+                }
+            } catch (...) {
+                if (!failure) {
+                    failure = current_exception();
+                }
             }
+        }
+        if (failure) {
+            rethrow_exception(failure);
         }
         return completed;
     }
@@ -559,7 +686,7 @@ bool io_queue::available() noexcept {
 bool io_queue::is_open() const noexcept { return impl_ != nullptr && impl_->is_open(); }
 
 native_handle_type io_queue::native_handle() const noexcept {
-    return impl_ != nullptr ? impl_->ring_fd : invalid_handle;
+    return impl_ != nullptr ? impl_->ring_fd.load(memory_order_acquire) : invalid_handle;
 }
 
 size_t io_queue::pending() const noexcept { return impl_ != nullptr ? impl_->pending.load(memory_order_relaxed) : 0; }
@@ -604,7 +731,11 @@ bool io_queue::register_buffers(const void* const* buffers, const size_t* sizes,
 bool io_queue::cancel(const token id) noexcept { return impl_ != nullptr && impl_->cancel(id); }
 
 size_t io_queue::ready() const noexcept {
-    if (impl_ == nullptr || !impl_->is_open()) {
+    if (impl_ == nullptr) {
+        return 0;
+    }
+    lock<mutex> guard{impl_->drain_mutex};
+    if (!impl_->is_open()) {
         return 0;
     }
     const uint32_t head = load_acquire(impl_->cq_head);

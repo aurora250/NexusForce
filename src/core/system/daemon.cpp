@@ -1,4 +1,7 @@
 #include <NeForce/core/system/daemon.hpp>
+#include <NeForce/core/container/vector.hpp>
+#include <NeForce/core/memory/shared_ptr.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/config/windef.hpp>
@@ -18,8 +21,14 @@
 #endif
 NEFORCE_BEGIN_NAMESPACE__
 
-#ifdef NEFORCE_PLATFORM_LINUX
+NEFORCE_BEGIN_INNER__
+void signal_subscribe_owned(system_signal::signal sig, system_signal::notification_handler handler, const void* owner);
+void signal_subscribe_owned(system_signal::event ev, system_signal::notification_handler handler, const void* owner);
+void signal_unsubscribe_owned(const void* owner);
+NEFORCE_END_INNER__
+
 namespace {
+#ifdef NEFORCE_PLATFORM_LINUX
     bool sd_notify_impl(const string& state) {
         // NOLINTNEXTLINE(concurrency-mt-unsafe)
         const char* socket_path = ::getenv("NOTIFY_SOCKET");
@@ -41,8 +50,89 @@ namespace {
         ::close(fd);
         return sent >= 0;
     }
-} // namespace
 #endif
+
+    struct signal_callback_state {
+        mutex mutex_;
+        daemon* owner_{nullptr};
+    };
+
+    struct callback_binding {
+        daemon* owner{nullptr};
+        shared_ptr<signal_callback_state> state;
+    };
+
+    mutex& callback_mutex() {
+        static auto* const m = new mutex();
+        return *m;
+    }
+
+    vector<callback_binding>& callback_bindings() {
+        static auto* const bindings = new vector<callback_binding>();
+        return *bindings;
+    }
+
+    void register_callback_state(daemon* owner, const shared_ptr<signal_callback_state>& state) {
+        lock<mutex> guard(callback_mutex());
+        callback_bindings().push_back(callback_binding{owner, state});
+    }
+
+    shared_ptr<signal_callback_state> lookup_callback_state(daemon* owner) {
+        lock<mutex> guard(callback_mutex());
+        for (const auto& binding: callback_bindings()) {
+            if (binding.owner == owner) {
+                return binding.state;
+            }
+        }
+        return {};
+    }
+
+    void unregister_callback_state(const daemon* owner) {
+        lock<mutex> guard(callback_mutex());
+        for (auto it = callback_bindings().begin(); it != callback_bindings().end(); ++it) {
+            if (it->owner == owner) {
+                callback_bindings().erase(it);
+                break;
+            }
+        }
+    }
+
+    void deactivate_callback_state(const shared_ptr<signal_callback_state>& state) {
+        if (!state) {
+            return;
+        }
+        lock<mutex> guard(state->mutex_);
+        state->owner_ = nullptr;
+    }
+
+    class run_teardown_guard {
+    public:
+        run_teardown_guard(daemon* owner, unique_ptr<signal_guard>& guard,
+                           const shared_ptr<signal_callback_state>& state) :
+        owner_(owner),
+        guard_(&guard),
+        state_(state) {}
+
+        ~run_teardown_guard() {
+            if (guard_ != nullptr) {
+                guard_->reset();
+            }
+            deactivate_callback_state(state_);
+            if (owner_ != nullptr) {
+                inner::signal_unsubscribe_owned(owner_);
+                unregister_callback_state(owner_);
+            }
+        }
+
+        run_teardown_guard(const run_teardown_guard&) = delete;
+        run_teardown_guard& operator=(const run_teardown_guard&) = delete;
+
+    private:
+        daemon* owner_{nullptr};
+        unique_ptr<signal_guard>* guard_{nullptr};
+        shared_ptr<signal_callback_state> state_;
+    };
+} // namespace
 
 
 daemon::daemon() :
@@ -56,6 +146,11 @@ pid_handle_(-1)
 
 daemon::~daemon() {
     try {
+        const auto state = lookup_callback_state(this);
+        deactivate_callback_state(state);
+        unregister_callback_state(this);
+        inner::signal_unsubscribe_owned(this);
+        signal_guard_.reset();
         if (state_ != state::stopped) {
             request_shutdown();
         }
@@ -323,70 +418,129 @@ void daemon::stop_all_children() {
 }
 
 void daemon::check_and_restart_children() {
-    unique_lock<mutex> lock(children_mutex_);
+    vector<string> names;
+    {
+        lock<mutex> guard(children_mutex_);
+        names.reserve(children_.size());
+        for (const auto& kv: children_) {
+            names.push_back(kv.first);
+        }
+    }
 
-    for (auto& kv: children_) {
-        child_entry& entry = kv.second;
+    for (const auto& name: names) {
+        string exited_name;
+        int exit_code = 0;
+        bool should_restart = false;
+        int restart_delay_ms = 0;
+        child_exit_callback callback;
+        {
+            lock<mutex> guard(children_mutex_);
+            const auto it = children_.find(name);
+            if (it == children_.end()) {
+                continue;
+            }
+            child_entry& entry = it->second;
+            if (!entry.running || entry.proc == nullptr) {
+                continue;
+            }
 
-        if (!entry.running || entry.proc == nullptr) {
+            if (entry.config.health_check_interval_ms > 0 && entry.proc->is_running()) {
+                const int64_t now = steady_clock::now().since_epoch().to_milli().count();
+                if (now - entry.last_health_check_ms >= entry.config.health_check_interval_ms) {
+                    entry.last_health_check_ms = now;
+                    const bool healthy = entry.proc->is_running();
+                    if (!healthy) {
+                        entry.running = false;
+                        entry.exit_code = -1;
+                    }
+                }
+            }
+
+            if (entry.proc->is_running()) {
+                continue;
+            }
+
+            entry.exit_code = entry.proc->exit_code();
+            entry.running = false;
+            entry.proc.reset();
+            exited_name = entry.config.name;
+            exit_code = entry.exit_code;
+            restart_delay_ms = entry.config.restart_delay_ms;
+            should_restart = entry.config.max_restarts > 0 && entry.restart_count < entry.config.max_restarts;
+            callback = on_child_exit_;
+        }
+
+        if (callback) {
+            callback(exited_name, exit_code);
+        }
+        if (!should_restart) {
             continue;
         }
 
-        if (entry.config.health_check_interval_ms > 0 && entry.proc->is_running()) {
-            const int64_t now = steady_clock::now().since_epoch().to_milli().count();
-            if (now - entry.last_health_check_ms >= entry.config.health_check_interval_ms) {
-                entry.last_health_check_ms = now;
-                const bool healthy = entry.proc->is_running();
-                if (!healthy) {
-                    entry.running = false;
-                    entry.exit_code = -1;
-                }
+        {
+            lock<mutex> guard(children_mutex_);
+            const auto it = children_.find(name);
+            if (it == children_.end() || it->second.running) {
+                continue;
+            }
+            const child_entry& entry = it->second;
+            if (entry.config.max_restarts <= 0 || entry.restart_count >= entry.config.max_restarts) {
+                continue;
             }
         }
 
-        if (!entry.proc->is_running()) {
-            entry.exit_code = entry.proc->exit_code();
-            entry.running = false;
+        this_thread::sleep_for(milliseconds(restart_delay_ms));
 
-            if (on_child_exit_) {
-                on_child_exit_(entry.config.name, entry.exit_code);
-            }
-
-            if (entry.config.max_restarts > 0 && entry.restart_count < entry.config.max_restarts) {
-                this_thread::sleep_for(milliseconds(entry.config.restart_delay_ms));
-
-                try {
-                    start_child(entry);
-                    entry.restart_count++;
-                } catch (...) {
-                    entry.proc.reset();
-                }
-            } else {
+        lock<mutex> guard(children_mutex_);
+        const auto it = children_.find(name);
+        if (it == children_.end() || it->second.running) {
+            continue;
+        }
+        child_entry& entry = it->second;
+        if (entry.config.max_restarts > 0 && entry.restart_count < entry.config.max_restarts) {
+            try {
+                start_child(entry);
+                entry.restart_count++;
+            } catch (...) {
                 entry.proc.reset();
             }
+        } else {
+            entry.proc.reset();
         }
     }
 }
 
 void daemon::setup_signal_handlers() {
-    auto& mgr = system_signal::instance();
+    const auto state = lookup_callback_state(this);
+    if (!state) {
+        return;
+    }
 
-    const auto shutdown_hander = [this](system_signal::notification, void*) -> bool {
-        request_shutdown();
+    const auto shutdown_handler = [state](system_signal::notification, void*) -> bool {
+        lock<mutex> guard(state->mutex_);
+        if (state->owner_ != nullptr) {
+            state->owner_->request_shutdown();
+        }
         return false;
     };
-    mgr.subscribe(system_signal::signal::terminate, shutdown_hander);
-    mgr.subscribe(system_signal::signal::interrupt, shutdown_hander);
+    inner::signal_subscribe_owned(system_signal::signal::terminate, shutdown_handler, this);
+    inner::signal_subscribe_owned(system_signal::signal::interrupt, shutdown_handler, this);
 
-    mgr.subscribe(system_signal::signal::hangup, [this](system_signal::notification, void*) -> bool {
-        request_reload();
-        return true;
-    });
+    inner::signal_subscribe_owned(
+            system_signal::signal::hangup,
+            [state](system_signal::notification, void*) -> bool {
+                lock<mutex> guard(state->mutex_);
+                if (state->owner_ != nullptr) {
+                    state->owner_->request_reload();
+                }
+                return true;
+            },
+            this);
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    mgr.subscribe(system_signal::event::close, shutdown_hander);
-    mgr.subscribe(system_signal::event::shutdown, shutdown_hander);
-    mgr.subscribe(system_signal::event::logoff, shutdown_hander);
+    inner::signal_subscribe_owned(system_signal::event::close, shutdown_handler, this);
+    inner::signal_subscribe_owned(system_signal::event::shutdown, shutdown_handler, this);
+    inner::signal_subscribe_owned(system_signal::event::logoff, shutdown_handler, this);
 #endif
 }
 
@@ -394,6 +548,11 @@ int daemon::run() {
     if (state_ != state::stopped) {
         NEFORCE_THROW_EXCEPTION(daemon_exception("Daemon is already running"));
     }
+
+    const auto callback_state = make_shared<signal_callback_state>();
+    callback_state->owner_ = this;
+    register_callback_state(this, callback_state);
+    run_teardown_guard teardown(this, signal_guard_, callback_state);
 
     state_ = state::starting;
 

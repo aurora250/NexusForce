@@ -1,3 +1,4 @@
+#include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
@@ -67,6 +68,24 @@ namespace {
         non_assignable_deleter<U> rebind() && noexcept {
             return non_assignable_deleter<U>(dynamic_cast<U*>(count));
         }
+    };
+
+    int construction_probe_created = 0;
+    int construction_probe_destroyed = 0;
+    int construction_probe_throw_at = 0;
+
+    struct construction_probe {
+        int value;
+
+        construction_probe() :
+        value(0) {
+            ++construction_probe_created;
+            if (construction_probe_created == construction_probe_throw_at) {
+                throw value_exception("construction probe failed");
+            }
+        }
+
+        ~construction_probe() { ++construction_probe_destroyed; }
     };
 } // namespace
 
@@ -505,4 +524,89 @@ TEST(UniquePtrEdgeTest, NonAssignableDeleterConstruction) {
     non_assignable_deleter<int> d(&count);
     unique_ptr<int, non_assignable_deleter<int>> p(new int(0), d);
     EXPECT_EQ(p.get_deleter().count, &count);
+}
+
+TEST(UniquePtrTest, ResetFromEmptyAndNull) {
+    unique_ptr<int> p;
+    p.reset();
+    EXPECT_EQ(p.get(), nullptr);
+    p.reset(nullptr);
+    EXPECT_EQ(p.get(), nullptr);
+    int* raw = new int(5);
+    p.reset(raw);
+    EXPECT_EQ(p.get(), raw);
+    EXPECT_EQ(*p, 5);
+    p.reset(nullptr);
+    EXPECT_EQ(p.get(), nullptr);
+    EXPECT_FALSE(p);
+}
+
+TEST(UniquePtrArrayTest, NullptrConstruction) {
+    unique_ptr<int[]> p(nullptr);
+    EXPECT_EQ(p.get(), nullptr);
+    EXPECT_FALSE(p);
+}
+
+TEST(UniquePtrConversionTest, DynamicCastFailureKeepsSource) {
+    unique_ptr<base> source(new base(7));
+    base* raw = source.get();
+    auto d = dynamic_pointer_cast<derived, default_deleter<derived>>(move(source));
+    EXPECT_FALSE(d);
+    EXPECT_EQ(d.get(), nullptr);
+    EXPECT_EQ(source.get(), raw);
+    EXPECT_EQ(source->value, 7);
+}
+
+TEST(UniquePtrConversionTest, DynamicCastFromEmpty) {
+    unique_ptr<base> empty;
+    auto d = dynamic_pointer_cast<derived, default_deleter<derived>>(move(empty));
+    EXPECT_FALSE(d);
+    EXPECT_EQ(d.get(), nullptr);
+    EXPECT_EQ(empty.get(), nullptr);
+}
+
+TEST(MakeUniqueTest, NontrivialConstruction) {
+    construction_probe_created = 0;
+    construction_probe_destroyed = 0;
+    construction_probe_throw_at = 0;
+    {
+        auto p = make_unique<construction_probe>();
+        EXPECT_EQ(construction_probe_created, 1);
+        EXPECT_EQ(construction_probe_destroyed, 0);
+        EXPECT_EQ(p->value, 0);
+    }
+    EXPECT_EQ(construction_probe_destroyed, 1);
+}
+
+TEST(MakeUniqueTest, ThrowingConstructionPropagates) {
+    construction_probe_created = 0;
+    construction_probe_destroyed = 0;
+    construction_probe_throw_at = 1;
+    EXPECT_THROW((void) make_unique<construction_probe>(), value_exception);
+    EXPECT_EQ(construction_probe_created, 1);
+    EXPECT_EQ(construction_probe_destroyed, 0);
+    construction_probe_throw_at = 0;
+}
+
+TEST(MakeUniqueTest, ArrayNontrivialElementsConstruct) {
+    construction_probe_created = 0;
+    construction_probe_destroyed = 0;
+    construction_probe_throw_at = 0;
+    {
+        auto p = make_unique<construction_probe[]>(2);
+        EXPECT_EQ(construction_probe_created, 2);
+        EXPECT_EQ(construction_probe_destroyed, 0);
+        EXPECT_EQ(p[0].value, 0);
+    }
+    EXPECT_EQ(construction_probe_destroyed, 2);
+}
+
+TEST(MakeUniqueTest, ArrayThrowingElementDestroysConstructed) {
+    construction_probe_created = 0;
+    construction_probe_destroyed = 0;
+    construction_probe_throw_at = 2;
+    EXPECT_THROW((void) make_unique<construction_probe[]>(3), value_exception);
+    EXPECT_EQ(construction_probe_created, 2);
+    EXPECT_EQ(construction_probe_destroyed, 1);
+    construction_probe_throw_at = 0;
 }

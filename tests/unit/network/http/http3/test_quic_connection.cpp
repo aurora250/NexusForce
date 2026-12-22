@@ -398,3 +398,92 @@ TEST(QuicConnectionTest, InitialPeerCreditReplacesDefaultsAndUsesPeerPerspective
     EXPECT_EQ(client.max_data_remote(), 10_B);
     EXPECT_EQ(client.find_stream(1)->max_send_data, 5_B);
 }
+
+TEST(QuicConnectionTest, AckTrackerMakeAckReportsRanges) {
+    quic_connection connection(quic_endpoint_role::client);
+    connection.on_packet_received(quic_packet_space::initial, 3);
+    const quic_frame ack = connection.make_ack(quic_packet_space::initial);
+    EXPECT_EQ(ack.type, quic_frame_type::ack);
+    EXPECT_EQ(ack.largest_acknowledged, 3u);
+    ASSERT_EQ(ack.ack_ranges.size(), 1u);
+    EXPECT_EQ(ack.ack_ranges[0].smallest, 3u);
+    EXPECT_EQ(ack.ack_ranges[0].largest, 3u);
+    EXPECT_TRUE(connection.make_ack(quic_packet_space::handshake).ack_ranges.empty());
+
+    const quic_connection& readonly = connection;
+    EXPECT_EQ(readonly.find_stream(9), nullptr);
+}
+
+TEST(QuicConnectionTest, RejectsUnknownAndWrongDirectionStreams) {
+    quic_connection server(quic_endpoint_role::server);
+    quic_connection_error error = quic_connection_error::none;
+    byte_vector data;
+    bool fin = false;
+    EXPECT_FALSE(server.read_stream(0, data, fin, error));
+    EXPECT_EQ(error, quic_connection_error::invalid_stream);
+
+    quic_frame out;
+    const byte_t value = 'x';
+    EXPECT_FALSE(server.send_stream(0, &value, 1, false, out, error));
+    EXPECT_EQ(error, quic_connection_error::invalid_stream);
+
+    uint64_t uni = 0;
+    ASSERT_TRUE(server.open_stream(false, uni, error));
+    EXPECT_EQ(uni, 3u);
+    EXPECT_FALSE(server.receive_stream(make_stream(uni, 0, "x"), error));
+    EXPECT_EQ(error, quic_connection_error::invalid_stream);
+
+    ASSERT_TRUE(server.receive_stream(make_stream(2, 0, "x"), error));
+    EXPECT_FALSE(server.send_stream(2, &value, 1, false, out, error));
+    EXPECT_EQ(error, quic_connection_error::invalid_stream);
+}
+
+TEST(QuicConnectionTest, RejectsSendAfterFinAndInvalidCreditUpdates) {
+    quic_connection client(quic_endpoint_role::client);
+    quic_connection_error error = quic_connection_error::none;
+    uint64_t id = 0;
+    ASSERT_TRUE(client.open_stream(true, id, error));
+    quic_frame frame;
+    const byte_t value = 'x';
+    ASSERT_TRUE(client.send_stream(id, &value, 1, true, frame, error));
+    EXPECT_FALSE(client.send_stream(id, &value, 1, false, frame, error));
+    EXPECT_EQ(error, quic_connection_error::stream_state);
+
+    EXPECT_FALSE(client.receive_max_stream_data(99, 1_B, error));
+    EXPECT_EQ(error, quic_connection_error::invalid_stream);
+    EXPECT_FALSE(client.receive_max_stream_data(id, 1_B, error));
+    EXPECT_EQ(error, quic_connection_error::frame_error);
+    EXPECT_FALSE(client.receive_max_streams(true, 5));
+    EXPECT_TRUE(client.receive_max_streams(true, 100));
+}
+
+TEST(QuicConnectionTest, RejectsMalformedResetStreamAndLocallyInitiatedUniReset) {
+    quic_connection client(quic_endpoint_role::client);
+    quic_connection_error error = quic_connection_error::none;
+    quic_frame wrong;
+    wrong.type = quic_frame_type::ping;
+    EXPECT_FALSE(client.receive_reset_stream(wrong, error));
+    EXPECT_EQ(error, quic_connection_error::frame_error);
+
+    wrong.type = quic_frame_type::reset_stream;
+    wrong.final_size = byte_size{1ULL << 62};
+    EXPECT_FALSE(client.receive_reset_stream(wrong, error));
+    EXPECT_EQ(error, quic_connection_error::frame_error);
+
+    uint64_t uni = 0;
+    ASSERT_TRUE(client.open_stream(false, uni, error));
+    quic_frame reset;
+    reset.type = quic_frame_type::reset_stream;
+    reset.stream_id = uni;
+    reset.final_size = 0_B;
+    EXPECT_FALSE(client.receive_reset_stream(reset, error));
+    EXPECT_EQ(error, quic_connection_error::invalid_stream);
+
+    quic_connection limited(quic_endpoint_role::server, 1_KB, 1_KB, 0);
+    quic_frame remote_reset;
+    remote_reset.type = quic_frame_type::reset_stream;
+    remote_reset.stream_id = 0;
+    remote_reset.final_size = 0_B;
+    EXPECT_FALSE(limited.receive_reset_stream(remote_reset, error));
+    EXPECT_EQ(error, quic_connection_error::stream_limit);
+}

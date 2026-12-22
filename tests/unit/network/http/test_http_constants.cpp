@@ -245,6 +245,34 @@ TEST(HttpContentExtraTest, AllStaticContentTypes) {
     EXPECT_EQ(http_content::HTML_MSG().to_string(), "message/http");
 }
 
+TEST(HttpContentExtraTest, StaticContentTypesAreStableSingletons) {
+    struct content_row {
+        const http_content& (*getter)();
+        const char* value;
+    };
+    const content_row rows[] = {
+            {&http_content::HTML_TEXT, "text/html"},
+            {&http_content::XML_TEXT, "text/xml"},
+            {&http_content::CSS_TEXT, "text/css"},
+            {&http_content::PLAIN_TEXT, "text/plain"},
+            {&http_content::JSON_APP, "application/json"},
+            {&http_content::FORM_APP, "application/x-www-form-urlencoded"},
+            {&http_content::JPEG_IMG, "image/jpeg"},
+            {&http_content::PNG_IMG, "image/png"},
+            {&http_content::BMP_IMG, "image/bmp"},
+            {&http_content::WEBP_IMG, "image/webp"},
+            {&http_content::HTML_MSG, "message/http"},
+            {&http_content::PROBLEM_JSON, "application/problem+json"},
+            {&http_content::OCTET_STREAM, "application/octet-stream"},
+            {&http_content::MULTIPART_FORM_DATA, "multipart/form-data"},
+    };
+    for (const auto& row: rows) {
+        const http_content* first = &row.getter();
+        EXPECT_EQ(first->to_string(), row.value);
+        EXPECT_EQ(first, &row.getter());
+    }
+}
+
 TEST(HttpContentExtraTest, InstancePredicatesMatchConstants) {
     EXPECT_TRUE(http_content::HTML_TEXT().is_html_text());
     EXPECT_TRUE(http_content::XML_TEXT().is_xml_text());
@@ -393,6 +421,24 @@ TEST(HttpMethodExtraTest, PredicatesOnlyMatchTheirOwnMethod) {
     EXPECT_FALSE(custom.is_get());
 }
 
+TEST(HttpCookieNameTest, StaticCookieNamesAreStableSingletons) {
+    struct cookie_row {
+        const http_cookie_name& (*getter)();
+        const char* value;
+    };
+    const cookie_row rows[] = {
+            {&http_cookie_name::JSESSIONID, "JSESSIONID"},
+            {&http_cookie_name::SESSIONID, "SESSIONID"},
+            {&http_cookie_name::PHPSESSID, "PHPSESSID"},
+            {&http_cookie_name::ASPSESSIONID, "ASP.NET_SessionId"},
+    };
+    for (const auto& row: rows) {
+        const http_cookie_name* first = &row.getter();
+        EXPECT_EQ(first->to_string(), row.value);
+        EXPECT_EQ(first, &row.getter());
+    }
+}
+
 TEST(HttpCookieNameTest, ConstantsAndLifecycle) {
     EXPECT_EQ(http_cookie_name::JSESSIONID().to_string(), "JSESSIONID");
     EXPECT_EQ(http_cookie_name::SESSIONID().to_string(), "SESSIONID");
@@ -496,7 +542,9 @@ TEST(HttpKeyTest, AllHeaderKeysHaveCanonicalNames) {
             {&http_key::Permissions_Policy, "Permissions-Policy"},
     };
     for (const auto& row: rows) {
-        EXPECT_EQ(row.getter(), row.value);
+        const string& first = row.getter();
+        EXPECT_EQ(first, row.value);
+        EXPECT_EQ(&first, &row.getter());
     }
 }
 
@@ -626,6 +674,19 @@ TEST(HttpDateHelpersTest, ParseCookieDateDefaultsMissingClockToMidnight) {
     EXPECT_EQ(parsed.seconds(), 0);
 }
 
+TEST(HttpDateHelpersTest, ParseCookieDateRejectsInvalidCalendarDates) {
+    datetime parsed;
+    EXPECT_FALSE(http_parse_cookie_date("Feb 30 2024 10:00:00", parsed));
+    EXPECT_FALSE(http_parse_cookie_date("Apr 31 2024 10:00:00", parsed));
+    EXPECT_FALSE(http_parse_cookie_date("Feb 29 2023 10:00:00", parsed));
+    EXPECT_FALSE(http_parse_cookie_date("Nov 6 10:00:00", parsed));
+    ASSERT_TRUE(http_parse_cookie_date("Feb 29 2024 10:00:00", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.month(), 2);
+    EXPECT_EQ(parsed.day(), 29);
+    EXPECT_EQ(parsed.hours(), 10);
+}
+
 TEST(HttpDateHelpersTest, ParseCookieDateRejectsMalformedInputs) {
     datetime parsed;
     EXPECT_FALSE(http_parse_cookie_date("", parsed));
@@ -642,4 +703,140 @@ TEST(HttpDateHelpersTest, ParseCookieDateRejectsWeekdayOnlyAndBadClock) {
     datetime parsed;
     EXPECT_FALSE(http_parse_cookie_date("Sunday, 06-Nov-94 08:49:37 GMT", parsed));
     EXPECT_FALSE(http_parse_cookie_date("08:49:37 2024", parsed));
+}
+
+TEST(HttpContentExtraTest, SelfMoveAssignmentKeepsValue) {
+    http_content value(string("text/custom"));
+    http_content& alias = value;
+    value = static_cast<http_content&&>(alias);
+    EXPECT_EQ(value.to_string(), "text/custom");
+}
+
+TEST(HttpMethodExtraTest, SelfMoveAssignmentKeepsValue) {
+    http_method value(string("PATCH"));
+    http_method& alias = value;
+    value = static_cast<http_method&&>(alias);
+    EXPECT_EQ(value.to_string(), "PATCH");
+    EXPECT_TRUE(value.is_patch());
+}
+
+TEST(HttpCookieNameTest, SelfMoveAssignmentKeepsValue) {
+    http_cookie_name value(string("SESSIONID"));
+    http_cookie_name& alias = value;
+    value = static_cast<http_cookie_name&&>(alias);
+    EXPECT_EQ(value.to_string(), "SESSIONID");
+    EXPECT_EQ(value.cookie_name(), "SESSIONID");
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateClockVariants) {
+    datetime parsed;
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:34 2024", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.day(), 6);
+    EXPECT_EQ(parsed.hours(), 0);
+    EXPECT_EQ(parsed.minutes(), 0);
+
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 :00:00 2024", parsed));
+    EXPECT_EQ(parsed.hours(), 0);
+    EXPECT_EQ(parsed.minutes(), 0);
+    EXPECT_EQ(parsed.seconds(), 0);
+
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:xx:00 2024", parsed));
+    EXPECT_EQ(parsed.hours(), 0);
+
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:30:xx 2024", parsed));
+    EXPECT_EQ(parsed.hours(), 0);
+    EXPECT_EQ(parsed.seconds(), 0);
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateSkipsOutOfRangeNumericToken) {
+    datetime parsed;
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 123456 2024 10:00:00", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.month(), 11);
+    EXPECT_EQ(parsed.day(), 6);
+    EXPECT_EQ(parsed.hours(), 10);
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateUsesSmallDayFallback) {
+    datetime parsed;
+    ASSERT_TRUE(http_parse_cookie_date("01 Jan 2020 10:00:00 15 16", parsed));
+    EXPECT_EQ(parsed.year(), 2020);
+    EXPECT_EQ(parsed.month(), 1);
+    EXPECT_EQ(parsed.day(), 1);
+    EXPECT_EQ(parsed.hours(), 10);
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateTokenLimitAndSeparators) {
+    datetime parsed;
+    ASSERT_TRUE(http_parse_cookie_date("Nov\t6,,2024 10:00:00   ", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.month(), 11);
+    EXPECT_EQ(parsed.day(), 6);
+    EXPECT_EQ(parsed.hours(), 10);
+    EXPECT_EQ(parsed.minutes(), 0);
+
+    const string too_many_tokens = "a a a a a a a a a a a a a a a a Nov 6 2024 10:00:00";
+    EXPECT_FALSE(http_parse_cookie_date(too_many_tokens.view(), parsed));
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateAcceptsAllMonthNames) {
+    const char* months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+    for (int index = 0; index < 12; ++index) {
+        string text("15 ");
+        text += months[index];
+        text += " 2024 10:00:00";
+        datetime parsed;
+        ASSERT_TRUE(http_parse_cookie_date(text.view(), parsed)) << months[index];
+        EXPECT_EQ(parsed.month(), index + 1);
+        EXPECT_EQ(parsed.day(), 15);
+        EXPECT_EQ(parsed.year(), 2024);
+    }
+    datetime parsed;
+    ASSERT_TRUE(http_parse_cookie_date("15 nov 2024 10:00:00", parsed));
+    EXPECT_EQ(parsed.month(), 11);
+}
+
+TEST(HttpParsingHelpersTest, UppercaseBoundaryCharactersAreRecognized) {
+    EXPECT_TRUE(http_iequals("Z", "z"));
+    EXPECT_TRUE(http_iequals("AZ", "az"));
+    EXPECT_TRUE(http_is_token("Z"));
+    EXPECT_TRUE(http_is_token("AZ"));
+}
+
+TEST(HttpParsingHelpersTest, TrimOwsAllSpaceViewDoesNotReadPastView) {
+    const string buffer("     ");
+    EXPECT_EQ(http_trim_ows(buffer.view(0, 3)), "");
+    EXPECT_EQ(http_trim_ows(buffer.view(3, 2)), "");
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateNumericTokenLimits) {
+    datetime parsed;
+    EXPECT_FALSE(http_parse_cookie_date("Nov 6 100000:00:00 2024", parsed));
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 100001:00:00 2024", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.month(), 11);
+    EXPECT_EQ(parsed.day(), 6);
+    EXPECT_EQ(parsed.hours(), 0);
+
+    ASSERT_TRUE(http_parse_cookie_date("Jan 1 1900 00:00:00", parsed));
+    EXPECT_EQ(parsed.year(), 1900);
+    EXPECT_EQ(parsed.month(), 1);
+    EXPECT_EQ(parsed.day(), 1);
+
+    ASSERT_TRUE(http_parse_cookie_date("Nov 6 23:59:59 2024", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.hours(), 23);
+    EXPECT_EQ(parsed.minutes(), 59);
+}
+
+TEST(HttpDateHelpersTest, ParseCookieDateKeepsFirstClockToken) {
+    datetime parsed;
+    ASSERT_TRUE(http_parse_cookie_date("10:00:00 Nov 5 2024 11:00:00", parsed));
+    EXPECT_EQ(parsed.year(), 2024);
+    EXPECT_EQ(parsed.month(), 11);
+    EXPECT_EQ(parsed.day(), 5);
+    EXPECT_EQ(parsed.hours(), 10);
+    EXPECT_EQ(parsed.minutes(), 0);
+    EXPECT_EQ(parsed.seconds(), 0);
 }

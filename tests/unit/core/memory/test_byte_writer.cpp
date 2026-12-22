@@ -227,3 +227,56 @@ TEST(ByteWriterTest, ClearDropsPartialBitsAndReusesExternalStorage) {
     const byte_vector expected{0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10};
     EXPECT_EQ(storage, expected);
 }
+
+TEST(ByteWriterTest, CapacityConstructorReservesStorageAndAppendsInPlace) {
+    byte_writer writer(8);
+    EXPECT_TRUE(writer.empty());
+    EXPECT_GE(writer.buffer().capacity(), 8U);
+    writer.write_u8(0x11).write_u8(0x22).write_u8(0x33);
+    ASSERT_EQ(writer.size(), 3U);
+    EXPECT_EQ(writer.buffer()[0], static_cast<byte_t>(0x11));
+    EXPECT_EQ(writer.buffer()[1], static_cast<byte_t>(0x22));
+    EXPECT_EQ(writer.buffer()[2], static_cast<byte_t>(0x33));
+}
+
+TEST(ByteWriterTest, ReservedCapacityFlushesPendingBitsInPlace) {
+    byte_writer writer(8);
+    writer.write_bits(0b101, 3);
+    EXPECT_EQ(writer.bits_pending(), 3U);
+    writer.flush_bits();
+    EXPECT_EQ(writer.bits_pending(), 0U);
+    ASSERT_EQ(writer.size(), 1U);
+    EXPECT_EQ(writer.buffer()[0], static_cast<byte_t>(0b10100000));
+}
+
+TEST(ByteWriterTest, ZeroLengthAppendsLeaveBufferUnchanged) {
+    byte_writer writer;
+    const byte_t block[] = {0x01, 0x02};
+    writer.write_bytes(block, 0);
+    writer.write_bytes(const_byte_view(block, 0));
+    writer.write_bytes(byte_vector{});
+    writer.write_string("");
+    EXPECT_TRUE(writer.empty());
+    EXPECT_EQ(writer.size(), 0U);
+    EXPECT_EQ(writer.bits_pending(), 0U);
+}
+
+TEST(ByteWriterTest, PatchRejectsOffsetsBeyondBufferEnd) {
+    byte_writer writer;
+    writer.write_be16(0x1234);
+    EXPECT_FALSE(writer.patch_be16(3, 0));
+    EXPECT_FALSE(writer.patch_be32(3, 0));
+    EXPECT_FALSE(writer.patch_be64(3, 0));
+    EXPECT_EQ(writer.size(), 2U);
+    byte_reader reader(writer.view());
+    EXPECT_EQ(reader.read_be16(), optional<uint16_t>(0x1234));
+    EXPECT_TRUE(reader.exhausted());
+}
+
+TEST(ByteWriterTest, WriteBitsClampsCountAboveSixtyFour) {
+    byte_writer writer;
+    writer.write_bits(0xFEDCBA9876543210ULL, 100);
+    EXPECT_EQ(writer.bits_pending(), 0U);
+    const byte_vector expected{0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10};
+    EXPECT_EQ(writer.buffer(), expected);
+}

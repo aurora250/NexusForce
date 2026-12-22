@@ -343,3 +343,37 @@ TEST(MemoryViewConstantTimeEqual, DetectsEveryDifferingPosition) {
         rhs[index] = 0x11;
     }
 }
+
+TEST(MemoryViewTest, FirstLastAndViewBoundaryCounts) {
+    int arr[] = {1, 2, 3, 4};
+    memory_view<int> view(arr);
+    auto empty_first = view.first(0);
+    EXPECT_EQ(empty_first.size(), 0);
+    EXPECT_TRUE(empty_first.empty());
+    auto full_first = view.first(4);
+    EXPECT_EQ(full_first.size(), 4);
+    EXPECT_EQ(full_first.data(), arr);
+    auto empty_last = view.last(0);
+    EXPECT_EQ(empty_last.size(), 0);
+    auto full_last = view.last(4);
+    EXPECT_EQ(full_last.size(), 4);
+    EXPECT_EQ(full_last.data(), arr);
+    auto end_view = view.view(4);
+    EXPECT_EQ(end_view.size(), 0);
+    EXPECT_EQ(end_view.data(), arr + 4);
+    auto zero_view = view.view(2, 0);
+    EXPECT_EQ(zero_view.size(), 0);
+    EXPECT_EQ(zero_view.data(), arr + 2);
+    auto full_view = view.view(0, 4);
+    EXPECT_EQ(full_view.size(), 4);
+    EXPECT_EQ(full_view.data(), arr);
+}
+
+TEST(MemoryViewTest, ReinterpretViewCast) {
+    int value = 0x01020304;
+    memory_view<byte_t> bytes(reinterpret_cast<byte_t*>(&value), sizeof(int));
+    auto words = reinterpret_view_cast<int>(bytes);
+    EXPECT_EQ(words.size(), 1);
+    EXPECT_EQ(words.data(), reinterpret_cast<int*>(&value));
+    EXPECT_EQ(words[0], value);
+}

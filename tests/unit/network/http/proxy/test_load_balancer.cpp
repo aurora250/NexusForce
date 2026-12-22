@@ -408,3 +408,183 @@ TEST(LoadBalancerStandards, FailoverHandlesMissingHandlerAndExceptions) {
     EXPECT_FALSE(empty.execute_with_failover(http_method::GET(), 2,
                                              [](const shared_ptr<load_balancer::backend>&, bool&) { return true; }));
 }
+
+TEST(LoadBalancerStandards, UnknownStrategyReturnsNoBackend) {
+    load_balancer lb;
+    lb.add_backend({"h1", ports(8080)});
+    const auto unknown = static_cast<load_balancer::strategy>(99);
+    lb.set_strategy(unknown);
+    EXPECT_EQ(lb.lb_strategy(), unknown);
+    EXPECT_FALSE(lb.acquire_backend());
+    EXPECT_EQ(lb.healthy_count(), 1u);
+}
+
+TEST(LoadBalancerStandards, HealthCheckIntervalSkipsFreshBackend) {
+    load_balancer lb;
+    lb.set_max_failures(1);
+    lb.add_backend({"h1", ports(8080)});
+    auto backend = lb.acquire_backend();
+    ASSERT_NE(backend, nullptr);
+    lb.release_backend(backend);
+
+    lb.set_health_check_interval(milliseconds(60000));
+    lb.set_health_check_timeout(milliseconds(0));
+    atomic<int> probes{0};
+    lb.set_health_check([&probes](const load_balancer::backend&) {
+        ++probes;
+        return false;
+    });
+    lb.run_health_checks();
+    EXPECT_EQ(probes.load(), 1);
+    EXPECT_GT(backend->last_health_check_ms.load(), 0u);
+    EXPECT_FALSE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 1u);
+
+    lb.run_health_checks();
+    EXPECT_EQ(probes.load(), 1);
+    EXPECT_FALSE(backend->healthy.load());
+}
+
+TEST(LoadBalancerStandards, HealthChecksWithoutHandlerMarkBackendsHealthy) {
+    load_balancer lb;
+    lb.set_max_failures(1);
+    lb.add_backend({"h1", ports(8080)});
+    auto backend = lb.acquire_backend();
+    ASSERT_NE(backend, nullptr);
+    lb.mark_failure(backend);
+    lb.release_backend(backend);
+    EXPECT_FALSE(backend->healthy.load());
+
+    lb.set_health_check_interval(milliseconds(0));
+    lb.run_health_checks();
+    EXPECT_TRUE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 0u);
+}
+
+TEST(LoadBalancerStandards, HealthCheckFailureThresholdKeepsBackendUntilLimit) {
+    load_balancer lb;
+    lb.set_max_failures(2);
+    lb.add_backend({"h1", ports(8080)});
+    lb.set_health_check_interval(milliseconds(0));
+    lb.set_health_check_timeout(milliseconds(0));
+    atomic<bool> probe_result{false};
+    lb.set_health_check([&probe_result](const load_balancer::backend&) { return probe_result.load(); });
+
+    lb.run_health_checks();
+    auto backend = lb.acquire_backend();
+    ASSERT_NE(backend, nullptr);
+    lb.release_backend(backend);
+    EXPECT_TRUE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 1u);
+
+    lb.run_health_checks();
+    EXPECT_FALSE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 2u);
+    EXPECT_FALSE(lb.acquire_backend());
+
+    probe_result.store(true);
+    lb.run_health_checks();
+    EXPECT_TRUE(backend->healthy.load());
+    EXPECT_EQ(backend->consecutive_failures.load(), 0u);
+    auto recovered = lb.acquire_backend();
+    ASSERT_NE(recovered, nullptr);
+    lb.release_backend(recovered);
+}
+
+TEST(LoadBalancerStandards, FailoverRetriesEveryIdempotentMethod) {
+    const http_method* methods[] = {&http_method::GET(),    &http_method::HEAD(),    &http_method::PUT(),
+                                    &http_method::DELETE(), &http_method::OPTIONS(), &http_method::TRACE()};
+    for (const auto* method: methods) {
+        load_balancer lb;
+        lb.add_backend({"h1", ports(8080)});
+        lb.add_backend({"h2", ports(8080)});
+        int attempts = 0;
+        const bool ok = lb.execute_with_failover(
+                *method, 2, [&attempts](const shared_ptr<load_balancer::backend>&, bool& connection_failed) {
+                    ++attempts;
+                    connection_failed = attempts == 1;
+                    return attempts > 1;
+                });
+        EXPECT_TRUE(ok) << method->method().data();
+        EXPECT_EQ(attempts, 2) << method->method().data();
+        EXPECT_EQ(lb.healthy_count(), 2u);
+    }
+}
+
+TEST(LoadBalancerStandards, FailoverSkipsRetryForPostPatchAndConnect) {
+    const http_method* methods[] = {&http_method::POST(), &http_method::PATCH(), &http_method::CONNECT()};
+    for (const auto* method: methods) {
+        load_balancer lb;
+        lb.add_backend({"h1", ports(8080)});
+        int attempts = 0;
+        const bool ok = lb.execute_with_failover(
+                *method, 3, [&attempts](const shared_ptr<load_balancer::backend>&, bool& connection_failed) {
+                    ++attempts;
+                    connection_failed = true;
+                    return false;
+                });
+        EXPECT_FALSE(ok) << method->method().data();
+        EXPECT_EQ(attempts, 1) << method->method().data();
+    }
+}
+
+TEST(LoadBalancerStandards, FailoverStopsOnNonTransportFailure) {
+    load_balancer lb;
+    lb.add_backend({"h1", ports(8080)});
+    lb.add_backend({"h2", ports(8080)});
+    int attempts = 0;
+    const bool ok = lb.execute_with_failover(
+            http_method::GET(), 3,
+            [&attempts](const shared_ptr<load_balancer::backend>& backend, bool& connection_failed) {
+                ++attempts;
+                connection_failed = false;
+                return backend->host == "never";
+            });
+    EXPECT_FALSE(ok);
+    EXPECT_EQ(attempts, 1);
+    EXPECT_EQ(lb.healthy_count(), 2u);
+}
+
+TEST(LoadBalancerStandards, FailoverMarksFailedBackendUnhealthy) {
+    load_balancer lb;
+    lb.set_max_failures(1);
+    lb.add_backend({"h1", ports(8080)});
+    lb.add_backend({"h2", ports(8080)});
+    int attempts = 0;
+    const bool ok = lb.execute_with_failover(
+            http_method::GET(), 1, [&attempts](const shared_ptr<load_balancer::backend>&, bool& connection_failed) {
+                ++attempts;
+                connection_failed = true;
+                return false;
+            });
+    EXPECT_FALSE(ok);
+    EXPECT_EQ(attempts, 1);
+    EXPECT_EQ(lb.healthy_count(), 1u);
+}
+
+TEST(LoadBalancerStandards, RemoveBackendRemovesFirstMatchOnly) {
+    load_balancer lb;
+    lb.add_backend({"h1", ports(8080)});
+    lb.add_backend({"h1", ports(8080)});
+    lb.add_backend({"h2", ports(8080)});
+    EXPECT_EQ(lb.backend_hosts().size(), 3u);
+    lb.remove_backend("h1", ports(8080));
+    EXPECT_EQ(lb.backend_count(), 2u);
+    lb.remove_backend("h1", ports(8080));
+    EXPECT_EQ(lb.backend_count(), 1u);
+    lb.remove_backend("h1", ports(8080));
+    EXPECT_EQ(lb.backend_count(), 1u);
+    const auto remaining = lb.backend_hosts();
+    ASSERT_EQ(remaining.size(), 1u);
+    EXPECT_EQ(remaining[0], "h2:8080");
+}
+
+TEST(LoadBalancerStandards, BackendHostsUseHostPortFormat) {
+    load_balancer lb;
+    lb.add_backend({"alpha", ports(8001)});
+    lb.add_backend({"beta", ports(9002)});
+    const auto hosts = lb.backend_hosts();
+    ASSERT_EQ(hosts.size(), 2u);
+    EXPECT_EQ(hosts[0], "alpha:8001");
+    EXPECT_EQ(hosts[1], "beta:9002");
+}

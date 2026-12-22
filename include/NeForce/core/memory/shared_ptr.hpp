@@ -1178,6 +1178,9 @@ public:
         } else {
             auto* new_counter = this->incref(counter, is_shared_ptr<T>());
             refcount_.unlock(mo2);
+            if (expected.owner_ != nullptr) {
+                expected.owner_->decref_strong();
+            }
             expected.ptr_ = ptr_;
             expected.owner_ = new_counter;
             result = false;

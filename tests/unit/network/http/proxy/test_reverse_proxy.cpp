@@ -3,6 +3,9 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <gtest/gtest.h>
+#ifndef NEFORCE_PLATFORM_WINDOWS
+#    include <sys/socket.h>
+#endif
 using namespace neforce;
 using namespace neforce::http;
 
@@ -61,10 +64,14 @@ namespace {
         using responder_type = function<string()>;
 
         explicit raw_http_backend(shared_ptr<request_latch> latch = nullptr, responder_type responder = nullptr,
-                                  const bool close_after_response = false) :
+                                  const bool close_after_response = false,
+                                  const milliseconds close_delay = milliseconds{0},
+                                  const bool reset_after_response = false) :
         latch_(move(latch)),
         responder_(move(responder)),
-        close_after_response_(close_after_response) {
+        close_after_response_(close_after_response),
+        close_delay_(close_delay),
+        reset_after_response_(reset_after_response) {
             acceptor_.open(ip_address::loopback());
             acceptor_.set_nonblocking(true);
             if (const auto bound = acceptor_.local_endpoint()) {
@@ -164,10 +171,20 @@ namespace {
                     break;
                 }
                 if (close_after_response_) {
+                    if (close_delay_.count() > 0) {
+                        this_thread::sleep_for(close_delay_);
+                    }
                     break;
                 }
                 pending.erase(0, head_end + 4);
             }
+#ifndef NEFORCE_PLATFORM_WINDOWS
+            if (reset_after_response_) {
+                ::linger option{1, 0};
+                static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                               reinterpret_cast<const char*>(&option), sizeof(option)));
+            }
+#endif
             try {
                 socket.close();
                 // NOLINTNEXTLINE(bugprone-empty-catch)
@@ -181,6 +198,8 @@ namespace {
         shared_ptr<request_latch> latch_;
         responder_type responder_;
         bool close_after_response_{false};
+        milliseconds close_delay_{0};
+        bool reset_after_response_{false};
         atomic<bool> running_{false};
         atomic<int> active_{0};
         thread accept_thread_;
@@ -197,6 +216,17 @@ namespace {
         http_response response;
         filter.pre_filter(request, response);
         return response.status;
+    }
+
+    void clear_thread_local_client_cache() {
+        reactor cleanup_ctx;
+        reverse_proxy_filter cleanup(cleanup_ctx);
+        cleanup.add_backend({"bad host name", ports(80), "http"});
+        cleanup.enable_thread_local_clients = true;
+        cleanup.failure_threshold = 0;
+        cleanup.connect_timeout = milliseconds(1000);
+        cleanup.receive_timeout = milliseconds(1000);
+        static_cast<void>(proxy_get(cleanup));
     }
 
     bool wait_until_arrived(const shared_ptr<request_latch>& latch, const int expected) {
@@ -2045,6 +2075,1385 @@ TEST_F(ReverseProxyFilterTest, RawPassthroughAndStructuredSkipHeaders) {
     }
 }
 
+TEST(HttpProxyStandards, RejectsEmptyHeaderNameAndKeepsTabInForwardRequest) {
+    auto request = make_request();
+    request.headers[string("")] = "ignored";
+    request.set_header("X-Tab", "a\tb");
+    const auto raw = http::inner::build_forward_request(make_backend(), request, proxy_forward_options{});
+    EXPECT_TRUE(has_header_line(raw, "X-Tab: a\tb"));
+    EXPECT_EQ(raw.find("\r\n: "), string::npos);
+}
+
+TEST(HttpProxyStandards, RejectsEmptyHeaderNameInRawResponse) {
+    proxy_forward_options options;
+    const string raw = "HTTP/1.1 200 OK\r\n: value\r\nContent-Length: 0\r\n\r\n";
+    EXPECT_FALSE(http::inner::sanitize_raw_response(raw.view(), options).has_value());
+}
+
+TEST(HttpProxyStandards, SanitisesResponseWithMultipleConnectionHeaders) {
+    proxy_forward_options options;
+    const string raw = "HTTP/1.1 200 OK\r\nConnection: X-A\r\nConnection: X-B\r\n"
+                       "X-A: 1\r\nX-B: 2\r\nX-Keep: yes\r\nContent-Length: 2\r\n\r\nok";
+    const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+    ASSERT_TRUE(sanitised.has_value());
+    EXPECT_EQ(sanitised->find("X-A:"), string::npos);
+    EXPECT_EQ(sanitised->find("X-B:"), string::npos);
+    EXPECT_TRUE(has_header_line(*sanitised, "X-Keep: yes"));
+    EXPECT_TRUE(has_header_line(*sanitised, "Content-Length: 2"));
+    EXPECT_TRUE(sanitised->ends_with("\r\n\r\nok"));
+}
+
+TEST(HttpProxyStandards, SanitisesResponsesWithoutReasonPhraseAndForResetContent) {
+    proxy_forward_options options;
+    const string bare = "HTTP/1.1 200\r\nContent-Length: 2\r\n\r\nok";
+    const auto sanitised = http::inner::sanitize_raw_response(bare.view(), options);
+    ASSERT_TRUE(sanitised.has_value());
+    EXPECT_TRUE(sanitised->starts_with("HTTP/1.1 200\r\n"));
+    EXPECT_TRUE(sanitised->ends_with("\r\n\r\nok"));
+
+    const string reset = "HTTP/1.1 205 Reset Content\r\nContent-Length: 3\r\n\r\nabc";
+    const auto no_body = http::inner::sanitize_raw_response(reset.view(), options);
+    ASSERT_TRUE(no_body.has_value());
+    EXPECT_TRUE(no_body->starts_with("HTTP/1.1 205 Reset Content\r\n"));
+    EXPECT_EQ(no_body->find("Content-Length:"), string::npos);
+    EXPECT_TRUE(no_body->ends_with("\r\n\r\n"));
+}
+
+TEST(HttpProxyStandards, ResolvesBackendEndpointHostnames) {
+    const auto host = http::inner::resolve_backend_endpoint("localhost", ports(8080));
+    ASSERT_TRUE(host.has_value());
+    EXPECT_EQ(host->port(), ports(8080));
+    EXPECT_TRUE(host->is_ipv4() || host->is_ipv6());
+
+    const auto numeric = http::inner::resolve_backend_endpoint("127.0.0.1", ports(9090));
+    ASSERT_TRUE(numeric.has_value());
+    EXPECT_TRUE(numeric->is_ipv4());
+    EXPECT_EQ(numeric->port(), ports(9090));
+
+    EXPECT_FALSE(http::inner::resolve_backend_endpoint("bad host name", ports(80)).has_value());
+}
+
+TEST(HttpProxyStandards, MapsProxyErrorNoneAndSendFailureBodies) {
+    EXPECT_EQ(http::inner::proxy_error_status(proxy_error::none), http_status::internal_server_error);
+    EXPECT_EQ(http::inner::proxy_error_status(proxy_error::circuit_open), http_status::service_unavailable);
+    EXPECT_EQ(http::inner::proxy_error_body(proxy_error::send_failed), "Upstream request failed");
+    EXPECT_EQ(http::inner::proxy_error_body(proxy_error::rejected), "Upstream concurrency limit reached");
+    EXPECT_EQ(http::inner::proxy_error_body(proxy_error::circuit_open), "Upstream circuit is open");
+    EXPECT_EQ(http::inner::proxy_error_body(proxy_error::none), "");
+
+    http_response response;
+    response.status = http_status::ok;
+    response.body = "unchanged";
+    http::inner::set_proxy_error_response(response, proxy_error::none);
+    EXPECT_EQ(response.status, http_status::ok);
+    EXPECT_EQ(response.body, "unchanged");
+}
+
+TEST(HttpProxyStandards, ForwardResponseJoinsConnectionHeadersAndKeepsStatusMessage) {
+    http_client_response from;
+    from.status = http_status::created;
+    from.status_message = "Made";
+    from.headers[string("Connection")] = vector<string>{"X-A", "X-B"};
+    from.headers[string("X-A")] = vector<string>{"1"};
+    from.headers[string("X-B")] = vector<string>{"2"};
+    from.headers[string("X-Keep")] = vector<string>{"yes"};
+    from.body = "x";
+    http_response to;
+    http::inner::build_forward_response(move(from), to, proxy_forward_options{});
+    EXPECT_EQ(to.status, http_status::created);
+    EXPECT_EQ(to.status_message, "Made");
+    EXPECT_FALSE(to.has_header("X-A"));
+    EXPECT_FALSE(to.has_header("X-B"));
+    EXPECT_EQ(string(to.header("X-Keep")), "yes");
+    EXPECT_EQ(string(to.header("Content-Length")), "1");
+
+    http_client_response reset;
+    reset.status = http_status::reset_content;
+    reset.headers[string("Content-Length")] = vector<string>{"3"};
+    reset.body = "abc";
+    http_response reset_to;
+    http::inner::build_forward_response(move(reset), reset_to, proxy_forward_options{});
+    EXPECT_FALSE(reset_to.has_header("Content-Length"));
+}
+
+TEST(ProxyResponseTransformTest, SkipsBodyRewriteWithoutContentType) {
+    http_response response;
+    response.status = http_status::ok;
+    response.body = "old";
+    proxy_response_transform transform;
+    transform.rewrite_body_urls = true;
+    transform.rewrite_rules = {{"old", "new"}};
+    http::inner::apply_response_transform(response, transform, "", "");
+    EXPECT_EQ(response.body, "old");
+    EXPECT_FALSE(response.has_header("Content-Length"));
+}
+
+TEST(ProxyResponseTransformTest, RewritesProtocolRelativeLocationsAndRejectsUnknownAuthorities) {
+    {
+        http_response response;
+        response.status = http_status::found;
+        response.set_header("Location", "//backend.example/proto");
+        proxy_response_transform transform;
+        transform.rewrite_location = true;
+        http::inner::apply_response_transform(response, transform, "https://public.example", "//backend.example");
+        EXPECT_EQ(string(response.header("Location")), "https://public.example/proto");
+    }
+    {
+        http_response response;
+        response.status = http_status::found;
+        response.set_header("Location", "//other.example/proto");
+        proxy_response_transform transform;
+        transform.rewrite_location = true;
+        http::inner::apply_response_transform(response, transform, "https://public.example", "http://backend.example");
+        EXPECT_EQ(string(response.header("Location")), "//other.example/proto");
+    }
+    {
+        http_response response;
+        response.status = http_status::found;
+        response.set_header("Location", "http://backend.example/x");
+        proxy_response_transform transform;
+        transform.rewrite_location = true;
+        http::inner::apply_response_transform(response, transform, "https://public.example", "http:///empty");
+        EXPECT_EQ(string(response.header("Location")), "http://backend.example/x");
+    }
+}
+
+TEST(ProxyResponseTransformTest, UsesRequestHostWhenPublicOriginIsUnset) {
+    ports backend_port{0u};
+    raw_http_backend backend(nullptr, [&backend_port] {
+        return make_raw_response({"Location: http://127.0.0.1:" + to_string(backend_port.value()) + "/next"}, "",
+                                 "HTTP/1.1 302 Found");
+    });
+    ASSERT_TRUE(backend.is_bound());
+    backend_port = backend.port();
+    backend.start();
+
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 0;
+    proxy_response_transform transform;
+    transform.rewrite_location = true;
+    filter.set_response_transform(transform);
+
+    const string backend_location = "http://127.0.0.1:" + to_string(backend.port().value()) + "/next";
+    {
+        auto request = make_request();
+        request.set_header("Host", "public.example");
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(string(response.header("Location")), "http://public.example/next");
+    }
+    {
+        auto request = make_request();
+        request.headers[string("Host")] = "";
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(string(response.header("Location")), backend_location);
+    }
+    {
+        auto request = make_request();
+        request.set_header("Host", "secure.example");
+        request.secure_transport = true;
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(string(response.header("Location")), "https://secure.example/next");
+    }
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, ConnectAllowlistIgnoresEmptyEntries) {
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.connect_targets = {"", "allowed.example"};
+    EXPECT_TRUE(filter.is_connect_target_allowed("allowed.example"));
+    EXPECT_TRUE(filter.is_connect_target_allowed("allowed.example:443"));
+    EXPECT_FALSE(filter.is_connect_target_allowed("other.example"));
+    EXPECT_FALSE(filter.is_connect_target_allowed(""));
+}
+
+TEST_F(ReverseProxyFilterTest, ClientForwardedTrustFlagIsHonoured) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        dead_port = probe.port();
+    }
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", dead_port, "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 0;
+    filter.connect_timeout = milliseconds(1000);
+    filter.receive_timeout = milliseconds(1000);
+    string observed_forwarded;
+    filter.set_header_rewrite([&observed_forwarded](flat_unordered_map<string, string>& headers) {
+        observed_forwarded = string(headers[string("X-Forwarded-For")]);
+    });
+
+    auto request = make_request();
+    request.trust_forwarded_headers = true;
+    request.set_header("X-Forwarded-For", "198.51.100.4");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.status, http_status::bad_gateway);
+    EXPECT_TRUE(observed_forwarded.contains("198.51.100.4"));
+    EXPECT_TRUE(observed_forwarded.contains("203.0.113.9"));
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPathReportsMalformedAndTruncatedResponses) {
+    {
+        const string raw = "not a response\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.enable_thread_local_clients = false;
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        filter.close_idle_connections();
+        backend.stop();
+    }
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nab";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.enable_thread_local_clients = false;
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        filter.close_idle_connections();
+        backend.stop();
+    }
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPathParsesInterimChunkedHeadAndCloseDelimitedResponses) {
+    auto run = [](const string& raw, const http_method& method, const bool close_after) {
+        raw_http_backend backend(nullptr, [raw] { return raw; }, close_after);
+        if (!backend.is_bound()) {
+            return http_response{};
+        }
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.enable_thread_local_clients = false;
+        filter.failure_threshold = 0;
+        http_request request = make_request();
+        request.method = method;
+        http_response response;
+        filter.pre_filter(request, response);
+        filter.close_idle_connections();
+        backend.stop();
+        return response;
+    };
+
+    const string interim = "HTTP/1.1 100 Continue\r\n\r\n"
+                           "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n"
+                           "5\r\nhello\r\n0\r\n\r\n";
+    const auto chunked = run(interim, http_method::GET(), false);
+    EXPECT_EQ(chunked.status, http_status::ok);
+    EXPECT_EQ(chunked.body, "hello");
+    EXPECT_EQ(string(chunked.header("Content-Length")), "5");
+    EXPECT_FALSE(chunked.close_after_send);
+
+    const auto head = run("HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\n", http_method::HEAD(), false);
+    EXPECT_EQ(head.status, http_status::ok);
+    EXPECT_TRUE(head.body.empty());
+    EXPECT_EQ(string(head.header("Content-Length")), "10");
+
+    const auto no_content = run("HTTP/1.1 204 No Content\r\n\r\n", http_method::GET(), false);
+    EXPECT_EQ(no_content.status, http_status::no_content);
+    EXPECT_FALSE(no_content.has_header("Content-Length"));
+
+    const auto close_delimited = run("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nstream", http_method::GET(), true);
+    EXPECT_EQ(close_delimited.status, http_status::ok);
+    EXPECT_EQ(close_delimited.body, "stream");
+    EXPECT_EQ(string(close_delimited.header("Content-Length")), "6");
+    EXPECT_TRUE(close_delimited.close_after_send);
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPathReleasesProbeAndReportsInvalidRewrite) {
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", ports(1), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 1;
+    filter.set_header_rewrite([](flat_unordered_map<string, string>&) { throw exception("rewrite failed"); });
+
+    auto request = make_request();
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.status, http_status::bad_request);
+    EXPECT_EQ(response.body, "Invalid proxy request");
+    EXPECT_EQ(filter.stats_collect().requests, 1u);
+}
+
+TEST_F(ProxyPoolTest, DisabledIdleTimeoutSkipsPurging) {
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.enable_thread_local_clients = false;
+    filter.idle_timeout = milliseconds(0);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.pool_size, 0u);
+    EXPECT_EQ(stats.idle_evictions, 0u);
+}
+
+TEST_F(ProxyPoolTest, StatsReportPoolWaitPercentileAfterQueuedRequestCompletes) {
+    reactor ctx;
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 1;
+    filter.failure_threshold = 0;
+
+    http_status busy_status = http_status::internal_server_error;
+    thread busy([&filter, &busy_status] { busy_status = proxy_get(filter, "/busy"); });
+    ASSERT_TRUE(wait_until_arrived(latch, 1));
+    http_status queued_status = http_status::internal_server_error;
+    thread queued([&filter, &queued_status] { queued_status = proxy_get(filter, "/queued"); });
+    this_thread::sleep_for_ms(300);
+
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    busy.join();
+    queued.join();
+    EXPECT_EQ(busy_status, http_status::ok);
+    EXPECT_EQ(queued_status, http_status::ok);
+
+    const auto stats = filter.stats_collect();
+    EXPECT_GE(stats.pool_waits, 1u);
+    EXPECT_GT(stats.pool_wait_p99.count(), 0);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, ThreadLocalClientReusesAcrossRequestsAndSwitchesBackendKey) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend first(nullptr, [raw] { return raw; });
+    raw_http_backend second(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(first.is_bound());
+    ASSERT_TRUE(second.is_bound());
+    first.start();
+    second.start();
+
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", first.port(), "http"});
+    filter.add_backend({"127.0.0.1", second.port(), "http"});
+    filter.enable_thread_local_clients = true;
+    filter.failure_threshold = 0;
+
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 1u);
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 2u);
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 3u);
+
+    clear_thread_local_client_cache();
+    filter.close_idle_connections();
+    first.stop();
+    second.stop();
+}
+
+TEST_F(ProxyPoolTest, ThreadLocalClientIsReplacedAfterIdleTimeout) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = true;
+    filter.failure_threshold = 0;
+    filter.idle_timeout = milliseconds(50);
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 1u);
+    this_thread::sleep_for_ms(90);
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.backend_connections, 2u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+
+    clear_thread_local_client_cache();
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, EvictsOldestIdleConnectionWhenPoolExceedsLimit) {
+    reactor ctx;
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 0;
+    filter.max_idle_connections = 2;
+
+    vector<http_status> statuses(3, http_status::internal_server_error);
+    vector<thread> workers;
+    for (int i = 0; i < 3; ++i) {
+        workers.emplace_back(
+                [&filter, &statuses, i] { statuses[static_cast<size_t>(i)] = proxy_get(filter, "/block"); });
+    }
+    ASSERT_TRUE(wait_until_arrived(latch, 3));
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    for (auto& worker: workers) {
+        worker.join();
+    }
+    for (const auto status: statuses) {
+        EXPECT_EQ(status, http_status::ok);
+    }
+    const auto stats = filter.stats_collect();
+    EXPECT_LE(stats.pool_size, 2u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(HttpProxyStandards, AcceptsEveryTokenCharacterInHeaderName) {
+    const string token_name = "a0z9Z!#$%&'*+-.^_`|~";
+    auto request = make_request();
+    request.headers[token_name] = "value";
+    const auto raw = http::inner::build_forward_request(make_backend(), request, proxy_forward_options{});
+    EXPECT_TRUE(has_header_line(raw, token_name + ": value"));
+    const auto tokens = http::inner::connection_option_tokens(token_name.view());
+    ASSERT_EQ(tokens.size(), 1u);
+    EXPECT_EQ(tokens[0], token_name);
+}
+
+TEST(HttpProxyStandards, OriginFormTargetAndFramingBoundaries) {
+    const auto target = http::inner::build_origin_form_target("http://upstream.example?x=1", "b=2");
+    ASSERT_TRUE(target.has_value());
+    EXPECT_EQ(*target, "/?b=2");
+
+    auto negative = make_request();
+    negative.headers[string("Content-Length")] = "-1";
+    EXPECT_TRUE(http::inner::has_ambiguous_request_framing(negative));
+
+    auto mixed = make_request();
+    mixed.headers[string("Content-Length")] = "5, -1";
+    EXPECT_TRUE(http::inner::has_ambiguous_request_framing(mixed));
+}
+
+TEST(HttpProxyStandards, SanitiseRejectsMalformedStatusLines) {
+    proxy_forward_options options;
+    const string invalids[] = {
+            "HTTP/1X1 200 OK\r\n\r\n", "HTTP/x.1 200 OK\r\n\r\n", "HTTP/A.1 200 OK\r\n\r\n", "HTTP/!.1 200 OK\r\n\r\n",
+            "HTTP/1.! 200 OK\r\n\r\n", "HTTP/1.1 2!0 OK\r\n\r\n", "HTTP/1.1 2:0 OK\r\n\r\n",
+    };
+    for (const auto& raw: invalids) {
+        EXPECT_FALSE(http::inner::sanitize_raw_response(raw.view(), options).has_value()) << raw.data();
+    }
+}
+
+TEST(HttpProxyStandards, SanitiseHandlesDuplicateHeadersAndChunkBoundaries) {
+    proxy_forward_options options;
+    {
+        string raw = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Length: 2\r\n"
+                     "X-Dup: a\r\nx-dup: b\r\n";
+        for (int i = 0; i < 40; ++i) {
+            raw += "X-H";
+            raw += to_string(i);
+            raw += ": v\r\n";
+        }
+        raw += "\r\nok";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_TRUE(sanitised->ends_with("\r\n\r\nok"));
+        EXPECT_EQ(count_occurrences(*sanitised, "\r\nContent-Length: 2\r\n"), 1u);
+        EXPECT_EQ(count_occurrences(*sanitised, "\r\nX-Dup: a\r\n"), 1u);
+        EXPECT_EQ(count_occurrences(*sanitised, "\r\nx-dup: b\r\n"), 1u);
+        EXPECT_TRUE(has_header_line(*sanitised, "X-H39: v"));
+    }
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nTransfer-Encoding: gzip\r\nContent-Type: text/plain\r\n\r\ncompressed";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_EQ(sanitised->find("Transfer-Encoding:"), string::npos);
+        EXPECT_TRUE(has_header_line(*sanitised, "Content-Length: 10"));
+        EXPECT_TRUE(sanitised->ends_with("\r\n\r\ncompressed"));
+    }
+    {
+        const string raw = "HTTP/1.0 200 OK\r\nContent-Length: 2\r\n\r\nok";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_TRUE(sanitised->starts_with("HTTP/1.0 200 OK\r\n"));
+        EXPECT_TRUE(sanitised->ends_with("\r\n\r\nok"));
+    }
+    {
+        const string missing_crlf = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5";
+        EXPECT_FALSE(http::inner::sanitize_raw_response(missing_crlf.view(), options).has_value());
+        const string short_chunk = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc";
+        EXPECT_FALSE(http::inner::sanitize_raw_response(short_chunk.view(), options).has_value());
+    }
+}
+
+TEST(HttpProxyStandards, SanitiseHandlesSwitchingProtocolsNotModifiedAndListedHeaders) {
+    proxy_forward_options options;
+    {
+        const string raw = "HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_TRUE(sanitised->starts_with("HTTP/1.1 101 Switching Protocols\r\n"));
+        EXPECT_EQ(sanitised->find("Content-Length:"), string::npos);
+        EXPECT_TRUE(sanitised->ends_with("\r\n\r\n"));
+    }
+    {
+        const string raw = "HTTP/1.1 304 Not Modified\r\nETag: \"v1\"\r\nContent-Length: 0\r\n\r\n";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_TRUE(sanitised->starts_with("HTTP/1.1 304 Not Modified\r\n"));
+        EXPECT_TRUE(has_header_line(*sanitised, "ETag: \"v1\""));
+        EXPECT_EQ(sanitised->find("Content-Length:"), string::npos);
+    }
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nProxy-Connection: X-Drop\r\nX-Drop: remove\r\n"
+                           "Content-Length: 2\r\n\r\nok";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_EQ(sanitised->find("X-Drop:"), string::npos);
+        EXPECT_EQ(sanitised->find("Proxy-Connection:"), string::npos);
+        EXPECT_TRUE(sanitised->ends_with("\r\n\r\nok"));
+    }
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nVia: \r\nVia: 1.1 edge\r\nContent-Length: 2\r\n\r\nok";
+        const auto sanitised = http::inner::sanitize_raw_response(raw.view(), options);
+        ASSERT_TRUE(sanitised.has_value());
+        EXPECT_TRUE(has_header_line(*sanitised, "Via: 1.1 edge, 1.1 NexusForce"));
+    }
+}
+
+TEST(HttpProxyStandards, ForwardResponseDropsTransferEncodingAndKeepsCookies) {
+    http_client_response from;
+    from.status = http_status::ok;
+    from.headers[string("Transfer-Encoding")] = vector<string>{"chunked"};
+    from.headers[string("Content-Length")] = vector<string>{"99"};
+    from.headers[string("Set-Cookie")] = vector<string>{"sid=1; Path=/"};
+    from.headers[string("X-Keep")] = vector<string>{"yes"};
+    from.body = "ok";
+    http_response to;
+    http::inner::build_forward_response(move(from), to, proxy_forward_options{});
+    EXPECT_FALSE(to.has_header("Transfer-Encoding"));
+    EXPECT_FALSE(to.has_header("Set-Cookie"));
+    EXPECT_EQ(string(to.header("Content-Length")), "2");
+    EXPECT_EQ(string(to.header("X-Keep")), "yes");
+    ASSERT_EQ(to.cookies.size(), 1u);
+    EXPECT_EQ(to.cookies[0].name.cookie_name(), "sid");
+}
+
+TEST(HttpProxyStandards, ResolvesIpv6BackendHostnames) {
+    optional<ip_address> ipv6;
+    for (const auto* name: {"ip6-localhost", "ip6-loopback", "localhost"}) {
+        const auto endpoint = http::inner::resolve_backend_endpoint(name, ports(8081));
+        if (endpoint && endpoint->is_ipv6()) {
+            ipv6 = endpoint;
+            break;
+        }
+    }
+#ifdef NEFORCE_PLATFORM_LINUX
+    ASSERT_TRUE(ipv6.has_value());
+#endif
+    if (!ipv6) {
+        GTEST_SKIP();
+    }
+    EXPECT_EQ(ipv6->port(), ports(8081));
+    EXPECT_TRUE(http::inner::resolve_backend_endpoint("localhost", ports(8080)).has_value());
+}
+
+TEST(ProxyResponseTransformTest, SkipsBodyRewriteForEmptyContentType) {
+    http_response response;
+    response.status = http_status::ok;
+    response.set_header("Content-Type", "");
+    response.body = "old";
+    proxy_response_transform transform;
+    transform.rewrite_body_urls = true;
+    transform.rewrite_rules = {{"old", "new"}};
+    http::inner::apply_response_transform(response, transform, "", "");
+    EXPECT_EQ(response.body, "old");
+    EXPECT_FALSE(response.has_header("Content-Length"));
+}
+
+TEST(ProxyResponseTransformTest, SkipsBodyRewriteWhenNothingMatches) {
+    http_response response;
+    response.status = http_status::ok;
+    response.set_header("Content-Type", "text/html");
+    response.body = "unchanged";
+    proxy_response_transform transform;
+    transform.rewrite_body_urls = true;
+    transform.rewrite_rules = {{"old", "new"}};
+    http::inner::apply_response_transform(response, transform, "", "");
+    EXPECT_EQ(response.body, "unchanged");
+    EXPECT_FALSE(response.has_header("Content-Length"));
+}
+
+TEST(ProxyResponseTransformTest, RewritesBodyOriginOnlyWhenBothOriginsPresent) {
+    for (int i = 0; i < 2; ++i) {
+        http_response response;
+        response.status = http_status::ok;
+        response.set_header("Content-Type", "text/html");
+        response.body = "old http://backend.example/x";
+        proxy_response_transform transform;
+        transform.rewrite_body_urls = true;
+        transform.rewrite_rules = {{"old", "new"}};
+        http::inner::apply_response_transform(response, transform, i == 0 ? "" : "https://public.example",
+                                              i == 0 ? "http://backend.example" : "");
+        EXPECT_EQ(response.body, "new http://backend.example/x");
+    }
+}
+
+TEST(ProxyResponseTransformTest, RewritesLocationWithoutPathAndSkipsEmptyOrigins) {
+    proxy_response_transform transform;
+    transform.rewrite_location = true;
+    const auto rewrite = [&transform](const string& location, const string& public_origin,
+                                      const string& backend_origin) {
+        http_response response;
+        response.status = http_status::found;
+        response.set_header("Location", location);
+        http::inner::apply_response_transform(response, transform, public_origin.view(), backend_origin.view());
+        return string(response.header("Location"));
+    };
+    EXPECT_EQ(rewrite("http://backend.example", "https://public.example", "http://backend.example"),
+              "https://public.example");
+    EXPECT_EQ(rewrite("//backend.example", "https://public.example", "http://backend.example"),
+              "https://public.example");
+    EXPECT_EQ(rewrite("http://backend.example", "https://public.example", ""), "http://backend.example");
+    EXPECT_EQ(rewrite("http://backend.example", "", "http://backend.example"), "http://backend.example");
+}
+
+TEST(ProxyResponseTransformTest, RejectsControlCharactersInRewriteRules) {
+    proxy_rewrite_rule unsafe_to;
+    unsafe_to.from = "target";
+    unsafe_to.to = "x";
+    unsafe_to.to.push_back(static_cast<char>(0x7F));
+    proxy_rewrite_rule unsafe_from;
+    unsafe_from.from = "tar";
+    unsafe_from.from.push_back(static_cast<char>(0x7F));
+    unsafe_from.to = "x";
+
+    http_response response;
+    response.status = http_status::found;
+    response.set_header("Location", "/target");
+    proxy_response_transform transform;
+    transform.rewrite_location = true;
+    transform.rewrite_rules.push_back(move(unsafe_to));
+    transform.rewrite_rules.push_back(move(unsafe_from));
+    http::inner::apply_response_transform(response, transform, "", "");
+    EXPECT_EQ(string(response.header("Location")), "/target");
+}
+
+TEST(ProxyCircuitBreakerTest, PolicyEdgeCasesAndProbeLimits) {
+    proxy_circuit_breaker breaker;
+    breaker.set_policy(0, milliseconds(100), 0);
+    EXPECT_EQ(breaker.state(), circuit_state::closed);
+    EXPECT_EQ(breaker.half_open_max_requests, 1u);
+
+    breaker.set_policy(2, milliseconds(50), 3);
+    const auto now = steady_clock::now();
+    EXPECT_TRUE(breaker.allow_request(now));
+    breaker.record_failure(now);
+    EXPECT_EQ(breaker.consecutive_failures(), 1u);
+    EXPECT_EQ(breaker.state(now), circuit_state::closed);
+    breaker.record_failure(now);
+    EXPECT_EQ(breaker.state(now), circuit_state::open);
+    EXPECT_FALSE(breaker.allow_request(now));
+
+    const auto later = now + milliseconds(100);
+    EXPECT_TRUE(breaker.allow_request(later));
+    EXPECT_EQ(breaker.state(later), circuit_state::half_open);
+    EXPECT_TRUE(breaker.allow_request(later));
+    EXPECT_TRUE(breaker.allow_request(later));
+    EXPECT_FALSE(breaker.allow_request(later));
+    breaker.release_probe(later);
+    EXPECT_TRUE(breaker.allow_request(later));
+
+    proxy_circuit_breaker immediate;
+    immediate.failure_threshold = 1;
+    immediate.recovery_timeout = milliseconds(0);
+    immediate.record_failure(now);
+    EXPECT_TRUE(immediate.allow_request(now));
+    EXPECT_EQ(immediate.state(now), circuit_state::half_open);
+}
+
+TEST_F(ReverseProxyFilterTest, FilterForwardedTrustFlagIsHonoured) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        dead_port = probe.port();
+    }
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", dead_port, "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 0;
+    filter.trust_forwarded_headers = true;
+    filter.connect_timeout = milliseconds(1000);
+    filter.receive_timeout = milliseconds(1000);
+    string observed_forwarded;
+    filter.set_header_rewrite([&observed_forwarded](flat_unordered_map<string, string>& headers) {
+        observed_forwarded = string(headers[string("X-Forwarded-For")]);
+    });
+
+    auto request = make_request();
+    request.set_header("X-Forwarded-For", "198.51.100.4");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.status, http_status::bad_gateway);
+    EXPECT_TRUE(observed_forwarded.contains("198.51.100.4"));
+    EXPECT_TRUE(observed_forwarded.contains("203.0.113.9"));
+}
+
+TEST_F(ProxyPoolTest, ThreadLocalCacheReplacesClientFromNestedFilter) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter outer(ctx);
+    reverse_proxy_filter inner(ctx);
+    outer.add_backend({"127.0.0.1", backend.port(), "http"});
+    inner.add_backend({"127.0.0.1", backend.port(), "http"});
+    outer.enable_thread_local_clients = true;
+    outer.failure_threshold = 0;
+    inner.enable_thread_local_clients = true;
+    inner.failure_threshold = 0;
+
+    atomic<bool> nested{false};
+    atomic<int> nested_status{-1};
+    outer.set_header_rewrite([&inner, &nested, &nested_status](flat_unordered_map<string, string>&) {
+        if (!nested.exchange(true)) {
+            nested_status.store(static_cast<int>(proxy_get(inner, "/inner")), memory_order_relaxed);
+        }
+    });
+    EXPECT_EQ(proxy_get(outer, "/outer"), http_status::ok);
+    EXPECT_EQ(nested_status.load(memory_order_relaxed), static_cast<int>(http_status::ok));
+    EXPECT_EQ(outer.stats_collect().backend_connections, 1u);
+    EXPECT_EQ(inner.stats_collect().backend_connections, 1u);
+
+    clear_thread_local_client_cache();
+    outer.close_idle_connections();
+    inner.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, ThreadLocalCacheReplacesClientFromNestedBackend) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend first(nullptr, [raw] { return raw; });
+    raw_http_backend second(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(first.is_bound());
+    ASSERT_TRUE(second.is_bound());
+    first.start();
+    second.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.enable_thread_local_clients = true;
+    filter.failure_threshold = 0;
+    const proxy_backend first_backend{"127.0.0.1", first.port(), "http"};
+    const proxy_backend second_backend{"127.0.0.1", second.port(), "http"};
+    filter.set_backend_selector([&first_backend, &second_backend](const http_request& request) {
+        return request.path == "/inner" ? second_backend : first_backend;
+    });
+
+    atomic<bool> nested{false};
+    atomic<int> nested_status{-1};
+    filter.set_header_rewrite([&filter, &nested, &nested_status](flat_unordered_map<string, string>&) {
+        if (!nested.exchange(true)) {
+            nested_status.store(static_cast<int>(proxy_get(filter, "/inner")), memory_order_relaxed);
+        }
+    });
+    EXPECT_EQ(proxy_get(filter, "/outer"), http_status::ok);
+    EXPECT_EQ(nested_status.load(memory_order_relaxed), static_cast<int>(http_status::ok));
+    EXPECT_EQ(filter.stats_collect().backend_connections, 2u);
+    EXPECT_EQ(proxy_get(filter, "/outer"), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 2u);
+
+    clear_thread_local_client_cache();
+    filter.close_idle_connections();
+    first.stop();
+    second.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, SyncTimeoutBudgetVariants) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        ASSERT_TRUE(probe.is_bound());
+        dead_port = probe.port();
+    }
+    const milliseconds connect_budgets[] = {milliseconds(0), milliseconds(100), milliseconds(5000)};
+    const milliseconds receive_budgets[] = {milliseconds(5000), milliseconds(50), milliseconds(0)};
+    for (int i = 0; i < 3; ++i) {
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", dead_port, "http"});
+        filter.enable_thread_local_clients = false;
+        filter.failure_threshold = 0;
+        filter.connect_timeout = connect_budgets[i];
+        filter.receive_timeout = receive_budgets[i];
+        const auto status = proxy_get(filter);
+        if (i == 1) {
+            EXPECT_TRUE(status == http_status::bad_gateway || status == http_status::gateway_timeout);
+        } else {
+            EXPECT_EQ(status, http_status::bad_gateway);
+        }
+    }
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPathParsesNotModifiedAndSwitchingProtocols) {
+    {
+        const string raw = "HTTP/1.1 304 Not Modified\r\nContent-Length: 0\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; });
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.enable_thread_local_clients = false;
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.status, http_status::not_modified);
+        EXPECT_TRUE(response.body.empty());
+        EXPECT_FALSE(response.has_header("Content-Length"));
+        filter.close_idle_connections();
+        backend.stop();
+    }
+    {
+        const string raw = "HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; });
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.enable_thread_local_clients = false;
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.status, http_status::switching_protocols);
+        EXPECT_FALSE(response.close_after_send);
+        EXPECT_TRUE(response.body.empty());
+        filter.close_idle_connections();
+        backend.stop();
+    }
+}
+
+TEST_F(ProxyPoolTest, SyncPoolClosesConnectionWhenIdleRetentionDisabled) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 0;
+    filter.max_idle_connections = 0;
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    EXPECT_EQ(proxy_get(filter), http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.backend_connections, 2u);
+    EXPECT_EQ(stats.pool_size, 0u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, SyncUnlimitedQueueWaitsForActiveConnection) {
+    reactor ctx;
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 0;
+    filter.failure_threshold = 0;
+
+    http_status busy_status = http_status::internal_server_error;
+    thread busy([&filter, &busy_status] { busy_status = proxy_get(filter, "/busy"); });
+    ASSERT_TRUE(wait_until_arrived(latch, 1));
+    http_status queued_status = http_status::internal_server_error;
+    thread queued([&filter, &queued_status] { queued_status = proxy_get(filter, "/queued"); });
+    this_thread::sleep_for_ms(200);
+    EXPECT_EQ(filter.stats_collect().queue_rejections, 0u);
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    busy.join();
+    queued.join();
+    EXPECT_EQ(busy_status, http_status::ok);
+    EXPECT_EQ(queued_status, http_status::ok);
+    EXPECT_GE(filter.stats_collect().pool_waits, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, ThreadLocalCacheHandlesReentrantRequestAndReuse) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = true;
+    filter.failure_threshold = 0;
+
+    atomic<bool> nested{false};
+    atomic<int> nested_status{-1};
+    filter.set_header_rewrite([&filter, &nested, &nested_status](flat_unordered_map<string, string>&) {
+        if (!nested.exchange(true)) {
+            nested_status.store(static_cast<int>(proxy_get(filter, "/inner")), memory_order_relaxed);
+        }
+    });
+    EXPECT_EQ(proxy_get(filter, "/outer"), http_status::ok);
+    EXPECT_EQ(nested_status.load(memory_order_relaxed), static_cast<int>(http_status::ok));
+    EXPECT_EQ(filter.stats_collect().backend_connections, 2u);
+    EXPECT_EQ(proxy_get(filter, "/after"), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 2u);
+
+    clear_thread_local_client_cache();
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, ThreadLocalEnabledStillPoolsWhenConcurrencyLimited) {
+    reactor ctx;
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = true;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 1;
+    filter.failure_threshold = 0;
+
+    http_status busy_status = http_status::internal_server_error;
+    thread busy([&filter, &busy_status] { busy_status = proxy_get(filter, "/busy"); });
+    ASSERT_TRUE(wait_until_arrived(latch, 1));
+    http_status queued_status = http_status::internal_server_error;
+    thread queued([&filter, &queued_status] { queued_status = proxy_get(filter, "/queued"); });
+    this_thread::sleep_for_ms(200);
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    busy.join();
+    queued.join();
+    EXPECT_EQ(busy_status, http_status::ok);
+    EXPECT_EQ(queued_status, http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.backend_connections, 1u);
+    EXPECT_GE(stats.pool_waits, 1u);
+    clear_thread_local_client_cache();
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, PurgeCompactsFreshIdleEntryAfterExpiredOne) {
+    const string raw = make_raw_response({}, "ok");
+    mutex gate_mutex;
+    condition_variable gate_cv;
+    int calls = 0;
+    raw_http_backend backend(nullptr, [&gate_mutex, &gate_cv, &calls, raw] {
+        int index = 0;
+        {
+            unique_lock<mutex> lk(gate_mutex);
+            index = calls++;
+            gate_cv.notify_all();
+            if (index == 0) {
+                static_cast<void>(gate_cv.wait_for(lk, milliseconds(2000), [&calls] { return calls >= 2; }));
+            }
+        }
+        if (index == 1) {
+            this_thread::sleep_for_ms(200);
+        }
+        return raw;
+    });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.max_connections_per_backend = 2;
+    filter.idle_timeout = milliseconds(600);
+    filter.failure_threshold = 0;
+
+    http_status statuses[2] = {http_status::internal_server_error, http_status::internal_server_error};
+    thread first([&filter, &statuses] { statuses[0] = proxy_get(filter, "/first"); });
+    thread second([&filter, &statuses] { statuses[1] = proxy_get(filter, "/second"); });
+    first.join();
+    second.join();
+    ASSERT_EQ(statuses[0], http_status::ok);
+    ASSERT_EQ(statuses[1], http_status::ok);
+
+    this_thread::sleep_for_ms(500);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.pool_size, 1u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ProxyPoolTest, CircuitThresholdRequiresTwoFailures) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        ASSERT_TRUE(probe.is_bound());
+        dead_port = probe.port();
+    }
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", dead_port, "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 2;
+    filter.recovery_timeout = milliseconds(60000);
+    filter.connect_timeout = milliseconds(300);
+    filter.receive_timeout = milliseconds(300);
+
+    const auto first = proxy_get(filter);
+    EXPECT_TRUE(first == http_status::bad_gateway || first == http_status::gateway_timeout);
+    EXPECT_EQ(filter.stats_collect().circuit_opens, 0u);
+    const auto second = proxy_get(filter);
+    EXPECT_TRUE(second == http_status::bad_gateway || second == http_status::gateway_timeout);
+    EXPECT_GE(filter.stats_collect().circuit_opens, 1u);
+    EXPECT_EQ(proxy_get(filter), http_status::service_unavailable);
+    EXPECT_GE(filter.stats_collect().circuit_open_rejections, 1u);
+}
+
+TEST(HttpProxyStandards, TargetAndFramingEqualityBoundaries) {
+    const auto http_prefix = http::inner::build_origin_form_target("http://", "");
+    ASSERT_TRUE(http_prefix.has_value());
+    EXPECT_EQ(*http_prefix, "/");
+    const auto https_prefix = http::inner::build_origin_form_target("https://", "");
+    ASSERT_TRUE(https_prefix.has_value());
+    EXPECT_EQ(*https_prefix, "/");
+
+    const auto ambiguous = [](const string& value) {
+        auto request = make_request();
+        request.headers[string("Content-Length")] = value;
+        return http::inner::has_ambiguous_request_framing(request);
+    };
+    EXPECT_FALSE(ambiguous("0"));
+    EXPECT_FALSE(ambiguous("9"));
+    EXPECT_TRUE(ambiguous("5,"));
+}
+
+TEST(HttpProxyStandards, SanitiseAcceptsStatusDigitBoundaries) {
+    const string raws[] = {
+            "HTTP/0.9 200 OK\r\nContent-Length: 2\r\n\r\nok",
+            "HTTP/9.1 200 OK\r\nContent-Length: 2\r\n\r\nok",
+            "HTTP/1.9 200 OK\r\nContent-Length: 2\r\n\r\nok",
+            "HTTP/1.1 299 OK\r\nContent-Length: 2\r\n\r\nok",
+    };
+    const string prefixes[] = {"HTTP/0.9 200 OK\r\n", "HTTP/9.1 200 OK\r\n", "HTTP/1.9 200 OK\r\n",
+                               "HTTP/1.1 299 OK\r\n"};
+    for (int i = 0; i < 4; ++i) {
+        const auto sanitised = http::inner::sanitize_raw_response(raws[i].view(), proxy_forward_options{});
+        ASSERT_TRUE(sanitised.has_value()) << raws[i].data();
+        EXPECT_TRUE(sanitised->starts_with(prefixes[i].view()));
+        EXPECT_TRUE(sanitised->ends_with("\r\n\r\nok"));
+    }
+}
+
+TEST(HttpProxyStandards, CollectsSetCookiesWithUppercaseAttributes) {
+    const vector<string> values{"sid=1; PATH=/upper; SAMESITE=Lax; DOMAIN=.Example.com"};
+    const auto cookies = http::inner::collect_set_cookies(values);
+    ASSERT_EQ(cookies.size(), 1u);
+    EXPECT_EQ(cookies[0].path, "/upper");
+    EXPECT_EQ(cookies[0].same_site, "Lax");
+    EXPECT_EQ(cookies[0].domain, ".Example.com");
+    EXPECT_FALSE(cookies[0].host_only);
+}
+
+TEST(HttpProxyStandards, ClassifiesTimeoutAtExactBudget) {
+    EXPECT_EQ(http::inner::classify_proxy_failure(milliseconds{5000}, milliseconds{5000}), proxy_error::timed_out);
+    EXPECT_EQ(http::inner::classify_proxy_failure(milliseconds{4999}, milliseconds{5000}), proxy_error::receive_failed);
+}
+
+TEST(ProxyResponseTransformTest, AllowsSpacesInRewriteRules) {
+    proxy_rewrite_rule rule;
+    rule.from = "from space";
+    rule.to = "to space";
+    http_response response;
+    response.status = http_status::found;
+    response.set_header("Location", "/from space");
+    proxy_response_transform transform;
+    transform.rewrite_location = true;
+    transform.rewrite_rules.push_back(move(rule));
+    http::inner::apply_response_transform(response, transform, "", "");
+    EXPECT_EQ(string(response.header("Location")), "/to space");
+}
+
+TEST(ProxyCircuitBreakerTest, RecoveryTimeoutBoundaryEdges) {
+    const auto now = steady_clock::now();
+    {
+        proxy_circuit_breaker breaker;
+        breaker.failure_threshold = 1;
+        breaker.recovery_timeout = milliseconds(50);
+        breaker.record_failure(now);
+        EXPECT_FALSE(breaker.allow_request(now));
+        EXPECT_TRUE(breaker.allow_request(now + milliseconds(50)));
+        EXPECT_EQ(breaker.state(now + milliseconds(50)), circuit_state::half_open);
+    }
+    {
+        proxy_circuit_breaker breaker;
+        breaker.failure_threshold = 1;
+        breaker.recovery_timeout = milliseconds(50);
+        breaker.record_failure(now);
+        EXPECT_EQ(breaker.state(now + milliseconds(50)), circuit_state::half_open);
+    }
+    {
+        const auto future = now + milliseconds(1000);
+        proxy_circuit_breaker breaker;
+        breaker.failure_threshold = 1;
+        breaker.recovery_timeout = milliseconds(0);
+        breaker.record_failure(future);
+        EXPECT_TRUE(breaker.allow_request(now));
+        EXPECT_EQ(breaker.state(now), circuit_state::half_open);
+    }
+    {
+        const auto future = now + milliseconds(1000);
+        proxy_circuit_breaker breaker;
+        breaker.failure_threshold = 1;
+        breaker.recovery_timeout = milliseconds(0);
+        breaker.record_failure(future);
+        EXPECT_EQ(breaker.state(now), circuit_state::half_open);
+    }
+}
+
+TEST_F(ReverseProxyFilterTest, SyncThreadLocalIdleTimeoutZeroBoundary) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = true;
+    filter.failure_threshold = 0;
+    filter.idle_timeout = milliseconds(0);
+    EXPECT_EQ(proxy_get(filter, "/first"), http_status::ok);
+    EXPECT_EQ(proxy_get(filter, "/second"), http_status::ok);
+    EXPECT_EQ(filter.stats_collect().backend_connections, 1u);
+    clear_thread_local_client_cache();
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPoolIdleTimeoutZeroKeepsPooledConnection) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 0;
+    filter.idle_timeout = milliseconds(0);
+    EXPECT_EQ(proxy_get(filter, "/first"), http_status::ok);
+    const auto first = filter.stats_collect();
+    EXPECT_EQ(first.pool_size, 1u);
+    EXPECT_EQ(first.idle_evictions, 0u);
+    const auto second = filter.stats_collect();
+    EXPECT_EQ(second.pool_size, 1u);
+    EXPECT_EQ(second.idle_evictions, 0u);
+    EXPECT_EQ(second.backend_connections, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, SyncCircuitOpensAtThresholdEquality) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        ASSERT_TRUE(probe.is_bound());
+        dead_port = probe.port();
+    }
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", dead_port, "http"});
+    filter.enable_thread_local_clients = false;
+    filter.failure_threshold = 1;
+    filter.recovery_timeout = milliseconds(60000);
+    filter.connect_timeout = milliseconds(300);
+    filter.receive_timeout = milliseconds(300);
+    const auto first = proxy_get(filter);
+    EXPECT_TRUE(first == http_status::bad_gateway || first == http_status::gateway_timeout);
+    EXPECT_GE(filter.stats_collect().circuit_opens, 1u);
+    EXPECT_EQ(proxy_get(filter), http_status::service_unavailable);
+    EXPECT_GE(filter.stats_collect().circuit_open_rejections, 1u);
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPoolQueueLimitBoundaries) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 1;
+    filter.failure_threshold = 0;
+
+    http_status busy_status = http_status::internal_server_error;
+    thread busy([&filter, &busy_status] { busy_status = proxy_get(filter, "/busy"); });
+    ASSERT_TRUE(wait_until_arrived(latch, 1));
+
+    http_status queued_status = http_status::internal_server_error;
+    thread queued([&filter, &queued_status] { queued_status = proxy_get(filter, "/queued"); });
+    this_thread::sleep_for_ms(200);
+    EXPECT_EQ(latch->arrived.load(memory_order_relaxed), 1);
+
+    atomic<bool> rejected_done{false};
+    http_status rejected_status = http_status::internal_server_error;
+    thread rejected([&filter, &rejected_status, &rejected_done] {
+        rejected_status = proxy_get(filter, "/rejected");
+        rejected_done.store(true, memory_order_relaxed);
+    });
+    this_thread::sleep_for_ms(200);
+    EXPECT_TRUE(rejected_done.load(memory_order_relaxed));
+
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    busy.join();
+    queued.join();
+    rejected.join();
+
+    EXPECT_EQ(busy_status, http_status::ok);
+    EXPECT_EQ(queued_status, http_status::ok);
+    EXPECT_EQ(rejected_status, http_status::service_unavailable);
+    EXPECT_GE(filter.stats_collect().queue_rejections, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPoolUnlimitedQueueBoundary) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 0;
+    filter.failure_threshold = 0;
+
+    http_status busy_status = http_status::internal_server_error;
+    thread busy([&filter, &busy_status] { busy_status = proxy_get(filter, "/busy"); });
+    ASSERT_TRUE(wait_until_arrived(latch, 1));
+
+    atomic<bool> queued_done{false};
+    http_status queued_status = http_status::internal_server_error;
+    thread queued([&filter, &queued_status, &queued_done] {
+        queued_status = proxy_get(filter, "/queued");
+        queued_done.store(true, memory_order_relaxed);
+    });
+    this_thread::sleep_for_ms(200);
+    EXPECT_FALSE(queued_done.load(memory_order_relaxed));
+    EXPECT_EQ(latch->arrived.load(memory_order_relaxed), 1);
+    EXPECT_EQ(filter.stats_collect().queue_rejections, 0u);
+
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    busy.join();
+    queued.join();
+
+    EXPECT_EQ(busy_status, http_status::ok);
+    EXPECT_EQ(queued_status, http_status::ok);
+    EXPECT_GE(filter.stats_collect().pool_waits, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, SyncPoolIdleLimitEvictionBoundary) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.enable_thread_local_clients = false;
+    filter.max_connections_per_backend = 2;
+    filter.max_idle_connections = 1;
+    filter.failure_threshold = 0;
+
+    http_status first_status = http_status::internal_server_error;
+    http_status second_status = http_status::internal_server_error;
+    thread first([&filter, &first_status] { first_status = proxy_get(filter, "/first"); });
+    thread second([&filter, &second_status] { second_status = proxy_get(filter, "/second"); });
+    ASSERT_TRUE(wait_until_arrived(latch, 2));
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    first.join();
+    second.join();
+    EXPECT_EQ(first_status, http_status::ok);
+    EXPECT_EQ(second_status, http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.backend_connections, 2u);
+    EXPECT_EQ(stats.pool_size, 1u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
 #ifdef NEFORCE_STANDARD_20
 TEST(ReverseProxyAsyncTest, EarlyExitsAndSyncDelegation) {
     reactor ctx;
@@ -2528,4 +3937,962 @@ TEST(ReverseProxyAsyncTest, EvictsExpiredIdleConnections) {
     filter.close_idle_connections();
     backend.stop();
 }
+
+TEST(ReverseProxyAsyncTest, ReportsConnectionAndResolutionFailures) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        dead_port = probe.port();
+    }
+    {
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", dead_port, "http"});
+        filter.failure_threshold = 0;
+        filter.connect_timeout = milliseconds(1000);
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_FALSE(outcome.continued);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream connection failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+    }
+    {
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"bad host name", ports(80), "http"});
+        filter.failure_threshold = 0;
+        filter.connect_timeout = milliseconds(1000);
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_FALSE(outcome.continued);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream connection failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+    }
+}
+
+TEST(ReverseProxyAsyncTest, ReportsRequestBuildFailureAsGatewayError) {
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", ports(1), "http"});
+    filter.failure_threshold = 1;
+    filter.set_header_rewrite([](flat_unordered_map<string, string>&) { throw exception("rewrite failed"); });
+
+    auto request = make_request();
+    http_response response;
+    async_outcome outcome;
+    run_async_filter(filter, request, response, ctx, outcome);
+    ASSERT_TRUE(outcome.called);
+    EXPECT_FALSE(outcome.continued);
+    EXPECT_EQ(response.status, http_status::bad_gateway);
+    EXPECT_EQ(response.body, "Upstream connection failed");
+}
+
+TEST(ReverseProxyAsyncTest, HandlesSplitHeadersAndRejectsOversizedHeaders) {
+    {
+        const string filler(20000, 'h');
+        const string raw = make_raw_response({"X-Big: " + filler}, "ok");
+        raw_http_backend backend(nullptr, [raw] { return raw; });
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+        EXPECT_EQ(response.body, "ok");
+        EXPECT_EQ(string(response.header("X-Big")).size(), filler.size());
+        filter.close_idle_connections();
+        backend.stop();
+    }
+    {
+        const string raw(70000, 'a');
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_FALSE(outcome.continued);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+        backend.stop();
+    }
+}
+
+TEST(ReverseProxyAsyncTest, RejectsTruncatedBodyAndStreamsLargeChunkedBody) {
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nab";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_FALSE(outcome.continued);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+        backend.stop();
+    }
+    {
+        const string body(20000, 'z');
+        const string raw = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n"
+                           "Content-Type: text/plain\r\n\r\n4E20\r\n" +
+                           body + "\r\n0\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; });
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+        EXPECT_EQ(response.body, body);
+        EXPECT_EQ(string(response.header("Content-Length")), to_string(body.size()));
+        filter.close_idle_connections();
+        backend.stop();
+    }
+}
+
+TEST(ReverseProxyAsyncTest, HandlesUpgradeStatusAndClosesWithoutIdleRetention) {
+    {
+        const string raw = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n"
+                           "Connection: Upgrade\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::switching_protocols);
+        EXPECT_TRUE(response.close_after_send);
+        EXPECT_EQ(filter.stats_collect().pool_size, 0u);
+        backend.stop();
+    }
+    {
+        const string raw = make_raw_response({}, "ok");
+        raw_http_backend backend(nullptr, [raw] { return raw; });
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        filter.async_max_idle_connections = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+        EXPECT_EQ(filter.stats_collect().pool_size, 0u);
+        backend.stop();
+    }
+}
+
+TEST(ReverseProxyAsyncTest, EvictsOldestIdleAsyncConnectionWhenPoolFull) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 2;
+    filter.async_max_idle_connections = 1;
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    ASSERT_TRUE(drive_reactor(ctx, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 2; }));
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(
+            ctx, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    EXPECT_EQ(first_response.status, http_status::ok);
+    EXPECT_EQ(second_response.status, http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_LE(stats.pool_size, 1u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncIdleTimeoutZeroReusesConnection) {
+    const string raw = make_raw_response({"Content-Type: text/plain"}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.idle_timeout = milliseconds(0);
+    for (int i = 0; i < 2; ++i) {
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+    }
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.async_requests, 2u);
+    EXPECT_EQ(stats.async_connections, 1u);
+    EXPECT_EQ(stats.pool_size, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncUnlimitedQueueWaitsInsteadOfRejecting) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 0;
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    ASSERT_TRUE(drive_reactor(ctx, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 1; }));
+
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    EXPECT_FALSE(second_outcome.called);
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(
+            ctx, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    EXPECT_EQ(first_response.status, http_status::ok);
+    EXPECT_EQ(second_response.status, http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.queue_rejections, 0u);
+    EXPECT_GE(stats.pool_waits, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncConnectFailureHandsOffToQueuedWaiter) {
+    ports dead_port{0u};
+    {
+        raw_http_backend probe;
+        ASSERT_TRUE(probe.is_bound());
+        dead_port = probe.port();
+    }
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", dead_port, "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 1;
+    filter.connect_timeout = milliseconds(1000);
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    EXPECT_FALSE(second_outcome.called);
+    ASSERT_TRUE(drive_reactor(
+            ctx, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    EXPECT_EQ(first_response.status, http_status::bad_gateway);
+    EXPECT_EQ(first_response.body, "Upstream connection failed");
+    EXPECT_EQ(second_response.status, http_status::bad_gateway);
+    EXPECT_EQ(second_response.body, "Upstream connection failed");
+    EXPECT_GE(filter.stats_collect().async_errors, 2u);
+}
+
+TEST(ReverseProxyAsyncTest, AsyncFailedResponseHandsOffToQueuedWaiter) {
+    const string bad = "not a response\r\n\r\n";
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch, [bad] { return bad; }, true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 1;
+    filter.connect_timeout = milliseconds(1000);
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    ASSERT_TRUE(drive_reactor(ctx, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 1; }));
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    EXPECT_FALSE(second_outcome.called);
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(
+            ctx, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    EXPECT_EQ(first_response.status, http_status::bad_gateway);
+    EXPECT_EQ(first_response.body, "Upstream response failed");
+    EXPECT_EQ(second_response.status, http_status::bad_gateway);
+    EXPECT_EQ(second_response.body, "Upstream response failed");
+    EXPECT_GE(filter.stats_collect().async_errors, 2u);
+    EXPECT_EQ(filter.stats_collect().pool_size, 0u);
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncMalformedChunkAndEmptyResponseFail) {
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\nZZ\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_FALSE(outcome.continued);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+        backend.stop();
+    }
+    {
+        const string empty;
+        raw_http_backend backend(nullptr, [empty] { return empty; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_FALSE(outcome.continued);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+        backend.stop();
+    }
+}
+
+TEST(ReverseProxyAsyncTest, AsyncNotModifiedAndEmptyCloseDelimitedResponses) {
+    {
+        const string raw = "HTTP/1.1 304 Not Modified\r\nETag: \"v1\"\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; });
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::not_modified);
+        EXPECT_TRUE(response.body.empty());
+        EXPECT_FALSE(response.has_header("Content-Length"));
+        EXPECT_FALSE(response.close_after_send);
+        filter.close_idle_connections();
+        backend.stop();
+    }
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+        EXPECT_TRUE(response.body.empty());
+        EXPECT_EQ(string(response.header("Content-Length")), "0");
+        EXPECT_TRUE(response.close_after_send);
+        EXPECT_EQ(filter.stats_collect().pool_size, 0u);
+        backend.stop();
+    }
+}
+
+TEST(ReverseProxyAsyncTest, AsyncZeroReceiveTimeoutRejectsConnectionSetup) {
+    const string raw = make_raw_response({}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.receive_timeout = milliseconds(0);
+    auto request = make_request();
+    http_response response;
+    async_outcome outcome;
+    run_async_filter(filter, request, response, ctx, outcome);
+    ASSERT_TRUE(outcome.called);
+    EXPECT_EQ(response.status, http_status::bad_gateway);
+    EXPECT_EQ(response.body, "Upstream connection failed");
+    const auto stats = filter.stats_collect();
+    EXPECT_GE(stats.async_errors, 1u);
+    EXPECT_EQ(stats.async_connections, 0u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncRawPassthroughBypassedWhenTransformEnabled) {
+    const string raw = make_raw_response({"Content-Type: text/html"}, "old");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.raw_response_passthrough = true;
+    proxy_response_transform transform;
+    transform.rewrite_body_urls = true;
+    transform.rewrite_rules = {{"old", "new"}};
+    filter.set_response_transform(transform);
+    auto request = make_request();
+    http_response response;
+    async_outcome outcome;
+    run_async_filter(filter, request, response, ctx, outcome);
+    ASSERT_TRUE(outcome.called);
+    EXPECT_EQ(response.status, http_status::ok);
+    EXPECT_EQ(response.body, "new");
+    EXPECT_TRUE(response.raw_response.empty());
+    EXPECT_EQ(string(response.header("Content-Length")), "3");
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncResetDuringCloseDelimitedAndTruncatedResponses) {
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\npartial";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true, milliseconds(100), true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+        EXPECT_EQ(response.body, "partial");
+        EXPECT_EQ(string(response.header("Content-Length")), "7");
+        EXPECT_TRUE(response.close_after_send);
+        backend.stop();
+    }
+    {
+        const string raw = "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nab";
+        raw_http_backend backend(nullptr, [raw] { return raw; }, true, milliseconds(100), true);
+        ASSERT_TRUE(backend.is_bound());
+        backend.start();
+        reactor ctx;
+        reverse_proxy_filter filter(ctx);
+        filter.add_backend({"127.0.0.1", backend.port(), "http"});
+        filter.failure_threshold = 0;
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::bad_gateway);
+        EXPECT_EQ(response.body, "Upstream response failed");
+        EXPECT_GE(filter.stats_collect().async_errors, 1u);
+        backend.stop();
+    }
+}
+
+TEST(ReverseProxyAsyncTest, AsyncPartialWritesLargeRequestBody) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+
+    http_request request = make_request();
+    request.method = http_method::POST();
+    request.body = string(static_cast<size_t>(2) * 1024 * 1024, 'x');
+    http_response response;
+    async_outcome outcome;
+    http_context context;
+    filter.pre_filter_async(request, response, context, [&outcome](const bool should_continue) {
+        outcome.called = true;
+        outcome.continued = should_continue;
+    });
+    ASSERT_TRUE(drive_reactor(ctx, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 1; }));
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(ctx, [&outcome] { return outcome.called; }));
+    EXPECT_EQ(response.status, http_status::ok);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncWriteFailureAfterEarlyReset) {
+    raw_http_backend backend(nullptr, [] { return string(); }, true, milliseconds(0), true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+
+    http_request request = make_request();
+    request.method = http_method::POST();
+    request.body = string(static_cast<size_t>(8) * 1024 * 1024, 'x');
+    http_response response;
+    async_outcome outcome;
+    run_async_filter(filter, request, response, ctx, outcome);
+    ASSERT_TRUE(outcome.called);
+    EXPECT_EQ(response.status, http_status::bad_gateway);
+    EXPECT_EQ(response.body, "Upstream response failed");
+    EXPECT_GE(filter.stats_collect().async_errors, 1u);
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncAcquireCompactsExpiredIdleEntries) {
+    const string raw = make_raw_response({"Content-Type: text/plain"}, "ok");
+    atomic<int> calls{0};
+    raw_http_backend backend(nullptr, [&calls, raw] {
+        if (calls.fetch_add(1, memory_order_relaxed) == 1) {
+            this_thread::sleep_for_ms(300);
+        }
+        return raw;
+    });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 2;
+    filter.async_max_idle_connections = 2;
+    filter.idle_timeout = milliseconds(900);
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    ASSERT_TRUE(drive_reactor(
+            ctx, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    this_thread::sleep_for_ms(750);
+    http_request third_request = make_request();
+    http_response third_response;
+    async_outcome third_outcome;
+    http_context third_context;
+    filter.pre_filter_async(third_request, third_response, third_context, [&third_outcome](const bool should_continue) {
+        third_outcome.called = true;
+        third_outcome.continued = should_continue;
+    });
+    ASSERT_TRUE(drive_reactor(ctx, [&third_outcome] { return third_outcome.called; }));
+    EXPECT_EQ(third_response.status, http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.async_connections, 2u);
+    EXPECT_EQ(stats.pool_size, 1u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST(ReverseProxyAsyncTest, AsyncStatsCompactsExpiredIdleEntries) {
+    const string raw = make_raw_response({"Content-Type: text/plain"}, "ok");
+    atomic<int> calls{0};
+    raw_http_backend backend(nullptr, [&calls, raw] {
+        if (calls.fetch_add(1, memory_order_relaxed) == 1) {
+            this_thread::sleep_for_ms(300);
+        }
+        return raw;
+    });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reactor ctx;
+    reverse_proxy_filter filter(ctx);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 2;
+    filter.async_max_idle_connections = 2;
+    filter.idle_timeout = milliseconds(900);
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    ASSERT_TRUE(drive_reactor(
+            ctx, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    this_thread::sleep_for_ms(750);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.async_connections, 2u);
+    EXPECT_EQ(stats.pool_size, 1u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, AsyncInterimResponseResolvesFinalResponse) {
+    const string raw = "HTTP/1.1 100 Continue\r\n\r\n"
+                       "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok";
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx_);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    auto request = make_request();
+    http_response response;
+    async_outcome outcome;
+    run_async_filter(filter, request, response, ctx_, outcome);
+    ASSERT_TRUE(outcome.called);
+    EXPECT_EQ(response.status, http_status::ok);
+    EXPECT_EQ(response.body, "ok");
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, AsyncIdleTimeoutZeroBoundary) {
+    const string raw = make_raw_response({"Content-Type: text/plain"}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx_);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.idle_timeout = milliseconds(0);
+    for (int i = 0; i < 2; ++i) {
+        auto request = make_request();
+        http_response response;
+        async_outcome outcome;
+        run_async_filter(filter, request, response, ctx_, outcome);
+        ASSERT_TRUE(outcome.called);
+        EXPECT_EQ(response.status, http_status::ok);
+    }
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.async_requests, 2u);
+    EXPECT_EQ(stats.async_connections, 1u);
+    EXPECT_EQ(stats.pool_size, 1u);
+    EXPECT_EQ(stats.idle_evictions, 0u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, AsyncMaxResponseSizeExactBoundary) {
+    const string raw = make_raw_response({"Content-Type: text/plain"}, "ok");
+    raw_http_backend backend(nullptr, [raw] { return raw; });
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx_);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.async_max_response_size = byte_size{static_cast<uint64_t>(raw.size())};
+    auto request = make_request();
+    http_response response;
+    async_outcome outcome;
+    run_async_filter(filter, request, response, ctx_, outcome);
+    ASSERT_TRUE(outcome.called);
+    EXPECT_EQ(response.status, http_status::ok);
+    EXPECT_EQ(response.body, "ok");
+    EXPECT_EQ(filter.stats_collect().async_errors, 0u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, AsyncUnlimitedQueueBoundary) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx_);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 0;
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    ASSERT_TRUE(drive_reactor(ctx_, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 1; }));
+
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    EXPECT_FALSE(second_outcome.called);
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(
+            ctx_, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    EXPECT_EQ(first_response.status, http_status::ok);
+    EXPECT_EQ(second_response.status, http_status::ok);
+    EXPECT_GE(filter.stats_collect().pool_waits, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, AsyncQueueRejectsAtLimitEquality) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx_);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 1;
+    filter.max_queue_per_backend = 1;
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    ASSERT_TRUE(drive_reactor(ctx_, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 1; }));
+
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    EXPECT_FALSE(second_outcome.called);
+
+    http_request third_request = make_request();
+    http_response third_response;
+    async_outcome third_outcome;
+    http_context third_context;
+    filter.pre_filter_async(third_request, third_response, third_context, [&third_outcome](const bool should_continue) {
+        third_outcome.called = true;
+        third_outcome.continued = should_continue;
+    });
+    EXPECT_TRUE(third_outcome.called);
+    EXPECT_FALSE(third_outcome.continued);
+    EXPECT_EQ(third_response.status, http_status::service_unavailable);
+    EXPECT_EQ(third_response.body, "Upstream concurrency limit reached");
+    EXPECT_GE(filter.stats_collect().queue_rejections, 1u);
+
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(ctx_, [&first_outcome, &second_outcome, &third_outcome] {
+        return first_outcome.called && second_outcome.called && third_outcome.called;
+    }));
+    EXPECT_EQ(first_response.status, http_status::ok);
+    EXPECT_EQ(second_response.status, http_status::ok);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
+TEST_F(ReverseProxyFilterTest, AsyncIdleLimitEvictionBoundary) {
+    auto latch = make_shared<request_latch>();
+    raw_http_backend backend(latch);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    reverse_proxy_filter filter(ctx_);
+    filter.add_backend({"127.0.0.1", backend.port(), "http"});
+    filter.failure_threshold = 0;
+    filter.max_connections_per_backend = 2;
+    filter.async_max_idle_connections = 1;
+
+    http_request first_request = make_request();
+    http_response first_response;
+    async_outcome first_outcome;
+    http_context first_context;
+    filter.pre_filter_async(first_request, first_response, first_context, [&first_outcome](const bool should_continue) {
+        first_outcome.called = true;
+        first_outcome.continued = should_continue;
+    });
+    http_request second_request = make_request();
+    http_response second_response;
+    async_outcome second_outcome;
+    http_context second_context;
+    filter.pre_filter_async(second_request, second_response, second_context,
+                            [&second_outcome](const bool should_continue) {
+                                second_outcome.called = true;
+                                second_outcome.continued = should_continue;
+                            });
+    ASSERT_TRUE(drive_reactor(ctx_, [&latch] { return latch->arrived.load(memory_order_relaxed) >= 2; }));
+    {
+        unique_lock<mutex> lk(latch->mutex_);
+        latch->released.store(true, memory_order_relaxed);
+    }
+    latch->cv_.notify_all();
+    ASSERT_TRUE(drive_reactor(
+            ctx_, [&first_outcome, &second_outcome] { return first_outcome.called && second_outcome.called; }));
+    EXPECT_EQ(first_response.status, http_status::ok);
+    EXPECT_EQ(second_response.status, http_status::ok);
+    const auto stats = filter.stats_collect();
+    EXPECT_EQ(stats.async_connections, 2u);
+    EXPECT_EQ(stats.pool_size, 1u);
+    EXPECT_GE(stats.idle_evictions, 1u);
+    filter.close_idle_connections();
+    backend.stop();
+}
+
 #endif

@@ -80,7 +80,8 @@ namespace {
 void sys_console::print_string_unsafe(const string_view str) const noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ::DWORD written = 0;
-    ::WriteFile(out_, str.data(), static_cast<::DWORD>(str.length()), &written, nullptr);
+    const ::HANDLE output = ::GetStdHandle(STD_OUTPUT_HANDLE);
+    ::WriteFile(output, str.data(), static_cast<::DWORD>(str.length()), &written, nullptr);
 #elif defined(NEFORCE_PLATFORM_POSIX)
     size_t total = 0;
     while (total < str.length()) {
@@ -99,7 +100,8 @@ void sys_console::print_string_unsafe(const string_view str) const noexcept {
 void sys_console::print_error_unsafe(const string_view str) const noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ::DWORD written = 0;
-    ::WriteFile(err_, str.data(), static_cast<::DWORD>(str.length()), &written, nullptr);
+    const ::HANDLE error = ::GetStdHandle(STD_ERROR_HANDLE);
+    ::WriteFile(error, str.data(), static_cast<::DWORD>(str.length()), &written, nullptr);
 #elif defined(NEFORCE_PLATFORM_POSIX)
     size_t total = 0;
     while (total < str.length()) {

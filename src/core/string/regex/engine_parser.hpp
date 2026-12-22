@@ -51,6 +51,8 @@ public:
         return root;
     }
 
+    bump_arena take_arena() noexcept { return move(arena_); }
+
     vector<node> nodes;
     vector<char_class> classes;
     vector<string> names;
@@ -109,14 +111,19 @@ private:
     }
 
     bump_arena arena_;
+    bool arena_reserved_ = false;
 
     child_list make_children(const int32_t* const items, const size_t count) {
         if (count == 0) {
             return child_list{};
         }
 
-        void* raw = arena_.allocate(count, sizeof(int32_t), alignof(int32_t));
-        auto* data = static_cast<int32_t*>(raw);
+        if (!arena_reserved_) {
+            arena_.reserve(1024);
+            arena_reserved_ = true;
+        }
+
+        auto* data = static_cast<int32_t*>(arena_.allocate(count, sizeof(int32_t), alignof(int32_t)));
         memory_copy(data, items, count * sizeof(int32_t));
         return child_list{data, static_cast<int32_t>(count)};
     }
@@ -129,20 +136,22 @@ private:
         return static_cast<int32_t>(nodes.size() - 1);
     }
 
-    int32_t make_concat(vector<int32_t>& items) {
-        if (items.empty()) {
+    int32_t make_concat(const int32_t* const items, const size_t count) {
+        if (count == 0) {
             return add_node(node{});
         }
 
-        if (items.size() == 1) {
+        if (count == 1) {
             return items[0];
         }
 
         node entry;
         entry.type = node::kind::concat;
-        entry.children = make_children(items);
+        entry.children = make_children(items, count);
         return add_node(entry);
     }
+
+    int32_t make_concat(vector<int32_t>& items) { return make_concat(items.data(), items.size()); }
 
     uint32_t decode_literal() {
         if (!utf_) {
@@ -208,28 +217,59 @@ private:
     }
 
     int32_t parse_alternation() {
-        vector<int32_t> branches;
-        branches.reserve(2);
-        branches.push_back(parse_concat());
+        int32_t branches[4];
+        size_t count = 0;
+        vector<int32_t> overflow;
+
+        const auto push = [&](const int32_t branch) {
+            if (count < 4) {
+                branches[count++] = branch;
+                return;
+            }
+
+            if (overflow.empty()) {
+                overflow.reserve(8);
+
+                for (const int32_t item: branches) {
+                    overflow.push_back(item);
+                }
+            }
+
+            overflow.push_back(branch);
+        };
+
+        push(parse_concat());
 
         while (!eof() && peek() == '|') {
             advance();
-            branches.push_back(parse_concat());
+            push(parse_concat());
         }
 
-        if (branches.size() == 1) {
-            return branches[0];
+        if (overflow.empty()) {
+            if (count == 1) {
+                return branches[0];
+            }
+
+            node entry;
+            entry.type = node::kind::alternate;
+            entry.children = make_children(branches, count);
+            return add_node(entry);
+        }
+
+        if (overflow.size() == 1) {
+            return overflow[0];
         }
 
         node entry;
         entry.type = node::kind::alternate;
-        entry.children = make_children(branches);
+        entry.children = make_children(overflow);
         return add_node(entry);
     }
 
     int32_t parse_concat() {
-        vector<int32_t> items;
-        items.reserve(4);
+        int32_t items[8];
+        size_t count = 0;
+        vector<int32_t> overflow;
 
         for (;;) {
             skip_ignored();
@@ -250,13 +290,30 @@ private:
                 continue;
             }
 
-            items.push_back(parse_quantifier(atom));
+            const int32_t item = parse_quantifier(atom);
+
+            if (count < 8) {
+                items[count++] = item;
+                continue;
+            }
+
+            if (overflow.empty()) {
+                overflow.reserve(16);
+
+                for (const int32_t existing: items) {
+                    overflow.push_back(existing);
+                }
+            }
+
+            overflow.push_back(item);
         }
 
-        return make_concat(items);
+        return overflow.empty() ? make_concat(items, count) : make_concat(overflow);
     }
 
     int32_t parse_quantifier(const int32_t atom) {
+        skip_ignored();
+
         if (eof()) {
             return atom;
         }
@@ -291,15 +348,18 @@ private:
             return atom;
         }
 
+        skip_ignored();
         node::repeat_mode mode = ungreedy_ ? node::repeat_mode::lazy : node::repeat_mode::greedy;
 
         if (!eof() && peek() == '?') {
             advance();
-            mode = node::repeat_mode::lazy;
+            mode = mode == node::repeat_mode::lazy ? node::repeat_mode::greedy : node::repeat_mode::lazy;
         } else if (!eof() && peek() == '+') {
             advance();
             mode = node::repeat_mode::possessive;
         }
+
+        skip_ignored();
 
         if (!eof() && (peek() == '*' || peek() == '+' || peek() == '?')) {
             fail(err_nested_quantifier, pos_);

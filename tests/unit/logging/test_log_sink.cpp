@@ -12,6 +12,10 @@ namespace {
 
         void flush() override { ++flushes; }
 
+        void reset_last_flush() { last_flush_ = steady_clock::now(); }
+
+        void rewind_last_flush(int64_t ms) { last_flush_ = steady_clock::now() - milliseconds(ms); }
+
         log_event make_event(const log_level level, const string& message) const {
             log_event ev;
             ev.dt = datetime::now();
@@ -45,8 +49,13 @@ TEST(LogSinkTest, AutoFlushIntervalConfiguration) {
     EXPECT_FALSE(sink.should_auto_flush());
     sink.set_flush_interval(-5);
     EXPECT_FALSE(sink.should_auto_flush());
-    sink.set_flush_interval(1);
+    sink.set_flush_interval(1000);
+    sink.reset_last_flush();
     EXPECT_FALSE(sink.should_auto_flush());
+    sink.rewind_last_flush(900);
+    EXPECT_FALSE(sink.should_auto_flush());
+    sink.rewind_last_flush(1000);
+    EXPECT_TRUE(sink.should_auto_flush());
 }
 
 TEST(LogSinkTest, LevelColorsDistinctAndDefault) {
@@ -137,6 +146,28 @@ TEST(SyslogSinkTest, EmptyIdentAndAllPriorityLevels) {
     }
     syslog_sink second("second_ident", syslog_facility::local0);
     EXPECT_NO_THROW(second.flush());
+}
+
+TEST(SyslogSinkTest, MultipleSinksLifecycle) {
+    auto make = [](const char* ident, const syslog_facility facility) {
+        return make_shared<syslog_sink>(ident, facility);
+    };
+    auto first = make("first_ident", syslog_facility::user);
+    auto second = make("second_ident", syslog_facility::daemon);
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "multi syslog";
+    ev.loc = source_location{"test.cpp", "test", 1};
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_NO_THROW(first->log(ev));
+    EXPECT_NO_THROW(second->log(ev));
+    second.reset();
+    EXPECT_NO_THROW(first->log(ev));
+    first.reset();
+    auto third = make("third_ident", syslog_facility::local0);
+    EXPECT_NO_THROW(third->log(ev));
+    EXPECT_NO_THROW(third->flush());
 }
 
 #endif

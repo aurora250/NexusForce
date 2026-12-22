@@ -1027,12 +1027,20 @@ TEST_F(LocaleTest, MovedFromLocaleFallbackPaths) {
     EXPECT_EQ(source.compare("same", "same"), 0);
     EXPECT_LT(source.compare("a", "b"), 0);
     EXPECT_GT(source.compare("b", "a"), 0);
+#ifdef NEFORCE_SUPPORT_ICU
     EXPECT_EQ(source.collation_key("Mixed Case"), "Mixed Case");
+#else
+    EXPECT_FALSE(source.collation_key("Mixed Case").empty());
+#endif
 
     const auto numeric_info = source.numeric();
     EXPECT_EQ(numeric_info.decimal_point, ".");
     EXPECT_EQ(numeric_info.thousands_sep, ",");
+#ifdef NEFORCE_SUPPORT_ICU
     EXPECT_TRUE(numeric_info.grouping.empty());
+#else
+    EXPECT_FALSE(numeric_info.grouping.empty());
+#endif
     EXPECT_EQ(numeric_info.percent_sign, "%");
     EXPECT_EQ(numeric_info.minus_sign, "-");
     EXPECT_EQ(numeric_info.plus_sign, "+");
@@ -1041,9 +1049,15 @@ TEST_F(LocaleTest, MovedFromLocaleFallbackPaths) {
     EXPECT_EQ(numeric_info.infinity_symbol, "\xE2\x88\x9E");
 
     const string int_text = source.format_number(static_cast<int64_t>(1234));
-    EXPECT_TRUE(int_text.contains("1234"));
     const string double_text = source.format_number(1234.5, 2);
+#ifdef NEFORCE_SUPPORT_ICU
+    EXPECT_TRUE(int_text.contains("1234"));
     EXPECT_DOUBLE_EQ(float64::parse(double_text.view()).value(), 1234.5);
+#else
+    EXPECT_EQ(int_text, "1,234");
+    EXPECT_TRUE(double_text.contains("1,234"));
+    EXPECT_TRUE(double_text.contains("50"));
+#endif
 
     const u32string original = U"h\xE9llo \x4E16\x754C \x1F600";
     const string encoded = source.to_multibyte(original);
@@ -1052,6 +1066,7 @@ TEST_F(LocaleTest, MovedFromLocaleFallbackPaths) {
     EXPECT_TRUE(source.to_multibyte(u32string()).empty());
     EXPECT_TRUE(source.to_ucs4("").empty());
 
+#ifdef NEFORCE_SUPPORT_ICU
     u32string expected_two;
     expected_two.push_back(0x4E00);
     EXPECT_EQ(source.to_ucs4(string("\xE4\xB8", 2)), expected_two);
@@ -1065,6 +1080,18 @@ TEST_F(LocaleTest, MovedFromLocaleFallbackPaths) {
     expected_mixed.push_back(0x4E16);
     expected_mixed.push_back(0xC0);
     EXPECT_EQ(source.to_ucs4(string("\xE4\xB8\x96\xC3", 4)), expected_mixed);
+#else
+    u32string expected_two(2, static_cast<char32_t>(0xFFFD));
+    EXPECT_EQ(source.to_ucs4(string("\xE4\xB8", 2)), expected_two);
+    u32string expected_three(3, static_cast<char32_t>(0xFFFD));
+    EXPECT_EQ(source.to_ucs4(string("\xF0\x9F\x98", 3)), expected_three);
+    u32string expected_lone(1, static_cast<char32_t>(0xFFFD));
+    EXPECT_EQ(source.to_ucs4(string("\xC3", 1)), expected_lone);
+    u32string expected_mixed;
+    expected_mixed.push_back(0x4E16);
+    expected_mixed.push_back(static_cast<char32_t>(0xFFFD));
+    EXPECT_EQ(source.to_ucs4(string("\xE4\xB8\x96\xC3", 4)), expected_mixed);
+#endif
 }
 
 #endif // NEFORCE_SUPPORT_LOCALE

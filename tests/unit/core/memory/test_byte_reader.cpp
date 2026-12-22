@@ -195,3 +195,162 @@ TEST(ByteReaderTest, RefillDeclinesToOverwriteFullCache) {
     EXPECT_EQ(reader.read_bits(64), optional<uint64_t>(0x8000000000000000ULL));
     EXPECT_EQ(reader.read_u8(), optional<byte_t>(2));
 }
+
+TEST(ByteReaderTest, DataExposesUnderlyingBuffer) {
+    const byte_t data[] = {0x11, 0x22, 0x33};
+    byte_reader reader(data, sizeof(data));
+    EXPECT_EQ(reader.data(), data);
+    EXPECT_EQ(reader.size(), 3U);
+    EXPECT_FALSE(reader.empty());
+}
+
+TEST(ByteReaderTest, PeekByteAtEndReturnsNoneWithoutAdvancing) {
+    const byte_t data[] = {0x7A, 0x6B, 0x5C};
+    byte_reader reader(data, 2);
+    ASSERT_TRUE(reader.seek(2));
+    EXPECT_FALSE(reader.peek_byte().has_value());
+    EXPECT_EQ(reader.position(), 2U);
+    EXPECT_EQ(reader.remaining(), 0U);
+    EXPECT_TRUE(reader.exhausted());
+}
+
+TEST(ByteReaderTest, BigEndianReadsAtExactWidthBoundary) {
+    const byte_t b16[] = {0x12, 0x34};
+    byte_reader r16(b16, sizeof(b16));
+    EXPECT_EQ(r16.read_be16(), optional<uint16_t>(0x1234));
+    EXPECT_EQ(r16.position(), 2U);
+    EXPECT_TRUE(r16.exhausted());
+
+    const byte_t b24[] = {0x12, 0x34, 0x56};
+    byte_reader r24(b24, sizeof(b24));
+    EXPECT_EQ(r24.read_be24(), optional<uint32_t>(0x123456));
+    EXPECT_EQ(r24.position(), 3U);
+    EXPECT_TRUE(r24.exhausted());
+
+    const byte_t b32[] = {0x12, 0x34, 0x56, 0x78};
+    byte_reader r32(b32, sizeof(b32));
+    EXPECT_EQ(r32.read_be32(), optional<uint32_t>(0x12345678));
+    EXPECT_EQ(r32.position(), 4U);
+    EXPECT_TRUE(r32.exhausted());
+
+    const byte_t b64[] = {0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF};
+    byte_reader r64(b64, sizeof(b64));
+    EXPECT_EQ(r64.read_be64(), optional<uint64_t>(0x0123456789ABCDEFULL));
+    EXPECT_EQ(r64.position(), 8U);
+    EXPECT_TRUE(r64.exhausted());
+}
+
+TEST(ByteReaderTest, LittleEndianReadsAtExactWidthBoundary) {
+    const byte_t b16[] = {0x34, 0x12};
+    byte_reader r16(b16, sizeof(b16));
+    EXPECT_EQ(r16.read_le16(), optional<uint16_t>(0x1234));
+    EXPECT_EQ(r16.position(), 2U);
+    EXPECT_TRUE(r16.exhausted());
+
+    const byte_t b24[] = {0x56, 0x34, 0x12};
+    byte_reader r24(b24, sizeof(b24));
+    EXPECT_EQ(r24.read_le24(), optional<uint32_t>(0x123456));
+    EXPECT_EQ(r24.position(), 3U);
+    EXPECT_TRUE(r24.exhausted());
+
+    const byte_t b32[] = {0x78, 0x56, 0x34, 0x12};
+    byte_reader r32(b32, sizeof(b32));
+    EXPECT_EQ(r32.read_le32(), optional<uint32_t>(0x12345678));
+    EXPECT_EQ(r32.position(), 4U);
+    EXPECT_TRUE(r32.exhausted());
+
+    const byte_t b64[] = {0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01};
+    byte_reader r64(b64, sizeof(b64));
+    EXPECT_EQ(r64.read_le64(), optional<uint64_t>(0x0123456789ABCDEFULL));
+    EXPECT_EQ(r64.position(), 8U);
+    EXPECT_TRUE(r64.exhausted());
+}
+
+TEST(ByteReaderTest, ShortReadsReturnNoneWithoutAdvancing) {
+    const byte_t data[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+
+    byte_reader be16(data, 1);
+    EXPECT_FALSE(be16.read_be16().has_value());
+    EXPECT_EQ(be16.position(), 0U);
+    EXPECT_EQ(be16.remaining(), 1U);
+
+    byte_reader be24(data, 2);
+    EXPECT_FALSE(be24.read_be24().has_value());
+    EXPECT_EQ(be24.position(), 0U);
+    EXPECT_EQ(be24.remaining(), 2U);
+
+    byte_reader be32(data, 3);
+    EXPECT_FALSE(be32.read_be32().has_value());
+    EXPECT_EQ(be32.position(), 0U);
+    EXPECT_EQ(be32.remaining(), 3U);
+
+    byte_reader be64(data, 7);
+    EXPECT_FALSE(be64.read_be64().has_value());
+    EXPECT_EQ(be64.position(), 0U);
+    EXPECT_EQ(be64.remaining(), 7U);
+
+    byte_reader le16(data, 1);
+    EXPECT_FALSE(le16.read_le16().has_value());
+    EXPECT_EQ(le16.position(), 0U);
+    EXPECT_EQ(le16.remaining(), 1U);
+
+    byte_reader le24(data, 2);
+    EXPECT_FALSE(le24.read_le24().has_value());
+    EXPECT_EQ(le24.position(), 0U);
+    EXPECT_EQ(le24.remaining(), 2U);
+
+    byte_reader le32(data, 3);
+    EXPECT_FALSE(le32.read_le32().has_value());
+    EXPECT_EQ(le32.position(), 0U);
+    EXPECT_EQ(le32.remaining(), 3U);
+}
+
+TEST(ByteReaderTest, ReadStringReturnsNoneWhenCountExceedsRemaining) {
+    const byte_t data[] = {'a', 'b', 'c'};
+    byte_reader reader(data, sizeof(data));
+    EXPECT_FALSE(reader.read_string(4).has_value());
+    EXPECT_EQ(reader.position(), 0U);
+    EXPECT_EQ(reader.remaining(), 3U);
+    EXPECT_EQ(reader.read_string(3), optional<string_view>(string_view("abc")));
+    EXPECT_TRUE(reader.exhausted());
+}
+
+TEST(ByteReaderTest, SkipExactlyRemainingConsumesAll) {
+    const byte_t data[] = {0x0A, 0x0B, 0x0C};
+    byte_reader reader(data, sizeof(data));
+    EXPECT_TRUE(reader.skip(3));
+    EXPECT_EQ(reader.position(), 3U);
+    EXPECT_TRUE(reader.exhausted());
+    EXPECT_FALSE(reader.skip(1));
+    EXPECT_EQ(reader.position(), 3U);
+}
+
+TEST(ByteReaderTest, PeekBitsRejectsOverwideAndInsufficientRequests) {
+    const byte_t data[] = {0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    byte_reader reader(data, sizeof(data));
+    for (int i = 0; i < 8; ++i) {
+        ASSERT_TRUE(reader.refill_bits());
+    }
+    EXPECT_EQ(reader.bits_remaining(), 64U);
+    EXPECT_EQ(reader.peek_bits(64), optional<uint64_t>(0x8000000000000000ULL));
+    EXPECT_FALSE(reader.peek_bits(65).has_value());
+
+    byte_reader short_reader(data, 1);
+    ASSERT_TRUE(short_reader.refill_bits());
+    EXPECT_EQ(short_reader.peek_bits(8), optional<uint64_t>(0x80));
+    EXPECT_FALSE(short_reader.peek_bits(9).has_value());
+}
+
+TEST(ByteReaderTest, SkipBitsExactAndBeyondRemaining) {
+    const byte_t data[] = {0xF0, 0x0F};
+    byte_reader reader(data, sizeof(data));
+    ASSERT_TRUE(reader.refill_bits());
+    EXPECT_EQ(reader.bits_remaining(), 8U);
+    reader.skip_bits(8);
+    EXPECT_EQ(reader.bits_remaining(), 0U);
+    ASSERT_TRUE(reader.refill_bits());
+    EXPECT_EQ(reader.bits_remaining(), 8U);
+    reader.skip_bits(9);
+    EXPECT_EQ(reader.bits_remaining(), 0U);
+    EXPECT_FALSE(reader.read_bits(1).has_value());
+}

@@ -324,6 +324,17 @@ void* ssl_stream::release() noexcept {
     return connection_.release();
 }
 
+void ssl_stream::destroy_released(void* handle) noexcept {
+    if (handle == nullptr) {
+        return;
+    }
+    if (is_dtls_) {
+        delete static_cast<ssl_context::dtls_interface*>(handle);
+    } else {
+        delete static_cast<ssl_context::tls_connection*>(handle);
+    }
+}
+
 shared_ptr<tls_session> ssl_stream::session() const {
     if (dtls_) {
         return dtls_->session();

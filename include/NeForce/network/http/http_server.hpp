@@ -201,6 +201,7 @@ private:
     atomic<size_t> active_connections_{0};      ///< 当前活跃连接数
     string metrics_path_{"/metrics"};           ///< Prometheus 端点路径
     atomic<bool> http3_tcp_isolated_{false};
+    atomic<bool> stopping_{false};         ///< 服务器正在停止
     bool h2_stopping_{false};              ///< 停止期间拒绝新的 HTTP/2 连接
     bool metrics_endpoint_enabled_{false}; ///< 是否注册了 Prometheus 端点
 

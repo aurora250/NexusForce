@@ -364,10 +364,12 @@ file::size_type file::write(const void* data, const size_type size) {
         }
     }
 
+#ifdef NEFORCE_PLATFORM_WINDOWS
     if (append_mode_ && !seek(0, file_pointer::end)) {
         set_last_error();
         return 0;
     }
+#endif
 
     if (size > buffer_size_ * 4) {
         if (!flush_write_buffer()) {

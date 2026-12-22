@@ -677,3 +677,450 @@ TEST(StringConcatenate, CountOverloadNullsAndZero) {
     EXPECT_EQ(string_concatenate(buf, src, 2), buf);
     EXPECT_STREQ(buf, "abcde");
 }
+
+TEST(MemoryCopy, SizeBoundariesPreserveTrailingBytes) {
+    const size_t counts[] = {0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 23, 31, 32, 33, 63, 64, 127, 128, 255, 256, 257};
+    byte_t src[300];
+    byte_t dest[300];
+    for (size_t i = 0; i < 300; ++i) {
+        src[i] = static_cast<byte_t>((i * 37 + 11) & 0xFF);
+    }
+    for (const size_t count: counts) {
+        for (size_t i = 0; i < 300; ++i) {
+            dest[i] = static_cast<byte_t>(0x5A);
+        }
+        EXPECT_EQ(memory_copy(dest, src, count), dest);
+        for (size_t i = 0; i < count; ++i) {
+            ASSERT_EQ(dest[i], src[i]) << "count=" << count << " index=" << i;
+        }
+        ASSERT_EQ(dest[count], static_cast<byte_t>(0x5A)) << "count=" << count;
+    }
+}
+
+TEST(MemoryCopy, NullWithZeroAndSmallCount) {
+    byte_t buf[16] = {};
+    EXPECT_EQ(memory_copy(nullptr, buf, 0), nullptr);
+    EXPECT_EQ(memory_copy(buf, nullptr, 0), nullptr);
+    EXPECT_EQ(memory_copy(nullptr, nullptr, 0), nullptr);
+    EXPECT_EQ(memory_copy(nullptr, buf, 15), nullptr);
+    EXPECT_EQ(memory_copy(buf, nullptr, 15), nullptr);
+}
+
+TEST(MemoryCopyOffset, SizeBoundariesPreserveTrailingBytes) {
+    const size_t counts[] = {0, 1, 2, 3, 7, 8, 15, 16, 17, 31, 32, 33, 63, 64, 127, 128, 257};
+    byte_t src[300];
+    byte_t dest[300];
+    for (size_t i = 0; i < 300; ++i) {
+        src[i] = static_cast<byte_t>((i * 29 + 5) & 0xFF);
+    }
+    for (const size_t count: counts) {
+        for (size_t i = 0; i < 300; ++i) {
+            dest[i] = static_cast<byte_t>(0x5A);
+        }
+        EXPECT_EQ(memory_copy_offset(dest, src, count), dest + count);
+        for (size_t i = 0; i < count; ++i) {
+            ASSERT_EQ(dest[i], src[i]) << "count=" << count << " index=" << i;
+        }
+        ASSERT_EQ(dest[count], static_cast<byte_t>(0x5A)) << "count=" << count;
+    }
+    EXPECT_EQ(memory_copy_offset(nullptr, src, 0), nullptr);
+    EXPECT_EQ(memory_copy_offset(dest, nullptr, 0), nullptr);
+}
+
+TEST(MemorySet, SizeBoundariesPreserveTrailingBytes) {
+    const size_t counts[] = {0, 1, 2, 3, 4, 5, 7, 8, 9, 12, 15, 16, 17, 31, 32, 33, 63, 64, 127, 128, 255, 256, 257};
+    byte_t dest[300];
+    for (const size_t count: counts) {
+        for (size_t i = 0; i < 300; ++i) {
+            dest[i] = static_cast<byte_t>(0x5A);
+        }
+        EXPECT_EQ(memory_set(dest, static_cast<byte_t>(0xC3), count), dest);
+        for (size_t i = 0; i < count; ++i) {
+            ASSERT_EQ(dest[i], static_cast<byte_t>(0xC3)) << "count=" << count << " index=" << i;
+        }
+        ASSERT_EQ(dest[count], static_cast<byte_t>(0x5A)) << "count=" << count;
+    }
+    EXPECT_EQ(memory_set(nullptr, static_cast<byte_t>(0xC3), 0), nullptr);
+    EXPECT_EQ(memory_set(nullptr, static_cast<byte_t>(0xC3), 15), nullptr);
+}
+
+TEST(MemoryZero, CountBoundariesPreserveTrailingBytes) {
+    const size_t counts[] = {0, 1, 2, 3, 7, 8, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129};
+    byte_t dest[200];
+    for (const size_t count: counts) {
+        for (size_t i = 0; i < 200; ++i) {
+            dest[i] = static_cast<byte_t>(0x5A);
+        }
+        memory_zero(dest, count);
+        for (size_t i = 0; i < count; ++i) {
+            ASSERT_EQ(dest[i], static_cast<byte_t>(0)) << "count=" << count << " index=" << i;
+        }
+        ASSERT_EQ(dest[count], static_cast<byte_t>(0x5A)) << "count=" << count;
+    }
+    memory_zero(nullptr, 0);
+    memory_zero(nullptr, 10);
+}
+
+TEST(MemoryCompare, SizeBoundaries) {
+    const size_t counts[] = {0, 1, 2, 3, 4, 7, 8, 15, 16, 17, 23, 31, 32, 33, 63, 64, 65, 127, 128, 129};
+    byte_t lhs[200];
+    byte_t rhs[200];
+    for (size_t i = 0; i < 200; ++i) {
+        lhs[i] = static_cast<byte_t>((i * 13 + 7) & 0xFF);
+        rhs[i] = lhs[i];
+    }
+    for (const size_t count: counts) {
+        EXPECT_EQ(memory_compare(lhs, rhs, count), 0) << "count=" << count;
+        if (count == 0) {
+            continue;
+        }
+        const byte_t old_lhs = lhs[count - 1];
+        const byte_t old_rhs = rhs[count - 1];
+        lhs[count - 1] = static_cast<byte_t>(0x10);
+        rhs[count - 1] = static_cast<byte_t>(0x20);
+        EXPECT_LT(memory_compare(lhs, rhs, count), 0) << "count=" << count;
+        lhs[count - 1] = static_cast<byte_t>(0x30);
+        EXPECT_GT(memory_compare(lhs, rhs, count), 0) << "count=" << count;
+        lhs[count - 1] = old_lhs;
+        rhs[count - 1] = old_rhs;
+    }
+}
+
+TEST(MemoryFind, SizeBoundaries) {
+    const size_t counts[] = {0, 1, 2, 3, 4, 7, 8, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 255, 256, 257};
+    byte_t buf[300];
+    for (size_t i = 0; i < 300; ++i) {
+        buf[i] = static_cast<byte_t>(0x11);
+    }
+    for (const size_t count: counts) {
+        EXPECT_EQ(static_cast<const byte_t*>(memory_find(buf, static_cast<byte_t>(0xEE), count)), nullptr)
+                << "count=" << count;
+        if (count == 0) {
+            continue;
+        }
+        buf[0] = static_cast<byte_t>(0x77);
+        EXPECT_EQ(static_cast<const byte_t*>(memory_find(buf, static_cast<byte_t>(0x77), count)), buf)
+                << "count=" << count;
+        buf[0] = static_cast<byte_t>(0x11);
+        buf[count - 1] = static_cast<byte_t>(0x77);
+        EXPECT_EQ(static_cast<const byte_t*>(memory_find(buf, static_cast<byte_t>(0x77), count)), buf + count - 1)
+                << "count=" << count;
+        buf[count - 1] = static_cast<byte_t>(0x11);
+        if (count > 2) {
+            const size_t mid = count / 2;
+            buf[mid] = static_cast<byte_t>(0x77);
+            EXPECT_EQ(static_cast<const byte_t*>(memory_find(buf, static_cast<byte_t>(0x77), count)), buf + mid)
+                    << "count=" << count;
+            buf[mid] = static_cast<byte_t>(0x11);
+        }
+        buf[count] = static_cast<byte_t>(0x77);
+        EXPECT_EQ(static_cast<const byte_t*>(memory_find(buf, static_cast<byte_t>(0x77), count)), nullptr)
+                << "count=" << count;
+        buf[count] = static_cast<byte_t>(0x11);
+    }
+}
+
+TEST(MemoryFindPattern, RuntimeBoundaryMatches) {
+    char data[] = "xxabracadabraxx";
+    char pattern[] = "abra";
+    const void* found = memory_find_pattern(data, 15, pattern, 4);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(static_cast<const char*>(found), data + 2);
+    EXPECT_EQ(memory_find_pattern(data, 15, pattern, 0), nullptr);
+    EXPECT_EQ(memory_find_pattern(data, 0, pattern, 4), nullptr);
+    EXPECT_EQ(memory_find_pattern(data, 15, pattern, 16), nullptr);
+    EXPECT_EQ(memory_find_pattern(nullptr, 15, pattern, 4), nullptr);
+    EXPECT_EQ(memory_find_pattern(data, 15, nullptr, 4), nullptr);
+    char tail[] = "zzzaab";
+    char tail_pattern[] = "aab";
+    found = memory_find_pattern(tail, 6, tail_pattern, 3);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(static_cast<const char*>(found), tail + 3);
+    char exact[] = "abcd";
+    found = memory_find_pattern(exact, 4, exact, 4);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(static_cast<const char*>(found), exact);
+    char miss[] = "aaaa";
+    char miss_pattern[] = "aab";
+    EXPECT_EQ(memory_find_pattern(miss, 4, miss_pattern, 3), nullptr);
+    char long_data[64];
+    for (size_t i = 0; i < 64; ++i) {
+        long_data[i] = 'x';
+    }
+    char long_pattern[17];
+    for (size_t i = 0; i < 17; ++i) {
+        long_pattern[i] = 'y';
+    }
+    memory_set(long_data + 20, static_cast<byte_t>('y'), 17);
+    found = memory_find_pattern(long_data, 64, long_pattern, 17);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(static_cast<const char*>(found), long_data + 20);
+}
+
+TEST(MemoryCopyUntil, BoundaryPositions) {
+    const byte_t src[] = {static_cast<byte_t>(0x10), static_cast<byte_t>(0x20), static_cast<byte_t>(0x30),
+                          static_cast<byte_t>(0x40)};
+    byte_t dest[8];
+    for (size_t i = 0; i < 8; ++i) {
+        dest[i] = static_cast<byte_t>(0x5A);
+    }
+    EXPECT_EQ(memory_copy_until(dest, src, static_cast<byte_t>(0x10), 4), dest + 1);
+    EXPECT_EQ(dest[0], static_cast<byte_t>(0x10));
+    EXPECT_EQ(dest[1], static_cast<byte_t>(0x5A));
+    for (size_t i = 0; i < 8; ++i) {
+        dest[i] = static_cast<byte_t>(0x5A);
+    }
+    EXPECT_EQ(memory_copy_until(dest, src, static_cast<byte_t>(0x40), 4), dest + 4);
+    for (size_t i = 0; i < 4; ++i) {
+        EXPECT_EQ(dest[i], src[i]);
+    }
+    EXPECT_EQ(dest[4], static_cast<byte_t>(0x5A));
+    for (size_t i = 0; i < 8; ++i) {
+        dest[i] = static_cast<byte_t>(0x5A);
+    }
+    EXPECT_EQ(memory_copy_until(dest, src, static_cast<byte_t>(0x99), 4), nullptr);
+    for (size_t i = 0; i < 4; ++i) {
+        EXPECT_EQ(dest[i], src[i]);
+    }
+    EXPECT_EQ(dest[4], static_cast<byte_t>(0x5A));
+    for (size_t i = 0; i < 8; ++i) {
+        dest[i] = static_cast<byte_t>(0x5A);
+    }
+    EXPECT_EQ(memory_copy_until(dest, src, static_cast<byte_t>(0x10), 0), nullptr);
+    EXPECT_EQ(dest[0], static_cast<byte_t>(0x5A));
+    EXPECT_EQ(memory_copy_until(nullptr, src, static_cast<byte_t>(0x10), 4), nullptr);
+    EXPECT_EQ(memory_copy_until(dest, nullptr, static_cast<byte_t>(0x10), 4), nullptr);
+}
+
+TEST(MemoryMove, ZeroCountAndSameBuffer) {
+    byte_t buf[32];
+    byte_t copy[32];
+    for (size_t i = 0; i < 32; ++i) {
+        buf[i] = static_cast<byte_t>((i * 5 + 1) & 0xFF);
+    }
+    memory_copy(copy, buf, 32);
+    EXPECT_EQ(memory_move(buf, buf, 32), buf);
+    EXPECT_EQ(memory_compare(buf, copy, 32), 0);
+    EXPECT_EQ(memory_move(buf, copy, 0), buf);
+    EXPECT_EQ(memory_compare(buf, copy, 32), 0);
+}
+
+TEST(ToLowercase, RangeBoundaries) {
+    EXPECT_EQ(to_lowercase('@'), '@');
+    EXPECT_EQ(to_lowercase('A'), 'a');
+    EXPECT_EQ(to_lowercase('Z'), 'z');
+    EXPECT_EQ(to_lowercase('['), '[');
+    EXPECT_EQ(to_lowercase('`'), '`');
+}
+
+TEST(ToUppercase, RangeBoundaries) {
+    EXPECT_EQ(to_uppercase('`'), '`');
+    EXPECT_EQ(to_uppercase('a'), 'A');
+    EXPECT_EQ(to_uppercase('z'), 'Z');
+    EXPECT_EQ(to_uppercase('{'), '{');
+}
+
+TEST(StringCopy, CountLeavesTrailingBytesUntouched) {
+    char src[] = "abcdef";
+    char short_src[] = "ab";
+    char out[8];
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    EXPECT_EQ(string_copy(out, src, 3), out);
+    EXPECT_EQ(out[0], 'a');
+    EXPECT_EQ(out[1], 'b');
+    EXPECT_EQ(out[2], 'c');
+    EXPECT_EQ(out[3], 'Z');
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    EXPECT_EQ(string_copy(out, short_src, 4), out);
+    EXPECT_EQ(out[0], 'a');
+    EXPECT_EQ(out[1], 'b');
+    EXPECT_EQ(out[2], '\0');
+    EXPECT_EQ(out[3], '\0');
+    EXPECT_EQ(out[4], 'Z');
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    EXPECT_EQ(string_copy(out, src, 0), out);
+    EXPECT_EQ(out[0], 'Z');
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    EXPECT_EQ(string_copy(out, src, 4), out);
+    EXPECT_EQ(memory_compare(out, src, 4), 0);
+    EXPECT_EQ(out[4], 'Z');
+}
+
+TEST(StringCopyOffset, CountBoundariesAndTrailingBytes) {
+    char src[] = "abcdef";
+    char short_src[] = "hi";
+    char out[8];
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    EXPECT_EQ(string_copy_offset(out, src, 0), out);
+    EXPECT_EQ(out[0], 'Z');
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    char* end = string_copy_offset(out, src, 4);
+    EXPECT_EQ(end, out + 4);
+    EXPECT_EQ(memory_compare(out, src, 4), 0);
+    EXPECT_EQ(out[4], 'Z');
+    for (size_t i = 0; i < 8; ++i) {
+        out[i] = 'Z';
+    }
+    end = string_copy_offset(out, short_src, 4);
+    EXPECT_EQ(end, out + 4);
+    EXPECT_EQ(out[0], 'h');
+    EXPECT_EQ(out[1], 'i');
+    EXPECT_EQ(out[2], '\0');
+    EXPECT_EQ(out[3], '\0');
+    EXPECT_EQ(out[4], 'Z');
+}
+
+TEST(StringCompareIgnoreCase, RuntimeTerminatorOrdering) {
+    char equal_left[] = "AbCdEf";
+    char equal_right[] = "aBcDeF";
+    EXPECT_EQ(string_compare_ignore_case(equal_left, equal_right), 0);
+    char longer[] = "abc";
+    char shorter[] = "ab";
+    EXPECT_GT(string_compare_ignore_case(longer, shorter), 0);
+    EXPECT_LT(string_compare_ignore_case(shorter, longer), 0);
+    char lower[] = "abc";
+    char upper[] = "ABD";
+    EXPECT_LT(string_compare_ignore_case(lower, upper), 0);
+    EXPECT_GT(string_compare_ignore_case(upper, lower), 0);
+}
+
+TEST(StringCompareIgnoreCase, CountTerminatorAndEquality) {
+    char left[] = "Match";
+    char right[] = "MATCH";
+    EXPECT_EQ(string_compare_ignore_case(left, right, 8), 0);
+    EXPECT_EQ(string_compare_ignore_case(left, right, 32), 0);
+    char short_left[] = "ab";
+    char long_right[] = "abc";
+    EXPECT_LT(string_compare_ignore_case(short_left, long_right, 16), 0);
+    EXPECT_GT(string_compare_ignore_case(long_right, short_left, 16), 0);
+    char lower[] = "abc";
+    char upper[] = "ABD";
+    EXPECT_LT(string_compare_ignore_case(lower, upper, 16), 0);
+}
+
+TEST(StringReverse, ReturnPointerAndNull) {
+    char odd[] = "abcde";
+    EXPECT_EQ(string_reverse(odd), odd + 2);
+    EXPECT_STREQ(odd, "edcba");
+    char even[] = "abcd";
+    EXPECT_EQ(string_reverse(even), even + 2);
+    EXPECT_STREQ(even, "dcba");
+    char single[] = "a";
+    EXPECT_EQ(string_reverse(single), single);
+    EXPECT_STREQ(single, "a");
+    char empty[] = "";
+    EXPECT_EQ(string_reverse(empty), empty);
+    EXPECT_EQ(string_reverse<char>(nullptr), nullptr);
+}
+
+TEST(StringFindAny, NullAndEmptyBoundaries) {
+    char text[] = "abc";
+    char empty[] = "";
+    EXPECT_EQ(string_find_any<char>(nullptr, "abc"), nullptr);
+    EXPECT_EQ(string_find_any<char>(text, nullptr), nullptr);
+    EXPECT_EQ(string_find_any<char>(nullptr, nullptr), nullptr);
+    EXPECT_EQ(string_find_any(empty, "abc"), nullptr);
+    EXPECT_EQ(string_find_any(text, empty), nullptr);
+}
+
+TEST(StringSpanIn, EmptyAcceptBoundary) {
+    char text[] = "abc";
+    char empty[] = "";
+    EXPECT_EQ(string_span_in(text, empty), 0u);
+    EXPECT_EQ(string_span_in(text, "a"), 1u);
+    EXPECT_EQ(string_span_in(text, "ab"), 2u);
+}
+
+TEST(StringFindPattern, RuntimeMatchPaths) {
+    char text[] = "hello world";
+    char pattern[] = "world";
+    const char* found = string_find_pattern(text, pattern);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found, text + 6);
+    char partial[] = "aaab";
+    char partial_pattern[] = "aab";
+    found = string_find_pattern(partial, partial_pattern);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found, partial + 1);
+    char start[] = "pattern";
+    char start_pattern[] = "pat";
+    EXPECT_EQ(string_find_pattern(start, start_pattern), start);
+    char absent[] = "abcdef";
+    char absent_pattern[] = "xyz";
+    EXPECT_EQ(string_find_pattern(absent, absent_pattern), nullptr);
+    char empty[] = "";
+    EXPECT_EQ(string_find_pattern(text, empty), text);
+    EXPECT_EQ(string_find_pattern(empty, empty), nullptr);
+}
+
+TEST(StringFindPatternIgnoredCase, RuntimeBoundaryMatches) {
+    char text[] = "Hello World";
+    char pattern[] = "WORLD";
+    const char* found = string_find_pattern_ignored_case(text, pattern);
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found, text + 6);
+    char mismatch[] = "HeLLo";
+    char missing[] = "xyz";
+    EXPECT_EQ(string_find_pattern_ignored_case(mismatch, missing), nullptr);
+    char start[] = "aBc";
+    char start_pattern[] = "abc";
+    EXPECT_EQ(string_find_pattern_ignored_case(start, start_pattern), start);
+    char empty_text[] = "";
+    char empty_pattern[] = "";
+    EXPECT_EQ(string_find_pattern_ignored_case(empty_text, empty_pattern), empty_text);
+}
+
+TEST(StringFind, NullAndZeroCountBoundaries) {
+    char text[] = "hello";
+    EXPECT_EQ(string_find(text, 'h'), text);
+    EXPECT_EQ(string_find(text, 'o'), text + 4);
+    EXPECT_EQ(string_find(text, 'z'), nullptr);
+    EXPECT_EQ(string_find(text, 'h', 0), nullptr);
+    EXPECT_EQ(string_find(text, 'o', 4), nullptr);
+    EXPECT_EQ(string_find(text, 'o', 5), text + 4);
+    EXPECT_EQ(string_find<char>(nullptr, 'h'), nullptr);
+    EXPECT_EQ(string_find<char>(nullptr, 'h', 3), nullptr);
+}
+
+TEST(StringConcatenate, CountExceedingSourceLength) {
+    char dest[16] = "AB";
+    char src[] = "CD";
+    EXPECT_EQ(string_concatenate(dest, src, 10), dest);
+    EXPECT_STREQ(dest, "ABCD");
+    EXPECT_EQ(string_concatenate(dest, src, 1), dest);
+    EXPECT_STREQ(dest, "ABCDC");
+}
+
+TEST(MemoryConstantTimeEqual, SizeBoundaries) {
+    const size_t counts[] = {0, 1, 2, 3, 7, 8, 15, 16, 17, 31, 32, 63, 64, 127, 128, 255, 256, 257};
+    byte_t lhs[300];
+    byte_t rhs[300];
+    for (size_t i = 0; i < 300; ++i) {
+        lhs[i] = static_cast<byte_t>((i * 17 + 3) & 0xFF);
+        rhs[i] = lhs[i];
+    }
+    for (const size_t count: counts) {
+        EXPECT_TRUE(constant_time_equal(lhs, rhs, count)) << "count=" << count;
+        if (count == 0) {
+            continue;
+        }
+        rhs[count - 1] = static_cast<byte_t>(rhs[count - 1] ^ 0x01U);
+        EXPECT_FALSE(constant_time_equal(lhs, rhs, count)) << "count=" << count;
+        rhs[count - 1] = static_cast<byte_t>(rhs[count - 1] ^ 0x01U);
+        rhs[0] = static_cast<byte_t>(rhs[0] ^ 0x80U);
+        EXPECT_FALSE(constant_time_equal(lhs, rhs, count)) << "count=" << count;
+        rhs[0] = static_cast<byte_t>(rhs[0] ^ 0x80U);
+    }
+}

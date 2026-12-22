@@ -583,7 +583,8 @@ bool http3_peer_control::feed(const uint64_t stream_id, const byte_t* data, size
             return fail(error, http3_error::excessive_load);
         }
         control_.feed(data, len);
-        if (const auto pending = control_.pending_frame_length(); pending && *pending > max_control_buffer) {
+        const auto pending = control_.pending_frame_length();
+        if (pending && *pending > max_control_buffer) {
             return fail(error, http3_error::excessive_load);
         }
         http3_frame frame;

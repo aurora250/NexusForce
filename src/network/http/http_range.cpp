@@ -9,13 +9,15 @@ namespace {
         }
         uint64_t value = 0;
         for (const char c: text) {
-            if (c < '0' || c > '9') {
+            if (!is_digit(c)) {
                 return false;
             }
-            if (value > (numeric_traits<uint64_t>::max() - 9) / 10) {
+            const auto digit = static_cast<uint64_t>(c - '0');
+            if (value > numeric_traits<uint64_t>::max() / 10 ||
+                (value == numeric_traits<uint64_t>::max() / 10 && digit > numeric_traits<uint64_t>::max() % 10)) {
                 return false;
             }
-            value = value * 10 + static_cast<uint64_t>(c - '0');
+            value = value * 10 + digit;
         }
         out = value;
         return true;

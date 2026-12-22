@@ -18,6 +18,54 @@ namespace {
         }
         ~observed_value() { --alive_; }
     };
+
+    struct reinit_arguments {
+        int* alive;
+        int value;
+    };
+
+    struct reinit_value {
+        int* alive;
+        int value;
+
+        explicit reinit_value(const reinit_arguments& args) noexcept :
+        alive(args.alive),
+        value(args.value) {
+            ++*alive;
+        }
+        ~reinit_value() { --*alive; }
+    };
+
+    struct throwing_argument {
+        int* alive;
+        int value;
+
+        throwing_argument(int* counter, int initial) noexcept :
+        alive(counter),
+        value(initial) {
+            ++*alive;
+        }
+        throwing_argument(const throwing_argument& other) :
+        alive(other.alive),
+        value(other.value) {
+            if (value < 0) {
+                throw value;
+            }
+            ++*alive;
+        }
+        ~throwing_argument() { --*alive; }
+    };
+
+    struct throwing_target {
+        int value;
+
+        explicit throwing_target(throwing_argument arg) :
+        value(arg.value) {
+            if (value > 100) {
+                throw value;
+            }
+        }
+    };
 } // namespace
 
 
@@ -102,4 +150,47 @@ TEST(CoreConstructTest, TemporaryGuardRestoresDestroyedValueAndReleases) {
         EXPECT_EQ(released_alive, 0);
     }
     EXPECT_EQ(released_alive, 0);
+}
+
+TEST(CoreConstructTest, ReinitializeDestroysOldAndConstructsNewInPlace) {
+    using alloc = standard_allocator<reinit_value>;
+    int old_alive = 0;
+    int new_alive = 0;
+    auto* old_storage = alloc::allocate();
+    auto* new_storage = alloc::allocate();
+    auto* old_value = construct(old_storage, reinit_arguments{&old_alive, 17});
+    EXPECT_EQ(old_alive, 1);
+    reinit_arguments args{&new_alive, 29};
+    reinitialize(new_storage, old_value, args);
+    EXPECT_EQ(old_alive, 0);
+    EXPECT_EQ(new_alive, 1);
+    EXPECT_EQ(new_storage->value, 29);
+    EXPECT_EQ(new_storage->alive, &new_alive);
+    destroy(new_storage);
+    EXPECT_EQ(new_alive, 0);
+    alloc::deallocate(old_storage);
+    alloc::deallocate(new_storage);
+}
+
+TEST(CoreConstructTest, PropagatesArgumentCopyAndConstructorExceptions) {
+    using alloc = standard_allocator<throwing_target>;
+    auto* storage = alloc::allocate();
+    int alive = 0;
+
+    throwing_argument good(&alive, 5);
+    throwing_target* value = construct(storage, good);
+    EXPECT_EQ(value->value, 5);
+    EXPECT_EQ(alive, 1);
+    destroy(value);
+    EXPECT_EQ(alive, 1);
+
+    throwing_argument bad_argument(&alive, -1);
+    EXPECT_THROW(construct(storage, bad_argument), int);
+    EXPECT_EQ(alive, 2);
+
+    throwing_argument bad_target(&alive, 200);
+    EXPECT_THROW(construct(storage, bad_target), int);
+    EXPECT_EQ(alive, 3);
+
+    alloc::deallocate(storage);
 }

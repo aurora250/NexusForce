@@ -167,3 +167,99 @@ TEST(HttpClientRequestTest, QueryParamsAndHeadersEdgeCases) {
     req.add_query_param("q", "replaced");
     EXPECT_TRUE(req.build_full_path().contains("q=replaced"));
 }
+
+TEST(HttpClientResponseTest, StatusCategoryBoundaries) {
+    http_client_response resp;
+    resp.status = static_cast<http_status>(199);
+    EXPECT_FALSE(resp.is_success());
+    EXPECT_FALSE(resp.is_redirect());
+    EXPECT_FALSE(resp.is_client_error());
+    EXPECT_FALSE(resp.is_server_error());
+
+    resp.status = static_cast<http_status>(200);
+    EXPECT_TRUE(resp.is_success());
+    resp.status = static_cast<http_status>(299);
+    EXPECT_TRUE(resp.is_success());
+    EXPECT_FALSE(resp.is_redirect());
+
+    resp.status = static_cast<http_status>(300);
+    EXPECT_FALSE(resp.is_success());
+    EXPECT_TRUE(resp.is_redirect());
+    resp.status = static_cast<http_status>(399);
+    EXPECT_TRUE(resp.is_redirect());
+    EXPECT_FALSE(resp.is_client_error());
+
+    resp.status = static_cast<http_status>(400);
+    EXPECT_FALSE(resp.is_redirect());
+    EXPECT_TRUE(resp.is_client_error());
+    resp.status = static_cast<http_status>(499);
+    EXPECT_TRUE(resp.is_client_error());
+    EXPECT_FALSE(resp.is_server_error());
+
+    resp.status = static_cast<http_status>(500);
+    EXPECT_FALSE(resp.is_client_error());
+    EXPECT_TRUE(resp.is_server_error());
+    resp.status = static_cast<http_status>(599);
+    EXPECT_TRUE(resp.is_server_error());
+
+    resp.status = static_cast<http_status>(600);
+    EXPECT_FALSE(resp.is_server_error());
+    EXPECT_FALSE(resp.is_success());
+    EXPECT_FALSE(resp.is_redirect());
+}
+
+TEST(HttpClientResponseTest, EmptyHeaderListStillCountsAsPresentHeader) {
+    http_client_response resp;
+    resp.headers["X-Empty"] = vector<string>{};
+    EXPECT_TRUE(resp.has_header("x-empty"));
+    EXPECT_TRUE(resp.header("X-Empty").empty());
+    EXPECT_TRUE(resp.headers_all("x-empty").empty());
+    EXPECT_FALSE(resp.has_header("X-Other"));
+    EXPECT_TRUE(resp.header("X-Other").empty());
+    EXPECT_TRUE(resp.headers_all("X-Other").empty());
+
+    resp.set_header("X-Empty", "filled");
+    ASSERT_EQ(resp.headers_all("x-empty").size(), 1u);
+    EXPECT_EQ(resp.header("X-Empty"), "filled");
+    resp.set_header("x-empty", "again");
+    ASSERT_EQ(resp.headers_all("X-Empty").size(), 1u);
+    EXPECT_EQ(resp.header("X-Empty"), "again");
+}
+
+TEST(HttpClientResponseTest, ContentTypeHelperHandlesMissingAndPresentHeader) {
+    http_client_response resp;
+    EXPECT_TRUE(resp.content_type().empty());
+    resp.set_header("content-type", "text/plain; charset=utf-8");
+    EXPECT_EQ(resp.content_type(), "text/plain; charset=utf-8");
+    resp.set_header("CONTENT-TYPE", "application/json");
+    EXPECT_EQ(resp.content_type(), "application/json");
+}
+
+TEST(HttpClientRequestTest, QueryParamEncodingAndSeparators) {
+    http_client_request req;
+    req.path = "/search";
+    req.add_query_param("a b", "c&d");
+    req.add_query_param("empty", "");
+    const string full = req.build_full_path();
+    EXPECT_TRUE(full.starts_with("/search?"));
+    EXPECT_TRUE(full.contains("a%20b=c%26d"));
+    EXPECT_TRUE(full.contains("empty="));
+
+    size_t separators = 0;
+    size_t pos = 0;
+    while ((pos = full.find('&', pos)) != string::npos) {
+        ++separators;
+        ++pos;
+    }
+    EXPECT_EQ(separators, 1u);
+}
+
+TEST(HttpClientRequestTest, HeaderReplacementKeepsSingleCaseInsensitiveEntry) {
+    http_client_request req;
+    req.set_header("X-Test", "one");
+    req.set_header("x-test", "two");
+    req.set_header("X-TEST", "three");
+    EXPECT_EQ(req.headers.size(), 1u);
+    EXPECT_EQ(req.header("x-test"), "three");
+    EXPECT_EQ(req.header("X-Test"), "three");
+}

@@ -1,4 +1,5 @@
 #include <NeForce/core/memory/weak_ptr.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -398,4 +399,96 @@ TEST(WeakPtrExtraTest, UnownedEnableSharedFromThisWeakFromThis) {
     const unowned_enable& const_object = object;
     auto const_weak = const_object.weak_from_this();
     EXPECT_TRUE(const_weak.expired());
+}
+
+TEST(WeakPtrTest, ConvertingCopyConstructFromEmpty) {
+    weak_ptr<weak_test_derived> empty;
+    weak_ptr<weak_test_base> base_wp(empty);
+    EXPECT_TRUE(base_wp.expired());
+    EXPECT_EQ(base_wp.use_count(), 0);
+}
+
+TEST(WeakPtrTest, CopyAssignFromEmpty) {
+    auto sp = make_shared<int>(1);
+    weak_ptr<int> wp(sp);
+    weak_ptr<int> empty;
+    wp = empty;
+    EXPECT_TRUE(wp.expired());
+    EXPECT_EQ(wp.use_count(), 0);
+    EXPECT_EQ(sp.use_count(), 1);
+}
+
+TEST(WeakPtrTest, ConvertingCopyAssignFromEmpty) {
+    auto sp = make_shared<weak_test_base>(2);
+    weak_ptr<weak_test_base> base_wp(sp);
+    weak_ptr<weak_test_derived> empty;
+    base_wp = empty;
+    EXPECT_TRUE(base_wp.expired());
+    EXPECT_EQ(base_wp.use_count(), 0);
+    EXPECT_EQ(sp.use_count(), 1);
+}
+
+TEST(WeakPtrTest, LockFromEmpty) {
+    weak_ptr<int> wp;
+    auto locked = wp.lock();
+    EXPECT_FALSE(locked);
+    EXPECT_EQ(locked.use_count(), 0);
+    weak_ptr<weak_test_base> base_wp;
+    auto base_locked = base_wp.lock();
+    EXPECT_FALSE(base_locked);
+    EXPECT_EQ(base_locked.use_count(), 0);
+}
+
+TEST(WeakPtrExtraTest, RawPointerWithNullOwner) {
+    weak_ptr<int> wp(static_cast<int*>(nullptr), nullptr);
+    EXPECT_TRUE(wp.expired());
+    EXPECT_EQ(wp.use_count(), 0);
+    EXPECT_FALSE(wp.lock());
+}
+
+TEST(WeakPtrExtraTest, OwnedWeakFromThis) {
+    struct owned_enable : enable_shared_from_this<owned_enable> {
+        int value = 0;
+    };
+    auto sp = make_shared<owned_enable>();
+    sp->value = 5;
+    auto weak = sp->weak_from_this();
+    EXPECT_FALSE(weak.expired());
+    EXPECT_EQ(weak.use_count(), 1);
+    weak.reset();
+    const owned_enable& const_ref = *sp;
+    auto const_weak = const_ref.weak_from_this();
+    EXPECT_FALSE(const_weak.expired());
+    auto locked = const_weak.lock();
+    EXPECT_TRUE(locked);
+    EXPECT_EQ(locked.get(), sp.get());
+    EXPECT_EQ(locked->value, 5);
+    EXPECT_EQ(sp.use_count(), 2);
+    EXPECT_EQ(const_weak.use_count(), 2);
+}
+
+TEST(WeakPtrTest, ConcurrentLockKeepsOwner) {
+    auto sp = make_shared<int>(42);
+    weak_ptr<int> wp(sp);
+    atomic<bool> failed{false};
+    auto worker = [&wp, &failed] {
+        for (int i = 0; i < 20000; ++i) {
+            auto locked = wp.lock();
+            if (!locked || *locked != 42) {
+                failed.store(true, memory_order_relaxed);
+            }
+        }
+    };
+    thread t1(worker);
+    thread t2(worker);
+    thread t3(worker);
+    thread t4(worker);
+    t1.join();
+    t2.join();
+    t3.join();
+    t4.join();
+    EXPECT_FALSE(failed.load(memory_order_relaxed));
+    EXPECT_EQ(sp.use_count(), 1);
+    EXPECT_EQ(wp.use_count(), 1);
+    EXPECT_EQ(*sp, 42);
 }

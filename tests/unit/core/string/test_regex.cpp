@@ -1,5 +1,6 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/string/regex.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -26,6 +27,34 @@ namespace {
     private:
         uint64_t state_;
     };
+
+    uint64_t parse_fuzz_number(const string& text, uint64_t fallback) {
+        if (text.empty()) {
+            return fallback;
+        }
+
+        uint64_t value = 0;
+
+        for (const char ch: text) {
+            if (ch < '0' || ch > '9') {
+                return fallback;
+            }
+
+            value = value * 10U + static_cast<uint64_t>(ch - '0');
+        }
+
+        return value == 0 ? fallback : value;
+    }
+
+    uint64_t fuzz_seed(const uint64_t default_seed) {
+        return parse_fuzz_number(environment::get("NEFORCE_REGEX_FUZZ_SEED"), default_seed);
+    }
+
+    int fuzz_iterations(const int default_iterations) {
+        const string text = environment::get("NEFORCE_REGEX_FUZZ_ITERATIONS");
+        const uint64_t value = parse_fuzz_number(text, static_cast<uint64_t>(default_iterations));
+        return value > 10000000U ? default_iterations : static_cast<int>(value);
+    }
 
     void append_sequence(string& out, fuzz_random& random, int depth);
 
@@ -139,6 +168,17 @@ namespace {
     regex_option build_options(fuzz_random& random) {
         regex_option options = regex_option::none;
 
+        switch (random.below(3)) {
+            case 1:
+                options = options | regex_option::ecmascript;
+                break;
+            case 2:
+                options = options | regex_option::posix_extended;
+                break;
+            default:
+                break;
+        }
+
         if (random.chance(25)) {
             options = options | regex_option::caseless;
         }
@@ -153,6 +193,21 @@ namespace {
         }
         if (random.chance(20)) {
             options = options | regex_option::ucp;
+        }
+        if (random.chance(10)) {
+            options = options | regex_option::extended;
+        }
+        if (random.chance(10)) {
+            options = options | regex_option::ungreedy;
+        }
+        if (random.chance(5)) {
+            options = options | regex_option::dollar_endonly;
+        }
+        if (random.chance(5)) {
+            options = options | regex_option::firstline;
+        }
+        if (random.chance(5)) {
+            options = options | regex_option::alt_circumflex;
         }
 
         return options;
@@ -258,36 +313,86 @@ namespace {
         sink.push_back(move(entry));
     }
 
-    vector<conformance_case> load_cases() {
+    vector<conformance_case> load_case_file(const char* candidate) {
         vector<conformance_case> result;
 
-        const char* const candidates[] = {
-                NEFORCE_REGEX_CONFORMANCE_FILE,
-                "tests/resource/regex_cases.txt",
-                "../../../tests/resource/regex_cases.txt",
-                "../../../../tests/resource/regex_cases.txt",
+        try {
+            file input{path(candidate)};
+
+            for (auto it = input.begin_lines(); it != file::line_iterator(); ++it) {
+                const string& raw = *it;
+                const size_t length = !raw.empty() && raw[raw.size() - 1] == '\r' ? raw.size() - 1 : raw.size();
+                const string_view line = raw.view(0, length);
+
+                if (line.empty() || line[0] == '#') {
+                    continue;
+                }
+
+                split_fields(line, result);
+            }
+        } catch (...) {
+        }
+
+        return result;
+    }
+
+    vector<conformance_case> load_cases() {
+        vector<conformance_case> result;
+        const string override_path = environment::get("NEFORCE_REGEX_CONFORMANCE_FILE");
+
+        if (!override_path.empty()) {
+            const auto entries = load_case_file(override_path.data());
+
+            for (const auto& entry: entries) {
+                result.push_back(entry);
+            }
+
+            return result;
+        }
+
+        const char* const files[] = {
+                "regex_cases.txt",
+                "regex_ecmascript_cases.txt",
+                "regex_posix_cases.txt",
+        };
+        const char* const directories[] = {
+                "tests/resource/",
+                "../../../tests/resource/",
+                "../../../../tests/resource/",
         };
 
-        for (const char* candidate: candidates) {
-            try {
-                file input{path(candidate)};
+        for (const char* filename: files) {
+            const auto entries = load_case_file(filename);
 
-                for (auto it = input.begin_lines(); it != file::line_iterator(); ++it) {
-                    const string& raw = *it;
-                    const size_t length = !raw.empty() && raw[raw.size() - 1] == '\r' ? raw.size() - 1 : raw.size();
-                    const string_view line = raw.view(0, length);
-
-                    if (line.empty() || line[0] == '#') {
-                        continue;
-                    }
-
-                    split_fields(line, result);
+            if (!entries.empty()) {
+                for (const auto& entry: entries) {
+                    result.push_back(entry);
                 }
+                continue;
+            }
 
-                if (!result.empty()) {
+            // Keep the compile-time PCRE2 corpus path supported for custom build layouts.
+            if (filename == files[0]) {
+                const auto primary = load_case_file(NEFORCE_REGEX_CONFORMANCE_FILE);
+
+                if (!primary.empty()) {
+                    for (const auto& entry: primary) {
+                        result.push_back(entry);
+                    }
+                    continue;
+                }
+            }
+
+            for (const char* directory: directories) {
+                const string candidate = string(directory) + filename;
+                const auto found = load_case_file(candidate.data());
+
+                if (!found.empty()) {
+                    for (const auto& entry: found) {
+                        result.push_back(entry);
+                    }
                     break;
                 }
-            } catch (...) {
             }
         }
 
@@ -316,6 +421,14 @@ namespace {
                 result = result | regex_option::literal;
             } else if (option == 'd') {
                 result = result | regex_option::dollar_endonly;
+            } else if (option == 'e') {
+                result = result | regex_option::ecmascript;
+            } else if (option == 'P') {
+                result = result | regex_option::posix_extended;
+            } else if (option == 'a') {
+                result = result | regex_option::allow_empty_class;
+            } else if (option == 'A') {
+                result = result | regex_option::alt_bsux;
             }
         }
 
@@ -818,6 +931,9 @@ TEST_F(RegexOptionsTest, LiteralDisablesMetaCharacters) {
 TEST_F(RegexOptionsTest, ExtendedIgnoresWhitespaceAndComments) {
     regex re("a b # trailing comment", regex_option::extended);
     EXPECT_TRUE(re.match("ab"));
+    EXPECT_TRUE(regex("(?x) a + b").match("aab"));
+    EXPECT_TRUE(regex("(?x) a + ? b").match("aab"));
+    EXPECT_TRUE(regex("a + b", regex_option::extended).match("aab"));
 }
 
 TEST_F(RegexOptionsTest, FirstlineStopsAtFirstNewline) {
@@ -831,6 +947,27 @@ TEST_F(RegexOptionsTest, DollarEndonlyRejectsTrailingNewline) {
     EXPECT_FALSE(strict.search("foo\n").matched());
     regex relaxed("foo$");
     EXPECT_TRUE(relaxed.search("foo\n").matched());
+}
+
+TEST_F(RegexOptionsTest, MultilineCaretDoesNotMatchAfterTrailingNewline) {
+    EXPECT_FALSE(regex("^$", regex_option::multiline).search("a\n").matched());
+    EXPECT_TRUE(regex("^$", regex_option::ecmascript | regex_option::multiline).search("a\n").matched());
+    const auto internal = regex("^$", regex_option::multiline).search("a\n\n");
+    ASSERT_TRUE(internal.matched());
+    EXPECT_EQ(internal.position(), 2u);
+    EXPECT_EQ(internal.length(), 0u);
+}
+
+TEST_F(RegexOptionsTest, DollarEndonlyIsIgnoredWithMultiline) {
+    const regex_option options = regex_option::multiline | regex_option::dollar_endonly;
+    const auto line_end = regex("$", options).search("a\nb");
+    ASSERT_TRUE(line_end.matched());
+    EXPECT_EQ(line_end.position(), 1u);
+    EXPECT_EQ(line_end.length(), 0u);
+    const auto line = regex("^a$", options).search("a\nb");
+    ASSERT_TRUE(line.matched());
+    EXPECT_EQ(line.position(), 0u);
+    EXPECT_EQ(line.length(), 1u);
 }
 
 TEST_F(RegexOptionsTest, AltCircumflexAnchorsToSubjectStartOnly) {
@@ -862,11 +999,62 @@ TEST_F(RegexOptionsTest, MatchUnsetBackreferenceMatchesEmpty) {
 TEST_F(RegexOptionsTest, UngreedyFlipsQuantifierDefault) {
     regex re("a+", regex_option::ungreedy);
     EXPECT_EQ(re.search("aaa").data(), "a");
+    regex explicit_lazy("a+?", regex_option::ungreedy);
+    EXPECT_EQ(explicit_lazy.search("aaa").data(), "aaa");
+    regex optional_digit("^\\d??", regex_option::ungreedy | regex_option::utf);
+    const auto result = optional_digit.search("1x");
+    ASSERT_TRUE(result.matched());
+    EXPECT_EQ(result.position(), 0u);
+    EXPECT_EQ(result.length(), 1u);
+    EXPECT_EQ(regex("a+?").search("aaa").data(), "a");
 }
 
 TEST_F(RegexOptionsTest, DuplicateNamesAllowedWithOption) {
     EXPECT_NO_THROW(regex re("(?<n>a)(?<n>b)", regex_option::dupnames));
     EXPECT_THROW(regex("(?<n>a)(?<n>b)"), regex_exception);
+}
+
+TEST_F(RegexSemanticsTest, EcmascriptEmptyRepeatUsesPcre2CaptureSemantics) {
+    regex capture("\\w(\\d?)?", regex_option::ecmascript);
+    const auto result = capture.search(" 2");
+    ASSERT_TRUE(result.matched());
+    ASSERT_EQ(result.size(), 2u);
+    EXPECT_EQ(result.position(0).first, 1u);
+    EXPECT_EQ(result.position(0).second, 1u);
+    EXPECT_EQ(result.position(1).first, 2u);
+    EXPECT_EQ(result.position(1).second, 0u);
+    regex repeated("[^0-9]?(?:\\d{0,2}?){0,2}", regex_option::ecmascript | regex_option::caseless);
+    EXPECT_EQ(repeated.search("1xx021\nc").length(), 0u);
+}
+
+TEST_F(RegexSemanticsTest, EcmascriptDollarAnchorsAtSubjectEnd) {
+    EXPECT_FALSE(regex("a$", regex_option::ecmascript).search("a\n").matched());
+    EXPECT_TRUE(regex("a$", regex_option::ecmascript).search("a").matched());
+    EXPECT_TRUE(regex("a$", regex_option::ecmascript | regex_option::multiline).search("a\n").matched());
+}
+
+TEST_F(RegexSemanticsTest, AlternationDoesNotAnchorOtherBranches) {
+    const auto digit_or_empty_line = regex("\\d+|^$").search("b1");
+    ASSERT_TRUE(digit_or_empty_line.matched());
+    EXPECT_EQ(digit_or_empty_line.position(), 1u);
+    EXPECT_EQ(digit_or_empty_line.length(), 1u);
+    const auto later_branch = regex("^a|b").search("xb");
+    ASSERT_TRUE(later_branch.matched());
+    EXPECT_EQ(later_branch.position(), 1u);
+    EXPECT_EQ(later_branch.length(), 1u);
+    EXPECT_TRUE(regex("(^a|b)c").search("xbc").matched());
+    EXPECT_FALSE(regex("^a|^b").search("xb").matched());
+}
+
+TEST_F(RegexSemanticsTest, FixedRepeatWithNullablePrefixBacktracks) {
+    regex repeated("(?:a?b+){2}");
+    EXPECT_TRUE(repeated.match("bb"));
+    EXPECT_TRUE(repeated.match("abab"));
+    EXPECT_FALSE(repeated.match("b"));
+    const auto result = regex("[^0-9]{0,2}(?:[a-c]?.+){2}").search("__a-bax0b-");
+    ASSERT_TRUE(result.matched());
+    EXPECT_EQ(result.position(), 0u);
+    EXPECT_EQ(result.length(), 10u);
 }
 
 TEST_F(RegexSemanticsTest, EndSubjectFinalAllowsTrailingNewline) {
@@ -1191,9 +1379,10 @@ TEST_F(RegexConformanceTest, MatchesRecordedBehaviour) {
 class RegexFuzzTest : public ::testing::Test {};
 
 TEST_F(RegexFuzzTest, RandomPatternsKeepResultInvariants) {
-    fuzz_random random(0xC0FFEE1234ULL);
+    fuzz_random random(fuzz_seed(0xC0FFEE1234ULL));
+    const int iterations = fuzz_iterations(4000);
 
-    for (int iteration = 0; iteration < 1500; ++iteration) {
+    for (int iteration = 0; iteration < iterations; ++iteration) {
         const string pattern = build_pattern(random);
         const regex_option options = build_options(random);
         const string subject = build_subject(random);
@@ -1224,6 +1413,76 @@ TEST_F(RegexFuzzTest, RandomPatternsKeepResultInvariants) {
         } catch (const regex_exception&) {
         }
     }
+}
+
+TEST(RegexFastPathTest, LiteralOperations) {
+    regex re("needle");
+    EXPECT_TRUE(re.match("needle"));
+    EXPECT_FALSE(re.match("needl"));
+    const auto found = re.search("xxneedleyy");
+    ASSERT_TRUE(found.matched());
+    EXPECT_EQ(found.position(), 2u);
+    EXPECT_EQ(found.data(), "needle");
+    EXPECT_FALSE(re.search("haystack").matched());
+    const auto matches = re.find_all("needle__needle");
+    ASSERT_EQ(matches.size(), 2u);
+    EXPECT_EQ(re.replace_all("a needle b needle", "x"), "a x b x");
+    const auto parts = re.split("a needle b needle c");
+    ASSERT_EQ(parts.size(), 3u);
+    EXPECT_EQ(parts[0], "a ");
+    EXPECT_EQ(parts[1], " b ");
+    EXPECT_EQ(parts[2], " c");
+    const auto limited = re.split("a needle b needle c", 1);
+    ASSERT_EQ(limited.size(), 2u);
+    EXPECT_EQ(limited[0], "a ");
+    EXPECT_EQ(limited[1], " b needle c");
+    EXPECT_EQ(re.replace_all("no match here", "x"), "no match here");
+    EXPECT_FALSE(regex("needle", regex_option::firstline).search("a\nneedle").matched());
+    EXPECT_FALSE(regex("\\w+", regex_option::firstline).search("--\nword").matched());
+}
+
+TEST(RegexFastPathTest, SimpleRunOperations) {
+    regex words("\\w+");
+    EXPECT_TRUE(words.match("abc_123"));
+    EXPECT_FALSE(words.match("abc-123"));
+    const auto found = words.search("  abc  def");
+    ASSERT_TRUE(found.matched());
+    EXPECT_EQ(found.position(), 2u);
+    EXPECT_EQ(found.length(), 3u);
+    EXPECT_EQ(words.find_all("a bb ccc").size(), 3u);
+    EXPECT_EQ(words.replace_all("ab  cd", "x"), "x  x");
+    regex at_least_two("\\w{2,}");
+    EXPECT_TRUE(at_least_two.match("ab"));
+    EXPECT_FALSE(at_least_two.match("a"));
+    EXPECT_FALSE(at_least_two.search("a ").matched());
+    EXPECT_EQ(at_least_two.find_all("a b ccc").size(), 1u);
+    regex non_word("\\W+");
+    const auto no_splits = non_word.split("aa-bb", 0);
+    ASSERT_EQ(no_splits.size(), 1u);
+    EXPECT_EQ(no_splits[0], "aa-bb");
+    const auto one_split = non_word.split("aa-bb", 1);
+    ASSERT_EQ(one_split.size(), 2u);
+    EXPECT_EQ(one_split[0], "aa");
+    EXPECT_EQ(one_split[1], "bb");
+    regex lazy("\\w+?");
+    EXPECT_EQ(lazy.find_all("ab cd").size(), 4u);
+    EXPECT_EQ(words.replace_all("--", "x"), "--");
+}
+
+TEST(RegexFastPathTest, FixedMatchAndLazyAnalysis) {
+    regex phone("\\d{3}-\\d{4}-\\d{4}");
+    EXPECT_TRUE(phone.match("010-1234-5678"));
+    EXPECT_FALSE(phone.match("010-1234-567"));
+    EXPECT_FALSE(phone.match("010-1234-567x"));
+    regex caseless("[ab]c", regex_option::caseless);
+    EXPECT_TRUE(caseless.match("Ac"));
+    EXPECT_FALSE(caseless.match("dc"));
+    regex nested("(a+)+ab");
+    EXPECT_TRUE(nested.analysis().has_nested_quantifier);
+    EXPECT_FALSE(nested.match("aaaa"));
+    regex flat("abc|def");
+    EXPECT_FALSE(flat.analysis().has_nested_quantifier);
+    EXPECT_TRUE(flat.search("xdef").matched());
 }
 
 class RegexCopyTest : public ::testing::Test {};
@@ -3784,4 +4043,310 @@ TEST_F(RegexBackreferenceTest, SignedRelativeReferences) {
     EXPECT_EQ(accepted.length(), 0u);
     EXPECT_EQ(accepted[2], "12");
     EXPECT_EQ(accepted[3], "2");
+}
+
+TEST_F(RegexUnicodeTest, MongolianAliasAndCaselessPropertyLongNames) {
+    EXPECT_TRUE(regex("\\p{Mong}", unicode_mode).match("\xE1\xA0\x80"));
+    EXPECT_TRUE(regex("(?i:\\p{UppercaseLetter})", unicode_mode).match("a"));
+    EXPECT_TRUE(regex("(?i:\\p{LowercaseLetter})", unicode_mode).match("A"));
+    EXPECT_TRUE(regex("(?i:\\p{TitlecaseLetter})", unicode_mode).match("A"));
+    EXPECT_TRUE(regex("(?i:\\p{Uppercase_Letter})", unicode_mode).match("a"));
+}
+
+TEST_F(RegexUnicodeTest, UnicodeWordBoundaryWithMarksAndJoinControls) {
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE2\x80\x8C").matched());
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE2\x80\x8D").matched());
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE2\x83\x9D").matched());
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE0\xA4\xBE").matched());
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE0\xA4\x95").matched());
+}
+
+TEST_F(RegexUnicodeTest, GraphemeClusterPrependRanges) {
+    regex cluster("^\\X$", utf_mode);
+    const char* values[] = {
+            "\xD8\x80",         "\xD8\x85",         "\xDB\x9D",         "\xDC\x8F",
+            "\xE0\xA3\xA2",     "\xE0\xB5\x8E",     "\xF0\x91\x82\xBD", "\xF0\x91\x83\x8D",
+            "\xF0\x91\x87\x82", "\xF0\x91\x87\x83", "\xF0\x91\xA4\xBF", "\xF0\x91\xA5\x81",
+            "\xF0\x91\xA8\xBA", "\xF0\x91\xAA\x84", "\xF0\x91\xAA\x89", "\xF0\x91\xB5\x86",
+    };
+    for (const char* value: values) {
+        EXPECT_TRUE(cluster.match(value));
+        string combined(value);
+        combined += "a";
+        EXPECT_TRUE(cluster.match(combined));
+    }
+}
+
+TEST_F(RegexBackreferenceTest, InvalidRelativeReferences) {
+    EXPECT_THROW(regex("\\g-"), regex_exception);
+    EXPECT_THROW(regex("\\g+"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g-0"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g-2"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g-100001"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g{-}"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g{+}"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g<-x>"), regex_exception);
+    EXPECT_THROW(regex("(a)\\g<+>"), regex_exception);
+}
+
+TEST_F(RegexRecursionTest, SignedRelativeSubroutineCall) { EXPECT_TRUE(regex("(a)\\g<-1>").match("aa")); }
+
+TEST_F(RegexQuantifierTest, BoundedGreedyCharacterBacktracking) {
+    EXPECT_TRUE(regex("a{2,4}").match("aaaa"));
+    EXPECT_FALSE(regex("a{2,4}").match("a"));
+    EXPECT_TRUE(regex("^a{2,4}a$").match("aaaa"));
+    EXPECT_TRUE(regex("^[ab]{1,3}c$").match("abbc"));
+    EXPECT_TRUE(regex("(?i)a{0,2}").match("AA"));
+    EXPECT_TRUE(regex(".{1,3}", regex_option::dotall).match("a\nb"));
+}
+
+TEST_F(RegexApiTest, ResultGroupIndexBoundary) {
+    regex re("(a)");
+    auto result = re.search("a");
+    ASSERT_TRUE(result.matched());
+    EXPECT_EQ(result.size(), 2u);
+    EXPECT_TRUE(result[2].empty());
+    EXPECT_EQ(result.position(2).first, string::npos);
+}
+
+TEST_F(RegexReplaceTest, FormatDollarAndBracedGroups) {
+    regex re("(a)");
+    auto result = re.search("a");
+    EXPECT_EQ(result.format("$0"), "a");
+    EXPECT_EQ(result.format("${0}"), "a");
+    EXPECT_EQ(result.format("$1"), "a");
+    EXPECT_EQ(result.format("$"), "$");
+}
+
+TEST_F(RegexSplitTest, SplitLimitAndTrailingEmptyMatch) {
+    auto limited = regex(",").split("a,b,c", 1);
+    ASSERT_EQ(limited.size(), 2u);
+    EXPECT_EQ(limited[0], "a");
+    EXPECT_EQ(limited[1], "b,c");
+    auto trailing = regex("a?").split("a");
+    ASSERT_EQ(trailing.size(), 3u);
+    EXPECT_TRUE(trailing[0].empty());
+    EXPECT_TRUE(trailing[1].empty());
+    EXPECT_TRUE(trailing[2].empty());
+    auto zero_limit = regex(",").split("a,b,c", 0);
+    ASSERT_EQ(zero_limit.size(), 1u);
+    EXPECT_EQ(zero_limit[0], "a,b,c");
+}
+
+TEST_F(RegexUnicodeTest, Utf8BoundaryCodePoints) {
+    EXPECT_TRUE(regex("\xC2\x80", utf_mode).match("\xC2\x80"));
+    EXPECT_TRUE(regex("\xDF\xBF", utf_mode).match("\xDF\xBF"));
+    EXPECT_TRUE(regex("\xE0\xA0\x80", utf_mode).match("\xE0\xA0\x80"));
+    EXPECT_TRUE(regex("\xEF\xBF\xBF", utf_mode).match("\xEF\xBF\xBF"));
+    EXPECT_TRUE(regex("\xF0\x90\x80\x80", utf_mode).match("\xF0\x90\x80\x80"));
+    EXPECT_TRUE(regex("\xF4\x8F\xBF\xBF", utf_mode).match("\xF4\x8F\xBF\xBF"));
+    EXPECT_FALSE(regex(".", utf_mode).search(string("\xED\xBF\xBF", 3)).matched());
+    EXPECT_FALSE(regex(".", utf_mode).search(string("\xF4\x90\x80\x80", 4)).matched());
+}
+
+TEST_F(RegexUnicodeTest, CaselessLiteralBoundaries) {
+    EXPECT_TRUE(regex("(?i)z").match("Z"));
+    EXPECT_TRUE(regex("(?i)a").match("A"));
+    EXPECT_TRUE(regex("(?i)A").match("a"));
+    EXPECT_TRUE(regex("(?i)Z").match("z"));
+    EXPECT_TRUE(regex("(?i)z", unicode_mode).match("Z"));
+    EXPECT_TRUE(regex("(?i)a", unicode_mode).match("A"));
+    EXPECT_TRUE(regex("(?i)A", unicode_mode).match("a"));
+    EXPECT_TRUE(regex("(?i)Z", unicode_mode).match("z"));
+}
+
+TEST_F(RegexUnicodeTest, UnicodeCategoryRangeBoundaries) {
+    EXPECT_TRUE(regex("\\p{Pc}", unicode_mode).match("_"));
+    EXPECT_TRUE(regex("\\p{Pc}", unicode_mode).match("\xE2\x80\xBF"));
+    EXPECT_TRUE(regex("\\d").match("0"));
+    EXPECT_TRUE(regex("\\d").match("9"));
+    EXPECT_FALSE(regex("\\d").match(":"));
+    EXPECT_TRUE(regex("\\w").match("a"));
+    EXPECT_TRUE(regex("\\w").match("z"));
+    EXPECT_TRUE(regex("\\w").match("A"));
+    EXPECT_TRUE(regex("\\w").match("Z"));
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xCE\x91").matched());
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE2\x80\xBF").matched());
+}
+
+TEST_F(RegexUnicodeTest, GraphemeClusterBoundaries) {
+    regex cluster("^\\X$", utf_mode);
+    EXPECT_TRUE(cluster.match("\xE2\x83\x9D"));
+    EXPECT_TRUE(cluster.match("a\xE2\x83\x9D"));
+    EXPECT_TRUE(cluster.match("\xF0\x9F\x87\xA6\xF0\x9F\x87\xA6"));
+    EXPECT_TRUE(cluster.match("\xF0\x9F\x87\xBF\xF0\x9F\x87\xBF"));
+    EXPECT_TRUE(cluster.match("\xE1\x85\x9F\xE1\x85\xA0"));
+    EXPECT_TRUE(cluster.match("\xE1\x85\x9F\xE1\x86\xA7"));
+}
+
+TEST_F(RegexAnchorTest, FirstLineStartBoundary) {
+    EXPECT_TRUE(regex("\\n", regex_option::firstline).search("\n").matched());
+}
+
+TEST(RegexBoundaryTest, ParserHexAndQuantifierBoundaries) {
+    EXPECT_TRUE(regex("\\x{10FFFF}", utf_mode).match("\xF4\x8F\xBF\xBF"));
+    EXPECT_THROW(regex("\\x{110000}"), regex_exception);
+    EXPECT_TRUE(regex("\\x{0f}").match(string("\x0F", 1)));
+    EXPECT_TRUE(regex("\\x{0F}").match(string("\x0F", 1)));
+    EXPECT_THROW(regex("\\x{1234567}"), regex_exception);
+    EXPECT_TRUE(regex("\\o{4177777}", utf_mode).match("\xF4\x8F\xBF\xBF"));
+    EXPECT_THROW(regex("\\o{4200000}"), regex_exception);
+    EXPECT_THROW(regex("\\9"), regex_exception);
+    EXPECT_THROW(regex("(a)\\9"), regex_exception);
+    EXPECT_TRUE(regex("[\\0]").match(string("\0", 1)));
+    EXPECT_TRUE(regex("[a-a]").match("a"));
+    EXPECT_TRUE(regex("[[.a.]-[.a.]]").match("a"));
+    EXPECT_TRUE(regex("[^\\x{10FFFE}]", utf_mode).match("\xF4\x8F\xBF\xBF"));
+    EXPECT_TRUE(regex("a{65535}").valid());
+    EXPECT_TRUE(regex("a{,65535}").valid());
+    EXPECT_TRUE(regex("a{0,65535}").valid());
+    EXPECT_THROW(regex("a{65536}"), regex_exception);
+    EXPECT_THROW(regex("a{0,65536}"), regex_exception);
+    EXPECT_THROW(regex("a{,65536}"), regex_exception);
+}
+
+TEST(RegexBoundaryTest, ParserNameAndConditionalBoundaries) {
+    EXPECT_TRUE(regex("(?<A>x)").valid());
+    EXPECT_TRUE(regex("(?<a>x)").valid());
+    EXPECT_TRUE(regex("(?<0>x)").valid());
+    EXPECT_TRUE(regex("(?<Z>x)").valid());
+    EXPECT_TRUE(regex("(?<z>x)").valid());
+    EXPECT_TRUE(regex("(?(0)a|b)").match("a"));
+    EXPECT_FALSE(regex("(?(0)a|b)").match("b"));
+    EXPECT_TRUE(regex("^a{0,2}$").match("aa"));
+    EXPECT_FALSE(regex("^a{0,2}$").match("aaa"));
+}
+
+TEST(RegexBoundaryTest, ParserErrorMessagesAtBoundaries) {
+    auto expect_message = [](const char* pattern, const char* expected, regex_option options = regex_option::none) {
+        try {
+            regex re(pattern, options);
+            ADD_FAILURE() << "expected failure for pattern: " << pattern;
+        } catch (const regex_exception& error) {
+            const string message = error.what();
+            EXPECT_NE(message.find(expected), string::npos) << message.data() << " pattern=" << pattern;
+        }
+    };
+    expect_message("\\x{0000007}", "invalid hexadecimal escape sequence");
+    expect_message("(a)\\g-100000", "reference to a non-existent subpattern");
+    expect_message("(a)\\100000", "reference to a non-existent subpattern");
+    expect_message("\\9", "reference to a non-existent subpattern");
+    expect_message("(a)\\9", "reference to a non-existent subpattern");
+    expect_message("[a-\\0]", "range out of order in character class");
+    expect_message("(?<A>x)(?<A>y)", "two named subpatterns have the same name");
+}
+
+TEST(RegexBoundaryTest, ParserHexDigitAndPosixEscapeBoundaries) {
+    EXPECT_TRUE(regex("\\x{09}").match(string("\x09", 1)));
+    EXPECT_TRUE(regex("(?<A>x)").valid());
+    EXPECT_TRUE(regex("(?<a>x)").valid());
+    EXPECT_TRUE(regex("(?<0>x)").valid());
+    EXPECT_TRUE(regex("(?<Z>x)").valid());
+    EXPECT_TRUE(regex("(?<z>x)").valid());
+    EXPECT_TRUE(regex("\\A", regex_option::posix_extended).match("A"));
+    EXPECT_TRUE(regex("\\a", regex_option::posix_extended).match("a"));
+    EXPECT_TRUE(regex("\\0", regex_option::posix_extended).match("0"));
+    EXPECT_TRUE(regex("[[.a-a.]]").match("a"));
+}
+
+TEST(RegexBoundaryTest, PrefilterAcceptInsideRepeat) {
+    EXPECT_TRUE(regex("(?=(a(*ACCEPT)){1}x)").search("a").matched());
+}
+
+TEST(RegexBoundaryTest, AcceptInsideLookaroundInSubroutine) {
+    EXPECT_TRUE(regex("(?(DEFINE)(?<r>(?=(a|(*ACCEPT)))b))(?&r)").match("b"));
+}
+
+TEST_F(RegexUnicodeTest, Utf8RequiredPrefilterBoundaries) {
+    EXPECT_TRUE(regex("\xC2\x80", utf_mode).search("\xC2\x80").matched());
+    EXPECT_TRUE(regex("\xDF\xBF", utf_mode).search("\xDF\xBF").matched());
+    EXPECT_TRUE(regex("\xE0\xA0\x80", utf_mode).search("\xE0\xA0\x80").matched());
+    EXPECT_TRUE(regex("\xF0\x90\x80\x80", utf_mode).search("\xF0\x90\x80\x80").matched());
+    EXPECT_TRUE(regex("[\\x{80}-\\x{81}]", utf_mode).search("\xC2\x81").matched());
+    EXPECT_TRUE(regex("[a\\x{80}]", utf_mode).search("\xC2\x80").matched());
+    EXPECT_TRUE(regex("[\\x{7F}-\\x{80}]", utf_mode).match("\xC2\x80"));
+    EXPECT_TRUE(regex("[\\x{7F}-\\x{80}]", utf_mode).match("\x7F"));
+    EXPECT_TRUE(regex("[a-z]").match("z"));
+    EXPECT_TRUE(regex("[A-Z]").match("Z"));
+    EXPECT_TRUE(regex(".", utf_mode).search("\x7F").matched());
+    EXPECT_TRUE(regex(".", utf_mode).search("\xF4\x8F\xBF\xBF").matched());
+}
+
+TEST_F(RegexUnicodeTest, WordBoundaryCharacterBoundaries) {
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE2\x81\x80").matched());
+    EXPECT_TRUE(regex("\\b").search("0").matched());
+    EXPECT_TRUE(regex("\\b").search("9").matched());
+    EXPECT_TRUE(regex("\\b").search("a").matched());
+    EXPECT_TRUE(regex("\\b").search("z").matched());
+    EXPECT_TRUE(regex("\\b").search("A").matched());
+    EXPECT_TRUE(regex("\\b").search("Z").matched());
+    EXPECT_TRUE(regex("\\b", unicode_mode).search("\xE2\x80\xBF").matched());
+}
+
+TEST(RegexBoundaryTest, ParserBracketElementNulBoundaries) {
+    EXPECT_TRUE(regex("[[.\\0.]]").valid());
+    EXPECT_TRUE(regex("[[.\\0-a.]]").match("a"));
+    try {
+        regex re("[[.a-\\0.]]");
+        ADD_FAILURE();
+    } catch (const regex_exception& error) {
+        EXPECT_NE(string(error.what()).find("range out of order in character class"), string::npos);
+    }
+}
+
+TEST_F(RegexGroupTest, ConditionalGroupZeroInLookbehindAndAccept) {
+    EXPECT_TRUE(regex("(?<=(?(0)a|b))c").match("ac"));
+    EXPECT_TRUE(regex("(?(0)(*ACCEPT))x").search("").matched());
+}
+
+TEST_F(RegexUnicodeTest, InvalidUtf8WordBoundary) {
+    EXPECT_FALSE(regex("\\b", utf_mode).search(string("\x80", 1)).matched());
+    EXPECT_TRUE(regex("\\B", utf_mode).search(string("\x80", 1)).matched());
+}
+
+TEST_F(RegexClassTest, CaselessAsciiClassBoundaries) {
+    EXPECT_TRUE(regex("(?i)[a-z]").match("Z"));
+    EXPECT_TRUE(regex("(?i)[A-Z]").match("z"));
+    EXPECT_TRUE(regex("[b-da-c]").match("d"));
+    EXPECT_TRUE(regex("[a-ca-b]").match("b"));
+}
+
+TEST_F(RegexLookaroundTest, LookbehindMeasureBoundaries) {
+    EXPECT_TRUE(regex("(?<=a{0})b").search("b").matched());
+    EXPECT_TRUE(regex("(?<=(a{0}){2})b").search("b").matched());
+    EXPECT_TRUE(regex("(?<=(aa|))b").search("aab").matched());
+    EXPECT_TRUE(regex("(x)?aa(?<=(?(1)aa|))b").match("xaab"));
+}
+
+TEST_F(RegexRecursionTest, RecursionDepthBoundary) {
+    regex re("a(?R)?");
+    EXPECT_TRUE(re.match(string(1000, 'a')));
+    EXPECT_THROW((void) re.match(string(1001, 'a')), regex_exception);
+}
+
+TEST_F(RegexReplaceTest, FormatViewBoundaryDoesNotReadPastLength) {
+    regex re("(a)");
+    auto result = re.search("a");
+    const char backing[] = {'$', '&'};
+    string_view fmt(backing, 1);
+    EXPECT_EQ(result.format(fmt), "$");
+}
+
+TEST_F(RegexLookaroundTest, LookbehindMeasureCaptures) {
+    auto alt = regex("(?<=(aa|))b").search("aab");
+    ASSERT_TRUE(alt.matched());
+    EXPECT_EQ(alt[1], "aa");
+    auto cond = regex("(x)?aa(?<=(?(1)(aa)|))b").search("xaab");
+    ASSERT_TRUE(cond.matched());
+    EXPECT_EQ(cond[2], "aa");
+}
+
+TEST_F(RegexRecursionTest, RecursiveDepthWrapperBoundary) {
+    regex re("(?(DEFINE)(?<r>a(?&r)?))(?&r)");
+    EXPECT_TRUE(re.match(string(999, 'a')));
+    EXPECT_THROW((void) re.match(string(1000, 'a')), regex_exception);
+}
+
+TEST(RegexBoundaryTest, AcceptInsideLookaroundCallWithAnchor) {
+    EXPECT_TRUE(regex("(?(DEFINE)(?<r>(?=(a|(*ACCEPT)))b))(?&r)$").match("b"));
 }

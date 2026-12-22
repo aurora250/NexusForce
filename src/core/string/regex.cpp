@@ -1,4 +1,5 @@
 #include <NeForce/core/string/regex.hpp>
+#include <NeForce/core/memory/memory.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/core/utility/scope.hpp>
 #include "regex/engine_bridge.hpp"
@@ -6,7 +7,135 @@ NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
     constexpr size_t maximum_initial_reserve = 1U << 18;
-}
+    bool literal_find(const regex_program* const program, const char* const subject, const size_t length,
+                      const size_t start, size_t& position) {
+        if (start >= length || program->literal_bytes.empty()) {
+            return false;
+        }
+
+        const void* const found = memory_find_pattern(subject + start, length - start, program->literal_bytes.data(),
+                                                      program->literal_bytes.size());
+
+        if (found == nullptr) {
+            return false;
+        }
+
+        position = static_cast<size_t>(static_cast<const char*>(found) - subject);
+        return true;
+    }
+
+    bool simple_run_find(const regex_program* const program, const char* const subject, const size_t length,
+                         const size_t start, size_t& first, size_t& last) {
+        const char_class& cls = program->classes[static_cast<size_t>(program->simple_run_class)];
+        size_t position = start;
+
+        for (;;) {
+            while (position < length && !cls.contains(static_cast<uint8_t>(subject[position]))) {
+                ++position;
+            }
+
+            if (position >= length) {
+                return false;
+            }
+
+            const size_t run_start = position;
+            ++position;
+
+            while (position < length && cls.contains(static_cast<uint8_t>(subject[position]))) {
+                ++position;
+            }
+
+            if (position - run_start >= static_cast<size_t>(program->simple_run_minimum)) {
+                first = run_start;
+                last = position;
+                return true;
+            }
+
+            if (position >= length) {
+                return false;
+            }
+        }
+    }
+
+    bool simple_run_full_match(const regex_program* const program, const char* const subject, const size_t length) {
+        if (length < static_cast<size_t>(program->simple_run_minimum)) {
+            return false;
+        }
+
+        const char_class& cls = program->classes[static_cast<size_t>(program->simple_run_class)];
+
+        for (size_t index = 0; index < length; ++index) {
+            if (!cls.contains(static_cast<uint8_t>(subject[index]))) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    bool fixed_match_test(const regex_program* const program, const char* const subject, const size_t length) {
+        if (length != static_cast<size_t>(program->fixed_width)) {
+            return false;
+        }
+
+        for (size_t index = 0; index < length; ++index) {
+            const fixed_match_element& element = program->fixed_match[index];
+
+            if (element.is_class) {
+                if (!program->classes[static_cast<size_t>(element.class_index)].contains(
+                            static_cast<uint8_t>(subject[index]))) {
+                    return false;
+                }
+            } else if (static_cast<uint8_t>(subject[index]) != element.literal) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    string replace_all_literal(const regex_program* const program, const string& str, const string_view fmt) {
+        string result;
+        result.reserve(str.length());
+        const auto* const subject = str.data();
+        const size_t length = str.length();
+        const size_t literal_length = program->literal_bytes.size();
+        size_t last_pos = 0;
+        size_t start = 0;
+        size_t position = 0;
+
+        while (start < length && literal_find(program, subject, length, start, position)) {
+            result.append(str, last_pos, position - last_pos);
+            result.append(fmt);
+            last_pos = position + literal_length;
+            start = last_pos;
+        }
+
+        result.append(str, last_pos);
+        return result;
+    }
+
+    string replace_all_simple_run(const regex_program* const program, const string& str, const string_view fmt) {
+        string result;
+        result.reserve(str.length());
+        const auto* const subject = str.data();
+        const size_t length = str.length();
+        size_t last_pos = 0;
+        size_t start = 0;
+        size_t first = 0;
+        size_t last = 0;
+
+        while (start < length && simple_run_find(program, subject, length, start, first, last)) {
+            result.append(str, last_pos, first - last_pos);
+            result.append(fmt);
+            last_pos = last;
+            start = last;
+        }
+
+        result.append(str, last_pos);
+        return result;
+    }
+} // namespace
 
 
 match_result::match_result(const string& subject, const size_t pos, const size_t len, vector<string> groups,
@@ -177,14 +306,16 @@ void regex::compile(const string& pattern, const regex_option options) {
     regex_analysis_of(static_cast<const regex_program*>(code_), &analysis_.has_nested_quantifier,
                       &analysis_.may_backtrack_exponentially);
 
-    pattern_ = pattern;
+    pattern_ = &static_cast<const regex_program*>(code_)->pattern;
     options_ = options;
 }
 
 match_result regex::do_match(const void* subject, const size_t length, const size_t start_offset,
                              const uint32_t options, const string& subject_str) const {
-    if (!regex_required_present(static_cast<const regex_program*>(code_), static_cast<const char*>(subject), length,
-                                start_offset)) {
+    auto* const program = const_cast<regex_program*>(static_cast<const regex_program*>(code_));
+    regex_ensure_analysis(program);
+
+    if (!regex_required_present(program, static_cast<const char*>(subject), length, start_offset)) {
         return {};
     }
 
@@ -199,6 +330,7 @@ match_result regex::do_match(const void* subject, const size_t length, const siz
 
 match_result regex::do_match_owned(const shared_ptr<string>& owner, const size_t length, const size_t start_offset,
                                    const uint32_t options) const {
+    regex_ensure_analysis(const_cast<regex_program*>(static_cast<const regex_program*>(code_)));
     match_result result = do_match_borrowed(owner->data(), length, start_offset, options, owner->view());
 
     if (result.matched()) {
@@ -268,10 +400,11 @@ regex::regex(const string& pattern, const regex_option options) { compile(patter
 
 regex::regex(regex&& other) noexcept :
 code_(other.code_),
-pattern_(move(other.pattern_)),
+pattern_(other.pattern_),
 options_(other.options_),
 capture_count_(other.capture_count_) {
     other.code_ = nullptr;
+    other.pattern_ = nullptr;
     other.options_ = regex_option::none;
     other.capture_count_ = 0;
 }
@@ -284,11 +417,12 @@ regex& regex::operator=(regex&& other) noexcept {
     reset();
 
     code_ = other.code_;
-    pattern_ = move(other.pattern_);
+    pattern_ = other.pattern_;
     options_ = other.options_;
     capture_count_ = other.capture_count_;
 
     other.code_ = nullptr;
+    other.pattern_ = nullptr;
     other.options_ = regex_option::none;
     other.capture_count_ = 0;
 
@@ -296,15 +430,15 @@ regex& regex::operator=(regex&& other) noexcept {
 }
 
 regex::regex(const regex& other) {
-    if (!other.pattern_.empty()) {
-        compile(other.pattern_, other.options_);
+    if (other.pattern_ != nullptr) {
+        compile(other.pattern(), other.options_);
     }
 }
 
 regex& regex::operator=(const regex& other) {
     if (this != &other) {
-        if (!other.pattern_.empty()) {
-            compile(other.pattern_, other.options_);
+        if (other.pattern_ != nullptr) {
+            compile(other.pattern(), other.options_);
         } else {
             reset();
         }
@@ -319,7 +453,28 @@ match_result regex::do_match(const string& str) const {
 }
 
 bool regex::match(const string& str) const {
-    if (!regex_required_present(static_cast<const regex_program*>(code_), str.data(), str.length(), 0)) {
+    const auto* const program = static_cast<const regex_program*>(code_);
+
+    if (program == nullptr) {
+        NEFORCE_THROW_EXCEPTION(regex_exception("Uninitialized regex object"));
+    }
+
+    if (program->fixed_match_valid) {
+        return fixed_match_test(program, str.data(), str.length());
+    }
+
+    if (program->literal_valid) {
+        return str.length() == program->literal_bytes.size() &&
+               memory_compare(str.data(), program->literal_bytes.data(), str.length()) == 0;
+    }
+
+    if (program->simple_run_valid) {
+        return simple_run_full_match(program, str.data(), str.length());
+    }
+
+    regex_ensure_analysis(const_cast<regex_program*>(program));
+
+    if (!regex_required_present(program, str.data(), str.length(), 0)) {
         return false;
     }
 
@@ -327,6 +482,36 @@ bool regex::match(const string& str) const {
 }
 
 match_result regex::search(const string& str, const size_t pos) const {
+    const auto* const program = static_cast<const regex_program*>(code_);
+
+    if (program == nullptr) {
+        NEFORCE_THROW_EXCEPTION(regex_exception("Uninitialized regex object"));
+    }
+
+    size_t position = 0;
+
+    if (program->literal_valid) {
+        if (!literal_find(program, str.data(), str.length(), pos, position)) {
+            return {};
+        }
+
+        match_result result{str.view(), position, program->literal_bytes.size()};
+        result.attach_owner(str);
+        return result;
+    }
+
+    if (program->simple_run_valid) {
+        size_t last = 0;
+
+        if (!simple_run_find(program, str.data(), str.length(), pos, position, last)) {
+            return {};
+        }
+
+        match_result result{str.view(), position, last - position};
+        result.attach_owner(str);
+        return result;
+    }
+
     return do_match(str.data(), str.length(), pos, 0, str);
 }
 
@@ -341,6 +526,37 @@ vector<match_result> regex::find_all(const string& str) const {
     }
 
     const size_t length = str.length();
+
+    if (program->literal_valid || program->simple_run_valid) {
+        const auto owner = make_shared<string>(str);
+        const string_view subject = owner->view();
+        const size_t initial_reserve =
+                length / 4 + 16 < maximum_initial_reserve ? length / 4 + 16 : maximum_initial_reserve;
+        results.reserve(initial_reserve);
+        size_t start = 0;
+        size_t first = 0;
+        size_t last = 0;
+
+        if (program->literal_valid) {
+            const size_t literal_length = program->literal_bytes.size();
+
+            while (start < length && literal_find(program, owner->data(), length, start, first)) {
+                results.emplace_back(subject, first, literal_length);
+                results.back().owner_ = owner;
+                start = first + literal_length;
+            }
+        } else {
+            while (start < length && simple_run_find(program, owner->data(), length, start, first, last)) {
+                results.emplace_back(subject, first, last - first);
+                results.back().owner_ = owner;
+                start = last;
+            }
+        }
+
+        return results;
+    }
+
+    regex_ensure_analysis(const_cast<regex_program*>(program));
 
     if (!regex_required_present(program, str.data(), length, 0)) {
         return results;
@@ -446,12 +662,14 @@ string regex::replace_all(const string& str, const string_view fmt) const {
     string result;
     const auto* const subject = str.data();
     const size_t length = str.length();
+    const auto* const program = static_cast<const regex_program*>(code_);
+
+    if (program == nullptr) {
+        NEFORCE_THROW_EXCEPTION(regex_exception("Uninitialized regex object"));
+    }
+
     size_t last_pos = 0;
     size_t start_offset = 0;
-
-    if (!regex_required_present(static_cast<const regex_program*>(code_), subject, length, 0)) {
-        return str;
-    }
 
     // A replacement without any "$" escape is copied verbatim, which avoids building one string per match.
     bool literal_format = true;
@@ -461,6 +679,22 @@ string regex::replace_all(const string& str, const string_view fmt) const {
             literal_format = false;
             break;
         }
+    }
+
+    if (literal_format) {
+        if (program->literal_valid) {
+            return replace_all_literal(program, str, fmt);
+        }
+
+        if (program->simple_run_valid) {
+            return replace_all_simple_run(program, str, fmt);
+        }
+    }
+
+    regex_ensure_analysis(const_cast<regex_program*>(program));
+
+    if (!regex_required_present(program, subject, length, 0)) {
+        return str;
     }
 
     while (start_offset <= length) {
@@ -490,10 +724,12 @@ string regex::replace_all_callback(const string& str, function<string(const matc
     string result;
     const auto* const subject = str.data();
     const size_t length = str.length();
+    auto* const program = const_cast<regex_program*>(static_cast<const regex_program*>(code_));
+    regex_ensure_analysis(program);
     size_t last_pos = 0;
     size_t start_offset = 0;
 
-    if (!regex_required_present(static_cast<const regex_program*>(code_), subject, length, 0)) {
+    if (!regex_required_present(program, subject, length, 0)) {
         return str;
     }
 
@@ -519,11 +755,34 @@ vector<string> regex::split(const string& str, const int max_splits) const {
     vector<string> parts;
     const auto* const subject = str.data();
     const size_t length = str.length();
+    const auto* const program = static_cast<const regex_program*>(code_);
+
+    if (program == nullptr) {
+        NEFORCE_THROW_EXCEPTION(regex_exception("Uninitialized regex object"));
+    }
+
     size_t last_pos = 0;
     size_t start_offset = 0;
     int splits = 0;
 
-    if (!regex_required_present(static_cast<const regex_program*>(code_), subject, length, 0)) {
+    if (program->literal_valid) {
+        size_t position = 0;
+
+        while ((max_splits < 0 || splits < max_splits) &&
+               literal_find(program, subject, length, start_offset, position)) {
+            parts.push_back(str.substr(last_pos, position - last_pos));
+            last_pos = position + program->literal_bytes.size();
+            start_offset = last_pos;
+            ++splits;
+        }
+
+        parts.push_back(str.tail(last_pos));
+        return parts;
+    }
+
+    regex_ensure_analysis(const_cast<regex_program*>(program));
+
+    if (!regex_required_present(program, subject, length, 0)) {
         parts.push_back(str);
         return parts;
     }
@@ -561,7 +820,7 @@ void regex::reset() noexcept {
         regex_free(static_cast<regex_program*>(code_));
     }
     code_ = nullptr;
-    pattern_.clear();
+    pattern_ = nullptr;
     options_ = regex_option::none;
     capture_count_ = 0;
 }
@@ -591,6 +850,10 @@ regex_(re),
 subject_(make_shared<string>(move(str))),
 next_pos_(pos),
 done_(false) {
+    if (re != nullptr) {
+        regex_ensure_analysis(const_cast<regex_program*>(static_cast<const regex_program*>(re->code_)));
+    }
+
     if (re == nullptr || !re->valid() ||
         !regex_required_present(static_cast<const regex_program*>(re->code_), subject_->data(), subject_->size(),
                                 pos)) {

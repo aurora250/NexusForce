@@ -933,3 +933,671 @@ TEST(HttpContentNegotiation, VariadicMediaDeclarations) {
     EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
     EXPECT_TRUE(called);
 }
+
+TEST(HttpRouterExtra, RegistersConvenienceMethodHelpersAndCustom405) {
+    http_router router;
+    router.put("/put", [](http_request&, http_response& response) { response.body = "put"; });
+    router.del("/delete", [](http_request&, http_response& response) { response.body = "delete"; });
+    router.head("/head", [](http_request&, http_response& response) { response.body = "head"; });
+    router.options("/options", [](http_request&, http_response& response) { response.body = "options"; });
+    router.trace("/trace", [](http_request&, http_response& response) { response.body = "trace"; });
+    router.connect("/connect", [](http_request&, http_response& response) { response.body = "connect"; });
+    router.patch("/patch", [](http_request&, http_response& response) { response.body = "patch"; });
+    router.get_post("/both", [](http_request&, http_response& response) { response.body = "both"; });
+    router.post_delete("/pair", [](http_request&, http_response& response) { response.body = "pair"; });
+    router.route("GET, POST", "/comma", [](http_request&, http_response& response) { response.body = "comma"; });
+    router.route("GET, ,POST", "/comma-empty",
+                 [](http_request&, http_response& response) { response.body = "comma-empty"; });
+
+    const auto expect_body = [&router](const http_method& method, const string& path, const string& body) {
+        auto request = make_request(method, path);
+        const auto response = router.handle_request(request);
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+        EXPECT_EQ(response.body, body);
+    };
+    expect_body(http_method::PUT(), "/put", "put");
+    expect_body(http_method::DELETE(), "/delete", "delete");
+    expect_body(http_method::HEAD(), "/head", "head");
+    expect_body(http_method::OPTIONS(), "/options", "options");
+    expect_body(http_method::TRACE(), "/trace", "trace");
+    expect_body(http_method::CONNECT(), "/connect", "connect");
+    expect_body(http_method::PATCH(), "/patch", "patch");
+    expect_body(http_method::GET(), "/both", "both");
+    expect_body(http_method::POST(), "/both", "both");
+    expect_body(http_method::POST(), "/pair", "pair");
+    expect_body(http_method::DELETE(), "/pair", "pair");
+    expect_body(http_method::GET(), "/comma", "comma");
+    expect_body(http_method::POST(), "/comma", "comma");
+    expect_body(http_method::GET(), "/comma-empty", "comma-empty");
+    expect_body(http_method::POST(), "/comma-empty", "comma-empty");
+    EXPECT_EQ(router.route_count(), 15u);
+
+    router.set_method_not_allowed_handler([](http_request&, http_response& response) {
+        response.status = http_status::method_not_allowed;
+        response.body = "custom 405";
+    });
+    auto wrong_method = make_request(http_method::POST(), "/put");
+    const auto custom_response = router.handle_request(wrong_method);
+    EXPECT_EQ(static_cast<uint16_t>(custom_response.status), 405u);
+    EXPECT_EQ(custom_response.body, "custom 405");
+}
+
+TEST(HttpRouterExtra, BuilderMovesCommitsMediaListsAndRejectsEmptyInput) {
+    http_router router;
+    EXPECT_TRUE(router.middleware_chain().empty());
+
+    auto builder = router.post("/moved", [](http_request&, http_response& response) { response.body = "moved"; });
+    EXPECT_TRUE(builder.valid());
+    http_route_builder moved = move(builder);
+    EXPECT_FALSE(builder.valid());
+    EXPECT_TRUE(moved.valid());
+
+    const vector<string> produces = {"application/json", "application/xml"};
+    moved.produces(produces).consumes(vector<string>{"application/json"}).priority(2);
+    moved.commit();
+    EXPECT_FALSE(moved.valid());
+    moved.commit();
+
+    auto accepted = make_request(http_method::POST(), "/moved");
+    accepted.set_header("Accept", "application/xml");
+    accepted.set_header("Content-Type", "application/json");
+    accepted.body = "{}";
+    const auto accepted_response = router.handle_request(accepted);
+    EXPECT_EQ(static_cast<uint16_t>(accepted_response.status), 200u);
+    EXPECT_EQ(accepted_response.body, "moved");
+
+    auto unacceptable = make_request(http_method::POST(), "/moved");
+    unacceptable.set_header("Accept", "text/plain");
+    unacceptable.set_header("Content-Type", "application/json");
+    unacceptable.body = "{}";
+    const auto unacceptable_response = router.handle_request(unacceptable);
+    EXPECT_EQ(static_cast<uint16_t>(unacceptable_response.status), 406u);
+
+    http_route_builder first =
+            router.get("/first", [](http_request&, http_response& response) { response.body = "first"; });
+    http_route_builder second =
+            router.get("/second", [](http_request&, http_response& response) { response.body = "second"; });
+    first = move(second);
+    EXPECT_FALSE(second.valid());
+    EXPECT_TRUE(first.valid());
+    first.consumes({"application/json", "text/plain"});
+    first.commit();
+
+    http_route_builder empty_media =
+            router.get("/empty-media", [](http_request&, http_response& response) { response.body = "empty-media"; });
+    empty_media.consumes("").produces(vector<string>{""});
+    first = move(empty_media);
+    first.commit();
+
+    http_route_builder default_builder;
+    EXPECT_FALSE(default_builder.valid());
+    default_builder.commit();
+
+    auto first_request = make_request(http_method::GET(), "/first");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(first_request).status), 200u);
+    auto second_request = make_request(http_method::GET(), "/second");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(second_request).status), 200u);
+    auto empty_media_request = make_request(http_method::GET(), "/empty-media");
+    const auto empty_media_response = router.handle_request(empty_media_request);
+    EXPECT_EQ(static_cast<uint16_t>(empty_media_response.status), 200u);
+    EXPECT_EQ(empty_media_response.body, "empty-media");
+}
+
+TEST(HttpRouterExtra, RouteGroupConvenienceMethodsMoveAssignmentAndInvalidGroups) {
+    http_router router;
+    auto api = router.group("/api");
+    api.put("/put", [](http_request&, http_response& response) { response.body = "put"; });
+    api.del("/delete", [](http_request&, http_response& response) { response.body = "delete"; });
+    api.patch("/patch", [](http_request&, http_response& response) { response.body = "patch"; });
+    api.head("/head", [](http_request&, http_response& response) { response.body = "head"; });
+    api.options("/options", [](http_request&, http_response& response) { response.body = "options"; });
+    api.get_post("/both", [](http_request&, http_response& response) { response.body = "both"; });
+    api.post_delete("/pair", [](http_request&, http_response& response) { response.body = "pair"; });
+    api.all("/all", [](http_request& request, http_response& response) { response.body = request.method.to_string(); });
+
+    const auto expect_body = [&router](const http_method& method, const string& path, const string& body) {
+        auto request = make_request(method, path);
+        const auto response = router.handle_request(request);
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+        EXPECT_EQ(response.body, body);
+    };
+    expect_body(http_method::PUT(), "/api/put", "put");
+    expect_body(http_method::DELETE(), "/api/delete", "delete");
+    expect_body(http_method::PATCH(), "/api/patch", "patch");
+    expect_body(http_method::HEAD(), "/api/head", "head");
+    expect_body(http_method::OPTIONS(), "/api/options", "options");
+    expect_body(http_method::GET(), "/api/both", "both");
+    expect_body(http_method::POST(), "/api/both", "both");
+    expect_body(http_method::POST(), "/api/pair", "pair");
+    expect_body(http_method::DELETE(), "/api/pair", "pair");
+
+    const http_method all_methods[] = {http_method::GET(),    http_method::POST(),    http_method::PUT(),
+                                       http_method::DELETE(), http_method::HEAD(),    http_method::OPTIONS(),
+                                       http_method::TRACE(),  http_method::CONNECT(), http_method::PATCH()};
+    for (const auto& method: all_methods) {
+        expect_body(method, "/api/all", method.to_string());
+    }
+
+    string trace;
+    auto left = router.group("/left");
+    auto right = router.group("/right");
+    left = move(right);
+    EXPECT_FALSE(right.valid());
+    EXPECT_TRUE(left.valid());
+    EXPECT_EQ(left.prefix(), "/right");
+    EXPECT_TRUE(right.prefix().empty());
+    left.use(make_unique<trace_filter>(&trace, 'T', 't'));
+    left.get("/x", [&trace](http_request&, http_response&) { trace += 'H'; });
+    expect_body(http_method::GET(), "/right/x", "");
+
+    auto invalid = router.group("/invalid");
+    auto moved = move(invalid);
+    EXPECT_FALSE(invalid.valid());
+    EXPECT_TRUE(invalid.prefix().empty());
+    EXPECT_FALSE(invalid.group("/child").valid());
+    invalid.use(unique_ptr<http_filter>{});
+    auto invalid_builder = invalid.get("/x", [](http_request&, http_response&) {});
+    EXPECT_FALSE(invalid_builder.valid());
+
+    auto empty_path = left.get("", [](http_request&, http_response&) {});
+    EXPECT_FALSE(empty_path.valid());
+    auto empty_handler = left.get("/empty", http_router::http_handler_t{});
+    EXPECT_FALSE(empty_handler.valid());
+    static_cast<void>(moved);
+}
+
+TEST(HttpRouterExtra, RejectsInvalidRegexRoutesAndSplitsMethodLists) {
+    http_router router;
+    router.get("/bad[]", [](http_request&, http_response&) {});
+    router.get("/bad-negotiated[]", [](http_request&, http_response&) {}).produces("application/json");
+    EXPECT_EQ(router.route_count(), 0u);
+
+    auto legacy_request = make_request(http_method::GET(), "/bad[]");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(legacy_request).status), 404u);
+    auto negotiated_request = make_request(http_method::GET(), "/bad-negotiated[]");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(negotiated_request).status), 404u);
+
+    router.route("GET, POST", "/comma", [](http_request&, http_response& response) { response.body = "comma"; });
+    router.route("GET, ,POST", "/comma-empty",
+                 [](http_request&, http_response& response) { response.body = "comma-empty"; });
+    EXPECT_EQ(router.route_count(), 4u);
+    auto comma_get = make_request(http_method::GET(), "/comma");
+    EXPECT_EQ(router.handle_request(comma_get).body, "comma");
+    auto comma_post = make_request(http_method::POST(), "/comma");
+    EXPECT_EQ(router.handle_request(comma_post).body, "comma");
+    auto empty_get = make_request(http_method::GET(), "/comma-empty");
+    EXPECT_EQ(router.handle_request(empty_get).body, "comma-empty");
+    auto empty_post = make_request(http_method::POST(), "/comma-empty");
+    EXPECT_EQ(router.handle_request(empty_post).body, "comma-empty");
+}
+
+TEST(HttpRouterExtra, TrieRootWildcardZeroSegmentsAndStrictRouting) {
+    http_router router;
+    bool root_called = false;
+    router.get("/", [&root_called](http_request&, http_response&) { root_called = true; });
+    auto root_request = make_request(http_method::GET(), "/");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(root_request).status), 200u);
+    EXPECT_TRUE(root_called);
+
+    string wildcard;
+    router.get("/files/*",
+               [&wildcard](http_request& request, http_response&) { wildcard = string(request.parameter("*")); });
+    auto files_request = make_request(http_method::GET(), "/files");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(files_request).status), 200u);
+    EXPECT_TRUE(wildcard.empty());
+    auto files_nested = make_request(http_method::GET(), "/files/a/b");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(files_nested).status), 200u);
+    EXPECT_EQ(wildcard, "a/b");
+
+    string param;
+    router.get("/a/:x/b", [&param](http_request& request, http_response&) { param = string(request.parameter("x")); });
+    auto empty_segment = make_request(http_method::GET(), "/a//b");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(empty_segment).status), 404u);
+    EXPECT_TRUE(param.empty());
+    auto parameterized = make_request(http_method::GET(), "/a/segment/b");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(parameterized).status), 200u);
+    EXPECT_EQ(param, "segment");
+
+    router.case_sensitive = false;
+    bool case_insensitive_called = false;
+    router.get("/Case", [&case_insensitive_called](http_request&, http_response&) { case_insensitive_called = true; });
+    auto sensitive_miss = make_request(http_method::GET(), "/case");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(sensitive_miss).status), 200u);
+    EXPECT_TRUE(case_insensitive_called);
+
+    router.strict_routing = true;
+    bool strict_called = false;
+    router.get("/strict", [&strict_called](http_request&, http_response&) { strict_called = true; });
+    auto strict_miss = make_request(http_method::GET(), "/strict/");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(strict_miss).status), 404u);
+    auto strict_hit = make_request(http_method::GET(), "/strict");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(strict_hit).status), 200u);
+    EXPECT_TRUE(strict_called);
+}
+
+TEST(HttpRouterExtra, RegexCaptureBindingAndAllowHeaderAggregation) {
+    http_router router;
+    string first;
+    string second;
+    router.get("/user/([a-z]+)/([0-9]+)", [&](http_request& request, http_response&) {
+        first = string(request.parameter("1"));
+        second = string(request.parameter("2"));
+    });
+    auto matched = make_request(http_method::GET(), "/user/alice/42");
+    const auto matched_response = router.handle_request(matched);
+    EXPECT_EQ(static_cast<uint16_t>(matched_response.status), 200u);
+    EXPECT_EQ(first, "alice");
+    EXPECT_EQ(second, "42");
+    EXPECT_TRUE(router.has_route(http_method::GET(), "/user/([a-z]+)/([0-9]+)"));
+    EXPECT_TRUE(router.has_route(http_method::GET(), "/user/alice/42"));
+    EXPECT_FALSE(router.has_route(http_method::GET(), "/user/alice/abc"));
+
+    router.post("/user/([a-z]+)/([0-9]+)", [](http_request&, http_response&) {}).produces("application/json");
+    auto wrong_method = make_request(http_method::DELETE(), "/user/alice/42");
+    const auto wrong_response = router.handle_request(wrong_method);
+    EXPECT_EQ(static_cast<uint16_t>(wrong_response.status), 405u);
+    const auto allow = wrong_response.header("Allow");
+    EXPECT_TRUE(allow.contains("GET"));
+    EXPECT_TRUE(allow.contains("POST"));
+    EXPECT_TRUE(allow.contains("HEAD"));
+}
+
+TEST(HttpRouterExtra, NegotiationMediaParametersAndAcceptQualityEdges) {
+    http_router router;
+    string hit;
+    router.get("/q", [&hit](http_request&, http_response&) { hit = "json"; }).produces("application/json");
+    router.get("/q", [&hit](http_request&, http_response&) { hit = "xml"; }).produces("application/xml");
+
+    auto quality = make_request(http_method::GET(), "/q");
+    quality.set_header("Accept", "application/json;foo=bar;q=0.2, application/xml;q=0.8");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(quality).status), 200u);
+    EXPECT_EQ(hit, "xml");
+
+    auto oversized = make_request(http_method::GET(), "/q");
+    oversized.set_header("Accept", "application/json;q=2");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(oversized).status), 200u);
+    EXPECT_EQ(hit, "json");
+
+    auto malformed = make_request(http_method::GET(), "/q");
+    malformed.set_header("Accept", "garbage");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(malformed).status), 200u);
+    EXPECT_EQ(hit, "json");
+
+    auto all_zero = make_request(http_method::GET(), "/q");
+    all_zero.set_header("Accept", "application/json;q=0, application/xml;q=0");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(all_zero).status), 406u);
+}
+
+TEST(HttpRouterExtra, NegotiationPriorityOnlyAndMalformedContentType) {
+    http_router router;
+    string hit;
+    router.get("/p", [&hit](http_request&, http_response&) { hit = "legacy"; });
+    router.get("/p", [&hit](http_request&, http_response&) { hit = "priority"; }).priority(5);
+    auto request = make_request(http_method::GET(), "/p");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "priority");
+
+    router.post("/submit", [](http_request&, http_response& response) {
+              response.body = "ok";
+          }).consumes("application/json");
+    auto malformed_type = make_request(http_method::POST(), "/submit");
+    malformed_type.set_header("Content-Type", "invalid");
+    malformed_type.body = "payload";
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(malformed_type).status), 415u);
+}
+
+TEST(HttpRouterExtra, MixedLegacyRegexAndNegotiatedCandidates) {
+    http_router router;
+    string hit;
+    string captured;
+    router.get("/mix/([a-z]+)", [&](http_request& request, http_response& response) {
+        hit = "letters";
+        captured = string(request.parameter("1"));
+        response.body = "letters";
+    });
+    router.get("/mix/([0-9]+)", [&](http_request& request, http_response& response) {
+        hit = "digits";
+        captured = string(request.parameter("1"));
+        response.body = "digits";
+    });
+    router.get("/mix/:id", [&](http_request& request, http_response&) {
+              hit = "negotiated";
+              captured = string(request.parameter("id"));
+          }).produces("application/json");
+
+    auto accepted = make_request(http_method::GET(), "/mix/42");
+    accepted.set_header("Accept", "application/json");
+    const auto accepted_response = router.handle_request(accepted);
+    EXPECT_EQ(static_cast<uint16_t>(accepted_response.status), 200u);
+    EXPECT_EQ(hit, "negotiated");
+    EXPECT_EQ(captured, "42");
+
+    auto fallback = make_request(http_method::GET(), "/mix/42");
+    fallback.set_header("Accept", "application/xml");
+    const auto fallback_response = router.handle_request(fallback);
+    EXPECT_EQ(static_cast<uint16_t>(fallback_response.status), 200u);
+    EXPECT_EQ(fallback_response.body, "digits");
+    EXPECT_EQ(captured, "42");
+}
+
+TEST(HttpRouterExtra, PreservesRequestVersionAndPropagatesHandlerFailures) {
+    http_router router;
+    router.get("/version", [](http_request&, http_response& response) { response.body = "ok"; });
+    auto request = make_request(http_method::GET(), "/version");
+    request.version = "HTTP/1.0";
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(response.version, "HTTP/1.0");
+
+    router.set_exception_handler([](http_request&, http_response&, const exception&) {
+        NEFORCE_THROW_EXCEPTION(value_exception("exception handler failed"));
+    });
+    router.get("/boom",
+               [](http_request&, http_response&) { NEFORCE_THROW_EXCEPTION(value_exception("route failed")); });
+    auto boom = make_request(http_method::GET(), "/boom");
+    EXPECT_THROW(router.handle_request(boom), value_exception);
+}
+
+TEST(HttpRouterExtra, NotFoundEscapesHtmlInRequestPath) {
+    http_router router;
+    auto request = make_request(http_method::GET(), "/missing<&>\"'");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 404u);
+    EXPECT_TRUE(response.body.contains("/missing&lt;&amp;&gt;&quot;&#39;"));
+}
+
+TEST(HttpRouterExtra, GroupPrefixNormalizationHandlesEmptyAndRootPrefixes) {
+    http_router router;
+    auto blank = router.group("   ");
+    EXPECT_TRUE(blank.valid());
+    EXPECT_TRUE(blank.prefix().empty());
+    EXPECT_EQ(blank.group("").prefix(), "/");
+
+    bool blank_called = false;
+    blank.get("/root", [&blank_called](http_request&, http_response&) { blank_called = true; });
+    auto blank_request = make_request(http_method::GET(), "/root");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(blank_request).status), 200u);
+    EXPECT_TRUE(blank_called);
+
+    auto slashes = router.group("api///");
+    EXPECT_EQ(slashes.prefix(), "/api");
+    auto nested = slashes.group("   ");
+    EXPECT_TRUE(nested.valid());
+    EXPECT_EQ(nested.prefix(), "/api");
+
+    auto root = router.group("/");
+    EXPECT_EQ(root.prefix(), "/");
+    bool root_called = false;
+    root.get("/top", [&root_called](http_request&, http_response&) { root_called = true; });
+    auto root_request = make_request(http_method::GET(), "/top");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(root_request).status), 200u);
+    EXPECT_TRUE(root_called);
+}
+
+TEST(HttpRouterExtra, NonTrieRegexPatternsBindNamedAndWildcardParameters) {
+    http_router router;
+    string id;
+    router.get("relative/:id", [&id](http_request& request, http_response&) { id = request.parameter("id"); });
+    auto named = make_request(http_method::GET(), "relative/42");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(named).status), 200u);
+    EXPECT_EQ(id, "42");
+
+    string rest;
+    router.get("wild/*", [&rest](http_request& request, http_response&) { rest = request.parameter("1"); });
+    auto wildcard = make_request(http_method::GET(), "wild/a/b");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(wildcard).status), 200u);
+    EXPECT_EQ(rest, "a/b");
+
+    auto miss = make_request(http_method::GET(), "relative/");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(miss).status), 404u);
+}
+
+TEST(HttpRouterExtra, NegotiatedWildcardAndEscapedRegexPatternsMatch) {
+    http_router router;
+    string rest;
+    router.get("/assets/*", [&rest](http_request& request, http_response&) {
+              rest = request.parameter("*");
+          }).produces("application/json");
+    auto asset_request = make_request(http_method::GET(), "/assets/a/b");
+    asset_request.set_header("Accept", "application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(asset_request).status), 200u);
+    EXPECT_EQ(rest, "a/b");
+
+    const string special = "/a.b?c+d^e$f|g\\h{i}j";
+    bool special_called = false;
+    router.get(special, [&special_called](http_request&, http_response&) {
+              special_called = true;
+          }).produces("text/plain");
+    auto special_request = make_request(http_method::GET(), special);
+    special_request.set_header("Accept", "text/plain");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(special_request).status), 200u);
+    EXPECT_TRUE(special_called);
+}
+
+TEST(HttpRouterExtra, DuplicateProducesTypeKeepsSingleCandidate) {
+    http_router router;
+    int calls = 0;
+    router.get("/tie", [&calls](http_request&, http_response&) {
+              ++calls;
+          }).produces(vector<string>{"application/json", "application/json"});
+    auto request = make_request(http_method::GET(), "/tie");
+    request.set_header("Accept", "application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(calls, 1);
+}
+
+TEST(HttpRouterExtra, InvalidMediaDeclarationsAndAcceptEntriesAreIgnored) {
+    http_router router;
+    bool post_called = false;
+    router.post("/malformed", [&post_called](http_request&, http_response&) { post_called = true; })
+            .produces("application/")
+            .consumes("/json");
+    auto post_request = make_request(http_method::POST(), "/malformed");
+    post_request.body = "payload";
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(post_request).status), 200u);
+    EXPECT_TRUE(post_called);
+
+    bool get_called = false;
+    router.get("/data", [&get_called](http_request&, http_response&) {
+              get_called = true;
+          }).produces("application/json");
+    auto accept_request = make_request(http_method::GET(), "/data");
+    accept_request.set_header("Accept", "text/;q=0.1, , application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(accept_request).status), 200u);
+    EXPECT_TRUE(get_called);
+}
+
+TEST(HttpRouterExtra, AcceptQualityParsingEdgeCases) {
+    http_router router;
+    router.get("/q", [](http_request&, http_response&) {}).produces("application/json");
+    struct quality_row {
+        const char* accept;
+        uint16_t status;
+    };
+    const quality_row rows[] = {
+            {"application/json;q=", 200},
+            {"application/json;q=abc", 200},
+            {"application/json;q=.5", 200},
+            {"application/json;q=0.12345", 200},
+            {"application/json;q=1.5", 200},
+            {"application/json;q=1.", 200},
+            {"application/json;q=0.5x", 200},
+            {"application/json;q=0.0001", 406},
+            {"application/json;q=0", 406},
+            {",,application/json", 200},
+            {"application/json;level=1;foo=bar;q=0.7", 200},
+    };
+    for (const auto& row: rows) {
+        auto request = make_request(http_method::GET(), "/q");
+        request.set_header("Accept", row.accept);
+        EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), row.status) << row.accept;
+    }
+}
+
+TEST(HttpRouterExtra, ExceptionHandlerFallbackWhenCleared) {
+    http_router router;
+    router.set_exception_handler(http_router::exception_handler_t{});
+    router.get("/boom", [](http_request&, http_response&) { NEFORCE_THROW_EXCEPTION(value_exception("boom")); });
+    auto request = make_request(http_method::GET(), "/boom");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 500u);
+    EXPECT_EQ(response.status_message, "Internal Server Error");
+    EXPECT_EQ(response.body, "Internal Server Error");
+    EXPECT_TRUE(http_content::is_plain_text(response.header("Content-Type")));
+}
+
+TEST(HttpRouterExtra, AllowHeaderDeduplicatesMatchedNegotiatedMethods) {
+    http_router router;
+    router.get("/dup", [](http_request&, http_response&) {});
+    router.get("/dup", [](http_request&, http_response&) {}).produces("application/json");
+    auto request = make_request(http_method::POST(), "/dup");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 405u);
+    EXPECT_EQ(response.header("Allow"), "GET, HEAD");
+}
+
+TEST(HttpRouterExtra, NegotiatedRouteMissFallsBackToNotFound) {
+    http_router router;
+    router.get("/known", [](http_request&, http_response&) {}).produces("application/json");
+    auto get_request = make_request(http_method::GET(), "/missing");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(get_request).status), 404u);
+    auto head_request = make_request(http_method::HEAD(), "/missing");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(head_request).status), 404u);
+}
+
+TEST(HttpRouterExtra, RouteRegistrationRejectsEmptyInput) {
+    http_router router;
+    int called = 0;
+    router.route(http_method::GET(), "", [&called](http_request&, http_response&) { ++called; });
+    router.route(string("GET"), "/no-handler", http_router::http_handler_t{});
+    router.route(string(""), "/empty-method", [&called](http_request&, http_response&) { ++called; });
+    router.get("", [&called](http_request&, http_response&) { ++called; });
+    router.get("/empty-handler", http_router::http_handler_t{});
+    EXPECT_EQ(router.route_count(), 0u);
+
+    auto missing = make_request(http_method::GET(), "/no-handler");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(missing).status), 404u);
+    EXPECT_EQ(called, 0);
+
+    router.route("GET,", "/trailing", [](http_request&, http_response& response) { response.body = "trailing"; });
+    EXPECT_EQ(router.route_count(), 1u);
+    auto trailing = make_request(http_method::GET(), "/trailing");
+    EXPECT_EQ(router.handle_request(trailing).body, "trailing");
+}
+
+TEST(HttpRouterExtra, RegexParameterNamesAcceptDigitsAndUnderscores) {
+    http_router router;
+    string captured;
+    router.get("params/:user_id2", [&captured](http_request& request, http_response&) {
+              captured = request.parameter("user_id2");
+          }).produces("application/json");
+    auto request = make_request(http_method::GET(), "params/value");
+    request.set_header("Accept", "application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(captured, "value");
+}
+
+TEST(HttpRouterExtra, BuilderAndGroupSelfMoveAssignmentKeepState) {
+    http_router router;
+    auto builder = router.get("/self", [](http_request&, http_response& response) { response.body = "self"; });
+    http_route_builder& builder_alias = builder;
+    builder = static_cast<http_route_builder&&>(builder_alias);
+    EXPECT_TRUE(builder.valid());
+    builder.commit();
+    EXPECT_FALSE(builder.valid());
+    auto builder_request = make_request(http_method::GET(), "/self");
+    EXPECT_EQ(router.handle_request(builder_request).body, "self");
+
+    auto group = router.group("/g");
+    http_route_group& group_alias = group;
+    group = static_cast<http_route_group&&>(group_alias);
+    EXPECT_TRUE(group.valid());
+    EXPECT_EQ(group.prefix(), "/g");
+    bool group_called = false;
+    group.get("/x", [&group_called](http_request&, http_response&) { group_called = true; });
+    auto group_request = make_request(http_method::GET(), "/g/x");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(group_request).status), 200u);
+    EXPECT_TRUE(group_called);
+}
+
+TEST(HttpRouterExtra, NumericCaptureParametersStopAtCaptureCount) {
+    http_router router;
+    bool legacy_first = false;
+    bool legacy_extra = true;
+    router.get("/legacy/([0-9]+)", [&](http_request& request, http_response&) {
+        legacy_first = request.has_parameter("1");
+        legacy_extra = request.has_parameter("2");
+    });
+    auto legacy = make_request(http_method::GET(), "/legacy/42");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(legacy).status), 200u);
+    EXPECT_TRUE(legacy_first);
+    EXPECT_FALSE(legacy_extra);
+
+    bool negotiated_first = false;
+    bool negotiated_extra = true;
+    router.get("/negotiated/([0-9]+)", [&](http_request& request, http_response&) {
+              negotiated_first = request.has_parameter("1");
+              negotiated_extra = request.has_parameter("2");
+          }).produces("application/json");
+    auto negotiated = make_request(http_method::GET(), "/negotiated/42");
+    negotiated.set_header("Accept", "application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(negotiated).status), 200u);
+    EXPECT_TRUE(negotiated_first);
+    EXPECT_FALSE(negotiated_extra);
+}
+
+TEST(HttpRouterExtra, NegotiatedPriorityTieFallsThroughToPathSpecificity) {
+    http_router router;
+    string hit;
+    router.get("/pick/static", [&hit](http_request&, http_response&) { hit = "static"; }).produces("application/json");
+    router.get("/pick/:id", [&hit](http_request&, http_response&) { hit = "param"; }).produces("application/json");
+    auto request = make_request(http_method::GET(), "/pick/static");
+    request.set_header("Accept", "application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "static");
+}
+
+TEST(HttpRouterExtra, NegotiatedPathSpecificityTieFallsThroughToAcceptQuality) {
+    http_router router;
+    string hit;
+    router.get("/quality", [&hit](http_request&, http_response&) { hit = "json"; }).produces("application/json");
+    router.get("/quality", [&hit](http_request&, http_response&) { hit = "html"; }).produces("text/html");
+    auto request = make_request(http_method::GET(), "/quality");
+    request.set_header("Accept", "application/json;q=0.9, text/html;q=0.1");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "json");
+}
+
+TEST(HttpRouterExtra, NegotiatedAcceptQualityTieFallsThroughToMediaSpecificity) {
+    http_router router;
+    string hit;
+    router.get("/media", [&hit](http_request&, http_response&) { hit = "exact"; }).produces("text/html");
+    router.get("/media", [&hit](http_request&, http_response&) { hit = "wildcard"; }).produces("text/*");
+    auto request = make_request(http_method::GET(), "/media");
+    request.set_header("Accept", "text/html");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "exact");
+}
+
+TEST(HttpRouterExtra, NegotiatedEquivalentCandidatesKeepEarliestRegistration) {
+    http_router router;
+    string hit;
+    router.get("/sequence", [&hit](http_request&, http_response&) { hit = "first"; }).produces("application/json");
+    router.get("/sequence", [&hit](http_request&, http_response&) { hit = "second"; }).produces("application/json");
+    auto request = make_request(http_method::GET(), "/sequence");
+    request.set_header("Accept", "application/json");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "first");
+}
+
+TEST(HttpRouterExtra, NegotiatedMultiProducesRetainsBestSpecificity) {
+    http_router router;
+    string hit;
+    router.get("/multi-produces", [&hit](http_request&, http_response&) { hit = "wildcard"; }).produces("text/*");
+    router.get("/multi-produces", [&hit](http_request&, http_response&) {
+              hit = "mixed";
+          }).produces(vector<string>{"text/html", "text/*"});
+    auto request = make_request(http_method::GET(), "/multi-produces");
+    request.set_header("Accept", "text/html");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "mixed");
+}

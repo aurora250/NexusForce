@@ -218,3 +218,43 @@ TEST(HealthCheckExtra, TimeoutWorkerHandlesSuccessFailureAndThrow) {
     EXPECT_EQ(static_cast<uint16_t>(timeout_response.status), 200u);
     this_thread::sleep_for(milliseconds{20});
 }
+
+TEST(HealthCheckAdditional, SimpleModeReportsUnhealthyWithoutCheckDetails) {
+    health_check_filter filter;
+    filter.show_details = false;
+    filter.add_check("db", [] { return false; });
+    auto request = make_request(http_method::GET(), "/healthz");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 503u);
+    EXPECT_EQ(response.status_message, "Service Unavailable");
+    EXPECT_EQ(response.body, R"({"status":"unhealthy"})");
+    EXPECT_EQ(response.header("Cache-Control"), "no-cache, no-store, must-revalidate");
+}
+
+TEST(HealthCheckExtra, ReplacingCheckUpdatesCallbackAndTimeout) {
+    health_check_filter filter;
+    filter.add_check("db", [] { return true; });
+    filter.add_check("db", [] { return false; });
+    auto request = make_request(http_method::GET(), "/healthz");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 503u);
+    EXPECT_TRUE(response.body.contains("\"db\":\"fail\""));
+
+    filter.add_check("db", [] { return true; }, milliseconds{1000});
+    http_response healthy;
+    EXPECT_FALSE(filter.pre_filter(request, healthy));
+    EXPECT_EQ(static_cast<uint16_t>(healthy.status), 200u);
+    EXPECT_TRUE(healthy.body.contains("\"db\":\"ok\""));
+}
+
+TEST(HealthCheckExtra, HeadRequestReportsHealthyWithoutChecks) {
+    health_check_filter filter;
+    auto request = make_request(http_method::HEAD(), "/healthz");
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(response.header("Allow"), "");
+    EXPECT_EQ(response.header("Cache-Control"), "no-cache, no-store, must-revalidate");
+}

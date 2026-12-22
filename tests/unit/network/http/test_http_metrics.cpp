@@ -297,3 +297,132 @@ TEST(HttpMetricsExtraTest, FailingExporterDoesNotEscapeEnd) {
     tracer.set_exporter(nullptr);
     tracer.set_sampling_ratio(1.0);
 }
+
+TEST(HttpMetricsExtraTest, SamplingRatioBetweenZeroAndOneUsesRandomBranch) {
+    auto& tracer = http_tracer::instance();
+    tracer.set_sampling_ratio(0.5);
+    int valid_count = 0;
+    for (int index = 0; index < 64; ++index) {
+        auto span = tracer.start_span("sampled");
+        if (span.valid()) {
+            ++valid_count;
+        }
+    }
+    EXPECT_GT(valid_count, 0);
+    EXPECT_LT(valid_count, 64);
+    tracer.set_sampling_ratio(1.0);
+}
+
+TEST(HttpMetricsExtraTest, SpanSelfMoveAssignmentKeepsState) {
+    auto exporter = make_shared<capture_exporter>();
+    auto& tracer = http_tracer::instance();
+    tracer.set_exporter(exporter);
+    tracer.set_sampling_ratio(1.0);
+    {
+        auto span = tracer.start_span("self");
+        ASSERT_TRUE(span.valid());
+        http_span& alias = span;
+        span = static_cast<http_span&&>(alias);
+        EXPECT_TRUE(span.valid());
+        EXPECT_EQ(exporter->count, 0U);
+    }
+    EXPECT_EQ(exporter->count, 1U);
+    EXPECT_EQ(exporter->last.name, "self");
+    tracer.set_exporter(nullptr);
+}
+
+TEST(HttpMetricsExtraTest, HistogramPercentileInterpolatesExactBuckets) {
+    auto& metrics = http_metrics::instance();
+    metrics.reset();
+    for (double value = 1.0; value <= 10.0; value += 1.0) {
+        metrics.observe("exact_latency", {}, value);
+    }
+    EXPECT_DOUBLE_EQ(metrics.percentile("exact_latency", {}, 0.25), 2.5);
+    EXPECT_DOUBLE_EQ(metrics.percentile("exact_latency", {}, 0.50), 5.0);
+    EXPECT_DOUBLE_EQ(metrics.percentile("exact_latency", {}, 0.95), 9.5);
+    EXPECT_DOUBLE_EQ(metrics.percentile("exact_latency", {}, 1.0), 10.0);
+}
+
+TEST(HttpMetricsExtraTest, HistogramBucketBoundariesAreInclusive) {
+    auto& metrics = http_metrics::instance();
+    metrics.reset();
+    http_metric_labels labels;
+    labels.set("s", "x");
+    const double values[] = {0.5, 1.0, 5.0, 10.0, 25.0, 50.0, 100.0, 250.0, 500.0, 1000.0, 2500.0, 5000.0, 10000.0};
+    for (const double value: values) {
+        metrics.observe("bucket_edges", labels, value);
+    }
+    const string text = metrics.prometheus();
+    EXPECT_TRUE(text.contains("bucket_edges_bucket{s=\"x\",le=\"1.000000\"} 2\n"));
+    EXPECT_TRUE(text.contains("bucket_edges_bucket{s=\"x\",le=\"5.000000\"} 3\n"));
+    EXPECT_TRUE(text.contains("bucket_edges_bucket{s=\"x\",le=\"10000.000000\"} 13\n"));
+    EXPECT_TRUE(text.contains("bucket_edges_bucket{s=\"x\",le=\"+Inf\"} 13\n"));
+    EXPECT_TRUE(text.contains("bucket_edges_count{s=\"x\"} 13\n"));
+    EXPECT_EQ(metrics.percentile("bucket_edges", labels, 1.0), 10000.0);
+}
+
+TEST(HttpMetricsExtraTest, TraceContextRejectsBadSeparatorsAndLengths) {
+    const string valid = "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01";
+    ASSERT_TRUE(http_trace_context::parse(valid.view()).has_value());
+    for (const int index: {2, 35, 52}) {
+        string bad = valid;
+        bad[index] = 'x';
+        EXPECT_FALSE(http_trace_context::parse(bad.view()).has_value()) << index;
+    }
+    EXPECT_FALSE(http_trace_context::parse(valid.view(0, 54)).has_value());
+    string longer = valid;
+    longer += '0';
+    EXPECT_FALSE(http_trace_context::parse(longer.view()).has_value());
+}
+
+TEST(HttpMetricsExtraTest, TraceContextParsesZeroFlagsAndLowercaseIds) {
+    const string trace = "4bf92f3577b34da6a3ce929d0e0e4736";
+    const string span = "00f067aa0ba902b7";
+    string value = "00-";
+    value += trace;
+    value += '-';
+    value += span;
+    value += "-00";
+    const auto context = http_trace_context::parse(value.view());
+    ASSERT_TRUE(context.has_value());
+    EXPECT_EQ(context->flags, 0U);
+    EXPECT_EQ(context->to_traceparent(), "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01");
+
+    const auto is_lower_hex = [](const string_view text) {
+        if (text.empty()) {
+            return false;
+        }
+        for (const char c: text) {
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) {
+                return false;
+            }
+        }
+        return true;
+    };
+    for (int index = 0; index < 32; ++index) {
+        EXPECT_TRUE(is_lower_hex(http_tracer::make_trace_id().view()));
+        EXPECT_TRUE(is_lower_hex(http_tracer::make_span_id().view()));
+    }
+}
+
+TEST(HttpMetricsExtraTest, SpanStatusBelowErrorThresholdIsNotMarkedError) {
+    auto exporter = make_shared<capture_exporter>();
+    auto& tracer = http_tracer::instance();
+    tracer.set_exporter(exporter);
+    tracer.set_sampling_ratio(1.0);
+    {
+        auto span = tracer.start_span("client_error");
+        ASSERT_TRUE(span.valid());
+        span.set_status(404);
+    }
+    EXPECT_EQ(exporter->last.status_code, 404U);
+    EXPECT_FALSE(exporter->last.error);
+    {
+        auto span = tracer.start_span("server_error");
+        ASSERT_TRUE(span.valid());
+        span.set_status(500);
+    }
+    EXPECT_EQ(exporter->last.status_code, 500U);
+    EXPECT_TRUE(exporter->last.error);
+    tracer.set_exporter(nullptr);
+}

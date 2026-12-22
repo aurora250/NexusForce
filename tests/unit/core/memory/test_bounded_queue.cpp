@@ -40,3 +40,17 @@ TEST(BoundedQueueTest, SingleSlotTransfersMoveOnlyOwnershipAcrossReuse) {
         EXPECT_TRUE(queue.empty());
     }
 }
+
+TEST(BoundedQueueTest, MoveAssignmentTransfersQueuedElements) {
+    bounded_queue<int> source(3);
+    source.push(1);
+    source.push(2);
+    bounded_queue<int> target(2);
+    target.push(9);
+    target = _NEFORCE move(source);
+    ASSERT_EQ(target.size(), 2u);
+    EXPECT_EQ(target.capacity(), 3u);
+    EXPECT_EQ(target.pop(), 1);
+    EXPECT_EQ(target.pop(), 2);
+    EXPECT_TRUE(target.empty());
+}

@@ -164,6 +164,15 @@ public:
 
 
 /**
+ * @struct source_location_storage
+ * @brief 日志事件源位置字符串的所有权存储
+ */
+struct source_location_storage {
+    string file; ///< 源文件路径副本
+    string func; ///< 函数名副本
+};
+
+/**
  * @struct log_event
  * @brief 日志事件结构体
  *
@@ -171,13 +180,14 @@ public:
  * 同一 Logger 的所有事件在不修改上下文时共享同一份 map。
  */
 struct log_event {
-    shared_ptr<flat_unordered_map<string, string>> context; ///< 上下文（Logger + MDC）
+    shared_ptr<flat_unordered_map<string, string>> context; ///< 上下文（Logger + MDC），未使用上下文时为 nullptr
+    shared_ptr<source_location_storage> location_storage;   ///< 异步事件的源位置字符串所有权
     string message;                                         ///< 格式化后的日志消息
     string logger_name;                                     ///< 产生此事件的 Logger 名称
     datetime dt;                                            ///< 事件时间戳
     source_location loc;                                    ///< 源码位置
     thread::id thread_id;                                   ///< 产生此事件的线程 ID
-    log_level level;                                        ///< 日志级别
+    log_level level{log_level::INFO};                       ///< 日志级别
 };
 
 /** @} */ // Logging

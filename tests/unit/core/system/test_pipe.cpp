@@ -8,8 +8,28 @@
 #else
 #    include <unistd.h>
 #    include <fcntl.h>
+#    include <signal.h>
+#    include <sys/resource.h>
+#    include <sys/time.h>
+#endif
+#if defined(NEFORCE_PLATFORM_LINUX) && !defined(O_PATH)
+#    define O_PATH 010000000
 #endif
 using namespace neforce;
+
+#ifdef NEFORCE_PLATFORM_LINUX
+namespace {
+    volatile sig_atomic_t g_signal_read_fd = -1;
+
+    void drain_one_byte_on_signal(int) {
+        const int fd = static_cast<int>(g_signal_read_fd);
+        if (fd >= 0) {
+            char buffer[4096] = {};
+            ignore = ::read(fd, buffer, sizeof(buffer));
+        }
+    }
+} // namespace
+#endif
 
 
 class PipeTest : public ::testing::Test {
@@ -1043,5 +1063,371 @@ TEST_F(NamedPipeTest, SetNonblockingFailsOnClosedHandle) {
     named_pipe::remove(fifo_path);
     EXPECT_FALSE(result);
 }
+
+TEST_F(PipeTest, Read_AfterWriteEndClosedAndDrained_ReturnsZero) {
+    neforce::pipe p(false);
+    const char data[] = "test";
+    ASSERT_EQ(p.write(data, 4), 4);
+    p.close_write();
+
+    char buffer[8]{};
+    ASSERT_EQ(p.read(buffer, sizeof(buffer)), 4);
+    EXPECT_EQ(p.read(buffer, sizeof(buffer)), 0);
+}
+
+TEST_F(PipeTest, Read_OnClosedUnderlyingHandles_ReturnsMinusOne) {
+    char buffer[4]{};
+
+    neforce::pipe blocking(false);
+    const int blocking_fd = blocking.native_read_handle();
+    ASSERT_GE(blocking_fd, 0);
+    ::close(blocking_fd);
+    EXPECT_EQ(blocking.read(buffer, sizeof(buffer)), -1);
+    blocking.close_read();
+
+    neforce::pipe nonblocking(false, true);
+    const int nonblocking_fd = nonblocking.native_read_handle();
+    ASSERT_GE(nonblocking_fd, 0);
+    ::close(nonblocking_fd);
+    EXPECT_EQ(nonblocking.read(buffer, sizeof(buffer)), -1);
+    nonblocking.close_read();
+}
+
+TEST_F(PipeTest, Write_OnClosedUnderlyingHandles_ReturnsMinusOne) {
+    neforce::pipe blocking(false);
+    const int blocking_fd = blocking.native_write_handle();
+    ASSERT_GE(blocking_fd, 0);
+    ::close(blocking_fd);
+    EXPECT_EQ(blocking.write("x", 0), 0);
+    EXPECT_EQ(blocking.write("x", 1), -1);
+    blocking.close_write();
+
+    neforce::pipe nonblocking(false, true);
+    const int nonblocking_fd = nonblocking.native_write_handle();
+    ASSERT_GE(nonblocking_fd, 0);
+    ::close(nonblocking_fd);
+    EXPECT_EQ(nonblocking.write("x", 1), -1);
+    nonblocking.close_write();
+}
+
+TEST_F(NamedPipeTest, Read_AfterWriteEndClosedAndDrained_ReturnsZero) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_eof.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, false));
+    const int fd = pipe.native_handle();
+    ASSERT_GE(fd, 0);
+    ::close(fd);
+    const int temp_fd = ::open(fifo_path.data(), O_RDONLY | O_NONBLOCK);
+    ASSERT_GE(temp_fd, 0);
+    if (temp_fd != fd) {
+        ASSERT_NE(::dup2(temp_fd, fd), -1);
+        ::close(temp_fd);
+    }
+
+    char buffer[4]{};
+    EXPECT_EQ(pipe.read(buffer, sizeof(buffer)), 0);
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(NamedPipeTest, Read_OnClosedHandle_ReturnsMinusOne) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_read_closed.fifo";
+    named_pipe::remove(fifo_path);
+    char buffer[4]{};
+
+    named_pipe blocking;
+    ASSERT_TRUE(blocking.create(fifo_path, false));
+    const int blocking_fd = blocking.native_handle();
+    ASSERT_GE(blocking_fd, 0);
+    ::close(blocking_fd);
+    EXPECT_EQ(blocking.read(buffer, sizeof(buffer)), -1);
+    blocking.close();
+
+    named_pipe nonblocking;
+    ASSERT_TRUE(nonblocking.create(fifo_path, true));
+    const int nonblocking_fd = nonblocking.native_handle();
+    ASSERT_GE(nonblocking_fd, 0);
+    ::close(nonblocking_fd);
+    EXPECT_EQ(nonblocking.read(buffer, sizeof(buffer)), -1);
+    nonblocking.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(NamedPipeTest, Write_OnClosedHandle_ReturnsMinusOne) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_write_closed.fifo";
+    named_pipe::remove(fifo_path);
+
+    named_pipe blocking;
+    ASSERT_TRUE(blocking.create(fifo_path, false));
+    const int blocking_fd = blocking.native_handle();
+    ASSERT_GE(blocking_fd, 0);
+    ::close(blocking_fd);
+    EXPECT_EQ(blocking.write("x", 0), 0);
+    EXPECT_EQ(blocking.write("x", 1), -1);
+    blocking.close();
+
+    named_pipe nonblocking;
+    ASSERT_TRUE(nonblocking.create(fifo_path, true));
+    const int nonblocking_fd = nonblocking.native_handle();
+    ASSERT_GE(nonblocking_fd, 0);
+    ::close(nonblocking_fd);
+    EXPECT_EQ(nonblocking.write("x", 1), -1);
+    nonblocking.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(NamedPipeTest, Connect_Nonblocking_KeepsNonblockingMode) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_connect_nb.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, true));
+    ASSERT_TRUE(pipe.is_nonblocking());
+    ASSERT_TRUE(pipe.connect(fifo_path, 0));
+    EXPECT_TRUE(pipe.is_valid());
+    EXPECT_TRUE(pipe.is_nonblocking());
+    EXPECT_EQ(pipe.name(), fifo_path);
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(NamedPipeTest, SelfMoveAssignment_KeepsHandle) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_self_move.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, false));
+    const int fd = pipe.native_handle();
+    ASSERT_GE(fd, 0);
+    pipe = neforce::move(pipe);
+    EXPECT_TRUE(pipe.is_valid());
+    EXPECT_EQ(pipe.native_handle(), fd);
+    EXPECT_EQ(pipe.name(), fifo_path);
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(NamedPipeTest, Create_OnDirectoryPath_Throws) {
+    named_pipe pipe;
+    EXPECT_THROW(pipe.create("/tmp", false), pipe_exception);
+    EXPECT_FALSE(pipe.is_valid());
+}
+
+TEST_F(NamedPipeTest, SetNonblocking_OnZeroFlagDescriptor_Succeeds) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_flags_zero.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, false));
+    const int fd = pipe.native_handle();
+    ASSERT_GE(fd, 0);
+    ::close(fd);
+    const int temp_fd = ::open(fifo_path.data(), O_RDONLY | O_NONBLOCK);
+    ASSERT_GE(temp_fd, 0);
+    if (temp_fd != fd) {
+        ASSERT_NE(::dup2(temp_fd, fd), -1);
+        ::close(temp_fd);
+    }
+    ASSERT_EQ(::fcntl(fd, F_SETFL, 0), 0);
+    EXPECT_TRUE(pipe.set_nonblocking(true));
+    EXPECT_TRUE(pipe.is_nonblocking());
+    EXPECT_TRUE(pipe.set_nonblocking(false));
+    EXPECT_FALSE(pipe.is_nonblocking());
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+#    ifdef NEFORCE_PLATFORM_LINUX
+
+TEST_F(PipeTest, SetNonblockingFailsWhenReadHandleRejectsFlags) {
+    neforce::pipe p(false);
+    const int read_fd = p.native_read_handle();
+    ASSERT_GE(read_fd, 0);
+    ::close(read_fd);
+    const int path_fd = ::open("/tmp", O_PATH);
+    ASSERT_GE(path_fd, 0);
+    if (path_fd != read_fd) {
+        ASSERT_NE(::dup2(path_fd, read_fd), -1);
+        ::close(path_fd);
+    }
+    EXPECT_FALSE(p.set_nonblocking(true));
+    EXPECT_FALSE(p.is_nonblocking());
+    p.close_read();
+}
+
+TEST_F(PipeTest, SetNonblockingFailsWhenWriteHandleRejectsFlags) {
+    neforce::pipe p(false);
+    const int write_fd = p.native_write_handle();
+    ASSERT_GE(write_fd, 0);
+    ::close(write_fd);
+    const int path_fd = ::open("/tmp", O_PATH);
+    ASSERT_GE(path_fd, 0);
+    if (path_fd != write_fd) {
+        ASSERT_NE(::dup2(path_fd, write_fd), -1);
+        ::close(path_fd);
+    }
+    EXPECT_FALSE(p.set_nonblocking(true));
+    EXPECT_FALSE(p.is_nonblocking());
+    p.close_write();
+}
+
+TEST_F(NamedPipeTest, SetNonblockingFailsWhenDescriptorRejectsFlags) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_reject_flags.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, false));
+    const int fd = pipe.native_handle();
+    ASSERT_GE(fd, 0);
+    ::close(fd);
+    const int path_fd = ::open("/tmp", O_PATH);
+    ASSERT_GE(path_fd, 0);
+    if (path_fd != fd) {
+        ASSERT_NE(::dup2(path_fd, fd), -1);
+        ::close(path_fd);
+    }
+    EXPECT_FALSE(pipe.set_nonblocking(true));
+    EXPECT_FALSE(pipe.is_nonblocking());
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(PipeTest, Write_InterruptedBySignalRetriesAndSucceeds) {
+    neforce::pipe p(false, true);
+    const string payload(4U << 20U, 'F');
+    ASSERT_GT(p.write(payload.data(), payload.size()), 0);
+    ASSERT_TRUE(p.set_nonblocking(false));
+
+    g_signal_read_fd = p.native_read_handle();
+    struct sigaction action{};
+    action.sa_handler = drain_one_byte_on_signal;
+    ::sigemptyset(&action.sa_mask);
+    action.sa_flags = 0;
+    struct sigaction old_action{};
+    ASSERT_EQ(::sigaction(SIGALRM, &action, &old_action), 0);
+
+    struct itimerval timer{};
+    timer.it_value.tv_usec = 200000;
+    if (::setitimer(ITIMER_REAL, &timer, nullptr) != 0) {
+        ::sigaction(SIGALRM, &old_action, nullptr);
+        g_signal_read_fd = -1;
+        FAIL() << "setitimer failed";
+    }
+
+    const int written = p.write("x", 1);
+
+    struct itimerval clear_timer{};
+    ::setitimer(ITIMER_REAL, &clear_timer, nullptr);
+    ::sigaction(SIGALRM, &old_action, nullptr);
+    g_signal_read_fd = -1;
+
+    EXPECT_EQ(written, 1);
+}
+
+TEST_F(NamedPipeTest, Write_InterruptedBySignalRetriesAndSucceeds) {
+    const string fifo_path = "/tmp/" + pipe_name_ + "_eintr.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, true));
+    const string payload(4U << 20U, 'F');
+    ASSERT_GT(pipe.write(payload.data(), payload.size()), 0);
+    ASSERT_TRUE(pipe.set_nonblocking(false));
+
+    g_signal_read_fd = pipe.native_handle();
+    struct sigaction action{};
+    action.sa_handler = drain_one_byte_on_signal;
+    ::sigemptyset(&action.sa_mask);
+    action.sa_flags = 0;
+    struct sigaction old_action{};
+    ASSERT_EQ(::sigaction(SIGALRM, &action, &old_action), 0);
+
+    struct itimerval timer{};
+    timer.it_value.tv_usec = 200000;
+    if (::setitimer(ITIMER_REAL, &timer, nullptr) != 0) {
+        ::sigaction(SIGALRM, &old_action, nullptr);
+        g_signal_read_fd = -1;
+        pipe.close();
+        named_pipe::remove(fifo_path);
+        FAIL() << "setitimer failed";
+    }
+
+    const int written = pipe.write("x", 1);
+
+    struct itimerval clear_timer{};
+    ::setitimer(ITIMER_REAL, &clear_timer, nullptr);
+    ::sigaction(SIGALRM, &old_action, nullptr);
+    g_signal_read_fd = -1;
+
+    EXPECT_EQ(written, 1);
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+TEST_F(PipeTest, Write_AfterReaderClosesMidWrite_ReturnsPartialCount) {
+    neforce::pipe p(false);
+    thread closer([&p]() {
+        this_thread::sleep_for(milliseconds(200));
+        p.close_read();
+    });
+    const string payload(4U << 20U, 'F');
+    const int written = p.write(payload.data(), payload.size());
+    closer.join();
+
+    EXPECT_GT(written, 0);
+    EXPECT_LT(written, static_cast<int>(payload.size()));
+}
+
+TEST_F(NamedPipeTest, Write_AfterReaderClosesMidWrite_ReturnsPartialCount) {
+    neforce::pipe::ignore_sigpipe();
+    const string fifo_path = "/tmp/" + pipe_name_ + "_partial.fifo";
+    named_pipe::remove(fifo_path);
+    named_pipe pipe;
+    ASSERT_TRUE(pipe.create(fifo_path, true));
+    const int handle = pipe.native_handle();
+    ASSERT_GE(handle, 0);
+    const int reader_fd = ::open(fifo_path.data(), O_RDONLY | O_NONBLOCK);
+    ASSERT_GE(reader_fd, 0);
+    const int writer_fd = ::open(fifo_path.data(), O_WRONLY | O_NONBLOCK);
+    ASSERT_GE(writer_fd, 0);
+    ASSERT_NE(::dup2(writer_fd, handle), -1);
+    ::close(writer_fd);
+    ASSERT_TRUE(pipe.set_nonblocking(false));
+
+    thread closer([reader_fd]() {
+        this_thread::sleep_for(milliseconds(200));
+        ::close(reader_fd);
+    });
+    const string payload(4U << 20U, 'F');
+    const int written = pipe.write(payload.data(), payload.size());
+    closer.join();
+
+    EXPECT_GT(written, 0);
+    EXPECT_LT(written, static_cast<int>(payload.size()));
+    pipe.close();
+    named_pipe::remove(fifo_path);
+}
+
+#        if !defined(NEFORCE_HAS_ADDRESS_SANITIZER) && !defined(NEFORCE_HAS_MEMORY_SANITIZER) && \
+                !defined(NEFORCE_HAS_THREAD_SANITIZER)
+
+TEST_F(PipeTest, Constructor_FailsWhenFileDescriptorLimitExhausted) {
+    struct rlimit old_limit{};
+    ASSERT_EQ(::getrlimit(RLIMIT_NOFILE, &old_limit), 0);
+    struct rlimit temporary_limit = old_limit;
+    temporary_limit.rlim_cur = 0;
+    ASSERT_EQ(::setrlimit(RLIMIT_NOFILE, &temporary_limit), 0);
+    bool threw = false;
+    try {
+        neforce::pipe p(false);
+    } catch (const pipe_exception&) {
+        threw = true;
+    } catch (...) {
+        ::setrlimit(RLIMIT_NOFILE, &old_limit);
+        throw;
+    }
+    ::setrlimit(RLIMIT_NOFILE, &old_limit);
+    EXPECT_TRUE(threw);
+}
+
+#        endif
+
+#    endif
 
 #endif

@@ -1163,9 +1163,11 @@ public:
             send_response(e.response, !e.request.method.is_head(), true, e.request.version);
             return;
         } catch (const http_exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
             const auto code =
                     e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
+            if (static_cast<uint16_t>(code) >= 500) {
+                NEFORCE_REPORT_EXCEPTION(e);
+            }
             send_error(code, http_status_message(code));
             return;
         } catch (const exception& e) {
@@ -1586,17 +1588,25 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             static_cast<void>(send_response(client_socket.get(), e.response, !e.request.method.is_head()));
             keep_alive = false;
         } catch (const http_exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
-            const auto code =
-                    e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
-            send_error_response(client_socket.get(), code, http_status_message(code));
+            if (!stopping_.load()) {
+                const auto code =
+                        e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
+                if (static_cast<uint16_t>(code) >= 500) {
+                    NEFORCE_REPORT_EXCEPTION(e);
+                }
+                send_error_response(client_socket.get(), code, http_status_message(code));
+            }
             keep_alive = false;
         } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
-            send_error_response(client_socket.get(), http_status::internal_server_error, "Internal Server Error");
+            if (!stopping_.load()) {
+                NEFORCE_REPORT_EXCEPTION(e);
+                send_error_response(client_socket.get(), http_status::internal_server_error, "Internal Server Error");
+            }
             keep_alive = false;
         } catch (...) {
-            send_error_response(client_socket.get(), http_status::internal_server_error, "Unknown internal error");
+            if (!stopping_.load()) {
+                send_error_response(client_socket.get(), http_status::internal_server_error, "Unknown internal error");
+            }
             keep_alive = false;
         }
     }
@@ -2358,6 +2368,7 @@ bool http_server::start(const int backlog) {
         return false;
     }
     lock<mutex> lifecycle(lifecycle_mutex_);
+    stopping_.store(false);
     if (http3_tcp_isolated_) {
         return start_http3_listener();
     }
@@ -2412,6 +2423,7 @@ void http_server::stop() noexcept {
         return;
     }
     lock<mutex> lifecycle(lifecycle_mutex_);
+    stopping_.store(true);
     try {
         drain_http2_connections();
         // NOLINTNEXTLINE(bugprone-empty-catch)

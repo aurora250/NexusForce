@@ -906,7 +906,7 @@ namespace {
                 const size_t eq_pos = line.find('=');
                 if (eq_pos != string::npos) {
                     string_view value = line.tail(eq_pos + 1);
-                    if (value.front() == '"' && value.back() == '"') {
+                    if (value.length() >= 2 && value.front() == '"' && value.back() == '"') {
                         value = value.substr(1, value.length() - 2);
                     }
                     if (!os_version_info.product_name.empty()) {

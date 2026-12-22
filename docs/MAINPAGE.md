@@ -8,7 +8,7 @@
 [![Clang Tidy](https://img.shields.io/badge/Clang--Tidy-Passed-brightgreen?style=flat-square&logo=llvm&logoColor=white)](https://clang.llvm.org/extra/clang-tidy/)
 [![C++ Core Guidelines](https://img.shields.io/badge/C%2B%2B%20Core%20Guidelines-Checked-00599C?style=flat-square&logo=cplusplus&logoColor=white)](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 [![Valgrind](https://img.shields.io/badge/Valgrind-Passed-2E8B57?style=flat-square&logo=valgrind&logoColor=white)](https://valgrind.org)
-[![License](https://img.shields.io/badge/License-MIT-F9A825?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 [![Docs](https://img.shields.io/badge/Docs-Website-1565C0?style=flat-square&logo=readthedocs&logoColor=white)](https://nexusforce.org.cn)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-4CAF50?style=flat-square&logo=git&logoColor=white)](https://github.com/aurora250/NexusForce/pulls)
 
@@ -454,10 +454,10 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](https://github.com/aurora2
 
 ## ⚖️ 协议
 
-本项目基于 [MIT 开源协议](https://github.com/aurora250/NexusForce/blob/dev/LICENSE) 发布。
+本项目基于 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](https://github.com/aurora250/NexusForce/blob/dev/LICENSE) 发布（源码可用，非 OSI 开源许可）。
 
 本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 [THIRD_PARTY_NOTICES](https://github.com/aurora250/NexusForce/blob/dev/THIRD_PARTY_NOTICES.md)。
-分发二进制形式时请随附该文件：MIT 协议本身不覆盖移植代码与链接库的署名要求。
+分发二进制形式时请随附该文件：MITNC-1.0 协议本身不覆盖移植代码与链接库的署名要求。
 
 ---
 

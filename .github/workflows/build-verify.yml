@@ -320,11 +320,12 @@ jobs:
           if ! grep -q 'VCPKG_LINKER_FLAGS' "$LOONG_TRIPLET"; then
             printf 'set(VCPKG_LINKER_FLAGS "-fuse-ld=bfd")\n' | sudo tee -a "$LOONG_TRIPLET" > /dev/null
           fi
-          # Brotli detects 64-bit LoongArch through __loongarch_lp64; the Ubuntu cross GCC
-          # only defines __loongarch64, which leaves __attribute__((model("small"))) enabled
-          # and fails to compile. Define the macro so the port skips that attribute.
-          if ! grep -q '__loongarch_lp64' "$LOONG_TRIPLET"; then
-            printf 'list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DCMAKE_C_FLAGS=-D__loongarch_lp64" "-DCMAKE_CXX_FLAGS=-D__loongarch_lp64")\n' | sudo tee -a "$LOONG_TRIPLET" > /dev/null
+          # Brotli enables __attribute__((model("small"))) when the compiler advertises the
+          # model attribute; Ubuntu's LoongArch cross GCC advertises it but rejects the
+          # argument. Also define __loongarch_lp64 for Brotli's 64-bit target detection.
+          printf '#define __has_attribute(x) 0\n' > "$RUNNER_TEMP/loongarch_compat.h"
+          if ! grep -q 'loongarch_compat.h' "$LOONG_TRIPLET"; then
+            printf 'list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS "-DCMAKE_C_FLAGS=-D__loongarch_lp64 -include%s/loongarch_compat.h" "-DCMAKE_CXX_FLAGS=-D__loongarch_lp64 -include%s/loongarch_compat.h")\n' "$RUNNER_TEMP" "$RUNNER_TEMP" | sudo tee -a "$LOONG_TRIPLET" > /dev/null
           fi
 
       - name: Install Ninja (Windows)

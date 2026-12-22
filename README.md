@@ -13,7 +13,7 @@
   <a href="https://clang.llvm.org/extra/clang-tidy/"><img src="https://img.shields.io/badge/Clang--Tidy-Passed-brightgreen?style=flat-square&logo=llvm&logoColor=white" alt="Clang Tidy"></a>
   <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"><img src="https://img.shields.io/badge/C%2B%2B%20Core%20Guidelines-Checked-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++ Core Guidelines"></a>
   <a href="https://valgrind.org"><img src="https://img.shields.io/badge/Valgrind-Passed-2E8B57?style=flat-square&logo=valgrind&logoColor=white" alt="Valgrind"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-F9A825?style=flat-square" alt="License"></a>
+  <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square" alt="License"></a>
   <a href="https://nexusforce.org.cn"><img src="https://img.shields.io/badge/Docs-Website-1565C0?style=flat-square&logo=readthedocs&logoColor=white" alt="Docs"></a>
   <a href="https://github.com/aurora250/NexusForce/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-4CAF50?style=flat-square&logo=git&logoColor=white" alt="PRs Welcome"></a>
 </p>
@@ -689,12 +689,12 @@ For complete API documentation, please visit the [NexusForce Documentation Websi
 
 ## ⚖️ License
 
-This project is licensed under the [MIT License](LICENSE)
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (source-available, not OSI open source)
 
 Copyright notices and full license texts for the third-party code included in,
 and the libraries linked into, this project are in
 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Ship that file with any binary
-distribution: the MIT License alone does not cover the attribution requirements
+distribution: the MITNC-1.0 License alone does not cover the attribution requirements
 of the ported code and linked libraries.
 
 ---
