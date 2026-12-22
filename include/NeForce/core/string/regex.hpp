@@ -108,13 +108,17 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  *
  * **通用差异**
  * - 位置与长度以 UTF-8 字节为单位，不是码位索引
- * - `$` 默认匹配串尾或串尾换行符之前，严格串尾用 `regex_option::dollar_endonly`
+ * - `^` 在 `multiline` 下匹配串首或内部换行之后，不匹配末尾换行之后（与 PCRE2 一致，ECMAScript 模式按 ES 允许末尾换行之后）
+ * - `$` 默认匹配串尾或串尾换行符之前，严格串尾用 `regex_option::dollar_endonly`（按 PCRE2 语义，启用 `multiline` 时该选项被忽略）
  * - 未开启 `utf` 时 `.`、字符类与 `\\X` 都按字节而不是码位工作
  *
  * **ECMAScript（ECMA-262 §22.2）**
  * - 默认（未开 `regex_option::ecmascript`）时 `.` 只排除 LF，而 ES 排除 CR、LF、U+2028、U+2029，
  *   `\\s` 默认是 POSIX 空白集，ES 还含 U+00A0、U+FEFF 与 LS/PS，`\\d` `\\w` `\\b` 在 `ucp` 下变为
  *   Unicode 语义，而 ES 即使带 `u` 标志也保持 ASCII
+ * - 未启用 `m` 时 `$` 只匹配串尾，不会匹配末尾换行符之前，启用 `m` 时按 ES 语义匹配行尾
+ * - 量词内部的子表达式可匹配空串时，重复迭代与捕获组记录沿用 PCRE2/Perl 语义，不完全等同 ES
+ *   （例如 `(b?)?` 的捕获组参与状态和 `(?:\\d{0,2}?){0,2}` 的实际匹配长度可能不同）
  * - `[^]`（任意字符）与 `[]`（空类）默认非法，需 `ecmascript` 或 `allow_empty_class`
  * - `\\uHHHH` 与 `\\u{...}` 默认非法，需 `ecmascript` 或 `alt_bsux`
  * - 即使开启 `ecmascript`，仍有以下差异：`m` 标志的行终止符只识别 LF（ES 含 CR、U+2028、U+2029），
@@ -129,6 +133,7 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(regex_exception, value_exception, "Regex Operati
  *   但**仍不提供最左最长语义**，`[[=a=]]` 只包含该字符自身（不按 locale 排序规则扩展），
  *   多字符排序元素 `[[.ch.]]` 在编译期报错
  * - **BRE 未实现**：`\\(` `\\)` `\\{m,n\\}` 这套语法没有独立的解析入口，传入对应选项会抛出 `regex_exception`
+ * - 开启 `posix_extended` 后量词后缀 `?` / `+` 仍按 PCRE 风格解析（POSIX ERE 不定义惰性/占有量词），严格 POSIX 输入不应依赖这些后缀
  *
  * **Perl 5 / PCRE2**
  * - 未实现：`(*COMMIT)`、callout `(?C...)`、`(?[...])` 扩展字符类、`(??{ })` 运行时代码块、
@@ -509,7 +514,7 @@ public:
 
 private:
     void* code_{nullptr};                      ///< 正则表达式
-    string pattern_;                           ///< 原始正则表达式模式
+    const string* pattern_{nullptr};           ///< 编译程序持有的原始模式
     regex_option options_{regex_option::none}; ///< 编译选项
     analysis_result analysis_{};               ///< 编译期结构分析
     int capture_count_ = 0;                    ///< 捕获组数量
@@ -635,7 +640,7 @@ public:
      * @brief 获取正则表达式模式
      * @return 原始正则表达式字符串
      */
-    NEFORCE_NODISCARD const string& pattern() const noexcept { return pattern_; }
+    NEFORCE_NODISCARD string_view pattern() const noexcept { return pattern_ != nullptr ? pattern_->view() : ""; }
 
     /**
      * @brief 检查正则表达式是否有效

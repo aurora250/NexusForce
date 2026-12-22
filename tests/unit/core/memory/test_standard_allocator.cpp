@@ -3,6 +3,13 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 
+namespace {
+    struct oversized_element {
+        char data_[static_cast<uint64_t>(1) << 32];
+    };
+} // namespace
+
+
 TEST(CoreStandardAllocatorTest, AllocatesAlignedStorageForEveryArrayElement) {
     struct alignas(64) element {
         int value_;
@@ -62,3 +69,21 @@ TEST(CoreStandardAllocatorTest, SingleElementAllocationAndDeallocation) {
     block[8191] = 'y';
     big_allocator::deallocate(block, 8192);
 }
+
+TEST(CoreStandardAllocatorTest, ZeroElementAllocationReturnsNullWhenMaxSizeIsZero) {
+    using allocator = standard_allocator<oversized_element>;
+    EXPECT_EQ(allocator::allocate(0), nullptr);
+    allocator::deallocate(nullptr, 0);
+}
+
+#ifdef NEFORCE_STATE_DEBUG
+TEST(CoreStandardAllocatorTest, DebugVerifyRejectsInvalidDeallocationContracts) {
+    EXPECT_DEATH(standard_allocator<int>::deallocate(nullptr, 1),
+                 "null pointer cannot point to a block of non-zero size");
+    int* value = standard_allocator<int>::allocate();
+    ASSERT_NE(value, nullptr);
+    EXPECT_DEATH(standard_allocator<int>::deallocate(value, standard_allocator<int>::max_size() + 1),
+                 "invalid deallocation size");
+    standard_allocator<int>::deallocate(value);
+}
+#endif

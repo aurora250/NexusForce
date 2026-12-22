@@ -13,6 +13,7 @@ public:
     void configure(const uint32_t options) noexcept {
         utf_ = (options & opt_utf) != 0;
         dollar_endonly_ = (options & static_cast<uint32_t>(opt_dollar_endonly)) != 0;
+        ecmascript_ = (options & opt_ecmascript) != 0;
         multiline_circumflex_ = (options & opt_alt_circumflex) != 0;
     }
 
@@ -33,7 +34,32 @@ public:
 
         finish_required(root);
         detect_start_run(root);
+        resolve_call_fixups();
+    }
 
+    void compile_minimal(const int32_t root) {
+        code.reserve(48);
+        has_calls_ = has_call_node(root);
+
+        emit(op::save, 0);
+        compile_node(root);
+        emit(op::save, 1);
+        emit(op::match);
+        resolve_call_fixups();
+    }
+
+    vector<instruction> code;
+    int loop_count = 0;
+    int lookaround_depth_ = 0;
+    bool has_calls_ = false;
+
+private:
+    struct call_fixup {
+        int32_t ip;
+        int32_t group;
+    };
+
+    void resolve_call_fixups() {
         for (const auto& fixup: call_fixups_) {
             int32_t target = 0;
 
@@ -48,17 +74,6 @@ public:
             code[static_cast<size_t>(fixup.ip)].a = target;
         }
     }
-
-    vector<instruction> code;
-    int loop_count = 0;
-    int lookaround_depth_ = 0;
-    bool has_calls_ = false;
-
-private:
-    struct call_fixup {
-        int32_t ip;
-        int32_t group;
-    };
 
     int32_t emit(const op kind, const int32_t a = 0, const int32_t b = 0, const int32_t c = 0, const int32_t d = 0,
                  const int32_t e = 0, const int32_t f = 0) {
@@ -366,7 +381,9 @@ private:
 
                 if (entry.mode == node::repeat_mode::possessive ||
                     (entry.mode == node::repeat_mode::greedy && can_possessify(index))) {
-                    final_possessive_[static_cast<size_t>(index)] = 1;
+                    if (static_cast<size_t>(index) < final_possessive_.size()) {
+                        final_possessive_[static_cast<size_t>(index)] = 1;
+                    }
 
                     if (entry.maximum < 0 && entry.minimum <= 1 && emit_single_char_run(entry)) {
                         break;
@@ -420,10 +437,11 @@ private:
                 emit(op::backref, entry.group, entry.caseless ? 1 : 0);
                 break;
             case node::kind::begin_line:
-                emit(op::begin_line, entry.multiline ? 1 : 0, multiline_circumflex_ ? 1 : 0);
+                emit(op::begin_line, entry.multiline ? 1 : 0, multiline_circumflex_ ? 1 : 0, ecmascript_ ? 1 : 0);
                 break;
             case node::kind::end_line:
-                emit(op::end_line, entry.multiline ? 1 : 0, 0, dollar_endonly_ || entry.posix ? 1 : 0);
+                emit(op::end_line, entry.multiline ? 1 : 0, 0,
+                     entry.posix || ((dollar_endonly_ || ecmascript_) && !entry.multiline) ? 1 : 0);
                 break;
             case node::kind::begin_subject:
                 emit(op::begin_subject);
@@ -516,6 +534,27 @@ public:
 
         void set(const uint32_t byte) noexcept { bits[byte >> 3] |= static_cast<uint8_t>(1U << (byte & 7U)); }
 
+        void set_range(const uint32_t first, const uint32_t last) noexcept {
+            if (first > last) {
+                return;
+            }
+
+            const uint32_t first_byte = first >> 3;
+            const uint32_t last_byte = last >> 3;
+
+            if (first_byte == last_byte) {
+                const uint32_t width = last - first + 1U;
+                bits[first_byte] |= static_cast<uint8_t>(((1U << width) - 1U) << (first & 7U));
+                return;
+            }
+
+            bits[first_byte] |= static_cast<uint8_t>(0xFFU << (first & 7U));
+            for (uint32_t byte = first_byte + 1; byte < last_byte; ++byte) {
+                bits[byte] = 0xFFU;
+            }
+            bits[last_byte] |= static_cast<uint8_t>((1U << ((last & 7U) + 1U)) - 1U);
+        }
+
         NEFORCE_NODISCARD bool test(const uint32_t byte) const noexcept {
             return (bits[byte >> 3] & static_cast<uint8_t>(1U << (byte & 7U))) != 0;
         }
@@ -552,6 +591,27 @@ private:
         uint8_t bits[32] = {};
 
         void set(const uint32_t byte) noexcept { bits[byte >> 3] |= static_cast<uint8_t>(1U << (byte & 7U)); }
+
+        void set_range(const uint32_t first, const uint32_t last) noexcept {
+            if (first > last) {
+                return;
+            }
+
+            const uint32_t first_byte = first >> 3;
+            const uint32_t last_byte = last >> 3;
+
+            if (first_byte == last_byte) {
+                const uint32_t width = last - first + 1U;
+                bits[first_byte] |= static_cast<uint8_t>(((1U << width) - 1U) << (first & 7U));
+                return;
+            }
+
+            bits[first_byte] |= static_cast<uint8_t>(0xFFU << (first & 7U));
+            for (uint32_t byte = first_byte + 1; byte < last_byte; ++byte) {
+                bits[byte] = 0xFFU;
+            }
+            bits[last_byte] |= static_cast<uint8_t>((1U << ((last & 7U) + 1U)) - 1U);
+        }
 
         NEFORCE_NODISCARD int popcount() const noexcept {
             int total = 0;
@@ -670,9 +730,7 @@ private:
                         break;
                     }
 
-                    for (uint32_t value = range.first; value <= range.last; ++value) {
-                        mask.set(value);
-                    }
+                    mask.set_range(range.first, range.last);
                 }
 
                 if (ascii_only && mask.has_data() && mask.popcount() <= 64) {
@@ -1137,7 +1195,7 @@ private:
                 } else if (child_first_valid) {
                     propagate_follow(entry.children[0], child_first, true);
                 } else {
-                    propagate_follow(entry.children[0], follow, follow_valid);
+                    propagate_follow(entry.children[0], follow, false);
                 }
                 break;
             }
@@ -1201,15 +1259,10 @@ private:
     void add_range(const uint32_t first, const uint32_t last, byte_bits& set) const {
         const uint8_t low = lead_byte(first);
         const uint8_t high = lead_byte(last);
-
-        for (uint32_t value = low; value <= high; ++value) {
-            set.set(value);
-        }
+        set.set_range(low, high);
 
         if (first < 0x80U && last >= 0x80U) {
-            for (uint32_t value = first; value <= 0x7FU; ++value) {
-                set.set(value);
-            }
+            set.set_range(first, 0x7FU);
         }
     }
 
@@ -1285,16 +1338,21 @@ private:
                 return collect_first(entry.children[0], set);
             }
             case node::kind::alternate: {
+                const bool was_anchored = start_anchored_;
+                bool all_anchored = true;
+                bool all_first = true;
                 bool any = false;
 
                 for (const int32_t child: entry.children) {
-                    if (!collect_first(child, set)) {
-                        return false;
-                    }
+                    start_anchored_ = false;
+                    const bool first = collect_first(child, set);
+                    all_first = all_first && first;
+                    all_anchored = all_anchored && start_anchored_;
                     any = true;
                 }
 
-                return any;
+                start_anchored_ = was_anchored || all_anchored;
+                return all_first && any;
             }
             case node::kind::concat: {
                 for (const int32_t child: entry.children) {
@@ -1336,6 +1394,7 @@ private:
     vector<call_fixup> call_fixups_;
     bool utf_ = false;
     bool dollar_endonly_ = false;
+    bool ecmascript_ = false;
     bool multiline_circumflex_ = false;
 };
 

@@ -13,7 +13,7 @@
   <a href="https://clang.llvm.org/extra/clang-tidy/"><img src="https://img.shields.io/badge/Clang--Tidy-Passed-brightgreen?style=flat-square&logo=llvm&logoColor=white" alt="Clang Tidy"></a>
   <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"><img src="https://img.shields.io/badge/C%2B%2B%20Core%20Guidelines-Checked-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++ Core Guidelines"></a>
   <a href="https://valgrind.org"><img src="https://img.shields.io/badge/Valgrind-Passed-2E8B57?style=flat-square&logo=valgrind&logoColor=white" alt="Valgrind"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-F9A825?style=flat-square" alt="License"></a>
+  <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square" alt="License"></a>
   <a href="https://nexusforce.org.cn"><img src="https://img.shields.io/badge/Docs-Website-1565C0?style=flat-square&logo=readthedocs&logoColor=white" alt="Docs"></a>
   <a href="https://github.com/aurora250/NexusForce/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-4CAF50?style=flat-square&logo=git&logoColor=white" alt="PRs Welcome"></a>
 </p>
@@ -685,10 +685,10 @@ nexusforce_deploy_runtime(my_app)
 
 ## ⚖️ 协议
 
-本项目基于 [MIT 开源协议](LICENSE) 发布。
+本项目基于 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](LICENSE) 发布（源码可用，非 OSI 开源许可）。
 
 本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)。
-分发二进制形式时请随附该文件：MIT 协议本身不覆盖移植代码与链接库的署名要求。
+分发二进制形式时请随附该文件：MITNC-1.0 协议本身不覆盖移植代码与链接库的署名要求。
 
 ---
 

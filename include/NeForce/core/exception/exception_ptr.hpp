@@ -14,6 +14,24 @@
 #include "NeForce/core/memory/unique_ptr.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
+class stacktrace;
+class exception_ptr;
+
+/**
+ * @brief 创建携带显式堆栈跟踪的异常指针
+ * @param error 要包装的异常对象
+ * @param trace 显式保存的堆栈跟踪
+ * @return 异常指针，分配失败时返回空指针
+ */
+NEFORCE_API exception_ptr make_traced_exception_ptr(const exception& error, const stacktrace& trace) noexcept;
+
+/**
+ * @brief 使用异常对象自带的可选堆栈跟踪创建异常指针
+ * @param error 要包装的异常对象
+ * @return 异常指针，异常未设置 trace 时保存空堆栈并回退当前行为，分配失败时返回空指针
+ */
+NEFORCE_API exception_ptr make_traced_exception_ptr(const exception& error) noexcept;
+
 /**
  * @defgroup ExceptionHandling 异常处理
  * @brief 异常处理类与工具
@@ -104,7 +122,8 @@ public:
  * @class owned_exception_wrapper
  * @brief 持有异常对象的包装器
  */
-class owned_exception_wrapper final : public exception_wrapper {
+class owned_exception_wrapper : public exception_wrapper {
+protected:
     unique_ptr<exception> exception_; ///< 持有的异常对象
 
 public:
@@ -123,6 +142,12 @@ public:
         exception_->rethrow();
         unreachable();
     }
+
+    /**
+     * @brief 获取持有的异常对象
+     * @return 异常对象常量引用
+     */
+    NEFORCE_NODISCARD const exception& owned_exception() const noexcept { return *exception_; }
 
     /**
      * @brief 获取异常类型信息
@@ -209,8 +234,13 @@ private:
     template <typename Ex>
     friend exception_ptr make_exception_ptr(Ex ex) noexcept;
 
-    friend exception_ptr NEFORCE_API current_exception() noexcept;
+    friend class stacktrace;
 
+    friend NEFORCE_API exception_ptr make_traced_exception_ptr(const exception& error,
+                                                               const stacktrace& trace) noexcept;
+    friend NEFORCE_API exception_ptr make_traced_exception_ptr(const exception& error) noexcept;
+
+    friend exception_ptr NEFORCE_API current_exception() noexcept;
     friend void NEFORCE_API rethrow_exception(const exception_ptr&);
 
     template <typename Ex>

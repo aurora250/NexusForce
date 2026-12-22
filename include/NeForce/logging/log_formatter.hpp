@@ -19,21 +19,39 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
+ * @enum log_placeholder_kind
+ * @brief 日志格式占位符类型
+ */
+enum class log_placeholder_kind : uint8_t {
+    literal,  ///< 字面文本
+    context,  ///< 上下文字段
+    time,     ///< 时间
+    level,    ///< 级别
+    file,     ///< 源文件名
+    filepath, ///< 源文件路径
+    line,     ///< 行号
+    func,     ///< 函数名
+    thread,   ///< 线程 ID
+    name,     ///< Logger 名称
+    message,  ///< 日志消息
+    unknown   ///< 未知占位符
+};
+
+/**
  * @class log_formatter
  * @brief 日志格式化器
  *
  * 支持以下占位符：
  * - {time}     : 时间戳
  * - {level}    : 日志级别
- * - {file}     : 源文件名（仅文件名，不含路径）
- * - {filepath} : 源文件完整路径
+ * - {file}     : 源文件名
+ * - {filepath} : 源文件路径
  * - {line}     : 行号
  * - {func}     : 函数名
  * - {name}     : Logger 名称
  * - {thread}   : 线程ID
  * - {message}  : 日志消息
  * - {context.key} : 上下文中的指定键
- * - {color:start} / {color:end} : ANSI 颜色标记
  *
  * 示例模式："[{time}] [{level}] {file}:{line} - {message}"
  */
@@ -44,11 +62,13 @@ private:
      * @brief 格式化模式的一个片段
      */
     struct part {
-        bool is_placeholder; ///< 是否为占位符（true）或字面文本（false）
-        string text;         ///< 占位符名或字面文本内容
+        bool is_placeholder;       ///< 是否为占位符
+        log_placeholder_kind kind; ///< 占位符类型
+        string text;               ///< 占位符名或字面文本内容
 
-        part(const bool is_ph, string t) noexcept :
+        part(const bool is_ph, string t, const log_placeholder_kind k = log_placeholder_kind::literal) noexcept :
         is_placeholder(is_ph),
+        kind(k),
         text(_NEFORCE move(t)) {}
 
         ~part() = default;
@@ -82,7 +102,14 @@ public:
      * @param event 要格式化的日志事件
      * @return 格式化后的字符串
      */
-    NEFORCE_NODISCARD string format(const log_event& event);
+    NEFORCE_NODISCARD string format(const log_event& event) const;
+
+    /**
+     * @brief 将日志事件格式化到已有缓冲区
+     * @param event 要格式化的日志事件
+     * @param result 输出缓冲区，调用前会被清空
+     */
+    void format_to(const log_event& event, string& result) const;
 };
 
 /** @} */ // Logging

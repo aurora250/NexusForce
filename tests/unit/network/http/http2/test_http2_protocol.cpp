@@ -1849,3 +1849,867 @@ TEST_F(HpackRoundtripTest, MaxTableSizeLimits) {
     auto decoded = decoder.decode(encoded.data(), encoded.size());
     EXPECT_EQ(decoded.size(), headers.size());
 }
+
+TEST(Http2PriorityTree, RejectsInvalidUpdatesAndClears) {
+    http2_priority_tree tree;
+    EXPECT_FALSE(tree.update(0, http2_priority{0, 15, false}));
+    EXPECT_TRUE(tree.update(1, http2_priority{0, 15, false}));
+    EXPECT_FALSE(tree.update(1, http2_priority{1, 15, false}));
+    EXPECT_FALSE(tree.remove(0));
+    EXPECT_FALSE(tree.remove(9));
+    EXPECT_FALSE(tree.is_descendant(7, 1));
+    EXPECT_TRUE(tree.is_descendant(1, 1));
+    tree.clear();
+    EXPECT_EQ(tree.size(), 0u);
+    EXPECT_FALSE(tree.contains(1));
+    EXPECT_TRUE(tree.priority_order().empty());
+    EXPECT_TRUE(tree.children(0).empty());
+}
+
+TEST(Http2PriorityTree, EqualWeightSiblingsOrderById) {
+    http2_priority_tree tree;
+    tree.update(5, http2_priority{0, 15, false});
+    tree.update(3, http2_priority{0, 15, false});
+    tree.update(1, http2_priority{0, 15, false});
+
+    const auto order = tree.priority_order();
+    ASSERT_EQ(order.size(), 3u);
+    EXPECT_EQ(order[0], 1u);
+    EXPECT_EQ(order[1], 3u);
+    EXPECT_EQ(order[2], 5u);
+}
+
+TEST(HpackErrorPaths, TruncatedIndexedIntegerIsReported) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0xFF};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::truncated);
+    EXPECT_TRUE(decoder.has_error());
+    EXPECT_EQ(decoder.error(), hpack_error::truncated);
+    decoder.reset_error();
+    EXPECT_FALSE(decoder.has_error());
+    EXPECT_EQ(decoder.error(), hpack_error::none);
+}
+
+TEST(HpackErrorPaths, IntegerOverflowOnContinuation) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x7F, 0x80, 0x80, 0x80, 0x80, 0x90};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::integer_overflow);
+}
+
+TEST(HpackErrorPaths, TruncatedLiteralNameString) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x40};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::truncated);
+}
+
+TEST(HpackErrorPaths, TruncatedLiteralNameIndex) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x7F};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::truncated);
+}
+
+TEST(HpackErrorPaths, LiteralNameIndexOutOfRange) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x7E};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::invalid_index);
+}
+
+TEST(HpackErrorPaths, LiteralValueStringTruncated) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x40, 0x01, 'a', 0x7F};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::truncated);
+}
+
+TEST(HpackErrorPaths, WithoutIndexingNameIndexOutOfRange) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x0F, 0x2F};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(input.data(), input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::invalid_index);
+}
+
+TEST(HpackErrorPaths, WithoutIndexingEmitsLiteralFields) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x00, 0x01, 'a', 0x01, 'b'};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_TRUE(decoder.decode(input.data(), input.size(), out, error));
+    ASSERT_EQ(out.size(), 1u);
+    EXPECT_EQ(out[0].name, "a");
+    EXPECT_EQ(out[0].value, "b");
+    EXPECT_EQ(error, hpack_error::none);
+}
+
+TEST(HpackErrorPaths, WithoutIndexingUsesStaticName) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector input{0x04, 0x01, 'x'};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_TRUE(decoder.decode(input.data(), input.size(), out, error));
+    ASSERT_EQ(out.size(), 1u);
+    EXPECT_EQ(out[0].name, ":path");
+    EXPECT_EQ(out[0].value, "x");
+    EXPECT_EQ(error, hpack_error::none);
+}
+
+TEST(HpackErrorPaths, HuffmanErrorCodesAreMapped) {
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    hpack_decoder eos_decoder(4_KB);
+    const byte_vector eos_input{0x10, 0x84, 0xFF, 0xFF, 0xFF, 0xFF};
+    EXPECT_FALSE(eos_decoder.decode(eos_input.data(), eos_input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::huffman_eos);
+
+    hpack_decoder padding_decoder(4_KB);
+    const byte_vector padding_input{0x10, 0x00, 0x81, 0x18};
+    error = hpack_error::none;
+    EXPECT_FALSE(padding_decoder.decode(padding_input.data(), padding_input.size(), out, error));
+    EXPECT_EQ(error, hpack_error::huffman_padding);
+}
+
+TEST(HpackErrorPaths, DecoderTableAccounting) {
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
+    EXPECT_EQ(decoder.max_table_size(), 4_KB);
+    EXPECT_EQ(decoder.table_size(), 0u);
+    EXPECT_EQ(decoder.current_table_size(), 0_B);
+
+    vector<hpack_header_field> headers{{"x-meta", "value"}};
+    const auto encoded = encoder.encode(headers);
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    ASSERT_TRUE(decoder.decode(encoded.data(), encoded.size(), out, error));
+    EXPECT_EQ(error, hpack_error::none);
+    EXPECT_EQ(decoder.table_size(), 1u);
+    EXPECT_EQ(decoder.current_table_size(), byte_size{43});
+
+    decoder.set_max_table_size(0_B);
+    EXPECT_EQ(decoder.max_table_size(), 0_B);
+    EXPECT_EQ(decoder.table_size(), 0u);
+    EXPECT_EQ(decoder.current_table_size(), 0_B);
+}
+
+TEST_F(HpackTest, LongHeaderValuesUseMultiByteIntegers) {
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
+    const string long_value(200, 'v');
+    vector<hpack_header_field> headers{{"x-long", long_value}};
+    const auto encoded = encoder.encode(headers);
+    EXPECT_GT(encoded.size(), 126u);
+    const auto decoded = decoder.decode(encoded.data(), encoded.size());
+    ASSERT_EQ(decoded.size(), 1u);
+    EXPECT_EQ(decoded[0].name, "x-long");
+    EXPECT_EQ(decoded[0].value, long_value);
+}
+
+TEST_F(HpackTest, TableSizeUpdateIsEncodedAndEvicts) {
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
+    const auto first = encoder.encode({{"x-table", "value"}});
+    ASSERT_FALSE(decoder.decode(first.data(), first.size()).empty());
+    EXPECT_EQ(encoder.table_size(), 1u);
+
+    encoder.set_max_table_size(0_B);
+    EXPECT_EQ(encoder.max_table_size(), 0_B);
+    const auto second = encoder.encode({{"x-table", "value"}});
+    ASSERT_FALSE(second.empty());
+    EXPECT_EQ(second[0], byte_t{0x20});
+    EXPECT_EQ(encoder.table_size(), 0u);
+    const auto decoded = decoder.decode(second.data(), second.size());
+    ASSERT_EQ(decoded.size(), 1u);
+    EXPECT_EQ(decoded[0].name, "x-table");
+}
+
+TEST_F(HpackRoundtripTest, RepeatedFieldUsesDynamicTableIndex) {
+    hpack_encoder encoder(4_KB);
+    hpack_decoder decoder(4_KB);
+    const vector<hpack_header_field> headers{{"x-repeat-index", "value"}};
+    const auto first = encoder.encode(headers);
+    const auto second = encoder.encode(headers);
+    ASSERT_EQ(second.size(), 1u);
+    EXPECT_EQ(second[0], byte_t{0xBE});
+    auto decoded = decoder.decode(first.data(), first.size());
+    ASSERT_EQ(decoded.size(), 1u);
+    decoded = decoder.decode(second.data(), second.size());
+    ASSERT_EQ(decoded.size(), 1u);
+    EXPECT_EQ(decoded[0].name, "x-repeat-index");
+    EXPECT_EQ(decoded[0].value, "value");
+}
+
+TEST_F(Http2FrameTest, EncodeDecodePaddedDataFrame) {
+    http2_framer framer;
+    http2_data_frame frame;
+    frame.stream_id = 1;
+    frame.end_stream = true;
+    frame.pad_length = 3;
+    const string payload = "body";
+    frame.data.assign(reinterpret_cast<const byte_t*>(payload.data()),
+                      reinterpret_cast<const byte_t*>(payload.data()) + payload.size());
+
+    const auto encoded = http2_framer::encode_data_frame(frame);
+    ASSERT_EQ(encoded.size(), 9u + 1u + payload.size() + 3u);
+    EXPECT_EQ(encoded[4], static_cast<uint8_t>(http2_flag::padded | http2_flag::end_stream));
+    EXPECT_EQ(encoded[9], 3u);
+
+    http2_flag flags = static_cast<http2_flag>(encoded[4]);
+    byte_vector data;
+    uint8_t pad_length = 0;
+    http2_error error = http2_error::no_error;
+    ASSERT_TRUE(
+            http2_framer::parse_data_payload(flags, encoded.data() + 9, encoded.size() - 9, data, pad_length, error));
+    EXPECT_EQ(error, http2_error::no_error);
+    EXPECT_EQ(pad_length, 3u);
+    EXPECT_EQ(string(data.begin(), data.end()), payload);
+
+    bool decoded = false;
+    framer.decode_frames(encoded.data(), encoded.size(),
+                         [&](http2_frame_type type, http2_flag decoded_flags, uint32_t sid, const byte_t*, size_t len) {
+                             if (type == http2_frame_type::data && sid == 1) {
+                                 decoded = true;
+                                 EXPECT_EQ(len, encoded.size() - 9);
+                                 EXPECT_NE(decoded_flags & http2_flag::padded, http2_flag::none);
+                                 EXPECT_NE(decoded_flags & http2_flag::end_stream, http2_flag::none);
+                             }
+                         });
+    EXPECT_TRUE(decoded);
+}
+
+TEST_F(Http2FrameTest, EncodeDecodePaddedHeadersWithPriority) {
+    http2_headers_frame frame;
+    frame.stream_id = 1;
+    frame.end_stream = true;
+    frame.end_headers = true;
+    frame.has_priority = true;
+    frame.priority = http2_priority{0, 200, true};
+    frame.pad_length = 2;
+    frame.header_block = {0x82};
+
+    const auto encoded = http2_framer::encode_headers_frame(frame);
+    ASSERT_EQ(encoded.size(), 18u);
+    EXPECT_EQ(encoded[4], static_cast<uint8_t>(http2_flag::end_stream | http2_flag::end_headers | http2_flag::priority |
+                                               http2_flag::padded));
+
+    http2_headers_payload parsed;
+    http2_error error = http2_error::no_error;
+    ASSERT_TRUE(http2_framer::parse_headers_payload(static_cast<http2_flag>(encoded[4]), encoded.data() + 9,
+                                                    encoded.size() - 9, parsed, error));
+    EXPECT_EQ(error, http2_error::no_error);
+    EXPECT_EQ(parsed.pad_length, 2u);
+    EXPECT_TRUE(parsed.has_priority);
+    EXPECT_TRUE(parsed.priority.exclusive);
+    EXPECT_EQ(parsed.priority.stream_dependency, 0u);
+    EXPECT_EQ(parsed.priority.weight, 200u);
+    ASSERT_EQ(parsed.header_block.size(), 1u);
+    EXPECT_EQ(parsed.header_block[0], 0x82u);
+}
+
+TEST_F(Http2FrameTest, EncodePriorityFrameRejectsStreamZero) {
+    const auto encoded = http2_framer::encode_priority_frame(0, http2_priority{0, 15, false});
+    EXPECT_TRUE(encoded.empty());
+}
+
+TEST_F(Http2PushPromiseTest, EncodePaddedPushPromiseCarriesPad) {
+    http2_push_promise_frame frame;
+    frame.stream_id = 1;
+    frame.promised_stream_id = 2;
+    frame.end_headers = true;
+    frame.pad_length = 3;
+    frame.header_block = {0x82};
+
+    const auto encoded = http2_framer::encode_push_promise_frame(frame);
+    ASSERT_EQ(encoded.size(), 18u);
+    EXPECT_EQ(encoded[4], static_cast<uint8_t>(http2_flag::end_headers | http2_flag::padded));
+    EXPECT_EQ(encoded[9], 3u);
+    EXPECT_EQ(endian::read_be32(encoded.data() + 10), 2u);
+    EXPECT_EQ(encoded[14], 0x82u);
+}
+
+TEST(Http2FrameStandards, GoawayShortPayloadRejected) {
+    http2_framer framer;
+    size_t callbacks = 0;
+    const auto frame = raw_frame(4, http2_frame_type::goaway, http2_flag::none, 0);
+    framer.decode_frames(frame.data(), frame.size(),
+                         [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++callbacks; });
+    EXPECT_TRUE(framer.has_error());
+    EXPECT_EQ(framer.error(), http2_error::frame_size_error);
+    EXPECT_EQ(callbacks, 0u);
+}
+
+TEST(Http2FrameStandards, FramerClampsMaxFrameSizeAndResetsError) {
+    http2_framer framer;
+    const auto header = raw_frame_header(http2_max_frame_size.bytes() + 1, http2_frame_type::data, http2_flag::none, 1);
+    framer.decode_frames(header.data(), header.size(),
+                         [](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) {});
+    EXPECT_TRUE(framer.has_error());
+    framer.reset_error();
+    EXPECT_FALSE(framer.has_error());
+    EXPECT_EQ(framer.error(), http2_error::no_error);
+
+    framer.set_max_frame_size(1_B);
+    EXPECT_EQ(framer.max_frame_size(), http2_min_max_frame_size);
+    framer.set_max_frame_size(byte_size{http2_max_max_frame_size.bytes() + 1});
+    EXPECT_EQ(framer.max_frame_size(), http2_max_max_frame_size);
+}
+
+TEST(Http2PayloadStandards, ParseDataPayloadRejectsInvalidPadding) {
+    byte_vector data;
+    uint8_t pad_length = 0;
+    http2_error error = http2_error::no_error;
+    EXPECT_FALSE(http2_framer::parse_data_payload(http2_flag::padded, nullptr, 0, data, pad_length, error));
+    EXPECT_EQ(error, http2_error::protocol_error);
+
+    const byte_t payload[] = {1};
+    error = http2_error::no_error;
+    EXPECT_FALSE(http2_framer::parse_data_payload(http2_flag::padded, payload, 1, data, pad_length, error));
+    EXPECT_EQ(error, http2_error::protocol_error);
+}
+
+TEST(Http2PayloadStandards, ParseHeadersPayloadRejectsInvalidPaddingAndPriority) {
+    http2_headers_payload parsed;
+    http2_error error = http2_error::no_error;
+    EXPECT_FALSE(http2_framer::parse_headers_payload(http2_flag::padded, nullptr, 0, parsed, error));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+
+    const byte_t priority_short[] = {0, 0, 0, 0};
+    error = http2_error::no_error;
+    EXPECT_FALSE(http2_framer::parse_headers_payload(http2_flag::priority, priority_short, 4, parsed, error));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+
+    const byte_t padded_priority[] = {1, 0, 0, 0, 0, 15};
+    error = http2_error::no_error;
+    EXPECT_FALSE(http2_framer::parse_headers_payload(http2_flag::padded | http2_flag::priority, padded_priority, 6,
+                                                     parsed, error));
+    EXPECT_EQ(error, http2_error::protocol_error);
+
+    const byte_t padded_too_long[] = {2, 0};
+    error = http2_error::no_error;
+    EXPECT_FALSE(http2_framer::parse_headers_payload(http2_flag::padded, padded_too_long, 2, parsed, error));
+    EXPECT_EQ(error, http2_error::protocol_error);
+}
+
+TEST(Http2StreamStandards, ReservedLocalStateTransitions) {
+    http2_stream to_half_closed_remote(1);
+    to_half_closed_remote.on_send_push_promise();
+    EXPECT_EQ(to_half_closed_remote.state(), http2_stream_state::reserved_local);
+    EXPECT_TRUE(to_half_closed_remote.can_send_headers());
+    EXPECT_FALSE(to_half_closed_remote.can_send_data());
+    to_half_closed_remote.on_send_headers(false);
+    EXPECT_EQ(to_half_closed_remote.state(), http2_stream_state::half_closed_remote);
+    to_half_closed_remote.on_send_headers(true);
+    EXPECT_EQ(to_half_closed_remote.state(), http2_stream_state::closed);
+
+    http2_stream to_closed(3);
+    to_closed.on_send_push_promise();
+    to_closed.on_send_headers(true);
+    EXPECT_EQ(to_closed.state(), http2_stream_state::closed);
+    EXPECT_TRUE(to_closed.is_closed());
+}
+
+TEST(Http2StreamStandards, NonEndingOperationsLeaveStateUnchanged) {
+    http2_stream stream(1);
+    stream.on_send_headers(false);
+    EXPECT_EQ(stream.state(), http2_stream_state::open);
+    EXPECT_TRUE(stream.can_send_data());
+    EXPECT_TRUE(stream.can_receive());
+    stream.on_send_data(false);
+    stream.on_receive_data(false);
+    stream.on_receive_headers(false);
+    stream.on_send_push_promise();
+    EXPECT_EQ(stream.state(), http2_stream_state::open);
+
+    stream.close();
+    EXPECT_TRUE(stream.is_closed());
+    stream.on_send_headers(true);
+    stream.on_receive_headers(true);
+    stream.on_send_data(true);
+    stream.on_receive_data(true);
+    stream.on_send_push_promise();
+    EXPECT_EQ(stream.state(), http2_stream_state::closed);
+}
+
+TEST(Http2StreamStandards, WindowUpdatesRejectOutOfRangeAmounts) {
+    http2_stream stream(1);
+    EXPECT_EQ(stream.local_window(), http2_default_initial_window_size);
+    EXPECT_EQ(stream.remote_window(), http2_default_initial_window_size);
+
+    stream.add_local_window(byte_size{http2_max_window_size.bytes() + 1});
+    stream.add_remote_window(byte_size{http2_max_window_size.bytes() + 1});
+    EXPECT_EQ(stream.local_window(), http2_default_initial_window_size);
+    EXPECT_EQ(stream.remote_window(), http2_default_initial_window_size);
+
+    stream.add_local_window(http2_max_window_size);
+    stream.add_remote_window(http2_max_window_size);
+    EXPECT_EQ(stream.local_window(), http2_default_initial_window_size);
+    EXPECT_EQ(stream.remote_window(), http2_default_initial_window_size);
+
+    stream.add_local_window(1_KB);
+    stream.add_remote_window(1_KB);
+    EXPECT_EQ(stream.local_window(), byte_size{http2_default_initial_window_size.bytes() + 1024});
+    EXPECT_EQ(stream.remote_window(), byte_size{http2_default_initial_window_size.bytes() + 1024});
+}
+
+TEST(Http2FlowControlStandards, ConnectionConsumeAndSetInitialWindowLimits) {
+    http2_flow_control control;
+    EXPECT_FALSE(control.set_initial_window(byte_size{http2_max_window_size.bytes() + 1}));
+    EXPECT_TRUE(control.set_initial_window(100_B));
+    EXPECT_EQ(control.connection_window(), http2_default_initial_window_size);
+    EXPECT_TRUE(control.consume(0, 40_B));
+    EXPECT_EQ(control.connection_window(), byte_size{http2_default_initial_window_size.bytes() - 40});
+    EXPECT_TRUE(control.can_send(0, byte_size{http2_default_initial_window_size.bytes() - 40}));
+    EXPECT_FALSE(control.consume(0, http2_default_initial_window_size));
+    EXPECT_EQ(control.connection_window(), byte_size{http2_default_initial_window_size.bytes() - 40});
+    EXPECT_TRUE(control.consume(1, 55_B));
+    EXPECT_EQ(control.window(1), 45_B);
+    EXPECT_EQ(control.connection_window(), byte_size{http2_default_initial_window_size.bytes() - 95});
+    EXPECT_FALSE(control.consume(1, 46_B));
+    EXPECT_EQ(control.window(1), 45_B);
+}
+
+TEST(Http2SettingsStandards, ApplyRemoteSettingsSkipsInvalidValues) {
+    http2_settings settings = http2_settings::defaults();
+    http2_settings_frame frame;
+    frame.entries = {http2_settings_entry{http2_settings_id::max_frame_size, 1},
+                     http2_settings_entry{http2_settings_id::enable_push, 2},
+                     http2_settings_entry{http2_settings_id::initial_window_size, 0x80000000U},
+                     http2_settings_entry{http2_settings_id::max_concurrent_streams, 7}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), http2_max_frame_size);
+    EXPECT_FALSE(settings.enable_push());
+    EXPECT_EQ(settings.initial_window_size(), http2_default_initial_window_size);
+    EXPECT_EQ(settings.max_concurrent_streams(), 7u);
+}
+
+TEST(Http2HeaderStandards, UppercasePseudoHeaderRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{{":Method", "GET"}, {":scheme", "https"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::uppercase_header_name);
+}
+
+TEST(Http2HeaderStandards, EmptyMethodRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{{":method", ""}, {":scheme", "https"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::missing_method);
+}
+
+TEST(Http2HeaderStandards, DuplicateSchemeRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "https"}, {":scheme", "http"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::duplicate_pseudo_header);
+}
+
+TEST(Http2HeaderStandards, DuplicatePathRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {":path", "/other"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::duplicate_pseudo_header);
+}
+
+TEST(Http2HeaderStandards, DuplicateAuthorityRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{{":method", "GET"},
+                                             {":scheme", "https"},
+                                             {":path", "/"},
+                                             {":authority", "a.example"},
+                                             {":authority", "b.example"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::duplicate_pseudo_header);
+}
+
+TEST(Http2HeaderStandards, UnknownPseudoHeaderRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {":unknown", "value"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::invalid_pseudo_header);
+}
+
+TEST(Http2HeaderStandards, TeValueOtherThanTrailersRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{{":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"te", "gzip"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::invalid_te);
+}
+
+TEST(Http2HeaderStandards, ConflictingContentLengthRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"content-length", "2"}, {"content-length", "3"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::invalid_content_length);
+    EXPECT_FALSE(info.has_content_length);
+}
+
+TEST(Http2HeaderStandards, ContentLengthOverflowRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"content-length", "18446744073709551616"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::invalid_content_length);
+}
+
+TEST(Http2HeaderStandards, ConnectWithSchemeAndPathRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "CONNECT"}, {":authority", "example.com:443"}, {":scheme", "https"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::invalid_pseudo_header);
+}
+
+TEST(HpackStandards, EncoderSameTableSizeSkipsUpdate) {
+    hpack_encoder encoder(4_KB);
+    encoder.set_max_table_size(4_KB);
+    const auto unchanged = encoder.encode({{"x-table", "value"}});
+    ASSERT_FALSE(unchanged.empty());
+    EXPECT_NE(unchanged[0], byte_t{0x20});
+    EXPECT_EQ(encoder.max_table_size(), 4_KB);
+
+    encoder.set_max_table_size(1_KB);
+    const auto updated = encoder.encode({{"x-table", "value"}});
+    ASSERT_FALSE(updated.empty());
+    EXPECT_EQ(updated[0], byte_t{0x3F});
+    ASSERT_GE(updated.size(), 3u);
+    EXPECT_EQ(updated[1], byte_t{0xE1});
+    EXPECT_EQ(updated[2], byte_t{0x07});
+    EXPECT_EQ(encoder.max_table_size(), 1_KB);
+}
+
+TEST(Http2PriorityTree, UnknownStreamLookupsReturnDefaults) {
+    http2_priority_tree tree;
+    tree.update(1, http2_priority{0, 15, false});
+    EXPECT_TRUE(tree.children(42).empty());
+    EXPECT_EQ(tree.parent(42), 0u);
+    EXPECT_EQ(tree.weight(42), 15u);
+    EXPECT_EQ(tree.effective_weight(42), 16u);
+    EXPECT_FALSE(tree.is_descendant(42, 1));
+}
+
+TEST(Http2SettingsStandards, UnknownSettingGetReturnsZero) {
+    http2_settings settings = http2_settings::defaults();
+    EXPECT_EQ(settings.get(static_cast<http2_settings_id>(0x99)), 0u);
+}
+
+TEST(Http2HeaderStandards, EmptyAndMisorderedFieldsRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> empty_name{{"", "value"}};
+    EXPECT_EQ(http2_validate_request_headers(empty_name, info), http2_header_validation::invalid_pseudo_header);
+
+    const vector<hpack_header_field> misordered{
+            {"host", "example.com"}, {":method", "GET"}, {":scheme", "https"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(misordered, info), http2_header_validation::pseudo_header_after_regular);
+
+    const vector<hpack_header_field> connection_header{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"connection", "close"}};
+    EXPECT_EQ(http2_validate_request_headers(connection_header, info),
+              http2_header_validation::forbidden_connection_header);
+
+    const vector<hpack_header_field> uppercase_regular{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"X-Bad", "1"}};
+    EXPECT_EQ(http2_validate_request_headers(uppercase_regular, info), http2_header_validation::uppercase_header_name);
+
+    const vector<hpack_header_field> no_method{{":scheme", "https"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(no_method, info), http2_header_validation::missing_method);
+
+    const vector<hpack_header_field> no_scheme{{":method", "GET"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(no_scheme, info), http2_header_validation::missing_scheme);
+
+    const vector<hpack_header_field> no_path{{":method", "GET"}, {":scheme", "https"}};
+    EXPECT_EQ(http2_validate_request_headers(no_path, info), http2_header_validation::missing_path);
+
+    const vector<hpack_header_field> empty_path{{":method", "GET"}, {":scheme", "https"}, {":path", ""}};
+    EXPECT_EQ(http2_validate_request_headers(empty_path, info), http2_header_validation::missing_path);
+
+    const vector<hpack_header_field> connect_no_authority{{":method", "CONNECT"}};
+    EXPECT_EQ(http2_validate_request_headers(connect_no_authority, info), http2_header_validation::missing_authority);
+
+    const vector<hpack_header_field> connect_scheme_only{
+            {":method", "CONNECT"}, {":authority", "example.com:443"}, {":scheme", "https"}};
+    EXPECT_EQ(http2_validate_request_headers(connect_scheme_only, info),
+              http2_header_validation::invalid_pseudo_header);
+
+    const vector<hpack_header_field> connect_path_only{
+            {":method", "CONNECT"}, {":authority", "example.com:443"}, {":path", "/"}};
+    EXPECT_EQ(http2_validate_request_headers(connect_path_only, info), http2_header_validation::invalid_pseudo_header);
+
+    const vector<hpack_header_field> connect_valid{{":method", "CONNECT"}, {":authority", "example.com:443"}};
+    EXPECT_EQ(http2_validate_request_headers(connect_valid, info), http2_header_validation::ok);
+}
+
+TEST(Http2HeaderStandards, DuplicateContentLengthWithSameValueAccepted) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"content-length", "5"}, {"content-length", "5"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::ok);
+    EXPECT_TRUE(info.has_content_length);
+    EXPECT_EQ(info.content_length, 5u);
+}
+
+TEST(Http2StreamStandards, HalfClosedLocalReceiveTransitions) {
+    http2_stream headers_close(1);
+    headers_close.on_send_headers(false);
+    headers_close.on_send_data(true);
+    EXPECT_EQ(headers_close.state(), http2_stream_state::half_closed_local);
+    EXPECT_TRUE(headers_close.can_receive());
+    headers_close.on_receive_data(false);
+    headers_close.on_receive_headers(false);
+    EXPECT_EQ(headers_close.state(), http2_stream_state::half_closed_local);
+    headers_close.on_receive_headers(true);
+    EXPECT_EQ(headers_close.state(), http2_stream_state::closed);
+    EXPECT_FALSE(headers_close.can_receive());
+
+    http2_stream data_close(3);
+    data_close.on_send_headers(false);
+    data_close.on_send_data(true);
+    data_close.on_receive_data(true);
+    EXPECT_EQ(data_close.state(), http2_stream_state::closed);
+    EXPECT_TRUE(data_close.is_closed());
+}
+
+TEST(Http2FlowControlStandards, WindowUpdateAboveMaximumRejected) {
+    http2_flow_control control(100_B);
+    const byte_size too_large{http2_max_window_size.bytes() + 1};
+    EXPECT_FALSE(control.add_window(0, too_large));
+    EXPECT_FALSE(control.add_window(1, too_large));
+    EXPECT_EQ(control.connection_window(), 100_B);
+}
+
+TEST(Http2SettingsStandards, ValidRemoteValuesApplied) {
+    http2_settings settings = http2_settings::defaults();
+    http2_settings_frame frame;
+    frame.entries = {http2_settings_entry{http2_settings_id::max_frame_size, 32 * 1024},
+                     http2_settings_entry{http2_settings_id::enable_push, 1},
+                     http2_settings_entry{http2_settings_id::initial_window_size, 1024}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), 32_KB);
+    EXPECT_TRUE(settings.enable_push());
+    EXPECT_EQ(settings.initial_window_size(), 1_KB);
+}
+
+TEST_F(Http2FrameDecodeErrorTest, DecodeZeroLengthBufferIsNoop) {
+    http2_framer framer;
+    size_t callbacks = 0;
+    byte_t dummy = 0;
+    framer.decode_frames(&dummy, 0,
+                         [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++callbacks; });
+    framer.decode_frames(nullptr, 8,
+                         [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, size_t) { ++callbacks; });
+    EXPECT_EQ(callbacks, 0u);
+    EXPECT_FALSE(framer.has_error());
+}
+
+TEST(Http2PayloadStandards, ParsePlainPayloadsWithoutFlags) {
+    const byte_t data_payload[] = {'b', 'o', 'd', 'y'};
+    byte_vector data;
+    uint8_t pad_length = 8;
+    http2_error error = http2_error::no_error;
+    ASSERT_TRUE(http2_framer::parse_data_payload(http2_flag::none, data_payload, 4, data, pad_length, error));
+    EXPECT_EQ(error, http2_error::no_error);
+    EXPECT_EQ(pad_length, 0u);
+    EXPECT_EQ(string(data.begin(), data.end()), "body");
+
+    const byte_t headers_payload[] = {0x82, 0x86, 0x84};
+    http2_headers_payload parsed;
+    error = http2_error::no_error;
+    ASSERT_TRUE(http2_framer::parse_headers_payload(http2_flag::none, headers_payload, 3, parsed, error));
+    EXPECT_EQ(error, http2_error::no_error);
+    EXPECT_FALSE(parsed.has_priority);
+    EXPECT_EQ(parsed.pad_length, 0u);
+    ASSERT_EQ(parsed.header_block.size(), 3u);
+    EXPECT_EQ(parsed.header_block[0], 0x82u);
+    EXPECT_EQ(parsed.header_block[2], 0x84u);
+}
+
+
+TEST(HpackStandards, TableSizeUpdateContinuationBoundaries) {
+    hpack_encoder single;
+    single.set_max_table_size(31_B);
+    const auto short_update = single.encode({});
+    ASSERT_EQ(short_update.size(), 2u);
+    EXPECT_EQ(short_update[0], byte_t{0x3F});
+    EXPECT_EQ(short_update[1], byte_t{0x00});
+
+    hpack_encoder extended;
+    extended.set_max_table_size(159_B);
+    const auto long_update = extended.encode({});
+    ASSERT_EQ(long_update.size(), 3u);
+    EXPECT_EQ(long_update[0], byte_t{0x3F});
+    EXPECT_EQ(long_update[1], byte_t{0x80});
+    EXPECT_EQ(long_update[2], byte_t{0x01});
+}
+
+TEST(HpackErrorPaths, MaximumIndexIsNotOverflow) {
+    hpack_decoder decoder(4_KB);
+    const byte_vector block{0xFF, 0x80, 0xFF, 0xFF, 0xFF, 0x0F};
+    vector<hpack_header_field> out;
+    hpack_error error = hpack_error::none;
+    EXPECT_FALSE(decoder.decode(block.data(), block.size(), out, error));
+    EXPECT_EQ(error, hpack_error::invalid_index);
+}
+
+TEST(Http2HeaderStandards, ZBoundaryHeaderNameRejected) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> headers{{":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"x-Z", "1"}};
+    EXPECT_EQ(http2_validate_request_headers(headers, info), http2_header_validation::uppercase_header_name);
+}
+
+TEST(Http2HeaderStandards, ContentLengthAtDigitAndMaxBoundaries) {
+    http2_request_head_info info;
+    const vector<hpack_header_field> digit_headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"content-length", "9"}};
+    EXPECT_EQ(http2_validate_request_headers(digit_headers, info), http2_header_validation::ok);
+    EXPECT_TRUE(info.has_content_length);
+    EXPECT_EQ(info.content_length, 9u);
+
+    const vector<hpack_header_field> max_headers{
+            {":method", "GET"}, {":scheme", "https"}, {":path", "/"}, {"content-length", "18446744073709551615"}};
+    EXPECT_EQ(http2_validate_request_headers(max_headers, info), http2_header_validation::ok);
+    EXPECT_TRUE(info.has_content_length);
+    EXPECT_EQ(info.content_length, 18446744073709551615ULL);
+}
+
+TEST(HpackStandards, StaticTableBoundaryIndices) {
+    hpack_encoder encoder;
+    const auto first = encoder.encode({{":authority", ""}});
+    ASSERT_EQ(first.size(), 1u);
+    EXPECT_EQ(first[0], byte_t{0x81});
+    EXPECT_EQ(encoder.table_size(), 0u);
+
+    const auto last = encoder.encode({{"www-authenticate", ""}});
+    ASSERT_EQ(last.size(), 1u);
+    EXPECT_EQ(last[0], byte_t{0xBD});
+    EXPECT_EQ(encoder.table_size(), 0u);
+
+    const auto named = encoder.encode({{":authority", "example.com"}});
+    ASSERT_FALSE(named.empty());
+    EXPECT_EQ(named[0], byte_t{0x41});
+
+    hpack_decoder decoder(4_KB);
+    const byte_vector block{0xBD};
+    vector<hpack_header_field> fields;
+    hpack_error error = hpack_error::none;
+    ASSERT_TRUE(decoder.decode(block.data(), block.size(), fields, error));
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].name, "www-authenticate");
+    EXPECT_TRUE(fields[0].value.empty());
+}
+
+TEST(HpackStandards, TableSizeUpdateAtMaximumAllowed) {
+    hpack_decoder decoder(256_B);
+    const byte_vector block{0x3F, 0xE1, 0x01};
+    vector<hpack_header_field> fields;
+    hpack_error error = hpack_error::none;
+    EXPECT_TRUE(decoder.decode(block.data(), block.size(), fields, error));
+    EXPECT_EQ(error, hpack_error::none);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(Http2PayloadStandards, PaddedSingleByteBoundaries) {
+    http2_headers_payload parsed;
+    http2_error error = http2_error::no_error;
+    const byte_t no_padding[] = {0};
+    ASSERT_TRUE(http2_framer::parse_headers_payload(http2_flag::padded, no_padding, 1, parsed, error));
+    EXPECT_EQ(parsed.pad_length, 0u);
+    EXPECT_TRUE(parsed.header_block.empty());
+
+    error = http2_error::no_error;
+    const byte_t one_padding[] = {1, 0};
+    ASSERT_TRUE(http2_framer::parse_headers_payload(http2_flag::padded, one_padding, 2, parsed, error));
+    EXPECT_EQ(parsed.pad_length, 1u);
+    EXPECT_TRUE(parsed.header_block.empty());
+
+    byte_vector data;
+    uint8_t pad_length = 8;
+    error = http2_error::no_error;
+    const byte_t empty_data[] = {0};
+    ASSERT_TRUE(http2_framer::parse_data_payload(http2_flag::padded, empty_data, 1, data, pad_length, error));
+    EXPECT_EQ(pad_length, 0u);
+    EXPECT_TRUE(data.empty());
+}
+
+TEST(Http2FrameStandards, MaximumFramePayloadAccepted) {
+    http2_framer framer;
+    http2_data_frame frame;
+    frame.stream_id = 1;
+    frame.data.assign(static_cast<size_t>(http2_max_frame_size.bytes()), byte_t{0x41});
+    const auto encoded = http2_framer::encode_data_frame(frame);
+    ASSERT_EQ(encoded.size(), 9u + http2_max_frame_size.bytes());
+
+    size_t callbacks = 0;
+    size_t payload_len = 0;
+    framer.decode_frames(encoded.data(), encoded.size(),
+                         [&](http2_frame_type, http2_flag, uint32_t, const byte_t*, const size_t len) {
+                             ++callbacks;
+                             payload_len = len;
+                         });
+    EXPECT_FALSE(framer.has_error());
+    EXPECT_EQ(callbacks, 1u);
+    EXPECT_EQ(payload_len, http2_max_frame_size.bytes());
+}
+
+TEST(Http2StreamStandards, ExactWindowConsumptionAndGrowth) {
+    http2_stream stream(1);
+    stream.consume_local_window(stream.local_window());
+    EXPECT_EQ(stream.local_window(), 0_B);
+    stream.consume_remote_window(stream.remote_window());
+    EXPECT_EQ(stream.remote_window(), 0_B);
+
+    http2_stream growing(3);
+    const byte_size headroom = http2_max_window_size - growing.remote_window();
+    growing.add_remote_window(headroom);
+    EXPECT_EQ(growing.remote_window(), http2_max_window_size);
+}
+
+TEST(Http2FlowControlStandards, InitialWindowIncreaseAtExactLimit) {
+    http2_flow_control control(1000_B);
+    ASSERT_TRUE(control.add_window(1, byte_size{http2_max_window_size.bytes() - 1001}));
+    ASSERT_TRUE(control.set_initial_window(1001_B));
+    EXPECT_EQ(control.window(1), http2_max_window_size);
+}
+
+TEST(Http2SettingsStandards, RemoteSettingsFrameAndWindowBounds) {
+    http2_settings settings;
+    http2_settings_frame frame;
+    frame.entries = {{http2_settings_id::max_frame_size, 32 * 1024}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), 32_KB);
+
+    frame.entries = {{http2_settings_id::max_frame_size, static_cast<uint32_t>(http2_min_max_frame_size.bytes())}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), http2_min_max_frame_size);
+
+    frame.entries = {{http2_settings_id::max_frame_size, 64 * 1024}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), byte_size{64 * 1024});
+
+    frame.entries = {{http2_settings_id::max_frame_size, static_cast<uint32_t>(http2_max_max_frame_size.bytes())}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), http2_max_max_frame_size);
+
+    frame.entries = {{http2_settings_id::initial_window_size, 1024}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.initial_window_size(), 1_KB);
+
+    frame.entries = {{http2_settings_id::initial_window_size, static_cast<uint32_t>(http2_max_window_size.bytes())}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.initial_window_size(), http2_max_window_size);
+
+    EXPECT_EQ(http2_validate_settings(
+                      {{http2_settings_id::max_frame_size, static_cast<uint32_t>(http2_min_max_frame_size.bytes())}}),
+              http2_error::no_error);
+    EXPECT_EQ(http2_validate_settings(
+                      {{http2_settings_id::max_frame_size, static_cast<uint32_t>(http2_max_max_frame_size.bytes())}}),
+              http2_error::no_error);
+}

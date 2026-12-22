@@ -615,7 +615,7 @@ inline bool run(match_state& state, const int32_t entry_ip, const size_t start_p
                 bool matched = pos == 0;
 
                 if (!matched && current.a != 0) {
-                    matched = state.subject[pos - 1] == '\n';
+                    matched = state.subject[pos - 1] == '\n' && (pos < state.length || current.c != 0);
                 }
 
                 if (current.b != 0 && pos != 0) {

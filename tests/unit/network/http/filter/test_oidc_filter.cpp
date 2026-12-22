@@ -1,7 +1,15 @@
 #include <NeForce/network/http/filter/oidc_filter.hpp>
+#include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/hash/hmac.hpp>
+#include <NeForce/core/hash/sha256.hpp>
+#include <NeForce/core/thread/this_thread.hpp>
+#include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/time/datetime.hpp>
+#include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <NeForce/network/util/ip_address.hpp>
+#include <NeForce/network/util/ports.hpp>
 #include <NeForce/network/util/url.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -109,6 +117,228 @@ namespace {
         }
         payload += "}";
         return make_hs256(secret, payload);
+    }
+
+    constexpr string_view rsa_private_pkcs8_b64 =
+            "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDmHFdquObjMup0O7UtVqONq3bP8/tfAScfK/cN8Jen22stX2+"
+            "dAeDTz1VazaUwx1WGKLOdQ7RZOY47sKxEhKWx2OPeoRVTyHyQPt2BPYUEp1sPtEC+zwhOC3nYVY00r/IGqq0iILsN2B7Moa/fz9Fz"
+            "y4GxUUVXKRtgILBypK8IshKUC80B9D5j0L0PL8l56+0h0hKbTAndT55hKqBlQHsFes9Y0qr/6VMaUeJhn70+S7Mql2I/qeE7HEB0g"
+            "JYhy3PMtGeTeBRT9nO9iz85JtM4WLZ5Jxbd4mHDgYkKC0Ju/4iCSvW+P1RQLUMruhb2uIFwLn1HePWJei0Ju5RpxnEfAgMBAAECgg"
+            "EAOzB4FeYI0dEjeJFxKX/bIxJDRftaodXgk8aRzl6gC9fHSkz9nzO/+ouex3QVNSZY6+DlTqL/LWI+IUFxFlDOdCA3gOkLXNk5nTrm"
+            "bBuAbzGDHVd+vfXwC28tQMXExBQr26YkUZ58rvNz/KvsWtQQasoiipM+lExpE8Fk0aBlu4Thdn5IV40PksVoGilFqPrwyFLdFC9hXH"
+            "EfO/BWqbP5b90Io93xB6a8rM32K0UjPCWqj61S8g8aC0FQ2CY3z3j0wd+8pMHsTi79gnLOfmbdBErjtnZb7OZnNWQ03VFNoPzTpenA"
+            "FNd3eouB971CRWWox6ezPxHlZeiSaHATRUIbIQKBgQD/gtnMIG/NYZSg1t7XYcmWzxFChXRbeqrytpDUzDpvXS5EsGi6j84hLqF2qS"
+            "1Njx6cA7NM2N58wXkr0ePYTLN8ObB6WF29wmoddXJXHqqKVX2aXlc2O7+Obc0Vn4toh0374GBRi+5lnYNLeBtaDloieUjdRmyajDXq"
+            "A3EYdpvsvwKBgQDmjQyxku4/s7M5d6jOxHzKEV37qUE5WT5IeEH2/8Fwq5wpkxN6hh1NCOub7OFJij635jzf/mWVSwhwWD6xy2SrLt"
+            "7dXIi7kd7Fnp2LCDvjo0+eG5XeQqfqPwSjI1WwEBjOKC2388lcbsB3M1boTLZD+VO50vDoMVzzG4OJBxOzoQKBgCXaT8PS5l1J4If3"
+            "bSoBXakO4iK1vKg0wxCUBV7RJrMK3ejlLY698S6vRtJae9CqrEE2tyBiXIuk6fuY66VGr6xuq3tkjfanz6qvlJHdhCxcP/BXm5n4Pg"
+            "euspxKd4+zw9TVx88s6NN7A1Fx6LNtvuKujyHg5gP7U51ohx+1qqHnAoGBAMz1W/GJY9Cx2oUeQa3/s8iYA+s0ns1y7xHSByKkX73g"
+            "ciXroIduLyJK6dpmjimogvVN85RWPsyoNcpaSPIalVYxhuNX3h6SIW+iAQCWw1ct2hv+/g7nRwvSFjdJtGWfCc5MnchJLBvGQcg2le"
+            "5SND7dqncqdgyVxcJCFX9+ER/BAoGBALrv8daOB/14o/vyN2zYVklFk26gz8G8zcgNlaIeGyxFiIheJ9Pp6Nr96ceUEirGtpBsb7bd"
+            "x+hUAbF+a6qeHOHe6g9fqweo1GDow1rObeUadcTZbotDfe0ShoyBioVwrVw7MPgVFxklbKfK4zqPmq5hpuNukYjhlCG/mlTU56Ie";
+
+    constexpr string_view rsa_modulus_b64 =
+            "5hxXarjm4zLqdDu1LVajjat2z_P7XwEnHyv3DfCXp9trLV9vnQHg089VWs2lMMdVhiiznUO0WTmOO7CsRISlsdjj3qEVU8h8kD7d"
+            "gT2FBKdbD7RAvs8ITgt52FWNNK_yBqqtIiC7DdgezKGv38_Rc8uBsVFFVykbYCCwcqSvCLISlAvNAfQ-Y9C9Dy_JeevtIdISm0wJ"
+            "3U-eYSqgZUB7BXrPWNKq_-lTGlHiYZ-9PkuzKpdiP6nhOxxAdICWIctzzLRnk3gUU_ZzvYs_OSbTOFi2eScW3eJhw4GJCgtCbv-I"
+            "gkr1vj9UUC1DK7oW9riBcC59R3j1iXotCbuUacZxHw";
+
+    constexpr string_view rsa_exponent_b64 = "AQAB";
+
+    optional<rsa_private_key> load_rsa_private_key() {
+        const byte_vector der = base64::decode(rsa_private_pkcs8_b64);
+        return rsa_private_key::parse(der.view());
+    }
+
+    string make_rs256(const rsa_private_key& key, const string& payload, const string& kid) {
+        const string header = R"({"alg":"RS256","kid":")" + kid + R"("})";
+        const string signing = b64url(header.view()) + "." + b64url(payload.view());
+        const byte_vector digest = SHA256::hash(bytes_of(signing.view()));
+        const byte_vector signature = key.sign_pkcs1(digest_algorithm::sha256, digest.view());
+        const string_view signature_view(reinterpret_cast<const char*>(signature.data()), signature.size());
+        return signing + "." + b64url(signature_view);
+    }
+
+    string rsa_jwks_json() {
+        return R"({"keys":[{"kty":"RSA","kid":"rsa-1","alg":"RS256","use":"sig","n":")" + string(rsa_modulus_b64) +
+               R"(","e":")" + string(rsa_exponent_b64) + R"("}]})";
+    }
+
+    string rsa_id_token(const rsa_private_key& key, const string& nonce, const string& subject,
+                        const int64_t expires_at, const string& extra_claims = {}) {
+        string payload = R"({"iss":"https://issuer.example","aud":"client-id","sub":")" + subject + R"(","nonce":")" +
+                         nonce + R"(","exp":)" + to_string(expires_at);
+        if (!extra_claims.empty()) {
+            payload += "," + extra_claims;
+        }
+        payload += "}";
+        return make_rs256(key, payload, "rsa-1");
+    }
+
+    string http_response_text(const string& status, const string& body) {
+        return "HTTP/1.1 " + status +
+               "\r\nContent-Type: application/json\r\nContent-Length: " + to_string(body.size()) +
+               "\r\nConnection: close\r\n\r\n" + body;
+    }
+
+    class loopback_http_server {
+    public:
+        loopback_http_server() {
+            acceptor_.open(ip_address::loopback());
+            acceptor_.set_nonblocking(true);
+            if (const auto bound = acceptor_.local_endpoint()) {
+                port_ = bound->port();
+            }
+        }
+
+        ~loopback_http_server() {
+            stop();
+            acceptor_.close();
+        }
+
+        loopback_http_server(const loopback_http_server&) = delete;
+        loopback_http_server& operator=(const loopback_http_server&) = delete;
+
+        NEFORCE_NODISCARD string base_url() const { return "http://127.0.0.1:" + to_string(port_.value()) + "/"; }
+
+        void respond(const string& response) {
+            stop();
+            request_.clear();
+            worker_ = thread([this, response] { serve(response); });
+        }
+
+        NEFORCE_NODISCARD string request() {
+            stop();
+            return request_;
+        }
+
+        void stop() {
+            if (worker_.joinable()) {
+                worker_.join();
+            }
+        }
+
+    private:
+        static string read_request(tcp_socket& socket) {
+            string request;
+            char buffer[512];
+            while (request.find("\r\n\r\n") == string::npos) {
+                const ssize_t received = socket.receive(memory_view<char>(buffer, sizeof(buffer)));
+                if (received <= 0) {
+                    return request;
+                }
+                request.append(buffer, static_cast<size_t>(received));
+            }
+            const size_t head_end = request.find("\r\n\r\n");
+            size_t content_length = 0;
+            const size_t length_pos = request.find("Content-Length: ");
+            if (length_pos != string::npos && length_pos < head_end) {
+                for (size_t i = length_pos + 16; i < head_end; ++i) {
+                    const char chr = request[i];
+                    if (chr < '0' || chr > '9') {
+                        break;
+                    }
+                    content_length = content_length * 10 + static_cast<size_t>(chr - '0');
+                }
+            }
+            const size_t expected = head_end + 4 + content_length;
+            while (request.size() < expected) {
+                const ssize_t received = socket.receive(memory_view<char>(buffer, sizeof(buffer)));
+                if (received <= 0) {
+                    break;
+                }
+                request.append(buffer, static_cast<size_t>(received));
+            }
+            return request;
+        }
+
+        void serve(const string& response) {
+            try {
+                for (int attempt = 0; attempt < 3000; ++attempt) {
+                    auto accepted = acceptor_.accept_nonblock();
+                    if (!accepted) {
+                        this_thread::sleep_for(milliseconds(1));
+                        continue;
+                    }
+                    tcp_socket socket = move(*accepted);
+                    request_ = read_request(socket);
+                    socket.send_all(memory_view<const char>(response.data(), response.size()));
+                    socket.close();
+                    return;
+                }
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (const exception&) {
+            }
+        }
+
+        tcp_acceptor acceptor_;
+        ports port_{0u};
+        thread worker_;
+        string request_;
+    };
+
+    struct oidc_login_result {
+        string state;
+        string nonce;
+        string cookie;
+    };
+
+    oidc_login_result login_via_filter(oidc_filter& filter, const oidc_config& config) {
+        oidc_login_result result;
+        http_request request;
+        request.method = http_method::GET();
+        request.path = "/protected";
+        http_response response;
+        if (!filter.begin_login(request, response)) {
+            return result;
+        }
+        const auto params = query_params(response.redirect_url);
+        const auto state = params.find("state");
+        if (state != params.end()) {
+            result.state = state->second;
+        }
+        const auto nonce = params.find("nonce");
+        if (nonce != params.end()) {
+            result.nonce = nonce->second;
+        }
+        result.cookie = cookie_value(response, config.cookie_name);
+        return result;
+    }
+
+    http_request callback_for_login(const oidc_config& config, const oidc_login_result& login, const string& code) {
+        http_request request;
+        request.method = http_method::GET();
+        request.path = config.callback_path;
+        request.query = "state=" + url::encode_form(login.state.view()) + "&code=" + url::encode_form(code.view());
+        if (!login.cookie.empty()) {
+            request.set_cookie(config.cookie_name, login.cookie);
+        }
+        return request;
+    }
+
+    struct refresh_exchange_result {
+        bool ok{false};
+        string request;
+        string access_token;
+    };
+
+    refresh_exchange_result run_refresh_exchange(const oidc_config& base, const string& status, const string& body) {
+        refresh_exchange_result result;
+        loopback_http_server server;
+        oidc_config config = base;
+        config.token_endpoint = server.base_url() + "token";
+        oidc_filter filter(config);
+        http_session session;
+        session.set("oidc.refresh_token", "refresh-1");
+        http_request request;
+        request.method = http_method::GET();
+        request.path = "/protected";
+        request.session = &session;
+        server.respond(http_response_text(status, body));
+        result.ok = filter.refresh(request);
+        result.request = server.request();
+        result.access_token = string(session.get("oidc.access_token"));
+        return result;
     }
 } // namespace
 
@@ -803,4 +1033,516 @@ TEST(OidcExtra, PkceDisabledLoginAndCallback) {
     EXPECT_EQ(callback_response.redirect_url, "/protected");
     EXPECT_EQ(session.get("oidc.access_token"), "access-p");
     EXPECT_FALSE(session.get("oidc.id_token").empty());
+}
+
+TEST(OidcAdditional, StateCookieDecodeFailuresAndTruncatedPayload) {
+    oidc_config config = base_config();
+    oidc_filter filter(config);
+    {
+        http_request request = callback_request(config, "state=s&code=c", "!!!.!!!");
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(request, response));
+        EXPECT_EQ(response.body, "Invalid OIDC state cookie");
+    }
+    {
+        string payload;
+        payload.push_back(1);
+        for (int i = 0; i < 8; ++i) {
+            payload.push_back('\0');
+        }
+        for (int i = 0; i < 4; ++i) {
+            payload.push_back(static_cast<char>(0xFF));
+        }
+        http_request request = callback_request(config, "state=s&code=c", state_cookie(payload, "client-secret"));
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(request, response));
+        EXPECT_EQ(response.body, "Malformed OIDC state");
+    }
+}
+
+TEST(OidcAdditional, CallbackErrorWithoutSessionClearsStateCookie) {
+    oidc_config config = base_config();
+    oidc_filter filter(config);
+    http_request request = callback_request(config, "error=access_denied", "");
+    http_response response;
+    EXPECT_FALSE(filter.handle_callback(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 400u);
+    EXPECT_EQ(response.body, "OIDC authorization failed");
+    ASSERT_EQ(response.cookies.size(), 1u);
+    EXPECT_EQ(response.cookies.back().name.to_string(), config.cookie_name);
+    EXPECT_EQ(response.cookies.back().max_age.count(), 0);
+}
+
+TEST(OidcAdditional, SetIdTokenSecretAndCallbackWithoutSession) {
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    oidc_config config = base_config();
+    config.id_token_hs256_secret.clear();
+    oidc_filter filter(config);
+    filter.set_id_token_secret("set-secret");
+    filter.set_token_exchanger([&](const oidc_token_request& request) -> optional<oidc_token_result> {
+        EXPECT_EQ(request.code, "code-1");
+        EXPECT_EQ(request.code_verifier, "verifier-1");
+        oidc_token_result result;
+        result.access_token = "access-1";
+        result.expires_in = seconds{3600};
+        result.id_token = oidc_id_token("set-secret", "https://issuer.example", "client-id", "sub-1", "nonce-1",
+                                        static_cast<int64_t>(now) + 3600);
+        return result;
+    });
+    const string payload = state_payload(now + 300, "state-1", "nonce-1", "verifier-1", "/after");
+    http_request request =
+            callback_request(config, "state=state-1&code=code-1", state_cookie(payload, "client-secret"));
+    http_response response;
+    EXPECT_FALSE(filter.handle_callback(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 401u);
+    EXPECT_EQ(response.body, "OIDC id_token validation failed");
+}
+
+TEST(OidcAdditional, CookieSecretCustomNameAndCallbackPath) {
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    oidc_config config = base_config();
+    config.cookie_secret = "cookie-secret";
+    config.cookie_name = "custom-state";
+    config.callback_path = "/auth/cb";
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    string nonce;
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.access_token = "access";
+        result.expires_in = seconds{3600};
+        result.id_token = oidc_id_token("hs-secret", "https://issuer.example", "client-id", "sub", nonce,
+                                        static_cast<int64_t>(now) + 3600);
+        return result;
+    });
+
+    http_request login;
+    login.method = http_method::GET();
+    login.path = "/protected";
+    login.query = "x=1";
+    http_response login_response;
+    ASSERT_TRUE(filter.begin_login(login, login_response));
+    auto params = query_params(login_response.redirect_url);
+    ASSERT_FALSE(params["state"].empty());
+    ASSERT_FALSE(params["nonce"].empty());
+    nonce = params["nonce"];
+    const string cookie = cookie_value(login_response, "custom-state");
+    ASSERT_FALSE(cookie.empty());
+
+    {
+        const string payload = state_payload(now + 300, params["state"], nonce, "", "/protected?x=1");
+        http_request wrong = callback_request(config, "state=" + url::encode_form(params["state"].view()) + "&code=c",
+                                              state_cookie(payload, "client-secret"));
+        http_session session;
+        wrong.session = &session;
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(wrong, response));
+        EXPECT_EQ(response.body, "Invalid OIDC state cookie");
+    }
+    {
+        http_session session;
+        http_request callback =
+                callback_request(config, "state=" + url::encode_form(params["state"].view()) + "&code=c", cookie);
+        callback.session = &session;
+        http_response response;
+        ASSERT_TRUE(filter.handle_callback(callback, response));
+        EXPECT_EQ(response.redirect_url, "/protected?x=1");
+        EXPECT_EQ(session.get("oidc.access_token"), "access");
+    }
+}
+
+TEST(OidcAdditional, RandomCookieKeyRoundTrip) {
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    oidc_config config = base_config();
+    config.client_secret.clear();
+    config.cookie_secret.clear();
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    string nonce;
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.access_token = "access-random";
+        result.expires_in = seconds{3600};
+        result.id_token = oidc_id_token("hs-secret", "https://issuer.example", "client-id", "sub-random", nonce,
+                                        static_cast<int64_t>(now) + 3600);
+        return result;
+    });
+
+    http_request login;
+    login.method = http_method::GET();
+    login.path = "/protected";
+    http_response login_response;
+    ASSERT_TRUE(filter.begin_login(login, login_response));
+    auto params = query_params(login_response.redirect_url);
+    ASSERT_FALSE(params["nonce"].empty());
+    nonce = params["nonce"];
+    const string cookie = cookie_value(login_response, config.cookie_name);
+    ASSERT_FALSE(cookie.empty());
+
+    http_session session;
+    http_request callback =
+            callback_request(config, "state=" + url::encode_form(params["state"].view()) + "&code=c", cookie);
+    callback.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(callback, response));
+    EXPECT_EQ(response.redirect_url, "/protected");
+    EXPECT_EQ(session.get("oidc.access_token"), "access-random");
+}
+
+TEST(OidcHttp, CallbackTokenExchangeOverLoopback) {
+    const int64_t now = timestamp::now().value();
+    loopback_http_server server;
+    oidc_config config = base_config();
+    config.token_endpoint = server.base_url() + "token";
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    ASSERT_FALSE(login.nonce.empty());
+    ASSERT_FALSE(login.cookie.empty());
+    const string id_token =
+            oidc_id_token("hs-secret", config.issuer, config.client_id, "sub-http", login.nonce, now + 3600,
+                          R"("email":"http@example.com","name":"Http User","roles":["admin","user"])");
+    const string body =
+            R"({"access_token":"access-http","token_type":"Bearer","expires_in":3600,"refresh_token":"refresh-http","id_token":")" +
+            id_token + R"("})";
+    server.respond(http_response_text("200 OK", body));
+    http_session session;
+    http_request callback = callback_for_login(config, login, "code-http");
+    callback.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(callback, response));
+    const string request_text = server.request();
+    EXPECT_TRUE(request_text.starts_with("POST /token HTTP/1.1\r\n"));
+    EXPECT_NE(request_text.find("grant_type=authorization_code"), string::npos);
+    EXPECT_NE(request_text.find("code=code-http"), string::npos);
+    EXPECT_NE(request_text.find("code_verifier="), string::npos);
+    EXPECT_NE(request_text.find("Authorization: Basic "), string::npos);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 302u);
+    EXPECT_EQ(response.redirect_url, "/protected");
+    EXPECT_EQ(session.get("oidc.access_token"), "access-http");
+    EXPECT_EQ(session.get("oidc.id_token"), id_token);
+    EXPECT_EQ(session.get("oidc.refresh_token"), "refresh-http");
+    EXPECT_EQ(session.get("oidc.subject"), "sub-http");
+    EXPECT_EQ(session.get("oidc.email"), "http@example.com");
+    EXPECT_EQ(session.get("oidc.name"), "Http User");
+    EXPECT_EQ(session.get("oidc.roles"), "admin,user");
+    EXPECT_FALSE(session.get("oidc.expires_at").empty());
+}
+
+TEST(OidcHttp, CallbackWithoutPkceOmitsCodeVerifier) {
+    const int64_t now = timestamp::now().value();
+    loopback_http_server server;
+    oidc_config config = base_config();
+    config.token_endpoint = server.base_url() + "token";
+    config.id_token_hs256_secret = "hs-secret";
+    config.enable_pkce = false;
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    const string id_token =
+            oidc_id_token("hs-secret", config.issuer, config.client_id, "sub-pkce-off", login.nonce, now + 3600);
+    const string body = R"({"access_token":"access-pkce-off","expires_in":3600,"id_token":")" + id_token + R"("})";
+    server.respond(http_response_text("200 OK", body));
+    http_session session;
+    http_request callback = callback_for_login(config, login, "code-pkce-off");
+    callback.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(callback, response));
+    const string request_text = server.request();
+    EXPECT_EQ(request_text.find("code_verifier="), string::npos);
+    EXPECT_EQ(session.get("oidc.access_token"), "access-pkce-off");
+}
+
+TEST(OidcHttp, RefreshTokenExchangeResponseShapes) {
+    const int64_t now = timestamp::now().value();
+    oidc_config base = base_config();
+    {
+        const auto run = run_refresh_exchange(base, "200 OK", R"({"access_token":"refreshed","expires_in":"3600"})");
+        EXPECT_TRUE(run.ok);
+        EXPECT_EQ(run.access_token, "refreshed");
+        EXPECT_NE(run.request.find("grant_type=refresh_token"), string::npos);
+        EXPECT_NE(run.request.find("refresh_token=refresh-1"), string::npos);
+        EXPECT_NE(run.request.find("Authorization: Basic "), string::npos);
+    }
+    {
+        oidc_config config = base;
+        config.id_token_hs256_secret = "hs-secret";
+        const string id_token =
+                oidc_id_token("hs-secret", config.issuer, config.client_id, "sub-refresh-id", "", now + 3600);
+        const auto run = run_refresh_exchange(config, "200 OK", R"({"id_token":")" + id_token + R"("})");
+        EXPECT_TRUE(run.ok);
+        EXPECT_TRUE(run.access_token.empty());
+    }
+    {
+        oidc_config config = base;
+        config.client_id.clear();
+        config.client_secret.clear();
+        const auto run = run_refresh_exchange(config, "200 OK", R"({"access_token":"refreshed-noclient"})");
+        EXPECT_TRUE(run.ok);
+        EXPECT_EQ(run.access_token, "refreshed-noclient");
+        EXPECT_EQ(run.request.find("Authorization"), string::npos);
+    }
+    {
+        oidc_config config = base;
+        config.client_id.clear();
+        config.client_secret = "only-secret";
+        const auto run = run_refresh_exchange(config, "200 OK", R"({"access_token":"refreshed-secret"})");
+        EXPECT_TRUE(run.ok);
+        EXPECT_NE(run.request.find("Authorization: Basic "), string::npos);
+    }
+    {
+        oidc_config config = base;
+        config.client_secret.clear();
+        const auto run = run_refresh_exchange(config, "200 OK", R"({"access_token":"refreshed-id-only"})");
+        EXPECT_TRUE(run.ok);
+        EXPECT_NE(run.request.find("Authorization: Basic "), string::npos);
+    }
+    {
+        const auto run = run_refresh_exchange(base, "500 Internal Server Error", "{}");
+        EXPECT_FALSE(run.ok);
+        EXPECT_TRUE(run.access_token.empty());
+    }
+    {
+        const auto run = run_refresh_exchange(base, "200 OK", "not-json");
+        EXPECT_FALSE(run.ok);
+    }
+    {
+        const auto run = run_refresh_exchange(base, "200 OK", "[]");
+        EXPECT_FALSE(run.ok);
+    }
+    {
+        const auto run = run_refresh_exchange(base, "200 OK", "{}");
+        EXPECT_FALSE(run.ok);
+    }
+    {
+        const auto run = run_refresh_exchange(
+                base, "200 OK",
+                R"({"access_token":"typed","id_token":5,"refresh_token":[],"token_type":"Bearer","expires_in":"bad"})");
+        EXPECT_TRUE(run.ok);
+        EXPECT_EQ(run.access_token, "typed");
+    }
+    {
+        const auto run = run_refresh_exchange(base, "200 OK", R"({"access_token":1,"id_token":2})");
+        EXPECT_FALSE(run.ok);
+        EXPECT_TRUE(run.access_token.empty());
+    }
+}
+
+TEST(OidcHttp, MissingTokenEndpointFailsCallback) {
+    oidc_config config = base_config();
+    config.token_endpoint.clear();
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    http_session session;
+    session.set("oidc.access_token", "old-access");
+    http_request callback = callback_for_login(config, login, "code-missing");
+    callback.session = &session;
+    http_response response;
+    EXPECT_FALSE(filter.handle_callback(callback, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 502u);
+    EXPECT_EQ(response.body, "OIDC token exchange failed");
+    EXPECT_TRUE(session.get("oidc.access_token").empty());
+}
+
+TEST(OidcHttp, FetchJwksOverLoopbackAndVerifyRs256IdToken) {
+    const int64_t now = timestamp::now().value();
+    auto key = load_rsa_private_key();
+    ASSERT_TRUE(key.has_value());
+    loopback_http_server server;
+    oidc_config config = base_config();
+    config.id_token_hs256_secret.clear();
+    config.jwks_uri = server.base_url() + "jwks";
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.access_token = "access-jwks";
+        result.expires_in = seconds{3600};
+        result.id_token = rsa_id_token(*key, login.nonce, "sub-jwks", now + 3600,
+                                       R"("email":"jwks@example.com","name":"Jwks User")");
+        return result;
+    });
+    server.respond(http_response_text("200 OK", rsa_jwks_json()));
+    http_session session;
+    http_request callback = callback_for_login(config, login, "code-jwks");
+    callback.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(callback, response));
+    const string request_text = server.request();
+    EXPECT_TRUE(request_text.starts_with("GET /jwks HTTP/1.1\r\n"));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 302u);
+    EXPECT_EQ(session.get("oidc.access_token"), "access-jwks");
+    EXPECT_EQ(session.get("oidc.subject"), "sub-jwks");
+    EXPECT_EQ(session.get("oidc.email"), "jwks@example.com");
+    EXPECT_EQ(session.get("oidc.name"), "Jwks User");
+}
+
+TEST(OidcHttp, SetJwksVerifiesAndRejectsIdTokens) {
+    const int64_t now = timestamp::now().value();
+    auto key = load_rsa_private_key();
+    ASSERT_TRUE(key.has_value());
+    const auto jwks = http_jwks::parse(rsa_jwks_json().view());
+    ASSERT_TRUE(jwks.has_value());
+    {
+        oidc_config config = base_config();
+        config.id_token_hs256_secret.clear();
+        config.jwks_uri.clear();
+        oidc_filter filter(config);
+        filter.set_jwks(*jwks);
+        const auto login = login_via_filter(filter, config);
+        ASSERT_FALSE(login.state.empty());
+        filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+            oidc_token_result result;
+            result.access_token = "access-set";
+            result.expires_in = seconds{3600};
+            result.id_token = rsa_id_token(*key, login.nonce, "sub-set", now + 3600);
+            return result;
+        });
+        http_session session;
+        http_request callback = callback_for_login(config, login, "code-set");
+        callback.session = &session;
+        http_response response;
+        ASSERT_TRUE(filter.handle_callback(callback, response));
+        EXPECT_EQ(session.get("oidc.subject"), "sub-set");
+    }
+    {
+        oidc_config config = base_config();
+        config.id_token_hs256_secret.clear();
+        config.jwks_uri.clear();
+        oidc_filter filter(config);
+        filter.set_jwks(*jwks);
+        const auto login = login_via_filter(filter, config);
+        ASSERT_FALSE(login.state.empty());
+        filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+            oidc_token_result result;
+            result.access_token = "access-bad";
+            result.expires_in = seconds{3600};
+            result.id_token = make_hs256(
+                    "client-secret", R"({"iss":"https://issuer.example","aud":"client-id","sub":"sub-bad","nonce":")" +
+                                             login.nonce + R"(","exp":)" + to_string(now + 3600) + "}");
+            return result;
+        });
+        http_session session;
+        http_request callback = callback_for_login(config, login, "code-bad");
+        callback.session = &session;
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(callback, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 401u);
+        EXPECT_EQ(response.body, "OIDC id_token validation failed");
+        EXPECT_TRUE(session.get("oidc.access_token").empty());
+    }
+}
+
+TEST(OidcHttp, FetchJwksFailuresRejectCallback) {
+    const int64_t now = timestamp::now().value();
+    auto key = load_rsa_private_key();
+    ASSERT_TRUE(key.has_value());
+    {
+        loopback_http_server server;
+        oidc_config config = base_config();
+        config.id_token_hs256_secret.clear();
+        config.jwks_uri = server.base_url() + "jwks";
+        oidc_filter filter(config);
+        const auto login = login_via_filter(filter, config);
+        ASSERT_FALSE(login.state.empty());
+        filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+            oidc_token_result result;
+            result.access_token = "access-http-error";
+            result.expires_in = seconds{3600};
+            result.id_token = rsa_id_token(*key, login.nonce, "sub-error", now + 3600);
+            return result;
+        });
+        server.respond(http_response_text("500 Internal Server Error", "{}"));
+        http_session session;
+        http_request callback = callback_for_login(config, login, "code-error");
+        callback.session = &session;
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(callback, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 401u);
+        EXPECT_TRUE(server.request().starts_with("GET /jwks HTTP/1.1\r\n"));
+    }
+    {
+        loopback_http_server server;
+        oidc_config config = base_config();
+        config.id_token_hs256_secret.clear();
+        config.jwks_uri = server.base_url() + "jwks";
+        oidc_filter filter(config);
+        const auto login = login_via_filter(filter, config);
+        ASSERT_FALSE(login.state.empty());
+        filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+            oidc_token_result result;
+            result.access_token = "access-invalid-jwks";
+            result.expires_in = seconds{3600};
+            result.id_token = rsa_id_token(*key, login.nonce, "sub-invalid", now + 3600);
+            return result;
+        });
+        server.respond(http_response_text("200 OK", "not-json"));
+        http_session session;
+        http_request callback = callback_for_login(config, login, "code-invalid");
+        callback.session = &session;
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(callback, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 401u);
+        EXPECT_TRUE(server.request().starts_with("GET /jwks HTTP/1.1\r\n"));
+    }
+}
+
+TEST(OidcAdditional, StatePayloadTruncationBranches) {
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    oidc_config config = base_config();
+    oidc_filter filter(config);
+    const string key = "client-secret";
+    const string full = state_payload(now + 300, "s", "n", "v", "/");
+    vector<string> payloads;
+    payloads.push_back(string());
+    payloads.push_back(string("\x01\x00\x00\x00\x00", 5));
+    const size_t lengths[] = {11, 13, 16, 18, 22, 23, 26, 27, 28};
+    for (const size_t length: lengths) {
+        payloads.push_back(string(full.data(), length));
+    }
+    for (const auto& payload: payloads) {
+        http_request request = callback_request(config, "state=s&code=c", state_cookie(payload, key));
+        http_response response;
+        EXPECT_FALSE(filter.handle_callback(request, response)) << payload.size();
+        EXPECT_EQ(response.body, "Malformed OIDC state") << payload.size();
+    }
+}
+
+TEST(OidcAdditional, IdTokenOnlyResultAndSessionStates) {
+    const int64_t now = timestamp::now().value();
+    oidc_config config = base_config();
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.expires_in = seconds{3600};
+        result.id_token = oidc_id_token("hs-secret", config.issuer, config.client_id, "sub-id", login.nonce, now + 3600,
+                                        R"("email":5,"name":["not-a-string"])");
+        return result;
+    });
+    http_session session;
+    http_request callback = callback_for_login(config, login, "code-id");
+    callback.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(callback, response));
+    EXPECT_TRUE(session.get("oidc.access_token").empty());
+    EXPECT_FALSE(session.get("oidc.id_token").empty());
+    EXPECT_EQ(session.get("oidc.subject"), "sub-id");
+    EXPECT_TRUE(session.get("oidc.email").empty());
+    EXPECT_TRUE(session.get("oidc.name").empty());
+
+    http_request protected_request;
+    protected_request.method = http_method::GET();
+    protected_request.path = "/protected";
+    protected_request.session = &session;
+    EXPECT_TRUE(filter.is_authenticated(protected_request));
+    EXPECT_TRUE(filter.logout(protected_request));
+    EXPECT_TRUE(session.get("oidc.id_token").empty());
+    EXPECT_FALSE(filter.logout(protected_request));
 }

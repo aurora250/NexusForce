@@ -2,6 +2,7 @@
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/http/websocket/websocket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <cerrno>
 #include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -200,7 +201,8 @@ namespace {
         string frame_reason;
     };
 
-    violation_result run_violation_case(const byte_vector& frame, const byte_size max_message_size = 16_MB) {
+    violation_result run_violation_case(const byte_vector& frame, const byte_size max_message_size = 16_MB,
+                                        const bool enable_deflate = false) {
         violation_result result;
         tcp_socket client;
         tcp_socket server_socket;
@@ -211,6 +213,19 @@ namespace {
         atomic<bool> handler_called{false};
         server.route("/ws", [&](websocket_server::session_ptr session) {
             session->set_max_message_size(max_message_size);
+#ifdef NEFORCE_SUPPORT_ZLIB
+            if (enable_deflate) {
+                websocket_deflate::config cfg;
+                cfg.active = true;
+                cfg.client_max_window_bits = 15;
+                cfg.server_max_window_bits = 15;
+                cfg.client_no_context_takeover = true;
+                cfg.server_no_context_takeover = true;
+                session->set_deflate_config(cfg);
+            }
+#else
+            static_cast<void>(enable_deflate);
+#endif
             session->set_close_handler([&](const websocket_status status, const string& reason) {
                 result.handler_status = status;
                 result.handler_reason = reason;
@@ -247,6 +262,214 @@ namespace {
         }
         return result;
     }
+
+    template <typename Predicate>
+    bool pump_until(reactor& ctx, const Predicate& predicate, const int attempts = 400) {
+        for (int i = 0; i < attempts && !predicate(); ++i) {
+            static_cast<void>(ctx.run_one(10));
+        }
+        return predicate();
+    }
+
+    void stop_active_server(websocket_server& server, tcp_socket& client) {
+        thread stopper([&server] { server.stop(); });
+        const auto close = read_frame(client);
+        EXPECT_TRUE(close.ok);
+        EXPECT_EQ(close.opcode, websocket_opcode::close);
+        try {
+            client.close();
+        } catch (const exception&) {
+        }
+        stopper.join();
+    }
+
+    class failing_write_socket : public tcp_socket {
+    public:
+        failing_write_socket() = default;
+        explicit failing_write_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        bool fail_send = false;
+
+        ssize_t send(memory_view<const char> data, int flags = 0) override {
+            if (fail_send) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+                ::WSASetLastError(0);
+#else
+                errno = EPIPE;
+#endif
+                throw exception("simulated send failure");
+            }
+            return tcp_socket::send(data, flags);
+        }
+    };
+
+    class failing_receive_socket : public tcp_socket {
+    public:
+        failing_receive_socket() = default;
+        explicit failing_receive_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        bool fail_receive = false;
+
+        ssize_t receive(memory_view<char> buffer, int flags = 0) override {
+            if (fail_receive) {
+                throw exception("simulated receive failure");
+            }
+            return tcp_socket::receive(buffer, flags);
+        }
+    };
+
+    class stalling_write_socket : public tcp_socket {
+    public:
+        stalling_write_socket() = default;
+        explicit stalling_write_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        bool stall_next = false;
+        atomic<int> send_calls{0};
+        atomic<size_t> sent_bytes{0};
+
+        ssize_t send(memory_view<const char> data, int flags = 0) override {
+            send_calls.fetch_add(1, memory_order_relaxed);
+            if (stall_next) {
+                stall_next = false;
+                return 0;
+            }
+            const ssize_t sent = tcp_socket::send(data, flags);
+            if (sent > 0) {
+                sent_bytes.fetch_add(static_cast<size_t>(sent), memory_order_relaxed);
+            }
+            return sent;
+        }
+    };
+
+    class counting_receive_socket : public tcp_socket {
+    public:
+        counting_receive_socket() = default;
+        explicit counting_receive_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        atomic<int> receive_calls{0};
+
+        ssize_t receive(memory_view<char> buffer, int flags = 0) override {
+            receive_calls.fetch_add(1, memory_order_relaxed);
+            return tcp_socket::receive(buffer, flags);
+        }
+    };
+
+    class ssl_flag_socket : public tcp_socket {
+    public:
+        ssl_flag_socket() = default;
+        explicit ssl_flag_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        atomic<int> receive_calls{0};
+
+        ssize_t receive(memory_view<char> buffer, int flags = 0) override {
+            receive_calls.fetch_add(1, memory_order_relaxed);
+            return tcp_socket::receive(buffer, flags);
+        }
+
+        bool is_ssl() const noexcept override { return true; }
+    };
+
+    class negative_send_socket : public tcp_socket {
+    public:
+        negative_send_socket() = default;
+        explicit negative_send_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        ssize_t send(memory_view<const char> data, int flags = 0) override {
+            static_cast<void>(data);
+            static_cast<void>(flags);
+            return -1;
+        }
+    };
+
+    class partial_write_socket : public tcp_socket {
+    public:
+        partial_write_socket() = default;
+        explicit partial_write_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        atomic<size_t> sent_bytes{0};
+
+        ssize_t send(memory_view<const char> data, int flags = 0) override {
+            const size_t chunk = data.size() > 1 ? 1 : data.size();
+            const ssize_t sent = tcp_socket::send(memory_view<const char>(data.data(), chunk), flags);
+            if (sent > 0) {
+                sent_bytes.fetch_add(static_cast<size_t>(sent), memory_order_relaxed);
+            }
+            return sent;
+        }
+    };
+
+    class blocking_send_socket : public tcp_socket {
+    public:
+        blocking_send_socket() = default;
+        explicit blocking_send_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        atomic<bool> block_send{true};
+        atomic<bool> send_started{false};
+        atomic<bool> release{false};
+
+        ssize_t send(memory_view<const char> data, int flags = 0) override {
+            if (block_send.load()) {
+                send_started.store(true);
+                for (int i = 0; i < 4000 && !release.load(); ++i) {
+                    this_thread::sleep_for_ms(1);
+                }
+                block_send.store(false);
+            }
+            return tcp_socket::send(data, flags);
+        }
+    };
+
+    struct socket_lifecycle {
+        atomic<bool> destroyed{false};
+    };
+
+    class tracked_socket : public tcp_socket {
+    public:
+        explicit tracked_socket(const native_socket_type fd, socket_lifecycle* state) :
+        tcp_socket(fd),
+        state_(state) {}
+
+        ~tracked_socket() override {
+            if (state_ != nullptr) {
+                state_->destroyed.store(true);
+            }
+        }
+
+    private:
+        socket_lifecycle* state_;
+    };
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+    class would_block_send_socket : public tcp_socket {
+    public:
+        would_block_send_socket() = default;
+        explicit would_block_send_socket(const native_socket_type fd) :
+        tcp_socket(fd) {}
+
+        atomic<bool> fail_once{true};
+        atomic<size_t> sent_bytes{0};
+
+        ssize_t send(memory_view<const char> data, int flags = 0) override {
+            if (fail_once.exchange(false)) {
+                errno = EAGAIN;
+                throw exception("simulated would-block send");
+            }
+            const ssize_t sent = tcp_socket::send(data, flags);
+            if (sent > 0) {
+                sent_bytes.fetch_add(static_cast<size_t>(sent), memory_order_relaxed);
+            }
+            return sent;
+        }
+    };
+#endif
 } // namespace
 
 
@@ -1404,3 +1627,1190 @@ TEST(WebsocketSessionIoTest, CompressesAndDecompressesNegotiatedMessages) {
     session->stop();
 }
 #endif
+
+TEST(WebSocketFrameParse, NeedsFullExtendedLengthField) {
+    EXPECT_EQ(parse_bytes(bytes({0x82, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00})).error,
+              http::inner::ws_frame_error::need_more_data);
+    const byte_vector minimal = bytes({0x82, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00});
+    const auto outcome = parse_bytes(minimal, false);
+    ASSERT_EQ(outcome.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(outcome.header.payload_length, 0x10000u);
+    EXPECT_EQ(outcome.header.header_length, 10u);
+}
+
+TEST(WebSocketMessageAssembler, HandlesDefaultMaximumAndCompressedAccumulationLimit) {
+    http::inner::message_assembler zero(0_B);
+    auto outcome = zero.push(frame_header(websocket_opcode::binary, true), "ok");
+    ASSERT_EQ(outcome.error, http::inner::ws_frame_error::none);
+    EXPECT_TRUE(outcome.complete);
+
+    http::inner::message_assembler unlimited(byte_size(-1));
+    outcome = unlimited.push(frame_header(websocket_opcode::text, false, true), "x");
+    ASSERT_EQ(outcome.error, http::inner::ws_frame_error::none);
+    EXPECT_FALSE(outcome.complete);
+    EXPECT_TRUE(unlimited.in_progress());
+}
+
+TEST(WebSocketMessageAssembler, AcceptsEmptyContinuationFragment) {
+    http::inner::message_assembler assembler;
+    EXPECT_EQ(assembler.push(frame_header(websocket_opcode::text, false), "a").error,
+              http::inner::ws_frame_error::none);
+    const auto outcome = assembler.push(frame_header(websocket_opcode::continuation, true), "");
+    ASSERT_EQ(outcome.error, http::inner::ws_frame_error::none);
+    EXPECT_TRUE(outcome.complete);
+    EXPECT_EQ(outcome.data, "a");
+}
+
+TEST_F(WebsocketServerRoutingTest, HandleUpgradeAppliesSelectedSubprotocol) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    websocket_server server;
+    websocket_server::session_ptr created;
+    server.route("/ws", [&](websocket_server::session_ptr session) { created = session; });
+    server.set_subprotocol_selector(
+            [](const vector<string>& protocols) { return protocols.empty() ? string{} : protocols.front(); });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    request.set_header("Sec-WebSocket-Protocol", " chat , superchat");
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    EXPECT_EQ(created->subprotocol(), "chat");
+    stop_active_server(server, client);
+    EXPECT_EQ(server.session_count(), 0u);
+}
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST_F(WebsocketServerRoutingTest, HandleUpgradeNegotiatesPermessageDeflate) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    websocket_server server;
+    websocket_server::session_ptr created;
+    server.route("/ws", [&](websocket_server::session_ptr session) { created = session; });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    request.set_header("Sec-WebSocket-Extensions", "permessage-deflate; client_max_window_bits=12");
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    EXPECT_TRUE(created->has_deflate_config());
+    EXPECT_EQ(created->deflate_config().client_max_window_bits, 12);
+    EXPECT_EQ(created->deflate_config().server_max_window_bits, 15);
+    stop_active_server(server, client);
+    EXPECT_EQ(server.session_count(), 0u);
+}
+
+TEST_F(WebsocketServerRoutingTest, HandleUpgradeIgnoresUnsupportedExtensions) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    websocket_server server;
+    websocket_server::session_ptr created;
+    server.route("/ws", [&](websocket_server::session_ptr session) { created = session; });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    request.set_header("Sec-WebSocket-Extensions", "x-unknown");
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    EXPECT_FALSE(created->has_deflate_config());
+    stop_active_server(server, client);
+}
+#endif
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST(WebsocketSessionIoTest, ReportsInvalidCompressedPayloadWithCloseFrame) {
+    const string garbage("\xFF\xFF\xFF\xFF", 4);
+    const auto result =
+            run_violation_case(client_frame(websocket_opcode::text, garbage.view(), true, true), 16_MB, true);
+    EXPECT_TRUE(result.got_close_frame);
+    EXPECT_TRUE(result.handler_called);
+    EXPECT_EQ(result.handler_status, websocket_status::invalid_frame_payload_data);
+    EXPECT_EQ(result.handler_reason, "Invalid compressed payload");
+    EXPECT_EQ(result.frame_status, websocket_status::invalid_frame_payload_data);
+    EXPECT_EQ(result.frame_reason, "Invalid compressed payload");
+}
+#endif
+
+TEST(WebsocketEventDrivenTest, DeliversMessagesAndCloseHandshakeThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    websocket_server server;
+    server.set_reactor(ctx);
+    websocket_server::session_ptr created;
+    atomic<bool> got_message{false};
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    string received;
+    mutex state_mutex;
+    server.route("/ws", [&](websocket_server::session_ptr session) {
+        created = session;
+        const weak_ptr<websocket_session> weak = session;
+        session->set_message_handler([&, weak](const string& data, const websocket_opcode) {
+            {
+                lock<mutex> lk(state_mutex);
+                received = data;
+                got_message.store(true);
+            }
+            if (const auto current = weak.lock()) {
+                current->send("echo:" + data);
+            }
+        });
+        session->set_close_handler([&](const websocket_status status, const string& reason) {
+            {
+                lock<mutex> lk(state_mutex);
+                close_status = status;
+                close_reason = reason;
+            }
+            close_called.store(true);
+        });
+    });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::text, "hello"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return got_message.load(); }));
+    static_cast<void>(ctx.run_one(50));
+    const auto reply = read_frame(client);
+    ASSERT_TRUE(reply.ok);
+    EXPECT_EQ(reply.opcode, websocket_opcode::text);
+    EXPECT_EQ(reply.payload, "echo:hello");
+    {
+        lock<mutex> lk(state_mutex);
+        EXPECT_EQ(received, "hello");
+    }
+    this_thread::sleep_for_ms(600);
+    static_cast<void>(ctx.run_one(20));
+    const string close_data = close_payload(1000, "done");
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::close, close_data.view()));
+    ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    {
+        lock<mutex> lk(state_mutex);
+        EXPECT_EQ(close_status, websocket_status::normal_closure);
+        EXPECT_EQ(close_reason, "done");
+    }
+    ASSERT_TRUE(created != nullptr);
+    EXPECT_FALSE(created->is_open());
+    created->start();
+    EXPECT_FALSE(created->is_open());
+    server.sweep_sessions();
+    EXPECT_EQ(server.session_count(), 0u);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, ServerInitiatedCloseHandshakeCompletesThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    websocket_server server;
+    server.set_reactor(ctx);
+    websocket_server::session_ptr created;
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    server.route("/ws", [&](websocket_server::session_ptr session) {
+        created = session;
+        session->set_close_handler([&](const websocket_status status, const string& reason) {
+            close_status = status;
+            close_reason = reason;
+            close_called.store(true);
+        });
+    });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    created->close(websocket_status::going_away, "server-close");
+    EXPECT_TRUE(created->is_closing());
+    EXPECT_FALSE(created->is_open());
+    static_cast<void>(ctx.run_one(50));
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    const auto info = http::inner::parse_close_payload(close.payload.view());
+    EXPECT_TRUE(info.has_status);
+    EXPECT_EQ(info.status, websocket_status::going_away);
+    EXPECT_EQ(info.reason, "server-close");
+    const string peer_close = close_payload(1001);
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::close, peer_close.view()));
+    ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
+    EXPECT_EQ(close_status, websocket_status::going_away);
+    EXPECT_EQ(close_reason, "server-close");
+    server.sweep_sessions();
+    EXPECT_EQ(server.session_count(), 0u);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, PeerDisconnectStopsSessionThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    websocket_server server;
+    server.set_reactor(ctx);
+    websocket_server::session_ptr created;
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    server.route("/ws", [&](websocket_server::session_ptr session) {
+        created = session;
+        session->set_close_handler([&](const websocket_status status, const string& reason) {
+            close_status = status;
+            close_reason = reason;
+            close_called.store(true);
+        });
+    });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
+    EXPECT_EQ(close_status, websocket_status::abnormal_closure);
+    EXPECT_EQ(close_reason, "Connection lost");
+    EXPECT_FALSE(created->is_open());
+    server.sweep_sessions();
+    EXPECT_EQ(server.session_count(), 0u);
+}
+
+TEST(WebsocketEventDrivenTest, ControlQueueOverflowClosesWithMessageTooBig) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    websocket_server server;
+    server.set_reactor(ctx);
+    websocket_server::session_ptr created;
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    server.route("/ws", [&](websocket_server::session_ptr session) {
+        created = session;
+        session->set_close_handler([&](const websocket_status status, const string& reason) {
+            close_status = status;
+            close_reason = reason;
+            close_called.store(true);
+        });
+    });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    const string payload(125, 'p');
+    for (int i = 0; i < 4; ++i) {
+        ASSERT_TRUE(send_client_frame(client, websocket_opcode::ping, payload.view()));
+    }
+    ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
+    int pongs = 0;
+    bool got_close = false;
+    websocket_status frame_status = websocket_status::normal_closure;
+    string frame_reason;
+    for (int i = 0; i < 5; ++i) {
+        const auto frame = read_frame(client);
+        if (!frame.ok) {
+            break;
+        }
+        if (frame.opcode == websocket_opcode::pong) {
+            ++pongs;
+        } else if (frame.opcode == websocket_opcode::close) {
+            got_close = true;
+            const auto info = http::inner::parse_close_payload(frame.payload.view());
+            if (info.has_status) {
+                frame_status = info.status;
+            }
+            frame_reason = info.reason;
+            break;
+        }
+    }
+    EXPECT_EQ(pongs, 2);
+    ASSERT_TRUE(got_close);
+    EXPECT_EQ(frame_status, websocket_status::message_too_big);
+    EXPECT_EQ(frame_reason, "Control queue overflow");
+    EXPECT_EQ(close_status, websocket_status::message_too_big);
+    EXPECT_EQ(close_reason, "Control queue overflow");
+    server.sweep_sessions();
+    EXPECT_EQ(server.session_count(), 0u);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, ResumesStalledWriteWhenSocketBecomesWritable) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<stalling_write_socket>(server_socket.release());
+    stalling_write_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<bool> close_called{false};
+    session->set_close_handler([&](const websocket_status, const string&) { close_called.store(true); });
+    session->set_reactor(ctx);
+    raw->stall_next = true;
+    session->start();
+    ASSERT_TRUE(session->send("stalled"));
+    static_cast<void>(ctx.run_one(20));
+    static_cast<void>(ctx.run_one(50));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.opcode, websocket_opcode::text);
+    EXPECT_EQ(frame.payload, "stalled");
+    session->stop();
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    EXPECT_TRUE(close_called.load());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, QueueLimitFailureDropsQueuedDataAndSendsClose) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_max_pending_bytes(8_B);
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        close_called.store(true);
+    });
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(session->send("a"));
+    EXPECT_FALSE(session->send("bcde"));
+    static_cast<void>(ctx.run_one(20));
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    const auto info = http::inner::parse_close_payload(close.payload.view());
+    EXPECT_TRUE(info.has_status);
+    EXPECT_EQ(info.status, websocket_status::message_too_big);
+    EXPECT_EQ(info.reason, "Send queue limit exceeded");
+    ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
+    EXPECT_EQ(close_status, websocket_status::message_too_big);
+    EXPECT_EQ(close_reason, "Send queue limit exceeded");
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, WriteFailureInvokesErrorHandlerAndStopsSession) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto sock = make_unique<failing_write_socket>(server_socket.release());
+    failing_write_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<int> error_count{0};
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_error_handler([&](const exception&) {
+        error_count.fetch_add(1);
+        throw exception("error handler failed");
+    });
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        close_called.store(true);
+    });
+    raw->fail_send = true;
+    session->start();
+    ASSERT_TRUE(session->send("payload"));
+    for (int attempt = 0; attempt < 400 && error_count.load() == 0; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_GE(error_count.load(), 1);
+    for (int attempt = 0; attempt < 400 && !close_called.load(); ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_TRUE(close_called.load());
+    EXPECT_EQ(close_status, websocket_status::abnormal_closure);
+    EXPECT_EQ(close_reason, "Send failed");
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    this_thread::sleep_for_ms(20);
+}
+
+TEST(WebsocketSessionIoTest, ReadFailureInvokesErrorHandlerAndStopsSession) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto sock = make_unique<failing_receive_socket>(server_socket.release());
+    failing_receive_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<int> error_count{0};
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_error_handler([&](const exception&) {
+        error_count.fetch_add(1);
+        throw exception("error handler failed");
+    });
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        close_called.store(true);
+    });
+    raw->fail_receive = true;
+    session->start();
+    for (int attempt = 0; attempt < 400 && !close_called.load(); ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_GE(error_count.load(), 1);
+    EXPECT_TRUE(close_called.load());
+    EXPECT_EQ(close_status, websocket_status::abnormal_closure);
+    EXPECT_EQ(close_reason, "Connection lost");
+    EXPECT_FALSE(session->is_open());
+    this_thread::sleep_for_ms(20);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, HandlerAndErrorHandlerExceptionsAreContained) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    atomic<int> error_count{0};
+    session->set_message_handler([](const string&, const websocket_opcode) { throw exception("handler failed"); });
+    session->set_error_handler([&](const exception&) {
+        error_count.fetch_add(1);
+        throw exception("error handler failed");
+    });
+    session->start();
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::text, "boom"));
+    for (int attempt = 0; attempt < 400 && error_count.load() < 1; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_TRUE(session->is_open());
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::text, "again"));
+    for (int attempt = 0; attempt < 400 && error_count.load() < 2; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(error_count.load(), 2);
+    EXPECT_TRUE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    session->stop();
+}
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST(WebsocketSessionIoTest, CompressedSendQueueLimitReportsClose) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    websocket_deflate::config cfg;
+    cfg.active = true;
+    cfg.client_max_window_bits = 15;
+    cfg.server_max_window_bits = 15;
+    cfg.client_no_context_takeover = true;
+    cfg.server_no_context_takeover = true;
+    session->set_deflate_config(cfg);
+    session->set_max_pending_bytes(1_B);
+    atomic<bool> close_called{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        close_called.store(true);
+    });
+    session->start();
+    bool send_result = true;
+    thread sender([&] { send_result = session->send("payload payload payload"); });
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    const auto info = http::inner::parse_close_payload(close.payload.view());
+    EXPECT_TRUE(info.has_status);
+    EXPECT_EQ(info.status, websocket_status::message_too_big);
+    EXPECT_EQ(info.reason, "Send queue limit exceeded");
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    sender.join();
+    EXPECT_FALSE(send_result);
+    for (int attempt = 0; attempt < 400 && !close_called.load(); ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_TRUE(close_called.load());
+    EXPECT_EQ(close_status, websocket_status::message_too_big);
+    EXPECT_EQ(close_reason, "Send queue limit exceeded");
+}
+
+TEST(WebsocketSessionIoTest, DeflateFailureFallsBackToUncompressedFrame) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    websocket_deflate::config cfg;
+    cfg.active = true;
+    cfg.client_max_window_bits = 15;
+    cfg.server_max_window_bits = 8;
+    session->set_deflate_config(cfg);
+    EXPECT_TRUE(session->has_deflate_config());
+    session->start();
+    ASSERT_TRUE(session->send("fallback"));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.opcode, websocket_opcode::text);
+    EXPECT_FALSE(frame.rsv1);
+    EXPECT_EQ(frame.payload, "fallback");
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    session->stop();
+}
+#endif
+
+TEST(WebsocketSessionIoTest, ConstAccessorsExposeSocketAndNullSslPointer) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    const websocket_session& view = *session;
+    EXPECT_EQ(&view.socket(), &session->socket());
+    EXPECT_EQ(view.ssl_socket_ptr(), nullptr);
+    EXPECT_EQ(session->ssl_socket_ptr(), nullptr);
+    EXPECT_EQ(view.max_message_size().bytes(), byte_size{16_MB}.bytes());
+    EXPECT_EQ(view.max_pending_bytes().bytes(), byte_size{8_MB}.bytes());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebSocketClose, EmptyCloseFrameRepliesEmptyAndReportsNoStatus) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    atomic<bool> closed{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        closed.store(true);
+    });
+    session->start();
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::close, string_view{}));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.opcode, websocket_opcode::close);
+    EXPECT_TRUE(frame.payload.empty());
+    for (int attempt = 0; attempt < 400 && !closed.load(); ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_TRUE(closed.load());
+    EXPECT_EQ(close_status, websocket_status::no_status_rcvd);
+    EXPECT_TRUE(close_reason.empty());
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, CloseFromHandlerTwiceKeepsFirstRequest) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    atomic<bool> closed{false};
+    session->set_message_handler(
+            [weak = weak_ptr<websocket_session>(session)](const string& data, const websocket_opcode) {
+                if (data == "close-twice") {
+                    if (const auto current = weak.lock()) {
+                        current->close(websocket_status::normal_closure, "first");
+                        current->close(websocket_status::going_away, "second");
+                    }
+                }
+            });
+    session->set_close_handler([&](const websocket_status, const string&) { closed.store(true); });
+    session->start();
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::text, "close-twice"));
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    const auto info = http::inner::parse_close_payload(close.payload.view());
+    ASSERT_TRUE(info.has_status);
+    EXPECT_EQ(info.status, websocket_status::normal_closure);
+    EXPECT_EQ(info.reason, "first");
+    const string peer_close = close_payload(1000);
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::close, peer_close.view()));
+    for (int attempt = 0; attempt < 400 && !closed.load(); ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_TRUE(closed.load());
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, CloseHandlerExceptionIsContained) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    session->set_close_handler([](const websocket_status, const string&) { throw exception("close handler failed"); });
+    session->start();
+    ASSERT_NO_THROW(session->stop());
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, StackSessionRunsThreadsWithoutSharedOwner) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    {
+        websocket_session session(make_unique<tcp_socket>(move(server_socket)), nullptr);
+        session.start();
+        ASSERT_TRUE(session.is_open());
+        ASSERT_TRUE(session.send("stack"));
+        const auto message = read_frame(client);
+        ASSERT_TRUE(message.ok);
+        EXPECT_EQ(message.opcode, websocket_opcode::text);
+        EXPECT_EQ(message.payload, "stack");
+        thread stopper([&session] { session.stop(); });
+        const auto close = read_frame(client);
+        ASSERT_TRUE(close.ok);
+        EXPECT_EQ(close.opcode, websocket_opcode::close);
+        const auto info = http::inner::parse_close_payload(close.payload.view());
+        ASSERT_TRUE(info.has_status);
+        EXPECT_EQ(info.status, websocket_status::going_away);
+        EXPECT_EQ(info.reason, "Session stopped");
+        try {
+            client.close();
+        } catch (const exception&) {
+        }
+        stopper.join();
+        EXPECT_FALSE(session.is_open());
+    }
+}
+
+TEST(WebsocketEventDrivenTest, PartialFramesAreBufferedUntilComplete) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<counting_receive_socket>(server_socket.release());
+    counting_receive_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    mutex state_mutex;
+    vector<string> received;
+    atomic<int> message_count{0};
+    session->set_message_handler([&](const string& data, const websocket_opcode) {
+        lock<mutex> lk(state_mutex);
+        received.push_back(data);
+        message_count.fetch_add(1);
+    });
+    session->set_reactor(ctx);
+    session->start();
+
+    const auto first = client_frame(websocket_opcode::text, "hello");
+    client.send_all(memory_view<const char>(reinterpret_cast<const char*>(first.data()), 1));
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->receive_calls.load(memory_order_relaxed) >= 2; }));
+    EXPECT_EQ(message_count.load(), 0);
+    client.send_all(memory_view<const char>(reinterpret_cast<const char*>(first.data()) + 1, first.size() - 1));
+    ASSERT_TRUE(pump_until(ctx, [&] { return message_count.load() >= 1; }));
+    {
+        lock<mutex> lk(state_mutex);
+        ASSERT_EQ(received.size(), 1u);
+        EXPECT_EQ(received[0], "hello");
+    }
+
+    const auto second = client_frame(websocket_opcode::binary, "payload");
+    client.send_all(memory_view<const char>(reinterpret_cast<const char*>(second.data()), 8));
+    const int baseline = raw->receive_calls.load(memory_order_relaxed);
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->receive_calls.load(memory_order_relaxed) >= baseline + 2; }));
+    EXPECT_EQ(message_count.load(), 1);
+    client.send_all(memory_view<const char>(reinterpret_cast<const char*>(second.data()) + 8, second.size() - 8));
+    ASSERT_TRUE(pump_until(ctx, [&] { return message_count.load() >= 2; }));
+    {
+        lock<mutex> lk(state_mutex);
+        ASSERT_EQ(received.size(), 2u);
+        EXPECT_EQ(received[1], "payload");
+    }
+
+    session->stop();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, SendExceptionStopsSessionThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<failing_write_socket>(server_socket.release());
+    failing_write_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<bool> closed{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        closed.store(true);
+    });
+    raw->fail_send = true;
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(session->send("payload"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return closed.load(); }));
+    EXPECT_EQ(close_status, websocket_status::abnormal_closure);
+    EXPECT_EQ(close_reason, "Send failed");
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, NegativeSendStopsSessionThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<negative_send_socket>(server_socket.release());
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<bool> closed{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        closed.store(true);
+    });
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(session->send("payload"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return closed.load(); }));
+    EXPECT_EQ(close_status, websocket_status::abnormal_closure);
+    EXPECT_EQ(close_reason, "Send failed");
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+TEST(WebsocketEventDrivenTest, WouldBlockSendRetriesThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<would_block_send_socket>(server_socket.release());
+    would_block_send_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    bool close_called = false;
+    session->set_close_handler([&](const websocket_status, const string&) { close_called = true; });
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(session->send("retry"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->sent_bytes.load(memory_order_relaxed) >= 7u; }));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.opcode, websocket_opcode::text);
+    EXPECT_EQ(frame.payload, "retry");
+    EXPECT_FALSE(close_called);
+    session->stop();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+#endif
+
+TEST(WebsocketEventDrivenTest, PartialWritesCompleteThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<partial_write_socket>(server_socket.release());
+    partial_write_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(session->send("segmented"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->sent_bytes.load(memory_order_relaxed) >= 11u; }));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.opcode, websocket_opcode::text);
+    EXPECT_EQ(frame.payload, "segmented");
+    session->stop();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, SslPeerCloseDoesNotStopSession) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<ssl_flag_socket>(server_socket.release());
+    ssl_flag_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<bool> closed{false};
+    session->set_close_handler([&](const websocket_status, const string&) { closed.store(true); });
+    session->set_reactor(ctx);
+    session->start();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->receive_calls.load(memory_order_relaxed) >= 1; }));
+    EXPECT_FALSE(closed.load());
+    EXPECT_TRUE(session->is_open());
+    session->stop();
+}
+
+TEST(WebsocketSessionIoTest, DestructorDetachesEventDrivenSocket) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    socket_lifecycle state;
+    auto session =
+            make_shared<websocket_session>(make_unique<tracked_socket>(server_socket.release(), &state), nullptr);
+    session->set_reactor(ctx);
+    EXPECT_FALSE(session->is_open());
+    session.reset();
+    EXPECT_TRUE(state.destroyed.load());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, BroadcastSkipsClosingSessionsThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    websocket_server server;
+    server.set_reactor(ctx);
+    websocket_server::session_ptr created;
+    atomic<bool> close_called{false};
+    server.route("/ws", [&](websocket_server::session_ptr session) {
+        created = session;
+        session->set_close_handler([&](const websocket_status, const string&) { close_called.store(true); });
+    });
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/ws";
+    request.version = "HTTP/1.1";
+    ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
+    ASSERT_TRUE(created != nullptr);
+    created->close(websocket_status::going_away, "closing");
+    EXPECT_FALSE(created->is_open());
+    server.broadcast("ignored");
+    static_cast<void>(ctx.run_one(50));
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    const auto info = http::inner::parse_close_payload(close.payload.view());
+    ASSERT_TRUE(info.has_status);
+    EXPECT_EQ(info.status, websocket_status::going_away);
+    EXPECT_EQ(info.reason, "closing");
+    const string peer_close = close_payload(1001);
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::close, peer_close.view()));
+    ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
+    server.sweep_sessions();
+    EXPECT_EQ(server.session_count(), 0u);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, AbortingWriteQueueDropsPendingMessages) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto sock = make_unique<blocking_send_socket>(server_socket.release());
+    blocking_send_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<bool> closed{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        closed.store(true);
+    });
+    session->start();
+    ASSERT_TRUE(session->send("first"));
+    for (int attempt = 0; attempt < 400 && !raw->send_started.load(); ++attempt) {
+        this_thread::sleep_for_ms(1);
+    }
+    ASSERT_TRUE(raw->send_started.load());
+    ASSERT_TRUE(session->send("second"));
+    ASSERT_TRUE(send_frame_bytes(client, client_frame(websocket_opcode::text, "bad", true, false, false)));
+    for (int attempt = 0; attempt < 400 && !session->is_closing(); ++attempt) {
+        this_thread::sleep_for_ms(1);
+    }
+    ASSERT_TRUE(session->is_closing());
+    raw->release.store(true);
+    for (int attempt = 0; attempt < 400 && !closed.load(); ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_TRUE(closed.load());
+    EXPECT_EQ(close_status, websocket_status::protocol_error);
+    EXPECT_EQ(close_reason, "WebSocket protocol error");
+    const auto first = read_frame(client);
+    ASSERT_TRUE(first.ok);
+    EXPECT_EQ(first.opcode, websocket_opcode::text);
+    EXPECT_EQ(first.payload, "first");
+    const auto close = read_frame(client);
+    ASSERT_TRUE(close.ok);
+    EXPECT_EQ(close.opcode, websocket_opcode::close);
+    const auto info = http::inner::parse_close_payload(close.payload.view());
+    ASSERT_TRUE(info.has_status);
+    EXPECT_EQ(info.status, websocket_status::protocol_error);
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, ReceiveExceptionStopsSessionThroughReactor) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<failing_receive_socket>(server_socket.release());
+    failing_receive_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    atomic<bool> closed{false};
+    websocket_status close_status = websocket_status::normal_closure;
+    string close_reason;
+    session->set_close_handler([&](const websocket_status status, const string& reason) {
+        close_status = status;
+        close_reason = reason;
+        closed.store(true);
+    });
+    raw->fail_receive = true;
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::text, "payload"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return closed.load(); }));
+    EXPECT_EQ(close_status, websocket_status::abnormal_closure);
+    EXPECT_EQ(close_reason, "Receive failed");
+    EXPECT_FALSE(session->is_open());
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebSocketFrameEncode, LengthBoundariesUseMinimalEncoding) {
+    const string payload126(126, 'a');
+    const auto at126 = http::inner::encode_frame(websocket_opcode::text, payload126.view());
+    ASSERT_EQ(at126.size(), 130u);
+    EXPECT_EQ(static_cast<uint8_t>(at126[1]), 126u);
+    const auto parsed126 = parse_bytes(at126, false);
+    ASSERT_EQ(parsed126.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(parsed126.header.payload_length, 126u);
+    EXPECT_EQ(parsed126.header.header_length, 4u);
+
+    const string payload65535(65535, 'b');
+    const auto at65535 = http::inner::encode_frame(websocket_opcode::text, payload65535.view());
+    ASSERT_EQ(at65535.size(), 65539u);
+    EXPECT_EQ(static_cast<uint8_t>(at65535[1]), 126u);
+    const auto parsed65535 = parse_bytes(at65535, false);
+    ASSERT_EQ(parsed65535.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(parsed65535.header.payload_length, 65535u);
+    EXPECT_EQ(parsed65535.header.header_length, 4u);
+}
+
+TEST(WebSocketUtf8, CodePointBoundarySequences) {
+    EXPECT_TRUE(http::inner::is_valid_utf8("\xC2\x80"));
+    EXPECT_TRUE(http::inner::is_valid_utf8("\xE0\xA0\x80"));
+    EXPECT_TRUE(http::inner::is_valid_utf8("\xF0\x90\x80\x80"));
+    EXPECT_FALSE(http::inner::is_valid_utf8("\xED\xBF\xBF"));
+
+    const string backing("\x41\x80", 2);
+    EXPECT_TRUE(http::inner::is_valid_utf8(string_view(backing.data(), 1)));
+}
+
+TEST(WebSocketFrameParse, BoundaryLengthsAndControlFrameLimits) {
+    const auto two_byte = parse_bytes(bytes({0x89, 0x00}), false);
+    ASSERT_EQ(two_byte.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(two_byte.header.header_length, 2u);
+    EXPECT_EQ(two_byte.header.payload_length, 0u);
+
+    const auto fragmented_close = parse_bytes(bytes({0x08, 0x80, 1, 2, 3, 4}));
+    EXPECT_EQ(fragmented_close.error, http::inner::ws_frame_error::protocol_error);
+
+    const auto control125 = parse_bytes(client_frame(websocket_opcode::ping, string(125, 'p').view()));
+    ASSERT_EQ(control125.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(control125.header.payload_length, 125u);
+
+    const auto minimal16 = parse_bytes(bytes({0x82, 0x7E, 0x00, 0x7E}), false);
+    ASSERT_EQ(minimal16.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(minimal16.header.payload_length, 126u);
+
+    const auto nonminimal64 = parse_bytes(bytes({0x82, 0xFF, 0, 0, 0, 0, 0, 0, 0xFF, 0xFF}), false);
+    EXPECT_EQ(nonminimal64.error, http::inner::ws_frame_error::protocol_error);
+
+    const auto exact_limit = parse_bytes(client_frame(websocket_opcode::binary, "1234"), true, false, 4_B);
+    ASSERT_EQ(exact_limit.error, http::inner::ws_frame_error::none);
+    EXPECT_EQ(exact_limit.header.payload_length, 4u);
+}
+
+TEST(WebSocketFrameParse, ApplyMaskWithZeroLengthLeavesDataUnchanged) {
+    byte_t data[2] = {0x11, 0x22};
+    const byte_t key[4] = {0xFF, 0xFF, 0xFF, 0xFF};
+    http::inner::apply_mask(data, 0, key);
+    EXPECT_EQ(data[0], 0x11);
+    EXPECT_EQ(data[1], 0x22);
+}
+
+TEST(WebSocketMessageAssembler, AcceptsFragmentsAtExactAccumulationLimit) {
+    http::inner::message_assembler single(5_B);
+    auto outcome = single.push(frame_header(websocket_opcode::binary, false), "12345");
+    ASSERT_EQ(outcome.error, http::inner::ws_frame_error::none);
+    EXPECT_TRUE(single.in_progress());
+    EXPECT_EQ(single.buffered_size(), 5u);
+
+    http::inner::message_assembler continued(5_B);
+    ASSERT_EQ(continued.push(frame_header(websocket_opcode::binary, false), "123").error,
+              http::inner::ws_frame_error::none);
+    outcome = continued.push(frame_header(websocket_opcode::continuation, true), "45");
+    ASSERT_EQ(outcome.error, http::inner::ws_frame_error::none);
+    EXPECT_TRUE(outcome.complete);
+    EXPECT_EQ(outcome.data, "12345");
+}
+
+TEST(WebsocketEventDrivenTest, StalledWriteYieldsToReactorBeforeRetry) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<stalling_write_socket>(server_socket.release());
+    stalling_write_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    session->set_reactor(ctx);
+    session->start();
+    raw->stall_next = true;
+    ASSERT_TRUE(session->send("stall"));
+    static_cast<void>(ctx.run_one(20));
+    EXPECT_EQ(raw->send_calls.load(memory_order_relaxed), 1);
+    EXPECT_EQ(raw->sent_bytes.load(memory_order_relaxed), 0u);
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->sent_bytes.load(memory_order_relaxed) >= 7u; }));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.payload, "stall");
+    session->stop();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketEventDrivenTest, FinishedFramesReleaseCurrentWriteBuffer) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    reactor ctx;
+    auto sock = make_unique<partial_write_socket>(server_socket.release());
+    partial_write_socket* raw = sock.get();
+    auto session = make_shared<websocket_session>(move(sock), nullptr);
+    session->set_reactor(ctx);
+    session->start();
+    ASSERT_TRUE(session->send("first"));
+    ASSERT_TRUE(session->send("second"));
+    ASSERT_TRUE(pump_until(ctx, [&] { return raw->sent_bytes.load(memory_order_relaxed) >= 15u; }));
+    const auto first = read_frame(client);
+    ASSERT_TRUE(first.ok);
+    EXPECT_EQ(first.payload, "first");
+    const auto second = read_frame(client);
+    ASSERT_TRUE(second.ok);
+    EXPECT_EQ(second.payload, "second");
+    session->stop();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}
+
+TEST(WebsocketSessionIoTest, EmptyPingFrameAtTwoByteHeaderIsAnswered) {
+    tcp_socket client;
+    tcp_socket server_socket;
+    ASSERT_TRUE(make_socket_pair(client, server_socket));
+    auto session = make_shared<websocket_session>(make_unique<tcp_socket>(move(server_socket)), nullptr);
+    session->start();
+    ASSERT_TRUE(send_client_frame(client, websocket_opcode::ping, string_view{}));
+    const auto frame = read_frame(client);
+    ASSERT_TRUE(frame.ok);
+    EXPECT_EQ(frame.opcode, websocket_opcode::pong);
+    EXPECT_TRUE(frame.payload.empty());
+    session->stop();
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+}

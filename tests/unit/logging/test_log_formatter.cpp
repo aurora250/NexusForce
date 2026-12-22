@@ -29,6 +29,19 @@ TEST(LogFormatterTest, ContextPlaceholder) {
     EXPECT_EQ(result, "admin");
 }
 
+TEST(LogFormatterTest, ContextPlaceholderWithoutKeyIsLiteral) {
+    log_formatter formatter("{context.}");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "test";
+    ev.loc = source_location{"test.cpp", "test_func", 42};
+    auto ctx = make_shared<flat_unordered_map<string, string>>();
+    (*ctx)[""] = "should not be used";
+    ev.context = ctx;
+    EXPECT_EQ(formatter.format(ev), "{context.}");
+}
+
 TEST(LogFormatterTest, MissingContextKey) {
     log_formatter formatter("{context.missing}");
     log_event ev;
@@ -39,6 +52,17 @@ TEST(LogFormatterTest, MissingContextKey) {
     ev.context = make_shared<flat_unordered_map<string, string>>();
     string result = formatter.format(ev);
     EXPECT_EQ(result, "");
+}
+
+TEST(LogFormatterTest, LongUnknownPlaceholder) {
+    log_formatter formatter("{not_a_known_placeholder}");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "test";
+    ev.loc = source_location{"test.cpp", "test_func", 42};
+    ev.context = make_shared<flat_unordered_map<string, string>>();
+    EXPECT_EQ(formatter.format(ev), "{not_a_known_placeholder}");
 }
 
 TEST(LogFormatterTest, UnknownPlaceholder) {
@@ -177,4 +201,29 @@ TEST(LogFormatterTest, EmptyLocationAndAllFields) {
     EXPECT_NE(result.find("handler"), string::npos);
     EXPECT_NE(result.find("logger.name"), string::npos);
     EXPECT_NE(result.find("|body"), string::npos);
+}
+
+TEST(LogFormatterTest, FormatToReusesBuffer) {
+    const log_formatter formatter("[{level}] {message}");
+    log_event ev;
+    ev.dt = datetime::now();
+    ev.level = log_level::INFO;
+    ev.message = "first";
+    ev.loc = source_location{"test.cpp", "test_func", 1};
+    string buffer = "stale content";
+    formatter.format_to(ev, buffer);
+    EXPECT_EQ(buffer, "[INFO] first");
+    ev.message = "second";
+    formatter.format_to(ev, buffer);
+    EXPECT_EQ(buffer, "[INFO] second");
+}
+
+TEST(LogFormatterTest, PadsSmallTimeComponents) {
+    const log_formatter formatter("{time}");
+    log_event ev;
+    ev.dt = datetime(1900, 1, 1, 1, 1, 1);
+    ev.level = log_level::INFO;
+    ev.message = "msg";
+    ev.loc = source_location{"test.cpp", "test_func", 1};
+    EXPECT_EQ(formatter.format(ev), "1900-01-01 01:01:01");
 }

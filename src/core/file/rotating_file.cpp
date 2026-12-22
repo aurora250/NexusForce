@@ -1,11 +1,90 @@
 #include <NeForce/core/algorithm/sort.hpp>
+#include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/exception/system_exception.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/rotating_file.hpp>
 #include <NeForce/core/string/format.hpp>
+#include <NeForce/core/thread/thread.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 
+namespace {
+    bool is_date_suffix(const string& name, const size_t pos) {
+        if (name.size() - pos < 10) {
+            return false;
+        }
+        for (size_t i = 0; i < 10; ++i) {
+            const char c = name[pos + i];
+            if (i == 4 || i == 7) {
+                if (c != '-') {
+                    return false;
+                }
+            } else if (c < '0' || c > '9') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool parse_rotation_name(const string& name, const string& base, string& date, uint64_t& index) {
+        if (name.size() < base.size() || !name.starts_with(base)) {
+            return false;
+        }
+        date.clear();
+        index = 0;
+        size_t pos = base.size();
+        if (pos == name.size()) {
+            return true;
+        }
+        if (name[pos] != '.') {
+            return false;
+        }
+        ++pos;
+        if (is_date_suffix(name, pos)) {
+            date = name.substr(pos, 10);
+            pos += 10;
+            if (pos == name.size()) {
+                return true;
+            }
+            if (name[pos] != '.') {
+                return false;
+            }
+            ++pos;
+        }
+        if (pos >= name.size()) {
+            return false;
+        }
+        for (; pos < name.size(); ++pos) {
+            const char c = name[pos];
+            if (c < '0' || c > '9') {
+                return false;
+            }
+            index = index * 10 + static_cast<uint64_t>(c - '0');
+        }
+        return true;
+    }
+
+    struct rotation_entry {
+        string date;
+        uint64_t index;
+        string name;
+        path file;
+    };
+} // namespace
+
+
 path rotating_file::path_for(const size_t index) const {
+    if (options_.naming == rotating_file::naming::dated) {
+        if (current_date_.empty()) {
+            if (index == 0) {
+                return base_path_;
+            }
+            return path(format("{}.{}", base_path_.str(), index));
+        }
+        if (index == 0) {
+            return path(format("{}.{}", base_path_.str(), current_date_));
+        }
+        return path(format("{}.{}.{}", base_path_.str(), current_date_, index));
+    }
     if (index == 0) {
         return base_path_;
     }
@@ -72,7 +151,7 @@ bool rotating_file::open_at(const size_t index, const bool truncate) {
         return false;
     }
 
-    const bool append = options_.append && index == 0 && !truncate;
+    const bool append = !truncate && (index == 0 ? options_.append : options_.append_rotated);
     if (!file_.open(target, append, file_access::write, file_shared::share_read_write,
                     truncate ? file_creation::create_force : file_creation::open_force)) {
         return false;
@@ -84,29 +163,152 @@ bool rotating_file::open_at(const size_t index, const bool truncate) {
     return true;
 }
 
-void rotating_file::cleanup_old_files() {
-    if (options_.max_files == 0) {
+void rotating_file::report_cleanup_failure(const path& target, const bool async) {
+    if (options_.cleanup_error_handler) {
+        try {
+            options_.cleanup_error_handler(target, async);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            if (!async) {
+                throw;
+            }
+        }
         return;
     }
 
+    if (!async) {
+        NEFORCE_THROW_EXCEPTION(file_exception("Failed to remove old file"));
+    }
+    try {
+        NEFORCE_REPORT_EXCEPTION(file_exception("Failed to remove old file"));
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // Cleanup must not terminate a background thread.
+    }
+}
+
+void rotating_file::remove_stale_files(vector<path> files, const bool async) {
+    if (files.empty()) {
+        return;
+    }
+
+    if (!async) {
+        for (const auto& target: files) {
+            if (filesystem::remove(target) || !target.exists()) {
+                continue;
+            }
+            report_cleanup_failure(target, false);
+        }
+        return;
+    }
+
+    auto handler = options_.cleanup_error_handler;
+    thread([files = move(files), handler = move(handler)]() mutable {
+        for (const auto& target: files) {
+            if (filesystem::remove(target) || !target.exists()) {
+                continue;
+            }
+            if (handler) {
+                try {
+                    handler(target, true);
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    // Asynchronous cleanup must not terminate the process.
+                }
+            } else {
+                try {
+                    NEFORCE_REPORT_EXCEPTION(file_exception("Failed to remove old file"));
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    // Asynchronous cleanup must not terminate the process.
+                }
+            }
+        }
+    }).detach();
+}
+
+void rotating_file::cleanup_dated_files(const bool async) {
+    const path parent = base_path_.parent_path().empty() ? path(".") : base_path_.parent_path();
+    if (!parent.is_directory()) {
+        return;
+    }
+
+    const string base(base_path_.filename());
+    const string active(current_path_.filename());
+    vector<rotation_entry> entries;
+    for (const auto& candidate: parent.child_files(true)) {
+        const string name(candidate.filename());
+        rotation_entry entry;
+        if (!parse_rotation_name(name, base, entry.date, entry.index)) {
+            continue;
+        }
+        entry.name = name;
+        entry.file = candidate;
+        entries.push_back(move(entry));
+    }
+
+    sort(entries.begin(), entries.end(), [](const rotation_entry& lhs, const rotation_entry& rhs) {
+        if (lhs.date != rhs.date) {
+            return lhs.date < rhs.date;
+        }
+        return lhs.index < rhs.index;
+    });
+
+    const size_t allowed = options_.max_files + (options_.max_files_includes_current ? 0U : 1U);
+    vector<path> stale;
+    while (entries.size() > allowed) {
+        bool removed = false;
+        for (size_t i = 0; i < entries.size(); ++i) {
+            if (entries[i].name == active) {
+                continue;
+            }
+            stale.push_back(move(entries[i].file));
+            entries.erase(entries.begin() + static_cast<ptrdiff_t>(i));
+            removed = true;
+            break;
+        }
+        if (!removed) {
+            break;
+        }
+    }
+    remove_stale_files(move(stale), async);
+}
+
+void rotating_file::cleanup_legacy_files(const bool async) {
     const auto history = history_paths();
     if (history.size() <= options_.max_files) {
         return;
     }
 
+    vector<path> stale;
     for (size_t index = 0; index + options_.max_files < history.size(); ++index) {
-        static_cast<void>(filesystem::remove(history[index]));
+        stale.push_back(history[index]);
     }
+    remove_stale_files(move(stale), async);
+}
+
+void rotating_file::cleanup_old_files(const bool async) {
+    if (options_.max_files == 0) {
+        return;
+    }
+    if (options_.naming == rotating_file::naming::dated || options_.max_files_includes_current) {
+        cleanup_dated_files(async);
+        return;
+    }
+    cleanup_legacy_files(async);
 }
 
 rotating_file::rotating_file(path file, rotating_file::options opts) :
 base_path_(move(file)),
 current_path_(base_path_),
 options_(move(opts)) {
+    if (options_.naming == rotating_file::naming::dated && options_.date_provider) {
+        current_date_ = options_.date_provider();
+    }
     if (!open_at(0, !options_.append)) {
         NEFORCE_THROW_EXCEPTION(file_exception("Failed to open rotating file"));
     }
-    cleanup_old_files();
+    cleanup_old_files(false);
 }
 
 bool rotating_file::write(const string_view data) {
@@ -117,11 +319,31 @@ bool rotating_file::write(const string_view data) {
         return false;
     }
 
+    if (options_.rotation_policy) {
+        bool should_rotate = false;
+        try {
+            should_rotate = options_.rotation_policy(size_, static_cast<uint64_t>(data.size()));
+        } catch (...) {
+            return false;
+        }
+        if (should_rotate && !rotate()) {
+            return false;
+        }
+    }
+
+    if (options_.reopen_if_missing && !current_path_.exists() && !open_at(current_index_, false)) {
+        return false;
+    }
+
     if (options_.max_bytes != 0 && size_ != 0 &&
         (size_ >= options_.max_bytes || data.size() > options_.max_bytes - size_)) {
         if (!rotate()) {
             return false;
         }
+    }
+
+    if (!file_.is_opened() && !open_at(current_index_, false)) {
+        return false;
     }
 
     const auto written = file_.write(data.data(), static_cast<file::size_type>(data.size()));
@@ -136,8 +358,16 @@ bool rotating_file::flush() { return file_.is_opened() && file_.flush(); }
 
 bool rotating_file::rotate() {
     try {
-        return options_.naming == rotating_file::naming::indexed ? rotate_indexed() : rotate_rollover();
-    } catch (const exception&) {
+        switch (options_.naming) {
+            case rotating_file::naming::indexed:
+                return rotate_indexed();
+            case rotating_file::naming::dated:
+                return rotate_dated();
+            case rotating_file::naming::rollover:
+            default:
+                return rotate_rollover();
+        }
+    } catch (...) {
         return false;
     }
 }
@@ -194,7 +424,7 @@ bool rotating_file::rotate_rollover() {
     if (!open_at(0, true)) {
         return false;
     }
-    cleanup_old_files();
+    cleanup_old_files(options_.async_cleanup);
     return true;
 }
 
@@ -208,7 +438,23 @@ bool rotating_file::rotate_indexed() {
     if (!open_at(next, true)) {
         return false;
     }
-    cleanup_old_files();
+    cleanup_old_files(options_.async_cleanup);
+    return true;
+}
+
+bool rotating_file::rotate_dated() {
+    file_.close();
+    string next_date = current_date_;
+    if (options_.date_provider) {
+        next_date = options_.date_provider();
+    }
+    const bool date_changed = next_date != current_date_;
+    const size_t next_index = date_changed ? 0 : current_index_ + 1;
+    current_date_ = move(next_date);
+    if (!open_at(next_index, !options_.append_rotated)) {
+        return false;
+    }
+    cleanup_old_files(options_.async_cleanup);
     return true;
 }
 

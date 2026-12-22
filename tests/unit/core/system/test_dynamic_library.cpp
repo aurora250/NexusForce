@@ -588,6 +588,48 @@ TEST_F(DynamicLibraryTest, LoadByName_WithFullName_LoadsSuccessfully) {
     }
 }
 
+TEST_F(DynamicLibraryTest, LoadByName_WithPathSeparator_LoadsUnchangedPath) {
+    dynamic_library source(get_test_library_path());
+    void* sym = source.symbol(get_test_symbol_name());
+    const string location = dynamic_library::symbol_location(sym);
+    ASSERT_FALSE(location.empty());
+    ASSERT_TRUE(location.find("/") != string::npos || location.find("\\") != string::npos);
+    dynamic_library loaded = dynamic_library::load_by_name(location);
+    EXPECT_TRUE(loaded.is_open());
+    EXPECT_EQ(loaded.path(), location);
+}
+
+TEST_F(DynamicLibraryTest, LoadByName_WithMissingExtensionlessName_Throws) {
+    EXPECT_THROW(
+            { dynamic_library lib = dynamic_library::load_by_name("neforce_missing_library_xyz_12345"); },
+            dynamic_library_exception);
+}
+
+#if !defined(NEFORCE_PLATFORM_WINDOWS)
+
+TEST_F(DynamicLibraryTest, LoadByName_WithBackslashName_SkipsSuffixResolution) {
+    EXPECT_THROW(
+            { dynamic_library lib = dynamic_library::load_by_name("\\neforce_missing_library_xyz_12345"); },
+            dynamic_library_exception);
+}
+
+#endif
+
+#if !defined(NEFORCE_PLATFORM_WINDOWS) && !defined(NEFORCE_PLATFORM_MACOS)
+
+TEST_F(DynamicLibraryTest, LoadByName_WithMinimalDotSoName_UsesResolvedPath) {
+    try {
+        dynamic_library lib = dynamic_library::load_by_name(".so");
+        EXPECT_EQ(lib.path(), "lib.so");
+    } catch (const dynamic_library_exception& e) {
+        const string message{e.what()};
+        EXPECT_NE(message.find("lib.so"), string::npos);
+        EXPECT_EQ(message.find("lib.so.so"), string::npos);
+    }
+}
+
+#endif
+
 TEST_F(DynamicLibraryTest, LoadMode_Default_LoadsSuccessfully) {
     dynamic_library lib(get_test_library_path(), dynamic_library::load_mode::default_);
     EXPECT_TRUE(lib.is_open());
@@ -691,6 +733,15 @@ TEST_F(DynamicLibraryTest, SymbolLocationNullptr) {
     EXPECT_TRUE(loc.empty());
 }
 
+#ifndef NEFORCE_PLATFORM_WINDOWS
+
+TEST_F(DynamicLibraryTest, SymbolLocation_UnmappedAddress_ReturnsEmpty) {
+    const string loc = dynamic_library::symbol_location(reinterpret_cast<void*>(static_cast<size_t>(1)));
+    EXPECT_TRUE(loc.empty());
+}
+
+#endif
+
 TEST_F(DynamicLibraryTest, ListSymbols_SelfCoversGnuHashAndFilter) {
 #ifdef NEFORCE_PLATFORM_LINUX
     dynamic_library lib = dynamic_library::load_self();
@@ -710,6 +761,31 @@ TEST_F(DynamicLibraryTest, ListSymbols_SelfCoversGnuHashAndFilter) {
     GTEST_SKIP() << "GNU hash symbol listing is Linux-specific";
 #endif
 }
+
+#if (defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)) && !defined(NEFORCE_ARCH_RISCV) && \
+        !defined(NEFORCE_ARCH_LOONGARCH) && defined(NEFORCE_TEST_PLUGIN_PATH)
+
+TEST_F(DynamicLibraryTest, ListSymbols_TestPluginExportsAllFunctions) {
+    dynamic_library lib(NEFORCE_TEST_PLUGIN_PATH);
+    ASSERT_TRUE(lib.is_open());
+    const vector<string> symbols = lib.list_symbols();
+    bool has_create = false;
+    bool has_destroy = false;
+    for (const auto& symbol_name: symbols) {
+        if (symbol_name == "create_plugin") {
+            has_create = true;
+        } else if (symbol_name == "destroy_plugin") {
+            has_destroy = true;
+        }
+    }
+    EXPECT_TRUE(has_create);
+    EXPECT_TRUE(has_destroy);
+    const vector<string> filtered = lib.list_symbols("create_plugin");
+    ASSERT_EQ(filtered.size(), 1U);
+    EXPECT_EQ(filtered[0], "create_plugin");
+}
+
+#endif
 
 TEST_F(DynamicLibraryTest, DefaultConstructedLibraryHasExpectedState) {
     dynamic_library lib;

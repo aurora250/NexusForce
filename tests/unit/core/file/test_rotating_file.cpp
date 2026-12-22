@@ -1,6 +1,12 @@
+#include <NeForce/core/exception/system_exception.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/rotating_file.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <gtest/gtest.h>
+#ifdef NEFORCE_PLATFORM_POSIX
+#    include <sys/stat.h>
+#    include <unistd.h>
+#endif
 using namespace neforce;
 
 class RotatingFileTest : public ::testing::Test {
@@ -237,4 +243,249 @@ TEST_F(RotatingFileTest, IndexedHistoryKeepsBaseWhenRotated) {
     ASSERT_TRUE(writer.flush());
     EXPECT_EQ(read(path(target.str() + ".1")), "bb");
     EXPECT_EQ(read(path(target.str() + ".2")), "cc");
+}
+
+TEST_F(RotatingFileTest, DatedNamingResetsIndexOnDateChange) {
+    const path target = test_path("dated.ndjson");
+    string date = "2026-01-01";
+    rotating_file::options options;
+    options.max_bytes = 4;
+    options.naming = rotating_file::naming::dated;
+    options.append = false;
+    options.date_provider = [&date]() { return date; };
+
+    rotating_file writer(target, options);
+    EXPECT_TRUE(writer.write("aaaa"));
+    EXPECT_TRUE(writer.write("bbbb"));
+    EXPECT_EQ(writer.current_path().str(), target.str() + ".2026-01-01.1");
+
+    date = "2026-01-02";
+    EXPECT_TRUE(writer.rotate());
+    EXPECT_EQ(writer.current_path().str(), target.str() + ".2026-01-02");
+    EXPECT_TRUE(writer.write("cccc"));
+    EXPECT_TRUE(writer.write("dddd"));
+    EXPECT_EQ(writer.current_path().str(), target.str() + ".2026-01-02.1");
+    ASSERT_TRUE(writer.flush());
+
+    EXPECT_EQ(read(path(target.str() + ".2026-01-01")), "aaaa");
+    EXPECT_EQ(read(path(target.str() + ".2026-01-01.1")), "bbbb");
+    EXPECT_EQ(read(path(target.str() + ".2026-01-02")), "cccc");
+    EXPECT_EQ(read(path(target.str() + ".2026-01-02.1")), "dddd");
+}
+
+TEST_F(RotatingFileTest, RotationPolicyCallbackTriggersRotation) {
+    const path target = test_path("policy.ndjson");
+    int calls = 0;
+    bool rotate_next = false;
+    rotating_file::options options;
+    options.append = false;
+    options.rotation_policy = [&](uint64_t, uint64_t) {
+        ++calls;
+        return rotate_next;
+    };
+
+    rotating_file writer(target, options);
+    EXPECT_TRUE(writer.write("one"));
+    EXPECT_EQ(calls, 1);
+    rotate_next = true;
+    EXPECT_TRUE(writer.write("two"));
+    EXPECT_EQ(calls, 2);
+    ASSERT_TRUE(writer.flush());
+    EXPECT_EQ(read(path(target.str() + ".1")), "one");
+    EXPECT_EQ(read(target), "two");
+}
+
+TEST_F(RotatingFileTest, AsyncCleanupRemovesStaleFiles) {
+    const path target = test_path("async.ndjson");
+    rotating_file::options options;
+    options.max_bytes = 4;
+    options.max_files = 1;
+    options.naming = rotating_file::naming::indexed;
+    options.append = false;
+    options.async_cleanup = true;
+
+    rotating_file writer(target, options);
+    EXPECT_TRUE(writer.write("aaaa"));
+    EXPECT_TRUE(writer.write("bbbb"));
+    EXPECT_TRUE(writer.write("cccc"));
+    for (int attempt = 0; attempt < 200 && target.exists(); ++attempt) {
+        this_thread::sleep_for(5_ms);
+    }
+    EXPECT_FALSE(target.exists());
+    EXPECT_TRUE(path(target.str() + ".1").exists());
+    EXPECT_TRUE(path(target.str() + ".2").exists());
+}
+
+#ifdef NEFORCE_PLATFORM_POSIX
+TEST_F(RotatingFileTest, CleanupErrorHandlerReceivesFailure) {
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const path target = test_path("cleanup_error.ndjson");
+    const path old_file(target.str() + ".1");
+    ASSERT_TRUE(filesystem::create_and_write(old_file, "old"));
+    ASSERT_TRUE(filesystem::create_and_write(target, "current"));
+    ASSERT_EQ(::chmod(directory_.str().data(), 0555), 0);
+
+    bool called = false;
+    bool async_flag = true;
+    path failed;
+    rotating_file::options options;
+    options.max_files = 1;
+    options.max_files_includes_current = true;
+    options.cleanup_error_handler = [&](const path& target_path, bool async) {
+        called = true;
+        async_flag = async;
+        failed = target_path;
+    };
+    {
+        rotating_file writer(target, options);
+    }
+    ASSERT_EQ(::chmod(directory_.str().data(), 0755), 0);
+    EXPECT_TRUE(called);
+    EXPECT_FALSE(async_flag);
+    EXPECT_EQ(failed.str(), old_file.str());
+}
+#endif
+
+TEST_F(RotatingFileTest, DatedNamingWithoutDateUsesIndexedNames) {
+    const path target = test_path("dated_empty.ndjson");
+    rotating_file::options options;
+    options.max_bytes = 4;
+    options.naming = rotating_file::naming::dated;
+    options.append = false;
+
+    rotating_file writer(target, options);
+    EXPECT_TRUE(writer.write("aaaa"));
+    EXPECT_EQ(writer.current_path().str(), target.str());
+    EXPECT_TRUE(writer.write("bbbb"));
+    EXPECT_EQ(writer.current_path().str(), target.str() + ".1");
+    EXPECT_TRUE(writer.write("cccc"));
+    EXPECT_EQ(writer.current_path().str(), target.str() + ".2");
+    ASSERT_TRUE(writer.flush());
+    EXPECT_EQ(read(path(target.str() + ".1")), "bbbb");
+    EXPECT_EQ(read(path(target.str() + ".2")), "cccc");
+}
+
+TEST_F(RotatingFileTest, DatedNamingMaxFilesIncludesCurrent) {
+    const path target = test_path("dated_retention.ndjson");
+    const string date = "2026-02-03";
+    const path old_date(path(target.str() + ".2020-01-01"));
+    const path old_date_index(path(target.str() + ".2020-01-01.1"));
+    const path old_current(path(target.str() + "." + date));
+    ASSERT_TRUE(filesystem::create_and_write(old_date, "old date"));
+    ASSERT_TRUE(filesystem::create_and_write(old_date_index, "old date index"));
+    ASSERT_TRUE(filesystem::create_and_write(old_current, "old current"));
+
+    rotating_file::options options;
+    options.naming = rotating_file::naming::dated;
+    options.max_files = 1;
+    options.max_files_includes_current = true;
+    options.append = true;
+    options.date_provider = [&date]() { return date; };
+    rotating_file writer(target, options);
+    ASSERT_TRUE(writer.write("new current"));
+    ASSERT_TRUE(writer.flush());
+    EXPECT_FALSE(old_date.exists());
+    EXPECT_FALSE(old_date_index.exists());
+    EXPECT_EQ(read(old_current), "old currentnew current");
+}
+
+TEST_F(RotatingFileTest, DatedNamingAppendRotatedFile) {
+    const path target = test_path("dated_append.ndjson");
+    const string date = "2026-02-03";
+    const path rotated(path(target.str() + "." + date + ".1"));
+    ASSERT_TRUE(filesystem::create_and_write(rotated, "old"));
+    rotating_file::options options;
+    options.max_bytes = 1;
+    options.naming = rotating_file::naming::dated;
+    options.append = true;
+    options.append_rotated = true;
+    options.date_provider = [&date]() { return date; };
+    rotating_file writer(target, options);
+    EXPECT_TRUE(writer.write("a"));
+    EXPECT_TRUE(writer.write("b"));
+    EXPECT_EQ(writer.current_path().str(), rotated.str());
+    ASSERT_TRUE(writer.flush());
+    EXPECT_EQ(read(rotated), "oldb");
+}
+
+TEST_F(RotatingFileTest, ReopenIfMissingRecreatesFile) {
+    const path target = test_path("reopen.ndjson");
+    rotating_file::options options;
+    options.append = true;
+    options.reopen_if_missing = true;
+    rotating_file writer(target, options);
+    EXPECT_TRUE(writer.write("first"));
+    ASSERT_TRUE(writer.flush());
+    ASSERT_TRUE(filesystem::remove(target));
+    EXPECT_TRUE(writer.write("second"));
+    ASSERT_TRUE(writer.flush());
+    EXPECT_EQ(read(target), "second");
+}
+
+TEST_F(RotatingFileTest, RotationPolicyCallbackExceptionReturnsFalse) {
+    const path target = test_path("policy_throw.ndjson");
+    rotating_file::options options;
+    options.append = false;
+    options.rotation_policy = [](uint64_t, uint64_t) -> bool {
+        NEFORCE_THROW_EXCEPTION(file_exception("policy failure"));
+    };
+    rotating_file writer(target, options);
+    EXPECT_FALSE(writer.write("payload"));
+}
+
+#ifdef NEFORCE_PLATFORM_POSIX
+TEST_F(RotatingFileTest, CleanupFailureThrowsByDefault) {
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const path target = test_path("cleanup_throw.ndjson");
+    const path old_file(target.str() + ".1");
+    ASSERT_TRUE(filesystem::create_and_write(old_file, "old"));
+    ASSERT_TRUE(filesystem::create_and_write(target, "current"));
+    ASSERT_EQ(::chmod(directory_.str().data(), 0555), 0);
+
+    bool threw = false;
+    try {
+        rotating_file writer(target, {.max_files = 1, .max_files_includes_current = true});
+    } catch (const file_exception&) {
+        threw = true;
+    }
+    ASSERT_EQ(::chmod(directory_.str().data(), 0755), 0);
+    EXPECT_TRUE(threw);
+}
+#endif
+
+TEST_F(RotatingFileTest, RetentionIgnoresMalformedRotationNames) {
+    const path target = test_path("malformed.ndjson");
+    const path not_prefixed = test_path("malformedX.ndjson");
+    const path dot_suffix = path(target.str() + ".2020x01-01");
+    const path bad_date_separator = path(target.str() + ".2020-01-01x");
+    const path bad_date_index = path(target.str() + ".2020-01-01.1x");
+    const path trailing_date_dot = path(target.str() + ".2020-01-01.");
+    const path wrong_prefix = path(target.str() + "X");
+    const path valid_old = path(target.str() + ".2020-01-01.1");
+    ASSERT_TRUE(filesystem::create_and_write(not_prefixed, "x"));
+    ASSERT_TRUE(filesystem::create_and_write(dot_suffix, "x"));
+    ASSERT_TRUE(filesystem::create_and_write(bad_date_separator, "x"));
+    ASSERT_TRUE(filesystem::create_and_write(bad_date_index, "x"));
+    ASSERT_TRUE(filesystem::create_and_write(trailing_date_dot, "x"));
+    ASSERT_TRUE(filesystem::create_and_write(wrong_prefix, "x"));
+    ASSERT_TRUE(filesystem::create_and_write(valid_old, "x"));
+
+    rotating_file::options options;
+    options.naming = rotating_file::naming::dated;
+    options.max_files = 1;
+    options.max_files_includes_current = true;
+    rotating_file writer(target, options);
+    EXPECT_TRUE(not_prefixed.exists());
+    EXPECT_TRUE(dot_suffix.exists());
+    EXPECT_TRUE(bad_date_separator.exists());
+    EXPECT_TRUE(bad_date_index.exists());
+    EXPECT_TRUE(trailing_date_dot.exists());
+    EXPECT_TRUE(wrong_prefix.exists());
+    EXPECT_FALSE(valid_old.exists());
 }

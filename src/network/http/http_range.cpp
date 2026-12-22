@@ -12,10 +12,12 @@ namespace {
             if (c < '0' || c > '9') {
                 return false;
             }
-            if (value > (numeric_traits<uint64_t>::max() - 9) / 10) {
+            const uint64_t digit = static_cast<uint64_t>(c - '0');
+            if (value > numeric_traits<uint64_t>::max() / 10 ||
+                (value == numeric_traits<uint64_t>::max() / 10 && digit > numeric_traits<uint64_t>::max() % 10)) {
                 return false;
             }
-            value = value * 10 + static_cast<uint64_t>(c - '0');
+            value = value * 10 + digit;
         }
         out = value;
         return true;

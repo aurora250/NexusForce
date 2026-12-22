@@ -14,6 +14,8 @@
 
 #include "NeForce/core/async/execution/thread_pool.hpp"
 #include "NeForce/core/memory/bounded_queue.hpp"
+#include "NeForce/core/string/format.hpp"
+#include "NeForce/core/time/clocks.hpp"
 #include "NeForce/logging/log_sink.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -23,6 +25,17 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 class logger_registry;
+
+/**
+ * @struct logger_statistics
+ * @brief 日志记录器运行统计
+ */
+struct logger_statistics {
+    uint64_t accepted_events{0}; ///< 通过级别与过滤器的事件数
+    uint64_t dropped_events{0};  ///< 因队列溢出策略丢弃的事件数
+    uint64_t sink_errors{0};     ///< sink 输出或刷新抛异常的累计次数
+    uint64_t filter_errors{0};   ///< 过滤器抛异常的累计次数
+};
 
 /**
  * @class logger
@@ -56,50 +69,95 @@ private:
     vector<shared_ptr<logger>> children_;                ///< 子 Logger 列表
     mutable mutex children_mutex_;                       ///< children_ 互斥锁
 
-    vector<shared_ptr<log_sink>> sinks_; ///< 输出目标列表
-    mutex sinks_mutex_;                  ///< sinks 互斥锁
+    struct sink_snapshot {
+        vector<shared_ptr<log_sink>> sinks; ///< 输出目标列表
+        bool all_thread_safe{true};         ///< 是否所有输出目标均线程安全
+        bool all_fork_safe{true};           ///< 是否所有输出目标均可无门控调用
+    };
+
+    shared_ptr<sink_snapshot> current_sinks_;         ///< 当前输出目标快照
+    vector<shared_ptr<sink_snapshot>> retired_sinks_; ///< 旧快照，保证并发读取生命周期
+    atomic<const sink_snapshot*> sinks_{nullptr};     ///< 输出目标快照原子指针
+    mutex sinks_mutex_;                               ///< sinks 快照替换互斥锁
+    mutex emit_mutex_;                                ///< 非线程安全 sink 的调用串行化互斥锁
 
     atomic<bool> async_{false};                                ///< 是否处于异步模式
+    mutex pool_mutex_;                                         ///< 线程池及配置变更互斥锁
     shared_ptr<thread_pool> thread_pool_;                      ///< 异步处理线程池
-    atomic<bool> owns_pool_{false};                            ///< 线程池是否由本 Logger 创建
+    bool owns_pool_{false};                                    ///< 线程池是否由本 Logger 创建
     atomic<overflow_policy> overflow_{overflow_policy::block}; ///< 队列溢出策略
     static constexpr size_t DEFAULT_QUEUE_SIZE = 8192;         ///< 默认队列容量
     bounded_queue<log_event> async_queue_{DEFAULT_QUEUE_SIZE}; ///< 异步事件队列
     mutex queue_mutex_;                                        ///< 队列互斥锁
     condition_variable queue_cv_;                              ///< 队列条件变量
     atomic<bool> drain_scheduled_{false};                      ///< 是否已有 drain 任务在运行或排队
+    atomic<bool> drain_waiting_{false};                        ///< drain 任务是否在等待新事件
     atomic<bool> running_{false};                              ///< 异步投递是否可接受新事件
 
     atomic<bool> flush_requested_{false}; ///< 是否请求了 flush
     mutex flush_mutex_;                   ///< flush 互斥锁
     condition_variable flush_cv_;         ///< flush 条件变量
 
+    enum hot_flag : uint32_t {
+        hot_async = 1U << 0,       ///< 异步模式已启用
+        hot_auto_flush = 1U << 1,  ///< 自动刷新已启用
+        hot_filter = 1U << 2,      ///< 已设置过滤器
+        hot_context = 1U << 3,     ///< 当前存在上下文
+        hot_context_used = 1U << 4 ///< 曾使用过上下文
+    };
+
     function<bool(const log_event&)> filter_; ///< 自定义过滤器
+    atomic<uint32_t> hot_flags_{0};           ///< 热路径状态位组合
     mutex filter_mutex_;                      ///< filter 互斥锁
 
     shared_ptr<flat_unordered_map<string, string>> context_data_{
             make_shared<flat_unordered_map<string, string>>()}; ///< COW 上下文数据
+    shared_ptr<flat_unordered_map<string, string>> empty_context_{
+            make_shared<flat_unordered_map<string, string>>()}; ///< 无上下文时共享的空上下文
     mutable mutex context_mutex_;                               ///< 上下文互斥锁
 
-    atomic<int64_t> auto_flush_ms_{0};                          ///< 自动刷新间隔毫秒
-    atomic<int64_t> last_auto_flush_{timestamp::now().value()}; ///< 上次自动刷新时间
+    atomic<int64_t> auto_flush_ms_{0};                                           ///< 自动刷新间隔毫秒
+    atomic<int64_t> last_auto_flush_{steady_clock::now().since_epoch().count()}; ///< 上次自动刷新时间
+
+    struct alignas(64) accepted_shard {
+        atomic<uint64_t> accepted{0}; ///< 单线程分片接受计数
+    };
+
+    static constexpr size_t accepted_shard_count = 16;
+
+    accepted_shard accepted_shards_[accepted_shard_count]{}; ///< 无锁接受事件分片计数
+    atomic<uint64_t> accepted_events_{0};                    ///< 超出分片数量时回退的接受计数
+    atomic<uint64_t> dropped_events_{0};                     ///< 溢出策略丢弃的事件数
+    atomic<uint64_t> sink_errors_{0};                        ///< sink 异常累计次数
+    atomic<uint64_t> filter_errors_{0};                      ///< 过滤器异常累计次数
 
     void update_effective_level();
     void propagate_effective_level(log_level new_effective);
 
     void enqueue_async(log_event&& event);
 
+    void disable_async_impl();
+    void clear_drain_state();
+
     bool submit_drain();
     void drain_events();
 
     void register_child(shared_ptr<logger> child);
 
-    void process_event_direct(const log_event& event);
+    void process_event_direct(const log_event& event, const sink_snapshot* sinks = nullptr,
+                              void* frames_slot = nullptr);
 
     void write_events(const vector<log_event>& events);
     void flush_sinks();
 
+    void log_impl(log_level level, string msg, source_location loc, string* recycle, const char* cstr = nullptr,
+                  bool level_checked = false);
     void check_auto_flush();
+    void reset_after_fork();
+    static void ensure_atfork_registered();
+    static void atfork_prepare();
+    static void atfork_parent();
+    static void atfork_child();
 
 public:
     ~logger();
@@ -205,16 +263,50 @@ public:
      * @brief 设置自动刷新间隔
      * @param interval_ms 间隔毫秒数，0=禁用
      */
-    void set_auto_flush(int64_t interval_ms) { auto_flush_ms_.store(interval_ms, memory_order_release); }
+    void set_auto_flush(int64_t interval_ms) {
+        auto_flush_ms_.store(interval_ms, memory_order_release);
+        if (interval_ms > 0) {
+            hot_flags_.fetch_or(hot_auto_flush, memory_order_acq_rel);
+        } else {
+            hot_flags_.fetch_and(~hot_auto_flush, memory_order_acq_rel);
+        }
+    }
 
     /**
      * @brief 记录一条日志
      * @param level 日志级别
      * @param msg 格式化后的消息
      * @param loc 源码位置
-     * @warning 不要在 sink 的 log() 内部再通过同一个 Logger 记日志，否则会自锁在 sinks 互斥锁上
+     * @warning sink 的 log() 内部通过同一个 Logger 重入记日志时，嵌套事件会被丢弃以避免死锁
      */
     void log(log_level level, string msg, source_location loc);
+
+    /**
+     * @brief 记录一条 C 字符串消息日志
+     * @param level 日志级别
+     * @param msg C 字符串消息，nullptr 按空字符串处理
+     * @param loc 源码位置
+     */
+    void log(log_level level, const char* msg, source_location loc);
+
+    /**
+     * @brief 记录一条带格式化参数的日志
+     * @param level 日志级别
+     * @param msg 格式字符串
+     * @param loc 源码位置
+     * @param args 格式化参数
+     * @note 同步路径会复用线程局部格式化缓冲区，避免长消息的重复分配
+     */
+    template <typename... Args>
+    void log_formatted(const log_level level, const string_view msg, const source_location loc, Args... args) {
+        if (!should_log(level)) {
+            return;
+        }
+        thread_local string buffer;
+        buffer.clear();
+        _NEFORCE format_to(buffer, msg, _NEFORCE move(args)...);
+        log_impl(level, _NEFORCE move(buffer), loc, &buffer, nullptr, true);
+    }
 
     /** @brief TRACE 级别快捷方法 */
     void trace(string msg, source_location loc) { log(log_level::TRACE, move(msg), loc); }
@@ -238,6 +330,12 @@ public:
      * @brief 刷新所有 sink
      */
     void flush();
+
+    /**
+     * @brief 获取运行统计快照
+     * @return 当前统计信息
+     */
+    NEFORCE_NODISCARD logger_statistics statistics() const noexcept;
 };
 
 
@@ -246,7 +344,6 @@ public:
  * @brief 全局 Logger 注册中心
  *
  * 管理所有 Logger 的创建与查找。自动构建 '.' 分隔的层级关系。
- * 使用双重检查锁定保证线程安全。
  */
 class NEFORCE_API logger_registry {
 private:
@@ -265,8 +362,8 @@ public:
     logger_registry& operator=(const logger_registry&) = delete;
 
     /**
-     * @brief 获取根 Logger（名称为空字符串）
-     * @return 根 Logger
+     * @brief 获取根 Logger
+     * @return 根 Logger，名称为 "root"
      */
     NEFORCE_NODISCARD shared_ptr<logger> root_logger();
 
@@ -287,7 +384,23 @@ public:
      * @brief 刷新所有已注册的 Logger
      */
     void flush_all();
+
+    /**
+     * @brief 关闭日志运行状态，排空异步队列、停止自有线程池并刷新全部 sink
+     */
+    void shutdown();
 };
+
+/**
+ * @brief 日志格式化辅助函数
+ * @param fmt 格式字符串
+ * @param args 格式化参数
+ * @return 格式化后的字符串
+ */
+template <typename... Args>
+NEFORCE_NODISCARD string log_format_args(const string_view fmt, Args... args) {
+    return _NEFORCE format(fmt, _NEFORCE move(args)...);
+}
 
 
 /// @cond INTERNAL_MACROS
@@ -305,12 +418,12 @@ public:
     } while (false)
 
 /** @brief 格式化日志宏主体 */
-#define NEFORCE_LOGF_BODY(level, msg, ...)                                                          \
-    do {                                                                                            \
-        auto _l = NEFORCE_LOG_GET_LOGGER();                                                         \
-        if (_l->should_log(level)) {                                                                \
-            _l->log(level, _NEFORCE format(msg, __VA_ARGS__), _NEFORCE source_location::current()); \
-        }                                                                                           \
+#define NEFORCE_LOGF_BODY(level, msg, ...)                                                   \
+    do {                                                                                     \
+        auto _l = NEFORCE_LOG_GET_LOGGER();                                                  \
+        if (_l->should_log(level)) {                                                         \
+            _l->log_formatted(level, msg, _NEFORCE source_location::current(), __VA_ARGS__); \
+        }                                                                                    \
     } while (false)
 
 /** @brief 命名 Logger 日志宏主体 */
@@ -323,12 +436,12 @@ public:
     } while (false)
 
 /** @brief 命名 Logger 格式化日志宏主体 */
-#define NEFORCE_LOGGER_LOGF_BODY(level, name, msg, ...)                                             \
-    do {                                                                                            \
-        auto _l = _NEFORCE logger_registry::instance().get_logger(name);                            \
-        if (_l->should_log(level)) {                                                                \
-            _l->log(level, _NEFORCE format(msg, __VA_ARGS__), _NEFORCE source_location::current()); \
-        }                                                                                           \
+#define NEFORCE_LOGGER_LOGF_BODY(level, name, msg, ...)                                      \
+    do {                                                                                     \
+        auto _l = _NEFORCE logger_registry::instance().get_logger(name);                     \
+        if (_l->should_log(level)) {                                                         \
+            _l->log_formatted(level, msg, _NEFORCE source_location::current(), __VA_ARGS__); \
+        }                                                                                    \
     } while (false)
 
 /// @endcond

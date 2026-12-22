@@ -302,12 +302,6 @@ websocket_deflate& websocket_deflate::operator=(websocket_deflate&& other) noexc
         }
         impl_ = move(other.impl_);
 #endif
-        impl_->compress = other.impl_->compress;
-        impl_->window_bits = other.impl_->window_bits;
-        impl_->no_context_takeover = other.impl_->no_context_takeover;
-        other.impl_->compress = false;
-        other.impl_->window_bits = 15;
-        other.impl_->no_context_takeover = true;
     }
     return *this;
 }

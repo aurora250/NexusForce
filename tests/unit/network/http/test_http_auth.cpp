@@ -441,3 +441,271 @@ TEST(HttpAuthExtra, PasswordHashErrorPaths) {
     EXPECT_TRUE(http_password_hash::needs_rehash("$2b$12$short"));
     EXPECT_TRUE(http_password_hash::needs_rehash("not-a-hash"));
 }
+
+TEST(HttpAuthExtended, JwksSelectionFiltersAmbiguityAndMalformedKeys) {
+    auto key = load_rsa_private_key();
+    ASSERT_TRUE(key.has_value());
+    const string payload = R"({"iss":"issuer","aud":"api","sub":"alice","exp":2000000000})";
+    const string modulus = string(rsa_modulus_b64);
+    const string exponent = string(rsa_exponent_b64);
+
+    {
+        const string json = R"({"keys":[{"kty":"RSA","kid":"rsa-1","alg":"RS512","use":"sig","n":")" + modulus +
+                            R"(","e":")" + exponent + R"("}]})";
+        const auto jwks = http_jwks::parse(json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(make_rs256(*key, payload, "rsa-1").view(), claims, 1500000000));
+    }
+    {
+        const string json = R"({"keys":[{"kty":"RSA","kid":"rsa-1","alg":"RS256","use":"enc","n":")" + modulus +
+                            R"(","e":")" + exponent + R"("}]})";
+        const auto jwks = http_jwks::parse(json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(make_rs256(*key, payload, "rsa-1").view(), claims, 1500000000));
+    }
+    {
+        const string json = R"({"keys":[{"kty":"RSA","kid":"rsa-1","alg":"RS256","use":"sig","n":")" + modulus +
+                            R"(","e":")" + exponent +
+                            R"("},{"kty":"RSA","kid":"rsa-2","alg":"RS256","use":"sig","n":")" + modulus +
+                            R"(","e":")" + exponent + R"("}]})";
+        const auto jwks = http_jwks::parse(json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(make_rs256(*key, payload, "").view(), claims, 1500000000));
+        EXPECT_TRUE(verifier.verify(make_rs256(*key, payload, "rsa-2").view(), claims, 1500000000));
+        EXPECT_EQ(claims.subject, "alice");
+    }
+    {
+        const string json =
+                R"({"keys":[{"kty":"RSA","kid":"rsa-1","n":")" + modulus + R"(","e":")" + exponent + R"("}]})";
+        const auto jwks = http_jwks::parse(json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        http_jwt_claims claims;
+        EXPECT_TRUE(verifier.verify(make_rs256(*key, payload, "").view(), claims, 1500000000));
+        EXPECT_TRUE(verifier.verify(make_rs256(*key, payload, "rsa-1").view(), claims, 1500000000));
+    }
+    {
+        const string empty_modulus = R"({"keys":[{"kty":"RSA","kid":"r","alg":"RS256","n":"","e":"AQAB"}]})";
+        const string empty_exponent =
+                R"({"keys":[{"kty":"RSA","kid":"r","alg":"RS256","n":")" + modulus + R"(","e":""}]})";
+        const string invalid_modulus = R"({"keys":[{"kty":"RSA","kid":"r","alg":"RS256","n":"AAAA","e":"AQAB"}]})";
+        const string cases[] = {empty_modulus, empty_exponent, invalid_modulus};
+        for (const auto& json: cases) {
+            const auto jwks = http_jwks::parse(json.view());
+            ASSERT_TRUE(jwks.has_value());
+            http_jwt_verifier verifier(*jwks, "issuer", "api");
+            http_jwt_claims claims;
+            EXPECT_FALSE(verifier.verify(make_rs256(*key, payload, "r").view(), claims, 1500000000));
+        }
+    }
+    {
+        const byte_vector raw_modulus = base64::decode_url(rsa_modulus_b64);
+        string padded_modulus;
+        padded_modulus.push_back('\0');
+        padded_modulus += string(reinterpret_cast<const char*>(raw_modulus.data()), raw_modulus.size());
+        const string padded_b64 = b64url(padded_modulus.view());
+        const string json = R"({"keys":[{"kty":"RSA","kid":"rsa-1","alg":"RS256","n":")" + padded_b64 + R"(","e":")" +
+                            exponent + R"("}]})";
+        const auto jwks = http_jwks::parse(json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        http_jwt_claims claims;
+        EXPECT_TRUE(verifier.verify(make_rs256(*key, payload, "rsa-1").view(), claims, 1500000000));
+    }
+}
+
+TEST(HttpAuthExtended, Es256KeyShapeAndPointValidation) {
+    const ec_private_key key = ec_private_key::generate(ec_curve::secp256r1);
+    ASSERT_TRUE(key.is_valid());
+    const string payload = R"({"iss":"issuer","aud":"api","sub":"bob","exp":2000000000})";
+    const string signature_token = make_es256(key, payload, "ec-bad");
+
+    const string short_x = b64url(string_view("x"));
+    const string short_y = b64url(string_view("y"));
+    const string oversized_bytes(33, 'x');
+    const string point_x_bytes(32, '\x01');
+    const string point_y_bytes(32, '\x02');
+    const string long_x = b64url(oversized_bytes.view());
+    const string point_x = b64url(point_x_bytes.view());
+    const string point_y = b64url(point_y_bytes.view());
+
+    const string wrong_curve = R"({"keys":[{"kty":"EC","kid":"ec-bad","alg":"ES256","use":"sig","crv":"P-384","x":")" +
+                               short_x + R"(","y":")" + short_y + R"("}]})";
+    const string oversized_x = R"({"keys":[{"kty":"EC","kid":"ec-bad","alg":"ES256","use":"sig","crv":"P-256","x":")" +
+                               long_x + R"(","y":")" + short_y + R"("}]})";
+    const string invalid_point =
+            R"({"keys":[{"kty":"EC","kid":"ec-bad","alg":"ES256","use":"sig","crv":"P-256","x":")" + point_x +
+            R"(","y":")" + point_y + R"("}]})";
+    const string cases[] = {wrong_curve, oversized_x, invalid_point};
+    for (const auto& json: cases) {
+        const auto jwks = http_jwks::parse(json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(signature_token.view(), claims, 1500000000));
+    }
+}
+
+TEST(HttpAuthExtended, SetJwksReplacesKeysAndBcryptRejectsInvalidCost) {
+    auto key = load_rsa_private_key();
+    ASSERT_TRUE(key.has_value());
+    const auto jwks = http_jwks::parse(rsa_jwks_json().view());
+    ASSERT_TRUE(jwks.has_value());
+
+    http_jwt_verifier verifier;
+    verifier.set_jwks(*jwks);
+    verifier.set_issuer("issuer");
+    verifier.set_audience("api");
+    const string payload = R"({"iss":"issuer","aud":"api","sub":"carol","exp":2000000000})";
+    http_jwt_claims claims;
+    ASSERT_TRUE(verifier.verify(make_rs256(*key, payload, "rsa-1").view(), claims, 1500000000));
+    EXPECT_EQ(claims.subject, "carol");
+
+    EXPECT_FALSE(http_password_hash::hash("pw", http_password_scheme::bcrypt, 3).has_value());
+    EXPECT_FALSE(http_password_hash::hash("pw", http_password_scheme::bcrypt, 32).has_value());
+}
+
+TEST(HttpAuthExtra, JsonFieldShapeVariantsAndHeaderNonObject) {
+    const auto string_fields = http_jwks::parse(
+            R"({"keys":[{"kty":5,"kid":true,"alg":[],"use":{},"n":"abc","e":"AQAB"},
+                        {"kty":"RSA","kid":"k","alg":7,"use":[],"n":"abc","e":"AQAB"}]})");
+    ASSERT_TRUE(string_fields.has_value());
+    ASSERT_EQ(string_fields->keys.size(), 1u);
+    EXPECT_EQ(string_fields->keys[0].kid, "k");
+    EXPECT_TRUE(string_fields->keys[0].alg.empty());
+    EXPECT_TRUE(string_fields->keys[0].use.empty());
+
+    http_jwt_verifier verifier("secret", "issuer", "api");
+    http_jwt_claims claims;
+    const string non_object_header = b64url("[]") + "." + b64url(R"({"iss":"issuer","aud":"api"})") + "." + b64url("x");
+    EXPECT_FALSE(verifier.verify(non_object_header.view(), claims, 1500000000));
+
+    const string numeric_audience = R"({"iss":"issuer","aud":5})";
+    EXPECT_FALSE(verifier.verify(make_hs256("secret", numeric_audience).view(), claims, 1500000000));
+    const string null_audience = R"({"iss":"issuer","aud":null})";
+    EXPECT_FALSE(verifier.verify(make_hs256("secret", null_audience).view(), claims, 1500000000));
+
+    http_jwt_verifier unchecked("secret", "issuer");
+    const string non_array_roles = R"({"iss":"issuer","roles":"admin"})";
+    ASSERT_TRUE(unchecked.verify(make_hs256("secret", non_array_roles).view(), claims, 1500000000));
+    EXPECT_TRUE(claims.roles.empty());
+}
+
+TEST(HttpAuthExtra, AudienceArrayCoversWideVectorGrowth) {
+    http_jwt_verifier verifier;
+    verifier.set_secret("secret");
+    verifier.set_issuer("issuer");
+    verifier.set_audiences({"e"});
+    const string payload = R"({"iss":"issuer","aud":["a","b","c","d","e"]})";
+    http_jwt_claims claims;
+    ASSERT_TRUE(verifier.verify(make_hs256("secret", payload).view(), claims, 1500000000));
+    ASSERT_EQ(claims.audiences.size(), 5u);
+    EXPECT_EQ(claims.audiences[0], "a");
+    EXPECT_EQ(claims.audiences[4], "e");
+    EXPECT_EQ(claims.audience, "a");
+}
+
+TEST(HttpAuthExtended, Es256ShortCoordinatePaddingAndSignatureLength) {
+    const ec_private_key key = ec_private_key::generate(ec_curve::secp256r1);
+    ASSERT_TRUE(key.is_valid());
+    const string payload = R"({"iss":"issuer","aud":"api","sub":"bob","exp":2000000000})";
+
+    const string short_x_bytes(31, '\x01');
+    const string short_y_bytes(31, '\x02');
+    const string short_x = b64url(short_x_bytes.view());
+    const string short_y = b64url(short_y_bytes.view());
+    const string padded_jwks = R"({"keys":[{"kty":"EC","kid":"ec-pad","alg":"ES256","use":"sig","crv":"P-256","x":")" +
+                               short_x + R"(","y":")" + short_y + R"("}]})";
+    {
+        const auto jwks = http_jwks::parse(padded_jwks.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        const string header = b64url(R"({"alg":"ES256","kid":"ec-pad"})");
+        const string signing = header + "." + b64url(payload.view());
+        const string signature(64, '\0');
+        const string token = signing + "." + b64url(signature.view());
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(token.view(), claims, 1500000000));
+    }
+    {
+        const string long_y_bytes(33, '\x03');
+        const string long_y = b64url(long_y_bytes.view());
+        const string long_x = b64url(string(32, '\x04').view());
+        const string jwks_json = R"({"keys":[{"kty":"EC","kid":"ec-y","alg":"ES256","use":"sig","crv":"P-256","x":")" +
+                                 long_x + R"(","y":")" + long_y + R"("}]})";
+        const auto jwks = http_jwks::parse(jwks_json.view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        const string header = b64url(R"({"alg":"ES256","kid":"ec-y"})");
+        const string signing = header + "." + b64url(payload.view());
+        const string signature(64, '\0');
+        const string token = signing + "." + b64url(signature.view());
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(token.view(), claims, 1500000000));
+    }
+    {
+        const auto jwks = http_jwks::parse(ec_jwks_json(key.public_key(), "ec-short-sig").view());
+        ASSERT_TRUE(jwks.has_value());
+        http_jwt_verifier verifier(*jwks, "issuer", "api");
+        const string header = b64url(R"({"alg":"ES256","kid":"ec-short-sig"})");
+        const string signing = header + "." + b64url(payload.view());
+        const string signature(63, '\x05');
+        const string token = signing + "." + b64url(signature.view());
+        http_jwt_claims claims;
+        EXPECT_FALSE(verifier.verify(token.view(), claims, 1500000000));
+    }
+}
+
+TEST(HttpAuthExtra, BearerRejectsLongerNonBearerHeader) {
+    EXPECT_FALSE(http_parse_bearer("Basic abcdef").has_value());
+    EXPECT_FALSE(http_parse_bearer("BearerX abcdef").has_value());
+    EXPECT_FALSE(http_parse_bearer("BearerToken").has_value());
+}
+
+TEST(HttpAuthExtra, RbacMissingPermissionsAndRepeatedGrants) {
+    http_rbac rbac;
+    rbac.grant("editor", "read");
+    rbac.grant("editor", "write");
+    rbac.grant("editor", "delete");
+    rbac.grant("editor", "publish");
+    EXPECT_TRUE(rbac.allowed({"editor"}, "publish"));
+    EXPECT_FALSE(rbac.allowed({"editor"}, "unknown"));
+    EXPECT_FALSE(rbac.allowed({"missing"}, "read"));
+    EXPECT_FALSE(rbac.allowed({}, "read"));
+}
+
+TEST(HttpAuthExtra, PasswordSchemeAliasesAndEmptyEncodedParts) {
+    EXPECT_EQ(http_password_hash::scheme_of("$2y$12$short"), http_password_scheme::bcrypt);
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1$c2FsdA==$"));
+    EXPECT_FALSE(http_password_hash::verify("pw", "pbkdf2_sha256$1$$ZGlnZXN0"));
+    EXPECT_TRUE(http_password_hash::verify("password",
+                                           "pbkdf2_sha256$1$c2FsdA==$Eg+2z/z4syxD5yJSVsT4N6hlSMkszDVICAWYfLcL4Xs="));
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$1$c2FsdA==$", 1));
+    EXPECT_TRUE(http_password_hash::needs_rehash("pbkdf2_sha256$1$$ZGlnZXN0", 1));
+
+    const auto pbkdf2 = http_password_hash::hash("pw", http_password_scheme::pbkdf2_sha256, 1);
+    ASSERT_TRUE(pbkdf2.has_value());
+    EXPECT_TRUE(http_password_hash::needs_rehash(pbkdf2->view()));
+    EXPECT_FALSE(http_password_hash::needs_rehash(pbkdf2->view(), 1));
+
+    const auto bcrypt = http_password_hash::hash("pw", http_password_scheme::bcrypt, 4);
+    ASSERT_TRUE(bcrypt.has_value());
+    EXPECT_TRUE(http_password_hash::needs_rehash(bcrypt->view()));
+    EXPECT_FALSE(http_password_hash::needs_rehash(bcrypt->view(), 4));
+}
+
+TEST(HttpAuthExtra, PasswordHashDefaultWorkFactors) {
+    const auto pbkdf2 = http_password_hash::hash("pw", http_password_scheme::pbkdf2_sha256);
+    ASSERT_TRUE(pbkdf2.has_value());
+    EXPECT_TRUE(pbkdf2->starts_with("pbkdf2_sha256$210000$"));
+    const auto bcrypt = http_password_hash::hash("pw", http_password_scheme::bcrypt);
+    ASSERT_TRUE(bcrypt.has_value());
+    EXPECT_TRUE(bcrypt->starts_with("$2"));
+    EXPECT_TRUE(bcrypt->contains("$12$"));
+}

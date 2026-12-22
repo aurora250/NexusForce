@@ -1,6 +1,7 @@
 #include <NeForce/network/http/websocket/websocket_deflate.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_SUPPORT_ZLIB
+#    include <NeForce/compress/zlib_compress.hpp>
 #    include <zlib.h>
 #endif
 using namespace neforce;
@@ -552,3 +553,153 @@ TEST(WebSocketDeflateStream, MoveConstructionPreservesCompressor) {
     EXPECT_EQ(restored, "second");
 }
 #endif
+
+TEST(WebSocketDeflateNegotiation, TrimsWhitespaceAndSkipsEmptyOffers) {
+    const auto tabs = websocket_deflate::config::negotiate("\tpermessage-deflate\t;\tclient_max_window_bits\t=\t9\t");
+    ASSERT_TRUE(tabs.active);
+    EXPECT_EQ(tabs.client_max_window_bits, 9);
+    EXPECT_TRUE(tabs.client_max_window_bits_set);
+    const auto spaces = websocket_deflate::config::negotiate(" , permessage-deflate ; server_max_window_bits = 10 ");
+    ASSERT_TRUE(spaces.active);
+    EXPECT_EQ(spaces.server_max_window_bits, 10);
+    EXPECT_TRUE(spaces.server_max_window_bits_set);
+}
+
+TEST(WebSocketDeflateNegotiation, RejectsOverlongWindowBits) {
+    EXPECT_FALSE(websocket_deflate::config::negotiate("permessage-deflate; client_max_window_bits=100").active);
+    EXPECT_FALSE(websocket_deflate::config::negotiate("permessage-deflate; server_max_window_bits=100").active);
+}
+
+TEST(WebSocketDeflateNegotiation, ResponseHeaderIncludesOnlyEnabledFlags) {
+    websocket_deflate::config client_only;
+    client_only.active = true;
+    client_only.client_no_context_takeover = true;
+    const string client_header = client_only.to_response_header();
+    EXPECT_TRUE(client_header.contains("client_no_context_takeover"));
+    EXPECT_FALSE(client_header.contains("server_no_context_takeover"));
+
+    websocket_deflate::config server_only;
+    server_only.active = true;
+    server_only.server_no_context_takeover = true;
+    const string server_header = server_only.to_response_header();
+    EXPECT_TRUE(server_header.contains("server_no_context_takeover"));
+    EXPECT_FALSE(server_header.contains("client_no_context_takeover"));
+}
+
+TEST(WebsocketDeflateStream, WindowBitsAreClampedToSupportedRange) {
+    websocket_deflate low(true, 4, false);
+    EXPECT_EQ(low.window_bits(), 8);
+    EXPECT_TRUE(low.is_compress());
+    EXPECT_FALSE(low.no_context_takeover());
+    websocket_deflate high(false, 20, true);
+    EXPECT_EQ(high.window_bits(), 15);
+    EXPECT_FALSE(high.is_compress());
+    EXPECT_TRUE(high.no_context_takeover());
+}
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+
+TEST(WebsocketDeflateStream, CompressorRejectsEightBitWindow) {
+    websocket_deflate compressor(true, 8, true);
+    EXPECT_EQ(compressor.window_bits(), 8);
+    string output;
+    EXPECT_EQ(compressor.process("hello", true, 0_B, output), websocket_deflate::result::invalid_input);
+    EXPECT_TRUE(output.empty());
+}
+
+TEST(WebsocketDeflateStream, MovedFromCompressorReportsInvalidInput) {
+    websocket_deflate compressor(true, 15, true);
+    websocket_deflate moved(move(compressor));
+    string output;
+    EXPECT_EQ(compressor.process("x", true, 0_B, output), websocket_deflate::result::invalid_input);
+    EXPECT_TRUE(output.empty());
+    ASSERT_EQ(moved.process("y", true, 0_B, output), websocket_deflate::result::ok);
+    EXPECT_FALSE(output.empty());
+}
+
+TEST(WebsocketDeflateStream, SelfMoveAssignmentKeepsDeflateUsable) {
+    websocket_deflate compressor(true, 15, true);
+    websocket_deflate& alias = compressor;
+    compressor = move(alias);
+    EXPECT_TRUE(compressor.is_compress());
+    EXPECT_EQ(compressor.window_bits(), 15);
+    string compressed;
+    ASSERT_EQ(compressor.process("self", true, 0_B, compressed), websocket_deflate::result::ok);
+    EXPECT_FALSE(compressed.empty());
+}
+
+TEST(WebsocketDeflateStream, MoveAssignmentTransfersCompressor) {
+    websocket_deflate source(true, 15, true);
+    websocket_deflate target(false, 15, true);
+    string compressed;
+    ASSERT_EQ(source.process("assigned", true, 0_B, compressed), websocket_deflate::result::ok);
+    target = move(source);
+    EXPECT_TRUE(target.is_compress());
+    EXPECT_EQ(target.window_bits(), 15);
+    string second;
+    ASSERT_EQ(target.process("second", true, 0_B, second), websocket_deflate::result::ok);
+    websocket_deflate decompressor(false, 15, true);
+    string restored;
+    ASSERT_EQ(decompressor.process(second.view(), true, 0_B, restored), websocket_deflate::result::ok);
+    EXPECT_EQ(restored, "second");
+}
+
+TEST(WebsocketDeflateStream, ThrowingProcessSurfacesInvalidStream) {
+    websocket_deflate decompressor(false, 15, true);
+    EXPECT_THROW(decompressor.process(string_view("\xFF\xFF\xFF\xFF", 4), true), zlib_exception);
+}
+
+TEST(WebsocketDeflateStream, InvalidStreamRecoversAfterReset) {
+    websocket_deflate decompressor(false, 15, true);
+    string output;
+    EXPECT_EQ(decompressor.process("\xFF\xFF\xFF\xFF", true, 0_B, output), websocket_deflate::result::invalid_input);
+    websocket_deflate compressor(true, 15, true);
+    string compressed;
+    ASSERT_EQ(compressor.process("recovered", true, 0_B, compressed), websocket_deflate::result::ok);
+    ASSERT_EQ(decompressor.process(compressed.view(), true, 0_B, output), websocket_deflate::result::ok);
+    EXPECT_EQ(output, "recovered");
+}
+
+#endif
+
+TEST(WebSocketDeflateNegotiation, WindowBitsRangeBoundariesAreAccepted) {
+    const auto low = websocket_deflate::config::negotiate("permessage-deflate; client_max_window_bits=8");
+    ASSERT_TRUE(low.active);
+    EXPECT_EQ(low.client_max_window_bits, 8);
+    EXPECT_TRUE(low.client_max_window_bits_set);
+
+    const auto high = websocket_deflate::config::negotiate("permessage-deflate; client_max_window_bits=15");
+    ASSERT_TRUE(high.active);
+    EXPECT_EQ(high.client_max_window_bits, 15);
+
+    const auto server = websocket_deflate::config::negotiate("permessage-deflate; server_max_window_bits=15");
+    ASSERT_TRUE(server.active);
+    EXPECT_EQ(server.server_max_window_bits, 15);
+}
+
+TEST(WebSocketDeflateNegotiation, UppercaseAsciiLettersInNamesAreNormalized) {
+    const auto config = websocket_deflate::config::negotiate("PERMESSAGE-DEFLATE; CLIENT_MAX_WINDOW_BITS=10");
+    ASSERT_TRUE(config.active);
+    EXPECT_EQ(config.client_max_window_bits, 10);
+    EXPECT_TRUE(config.client_max_window_bits_set);
+}
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST(WebsocketDeflateStream, DecompressionLimitAcceptsExactOutputSize) {
+    websocket_deflate compressor(true, 15, true);
+    string compressed;
+    ASSERT_EQ(compressor.process("hello", true, 0_B, compressed), websocket_deflate::result::ok);
+    websocket_deflate decompressor(false, 15, true);
+    string restored;
+    EXPECT_EQ(decompressor.process(compressed.view(), true, byte_size{5}, restored), websocket_deflate::result::ok);
+    EXPECT_EQ(restored, "hello");
+}
+#endif
+
+TEST(WebSocketDeflateNegotiation, OfferViewEndingAtParameterSeparatorStaysValid) {
+    const string backing("permessage-deflate; client_max_window_bits=12");
+    const auto config = websocket_deflate::config::negotiate(string_view(backing.data(), 18));
+    ASSERT_TRUE(config.active);
+    EXPECT_EQ(config.client_max_window_bits, 15);
+    EXPECT_FALSE(config.client_max_window_bits_set);
+}

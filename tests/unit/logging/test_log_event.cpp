@@ -229,3 +229,11 @@ TEST_F(OverflowPolicyTest, AutoFlushIntervalTriggersSinkFlush) {
     EXPECT_FALSE(sink->events.empty());
     log->disable_async();
 }
+
+TEST(LogEventTest, DefaultConstructionInitializesLevel) {
+    log_event ev;
+    EXPECT_EQ(ev.level, log_level::INFO);
+    EXPECT_EQ(ev.context, nullptr);
+    EXPECT_TRUE(ev.message.empty());
+    EXPECT_EQ(ev.loc.line(), 0u);
+}

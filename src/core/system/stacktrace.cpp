@@ -2,6 +2,7 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/system/dynamic_library.hpp>
 #include <NeForce/core/container/flat_unordered_map.hpp>
+#include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/core/sync/mutex.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -26,11 +27,23 @@ NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
 #ifdef NEFORCE_PLATFORM_WINDOWS
+    struct dbghelp_cleanup_guard {
+        bool armed{false};
+
+        ~dbghelp_cleanup_guard() {
+            if (armed) {
+                ::SymCleanup(::GetCurrentProcess());
+            }
+        }
+    };
+
     void ensure_initialized() noexcept {
         static once_flag init_flag{};
         call_once(init_flag, []() {
             ::SymSetOptions(SYMOPT_UNDNAME | SYMOPT_DEFERRED_LOADS | SYMOPT_LOAD_LINES);
-            if (!::SymInitialize(::GetCurrentProcess(), nullptr, 1)) {
+            if (::SymInitialize(::GetCurrentProcess(), nullptr, 1)) {
+                static dbghelp_cleanup_guard cleanup;
+                cleanup.armed = true;
             }
         });
     }
@@ -46,8 +59,33 @@ namespace {
         bool source_checked{false};
     };
 
-    flat_unordered_map<void*, symbol_info>& symbol_cache() {
-        static flat_unordered_map<void*, symbol_info> cache;
+    constexpr size_t symbol_cache_max_entries = 4096;
+
+    struct symbol_cache_state {
+        flat_unordered_map<void*, symbol_info> entries;
+        vector<void*> order;
+        size_t next_eviction{0};
+
+        void store(void* address, const symbol_info& info) {
+            const auto found = entries.find(address);
+            if (found != entries.end()) {
+                found->second = info;
+                return;
+            }
+            if (entries.size() >= symbol_cache_max_entries && !order.empty()) {
+                const size_t victim = next_eviction % order.size();
+                entries.erase(order[victim]);
+                order[victim] = address;
+                next_eviction = (victim + 1) % order.size();
+            } else {
+                order.push_back(address);
+            }
+            entries[address] = info;
+        }
+    };
+
+    symbol_cache_state& symbol_cache() {
+        static symbol_cache_state cache;
         return cache;
     }
 
@@ -100,11 +138,22 @@ namespace {
     }
 
     symbol_info get_symbol(void* address, const bool need_source) {
-        lock<mutex> guard(symbol_cache_mutex());
-        auto& cache = symbol_cache();
-        const auto found = cache.find(address);
-        symbol_info info = found != cache.end() ? found->second : symbol_info{};
-        if (info.name.empty() && !info.source_checked) {
+        symbol_info info;
+        {
+            lock<mutex> guard(symbol_cache_mutex());
+            auto& cache = symbol_cache();
+            const auto found = cache.entries.find(address);
+            if (found != cache.entries.end()) {
+                info = found->second;
+                if ((!need_source || info.source_checked) && !info.name.empty()) {
+                    return info;
+                }
+                if (info.source_checked) {
+                    return info;
+                }
+            }
+        }
+        if (info.name.empty()) {
             ::Dl_info dl{};
             if (::dladdr(address, &dl) != 0 && dl.dli_sname != nullptr) {
                 info.name = demangle_symbol(dl.dli_sname);
@@ -113,8 +162,28 @@ namespace {
         if ((need_source || info.name.empty()) && !info.source_checked) {
             resolve_source_location(address, info);
         }
-        cache[address] = info;
-        return info;
+        lock<mutex> guard(symbol_cache_mutex());
+        auto& cache = symbol_cache();
+        const auto found = cache.entries.find(address);
+        if (found == cache.entries.end()) {
+            cache.store(address, info);
+            return info;
+        }
+        symbol_info merged = found->second;
+        if (merged.name.empty() && !info.name.empty()) {
+            merged.name = move(info.name);
+        }
+        if (!merged.source_checked && info.source_checked) {
+            merged.source_checked = true;
+            if (merged.file.empty()) {
+                merged.file = move(info.file);
+            }
+            if (merged.line == 0) {
+                merged.line = info.line;
+            }
+        }
+        cache.store(address, merged);
+        return merged;
     }
 #endif
 } // namespace
@@ -262,8 +331,47 @@ string stacktrace::to_string(const format_flags flags) const {
 }
 
 stacktrace stacktrace::from_exception(const exception_ptr& ep, const size_t max_depth) {
-    ignore = ep;
+    if (!ep) {
+        return stacktrace(0, 0);
+    }
+    if (ep.ecb_ != nullptr && ep.ecb_->wrapper != nullptr) {
+        const auto* traced = dynamic_cast<const traced_exception_wrapper*>(ep.ecb_->wrapper.get());
+        if ((traced != nullptr) && (!traced->trace().empty())) {
+            return traced->trace();
+        }
+        const auto* owned = dynamic_cast<const owned_exception_wrapper*>(ep.ecb_->wrapper.get());
+        if (owned != nullptr) {
+            const auto* trace = owned->owned_exception().trace();
+            if (trace != nullptr && !trace->empty()) {
+                return *trace;
+            }
+        }
+    }
     return current(1, max_depth);
+}
+
+exception_ptr make_traced_exception_ptr(const exception& error, const stacktrace& trace) noexcept {
+    try {
+        unique_ptr<exception> owned(error.clone());
+        unique_ptr<exception_wrapper> wrapper(new traced_exception_wrapper(move(owned), trace));
+        unique_ptr<exception_ptr::ecb> control_block(new exception_ptr::ecb(move(wrapper)));
+        exception_ptr result;
+        result.ecb_ = control_block.release();
+        return result;
+    } catch (...) {
+        return {};
+    }
+}
+
+exception_ptr make_traced_exception_ptr(const exception& error) noexcept {
+    try {
+        if (error.trace() == nullptr) {
+            return make_traced_exception_ptr(error, stacktrace(0, 0));
+        }
+        return make_traced_exception_ptr(error, *error.trace());
+    } catch (...) {
+        return {};
+    }
 }
 
 NEFORCE_END_NAMESPACE__

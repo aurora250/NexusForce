@@ -10,8 +10,12 @@
  * - syslog_sink: 系统日志输出
  */
 
+#include "NeForce/core/atomic/atomic.hpp"
+#include "NeForce/core/container/vector.hpp"
+#include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/core/sync/mutex.hpp"
+#include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/time/datetime.hpp"
 #include "NeForce/core/utility/color.hpp"
 #include "NeForce/logging/log_event.hpp"
@@ -47,10 +51,12 @@ NEFORCE_API const color& level_color(log_level level);
  */
 class NEFORCE_API log_sink {
 protected:
-    unique_ptr<log_formatter> formatter_;    ///< 格式化器
-    mutable mutex formatter_mutex_;          ///< 格式化器互斥锁
-    int64_t flush_interval_ms_{0};           ///< 自动刷新间隔毫秒数（0=禁用）
-    timestamp last_flush_{timestamp::now()}; ///< 上次刷新的时间戳
+    shared_ptr<log_formatter> current_formatter_;              ///< 当前格式化器
+    vector<shared_ptr<log_formatter>> retired_formatters_;     ///< 旧格式化器，保证并发读取生命周期
+    atomic<const log_formatter*> formatter_{nullptr};          ///< 格式化器原子指针
+    mutable mutex formatter_mutex_;                            ///< 格式化器替换互斥锁
+    atomic<int64_t> flush_interval_ms_{0};                     ///< 自动刷新间隔毫秒数（0=禁用）
+    steady_clock::time_point last_flush_{steady_clock::now()}; ///< 上次刷新的时间点
 
     /**
      * @brief 用当前格式化器格式化一条事件
@@ -59,6 +65,13 @@ protected:
      * @note 与 set_formatter() 并发安全
      */
     NEFORCE_NODISCARD string format_event(const log_event& event) const;
+
+    /**
+     * @brief 用当前格式化器格式化一条事件到已有缓冲区
+     * @param event 要格式化的事件
+     * @param result 输出缓冲区，调用前会被清空
+     */
+    void format_event_into(const log_event& event, string& result) const;
 
 public:
     virtual ~log_sink() = default;
@@ -73,6 +86,18 @@ public:
     virtual void flush() = 0;
 
     /**
+     * @brief 查询 sink 实现是否支持多线程并发调用
+     * @return true 表示 log()/flush() 可被并发调用而无需 Logger 串行化
+     */
+    NEFORCE_NODISCARD virtual bool is_thread_safe() const noexcept { return false; }
+
+    /**
+     * @brief 查询 sink 是否可在 fork 准备期间被并发调用
+     * @return true 表示 log() 不依赖需要 fork 清理/加锁的状态，可由无门控快路径并发调用
+     */
+    NEFORCE_NODISCARD virtual bool is_fork_safe() const noexcept { return false; }
+
+    /**
      * @brief 设置格式化器
      * @param formatter 新的格式化器
      * @note 可以在输出过程中调用，正在格式化的事件仍使用旧格式化器
@@ -82,16 +107,16 @@ public:
     /**
      * @brief 设置自动刷新间隔
      * @param interval_ms 间隔毫秒数，0 表示禁用自动刷新
-     * @warning 与 log() 的自动刷新判断存在竞争，仅应在开始输出前调用
      */
-    void set_flush_interval(int64_t interval_ms) { flush_interval_ms_ = interval_ms; }
+    void set_flush_interval(int64_t interval_ms) { flush_interval_ms_.store(interval_ms, memory_order_release); }
 
     /**
      * @brief 检查是否需要自动刷新
      * @return 距上次刷新已超过间隔则返回 true
      */
     NEFORCE_NODISCARD bool should_auto_flush() const {
-        return flush_interval_ms_ > 0 && (timestamp::now() - last_flush_).value() >= flush_interval_ms_ * 1000;
+        const int64_t interval = flush_interval_ms_.load(memory_order_acquire);
+        return interval > 0 && (steady_clock::now() - last_flush_).to_milli().count() >= interval;
     }
 };
 
@@ -110,8 +135,15 @@ public:
      */
     void log(const log_event& event) override;
 
-    /** @brief 刷新控制台缓冲区 */
+    /**
+     * @brief 刷新控制台缓冲区
+     */
     void flush() override;
+
+    /**
+     * @return true，控制台输出内部已同步
+     */
+    NEFORCE_NODISCARD bool is_thread_safe() const noexcept override { return true; }
 };
 
 
@@ -152,9 +184,6 @@ class NEFORCE_API syslog_sink final : public log_sink {
 private:
     string ident_;             ///< syslog ident 字符串
     syslog_facility facility_; ///< syslog 设施类型
-    bool opened_{false};       ///< 是否已调用 openlog()
-
-    void ensure_open();
 
 public:
     /**
@@ -180,6 +209,11 @@ public:
      * @note syslog 每次调用立即写入，无需显式刷新
      */
     void flush() override;
+
+    /**
+     * @return true，syslog 输出内部已同步
+     */
+    NEFORCE_NODISCARD bool is_thread_safe() const noexcept override { return true; }
 };
 
 #endif

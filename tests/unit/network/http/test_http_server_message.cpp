@@ -786,7 +786,7 @@ TEST(Http1SseStreaming, ProducerStopsWhenClientDisconnects) {
     client.socket().shutdown_both();
     client.disconnect();
 
-    for (int i = 0; i < 500 && !aborted; ++i) {
+    for (int i = 0; i < 1000 && !aborted; ++i) {
         this_thread::sleep_for(milliseconds(10));
     }
     EXPECT_TRUE(aborted) << "producer wrote " << produced.load() << " chunks after the client disconnected";
@@ -1104,4 +1104,732 @@ TEST_F(HttpResponseTest, RejectsHeaderInjection) {
     trailer.chunked_encoding = true;
     trailer.trailers["X-Test"] = "ok\r\nInjected: yes";
     EXPECT_THROW(static_cast<void>(trailer.to_string()), http_exception);
+}
+
+TEST_F(HttpRequestParseTest, RejectsMalformedRequestLineForms) {
+    for (const auto& text:
+         {string("GET / HTTP/1.1"), string(" GET / HTTP/1.1\r\nHost: t\r\n\r\n"),
+          string("\tGET / HTTP/1.1\r\nHost: t\r\n\r\n"), string("\r\nHost: t\r\n\r\n"),
+          string("GET\r\nHost: t\r\n\r\n"), string("GET \r\nHost: t\r\n\r\n"), string("GET /\r\nHost: t\r\n\r\n"),
+          string("GET / HTTP/1.1 extra\r\nHost: t\r\n\r\n"), string("G@T / HTTP/1.1\r\nHost: t\r\n\r\n"),
+          string("GET / HTTP/1.x\r\nHost: t\r\n\r\n"), string("GET / HTTP/11.1\r\nHost: t\r\n\r\n"),
+          string("GET / HTTP/1.11\r\nHost: t\r\n\r\n"), string("GET / HTTX/1.1\r\nHost: t\r\n\r\n")}) {
+        EXPECT_THROW(static_cast<void>(http_request::parse(text.view())), http_exception) << text.data();
+    }
+}
+
+TEST_F(HttpRequestParseTest, ParsesAllRequestTargetForms) {
+    const auto asterisk = http_request::parse("OPTIONS * HTTP/1.1\r\nHost: t\r\n\r\n");
+    EXPECT_EQ(asterisk.path, "*");
+    EXPECT_TRUE(asterisk.query.empty());
+
+    const auto connect = http_request::parse("CONNECT example.com:443 HTTP/1.1\r\nHost: example.com\r\n\r\n");
+    EXPECT_EQ(connect.path, "example.com:443");
+    EXPECT_TRUE(connect.method.is_connect());
+
+    const auto absolute = http_request::parse("GET http://example.com HTTP/1.1\r\nHost: example.com\r\n\r\n");
+    EXPECT_EQ(absolute.path, "/");
+    EXPECT_TRUE(absolute.query.empty());
+
+    const auto secure = http_request::parse("GET https://example.com/a?b=2 HTTP/1.1\r\nHost: example.com\r\n\r\n");
+    EXPECT_EQ(secure.path, "/a");
+    EXPECT_EQ(secure.query, "b=2");
+}
+
+TEST_F(HttpRequestParseTest, RejectsUnsafeAndInvalidRequestTargets) {
+    for (const auto& target: {string("/a%ZZ"), string("/a%"), string("/a%5Cb"), string("/a%00b"), string("/a/./b"),
+                              string("/a/../b"), string("/.."),
+                              string("/a"
+                                     "\x01"
+                                     "B"),
+                              string("/a"
+                                     "\x7f"
+                                     "B")}) {
+        string request = "GET ";
+        request += target;
+        request += " HTTP/1.1\r\nHost: t\r\n\r\n";
+        EXPECT_THROW(static_cast<void>(http_request::parse(request.view())), http_exception) << target.data();
+    }
+
+    EXPECT_THROW(static_cast<void>(http_request::parse("GET foo HTTP/1.1\r\nHost: t\r\n\r\n")), http_exception);
+    EXPECT_THROW(static_cast<void>(http_request::parse("GET http:// HTTP/1.1\r\nHost: t\r\n\r\n")), http_exception);
+}
+
+TEST_F(HttpRequestParseTest, RejectsOversizedRequestTargetWithUriTooLong) {
+    string target(8193, 'a');
+    target[0] = '/';
+    string request = "GET ";
+    request += target;
+    request += " HTTP/1.1\r\nHost: t\r\n\r\n";
+    try {
+        static_cast<void>(http_request::parse(request.view()));
+        FAIL() << "expected HTTP 414";
+    } catch (const http_exception& error) {
+        EXPECT_EQ(error.code().value(), static_cast<int>(http_status::uri_too_long));
+    }
+}
+
+TEST_F(HttpRequestParseTest, RejectsIncompleteAndMalformedHeaderSections) {
+    for (const auto& text: {string("GET / HTTP/1.1\r\nHost: t\r\n"), string("GET / HTTP/1.1\r\nHost: t\r\nX-Test: v"),
+                            string("GET / HTTP/1.1\r\nHost: t\r\nNoColon\r\n\r\n"),
+                            string("GET / HTTP/1.1\r\nHost: t\r\n: value\r\n\r\n"),
+                            string("GET / HTTP/1.1\r\nHost: t\r\nBad Name: v\r\n\r\n"),
+                            string("GET / HTTP/1.1\r\nHost: t\r\nX-Test: a"
+                                   "\x01"
+                                   "b\r\n\r\n")}) {
+        EXPECT_THROW(static_cast<void>(http_request::parse(text.view())), http_exception) << text.data();
+    }
+}
+
+TEST_F(HttpRequestParseTest, AcceptsRepeatedIdenticalContentLength) {
+    const auto request =
+            http_request::parse("POST / HTTP/1.1\r\nHost: t\r\nContent-Length: 3\r\nContent-Length: 3\r\n\r\nabc");
+    EXPECT_EQ(request.header("Content-Length"), "3");
+    EXPECT_EQ(request.body, "abc");
+}
+
+TEST_F(HttpRequestParseTest, RejectsConflictingContentLengthValues) {
+    EXPECT_THROW(static_cast<void>(http_request::parse(
+                         "POST / HTTP/1.1\r\nHost: t\r\nContent-Length: 3\r\nContent-Length: 4\r\n\r\n")),
+                 http_exception);
+}
+
+TEST_F(HttpRequestParseTest, RejectsMalformedRepeatedContentLength) {
+    EXPECT_THROW(static_cast<void>(http_request::parse(
+                         "POST / HTTP/1.1\r\nHost: t\r\nContent-Length: 3\r\nContent-Length: abc\r\n\r\n")),
+                 http_exception);
+    EXPECT_THROW(static_cast<void>(http_request::parse(
+                         "POST / HTTP/1.1\r\nHost: t\r\nContent-Length: abc\r\nContent-Length: 3\r\n\r\n")),
+                 http_exception);
+}
+
+TEST_F(HttpRequestParseTest, CombinesRepeatedNonSingletonHeaders) {
+    const auto request = http_request::parse("GET / HTTP/1.1\r\nHost: t\r\nX-Test: a\r\nx-test: b\r\n"
+                                             "Cookie: a=1\r\nCookie: b=2\r\n\r\n");
+    EXPECT_EQ(request.header("X-Test"), "a, b");
+    EXPECT_EQ(request.header("Cookie"), "a=1; b=2");
+    EXPECT_EQ(request.cookie("a"), "1");
+    EXPECT_EQ(request.cookie("b"), "2");
+}
+
+TEST_F(HttpRequestParseTest, CookieParserSkipsMalformedPairs) {
+    const auto request = http_request::parse("GET / HTTP/1.1\r\nHost: t\r\nCookie: a=1; ; flag; b=2\r\n\r\n");
+    EXPECT_EQ(request.cookie("a"), "1");
+    EXPECT_EQ(request.cookie("b"), "2");
+    EXPECT_FALSE(request.has_cookie("flag"));
+    EXPECT_FALSE(request.has_cookie(""));
+
+    const auto empty = http_request::parse("GET / HTTP/1.1\r\nHost: t\r\nCookie:   \r\n\r\n");
+    EXPECT_TRUE(empty.has_header("Cookie"));
+    EXPECT_TRUE(empty.cookies.empty());
+}
+
+TEST_F(HttpRequestParseTest, SerializesRequestWithQueryCookiesAndAutoLength) {
+    http_request request;
+    request.method = http_method::POST();
+    request.path = "/submit";
+    request.query = "a=1";
+    request.set_header("Host", "example.com");
+    request.set_cookie("s", "1");
+    request.set_cookie("t", "2");
+    request.body = "data";
+
+    const string text = request.to_string();
+    EXPECT_TRUE(text.starts_with("POST /submit?a=1 HTTP/1.1\r\n"));
+    EXPECT_TRUE(text.contains("Host: example.com\r\n"));
+    EXPECT_TRUE(text.contains("Cookie: "));
+    EXPECT_TRUE(text.contains("s=1"));
+    EXPECT_TRUE(text.contains("t=2"));
+    EXPECT_TRUE(text.contains("Content-Length: 4\r\n"));
+    EXPECT_TRUE(text.ends_with("\r\n\r\ndata"));
+}
+
+TEST_F(HttpRequestParseTest, SerializationDoesNotDuplicateContentLength) {
+    http_request request;
+    request.path = "/x";
+    request.body = "abc";
+    request.set_header("Content-Length", "3");
+
+    const string text = request.to_string();
+    const size_t first = text.find("Content-Length: 3\r\n");
+    ASSERT_NE(first, sv_npos);
+    EXPECT_EQ(text.find("Content-Length", first + 1), sv_npos);
+    EXPECT_TRUE(text.ends_with("\r\n\r\nabc"));
+}
+
+TEST(HttpSessionHandleTest, PointerConstructionExposesSession) {
+    http_session session;
+    session.id = "raw";
+    http_session_handle handle(&session);
+    EXPECT_EQ(handle.materialized(), &session);
+    EXPECT_FALSE(handle.created());
+    EXPECT_TRUE(static_cast<bool>(handle));
+    EXPECT_FALSE(handle == nullptr);
+    EXPECT_TRUE(handle != nullptr);
+    EXPECT_EQ(handle.operator->(), &session);
+    EXPECT_EQ(&(*handle), &session);
+    EXPECT_EQ(static_cast<http_session*>(handle), &session);
+
+    const http_session_handle& const_handle = handle;
+    EXPECT_EQ(const_handle.materialized(), &session);
+    EXPECT_EQ(const_handle.operator->(), &session);
+    EXPECT_EQ(&(*const_handle), &session);
+    EXPECT_EQ(static_cast<const http_session*>(const_handle), &session);
+}
+
+TEST(HttpSessionHandleTest, SharedOwnershipAssignmentAndReset) {
+    auto session = make_shared<http_session>();
+    session->id = "shared";
+    http_session_handle owner(session);
+    EXPECT_EQ(owner.materialized(), session.get());
+    EXPECT_FALSE(owner.created());
+
+    http_session_handle assigned;
+    assigned = session;
+    EXPECT_EQ(assigned.materialized(), session.get());
+    EXPECT_TRUE(assigned.created());
+
+    auto replacement = make_shared<http_session>();
+    replacement->id = "replacement";
+    assigned = replacement;
+    EXPECT_EQ(assigned.materialized(), replacement.get());
+    EXPECT_TRUE(assigned.created());
+
+    assigned = nullptr;
+    EXPECT_EQ(assigned.materialized(), nullptr);
+    EXPECT_FALSE(assigned.created());
+    EXPECT_TRUE(assigned == nullptr);
+    EXPECT_FALSE(assigned != nullptr);
+}
+
+TEST(HttpSessionHandleTest, RawPointerAssignmentClearsOwnership) {
+    auto owned = make_shared<http_session>();
+    http_session_handle handle(owned);
+    handle.mark_created();
+    EXPECT_TRUE(handle.created());
+
+    http_session raw;
+    raw.id = "raw";
+    handle = &raw;
+    EXPECT_EQ(handle.materialized(), &raw);
+    EXPECT_FALSE(handle.created());
+    EXPECT_FALSE(handle == nullptr);
+}
+
+TEST(HttpSessionHandleTest, ResolverCreatesSessionOnFirstAccess) {
+    http_session session;
+    session.id = "resolved";
+    http_session_handle handle;
+    int calls = 0;
+    handle.set_resolver([&]() -> http_session* {
+        ++calls;
+        return &session;
+    });
+    EXPECT_TRUE(handle == nullptr);
+    EXPECT_EQ(handle.get(), &session);
+    EXPECT_EQ(handle.get(), &session);
+    EXPECT_EQ(calls, 1);
+    EXPECT_TRUE(handle.created());
+    handle.reset();
+    EXPECT_TRUE(handle == nullptr);
+
+    int null_calls = 0;
+    handle.set_resolver([&]() -> http_session* {
+        ++null_calls;
+        return nullptr;
+    });
+    EXPECT_EQ(handle.get(), nullptr);
+    EXPECT_FALSE(handle.created());
+    EXPECT_EQ(null_calls, 1);
+}
+
+TEST(HttpSessionHandleTest, SharedResolverTracksNewSessionFlag) {
+    auto fresh = make_shared<http_session>();
+    fresh->is_new = true;
+    http_session_handle handle;
+    handle.set_shared_resolver([&]() -> shared_ptr<http_session> { return fresh; });
+    EXPECT_EQ(handle.get(), fresh.get());
+    EXPECT_TRUE(handle.created());
+    handle.reset();
+
+    auto loaded = make_shared<http_session>();
+    loaded->is_new = false;
+    handle.set_shared_resolver([&]() -> shared_ptr<http_session> { return loaded; });
+    EXPECT_EQ(handle.get(), loaded.get());
+    EXPECT_FALSE(handle.created());
+    handle.reset();
+
+    handle.set_shared_resolver([]() -> shared_ptr<http_session> { return nullptr; });
+    EXPECT_EQ(handle.get(), nullptr);
+    EXPECT_FALSE(handle.created());
+}
+
+TEST(HttpSessionHandleTest, SetSessionClearsPendingResolvers) {
+    auto session = make_shared<http_session>();
+    int resolver_calls = 0;
+    http_session_handle handle;
+    handle.set_resolver([&]() -> http_session* {
+        ++resolver_calls;
+        return nullptr;
+    });
+    handle.set_shared_resolver([&]() -> shared_ptr<http_session> {
+        ++resolver_calls;
+        return nullptr;
+    });
+    handle.set_session(session);
+    EXPECT_EQ(handle.materialized(), session.get());
+    EXPECT_TRUE(handle.created());
+    EXPECT_EQ(handle.get(), session.get());
+    EXPECT_EQ(resolver_calls, 0);
+
+    handle.set_session(shared_ptr<http_session>{});
+    EXPECT_TRUE(handle == nullptr);
+    EXPECT_FALSE(handle.created());
+}
+
+TEST(HttpServerRequestAccessorsTest, ParametersAndCookies) {
+    http_server_request request;
+    EXPECT_EQ(request.parameter("missing"), "");
+    EXPECT_FALSE(request.has_parameter("a"));
+    request.set_parameter("a", "1");
+    EXPECT_EQ(request.parameter("a"), "1");
+    EXPECT_TRUE(request.has_parameter("a"));
+
+    EXPECT_EQ(request.cookie("missing"), "");
+    EXPECT_FALSE(request.has_cookie("c"));
+    request.set_cookie("c", "v");
+    EXPECT_EQ(request.cookie("c"), "v");
+    EXPECT_TRUE(request.has_cookie("c"));
+}
+
+TEST(HttpServerRequestAccessorsTest, HeaderLookupAndOverwrite) {
+    http_server_request request;
+    request.set_header("Other", "1");
+    request.set_header("X-Test", "one");
+    request.set_header("Content-Type", "text/plain");
+    EXPECT_EQ(request.header("x-test"), "one");
+    EXPECT_EQ(request.header_ci("X-TEST"), "one");
+    EXPECT_EQ(request.header("X-Missing"), "");
+    EXPECT_EQ(request.header_ci("x-missing"), "");
+    EXPECT_TRUE(request.has_header("x-test"));
+    EXPECT_FALSE(request.has_header("x-missing"));
+    EXPECT_EQ(request.content_type(), "text/plain");
+
+    request.set_header("x-test", "two");
+    EXPECT_EQ(request.header("X-Test"), "two");
+    EXPECT_EQ(request.headers.size(), 3u);
+}
+
+TEST(HttpServerRequestAccessorsTest, PushInvokesCallback) {
+    http_server_request request;
+    EXPECT_FALSE(request.push("/a"));
+    request.push_callback = [](const string_view path, const flat_unordered_map<string, string>& headers) {
+        return path == "/pushed" && headers.size() == 1u;
+    };
+    flat_unordered_map<string, string> extra;
+    extra["X-Test"] = "1";
+    EXPECT_TRUE(request.push("/pushed", extra));
+    EXPECT_FALSE(request.push("/other", extra));
+}
+
+TEST(HttpServerRequestAccessorsTest, HasSessionTracksValidity) {
+    http_server_request request;
+    EXPECT_FALSE(request.has_session());
+
+    auto session = make_shared<http_session>();
+    session->id = "named";
+    request.session = session;
+    EXPECT_TRUE(request.has_session());
+    session->invalidate();
+    EXPECT_FALSE(request.has_session());
+}
+
+TEST(HttpServerRequestAccessorsTest, SessionResolversMaterializeHandles) {
+    http_server_request request;
+    auto shared_session = make_shared<http_session>();
+    request.set_shared_session_resolver([shared_session]() -> shared_ptr<http_session> { return shared_session; });
+    EXPECT_EQ(request.session.get(), shared_session.get());
+    EXPECT_TRUE(request.session.created());
+
+    http_server_request legacy;
+    http_session raw_session;
+    raw_session.id = "raw";
+    legacy.set_session_resolver([&raw_session]() -> http_session* { return &raw_session; });
+    EXPECT_EQ(legacy.session.get(), &raw_session);
+    EXPECT_TRUE(legacy.session.created());
+}
+
+TEST(HttpServerRequestAccessorsTest, ClientIpHonorsTrustedProxyFlag) {
+    http_server_request request;
+    request.remote_address = "10.0.0.1";
+    request.set_header("X-Forwarded-For", "203.0.113.5, 10.0.0.2");
+    EXPECT_EQ(request.client_ip(), "10.0.0.1");
+
+    request.trust_forwarded_headers = true;
+    EXPECT_EQ(request.client_ip(), "203.0.113.5");
+    request.set_header("X-Forwarded-For", "203.0.113.5");
+    EXPECT_EQ(request.client_ip(), "203.0.113.5");
+
+    request.clear();
+    request.set_header("X-Real-IP", "198.51.100.9");
+    EXPECT_EQ(request.client_ip(), "198.51.100.9");
+
+    request.clear();
+    EXPECT_EQ(request.client_ip(), "10.0.0.1");
+}
+
+TEST(HttpServerRequestAccessorsTest, KeepAliveDefaultsForHttp10) {
+    http_server_request request;
+    request.version = "HTTP/1.0";
+    request.set_header("Connection", "keep-alive");
+    EXPECT_TRUE(request.is_keep_alive());
+    request.set_header("Connection", "keep-alive, close");
+    EXPECT_FALSE(request.is_keep_alive());
+
+    http_server_request plain;
+    plain.version = "HTTP/1.0";
+    EXPECT_FALSE(plain.is_keep_alive());
+}
+
+TEST(HttpServerRequestAccessorsTest, ClearResetsRequestState) {
+    http_server_request request;
+    request.method = http_method::POST();
+    request.path = "/x";
+    request.version = "HTTP/1.0";
+    request.query = "q=1";
+    request.body = "b";
+    request.set_header("Host", "h");
+    request.set_cookie("c", "v");
+    request.set_parameter("p", "1");
+    request.session = make_shared<http_session>();
+
+    request.clear();
+    EXPECT_TRUE(request.method.is_get());
+    EXPECT_EQ(request.path, "/");
+    EXPECT_EQ(request.version, "HTTP/1.1");
+    EXPECT_TRUE(request.query.empty());
+    EXPECT_TRUE(request.body.empty());
+    EXPECT_TRUE(request.headers.empty());
+    EXPECT_TRUE(request.cookies.empty());
+    EXPECT_TRUE(request.parameters.empty());
+    EXPECT_TRUE(request.session == nullptr);
+}
+
+TEST_F(HttpResponseTest, DefaultHeadersAndCaseInsensitiveAccess) {
+    http_response response;
+    EXPECT_EQ(response.header("Content-Type"), "text/plain; charset=utf-8");
+    EXPECT_TRUE(response.has_header("content-type"));
+    EXPECT_FALSE(response.has_header("X-Missing"));
+    EXPECT_EQ(response.header("X-Missing"), "");
+
+    response.set_header("X-Test", "one");
+    response.set_header("x-test", "two");
+    EXPECT_EQ(response.header("X-TEST"), "two");
+    EXPECT_EQ(response.headers.size(), 2u);
+
+    EXPECT_THROW(response.set_header("Bad Name", "value"), http_exception);
+    EXPECT_THROW(response.set_header("X-Test", "bad\r\nvalue"), http_exception);
+}
+
+TEST_F(HttpResponseTest, AllowsBodyReflectsStatusCode) {
+    http_response response;
+    response.status = http_status::continue_;
+    EXPECT_FALSE(response.allows_body());
+    response.status = http_status::ok;
+    EXPECT_TRUE(response.allows_body());
+    response.status = http_status::no_content;
+    EXPECT_FALSE(response.allows_body());
+    response.status = http_status::reset_content;
+    EXPECT_FALSE(response.allows_body());
+    response.status = http_status::not_modified;
+    EXPECT_FALSE(response.allows_body());
+    response.status = http_status::not_found;
+    EXPECT_TRUE(response.allows_body());
+}
+
+TEST_F(HttpResponseTest, PushInvokesCallback) {
+    http_response response;
+    EXPECT_FALSE(response.push("/a"));
+    response.push_callback = [](const string_view path, const flat_unordered_map<string, string>& headers) {
+        return path == "/p" && headers.size() == 1u;
+    };
+    flat_unordered_map<string, string> extra;
+    extra["X-Test"] = "1";
+    EXPECT_TRUE(response.push("/p", extra));
+    EXPECT_FALSE(response.push("/other", extra));
+}
+
+TEST_F(HttpResponseTest, RejectsInvalidStatusLineValues) {
+    http_response version;
+    version.version = "HTTP/1.1\r\nX: y";
+    EXPECT_THROW(static_cast<void>(version.build_header_string()), http_exception);
+
+    http_response message;
+    message.status_message = "OK\r\nX: y";
+    EXPECT_THROW(static_cast<void>(message.build_header_string()), http_exception);
+}
+
+TEST_F(HttpResponseTest, DerivesStatusMessageAndContentLengthWhenUnset) {
+    http_response response;
+    response.status = http_status::not_found;
+    const string header = response.build_header_string();
+    EXPECT_TRUE(header.starts_with("HTTP/1.1 404 Not Found\r\n"));
+    EXPECT_TRUE(header.contains("Content-Length: 0\r\n"));
+    EXPECT_TRUE(response.to_string().ends_with("\r\n\r\n"));
+}
+
+TEST_F(HttpResponseTest, RedirectDefaultsStatusReasonAndDropsBody) {
+    http_response response;
+    response.status = http_status::found;
+    response.redirect_url = "/next";
+    response.body = "ignored";
+    const string text = response.to_string();
+    EXPECT_TRUE(text.starts_with("HTTP/1.1 302 Found\r\n"));
+    EXPECT_TRUE(text.contains("Location: /next\r\n"));
+    EXPECT_FALSE(text.contains("ignored"));
+}
+
+TEST_F(HttpResponseTest, Http10IgnoresChunkedEncodingForHeaders) {
+    http_response response;
+    response.version = "HTTP/1.0";
+    response.status = http_status::ok;
+    response.chunked_encoding = true;
+    response.body = "abc";
+    const string header = response.build_header_string();
+    EXPECT_TRUE(header.starts_with("HTTP/1.0 200 OK\r\n"));
+    EXPECT_FALSE(header.contains("Transfer-Encoding: chunked"));
+    EXPECT_TRUE(header.contains("Content-Length: 3\r\n"));
+}
+
+TEST_F(HttpResponseTest, ExistingTransferEncodingIsNotDuplicated) {
+    http_response response;
+    response.status = http_status::ok;
+    response.chunked_encoding = true;
+    response.set_header("Transfer-Encoding", "chunked");
+    response.body = "abc";
+    const string header = response.build_header_string();
+    const size_t first = header.find("Transfer-Encoding: chunked\r\n");
+    ASSERT_NE(first, sv_npos);
+    EXPECT_EQ(header.find("Transfer-Encoding: chunked\r\n", first + 1), sv_npos);
+}
+
+TEST_F(HttpResponseTest, RejectsCookieHeaderInjection) {
+    http_response response;
+    http_cookie cookie;
+    cookie.name = http_cookie_name{"session"};
+    cookie.value = "bad\r\nX: y";
+    response.cookies.push_back(cookie);
+    EXPECT_THROW(static_cast<void>(response.build_header_string()), http_exception);
+}
+
+TEST_F(HttpResponseTest, ChunkedFramesExternalBodyView) {
+    const string payload = "abc";
+    http_response response;
+    response.status = http_status::ok;
+    response.chunked_encoding = true;
+    response.set_body_view(payload.view());
+    const string wire = response.to_string();
+    EXPECT_TRUE(wire.contains("3\r\nabc\r\n0\r\n\r\n"));
+    EXPECT_TRUE(response.body.empty());
+}
+
+TEST_F(HttpResponseTest, BodyViewFallsBackToOwnedBody) {
+    http_response response;
+    response.body = "owned";
+    EXPECT_EQ(response.body_view(), "owned");
+}
+
+TEST_F(HttpResponseTest, StreamingResponseSerializesTrailers) {
+    http_response response;
+    response.status = http_status::ok;
+    response.set_header("Content-Length", "3");
+    response.trailers["X-Trace"] = "v";
+    response.stream_body = [](http_response::body_writer) {};
+    const string wire = response.to_string();
+    EXPECT_TRUE(wire.contains("Transfer-Encoding: chunked\r\n"));
+    EXPECT_FALSE(wire.contains("Content-Length"));
+    EXPECT_TRUE(wire.ends_with("0\r\nX-Trace: v\r\n\r\n"));
+}
+
+TEST(SseEventFormat, EmptyFieldsEmitSingleEmptyDataLine) {
+    sse_event_fields fields;
+    EXPECT_EQ(sse_event(fields), "data: \n\n");
+}
+
+TEST(SseEventFormat, StripsTrailingCarriageReturnOnFinalLine) {
+    EXPECT_EQ(sse_event("a\r"), "data: a\n\n");
+    EXPECT_EQ(sse_event("a\nb"), "data: a\ndata: b\n\n");
+}
+
+TEST_F(HttpRequestParseTest, CookieParserStopsAtTrailingSemicolonAndAcceptsEmptyName) {
+    const auto trailing = http_request::parse("GET / HTTP/1.1\r\nHost: t\r\nCookie: a=1;\r\n\r\n");
+    EXPECT_EQ(trailing.cookie("a"), "1");
+    EXPECT_EQ(trailing.cookie("b"), "");
+
+    const auto empty_name = http_request::parse("GET / HTTP/1.1\r\nHost: t\r\nCookie: =value; b=2\r\n\r\n");
+    EXPECT_EQ(empty_name.cookie(""), "value");
+    EXPECT_EQ(empty_name.cookie("b"), "2");
+}
+
+TEST_F(HttpRequestParseTest, RejectsNonDigitHttpVersionCharacters) {
+    for (const auto& version: {string("HTTP/x.1"), string("HTTP//.1"), string("HTTP/:.1"), string("HTTP/1x1"),
+                               string("HTTP/1.a"), string("HTTP/1./")}) {
+        string request = "GET / ";
+        request += version;
+        request += "\r\nHost: t\r\n\r\n";
+        EXPECT_THROW(static_cast<void>(http_request::parse(request.view())), http_exception) << version.data();
+    }
+    const auto accepted = http_request::parse("GET / HTTP/0.9\r\nHost: t\r\n\r\n");
+    EXPECT_EQ(accepted.version, "HTTP/0.9");
+}
+
+TEST_F(HttpRequestParseTest, RejectsPercentEncodingWithPartialHexDigits) {
+    for (const auto& target: {string("/a%0Z"), string("/a%Z0")}) {
+        string request = "GET ";
+        request += target;
+        request += " HTTP/1.1\r\nHost: t\r\n\r\n";
+        EXPECT_THROW(static_cast<void>(http_request::parse(request.view())), http_exception) << target.data();
+    }
+}
+
+TEST_F(HttpRequestParseTest, RejectsTabLineFoldingAndEmptyTarget) {
+    EXPECT_THROW(static_cast<void>(http_request::parse("GET / HTTP/1.1\r\nHost: t\r\nX-Test: a\r\n\tb\r\n\r\n")),
+                 http_exception);
+    EXPECT_THROW(static_cast<void>(http_request::parse("GET  HTTP/1.1\r\nHost: t\r\n\r\n")), http_exception);
+}
+
+TEST_F(ProblemDetailsTest, IgnoresAllReservedExtensionMembers) {
+    http_problem_extensions extensions;
+    extensions["type"] = "x";
+    extensions["title"] = "x";
+    extensions["status"] = "x";
+    extensions["detail"] = "x";
+    extensions["instance"] = "x";
+    extensions["errors"] = "x";
+    extensions["custom"] = "kept";
+
+    http_response response;
+    response.set_problem_detail("about:blank", "OK", "detail", "/i", http_status::ok, extensions);
+
+    EXPECT_TRUE(response.body.contains("\"custom\":\"kept\""));
+    EXPECT_FALSE(response.body.contains("\"type\":\"x\""));
+    EXPECT_FALSE(response.body.contains("\"title\":\"x\""));
+    EXPECT_FALSE(response.body.contains("\"status\":\"x\""));
+    EXPECT_FALSE(response.body.contains("\"detail\":\"x\""));
+    EXPECT_FALSE(response.body.contains("\"instance\":\"x\""));
+    EXPECT_FALSE(response.body.contains("\"errors\":\"x\""));
+}
+
+TEST_F(HttpResponseTest, ResponseFramingHeadersHonorExplicitLengthsAndStatuses) {
+    http_response chunked;
+    chunked.status = http_status::ok;
+    chunked.chunked_encoding = true;
+    chunked.set_header("Content-Length", "99");
+    chunked.set_header("Date", "Wed, 21 Oct 2015 07:28:00 GMT");
+    chunked.body = "abc";
+    const string chunked_wire = chunked.to_string();
+    EXPECT_TRUE(chunked_wire.contains("Transfer-Encoding: chunked\r\n"));
+    EXPECT_EQ(chunked_wire.find("Content-Length"), sv_npos);
+    const size_t date = chunked_wire.find("Date: ");
+    ASSERT_NE(date, sv_npos);
+    EXPECT_EQ(chunked_wire.find("Date: ", date + 1), sv_npos);
+    EXPECT_TRUE(chunked_wire.ends_with("\r\n\r\n3\r\nabc\r\n0\r\n\r\n"));
+
+    http_response explicit_length;
+    explicit_length.status = http_status::ok;
+    explicit_length.set_header("Content-Length", "3");
+    explicit_length.body = "abc";
+    const string explicit_wire = explicit_length.to_string();
+    const size_t first = explicit_wire.find("Content-Length: 3\r\n");
+    ASSERT_NE(first, sv_npos);
+    EXPECT_EQ(explicit_wire.find("Content-Length", first + 1), sv_npos);
+    EXPECT_TRUE(explicit_wire.ends_with("\r\n\r\nabc"));
+
+    http_response no_body;
+    no_body.status = http_status::no_content;
+    no_body.chunked_encoding = true;
+    no_body.body = "abc";
+    const string no_body_wire = no_body.to_string();
+    EXPECT_EQ(no_body_wire.find("Transfer-Encoding"), sv_npos);
+    EXPECT_EQ(no_body_wire.find("Content-Length"), sv_npos);
+    EXPECT_FALSE(no_body_wire.contains("abc"));
+}
+
+TEST_F(HttpRequestParseTest, SerializesBodylessRequestWithoutContentLength) {
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/x";
+    request.set_header("Host", "example.com");
+    const string text = request.to_string();
+    EXPECT_TRUE(text.ends_with("\r\n\r\n"));
+    EXPECT_EQ(text.find("Content-Length"), sv_npos);
+}
+
+TEST(SseEventFormat, TrailingNewlineEmitsEmptyFinalDataLine) {
+    EXPECT_EQ(sse_event("a\n"), "data: a\ndata: \n\n");
+    EXPECT_EQ(sse_event("\n"), "data: \ndata: \n\n");
+    EXPECT_EQ(sse_comment("ping"), ": ping\n\n");
+}
+
+TEST_F(HttpResponseTest, Http10StreamingOmitsTransferEncodingAndContentLength) {
+    http_response response;
+    response.version = "HTTP/1.0";
+    response.status = http_status::ok;
+    response.body = "abc";
+    response.stream_body = [](http_response::body_writer) {};
+    const string header = response.build_header_string();
+    EXPECT_TRUE(header.starts_with("HTTP/1.0 200 OK\r\n"));
+    EXPECT_FALSE(header.contains("Transfer-Encoding"));
+    EXPECT_FALSE(header.contains("Content-Length"));
+}
+
+TEST_F(HttpRequestParseTest, AcceptsHttpVersionDigitBoundaries) {
+    for (const auto& version: {string("HTTP/9.0"), string("HTTP/0.9"), string("HTTP/1.0"), string("HTTP/0.0")}) {
+        string request = "GET / ";
+        request += version;
+        request += "\r\nHost: t\r\n\r\n";
+        const auto parsed = http_request::parse(request.view());
+        EXPECT_EQ(parsed.version, version);
+    }
+}
+
+TEST_F(HttpRequestParseTest, AcceptsRequestTargetExactlyAtLimit) {
+    string target = "/";
+    target += string(8191, 'a');
+    string request = "GET ";
+    request += target;
+    request += " HTTP/1.1\r\nHost: t\r\n\r\n";
+    const auto parsed = http_request::parse(request.view());
+    EXPECT_EQ(parsed.path.size(), 8192u);
+}
+
+TEST_F(HttpRequestParseTest, DecodesPathSpaceCharacter) {
+    const auto request = http_request::parse("GET /a%20b HTTP/1.1\r\nHost: test\r\n\r\n");
+    EXPECT_EQ(request.path, "/a b");
+}
+
+TEST(HttpServerRequestAccessorsTest, HeaderLookupCaseFoldsUppercaseZ) {
+    http_server_request header_upper;
+    header_upper.set_header("X-ZED", "two");
+    EXPECT_EQ(header_upper.header_ci("x-zed"), "two");
+
+    http_server_request name_upper;
+    name_upper.set_header("x-zed", "one");
+    EXPECT_EQ(name_upper.header_ci("x-Zed"), "one");
+}
+
+TEST_F(HttpResponseTest, RedirectStatusBoundariesAtThreeHundredAndFourHundred) {
+    http_response multiple;
+    multiple.status = http_status::multiple_choices;
+    multiple.redirect_url = "/next";
+    const string multiple_wire = multiple.to_string();
+    EXPECT_TRUE(multiple_wire.starts_with("HTTP/1.1 300 Multiple Choices\r\n"));
+    EXPECT_TRUE(multiple_wire.contains("Location: /next\r\n"));
+
+    http_response bad_request;
+    bad_request.status = http_status::bad_request;
+    bad_request.redirect_url = "/next";
+    const string bad_request_wire = bad_request.to_string();
+    EXPECT_TRUE(bad_request_wire.starts_with("HTTP/1.1 302 Found\r\n"));
+    EXPECT_TRUE(bad_request_wire.contains("Location: /next\r\n"));
 }

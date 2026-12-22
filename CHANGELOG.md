@@ -15,6 +15,8 @@
 
 ### 🚀 New Features
 
+- 异常基类 `exception` 新增可选抛出点堆栈字段及 `set_trace`/`trace`/`clear_trace`。
+- 新增 `traced_exception_wrapper` 与 `make_traced_exception_ptr`，`stacktrace::from_exception` 优先读取 wrapper/异常保存的 trace，未设置时保持原有回退行为。
 - HTTP 正向代理支持 Basic 认证，`http_client` 新增 `set_proxy_auth` / `clear_proxy_auth` 与带凭据的 `set_proxy` 重载，HTTP 代理请求和 HTTPS CONNECT 隧道都会发送 `Proxy-Authorization`。
 - HTTP 服务端新增 `set_pre_body_handler`，在请求行/头部解析完成后、`Expect: 100-continue` 和请求体读取前执行预处理/认证，可提前生成响应并关闭连接，异步 HTTP/1 配置下回退到同步路径。
 - SMTP `smtp_mime_message` 支持 RFC 5322 邮件组地址，新增 `smtp_mail_group` 与 `to_groups`/`cc_groups`/`bcc_groups`，支持组地址解析、格式化，并在 SMTP 信封中将组成员展开为 RCPT 收件人
@@ -327,9 +329,18 @@
 - 新增内置正则引擎：递归下降解析器、字节码编译器与显式栈回溯虚拟机，支持惰性/占有量词、原子组、前向与后向断言、反向引用、递归 `(?R)`/`(?N)`、`(?|)` 分支重置、内联选项、`\p{...}` 与 `\X`；编译错误以 `regex_exception` 报告并按 `match_limit` 语义限制回溯步数
 - FTP 客户端新增 `set_utf8()`/`async_set_utf8()`（`OPTS UTF8 ON/OFF`）
 - FTP 新增基于 `task<result<...>>` 的异步 API：客户端 connect/login/目录/文件/传输/FTPS/CCC/ACCT，服务端 async_accept 与原语
+- `file_sink` 新增 `enable_external_removal_check` 构造参数，日期轮转检查按秒缓存，POSIX 追加写入不再每次 `lseek`，文件写入合并为单次调用。
+- 新增 `logger_registry::shutdown()`，显式排空异步队列、停止自有线程池并刷新全部 sink，供进程退出前调用。
+- 新增 `logger::statistics()` / `logger_statistics`，提供 `accepted_events`、`dropped_events`、`sink_errors`、`filter_errors` 运行统计。
 
 ### 🔧 Improvements
 
+- 优化 `log_formatter`，占位符类型预解析、直接追加输出、时间格式化固定缓冲、单 `{message}` 快速路径。
+- 通用 `format()` 增加简单 `{}` 与十进制整数快速路径。
+- `file_sink` 新增 `enable_external_removal_check` 构造参数，日期轮转检查按秒缓存，POSIX 追加写入不再每次 `lseek`，文件写入合并为单次调用。
+- logging 热路径深度优化，时间戳按秒缓存、未使用上下文时事件 `context` 为 `nullptr`、热路径状态位合并为单个原子量、sink 快照改为原子裸指针并延长旧快照生命周期、内置 sink 声明线程安全/可选无门控调用能力、同步日志复用线程局部格式化缓冲区。
+- 将 `log_sink::set_flush_interval()` 的间隔字段改为原子量，允许在输出过程中并发调整自动刷新间隔。
+- 优化 `log_formatter`，占位符类型预解析、直接追加输出、时间格式化固定缓冲、单 `{message}` 快速路径；通用 `format()` 增加简单 `{}` 与十进制整数快速路径。
 - `bigint` 改为严格恒定时间实现，固定公开宽度表示与循环，掩码化访问器/归约/mod_exp/mod_inverse，补充宽度不变性与差分回归测试
 - TLS 1.2 客户端/服务端套件选择改为遵循 `ssl_context::set_cipher_list` 配置，并支持 SNI 严格语法校验、TLS 1.2 downgrade sentinel 与按失败原因映射 TLS alert
 - 有栈协程上下文切换改为寄存器传值 ABI，返回方式由 `ret` 改为帧内继续地址的间接跳转以避开跨栈返回地址预测失配；FP 控制寄存器仅在控制位不同时恢复以避开 `ldmxcsr` 流水线冲刷；`resume`/`suspend` 内联到头文件
@@ -355,6 +366,8 @@
 - 正则定长重复 `{n}`（n ≤ 16）编译为单条定长扫描指令
 - 正则 `find_all` 结果改用移动入队 + 按匹配密度自适应预留容量
 - 正则引擎深度性能优化：编译期必需字符集预筛、起始字符类 run 分析、单字符量词专用 `run_char` 指令、字符类 ASCII 位图、AST 子节点改用 `bump_arena` 线性分配、捕获组位置惰性化、VM 帧栈复用、first/follow 分析改为 32 字节位图
+- 正则编译路径重构，非嵌套模式仅在构造期解析并生成最小字节码，自动占有化、必需字符、起始 run/bitmap 与风险分析延迟到首次执行；字符类 ASCII 位图改为按字节区间填充，解析器序列/分支使用栈缓冲、AST 子节点移入程序自有 arena
+- 正则新增快速路径，纯字面量搜索使用 SIMD `memory_find_pattern`，字面量的 `find_all`/`replace_all`/`split` 直接扫描；`\w+` 等单字符类贪婪量词走无 VM run 扫描；定长模式 `match` 走逐字节校验，并保持 PCRE/ECMAScript/POSIX 语义
 - `match_result` 的捕获组文本改为按需从主题视图生成，`begin()`/`end()` 首次调用时才物化
 - `match_result` 不再复制原始字符串：`find_all` / 迭代器结果以视图引用输入，捕获组按需构造
 - `replace_all` / `replace_all_callback` / `split` 改为流式匹配
@@ -639,6 +652,16 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `sysinfo` 解析 `/etc/os-release` 的 `PRETTY_NAME` 空值或单字符引号时直接访问 `front()/back()` 的边界问题。
+- 修复 `process` 的 `chain()` 下游 EOF 阻塞、外部 stdin 的 `write_stdin()` 不可用、`stdin_data_` 写入提前退出子进程时 SIGPIPE/阻塞，以及标准描述符别名泄漏问题，并补充回归测试。
+- 修复 `daemon` 退出/异常路径未撤销自身信号订阅、子进程退出回调在持锁期间重入或阻塞的问题，改为回调/等待移出锁。
+- 修复 `io_queue` 发布 SQE 后提交失败的状态回滚、`close()` 与 submit/drain 的并发安全，以及用户 completion handler 抛异常导致剩余完成项丢失的问题。
+- 修复 `share_memory` 只读映射下 `lock()` 写 mutex、初始化等待无超时、`grow()` 在 `mremap` 失败后的半更新状态。
+- 修复 `pseudo_terminal` 子进程退出后 `is_running()` 状态不准确，以及 close 回收失败时丢失子进程追踪状态的问题。
+- 修复 `system_signal` 信号处理器生命周期、订阅者恢复/清理与并发重订阅路径，并修复 `stacktrace` 符号缓存无上限、持锁 I/O、Windows 清理和空异常指针处理问题。
+- 修复 `system_signal` 多层嵌套 owner 的被覆盖处理器恢复，`io_queue::close()` 等待活跃 drain/handler 完成，以及 `pseudo_terminal` 析构/移动赋值对极端未回收子进程的有界等待。
+- 修复 HTTP 服务器停止时，keep-alive 连接因 shutdown 触发预期读取超时仍尝试输出 408 并打印异常栈的问题；停止期间抑制该预期错误并直接结束连接，避免调试/覆盖率构建下关闭延迟。
+- 修复 `process` 在父进程标准输入/输出/错误描述符被关闭时，内部/外部管道端点与标准描述符重合导致 `FD_CLOEXEC` 未清除或误关闭标准流的问题；仅捕获 stdout 时 stderr 正确合并到 stdout，文件重定向使用 CLOEXEC 并清理源描述符，析构按公开契约终止未退出的子进程。
 - 修复 TLS 记录头与握手输入的严格校验，读取 5 字节记录头后立即校验版本与内容类型白名单。
 - 明文 HTTP/非 TLS 输入立即以 protocol_version/unexpected_message 告警失败，拒绝 ClientHello 前未知/意外记录类型。
 - TLS 1.2 客户端强制要求服务端 ChangeCipherSpec，不支持的 ClientHello/ServerHello 版本改用 protocol_version。
@@ -655,6 +678,11 @@
 - 修复 HTTP/1.1 请求路径规范化会把 `+` 转为空格的问题，路径百分号解码改为保留加号，并在解码后将 URL 编码的 CR/LF 替换为空格。
 - 修复 HTTP 响应头可注入 CR/LF 的问题，`set_header` 校验头名称与字段值，响应序列化额外校验状态行、重定向 `Location`、Cookie 与 Trailer 头，阻止 HTTP response splitting。
 - 修复 WebSocket permessage-deflate 在对端以 `BFINAL=1` 结束压缩流后未重置 inflate 上下文、导致后续消息失败的问题。
+- 修复 `parse_ranges_ex` 解析接近 `uint64_t` 上界的字节范围时因溢出保护过严而误判为不可满足的问题。
+- 修复 `http_parse_cookie_date` 将 `Feb 30`、`Apr 31` 及非闰年 `Feb 29` 等无效日历日期经 `datetime` 归一化后误判为合法的问题。
+- 修复 WebSocket 服务端控制帧队列按帧数而非字节数计量的错误，避免大量 ping 帧绕过 `256_B` 控制队列上限。
+- 修复 WebSocket permessage-deflate 移动赋值在转移 `impl_` 后继续解引用已置空的源指针的问题。
+- 减少 HTTP 服务端对预期客户端错误（4xx）及客户端断开时的异常栈打印，避免调试/覆盖率构建下日志阻塞请求处理；WebSocket 阻塞会话关闭前先 shutdown 套接字以唤醒读线程。
 - 修复 TLS 1.3 后握手 `read()` 路径缺少空 handshake 记录拒绝与握手缓冲上限检查。
 - 修复 TLS 1.3 服务端解析客户端 Certificate 时接受非空 per-certificate 扩展，以及 CertificateRequest 未校验 `certificate_authorities`/`oid_filters` 结构。
 - 修复 `ssl_context::load_certificate_memory` 与 QUIC 证书链加载遇到坏 PEM 块即中断后续证书的问题。
@@ -848,6 +876,19 @@
 - 修复 `enable_async()` 不重置 `drain_scheduled_` / `flush_requested_`：上一轮异步模式遗留的状态会让新一轮不再派发 drain 任务
 - 修复 `disable_async()` 会停止调用方传入的共享线程池：现仅在自身创建的线程池上调用 `stop()`
 - 修复 `logger` 自动刷新的 `last_auto_flush_` 数据竞争：多线程同时记日志时该时间戳被并发写，现为原子量并保证每个间隔只触发一次刷新
+- 修复异步日志 sink/filter 抛出非 `neforce::exception` 异常时逃逸并让 `drain_scheduled_` 永久保持的问题，所有 sink 调用和过滤器捕获全部异常，drain 任务异常时恢复调度状态，线程池拒绝任务时回退同步排空。
+- 修复自定义 sink 在 `log()` / `flush()` 内重入同一 Logger 导致的自锁死锁，改为锁外调用 sink、独立串行化锁并丢弃同线程重入事件。
+- 修复 `enable_async()` / `disable_async()` 与并发日志、`flush()` 的数据竞争，线程池指针与配置变更加锁串行化，共享线程池等待改为条件变量，线程池已停止时回退同步写入。
+- 修复 `file_sink` 在相对路径 + `chdir` 后日志落到新目录、日志文件被删除后不重建、写入/刷新/删除旧文件失败被静默忽略的问题，构造时解析绝对路径、写前检查路径并按实际写入字节数判断失败、删除失败抛出异常。
+- 修复 `file_sink` 的 `max_files` 只按当前日期桶清理的问题：启动和轮转时扫描同目录下全部匹配日志文件，按日期+索引全局裁剪并保护当前文件，重启和历史日期文件不再泄漏；`max_files` 现在包含当前文件。
+- 修复 `logger_registry::instance()` 的静态析构顺序问题，注册中心保持进程生命周期，其他静态对象析构中记日志不再访问已销毁的单例。
+- 修复异步日志事件保存 `source_location` 裸指针导致运行时文件名/函数名在入队后悬垂的问题，异步事件持有源位置字符串副本。
+- 修复 `syslog_sink` 多实例共享进程级 `openlog` ident 时的互相覆盖及析构误关闭问题，串行化 openlog/syslog 并按实例引用计数关闭。
+- 修复 `mdc::empty()` 在未使用 MDC 时仍为每个日志线程构造 thread_local map 的问题，增加进程级使用标记，未使用 MDC 时热路径不再触碰线程局部存储。
+- 修复 Windows 控制台输出复用静态初始化缓存句柄导致 `AllocConsole()` / `FreeConsole()` 后日志无输出的问题，输出/错误输出每次获取当前标准句柄。
+- 修复 `log_formatter` 文档把 `{filepath}` 描述为完整路径的问题，并移除未实现的 `{color:...}` 占位符说明。
+- 修复 `fork()` 后异步日志子进程无法记录、`file_sink` 缓冲区被父子进程重复落盘的问题，日志访问增加共享/独占门控，`pthread_atfork` 在 fork 前刷新所有 `file_sink`、在子进程重置所有 Logger 的异步队列/线程池状态。
+- 修复运行期轮转删除旧日志文件阻塞日志线程的问题，`file_sink` 轮转时的过期文件删除移交后台线程执行，构造期清理仍同步并保留异常传播。
 - 修复 `logger::set_level()` 与日志热路径的数据竞争：`explicit_level_` / `effective_level_` / `parent_` 改为原子量，`children_` 由互斥锁保护
 - 修复 `logger_registry::get_logger()` 在锁外创建并插入 `loggers_`：并发创建 Logger 时同时改动哈希表，现整个创建过程在注册中心锁内完成
 - 修复 `logger_registry::flush_all()` 持锁执行刷新：sink 中再调用 `get_logger()` 会自死锁，现先快照再在锁外刷新
@@ -1003,6 +1044,13 @@
 - 修复正则递归与子程序调用的回溯上下文：递归量词可正确回溯（#456），子程序内 `(*ACCEPT)` 只结束当前调用并正确还原捕获，存在递归调用时禁用不安全的自动占有化
 - 修复正则 lookbehind 内原子组/占有量词无法回退到空分支，以及 `\X` 在 Prepend 字符后错误分割字素簇
 - 修复正则 `\g-n` 相对引用与断言内 `(*ACCEPT)` 组合下的捕获语义，并将嵌套 `(*ACCEPT)` 后仍被当作必需字符的预筛条件排除
+- 修复正则扩展模式（`x`）未忽略原子与量词之间空白/注释的问题，`(?x) a + b` 不再误报量词错误
+- 修复正则分支中包含行首锚点时错误把整个模式判为起始锚定的问题，`\d+|^$`、`^a|b` 不再漏掉非起点分支的匹配
+- 修复正则 `ungreedy` 选项未反转显式惰性量词后缀的问题，`U` 与 `?` 组合按 PCRE2 语义恢复为贪婪量词
+- 修复 ECMAScript 模式未启用 `m` 时 `$` 仍匹配末尾换行符之前的问题，`a$` 对 `a\n` 不再误匹配
+- 修复 `dollar_endonly` 与 `multiline` 组合时错误地只在串尾匹配的问题：按 PCRE2 语义在 `multiline` 下忽略 `dollar_endonly`，`$` 恢复匹配各行的行尾
+- 修复重复量词子模式首字符集不可用（如可空前缀后接其他子模式）时 follow 分析误用空集，导致过量自动占有化、固定次数重复无法回溯的问题（例如 `(?:a?b+){2}` 匹配 `bb` 失败）
+- 修复正则 `multiline` 模式下 `^` 错误匹配末尾换行符之后的问题，PCRE 模式与 PCRE2 一致不再匹配，ECMAScript 模式按 ES 语义保留匹配
 
 ### 📚 Documentation
 

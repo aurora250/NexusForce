@@ -7,6 +7,12 @@
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
+#ifdef NEFORCE_PLATFORM_WINDOWS
+#    include <winsock2.h>
+#endif
+#ifdef NEFORCE_PLATFORM_POSIX
+#    include <sys/socket.h>
+#endif
 using namespace neforce;
 using namespace neforce::http;
 
@@ -175,8 +181,8 @@ namespace {
 
     class raw_ws_echo_backend {
     public:
-        raw_ws_echo_backend() {
-            acceptor_.open(ip_address::loopback());
+        explicit raw_ws_echo_backend(const ip_family family = ip_family::inet4) {
+            acceptor_.open(ip_address::loopback(ports::undef, family));
             acceptor_.set_nonblocking(true);
             if (const auto bound = acceptor_.local_endpoint()) {
                 port_ = bound->port();
@@ -383,6 +389,17 @@ namespace {
         vector<thread> workers_;
     };
 
+    bool proxy_ipv6_loopback_available() {
+        tcp_acceptor probe;
+        try {
+            probe.open(ip_address::loopback(ports::undef, ip_family::inet6));
+            return true;
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception&) {
+            return false;
+        }
+    }
+
     string ws_url(const ports port, const string& path) { return "ws://127.0.0.1:" + to_string(port.value()) + path; }
 
     bool connect_throws(websocket_client& client, const string& url, const websocket_client::options& options) {
@@ -460,10 +477,14 @@ namespace {
 
     class recording_ws_backend {
     public:
-        explicit recording_ws_backend(string response, const bool hold = false) :
+        explicit recording_ws_backend(string response, const bool hold = false,
+                                      const ip_family family = ip_family::inet4, const size_t split_at = 0,
+                                      const milliseconds split_delay = milliseconds{0}) :
         response_(move(response)),
-        hold_(hold) {
-            acceptor_.open(ip_address::loopback());
+        hold_(hold),
+        split_at_(split_at),
+        split_delay_(split_delay) {
+            acceptor_.open(ip_address::loopback(ports::undef, family));
             acceptor_.set_nonblocking(true);
             if (const auto bound = acceptor_.local_endpoint()) {
                 port_ = bound->port();
@@ -479,6 +500,8 @@ namespace {
         NEFORCE_NODISCARD ports port() const noexcept { return port_; }
         NEFORCE_NODISCARD int connections() const noexcept { return connections_.load(memory_order_relaxed); }
         NEFORCE_NODISCARD int active_connections() const noexcept { return active_.load(memory_order_relaxed); }
+
+        void enable_dynamic_handshake() { dynamic_handshake_ = true; }
 
         string last_request() const {
             lock<mutex> lk(mutex_);
@@ -541,7 +564,21 @@ namespace {
                     last_request_ = string(pending.view(0, head_end + 4));
                 }
                 connections_.fetch_add(1, memory_order_relaxed);
-                static_cast<void>(send_bytes(socket, response_.view()));
+                string response = response_;
+                if (dynamic_handshake_) {
+                    const string key = header_value(string(pending.view(0, head_end + 4)), "Sec-WebSocket-Key");
+                    response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                               "Sec-WebSocket-Accept: ";
+                    response += compute_websocket_accept(key.view());
+                    response += "\r\n\r\n";
+                }
+                if (split_at_ > 0 && split_at_ < response.size()) {
+                    static_cast<void>(send_bytes(socket, response.view(0, split_at_)));
+                    this_thread::sleep_for_ms(split_delay_.count());
+                    static_cast<void>(send_bytes(socket, response.view().tail(split_at_)));
+                } else {
+                    static_cast<void>(send_bytes(socket, response.view()));
+                }
                 if (hold_) {
                     char buffer[512];
                     for (;;) {
@@ -566,6 +603,9 @@ namespace {
 
         string response_;
         bool hold_{false};
+        bool dynamic_handshake_{false};
+        size_t split_at_{0};
+        milliseconds split_delay_{0};
         tcp_acceptor acceptor_;
         ports port_{0u};
         atomic<bool> running_{false};
@@ -903,6 +943,17 @@ TEST(WebSocketProxyTest, AppliesAuthorizationBeforeContactingBackend) {
 }
 
 TEST(WebSocketProxyTest, RelaysThroughVerifiedTlsBackend) {
+    class capture_origin final : public http_filter {
+    public:
+        string origin;
+
+        void do_filter(http_request&, http_response&) override {}
+
+        bool pre_filter(http_request& request, http_response&) override {
+            origin = string(request.header("Origin"));
+            return true;
+        }
+    };
     path certificate;
     path key;
     ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
@@ -910,6 +961,9 @@ TEST(WebSocketProxyTest, RelaysThroughVerifiedTlsBackend) {
     ASSERT_TRUE(listener.load_certificate(certificate, key));
     reactor backend_ctx;
     http_server backend(ports(0u), backend_ctx, move(listener), 2);
+    auto origin_filter = make_unique<capture_origin>();
+    capture_origin* origin_capture = origin_filter.get();
+    backend.router().use(move(origin_filter));
     backend.websocket().route("/echo", [](websocket_server::session_ptr session) {
         const weak_ptr<websocket_session> weak = session;
         session->set_message_handler([weak](const string& message, websocket_opcode opcode) {
@@ -924,6 +978,7 @@ TEST(WebSocketProxyTest, RelaysThroughVerifiedTlsBackend) {
     config.backend = {"127.0.0.1", backend.port(), "wss"};
     config.path_prefix = "/ws";
     config.ca_file = certificate;
+    config.rewrite_origin = true;
     websocket_proxy proxy(move(config));
     proxy_gateway gateway(proxy);
     ASSERT_TRUE(gateway.is_bound());
@@ -940,6 +995,7 @@ TEST(WebSocketProxyTest, RelaysThroughVerifiedTlsBackend) {
     const auto message = client.receive(milliseconds(3000));
     ASSERT_EQ(message.status, websocket_receive_status::message);
     EXPECT_EQ(message.data, "encrypted upstream");
+    EXPECT_EQ(origin_capture->origin, "https://127.0.0.1:" + to_string(backend.port().value()));
     client.close();
     gateway.stop();
     backend.stop();
@@ -1168,11 +1224,15 @@ TEST(WebSocketProxyTest, RejectsInvalidBackendHandshakeValidation) {
                             "Sec-WebSocket-Accept: ";
     bad_connection += accept;
     bad_connection += "\r\n\r\n";
+    string missing_connection = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nSec-WebSocket-Accept: ";
+    missing_connection += accept;
+    missing_connection += "\r\n\r\n";
     const string responses[] = {
             "HTTP/1.1 101 Switching Protocols\r\n\r\n",
             "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
             "Sec-WebSocket-Accept: wrong\r\n\r\n",
             with_accept,
+            missing_connection,
             bad_upgrade,
             bad_connection,
     };
@@ -1570,5 +1630,389 @@ TEST(WebSocketProxyTest, RelaysThroughTlsBackendWithoutVerification) {
     EXPECT_EQ(message.data, "unverified upstream");
     client.close();
     gateway.stop();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RejectsBackendHandshakeHeaderWithEmptyName) {
+    recording_ws_backend backend("HTTP/1.1 101\r\n: x\r\n\r\n");
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    const auto response = proxy_handshake(proxy, backend, raw_upgrade_request("/ws/echo"), true);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
+    EXPECT_NE(response.find("WebSocket handshake response is malformed"), string::npos) << response.data();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, ForwardsTabbedHeaderAndParsesCommaTokens) {
+    recording_ws_backend backend(upgrade_101_response(), true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    auto request = make_upgrade_request();
+    request.set_header("Upgrade", "h2c, websocket");
+    request.set_header("Connection", "keep-alive, Upgrade");
+    request.set_header("X-Tab", "a\tb");
+    const string head = direct_upgrade_head(proxy, request, backend);
+    ASSERT_TRUE(head.starts_with("HTTP/1.1 101")) << head.data();
+    const string forwarded = backend.last_request();
+    EXPECT_NE(forwarded.find("X-Tab: a\tb\r\n"), string::npos);
+    EXPECT_NE(forwarded.find("Upgrade: websocket\r\n"), string::npos);
+    EXPECT_NE(forwarded.find("Connection: Upgrade\r\n"), string::npos);
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RejectsOversizedBackendHandshakeHead) {
+    recording_ws_backend backend(string(70000, 'x'));
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    const auto response = proxy_handshake(proxy, backend, raw_upgrade_request("/ws/echo"), true);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
+    EXPECT_NE(response.find("WebSocket handshake response failed"), string::npos) << response.data();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RejectsTlsBackendConnectionFailure) {
+    ports dead_port{0u};
+    {
+        recording_ws_backend probe("");
+        dead_port = probe.port();
+    }
+    recording_ws_backend unused("");
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", dead_port, "wss"};
+    config.path_prefix = "/ws";
+    config.verify_backend_ssl = false;
+    websocket_proxy proxy(move(config));
+
+    const auto response = proxy_handshake(proxy, unused, raw_upgrade_request("/ws/echo"), true);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
+    EXPECT_NE(response.find("WebSocket backend connection failed"), string::npos) << response.data();
+}
+
+TEST(WebSocketProxyTest, RelaySendTimeoutAbortsInitialBackendBytes) {
+    recording_ws_backend backend(upgrade_101_response() + "EXTRA-DATA", true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    config.send_timeout = milliseconds(0);
+    websocket_proxy proxy(move(config));
+
+    proxy_gateway gateway(proxy);
+    ASSERT_TRUE(gateway.is_bound());
+    gateway.start();
+    tcp_socket client;
+    client.open(ip_family::inet4);
+    ASSERT_TRUE(client.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
+    try {
+        static_cast<void>(client.set_receive_timeout(milliseconds(100)));
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception&) {
+    }
+    ASSERT_TRUE(send_bytes(client, raw_upgrade_request("/ws/echo").view()));
+    string pending;
+    size_t head_end = 0;
+    ASSERT_TRUE(receive_http_head(client, pending, head_end));
+    EXPECT_TRUE(string(pending.view(0, head_end + 4)).starts_with("HTTP/1.1 101"));
+    string extra;
+    bool closed = false;
+    const auto deadline = steady_clock::now() + milliseconds(3000);
+    while (!closed && steady_clock::now() < deadline) {
+        char buffer[256];
+        const auto status = client.receive_with_status(memory_view<char>(buffer, sizeof(buffer)));
+        if (status && *status > 0) {
+            extra.append(buffer, static_cast<size_t>(*status));
+        } else if (status && *status <= 0) {
+            closed = true;
+        }
+    }
+    EXPECT_TRUE(closed);
+    EXPECT_EQ(extra.find("EXTRA-DATA"), string::npos);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    for (int attempt = 0; attempt < 400 && backend.active_connections() > 0; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    gateway.stop();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RelaySendTimeoutAbortsClientFrames) {
+    recording_ws_backend backend(upgrade_101_response(), true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    config.send_timeout = milliseconds(0);
+    websocket_proxy proxy(move(config));
+
+    proxy_gateway gateway(proxy);
+    ASSERT_TRUE(gateway.is_bound());
+    gateway.start();
+    tcp_socket client;
+    client.open(ip_family::inet4);
+    ASSERT_TRUE(client.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
+    try {
+        static_cast<void>(client.set_receive_timeout(milliseconds(100)));
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (const exception&) {
+    }
+    ASSERT_TRUE(send_bytes(client, raw_upgrade_request("/ws/echo").view()));
+    string pending;
+    size_t head_end = 0;
+    ASSERT_TRUE(receive_http_head(client, pending, head_end));
+    ASSERT_TRUE(string(pending.view(0, head_end + 4)).starts_with("HTTP/1.1 101"));
+
+    ASSERT_TRUE(write_ws_frame(client, ws_op_text, "blocked", true));
+    bool closed = false;
+    const auto deadline = steady_clock::now() + milliseconds(3000);
+    while (!closed && steady_clock::now() < deadline) {
+        char buffer[256];
+        const auto status = client.receive_with_status(memory_view<char>(buffer, sizeof(buffer)));
+        if (status && *status <= 0) {
+            closed = true;
+        }
+    }
+    EXPECT_TRUE(closed);
+    try {
+        client.close();
+    } catch (const exception&) {
+    }
+    for (int attempt = 0; attempt < 400 && backend.active_connections() > 0; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    gateway.stop();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, ForwardsTokenHeadersAndSkipsFramingAndUnsafeValues) {
+    recording_ws_backend backend(upgrade_101_response(), true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    auto request = make_upgrade_request();
+    request.headers["Content-Length"] = "0";
+    request.headers["Expect"] = "100-continue";
+    request.headers["X-Del"] = string("a\x7F", 2);
+    request.headers["x-lower"] = "ok";
+    request.headers["X-Token!#$%&'*+-.^_`|~"] = "ok";
+    const string head = direct_upgrade_head(proxy, request, backend);
+    ASSERT_TRUE(head.starts_with("HTTP/1.1 101")) << head.data();
+
+    const string forwarded = backend.last_request();
+    EXPECT_EQ(forwarded.find("Content-Length:"), string::npos);
+    EXPECT_EQ(forwarded.find("Expect:"), string::npos);
+    EXPECT_EQ(forwarded.find("X-Del:"), string::npos);
+    EXPECT_NE(forwarded.find("x-lower: ok\r\n"), string::npos);
+    EXPECT_NE(forwarded.find("X-Token!#$%&'*+-.^_`|~: ok\r\n"), string::npos);
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, FiltersHopByHopHeadersFromBackendResponse) {
+    const string response_headers = "X-Upstream: yes\r\nContent-Length: 0\r\nTransfer-Encoding: chunked\r\n"
+                                    "Keep-Alive: timeout=5\r\nProxy-Connection: keep-alive\r\n"
+                                    "Proxy-Authenticate: Basic realm=x\r\nProxy-Authorization: Basic x\r\n"
+                                    "TE: trailers\r\nTrailer: X-Sum\r\nSec-WebSocket-Protocol: chat\r\n"
+                                    "x-token!#$%&'*+-.^_`|~: ok\r\n";
+    recording_ws_backend backend(upgrade_101_response(response_headers), true);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    const string head = proxy_handshake(proxy, backend, raw_upgrade_request("/ws/echo"), true);
+    ASSERT_TRUE(head.starts_with("HTTP/1.1 101")) << head.data();
+    EXPECT_NE(head.find("X-Upstream: yes\r\n"), string::npos);
+    EXPECT_NE(head.find("Sec-WebSocket-Protocol: chat\r\n"), string::npos);
+    EXPECT_NE(head.find("x-token!#$%&'*+-.^_`|~: ok\r\n"), string::npos);
+    EXPECT_EQ(head.find("Content-Length:"), string::npos);
+    EXPECT_EQ(head.find("Transfer-Encoding:"), string::npos);
+    EXPECT_EQ(head.find("Keep-Alive:"), string::npos);
+    EXPECT_EQ(head.find("Proxy-Connection:"), string::npos);
+    EXPECT_EQ(head.find("Proxy-Authenticate:"), string::npos);
+    EXPECT_EQ(head.find("Proxy-Authorization:"), string::npos);
+    EXPECT_EQ(head.find("TE:"), string::npos);
+    EXPECT_EQ(head.find("Trailer:"), string::npos);
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, ForwardsSplitBackendRejectionBody) {
+    const string rejection = "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain\r\nContent-Length: 7\r\n\r\nblocked";
+    const size_t head_end = rejection.find("\r\n\r\n") + 4;
+    recording_ws_backend backend(rejection, false, ip_family::inet4, head_end, milliseconds{30});
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    const string response = proxy_handshake(proxy, backend, raw_upgrade_request("/ws/echo"), true);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 403 Forbidden")) << response.data();
+    EXPECT_NE(response.find("blocked"), string::npos);
+    EXPECT_EQ(backend.connections(), 1);
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RelaysThroughIpv6BackendWithBracketedAuthority) {
+    if (!proxy_ipv6_loopback_available()) {
+        GTEST_SKIP() << "IPv6 loopback is not available";
+    }
+    recording_ws_backend backend(upgrade_101_response(), true, ip_family::inet6);
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"::1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    config.rewrite_origin = true;
+    websocket_proxy proxy(move(config));
+
+    const string head = proxy_handshake(proxy, backend,
+                                        raw_upgrade_request("/ws/echo", "Origin: https://frontend.example\r\n"), true);
+    ASSERT_TRUE(head.starts_with("HTTP/1.1 101")) << head.data();
+    const string forwarded = backend.last_request();
+    const string authority = "[::1]:" + to_string(backend.port().value());
+    EXPECT_NE(forwarded.find("Host: " + authority + "\r\n"), string::npos);
+    EXPECT_NE(forwarded.find("Origin: http://" + authority + "\r\n"), string::npos);
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, TlsFrontendForwardsHttpsProtoHeader) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context listener(ssl_method::tls_server);
+    ASSERT_TRUE(listener.load_certificate(certificate, key));
+    recording_ws_backend backend("", true);
+    backend.enable_dynamic_handshake();
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+    reactor server_ctx;
+    http_server server(ports(0u), server_ctx, move(listener), 2);
+    proxy.install(server);
+    ASSERT_TRUE(server.start());
+
+    reactor client_ctx;
+    websocket_client client(client_ctx);
+    auto client_options = ws_client_options();
+    client_options.verify_ssl = false;
+    client_options.close_timeout = milliseconds{100};
+    ASSERT_NO_THROW(client.connect("wss://127.0.0.1:" + to_string(server.port().value()) + "/ws/echo", client_options));
+    ASSERT_TRUE(client.is_open());
+    const string forwarded = backend.last_request();
+    EXPECT_NE(forwarded.find("X-Forwarded-Proto: https\r\n"), string::npos);
+    client.close();
+    for (int attempt = 0; attempt < 400 && backend.active_connections() > 0; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    server.stop();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RejectsTlsBackendWithInvalidCaPath) {
+    tcp_acceptor listener;
+    listener.open(ip_address::loopback());
+    const auto endpoint = listener.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    recording_ws_backend unused("");
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", endpoint->port(), "wss"};
+    config.path_prefix = "/ws";
+    config.ca_path = path("/nonexistent/ca-directory");
+    websocket_proxy proxy(move(config));
+
+    const auto response = proxy_handshake(proxy, unused, raw_upgrade_request("/ws/echo"), true);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
+    EXPECT_NE(response.find("WebSocket backend connection failed"), string::npos);
+}
+
+TEST(WebSocketProxyTest, FailsHandshakeWriteWhenBackendStopsReading) {
+    tcp_acceptor closer;
+    closer.open(ip_address::loopback());
+    closer.set_nonblocking(true);
+    const auto endpoint = closer.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    atomic<bool> stop{false};
+    thread backend_thread([&closer, &stop] {
+        const auto deadline = steady_clock::now() + milliseconds(2000);
+        while (!stop.load(memory_order_relaxed) && steady_clock::now() < deadline) {
+            try {
+                auto accepted = closer.accept_nonblock();
+                if (accepted) {
+                    linger reset{};
+                    reset.l_onoff = 1;
+                    reset.l_linger = 0;
+                    static_cast<void>(
+                            accepted->set_option(socket_base::level::socket, SO_LINGER, &reset, sizeof(reset)));
+                    accepted->close();
+                    return;
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                }
+            } catch (const exception&) {
+                return;
+            }
+            this_thread::sleep_for_ms(2);
+        }
+    });
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", endpoint->port(), "ws"};
+    config.path_prefix = "/ws";
+    config.handshake_timeout = milliseconds{2000};
+    websocket_proxy proxy(move(config));
+
+    auto request = make_upgrade_request();
+    request.headers["X-Huge"] = string(8 * 1024 * 1024, 'a');
+    const auto response = direct_upgrade_exchange(proxy, request);
+    stop.store(true, memory_order_relaxed);
+    backend_thread.join();
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
+    EXPECT_NE(response.find("WebSocket handshake write failed"), string::npos);
+}
+
+TEST(WebSocketProxyTest, RejectsTlsBackendWithoutTrustedCa) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context listener(ssl_method::tls_server);
+    ASSERT_TRUE(listener.load_certificate(certificate, key));
+    reactor backend_ctx;
+    http_server backend(ports(0u), backend_ctx, move(listener), 2);
+    ASSERT_TRUE(backend.start());
+    recording_ws_backend unused("");
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "wss"};
+    config.path_prefix = "/ws";
+    websocket_proxy proxy(move(config));
+
+    const auto response = proxy_handshake(proxy, unused, raw_upgrade_request("/ws/echo"), true);
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
     backend.stop();
 }

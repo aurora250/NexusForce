@@ -596,3 +596,299 @@ TEST(MultipartExtra, NormalizeFilenameEdgeCases) {
     EXPECT_EQ(multipart_parser::normalize_filename("dir%2Fsub%5Cfile.txt"), "file.txt");
     EXPECT_EQ(multipart_parser::normalize_filename("clean.txt. . "), "clean.txt");
 }
+
+TEST(MultipartExtra, QuotedParameterJunkIsSkippedUntilNextParameter) {
+    const string boundary = "----b";
+    const string part =
+            "--" + boundary + "\r\nContent-Disposition: form-data; name=\"a\" junk; filename=\"x.txt\"\r\n\r\ndata\r\n";
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].name, "a");
+    EXPECT_EQ(fields[0].filename, "x.txt");
+    EXPECT_EQ(text_of(fields[0].data.view()), "data");
+}
+
+TEST(MultipartExtra, BareParametersAndEmptyValuesAreHandled) {
+    string boundary;
+    multipart_error error = multipart_error::none;
+    EXPECT_FALSE(multipart_parser::extract_boundary("multipart/form-data; boundary", boundary, error));
+    EXPECT_EQ(error, multipart_error::invalid_boundary);
+    EXPECT_FALSE(multipart_parser::extract_boundary("multipart/form-data; boundary=", boundary, error));
+    EXPECT_EQ(error, multipart_error::invalid_boundary);
+    ASSERT_TRUE(multipart_parser::extract_boundary("multipart/form-data; boundary=x; trailing", boundary, error));
+    EXPECT_EQ(boundary, "x");
+    EXPECT_EQ(error, multipart_error::none);
+    EXPECT_FALSE(multipart_parser::extract_boundary("   ", boundary, error));
+    EXPECT_EQ(error, multipart_error::missing_boundary);
+}
+
+TEST(MultipartExtra, TrailingBackslashInQuotedParameterIsMalformed) {
+    const string boundary = "----b";
+    const string part = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"a\\\r\n\r\nv\r\n";
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(MultipartExtra, DelimiterAtOffsetOneIsNotALineStart) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse("x--b\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n", "b", error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(MultipartExtra, DelimiterMustBeFollowedByValidTerminator) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto char_followed =
+            parser.parse("--bX\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n", "b", error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    EXPECT_TRUE(char_followed.empty());
+
+    const auto space_followed =
+            parser.parse("--b \tx\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n", "b", error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    EXPECT_TRUE(space_followed.empty());
+
+    const auto padded_eof =
+            parser.parse("--b\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n--b ", "b", error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    ASSERT_EQ(padded_eof.size(), 1u);
+    EXPECT_EQ(text_of(padded_eof[0].data.view()), "v");
+}
+
+TEST(MultipartExtra, LaterErrorsDoNotOverrideEarlierError) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string body = "--b\r\nContent-Type: text/plain\r\n\r\nv\r\n"
+                        "--b\r\nBadHeader\r\n\r\nv\r\n"
+                        "--b--\r\n";
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_EQ(error, multipart_error::missing_disposition);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(MultipartExtra, HeaderTerminatorMissingOrBeyondPartLimit) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto missing = parser.parse("--b\r\nContent-Disposition: form-data; name=\"a\"\r\n--b--\r\n", "b", error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    EXPECT_TRUE(missing.empty());
+
+    const auto beyond = parser.parse(
+            "--b\r\nContent-Disposition: form-data; name=\"a\"\r\n--b\r\nX: 1\r\n\r\nv\r\n--b--\r\n", "b", error);
+    EXPECT_EQ(error, multipart_error::malformed_body);
+    EXPECT_TRUE(beyond.empty());
+}
+
+TEST(MultipartExtra, LeadingWhitespaceBeforeFirstHeaderIsNotFold) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string body = "--b\r\n X-First: 1\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n--b--\r\n";
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].name, "a");
+    EXPECT_EQ(fields[0].headers.at("X-First"), "1");
+    EXPECT_EQ(text_of(fields[0].data.view()), "v");
+}
+
+TEST(MultipartExtra, EmptyNameValueIsReportedAsMissingName) {
+    const string boundary = "----b";
+    const string part = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"\"\r\n\r\nv\r\n";
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::missing_name);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(MultipartExtra, InvalidFilenameStarWithoutFallbackLeavesFilenameEmpty) {
+    const string boundary = "----b";
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string part =
+            "--" + boundary + "\r\nContent-Disposition: form-data; name=\"f\"; filename*=UTF-8''%ZZ\r\n\r\ndata\r\n";
+    const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].name, "f");
+    EXPECT_TRUE(fields[0].filename.empty());
+    EXPECT_FALSE(fields[0].is_file());
+    EXPECT_EQ(text_of(fields[0].data.view()), "data");
+
+    const string empty_star =
+            "--" + boundary + "\r\nContent-Disposition: form-data; name=\"g\"; filename*=UTF-8''\r\n\r\ndata\r\n";
+    const auto empty_fields = parser.parse(make_multipart(boundary, {empty_star}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(empty_fields.size(), 1u);
+    EXPECT_EQ(empty_fields[0].name, "g");
+    EXPECT_TRUE(empty_fields[0].filename.empty());
+
+    const string low_invalid =
+            "--" + boundary + "\r\nContent-Disposition: form-data; name=\"h\"; filename*=UTF-8''%2G\r\n\r\ndata\r\n";
+    const auto low_fields = parser.parse(make_multipart(boundary, {low_invalid}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(low_fields.size(), 1u);
+    EXPECT_EQ(low_fields[0].name, "h");
+    EXPECT_TRUE(low_fields[0].filename.empty());
+}
+
+TEST(MultipartExtra, EmptyPartDataIsAccepted) {
+    const string boundary = "----b";
+    const string body = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"empty\"\r\n\r\n" + "\r\n--" +
+                        boundary + "--\r\n";
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(body.view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].name, "empty");
+    EXPECT_TRUE(fields[0].data.empty());
+}
+
+TEST(MultipartExtra, NormalizeFilenameStripsControlCharacters) {
+    EXPECT_EQ(multipart_parser::normalize_filename("a\x01"
+                                                   "b\x7F"
+                                                   "c"),
+              "abc");
+    EXPECT_EQ(multipart_parser::normalize_filename("tab\tname"), "tabname");
+    EXPECT_EQ(multipart_parser::normalize_filename("\x01"), "");
+    EXPECT_EQ(multipart_parser::normalize_filename("x\x7F "), "x");
+}
+
+TEST(MultipartExtra, FieldHeadersMapContainsAllPartHeaders) {
+    const string boundary = "----b";
+    const string part = "--" + boundary +
+                        "\r\nContent-Disposition: form-data; name=\"f\"\r\n"
+                        "Content-Type: text/plain\r\n"
+                        "X-Custom: value\r\n\r\ndata\r\n";
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse(make_multipart(boundary, {part}).view(), boundary.view(), error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].headers.size(), 3u);
+    EXPECT_EQ(fields[0].headers.at("Content-Disposition"), "form-data; name=\"f\"");
+    EXPECT_EQ(fields[0].headers.at("Content-Type"), "text/plain");
+    EXPECT_EQ(fields[0].headers.at("X-Custom"), "value");
+    EXPECT_EQ(fields[0].content_type, "text/plain");
+}
+
+TEST(MultipartExtra, CarriageReturnWithoutLineFeedIsNotALineStart) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string body = "--b\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\rX--b\r\n--b--\r\n";
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(text_of(fields[0].data.view()), "v\rX--b");
+}
+
+TEST(MultipartExtra, DelimiterTabTransportPaddingIsAccepted) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string body = "--b\t\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n--b--\r\n";
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(text_of(fields[0].data.view()), "v");
+}
+
+TEST(MultipartExtra, PartWithoutHeadersIsMalformed) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse("--b\r\n--b--\r\n", "b", error);
+    EXPECT_TRUE(fields.empty());
+    EXPECT_EQ(error, multipart_error::malformed_body);
+}
+
+TEST(MultipartExtra, CarriageReturnBeforeHeadersIsNotHeaderTerminator) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string body = "--b\r\n\rX\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n--b--\r\n";
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_TRUE(fields.empty());
+    EXPECT_EQ(error, multipart_error::malformed_body);
+}
+
+TEST(MultipartExtra, DelimiterFollowedByCarriageReturnWithoutLineFeedIsMalformed) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields =
+            parser.parse("--b\rX\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n--b--\r\n", "b", error);
+    EXPECT_TRUE(fields.empty());
+    EXPECT_EQ(error, multipart_error::malformed_body);
+}
+
+TEST(MultipartExtra, NormalizeFilenameInvalidHighHexDigit) {
+    EXPECT_EQ(multipart_parser::normalize_filename("x%G2y.txt"), "x%G2y.txt");
+    EXPECT_EQ(multipart_parser::normalize_filename("x%2Gy.txt"), "x%2Gy.txt");
+    EXPECT_EQ(multipart_parser::normalize_filename("x%2fy.txt"), "y.txt");
+}
+
+TEST(MultipartExtra, EmptyHeaderBlockAtPartBoundaryReportsMissingDisposition) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const auto fields = parser.parse("--b\r\n\r\n--b--\r\n", "b", error);
+    EXPECT_EQ(error, multipart_error::missing_disposition);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(MultipartExtra, MaxHeaderSizeAllowsExactHeaderLength) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string header = "Content-Disposition: form-data; name=\"a\"";
+    const string body = "--b\r\n" + header + "\r\n\r\nv\r\n--b--\r\n";
+    parser.max_header_size = byte_size{header.size() + 2};
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(text_of(fields[0].data.view()), "v");
+}
+
+TEST(MultipartExtra, ClosingDelimiterAtEndOfBodyIsAccepted) {
+    multipart_parser parser;
+    multipart_error error = multipart_error::none;
+    const string body = "--b\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nv\r\n--b--";
+    const auto fields = parser.parse(body.view(), "b", error);
+    EXPECT_EQ(error, multipart_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].name, "a");
+    EXPECT_EQ(text_of(fields[0].data.view()), "v");
+}
+
+TEST(MultipartExtra, ExactPartAndTotalSizeLimitsAreAccepted) {
+    const string part = "--b\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\n12345\r\n";
+    {
+        multipart_parser parser;
+        parser.max_field_size = byte_size{5};
+        multipart_error error = multipart_error::none;
+        const auto fields = parser.parse((part + "--b--\r\n").view(), "b", error);
+        EXPECT_EQ(error, multipart_error::none);
+        ASSERT_EQ(fields.size(), 1u);
+        EXPECT_EQ(text_of(fields[0].data.view()), "12345");
+    }
+    {
+        multipart_parser parser;
+        parser.max_total_size = byte_size{10};
+        const string body = part + "--b\r\nContent-Disposition: form-data; name=\"b\"\r\n\r\n67890\r\n--b--\r\n";
+        multipart_error error = multipart_error::none;
+        const auto fields = parser.parse(body.view(), "b", error);
+        EXPECT_EQ(error, multipart_error::none);
+        ASSERT_EQ(fields.size(), 2u);
+        EXPECT_EQ(text_of(fields[0].data.view()), "12345");
+        EXPECT_EQ(text_of(fields[1].data.view()), "67890");
+    }
+}
+
+TEST(MultipartExtra, NormalizeFilenameStopsAtViewEndForIncompleteEscape) {
+    const string backing("a%2F");
+    EXPECT_EQ(multipart_parser::normalize_filename(string_view(backing.data(), 3)), "a%2");
+}

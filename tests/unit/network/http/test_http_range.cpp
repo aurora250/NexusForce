@@ -163,3 +163,51 @@ TEST_F(HttpRangeTest, BuildEmptyMultipartRanges) {
     EXPECT_TRUE(with_total.contains("\r\n\r\n2-4\r\n--BOUND--\r\n"));
     EXPECT_EQ(build_content_range(byte_range{0, 0}, 0), "bytes 0-0/0");
 }
+
+TEST_F(HttpRangeTest, ParseNumberRejectsCharactersBelowDigits) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes=/0-1", 100, ranges), range_parse_result::ignore);
+    EXPECT_EQ(parse_ranges_ex("bytes=0-/1", 100, ranges), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+}
+
+TEST_F(HttpRangeTest, ParseNumberAcceptsUint64Boundaries) {
+    const uint64_t max_value = ~uint64_t{0};
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes=18446744073709551615-", max_value, ranges), range_parse_result::unsatisfiable);
+    EXPECT_EQ(parse_ranges_ex("bytes=18446744073709551616-", max_value, ranges), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+
+    ASSERT_EQ(parse_ranges_ex("bytes=18446744073709551614-", max_value, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 18446744073709551614ULL);
+    EXPECT_EQ(ranges[0].end, 18446744073709551614ULL);
+}
+
+TEST_F(HttpRangeTest, ParseMaxRangesBoundaryAllowsExactCount) {
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("bytes=0-1,3-4", 100, ranges, 2), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 2u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[1].start, 3u);
+    EXPECT_EQ(parse_ranges_ex("bytes=0-1,3-4,6-7", 100, ranges, 2), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+}
+
+TEST_F(HttpRangeTest, ParseMixedInvalidSpecsAreIgnoredOrSkipped) {
+    vector<byte_range> ranges;
+    EXPECT_EQ(parse_ranges_ex("bytes=5-x,0-1", 100, ranges), range_parse_result::ignore);
+    EXPECT_TRUE(ranges.empty());
+    ASSERT_EQ(parse_ranges_ex("bytes=10-5,0-1", 100, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[0].end, 1u);
+}
+
+TEST_F(HttpRangeTest, ParseTabWhitespaceInsideSpec) {
+    vector<byte_range> ranges;
+    ASSERT_EQ(parse_ranges_ex("\tbytes\t=\t0\t-\t3\t", 10, ranges), range_parse_result::ok);
+    ASSERT_EQ(ranges.size(), 1u);
+    EXPECT_EQ(ranges[0].start, 0u);
+    EXPECT_EQ(ranges[0].end, 3u);
+}

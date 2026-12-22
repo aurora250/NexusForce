@@ -175,9 +175,18 @@ inline void char_class::build_ascii() noexcept {
         }
 
         const uint32_t last = range.last < 0x7FU ? range.last : 0x7FU;
+        const uint32_t first_byte = range.first >> 3;
+        const uint32_t last_byte = last >> 3;
 
-        for (uint32_t value = range.first; value <= last; ++value) {
-            ascii[value >> 3] |= static_cast<uint8_t>(1U << (value & 7U));
+        if (first_byte == last_byte) {
+            const uint32_t width = last - range.first + 1U;
+            ascii[first_byte] |= static_cast<uint8_t>(((1U << width) - 1U) << (range.first & 7U));
+        } else {
+            ascii[first_byte] |= static_cast<uint8_t>(0xFFU << (range.first & 7U));
+            for (uint32_t byte = first_byte + 1; byte < last_byte; ++byte) {
+                ascii[byte] = 0xFFU;
+            }
+            ascii[last_byte] |= static_cast<uint8_t>((1U << ((last & 7U) + 1U)) - 1U);
         }
     }
 

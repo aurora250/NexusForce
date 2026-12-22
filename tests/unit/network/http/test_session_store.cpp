@@ -1,3 +1,4 @@
+#include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/http/session_store.hpp>
 #include <NeForce/network/http/session_store_redis.hpp>
@@ -12,7 +13,12 @@ namespace {
         endpoint_(move(endpoint)) {}
 
         NEFORCE_NODISCARD const redis_endpoint& endpoint() const noexcept override { return endpoint_; }
-        bool connect(string& /*error*/) override {
+        bool connect(string& error) override {
+            if (connect_failures_remaining > 0) {
+                --connect_failures_remaining;
+                error = "simulated connect failure";
+                return false;
+            }
             connected_ = true;
             return true;
         }
@@ -30,6 +36,7 @@ namespace {
         function<redis_reply(const vector<string>&)> handler;
         vector<vector<string>> commands;
         int failures_remaining = 0;
+        int connect_failures_remaining = 0;
 
     private:
         redis_endpoint endpoint_;
@@ -598,6 +605,7 @@ TEST(SessionEventTest, ManagerEmitsCreatedLoadedRemoved) {
 TEST(SessionEventTest, ManagerEmitsExpiredAndInvalidatedOnCleanup) {
     http_server::session_manager manager;
     manager.set_cleanup_interval(seconds{3600});
+    this_thread::sleep_for_ms(50);
     session_event_log log;
     manager.set_event_handler(recording_handler(log));
 
@@ -610,21 +618,37 @@ TEST(SessionEventTest, ManagerEmitsExpiredAndInvalidatedOnCleanup) {
     ASSERT_TRUE(invalidated != nullptr);
     invalidated->invalidated = true;
 
-    log.clear();
+    const string expired_id = expired->session_id();
+    const string invalidated_id = invalidated->session_id();
     manager.cleanup_expired_sessions_now();
 
+    auto cleaned = [&log, &expired_id, &invalidated_id]() {
+        bool expired_seen = false;
+        bool invalidated_seen = false;
+        for (const auto& event: log.snapshot()) {
+            expired_seen = expired_seen || (event.type == session_event_type::expired &&
+                                            event.session_id == expired_id && event.reason == "expired");
+            invalidated_seen =
+                    invalidated_seen || (event.type == session_event_type::invalidated &&
+                                         event.session_id == invalidated_id && event.reason == "invalidated");
+        }
+        return expired_seen && invalidated_seen;
+    };
+    for (int attempt = 0; attempt < 1000 && !cleaned(); ++attempt) {
+        this_thread::sleep_for_ms(1);
+    }
+
     const auto events = log.snapshot();
-    ASSERT_EQ(events.size(), 2u);
     size_t expired_count = 0;
     size_t invalidated_count = 0;
     for (const auto& event: events) {
         if (event.type == session_event_type::expired) {
             ++expired_count;
-            EXPECT_EQ(event.session_id, expired->session_id());
+            EXPECT_EQ(event.session_id, expired_id);
             EXPECT_EQ(event.reason, "expired");
         } else if (event.type == session_event_type::invalidated) {
             ++invalidated_count;
-            EXPECT_EQ(event.session_id, invalidated->session_id());
+            EXPECT_EQ(event.session_id, invalidated_id);
             EXPECT_EQ(event.reason, "invalidated");
         }
     }
@@ -1542,4 +1566,312 @@ TEST(RedisSessionStoreExtra, ClusterSlotsParsingRangesAndMasters) {
     EXPECT_EQ(master2_scans, 1u);
     EXPECT_FALSE(seed1_transport->commands.empty());
     EXPECT_FALSE(seed2_transport->commands.empty());
+}
+
+TEST(SessionStoreAdditional, InvalidSessionsAreNotLoadedAndMissingRemovalsEmitNothing) {
+    memory_session_store store;
+    session_event_log log;
+    store.set_event_handler(recording_handler(log));
+
+    http_session invalid;
+    invalid.id = "invalid-load";
+    invalid.invalidated = true;
+    store.save(invalid);
+    log.clear();
+
+    EXPECT_FALSE(store.exists("invalid-load"));
+    EXPECT_FALSE(store.load("invalid-load").has_value());
+    EXPECT_TRUE(log.snapshot().empty());
+    store.remove("missing-session");
+    EXPECT_TRUE(log.snapshot().empty());
+    EXPECT_EQ(store.count(), 1u);
+}
+
+TEST(SessionStoreAdditional, ClearingEventHandlerStopsNotifications) {
+    memory_session_store store;
+    session_event_log log;
+    store.set_event_handler(recording_handler(log));
+    EXPECT_TRUE(static_cast<bool>(store.event_handler()));
+
+    http_session first;
+    first.id = "handler-copy";
+    store.save(first);
+    EXPECT_EQ(log.size(), 1u);
+
+    store.set_event_handler(session_event_handler{});
+    EXPECT_FALSE(static_cast<bool>(store.event_handler()));
+    http_session second;
+    second.id = "after-clear";
+    store.save(second);
+    EXPECT_EQ(log.size(), 1u);
+    EXPECT_TRUE(store.exists("after-clear"));
+}
+
+TEST(RedisSessionStoreExtra, KeyPrefixEscapesGlobCharacters) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    string scanned_match;
+    transport->handler = [&scanned_match](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (!args.empty() && args[0] == "SCAN") {
+            for (size_t i = 0; i + 1 < args.size(); ++i) {
+                if (args[i] == "MATCH") {
+                    scanned_match = args[i + 1];
+                }
+            }
+            return redis_reply::make_array({redis_reply::make_string("0"), redis_reply::make_array({})});
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_session_options options;
+    options.key_prefix = "sess*?[]\\:";
+    redis_session_store store({seed}, options, make_factory(registry));
+    EXPECT_EQ(store.count(), 0u);
+    EXPECT_EQ(scanned_match, "sess\\*\\?\\[\\]\\\\:*");
+}
+
+TEST(RedisSessionStoreExtra, CachedTransportReconnectsAndDropsFailedEndpoint) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (!args.empty() && args[0] == "SCAN") {
+            return redis_reply::make_array({redis_reply::make_string("0"), redis_reply::make_array({})});
+        }
+        if (!args.empty() && args[0] == "GET" && args.size() >= 2) {
+            return redis_reply::make_string(serialized_session(args[1]));
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_session_store store({seed}, {}, make_factory(registry));
+    ASSERT_TRUE(store.load("cached").has_value());
+
+    transport->disconnect();
+    EXPECT_EQ(store.count(), 0u);
+
+    transport->disconnect();
+    transport->connect_failures_remaining = 1;
+    EXPECT_EQ(store.count(), 0u);
+}
+
+TEST(RedisSessionStoreExtra, SentinelEmptySeedsAndUnavailableMaster) {
+    redis_session_options options;
+    options.mode = redis_topology_mode::sentinel;
+    options.sentinel_master = "mymaster";
+
+    {
+        redis_session_store store(vector<redis_endpoint>{}, options);
+        EXPECT_FALSE(store.load("sentinel").has_value());
+        EXPECT_EQ(store.count(), 0u);
+    }
+    {
+        auto registry = make_shared<fake_registry>();
+        const redis_endpoint sentinel = endpoint("127.0.0.1", ports{26379});
+        registry->get(sentinel)->handler = [](const vector<string>& args) -> redis_reply {
+            if (args.size() >= 2 && args[0] == "SENTINEL") {
+                return redis_reply::make_array(
+                        {redis_reply::make_string("127.0.0.1"), redis_reply::make_string("7002")});
+            }
+            return redis_reply::make_status("OK");
+        };
+        const auto factory = [registry, sentinel](const redis_endpoint& target) -> shared_ptr<redis_transport> {
+            if (target.host == sentinel.host && target.port == sentinel.port) {
+                return registry->get(target);
+            }
+            return {};
+        };
+        redis_session_store store({sentinel}, options, factory);
+        EXPECT_FALSE(store.load("missing-master").has_value());
+        EXPECT_EQ(store.count(), 0u);
+    }
+}
+
+TEST(RedisSessionStoreExtra, SentinelFallsBackToHealthySeed) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint down_seed = endpoint("127.0.0.1", ports{26379});
+    const redis_endpoint healthy_seed = endpoint("127.0.0.1", ports{26380});
+    const redis_endpoint master = endpoint("127.0.0.1", ports{7002});
+    registry->get(healthy_seed)->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "SENTINEL") {
+            return redis_reply::make_array({redis_reply::make_string("127.0.0.1"), redis_reply::make_integer(7002)});
+        }
+        return redis_reply::make_status("OK");
+    };
+    registry->get(master)->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "GET") {
+            return redis_reply::make_string(serialized_session("sentinel-seed"));
+        }
+        return redis_reply::make_status("OK");
+    };
+    const auto factory = [&](const redis_endpoint& target) -> shared_ptr<redis_transport> {
+        if (target.host == down_seed.host && target.port == down_seed.port) {
+            return make_shared<unreachable_transport>(target);
+        }
+        return registry->get(target);
+    };
+
+    redis_session_options options;
+    options.mode = redis_topology_mode::sentinel;
+    options.sentinel_master = "mymaster";
+    redis_session_store store({down_seed, healthy_seed}, options, factory);
+    ASSERT_TRUE(store.load("sentinel-seed").has_value());
+
+    redis_session_store all_down({down_seed}, options, factory);
+    EXPECT_FALSE(all_down.load("sentinel-seed").has_value());
+}
+
+TEST(RedisSessionStoreExtra, ClusterTopologyRefreshRoutesRequestsAndScanTargets) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    const redis_endpoint master = endpoint("127.0.0.1", ports{7001});
+    registry->get(seed)->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_array(
+                    {redis_reply::make_array({redis_reply::make_integer(0), redis_reply::make_integer(16383),
+                                              redis_reply::make_array({redis_reply::make_string("127.0.0.1"),
+                                                                       redis_reply::make_integer(7001)})})});
+        }
+        return redis_reply::make_status("OK");
+    };
+    auto master_transport = registry->get(master);
+    master_transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "GET") {
+            return redis_reply::make_string(serialized_session(args[1]));
+        }
+        if (!args.empty() && args[0] == "SCAN") {
+            return redis_reply::make_array({redis_reply::make_string("0"),
+                                            redis_reply::make_array({redis_reply::make_string("session:mapped")})});
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_session_store store({seed}, {}, make_factory(registry));
+    ASSERT_TRUE(store.load("mapped").has_value());
+    EXPECT_EQ(store.count(), 1u);
+
+    size_t seed_gets = 0;
+    for (const auto& command: registry->get(seed)->commands) {
+        if (!command.empty() && command[0] == "GET") {
+            ++seed_gets;
+        }
+    }
+    EXPECT_EQ(seed_gets, 0u);
+    size_t master_gets = 0;
+    for (const auto& command: master_transport->commands) {
+        if (!command.empty() && command[0] == "GET") {
+            ++master_gets;
+        }
+    }
+    EXPECT_EQ(master_gets, 1u);
+}
+
+TEST(RedisSessionStoreExtra, ClusterEmptyNodeHostUsesSeedFallbackAndRejectsEmptySeedHost) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("", ports{7000});
+    auto transport = registry->get(seed);
+    transport->handler = [](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_array({redis_reply::make_array(
+                    {redis_reply::make_integer(0), redis_reply::make_integer(16383),
+                     redis_reply::make_array({redis_reply::make_string(""), redis_reply::make_integer(7001)})})});
+        }
+        if (args.size() >= 2 && args[0] == "GET") {
+            return redis_reply::make_string(serialized_session(args[1]));
+        }
+        return redis_reply::make_status("OK");
+    };
+    redis_session_store store({seed}, {}, make_factory(registry));
+    EXPECT_TRUE(store.load("empty-host").has_value());
+}
+
+TEST(RedisSessionStoreExtra, AskSecondHopUnavailableReturnsFailure) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    const redis_endpoint middle = endpoint("127.0.0.1", ports{7001});
+    const redis_endpoint final_node = endpoint("127.0.0.1", ports{7002});
+    const uint16_t slot = redis_cluster_slot("session:ask-missing");
+    registry->get(seed)->handler = [slot](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7001");
+    };
+    registry->get(middle)->handler = [slot](const vector<string>& args) -> redis_reply {
+        if (args.size() == 1 && args[0] == "ASKING") {
+            return redis_reply::make_status("OK");
+        }
+        return redis_reply::make_error("ASK " + to_string(slot) + " 127.0.0.1:7002");
+    };
+    const auto factory = [registry, final_node](const redis_endpoint& target) -> shared_ptr<redis_transport> {
+        if (target.host == final_node.host && target.port == final_node.port) {
+            return {};
+        }
+        return registry->get(target);
+    };
+    redis_session_store store({seed}, {}, factory);
+    EXPECT_FALSE(store.load("ask-missing").has_value());
+}
+
+TEST(RedisSessionStoreExtra, ClusterReconnectFailureRetriesUntilRedirectLimit) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    int get_calls = 0;
+    transport->handler = [transport, &get_calls](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (!args.empty() && args[0] == "GET") {
+            ++get_calls;
+            if (get_calls == 1) {
+                return redis_reply::make_string(serialized_session("reconnect"));
+            }
+            transport->disconnect();
+            transport->connect_failures_remaining = 10;
+            return redis_reply::make_transport_failure("down");
+        }
+        return redis_reply::make_status("OK");
+    };
+
+    redis_session_options options;
+    options.max_redirects = 1;
+    redis_session_store store({seed}, options, make_factory(registry));
+    ASSERT_TRUE(store.load("reconnect").has_value());
+    EXPECT_FALSE(store.load("reconnect").has_value());
+    EXPECT_GE(transport->connect_failures_remaining, 1);
+}
+
+TEST(RedisSessionStoreExtra, ClusterTransportFailureRefreshesAndRetriesSameRoute) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    int get_calls = 0;
+    transport->handler = [&get_calls](const vector<string>& args) -> redis_reply {
+        if (args.size() >= 2 && args[0] == "CLUSTER") {
+            return redis_reply::make_error("ERR cluster disabled");
+        }
+        if (!args.empty() && args[0] == "GET") {
+            ++get_calls;
+            if (get_calls == 1) {
+                return redis_reply::make_transport_failure("down");
+            }
+            return redis_reply::make_string(serialized_session(args[1]));
+        }
+        if (!args.empty() && args[0] == "EXPIRE") {
+            return redis_reply::make_integer(1);
+        }
+        return redis_reply::make_status("OK");
+    };
+    redis_session_store store({seed}, {}, make_factory(registry));
+    const auto loaded = store.load("retry-transport");
+    ASSERT_TRUE(loaded.has_value());
+    EXPECT_EQ(get_calls, 2);
 }

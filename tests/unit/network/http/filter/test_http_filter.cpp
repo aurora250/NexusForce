@@ -2153,3 +2153,376 @@ TEST(RequestValidatorExtra, HeaderDefaultsAndPrepopulatedParameters) {
         EXPECT_EQ(validator.name(), "request_validator");
     }
 }
+
+TEST(HttpFilterExtra, BuiltinFilterNamesAndDefaultHooks) {
+    struct default_named_filter final : http_filter {
+        void do_filter(http_request&, http_response&) override {}
+    };
+
+    http_request request;
+    http_response response;
+    default_named_filter default_filter;
+    EXPECT_EQ(default_filter.name(), "http_filter");
+    default_filter.do_filter(request, response);
+
+    cors_filter cors;
+    EXPECT_EQ(cors.name(), "cors_filter");
+    cors.do_filter(request, response);
+
+    logging_filter logging;
+    EXPECT_EQ(logging.name(), "logging_filter");
+    logging.do_filter(request, response);
+
+    static_file_filter static_filter("/tmp");
+    EXPECT_EQ(static_filter.name(), "static_file_filter");
+    static_filter.do_filter(request, response);
+
+    authentication_filter authentication;
+    EXPECT_EQ(authentication.name(), "authentication_filter");
+    authentication.do_filter(request, response);
+}
+
+TEST(CorsExtra, ExistingVaryDoesNotDuplicateOrigin) {
+    {
+        cors_filter filter("https://example.com");
+        auto request = make_request(http_method::GET(), "/api");
+        request.set_header("Origin", "https://example.com");
+        http_response response;
+        response.set_header("Vary", "Origin");
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("Vary"), "Origin");
+    }
+    {
+        cors_filter filter("https://example.com");
+        auto request = make_request(http_method::GET(), "/api");
+        request.set_header("Origin", "https://example.com");
+        http_response response;
+        response.set_header("Vary", "Accept-Encoding, Origin");
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("Vary"), "Accept-Encoding, Origin");
+    }
+}
+
+TEST(StaticFileFilterTest, IsSafePathAcceptsEncodedSafeCharacters) {
+    EXPECT_TRUE(static_file_filter::is_safe_path("/a%20b"));
+    EXPECT_TRUE(static_file_filter::is_safe_path("/file%2Etxt"));
+    EXPECT_TRUE(static_file_filter::is_safe_path("/bad%ZZ"));
+    EXPECT_TRUE(static_file_filter::is_safe_path("/"));
+}
+
+TEST_F(StaticFileFilterCoverageTest, AcceptEncodingParametersUnknownCodingsAndStarZero) {
+    const struct {
+        const char* accept;
+        const char* encoding;
+        const char* body;
+    } cases[] = {
+            {"gzip;foo=bar;q=0.5;x=y", "gzip", "gzip-body"},
+            {"deflate, identity", "", "original-code"},
+            {"br;q=0, *", "gzip", "gzip-body"},
+            {"br;q=0.5;foo=bar", "br", "brotli-content-body-0123456789abcdef"},
+            {"*;q=0", "", "original-code"},
+    };
+    static_file_filter filter(root_.to_string());
+    for (const auto& item: cases) {
+        http_request req = make_request_for("/app.js");
+        req.set_header("Accept-Encoding", item.accept);
+        http_response resp;
+        EXPECT_FALSE(filter.pre_filter(req, resp));
+        EXPECT_EQ(resp.header("Content-Encoding"), item.encoding);
+        EXPECT_EQ(resp.body, item.body);
+        EXPECT_EQ(resp.header("Vary"), "Accept-Encoding");
+    }
+}
+
+TEST(HttpFilterChainExtra, AsyncPreSyncUnknownExceptionBecomes500) {
+    struct unknown_sync_pre_filter final : http_filter {
+        bool pre_filter(http_request&, http_response&) override { throw 7; }
+        void do_filter(http_request&, http_response&) override {}
+    };
+
+    http_filter_chain chain;
+    chain.add_filter(make_unique<unknown_sync_pre_filter>());
+    http_request request;
+    http_response response;
+    http_context context;
+    bool called = false;
+    bool result = true;
+    chain.execute_pre_filters_async(request, response, context, [&](bool ok) {
+        called = true;
+        result = ok;
+    });
+    EXPECT_TRUE(called);
+    EXPECT_FALSE(result);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 500u);
+    EXPECT_EQ(response.status_message, "Internal Server Error");
+    EXPECT_EQ(response.body, "Internal Server Error");
+}
+
+TEST(LoggingFilterExtra, EmptyBodyPreLogAndDefaultPostHeaders) {
+    logging_filter filter;
+    filter.log_body = true;
+    http_request request;
+    request.method = http_method::GET();
+    request.path = "/empty";
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+
+    logging_filter post_filter;
+    post_filter.log_body = true;
+    post_filter.max_body_log_size = byte_size{4};
+    http_request post_request;
+    http_response post_response;
+    post_response.status = http_status::ok;
+    post_response.status_message.clear();
+    post_response.body = "ab";
+    post_filter.post_filter(post_request, post_response);
+}
+
+TEST(StaticFileFilterTest, RootPathNormalizationAndEncodedDoubleSlash) {
+    static_file_filter empty_root("");
+    static_file_filter trailing_slash("/tmp/");
+    EXPECT_TRUE(empty_root.get_mime_type("/a.txt").has_value());
+    EXPECT_TRUE(trailing_slash.get_mime_type("/a.txt").has_value());
+    EXPECT_FALSE(static_file_filter::is_safe_path("/a%2f%2fb"));
+    EXPECT_FALSE(static_file_filter::is_safe_path("/a%2F%2Fb"));
+}
+
+TEST_F(StaticFileFilterCoverageTest, GzipOnlySidecarAndEmptyFile) {
+    filesystem::create_and_write(root_ / path("gz-only.js"), string("gz-original"));
+    filesystem::create_and_write(root_ / path("gz-only.js.gz"), string("gzip-only-body"));
+    filesystem::create_and_write(root_ / path("empty.txt"), string{});
+    static_file_filter filter(root_.to_string());
+    {
+        http_request request = make_request_for("/gz-only.js");
+        request.set_header("Accept-Encoding", "gzip");
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("Content-Encoding"), "gzip");
+        EXPECT_EQ(response.body, "gzip-only-body");
+        EXPECT_EQ(response.header("Vary"), "Accept-Encoding");
+        EXPECT_EQ(response.header("Cache-Control"), "public, max-age=3600");
+    }
+    {
+        http_request request = make_request_for("/empty.txt");
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response));
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+        EXPECT_FALSE(response.status_message.empty());
+        EXPECT_TRUE(response.body.empty());
+        EXPECT_EQ(response.header("Accept-Ranges"), "bytes");
+    }
+}
+
+TEST_F(StaticFileFilterCoverageTest, ServesJpegBmpAndWebpBinaryFiles) {
+    filesystem::create_and_write(root_ / path("photo.jpg"), string("JPEG"));
+    filesystem::create_and_write(root_ / path("pixel.bmp"), string("BMP"));
+    filesystem::create_and_write(root_ / path("picture.webp"), string("WEBP"));
+    static_file_filter filter(root_.to_string());
+    const struct {
+        const char* path;
+        const char* content_type;
+        const char* body;
+    } cases[] = {{"/photo.jpg", "image/jpeg", "JPEG"},
+                 {"/pixel.bmp", "image/bmp", "BMP"},
+                 {"/picture.webp", "image/webp", "WEBP"}};
+    for (const auto& item: cases) {
+        http_request request = make_request_for(item.path);
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response)) << item.path;
+        EXPECT_EQ(response.header("Content-Type"), item.content_type) << item.path;
+        EXPECT_EQ(response.body, item.body) << item.path;
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 200u) << item.path;
+    }
+}
+
+TEST_F(StaticFileFilterCoverageTest, AcceptEncodingParameterEdges) {
+    const struct {
+        const char* accept;
+        const char* encoding;
+        const char* body;
+    } cases[] = {
+            {"gzip;foo=;", "gzip", "gzip-body"},
+            {"gzip;q=", "gzip", "gzip-body"},
+            {"gzip;q=-0.5", "", "original-code"},
+            {"gzip,,br", "br", "brotli-content-body-0123456789abcdef"},
+            {"gzip;q=0.2, *;q=0.5", "br", "brotli-content-body-0123456789abcdef"},
+            {"br;q=0.1, gzip;q=0.9, *;q=0.2", "gzip", "gzip-body"},
+    };
+    static_file_filter filter(root_.to_string());
+    for (const auto& item: cases) {
+        http_request request = make_request_for("/app.js");
+        request.set_header("Accept-Encoding", item.accept);
+        http_response response;
+        EXPECT_FALSE(filter.pre_filter(request, response)) << item.accept;
+        EXPECT_EQ(response.header("Content-Encoding"), item.encoding) << item.accept;
+        EXPECT_EQ(response.body, item.body) << item.accept;
+    }
+}
+
+TEST_F(StaticFileFilterCoverageTest, SpaFallbackMissingFileAndExactExclusion) {
+    static_file_filter filter(root_.to_string());
+    filter.set_spa_fallback("missing-index.html");
+    http_request missing = make_request_for("/dashboard");
+    http_response missing_response;
+    EXPECT_TRUE(filter.pre_filter(missing, missing_response));
+    EXPECT_TRUE(missing_response.body.empty());
+
+    filter.set_spa_fallback("index.html");
+    filter.add_spa_exclude_path("/api");
+    http_request exact = make_request_for("/api");
+    http_response exact_response;
+    EXPECT_TRUE(filter.pre_filter(exact, exact_response));
+    EXPECT_TRUE(exact_response.body.empty());
+
+    http_request prefixed = make_request_for("/api/users");
+    http_response prefixed_response;
+    EXPECT_TRUE(filter.pre_filter(prefixed, prefixed_response));
+    EXPECT_TRUE(prefixed_response.body.empty());
+}
+
+TEST(AuthFilterExtra, PathMatchExactAndPrefixBoundaries) {
+    authentication_filter filter([](const http_request&) { return false; });
+    filter.add_included_path("/admin");
+    http_request request;
+    http_response response;
+    request.path = "/admin";
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 401u);
+    request.path = "/admin/child";
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    request.path = "/public";
+    EXPECT_TRUE(filter.pre_filter(request, response));
+
+    filter.clear_included_paths();
+    filter.add_excluded_path("/health");
+    request.path = "/health";
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    request.path = "/healthz";
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    request.path = "/metrics";
+    EXPECT_FALSE(filter.pre_filter(request, response));
+}
+
+TEST(HttpFilterChainExtra, AsyncPreCompletedChainIgnoresLateCallbacks) {
+    struct next_then_throw_filter final : async_filter {
+        void pre_filter_async(http_request&, http_response&, http_context&, next_callback next) override {
+            next(false);
+            NEFORCE_THROW_EXCEPTION(value_exception("after next"));
+        }
+        void do_filter(http_request&, http_response&) override {}
+    };
+    struct capture_next_filter final : async_filter {
+        function<void(bool)>* captured = nullptr;
+        void pre_filter_async(http_request&, http_response&, http_context&, next_callback next) override {
+            *captured = next;
+            NEFORCE_THROW_EXCEPTION(value_exception("capture boom"));
+        }
+        void do_filter(http_request&, http_response&) override {}
+    };
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<next_then_throw_filter>());
+        http_request request;
+        http_response response;
+        http_context context;
+        bool called = false;
+        bool result = true;
+        chain.execute_pre_filters_async(request, response, context, [&](bool ok) {
+            called = true;
+            result = ok;
+        });
+        EXPECT_TRUE(called);
+        EXPECT_FALSE(result);
+    }
+    {
+        http_filter_chain chain;
+        auto filter = make_unique<capture_next_filter>();
+        auto* raw = filter.get();
+        function<void(bool)> captured_callback;
+        raw->captured = &captured_callback;
+        chain.add_filter(move(filter));
+        http_request request;
+        http_response response;
+        http_context context;
+        bool called = false;
+        bool result = true;
+        chain.execute_pre_filters_async(request, response, context, [&](bool ok) {
+            called = true;
+            result = ok;
+        });
+        EXPECT_TRUE(called);
+        EXPECT_FALSE(result);
+        ASSERT_TRUE(raw->captured != nullptr);
+        captured_callback(true);
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 500u);
+    }
+}
+
+TEST(HttpFilterChainExtra, AsyncPostCompletedChainIgnoresLateCallbacks) {
+    struct post_next_then_throw_filter final : async_filter {
+        void post_filter_async(http_request&, http_response&, http_context&, next_callback next) override {
+            next(true);
+            NEFORCE_THROW_EXCEPTION(value_exception("post after next"));
+        }
+        void do_filter(http_request&, http_response&) override {}
+    };
+    struct post_capture_next_filter final : async_filter {
+        function<void(bool)>* captured = nullptr;
+        void post_filter_async(http_request&, http_response&, http_context&, next_callback next) override {
+            *captured = next;
+            NEFORCE_THROW_EXCEPTION(value_exception("post capture boom"));
+        }
+        void do_filter(http_request&, http_response&) override {}
+    };
+    {
+        http_filter_chain chain;
+        chain.add_filter(make_unique<post_next_then_throw_filter>());
+        http_request request;
+        http_response response;
+        http_context context;
+        int calls = 0;
+        chain.execute_post_filters_async(request, response, context, [&] { ++calls; });
+        EXPECT_EQ(calls, 1);
+    }
+    {
+        http_filter_chain chain;
+        auto filter = make_unique<post_capture_next_filter>();
+        auto* raw = filter.get();
+        function<void(bool)> captured_callback;
+        raw->captured = &captured_callback;
+        chain.add_filter(move(filter));
+        http_request request;
+        http_response response;
+        http_context context;
+        int calls = 0;
+        chain.execute_post_filters_async(request, response, context, [&] { ++calls; });
+        EXPECT_EQ(calls, 1);
+        EXPECT_EQ(static_cast<uint16_t>(response.status), 500u);
+        ASSERT_TRUE(raw->captured != nullptr);
+        captured_callback(true);
+        EXPECT_EQ(calls, 1);
+    }
+}
+
+TEST(HttpFilterChainExtra, ReferenceFiltersAccumulateAcrossVectorGrowth) {
+    http_filter_chain chain;
+    TestTrackingFilter first;
+    TestTrackingFilter second;
+    TestTrackingFilter third;
+    chain.add_filter_ref(&first);
+    chain.add_filter_ref(&second);
+    chain.add_filter_ref(&third);
+    EXPECT_EQ(chain.size(), 3u);
+    http_request request;
+    http_response response;
+    EXPECT_TRUE(chain.execute_pre_filters(request, response));
+    EXPECT_TRUE(first.pre_called);
+    EXPECT_TRUE(second.pre_called);
+    EXPECT_TRUE(third.pre_called);
+    chain.execute_post_filters(request, response);
+    EXPECT_TRUE(first.post_called);
+    EXPECT_TRUE(second.post_called);
+    EXPECT_TRUE(third.post_called);
+    chain.clear();
+    EXPECT_TRUE(chain.empty());
+}

@@ -1,12 +1,17 @@
 #include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/exception/system_exception.hpp>
+#include <NeForce/core/system/daemon.hpp>
 #include <NeForce/core/system/signal.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <Windows.h>
 #else
+#    include <cstdlib>
+#    include <signal.h>
 #    include <unistd.h>
 #    include <fcntl.h>
+#    include <sys/wait.h>
 #endif
 using namespace neforce;
 
@@ -15,22 +20,52 @@ protected:
     void SetUp() override {
         auto& mgr = system_signal::instance();
         mgr.reset_force();
+        mgr.unsubscribe(system_signal::event::ctrl_break);
+        mgr.unsubscribe(system_signal::event::close);
+        mgr.unsubscribe(system_signal::event::logoff);
+        mgr.unsubscribe(system_signal::event::shutdown);
         mgr.unsubscribe(system_signal::event::custom_1);
         mgr.unsubscribe(system_signal::event::custom_2);
         mgr.unsubscribe(system_signal::event::timeout);
+        mgr.unsubscribe(system_signal::event::force_exit);
+        mgr.unsubscribe(system_signal::signal::terminate);
+        mgr.unsubscribe(system_signal::signal::interrupt);
+        mgr.unsubscribe(system_signal::signal::hangup);
         mgr.unsubscribe(system_signal::signal::user1);
         mgr.unsubscribe(system_signal::signal::user2);
+        mgr.unsubscribe(system_signal::signal::kill);
+        mgr.unsubscribe(system_signal::signal::stop);
+        mgr.unsubscribe(system_signal::signal::alarm);
+        mgr.unsubscribe(system_signal::signal::quit);
+        mgr.unsubscribe(system_signal::signal::window_change);
+        while (mgr.wait_for_notification(0).has_value()) {
+        }
         mgr.set_force_exit_timeout(5000);
     }
 
     void TearDown() override {
         auto& mgr = system_signal::instance();
         mgr.reset_force();
+        mgr.unsubscribe(system_signal::event::ctrl_break);
+        mgr.unsubscribe(system_signal::event::close);
+        mgr.unsubscribe(system_signal::event::logoff);
+        mgr.unsubscribe(system_signal::event::shutdown);
         mgr.unsubscribe(system_signal::event::custom_1);
         mgr.unsubscribe(system_signal::event::custom_2);
         mgr.unsubscribe(system_signal::event::timeout);
+        mgr.unsubscribe(system_signal::event::force_exit);
+        mgr.unsubscribe(system_signal::signal::terminate);
+        mgr.unsubscribe(system_signal::signal::interrupt);
+        mgr.unsubscribe(system_signal::signal::hangup);
         mgr.unsubscribe(system_signal::signal::user1);
         mgr.unsubscribe(system_signal::signal::user2);
+        mgr.unsubscribe(system_signal::signal::kill);
+        mgr.unsubscribe(system_signal::signal::stop);
+        mgr.unsubscribe(system_signal::signal::alarm);
+        mgr.unsubscribe(system_signal::signal::quit);
+        mgr.unsubscribe(system_signal::signal::window_change);
+        while (mgr.wait_for_notification(0).has_value()) {
+        }
     }
 };
 
@@ -424,3 +459,615 @@ TEST_F(SignalManagerTest, BlockAndUnblockSignalsIgnoreInvalidNumbers) {
     EXPECT_TRUE(mgr.block_signals(mixed));
     EXPECT_TRUE(mgr.unblock_signals(mixed));
 }
+
+TEST_F(SignalManagerTest, BatchSubscribeSignals_DispatchesAllAndRejectsNull) {
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    auto handler = [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    };
+    mgr.subscribe(vector<system_signal::signal>{system_signal::signal::user1, system_signal::signal::user2}, handler);
+    mgr.subscribe(system_signal::signal::user1, handler);
+    const system_signal::notification_handler empty;
+    EXPECT_THROW(mgr.subscribe(vector<system_signal::signal>{system_signal::signal::user1}, empty), system_exception);
+    EXPECT_THROW(mgr.subscribe(vector<system_signal::event>{system_signal::event::custom_1}, empty), system_exception);
+    mgr.start_monitoring();
+    mgr.enqueue_signal(system_signal::signal::user1);
+    mgr.enqueue_signal(system_signal::signal::user2);
+    for (int i = 0; i < 100 && count.load() < 2; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(count.load(), 2);
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, TimeoutEvent_HandlerInvokedWhenMonitoringIdle) {
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::event::timeout, [&count](system_signal::notification value, void*) -> bool {
+        if (value.is_event() && value.event_value() == system_signal::event::timeout) {
+            ++count;
+        }
+        return true;
+    });
+    mgr.start_monitoring();
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_GT(count.load(), 0);
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, SignalGuard_BlocksStopWhileActive) {
+    auto& mgr = system_signal::instance();
+    {
+        signal_guard guard;
+        EXPECT_TRUE(mgr.is_running());
+        mgr.stop_monitoring();
+        EXPECT_TRUE(mgr.is_running());
+    }
+    EXPECT_FALSE(mgr.is_running());
+}
+
+TEST_F(SignalManagerTest, SelectTimeout_KeepsSignalThreadAlive) {
+    auto& mgr = system_signal::instance();
+    mgr.start_monitoring();
+    this_thread::sleep_for(milliseconds(200));
+    ASSERT_TRUE(mgr.is_running());
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::event::custom_1, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.enqueue_event(system_signal::event::custom_1);
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(count.load(), 1);
+    EXPECT_TRUE(mgr.is_running());
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, WaitForNotificationZero_ReturnsWhileRunning) {
+    auto& mgr = system_signal::instance();
+    mgr.start_monitoring();
+    atomic<bool> returned{false};
+    thread waiter([&mgr, &returned] {
+        const auto value = mgr.wait_for_notification(0);
+        returned.store(!value.has_value());
+    });
+    for (int i = 0; i < 50 && !returned.load(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    const bool finished = returned.load();
+    mgr.stop_monitoring();
+    waiter.join();
+    EXPECT_TRUE(finished);
+}
+
+TEST_F(SignalManagerTest, WaitForNotification_InfiniteTimeoutWithStoppedManager) {
+    auto& mgr = system_signal::instance();
+    mgr.stop_monitoring();
+    EXPECT_FALSE(mgr.wait_for_notification(-1).has_value());
+    mgr.enqueue_event(system_signal::event::custom_1);
+    const auto value = mgr.wait_for_notification(-1);
+    ASSERT_TRUE(value.has_value());
+    EXPECT_TRUE(value->is_event());
+    EXPECT_EQ(value->event_value(), system_signal::event::custom_1);
+}
+
+TEST_F(SignalManagerTest, InvalidSignalNotification_IsNotNative) {
+    const auto value = system_signal::notification::from_signal(static_cast<system_signal::signal>(9999));
+    EXPECT_FALSE(system_signal::is_native_notification(value));
+    EXPECT_EQ(system_signal::notification_to_native(value), 0);
+}
+
+TEST_F(SignalManagerTest, UnhandledNotifications_OnlyTerminationStopsMonitoring) {
+    auto& mgr = system_signal::instance();
+    mgr.start_monitoring();
+    mgr.enqueue_event(system_signal::event::timeout);
+    mgr.enqueue_event(system_signal::event::custom_1);
+    mgr.enqueue_event(system_signal::event::custom_2);
+    mgr.enqueue_signal(system_signal::signal::alarm);
+    mgr.enqueue_signal(system_signal::signal::user1);
+    mgr.enqueue_signal(system_signal::signal::user2);
+    mgr.enqueue_signal(system_signal::signal::pipe_broken);
+    mgr.enqueue_signal(system_signal::signal::quit);
+    this_thread::sleep_for(milliseconds(200));
+    EXPECT_TRUE(mgr.is_running());
+    mgr.enqueue_event(system_signal::event::close);
+    for (int i = 0; i < 100 && mgr.is_running(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_FALSE(mgr.is_running());
+}
+
+TEST_F(SignalManagerTest, TerminateSignal_StopsAndRestartReusesThreads) {
+    auto& mgr = system_signal::instance();
+    mgr.start_monitoring();
+    mgr.enqueue_signal(system_signal::signal::terminate);
+    for (int i = 0; i < 100 && mgr.is_running(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    ASSERT_FALSE(mgr.is_running());
+    mgr.start_monitoring();
+    EXPECT_TRUE(mgr.is_running());
+    mgr.enqueue_signal(system_signal::signal::terminate);
+    for (int i = 0; i < 100 && mgr.is_running(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_FALSE(mgr.is_running());
+    mgr.stop_monitoring();
+    EXPECT_FALSE(mgr.is_running());
+}
+
+TEST_F(SignalManagerTest, ResetForce_ClearsKnownEventsButKeepsOthers) {
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    auto handler = [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    };
+    mgr.subscribe(system_signal::event::close, handler);
+    mgr.subscribe(system_signal::event::shutdown, handler);
+    mgr.subscribe(system_signal::event::custom_1, handler);
+    mgr.subscribe(system_signal::event::custom_2, handler);
+    mgr.subscribe(system_signal::event::force_exit, handler);
+    mgr.reset_force();
+    mgr.start_monitoring();
+    mgr.enqueue_event(system_signal::event::custom_1);
+    mgr.enqueue_event(system_signal::event::custom_2);
+    mgr.enqueue_event(system_signal::event::close);
+    mgr.enqueue_event(system_signal::event::shutdown);
+    for (int i = 0; i < 100 && count.load() < 2; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    this_thread::sleep_for(milliseconds(100));
+    EXPECT_EQ(count.load(), 2);
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, TimeoutMonitor_PurgesStalePendingNotifications) {
+    auto& mgr = system_signal::instance();
+    mgr.set_force_exit_timeout(1);
+    atomic<bool> blocked{false};
+    atomic<int> stale_calls{0};
+    mgr.subscribe(system_signal::event::custom_1, [&blocked](system_signal::notification, void*) -> bool {
+        blocked.store(true);
+        this_thread::sleep_for(milliseconds(450));
+        return true;
+    });
+    mgr.subscribe(system_signal::event::custom_2, [&stale_calls](system_signal::notification, void*) -> bool {
+        ++stale_calls;
+        return true;
+    });
+    mgr.start_monitoring();
+    mgr.enqueue_event(system_signal::event::custom_1);
+    for (int i = 0; i < 100 && !blocked.load(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    ASSERT_TRUE(blocked.load());
+    for (int i = 0; i < 5; ++i) {
+        mgr.enqueue_event(system_signal::event::custom_2);
+    }
+    this_thread::sleep_for(milliseconds(300));
+    this_thread::sleep_for(milliseconds(300));
+    EXPECT_EQ(stale_calls.load(), 0);
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, SubscribeNonInstallableSignals_DoesNotInstallHandlers) {
+    auto& mgr = system_signal::instance();
+    auto handler = [](system_signal::notification, void*) -> bool { return true; };
+    mgr.subscribe(system_signal::signal::kill, handler);
+    mgr.subscribe(system_signal::signal::stop, handler);
+    mgr.subscribe(static_cast<system_signal::signal>(9999), handler);
+    mgr.unsubscribe(system_signal::signal::kill);
+    mgr.unsubscribe(system_signal::signal::stop);
+    mgr.unsubscribe(static_cast<system_signal::signal>(9999));
+    EXPECT_FALSE(system_signal::instance().is_running());
+}
+
+TEST_F(SignalManagerTest, ForceExitEvent_HandlerReturningTrueStopsDispatchThread) {
+    auto& mgr = system_signal::instance();
+    atomic<bool> forced{false};
+    atomic<int> custom_calls{0};
+    mgr.subscribe(system_signal::event::force_exit, [&forced](system_signal::notification value, void*) -> bool {
+        forced.store(value.is_event() && value.event_value() == system_signal::event::force_exit);
+        return true;
+    });
+    mgr.subscribe(system_signal::event::custom_1, [&custom_calls](system_signal::notification, void*) -> bool {
+        ++custom_calls;
+        return true;
+    });
+    mgr.start_monitoring();
+    mgr.enqueue_event(system_signal::event::force_exit);
+    for (int i = 0; i < 100 && !forced.load(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_TRUE(forced.load());
+    mgr.enqueue_event(system_signal::event::custom_1);
+    this_thread::sleep_for(milliseconds(150));
+    EXPECT_EQ(custom_calls.load(), 0);
+    EXPECT_TRUE(mgr.is_running());
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, SignalHandlerReturningFalse_DoesNotTerminate) {
+    auto& mgr = system_signal::instance();
+    atomic<int> calls{0};
+    mgr.subscribe(system_signal::signal::user2, [&calls](system_signal::notification, void*) -> bool {
+        ++calls;
+        return false;
+    });
+    mgr.start_monitoring();
+    mgr.enqueue_signal(system_signal::signal::user2);
+    for (int i = 0; i < 100 && calls.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(calls.load(), 1);
+    EXPECT_TRUE(mgr.is_running());
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, UnknownEventNotification_IgnoredWithoutStopping) {
+    auto& mgr = system_signal::instance();
+    mgr.start_monitoring();
+    mgr.enqueue_event(static_cast<system_signal::event>(12345));
+    this_thread::sleep_for(milliseconds(150));
+    EXPECT_TRUE(mgr.is_running());
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, TimeoutMonitor_KeepsFreshPendingNotifications) {
+    auto& mgr = system_signal::instance();
+    mgr.set_force_exit_timeout(60000);
+    atomic<bool> blocked{false};
+    atomic<int> fresh_calls{0};
+    mgr.subscribe(system_signal::event::custom_1, [&blocked](system_signal::notification, void*) -> bool {
+        blocked.store(true);
+        this_thread::sleep_for(milliseconds(350));
+        return true;
+    });
+    mgr.subscribe(system_signal::event::custom_2, [&fresh_calls](system_signal::notification, void*) -> bool {
+        ++fresh_calls;
+        return true;
+    });
+    mgr.start_monitoring();
+    mgr.enqueue_event(system_signal::event::custom_1);
+    for (int i = 0; i < 100 && !blocked.load(); ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    ASSERT_TRUE(blocked.load());
+    for (int i = 0; i < 5; ++i) {
+        mgr.enqueue_event(system_signal::event::custom_2);
+    }
+    for (int i = 0; i < 200 && fresh_calls.load() < 5; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(fresh_calls.load(), 5);
+    mgr.stop_monitoring();
+}
+
+TEST_F(SignalManagerTest, WaitForNotification_BlocksUntilMonitoringStops) {
+    auto& mgr = system_signal::instance();
+    mgr.start_monitoring();
+    thread stopper([&mgr] {
+        this_thread::sleep_for(milliseconds(200));
+        mgr.stop_monitoring();
+    });
+    const auto value = mgr.wait_for_notification(-1);
+    stopper.join();
+    EXPECT_FALSE(value.has_value());
+    EXPECT_FALSE(mgr.is_running());
+}
+
+TEST_F(SignalManagerTest, SignalGuard_ResetForceStopsMonitoring) {
+    auto& mgr = system_signal::instance();
+    {
+        signal_guard guard;
+        EXPECT_TRUE(mgr.is_running());
+        mgr.reset_force();
+        EXPECT_FALSE(mgr.is_running());
+    }
+    EXPECT_FALSE(mgr.is_running());
+}
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+TEST_F(SignalManagerTest, SendNative_PosixBoundaries) {
+    const int self = static_cast<int>(::getpid());
+    EXPECT_FALSE(system_signal::send_native(self, 0));
+    EXPECT_FALSE(system_signal::send_native(self, 9999));
+    struct ::sigaction previous{};
+    struct ::sigaction ignore{};
+    ignore.sa_handler = SIG_IGN;
+    sigemptyset(&ignore.sa_mask);
+    ignore.sa_flags = 0;
+    ASSERT_EQ(::sigaction(SIGUSR1, &ignore, &previous), 0);
+    EXPECT_TRUE(system_signal::send_native(self, SIGUSR1));
+    EXPECT_TRUE(system_signal::send_to_process(self, system_signal::signal::user1));
+    ::sigaction(SIGUSR1, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, IgnoredPreviousSignal_DoesNotDispatchOrChain) {
+    struct ::sigaction previous{};
+    struct ::sigaction ignore{};
+    ignore.sa_handler = SIG_IGN;
+    sigemptyset(&ignore.sa_mask);
+    ignore.sa_flags = 0;
+    ASSERT_EQ(::sigaction(SIGUSR2, &ignore, &previous), 0);
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::signal::user2, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.start_monitoring();
+    ASSERT_EQ(::raise(SIGUSR2), 0);
+    this_thread::sleep_for(milliseconds(150));
+    EXPECT_EQ(count.load(), 0);
+    mgr.unsubscribe(system_signal::signal::user2);
+    mgr.stop_monitoring();
+    ::sigaction(SIGUSR2, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, ChainExistingHandlersDisabled_DispatchesWithoutPrevious) {
+    static volatile sig_atomic_t previous_called = 0;
+    previous_called = 0;
+    struct ::sigaction previous{};
+    struct ::sigaction action{};
+    action.sa_handler = [](int) { previous_called = 1; };
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+    ASSERT_EQ(::sigaction(SIGUSR1, &action, &previous), 0);
+    const bool original_chain = system_signal::chain_existing_handlers();
+    system_signal::set_chain_existing_handlers(false);
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::signal::user1, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.start_monitoring();
+    ASSERT_EQ(::raise(SIGUSR1), 0);
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(previous_called, 0);
+    EXPECT_EQ(count.load(), 1);
+    mgr.unsubscribe(system_signal::signal::user1);
+    mgr.stop_monitoring();
+    system_signal::set_chain_existing_handlers(original_chain);
+    ::sigaction(SIGUSR1, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, ChainExistingHandlers_SigInfoHandlerInvoked) {
+    static volatile sig_atomic_t siginfo_called = 0;
+    siginfo_called = 0;
+    struct ::sigaction previous{};
+    struct ::sigaction action{};
+    action.sa_sigaction = [](int, ::siginfo_t*, void*) { siginfo_called = 1; };
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_SIGINFO | SA_RESTART;
+    ASSERT_EQ(::sigaction(SIGUSR2, &action, &previous), 0);
+    const bool original_chain = system_signal::chain_existing_handlers();
+    system_signal::set_chain_existing_handlers(true);
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::signal::user2, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.start_monitoring();
+    ASSERT_EQ(::raise(SIGUSR2), 0);
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(siginfo_called, 1);
+    EXPECT_EQ(count.load(), 1);
+    mgr.unsubscribe(system_signal::signal::user2);
+    mgr.stop_monitoring();
+    system_signal::set_chain_existing_handlers(original_chain);
+    ::sigaction(SIGUSR2, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, SendNative_ClosesLowestDescriptor) {
+    const int saved = ::fcntl(0, F_DUPFD, 10);
+    ::close(0);
+    struct ::sigaction previous{};
+    struct ::sigaction ignore{};
+    ignore.sa_handler = SIG_IGN;
+    sigemptyset(&ignore.sa_mask);
+    ignore.sa_flags = 0;
+    const int install_result = ::sigaction(SIGUSR1, &ignore, &previous);
+    const int self = static_cast<int>(::getpid());
+    const bool sent = install_result == 0 && system_signal::send_native(self, SIGUSR1);
+    const bool descriptor_closed = ::fcntl(0, F_GETFD) == -1;
+    ::close(0);
+    if (saved >= 0) {
+        ::dup2(saved, 0);
+        ::close(saved);
+    }
+    if (install_result == 0) {
+        ::sigaction(SIGUSR1, &previous, nullptr);
+    }
+    EXPECT_EQ(install_result, 0);
+    EXPECT_TRUE(sent);
+    EXPECT_TRUE(descriptor_closed);
+}
+
+TEST_F(SignalManagerTest, DefaultPreviousSignal_DispatchesWithoutChain) {
+    struct ::sigaction previous{};
+    struct ::sigaction action{};
+    action.sa_handler = SIG_DFL;
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = 0;
+    ASSERT_EQ(::sigaction(SIGUSR2, &action, &previous), 0);
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::signal::user2, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.start_monitoring();
+    ASSERT_EQ(::raise(SIGUSR2), 0);
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(count.load(), 1);
+    mgr.unsubscribe(system_signal::signal::user2);
+    mgr.stop_monitoring();
+    ::sigaction(SIGUSR2, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, SigInfoDefaultPrevious_DoesNotChainButDispatches) {
+    struct ::sigaction previous{};
+    struct ::sigaction action{};
+    action.sa_handler = SIG_DFL;
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_SIGINFO;
+    if (::sigaction(SIGUSR2, &action, &previous) != 0) {
+        GTEST_SKIP() << "SA_SIGINFO default action not supported";
+    }
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::signal::user2, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.start_monitoring();
+    ASSERT_EQ(::raise(SIGUSR2), 0);
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(count.load(), 1);
+    mgr.unsubscribe(system_signal::signal::user2);
+    mgr.stop_monitoring();
+    ::sigaction(SIGUSR2, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, ProcessExitWithSubscription_RestoresHandlersCleanly) {
+    const ::pid_t child = ::fork();
+    ASSERT_GE(child, 0);
+    if (child == 0) {
+        auto& mgr = system_signal::instance();
+        mgr.subscribe(system_signal::signal::user2, [](system_signal::notification, void*) -> bool { return true; });
+        ::exit(0);
+    }
+    int status = 0;
+    ASSERT_EQ(::waitpid(child, &status, 0), child);
+    EXPECT_TRUE(WIFEXITED(status));
+    if (WIFEXITED(status)) {
+        EXPECT_EQ(WEXITSTATUS(status), 0);
+    }
+}
+
+TEST_F(SignalManagerTest, ResubscribeAfterUnsubscribe_ChainsPreviousAgain) {
+    static volatile sig_atomic_t previous_called = 0;
+    previous_called = 0;
+    struct ::sigaction previous{};
+    struct ::sigaction action{};
+    action.sa_handler = [](int) { previous_called = previous_called + 1; };
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+    ASSERT_EQ(::sigaction(SIGUSR1, &action, &previous), 0);
+    auto& mgr = system_signal::instance();
+    atomic<int> count{0};
+    mgr.subscribe(system_signal::signal::user1, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    mgr.start_monitoring();
+    ASSERT_EQ(::raise(SIGUSR1), 0);
+    for (int i = 0; i < 100 && count.load() == 0; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    ASSERT_EQ(count.load(), 1);
+    ASSERT_EQ(previous_called, 1);
+    mgr.unsubscribe(system_signal::signal::user1);
+    ASSERT_EQ(::raise(SIGUSR1), 0);
+    EXPECT_EQ(previous_called, 2);
+    EXPECT_EQ(count.load(), 1);
+    mgr.subscribe(system_signal::signal::user1, [&count](system_signal::notification, void*) -> bool {
+        ++count;
+        return true;
+    });
+    ASSERT_EQ(::raise(SIGUSR1), 0);
+    for (int i = 0; i < 100 && count.load() < 2; ++i) {
+        this_thread::sleep_for(milliseconds(10));
+    }
+    EXPECT_EQ(count.load(), 2);
+    EXPECT_EQ(previous_called, 3);
+    mgr.unsubscribe(system_signal::signal::user1);
+    mgr.stop_monitoring();
+    ::sigaction(SIGUSR1, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, NestedOwnedSubscriptions_RestoreOuterHandler) {
+    struct ::sigaction previous{};
+    struct ::sigaction raw{};
+    raw.sa_handler = [](int) {};
+    sigemptyset(&raw.sa_mask);
+    raw.sa_flags = SA_RESTART;
+    ASSERT_EQ(::sigaction(SIGTERM, &raw, &previous), 0);
+    auto& mgr = system_signal::instance();
+    atomic<int> external_calls{0};
+    mgr.subscribe(system_signal::signal::terminate, [&external_calls](system_signal::notification, void*) -> bool {
+        external_calls.fetch_add(1);
+        return true;
+    });
+    neforce::daemon outer;
+    int outer_result = -1;
+    thread outer_thread([&] { outer_result = outer.run(); });
+    bool running = false;
+    for (int i = 0; i < 300 && !running; ++i) {
+        running = outer.state() == neforce::daemon::state::running;
+        if (!running) {
+            this_thread::sleep_for(milliseconds(10));
+        }
+    }
+    if (running) {
+        neforce::daemon inner;
+        inner.on_start([&inner] { inner.request_shutdown(); });
+        EXPECT_EQ(inner.run(), 0);
+    }
+    outer.request_shutdown();
+    outer_thread.join();
+    EXPECT_TRUE(running);
+    EXPECT_EQ(outer_result, 0);
+    struct ::sigaction current{};
+    ASSERT_EQ(::sigaction(SIGTERM, nullptr, &current), 0);
+    const bool active =
+            current.sa_handler != SIG_DFL && current.sa_handler != SIG_IGN && (current.sa_flags & SA_SIGINFO) != 0;
+    EXPECT_TRUE(active);
+    if (active) {
+        mgr.start_monitoring();
+        EXPECT_EQ(::raise(SIGTERM), 0);
+        for (int i = 0; i < 100 && external_calls.load() == 0; ++i) {
+            this_thread::sleep_for(milliseconds(10));
+        }
+        mgr.stop_monitoring();
+        EXPECT_EQ(external_calls.load(), 1);
+    }
+    mgr.unsubscribe(system_signal::signal::terminate);
+    ::sigaction(SIGTERM, &previous, nullptr);
+}
+
+TEST_F(SignalManagerTest, UnsubscribeLastSignal_RestoresPreviousHandler) {
+    static volatile sig_atomic_t previous_called = 0;
+    previous_called = 0;
+    struct ::sigaction previous{};
+    struct ::sigaction action{};
+    action.sa_handler = [](int) { previous_called = 1; };
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+    ASSERT_EQ(::sigaction(SIGUSR1, &action, &previous), 0);
+    auto& mgr = system_signal::instance();
+    mgr.subscribe(system_signal::signal::user1, [](system_signal::notification, void*) -> bool { return true; });
+    mgr.unsubscribe(system_signal::signal::user1);
+    ASSERT_EQ(::raise(SIGUSR1), 0);
+    EXPECT_EQ(previous_called, 1);
+    ::sigaction(SIGUSR1, &previous, nullptr);
+}
+#endif

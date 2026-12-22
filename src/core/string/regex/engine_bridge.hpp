@@ -1,5 +1,6 @@
 #ifndef NEFORCE_CORE_STRING_REGEX_ENGINE_BRIDGE_SRC__
 #define NEFORCE_CORE_STRING_REGEX_ENGINE_BRIDGE_SRC__
+#include <NeForce/core/atomic/atomic.hpp>
 #include "engine_compiler.hpp"
 #include "engine_parser.hpp"
 #include "engine_vm.hpp"
@@ -28,6 +29,12 @@ int regex_exec(const regex_program* program, const char* subject, size_t length,
 
 const size_t* regex_ovector(const regex_match* data) noexcept;
 
+struct fixed_match_element {
+    bool is_class = false;
+    uint8_t literal = 0;
+    uint16_t class_index = 0;
+};
+
 struct regex_program {
     int references = 1;
     vector<instruction> code;
@@ -47,7 +54,145 @@ struct regex_program {
     uint8_t required_masks[2][32] = {};
     uint8_t required_lut[256] = {};
     uint8_t required_full = 0;
+    bool literal_valid = false;
+    vector<char> literal_bytes;
+    string pattern;
+    bool simple_run_valid = false;
+    int simple_run_class = -1;
+    int simple_run_minimum = 1;
+    bool fixed_match_valid = false;
+    uint8_t fixed_width = 0;
+    fixed_match_element fixed_match[32] = {};
+    vector<node> nodes;
+    int32_t root = -1;
+    bump_arena arena;
+    atomic<int> analysis_state{0};
 };
+
+inline bool node_contains_repeat(const vector<node>& nodes, const int32_t index) {
+    const node& entry = nodes[static_cast<size_t>(index)];
+
+    if (entry.type == node::kind::repeat) {
+        return true;
+    }
+
+    for (const int32_t child: entry.children) {
+        if (node_contains_repeat(nodes, child)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+inline bool node_has_nested_repeat(const vector<node>& nodes, const int32_t index) {
+    const node& entry = nodes[static_cast<size_t>(index)];
+
+    if (entry.type == node::kind::repeat) {
+        for (const int32_t child: entry.children) {
+            if (node_contains_repeat(nodes, child)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    for (const int32_t child: entry.children) {
+        if (node_has_nested_repeat(nodes, child)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+inline void apply_compiler_result(compiler& builder, regex_program* const program) {
+    program->code = move(builder.code);
+    program->loop_count = builder.loop_count;
+    program->has_nested_quantifier = builder.nested_quantifier_;
+    program->may_backtrack_exponentially = builder.exponential_risk_;
+    program->required_count = builder.required_count_;
+    program->required_full = 0;
+    program->start_run_class = builder.start_run_class_;
+    program->start_run_literal = builder.start_run_literal_;
+    memory_copy(program->required_masks, builder.required_masks_, sizeof(program->required_masks));
+
+    for (size_t bucket = 0; bucket < sizeof(program->required_lut); ++bucket) {
+        program->required_lut[bucket] = 0;
+    }
+
+    if (program->required_count > 0) {
+        program->required_full = static_cast<uint8_t>((1U << program->required_count) - 1U);
+
+        for (int mask = 0; mask < program->required_count; ++mask) {
+            const auto bit = static_cast<uint8_t>(1U << mask);
+
+            for (size_t bucket = 0; bucket < sizeof(program->required_masks[0]); ++bucket) {
+                auto remaining = static_cast<uintptr_t>(program->required_masks[mask][bucket]);
+
+                while (remaining != 0) {
+                    const auto offset = static_cast<size_t>(countr_zero(remaining));
+                    program->required_lut[bucket * 8 + offset] |= bit;
+                    remaining &= remaining - 1U;
+                }
+            }
+        }
+    }
+
+    program->anchored_start = builder.start_anchored_;
+    program->has_start_bitmap = builder.start_valid_ && !builder.start_anchored_;
+
+    if (program->has_start_bitmap) {
+        memory_copy(program->start_bitmap, builder.start_bits_.bits, sizeof(program->start_bitmap));
+    }
+}
+
+inline void compile_program_full(regex_program* const program) {
+    for (char_class& cls: program->classes) {
+        if (!cls.ascii_ready) {
+            cls.build_ascii();
+        }
+    }
+
+    compiler builder(program->nodes, program->classes, program->capture_count);
+    builder.configure(program->options);
+    builder.compile(program->root);
+    apply_compiler_result(builder, program);
+}
+
+inline void regex_ensure_analysis(regex_program* const program) {
+    if (program == nullptr || program->analysis_state.load(memory_order_acquire) == 2) {
+        return;
+    }
+
+    for (;;) {
+        const int state = program->analysis_state.load(memory_order_acquire);
+
+        if (state == 2) {
+            return;
+        }
+
+        if (state == 1) {
+            continue;
+        }
+
+        int expected = 0;
+
+        if (!program->analysis_state.compare_exchange_strong(expected, 1)) {
+            continue;
+        }
+
+        try {
+            compile_program_full(program);
+            program->analysis_state.store(2, memory_order_release);
+        } catch (...) {
+            program->analysis_state.store(0, memory_order_release);
+            throw;
+        }
+
+        return;
+    }
+}
 
 // The precheck is a single lookup per byte through a byte-to-class map, so it stays cheaper than the scan it
 // avoids even for short subjects, and it keeps pathological patterns from spending their whole step budget.
@@ -84,6 +229,120 @@ struct regex_match {
     vector<size_t> ovector;
 };
 
+inline bool collect_literal_bytes(const vector<node>& nodes, const int32_t index, vector<char>& out) {
+    const node& entry = nodes[static_cast<size_t>(index)];
+
+    if (entry.type == node::kind::literal) {
+        if (entry.caseless || entry.code_point > 0xFFU) {
+            return false;
+        }
+
+        out.push_back(static_cast<char>(entry.code_point));
+        return true;
+    }
+
+    if (entry.type == node::kind::concat) {
+        for (const int32_t child: entry.children) {
+            if (!collect_literal_bytes(nodes, child, out)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    return false;
+}
+
+inline bool append_fixed_element(const vector<node>& nodes, const vector<char_class>& classes, const int32_t index,
+                                 fixed_match_element* const out, uint8_t& width) {
+    const node& entry = nodes[static_cast<size_t>(index)];
+
+    switch (entry.type) {
+        case node::kind::literal:
+            if (entry.caseless || entry.code_point > 0xFFU || width >= 32U) {
+                return false;
+            }
+
+            out[width].is_class = false;
+            out[width].literal = static_cast<uint8_t>(entry.code_point);
+            ++width;
+            return true;
+        case node::kind::char_class:
+            if (entry.class_index < 0 || entry.class_index > 0xFFFF || width >= 32U) {
+                return false;
+            }
+
+            out[width].is_class = true;
+            out[width].class_index = static_cast<uint16_t>(entry.class_index);
+            ++width;
+            return true;
+        case node::kind::repeat:
+            if (entry.minimum <= 0 || entry.minimum != entry.maximum || entry.children.empty()) {
+                return false;
+            }
+
+            for (int32_t count = 0; count < entry.minimum; ++count) {
+                if (!append_fixed_element(nodes, classes, entry.children[0], out, width)) {
+                    return false;
+                }
+            }
+            return true;
+        case node::kind::concat:
+            for (const int32_t child: entry.children) {
+                if (!append_fixed_element(nodes, classes, child, out, width)) {
+                    return false;
+                }
+            }
+            return true;
+        case node::kind::capture:
+        case node::kind::group:
+        case node::kind::atomic:
+            return !entry.children.empty() && append_fixed_element(nodes, classes, entry.children[0], out, width);
+        default:
+            return false;
+    }
+}
+
+inline void detect_fast_paths(const vector<node>& nodes, const vector<char_class>& classes, const int32_t root,
+                              const uint32_t options, regex_program* const program) {
+    if ((options & (opt_caseless | opt_utf | opt_ucp | opt_firstline)) == 0U) {
+        vector<char> literal;
+
+        if (collect_literal_bytes(nodes, root, literal) && !literal.empty()) {
+            program->literal_valid = true;
+            program->literal_bytes = move(literal);
+        }
+    }
+
+    if ((options & (opt_utf | opt_firstline)) == 0U) {
+        const node& top = nodes[static_cast<size_t>(root)];
+
+        if (top.type == node::kind::repeat && top.minimum >= 1 && top.maximum < 0 &&
+            top.mode != node::repeat_mode::lazy && !top.children.empty()) {
+            const node& child = nodes[static_cast<size_t>(top.children[0])];
+
+            if (child.type == node::kind::char_class && child.class_index >= 0) {
+                program->simple_run_valid = true;
+                program->simple_run_class = child.class_index;
+                program->simple_run_minimum = top.minimum;
+            }
+        }
+
+        uint8_t width = 0;
+        fixed_match_element elements[32];
+
+        if (append_fixed_element(nodes, classes, root, elements, width) && width > 0U) {
+            program->fixed_match_valid = true;
+            program->fixed_width = width;
+
+            for (uint8_t index = 0; index < width; ++index) {
+                program->fixed_match[index] = elements[index];
+            }
+        }
+    }
+}
+
 inline regex_program* regex_compile(const char* pattern, const size_t length, const uint32_t options, int* error_code,
                                     size_t* error_offset, char* message, const size_t message_size) {
     if (error_code != nullptr) {
@@ -100,51 +359,39 @@ inline regex_program* regex_compile(const char* pattern, const size_t length, co
 
         parser parsed(pattern, length, options);
         const int32_t root = parsed.parse();
+        const bool nested = node_has_nested_repeat(parsed.nodes, root);
 
-        for (char_class& cls: parsed.classes) {
-            cls.build_ascii();
+        if (nested) {
+            for (char_class& cls: parsed.classes) {
+                cls.build_ascii();
+            }
         }
-
         compiler builder(parsed.nodes, parsed.classes, parsed.capture_count);
         builder.configure(options);
-        builder.compile(root);
+
+        if (nested) {
+            builder.compile(root);
+        } else {
+            builder.compile_minimal(root);
+        }
 
         auto* program = new regex_program;
-        program->code = move(builder.code);
+        program->pattern.assign(pattern, length);
         program->classes = move(parsed.classes);
         program->capture_count = parsed.capture_count;
         program->names = move(parsed.names);
-        program->loop_count = builder.loop_count;
+        program->nodes = move(parsed.nodes);
+        program->root = root;
+        program->arena = parsed.take_arena();
         program->options = options;
-        program->has_nested_quantifier = builder.nested_quantifier_;
-        program->may_backtrack_exponentially = builder.exponential_risk_;
-        program->required_count = builder.required_count_;
-        program->start_run_class = builder.start_run_class_;
-        program->start_run_literal = builder.start_run_literal_;
-        memory_copy(program->required_masks, builder.required_masks_, sizeof(program->required_masks));
+        apply_compiler_result(builder, program);
+        program->analysis_state.store(nested ? 2 : 0, memory_order_release);
+        detect_fast_paths(program->nodes, program->classes, root, options, program);
 
-        if (program->required_count > 0) {
-            program->required_full = static_cast<uint8_t>((1U << program->required_count) - 1U);
-
-            for (int mask = 0; mask < program->required_count; ++mask) {
-                const auto bit = static_cast<uint8_t>(1U << mask);
-
-                for (size_t bucket = 0; bucket < sizeof(program->required_masks[0]); ++bucket) {
-                    auto remaining = static_cast<uintptr_t>(program->required_masks[mask][bucket]);
-
-                    while (remaining != 0) {
-                        const auto offset = static_cast<size_t>(countr_zero(remaining));
-                        program->required_lut[bucket * 8 + offset] |= bit;
-                        remaining &= remaining - 1U;
-                    }
-                }
+        if (program->simple_run_valid || program->fixed_match_valid) {
+            for (char_class& cls: program->classes) {
+                cls.build_ascii();
             }
-        }
-        program->anchored_start = builder.start_anchored_;
-        program->has_start_bitmap = builder.start_valid_ && !builder.start_anchored_;
-
-        if (program->has_start_bitmap) {
-            memory_copy(program->start_bitmap, builder.start_bits_.bits, sizeof(program->start_bitmap));
         }
         return program;
     } catch (const compile_failure& failure) {
@@ -173,7 +420,6 @@ inline regex_program* regex_compile(const char* pattern, const size_t length, co
 }
 
 struct program_cache_slot {
-    string pattern;
     uint32_t options = 0;
     regex_program* program = nullptr;
     unsigned long long stamp = 0;
@@ -207,8 +453,8 @@ inline regex_program* regex_compile_cached(const char* pattern, const size_t len
     ++cache.clock;
 
     for (program_cache_slot& slot: cache.slots) {
-        if (slot.program != nullptr && slot.options == options && slot.pattern.length() == length &&
-            memory_compare(slot.pattern.data(), pattern, length) == 0) {
+        if (slot.program != nullptr && slot.options == options && slot.program->pattern.length() == length &&
+            memory_compare(slot.program->pattern.data(), pattern, length) == 0) {
             slot.stamp = cache.clock;
             ++slot.program->references;
             return slot.program;
@@ -238,7 +484,6 @@ inline regex_program* regex_compile_cached(const char* pattern, const size_t len
         regex_free(victim->program);
     }
 
-    victim->pattern.assign(pattern, length);
     victim->options = options;
     victim->program = program;
     victim->stamp = cache.clock;

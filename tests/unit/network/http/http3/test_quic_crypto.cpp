@@ -1,9 +1,12 @@
+#include "../../../../../src/network/http/http3/quic_crypto.hpp"
+#include <NeForce/core/crypto/key.hpp>
+#include <NeForce/core/crypto/signature.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/kdf/hkdf.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
-#include "../../../../helper/http_helpers.hpp"
-#include "../../../../../src/network/http/http3/quic_crypto.hpp"
+#include <helper/http_helpers.hpp>
+#include <helper/utils.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -175,4 +178,100 @@ TEST(QuicCryptoTest, VerifyChainRequiresTrustedRootAndMatchingHostname) {
         EXPECT_TRUE(quic_tls13_verify_peer(chain, store, string_view("localhost"), scheme, content, signature));
         EXPECT_FALSE(quic_tls13_verify_peer(chain, store, string_view("example.com"), scheme, content, signature));
     }
+}
+
+TEST(QuicCryptoTest, RejectsInvalidX25519InputsAndLowOrderPeerKeys) {
+    byte_vector secret;
+    EXPECT_FALSE(quic_x25519_shared_secret(byte_vector(31, 0x11), byte_vector(32, 0x22), secret));
+    EXPECT_FALSE(quic_x25519_shared_secret(byte_vector(32, 0x11), byte_vector(33, 0x22), secret));
+
+    byte_vector private_key;
+    byte_vector public_key;
+    ASSERT_TRUE(quic_x25519_keypair(private_key, public_key));
+    EXPECT_FALSE(quic_x25519_shared_secret(private_key, byte_vector(32, 0x00), secret));
+}
+
+TEST(QuicCryptoTest, RejectsMalformedKeysAndCertificates) {
+    byte_vector signature;
+    uint16_t scheme = 0;
+    EXPECT_FALSE(quic_tls13_sign("not a private key", byte_vector{1, 2, 3}, signature, scheme));
+    EXPECT_TRUE(signature.empty());
+    EXPECT_FALSE(quic_tls13_verify(byte_vector{0x30, 0x00}, 0x0804, byte_vector{1}, byte_vector{2}));
+
+    byte_vector der(1, 0xAA);
+    EXPECT_FALSE(quic_certificate_to_der("not a certificate", der));
+    EXPECT_TRUE(der.empty());
+    vector<byte_vector> chain;
+    EXPECT_FALSE(quic_certificate_chain_to_der("not a certificate", chain));
+    EXPECT_TRUE(chain.empty());
+    x509_store store;
+    EXPECT_FALSE(quic_tls13_verify_chain({}, store, string_view()));
+    EXPECT_FALSE(quic_certificate_to_der("", der));
+    EXPECT_TRUE(der.empty());
+}
+
+TEST(QuicCryptoTest, SignsWithEd25519AndEcdsaCurveKeys) {
+    const byte_vector content = {'t', 'e', 's', 't'};
+    {
+        const byte_vector key_bytes = read_file("tests/resource/vectors/key/ed25519_0_pkcs8.pem");
+        const byte_vector spki_bytes = read_file("tests/resource/vectors/key/ed25519_0_spki.der");
+        ASSERT_FALSE(key_bytes.empty());
+        ASSERT_FALSE(spki_bytes.empty());
+        const string_view key_text(reinterpret_cast<const char*>(key_bytes.data()), key_bytes.size());
+        byte_vector signature;
+        uint16_t scheme = 0;
+        ASSERT_TRUE(quic_tls13_sign(key_text, content, signature, scheme));
+        EXPECT_EQ(scheme, static_cast<uint16_t>(signature_algorithm::ed25519));
+        EXPECT_EQ(signature.size(), 64U);
+        const optional<public_key> key = public_key::parse(const_byte_view(spki_bytes.data(), spki_bytes.size()));
+        ASSERT_TRUE(key.has_value());
+        EXPECT_TRUE(key->verify(signature_algorithm::ed25519, content.view(), signature.view()));
+    }
+
+    const char* const key_paths[] = {"tests/resource/crypto/ecc-dtls/server-ec.key",
+                                     "tests/resource/crypto/ecc-dtls/server-ec384.key"};
+    const signature_algorithm algorithms[] = {signature_algorithm::ecdsa_secp256r1_sha256,
+                                              signature_algorithm::ecdsa_secp384r1_sha384};
+    for (size_t i = 0; i < 2; ++i) {
+        const byte_vector key_bytes = read_file(key_paths[i]);
+        ASSERT_FALSE(key_bytes.empty());
+        const string_view key_text(reinterpret_cast<const char*>(key_bytes.data()), key_bytes.size());
+        byte_vector signature;
+        uint16_t scheme = 0;
+        ASSERT_TRUE(quic_tls13_sign(key_text, content, signature, scheme));
+        EXPECT_EQ(scheme, static_cast<uint16_t>(algorithms[i]));
+        EXPECT_FALSE(signature.empty());
+    }
+
+    const string_view p521_pem = "-----BEGIN PRIVATE KEY-----\n"
+                                 "MIHuAgEAMBAGByqGSM49AgEGBSuBBAAjBIHWMIHTAgEBBEIBGEzvruZhkoRZGDaa\n"
+                                 "hZCDV+h40Hyfur1jmK0mlcFzSUPZOxQfUBt6+N37IhZvSF64YBzq+SENXX+ETA7D\n"
+                                 "AxW+cZuhgYkDgYYABAAVLTNz/J2EdWlkiOWW5C6FNTHr3cadZGvzwGHvIqh1fzYI\n"
+                                 "YxvRX+X/OxlPhQxsZ/4JkbyhaByUmD+/b6u61S64iQFy/GUWbnFIQ/l9hitl3r9/\n"
+                                 "kqgBj8PELsmHNwTBBcl5rms252Lfwqydu/isxH9GVIdi6aS/KDpDr8lRfNwlvgMj\n"
+                                 "hg==\n"
+                                 "-----END PRIVATE KEY-----\n";
+    byte_vector signature;
+    uint16_t scheme = 0;
+    ASSERT_TRUE(quic_tls13_sign(p521_pem, content, signature, scheme));
+    EXPECT_EQ(scheme, static_cast<uint16_t>(signature_algorithm::ecdsa_secp521r1_sha512));
+    EXPECT_FALSE(signature.empty());
+}
+
+TEST(QuicCryptoTest, RejectsInvalidCertificateChainAndEmptyPemBlock) {
+    x509_store store;
+    const vector<byte_vector> invalid_chain{byte_vector{0x30, 0x00}};
+    EXPECT_FALSE(quic_tls13_verify_chain(invalid_chain, store, string_view()));
+    vector<byte_vector> chain;
+    const string empty_pem = "-----BEGIN CERTIFICATE-----\n-----END CERTIFICATE-----\n";
+    EXPECT_FALSE(quic_certificate_chain_to_der(empty_pem.view(), chain));
+    EXPECT_TRUE(chain.empty());
+}
+
+TEST(QuicCryptoTest, NonceXorsAllPacketNumberBytesOnce) {
+    const byte_t iv[12] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b};
+    const uint64_t packet_number = 0x0102030405060708ULL;
+    byte_t nonce[12] = {};
+    quic_make_nonce(iv, packet_number, nonce);
+    EXPECT_EQ(to_hex(byte_vector(nonce, nonce + 12)), "00010203050705030d0f0d03");
 }

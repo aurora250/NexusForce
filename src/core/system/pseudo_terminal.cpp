@@ -163,13 +163,44 @@ struct pseudo_terminal::impl {
 pseudo_terminal::pseudo_terminal() :
 impl_(make_unique<impl>()) {}
 
-pseudo_terminal::~pseudo_terminal() { close(); }
+pseudo_terminal::~pseudo_terminal() {
+    close();
+    if (!impl_) {
+        return;
+    }
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    if (impl_->process_handle_ != invalid_handle) {
+        reap(true, -1);
+        ::CloseHandle(impl_->process_handle_);
+        impl_->process_handle_ = invalid_handle;
+    }
+#else
+    for (int attempt = 0; attempt < 2 && impl_->child_id_ > 0 && !impl_->finished_; ++attempt) {
+        reap(true, 1000);
+    }
+#endif
+    impl_->child_id_ = 0;
+}
 
 pseudo_terminal::pseudo_terminal(pseudo_terminal&& other) noexcept = default;
 
 pseudo_terminal& pseudo_terminal::operator=(pseudo_terminal&& other) noexcept {
     if (this != &other) {
         close();
+        if (impl_) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+            if (impl_->process_handle_ != invalid_handle) {
+                reap(true, -1);
+                ::CloseHandle(impl_->process_handle_);
+                impl_->process_handle_ = invalid_handle;
+            }
+#else
+            for (int attempt = 0; attempt < 2 && impl_->child_id_ > 0 && !impl_->finished_; ++attempt) {
+                reap(true, 1000);
+            }
+#endif
+            impl_->child_id_ = 0;
+        }
         impl_ = move(other.impl_);
     }
     return *this;
@@ -524,8 +555,16 @@ bool pseudo_terminal::is_running() const noexcept {
     if (impl_->process_handle_ == nullptr || impl_->finished_) {
         return false;
     }
-    return ::WaitForSingleObject(impl_->process_handle_, 0) == WAIT_TIMEOUT;
+    if (::WaitForSingleObject(impl_->process_handle_, 0) == WAIT_TIMEOUT) {
+        return true;
+    }
+    const_cast<pseudo_terminal*>(this)->reap(false, 0);
+    return false;
 #else
+    if (impl_->child_id_ <= 0 || impl_->finished_) {
+        return false;
+    }
+    const_cast<pseudo_terminal*>(this)->reap(false, 0);
     return impl_->child_id_ > 0 && !impl_->finished_;
 #endif
 }
@@ -696,14 +735,19 @@ void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
         if (pid == impl_->child_id_) {
             impl_->exit_code_ = decode_status(status);
             impl_->finished_ = true;
+        } else if (pid < 0 && errno == ECHILD) {
+            impl_->finished_ = true;
         }
         return;
     }
 
     if (timeout_ms < 0) {
         int status = 0;
-        if (::waitpid(impl_->child_id_, &status, 0) == impl_->child_id_) {
+        const ::pid_t pid = ::waitpid(impl_->child_id_, &status, 0);
+        if (pid == impl_->child_id_) {
             impl_->exit_code_ = decode_status(status);
+            impl_->finished_ = true;
+        } else if (pid < 0 && errno == ECHILD) {
             impl_->finished_ = true;
         }
         return;
@@ -716,6 +760,10 @@ void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
         const ::pid_t pid = ::waitpid(impl_->child_id_, &status, WNOHANG);
         if (pid == impl_->child_id_) {
             impl_->exit_code_ = decode_status(status);
+            impl_->finished_ = true;
+            return;
+        }
+        if (pid < 0 && errno == ECHILD) {
             impl_->finished_ = true;
             return;
         }
@@ -781,8 +829,10 @@ void pseudo_terminal::close() noexcept {
                 reap(true, 200);
             }
         }
-        ::CloseHandle(impl_->process_handle_);
-        impl_->process_handle_ = invalid_handle;
+        if (impl_->finished_) {
+            ::CloseHandle(impl_->process_handle_);
+            impl_->process_handle_ = invalid_handle;
+        }
     }
 
     if (impl_->read_handle_ != invalid_handle) {
@@ -794,6 +844,9 @@ void pseudo_terminal::close() noexcept {
         impl_->write_handle_ = invalid_handle;
     }
 
+    if (impl_->finished_ || impl_->process_handle_ == invalid_handle) {
+        impl_->child_id_ = 0;
+    }
 #else
     if (impl_->child_id_ > 0 && !impl_->finished_) {
         (void) ::kill(-impl_->child_id_, SIGTERM);
@@ -805,9 +858,11 @@ void pseudo_terminal::close() noexcept {
             reap(true, 200);
         }
     }
-#endif
 
-    impl_->child_id_ = 0;
+    if (impl_->finished_ || impl_->child_id_ <= 0) {
+        impl_->child_id_ = 0;
+    }
+#endif
 }
 
 io_result<size_t> pseudo_terminal::read_some(const byte_view buffer, io_deadline /*deadline*/) {

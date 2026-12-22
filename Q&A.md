@@ -49,7 +49,7 @@ NexusForce 是一个**功能健全、风格统一、跨平台兼容**的现代 C
 | ORM          | **反射驱动 auto-DDL/DML**                                     | Qt SQL 模块（手动 SQL 或 QSqlTableModel） |
 | HTTP 服务器  | HTTP/1.1 + HTTP/2 + WebSocket + 反向代理                      | 需额外组件（Qt HTTP Server 较新）         |
 | GUI          | 无（纯库）                                                    | Qt Widgets / Qt Quick                     |
-| 许可证       | MIT                                                           | LGPL/GPL/商用                             |
+| 许可证       | MITNC-1.0（源码可用，非 OSI 开源）                            | LGPL/GPL/商用                             |
 
 **关键差异**：NexusForce 的反射系统**不依赖任何预处理工具链之外的构建系统耦合**，仅需 CMake 集成即可工作。
 Qt 的 MOC 需要完整的 Qt 构建体系。NexusForce 的反射直接驱动 ORM 和序列化系统。

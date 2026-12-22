@@ -179,6 +179,17 @@ TEST_F(EnvironmentTest, AllEnvs_ContainsSetVariable) {
     EXPECT_EQ(env_map[test_var_name], test_var_value);
 }
 
+TEST_F(EnvironmentTest, AllEnvs_RecordsVariableWithEmptyValue) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    GTEST_SKIP() << "Windows removes variables whose value is empty";
+#else
+    environment::set(test_var_name, "");
+    auto env_map = environment::all_envs();
+    EXPECT_TRUE(env_map.count(test_var_name) > 0);
+    EXPECT_TRUE(env_map[test_var_name].empty());
+#endif
+}
+
 TEST_F(EnvironmentTest, AllEnvs_DoesNotContainUnsetVariable) {
     environment::set(test_var_name, test_var_value);
     environment::unset(test_var_name);
@@ -422,6 +433,7 @@ TEST_F(EnvironmentTest, PathList_WithTrailingDelimiter_Success) {
 
     auto paths = environment::path_list();
     ASSERT_GE(paths.size(), 1);
+    EXPECT_EQ(paths.size(), 1u);
     EXPECT_EQ(paths[0], "/usr/bin");
 
     environment::set("PATH", original_path);

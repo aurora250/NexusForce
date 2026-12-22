@@ -1,6 +1,7 @@
 #include <NeForce/core/memory/standard_allocator.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/core/memory/weak_ptr.hpp>
+#include <NeForce/core/thread/thread.hpp>
 #include <gtest/gtest.h>
 #include <helper/memory.hpp>
 using namespace test;
@@ -498,4 +499,225 @@ TEST(AtomicSharedPtrExtraTest, AcquireLoadAndFailedCompareExchange) {
     EXPECT_TRUE(atom.compare_exchange_strong(expected, desired));
     EXPECT_EQ(*atom.load(memory_order_acquire), 7);
     EXPECT_TRUE(atom.is_lock_free() == false || atom.is_lock_free() == true);
+}
+
+TEST(SharedPtrTest, CopyAssignFromEmptyReleasesOwner) {
+    auto sp = make_shared<int>(10);
+    weak_ptr<int> watcher(sp);
+    shared_ptr<int> empty;
+    sp = empty;
+    EXPECT_FALSE(sp);
+    EXPECT_EQ(sp.get(), nullptr);
+    EXPECT_EQ(sp.use_count(), 0);
+    EXPECT_TRUE(sp.unique());
+    EXPECT_TRUE(watcher.expired());
+}
+
+TEST(SharedPtrTest, ConvertingCopyConstructFromEmpty) {
+    shared_ptr<derived> empty;
+    shared_ptr<base> target(empty);
+    EXPECT_FALSE(target);
+    EXPECT_EQ(target.get(), nullptr);
+    EXPECT_EQ(target.use_count(), 0);
+}
+
+TEST(SharedPtrTest, AliasConstructFromEmpty) {
+    shared_ptr<derived> empty;
+    shared_ptr<int> alias(empty, static_cast<int*>(nullptr));
+    EXPECT_FALSE(alias);
+    EXPECT_EQ(alias.get(), nullptr);
+    EXPECT_EQ(alias.use_count(), 0);
+}
+
+TEST(SharedPtrTest, ConvertingCopyAssignFromNonEmpty) {
+    auto source = make_shared<derived>(1, 2);
+    shared_ptr<base> target;
+    target = source;
+    EXPECT_EQ(target.get(), source.get());
+    EXPECT_EQ(target.use_count(), 2);
+    EXPECT_EQ(source.use_count(), 2);
+    target = source;
+    EXPECT_EQ(target.use_count(), 2);
+    EXPECT_EQ(source.use_count(), 2);
+    EXPECT_EQ(target->value, 1);
+}
+
+TEST(SharedPtrTest, ConvertingCopyAssignReplacesExistingOwner) {
+    shared_ptr<base> target(new base(5));
+    weak_ptr<base> watcher(target);
+    auto source = make_shared<derived>(6, 7);
+    target = source;
+    EXPECT_EQ(target.get(), source.get());
+    EXPECT_EQ(target.use_count(), 2);
+    EXPECT_EQ(source.use_count(), 2);
+    EXPECT_TRUE(watcher.expired());
+}
+
+TEST(SharedPtrTest, ConvertingCopyAssignFromEmpty) {
+    shared_ptr<base> target(new base(5));
+    weak_ptr<base> watcher(target);
+    shared_ptr<derived> empty;
+    target = empty;
+    EXPECT_FALSE(target);
+    EXPECT_EQ(target.get(), nullptr);
+    EXPECT_EQ(target.use_count(), 0);
+    EXPECT_TRUE(watcher.expired());
+}
+
+TEST(SharedPtrTest, ConvertingMoveAssignFromNonEmpty) {
+    auto source = make_shared<derived>(8, 9);
+    derived* raw = source.get();
+    shared_ptr<base> target;
+    target = move(source);
+    EXPECT_FALSE(source);
+    EXPECT_EQ(target.get(), raw);
+    EXPECT_EQ(target.use_count(), 1);
+    EXPECT_EQ(target->value, 8);
+}
+
+TEST(SharedPtrTest, ConvertingMoveAssignReplacesExistingOwner) {
+    shared_ptr<base> target(new base(5));
+    weak_ptr<base> watcher(target);
+    auto source = make_shared<derived>(10, 11);
+    derived* raw = source.get();
+    target = move(source);
+    EXPECT_FALSE(source);
+    EXPECT_EQ(target.get(), raw);
+    EXPECT_EQ(target.use_count(), 1);
+    EXPECT_TRUE(watcher.expired());
+}
+
+TEST(SharedPtrTest, ConvertingMoveAssignFromEmpty) {
+    shared_ptr<base> target(new base(5));
+    weak_ptr<base> watcher(target);
+    shared_ptr<derived> empty;
+    target = move(empty);
+    EXPECT_FALSE(target);
+    EXPECT_FALSE(empty);
+    EXPECT_EQ(target.get(), nullptr);
+    EXPECT_EQ(target.use_count(), 0);
+    EXPECT_TRUE(watcher.expired());
+}
+
+TEST(EnableSharedFromThisTest, ConstObjectSharedFromThisSuccess) {
+    auto sp = make_shared<enable_test>(123);
+    const enable_test& ref = *sp;
+    auto from_const = ref.shared_from_this();
+    EXPECT_EQ(from_const.get(), sp.get());
+    EXPECT_TRUE(from_const);
+    EXPECT_EQ(sp.use_count(), 2);
+}
+
+TEST(EnableSharedFromThisTest, NullRawPointerSkipsOwnerBinding) {
+    enable_test* null_ptr = nullptr;
+    shared_ptr<enable_test> sp(null_ptr);
+    EXPECT_FALSE(sp);
+    EXPECT_EQ(sp.use_count(), 1);
+    shared_ptr<enable_test> reset_target;
+    reset_target.reset(null_ptr);
+    EXPECT_FALSE(reset_target);
+    EXPECT_EQ(reset_target.use_count(), 1);
+}
+
+TEST(MakeSharedTest, ArrayOfNontrivialElements) {
+    auto sp = make_shared<derived[]>(3);
+    sp[1].value = 7;
+    sp[1].derived_val = 8;
+    sp[2].value = 9;
+    EXPECT_EQ(sp[0].value, 0);
+    EXPECT_EQ(sp[1].value, 7);
+    EXPECT_EQ(sp[1].derived_val, 8);
+    EXPECT_EQ(sp[2].value, 9);
+}
+
+TEST(AllocateSharedTest, NontrivialConstructionSuccess) {
+    struct nontrivial_value {
+        int value;
+        explicit nontrivial_value(int v) :
+        value(v) {}
+    };
+    standard_allocator<nontrivial_value> allocator;
+    auto sp = allocate_shared<nontrivial_value>(allocator, 33);
+    EXPECT_EQ(sp->value, 33);
+    EXPECT_EQ(sp.use_count(), 1);
+}
+
+TEST(AtomicSharedPtrTest, DefaultConstructLoadsEmpty) {
+    atomic<shared_ptr<int>> atom;
+    auto loaded = atom.load();
+    EXPECT_FALSE(loaded);
+    EXPECT_EQ(loaded.use_count(), 0);
+    shared_ptr<int> converted = atom;
+    EXPECT_FALSE(converted);
+    EXPECT_EQ(converted.use_count(), 0);
+}
+
+TEST(AtomicSharedPtrTest, ExplicitMemoryOrdersAndAssignments) {
+    auto first = make_shared<int>(1);
+    auto second = make_shared<int>(2);
+    auto third = make_shared<int>(3);
+    atomic<shared_ptr<int>> atom(first);
+    atom.store(second, memory_order_release);
+    EXPECT_EQ(first.use_count(), 1);
+    auto loaded = atom.load(memory_order_relaxed);
+    EXPECT_EQ(*loaded, 2);
+    EXPECT_EQ(second.use_count(), 3);
+
+    atom = third;
+    EXPECT_EQ(second.use_count(), 2);
+    auto exchanged = atom.exchange(first, memory_order_acq_rel);
+    EXPECT_EQ(*exchanged, 3);
+    auto current = atom.load(memory_order_acquire);
+    EXPECT_EQ(*current, 1);
+    EXPECT_EQ(first.use_count(), 3);
+    current.reset();
+    atom = nullptr;
+    EXPECT_FALSE(atom.load());
+    EXPECT_EQ(first.use_count(), 1);
+}
+
+TEST(AtomicSharedPtrTest, CompareExchangeSamePointerDifferentOwnerFails) {
+    auto holder = make_shared<int>(5);
+    shared_ptr<int> null_alias(holder, static_cast<int*>(nullptr));
+    atomic<shared_ptr<int>> atom(move(null_alias));
+    shared_ptr<int> expected;
+    shared_ptr<int> desired;
+    EXPECT_FALSE(atom.compare_exchange_strong(expected, desired));
+    EXPECT_EQ(expected.get(), nullptr);
+    EXPECT_EQ(expected.use_count(), 3);
+    EXPECT_EQ(holder.use_count(), 3);
+}
+
+TEST(AtomicSharedPtrTest, ContendedLoadsPreserveOwner) {
+    auto owner = make_shared<int>(77);
+    atomic<shared_ptr<int>> atom(owner);
+    atomic<bool> failed{false};
+    auto worker = [&atom, &failed] {
+        for (int i = 0; i < 20000; ++i) {
+            auto loaded = atom.load(memory_order_acquire);
+            if (!loaded || *loaded != 77) {
+                failed.store(true, memory_order_relaxed);
+            }
+        }
+    };
+    thread t1(worker);
+    thread t2(worker);
+    thread t3(worker);
+    thread t4(worker);
+    t1.join();
+    t2.join();
+    t3.join();
+    t4.join();
+    EXPECT_FALSE(failed.load(memory_order_relaxed));
+    EXPECT_EQ(owner.use_count(), 2);
+    auto loaded = atom.load();
+    EXPECT_EQ(*loaded, 77);
+}
+
+TEST(PointerCastTest, DynamicSharedCastFromEmpty) {
+    shared_ptr<base> empty;
+    auto d = dynamic_pointer_cast<derived>(empty);
+    EXPECT_FALSE(d);
+    EXPECT_EQ(d.get(), nullptr);
+    EXPECT_EQ(d.use_count(), 0);
 }

@@ -218,3 +218,23 @@ TEST(SecurityExtra, CustomHeaderValuesAndPreFilter) {
     EXPECT_EQ(response.header("Permissions-Policy"), "camera=()");
     filter.do_filter(request, response);
 }
+
+TEST(SecurityAdditional, HstsPreloadBoundaryAtExactlyOneYear) {
+    auto request = make_request(http_method::GET(), "/");
+    request.secure_transport = true;
+
+    security_headers_filter just_below;
+    just_below.hsts_preload = true;
+    just_below.hsts_max_age = seconds{31535999};
+    http_response below_response;
+    just_below.post_filter(request, below_response);
+    EXPECT_TRUE(below_response.header("Strict-Transport-Security").contains("max-age=31535999"));
+    EXPECT_FALSE(below_response.header("Strict-Transport-Security").contains("preload"));
+
+    security_headers_filter exactly_one_year;
+    exactly_one_year.hsts_preload = true;
+    exactly_one_year.hsts_max_age = seconds{31536000};
+    http_response exact_response;
+    exactly_one_year.post_filter(request, exact_response);
+    EXPECT_TRUE(exact_response.header("Strict-Transport-Security").contains("preload"));
+}

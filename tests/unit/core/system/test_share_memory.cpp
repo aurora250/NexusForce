@@ -1,16 +1,151 @@
 #include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/system/share_memory.hpp>
+#include <NeForce/core/system/sysinfo.hpp>
 #include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/time/duration.hpp>
 #include <gtest/gtest.h>
+#ifndef NEFORCE_PLATFORM_WINDOWS
+#    include <fcntl.h>
+#    include <sys/mman.h>
+#    include <sys/resource.h>
+#    include <sys/stat.h>
+#    include <sys/types.h>
+#    include <sys/wait.h>
+#    include <unistd.h>
+#endif
 using namespace neforce;
+
+#ifdef NEFORCE_PLATFORM_LINUX
+namespace {
+    struct share_test_rlimit_guard {
+        int resource = -1;
+        struct ::rlimit saved{};
+
+        bool lower(const int resource_id, const ::rlim_t value) {
+            if (::getrlimit(resource_id, &saved) != 0) {
+                return false;
+            }
+            struct ::rlimit limited = saved;
+            limited.rlim_cur = value;
+            if (::setrlimit(resource_id, &limited) != 0) {
+                return false;
+            }
+            resource = resource_id;
+            return true;
+        }
+
+        ~share_test_rlimit_guard() {
+            if (resource >= 0) {
+                (void) ::setrlimit(resource, &saved);
+            }
+        }
+    };
+
+    size_t share_test_current_vm_bytes() {
+        const int fd = ::open("/proc/self/statm", O_RDONLY);
+        if (fd < 0) {
+            return 0;
+        }
+        char buffer[64]{};
+        const auto got = ::read(fd, buffer, sizeof(buffer) - 1);
+        ::close(fd);
+        if (got <= 0) {
+            return 0;
+        }
+        size_t pages = 0;
+        for (char* cursor = buffer; cursor < buffer + got && *cursor >= '0' && *cursor <= '9'; ++cursor) {
+            pages = pages * 10 + static_cast<size_t>(*cursor - '0');
+        }
+        const size_t page_size = sysinfo::instance().get_system_info().page_size;
+        return pages * (page_size == 0 ? 4096U : page_size);
+    }
+
+    void share_test_warm_heap() {
+        volatile char stack_warm[65536];
+        for (size_t index = 0; index < sizeof(stack_warm); index += 4096) {
+            stack_warm[index] = static_cast<char>(index);
+        }
+        string warm;
+        warm.resize(32768);
+    }
+} // namespace
+#endif
+
 
 class ShareMemoryTest : public ::testing::Test {
 protected:
     static constexpr string_view test_shm_name = "neforce_test_shm_12345";
+    static constexpr string_view missing_shm_name = "neforce_missing_shm_54321";
     static constexpr size_t test_size = 4096;
 
-    void SetUp() override { share_memory::remove(test_shm_name); }
-    void TearDown() override { share_memory::remove(test_shm_name); }
+    void SetUp() override {
+        share_memory::remove(test_shm_name);
+        share_memory::remove(missing_shm_name);
+    }
+    void TearDown() override {
+        share_memory::remove(test_shm_name);
+        share_memory::remove(missing_shm_name);
+    }
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+    static string raw_shm_name(const string_view name) {
+        if (!name.empty() && name[0] == '/') {
+            return string(name);
+        }
+        return "/" + string(name);
+    }
+
+    static size_t shm_page_size() {
+        const size_t page = sysinfo::instance().get_system_info().page_size;
+        return page == 0 ? 4096U : page;
+    }
+
+    static bool create_raw_shm(const string_view name, const size_t bytes) {
+        const string raw = raw_shm_name(name);
+        const int fd = ::shm_open(raw.view().data(), O_CREAT | O_EXCL | O_RDWR, 0666);
+        if (fd < 0) {
+            return false;
+        }
+        const bool truncated = bytes == 0 ? true : ::ftruncate(fd, static_cast<::off_t>(bytes)) == 0;
+        ::close(fd);
+        return truncated;
+    }
+
+#    ifndef NEFORCE_PLATFORM_MACOS
+    static bool spawn_dead_lock_owner(const string_view name) {
+        int notify[2] = {-1, -1};
+        if (::pipe(notify) != 0) {
+            return false;
+        }
+        const ::pid_t pid = ::fork();
+        if (pid < 0) {
+            ::close(notify[0]);
+            ::close(notify[1]);
+            return false;
+        }
+        if (pid == 0) {
+            ::close(notify[0]);
+            try {
+                share_memory child(name, 0, share_memory::open_mode::open_only);
+                child.map();
+                child.lock();
+                const char ready = 1;
+                (void) ::write(notify[1], &ready, sizeof(ready));
+                ::_exit(0);
+            } catch (...) {
+                ::_exit(1);
+            }
+        }
+        ::close(notify[1]);
+        char ready = 0;
+        const auto got = ::read(notify[0], &ready, sizeof(ready));
+        ::close(notify[0]);
+        int status = 0;
+        (void) ::waitpid(pid, &status, 0);
+        return got == 1 && ready == 1;
+    }
+#    endif
+#endif
 };
 
 TEST_F(ShareMemoryTest, DefaultConstructor_CreatesInvalidObject) {
@@ -430,6 +565,21 @@ TEST_F(ShareMemoryTest, AccessMode_ReadOnly_PreventsWrite) {
     EXPECT_STREQ(static_cast<const char*>(shm_reader.data()), "readonly test");
 }
 
+TEST_F(ShareMemoryTest, ReadOnlyMapping_RejectsLocking) {
+    share_memory writer(test_shm_name, test_size, share_memory::open_mode::create_only,
+                        share_memory::access_mode::read_write);
+    writer.map();
+    string_copy(static_cast<char*>(writer.data()), "readonly-lock");
+
+    share_memory reader(test_shm_name, 0, share_memory::open_mode::open_only, share_memory::access_mode::read_only);
+    reader.map();
+    EXPECT_STREQ(static_cast<const char*>(reader.data()), "readonly-lock");
+    EXPECT_THROW(reader.lock(), share_memory_exception);
+    EXPECT_THROW(reader.try_lock(), share_memory_exception);
+    EXPECT_NO_THROW(reader.unlock());
+    EXPECT_STREQ(static_cast<const char*>(reader.data()), "readonly-lock");
+}
+
 TEST_F(ShareMemoryTest, MapWithOffset_PartialMapping_Success) {
     share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
 
@@ -713,3 +863,512 @@ TEST_F(ShareMemoryTest, Grow_AfterMap_PreservesMapping) {
     EXPECT_TRUE(shm.is_mapped());
     EXPECT_GE(shm.mapped_size(), test_size * 2 - 1);
 }
+
+TEST_F(ShareMemoryTest, Constructor_EmptyName_ThrowsException) {
+    EXPECT_THROW(share_memory shm("", test_size, share_memory::open_mode::create_only), share_memory_exception);
+}
+
+TEST_F(ShareMemoryTest, Open_EmptyName_ThrowsException) {
+    share_memory shm;
+    EXPECT_THROW(shm.open("", test_size, share_memory::open_mode::create_only), share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+    EXPECT_EQ(shm.size(), 0);
+    EXPECT_TRUE(shm.name().empty());
+}
+
+TEST_F(ShareMemoryTest, Open_CreateOnly_ZeroSize_ThrowsException) {
+    share_memory shm;
+    EXPECT_THROW(shm.open(test_shm_name, 0, share_memory::open_mode::create_only), share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+    EXPECT_FALSE(share_memory::exists(test_shm_name));
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_ZeroSize_Nonexistent_ThrowsException) {
+    share_memory shm;
+    EXPECT_THROW(shm.open(test_shm_name, 0, share_memory::open_mode::open_or_create), share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+    EXPECT_FALSE(share_memory::exists(test_shm_name));
+}
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+TEST_F(ShareMemoryTest, Open_OpenOnly_ExistingTooSmall_ThrowsException) {
+    ASSERT_TRUE(create_raw_shm(test_shm_name, shm_page_size()));
+    share_memory shm;
+    EXPECT_THROW(shm.open(test_shm_name, 0, share_memory::open_mode::open_only), share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_ZeroSize_ExistingTooSmall_ThrowsException) {
+    ASSERT_TRUE(create_raw_shm(test_shm_name, shm_page_size()));
+    share_memory shm;
+    EXPECT_THROW(shm.open(test_shm_name, 0, share_memory::open_mode::open_or_create), share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOnly_RawObjectWithoutStoredSize_UsesFileSize) {
+    const size_t page = shm_page_size();
+    ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+    share_memory shm;
+    shm.open(test_shm_name, 0, share_memory::open_mode::open_only);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_EQ(shm.size(), page);
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_ZeroSize_RawObjectWithoutStoredSize_UsesFileSize) {
+    const size_t page = shm_page_size();
+    ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+    share_memory shm;
+    shm.open(test_shm_name, 0, share_memory::open_mode::open_or_create);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_EQ(shm.size(), page);
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_WithSize_RawObjectWithoutStoredSize_UsesFileSize) {
+    const size_t page = shm_page_size();
+    ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+    share_memory shm;
+    shm.open(test_shm_name, test_size, share_memory::open_mode::open_or_create);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_EQ(shm.size(), page);
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_WithSize_EmptyRawObject_InitializesObject) {
+    ASSERT_TRUE(create_raw_shm(test_shm_name, 0));
+    share_memory shm;
+    shm.open(test_shm_name, test_size, share_memory::open_mode::open_or_create);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_EQ(shm.size(), test_size);
+    shm.map();
+    EXPECT_TRUE(shm.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, Grow_ReadOnly_ThrowsException) {
+    share_memory writer(test_shm_name, test_size, share_memory::open_mode::create_only,
+                        share_memory::access_mode::read_write);
+    writer.map();
+    writer.close();
+
+    share_memory reader(test_shm_name, 0, share_memory::open_mode::open_only, share_memory::access_mode::read_only);
+    reader.map();
+    EXPECT_TRUE(reader.is_open());
+    EXPECT_THROW(reader.grow(test_size * 2), share_memory_exception);
+}
+
+TEST_F(ShareMemoryTest, Open_PrefixedAndUnprefixedNames_ResolveToSameObject) {
+    const string slash_name = "/neforce_test_shm_12345";
+    share_memory shm(slash_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_EQ(shm.name(), slash_name);
+    EXPECT_TRUE(share_memory::exists(test_shm_name));
+    EXPECT_TRUE(share_memory::exists(slash_name));
+
+    share_memory second(test_shm_name, 0, share_memory::open_mode::open_only);
+    EXPECT_TRUE(second.is_open());
+    EXPECT_EQ(second.size(), test_size);
+
+    shm.close();
+    second.close();
+    EXPECT_TRUE(share_memory::remove(slash_name));
+    EXPECT_FALSE(share_memory::exists(test_shm_name));
+    EXPECT_FALSE(share_memory::exists(slash_name));
+}
+#endif
+
+TEST_F(ShareMemoryTest, Open_WhileMapped_UnmapsPreviousMapping) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    EXPECT_TRUE(shm.is_mapped());
+
+    shm.open(test_shm_name, test_size, share_memory::open_mode::open_or_create);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_FALSE(shm.is_mapped());
+    EXPECT_EQ(shm.size(), test_size);
+}
+
+TEST_F(ShareMemoryTest, Map_OffsetAtSizeWithZeroLength_IsAllowed) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    void* addr = shm.map(test_size, 0);
+    EXPECT_NE(addr, nullptr);
+    EXPECT_EQ(shm.data(), addr);
+    EXPECT_EQ(shm.mapped_size(), 0);
+}
+
+TEST_F(ShareMemoryTest, Map_OffsetBeyondSize_ThrowsException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_THROW(shm.map(test_size + 1), share_memory_exception);
+    EXPECT_FALSE(shm.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, Map_LengthBeyondSize_ThrowsException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_THROW(shm.map(0, test_size + 1), share_memory_exception);
+    EXPECT_FALSE(shm.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, Map_LengthEqualSize_IsAllowed) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    void* addr = shm.map(0, test_size);
+    EXPECT_NE(addr, nullptr);
+    EXPECT_EQ(shm.mapped_size(), test_size);
+}
+
+TEST_F(ShareMemoryTest, Map_OffsetPlusLengthEqualsSize_IsAllowed) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    const size_t offset = test_size / 2;
+    const size_t length = test_size - offset;
+    void* addr = shm.map(offset, length);
+    EXPECT_NE(addr, nullptr);
+    EXPECT_EQ(shm.mapped_size(), length);
+}
+
+TEST_F(ShareMemoryTest, Map_OffsetPlusLengthExceedsSize_ThrowsException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_THROW(shm.map(test_size / 2, test_size / 2 + 1), share_memory_exception);
+    EXPECT_FALSE(shm.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, Map_OffsetAtSizeWithLengthOne_ThrowsException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_THROW(shm.map(test_size, 1), share_memory_exception);
+    EXPECT_FALSE(shm.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, Map_AfterUnmap_RemapsSuccessfully) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    shm.unmap();
+    void* addr = shm.map(0, test_size / 2);
+    EXPECT_NE(addr, nullptr);
+    EXPECT_EQ(shm.mapped_size(), test_size / 2);
+}
+
+TEST_F(ShareMemoryTest, Grow_ZeroSize_ThrowsException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_THROW(shm.grow(0), share_memory_exception);
+    EXPECT_EQ(shm.size(), test_size);
+}
+
+TEST_F(ShareMemoryTest, Grow_OneByteLarger_Succeeds) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    shm.data<int>()[0] = 0x1357;
+    shm.grow(test_size + 1);
+    EXPECT_EQ(shm.size(), test_size + 1);
+    EXPECT_TRUE(shm.is_mapped());
+    EXPECT_EQ(shm.mapped_size(), test_size + 1);
+    EXPECT_EQ(shm.data<int>()[0], 0x1357);
+}
+
+TEST_F(ShareMemoryTest, Grow_Unmapped_UpdatesSizeWithoutMapping) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.grow(test_size * 2);
+    EXPECT_TRUE(shm.is_open());
+    EXPECT_FALSE(shm.is_mapped());
+    EXPECT_EQ(shm.size(), test_size * 2);
+    shm.map();
+    EXPECT_EQ(shm.mapped_size(), test_size * 2);
+}
+
+TEST_F(ShareMemoryTest, Close_ResetsNameSizeAndMapping) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    shm.close();
+    EXPECT_FALSE(shm.is_open());
+    EXPECT_FALSE(shm.is_mapped());
+    EXPECT_EQ(shm.size(), 0);
+    EXPECT_EQ(shm.mapped_size(), 0);
+    EXPECT_TRUE(shm.name().empty());
+}
+
+TEST_F(ShareMemoryTest, Flush_AfterUnmap_ReturnsFalse) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    shm.unmap();
+    EXPECT_FALSE(shm.flush());
+    EXPECT_FALSE(shm.flush(true));
+}
+
+TEST_F(ShareMemoryTest, Unlock_WithoutMap_FollowsPlatformSemantics) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_THROW(shm.unlock(), share_memory_exception);
+#else
+    EXPECT_NO_THROW(shm.unlock());
+#endif
+}
+
+TEST_F(ShareMemoryTest, Unlock_AfterUnmap_FollowsPlatformSemantics) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    shm.unmap();
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_THROW(shm.unlock(), share_memory_exception);
+#else
+    EXPECT_NO_THROW(shm.unlock());
+#endif
+}
+
+TEST_F(ShareMemoryTest, TryLock_WithoutMap_ThrowsException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    EXPECT_THROW(shm.try_lock(), share_memory_exception);
+}
+
+TEST_F(ShareMemoryTest, LockAndTryLock_AfterUnmap_ThrowException) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    shm.unmap();
+    EXPECT_THROW(shm.lock(), share_memory_exception);
+    EXPECT_THROW(shm.try_lock(), share_memory_exception);
+}
+
+TEST_F(ShareMemoryTest, Remove_WhileOpen_FollowsPlatformSemantics) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_FALSE(share_memory::remove(test_shm_name));
+#else
+    EXPECT_TRUE(share_memory::remove(test_shm_name));
+    EXPECT_FALSE(share_memory::exists(test_shm_name));
+#endif
+}
+
+TEST_F(ShareMemoryTest, Remove_NonExisting_FollowsPlatformSemantics) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_TRUE(share_memory::remove(missing_shm_name));
+#else
+    EXPECT_FALSE(share_memory::remove(missing_shm_name));
+#endif
+}
+
+TEST_F(ShareMemoryTest, TwoReadWriteObjects_ObserveEachOthersWrites) {
+    share_memory writer(test_shm_name, test_size, share_memory::open_mode::create_only);
+    writer.map();
+    string_copy(static_cast<char*>(writer.data()), "first-writer");
+
+    share_memory observer(test_shm_name, 0, share_memory::open_mode::open_only);
+    observer.map();
+    EXPECT_STREQ(static_cast<const char*>(observer.data()), "first-writer");
+
+    string_copy(static_cast<char*>(observer.data()), "second-writer");
+    EXPECT_STREQ(static_cast<const char*>(writer.data()), "second-writer");
+}
+
+TEST_F(ShareMemoryTest, MoveAssignment_FromDefault_ClosesTarget) {
+    share_memory target(test_shm_name, test_size, share_memory::open_mode::create_only);
+    target.map();
+    share_memory empty;
+
+    target = move(empty);
+    EXPECT_FALSE(target.is_open());
+    EXPECT_FALSE(target.is_mapped());
+    EXPECT_EQ(target.size(), 0);
+    EXPECT_EQ(target.data(), nullptr);
+    EXPECT_TRUE(target.name().empty());
+    EXPECT_FALSE(empty.is_open());
+}
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+TEST_F(ShareMemoryTest, Exists_EmptyName_ResolvesDefaultObject) {
+    EXPECT_EQ(share_memory::exists(""), share_memory::exists("/neforce_shm_default"));
+}
+
+TEST_F(ShareMemoryTest, Open_CreateOnly_ReadOnly_FailsAndRemovesObject) {
+    share_memory shm;
+    EXPECT_THROW(shm.open(test_shm_name, test_size, share_memory::open_mode::create_only,
+                          share_memory::access_mode::read_only),
+                 share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+    EXPECT_FALSE(share_memory::exists(test_shm_name));
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_ReadOnlyEmptyObject_FailsAndRemovesObject) {
+    share_memory shm;
+    EXPECT_THROW(shm.open(test_shm_name, test_size, share_memory::open_mode::open_or_create,
+                          share_memory::access_mode::read_only),
+                 share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+    EXPECT_FALSE(share_memory::exists(test_shm_name));
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOrCreate_InvalidLongName_ThrowsException) {
+    string long_name = "/";
+    for (int index = 0; index < 300; ++index) {
+        long_name.push_back('a');
+    }
+    share_memory shm;
+    EXPECT_THROW(shm.open(long_name, test_size, share_memory::open_mode::open_or_create), share_memory_exception);
+    EXPECT_FALSE(shm.is_open());
+}
+
+#    ifndef NEFORCE_PLATFORM_MACOS
+TEST_F(ShareMemoryTest, Lock_RecoversFromDeadOwner) {
+    share_memory owner(test_shm_name, test_size, share_memory::open_mode::create_only);
+    owner.map();
+    ASSERT_TRUE(spawn_dead_lock_owner(test_shm_name));
+
+    owner.lock();
+    owner.unlock();
+    EXPECT_TRUE(owner.try_lock());
+    owner.unlock();
+}
+
+TEST_F(ShareMemoryTest, TryLock_RecoversFromDeadOwner) {
+    share_memory owner(test_shm_name, test_size, share_memory::open_mode::create_only);
+    owner.map();
+    ASSERT_TRUE(spawn_dead_lock_owner(test_shm_name));
+
+    EXPECT_TRUE(owner.try_lock());
+    owner.unlock();
+}
+#    endif
+#endif
+
+#ifndef NEFORCE_PLATFORM_WINDOWS
+TEST_F(ShareMemoryTest, ReadOnlyMapTimesOutWhenHeaderNeverInitializes) {
+    const size_t page = shm_page_size();
+    ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+    share_memory reader(test_shm_name, 0, share_memory::open_mode::open_only, share_memory::access_mode::read_only);
+    EXPECT_THROW(reader.map(), share_memory_exception);
+    EXPECT_TRUE(reader.is_open());
+    EXPECT_FALSE(reader.is_mapped());
+    EXPECT_EQ(reader.data(), nullptr);
+}
+
+TEST_F(ShareMemoryTest, ReadOnlyMapWaitsForWriterInitialization) {
+    const size_t page = shm_page_size();
+    ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+    share_memory reader(test_shm_name, 0, share_memory::open_mode::open_only, share_memory::access_mode::read_only);
+    atomic<bool> started{false};
+    atomic<bool> finished{false};
+    thread mapper([&]() {
+        started.store(true);
+        reader.map();
+        finished.store(true);
+    });
+    while (!started.load()) {
+        this_thread::sleep_for(milliseconds(1));
+    }
+    this_thread::sleep_for(milliseconds(50));
+    share_memory writer(test_shm_name, 0, share_memory::open_mode::open_or_create);
+    writer.map();
+    mapper.join();
+    EXPECT_TRUE(finished.load());
+    EXPECT_TRUE(reader.is_mapped());
+    EXPECT_TRUE(writer.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, ConcurrentWritersInitializeSharedHeaderOnce) {
+    const size_t page = shm_page_size();
+    constexpr int writer_count = 16;
+    for (int round = 0; round < 3; ++round) {
+        ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+        share_memory writers[writer_count];
+        for (int index = 0; index < writer_count; ++index) {
+            writers[index].open(test_shm_name, 0, share_memory::open_mode::open_or_create);
+        }
+        atomic<int> started{0};
+        atomic<bool> go{false};
+        thread workers[writer_count];
+        for (int index = 0; index < writer_count; ++index) {
+            workers[index].start([&, index]() {
+                started.fetch_add(1);
+                while (!go.load()) {
+                    this_thread::yield();
+                }
+                writers[index].map();
+            });
+        }
+        while (started.load() < writer_count) {
+            this_thread::yield();
+        }
+        go.store(true);
+        for (int index = 0; index < writer_count; ++index) {
+            workers[index].join();
+        }
+        for (int index = 0; index < writer_count; ++index) {
+            EXPECT_TRUE(writers[index].is_mapped());
+            writers[index].close();
+        }
+        ASSERT_TRUE(share_memory::remove(test_shm_name));
+    }
+}
+#endif
+
+#ifdef NEFORCE_PLATFORM_LINUX
+TEST_F(ShareMemoryTest, Map_HugeRawObject_ThrowsException) {
+    ASSERT_TRUE(create_raw_shm(test_shm_name, size_t{1} << 60));
+    share_memory shm;
+    shm.open(test_shm_name, 0, share_memory::open_mode::open_only);
+    ASSERT_TRUE(shm.is_open());
+    EXPECT_THROW(shm.map(), share_memory_exception);
+    EXPECT_FALSE(shm.is_mapped());
+}
+
+TEST_F(ShareMemoryTest, Open_CreateOnly_MmapFailureStillOpens) {
+    share_memory shm;
+    share_test_warm_heap();
+    const size_t vm_bytes = share_test_current_vm_bytes();
+    ASSERT_GT(vm_bytes, 0u);
+    bool opened = false;
+    size_t observed = 0;
+    {
+        share_test_rlimit_guard limit;
+        ASSERT_TRUE(limit.lower(RLIMIT_AS, static_cast<::rlim_t>(vm_bytes)));
+        shm.open(test_shm_name, test_size, share_memory::open_mode::create_only);
+        opened = shm.is_open();
+        observed = shm.size();
+    }
+    EXPECT_TRUE(opened);
+    EXPECT_EQ(observed, test_size);
+    EXPECT_TRUE(share_memory::exists(test_shm_name));
+}
+
+TEST_F(ShareMemoryTest, Open_OpenOnly_MmapFailureUsesFileSize) {
+    const size_t page = shm_page_size();
+    ASSERT_TRUE(create_raw_shm(test_shm_name, page * 2));
+    share_memory shm;
+    share_test_warm_heap();
+    const size_t vm_bytes = share_test_current_vm_bytes();
+    ASSERT_GT(vm_bytes, 0u);
+    bool opened = false;
+    size_t observed = 0;
+    {
+        share_test_rlimit_guard limit;
+        ASSERT_TRUE(limit.lower(RLIMIT_AS, static_cast<::rlim_t>(vm_bytes)));
+        shm.open(test_shm_name, 0, share_memory::open_mode::open_only);
+        opened = shm.is_open();
+        observed = shm.size();
+    }
+    EXPECT_TRUE(opened);
+    EXPECT_EQ(observed, page);
+}
+
+TEST_F(ShareMemoryTest, Grow_MappedHugeSize_MremapFailureRollsBack) {
+    share_memory shm(test_shm_name, test_size, share_memory::open_mode::create_only);
+    shm.map();
+    int* data = shm.data<int>();
+    ASSERT_NE(data, nullptr);
+    data[0] = 0x1234;
+    void* mapped = shm.data();
+    const size_t page = shm_page_size();
+
+    EXPECT_THROW(shm.grow(size_t{1} << 60), share_memory_exception);
+    EXPECT_TRUE(shm.is_mapped());
+    EXPECT_EQ(shm.data(), mapped);
+    EXPECT_EQ(shm.size(), test_size);
+    EXPECT_EQ(shm.mapped_size(), test_size);
+    EXPECT_EQ(shm.data<int>()[0], 0x1234);
+
+    const string raw = raw_shm_name(test_shm_name);
+    const int fd = ::shm_open(raw.view().data(), O_RDONLY, 0666);
+    ASSERT_GE(fd, 0);
+    struct ::stat stat_buf{};
+    ASSERT_EQ(::fstat(fd, &stat_buf), 0);
+    ::close(fd);
+    EXPECT_EQ(static_cast<size_t>(stat_buf.st_size), page + test_size);
+
+    EXPECT_NO_THROW(shm.grow(test_size * 2));
+    EXPECT_EQ(shm.size(), test_size * 2);
+    EXPECT_TRUE(shm.is_mapped());
+    EXPECT_EQ(shm.data<int>()[0], 0x1234);
+}
+#endif

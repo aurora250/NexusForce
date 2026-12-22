@@ -228,5 +228,47 @@ public:
 
 /** @} */ // Stacktrace
 
+
+/**
+ * @defgroup ExceptionHandling 异常处理
+ * @brief 异常处理类与工具
+ * @{
+ */
+
+/**
+ * @class traced_exception_wrapper
+ * @brief 携带显式堆栈跟踪的异常包装器
+ */
+class traced_exception_wrapper final : public owned_exception_wrapper {
+private:
+    stacktrace trace_; ///< 显式保存的堆栈跟踪
+
+public:
+    /**
+     * @brief 构造函数
+     * @param exception 异常对象的所有权
+     * @param trace 要保存的堆栈跟踪
+     */
+    traced_exception_wrapper(unique_ptr<exception> exception, stacktrace trace) :
+    owned_exception_wrapper(move(exception)),
+    trace_(move(trace)) {}
+
+    /**
+     * @brief 获取保存的堆栈跟踪
+     * @return 堆栈跟踪常量引用
+     */
+    NEFORCE_NODISCARD const stacktrace& trace() const noexcept { return trace_; }
+
+    /**
+     * @brief 克隆包装器
+     * @return 复制异常对象与堆栈跟踪的新包装器
+     */
+    NEFORCE_NODISCARD unique_ptr<exception_wrapper> clone() const override {
+        return make_unique<traced_exception_wrapper>(unique_ptr<exception>(exception_->clone()), trace_);
+    }
+};
+
+/** @} */ // ExceptionHandling
+
 NEFORCE_END_NAMESPACE__
 #endif // NEFORCE_CORE_SYSTEM_STACKTRACE_HPP__

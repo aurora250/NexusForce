@@ -65,24 +65,27 @@ namespace {
 
 #else
     pipe& get_signal_pipe() {
-        static pipe p(false);
-        return p;
+        static auto* p = new pipe(false);
+        return *p;
     }
 
-    pipe* g_signal_pipe = nullptr;
-    struct ::sigaction* g_previous_actions = nullptr;
-    volatile sig_atomic_t g_chain_previous[64]{};
-    volatile sig_atomic_t g_chain_enabled = 1;
+    atomic<pipe*> g_signal_pipe{nullptr};
+    atomic<struct ::sigaction*> g_previous_actions{nullptr};
+    atomic<int> g_action_slots[64]{};
+    atomic<int> g_chain_previous[64]{};
+    atomic<int> g_chain_enabled{1};
 
     void posix_handler(const int sig, ::siginfo_t* info, void* context) {
         const int saved_errno = errno;
-        if (sig > 0 && sig < 64 && g_chain_previous[sig] == 1) {
+        if (sig > 0 && sig < 64 && g_chain_previous[sig].load(memory_order_acquire) == 1) {
             errno = saved_errno;
             return;
         }
-        if (sig > 0 && sig < 64 && g_chain_previous[sig] == 2 && g_chain_enabled != 0 &&
-            g_previous_actions != nullptr) {
-            const auto& previous = g_previous_actions[sig];
+        const int chain = (sig > 0 && sig < 64) ? g_chain_previous[sig].load(memory_order_acquire) : 0;
+        struct ::sigaction* const previous_actions = g_previous_actions.load(memory_order_acquire);
+        if (chain == 2 && g_chain_enabled.load(memory_order_acquire) != 0 && previous_actions != nullptr) {
+            const int slot = (sig > 0 && sig < 64) ? g_action_slots[sig].load(memory_order_acquire) : 0;
+            const auto& previous = previous_actions[slot * 64 + sig];
             if ((previous.sa_flags & SA_SIGINFO) != 0 && previous.sa_sigaction != nullptr) {
                 previous.sa_sigaction(sig, info, context);
             } else if (previous.sa_handler != nullptr && previous.sa_handler != SIG_DFL &&
@@ -90,14 +93,63 @@ namespace {
                 previous.sa_handler(sig);
             }
         }
-        if (g_signal_pipe != nullptr) {
-            ::write(g_signal_pipe->native_write_handle(), &sig, sizeof(sig));
+        const pipe* const signal_pipe = g_signal_pipe.load(memory_order_acquire);
+        if (signal_pipe != nullptr) {
+            ::write(signal_pipe->native_write_handle(), &sig, sizeof(sig));
         }
         errno = saved_errno;
     }
 
 #endif
 
+    recursive_mutex& owner_mutex() {
+        static auto* const m = new recursive_mutex();
+        return *m;
+    }
+
+    flat_unordered_map<system_signal::signal, const void*>& signal_owners() {
+        static auto* const owners = new flat_unordered_map<system_signal::signal, const void*>();
+        return *owners;
+    }
+
+    flat_unordered_map<system_signal::event, const void*>& event_owners() {
+        static auto* const owners = new flat_unordered_map<system_signal::event, const void*>();
+        return *owners;
+    }
+
+    struct displaced_signal_handler {
+        const void* owner{nullptr};
+        const void* previous_owner{nullptr};
+        system_signal::notification_handler handler;
+    };
+
+    flat_unordered_map<system_signal::signal, vector<displaced_signal_handler>>& displaced_signal_handlers() {
+        static auto* const handlers = new flat_unordered_map<system_signal::signal, vector<displaced_signal_handler>>();
+        return *handlers;
+    }
+
+    flat_unordered_map<system_signal::event, vector<displaced_signal_handler>>& displaced_event_handlers() {
+        static auto* const handlers = new flat_unordered_map<system_signal::event, vector<displaced_signal_handler>>();
+        return *handlers;
+    }
+
+    thread_local const void* g_internal_owner = nullptr;
+
+    class internal_owner_scope {
+    public:
+        explicit internal_owner_scope(const void* owner) noexcept :
+        previous_(g_internal_owner) {
+            g_internal_owner = owner;
+        }
+
+        ~internal_owner_scope() noexcept { g_internal_owner = previous_; }
+
+        internal_owner_scope(const internal_owner_scope&) = delete;
+        internal_owner_scope& operator=(const internal_owner_scope&) = delete;
+
+    private:
+        const void* previous_{nullptr};
+    };
 } // namespace
 
 
@@ -117,7 +169,7 @@ struct system_signal::impl {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     waitable_event notify_event_{false, waitable_event::type::auto_reset};
 #else
-    struct ::sigaction old_actions_[64]{};
+    struct ::sigaction old_actions_[128]{};
     bool installed_[64]{};
 #endif
 
@@ -131,24 +183,28 @@ impl_(make_unique<impl>()) {
 }
 
 system_signal::~system_signal() {
+    impl_->guard_count_ = 0;
     stop_monitoring();
     cleanup();
 }
 
 system_signal& system_signal::instance() {
-    static system_signal instance;
-    return instance;
+    static auto* instance = new system_signal();
+    return *instance;
 }
 
 void system_signal::add_guard_ref() {
-    if (impl_->guard_count_++ == 0) {
+    if (impl_->guard_count_.fetch_add(1, memory_order_acq_rel) == 0) {
         start_monitoring();
     }
 }
 
 void system_signal::remove_guard_ref() noexcept {
-    if (--impl_->guard_count_ == 0) {
+    const int previous = impl_->guard_count_.fetch_sub(1, memory_order_acq_rel);
+    if (previous == 1) {
         stop_monitoring();
+    } else if (previous <= 0) {
+        impl_->guard_count_.store(0, memory_order_release);
     }
 }
 
@@ -160,23 +216,33 @@ void system_signal::install_signal_handler(const int native_signal) {
     if (impl_->installed_[native_signal]) {
         return;
     }
+    struct ::sigaction previous;
+    memory_zero(&previous);
+    if (::sigaction(native_signal, nullptr, &previous) != 0) {
+        return;
+    }
+    int chain = 0;
+    if ((previous.sa_flags & SA_SIGINFO) != 0 && previous.sa_sigaction != nullptr) {
+        chain = 2;
+    } else if (previous.sa_handler == SIG_IGN) {
+        chain = 1;
+    } else if (previous.sa_handler != nullptr && previous.sa_handler != SIG_DFL) {
+        chain = 2;
+    }
+    const int current_slot = g_action_slots[native_signal].load(memory_order_acquire);
+    const int next_slot = current_slot == 0 ? 1 : 0;
+    impl_->old_actions_[next_slot * 64 + native_signal] = previous;
+    g_action_slots[native_signal].store(next_slot, memory_order_release);
+    g_chain_previous[native_signal].store(chain, memory_order_release);
     struct ::sigaction action;
     memory_zero(&action);
     action.sa_sigaction = posix_handler;
     sigemptyset(&action.sa_mask);
     action.sa_flags = SA_SIGINFO | SA_RESTART;
-    if (::sigaction(native_signal, &action, &impl_->old_actions_[native_signal]) == 0) {
+    if (::sigaction(native_signal, &action, nullptr) == 0) {
         impl_->installed_[native_signal] = true;
-        const auto& previous = impl_->old_actions_[native_signal];
-        if ((previous.sa_flags & SA_SIGINFO) != 0 && previous.sa_sigaction != nullptr) {
-            g_chain_previous[native_signal] = 2;
-        } else if (previous.sa_handler == SIG_IGN) {
-            g_chain_previous[native_signal] = 1;
-        } else if (previous.sa_handler != nullptr && previous.sa_handler != SIG_DFL) {
-            g_chain_previous[native_signal] = 2;
-        } else {
-            g_chain_previous[native_signal] = 0;
-        }
+    } else {
+        g_chain_previous[native_signal].store(0, memory_order_release);
     }
 #else
     static_cast<void>(native_signal);
@@ -186,9 +252,11 @@ void system_signal::install_signal_handler(const int native_signal) {
 void system_signal::restore_signal_handler(const int native_signal) {
 #ifndef NEFORCE_PLATFORM_WINDOWS
     if (native_signal > 0 && native_signal < 64 && impl_->installed_[native_signal]) {
-        g_chain_previous[native_signal] = 0;
-        ::sigaction(native_signal, &impl_->old_actions_[native_signal], nullptr);
-        impl_->installed_[native_signal] = false;
+        const int slot = g_action_slots[native_signal].load(memory_order_acquire);
+        if (::sigaction(native_signal, &impl_->old_actions_[slot * 64 + native_signal], nullptr) == 0) {
+            g_chain_previous[native_signal].store(0, memory_order_release);
+            impl_->installed_[native_signal] = false;
+        }
     }
 #else
     static_cast<void>(native_signal);
@@ -199,9 +267,11 @@ void system_signal::restore_all_signal_handlers() {
 #ifndef NEFORCE_PLATFORM_WINDOWS
     for (int sig = 1; sig < 64; ++sig) {
         if (impl_->installed_[sig]) {
-            g_chain_previous[sig] = 0;
-            ::sigaction(sig, &impl_->old_actions_[sig], nullptr);
-            impl_->installed_[sig] = false;
+            const int slot = g_action_slots[sig].load(memory_order_acquire);
+            if (::sigaction(sig, &impl_->old_actions_[slot * 64 + sig], nullptr) == 0) {
+                g_chain_previous[sig].store(0, memory_order_release);
+                impl_->installed_[sig] = false;
+            }
         }
     }
 #endif
@@ -212,13 +282,13 @@ void system_signal::initialize() {
     g_notify_event = &impl_->notify_event_;
     ::SetConsoleCtrlHandler(windows_handler, TRUE);
 #else
-    g_signal_pipe = &get_signal_pipe();
-    g_previous_actions = impl_->old_actions_;
-    const int read_fd = g_signal_pipe->native_read_handle();
+    g_signal_pipe.store(&get_signal_pipe(), memory_order_release);
+    g_previous_actions.store(impl_->old_actions_, memory_order_release);
+    const int read_fd = g_signal_pipe.load(memory_order_acquire)->native_read_handle();
     const int rflags = ::fcntl(read_fd, F_GETFL, 0);
     ::fcntl(read_fd, F_SETFL, rflags | O_NONBLOCK);
 
-    const int write_fd = g_signal_pipe->native_write_handle();
+    const int write_fd = g_signal_pipe.load(memory_order_acquire)->native_write_handle();
     const int wflags = ::fcntl(write_fd, F_GETFL, 0);
     ::fcntl(write_fd, F_SETFL, wflags | O_NONBLOCK);
 
@@ -231,6 +301,7 @@ void system_signal::cleanup() {
     g_notify_event = nullptr;
 #else
     restore_all_signal_handlers();
+    g_previous_actions.store(nullptr, memory_order_release);
 #endif
 }
 
@@ -238,19 +309,41 @@ void system_signal::subscribe(const signal sig, notification_handler handler) {
     if (!handler) {
         NEFORCE_THROW_EXCEPTION(system_exception("Signal handler cannot be null"));
     }
+    lock<recursive_mutex> owner_guard(owner_mutex());
     lock<mutex> lk(impl_->mutex_);
+    if (g_internal_owner != nullptr) {
+        const auto existing = impl_->notification_handlers_.find(sig);
+        if (existing != impl_->notification_handlers_.end()) {
+            displaced_signal_handler record;
+            record.owner = g_internal_owner;
+            const auto owner_it = signal_owners().find(sig);
+            if (owner_it != signal_owners().end()) {
+                record.previous_owner = owner_it->second;
+            }
+            record.handler = existing->second;
+            displaced_signal_handlers()[sig].push_back(move(record));
+        } else {
+            displaced_signal_handlers().erase(sig);
+        }
+    } else {
+        displaced_signal_handlers().erase(sig);
+    }
     impl_->notification_handlers_[sig] = move(handler);
     install_signal_handler(signal_number(sig));
+    signal_owners().erase(sig);
 }
 
 void system_signal::subscribe(const vector<signal>& signals, const notification_handler& handler) {
     if (!handler) {
         NEFORCE_THROW_EXCEPTION(system_exception("Signal handler cannot be null"));
     }
+    lock<recursive_mutex> owner_guard(owner_mutex());
     lock<mutex> lk(impl_->mutex_);
     for (const auto sig: signals) {
+        displaced_signal_handlers().erase(sig);
         impl_->notification_handlers_[sig] = handler;
         install_signal_handler(signal_number(sig));
+        signal_owners().erase(sig);
     }
 }
 
@@ -258,35 +351,145 @@ void system_signal::subscribe(const event event, notification_handler handler) {
     if (!handler) {
         NEFORCE_THROW_EXCEPTION(system_exception("Signal handler cannot be null"));
     }
+    lock<recursive_mutex> owner_guard(owner_mutex());
     lock<mutex> lk(impl_->mutex_);
+    if (g_internal_owner != nullptr) {
+        const auto existing = impl_->event_handlers_.find(event);
+        if (existing != impl_->event_handlers_.end()) {
+            displaced_signal_handler record;
+            record.owner = g_internal_owner;
+            const auto owner_it = event_owners().find(event);
+            if (owner_it != event_owners().end()) {
+                record.previous_owner = owner_it->second;
+            }
+            record.handler = existing->second;
+            displaced_event_handlers()[event].push_back(move(record));
+        } else {
+            displaced_event_handlers().erase(event);
+        }
+    } else {
+        displaced_event_handlers().erase(event);
+    }
     impl_->event_handlers_[event] = move(handler);
+    event_owners().erase(event);
 }
 
 void system_signal::subscribe(const vector<event>& events, const notification_handler& handler) {
     if (!handler) {
         NEFORCE_THROW_EXCEPTION(system_exception("Signal handler cannot be null"));
     }
+    lock<recursive_mutex> owner_guard(owner_mutex());
     lock<mutex> lk(impl_->mutex_);
     for (const auto event: events) {
+        displaced_event_handlers().erase(event);
         impl_->event_handlers_[event] = handler;
+        event_owners().erase(event);
     }
 }
 
 void system_signal::unsubscribe(const signal sig) {
-    bool restore = false;
-    {
-        lock<mutex> lk(impl_->mutex_);
-        impl_->notification_handlers_.erase(sig);
-        restore = impl_->notification_handlers_.find(sig) == impl_->notification_handlers_.end();
+    lock<recursive_mutex> owner_guard(owner_mutex());
+    lock<mutex> lk(impl_->mutex_);
+    if (g_internal_owner != nullptr) {
+        const auto displaced = displaced_signal_handlers().find(sig);
+        if (displaced != displaced_signal_handlers().end()) {
+            auto& layers = displaced->second;
+            size_t index = layers.size();
+            for (size_t i = layers.size(); i > 0; --i) {
+                if (layers[i - 1].owner == g_internal_owner) {
+                    index = i - 1;
+                    break;
+                }
+            }
+            if (index < layers.size()) {
+                if (index + 1 == layers.size()) {
+                    auto record = move(layers.back());
+                    layers.pop_back();
+                    if (layers.empty()) {
+                        displaced_signal_handlers().erase(displaced);
+                    }
+                    impl_->notification_handlers_[sig] = move(record.handler);
+                    if (record.previous_owner != nullptr) {
+                        signal_owners()[sig] = record.previous_owner;
+                    } else {
+                        signal_owners().erase(sig);
+                    }
+                } else {
+                    layers[index + 1].handler = move(layers[index].handler);
+                    layers[index + 1].previous_owner = layers[index].previous_owner;
+                    layers.erase(layers.begin() +
+                                 static_cast<vector<displaced_signal_handler>::difference_type>(index));
+                }
+                return;
+            }
+            for (size_t i = 0; i < layers.size(); ++i) {
+                if (layers[i].previous_owner == g_internal_owner) {
+                    layers.erase(layers.begin() + static_cast<vector<displaced_signal_handler>::difference_type>(i));
+                    if (layers.empty()) {
+                        displaced_signal_handlers().erase(displaced);
+                    }
+                    return;
+                }
+            }
+        }
     }
-    if (restore) {
+    impl_->notification_handlers_.erase(sig);
+    signal_owners().erase(sig);
+    displaced_signal_handlers().erase(sig);
+    if (impl_->notification_handlers_.find(sig) == impl_->notification_handlers_.end()) {
         restore_signal_handler(signal_number(sig));
     }
 }
 
 void system_signal::unsubscribe(const event event) {
+    lock<recursive_mutex> owner_guard(owner_mutex());
     lock<mutex> lk(impl_->mutex_);
+    if (g_internal_owner != nullptr) {
+        const auto displaced = displaced_event_handlers().find(event);
+        if (displaced != displaced_event_handlers().end()) {
+            auto& layers = displaced->second;
+            size_t index = layers.size();
+            for (size_t i = layers.size(); i > 0; --i) {
+                if (layers[i - 1].owner == g_internal_owner) {
+                    index = i - 1;
+                    break;
+                }
+            }
+            if (index < layers.size()) {
+                if (index + 1 == layers.size()) {
+                    auto record = move(layers.back());
+                    layers.pop_back();
+                    if (layers.empty()) {
+                        displaced_event_handlers().erase(displaced);
+                    }
+                    impl_->event_handlers_[event] = move(record.handler);
+                    if (record.previous_owner != nullptr) {
+                        event_owners()[event] = record.previous_owner;
+                    } else {
+                        event_owners().erase(event);
+                    }
+                } else {
+                    layers[index + 1].handler = move(layers[index].handler);
+                    layers[index + 1].previous_owner = layers[index].previous_owner;
+                    layers.erase(layers.begin() +
+                                 static_cast<vector<displaced_signal_handler>::difference_type>(index));
+                }
+                return;
+            }
+            for (size_t i = 0; i < layers.size(); ++i) {
+                if (layers[i].previous_owner == g_internal_owner) {
+                    layers.erase(layers.begin() + static_cast<vector<displaced_signal_handler>::difference_type>(i));
+                    if (layers.empty()) {
+                        displaced_event_handlers().erase(displaced);
+                    }
+                    return;
+                }
+            }
+        }
+    }
     impl_->event_handlers_.erase(event);
+    event_owners().erase(event);
+    displaced_event_handlers().erase(event);
 }
 
 optional<system_signal::notification> system_signal::wait_for_notification(const int timeout_ms) {
@@ -350,9 +553,10 @@ void system_signal::stop_monitoring() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         impl_->notify_event_.set();
 #else
-        if (g_signal_pipe != nullptr) {
+        const auto* const signal_pipe = g_signal_pipe.load(memory_order_acquire);
+        if (signal_pipe != nullptr) {
             constexpr int wakeup = -1;
-            ::write(g_signal_pipe->native_write_handle(), &wakeup, sizeof(wakeup));
+            ::write(signal_pipe->native_write_handle(), &wakeup, sizeof(wakeup));
         }
 #endif
         impl_->cv_.notify_all();
@@ -370,8 +574,8 @@ void system_signal::stop_monitoring() noexcept {
 }
 
 void system_signal::reset_force() {
+    impl_->guard_count_.store(0, memory_order_release);
     stop_monitoring();
-    impl_->guard_count_ = 0;
     lock<mutex> lk(impl_->mutex_);
     for (auto it = impl_->event_handlers_.begin(); it != impl_->event_handlers_.end();) {
         if (it->first == event::custom_1 || it->first == event::custom_2 || it->first == event::force_exit) {
@@ -406,7 +610,7 @@ void system_signal::signal_thread_func() {
             }
         }
 #else
-        const int read_fd = g_signal_pipe->native_read_handle();
+        const int read_fd = g_signal_pipe.load(memory_order_acquire)->native_read_handle();
         ::fd_set rfds;
         FD_ZERO(&rfds);
         FD_SET(read_fd, &rfds);
@@ -738,7 +942,7 @@ bool system_signal::send_native(const int process_id, const int native_signal) n
 
 void system_signal::set_chain_existing_handlers(const bool enabled) noexcept {
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    g_chain_enabled = enabled ? 1 : 0;
+    g_chain_enabled.store(enabled ? 1 : 0, memory_order_release);
 #endif
 }
 
@@ -746,7 +950,7 @@ bool system_signal::chain_existing_handlers() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     return false;
 #else
-    return g_chain_enabled != 0;
+    return g_chain_enabled.load(memory_order_acquire) != 0;
 #endif
 }
 
@@ -995,8 +1199,9 @@ void system_signal::enqueue_notification_nolock(const notification& value, void*
     impl_->notify_event_.set();
 #else
     constexpr int wakeup = -2;
-    if (g_signal_pipe != nullptr) {
-        ::write(g_signal_pipe->native_write_handle(), &wakeup, sizeof(wakeup));
+    const auto* const signal_pipe = g_signal_pipe.load(memory_order_acquire);
+    if (signal_pipe != nullptr) {
+        ::write(signal_pipe->native_write_handle(), &wakeup, sizeof(wakeup));
     }
 #endif
 }
@@ -1034,5 +1239,90 @@ bool system_signal::unblock_signals(const vector<signal>& signals_to_unblock) {
     return true;
 #endif
 }
+
+NEFORCE_BEGIN_INNER__
+
+void signal_subscribe_owned(system_signal::signal sig, system_signal::notification_handler handler, const void* owner) {
+    lock<recursive_mutex> guard(owner_mutex());
+    internal_owner_scope scope(owner);
+    system_signal::instance().subscribe(sig, move(handler));
+    signal_owners()[sig] = owner;
+}
+
+void signal_subscribe_owned(system_signal::event ev, system_signal::notification_handler handler, const void* owner) {
+    lock<recursive_mutex> guard(owner_mutex());
+    internal_owner_scope scope(owner);
+    system_signal::instance().subscribe(ev, move(handler));
+    event_owners()[ev] = owner;
+}
+
+void signal_unsubscribe_owned(const void* owner) {
+    lock<recursive_mutex> guard(owner_mutex());
+    internal_owner_scope scope(owner);
+    vector<system_signal::signal> signals;
+    for (const auto& kv: signal_owners()) {
+        if (kv.second == owner) {
+            signals.push_back(kv.first);
+        }
+    }
+    for (const auto& kv: displaced_signal_handlers()) {
+        bool owns = false;
+        for (const auto& layer: kv.second) {
+            if (layer.owner == owner || layer.previous_owner == owner) {
+                owns = true;
+                break;
+            }
+        }
+        if (!owns) {
+            continue;
+        }
+        bool present = false;
+        for (const auto sig: signals) {
+            if (sig == kv.first) {
+                present = true;
+                break;
+            }
+        }
+        if (!present) {
+            signals.push_back(kv.first);
+        }
+    }
+    for (const auto sig: signals) {
+        system_signal::instance().unsubscribe(sig);
+    }
+    vector<system_signal::event> events;
+    for (const auto& kv: event_owners()) {
+        if (kv.second == owner) {
+            events.push_back(kv.first);
+        }
+    }
+    for (const auto& kv: displaced_event_handlers()) {
+        bool owns = false;
+        for (const auto& layer: kv.second) {
+            if (layer.owner == owner || layer.previous_owner == owner) {
+                owns = true;
+                break;
+            }
+        }
+        if (!owns) {
+            continue;
+        }
+        bool present = false;
+        for (const auto ev: events) {
+            if (ev == kv.first) {
+                present = true;
+                break;
+            }
+        }
+        if (!present) {
+            events.push_back(kv.first);
+        }
+    }
+    for (const auto ev: events) {
+        system_signal::instance().unsubscribe(ev);
+    }
+}
+
+NEFORCE_END_INNER__
 
 NEFORCE_END_NAMESPACE__

@@ -1,5 +1,6 @@
 #include <NeForce/core/system/share_memory.hpp>
 #include <NeForce/core/system/sysinfo.hpp>
+#include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/config/windef.hpp>
@@ -72,6 +73,18 @@ namespace {
         const size_t size = static_cast<const shm_header*>(base)->data_size;
         (void) ::munmap(base, page_size_or_default());
         return size;
+    }
+
+    constexpr int k_header_ready_timeout_ms = 1000;
+
+    bool wait_header_ready(shm_header* header) {
+        for (int waited = 0; waited < k_header_ready_timeout_ms; ++waited) {
+            if (atomic_load(&header->ready, memory_order::acquire) == 2) {
+                return true;
+            }
+            this_thread::sleep_for_ms(1);
+        }
+        return atomic_load(&header->ready, memory_order::acquire) == 2;
     }
 #endif
 
@@ -583,35 +596,38 @@ void share_memory::grow(size_t new_size) {
         mapped_size_ = new_size;
     }
 #else
+    const size_t old_size_value = size_;
     const size_t fd_new_size = data_offset_ + new_size;
     if (::ftruncate(handle_, static_cast<::off_t>(fd_new_size)) == -1) {
         const auto error = last_error();
         NEFORCE_THROW_EXCEPTION(share_memory_exception(error));
     }
 
-    size_ = new_size;
-
     if (mapped_addr_ != nullptr) {
         void* old_addr = original_mapped_addr_;
-        const size_t old_size = internal_mapped_size_;
-
-        original_mapped_addr_ = ::mremap(old_addr, old_size, fd_new_size, MREMAP_MAYMOVE);
-        if (original_mapped_addr_ == MAP_FAILED) {
-            original_mapped_addr_ = nullptr;
-            mapped_addr_ = nullptr;
+        const size_t old_map_size = internal_mapped_size_;
+        void* new_addr = ::mremap(old_addr, old_map_size, fd_new_size, MREMAP_MAYMOVE);
+        if (new_addr == MAP_FAILED) {
             const auto error = last_error();
+            (void) ::ftruncate(handle_, static_cast<::off_t>(data_offset_ + old_size_value));
             NEFORCE_THROW_EXCEPTION(share_memory_exception(error));
         }
+        original_mapped_addr_ = new_addr;
         mapped_addr_ = static_cast<char*>(original_mapped_addr_) + data_offset_;
         internal_mapped_size_ = fd_new_size;
         mapped_size_ = new_size;
     }
+
+    size_ = new_size;
 #endif
 }
 
 void share_memory::lock() {
     if (mapped_addr_ == nullptr) {
         NEFORCE_THROW_EXCEPTION(share_memory_exception("Shared memory must be mapped before locking"));
+    }
+    if (access_mode_ == access_mode::read_only) {
+        NEFORCE_THROW_EXCEPTION(share_memory_exception("Cannot lock read-only shared memory"));
     }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -633,6 +649,9 @@ void share_memory::lock() {
 }
 
 void share_memory::unlock() {
+    if (access_mode_ == access_mode::read_only) {
+        return;
+    }
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (mutex_handle_ == nullptr) {
         NEFORCE_THROW_EXCEPTION(share_memory_exception("Mutex not initialized; call map() first"));
@@ -649,6 +668,9 @@ void share_memory::unlock() {
 bool share_memory::try_lock() {
     if (mapped_addr_ == nullptr) {
         NEFORCE_THROW_EXCEPTION(share_memory_exception("Shared memory must be mapped before locking"));
+    }
+    if (access_mode_ == access_mode::read_only) {
+        NEFORCE_THROW_EXCEPTION(share_memory_exception("Cannot lock read-only shared memory"));
     }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -731,12 +753,11 @@ void* share_memory::map(size_t offset, const size_t length) {
         NEFORCE_THROW_EXCEPTION(share_memory_exception(error));
     }
 
+    bool initialized = true;
     {
         auto* header = static_cast<shm_header*>(original_mapped_addr_);
         if (access_mode_ == access_mode::read_only) {
-            while (atomic_load(&header->ready, memory_order::acquire) != 2) {
-                // spin-wait for the initializer to complete
-            }
+            initialized = wait_header_ready(header);
         } else {
             int expected = 0;
             if (atomic_cmpexch_strong(&header->ready, &expected, 1, memory_order::acquire, memory_order::relaxed)) {
@@ -751,11 +772,14 @@ void* share_memory::map(size_t offset, const size_t length) {
                 mutex_owner_ = true;
                 atomic_store(&header->ready, 2, memory_order::release);
             } else {
-                while (atomic_load(&header->ready, memory_order::acquire) != 2) {
-                    // spin-wait for the initializer to complete
-                }
+                initialized = wait_header_ready(header);
             }
         }
+    }
+    if (!initialized) {
+        (void) ::munmap(original_mapped_addr_, total_map);
+        original_mapped_addr_ = nullptr;
+        NEFORCE_THROW_EXCEPTION(share_memory_exception("Timed out waiting for shared memory initialization"));
     }
 #endif
 

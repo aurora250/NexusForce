@@ -71,6 +71,10 @@ struct format_options {
 /// @cond
 NEFORCE_BEGIN_INNER__
 
+NEFORCE_INLINE17 constexpr string_view decimal_pairs =
+        "00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354"
+        "555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899";
+
 NEFORCE_CONSTEXPR20 size_t write_uint_base(char* buffer, uint64_t value, const int base, const bool uppercase) {
     if (value == 0) {
         buffer[0] = '0';
@@ -79,18 +83,27 @@ NEFORCE_CONSTEXPR20 size_t write_uint_base(char* buffer, uint64_t value, const i
 
     size_t len = 0;
     if (base == 10) {
+        char reversed[24];
+        char* end = reversed + sizeof(reversed);
         while (value >= 100) {
-            const auto remainder = static_cast<uint32_t>(value % 100U);
+            const auto remainder = static_cast<size_t>(value % 100U);
             value /= 100U;
-            buffer[len++] = static_cast<char>('0' + remainder % 10U);
-            buffer[len++] = static_cast<char>('0' + remainder / 10U);
+            end -= 2;
+            end[0] = decimal_pairs[remainder * 2UL];
+            end[1] = decimal_pairs[remainder * 2UL + 1UL];
         }
         if (value >= 10) {
-            buffer[len++] = static_cast<char>('0' + value % 10U);
-            buffer[len++] = static_cast<char>('0' + value / 10U);
+            end -= 2;
+            end[0] = decimal_pairs[value * 2];
+            end[1] = decimal_pairs[value * 2 + 1];
         } else {
-            buffer[len++] = static_cast<char>('0' + value);
+            *--end = static_cast<char>('0' + value);
         }
+        const auto count = static_cast<size_t>(reversed + sizeof(reversed) - end);
+        for (size_t i = 0; i < count; ++i) {
+            buffer[i] = end[i];
+        }
+        return count;
     } else {
         constexpr string_view digits_lower = "0123456789abcdef";
         constexpr string_view digits_upper = "0123456789ABCDEF";
@@ -108,6 +121,30 @@ NEFORCE_CONSTEXPR20 size_t write_uint_base(char* buffer, uint64_t value, const i
         buffer[j] = c;
     }
     return len;
+}
+
+NEFORCE_CONSTEXPR20 void append_uint_decimal(string& out, uint64_t value) {
+    if (value == 0) {
+        out.push_back('0');
+        return;
+    }
+    char buffer[24];
+    char* end = buffer + sizeof(buffer);
+    while (value >= 100) {
+        const auto remainder = static_cast<size_t>(value % 100U);
+        value /= 100U;
+        end -= 2;
+        end[0] = decimal_pairs[remainder * 2UL];
+        end[1] = decimal_pairs[remainder * 2UL + 1UL];
+    }
+    if (value >= 10) {
+        end -= 2;
+        end[0] = decimal_pairs[value * 2];
+        end[1] = decimal_pairs[value * 2 + 1];
+    } else {
+        *--end = static_cast<char>('0' + value);
+    }
+    out.append(end, static_cast<size_t>(buffer + sizeof(buffer) - end));
 }
 
 NEFORCE_CONSTEXPR20 string uint_to_string_base(uint64_t value, const int base, const bool uppercase) {
@@ -161,11 +198,31 @@ constexpr format_type to_number_type(const char c) {
 
 constexpr format_options parse_number_format(const string_view& fmt_str) {
     format_options options;
-    size_t pos = 0;
 
     if (fmt_str.empty()) {
         return options;
     }
+
+    if (fmt_str[0] == '.') {
+        size_t precision_end = 1;
+        int precision = 0;
+        while (precision_end < fmt_str.size() && is_digit(fmt_str[precision_end])) {
+            precision = precision * 10 + (fmt_str[precision_end] - '0');
+            ++precision_end;
+        }
+        if (precision_end > 1 && (precision_end == fmt_str.size() || precision_end + 1 == fmt_str.size())) {
+            options.precision = precision;
+            if (precision_end < fmt_str.size()) {
+                const char type_char = fmt_str[precision_end];
+                options.type = to_number_type(type_char);
+                if (type_char == 'X' || type_char == 'E' || type_char == 'G' || type_char == 'B') {
+                    options.uppercase = true;
+                }
+            }
+            return options;
+        }
+    }
+    size_t pos = 0;
 
     bool found_align = false;
     if (pos + 1 < fmt_str.size()) {
@@ -819,6 +876,41 @@ NEFORCE_CONSTEXPR20 void append_arg_impl(string& out, const T& value, const form
     }
 #endif
     const int precision = (options.precision >= 0) ? options.precision : 6;
+    const auto double_value = static_cast<double>(value);
+    const bool plain_options =
+            options.width <= 0 && !options.show_sign && !options.space_sign && !options.alternate && !options.uppercase;
+    if (plain_options) {
+        if (options.type == format_type::fixed) {
+            if (is_nan(double_value)) {
+                out += "nan";
+                return;
+            }
+            if (is_pos_infinity(double_value)) {
+                out += "inf";
+                return;
+            }
+            if (is_neg_infinity(double_value)) {
+                out += "-inf";
+                return;
+            }
+            const bool negative = (double_value < 0) || (double_value == 0 && _NEFORCE signbit(double_value));
+            if (negative) {
+                out.push_back('-');
+            }
+            const double magnitude = negative ? -double_value : double_value;
+            const string raw = inner::float_to_string_exact(magnitude, precision, false, 340);
+            out += raw;
+            return;
+        }
+        if (options.type == format_type::default_ && options.precision < 0) {
+            inner::append_float_shortest(out, double_value);
+            return;
+        }
+        if (options.type != format_type::scientific) {
+            inner::append_float_sig(out, double_value, precision);
+            return;
+        }
+    }
     string raw;
     switch (options.type) {
         case format_type::scientific: {
@@ -833,19 +925,17 @@ NEFORCE_CONSTEXPR20 void append_arg_impl(string& out, const T& value, const form
             if (options.type == format_type::default_ && options.precision < 0) {
                 if (options.width <= 0 && !options.show_sign && !options.space_sign && !options.alternate &&
                     !options.uppercase) {
-                    inner::append_float_shortest(out, static_cast<double>(value));
+                    inner::append_float_shortest(out, double_value);
                     return;
                 }
-                raw = _NEFORCE inner::float_to_string_shortest(static_cast<double>(value));
+                raw = inner::float_to_string_shortest(double_value);
             } else {
                 if (options.width <= 0 && !options.show_sign && !options.space_sign && !options.alternate &&
                     !options.uppercase) {
-                    inner::append_float_sig(out, static_cast<double>(value),
-                                            options.precision >= 0 ? options.precision : 6);
+                    inner::append_float_sig(out, double_value, options.precision >= 0 ? options.precision : 6);
                     return;
                 }
-                raw = _NEFORCE inner::float_to_string_sig(static_cast<double>(value),
-                                                          options.precision >= 0 ? options.precision : 6);
+                raw = inner::float_to_string_sig(double_value, options.precision >= 0 ? options.precision : 6);
             }
             break;
         }
@@ -870,6 +960,56 @@ NEFORCE_CONSTEXPR20 void append_arg_impl(string& out, const T& value, const form
 template <typename T>
 NEFORCE_CONSTEXPR20 void append_arg(string& out, const T& value, const format_options& options) {
     append_arg_impl(out, value, options, typename format_arg_kind<decay_t<T>>::type{});
+}
+
+template <typename T>
+NEFORCE_CONSTEXPR20 enable_if_t<is_standard_integral_v<T> && !is_same_v<T, bool> && !is_same_v<T, char>, void>
+append_arg_default(string& out, const T& value) {
+    using unsigned_type = make_unsigned_t<T>;
+    const bool is_negative = is_signed_v<T> && (value < 0);
+    const auto magnitude =
+            is_negative ? static_cast<uint64_t>(static_cast<unsigned_type>(0 - static_cast<unsigned_type>(value)))
+                        : static_cast<uint64_t>(static_cast<unsigned_type>(value));
+    if (is_negative) {
+        out.push_back('-');
+    }
+    append_uint_decimal(out, magnitude);
+    return;
+}
+
+NEFORCE_CONSTEXPR20 void append_arg_default(string& out, const string& value) { out += value; }
+
+NEFORCE_CONSTEXPR20 void append_arg_default(string& out, const string_view value) { out += value; }
+
+NEFORCE_CONSTEXPR20 void append_arg_default(string& out, const char* value) {
+    out += value == nullptr ? "nullptr" : value;
+}
+
+template <typename T>
+NEFORCE_CONSTEXPR20 enable_if_t<!(is_standard_integral_v<T> && !is_same_v<T, bool> && !is_same_v<T, char>), void>
+append_arg_default(string& out, const T& value) {
+    append_arg(out, value, format_options{});
+    return;
+}
+
+template <size_t I, typename Tuple>
+NEFORCE_CONSTEXPR20 enable_if_t<I == tuple_size_v<Tuple>, void>
+format_get_and_append_default(string& out, const size_t idx, const Tuple& args) {
+    (void) out;
+    (void) idx;
+    (void) args;
+    NEFORCE_THROW_EXCEPTION(value_exception("Format argument index out of range"));
+}
+
+template <size_t I, typename Tuple>
+NEFORCE_CONSTEXPR20 enable_if_t<(I < tuple_size_v<Tuple>), void>
+format_get_and_append_default(string& out, const size_t idx, const Tuple& args) {
+    if (idx == I) {
+        append_arg_default(out, _NEFORCE get<I>(args));
+        return;
+    }
+    format_get_and_append_default<I + 1, Tuple>(out, idx, args);
+    return;
 }
 
 template <size_t I, typename Tuple>
@@ -966,6 +1106,15 @@ NEFORCE_CONSTEXPR20 void format_impl(const string_view fmt, size_t& pos, string&
             if (pos + 1 < fmt.size() && fmt[pos + 1] == '{') {
                 out += '{';
                 pos += 2;
+                continue;
+            }
+            if (pos + 1 < fmt.size() && fmt[pos + 1] == '}') {
+                pos += 2;
+                const size_t arg_idx = next_seq++;
+                if (arg_idx >= tuple_size_v<Tuple>) {
+                    NEFORCE_THROW_EXCEPTION(value_exception("Format argument index out of range"));
+                }
+                inner::format_get_and_append_default<0, Tuple>(out, arg_idx, args);
                 continue;
             }
             ++pos;

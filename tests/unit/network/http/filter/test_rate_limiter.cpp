@@ -14,6 +14,10 @@ namespace {
 
         NEFORCE_NODISCARD const redis_endpoint& endpoint() const noexcept override { return endpoint_; }
         bool connect(string& /*error*/) override {
+            ++connect_attempts;
+            if (connect_fails) {
+                return false;
+            }
             connected_ = true;
             return true;
         }
@@ -32,6 +36,8 @@ namespace {
 
     public:
         vector<string> last_args;
+        int connect_attempts = 0;
+        bool connect_fails = false;
     };
 } // namespace
 
@@ -548,4 +554,141 @@ TEST(TokenBucketExtra, FilterPerRouteUserKeyAndSuccessHeaders) {
     http_response empty_user_response;
     EXPECT_TRUE(filter.pre_filter(empty_user, empty_user_response));
     EXPECT_EQ(filter.name(), "token_bucket_filter");
+}
+
+TEST(RateLimitAdditional, RetryAfterZeroWhenBucketExceedsCapacityAndFilterMetadata) {
+    token_bucket bucket(1.0, 1.0);
+    bucket.last_refill = milliseconds{1000};
+    bucket.tokens = 2.0;
+    double remaining = -1.0;
+    uint64_t retry = 1;
+    EXPECT_TRUE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
+    EXPECT_DOUBLE_EQ(remaining, 1.0);
+    EXPECT_EQ(retry, 0u);
+
+    token_bucket_filter filter;
+    http_request request;
+    http_response response;
+    filter.do_filter(request, response);
+    EXPECT_EQ(filter.name(), "token_bucket_filter");
+}
+
+
+TEST(RedisRateLimiterTest, EndpointConstructorAndTransportReplacement) {
+    redis_rate_limit_options options;
+    redis_rate_limiter_filter filter(redis_endpoint("127.0.0.1", ports::redis), options);
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->reply = redis_reply::make_array({redis_reply::make_integer(2), redis_reply::make_integer(2000)});
+    filter.set_transport(transport);
+
+    auto request = make_request(http_method::GET(), "/api");
+    request.remote_address = "10.0.0.9";
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    EXPECT_EQ(response.header("X-RateLimit-Limit"), "60");
+    EXPECT_EQ(response.header("X-RateLimit-Remaining"), "58");
+    EXPECT_EQ(response.header("X-RateLimit-Reset"), "2");
+}
+
+TEST(RedisRateLimiterTest, NullTransportConnectFailureAndHeaderSuppression) {
+    redis_rate_limit_options options;
+    options.emit_fallback_header = false;
+    redis_rate_limiter_filter filter(shared_ptr<redis_transport>{}, options);
+    auto request = make_request(http_method::GET(), "/fallback");
+    request.remote_address = "10.0.0.10";
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    EXPECT_EQ(filter.fallback_count(), 1u);
+    EXPECT_TRUE(response.header("X-RateLimit-Fallback").empty());
+
+    options.emit_rate_limit_headers = false;
+    redis_rate_limiter_filter silent(shared_ptr<redis_transport>{}, options);
+    http_response silent_response;
+    EXPECT_TRUE(silent.pre_filter(request, silent_response));
+    EXPECT_EQ(silent.fallback_count(), 1u);
+    EXPECT_TRUE(silent_response.header("X-RateLimit-Limit").empty());
+    EXPECT_TRUE(silent_response.header("X-RateLimit-Remaining").empty());
+    EXPECT_TRUE(silent_response.header("X-RateLimit-Reset").empty());
+
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->connect_fails = true;
+    redis_rate_limit_options retry_options;
+    retry_options.fallback_rate = 100.0;
+    retry_options.fallback_burst = 100.0;
+    redis_rate_limiter_filter offline(transport, retry_options);
+    http_response offline_response;
+    EXPECT_TRUE(offline.pre_filter(request, offline_response));
+    EXPECT_EQ(offline.fallback_count(), 1u);
+    EXPECT_EQ(transport->connect_attempts, 1);
+}
+
+TEST(RedisRateLimiterTest, MalformedRepliesFallBackToTokenBucket) {
+    struct reply_case {
+        redis_reply reply;
+    };
+    const reply_case cases[] = {
+            {redis_reply::make_array({redis_reply::make_integer(1)})},
+            {redis_reply::make_array({redis_reply::make_string("1"), redis_reply::make_integer(60000)})},
+            {redis_reply::make_array({redis_reply::make_integer(1), redis_reply::make_string("60000")})},
+    };
+    for (const auto& current: cases) {
+        auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+        transport->reply = current.reply;
+        redis_rate_limit_options options;
+        options.fallback_rate = 100.0;
+        options.fallback_burst = 100.0;
+        redis_rate_limiter_filter filter(transport, options);
+        auto request = make_request(http_method::GET(), "/malformed-shape");
+        request.remote_address = "10.0.0.11";
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(filter.fallback_count(), 1u);
+    }
+}
+
+TEST(RedisRateLimiterTest, LimitEqualityNegativeCountAndZeroTtlBoundaries) {
+    {
+        auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+        transport->reply = redis_reply::make_array({redis_reply::make_integer(60), redis_reply::make_integer(2000)});
+        redis_rate_limit_options options;
+        options.limit = 60;
+        redis_rate_limiter_filter filter(transport, options);
+        auto request = make_request(http_method::GET(), "/equal");
+        request.remote_address = "10.0.0.12";
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("X-RateLimit-Remaining"), "0");
+        EXPECT_EQ(response.header("X-RateLimit-Reset"), "2");
+    }
+    {
+        auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+        transport->reply = redis_reply::make_array({redis_reply::make_integer(-5), redis_reply::make_integer(0)});
+        redis_rate_limit_options options;
+        options.limit = 60;
+        redis_rate_limiter_filter filter(transport, options);
+        auto request = make_request(http_method::GET(), "/negative");
+        request.remote_address = "10.0.0.13";
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+        EXPECT_EQ(response.header("X-RateLimit-Limit"), "60");
+        EXPECT_EQ(response.header("X-RateLimit-Remaining"), "60");
+        EXPECT_EQ(response.header("X-RateLimit-Reset"), "1");
+    }
+}
+
+TEST(RedisRateLimiterTest, DisabledHeadersStillApplyLimitDecision) {
+    auto transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    transport->reply = redis_reply::make_array({redis_reply::make_integer(61), redis_reply::make_integer(1500)});
+    redis_rate_limit_options options;
+    options.limit = 60;
+    options.emit_rate_limit_headers = false;
+    redis_rate_limiter_filter filter(transport, options);
+    auto request = make_request(http_method::GET(), "/silent");
+    request.remote_address = "10.0.0.14";
+    http_response response;
+    EXPECT_FALSE(filter.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 429u);
+    EXPECT_TRUE(response.header("X-RateLimit-Limit").empty());
+    EXPECT_TRUE(response.header("X-RateLimit-Remaining").empty());
+    EXPECT_TRUE(response.header("X-RateLimit-Reset").empty());
 }

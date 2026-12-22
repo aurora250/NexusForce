@@ -48,6 +48,18 @@ namespace {
         byte_reader cursor(bytes.data(), bytes.size());
         return quic_decode_frame(cursor);
     }
+
+    template <typename Action>
+    void expect_protocol_error_containing(Action&& action, const char* text) {
+        bool thrown = false;
+        try {
+            action();
+        } catch (const quic_protocol_exception& error) {
+            thrown = true;
+            EXPECT_TRUE(string(error.what()).contains(text)) << error.what();
+        }
+        EXPECT_TRUE(thrown) << text;
+    }
 } // namespace
 
 
@@ -1053,4 +1065,531 @@ TEST(QuicVersionNegotiation, RejectsTruncatedPacket) {
     EXPECT_THROW(
             static_cast<void>(quic_decode_version_negotiation(const_byte_view(encoded.data(), encoded.size() - 1))),
             quic_protocol_exception);
+}
+
+TEST(QuicFrame, FrameTypeNamesCoverAllTypes) {
+    struct expected_name {
+        quic_frame_type type;
+        const char* name;
+    };
+    const expected_name names[] = {
+            {quic_frame_type::padding, "PADDING"},
+            {quic_frame_type::ping, "PING"},
+            {quic_frame_type::ack, "ACK"},
+            {quic_frame_type::ack_ecn, "ACK_ECN"},
+            {quic_frame_type::reset_stream, "RESET_STREAM"},
+            {quic_frame_type::stop_sending, "STOP_SENDING"},
+            {quic_frame_type::crypto, "CRYPTO"},
+            {quic_frame_type::new_token, "NEW_TOKEN"},
+            {quic_frame_type::stream, "STREAM"},
+            {quic_frame_type::max_data, "MAX_DATA"},
+            {quic_frame_type::max_stream_data, "MAX_STREAM_DATA"},
+            {quic_frame_type::max_streams_bidi, "MAX_STREAMS_BIDI"},
+            {quic_frame_type::max_streams_uni, "MAX_STREAMS_UNI"},
+            {quic_frame_type::data_blocked, "DATA_BLOCKED"},
+            {quic_frame_type::stream_data_blocked, "STREAM_DATA_BLOCKED"},
+            {quic_frame_type::streams_blocked_bidi, "STREAMS_BLOCKED_BIDI"},
+            {quic_frame_type::streams_blocked_uni, "STREAMS_BLOCKED_UNI"},
+            {quic_frame_type::new_connection_id, "NEW_CONNECTION_ID"},
+            {quic_frame_type::retire_connection_id, "RETIRE_CONNECTION_ID"},
+            {quic_frame_type::path_challenge, "PATH_CHALLENGE"},
+            {quic_frame_type::path_response, "PATH_RESPONSE"},
+            {quic_frame_type::connection_close_transport, "CONNECTION_CLOSE_TRANSPORT"},
+            {quic_frame_type::connection_close_application, "CONNECTION_CLOSE_APPLICATION"},
+            {quic_frame_type::handshake_done, "HANDSHAKE_DONE"},
+            {quic_frame_type::datagram, "DATAGRAM"},
+            {quic_frame_type::datagram_with_length, "DATAGRAM_LEN"},
+            {quic_frame_type::unknown, "UNKNOWN"},
+    };
+    for (const auto& entry: names) {
+        EXPECT_TRUE(quic_frame_type_name(entry.type).equal_to(entry.name)) << entry.name;
+    }
+}
+
+TEST(QuicFrame, RejectsInvalidAckEncodingVariants) {
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::ack;
+        frame.largest_acknowledged = 100;
+        quic_ack_range first;
+        first.smallest = 90;
+        first.largest = 100;
+        frame.ack_ranges.push_back(first);
+        quic_ack_range second;
+        second.smallest = 50;
+        second.largest = 40;
+        frame.ack_ranges.push_back(second);
+        QUIC_EXPECT_THROW(quic_encode_frame(frame), quic_protocol_exception);
+    }
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::ack;
+        frame.largest_acknowledged = 100;
+        quic_ack_range first;
+        first.smallest = 90;
+        first.largest = 100;
+        frame.ack_ranges.push_back(first);
+        quic_ack_range second;
+        second.smallest = quic_varint_max + 1;
+        second.largest = quic_varint_max + 1;
+        frame.ack_ranges.push_back(second);
+        QUIC_EXPECT_THROW(quic_encode_frame(frame), quic_protocol_exception);
+    }
+}
+
+TEST(QuicTransportParameters, PreferredAddressSupportsZeroAddressesAndRejectsInvalidLengths) {
+    quic_transport_parameters parameters;
+    parameters.has_preferred_address = true;
+    parameters.preferred_address.connection_id = bytes({7});
+    parameters.preferred_address.stateless_reset_token = bytes_repeat(0x55, quic_stateless_reset_token_size);
+    const byte_vector encoded = quic_encode_transport_parameters(parameters);
+    const quic_transport_parameters decoded =
+            quic_decode_transport_parameters(const_byte_view(encoded.data(), encoded.size()));
+    ASSERT_TRUE(decoded.has_preferred_address);
+    EXPECT_TRUE(decoded.preferred_address.ipv4_address.equal_to(bytes_repeat(0x00, 4)));
+    EXPECT_TRUE(decoded.preferred_address.ipv6_address.equal_to(bytes_repeat(0x00, 16)));
+    EXPECT_EQ(decoded.preferred_address.ipv4_port, 0u);
+    EXPECT_EQ(decoded.preferred_address.ipv6_port, 0u);
+    EXPECT_TRUE(decoded.preferred_address.connection_id.equal_to(bytes({7})));
+    EXPECT_TRUE(decoded.preferred_address.stateless_reset_token.equal_to(
+            bytes_repeat(0x55, quic_stateless_reset_token_size)));
+
+    parameters.preferred_address.ipv6_address = bytes({1, 2, 3});
+    QUIC_EXPECT_THROW(quic_encode_transport_parameters(parameters), quic_protocol_exception);
+    parameters.preferred_address.ipv6_address.clear();
+    parameters.preferred_address.connection_id.clear();
+    QUIC_EXPECT_THROW(quic_encode_transport_parameters(parameters), quic_protocol_exception);
+    parameters.preferred_address.connection_id = bytes_repeat(0x00, 21);
+    QUIC_EXPECT_THROW(quic_encode_transport_parameters(parameters), quic_protocol_exception);
+
+    byte_vector truncated(41, 0x00);
+    truncated[24] = 0x01;
+    const byte_vector truncated_parameter = make_tlv(0x0D, truncated);
+    QUIC_EXPECT_THROW(
+            quic_decode_transport_parameters(const_byte_view(truncated_parameter.data(), truncated_parameter.size())),
+            quic_protocol_exception);
+
+    byte_vector trailing(43, 0x00);
+    trailing[24] = 0x01;
+    trailing[42] = 0xCC;
+    const byte_vector trailing_parameter = make_tlv(0x0D, trailing);
+    QUIC_EXPECT_THROW(
+            quic_decode_transport_parameters(const_byte_view(trailing_parameter.data(), trailing_parameter.size())),
+            quic_protocol_exception);
+}
+
+TEST(QuicVersionNegotiation, RejectsInvalidHeaderAndVersionValues) {
+    quic_version_negotiation_packet packet;
+    packet.supported_versions = {0};
+    EXPECT_THROW(static_cast<void>(quic_encode_version_negotiation(packet)), quic_protocol_exception);
+
+    const byte_vector empty;
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(empty.data(), empty.size())), quic_protocol_exception);
+    const byte_vector invalid_first = bytes({0x00, 0x00, 0x00, 0x00, 0x00});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(invalid_first.data(), invalid_first.size())),
+                 quic_protocol_exception);
+    const byte_vector wrong_version = bytes({0x80, 0x00, 0x00, 0x00, 0x01});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(wrong_version.data(), wrong_version.size())),
+                 quic_protocol_exception);
+    const byte_vector oversized_cid = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 21});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(oversized_cid.data(), oversized_cid.size())),
+                 quic_protocol_exception);
+    const byte_vector zero_version = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(zero_version.data(), zero_version.size())),
+                 quic_protocol_exception);
+}
+
+TEST(QuicVarint, DecodeViewRejectsOffsetPastEnd) {
+    const byte_vector data = bytes({0x00});
+    size_t offset = 0;
+    EXPECT_FALSE(quic_varint_decode(const_byte_view(data.data(), 0), offset).has_value());
+    offset = 1;
+    EXPECT_FALSE(quic_varint_decode(const_byte_view(data.data(), 1), offset).has_value());
+}
+
+TEST(QuicPacketNumber, DecodesWrappedCandidate) { EXPECT_EQ(quic_decode_packet_number(0x10000, 0xFFFF, 2), 0xFFFFu); }
+
+TEST(QuicLongHeader, RejectsInvalidTokensAndRetryTags) {
+    {
+        quic_long_header header;
+        header.type = quic_long_packet_type::retry;
+        header.version = quic_version_1;
+        header.destination_connection_id = bytes({1});
+        header.source_connection_id = bytes({2});
+        header.retry_token = bytes({3});
+        header.retry_integrity_tag = bytes({4, 5});
+        QUIC_EXPECT_THROW(quic_encode_long_header(header, 0), quic_protocol_exception);
+    }
+    {
+        const byte_vector encoded = bytes({0xC0, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x05});
+        byte_reader cursor(encoded.data(), encoded.size());
+        QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
+    }
+    {
+        const byte_vector encoded = bytes({0xF0, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00});
+        byte_reader cursor(encoded.data(), encoded.size());
+        QUIC_EXPECT_THROW(quic_decode_long_header(cursor), quic_protocol_exception);
+    }
+}
+
+TEST(QuicFrame, RejectsMalformedAckAndUnknownFrameTypes) {
+    expect_decode_frame_throws(bytes({0x02, 0x0A, 0x00, 0x01, 0x00, 0x0A, 0x00}));
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::ack;
+        frame.largest_acknowledged = 100;
+        quic_ack_range first;
+        first.smallest = 90;
+        first.largest = 99;
+        frame.ack_ranges.push_back(first);
+        QUIC_EXPECT_THROW(quic_encode_frame(frame), quic_protocol_exception);
+    }
+    {
+        quic_frame frame;
+        frame.type = static_cast<quic_frame_type>(0x7F);
+        QUIC_EXPECT_THROW(quic_encode_frame(frame), quic_protocol_exception);
+    }
+    const quic_frame unknown = decode_frame_bytes(bytes({0x21, 0xAA}));
+    EXPECT_TRUE(unknown.type == quic_frame_type::unknown);
+    EXPECT_EQ(unknown.raw_type, 0x21u);
+    EXPECT_TRUE(unknown.data.equal_to(bytes({0xAA})));
+}
+
+TEST(QuicFrame, RejectsOversizedConnectionIds) {
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::new_connection_id;
+        frame.sequence_number = 1;
+        frame.retire_prior_to = 0;
+        frame.connection_id = bytes_repeat(0x01, 21);
+        frame.stateless_reset_token = bytes_repeat(0x00, quic_stateless_reset_token_size);
+        QUIC_EXPECT_THROW(quic_encode_frame(frame), quic_protocol_exception);
+    }
+    expect_decode_frame_throws(bytes({0x18, 0x01, 0x00, 0x15}));
+}
+
+TEST(QuicTransportParameters, PreferredAddressRejectsShortValueAndOversizedConnectionIdLength) {
+    const byte_vector short_value = make_tlv(0x0D, bytes_repeat(0x00, 40));
+    QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(short_value.data(), short_value.size())),
+                      quic_protocol_exception);
+
+    byte_vector oversized = bytes_repeat(0x00, 41);
+    oversized[24] = 21;
+    const byte_vector parameter = make_tlv(0x0D, oversized);
+    QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(parameter.data(), parameter.size())),
+                      quic_protocol_exception);
+}
+
+TEST(QuicTransportParameters, RejectsInvalidEncodedVarintValue) {
+    const byte_vector payload = make_tlv(0x01, bytes({0x40}));
+    QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(payload.data(), payload.size())),
+                      quic_protocol_exception);
+}
+
+TEST(QuicVersionNegotiation, RejectsTruncatedConnectionIdAndMissingVersions) {
+    const byte_vector truncated_cid = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x05, 0x01});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(truncated_cid.data(), truncated_cid.size())),
+                 quic_protocol_exception);
+    const byte_vector missing_cid_length = bytes({0x80, 0x00, 0x00, 0x00, 0x00});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(missing_cid_length.data(), missing_cid_length.size())),
+                 quic_protocol_exception);
+    const byte_vector no_versions = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
+    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(no_versions.data(), no_versions.size())),
+                 quic_protocol_exception);
+}
+
+TEST(QuicShortHeader, EncodesAndDecodesClearedFlags) {
+    quic_short_header header;
+    header.fixed_bit = false;
+    header.spin_bit = false;
+    header.key_phase = false;
+    header.reserved_bits = 0;
+    header.packet_number_length = 1;
+    header.packet_number = 0x7F;
+    header.destination_connection_id = bytes({1, 2, 3, 4});
+    const byte_vector encoded = quic_encode_short_header(header);
+    EXPECT_TRUE(encoded.equal_to(bytes({0x00, 1, 2, 3, 4, 0x7F})));
+
+    byte_reader cursor(encoded.data(), encoded.size());
+    const quic_short_header decoded = quic_decode_short_header(cursor, 4);
+    EXPECT_FALSE(decoded.fixed_bit);
+    EXPECT_FALSE(decoded.spin_bit);
+    EXPECT_FALSE(decoded.key_phase);
+    EXPECT_EQ(decoded.reserved_bits, 0u);
+    EXPECT_EQ(decoded.packet_number_length, 1u);
+    EXPECT_EQ(decoded.packet_number, 0x7Fu);
+    EXPECT_TRUE(cursor.exhausted());
+}
+
+TEST(QuicPacketNumber, AcceptsVarintMaxBoundary) {
+    EXPECT_EQ(quic_packet_number_length(quic_varint_max, none), 4u);
+    EXPECT_EQ(quic_decode_packet_number(quic_varint_max, 0x00, 1), 1ULL << 62);
+    QUIC_EXPECT_THROW(quic_packet_number_length(quic_varint_max + 1, none), quic_protocol_exception);
+    QUIC_EXPECT_THROW(quic_decode_packet_number(quic_varint_max + 1, 0x00, 1), quic_protocol_exception);
+}
+
+TEST(QuicFrame, NewConnectionIdAcceptsEqualRetirePriorTo) {
+    quic_frame frame;
+    frame.type = quic_frame_type::new_connection_id;
+    frame.sequence_number = 5;
+    frame.retire_prior_to = 5;
+    frame.connection_id = bytes({1, 2});
+    frame.stateless_reset_token = bytes_repeat(0x5A, quic_stateless_reset_token_size);
+    const quic_frame decoded = roundtrip_frame(frame);
+    EXPECT_EQ(decoded.sequence_number, 5u);
+    EXPECT_EQ(decoded.retire_prior_to, 5u);
+    EXPECT_TRUE(decoded.connection_id.equal_to(frame.connection_id));
+    EXPECT_TRUE(decoded.stateless_reset_token.equal_to(frame.stateless_reset_token));
+}
+
+TEST(QuicTransportParameters, AcceptsBoundaryValuesAndRejectsReservedExtension) {
+    quic_transport_parameters parameters;
+    parameters.ack_delay_exponent = quic_max_ack_delay_exponent;
+    parameters.max_ack_delay = milliseconds{16383};
+    parameters.active_connection_id_limit = quic_default_active_connection_id_limit;
+    const byte_vector encoded = quic_encode_transport_parameters(parameters);
+    const quic_transport_parameters decoded =
+            quic_decode_transport_parameters(const_byte_view(encoded.data(), encoded.size()));
+    EXPECT_EQ(decoded.ack_delay_exponent, quic_max_ack_delay_exponent);
+    EXPECT_EQ(decoded.max_ack_delay, milliseconds{16383});
+    EXPECT_EQ(decoded.active_connection_id_limit, quic_default_active_connection_id_limit);
+
+    byte_vector boundary_payload = make_tlv_varint(0x0a, quic_max_ack_delay_exponent);
+    boundary_payload = concat(boundary_payload, make_tlv_varint(0x0b, 16383));
+    boundary_payload = concat(boundary_payload, make_tlv_varint(0x0e, quic_default_active_connection_id_limit));
+    const quic_transport_parameters boundary =
+            quic_decode_transport_parameters(const_byte_view(boundary_payload.data(), boundary_payload.size()));
+    EXPECT_EQ(boundary.ack_delay_exponent, quic_max_ack_delay_exponent);
+    EXPECT_EQ(boundary.max_ack_delay, milliseconds{16383});
+    EXPECT_EQ(boundary.active_connection_id_limit, quic_default_active_connection_id_limit);
+
+    {
+        quic_transport_parameters invalid;
+        invalid.ack_delay_exponent = quic_max_ack_delay_exponent + 1;
+        QUIC_EXPECT_THROW(quic_encode_transport_parameters(invalid), quic_protocol_exception);
+    }
+    {
+        quic_transport_parameters invalid;
+        invalid.max_ack_delay = quic_max_ack_delay;
+        QUIC_EXPECT_THROW(quic_encode_transport_parameters(invalid), quic_protocol_exception);
+    }
+    {
+        quic_transport_parameters invalid;
+        invalid.active_connection_id_limit = quic_default_active_connection_id_limit - 1;
+        QUIC_EXPECT_THROW(quic_encode_transport_parameters(invalid), quic_protocol_exception);
+    }
+    {
+        const byte_vector invalid = make_tlv_varint(0x0a, quic_max_ack_delay_exponent + 1);
+        QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(invalid.data(), invalid.size())),
+                          quic_protocol_exception);
+    }
+    {
+        const byte_vector invalid = make_tlv_varint(0x0b, 16384);
+        QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(invalid.data(), invalid.size())),
+                          quic_protocol_exception);
+    }
+    {
+        const byte_vector invalid = make_tlv_varint(0x0e, quic_default_active_connection_id_limit - 1);
+        QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(invalid.data(), invalid.size())),
+                          quic_protocol_exception);
+    }
+
+    quic_transport_parameters reserved;
+    quic_transport_parameter_extension extension;
+    extension.id = 0x10;
+    extension.value = bytes({1});
+    reserved.extensions.push_back(extension);
+    QUIC_EXPECT_THROW(quic_encode_transport_parameters(reserved), quic_protocol_exception);
+
+    quic_transport_parameters extended;
+    extension.id = 0x11;
+    extended.extensions.push_back(extension);
+    const byte_vector extended_bytes = quic_encode_transport_parameters(extended);
+    const quic_transport_parameters decoded_extended =
+            quic_decode_transport_parameters(const_byte_view(extended_bytes.data(), extended_bytes.size()));
+    ASSERT_EQ(decoded_extended.extensions.size(), 1U);
+    EXPECT_EQ(decoded_extended.extensions[0].id, 0x11u);
+    EXPECT_TRUE(decoded_extended.extensions[0].value.equal_to(extension.value));
+}
+
+TEST(QuicLongHeader, AcceptsMaximumLengthConnectionIds) {
+    quic_long_header header;
+    header.destination_connection_id = bytes_repeat(0x11, quic_max_connection_id_length);
+    header.source_connection_id = bytes_repeat(0x22, quic_max_connection_id_length);
+    header.packet_number = 7;
+    header.packet_number_length = 1;
+    byte_vector encoded = quic_encode_long_header(header, 3);
+    encoded.insert(encoded.end(), 3, 0);
+    byte_reader cursor(encoded.data(), encoded.size());
+    const quic_long_header decoded = quic_decode_long_header(cursor);
+    EXPECT_TRUE(decoded.destination_connection_id.equal_to(header.destination_connection_id));
+    EXPECT_TRUE(decoded.source_connection_id.equal_to(header.source_connection_id));
+
+    quic_short_header short_header;
+    short_header.destination_connection_id = bytes_repeat(0x33, quic_max_connection_id_length);
+    short_header.packet_number = 5;
+    const byte_vector short_encoded = quic_encode_short_header(short_header);
+    byte_reader short_cursor(short_encoded.data(), short_encoded.size());
+    const quic_short_header decoded_short = quic_decode_short_header(short_cursor, quic_max_connection_id_length);
+    EXPECT_TRUE(decoded_short.destination_connection_id.equal_to(short_header.destination_connection_id));
+
+    quic_version_negotiation_packet negotiation;
+    negotiation.destination_connection_id = bytes_repeat(0x44, quic_max_connection_id_length);
+    negotiation.source_connection_id = bytes_repeat(0x55, quic_max_connection_id_length);
+    negotiation.supported_versions = {quic_version_1};
+    const byte_vector negotiation_encoded = quic_encode_version_negotiation(negotiation);
+    const quic_version_negotiation_packet decoded_negotiation =
+            quic_decode_version_negotiation(const_byte_view(negotiation_encoded.data(), negotiation_encoded.size()));
+    EXPECT_TRUE(decoded_negotiation.destination_connection_id.equal_to(negotiation.destination_connection_id));
+    EXPECT_TRUE(decoded_negotiation.source_connection_id.equal_to(negotiation.source_connection_id));
+}
+
+TEST(QuicFrame, AcceptsNewConnectionIdLengthBoundaries) {
+    for (const size_t length: {size_t{1}, quic_max_connection_id_length}) {
+        quic_frame frame;
+        frame.type = quic_frame_type::new_connection_id;
+        frame.sequence_number = 5;
+        frame.retire_prior_to = 5;
+        frame.connection_id = bytes_repeat(0x33, length);
+        frame.stateless_reset_token = bytes_repeat(0x44, quic_stateless_reset_token_size);
+        const quic_frame decoded = roundtrip_frame(frame);
+        EXPECT_EQ(decoded.connection_id.size(), length);
+        EXPECT_TRUE(decoded.connection_id.equal_to(frame.connection_id));
+        EXPECT_TRUE(decoded.stateless_reset_token.equal_to(frame.stateless_reset_token));
+    }
+}
+
+TEST(QuicTransportParameters, PreferredAddressAcceptsMaximumConnectionId) {
+    quic_transport_parameters parameters;
+    parameters.has_preferred_address = true;
+    parameters.preferred_address.connection_id = bytes_repeat(0x66, quic_max_connection_id_length);
+    parameters.preferred_address.stateless_reset_token = bytes_repeat(0x77, quic_stateless_reset_token_size);
+    const byte_vector encoded = quic_encode_transport_parameters(parameters);
+    const quic_transport_parameters decoded =
+            quic_decode_transport_parameters(const_byte_view(encoded.data(), encoded.size()));
+    ASSERT_TRUE(decoded.has_preferred_address);
+    EXPECT_TRUE(decoded.preferred_address.connection_id.equal_to(parameters.preferred_address.connection_id));
+    EXPECT_TRUE(decoded.preferred_address.stateless_reset_token.equal_to(
+            parameters.preferred_address.stateless_reset_token));
+}
+
+TEST(QuicFrame, AckRangeGapEqualityBoundariesRoundtrip) {
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::ack;
+        frame.largest_acknowledged = 10;
+        frame.ack_ranges = {quic_ack_range{10, 10}, quic_ack_range{8, 8}};
+        const quic_frame decoded = roundtrip_frame(frame);
+        ASSERT_EQ(decoded.ack_ranges.size(), 2u);
+        EXPECT_EQ(decoded.ack_ranges[1].smallest, 8u);
+        EXPECT_EQ(decoded.ack_ranges[1].largest, 8u);
+    }
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::ack;
+        frame.largest_acknowledged = 10;
+        frame.ack_ranges = {quic_ack_range{10, 10}, quic_ack_range{0, 0}};
+        const quic_frame decoded = roundtrip_frame(frame);
+        ASSERT_EQ(decoded.ack_ranges.size(), 2u);
+        EXPECT_EQ(decoded.ack_ranges[1].smallest, 0u);
+        EXPECT_EQ(decoded.ack_ranges[1].largest, 0u);
+    }
+    {
+        quic_frame frame;
+        frame.type = quic_frame_type::ack;
+        frame.largest_acknowledged = quic_varint_max;
+        frame.ack_ranges = {quic_ack_range{quic_varint_max, quic_varint_max},
+                            quic_ack_range{quic_varint_max, quic_varint_max}};
+        expect_protocol_error_containing([&] { static_cast<void>(quic_encode_frame(frame)); },
+                                         "ranges overlap or are not descending");
+    }
+}
+
+TEST(QuicPacketNumber, DecodesExactWindowBoundaries) {
+    EXPECT_EQ(quic_decode_packet_number(128, 1, 1), 257u);
+    EXPECT_EQ(quic_decode_packet_number((1ULL << 62) - 129, 0, 1), (1ULL << 62) - 256);
+    EXPECT_EQ(quic_decode_packet_number(69999, 37232, 2), 102768u);
+    expect_protocol_error_containing([] { static_cast<void>(quic_packet_number_length(100, 100)); },
+                                     "already acknowledged");
+}
+
+TEST(QuicLongHeader, AcceptsLengthFieldAtVarintLimitAndEmptyRetryToken) {
+    quic_long_header header;
+    header.packet_number_length = 1;
+    header.packet_number = 0;
+    EXPECT_NO_THROW(static_cast<void>(quic_encode_long_header(header, quic_varint_max - 1)));
+    const byte_vector retry = concat(bytes({0xf0, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00}),
+                                     bytes_repeat(0x5a, quic_retry_integrity_tag_size));
+    byte_reader cursor(retry.data(), retry.size());
+    const quic_long_header decoded = quic_decode_long_header(cursor);
+    EXPECT_TRUE(decoded.type == quic_long_packet_type::retry);
+    EXPECT_TRUE(decoded.retry_token.empty());
+    EXPECT_EQ(decoded.retry_integrity_tag.size(), quic_retry_integrity_tag_size);
+}
+
+TEST(QuicTransportParameters, PreferredAddressFixedSizeErrorBoundary) {
+    byte_vector value = bytes_repeat(0x00, 4 + 2 + 16 + 2);
+    value.push_back(0x00);
+    value.insert(value.end(), quic_stateless_reset_token_size, static_cast<byte_t>(0x00));
+    const byte_vector parameter = make_tlv(0x0d, value);
+    expect_protocol_error_containing(
+            [&] {
+                static_cast<void>(
+                        quic_decode_transport_parameters(const_byte_view(parameter.data(), parameter.size())));
+            },
+            "connection ID length must be in 1..20");
+}
+
+TEST(QuicLongHeader, ReportsTokenAndLengthTruncationAtEqualityBoundary) {
+    const byte_vector token_boundary = bytes({0xc0, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0xaa});
+    expect_protocol_error_containing(
+            [&] {
+                byte_reader cursor(token_boundary.data(), token_boundary.size());
+                static_cast<void>(quic_decode_long_header(cursor));
+            },
+            "long header length truncated");
+}
+
+TEST(QuicVersionNegotiation, ReportsDestinationConnectionIdAtRemainingEquality) {
+    const byte_vector packet = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x01, 0xaa});
+    expect_protocol_error_containing(
+            [&] { static_cast<void>(quic_decode_version_negotiation(const_byte_view(packet.data(), packet.size()))); },
+            "source connection ID truncated");
+}
+
+TEST(QuicTransportParameters, AcceptsMinimumMaxUdpPayloadSizeBoundary) {
+    quic_transport_parameters parameters;
+    parameters.max_udp_payload_size = quic_min_initial_udp_payload_size;
+    const byte_vector encoded = quic_encode_transport_parameters(parameters);
+    const quic_transport_parameters decoded =
+            quic_decode_transport_parameters(const_byte_view(encoded.data(), encoded.size()));
+    EXPECT_EQ(decoded.max_udp_payload_size, quic_min_initial_udp_payload_size);
+    const byte_vector payload = make_tlv_varint(0x03, quic_min_initial_udp_payload_size);
+    const quic_transport_parameters decoded_payload =
+            quic_decode_transport_parameters(const_byte_view(payload.data(), payload.size()));
+    EXPECT_EQ(decoded_payload.max_udp_payload_size, quic_min_initial_udp_payload_size);
+}
+
+TEST(QuicPacketNumber, DecodesCandidateAtWindowBoundary) {
+    EXPECT_EQ(quic_decode_packet_number(0xFF, 0x00, 1), 0x100u);
+    EXPECT_EQ(quic_decode_packet_number(0xFFFF, 0x0000, 2), 0x10000u);
+}
+
+TEST(QuicTransportParameters, RejectsDuplicateRetrySourceConnectionId) {
+    const byte_vector duplicated = concat(make_tlv_varint(0x10, 0), make_tlv_varint(0x10, 0));
+    QUIC_EXPECT_THROW(quic_decode_transport_parameters(const_byte_view(duplicated.data(), duplicated.size())),
+                      quic_protocol_exception);
+}
+
+TEST(QuicVarint, OffsetDecodeAtEndReturnsNone) {
+    size_t offset = 0;
+    const optional<uint64_t> empty = quic_varint_decode(const_byte_view(), offset);
+    EXPECT_FALSE(empty.has_value());
+    EXPECT_EQ(offset, 0u);
+
+    const byte_vector encoded = bytes({0x3F});
+    offset = encoded.size();
+    const optional<uint64_t> at_end = quic_varint_decode(const_byte_view(encoded.data(), encoded.size()), offset);
+    EXPECT_FALSE(at_end.has_value());
+    EXPECT_EQ(offset, encoded.size());
 }

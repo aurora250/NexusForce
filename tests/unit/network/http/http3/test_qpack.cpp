@@ -812,3 +812,745 @@ TEST(qpack_standard, encoder_decoder_stream_errors_and_buffering) {
     EXPECT_TRUE(encoder.feed_decoder_stream(nullptr, 0, error));
     EXPECT_GT(encoder.buffered_decoder_bytes(), 0U);
 }
+
+TEST(qpack_standard, decoder_reports_huffman_eos_for_literal_name) {
+    qpack_decoder decoder(0_B, 0);
+    qpack_error error = qpack_error::none;
+    vector<qpack_field> fields;
+    const byte_vector section = bytes({0x00, 0x00, 0x2C, 0xFF, 0xFF, 0xFF, 0xFC});
+    EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::huffman_eos);
+}
+
+TEST(qpack_standard, encoder_huffman_setting_is_observable) {
+    qpack_encoder encoder;
+    EXPECT_TRUE(encoder.huffman_enabled());
+    encoder.set_huffman_enabled(false);
+    EXPECT_FALSE(encoder.huffman_enabled());
+}
+
+TEST(qpack_standard, encoder_evicts_acknowledged_entries_when_capacity_shrinks) {
+    qpack_encoder encoder(220_B, 16);
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    const auto section = encoder.encode({make_field("a", "1")}, 4);
+    ASSERT_FALSE(section.field_section.empty());
+
+    qpack_error error = qpack_error::none;
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    EXPECT_EQ(encoder.known_received_count(), 1U);
+    EXPECT_EQ(encoder.outstanding_sections(4), 0U);
+    EXPECT_EQ(encoder.table_size(), 1U);
+
+    const auto instruction = encoder.set_dynamic_table_capacity(32_B);
+    EXPECT_EQ(encoder.table_size(), 0U);
+    EXPECT_EQ(encoder.table_bytes(), 0_B);
+    EXPECT_EQ(encoder.table_capacity(), 32_B);
+    ASSERT_EQ(instruction.size(), 2U);
+    EXPECT_EQ(instruction[0], 0x3F);
+    EXPECT_EQ(instruction[1], 0x01);
+}
+
+TEST(qpack_standard, encoder_rejects_insert_and_duplicate_when_entry_is_referenced) {
+    qpack_encoder encoder(64_B, 16);
+    encoder.set_dynamic_table_capacity(64_B);
+    encoder.insert("a", "1");
+    const auto section = encoder.encode({make_field("a", "1")}, 4);
+    ASSERT_FALSE(section.field_section.empty());
+
+    EXPECT_THROW(static_cast<void>(encoder.insert_with_dynamic_name(0, "value-too-large")), qpack_exception);
+    EXPECT_THROW(static_cast<void>(encoder.duplicate(0)), qpack_exception);
+    EXPECT_EQ(encoder.table_size(), 1U);
+    EXPECT_EQ(encoder.insert_count(), 1U);
+}
+
+TEST(qpack_standard, encoder_emits_literal_fields_with_static_and_dynamic_names) {
+    qpack_encoder encoder(4096_B, 16);
+    encoder.set_huffman_enabled(false);
+    const auto capacity = encoder.set_dynamic_table_capacity(4096_B);
+    const auto seed = encoder.insert("x-dynamic", "1");
+    const auto encoded =
+            encoder.encode({make_field("content-type", "text/custom", true), make_field("x-dynamic", "2", true)}, 4);
+    EXPECT_TRUE(encoded.encoder_stream.empty());
+
+    qpack_decoder decoder(4096_B, 16);
+    qpack_error error = qpack_error::none;
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    ASSERT_TRUE(decoder.feed_encoder_stream(seed.data(), seed.size(), error));
+    vector<qpack_field> fields;
+    ASSERT_TRUE(
+            decoder.decode_field_section(4, encoded.field_section.data(), encoded.field_section.size(), fields, error));
+    ASSERT_EQ(fields.size(), 2U);
+    expect_field(fields[0], "content-type", "text/custom");
+    EXPECT_TRUE(fields[0].never_index);
+    expect_field(fields[1], "x-dynamic", "2");
+    EXPECT_TRUE(fields[1].never_index);
+}
+
+TEST(qpack_standard, encoder_inserts_fields_using_static_and_dynamic_names) {
+    qpack_encoder encoder(4096_B, 16);
+    encoder.set_huffman_enabled(false);
+    const auto capacity = encoder.set_dynamic_table_capacity(4096_B);
+    const auto seed = encoder.insert("x-dynamic", "1");
+    const auto encoded = encoder.encode({make_field("content-type", "text/custom"), make_field("x-dynamic", "2")}, 4);
+    ASSERT_FALSE(encoded.encoder_stream.empty());
+
+    qpack_decoder decoder(4096_B, 16);
+    qpack_error error = qpack_error::none;
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    ASSERT_TRUE(decoder.feed_encoder_stream(seed.data(), seed.size(), error));
+    ASSERT_TRUE(decoder.feed_encoder_stream(encoded.encoder_stream.data(), encoded.encoder_stream.size(), error));
+    vector<qpack_field> fields;
+    ASSERT_TRUE(
+            decoder.decode_field_section(4, encoded.field_section.data(), encoded.field_section.size(), fields, error));
+    ASSERT_EQ(fields.size(), 2U);
+    expect_field(fields[0], "content-type", "text/custom");
+    EXPECT_FALSE(fields[0].never_index);
+    expect_field(fields[1], "x-dynamic", "2");
+    EXPECT_FALSE(fields[1].never_index);
+    EXPECT_EQ(encoder.insert_count(), 3U);
+    EXPECT_EQ(encoder.table_size(), 3U);
+}
+
+TEST(qpack_standard, decoder_reports_truncated_and_invalid_field_sections) {
+    qpack_decoder decoder(0_B, 0);
+    qpack_error error = qpack_error::none;
+    vector<qpack_field> fields;
+    const auto expect_error = [&](const byte_vector& section, const qpack_error expected) {
+        error = qpack_error::none;
+        fields.clear();
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, expected);
+        decoder.reset_error();
+    };
+
+    expect_error(bytes({0xFF}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x7F}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x80}), qpack_error::invalid_base);
+    expect_error(bytes({0x00, 0x00, 0xFF}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x00, 0x7F}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x00, 0x23}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x00, 0x20, 0x03}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x00, 0x1F}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x00, 0x0F}), qpack_error::truncated);
+    expect_error(bytes({0x00, 0x00, 0x10}), qpack_error::invalid_dynamic_index);
+    expect_error(bytes({0x00, 0x00, 0x08}), qpack_error::invalid_dynamic_index);
+
+    byte_vector static_literal = bytes({0x00, 0x00});
+    qpack_encode_integer(99, 4, 0x50, static_literal);
+    static_literal.push_back(0x00);
+    expect_error(static_literal, qpack_error::invalid_static_index);
+}
+
+TEST(qpack_standard, decoder_validates_post_base_references_and_required_count) {
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        const auto capacity = encoder_set_capacity(220);
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        const auto insert = encoder_insert("a", "5");
+        ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x02, 0x80, 0x00, 0x00});
+        ASSERT_TRUE(decoder.decode_field_section(4, section.data(), section.size(), fields, error));
+        ASSERT_EQ(fields.size(), 1U);
+        expect_field(fields[0], "a", "");
+        EXPECT_FALSE(fields[0].never_index);
+        const auto output = decoder.take_decoder_output();
+        ASSERT_EQ(output.size(), 1U);
+        EXPECT_EQ(output[0], 0x84);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        const auto capacity = encoder_set_capacity(220);
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        const auto first = encoder_insert("a", "1");
+        ASSERT_TRUE(decoder.feed_encoder_stream(first.data(), first.size(), error));
+        const auto second = encoder_insert("b", "2");
+        ASSERT_TRUE(decoder.feed_encoder_stream(second.data(), second.size(), error));
+
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x03, 0x80, 0x80});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_required_insert_count);
+    }
+}
+
+TEST(qpack_standard, decoder_tracks_repeated_blocks_and_unblocks_other_streams) {
+    qpack_decoder decoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    const auto capacity = encoder_set_capacity(220);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    vector<qpack_field> fields;
+    const byte_vector blocked = bytes({0x02, 0x80, 0x10});
+    EXPECT_FALSE(decoder.decode_field_section(4, blocked.data(), blocked.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::blocked);
+    error = qpack_error::none;
+    EXPECT_FALSE(decoder.decode_field_section(4, blocked.data(), blocked.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::blocked);
+    EXPECT_EQ(decoder.blocked_stream_count(), 1U);
+
+    const byte_vector empty = bytes({0x00, 0x00});
+    ASSERT_TRUE(decoder.decode_field_section(8, empty.data(), empty.size(), fields, error));
+    EXPECT_EQ(decoder.blocked_stream_count(), 1U);
+    EXPECT_TRUE(decoder.is_stream_blocked(4));
+    EXPECT_FALSE(decoder.is_stream_blocked(8));
+}
+
+TEST(qpack_standard, encoder_stream_progress_is_kept_before_error) {
+    qpack_encoder encoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    encoder.encode({make_field("a", "1")}, 4);
+    ASSERT_EQ(encoder.outstanding_sections(4), 1U);
+
+    const byte_vector instructions = bytes({0x84, 0x84});
+    EXPECT_FALSE(encoder.feed_decoder_stream(instructions.data(), instructions.size(), error));
+    EXPECT_EQ(error, qpack_error::invalid_decoder_instruction);
+    EXPECT_EQ(encoder.outstanding_sections(4), 0U);
+    EXPECT_EQ(encoder.known_received_count(), 1U);
+    EXPECT_EQ(encoder.buffered_decoder_bytes(), 0U);
+}
+
+TEST(qpack_standard, encoder_buffers_truncated_increment_instruction) {
+    qpack_encoder encoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    const byte_t prefix = 0x3F;
+    EXPECT_TRUE(encoder.feed_decoder_stream(&prefix, 1, error));
+    EXPECT_EQ(error, qpack_error::none);
+    EXPECT_EQ(encoder.buffered_decoder_bytes(), 1U);
+}
+
+TEST(qpack_standard, decoder_stream_progress_is_kept_before_error) {
+    qpack_decoder decoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    const auto capacity = encoder_set_capacity(220);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    byte_vector instructions = encoder_insert("a", "1");
+    qpack_encode_integer(5, 6, 0x80, instructions);
+    instructions.push_back(0x00);
+
+    EXPECT_FALSE(decoder.feed_encoder_stream(instructions.data(), instructions.size(), error));
+    EXPECT_EQ(error, qpack_error::invalid_dynamic_index);
+    EXPECT_TRUE(decoder.has_error());
+    EXPECT_EQ(decoder.buffered_encoder_bytes(), 0U);
+    EXPECT_EQ(decoder.insert_count(), 1U);
+}
+
+TEST(qpack_standard, integer_accumulation_overflow_and_prefix_checks) {
+    byte_vector out;
+    EXPECT_THROW(qpack_encode_integer(0, 9, 0, out), qpack_exception);
+    const byte_t empty[] = {0};
+    byte_reader none_cursor(empty, 0);
+    uint64_t value = 0;
+    qpack_error error = qpack_error::none;
+    EXPECT_FALSE(qpack_decode_integer(none_cursor, 9, value, error));
+    EXPECT_EQ(error, qpack_error::integer_overflow);
+
+    const byte_vector overflow = bytes({0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x3F});
+    byte_reader cursor(overflow.data(), overflow.size());
+    error = qpack_error::none;
+    EXPECT_FALSE(qpack_decode_integer(cursor, 8, value, error));
+    EXPECT_EQ(error, qpack_error::integer_overflow);
+
+    const byte_vector long_shift = bytes({0xFF, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80});
+    byte_reader shift_cursor(long_shift.data(), long_shift.size());
+    error = qpack_error::none;
+    EXPECT_FALSE(qpack_decode_integer(shift_cursor, 8, value, error));
+    EXPECT_EQ(error, qpack_error::integer_overflow);
+}
+
+TEST(qpack_standard, decoder_encoder_stream_reports_truncated_and_invalid_instructions) {
+    byte_vector capacity = encoder_set_capacity(220);
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        EXPECT_TRUE(decoder.feed_encoder_stream(bytes({0xC0}).data(), 1, error));
+        EXPECT_EQ(error, qpack_error::none);
+        EXPECT_EQ(decoder.buffered_encoder_bytes(), 1U);
+        EXPECT_EQ(decoder.insert_count(), 0U);
+        ASSERT_TRUE(decoder.feed_encoder_stream(bytes({0x00}).data(), 1, error));
+        EXPECT_EQ(decoder.buffered_encoder_bytes(), 0U);
+        EXPECT_EQ(decoder.insert_count(), 1U);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        EXPECT_TRUE(decoder.feed_encoder_stream(bytes({0xC0, 0xFF}).data(), 2, error));
+        EXPECT_EQ(error, qpack_error::none);
+        EXPECT_EQ(decoder.buffered_encoder_bytes(), 2U);
+        EXPECT_EQ(decoder.insert_count(), 0U);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        EXPECT_TRUE(decoder.feed_encoder_stream(bytes({0x41, 0x61}).data(), 2, error));
+        EXPECT_EQ(error, qpack_error::none);
+        EXPECT_EQ(decoder.buffered_encoder_bytes(), 2U);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        EXPECT_TRUE(decoder.feed_encoder_stream(bytes({0x3F}).data(), 1, error));
+        EXPECT_EQ(error, qpack_error::none);
+        EXPECT_EQ(decoder.buffered_encoder_bytes(), 1U);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        EXPECT_TRUE(decoder.feed_encoder_stream(bytes({0x1F}).data(), 1, error));
+        EXPECT_EQ(error, qpack_error::none);
+        EXPECT_EQ(decoder.buffered_encoder_bytes(), 1U);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        EXPECT_FALSE(decoder.feed_encoder_stream(bytes({0x00}).data(), 1, error));
+        EXPECT_EQ(error, qpack_error::invalid_dynamic_index);
+        EXPECT_TRUE(decoder.has_error());
+        decoder.reset_error();
+        EXPECT_FALSE(decoder.has_error());
+    }
+}
+
+TEST(qpack_standard, encoder_acknowledges_sections_and_removes_streams) {
+    qpack_encoder encoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    encoder.insert("b", "2");
+    const auto first = encoder.encode({make_field("a", "1")}, 4);
+    const auto second = encoder.encode({make_field("b", "2")}, 8);
+    EXPECT_FALSE(first.field_section.empty());
+    EXPECT_FALSE(second.field_section.empty());
+    EXPECT_EQ(encoder.blocked_stream_count(), 2U);
+
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x88}).data(), 1, error));
+    EXPECT_EQ(encoder.known_received_count(), 2U);
+    EXPECT_EQ(encoder.outstanding_sections(8), 0U);
+    EXPECT_EQ(encoder.outstanding_sections(4), 1U);
+    EXPECT_EQ(encoder.blocked_stream_count(), 0U);
+
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    EXPECT_EQ(encoder.known_received_count(), 2U);
+    EXPECT_EQ(encoder.outstanding_sections(4), 0U);
+    EXPECT_EQ(encoder.blocked_stream_count(), 0U);
+}
+
+TEST(qpack_standard, encoder_cancels_sections_for_matching_streams) {
+    qpack_encoder encoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    encoder.insert("b", "2");
+    encoder.encode({make_field("a", "1")}, 4);
+    encoder.encode({make_field("b", "2")}, 8);
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x48}).data(), 1, error));
+    EXPECT_EQ(encoder.outstanding_sections(8), 0U);
+    EXPECT_EQ(encoder.outstanding_sections(4), 1U);
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x44}).data(), 1, error));
+    EXPECT_EQ(encoder.outstanding_sections(4), 0U);
+}
+
+TEST(qpack_standard, encoder_reuses_blocked_stream_section_state) {
+    qpack_encoder encoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    const auto first = encoder.encode({make_field("a", "1")}, 4);
+    EXPECT_FALSE(first.field_section.empty());
+    EXPECT_EQ(encoder.outstanding_sections(4), 1U);
+    EXPECT_EQ(encoder.blocked_stream_count(), 1U);
+
+    const auto second = encoder.encode({make_field("a", "1")}, 4);
+    EXPECT_FALSE(second.field_section.empty());
+    EXPECT_EQ(encoder.outstanding_sections(4), 2U);
+    EXPECT_EQ(encoder.blocked_stream_count(), 1U);
+
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    EXPECT_EQ(encoder.known_received_count(), 1U);
+    EXPECT_EQ(encoder.outstanding_sections(4), 1U);
+    EXPECT_EQ(encoder.blocked_stream_count(), 0U);
+
+    const auto third = encoder.encode({make_field("a", "1")}, 4);
+    EXPECT_FALSE(third.field_section.empty());
+    EXPECT_EQ(encoder.outstanding_sections(4), 2U);
+    EXPECT_EQ(encoder.blocked_stream_count(), 0U);
+
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    EXPECT_EQ(encoder.outstanding_sections(4), 1U);
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    EXPECT_EQ(encoder.outstanding_sections(4), 0U);
+}
+
+TEST(qpack_standard, encoder_emits_literal_names_when_table_cannot_hold_entry) {
+    qpack_encoder encoder(64_B, 16);
+    encoder.set_huffman_enabled(false);
+    const auto capacity = encoder.set_dynamic_table_capacity(64_B);
+    EXPECT_EQ(encoder.max_table_capacity(), 64_B);
+    EXPECT_EQ(encoder.table_capacity(), 64_B);
+    const string long_value(40, 'v');
+    const auto static_name_section = encoder.encode({make_field("content-type", long_value.data())}, 4);
+    EXPECT_TRUE(static_name_section.encoder_stream.empty());
+    EXPECT_EQ(encoder.table_size(), 0U);
+
+    qpack_decoder decoder(64_B, 16);
+    qpack_error error = qpack_error::none;
+    EXPECT_EQ(decoder.max_table_capacity(), 64_B);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    vector<qpack_field> fields;
+    ASSERT_TRUE(decoder.decode_field_section(4, static_name_section.field_section.data(),
+                                             static_name_section.field_section.size(), fields, error));
+    ASSERT_EQ(fields.size(), 1U);
+    expect_field(fields[0], "content-type", string_view(long_value.data(), long_value.size()));
+    EXPECT_FALSE(fields[0].never_index);
+
+    const auto unknown_name_section = encoder.encode({make_field("x-unknown", "value", true)}, 4);
+    EXPECT_TRUE(unknown_name_section.encoder_stream.empty());
+    EXPECT_EQ(unknown_name_section.field_section.size(), 19U);
+    EXPECT_EQ(encoder.table_size(), 0U);
+}
+
+TEST(qpack_standard, encoder_shrinks_capacity_with_remaining_entries) {
+    qpack_encoder encoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    encoder.insert("b", "2");
+    encoder.encode({make_field("a", "1")}, 4);
+    encoder.encode({make_field("b", "2")}, 8);
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x88}).data(), 1, error));
+    EXPECT_EQ(encoder.known_received_count(), 2U);
+    const auto instruction = encoder.set_dynamic_table_capacity(40_B);
+    EXPECT_FALSE(instruction.empty());
+    EXPECT_EQ(encoder.table_capacity(), 40_B);
+    EXPECT_EQ(encoder.table_size(), 1U);
+    EXPECT_EQ(encoder.table_bytes(), 34_B);
+}
+
+TEST(qpack_standard, decoder_unblocks_stream_after_each_required_count) {
+    qpack_decoder decoder(220_B, 1);
+    qpack_error error = qpack_error::none;
+    vector<qpack_field> fields;
+    const auto capacity = encoder_set_capacity(220);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    const byte_vector blocked = bytes({0x02, 0x80, 0x10});
+    EXPECT_FALSE(decoder.decode_field_section(4, blocked.data(), blocked.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::blocked);
+    EXPECT_FALSE(decoder.decode_field_section(4, blocked.data(), blocked.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::blocked);
+    EXPECT_EQ(decoder.blocked_stream_count(), 1U);
+
+    auto first = encoder_insert("a", "1");
+    ASSERT_TRUE(decoder.feed_encoder_stream(first.data(), first.size(), error));
+    auto second = encoder_insert("b", "2");
+    ASSERT_TRUE(decoder.feed_encoder_stream(second.data(), second.size(), error));
+    EXPECT_EQ(decoder.insert_count(), 2U);
+
+    ASSERT_TRUE(decoder.decode_field_section(4, blocked.data(), blocked.size(), fields, error));
+    EXPECT_EQ(decoder.blocked_stream_count(), 1U);
+    EXPECT_TRUE(decoder.is_stream_blocked(4));
+    ASSERT_TRUE(decoder.decode_field_section(4, blocked.data(), blocked.size(), fields, error));
+    EXPECT_EQ(decoder.blocked_stream_count(), 0U);
+    EXPECT_FALSE(decoder.is_stream_blocked(4));
+}
+
+TEST(qpack_standard, decoder_rejects_invalid_dynamic_literal_references) {
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x00, 0x00, 0x40});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_dynamic_index);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        const auto capacity = encoder_set_capacity(220);
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        auto insert = encoder_insert("a", "1");
+        ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+        const auto clear = encoder_set_capacity(0);
+        ASSERT_TRUE(decoder.feed_encoder_stream(clear.data(), clear.size(), error));
+        EXPECT_EQ(decoder.table_size(), 0U);
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x02, 0x00, 0x40});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_dynamic_index);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        const auto capacity = encoder_set_capacity(220);
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        auto insert = encoder_insert("a", "1");
+        ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+        insert = encoder_insert("b", "2");
+        ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x03, 0x81, 0x00});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::truncated);
+    }
+}
+
+TEST(qpack_standard, decoder_enforces_required_insert_count_wrap) {
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x08, 0x00});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_required_insert_count);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x0D, 0x00});
+        EXPECT_FALSE(decoder.decode_field_section(0, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::invalid_required_insert_count);
+    }
+    {
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        const auto capacity = encoder_set_capacity(220);
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        for (size_t i = 0; i < 20; ++i) {
+            const auto insert = encoder_insert("a", "1");
+            ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+        }
+        EXPECT_EQ(decoder.insert_count(), 20U);
+        vector<qpack_field> fields;
+        const byte_vector section = bytes({0x0C, 0x00});
+        EXPECT_FALSE(decoder.decode_field_section(4, section.data(), section.size(), fields, error));
+        EXPECT_EQ(error, qpack_error::blocked);
+        EXPECT_EQ(decoder.blocked_stream_count(), 1U);
+        EXPECT_TRUE(decoder.is_stream_blocked(4));
+    }
+}
+
+TEST(qpack_standard, stream_feeds_and_sections_accept_empty_inputs) {
+    qpack_decoder decoder(0_B, 0);
+    qpack_error error = qpack_error::invalid_dynamic_index;
+    ASSERT_TRUE(decoder.feed_encoder_stream(nullptr, 0, error));
+    EXPECT_EQ(error, qpack_error::none);
+    const byte_t byte = 0x20;
+    ASSERT_TRUE(decoder.feed_encoder_stream(&byte, 0, error));
+    EXPECT_EQ(error, qpack_error::none);
+    ASSERT_TRUE(decoder.feed_encoder_stream(&byte, 1, error));
+    EXPECT_EQ(error, qpack_error::none);
+    ASSERT_TRUE(decoder.feed_encoder_stream(nullptr, 1, error));
+    EXPECT_EQ(error, qpack_error::none);
+
+    vector<qpack_field> fields;
+    EXPECT_FALSE(decoder.decode_field_section(0, nullptr, 0, fields, error));
+    EXPECT_EQ(error, qpack_error::truncated);
+    EXPECT_FALSE(decoder.decode_field_section(0, &byte, 0, fields, error));
+    EXPECT_EQ(error, qpack_error::truncated);
+
+    qpack_encoder encoder(220_B, 16);
+    error = qpack_error::invalid_decoder_instruction;
+    ASSERT_TRUE(encoder.feed_decoder_stream(nullptr, 0, error));
+    EXPECT_EQ(error, qpack_error::none);
+    const byte_t decoder_byte = 0x00;
+    ASSERT_TRUE(encoder.feed_decoder_stream(&decoder_byte, 0, error));
+    EXPECT_EQ(error, qpack_error::none);
+    ASSERT_TRUE(encoder.feed_decoder_stream(nullptr, 1, error));
+    EXPECT_EQ(error, qpack_error::none);
+    EXPECT_EQ(encoder.buffered_decoder_bytes(), 0U);
+}
+
+TEST(qpack_standard, insert_with_static_name_rejects_static_table_count) {
+    qpack_encoder encoder(220_B, 16);
+    encoder.set_dynamic_table_capacity(220_B);
+    bool thrown = false;
+    try {
+        static_cast<void>(encoder.insert_with_static_name(qpack_static_table_count, "v"));
+    } catch (const qpack_exception& error) {
+        thrown = true;
+        EXPECT_STREQ(error.what(), "QPACK static table index out of range");
+    }
+    EXPECT_TRUE(thrown);
+    EXPECT_EQ(encoder.insert_count(), 0U);
+    EXPECT_EQ(encoder.table_size(), 0U);
+}
+
+TEST(qpack_standard, huffman_equal_length_value_uses_raw_encoding) {
+    qpack_encoder encoder(0_B, 0);
+    const auto section = encoder.encode({make_field("x-test", "a")}, 0);
+    ASSERT_GE(section.field_section.size(), 11U);
+    EXPECT_EQ(section.field_section[0], 0x00);
+    EXPECT_EQ(section.field_section[1], 0x00);
+    EXPECT_EQ(section.field_section[9], 0x01);
+}
+
+TEST(qpack_standard, prefix_one_bit_integer_boundary) {
+    byte_vector encoded;
+    qpack_encode_integer(0, 1, 0, encoded);
+    ASSERT_EQ(encoded.size(), 1U);
+    EXPECT_EQ(encoded[0], 0x00);
+    byte_reader cursor(encoded.data(), encoded.size());
+    uint64_t value = 0;
+    qpack_error error = qpack_error::none;
+    ASSERT_TRUE(qpack_decode_integer(cursor, 1, value, error));
+    EXPECT_EQ(error, qpack_error::none);
+    EXPECT_EQ(value, 0U);
+    EXPECT_EQ(cursor.position(), 1U);
+
+    encoded.clear();
+    qpack_encode_integer(1, 1, 0, encoded);
+    ASSERT_EQ(encoded.size(), 2U);
+    byte_reader multi_cursor(encoded.data(), encoded.size());
+    value = 0;
+    error = qpack_error::none;
+    ASSERT_TRUE(qpack_decode_integer(multi_cursor, 1, value, error));
+    EXPECT_EQ(value, 1U);
+    EXPECT_EQ(multi_cursor.position(), encoded.size());
+}
+
+TEST(qpack_standard, encoder_handles_static_table_index_zero_boundaries) {
+    {
+        qpack_encoder encoder(220_B, 16);
+        const auto section = encoder.encode({make_field(":authority", "x", true)}, 4);
+        qpack_decoder decoder(0_B, 0);
+        qpack_error error = qpack_error::none;
+        vector<qpack_field> fields;
+        ASSERT_TRUE(decoder.decode_field_section(4, section.field_section.data(), section.field_section.size(), fields,
+                                                 error));
+        ASSERT_EQ(fields.size(), 1U);
+        expect_field(fields[0], ":authority", "x");
+        EXPECT_TRUE(fields[0].never_index);
+    }
+    {
+        qpack_encoder encoder(0_B, 0);
+        const auto section = encoder.encode({make_field(":authority", "")}, 0);
+        EXPECT_TRUE(section.encoder_stream.empty());
+        EXPECT_TRUE(section.field_section.equal_to(bytes({0x00, 0x00, 0xC0})));
+    }
+    {
+        qpack_encoder encoder(220_B, 16);
+        encoder.set_huffman_enabled(false);
+        encoder.set_dynamic_table_capacity(220_B);
+        const auto section = encoder.encode({make_field(":authority", "x")}, 4);
+        ASSERT_FALSE(section.encoder_stream.empty());
+        EXPECT_EQ(section.encoder_stream[0], 0xC0);
+    }
+}
+
+TEST(qpack_standard, encoder_treats_equal_required_count_as_unblocked) {
+    qpack_encoder encoder(220_B, 1);
+    qpack_error error = qpack_error::none;
+    encoder.set_dynamic_table_capacity(220_B);
+    encoder.insert("a", "1");
+    encoder.encode({make_field("a", "1")}, 4);
+    encoder.encode({make_field("a", "1")}, 4);
+    ASSERT_TRUE(encoder.feed_decoder_stream(bytes({0x84}).data(), 1, error));
+    EXPECT_EQ(encoder.known_received_count(), 1U);
+    EXPECT_EQ(encoder.outstanding_sections(4), 1U);
+
+    encoder.insert("b", "2");
+    encoder.encode({make_field("b", "2")}, 8);
+    EXPECT_EQ(encoder.blocked_stream_count(), 1U);
+
+    const auto observed = encoder.encode({make_field("x-new", "v")}, 4);
+    EXPECT_TRUE(observed.encoder_stream.empty());
+    EXPECT_EQ(encoder.insert_count(), 2U);
+    EXPECT_EQ(encoder.table_size(), 2U);
+}
+
+TEST(qpack_standard, decoder_set_capacity_equal_to_table_bytes_keeps_entries) {
+    qpack_decoder decoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    const auto capacity = encoder_set_capacity(220);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    auto insert = encoder_insert("a", "1");
+    ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+    insert = encoder_insert("b", "2");
+    ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+    EXPECT_EQ(decoder.table_size(), 2U);
+    EXPECT_EQ(decoder.table_bytes(), 68_B);
+
+    const auto at_limit = encoder_set_capacity(68);
+    ASSERT_TRUE(decoder.feed_encoder_stream(at_limit.data(), at_limit.size(), error));
+    EXPECT_EQ(error, qpack_error::none);
+    EXPECT_EQ(decoder.table_capacity(), 68_B);
+    EXPECT_EQ(decoder.table_size(), 2U);
+    EXPECT_EQ(decoder.table_bytes(), 68_B);
+}
+
+TEST(qpack_standard, decoder_required_insert_count_equal_max_value_blocks) {
+    qpack_decoder decoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    const auto capacity = encoder_set_capacity(220);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    for (size_t i = 0; i < 6; ++i) {
+        const auto insert = encoder_insert("a", "1");
+        ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+    }
+    EXPECT_EQ(decoder.insert_count(), 6U);
+
+    vector<qpack_field> fields;
+    const byte_vector section = bytes({0x01, 0x00});
+    EXPECT_FALSE(decoder.decode_field_section(4, section.data(), section.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::blocked);
+    EXPECT_EQ(decoder.blocked_stream_count(), 1U);
+    EXPECT_TRUE(decoder.is_stream_blocked(4));
+}
+
+TEST(qpack_standard, decoder_rejects_reference_at_required_insert_count) {
+    qpack_decoder decoder(220_B, 16);
+    qpack_error error = qpack_error::none;
+    const auto capacity = encoder_set_capacity(220);
+    ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+    auto insert = encoder_insert("a", "1");
+    ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+    insert = encoder_insert("b", "2");
+    ASSERT_TRUE(decoder.feed_encoder_stream(insert.data(), insert.size(), error));
+    EXPECT_EQ(decoder.insert_count(), 2U);
+
+    vector<qpack_field> fields;
+    const byte_vector section = bytes({0x02, 0x80, 0x11});
+    EXPECT_FALSE(decoder.decode_field_section(4, section.data(), section.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::invalid_dynamic_index);
+    EXPECT_TRUE(decoder.take_decoder_output().empty());
+}
+
+TEST(qpack_standard, encoder_resolves_dynamic_name_at_base_boundary) {
+    {
+        qpack_encoder encoder(220_B, 16);
+        encoder.set_huffman_enabled(false);
+        const auto capacity = encoder.set_dynamic_table_capacity(220_B);
+        const auto section = encoder.encode({make_field("x-pad", "v1"), make_field("x-pad", "v2", true)}, 4);
+        ASSERT_FALSE(section.encoder_stream.empty());
+        qpack_decoder decoder(220_B, 16);
+        qpack_error error = qpack_error::none;
+        ASSERT_TRUE(decoder.feed_encoder_stream(capacity.data(), capacity.size(), error));
+        ASSERT_TRUE(decoder.feed_encoder_stream(section.encoder_stream.data(), section.encoder_stream.size(), error));
+        vector<qpack_field> fields;
+        ASSERT_TRUE(decoder.decode_field_section(4, section.field_section.data(), section.field_section.size(), fields,
+                                                 error));
+        ASSERT_EQ(fields.size(), 2U);
+        expect_field(fields[0], "x-pad", "v1");
+        EXPECT_FALSE(fields[0].never_index);
+        expect_field(fields[1], "x-pad", "v2");
+        EXPECT_TRUE(fields[1].never_index);
+    }
+    {
+        qpack_encoder encoder(220_B, 16);
+        encoder.set_huffman_enabled(false);
+        encoder.set_dynamic_table_capacity(220_B);
+        const auto section = encoder.encode({make_field("x-pad", "v1"), make_field("x-pad", "v2")}, 4);
+        ASSERT_EQ(section.encoder_stream.size(), 13U);
+        EXPECT_EQ(section.encoder_stream[0], 0x45);
+        EXPECT_EQ(section.encoder_stream[9], 0x80);
+        EXPECT_EQ(encoder.insert_count(), 2U);
+        EXPECT_EQ(encoder.table_size(), 2U);
+    }
+}

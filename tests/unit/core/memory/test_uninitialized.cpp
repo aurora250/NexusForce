@@ -420,3 +420,19 @@ TEST_F(UninitializedMemoryTest, UninitializedMoveNZeroCount) {
     EXPECT_EQ(result, dest);
     deallocate(dest);
 }
+
+TEST_F(UninitializedMemoryTest, UninitializedFillNNonContiguousTrivial) {
+    list<int> dest = {1, 2, 3, 4};
+    auto result = uninitialized_fill_n(dest.begin(), 3, 21);
+    EXPECT_EQ(*result, 4);
+    auto it = dest.begin();
+    EXPECT_EQ(*it, 21);
+    ++it;
+    EXPECT_EQ(*it, 21);
+    ++it;
+    EXPECT_EQ(*it, 21);
+    ++it;
+    EXPECT_EQ(*it, 4);
+    ++it;
+    EXPECT_EQ(it, dest.end());
+}
