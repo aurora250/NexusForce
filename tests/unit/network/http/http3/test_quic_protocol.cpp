@@ -1184,18 +1184,19 @@ TEST(QuicVersionNegotiation, RejectsInvalidHeaderAndVersionValues) {
     EXPECT_THROW(static_cast<void>(quic_encode_version_negotiation(packet)), quic_protocol_exception);
 
     const byte_vector empty;
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(empty.data(), empty.size())), quic_protocol_exception);
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(empty.data(), empty.size())),
+                 quic_protocol_exception);
     const byte_vector invalid_first = bytes({0x00, 0x00, 0x00, 0x00, 0x00});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(invalid_first.data(), invalid_first.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(invalid_first.data(), invalid_first.size())),
                  quic_protocol_exception);
     const byte_vector wrong_version = bytes({0x80, 0x00, 0x00, 0x00, 0x01});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(wrong_version.data(), wrong_version.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(wrong_version.data(), wrong_version.size())),
                  quic_protocol_exception);
     const byte_vector oversized_cid = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 21});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(oversized_cid.data(), oversized_cid.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(oversized_cid.data(), oversized_cid.size())),
                  quic_protocol_exception);
     const byte_vector zero_version = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(zero_version.data(), zero_version.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(zero_version.data(), zero_version.size())),
                  quic_protocol_exception);
 }
 
@@ -1288,13 +1289,14 @@ TEST(QuicTransportParameters, RejectsInvalidEncodedVarintValue) {
 
 TEST(QuicVersionNegotiation, RejectsTruncatedConnectionIdAndMissingVersions) {
     const byte_vector truncated_cid = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x05, 0x01});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(truncated_cid.data(), truncated_cid.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(truncated_cid.data(), truncated_cid.size())),
                  quic_protocol_exception);
     const byte_vector missing_cid_length = bytes({0x80, 0x00, 0x00, 0x00, 0x00});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(missing_cid_length.data(), missing_cid_length.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(
+                         const_byte_view(missing_cid_length.data(), missing_cid_length.size())),
                  quic_protocol_exception);
     const byte_vector no_versions = bytes({0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00});
-    EXPECT_THROW(quic_decode_version_negotiation(const_byte_view(no_versions.data(), no_versions.size())),
+    EXPECT_THROW(ignore = quic_decode_version_negotiation(const_byte_view(no_versions.data(), no_versions.size())),
                  quic_protocol_exception);
 }
 

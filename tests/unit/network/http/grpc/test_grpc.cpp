@@ -2368,7 +2368,7 @@ TEST(GrpcClientStreamTest, RejectsUseBeforeStartAndInvalidTarget) {
     EXPECT_EQ(call.stream_id(), 0u);
     EXPECT_THROW(call.send(make_message("x")), grpc_exception);
     EXPECT_THROW(call.finish(), grpc_exception);
-    EXPECT_THROW(call.receive(), grpc_exception);
+    EXPECT_THROW(ignore = call.receive(), grpc_exception);
     EXPECT_THROW(grpc_client_stream(client, ""), grpc_exception);
     EXPECT_THROW(call.start("", ports{7000}), grpc_exception);
     EXPECT_THROW(call.start("127.0.0.1", ports{0}), grpc_exception);

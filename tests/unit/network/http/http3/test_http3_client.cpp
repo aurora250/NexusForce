@@ -533,7 +533,7 @@ TEST(Http3ClientExtra, StartFailurePathsAndRejectingRequests) {
         EXPECT_TRUE(client.started());
         pair.client().close_connection(http3_error::no_error);
         EXPECT_FALSE(client.accepting_requests());
-        EXPECT_THROW(client.request(make_request("/closed"), milliseconds(50)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/closed"), milliseconds(50)), http_exception);
     }
 }
 
@@ -620,7 +620,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, &byte, 1, false));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/incomplete-header"), milliseconds(50)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/incomplete-header"), milliseconds(50)), http_exception);
     }
     {
         http3_memory_pair pair;
@@ -629,7 +629,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/data-before-headers"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/data-before-headers"), milliseconds(200)), http_exception);
     }
     {
         http3_memory_pair pair;
@@ -639,7 +639,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/oversized-headers"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/oversized-headers"), milliseconds(200)), http_exception);
     }
     {
         http3_memory_pair pair;
@@ -648,7 +648,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/push-promise"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/push-promise"), milliseconds(200)), http_exception);
         EXPECT_FALSE(pair.client().connected());
     }
     {
@@ -658,7 +658,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/settings-frame"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/settings-frame"), milliseconds(200)), http_exception);
         EXPECT_FALSE(pair.client().connected());
     }
     {
@@ -691,7 +691,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/extra-headers"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/extra-headers"), milliseconds(200)), http_exception);
     }
     {
         http3_memory_pair pair;
@@ -701,7 +701,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/qpack-failure"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/qpack-failure"), milliseconds(200)), http_exception);
         EXPECT_FALSE(pair.client().connected());
     }
     {
@@ -715,7 +715,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/invalid-status"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/invalid-status"), milliseconds(200)), http_exception);
         EXPECT_TRUE(pair.client().connected());
     }
     {
@@ -730,7 +730,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/bad-trailer-qpack"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/bad-trailer-qpack"), milliseconds(200)), http_exception);
         EXPECT_FALSE(pair.client().connected());
     }
     {
@@ -747,7 +747,7 @@ TEST(Http3ClientExtra, RejectsInvalidStreamsAndMalformedResponseFrames) {
             static_cast<void>(pair.server().send_stream(id, false, frame.data(), frame.size(), true));
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/bad-trailer"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/bad-trailer"), milliseconds(200)), http_exception);
         EXPECT_TRUE(pair.client().connected());
     }
 }
@@ -788,21 +788,22 @@ TEST(Http3ClientExtra, SendFailuresTimeoutsCancellationAndProducerErrors) {
         transport.send_results = {http3_send_result::accepted, http3_send_result::would_block};
         transport.default_send_result = http3_send_result::would_block;
         http3_client client(transport);
-        EXPECT_THROW(client.request(make_request("/would-block"), milliseconds(20)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/would-block"), milliseconds(20)), http_exception);
     }
     {
         scripted_http3_transport transport;
         transport.send_results = {http3_send_result::accepted, http3_send_result::failed};
         transport.default_send_result = http3_send_result::failed;
         http3_client client(transport);
-        EXPECT_THROW(client.request(make_request("/headers-failed"), milliseconds(50)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/headers-failed"), milliseconds(50)), http_exception);
     }
     {
         scripted_http3_transport transport;
         transport.send_results = {http3_send_result::accepted, http3_send_result::accepted, http3_send_result::accepted,
                                   http3_send_result::failed};
         http3_client client(transport);
-        EXPECT_THROW(client.request(make_request("/final-send", "POST", "abc"), milliseconds(50)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/final-send", "POST", "abc"), milliseconds(50)),
+                     http_exception);
     }
     {
         scripted_http3_transport transport;
@@ -865,7 +866,8 @@ TEST(Http3ClientExtra, CancellationWhileWaitingAndTransportClose) {
             }
         });
         http3_client client(pair.client());
-        EXPECT_THROW(client.request(make_request("/closed-during-request"), milliseconds(200)), http_exception);
+        EXPECT_THROW(ignore = client.request(make_request("/closed-during-request"), milliseconds(200)),
+                     http_exception);
     }
 }
 
@@ -920,7 +922,7 @@ TEST(Http3ClientExtra, OpenBidirectionalFailureMapsToException) {
     scripted_http3_transport transport;
     transport.fail_open_bidirectional = true;
     http3_client client(transport);
-    EXPECT_THROW(client.request(make_request("/open-failed"), milliseconds(100)), http_exception);
+    EXPECT_THROW(ignore = client.request(make_request("/open-failed"), milliseconds(100)), http_exception);
 }
 
 TEST(Http3ClientExtra, RejectedRequestWhenPeerAlreadyFailed) {

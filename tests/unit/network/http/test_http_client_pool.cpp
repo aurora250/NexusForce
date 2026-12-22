@@ -272,7 +272,7 @@ TEST(HttpClientPoolTest, TransportExceptionRecordsFailureAndReleasesConnection) 
         http_client_pool pool(ioc, config);
         auto request = make_pool_request(port, "/ok");
         request.set_header("X-Bad", "bad\r\nvalue");
-        EXPECT_THROW(pool.request(request), http_exception);
+        EXPECT_THROW(ignore = pool.request(request), http_exception);
 
         auto stats = pool.stats();
         EXPECT_EQ(stats.requests, 1U);
