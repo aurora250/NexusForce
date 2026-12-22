@@ -60,7 +60,7 @@ TEST(CoreFutexTest, LinuxFutexPrimitivesCoverSuccessAndErrorPaths) {
     alignas(8) int source = 0;
     alignas(8) int destination = 0;
     EXPECT_EQ(futex_requeue(&source, 0, &destination, 0), 0);
-    EXPECT_LT(futex_wake_op(nullptr, 0, nullptr, 0, 0, 0, 0), 0);
+    EXPECT_LT(futex_wake_op(&word, 0, &word, 0, 15, 0, 0), 0);
 
     alignas(8) int pi_word = 0;
     EXPECT_EQ(futex_lock_pi(&pi_word), 0);

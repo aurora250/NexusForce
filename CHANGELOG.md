@@ -652,6 +652,10 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `mysql_prepared_statement` 异常路径释放后读取错误字符串。
+- 修复 `futex_wake_op`/`futex_wait_requeue_pi` syscall 参数顺序。
+- 修复 `list` 构造函数异常时头节点泄漏。
+- 修复 `atomic<shared_ptr>` CAS 失败时旧引用泄漏。
 - 修复 `sysinfo` 解析 `/etc/os-release` 的 `PRETTY_NAME` 空值或单字符引号时直接访问 `front()/back()` 的边界问题。
 - 修复 `process` 的 `chain()` 下游 EOF 阻塞、外部 stdin 的 `write_stdin()` 不可用、`stdin_data_` 写入提前退出子进程时 SIGPIPE/阻塞，以及标准描述符别名泄漏问题，并补充回归测试。
 - 修复 `daemon` 退出/异常路径未撤销自身信号订阅、子进程退出回调在持锁期间重入或阻塞的问题，改为回调/等待移出锁。

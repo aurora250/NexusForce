@@ -11,7 +11,7 @@
   - `nghttp`（设置 `NGHTTP2` 或加入 PATH；Windows 可通过 WSL 提供）
   - `curl`（需支持 HTTP/2）
   - Python `aioquic`、`h2`、`grpcio`、`websockets`
-  - Go 1.23+，用于构建 `quic-go` 客户端夹具
+  - Go 1.25+，用于构建 `quic-go` 客户端夹具
 
 ## 运行
 

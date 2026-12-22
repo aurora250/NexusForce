@@ -1185,12 +1185,12 @@ optional<http_client_response> http_client::try_http3_request(const http_client_
         return response;
     } catch (const exception& e) {
         failure = attempt_failure::uncertain;
-        http_client_response failure;
-        failure.http_version_major = 3;
-        failure.http_version_minor = 0;
-        failure.status = http_status::internal_server_error;
-        failure.status_message = e.what();
-        return failure;
+        http_client_response failed_response;
+        failed_response.http_version_major = 3;
+        failed_response.http_version_minor = 0;
+        failed_response.status = http_status::internal_server_error;
+        failed_response.status_message = e.what();
+        return failed_response;
     }
 }
 

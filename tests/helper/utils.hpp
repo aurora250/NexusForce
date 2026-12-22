@@ -76,7 +76,18 @@ static neforce::path server_cert = []() -> neforce::path {
 #else
     const neforce::path external{"/home/huenqi/server.crt"};
 #endif
-    return external.exists() ? external : neforce::path{"tests/resource/test-server.crt"};
+    if (external.exists()) {
+        return external;
+    }
+    neforce::path base = neforce::path::current_path();
+    for (int depth = 0; depth < 5; ++depth) {
+        const neforce::path candidate = base / "tests/resource/test-server.crt";
+        if (candidate.exists()) {
+            return candidate;
+        }
+        base = base.parent_path();
+    }
+    return neforce::path{"tests/resource/test-server.crt"};
 }();
 static neforce::path server_key = []() -> neforce::path {
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -84,7 +95,18 @@ static neforce::path server_key = []() -> neforce::path {
 #else
     const neforce::path external{"/home/huenqi/server.key"};
 #endif
-    return external.exists() ? external : neforce::path{"tests/resource/test-server.key"};
+    if (external.exists()) {
+        return external;
+    }
+    neforce::path base = neforce::path::current_path();
+    for (int depth = 0; depth < 5; ++depth) {
+        const neforce::path candidate = base / "tests/resource/test-server.key";
+        if (candidate.exists()) {
+            return candidate;
+        }
+        base = base.parent_path();
+    }
+    return neforce::path{"tests/resource/test-server.key"};
 }();
 
 #endif // NEFORCE_TESTS_INTEGRATION_UTILS_HPP__

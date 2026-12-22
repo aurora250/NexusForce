@@ -11,7 +11,7 @@ TYPED_TEST_SUITE(NumericTypeChecksTest, floating_types);
 TYPED_TEST(NumericTypeChecksTest, SignedZerosAreFiniteButNeitherNormalNorSubnormal) {
     for (const bool negative: {false, true}) {
         const TypeParam zero = negative ? -TypeParam(0) : TypeParam(0);
-        EXPECT_EQ(signbit(zero), negative);
+        EXPECT_EQ(neforce::signbit(zero), negative);
         EXPECT_EQ(is_negative(zero), negative);
         EXPECT_EQ(is_positive(zero), !negative);
         EXPECT_TRUE(is_finite(zero));
@@ -29,7 +29,7 @@ TYPED_TEST(NumericTypeChecksTest, ChecksBothSidesOfNormalBoundaryAndLargestFinit
         EXPECT_TRUE(is_finite(value));
         EXPECT_TRUE(is_normal(value));
         EXPECT_FALSE(is_subnormal(value));
-        EXPECT_EQ(signbit(value), value < 0);
+        EXPECT_EQ(neforce::signbit(value), value < 0);
         EXPECT_EQ(is_negative(value), value < 0);
         EXPECT_EQ(is_positive(value), value > 0);
     }
@@ -41,7 +41,7 @@ TYPED_TEST(NumericTypeChecksTest, ChecksBothSidesOfNormalBoundaryAndLargestFinit
         EXPECT_TRUE(is_finite(value));
         EXPECT_FALSE(is_normal(value));
         EXPECT_TRUE(is_subnormal(value));
-        EXPECT_EQ(signbit(value), value < 0);
+        EXPECT_EQ(neforce::signbit(value), value < 0);
         EXPECT_EQ(is_negative(value), value < 0);
         EXPECT_EQ(is_positive(value), value > 0);
     }
@@ -56,8 +56,8 @@ TYPED_TEST(NumericTypeChecksTest, InfinitiesHaveSignsAndNaNsAreUnordered) {
     EXPECT_TRUE(is_neg_infinity(-infinity));
     EXPECT_TRUE(is_positive(infinity));
     EXPECT_TRUE(is_negative(-infinity));
-    EXPECT_FALSE(signbit(infinity));
-    EXPECT_TRUE(signbit(-infinity));
+    EXPECT_FALSE(neforce::signbit(infinity));
+    EXPECT_TRUE(neforce::signbit(-infinity));
 
     for (const auto value: {infinity, -infinity}) {
         EXPECT_TRUE(is_infinity(value));
@@ -86,8 +86,8 @@ TEST(NumericTypeChecksTest, ExtendedPrecisionClassification) {
     const T smallest_subnormal = traits::denorm_min();
     const T infinity = traits::infinity();
     const T nan = traits::quiet_nan();
-    EXPECT_TRUE(signbit(negative_zero));
-    EXPECT_FALSE(signbit(positive_zero));
+    EXPECT_TRUE(neforce::signbit(negative_zero));
+    EXPECT_FALSE(neforce::signbit(positive_zero));
     EXPECT_TRUE(is_finite(positive_zero));
     EXPECT_TRUE(is_normal(smallest_normal));
     EXPECT_TRUE(is_subnormal(smallest_subnormal));

@@ -437,14 +437,14 @@ http3_client_response http3_client::exchange(const http_client_request& request,
             status = http_stream_completion::cancelled;
             return fail("Aborted");
         }
-        optional<http3_client_response> head;
+        optional<http3_client_response> response_head;
         optional<string> chunk;
         {
             unique_lock<mutex> lk(mutex_);
             if (sink != nullptr && !delivered_headers && state->response_.status != 0) {
-                head.emplace();
-                head->status = state->response_.status;
-                head->headers = state->response_.headers;
+                response_head.emplace();
+                response_head->status = state->response_.status;
+                response_head->headers = state->response_.headers;
                 delivered_headers = true;
             } else if (sink != nullptr && !state->chunks_.empty()) {
                 chunk = move(state->chunks_.front());
@@ -478,7 +478,7 @@ http3_client_response http3_client::exchange(const http_client_request& request,
         const auto consumed_size = chunk ? chunk->size() : 0;
         const auto release = [&] { transport_.consume_stream_data(stream_id, consumed_size); };
         const scope_exit<decltype(release)> release_credit(release);
-        if ((head && sink->on_headers && !sink->on_headers(*head)) ||
+        if ((response_head && sink->on_headers && !sink->on_headers(*response_head)) ||
             (chunk && sink->on_data && !sink->on_data(chunk->view()))) {
             status = http_stream_completion::cancelled;
             return fail("Aborted");

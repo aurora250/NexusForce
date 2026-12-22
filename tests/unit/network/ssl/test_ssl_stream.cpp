@@ -154,6 +154,8 @@ TEST_F(SslStreamTest, ReleaseReturnsHandleAndNullifies) {
     void* state = stream.release();
     EXPECT_NE(state, nullptr);
     EXPECT_FALSE(stream.is_valid());
+    EXPECT_NO_THROW(stream.destroy_released(state));
+    EXPECT_NO_THROW(stream.destroy_released(nullptr));
 }
 
 TEST_F(SslStreamTest, CloseIsSafeOnDefaultConstructed) {

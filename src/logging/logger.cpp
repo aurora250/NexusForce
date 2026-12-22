@@ -67,7 +67,7 @@ namespace {
     }
 
     bool writer_ready(fork_gate_state& gate) {
-        for (auto* slot: gate.slots) {
+        for (const auto* slot: gate.slots) {
             if (slot->active.load()) {
                 return false;
             }
@@ -86,44 +86,64 @@ namespace {
     }
 
     void fork_gate_read_lock() noexcept {
-        auto& gate = fork_gate();
-        auto* const slot = current_reader_slot(gate);
-        for (;;) {
-            while (gate.state.load() != 0) {
-                unique_lock<mutex> lock(gate.mutex_);
-                gate.cv_.wait(lock, [&gate] { return gate.state.load() == 0; });
+        try {
+            auto& gate = fork_gate();
+            auto* const slot = current_reader_slot(gate);
+            for (;;) {
+                while (gate.state.load() != 0) {
+                    unique_lock<mutex> lock(gate.mutex_);
+                    gate.cv_.wait(lock, [&gate] { return gate.state.load() == 0; });
+                }
+                slot->active.store(true);
+                if (gate.state.load() == 0) {
+                    return;
+                }
+                slot->active.store(false);
+                notify_gate_waiters(gate);
             }
-            slot->active.store(true);
-            if (gate.state.load() == 0) {
-                return;
-            }
-            slot->active.store(false);
-            notify_gate_waiters(gate);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // The logging gate must not throw through logging or fork callbacks.
         }
     }
 
     void fork_gate_read_unlock() noexcept {
-        auto& gate = fork_gate();
-        auto* const slot = current_reader_slot(gate);
-        slot->active.store(false);
-        if (gate.state.load() != 0) {
-            notify_gate_waiters(gate);
+        try {
+            auto& gate = fork_gate();
+            auto* const slot = current_reader_slot(gate);
+            slot->active.store(false);
+            if (gate.state.load() != 0) {
+                notify_gate_waiters(gate);
+            }
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // The logging gate must not throw through logging or fork callbacks.
         }
     }
 
     void fork_gate_write_lock() noexcept {
-        auto& gate = fork_gate();
-        unique_lock<mutex> lock(gate.mutex_);
-        gate.state.store(1);
-        gate.cv_.wait(lock, [&gate] { return writer_ready(gate); });
-        gate.state.store(2);
+        try {
+            auto& gate = fork_gate();
+            unique_lock<mutex> lock(gate.mutex_);
+            gate.state.store(1);
+            gate.cv_.wait(lock, [&gate] { return writer_ready(gate); });
+            gate.state.store(2);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // Fork callbacks must not propagate gate locking failures.
+        }
     }
 
     void fork_gate_write_unlock() noexcept {
-        auto& gate = fork_gate();
-        lock<mutex> lock(gate.mutex_);
-        gate.state.store(0);
-        gate.cv_.notify_all();
+        try {
+            auto& gate = fork_gate();
+            lock<mutex> lock(gate.mutex_);
+            gate.state.store(0);
+            gate.cv_.notify_all();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // Fork callbacks must not propagate gate unlocking failures.
+        }
     }
 
     thread_local int logging_gate_depth = 0;
@@ -304,7 +324,7 @@ void logging_gate_enter() noexcept {
 
 void logging_gate_leave() noexcept {
 #ifdef NEFORCE_PLATFORM_POSIX
-    if (--logging_gate_depth == 0 && !logging_gate_write_held) {
+    if (logging_gate_depth > 0 && --logging_gate_depth == 0 && !logging_gate_write_held) {
         fork_gate_read_unlock();
     }
 #endif

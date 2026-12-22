@@ -309,7 +309,7 @@ int futex_requeue(void* wait_addr, int wake_count, void* requeue_addr, int reque
 int futex_wake_op(void* addr, int wake_count, void* op_addr, int op_arg, int op, int cmp, int cmp_arg) noexcept {
     const unsigned int val3 = (op << 28) | (cmp << 24) | (op_arg << 12) | cmp_arg;
     const long ret = ::syscall(SYS_futex, addr, static_cast<int>(futex_wait_flags::wake_op) | FUTEX_PRIVATE_FLAG,
-                               wake_count, op_addr, nullptr, val3);
+                               wake_count, nullptr, op_addr, val3);
     if (ret == -1) {
         return -errno;
     }
@@ -346,7 +346,7 @@ int futex_unlock_pi(void* addr) noexcept {
 int futex_wait_requeue_pi(void* wait_addr, int value, void* requeue_addr) noexcept {
     const long ret =
             ::syscall(SYS_futex, wait_addr, static_cast<int>(futex_wait_flags::wait_requeue_pi) | FUTEX_PRIVATE_FLAG,
-                      value, requeue_addr, nullptr, 0);
+                      value, nullptr, requeue_addr, 0);
     if (ret == -1) {
         return -errno;
     }

@@ -325,6 +325,12 @@ public:
      */
     NEFORCE_NODISCARD void* release() noexcept;
 
+    /**
+     * @brief 销毁由 release() 转移所有权的连接对象
+     * @param handle release() 返回的句柄，可为空
+     */
+    void destroy_released(void* handle) noexcept;
+
 #ifdef NEFORCE_STANDARD_20
     /**
      * @brief 异步 TLS 握手

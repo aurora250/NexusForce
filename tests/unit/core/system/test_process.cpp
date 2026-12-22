@@ -25,6 +25,31 @@ using namespace neforce;
 
 #ifndef NEFORCE_PLATFORM_WINDOWS
 namespace {
+    class sighup_default_guard {
+    public:
+        sighup_default_guard() noexcept {
+            struct ::sigaction current{};
+            if (::sigaction(SIGHUP, nullptr, &current) == 0) {
+                previous_ = current;
+                struct ::sigaction action{};
+                action.sa_handler = SIG_DFL;
+                sigemptyset(&action.sa_mask);
+                action.sa_flags = 0;
+                active_ = ::sigaction(SIGHUP, &action, nullptr) == 0;
+            }
+        }
+
+        ~sighup_default_guard() {
+            if (active_) {
+                ::sigaction(SIGHUP, &previous_, nullptr);
+            }
+        }
+
+    private:
+        struct ::sigaction previous_{};
+        bool active_{false};
+    };
+
     class stdin_closed_guard {
     public:
         stdin_closed_guard() {
@@ -2315,6 +2340,7 @@ TEST_F(ProcessTest, SignalTerminationReturnsMinusOneAcrossRunners) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     GTEST_SKIP() << "POSIX signal termination test";
 #else
+    sighup_default_guard sighup_guard;
     EXPECT_EQ(process::run("/bin/sh", {"-c", "kill -HUP $$"}), -1);
     const auto captured = process::run_capture("/bin/sh", {"-c", "kill -HUP $$"});
     EXPECT_EQ(captured.exit_code, -1);

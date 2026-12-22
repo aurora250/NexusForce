@@ -1017,8 +1017,16 @@ struct quic_udp_transport::impl {
             }
             const uint64_t id = active_streams_.front();
             const auto queued = pending_streams_.find(id);
+            if (queued == pending_streams_.end() || queued->second.writes_.empty()) {
+                active_streams_.pop_front();
+                continue;
+            }
             auto& write = queued->second.writes_.front();
             const auto* stream = connection->find_stream(id);
+            if (stream == nullptr) {
+                active_streams_.pop_front();
+                continue;
+            }
             const auto offset = stream->send_offset;
             const auto sent = connection->total_sent();
             const auto limit = byte_size{stream_send_limit(id)};
@@ -1489,6 +1497,10 @@ struct quic_udp_transport::impl {
                         return {};
                     }
                     auto* stream = connection->find_stream(frame.stream_id);
+                    if (stream == nullptr) {
+                        abort_connection_locked(0x07, false);
+                        return {};
+                    }
                     if (stream->discard_receive_) {
                         release_discarded_credit_locked(*stream);
                         break;
@@ -1525,6 +1537,10 @@ struct quic_udp_transport::impl {
                         return {};
                     }
                     auto* stream = connection->find_stream(frame.stream_id);
+                    if (stream == nullptr) {
+                        abort_connection_locked(0x07, false);
+                        return {};
+                    }
                     if (!ended) {
                         if (!stream->discard_receive_) {
                             stream_delivery report;

@@ -1595,6 +1595,10 @@ TEST_F(HttpServerUpgradeCoverageTest, WebSocketUpgradeNegotiatesAcceptAndSubprot
         this_thread::sleep_for_ms(5);
     }
     EXPECT_EQ(upgrades.load(), 1);
+    for (int i = 0; i < 200 && server.websocket().session_count() != 0; ++i) {
+        server.websocket().sweep_sessions();
+        this_thread::sleep_for_ms(5);
+    }
     server.websocket().stop();
     server.stop();
 }
@@ -2709,6 +2713,10 @@ TEST_F(HttpServerUpgradeCoverageTest, WebSocketUpgradeNegotiatesDeflateExtension
         this_thread::sleep_for_ms(5);
     }
     EXPECT_EQ(upgrades.load(), 2);
+    for (int i = 0; i < 200 && server.websocket().session_count() != 0; ++i) {
+        server.websocket().sweep_sessions();
+        this_thread::sleep_for_ms(5);
+    }
     server.websocket().stop();
     server.stop();
 }
@@ -2740,6 +2748,10 @@ TEST_F(HttpServerUpgradeCoverageTest, WebSocketMiddlewarePassRunsCoreFilters) {
         this_thread::sleep_for_ms(5);
     }
     EXPECT_EQ(upgrades.load(), 1);
+    for (int i = 0; i < 200 && server.websocket().session_count() != 0; ++i) {
+        server.websocket().sweep_sessions();
+        this_thread::sleep_for_ms(5);
+    }
     server.websocket().stop();
     server.stop();
 }

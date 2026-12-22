@@ -63,6 +63,31 @@ namespace {
         int saved_;
     };
 
+    class sighup_default_guard {
+    public:
+        sighup_default_guard() noexcept {
+            struct ::sigaction current{};
+            if (::sigaction(SIGHUP, nullptr, &current) == 0) {
+                previous_ = current;
+                struct ::sigaction action{};
+                action.sa_handler = SIG_DFL;
+                sigemptyset(&action.sa_mask);
+                action.sa_flags = 0;
+                active_ = ::sigaction(SIGHUP, &action, nullptr) == 0;
+            }
+        }
+
+        ~sighup_default_guard() {
+            if (active_) {
+                ::sigaction(SIGHUP, &previous_, nullptr);
+            }
+        }
+
+    private:
+        struct ::sigaction previous_{};
+        bool active_{false};
+    };
+
     void cleanup_daemon_signals() {
         auto& mgr = system_signal::instance();
         mgr.unsubscribe(system_signal::signal::terminate);
@@ -569,6 +594,7 @@ TEST_F(DaemonTest, RunInBackground_ReportsRunningChildrenAndStatuses) {
 }
 
 TEST_F(DaemonTest, RunInBackground_ReloadCallbackHandlesSighup) {
+    sighup_default_guard sighup_guard;
     neforce::daemon service;
     atomic<int> reload_calls{0};
     service.on_reload([&reload_calls]() -> bool {

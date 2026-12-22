@@ -25,7 +25,7 @@ conn_(conn) {
     }
 
     if (::mysql_stmt_prepare(static_cast<::MYSQL_STMT*>(stmt_), sql.data(), sql.size()) != 0) {
-        const string_view err = ::mysql_stmt_error(static_cast<::MYSQL_STMT*>(stmt_));
+        const string err = ::mysql_stmt_error(static_cast<::MYSQL_STMT*>(stmt_));
         ::mysql_stmt_close(static_cast<::MYSQL_STMT*>(stmt_));
         stmt_ = nullptr;
         NEFORCE_THROW_EXCEPTION(database_stmt_exception(err.data()));

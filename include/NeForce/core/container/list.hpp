@@ -380,7 +380,7 @@ public:
                 emplace_back(value);
             }
         } catch (...) {
-            clear();
+            destroy_all_nodes();
             throw;
         }
     }
@@ -400,7 +400,7 @@ public:
                 ++first;
             }
         } catch (...) {
-            clear();
+            destroy_all_nodes();
             throw;
         }
     }
@@ -554,7 +554,7 @@ public:
             }
             other.clear();
         } catch (...) {
-            clear();
+            destroy_all_nodes();
             throw;
         }
     }

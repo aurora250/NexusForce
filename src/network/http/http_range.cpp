@@ -9,10 +9,10 @@ namespace {
         }
         uint64_t value = 0;
         for (const char c: text) {
-            if (c < '0' || c > '9') {
+            if (!is_digit(c)) {
                 return false;
             }
-            const uint64_t digit = static_cast<uint64_t>(c - '0');
+            const auto digit = static_cast<uint64_t>(c - '0');
             if (value > numeric_traits<uint64_t>::max() / 10 ||
                 (value == numeric_traits<uint64_t>::max() / 10 && digit > numeric_traits<uint64_t>::max() % 10)) {
                 return false;

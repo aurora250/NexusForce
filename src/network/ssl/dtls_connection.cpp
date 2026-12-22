@@ -349,7 +349,7 @@ void ssl_context::dtls_connection::add_handshake(const uint8_t type, const const
     }
     const uint16_t epoch = encrypted ? static_cast<uint16_t>(1) : static_cast<uint16_t>(0);
     size_t fragment = fragment_size_ == 0 ? 1024 : fragment_size_;
-    fragment = min(fragment, dtls_max_record_size.bytes() - 12);
+    fragment = min(fragment, static_cast<size_t>(dtls_max_record_size.bytes() - 12));
     if (body.empty()) {
         add_record(tls_content_type::handshake, epoch, canonical.view());
         return;

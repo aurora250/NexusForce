@@ -32,7 +32,6 @@
 #    include <cerrno>
 #    include <csignal>
 #    include <pthread.h>
-#    include <signal.h>
 #    include <poll.h>
 #    include <ctime>
 #    include <pwd.h>
@@ -72,7 +71,7 @@ namespace {
         chain_output_links()[link] = true;
     }
 
-    bool take_chain_output_link(const pipe* link) noexcept {
+    bool take_chain_output_link(const pipe* link) {
         if (link == nullptr) {
             return false;
         }
@@ -86,7 +85,7 @@ namespace {
         return true;
     }
 
-    void discard_chain_output_link(const pipe* link) noexcept {
+    void discard_chain_output_link(const pipe* link) {
         if (link == nullptr) {
             return;
         }
