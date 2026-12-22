@@ -301,7 +301,7 @@ void log_sink::set_formatter(unique_ptr<log_formatter> formatter) {
         retired_formatters_.push_back(current_formatter_);
     }
     current_formatter_ = shared_ptr<log_formatter>(move(formatter));
-    formatter_.store(current_formatter_.get(), memory_order_release);
+    formatter_.store(const_cast<log_formatter*>(current_formatter_.get()), memory_order_release);
 }
 
 string log_sink::format_event(const log_event& event) const {

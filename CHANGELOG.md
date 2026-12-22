@@ -652,6 +652,9 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 MSVC 下 `atomic<const T*>` 的 `store`/`exchange` 因 `reinterpret_cast` 无法去掉被指向类型的 const 限定而编译失败。
+- 修复 `test_temporary_buffer` 中超过 2 GiB 的元素类型在 MSVC 上触发 C2148 的编译错误：该用例仅在支持超大对象类型的编译器（GCC/Clang/clang-cl）上执行，MSVC 下跳过。
+- 修复 `test_console` 尾部用例放在平台条件编译块之外、Windows 上引用未定义的 `fake_console_window` 而编译失败：IOCTL/伪终端用例移回 Linux 条件块，输出捕获用例移回 POSIX 条件块，跨平台剪贴板用例保持全局。
 - 修复 `mysql_prepared_statement` 异常路径释放后读取错误字符串。
 - 修复 `futex_wake_op`/`futex_wait_requeue_pi` syscall 参数顺序。
 - 修复 `list` 构造函数异常时头节点泄漏。

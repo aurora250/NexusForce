@@ -102,6 +102,17 @@ struct atomic_load_verifier {
 
 #ifdef NEFORCE_COMPILER_MSVC
 
+template <typename T>
+NEFORCE_ALWAYS_INLINE_INLINE void* volatile* interlocked_pointer_slot(volatile T& slot) noexcept {
+    return static_cast<void* volatile*>(const_cast<void*>(reinterpret_cast<const volatile void*>(&slot)));
+}
+
+template <typename T>
+NEFORCE_ALWAYS_INLINE_INLINE void* interlocked_pointer_value(T* value) noexcept {
+    return const_cast<void*>(reinterpret_cast<const void*>(value));
+}
+
+
 template <size_t Size>
 struct interlocked_exchange_impl;
 
@@ -2091,7 +2102,7 @@ public:
 #ifdef NEFORCE_COMPILER_GNUC
         __atomic_store_n(&ptr_, ptr, static_cast<int32_t>(mo));
 #else
-        ::_InterlockedExchangePointer(reinterpret_cast<void* volatile*>(&ptr_), reinterpret_cast<void*>(ptr));
+        ::_InterlockedExchangePointer(inner::interlocked_pointer_slot(ptr_), inner::interlocked_pointer_value(ptr));
         if (mo == memory_order_seq_cst || mo == memory_order_release) {
             ::_ReadWriteBarrier();
         }
@@ -2117,7 +2128,7 @@ public:
 #ifdef NEFORCE_COMPILER_GNUC
         __atomic_store_n(&ptr_, ptr, static_cast<int32_t>(mo));
 #else
-        ::_InterlockedExchangePointer(reinterpret_cast<void* volatile*>(&ptr_), ptr);
+        ::_InterlockedExchangePointer(inner::interlocked_pointer_slot(ptr_), inner::interlocked_pointer_value(ptr));
         if (mo == memory_order_seq_cst || mo == memory_order_release) {
             ::_ReadWriteBarrier();
         }
@@ -2185,8 +2196,8 @@ public:
 #ifdef NEFORCE_COMPILER_GNUC
         return __atomic_exchange_n(&ptr_, ptr, static_cast<int32_t>(mo));
 #else
-        const auto old =
-                static_cast<value_type>(::_InterlockedExchangePointer(reinterpret_cast<void* volatile*>(&ptr_), ptr));
+        const auto old = static_cast<value_type>(::_InterlockedExchangePointer(inner::interlocked_pointer_slot(ptr_),
+                                                                               inner::interlocked_pointer_value(ptr)));
         if (mo == memory_order_seq_cst) {
             ::_ReadWriteBarrier();
         }
@@ -2202,8 +2213,8 @@ public:
 #ifdef NEFORCE_COMPILER_GNUC
         return __atomic_exchange_n(&ptr_, ptr, static_cast<int32_t>(mo));
 #else
-        const auto old =
-                static_cast<value_type>(::_InterlockedExchangePointer(reinterpret_cast<void* volatile*>(&ptr_), ptr));
+        const auto old = static_cast<value_type>(::_InterlockedExchangePointer(inner::interlocked_pointer_slot(ptr_),
+                                                                               inner::interlocked_pointer_value(ptr)));
         if (mo == memory_order_seq_cst) {
             ::_ReadWriteBarrier();
         }

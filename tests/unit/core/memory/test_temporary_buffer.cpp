@@ -90,6 +90,7 @@ namespace {
         bool operator!=(const throwing_iterator& other) const { return position_ != other.position_; }
     };
 
+#if !defined(NEFORCE_COMPILER_MSVC) || defined(NEFORCE_COMPILER_CLANG_CL)
     struct oversized_element {
         char data_[static_cast<unsigned long long>(1) << 32];
     };
@@ -125,6 +126,7 @@ namespace {
 
         bool operator!=(const oversized_iterator& other) const { return position_ != other.position_; }
     };
+#endif
 } // namespace
 
 
@@ -257,6 +259,9 @@ TEST(CoreTemporaryBufferTest, IteratorFailureDuringDistancePropagatesWithoutAllo
 }
 
 TEST(CoreTemporaryBufferTest, RequestAboveClampedMaximumAllocatesNothing) {
+#if defined(NEFORCE_COMPILER_MSVC) && !defined(NEFORCE_COMPILER_CLANG_CL)
+    GTEST_SKIP() << "MSVC rejects object types larger than 2 GiB";
+#else
     oversized_iterator first(0);
     oversized_iterator last(3);
     temporary_buffer<oversized_iterator> buffer(first, last);
@@ -264,6 +269,7 @@ TEST(CoreTemporaryBufferTest, RequestAboveClampedMaximumAllocatesNothing) {
     EXPECT_EQ(buffer.size(), 0u);
     EXPECT_EQ(buffer.requested_size(), 3u);
     EXPECT_EQ(buffer.begin(), nullptr);
+#endif
 }
 
 TEST(CoreTemporaryBufferTest, EmptyNonTrivialRangeDoesNotInitializeElements) {

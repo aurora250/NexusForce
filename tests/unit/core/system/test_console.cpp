@@ -1419,10 +1419,6 @@ TEST(SysConsoleEnvironmentTest, TerminalCapabilitiesTermVariants) {
     EXPECT_FALSE(device.supports_truecolor());
 }
 
-#    endif
-
-#endif
-
 TEST(SysConsoleEnvironmentTest, ConsoleSizeUsesIoctl) {
     auto& device = sys_console::instance();
     fake_console_window window(132, 43);
@@ -1464,12 +1460,16 @@ TEST(SysConsoleInputTest, PasswordHandlesEndOfInputAndIgnoredControl) {
     }
 }
 
+#    endif
+
 TEST(SysConsoleOutputTest, TypewriterPositiveDelayWithoutSound) {
     auto& device = sys_console::instance();
     console_capture capture;
     device.typewriter_print("ab", milliseconds(1), false);
     EXPECT_EQ(capture.finish(), "ab");
 }
+
+#endif
 
 TEST(SysConsoleClipboardTest, IgnoresMismatchedTerminator) {
     const string data = "\033]52;c;aGVsbG8=\033X";

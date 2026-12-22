@@ -4,9 +4,11 @@
 using namespace neforce;
 
 namespace {
+#if !defined(NEFORCE_COMPILER_MSVC) || defined(NEFORCE_COMPILER_CLANG_CL)
     struct oversized_element {
         char data_[static_cast<uint64_t>(1) << 32];
     };
+#endif
 } // namespace
 
 
@@ -71,9 +73,13 @@ TEST(CoreStandardAllocatorTest, SingleElementAllocationAndDeallocation) {
 }
 
 TEST(CoreStandardAllocatorTest, ZeroElementAllocationReturnsNullWhenMaxSizeIsZero) {
+#if defined(NEFORCE_COMPILER_MSVC) && !defined(NEFORCE_COMPILER_CLANG_CL)
+    GTEST_SKIP() << "MSVC rejects object types larger than 2 GiB";
+#else
     using allocator = standard_allocator<oversized_element>;
     EXPECT_EQ(allocator::allocate(0), nullptr);
     allocator::deallocate(nullptr, 0);
+#endif
 }
 
 #ifdef NEFORCE_STATE_DEBUG
