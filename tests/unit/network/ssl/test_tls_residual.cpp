@@ -3434,19 +3434,21 @@ TEST(TlsResidualTest, Tls13ExporterMatchesRfc8446AndBothEndpoints) {
     const size_t max_length = 255u * tls_hash_size(tls_hash::sha256);
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(label.view(), context.view(), max_length).size(),
               max_length);
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(label.view(), context.view(), max_length + 1),
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(label.view(), context.view(), max_length + 1),
                  value_exception);
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(label.view(), context.view(), static_cast<size_t>(-1)),
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(label.view(), context.view(),
+                                                                         static_cast<size_t>(-1)),
                  value_exception);
     const string long_label(250, 'a');
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(long_label.view(), context.view(), 4), value_exception);
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(long_label.view(), context.view(), 4),
+                 value_exception);
     const string max_label(249, 'a');
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(max_label.view(), context.view(), 4).size(), 4u);
     const byte_vector large_context(65536, 0x5a);
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(label.view(), large_context.view(), 4).size(), 4u);
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(string_view(), context.view(), 4).size(), 4u);
     client.close();
-    EXPECT_THROW(client.export_keying_material(label.view(), context.view(), length), ssl_exception);
+    EXPECT_THROW(ignore = client.export_keying_material(label.view(), context.view(), length), ssl_exception);
     server_thread.join();
     EXPECT_TRUE(server_ok.load());
     EXPECT_EQ(exported, server_export);
@@ -3538,21 +3540,22 @@ TEST(TlsResidualTest, Tls12ExporterMatchesRfc5705AndBothEndpoints) {
     const size_t max_length = 255u * tls_hash_size(tls_hash::sha256);
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(label.view(), context.view(), max_length).size(),
               max_length);
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(label.view(), context.view(), max_length + 1),
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(label.view(), context.view(), max_length + 1),
                  value_exception);
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(label.view(), context.view(), static_cast<size_t>(-1)),
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(label.view(), context.view(),
+                                                                         static_cast<size_t>(-1)),
                  value_exception);
     const byte_vector max_context(65535, 0x41);
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(label.view(), max_context.view(), 1).size(), 1u);
     const byte_vector oversized_context(65536, 0x41);
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(label.view(), oversized_context.view(), 1),
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(label.view(), oversized_context.view(), 1),
                  value_exception);
     const string oversized_label(65536, 'a');
-    EXPECT_THROW(client.get_ssl_stream().export_keying_material(oversized_label.view(), context.view(), 1),
+    EXPECT_THROW(ignore = client.get_ssl_stream().export_keying_material(oversized_label.view(), context.view(), 1),
                  value_exception);
     EXPECT_EQ(client.get_ssl_stream().export_keying_material(string_view(), context.view(), 4).size(), 4u);
     client.close();
-    EXPECT_THROW(client.export_keying_material(label.view(), context.view(), length), ssl_exception);
+    EXPECT_THROW(ignore = client.export_keying_material(label.view(), context.view(), length), ssl_exception);
     server_thread.join();
     EXPECT_TRUE(server_ok.load());
     EXPECT_EQ(exported, server_export);

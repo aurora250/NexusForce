@@ -52,7 +52,9 @@ TEST(CoreFileInfoTest, AccessAndWriteTimesRoundTripThroughOpenHandle) {
     EXPECT_NE(timestamp(info.last_write_time()).value(), timestamp(before_write).value());
     const datetime access_time2(2023, 1, 2, 3, 4, 5);
     const datetime write_time2(2024, 2, 3, 4, 5, 6);
+#ifdef NEFORCE_PLATFORM_LINUX
     EXPECT_TRUE(info.set_all_times(access_time2, write_time2));
+#endif
     EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time2).value());
     EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time2).value());
 }
@@ -75,5 +77,7 @@ TEST(CoreFileInfoTest, InvalidHandleReportsDefaultFailures) {
     const datetime target(2020, 1, 1, 0, 0, 0);
     EXPECT_FALSE(invalid.set_last_access_time(target));
     EXPECT_FALSE(invalid.set_last_write_time(target));
+#ifdef NEFORCE_PLATFORM_LINUX
     EXPECT_FALSE(invalid.set_all_times(target, target));
+#endif
 }

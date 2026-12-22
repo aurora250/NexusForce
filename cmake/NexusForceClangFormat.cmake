@@ -2,24 +2,33 @@ if(NOT NEXUSFORCE_FORMAT)
     return()
 endif()
 
-if (WIN32)
-    find_program(CLANG_FORMAT_EXECUTABLE
-            NAMES clang-format
-            DOC "clang-format executable"
-    )
-elseif(UNIX AND NOT APPLE)
-    find_program(CLANG_FORMAT_EXECUTABLE
-            NAMES clang-format-19
-            DOC "clang-format executable"
-    )
-endif()
+find_program(CLANG_FORMAT_EXECUTABLE
+        NAMES clang-format-19 clang-format
+        DOC "clang-format 19 executable"
+)
 
 if(NOT CLANG_FORMAT_EXECUTABLE)
     message(WARNING "clang-format not found. Code formatting targets will not be available.")
     return()
 endif()
 
-message(STATUS "Found clang-format: ${CLANG_FORMAT_EXECUTABLE}")
+execute_process(
+        COMMAND "${CLANG_FORMAT_EXECUTABLE}" --version
+        OUTPUT_VARIABLE CLANG_FORMAT_VERSION_OUTPUT
+        ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+
+# The formatting baseline is clang-format 19 (also used by CI). Newer major
+# versions hardcode spacing changes that cannot be disabled in .clang-format.
+if(NOT CLANG_FORMAT_VERSION_OUTPUT MATCHES "^clang-format version 19\\.")
+    message(WARNING
+            "Formatting requires clang-format 19; found '${CLANG_FORMAT_VERSION_OUTPUT}'. "
+            "Disable NEXUSFORCE_FORMAT or install clang-format 19 to use the format target.")
+    return()
+endif()
+
+message(STATUS "Found clang-format: ${CLANG_FORMAT_EXECUTABLE} (${CLANG_FORMAT_VERSION_OUTPUT})")
 
 file(GLOB_RECURSE NEXUSFORCE_FORMAT_SOURCES
         "${CMAKE_CURRENT_SOURCE_DIR}/benchmark/*.cpp"

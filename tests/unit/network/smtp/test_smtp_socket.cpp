@@ -395,7 +395,7 @@ namespace {
         tcp_socket peer;
         tcp_socket server_end;
         if (!connect_socket_pair(peer, server_end)) {
-            return unexpected(make_error_code(errc::io_error));
+            return neforce::unexpected(make_error_code(errc::io_error));
         }
         server_end.set_nonblocking(true);
         smtp_session session(move(server_end), move(cfg));

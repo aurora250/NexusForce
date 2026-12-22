@@ -496,7 +496,7 @@ TEST_F(SslContextTest, OcspStaplingSettersValidateResponses) {
     EXPECT_NO_THROW(ctx.set_ocsp_response(const_byte_view()));
     EXPECT_NO_THROW(ctx.enable_ocsp_stapling());
     EXPECT_NO_THROW(ctx.enable_ocsp_stapling(false));
-    EXPECT_NO_THROW(ctx.clone());
+    EXPECT_NO_THROW(ignore = ctx.clone());
 
     ssl_context source(ssl_method::tls_server);
     ssl_context moved(move(source));

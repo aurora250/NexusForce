@@ -524,6 +524,6 @@ TEST_F(SocketBaseTest, ConditionalRawOpenAndOpenFailure) {
     invalid.close();
     EXPECT_TRUE(invalid.try_open(ip_family::inet4, socket_base::type::dgram, socket_base::protocol::udp));
     EXPECT_TRUE(invalid.is_open());
-    invalid.release();
+    ignore = invalid.release();
     EXPECT_FALSE(invalid.is_open());
 }
