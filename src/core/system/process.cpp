@@ -744,8 +744,8 @@ namespace {
 
         sigset_t pipe_set{};
         sigset_t old_set{};
-        ::sigemptyset(&pipe_set);
-        ::sigaddset(&pipe_set, SIGPIPE);
+        sigemptyset(&pipe_set);
+        sigaddset(&pipe_set, SIGPIPE);
         const bool masked = ::pthread_sigmask(SIG_BLOCK, &pipe_set, &old_set) == 0;
 
         constexpr int64_t stall_timeout_ms = 1000;
@@ -783,8 +783,8 @@ namespace {
         }
         if (masked) {
             sigset_t pending{};
-            ::sigemptyset(&pending);
-            if (::sigpending(&pending) == 0 && ::sigismember(&pending, SIGPIPE) == 1) {
+            sigemptyset(&pending);
+            if (::sigpending(&pending) == 0 && sigismember(&pending, SIGPIPE) == 1) {
                 int received = 0;
                 (void) ::sigwait(&pipe_set, &received);
             }

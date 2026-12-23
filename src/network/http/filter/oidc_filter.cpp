@@ -4,8 +4,10 @@
 #include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/numeric/random.hpp>
+#include <NeForce/core/system/console.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/http_client.hpp>
+#include <NeForce/network/http/http_server.hpp>
 #include <NeForce/network/util/url.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -304,6 +306,10 @@ config_(move(config)) {
     cookie_key_ = !config_.cookie_secret.empty() ? config_.cookie_secret : config_.client_secret;
     if (cookie_key_.empty()) {
         cookie_key_ = random_token(32);
+        cookie_key_ephemeral_ = true;
+        eprintln("[WARN] oidc_filter: neither cookie_secret nor client_secret is configured; using a per-process "
+                 "random cookie HMAC key. Multi-instance deployments will reject each other's state cookies; set "
+                 "oidc_config::cookie_secret (or require_stable_cookie_secret=true to fail closed).");
     }
 }
 
@@ -328,6 +334,10 @@ void oidc_filter::set_id_token_secret(string secret) {
 void oidc_filter::set_session_rotator(function<bool(http_request&)> rotator) {
     lock<mutex> lk(mutex_);
     session_rotator_ = move(rotator);
+}
+
+void oidc_filter::bind_session_rotator(http_server& server) {
+    set_session_rotator([&server](http_request& request) { return !server.regenerate_session(request).empty(); });
 }
 
 string oidc_filter::pkce_code_challenge(const string_view verifier) {
@@ -399,6 +409,13 @@ optional<string> oidc_filter::read_state_cookie(const http_request& request) con
 }
 
 bool oidc_filter::begin_login(http_request& request, http_response& response) {
+    // TODO: P2 change require_stable_cookie_secret to fail-closed by default in the next compatibility window;
+    // an empty cookie_secret currently generates a per-process random key and only logs a warning.
+    if (config_.require_stable_cookie_secret && cookie_key_ephemeral_) {
+        set_error(response, http_status::internal_server_error,
+                  "OIDC cookie_secret is not configured for a stable multi-instance deployment");
+        return false;
+    }
     if (config_.authorization_endpoint.empty()) {
         set_error(response, http_status::internal_server_error, "OIDC authorization endpoint is not configured");
         return false;
@@ -646,6 +663,11 @@ void oidc_filter::clear_session(http_request& request) const {
 }
 
 bool oidc_filter::handle_callback(http_request& request, http_response& response) {
+    if (config_.require_stable_cookie_secret && cookie_key_ephemeral_) {
+        set_error(response, http_status::internal_server_error,
+                  "OIDC cookie_secret is not configured for a stable multi-instance deployment");
+        return false;
+    }
     const auto query = parse_form(request.query.view());
     if (query.contains("error")) {
         clear_state_cookie(request, response);

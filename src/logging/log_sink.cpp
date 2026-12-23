@@ -15,6 +15,16 @@ namespace {
     constexpr color fatal_clr(color::purple());
     constexpr color default_clr(color::white());
 
+    template <typename T>
+    enable_if_t<is_integral_v<T>, uint64_t> thread_id_value(const T id) noexcept {
+        return static_cast<uint64_t>(id);
+    }
+
+    template <typename T>
+    enable_if_t<!is_integral_v<T>, uint64_t> thread_id_value(const T id) noexcept {
+        return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(id));
+    }
+
 #ifdef NEFORCE_PLATFORM_LINUX
     mutex syslog_sink_mutex;
     size_t syslog_sink_count = 0;
@@ -175,7 +185,7 @@ namespace {
                 out += event.loc.func_name();
                 return;
             case log_placeholder_kind::thread:
-                append_unsigned(out, static_cast<uint64_t>(event.thread_id.native_handle()));
+                append_unsigned(out, thread_id_value(event.thread_id.native_handle()));
                 return;
             case log_placeholder_kind::name:
                 out += event.logger_name;

@@ -508,7 +508,13 @@ socket_base::state socket_base::to_state(const uint8_t raw, const bool udp) noex
         // Linux UDP: 7 = TCP_CLOSE (UNCONN), 1 = TCP_ESTABLISHED
         // Windows UDP is non-state
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        return raw == 0 ? state::unconnected : state::established;
+        if (raw == 0) {
+            return state::unconnected;
+        }
+        if (raw == 1) {
+            return state::established;
+        }
+        return state::unknown;
 #else
         if (raw == 7) {
             return state::unconnected;

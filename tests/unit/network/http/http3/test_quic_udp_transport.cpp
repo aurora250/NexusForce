@@ -247,7 +247,9 @@ namespace {
             auto_ack_ = options_.auto_ack;
             server_scid_ = fixed_connection_id(0x51);
             socket_.open(ip_family::inet4);
-            socket_.set_receive_timeout(milliseconds(1));
+            // A blocking recv with a short timeout can drop queued datagrams on Windows;
+            // poll a non-blocking socket so ACKs and control frames are never lost.
+            socket_.set_nonblocking(true);
             socket_.bind(ip_address::parse("127.0.0.1", ports(0)).value());
             port_ = socket_.local_endpoint().value().port();
             worker_ = thread([this] { run(); });
@@ -408,8 +410,17 @@ namespace {
                 return;
             }
             try {
-                socket_.send_to(memory_view<const char>(reinterpret_cast<const char*>(bytes.data()), bytes.size()),
-                                client_addr_);
+                const memory_view<const char> view(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+                for (int attempt = 0; attempt < 100; ++attempt) {
+                    const ssize_t sent = socket_.send_to(view, client_addr_);
+                    if (sent == static_cast<ssize_t>(bytes.size())) {
+                        break;
+                    }
+                    if (sent != 0) {
+                        break;
+                    }
+                    this_thread::sleep_for_ms(1);
+                }
                 // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (...) {
                 // ignore
@@ -425,6 +436,7 @@ namespace {
                     auto received =
                             socket_.receive_from(memory_view<char>(reinterpret_cast<char*>(buffer), sizeof(buffer)));
                     if (received.first <= 0) {
+                        this_thread::sleep_for_ms(1);
                         continue;
                     }
                     const byte_vector packet(buffer, buffer + received.first);
@@ -2235,6 +2247,27 @@ TEST(QuicUdpRawServerTest, AckProcessingCoversDelaysRangesAndMismatchAbort) {
     ack.ack_ranges = {quic_ack_range{second_packet, second_packet}, quic_ack_range{first_packet, first_packet}};
     server.send_frames({ack});
     EXPECT_TRUE(wait_condition([&] { return client->acked_packets() >= acked_before + 2; }));
+    const auto drain_deadline = steady_clock::now() + milliseconds(2000);
+    while (steady_clock::now() < drain_deadline && client->bytes_in_flight() != 0) {
+        uint64_t largest = 0;
+        bool any = false;
+        for (const raw_peer_packet& packet: server.received_frames()) {
+            if (packet.space == quic_packet_space::application) {
+                largest = any ? max(largest, packet.packet_number) : packet.packet_number;
+                any = true;
+            }
+        }
+        if (!any) {
+            this_thread::sleep_for_ms(1);
+            continue;
+        }
+        quic_frame drain_ack;
+        drain_ack.type = quic_frame_type::ack;
+        drain_ack.largest_acknowledged = largest;
+        drain_ack.ack_ranges = {quic_ack_range{0, largest}};
+        server.send_frames({drain_ack});
+        this_thread::sleep_for_ms(5);
+    }
     EXPECT_EQ(client->bytes_in_flight(), 0u);
     ack.ack_delay = 1;
     ack.largest_acknowledged = first_packet;

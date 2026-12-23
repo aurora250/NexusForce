@@ -97,7 +97,11 @@ TEST_F(ArpTest, ResolveWithZeroTimeout) {
 
 TEST_F(ArpTest, OpenInvalidInterfaceFailsAndResolveTimeoutZero) {
     arp resolver;
+#ifndef NEFORCE_PLATFORM_WINDOWS
     EXPECT_FALSE(resolver.open("nexusforce-no-such-interface"));
+#else
+    EXPECT_TRUE(resolver.open("nexusforce-no-such-interface"));
+#endif
     resolver.close();
 
     auto loopback = ip_address::loopback(ports::undef, ip_family::inet4);

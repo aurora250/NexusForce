@@ -561,6 +561,9 @@ vector<traceroute_hop> icmp_socket::traceroute(const ip_address& dest, const int
 }
 
 vector<traceroute_hop> icmp_socket::traceroute(const ip_address& dest, const traceroute_options& options) {
+    if (!is_open()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("ICMP socket is not open"));
+    }
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (!dest.is_valid() || !dest.is_ipv4()) {
         NEFORCE_THROW_EXCEPTION(value_exception("Traceroute target must be a valid IPv4 address"));
@@ -855,11 +858,9 @@ task<result<ping_result>> icmp_socket::async_ping(ip_address dest, ping_options 
 
 task<result<vector<traceroute_hop>>> icmp_socket::async_traceroute(ip_address dest, traceroute_options options,
                                                                    cancellation_slot slot) {
-#    ifndef NEFORCE_PLATFORM_WINDOWS
     if (!is_open()) {
         co_return unexpected(make_error_code(errc::bad_file_descriptor));
     }
-#    endif
     if (!dest.is_valid() || !dest.is_ipv4() || options.max_hops < 1 || options.max_hops > 255 ||
         options.probes_per_hop < 1 || options.probes_per_hop > 256 || options.probe_timeout <= milliseconds(0) ||
         options.interval < milliseconds(0)) {

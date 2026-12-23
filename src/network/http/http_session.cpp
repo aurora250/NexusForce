@@ -79,10 +79,23 @@ NEFORCE_NODISCARD string http_cookie::to_string() const {
         return "";
     }
 
+    // RFC 6265bis §4.1.3: SameSite=None requires Secure, and the name prefixes carry strict attribute constraints.
+    const string& cookie_name = name.cookie_name();
+    const string same_site_lower = same_site.lowercase();
+    const bool same_site_none = same_site_lower == "none"_s;
+    const bool effective_secure = secure || same_site_none;
+    if (cookie_name.starts_with("__Host-"_s)) {
+        if (!effective_secure || !domain.empty() || path != "/"_s) {
+            return "";
+        }
+    } else if (cookie_name.starts_with("__Secure-"_s) && !effective_secure) {
+        return "";
+    }
+
     string result;
     result.reserve(256);
 
-    result += name.cookie_name() + "="_s + value;
+    result += cookie_name + "="_s + value;
 
     if (!domain.empty()) {
         result += "; Domain=" + domain;
@@ -100,8 +113,8 @@ NEFORCE_NODISCARD string http_cookie::to_string() const {
         result += "; Expires=" + expires.to_RFC1123();
     }
 
-    if (secure) {
-        result += "; Secure";
+    if (effective_secure) {
+        result += "; Secure"_s;
     }
 
     if (http_only) {
@@ -288,6 +301,7 @@ http_session http_session::clone() const {
     copy.last_access = last_access;
     copy.create_time = create_time;
     copy.max_age = max_age;
+    copy.max_lifetime = max_lifetime;
     copy.is_new = is_new;
     copy.invalidated = invalidated;
     return copy;
@@ -337,6 +351,9 @@ bool http_session::is_valid_locked() const noexcept {
 }
 
 bool http_session::expired_locked(seconds max_inactive) const noexcept {
+    if (max_lifetime > 0_s && seconds{datetime::now() - create_time} > max_lifetime) {
+        return true;
+    }
     if (max_inactive <= 0_s) {
         max_inactive = max_age;
     }

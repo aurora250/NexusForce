@@ -335,6 +335,7 @@
 
 ### 🔧 Improvements
 
+- Release 构建为库目标启用 LTO，静态库向消费者传递对应 LTO 链接选项，工具链不支持时自动跳过。
 - 优化 `log_formatter`，占位符类型预解析、直接追加输出、时间格式化固定缓冲、单 `{message}` 快速路径。
 - 通用 `format()` 增加简单 `{}` 与十进制整数快速路径。
 - `file_sink` 新增 `enable_external_removal_check` 构造参数，日期轮转检查按秒缓存，POSIX 追加写入不再每次 `lseek`，文件写入合并为单次调用。
@@ -652,6 +653,10 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 QUIC 控制帧与 flush_queue 瞬时失败错误断连、flush 节流、非阻塞 UDP 收发与测试 harness 超时丢包
+- `assert_stacktrace` 失败时显式终止进程，避免 Release 构建（NDEBUG）在 MSVC ARM64 下不终止导致死亡测试失败
+- Windows `socket_base::to_state` 对非法 UDP 状态返回 `unknown`
+- 修复 QUIC 已关闭并回收流上迟到的 `STREAM`/`MAX_STREAM_DATA`/`STOP_SENDING`/`RESET_STREAM` 帧触发 `STREAM_STATE_ERROR` 中止连接、导致 HTTP/3 复用连接间歇失败的问题。
 - 修复 MSVC 下 `atomic<const T*>` 的 `store`/`exchange` 因 `reinterpret_cast` 无法去掉被指向类型的 const 限定而编译失败。
 - 修复 `test_temporary_buffer` 中超过 2 GiB 的元素类型在 MSVC 上触发 C2148 的编译错误：该用例仅在支持超大对象类型的编译器（GCC/Clang/clang-cl）上执行，MSVC 下跳过。
 - 修复 `test_console` 尾部用例放在平台条件编译块之外、Windows 上引用未定义的 `fake_console_window` 而编译失败：IOCTL/伪终端用例移回 Linux 条件块，输出捕获用例移回 POSIX 条件块，跨平台剪贴板用例保持全局。
@@ -1073,6 +1078,10 @@
 - HTTP `http_session` 返回值改安全拷贝/代理、session_store 原子 `regenerate` 与 Redis 命令互斥、HTTP/1 请求总 deadline 与写超时、全局连接/WebSocket 会话上限、停机延迟与优雅排空、async HTTP/1 生命周期保护、HTTP/3 隔离标志回滚、请求方法指标基数归一化与上限。
 - HTTP/2 客户端响应头块上限与 CONTINUATION 流号校验、并发锁有界化与复用失效连接重试、连接池 host/breaker 清理与全局连接上限、熔断半开许可归还、gRPC 前缀早校验与 pending 上限、HTTP/3 锁外握手与空闲淘汰；反向代理同步/异步池等待超时/关闭唤醒/有界队列、WebSocket 代理改用有界 worker 单线程 relay+WSAPoll+显式生命周期、负载均衡健康检查改有界线程池与 shared_ptr 生命周期。
 - HTTP/2/QUIC 默认头列表/请求体/连接级聚合预算收紧与消费侧背压、非 TLS 连接独立 writer 线程、TLS 连接保持 reactor 同步写，QUIC 流回收+MAX_STREAMS 刷新、QPACK 解码后字段列表与编码器流缓冲上限、persistent congestion 判定修正。
+- HTTP OIDC 会话轮换便捷绑定与稳定 cookie key 告警/强制、request_validator 危险量词模式拒绝、CORS 默认头补齐
+- async HTTP/1 读超时与停机快速关闭、升级连接计数归属、Redis 会话错误语义、会话绝对超时/周期轮换与 Cookie 属性强制、运行期 setter 冻结、访问/错误日志回调与解析错误指标、metrics Bearer 鉴权
+- HTTP/2 回调锁外派发与批响应内存上限、Retry-After HTTP-date 与重定向共享重试预算、结构化客户端错误、TLS 会话缓存端点数上限
+- 反向代理取消 token/后台空闲 reaper/负载均衡健康状态接入/CONNECT 语义、WebSocket TLS 残余缓冲 drain
 
 ### 📚 Documentation
 

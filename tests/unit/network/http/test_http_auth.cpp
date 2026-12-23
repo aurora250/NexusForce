@@ -291,10 +291,12 @@ TEST(HttpAuthTest, BcryptHashVerifyAndRehash) {
 
 TEST(HttpAuthTest, Argon2idIsReportedUnsupported) {
     EXPECT_FALSE(http_password_hash::hash("secret", http_password_scheme::argon2id).has_value());
+    EXPECT_FALSE(http_password_hash::hash("secret", http_password_scheme::argon2id, 3).has_value());
     const string encoded = "$argon2id$v=19$m=65536,t=3,p=4$c2FsdA$aGFzaA";
     EXPECT_EQ(http_password_hash::scheme_of(encoded.view()), http_password_scheme::argon2id);
     EXPECT_FALSE(http_password_hash::verify("secret", encoded.view()));
     EXPECT_TRUE(http_password_hash::needs_rehash(encoded.view()));
+    EXPECT_FALSE(http_password_hash::verify("secret", "$argon2id$v=19$m=1,t=1,p=1$c2FsdA"));
 }
 
 TEST(HttpAuthTest, UnknownPasswordSchemeIsRejected) {

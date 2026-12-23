@@ -4447,3 +4447,24 @@ TEST(Http2ClientStreamStandards, SequentialRequestManyBatchesReuseConnection) {
     EXPECT_EQ(mock.result().paths[2], "/three");
     EXPECT_TRUE(mock.result().error.empty()) << mock.result().error.data();
 }
+
+TEST(Http2ClientStandards, RejectsBatchExceedingAggregateResponseBudget) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.response_body.assign(4096, 'm');
+    script.send_trailers = false;
+    mock.start(script);
+
+    reactor client_ioc;
+    http2_client::config config;
+    config.max_batch_response_bytes = byte_size(1024);
+    http2_client client(client_ioc, config);
+    bool rejected = false;
+    try {
+        static_cast<void>(client.request(make_request(mock.port(), "/large"), milliseconds(5000)));
+    } catch (const exception& e) {
+        rejected = string(e.what()).contains("memory limit");
+    }
+    mock.join();
+    EXPECT_TRUE(rejected);
+}

@@ -2573,3 +2573,42 @@ TEST(RequestValidatorSecurity, PatternInputIsLengthBounded) {
     ok.query = "code=abcd";
     EXPECT_TRUE(validator.validate(ok).valid);
 }
+
+TEST(RequestValidatorSecurity, UnsafeQuantifiedPatternsAreRejectedAtRegistration) {
+    const string_view patterns[] = {"(a+)+", "(a*)*", "([a-z]+)+", "(a|aa)+", "((a)+)+"};
+    for (const auto pattern: patterns) {
+        request_validator validator;
+        auto field = query_field("q", request_field_type::string);
+        field.pattern = string(pattern);
+        EXPECT_THROW(validator.add_field(move(field)), http_exception);
+    }
+    request_validator safe;
+    auto field = query_field("q", request_field_type::string);
+    field.pattern = "(?:[a-z]{2,4})";
+    EXPECT_NO_THROW(safe.add_field(move(field)));
+}
+
+TEST(RequestValidatorSecurity, ProblemDetailsReservedExtensionsCannotBeOverridden) {
+    request_validator validator;
+    auto term = query_field("q", request_field_type::string);
+    term.required = true;
+    validator.add_field(move(term));
+    validator.problem_type = "https://example.com/problems/validation";
+    validator.problem_detail = "Invalid request";
+    validator.extensions["status"] = "999";
+    validator.extensions["traceId"] = "trace-123";
+
+    http_request request = make_request(http_method::GET(), "/search");
+    http_response response;
+    EXPECT_FALSE(validator.pre_filter(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 400u);
+    EXPECT_EQ(response.header("Content-Type"), "application/problem+json");
+    EXPECT_TRUE(response.body.contains("\"type\":\"https://example.com/problems/validation\""));
+    EXPECT_TRUE(response.body.contains("\"title\":\"Bad Request\""));
+    EXPECT_TRUE(response.body.contains("\"status\":400"));
+    EXPECT_TRUE(response.body.contains("\"detail\":\"Invalid request\""));
+    EXPECT_TRUE(response.body.contains("\"instance\":\"/search\""));
+    EXPECT_TRUE(response.body.contains("\"traceId\":\"trace-123\""));
+    EXPECT_FALSE(response.body.contains("\"status\":999"));
+    EXPECT_TRUE(response.body.contains("\"errors\""));
+}

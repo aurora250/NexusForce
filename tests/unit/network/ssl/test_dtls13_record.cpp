@@ -879,8 +879,12 @@ namespace {
                                                     byte_vector& body) {
         byte_vector buffer(65535);
         for (int attempt = 0; attempt < 12; ++attempt) {
-            const ssize_t received =
-                    socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            ssize_t received = 0;
+            try {
+                received = socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            } catch (...) {
+                return false;
+            }
             if (received <= 0) {
                 return false;
             }
@@ -998,8 +1002,12 @@ namespace {
                                               const bool record = true) {
         byte_vector buffer(65535);
         for (int attempt = 0; attempt < 12; ++attempt) {
-            const ssize_t received =
-                    socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            ssize_t received = 0;
+            try {
+                received = socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            } catch (...) {
+                return false;
+            }
             if (received <= 0) {
                 return false;
             }
@@ -3864,8 +3872,13 @@ TEST(Dtls13RetransmissionResidualTest, HandlesDuplicateClientHelloAndRetransmits
             client_socket.set_receive_timeout(milliseconds(400));
             byte_vector buffer(65535);
             for (int attempt = 0; attempt < 32; ++attempt) {
-                const ssize_t received =
-                        client_socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+                ssize_t received = 0;
+                try {
+                    received = client_socket.receive(
+                            memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+                } catch (...) {
+                    break;
+                }
                 if (received <= 0) {
                     break;
                 }

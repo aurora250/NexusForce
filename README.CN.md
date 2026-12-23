@@ -685,7 +685,7 @@ nexusforce_deploy_runtime(my_app)
 
 ## ⚖️ 协议
 
-本项目基于 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](LICENSE) 发布（源码可用，非 OSI 开源许可）。
+本项目基于 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](LICENSE) 发布。
 
 本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)。
 分发二进制形式时请随附该文件：MITNC-1.0 协议本身不覆盖移植代码与链接库的署名要求。

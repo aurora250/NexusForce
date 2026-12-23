@@ -6049,3 +6049,163 @@ TEST(HttpClientRequestTest, StreamStopsAfterMaxAttemptsBoundary) {
     EXPECT_EQ(static_cast<uint16_t>(http_status::service_unavailable), static_cast<uint16_t>(response.status));
     EXPECT_EQ(http_stream_completion::complete, response.stream_completion);
 }
+
+TEST_F(HttpClientRetryIoTest, RetryAfterHttpDateIsHonoured) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+
+    size_t accepts = 0;
+    thread server_thread([&] {
+        try {
+            for (int i = 0; i < 2; ++i) {
+                tcp_socket sock = server.accept();
+                ++accepts;
+                read_request_head(sock);
+                if (i == 0) {
+                    const string retry_at = http_format_date(datetime::now().to_UTC() + int64_t{1});
+                    const string unavailable = "HTTP/1.1 503 Service Unavailable\r\nRetry-After: " + retry_at +
+                                               "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+                    raw_send(sock, unavailable.view());
+                } else {
+                    raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+                }
+                sock.close();
+            }
+        } catch (const exception&) {
+        }
+    });
+
+    http_client::config cfg;
+    cfg.retry.max_attempts = 2;
+    cfg.retry.initial_backoff = milliseconds(1);
+    cfg.retry.max_backoff = milliseconds(2000);
+    http_client client(ctx_, cfg);
+    const auto begin = steady_clock::now();
+    const auto response = client.get(server.base_url());
+    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - begin);
+    server_thread.join();
+
+    EXPECT_EQ(2u, accepts);
+    EXPECT_EQ(static_cast<uint16_t>(http_status::ok), static_cast<uint16_t>(response.status));
+    EXPECT_GE(elapsed.count(), 700);
+}
+
+TEST_F(HttpClientRetryIoTest, RedirectChainSharesRetryBudget) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+
+    size_t requests = 0;
+    atomic<bool> stop{false};
+    server.set_nonblocking(true);
+    thread server_thread([&] {
+        try {
+            while (!stop.load()) {
+                auto pending = server.accept_nonblock();
+                if (!pending) {
+                    this_thread::sleep_for_ms(2);
+                    continue;
+                }
+                tcp_socket sock = move(*pending);
+                const string request = read_request_head(sock);
+                if (request.empty()) {
+                    sock.close();
+                    continue;
+                }
+                const size_t index = requests++;
+                if (index == 0) {
+                    raw_send(sock,
+                             "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+                } else if (index == 1) {
+                    raw_send(
+                            sock,
+                            "HTTP/1.1 302 Found\r\nLocation: /final\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+                } else if (index == 2) {
+                    raw_send(sock,
+                             "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+                } else {
+                    raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+                }
+                sock.close();
+            }
+        } catch (const exception&) {
+        }
+    });
+
+    http_client::config cfg;
+    cfg.retry.max_attempts = 2;
+    cfg.retry.initial_backoff = milliseconds(1);
+    cfg.retry.max_backoff = milliseconds(5);
+    http_client client(ctx_, cfg);
+    const auto response = client.get(server.base_url());
+    stop.store(true, memory_order_release);
+    server_thread.join();
+
+    EXPECT_EQ(3u, requests);
+    EXPECT_EQ(static_cast<uint16_t>(http_status::service_unavailable), static_cast<uint16_t>(response.status));
+}
+
+TEST_F(HttpClientStreamIoTest, ExposesStructuredErrorClassification) {
+    http_client::config cfg;
+    cfg.connect_timeout = milliseconds(200);
+    cfg.receive_timeout = milliseconds(100);
+    cfg.send_timeout = milliseconds(200);
+
+    {
+        http_client client(ctx_, cfg);
+        const auto response = client.get("http://127.0.0.1:1/");
+        EXPECT_EQ(http_client_error::connect, response.error);
+        EXPECT_EQ(static_cast<uint16_t>(http_status::internal_server_error), static_cast<uint16_t>(response.status));
+    }
+
+    {
+        loopback_http_server server;
+        thread server_thread([&server] {
+            try {
+                tcp_socket sock = server.accept();
+                read_request_head(sock);
+                this_thread::sleep_for_ms(300);
+                raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+                sock.close();
+            } catch (const exception&) {
+            }
+        });
+        http_client client(ctx_, cfg);
+        const auto response = client.get(server.base_url());
+        server_thread.join();
+        EXPECT_EQ(http_client_error::timeout, response.error);
+        EXPECT_EQ(static_cast<uint16_t>(http_status::internal_server_error), static_cast<uint16_t>(response.status));
+    }
+
+    {
+        loopback_http_server server;
+        thread server_thread([&server] {
+            try {
+                tcp_socket sock = server.accept();
+                read_request_head(sock);
+                raw_send(sock, "HTTP/1.1 xyz\r\n\r\n");
+                sock.close();
+            } catch (const exception&) {
+            }
+        });
+        http_client client(ctx_, cfg);
+        const auto response = client.get(server.base_url());
+        server_thread.join();
+        EXPECT_EQ(http_client_error::protocol, response.error);
+    }
+
+    {
+        loopback_http_server server;
+        thread server_thread([&server] {
+            try {
+                tcp_socket sock = server.accept();
+                read_request_head(sock);
+                sock.close();
+            } catch (const exception&) {
+            }
+        });
+        http_client client(ctx_, cfg);
+        const auto response = client.get(server.base_url());
+        server_thread.join();
+        EXPECT_EQ(http_client_error::receive, response.error);
+    }
+}

@@ -1426,6 +1426,8 @@ void http2_connection::flush_writes() {
         sink(chunk.data(), chunk.size());
         return;
     }
+    // TODO: P2 TLS connections still perform blocking send_all on the reactor thread (the writer thread is only used
+    // for plaintext sockets). Move TLS writes to a single-I/O-owner strand so slow TLS peers cannot stall the reactor.
     if (socket_ != nullptr) {
         try {
             lock<mutex> io_lk(io_mutex_);

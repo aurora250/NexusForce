@@ -689,7 +689,7 @@ For complete API documentation, please visit the [NexusForce Documentation Websi
 
 ## ⚖️ License
 
-This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (source-available, not OSI open source)
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
 
 Copyright notices and full license texts for the third-party code included in,
 and the libraries linked into, this project are in

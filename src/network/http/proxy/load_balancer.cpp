@@ -322,6 +322,16 @@ size_t load_balancer::healthy_count() const {
     return count;
 }
 
+bool load_balancer::is_healthy(const string& host, ports port) const {
+    lock<mutex> lk(mutex_);
+    for (const auto& backend: backends_) {
+        if (backend->host == host && backend->port == port) {
+            return backend->healthy.load();
+        }
+    }
+    return true;
+}
+
 load_balancer::backend::backend(string h, ports p, string s, size_t w) :
 host(move(h)),
 port(p),

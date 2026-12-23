@@ -191,6 +191,9 @@ quic_stream* quic_connection::ensure_stream(const uint64_t stream_id, quic_conne
     stream.max_send_data = initial_send_limit(bidirectional, false);
     stream.max_receive_data = max_stream_data_local_;
     streams_[stream_id] = move(stream);
+    if (bidirectional && stream_id + 4 > next_remote_bidi_) {
+        next_remote_bidi_ = stream_id + 4;
+    }
     return &streams_[stream_id];
 }
 
@@ -228,6 +231,10 @@ bool quic_connection::receive_stream(const quic_frame& frame, quic_connection_er
     }
     quic_stream* stream = ensure_stream(frame.stream_id, error);
     if (stream == nullptr) {
+        if (error == quic_connection_error::invalid_stream && is_reclaimed_bidirectional_stream(frame.stream_id)) {
+            error = quic_connection_error::none;
+            return true;
+        }
         return false;
     }
     if (!stream->bidirectional && stream->locally_initiated) {
@@ -422,6 +429,13 @@ bool quic_connection::receive_max_streams(const bool bidirectional, const uint64
     }
     value = byte_size{maximum};
     return true;
+}
+
+bool quic_connection::is_reclaimed_bidirectional_stream(const uint64_t stream_id) const noexcept {
+    if (!is_bidirectional_stream(stream_id) || streams_.find(stream_id) != streams_.end()) {
+        return false;
+    }
+    return stream_id < (is_local_stream(stream_id) ? next_bidi_ : next_remote_bidi_);
 }
 
 bool quic_connection::reclaim_closed_streams(uint64_t& bidirectional_limit, uint64_t& unidirectional_limit,

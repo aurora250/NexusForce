@@ -12,6 +12,21 @@
 #include "NeForce/core/utility/optional.hpp"
 #include "NeForce/network/http/http_session.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+
+/**
+ * @addtogroup Exceptions 异常类集
+ * @{
+ */
+
+/**
+ * @brief 会话存储后端异常
+ *
+ * 后端传输失败、命令错误或超时时抛出，用于将会话存储故障与缓存未命中区分开。
+ */
+NEFORCE_ERROR_BUILD_FINAL_CLASS(session_store_exception, value_exception, "Session store backend operation failed.")
+
+/** @} */ // Exceptions
+
 NEFORCE_BEGIN_HTTP__
 
 /**
@@ -29,12 +44,13 @@ NEFORCE_BEGIN_HTTP__
  * @brief 会话生命周期事件类型
  */
 enum class session_event_type : uint8_t {
-    created,    ///< 会话被创建
-    loaded,     ///< 会话被读取/命中
-    saved,      ///< 会话被保存
-    removed,    ///< 会话被显式删除
-    expired,    ///< 会话因过期被清理
-    invalidated ///< 会话因失效或格式非法被清理
+    created,     ///< 会话被创建
+    loaded,      ///< 会话被读取/命中
+    saved,       ///< 会话被保存
+    removed,     ///< 会话被显式删除
+    expired,     ///< 会话因过期被清理
+    invalidated, ///< 会话因失效或格式非法被清理
+    save_failed  ///< 会话保存失败
 };
 
 /**

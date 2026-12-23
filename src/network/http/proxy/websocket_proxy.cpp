@@ -501,6 +501,29 @@ namespace {
                             failed = true;
                             break;
                         }
+                        // TLS may already hold decrypted bytes that are not visible to poll();
+                        // drain them before waiting for the next descriptor event.
+                        if (src.is_ssl()) {
+                            if (auto* secure = dynamic_cast<ssl_socket*>(&src)) {
+                                while (!failed && secure->get_ssl_stream().pending() > 0) {
+                                    ssize_t more = 0;
+                                    try {
+                                        more = src.receive(memory_view<char>(buffer.data(), buffer.size()));
+                                    } catch (...) {
+                                        failed = true;
+                                        break;
+                                    }
+                                    if (more <= 0) {
+                                        break;
+                                    }
+                                    if (!write_all(dst, string_view(buffer.data(), static_cast<size_t>(more)),
+                                                   send_timeout)) {
+                                        failed = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
                     } else if (received == 0) {
                         src_read = false;
                         try {
@@ -665,6 +688,8 @@ struct websocket_proxy::impl : enable_shared_from_this<impl> {
     }
 
     void worker_loop() {
+        // TODO: P2 replace one blocking relay worker per WebSocket connection with a reactor/event-driven relay so
+        // deployments can exceed the bounded 64-connection/16-worker proxy pool without thread-per-connection cost.
         for (;;) {
             function<void()> job;
             {

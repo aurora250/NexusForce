@@ -1,4 +1,7 @@
 #include <NeForce/network/http/http_cache.hpp>
+#ifdef NEFORCE_SUPPORT_ZLIB
+#    include <NeForce/network/http/http_compress.hpp>
+#endif
 #include <NeForce/network/http/filter/redis_cache.hpp>
 #include <helper/http_cache_helpers.hpp>
 #include <helper/http_helpers.hpp>
@@ -1777,3 +1780,62 @@ TEST(CacheSecurity, RequestNoStorePreventsLookupAndStorage) {
     ASSERT_FALSE(filter.pre_filter(check, cached));
     EXPECT_EQ(cached.body, "fresh");
 }
+
+#ifdef NEFORCE_SUPPORT_ZLIB
+TEST(CacheVaryCombination, CorsAndCompressionVariantsStayIsolated) {
+    response_cache cache;
+    http_filter_chain chain;
+    chain.add_filter(make_unique<cors_filter>("https://a.example, https://b.example"));
+    chain.add_filter(make_unique<cache_filter>(&cache));
+    auto compressor = make_unique<compress_filter>();
+    compressor->min_size = 0_KB;
+    chain.add_filter(move(compressor));
+
+    const auto run = [&](const string& origin, const string& encoding, const string& body) {
+        auto request = make_request(http_method::GET(), "/asset");
+        request.set_header("Host", "cdn.example");
+        if (!origin.empty()) {
+            request.set_header("Origin", origin);
+        }
+        if (!encoding.empty()) {
+            request.set_header("Accept-Encoding", encoding);
+        }
+        http_response response;
+        const bool cont = chain.execute_pre_filters(request, response);
+        if (cont) {
+            response.status = http_status::ok;
+            response.body = body;
+            response.set_header("Content-Type", "text/plain");
+            response.set_header("Cache-Control", "max-age=60");
+        }
+        chain.execute_post_filters(request, response);
+        return response;
+    };
+
+    const auto gzip_a = run("https://a.example", "gzip", string(512, 'A'));
+    EXPECT_EQ(gzip_a.header("Content-Encoding"), "gzip");
+    EXPECT_EQ(gzip_a.header("Access-Control-Allow-Origin"), "https://a.example");
+    EXPECT_TRUE(http_header_list_contains(gzip_a.header("Vary"), "Origin"));
+    EXPECT_TRUE(http_header_list_contains(gzip_a.header("Vary"), "Accept-Encoding"));
+    EXPECT_EQ(cache.size(), 1u);
+
+    const auto gzip_b = run("https://b.example", "gzip", string(512, 'B'));
+    EXPECT_EQ(gzip_b.header("Content-Encoding"), "gzip");
+    EXPECT_EQ(gzip_b.header("Access-Control-Allow-Origin"), "https://b.example");
+    EXPECT_EQ(cache.size(), 2u);
+
+    const auto gzip_a_hit = run("https://a.example", "gzip", "ignored");
+    EXPECT_EQ(gzip_a_hit.header("Access-Control-Allow-Origin"), "https://a.example");
+    EXPECT_EQ(gzip_a_hit.header("Content-Encoding"), "gzip");
+    EXPECT_EQ(gzip_a_hit.body, gzip_a.body);
+    EXPECT_EQ(cache.size(), 2u);
+
+    const auto identity = run("https://a.example", "identity", string(512, 'I'));
+    EXPECT_TRUE(identity.header("Content-Encoding").empty());
+    EXPECT_TRUE(http_header_list_contains(identity.header("Vary"), "Accept-Encoding"));
+    EXPECT_EQ(cache.size(), 3u);
+    const auto identity_hit = run("https://a.example", "identity", "ignored");
+    EXPECT_EQ(identity_hit.body, identity.body);
+    EXPECT_TRUE(identity_hit.header("Content-Encoding").empty());
+}
+#endif

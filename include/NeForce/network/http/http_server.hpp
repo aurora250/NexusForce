@@ -133,6 +133,7 @@ public:
         thread cleanup_thread_;                       ///< 清理线程
         seconds cleanup_interval_{300};               ///< 清理间隔
         size_t max_sessions_{10000};                  ///< 最大会话数
+        seconds max_lifetime_{0};                     ///< 新建会话的默认绝对生命周期
 
         session_manager();
         ~session_manager();
@@ -153,6 +154,12 @@ public:
         size_t session_count() const noexcept;
         void set_cleanup_interval(seconds interval) noexcept;
         void set_max_sessions(size_t max) noexcept;
+
+        /**
+         * @brief 设置新建会话的默认绝对生命周期
+         * @param lifetime 生命周期，0 表示不限制
+         */
+        void set_default_max_lifetime(seconds lifetime) noexcept;
 
         /**
          * @brief 设置会话事件回调
@@ -227,6 +234,15 @@ private:
     vector<native_socket_type> idle_sockets_;   ///< 当前阻塞等待下一个请求的连接句柄
     unordered_map<string, function<bool(http_request&, tcp_socket*)>> upgrade_handlers_;
 
+    struct connection_accounting;
+    vector<shared_ptr<connection_accounting>> ws_accounting_;     ///< 延迟回收的 WebSocket 连接计数
+    vector<shared_ptr<connection_accounting>> custom_accounting_; ///< 自定义升级处理器的连接计数
+    mutex ws_accounting_mutex_;                                   ///< 保护延迟回收列表
+
+    NEFORCE_NODISCARD bool config_frozen() const noexcept;
+    void release_connection_accounting(const string& client_ip, bool count_ip, shared_ptr<atomic<bool>> life) noexcept;
+    void reconcile_ws_accounting() noexcept;
+
     void register_active_socket(native_socket_type handle);
     void unregister_active_socket(native_socket_type handle) noexcept;
     void shutdown_active_sockets() noexcept;
@@ -240,12 +256,29 @@ private:
 
     void prepare_dispatch(http_request& request);
     void finish_dispatch(http_request& request, http_response& response);
+    void report_parse_error(http_status status, string_view detail, const http_request* request) noexcept;
     static http_request parse_request(tcp_socket* client_socket, byte_size max_header_size, byte_size max_body_size,
                                       size_t max_header_count, milliseconds body_read_timeout,
                                       milliseconds request_read_timeout, string& pending,
                                       const pre_body_handler& pre_body_handler, const atomic<bool>* stopping = nullptr);
 
 public:
+    /**
+     * @brief 访问日志回调类型
+     * @param request 请求
+     * @param response 响应
+     * @param elapsed 处理耗时
+     */
+    using access_log_callback = function<void(const http_request&, const http_response&, milliseconds)>;
+
+    /**
+     * @brief 错误日志回调类型
+     * @param request 请求，解析阶段失败时为 nullptr
+     * @param status 错误状态码
+     * @param detail 错误描述
+     */
+    using error_log_callback = function<void(const http_request*, http_status, const string&)>;
+
     byte_size max_server_header_size{16_KB}; ///< 最大请求头大小
     byte_size max_server_body_size{100_MB};  ///< 最大请求体大小
     vector<string> connect_allowlist;        ///< CONNECT 目标白名单
@@ -267,6 +300,13 @@ public:
     bool enable_websocket{true};                ///< 是否启用 WebSocket
     bool enable_connect{false};                 ///< 是否启用 CONNECT 隧道
     bool trust_proxy_headers{false};            ///< 是否信任 X-Forwarded-For / X-Real-IP
+    bool session_store_fail_open{false};        ///< 会话存储后端出错时是否降级为新建匿名会话
+    seconds session_max_lifetime{0};            ///< 新建会话的绝对生命周期，0 表示不限制
+    seconds session_rotation_interval{0};       ///< 会话 ID 周期轮换间隔，0 表示不轮换
+    string metrics_auth_token;                  ///< 非空时访问指标端点需携带 `Authorization: Bearer <token>`
+
+    access_log_callback access_log; ///< 完成的请求写入访问日志
+    error_log_callback error_log;   ///< 解析期错误/后端故障写入错误日志
 
     /**
      * @brief 是否启用事件驱动 HTTP/1 连接循环
@@ -281,11 +321,14 @@ private:
     struct async_http1_session;
 
     void handle_client(unique_ptr<tcp_socket> client_socket);
-    void handle_client_async(unique_ptr<tcp_socket> client_socket);
+    void handle_client_async(unique_ptr<tcp_socket> client_socket, shared_ptr<connection_accounting> accounting);
     void handle_request_with_forward_async(http_request request, function<void(http_request&, http_response)> cb);
-    bool try_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request);
-    bool try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request);
-    void start_http2_connection(const shared_ptr<http2_connection>& conn, http_request* upgrade_request = nullptr);
+    bool try_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request,
+                     const shared_ptr<connection_accounting>& accounting);
+    bool try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request,
+                         const shared_ptr<connection_accounting>& accounting);
+    void start_http2_connection(const shared_ptr<http2_connection>& conn, http_request* upgrade_request = nullptr,
+                                const shared_ptr<connection_accounting>& accounting = nullptr);
     void handle_connect(const unique_ptr<tcp_socket>& client_socket, http_request& request);
     http_response handle_request_with_forward(http_request& request);
     void persist_session(http_request& request) noexcept;
@@ -381,6 +424,8 @@ public:
      * @param store 会话存储实现
      *
      * 不设置则使用默认内存存储。
+     *
+     * @note 服务器运行中调用将被忽略
      */
     void set_session_store(unique_ptr<http::session_store> store) noexcept;
 
@@ -421,6 +466,8 @@ public:
      *
      * 服务器收到 Upgrade 请求时，按 Upgrade 头部值查找并调用对应处理器。
      * WebSocket 升级处理器已默认注册（当 enable_websocket 为 true 时）。
+     *
+     * @note 服务器运行中调用将被忽略
      */
     void set_upgrade_handler(string protocol, function<bool(http_request&, tcp_socket*)> handler);
 
@@ -428,6 +475,7 @@ public:
      * @brief 设置请求体读取前的预处理回调
      * @param handler 回调，为空表示关闭该钩子
      * @note 设置该回调时，异步 HTTP/1 事件路径会回退到同步处理以保证钩子时机
+     * @note 服务器运行中调用将被忽略
      */
     void set_pre_body_handler(pre_body_handler handler);
 
@@ -505,6 +553,12 @@ public:
      * @return 活跃 socket 数
      */
     NEFORCE_NODISCARD size_t active_socket_count() const noexcept;
+
+    /**
+     * @brief 获取当前活跃连接数
+     * @return 活跃连接数
+     */
+    NEFORCE_NODISCARD size_t active_connections() const noexcept;
 
     /**
      * @brief 启动服务器

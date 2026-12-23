@@ -41,6 +41,20 @@ enum class http_stream_completion : uint8_t {
 };
 
 /**
+ * @enum http_client_error
+ * @brief HTTP 客户端结构化错误分类
+ */
+enum class http_client_error : uint8_t {
+    none = 0,      ///< 无错误
+    connect = 1,   ///< 连接或代理隧道建立失败
+    send = 2,      ///< 请求发送失败
+    receive = 3,   ///< 对端关闭或接收失败
+    timeout = 4,   ///< 连接、发送、接收或请求超时
+    protocol = 5,  ///< 响应解析、分帧或协议错误
+    cancelled = 6, ///< 本地取消
+};
+
+/**
  * @struct http_client_response
  * @brief HTTP客户端响应结构
  */
@@ -65,6 +79,8 @@ public:
     string body;                                                                      ///< 响应正文
     vector<http_cookie> cookies;                                                      ///< 解析后的Cookie
     http_stream_completion stream_completion = http_stream_completion::not_streaming; ///< 流式交换结果
+    http_client_error error = http_client_error::none;                                ///< 结构化错误分类
+    string error_message; ///< 结构化错误说明（与 status_message 并存）
 
     /**
      * @brief 获取第一个响应头值

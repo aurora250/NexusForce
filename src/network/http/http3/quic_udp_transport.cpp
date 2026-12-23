@@ -519,6 +519,7 @@ struct quic_udp_transport::impl {
     milliseconds pto_deadline{0};
     uint64_t pto_count = 0;
     milliseconds last_ack_time_{0};
+    milliseconds next_queue_flush_at_{0};
     inner::quic_crypto_reassembly crypto_initial_rx;
     inner::quic_crypto_reassembly crypto_handshake_rx;
     atomic<int64_t> smoothed_rtt_ms{0};
@@ -570,8 +571,12 @@ struct quic_udp_transport::impl {
         last_activity_ = current_time();
         stop = false;
         if (endpoint == nullptr) {
-            socket.set_receive_timeout(reader_timeout);
+            // Windows discards queued UDP datagrams when a blocking recv times out,
+            // which intermittently loses ACK/control packets. Poll a non-blocking socket instead.
+            socket.set_nonblocking(true);
         }
+        // TODO: P3 QUIC currently creates a reader and timer thread per connection; move these loops onto a shared
+        // reactor/timer wheel so thousands of idle HTTP/3 connections do not scale threads linearly.
         reader = thread([this] { reader_loop(); });
         timer = thread([this] { timer_loop(); });
     }
@@ -612,9 +617,31 @@ struct quic_udp_transport::impl {
         try {
             const memory_view<const char> datagram(reinterpret_cast<const char*>(bytes.data()), bytes.size());
             if (socket_connected) {
-                return socket.send(datagram) == static_cast<ssize_t>(bytes.size());
+                for (int attempt = 0; attempt < 50; ++attempt) {
+                    const ssize_t sent = socket.send(datagram);
+                    if (sent == static_cast<ssize_t>(bytes.size())) {
+                        return true;
+                    }
+                    if (sent != 0) {
+                        return false;
+                    }
+                    this_thread::sleep_for_ms(1);
+                }
+                return false;
             }
-            return socket.send_to(datagram, peer) == static_cast<ssize_t>(bytes.size());
+            for (int attempt = 0; attempt < 50; ++attempt) {
+                const ssize_t sent = socket.send_to(datagram, peer);
+                if (sent == static_cast<ssize_t>(bytes.size())) {
+                    return true;
+                }
+                if (sent != 0) {
+                    return false;
+                }
+                this_thread::sleep_for_ms(1);
+            }
+            return false;
+        } catch (const exception& e) {
+            return false;
         } catch (...) {
             return false;
         }
@@ -745,10 +772,11 @@ struct quic_udp_transport::impl {
         for (const auto& frame: frames) {
             quic_encode_frame(payload, frame);
         }
-        if (!send_packet_locked(quic_packet_space::application, payload, true, frames)) {
-            connected = false;
-            stop = true;
-        }
+        // Control frames (MAX_DATA/MAX_STREAMS/RESET_STREAM)
+        // are tiny and must not be blocked by the congestion window or a full data send queue.
+        // A transient send failure must not tear down the connection:
+        // flow-control updates are re-sent on later progress.
+        static_cast<void>(send_packet_locked(quic_packet_space::application, payload, true, frames, true));
     }
 
     void release_discarded_credit_locked(quic_stream& stream) {
@@ -861,6 +889,8 @@ struct quic_udp_transport::impl {
             send_queue.push_back(move(queued));
             return true;
         };
+        // TODO: P2 add safe pacing/token-bucket scheduling (and RFC 9002 persistent-congestion refinements);
+        // the prior burst implementation was reverted because it starved ACK/control frames and could loop.
         if (ack_eliciting && !bypass_cwnd) {
             queued_packet estimate;
             estimate.space = space;
@@ -904,7 +934,10 @@ struct quic_udp_transport::impl {
             }
             return !ack_eliciting || enqueue();
         }
-        if ((ack_eliciting && sent_records.size() >= max_sent_records.bytes()) || !send_datagram(packet)) {
+        if (ack_eliciting && sent_records.size() >= max_sent_records.bytes()) {
+            return false;
+        }
+        if (!send_datagram(packet)) {
             return false;
         }
         if (space == quic_packet_space::initial) {
@@ -969,22 +1002,39 @@ struct quic_udp_transport::impl {
     }
 
     void flush_queue_locked() {
-        while (!stop && !send_queue.empty()) {
-            if (congestion.available() < estimate_packet_size(send_queue.front())) {
-                break;
-            }
-            const auto& packet = send_queue.front();
-            bool budget_blocked = false;
-            if (!send_packet_locked(packet.space, packet.payload, true, packet.retransmittable, true,
-                                    &budget_blocked)) {
-                connected = false;
-                stop = true;
-                return;
-            }
-            if (budget_blocked) {
-                break;
-            }
+        if (stop || send_queue.empty()) {
+            return;
+        }
+        const milliseconds now = current_time();
+        if (now < next_queue_flush_at_) {
+            return;
+        }
+        // The head packet must fit the congestion budget before anything is flushed.
+        // Queued packets are admitted while the window is blocked and are sent with bypass_cwnd,
+        // so once the gate passes the whole backlog is drained deterministically
+        // (a single ACK must be able to release every pending response;
+        // otherwise the amount drained would depend on transient cwnd growth).
+        if (congestion.available() < estimate_packet_size(send_queue.front())) {
+            return;
+        }
+        // Pace the drain so the peer's UDP receive buffer is not overflowed by a huge burst.
+        constexpr size_t flush_burst_packets = 8;
+        size_t sent_count = 0;
+        while (!stop && !send_queue.empty() && sent_count < flush_burst_packets) {
+            queued_packet packet = move(send_queue.front());
             send_queue.erase(send_queue.begin());
+            bool budget_blocked = false;
+            const bool sent = send_packet_locked(packet.space, packet.payload, true, packet.retransmittable, true,
+                                                 &budget_blocked);
+            if (!sent || budget_blocked) {
+                // Leave the packet at the front for the next timer tick instead of aborting.
+                send_queue.insert(send_queue.begin(), move(packet));
+                break;
+            }
+            ++sent_count;
+        }
+        if (!send_queue.empty()) {
+            next_queue_flush_at_ = current_time() + milliseconds{1};
         }
     }
 
@@ -1586,8 +1636,8 @@ struct quic_udp_transport::impl {
                     }
                     auto* stream = connection->find_stream(frame.stream_id);
                     if (stream == nullptr) {
-                        abort_connection_locked(0x07, false);
-                        return {};
+                        // A duplicate STREAM frame for a closed and reclaimed local stream is ignored.
+                        break;
                     }
                     if (stream->discard_receive_) {
                         release_discarded_credit_locked(*stream);
@@ -1619,6 +1669,9 @@ struct quic_udp_transport::impl {
                     }
                     auto error = quic_connection_error::none;
                     const auto* previous = connection->find_stream(frame.stream_id);
+                    if (previous == nullptr && connection->is_reclaimed_bidirectional_stream(frame.stream_id)) {
+                        break;
+                    }
                     const bool ended = previous != nullptr && previous->fin_received;
                     if (!connection->receive_reset_stream(frame, error)) {
                         abort_connection_error_locked(error);
@@ -1646,6 +1699,9 @@ struct quic_udp_transport::impl {
                         break;
                     }
                     auto* stream = connection->find_stream(frame.stream_id);
+                    if (connection->is_reclaimed_bidirectional_stream(frame.stream_id)) {
+                        break;
+                    }
                     if (stream == nullptr || (!stream->bidirectional && !stream->locally_initiated)) {
                         abort_connection_locked(0x05, false);
                         return {};
@@ -1667,6 +1723,9 @@ struct quic_udp_transport::impl {
                     break;
                 case quic_frame_type::max_stream_data: {
                     const auto* stream = connection->find_stream(frame.stream_id);
+                    if (connection->is_reclaimed_bidirectional_stream(frame.stream_id)) {
+                        break;
+                    }
                     if (stream == nullptr || (!stream->bidirectional && !stream->locally_initiated)) {
                         abort_connection_locked(0x05, false);
                         return {};
@@ -1737,6 +1796,8 @@ struct quic_udp_transport::impl {
             }
         }
         if (ack_eliciting) {
+            // TODO: P2 delayed ACK/coalescing was reverted after H3/QUIC queue regressions; reintroduce ACK delay
+            // (max_ack_delay bound + immediate ACK for second ack-eliciting packet) with the QUIC queue tests.
             const quic_frame ack = connection->make_ack(space);
             const byte_vector payload = quic_encode_frame(ack);
             static_cast<void>(send_packet_locked(space, payload, false, {}));
@@ -2029,6 +2090,7 @@ struct quic_udp_transport::impl {
             byte_vector packet;
             ip_address from;
             if (!receive_datagram(packet, &from)) {
+                this_thread::sleep_for_ms(1);
                 continue;
             }
             handle_incoming(packet, &from);

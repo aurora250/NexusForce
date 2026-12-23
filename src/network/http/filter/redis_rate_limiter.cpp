@@ -1,4 +1,5 @@
 #include <NeForce/network/http/filter/redis_rate_limiter.hpp>
+#include <NeForce/core/system/console.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -75,7 +76,30 @@ shared_ptr<redis_transport> redis_rate_limiter_filter::make_redirect_transport(c
 }
 
 bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& current, int64_t& ttl_ms) {
+    // TODO: P2 move Redis EVAL and connection establishment out of this global mutex with a pooled client;
+    // slow Redis currently serializes every request on this filter.
     lock<mutex> lk(mutex_);
+    struct slow_io_guard {
+        int64_t started_ms{0};
+        int64_t threshold_ms{0};
+        atomic<bool>* warned{nullptr};
+        ~slow_io_guard() {
+            if (warned == nullptr || threshold_ms <= 0) {
+                return;
+            }
+            const int64_t elapsed = time_cast<milliseconds>(steady_clock::now().since_epoch()).count() - started_ms;
+            if (elapsed >= threshold_ms && !warned->load()) {
+                warned->store(true);
+                eprintln("[WARN] redis_rate_limiter: Redis connect/EVAL exceeded ", threshold_ms, " ms (elapsed ",
+                         elapsed,
+                         " ms). Check Redis latency/timeout or inject a transport with a shorter socket timeout.");
+            }
+        }
+    };
+    slow_io_guard io_guard;
+    io_guard.started_ms = time_cast<milliseconds>(steady_clock::now().since_epoch()).count();
+    io_guard.threshold_ms = options_.slow_io_warning_threshold.count();
+    io_guard.warned = &slow_io_warned_;
     if (!transport_) {
         return false;
     }
@@ -192,7 +216,15 @@ bool redis_rate_limiter_filter::apply_fallback(const string& key, http_response&
 }
 
 bool redis_rate_limiter_filter::apply_failure_policy(const string& key, http_response& response) {
+    // TODO: P2 make fail_closed the production default (or require an explicit fallback policy); fallback_local
+    // silently relaxes distributed limits to per-instance buckets during Redis outages/Cluster routing failures.
     if (options_.on_failure == redis_rate_limit_options::failure_policy::fallback_local) {
+        if (options_.warn_on_fallback && !fallback_warned_.load()) {
+            fallback_warned_.store(true);
+            eprintln("[WARN] redis_rate_limiter: Redis unavailable/invalid, falling back to a per-instance token "
+                     "bucket. Distributed limits are NOT enforced; configure on_failure=fail_closed for strict "
+                     "production enforcement.");
+        }
         return apply_fallback(key, response);
     }
     if (options_.emit_fallback_header) {

@@ -71,8 +71,31 @@ TEST(QuicConnectionTest, ReclaimClosedStreamsRefreshesMaxStreams) {
     EXPECT_EQ(bidi_limit, 2u);
     EXPECT_EQ(uni_limit, 0u);
     EXPECT_EQ(server.open_stream_count(), 0u);
+    EXPECT_TRUE(server.is_reclaimed_bidirectional_stream(0));
     ASSERT_TRUE(server.receive_stream(make_stream(4, 0, "b", false), error));
     EXPECT_EQ(server.open_stream_count(), 1u);
+}
+
+TEST(QuicConnectionTest, ReclaimedLocalStreamIgnoresLateStreamFrames) {
+    quic_connection client(quic_endpoint_role::client);
+    quic_connection_error error = quic_connection_error::none;
+    uint64_t id = 0;
+    ASSERT_TRUE(client.open_stream(true, id, error));
+    quic_frame frame;
+    const byte_t request = 'q';
+    ASSERT_TRUE(client.send_stream(id, &request, 1, true, frame, error));
+    ASSERT_TRUE(client.receive_stream(make_stream(0, 0, "a", true), error));
+    byte_vector data;
+    bool fin = false;
+    ASSERT_TRUE(client.read_stream(0, data, fin, error));
+    uint64_t bidi_limit = 0;
+    uint64_t uni_limit = 0;
+    static_cast<void>(client.reclaim_closed_streams(bidi_limit, uni_limit));
+    EXPECT_EQ(client.open_stream_count(), 0u);
+    EXPECT_TRUE(client.is_reclaimed_bidirectional_stream(0));
+    EXPECT_TRUE(client.receive_stream(make_stream(0, 0, "a", true), error));
+    EXPECT_EQ(error, quic_connection_error::none);
+    EXPECT_EQ(client.open_stream_count(), 0u);
 }
 
 TEST(QuicConnectionTest, BidirectionalStreamCarriesDataAndFin) {

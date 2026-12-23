@@ -1,4 +1,5 @@
 #include <NeForce/network/http/http_server.hpp>
+#include <NeForce/network/http/http_metrics.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
@@ -295,6 +296,19 @@ namespace {
         socket.close();
         return response;
     }
+
+    class failing_load_session_store final : public session_store {
+    public:
+        optional<http_session> load(const string&) override {
+            NEFORCE_THROW_EXCEPTION(session_store_exception("redis backend down"));
+        }
+        void save(const http_session&) override {}
+        void remove(const string&) override {}
+        string regenerate(const string&, http_session&) override { return {}; }
+        bool exists(const string&) const override { return false; }
+        void cleanup() override {}
+        size_t count() const override { return 0; }
+    };
 } // namespace
 
 
@@ -3605,3 +3619,495 @@ TEST_F(HttpServerCoreTest, MaxConnectionsAdmissionRejectsExcessConnections) {
     second.close();
     server.stop();
 }
+
+TEST_F(HttpServerCoreTest, SessionStoreBackendFailureReturns503UnlessFailOpen) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.set_session_store(make_unique<failing_load_session_store>());
+    server.router().get("/read", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = string(request.session->get("user"));
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string denied = raw_http_exchange(port, "GET /read HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                  "Cookie: JSESSIONID=existing-session\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(denied.starts_with("HTTP/1.1 503"));
+    EXPECT_TRUE(response_cookie(denied, "JSESSIONID").empty());
+    EXPECT_EQ(denied.find("existing-session"), string::npos);
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, SessionStoreFailOpenCreatesFreshSessionOnBackendError) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.session_store_fail_open = true;
+    server.set_session_store(make_unique<failing_load_session_store>());
+    server.router().get("/read", [](http_request& request, http_response& response) {
+        request.session->set("seen", "1");
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string allowed = raw_http_exchange(port, "GET /read HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                   "Cookie: JSESSIONID=existing-session\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(allowed.starts_with("HTTP/1.1 200"));
+    const string rotated = response_cookie(allowed, "JSESSIONID");
+    EXPECT_FALSE(rotated.empty());
+    EXPECT_NE(rotated, "existing-session");
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, SessionRotationIntervalRotatesStoreBackedSessionId) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    auto store = make_unique<memory_session_store>();
+    auto* store_ptr = store.get();
+    http_session seed;
+    seed.id = "rotating-old-id";
+    seed.is_new = false;
+    seed.create_time = datetime::now() - 10;
+    seed.set("user", "alice");
+    store_ptr->save(seed);
+    server.set_session_store(move(store));
+    server.session_rotation_interval = seconds{1};
+    server.router().get("/read", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = string(request.session->get("user"));
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string rotated_response =
+            raw_http_exchange(port, "GET /read HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                    "Cookie: JSESSIONID=rotating-old-id\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(rotated_response.starts_with("HTTP/1.1 200"));
+    EXPECT_TRUE(rotated_response.ends_with("\r\n\r\nalice"));
+    const string new_id = response_cookie(rotated_response, "JSESSIONID");
+    ASSERT_FALSE(new_id.empty());
+    EXPECT_NE(new_id, "rotating-old-id");
+    EXPECT_FALSE(store_ptr->load("rotating-old-id").has_value());
+    const auto stored = store_ptr->load(new_id);
+    ASSERT_TRUE(stored.has_value());
+    EXPECT_EQ(stored->get("user"), "alice");
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, RuntimeConfigSettersAreRejectedWhileRunning) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    atomic<int> original_pre_body{0};
+    atomic<int> replaced_pre_body{0};
+    atomic<int> original_upgrade{0};
+    atomic<int> replaced_upgrade{0};
+    server.set_cookie_name(http_cookie_name{"BEFORE"});
+    server.set_pre_body_handler([&](http_request&, http_response&) {
+        ++original_pre_body;
+        return true;
+    });
+    server.set_upgrade_handler("custom", [&](http_request&, tcp_socket*) {
+        ++original_upgrade;
+        return false;
+    });
+    server.router().post("/upload", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "uploaded";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    server.set_cookie_name(http_cookie_name{"AFTER"});
+    server.set_session_store(make_unique<memory_session_store>());
+    server.set_pre_body_handler([&](http_request&, http_response&) {
+        ++replaced_pre_body;
+        return true;
+    });
+    server.set_upgrade_handler("custom", [&](http_request&, tcp_socket*) {
+        ++replaced_upgrade;
+        return true;
+    });
+    EXPECT_EQ(server.cookie_name().cookie_name(), "BEFORE");
+    EXPECT_EQ(server.session_store(), nullptr);
+
+    const string uploaded = raw_http_exchange(port, "POST /upload HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                    "Content-Length: 1\r\nConnection: close\r\n\r\nx");
+    EXPECT_TRUE(uploaded.starts_with("HTTP/1.1 200"));
+    EXPECT_EQ(original_pre_body.load(), 1);
+    EXPECT_EQ(replaced_pre_body.load(), 0);
+
+    static_cast<void>(raw_http_exchange_eof(port,
+                                            "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                            "Connection: Upgrade\r\nUpgrade: custom\r\n\r\n",
+                                            milliseconds{800}));
+    EXPECT_EQ(original_upgrade.load(), 1);
+    EXPECT_EQ(replaced_upgrade.load(), 0);
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, AccessAndErrorLogHooksAndParseErrorMetrics) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    mutex log_mutex;
+    int access_count = 0;
+    int error_count = 0;
+    http_status last_error = http_status::ok;
+    string last_detail;
+    uint16_t access_status = 0;
+    server.access_log = [&](const http_request&, const http_response& response, milliseconds) {
+        lock<mutex> lk(log_mutex);
+        ++access_count;
+        access_status = static_cast<uint16_t>(response.status);
+    };
+    server.error_log = [&](const http_request*, http_status status, const string& detail) {
+        lock<mutex> lk(log_mutex);
+        ++error_count;
+        last_error = status;
+        last_detail = detail;
+    };
+    server.router().get("/ok", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string ok_response =
+            raw_http_exchange(port, "GET /ok HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(ok_response.starts_with("HTTP/1.1 200"));
+    {
+        lock<mutex> lk(log_mutex);
+        EXPECT_EQ(access_count, 1);
+        EXPECT_EQ(access_status, 200u);
+    }
+    const string bad_response = raw_http_exchange(port, "POST /ok HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                        "Content-Length: nope\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(bad_response.starts_with("HTTP/1.1 400"));
+    {
+        lock<mutex> lk(log_mutex);
+        EXPECT_EQ(error_count, 1);
+        EXPECT_EQ(static_cast<uint16_t>(last_error), 400u);
+        EXPECT_FALSE(last_detail.empty());
+    }
+    const string metrics = http_metrics::instance().prometheus();
+    EXPECT_NE(metrics.find("http_server_parse_errors_total"), string::npos);
+    EXPECT_NE(metrics.find("status=\"400\""), string::npos);
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, MetricsEndpointBearerTokenRejectsUnauthenticatedRequests) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    ASSERT_TRUE(server.enable_metrics_endpoint("/metrics"));
+    server.metrics_auth_token = "s3cret-token";
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string denied =
+            raw_http_exchange(port, "GET /metrics HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(denied.starts_with("HTTP/1.1 401"));
+    EXPECT_FALSE(denied.contains("http_server_requests_total"));
+    const string allowed = raw_http_exchange(port, "GET /metrics HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                   "Authorization: Bearer s3cret-token\r\nConnection: close\r\n\r\n");
+    EXPECT_TRUE(allowed.starts_with("HTTP/1.1 200"));
+    EXPECT_TRUE(allowed.contains("http_server_requests_total"));
+    server.stop();
+}
+
+#ifdef NEFORCE_STANDARD_20
+TEST_F(Http1AsyncCoverageTest, AsyncReadDeadlinesSend408AndCloseIdleKeepAlive) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.enable_async_http1 = true;
+    server.body_read_timeout = milliseconds{150};
+    server.request_read_timeout = milliseconds{500};
+    server.router().get("/ping", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "pong";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const auto connect = [&](tcp_socket& client) {
+        client.open(ip_family::inet4);
+        const auto endpoint = ip_address::parse("127.0.0.1", port);
+        return endpoint.has_value() && client.connect(endpoint.value(), milliseconds{3000});
+    };
+    // Idle keep-alive wait expires after the idle deadline and closes the connection.
+    tcp_socket idle_client;
+    ASSERT_TRUE(connect(idle_client));
+    idle_client.set_receive_timeout(milliseconds{2000});
+    const string waiting = "GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n";
+    idle_client.send_all(memory_view<const char>(waiting.data(), waiting.size()));
+    string idle_response;
+    char buffer[4096];
+    for (int i = 0; i < 200 && idle_response.find("pong") == string::npos; ++i) {
+        try {
+            const ssize_t n = idle_client.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                break;
+            }
+            idle_response.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+            break;
+        }
+    }
+    ASSERT_NE(idle_response.find("pong"), string::npos);
+    const auto idle_started = steady_clock::now();
+    string idle_tail;
+    for (;;) {
+        const auto now = steady_clock::now();
+        if (now - idle_started > milliseconds{2000}) {
+            break;
+        }
+        idle_client.set_receive_timeout(milliseconds{100});
+        try {
+            const ssize_t n = idle_client.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                break;
+            }
+            idle_tail.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+            continue;
+        }
+    }
+    const auto idle_elapsed = time_cast<milliseconds>(steady_clock::now() - idle_started);
+    EXPECT_LT(idle_elapsed.count(), 1500);
+    EXPECT_TRUE(idle_tail.empty() || idle_tail.starts_with("HTTP/1.1 408"));
+    idle_client.close();
+
+    // Slow header trickle is bounded by the total request deadline even though bytes keep arriving.
+    tcp_socket slow_client;
+    ASSERT_TRUE(connect(slow_client));
+    slow_client.set_receive_timeout(milliseconds{100});
+    const auto slow_started = steady_clock::now();
+    slow_client.send_all(memory_view<const char>("GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\n", 39));
+    string slow_response;
+    bool closed = false;
+    while (time_cast<milliseconds>(steady_clock::now() - slow_started).count() < 2500) {
+        try {
+            const ssize_t n = slow_client.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                closed = true;
+                break;
+            }
+            slow_response.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+            if (time_cast<milliseconds>(steady_clock::now() - slow_started).count() > 200 &&
+                slow_response.find("408") != string::npos) {
+                continue;
+            }
+        }
+    }
+    const auto slow_elapsed = time_cast<milliseconds>(steady_clock::now() - slow_started);
+    EXPECT_TRUE(slow_response.starts_with("HTTP/1.1 408") || closed);
+    EXPECT_LT(slow_elapsed.count(), 2000);
+    slow_client.close();
+    server.stop();
+}
+
+TEST_F(Http1AsyncCoverageTest, AsyncUpgradedSessionKeepsPerIpSlotUntilClosed) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.enable_async_http1 = true;
+    server.max_connections_per_ip = 1;
+    server.body_read_timeout = milliseconds{5000};
+    server.request_read_timeout = milliseconds{5000};
+    server.router().get("/ping", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "pong";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const auto connect = [&](tcp_socket& client) {
+        client.open(ip_family::inet4);
+        const auto endpoint = ip_address::parse("127.0.0.1", port);
+        return endpoint.has_value() && client.connect(endpoint.value(), milliseconds{3000});
+    };
+    tcp_socket first;
+    ASSERT_TRUE(connect(first));
+    first.set_receive_timeout(milliseconds{2000});
+    const string waiting = "GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n";
+    first.send_all(memory_view<const char>(waiting.data(), waiting.size()));
+    string first_response;
+    char buffer[4096];
+    for (int i = 0; i < 100 && first_response.find("pong") == string::npos; ++i) {
+        try {
+            const ssize_t n = first.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                break;
+            }
+            first_response.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+        }
+    }
+    ASSERT_NE(first_response.find("pong"), string::npos);
+    for (int i = 0; i < 100 && server.active_connections() == 0; ++i) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(server.active_connections(), 1u);
+
+    tcp_socket second;
+    ASSERT_TRUE(connect(second));
+    second.set_receive_timeout(milliseconds{500});
+    second.send_all(memory_view<const char>(waiting.data(), waiting.size()));
+    string rejected;
+    for (;;) {
+        try {
+            const ssize_t n = second.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                break;
+            }
+            rejected.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+            break;
+        }
+    }
+    EXPECT_TRUE(rejected.empty());
+    second.close();
+    first.close();
+    for (int i = 0; i < 200 && server.active_connections() != 0; ++i) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(server.active_connections(), 0u);
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, WebSocketUpgradeKeepsPerIpSlotUntilSessionClosed) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.max_connections_per_ip = 1;
+    server.enable_async_http1 = false;
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    server.websocket().route("/ws", [](websocket_server::session_ptr) {});
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    tcp_socket ws;
+    const string upgrade_response =
+            raw_http_upgrade_read(port,
+                                  "GET /ws HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: upgrade\r\nUpgrade: websocket\r\n"
+                                  "Sec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n",
+                                  ws, milliseconds{2000});
+    ASSERT_TRUE(upgrade_response.starts_with("HTTP/1.1 101"));
+    for (int i = 0; i < 200 && (server.websocket().session_count() == 0 || server.active_connections() == 0); ++i) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(server.websocket().session_count(), 1u);
+    EXPECT_EQ(server.active_connections(), 1u);
+
+    tcp_socket second;
+    second.open(ip_family::inet4);
+    const auto endpoint = ip_address::parse("127.0.0.1", port);
+    ASSERT_TRUE(endpoint.has_value());
+    ASSERT_TRUE(second.connect(endpoint.value(), milliseconds{3000}));
+    second.set_receive_timeout(milliseconds{500});
+    const string request = "GET /get HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n";
+    second.send_all(memory_view<const char>(request.data(), request.size()));
+    string rejected;
+    char buffer[1024];
+    for (;;) {
+        try {
+            const ssize_t n = second.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                break;
+            }
+            rejected.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+            break;
+        }
+    }
+    EXPECT_TRUE(rejected.empty());
+    second.close();
+    ws.close();
+    for (int i = 0; i < 300; ++i) {
+        server.websocket().sweep_sessions();
+        if (server.websocket().session_count() == 0) {
+            break;
+        }
+        this_thread::sleep_for_ms(5);
+    }
+    server.websocket().sweep_sessions();
+    server.stop();
+    EXPECT_EQ(server.active_connections(), 0u);
+}
+
+TEST_F(HttpServerCoreTest, H2cUpgradeKeepsAccountingUntilConnectionCloses) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.max_connections_per_ip = 1;
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    tcp_socket h2;
+    const string upgraded =
+            raw_http_upgrade_read(port,
+                                  "GET /get HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: Upgrade, HTTP2-Settings\r\n"
+                                  "Upgrade: h2c\r\nHTTP2-Settings: AAMAAABkAAQAAP__\r\n\r\n",
+                                  h2, milliseconds{2000});
+    ASSERT_TRUE(upgraded.starts_with("HTTP/1.1 101"));
+    for (int i = 0; i < 200 && server.active_connections() == 0; ++i) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(server.active_connections(), 1u);
+    tcp_socket second;
+    second.open(ip_family::inet4);
+    const auto endpoint = ip_address::parse("127.0.0.1", port);
+    ASSERT_TRUE(endpoint.has_value());
+    ASSERT_TRUE(second.connect(endpoint.value(), milliseconds{3000}));
+    second.set_receive_timeout(milliseconds{500});
+    const string request = "GET /get HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n";
+    second.send_all(memory_view<const char>(request.data(), request.size()));
+    string rejected;
+    char buffer[1024];
+    for (;;) {
+        try {
+            const ssize_t n = second.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                break;
+            }
+            rejected.append(buffer, static_cast<size_t>(n));
+        } catch (...) {
+            break;
+        }
+    }
+    EXPECT_TRUE(rejected.empty());
+    second.close();
+    h2.close();
+    for (int i = 0; i < 400 && server.active_connections() != 0; ++i) {
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(server.active_connections(), 0u);
+    server.stop();
+}
+#endif

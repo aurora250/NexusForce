@@ -210,6 +210,14 @@ public:
      * @brief 获取健康节点数
      */
     size_t healthy_count() const;
+
+    /**
+     * @brief 查询指定后端是否健康
+     * @param host 后端主机
+     * @param port 后端端口
+     * @return 已登记且健康返回 true，未登记的 backend 视为健康
+     */
+    NEFORCE_NODISCARD bool is_healthy(const string& host, ports port) const;
 };
 
 /** @} */ // HTTP

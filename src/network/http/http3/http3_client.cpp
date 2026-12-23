@@ -217,7 +217,7 @@ void http3_client::handle_stream(const uint64_t stream_id, const bool unidirecti
                 break;
             }
             const auto section = string_view(bytes, available);
-            if (section.size() > response_frame_overhead.bytes() || state.trailers_received_) {
+            if (section.size() > response_frame_overhead || state.trailers_received_) {
                 fail("invalid HTTP/3 response field section");
                 return;
             }
@@ -260,8 +260,9 @@ void http3_client::handle_stream(const uint64_t stream_id, const bool unidirecti
             if (state.streaming_) {
                 // Transport credit is only returned when the caller consumes chunks (consume_stream_data),
                 // so the QUIC stream window bounds this queue; the limit below is a defensive guard.
-                constexpr auto queue_limit = 1_MB;
-                if (available > queue_limit.bytes() - state.queued_bytes_) {
+                if (available > max_stream_queue_bytes_ - state.queued_bytes_) {
+                    // TODO: P2 turn this hard failure into credit-based backpressure: stop granting QUIC stream
+                    // credit until the consumer drains chunks instead of cancelling the request.
                     fail("HTTP/3 response consumer queue is full");
                     return;
                 }
@@ -531,6 +532,10 @@ bool http3_client::started() const noexcept { return started_; }
 bool http3_client::accepting_requests() const noexcept {
     lock<mutex> guard(mutex_);
     return !peer_->failed_ && !peer_->control_.goaway_id() && transport_.connected();
+}
+
+void http3_client::set_max_stream_queue_bytes(const byte_size limit) noexcept {
+    max_stream_queue_bytes_ = limit.is_zero() ? 1_MB : limit;
 }
 
 NEFORCE_END_HTTP__

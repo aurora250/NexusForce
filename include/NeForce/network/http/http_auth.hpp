@@ -269,7 +269,7 @@ public:
      * @param password 口令
      * @param scheme 哈希方案
      * @param work_factor PBKDF2 迭代次数或 bcrypt cost，0 表示默认值
-     * @return 成功返回编码后的哈希，参数非法时返回空
+     * @return 成功返回编码后的哈希，参数非法或方案不支持时返回空
      */
     NEFORCE_NODISCARD static optional<string> hash(string_view password,
                                                    http_password_scheme scheme = http_password_scheme::pbkdf2_sha256,

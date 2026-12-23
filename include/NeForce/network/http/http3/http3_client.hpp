@@ -162,6 +162,13 @@ public:
      */
     NEFORCE_NODISCARD bool accepting_requests() const noexcept;
 
+    /**
+     * @brief 设置单个流式响应在内存中排队等待回调消费的最大正文字节数
+     * @param limit 排队上限，0 表示恢复默认 1MB
+     * @note 传输层信用仅在调用方消费分块后归还，超限会以取消当前流结束交换
+     */
+    void set_max_stream_queue_bytes(byte_size limit) noexcept;
+
 private:
     struct exchange_state;
     struct peer_state;
@@ -174,6 +181,7 @@ private:
     unique_ptr<peer_state> peer_;
     condition_variable completed_;
     flat_unordered_map<uint64_t, shared_ptr<exchange_state>> exchanges_;
+    byte_size max_stream_queue_bytes_{1_MB};
     uint64_t control_stream_ = 0;
     atomic<bool> started_{false};
 

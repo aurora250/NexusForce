@@ -1,9 +1,11 @@
 #include <NeForce/core/async/coroutine/callback_awaiter.hpp>
 #include <NeForce/core/container/deque.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/utility/any.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/util/ip_address.hpp>
 #include <NeForce/network/http/http_server.hpp>
+#include <NeForce/network/http/proxy/load_balancer.hpp>
 #include "reverse_proxy_internal.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <WS2tcpip.h>
@@ -12,6 +14,18 @@
 #endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
+
+struct proxy_tls_lifetime {
+    atomic<bool> alive{true};
+};
+
+struct proxy_thread_client_slot {
+    mutex mutex_;
+    weak_ptr<proxy_tls_lifetime> lifetime_;
+    string key;
+    unique_ptr<http_client> client;
+    steady_clock::time_point idle_since;
+};
 
 namespace {
     constexpr size_t async_backend_buffer_size = static_cast<size_t>(16UL) * 1024UL;
@@ -1039,16 +1053,9 @@ namespace {
         size_t waiting{0};
     };
 
-    struct thread_local_backend_client {
-        const reverse_proxy_filter* filter{nullptr};
-        string key;
-        unique_ptr<http_client> client;
-        steady_clock::time_point idle_since;
-    };
-
-    thread_local_backend_client& backend_thread_cache() {
-        thread_local thread_local_backend_client cache;
-        return cache;
+    shared_ptr<proxy_thread_client_slot>& thread_client_slot() {
+        thread_local shared_ptr<proxy_thread_client_slot> slot;
+        return slot;
     }
 } // namespace
 
@@ -1184,6 +1191,8 @@ http_status proxy_error_status(const proxy_error error) noexcept {
         case proxy_error::rejected:
         case proxy_error::circuit_open:
             return http_status::service_unavailable;
+        case proxy_error::cancelled:
+            return http_status::request_timeout;
         case proxy_error::none:
             break;
     }
@@ -1206,6 +1215,8 @@ string proxy_error_body(const proxy_error error) {
             return "Upstream concurrency limit reached";
         case proxy_error::circuit_open:
             return "Upstream circuit is open";
+        case proxy_error::cancelled:
+            return "Proxy request cancelled";
         case proxy_error::none:
             break;
     }
@@ -1969,9 +1980,9 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                     bucket.waiters.push_back(waiter);
                     if (options.pool_wait_timeout > milliseconds(0)) {
                         auto self = shared_from_this();
-                        waiter->timer_id =
-                                ctx_->schedule_timer(static_cast<uint64_t>(options.pool_wait_timeout.count()),
-                                                     [self, key, waiter] { self->on_waiter_timeout(key, waiter); });
+                        waiter->timer_id = ctx_->schedule_timer(
+                                static_cast<uint64_t>(options.pool_wait_timeout.count()),
+                                [self, key, waiter]() noexcept { self->on_waiter_timeout(key, waiter); });
                     }
                     pool_waits_.fetch_add(1, memory_order_relaxed);
                     return;
@@ -2086,29 +2097,34 @@ struct reverse_proxy_filter::reverse_proxy_async_state
         }
     }
 
-    void on_waiter_timeout(const string& key, const shared_ptr<async_pool_waiter>& waiter) {
-        function<void(shared_ptr<async_backend_connection>, error_code)> callback;
-        {
-            lock<mutex> lk(mutex_);
-            const auto it = buckets_.find(key);
-            if (it == buckets_.end() || waiter->settled) {
-                return;
-            }
-            waiter->settled = true;
-            auto& bucket = it->second;
-            for (auto wit = bucket.waiters.begin(); wit != bucket.waiters.end(); ++wit) {
-                if (*wit == waiter) {
-                    bucket.waiters.erase(wit);
-                    if (bucket.waiting > 0) {
-                        --bucket.waiting;
-                    }
-                    break;
+    void on_waiter_timeout(const string& key, const shared_ptr<async_pool_waiter>& waiter) noexcept {
+        try {
+            function<void(shared_ptr<async_backend_connection>, error_code)> callback;
+            {
+                lock<mutex> lk(mutex_);
+                const auto it = buckets_.find(key);
+                if (it == buckets_.end() || waiter->settled) {
+                    return;
                 }
+                waiter->settled = true;
+                auto& bucket = it->second;
+                for (auto wit = bucket.waiters.begin(); wit != bucket.waiters.end(); ++wit) {
+                    if (*wit == waiter) {
+                        bucket.waiters.erase(wit);
+                        if (bucket.waiting > 0) {
+                            --bucket.waiting;
+                        }
+                        break;
+                    }
+                }
+                callback = move(waiter->callback);
             }
-            callback = move(waiter->callback);
-        }
-        if (callback) {
-            callback(nullptr, make_error_code(errc::timed_out));
+            if (callback) {
+                callback(nullptr, make_error_code(errc::timed_out));
+            }
+            // NOLINTNEXTLINE(bugprone-exception-escape)
+        } catch (...) {
+            // Timer callbacks must not let callback or lock exceptions escape into the reactor.
         }
     }
 
@@ -2338,11 +2354,13 @@ bool reverse_proxy_filter::should_proxy(const string& path) const {
 
 proxy_backend reverse_proxy_filter::select_backend(const http_request& request) {
     vector<proxy_backend> candidates;
+    shared_ptr<load_balancer> health_source;
     {
         lock<mutex> lk(mutex_);
         if (selector_) {
             return selector_(request);
         }
+        health_source = health_source_;
         for (const auto& backend: backends_) {
             if (backend.enabled && backend.weight > 0) {
                 candidates.push_back(backend);
@@ -2351,6 +2369,18 @@ proxy_backend reverse_proxy_filter::select_backend(const http_request& request) 
     }
     if (candidates.empty()) {
         return {};
+    }
+    if (health_source) {
+        vector<proxy_backend> healthy;
+        for (const auto& backend: candidates) {
+            if (health_source->is_healthy(backend.host, backend.port)) {
+                healthy.push_back(backend);
+            }
+        }
+        if (healthy.empty()) {
+            return {};
+        }
+        candidates = move(healthy);
     }
 
     vector<proxy_backend> healthy;
@@ -2438,6 +2468,34 @@ void reverse_proxy_filter::set_response_transform(proxy_response_transform trans
     response_transform_ = move(transform);
 }
 
+void reverse_proxy_filter::set_cancel_check(cancel_check check) {
+    lock<mutex> lk(mutex_);
+    cancel_check_ = move(check);
+}
+
+void reverse_proxy_filter::set_load_balancer(shared_ptr<load_balancer> balancer) {
+    lock<mutex> lk(mutex_);
+    health_source_ = move(balancer);
+}
+
+const string& reverse_proxy_filter::cancel_token_context_key() {
+    static const string key("proxy.cancel_token");
+    return key;
+}
+
+void reverse_proxy_filter::attach_cancel_token(http_request& request, shared_ptr<proxy_cancel_token> token) {
+    request.context[cancel_token_context_key()] = move(token);
+}
+
+shared_ptr<proxy_cancel_token> reverse_proxy_filter::request_cancel_token(const http_request& request) {
+    const auto it = request.context.find(cancel_token_context_key());
+    if (it == request.context.end()) {
+        return {};
+    }
+    const auto* token = any_cast<shared_ptr<proxy_cancel_token>>(&it->second);
+    return token != nullptr ? *token : shared_ptr<proxy_cancel_token>{};
+}
+
 void reverse_proxy_filter::apply_connect_policy(http_server& server) const {
     server.enable_connect = enable_connect_tunnel;
     server.connect_allowlist = connect_targets;
@@ -2493,24 +2551,79 @@ bool reverse_proxy_filter::is_connect_target_allowed(const string_view target) c
         return false;
     }
 
-    string_view host = target;
-    if (host.starts_with("[")) {
-        const size_t closing = host.find(']');
-        if (closing != string_view::npos) {
-            host = host.view(1, closing - 1);
+    const auto parse_authority = [](const string_view value, string_view& host, uint16_t& port,
+                                    bool& has_port) -> bool {
+        host = value;
+        port = 0;
+        has_port = false;
+        if (value.empty()) {
+            return false;
         }
-    } else {
-        const size_t colon = host.rfind(':');
-        if (colon != string_view::npos) {
-            host = host.head(colon);
+        if (value.starts_with("[")) {
+            const size_t close = value.find(']');
+            if (close == string_view::npos) {
+                return false;
+            }
+            host = value.view(1, close - 1);
+            if (close + 1 < value.size()) {
+                if (value[close + 1] != ':') {
+                    return false;
+                }
+                const string_view port_text = value.tail(close + 2);
+                if (port_text.empty()) {
+                    return false;
+                }
+                uint64_t parsed = 0;
+                try {
+                    parsed = uinteger64::parse(port_text).value();
+                } catch (...) {
+                    return false;
+                }
+                if (parsed > 65535) {
+                    return false;
+                }
+                port = static_cast<uint16_t>(parsed);
+                has_port = true;
+            }
+            return true;
         }
-    }
+        const size_t colon = value.rfind(':');
+        if (colon != string_view::npos && value.find(':') == colon) {
+            host = value.head(colon);
+            const string_view port_text = value.tail(colon + 1);
+            if (port_text.empty()) {
+                return false;
+            }
+            uint64_t parsed = 0;
+            try {
+                parsed = uinteger64::parse(port_text).value();
+            } catch (...) {
+                return false;
+            }
+            if (parsed > 65535) {
+                return false;
+            }
+            port = static_cast<uint16_t>(parsed);
+            has_port = true;
+        }
+        return !host.empty();
+    };
 
+    string_view target_host;
+    uint16_t target_port = 0;
+    bool target_has_port = false;
+    if (!parse_authority(target, target_host, target_port, target_has_port)) {
+        return false;
+    }
     for (const auto& entry: allowed) {
-        if (entry.empty()) {
+        string_view allowed_host;
+        uint16_t allowed_port = 0;
+        bool allowed_has_port = false;
+        if (!parse_authority(entry.view(), allowed_host, allowed_port, allowed_has_port)) {
             continue;
         }
-        if (target.compare_ignore_case(entry.view()) == 0 || host.compare_ignore_case(entry.view()) == 0) {
+        if (target_host.compare_ignore_case(allowed_host) == 0 &&
+            (!allowed_has_port || (target_has_port && allowed_port == target_port))) {
             return true;
         }
     }
@@ -2585,45 +2698,90 @@ void reverse_proxy_filter::breaker_release_probe(const string& key) const {
     breaker->release_probe();
 }
 
-unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy_backend& backend) {
+unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy_backend& backend,
+                                                                     const cancel_check& cancelled,
+                                                                     bool& was_cancelled) {
+    was_cancelled = false;
     purge_expired_idle();
     if (stopping_.load(memory_order_relaxed)) {
         return nullptr;
     }
+    if (cancelled && cancelled()) {
+        was_cancelled = true;
+        return nullptr;
+    }
 
     const string& key = backend_key(backend);
-    auto& local = backend_thread_cache();
     if (enable_thread_local_clients && max_connections_per_backend == 0) {
-        const bool expired = idle_timeout.count() > 0 && local.client != nullptr &&
-                             duration<double, milli>(steady_clock::now() - local.idle_since).count() >=
-                                     static_cast<double>(idle_timeout.count());
-        if (local.filter == this && local.key == key) {
-            if (local.client && local.client->is_connected() && !expired) {
-                return move(local.client);
+        auto& slot = thread_client_slot();
+        if (!slot) {
+            slot = make_shared<proxy_thread_client_slot>();
+        }
+        unique_ptr<http_client> result;
+        {
+            lock<mutex> slot_lock(slot->mutex_);
+            const auto owner = slot->lifetime_.lock();
+            if (!owner || owner != tls_lifetime_) {
+                if (slot->client) {
+                    slot->client->close();
+                    slot->client.reset();
+                }
+                slot->lifetime_ = tls_lifetime_;
+                slot->key.clear();
             }
-            if (local.client) {
-                local.client->close();
-                local.client.reset();
-                if (expired) {
-                    idle_eviction_count_.fetch_add(1, memory_order_relaxed);
+            const auto now = steady_clock::now();
+            const bool expired = idle_timeout.count() > 0 && slot->client != nullptr &&
+                                 duration<double, milli>(now - slot->idle_since).count() >=
+                                         static_cast<double>(idle_timeout.count());
+            if (slot->key == key) {
+                if (slot->client && slot->client->is_connected() && !expired) {
+                    result = move(slot->client);
+                } else {
+                    if (slot->client) {
+                        slot->client->close();
+                        slot->client.reset();
+                        if (expired) {
+                            idle_eviction_count_.fetch_add(1, memory_order_relaxed);
+                        }
+                    }
+                    result = make_unique<http_client>(*ctx_, backend_client_config());
+                    backend_connection_count_.fetch_add(1, memory_order_relaxed);
+                }
+            } else {
+                if (slot->client) {
+                    slot->client->close();
+                    slot->client.reset();
+                }
+                slot->key = key;
+                result = make_unique<http_client>(*ctx_, backend_client_config());
+                backend_connection_count_.fetch_add(1, memory_order_relaxed);
+            }
+        }
+        {
+            lock<mutex> lk(tls_mutex_);
+            bool found = false;
+            for (auto it = tls_slots_.begin(); it != tls_slots_.end();) {
+                if (auto existing = it->lock()) {
+                    if (existing.get() == slot.get()) {
+                        found = true;
+                    }
+                    ++it;
+                } else {
+                    it = tls_slots_.erase(it);
                 }
             }
-            auto client = make_unique<http_client>(*ctx_, backend_client_config());
-            backend_connection_count_.fetch_add(1, memory_order_relaxed);
-            return client;
+            if (!found) {
+                tls_slots_.push_back(slot);
+            }
         }
-        if (local.client) {
-            local.client->close();
-            local.client.reset();
-        }
-        local.filter = this;
-        local.key = key;
-        auto client = make_unique<http_client>(*ctx_, backend_client_config());
-        backend_connection_count_.fetch_add(1, memory_order_relaxed);
-        return client;
+        return result;
     }
 
     for (;;) {
+        if (cancelled && cancelled()) {
+            was_cancelled = true;
+            return nullptr;
+        }
         unique_ptr<http_client> client;
         {
             unique_lock<mutex> lk(pool_mutex_);
@@ -2637,17 +2795,38 @@ unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy
                 ++state.waiting;
                 const auto wait_begin = steady_clock::now();
                 bool admitted = false;
-                if (pool_wait_timeout > milliseconds(0)) {
-                    admitted = pool_cv_.wait_until(lk, steady_clock::now() + pool_wait_timeout, [&] {
-                        return state.active < max_connections_per_backend || stopping_.load(memory_order_relaxed);
-                    });
-                } else {
-                    pool_cv_.wait(lk, [&] {
-                        return state.active < max_connections_per_backend || stopping_.load(memory_order_relaxed);
-                    });
-                    admitted = true;
+                bool wait_cancelled = false;
+                const bool has_deadline = pool_wait_timeout > milliseconds(0);
+                const auto deadline = wait_begin + pool_wait_timeout;
+                while (!stopping_.load(memory_order_relaxed)) {
+                    if (cancelled && cancelled()) {
+                        wait_cancelled = true;
+                        break;
+                    }
+                    if (state.active < max_connections_per_backend) {
+                        admitted = true;
+                        break;
+                    }
+                    if (has_deadline && steady_clock::now() >= deadline) {
+                        break;
+                    }
+                    auto slice = milliseconds(20);
+                    if (has_deadline) {
+                        const auto remaining = time_cast<milliseconds>(deadline - steady_clock::now());
+                        if (remaining < slice) {
+                            slice = remaining;
+                        }
+                    }
+                    if (slice <= milliseconds(0)) {
+                        break;
+                    }
+                    pool_cv_.wait_for(lk, slice);
                 }
                 --state.waiting;
+                if (wait_cancelled) {
+                    was_cancelled = true;
+                    return nullptr;
+                }
                 if (!admitted || stopping_.load(memory_order_relaxed)) {
                     queue_rejection_count_.fetch_add(1, memory_order_relaxed);
                     return nullptr;
@@ -2705,24 +2884,46 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
         client->close();
     }
 
-    auto& local = backend_thread_cache();
     if (enable_thread_local_clients && max_connections_per_backend == 0) {
-        if (local.filter == this && local.key == key && !local.client) {
-            if (reusable) {
-                local.client = move(client);
-                local.idle_since = steady_clock::now();
+        auto& slot = thread_client_slot();
+        if (!slot) {
+            slot = make_shared<proxy_thread_client_slot>();
+        }
+        {
+            lock<mutex> slot_lock(slot->mutex_);
+            const auto owner = slot->lifetime_.lock();
+            if (!owner || owner != tls_lifetime_ || slot->key != key) {
+                if (slot->client) {
+                    slot->client->close();
+                    slot->client.reset();
+                }
+                slot->lifetime_ = tls_lifetime_;
+                slot->key = key;
             }
-            return;
+            if (reusable) {
+                slot->client = move(client);
+                slot->idle_since = steady_clock::now();
+            }
         }
-        if (local.client) {
-            local.client->close();
-            local.client.reset();
+        {
+            lock<mutex> lk(tls_mutex_);
+            bool found = false;
+            for (auto it = tls_slots_.begin(); it != tls_slots_.end();) {
+                if (auto existing = it->lock()) {
+                    if (existing.get() == slot.get()) {
+                        found = true;
+                    }
+                    ++it;
+                } else {
+                    it = tls_slots_.erase(it);
+                }
+            }
+            if (!found) {
+                tls_slots_.push_back(slot);
+            }
         }
-        local.filter = this;
-        local.key = key;
         if (reusable) {
-            local.client = move(client);
-            local.idle_since = steady_clock::now();
+            ensure_reaper_started();
         }
         return;
     }
@@ -2745,6 +2946,7 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
                 idle_eviction_count_.fetch_add(1, memory_order_relaxed);
             }
             idle.push_back(idle_client{move(client), steady_clock::now()});
+            ensure_reaper_started();
         }
     }
     if (evicted) {
@@ -2754,12 +2956,21 @@ void reverse_proxy_filter::release_backend_client(const proxy_backend& backend, 
 }
 
 reverse_proxy_filter::sync_backend_result reverse_proxy_filter::forward_sync(const proxy_backend& backend,
-                                                                             const http_request& request) {
+                                                                             const http_request& request,
+                                                                             const cancel_check& cancelled) {
+    // TODO: P2 cancellation is checked around queue/send but not during a blocking send_all; migrate the sync
+    // proxy client to non-blocking/poll with the cancel token so a disconnected client frees upstream work promptly.
     sync_backend_result result;
 
-    auto client = acquire_backend_client(backend);
+    bool was_cancelled = false;
+    auto client = acquire_backend_client(backend, cancelled, was_cancelled);
     if (!client) {
-        result.error = proxy_error::rejected;
+        result.error = was_cancelled ? proxy_error::cancelled : proxy_error::rejected;
+        return result;
+    }
+    if (cancelled && cancelled()) {
+        release_backend_client(backend, move(client));
+        result.error = proxy_error::cancelled;
         return result;
     }
 
@@ -2781,6 +2992,11 @@ reverse_proxy_filter::sync_backend_result reverse_proxy_filter::forward_sync(con
     auto raw = client->request_raw(backend.scheme, backend.host, backend.port, raw_request.view(),
                                    request.method.is_head());
     const auto elapsed = duration<double, milli>(steady_clock::now() - started);
+    if (cancelled && cancelled()) {
+        release_backend_client(backend, move(client));
+        result.error = proxy_error::cancelled;
+        return result;
+    }
     release_backend_client(backend, move(client));
 
     if (raw.data.empty()) {
@@ -2829,8 +3045,16 @@ bool reverse_proxy_filter::reject_invalid_request(const http_request& request, h
 }
 
 bool reverse_proxy_filter::handle_connect(const http_request& request, http_response& response) const {
+    // TODO: P2 tunnel count/duration limits are enforced only by http_server, which is outside the proxy filter scope
     if (!request.method.is_connect()) {
         return false;
+    }
+    if (!request.body.empty()) {
+        response.status = http_status::bad_request;
+        response.status_message = "Bad Request";
+        response.body = "CONNECT request must not carry a body";
+        response.set_content_type(http_content::PLAIN_TEXT());
+        return true;
     }
     if (!enable_connect_tunnel) {
         response.status = http_status::not_implemented;
@@ -2886,9 +3110,94 @@ void reverse_proxy_filter::purge_expired_idle() const {
             }
         }
     }
+    {
+        vector<shared_ptr<proxy_thread_client_slot>> slots;
+        {
+            lock<mutex> lk(tls_mutex_);
+            for (auto it = tls_slots_.begin(); it != tls_slots_.end();) {
+                if (auto slot = it->lock()) {
+                    slots.push_back(move(slot));
+                    ++it;
+                } else {
+                    it = tls_slots_.erase(it);
+                }
+            }
+        }
+        for (auto& slot: slots) {
+            lock<mutex> slot_lock(slot->mutex_);
+            if (slot->lifetime_.lock() != tls_lifetime_ || !slot->client) {
+                continue;
+            }
+            const auto idle_ms = duration<double, milli>(now - slot->idle_since).count();
+            if (idle_ms >= static_cast<double>(idle_timeout.count())) {
+                slot->client->close();
+                slot->client.reset();
+                idle_eviction_count_.fetch_add(1, memory_order_relaxed);
+            }
+        }
+    }
     for (auto& client: expired) {
         if (client) {
             client->close();
+        }
+    }
+}
+
+void reverse_proxy_filter::ensure_reaper_started() {
+    if (stopping_.load(memory_order_relaxed)) {
+        return;
+    }
+    lock<mutex> lk(reaper_mutex_);
+    if (reaper_started_ || reaper_stop_) {
+        return;
+    }
+    reaper_started_ = true;
+    // TODO: P3 share one idle-connection reaper across proxy filter instances (or a global timer wheel); the current
+    // lazy 250ms thread costs one extra thread per filter with idle-connection tracking enabled.
+    try {
+        reaper_thread_ = thread([this] { reaper_loop(); });
+    } catch (...) {
+        reaper_started_ = false;
+    }
+}
+
+void reverse_proxy_filter::stop_reaper() {
+    {
+        lock<mutex> lk(reaper_mutex_);
+        reaper_stop_ = true;
+    }
+    reaper_cv_.notify_all();
+    if (reaper_thread_.joinable()) {
+        reaper_thread_.join();
+    }
+}
+
+void reverse_proxy_filter::reaper_loop() {
+    for (;;) {
+        {
+            unique_lock<mutex> lk(reaper_mutex_);
+            if (reaper_cv_.wait_for(lk, milliseconds(250), [this] { return reaper_stop_; })) {
+                return;
+            }
+        }
+        try {
+            purge_expired_idle();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        shared_ptr<reverse_proxy_async_state> state;
+        {
+            lock<mutex> lk(async_mutex_);
+            state = async_state_;
+        }
+        if (state) {
+            try {
+                static_cast<void>(state->pool_size());
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // ignore
+            }
         }
     }
 }
@@ -2969,16 +3278,43 @@ void reverse_proxy_filter::close_idle_connections() {
 }
 
 reverse_proxy_filter::reverse_proxy_filter(reactor& ctx) :
-ctx_(&ctx) {}
+ctx_(&ctx),
+tls_lifetime_(make_shared<proxy_tls_lifetime>()) {}
 
 reverse_proxy_filter::reverse_proxy_filter(reactor& ctx, string host, ports port, string scheme) :
-ctx_(&ctx) {
+ctx_(&ctx),
+tls_lifetime_(make_shared<proxy_tls_lifetime>()) {
     add_backend({move(host), port, move(scheme)});
 }
 
 reverse_proxy_filter::~reverse_proxy_filter() noexcept {
     try {
+        stop_reaper();
         stopping_.store(true, memory_order_relaxed);
+        if (tls_lifetime_) {
+            tls_lifetime_->alive.store(false, memory_order_relaxed);
+        }
+        vector<shared_ptr<proxy_thread_client_slot>> tls_slots;
+        {
+            lock<mutex> lk(tls_mutex_);
+            for (const auto& weak: tls_slots_) {
+                if (auto slot = weak.lock()) {
+                    tls_slots.push_back(move(slot));
+                }
+            }
+            tls_slots_.clear();
+        }
+        for (auto& slot: tls_slots) {
+            lock<mutex> lk(slot->mutex_);
+            if (slot->lifetime_.lock() == tls_lifetime_) {
+                if (slot->client) {
+                    slot->client->close();
+                    slot->client.reset();
+                }
+                slot->lifetime_.reset();
+                slot->key.clear();
+            }
+        }
         {
             lock<mutex> lk(pool_mutex_);
             pool_cv_.notify_all();
@@ -2994,6 +3330,7 @@ reverse_proxy_filter::~reverse_proxy_filter() noexcept {
         close_idle_connections();
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
+        // ignore
     }
 }
 
@@ -3042,6 +3379,24 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
         return;
     }
     if (reject_invalid_request(request, response)) {
+        next(false);
+        return;
+    }
+
+    cancel_check configured_cancel;
+    {
+        lock<mutex> lk(mutex_);
+        configured_cancel = cancel_check_;
+    }
+    const auto token = request_cancel_token(request);
+    cancel_check cancelled;
+    if (token || configured_cancel) {
+        cancelled = [token, configured_cancel]() {
+            return (token && token->is_cancelled()) || (configured_cancel && configured_cancel());
+        };
+    }
+    if (cancelled && cancelled()) {
+        inner::set_proxy_error_response(response, proxy_error::cancelled);
         next(false);
         return;
     }
@@ -3120,12 +3475,23 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
     }
 
     state->requests_.fetch_add(1, memory_order_relaxed);
+    ensure_reaper_started();
     state->acquire(
             backend, connection_options,
             // NOLINTNEXTLINE(bugprone-exception-escape)
             [this, state, key, request_data = move(request_data), raw, head, skipped_headers, options, transform_config,
-             transform_active, public_origin, backend_origin, &response,
+             transform_active, public_origin, backend_origin, token, &response,
              next = move(next)](shared_ptr<async_backend_connection> connection, error_code ec) mutable {
+                if (token && token->is_cancelled()) {
+                    if (connection) {
+                        state->release(key, connection, connection->is_connected());
+                    } else {
+                        breaker_release_probe(key);
+                    }
+                    inner::set_proxy_error_response(response, proxy_error::cancelled);
+                    next(false);
+                    return;
+                }
                 if (ec || !connection) {
                     state->errors_.fetch_add(1, memory_order_relaxed);
                     if (ec == make_error_code(errc::resource_unavailable_try_again)) {
@@ -3144,8 +3510,15 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
                         move(request_data), head,
                         // NOLINTNEXTLINE(bugprone-exception-escape)
                         [this, state, key, &response, raw, skipped_headers, options, transform_config, transform_active,
-                         public_origin, backend_origin, next = move(next), connection_holder](
+                         public_origin, backend_origin, token, next = move(next), connection_holder](
                                 error_code error, shared_ptr<async_backend_response> backend_response) mutable {
+                            if (token && token->is_cancelled()) {
+                                state->release(key, connection_holder, false);
+                                breaker_release_probe(key);
+                                inner::set_proxy_error_response(response, proxy_error::cancelled);
+                                next(false);
+                                return;
+                            }
                             if (error || !backend_response) {
                                 state->errors_.fetch_add(1, memory_order_relaxed);
                                 state->release(key, connection_holder, false);
@@ -3199,6 +3572,23 @@ bool reverse_proxy_filter::pre_filter(http_request& request, http_response& resp
         return false;
     }
 
+    cancel_check configured_cancel;
+    {
+        lock<mutex> lk(mutex_);
+        configured_cancel = cancel_check_;
+    }
+    const auto token = request_cancel_token(request);
+    cancel_check cancelled;
+    if (token || configured_cancel) {
+        cancelled = [token, configured_cancel]() {
+            return (token && token->is_cancelled()) || (configured_cancel && configured_cancel());
+        };
+    }
+    if (cancelled && cancelled()) {
+        inner::set_proxy_error_response(response, proxy_error::cancelled);
+        return false;
+    }
+
     request_count_.fetch_add(1, memory_order_relaxed);
 
     if (direct_backend) {
@@ -3227,7 +3617,7 @@ bool reverse_proxy_filter::pre_filter(http_request& request, http_response& resp
 
     sync_backend_result result;
     try {
-        result = forward_sync(backend, request);
+        result = forward_sync(backend, request, cancelled);
     } catch (const exception&) {
         breaker_record(circuit_key, false);
         inner::set_proxy_error_response(response, proxy_error::connect_failed);

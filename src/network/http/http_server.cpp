@@ -451,6 +451,8 @@ namespace {
         session_cookie.http_only = true;
 
         // Use the transport-layer fact, not a client-controlled forwarding header (RFC 6265 §4.1.2.5).
+        // TODO: P2 derive the external HTTPS scheme from a trusted X-Forwarded-Proto when trust_proxy_headers is
+        // enabled; behind a TLS-terminating proxy secure_transport is false and session cookies miss the Secure flag.
         const bool is_https = request.secure_transport;
         session_cookie.secure = is_https;
         session_cookie.same_site = is_https ? http_key::Strict() : http_key::Lax();
@@ -546,6 +548,11 @@ http_server::session_manager::~session_manager() {
     }
 }
 
+void http_server::session_manager::set_default_max_lifetime(const seconds lifetime) noexcept {
+    unique_lock<shared_mutex> lock(mutex_);
+    max_lifetime_ = lifetime;
+}
+
 http_server::session_manager::session_ptr http_server::session_manager::acquire_session(const string& session_id,
                                                                                         const bool create) {
     if (!session_id.empty()) {
@@ -613,6 +620,7 @@ http_server::session_manager::session_ptr http_server::session_manager::acquire_
 
             auto session = make_shared<http_session>();
             session->id = new_id;
+            session->max_lifetime = max_lifetime_;
             const auto pir = sessions_.emplace(new_id, move(session));
             result = pir.first->second;
             created_new = true;
@@ -761,7 +769,24 @@ void http_server::session_manager::emit_event(const session_event_type type, con
     }
 }
 
+bool http_server::config_frozen() const noexcept {
+    if (stopping_.load()) {
+        return true;
+    }
+    if (server_ && server_->is_running()) {
+        return true;
+    }
+    try {
+        return http3_running();
+    } catch (...) {
+        return true;
+    }
+}
+
 void http_server::set_session_store(unique_ptr<http::session_store> store) noexcept {
+    if (config_frozen()) {
+        return;
+    }
     session_store_ = move(store);
     if (session_store_ && session_event_handler_) {
         try {
@@ -779,6 +804,9 @@ void http_server::set_session_store(unique_ptr<http::session_store> store) noexc
 http::session_store* http_server::session_store() noexcept { return session_store_.get(); }
 
 void http_server::set_session_event_handler(session_event_handler handler) {
+    if (config_frozen()) {
+        return;
+    }
     session_event_handler_ = handler;
     session_manager_.set_event_handler(handler);
     if (session_store_) {
@@ -789,16 +817,30 @@ void http_server::set_session_event_handler(session_event_handler handler) {
 const http_cookie_name& http_server::cookie_name() const noexcept { return cookie_name_; }
 
 void http_server::set_session_cleanup_interval(seconds interval) noexcept {
-    session_manager_.set_cleanup_interval(interval);
+    if (!config_frozen()) {
+        session_manager_.set_cleanup_interval(interval);
+    }
 }
 
-void http_server::set_max_sessions(size_t max) noexcept { session_manager_.set_max_sessions(max); }
+void http_server::set_max_sessions(size_t max) noexcept {
+    if (!config_frozen()) {
+        session_manager_.set_max_sessions(max);
+    }
+}
 
 void http_server::set_upgrade_handler(string protocol, function<bool(http_request&, tcp_socket*)> handler) {
+    if (config_frozen()) {
+        return;
+    }
     upgrade_handlers_[move(protocol)] = move(handler);
 }
 
-void http_server::set_pre_body_handler(pre_body_handler handler) { pre_body_handler_ = move(handler); }
+void http_server::set_pre_body_handler(pre_body_handler handler) {
+    if (config_frozen()) {
+        return;
+    }
+    pre_body_handler_ = move(handler);
+}
 
 ports http_server::port() const noexcept { return server_->port(); }
 
@@ -1080,21 +1122,53 @@ void http_server::prepare_dispatch(http_request& request) {
     auto* store = session_store_.get();
     const string session_id(request.cookie(cookie_name_.cookie_name()));
     if (store != nullptr) {
-        // Pluggable backend: resolve lazily so a session cookie is only issued when the handler actually touches the session.
+        // Pluggable backend: load eagerly when the client presents a session cookie so backend failures map to
+        // 503 before the handler runs instead of silently minting a fresh anonymous session and replacing the cookie.
         request.session = nullptr;
         http::session_store* const store_ptr = store;
-        request.set_shared_session_resolver([store_ptr, id = string(session_id)]() -> shared_ptr<http_session> {
-            if (!id.empty()) {
-                auto loaded = store_ptr->load(id);
-                if (loaded && loaded->is_valid()) {
-                    return make_shared<http_session>(move(*loaded));
+        bool loaded_hit = false;
+        if (!session_id.empty()) {
+            optional<http_session> loaded;
+            try {
+                loaded = store_ptr->load(session_id);
+            } catch (const exception& e) {
+                if (!session_store_fail_open) {
+                    if (error_log) {
+                        try {
+                            error_log(&request, http_status::service_unavailable, e.what());
+                            // NOLINTNEXTLINE(bugprone-empty-catch)
+                        } catch (...) {
+                            // ignore
+                        }
+                    }
+                    throw_status_error(http_status::service_unavailable, "Session store unavailable");
                 }
+                loaded = none;
             }
-            auto fresh = make_shared<http_session>();
-            fresh->id = generate_session_id();
-            return fresh;
-        });
+            if (loaded && loaded->is_valid()) {
+                auto existing = make_shared<http_session>(move(*loaded));
+                if (session_max_lifetime > 0_s) {
+                    existing->max_lifetime = session_max_lifetime;
+                }
+                // Resolve through the handle so created_ follows is_new_session():
+                // a loaded session must not re-emit Set-Cookie,
+                // while a genuinely new stored session keeps the legacy behavior.
+                request.set_shared_session_resolver([existing]() -> shared_ptr<http_session> { return existing; });
+                loaded_hit = true;
+            }
+        }
+        if (!loaded_hit && request.session.materialized() == nullptr) {
+            const seconds lifetime = session_max_lifetime;
+            request.set_shared_session_resolver([store_ptr, lifetime]() -> shared_ptr<http_session> {
+                // Only reached for a genuine miss or fail-open; a new server-generated id is minted lazily on touch.
+                auto fresh = make_shared<http_session>();
+                fresh->id = http_session::generate_id();
+                fresh->max_lifetime = lifetime;
+                return fresh;
+            });
+        }
     } else {
+        manager.set_default_max_lifetime(session_max_lifetime);
         if (!session_id.empty()) {
             if (auto existing = manager.acquire_session(session_id, false)) {
                 request.session.set_session(move(existing));
@@ -1109,6 +1183,12 @@ void http_server::prepare_dispatch(http_request& request) {
 }
 
 void http_server::finish_dispatch(http_request& request, http_response& response) {
+    http_session* session = request.session.materialized();
+    if (session != nullptr && session_rotation_interval > 0_s && session->is_valid() &&
+        session->age() >= session_rotation_interval) {
+        // Periodic id rotation: old id becomes invalid and the next response carries the new cookie.
+        static_cast<void>(regenerate_session(request));
+    }
     add_session_cookie(request, response, request.session.materialized(), request.session.created(), cookie_name_);
     persist_session(request);
 }
@@ -1116,11 +1196,13 @@ void http_server::finish_dispatch(http_request& request, http_response& response
 #ifdef NEFORCE_STANDARD_20
 struct http_server::async_http1_session final : enable_shared_from_this<async_http1_session> {
 public:
-    async_http1_session(http_server& server, unique_ptr<tcp_socket> socket, reactor& ctx) :
+    async_http1_session(http_server& server, unique_ptr<tcp_socket> socket, reactor& ctx,
+                        shared_ptr<connection_accounting> accounting) :
     server_(server),
     socket_(move(socket)),
     ctx_(&ctx),
-    lifetime_(server.lifetime_) {
+    lifetime_(server.lifetime_),
+    accounting_(move(accounting)) {
         read_buffer_.resize(static_cast<size_t>(16UL) * 1024UL);
         handle_ = socket_ != nullptr ? socket_->native_handle() : 0;
     }
@@ -1195,6 +1277,91 @@ public:
         in_dispatch_ = false;
     }
 
+    void cancel_read_timer() noexcept {
+        if (!read_timer_.has_value()) {
+            return;
+        }
+        try {
+            static_cast<void>(ctx_->cancel_timer(*read_timer_));
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        read_timer_.reset();
+    }
+
+    void arm_read_timer() {
+        cancel_read_timer();
+        if (closing_.load() || socket_ == nullptr || !reading_request_) {
+            return;
+        }
+        const auto now = steady_clock::now();
+        bool have_deadline = false;
+        milliseconds best{0};
+        if (server_.request_read_timeout.count() > 0) {
+            const auto elapsed = time_cast<milliseconds>(now - request_started_);
+            if (elapsed >= server_.request_read_timeout) {
+                server_.report_parse_error(http_status::request_timeout, "Request timeout while reading request",
+                                           nullptr);
+                send_error(http_status::request_timeout, "Request Timeout");
+                return;
+            }
+            best = server_.request_read_timeout - elapsed;
+            have_deadline = true;
+        }
+        if (server_.body_read_timeout.count() > 0) {
+            const auto elapsed = time_cast<milliseconds>(now - last_progress_);
+            if (elapsed >= server_.body_read_timeout) {
+                server_.report_parse_error(http_status::request_timeout, "Request timeout while reading request",
+                                           nullptr);
+                send_error(http_status::request_timeout, "Request Timeout");
+                return;
+            }
+            const auto idle_remaining = server_.body_read_timeout - elapsed;
+            if (!have_deadline || idle_remaining < best) {
+                best = idle_remaining;
+                have_deadline = true;
+            }
+        }
+        if (!have_deadline) {
+            return;
+        }
+        if (best.count() < 1) {
+            best = milliseconds{1};
+        }
+        try {
+            auto self = shared_from_this();
+            read_timer_ = ctx_->schedule_timer(static_cast<uint64_t>(best.count()),
+                                               [self]() { self->post_event([self] { self->check_read_timeout(); }); });
+        } catch (...) {
+            read_timer_.reset();
+        }
+    }
+
+    void check_read_timeout() {
+        read_timer_.reset();
+        if (closing_.load() || socket_ == nullptr) {
+            return;
+        }
+        if (!lifetime_->load() || server_.stopping_.load()) {
+            close();
+            return;
+        }
+        const auto now = steady_clock::now();
+        if (reading_request_) {
+            if ((server_.request_read_timeout.count() > 0 &&
+                 time_cast<milliseconds>(now - request_started_) >= server_.request_read_timeout) ||
+                (server_.body_read_timeout.count() > 0 &&
+                 time_cast<milliseconds>(now - last_progress_) >= server_.body_read_timeout)) {
+                server_.report_parse_error(http_status::request_timeout, "Request timeout while reading request",
+                                           nullptr);
+                send_error(http_status::request_timeout, "Request Timeout");
+                return;
+            }
+            arm_read_timer();
+        }
+    }
+
     void read_once() {
         if (!lifetime_->load() || closing_.load() || !keep_alive_ || socket_ == nullptr) {
             close();
@@ -1213,10 +1380,17 @@ public:
             return;
         }
         if (pending_.size() > server_.max_server_header_size.bytes() + server_.max_server_body_size.bytes()) {
+            server_.report_parse_error(http_status::payload_too_large, "Request too large", nullptr);
             send_error(http_status::payload_too_large, "Request too large");
             return;
         }
 
+        if (!reading_request_) {
+            reading_request_ = true;
+            request_started_ = steady_clock::now();
+            last_progress_ = request_started_;
+        }
+        arm_read_timer();
         auto self = shared_from_this();
         _NEFORCE inner::spawn_callback(
                 ctx_->get_executor(),
@@ -1234,12 +1408,15 @@ public:
                             return;
                         }
                         self->pending_.append(self->read_buffer_.data(), bytes);
+                        self->last_progress_ = steady_clock::now();
                         self->schedule_read();
                     });
                 });
     }
 
     void process_next() {
+        reading_request_ = false;
+        cancel_read_timer();
         http_request request;
         try {
             request = http_server::parse_request(socket_.get(), server_.max_server_header_size,
@@ -1260,13 +1437,16 @@ public:
             if (static_cast<uint16_t>(code) >= 500) {
                 NEFORCE_REPORT_EXCEPTION(e);
             }
+            server_.report_parse_error(code, string_view(e.what()), nullptr);
             send_error(code, http_status_message(code));
             return;
         } catch (const exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
+            server_.report_parse_error(http_status::internal_server_error, string_view(e.what()), nullptr);
             send_error(http_status::internal_server_error, "Internal Server Error");
             return;
         } catch (...) {
+            server_.report_parse_error(http_status::internal_server_error, "Unknown internal error", nullptr);
             send_error(http_status::internal_server_error, "Unknown internal error");
             return;
         }
@@ -1281,6 +1461,8 @@ public:
         }
 
         if (request.method.is_connect()) {
+            // TODO: P2 support CONNECT/Upgrade in async HTTP/1, or reject enabling async HTTP/1 with exclusive
+            // upgrade handlers at start(); the current async mode returns 501 for both.
             send_error(http_status::not_implemented, "CONNECT is not supported in async HTTP/1 mode");
             return;
         }
@@ -1510,6 +1692,8 @@ public:
 
     void close() {
         keep_alive_ = false;
+        reading_request_ = false;
+        cancel_read_timer();
         if (registered_) {
             registered_ = false;
             if (lifetime_->load()) {
@@ -1529,12 +1713,18 @@ public:
             socket_.reset();
         }
         pending_.clear();
+        accounting_.reset();
     }
 
     http_server& server_;
     unique_ptr<tcp_socket> socket_;
     reactor* ctx_;
     shared_ptr<atomic<bool>> lifetime_;
+    shared_ptr<connection_accounting> accounting_;
+    optional<size_t> read_timer_;
+    steady_clock::time_point request_started_;
+    steady_clock::time_point last_progress_;
+    bool reading_request_{false};
     native_socket_type handle_{0};
     bool registered_{false};
     atomic<bool> closing_{false};
@@ -1617,6 +1807,8 @@ void http_server::shutdown_idle_sockets() noexcept {
 
 bool http_server::metrics_endpoint_enabled() const noexcept { return metrics_endpoint_enabled_; }
 
+size_t http_server::active_connections() const noexcept { return active_connections_.load(); }
+
 size_t http_server::active_socket_count() const noexcept {
     lock<mutex> lk(active_socket_mutex_);
     return active_sockets_.size();
@@ -1637,13 +1829,70 @@ void http_server::shutdown_active_sockets() noexcept {
     }
 }
 
+struct http_server::connection_accounting {
+    http_server* server{nullptr};
+    shared_ptr<atomic<bool>> life;
+    string client_ip;
+    bool count_ip{false};
+
+    ~connection_accounting() {
+        if (server != nullptr && life && life->load()) {
+            server->release_connection_accounting(client_ip, count_ip, life);
+        }
+    }
+};
+
+void http_server::release_connection_accounting(const string& client_ip, const bool count_ip,
+                                                shared_ptr<atomic<bool>> life) noexcept {
+    try {
+        if (!life || !life->load()) {
+            return;
+        }
+        const size_t remaining = active_connections_.fetch_sub(1) - 1;
+        try {
+            http_metrics::instance().gauge(http_metric_server_active, {}, static_cast<int64_t>(remaining));
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        if (count_ip && !client_ip.empty()) {
+            lock<mutex> lk(conn_mutex_);
+            const auto it = conn_per_ip_.find(client_ip);
+            if (it != conn_per_ip_.end() && --it->second == 0) {
+                conn_per_ip_.erase(it);
+            }
+        }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+}
+
+void http_server::reconcile_ws_accounting() noexcept {
+    // TODO: P2 reconcile WebSocket per-IP/active accounting synchronously when a session closes; the current deferred
+    // approximation only corrects counters on the next accept or at stop.
+    try {
+        const auto sessions = static_cast<size_t>(ws_server_.session_count());
+        lock<mutex> lk(ws_accounting_mutex_);
+        while (ws_accounting_.size() > sessions) {
+            ws_accounting_.pop_back();
+        }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
+    }
+}
+
 void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
+    // TODO: P3 long-term event-driven HTTP/1 connection handling would remove one reactor-pool thread per connection;
+    // current bounded worker pool + total/read/write deadlines is intentional for this production scope.
     if (http3_tcp_isolated_) {
         return;
     }
     // Opportunistically reap WebSocket sessions whose close handshake has completed;
     // avoids retaining weak references until the next upgrade.
     ws_server_.sweep_sessions();
+    reconcile_ws_accounting();
 
     const native_socket_type handle = client_socket->native_handle();
     register_active_socket(handle);
@@ -1655,20 +1904,13 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
     };
 
 
-    const size_t active = active_connections_.fetch_add(1) + 1;
-    http_metrics::instance().gauge(http_metric_server_active, {}, static_cast<int64_t>(active));
-    auto active_cleanup = [this]() {
-        const size_t remaining = active_connections_.fetch_sub(1) - 1;
-        http_metrics::instance().gauge(http_metric_server_active, {}, static_cast<int64_t>(remaining));
-    };
-    scope_exit<decltype(active_cleanup)> active_guard(active_cleanup);
-
     if (response_write_timeout.count() > 0) {
         // Bounded write: a client that stops reading must not pin a worker thread forever.
         client_socket->set_send_timeout(response_write_timeout);
     }
 
     string client_ip;
+    bool count_ip = false;
     if (max_connections_per_ip > 0) {
         const auto endpoint = client_socket->remote_endpoint();
         if (endpoint.has_value()) {
@@ -1678,20 +1920,25 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
                 return;
             }
             ++conn_per_ip_[client_ip];
+            count_ip = true;
         }
     }
 
-    auto ip_cleanup_func = [&]() noexcept {
-        if (client_ip.empty()) {
-            return;
+    // Connection accounting is owned by this shared guard and transferred to long-lived upgraded connections
+    // (HTTP/2, WebSocket/custom upgrades, async HTTP/1 sessions) instead of being released when handle_client returns.
+    auto accounting = make_shared<connection_accounting>();
+    accounting->server = this;
+    accounting->life = lifetime_;
+    accounting->client_ip = client_ip;
+    accounting->count_ip = count_ip;
+    {
+        const size_t active = active_connections_.fetch_add(1) + 1;
+        try {
+            http_metrics::instance().gauge(http_metric_server_active, {}, static_cast<int64_t>(active));
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
         }
-        lock<mutex> lk(conn_mutex_);
-        const auto it = conn_per_ip_.find(client_ip);
-        if (it != conn_per_ip_.end() && --it->second == 0) {
-            conn_per_ip_.erase(it);
-        }
-    };
-    scope_exit<decltype(ip_cleanup_func)> ip_cleanup(ip_cleanup_func);
+    }
 
     // ALPN h2 detection: If the TLS handshake is agreed to h2, the HTTP/2 connection is directly initiated
     if (client_socket->is_ssl()) {
@@ -1700,16 +1947,16 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             const string alpn = ssl_sock->get_alpn_negotiated();
             if (alpn == "h2") {
                 detach_socket();
-                start_http2_connection(make_shared<http2_connection>(move(client_socket), *ctx_));
+                start_http2_connection(make_shared<http2_connection>(move(client_socket), *ctx_), nullptr, accounting);
                 return;
             }
         }
     }
 
 #ifdef NEFORCE_STANDARD_20
-    if (enable_async_http1 && max_connections_per_ip == 0 && !client_socket->is_ssl() && !pre_body_handler_) {
+    if (enable_async_http1 && !client_socket->is_ssl() && !pre_body_handler_) {
         detach_socket();
-        handle_client_async(unique_ptr<tcp_socket>(client_socket.release()));
+        handle_client_async(unique_ptr<tcp_socket>(client_socket.release()), accounting);
         return;
     }
 #endif
@@ -1740,7 +1987,7 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
                 return;
             }
 
-            if (try_upgrade(client_socket, request)) {
+            if (try_upgrade(client_socket, request, accounting)) {
                 detach_socket();
                 return;
             }
@@ -1799,17 +2046,20 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
                 if (static_cast<uint16_t>(code) >= 500) {
                     NEFORCE_REPORT_EXCEPTION(e);
                 }
+                report_parse_error(code, string_view(e.what()), nullptr);
                 send_error_response(client_socket.get(), code, http_status_message(code));
             }
             keep_alive = false;
         } catch (const exception& e) {
             if (!stopping_.load()) {
                 NEFORCE_REPORT_EXCEPTION(e);
+                report_parse_error(http_status::internal_server_error, string_view(e.what()), nullptr);
                 send_error_response(client_socket.get(), http_status::internal_server_error, "Internal Server Error");
             }
             keep_alive = false;
         } catch (...) {
             if (!stopping_.load()) {
+                report_parse_error(http_status::internal_server_error, "Unknown internal error", nullptr);
                 send_error_response(client_socket.get(), http_status::internal_server_error, "Unknown internal error");
             }
             keep_alive = false;
@@ -1817,7 +2067,8 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
     }
 }
 
-bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request) {
+bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request,
+                              const shared_ptr<connection_accounting>& accounting) {
     const string upgrade = request.header("Upgrade");
     const string connection = request.header("Connection");
 
@@ -1865,6 +2116,10 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
         if (it != upgrade_handlers_.end() && it->second) {
             if (it->second(request, client_socket.get())) {
                 static_cast<void>(client_socket.release());
+                if (accounting) {
+                    lock<mutex> lk(ws_accounting_mutex_);
+                    custom_accounting_.push_back(accounting);
+                }
                 return true;
             }
             return false;
@@ -1872,7 +2127,7 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
     }
 
     if (!client_socket->is_ssl() && upgrade.lowercase() == "h2c") {
-        return try_h2c_upgrade(client_socket, request);
+        return try_h2c_upgrade(client_socket, request, accounting);
     }
 
     if (enable_websocket) {
@@ -1950,7 +2205,10 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
 
             // Ownership of the socket always transfers to the WebSocket layer,
             // even when the route lookup fails (the 101 was already sent).
-            static_cast<void>(ws_server_.handle_upgrade(request, move(client_socket)));
+            if (ws_server_.handle_upgrade(request, move(client_socket)) && accounting) {
+                lock<mutex> lk(ws_accounting_mutex_);
+                ws_accounting_.push_back(accounting);
+            }
             return true;
         }
     }
@@ -1965,6 +2223,8 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
 }
 
 void http_server::handle_connect(const unique_ptr<tcp_socket>& client_socket, http_request& request) {
+    // TODO: P2 enforce a global CONNECT tunnel count and total tunnel lifetime in http_server, and reject CONNECT
+    // requests carrying a body before buffering them; proxy-filter limits are currently advisory only.
     const string_view path = request.path.view();
 
     // RFC 9110 §9.3.6: authority-form is host:port; IPv6 literals are bracketed,
@@ -2158,7 +2418,12 @@ struct http_server::async_forward_state : enable_shared_from_this<http_server::a
     shared_ptr<http_request> request;
     optional<inner::request_observation> observation;
     int forward_count{0};
+    steady_clock::time_point started{steady_clock::now()};
     function<void(http_request&, http_response)> callback;
+
+    NEFORCE_NODISCARD milliseconds elapsed() const noexcept {
+        return time_cast<milliseconds>(steady_clock::now() - started);
+    }
 
     void run() {
         auto self = shared_from_this();
@@ -2170,18 +2435,27 @@ struct http_server::async_forward_state : enable_shared_from_this<http_server::a
 
             self->server->finish_dispatch(dispatched, response);
             self->observation->finish(response);
+            if (self->server->access_log) {
+                try {
+                    self->server->access_log(dispatched, response, self->elapsed());
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    // ignore
+                }
+            }
             self->callback(dispatched, move(response));
         });
     }
 };
 
 #ifdef NEFORCE_STANDARD_20
-void http_server::handle_client_async(unique_ptr<tcp_socket> client_socket) {
+void http_server::handle_client_async(unique_ptr<tcp_socket> client_socket,
+                                      shared_ptr<connection_accounting> accounting) {
     if (stopping_.load() || !lifetime_->load()) {
         return;
     }
     client_socket->set_nonblocking(true);
-    const auto session = make_shared<async_http1_session>(*this, move(client_socket), *ctx_);
+    const auto session = make_shared<async_http1_session>(*this, move(client_socket), *ctx_, move(accounting));
     const weak_ptr<async_http1_session> weak_session = session;
     track_async_session(session->token(), [weak_session]() {
         if (const auto alive = weak_session.lock()) {
@@ -2230,10 +2504,11 @@ void http_server::handle_request_with_forward_async(http_request request,
     state->observation.emplace(*state->request);
     try {
         prepare_dispatch(*state->request);
-    } catch (const http_exception&) {
+    } catch (const http_exception& e) {
         http_response response;
-        response.status = http_status::bad_request;
+        response.status = e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
         response.status_message = http_status_message(response.status);
+        report_parse_error(response.status, string_view(e.what()), state->request.get());
         state->observation->finish(response);
         cb(*state->request, move(response));
         return;
@@ -2243,6 +2518,7 @@ void http_server::handle_request_with_forward_async(http_request request,
 }
 
 http_response http_server::handle_request_with_forward(http_request& request) {
+    const auto started = steady_clock::now();
     inner::request_observation observation(request);
     prepare_dispatch(request);
     int forward_count = 0;
@@ -2253,6 +2529,14 @@ http_response http_server::handle_request_with_forward(http_request& request) {
     } while (advance_forward(request, response, forward_count));
     finish_dispatch(request, response);
     observation.finish(response);
+    if (access_log) {
+        try {
+            access_log(request, response, time_cast<milliseconds>(steady_clock::now() - started));
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+    }
     return response;
 }
 
@@ -2262,7 +2546,8 @@ server_(make_unique<tcp_server>(port, ioc, worker_count)) {
     server_->set_client_handler([this](unique_ptr<tcp_socket> sock) { this->handle_client(move(sock)); });
 }
 
-bool http_server::try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request) {
+bool http_server::try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_request& request,
+                                  const shared_ptr<connection_accounting>& accounting) {
     const string_view settings = request.header("HTTP2-Settings");
     if (settings.empty()) {
         send_error_response(client_socket.get(), http_status::bad_request, "Missing HTTP2-Settings");
@@ -2292,7 +2577,7 @@ bool http_server::try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_re
     try {
         auto conn = make_shared<http2_connection>(move(client_socket), *ctx_);
         conn->apply_initial_client_settings(*client_settings);
-        start_http2_connection(conn, &request);
+        start_http2_connection(conn, &request, accounting);
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (const exception& e) {
         NEFORCE_REPORT_EXCEPTION(e);
@@ -2300,7 +2585,8 @@ bool http_server::try_h2c_upgrade(unique_ptr<tcp_socket>& client_socket, http_re
     return true;
 }
 
-void http_server::start_http2_connection(const shared_ptr<http2_connection>& conn, http_request* upgrade_request) {
+void http_server::start_http2_connection(const shared_ptr<http2_connection>& conn, http_request* upgrade_request,
+                                         const shared_ptr<connection_accounting>& accounting) {
     conn->set_router(&router_);
     conn->application_ = this;
     conn->set_max_concurrent_streams(h2_max_concurrent_streams);
@@ -2308,13 +2594,14 @@ void http_server::start_http2_connection(const shared_ptr<http2_connection>& con
         conn->set_max_request_body_size(h2_max_request_body_size);
     }
     const weak_ptr<http2_connection> weak_conn = conn;
-    const auto forget = [this, weak_conn](uint32_t) {
+    const auto forget = [this, weak_conn, accounting](uint32_t) {
         if (const auto closing = weak_conn.lock()) {
             lock<mutex> lk(h2c_mutex_);
             h2_connections_.erase(_NEFORCE remove(h2_connections_.begin(), h2_connections_.end(), closing),
                                   h2_connections_.end());
             h2_drained_.notify_all();
         }
+        static_cast<void>(accounting);
     };
     lock<recursive_mutex> connection_guard(conn->stream_mutex_);
     {
@@ -2692,11 +2979,12 @@ void http_server::stop() noexcept {
         bool expected = false;
         if (deferred_stop_running_.compare_exchange_strong(expected, true)) {
             try {
+                // TODO: P2 the deferred stop thread captures raw this; destroying http_server from a reactor handler
+                // can race with teardown. Use shared lifetime/owner-thread shutdown instead of detach.
                 thread([this]() noexcept {
                     perform_stop();
                     deferred_stop_running_.store(false);
                 }).detach();
-                // NOLINTNEXTLINE(bugprone-empty-catch)
             } catch (...) {
                 deferred_stop_running_.store(false);
             }
@@ -2707,52 +2995,67 @@ void http_server::stop() noexcept {
 }
 
 void http_server::perform_stop() noexcept {
-    lock<mutex> lifecycle(lifecycle_mutex_);
-    stopping_.store(true);
     try {
-        server_->begin_shutdown();
-        // NOLINTNEXTLINE(bugprone-empty-catch)
-    } catch (...) {
-    }
-    try {
-        drain_http2_connections();
-        // NOLINTNEXTLINE(bugprone-empty-catch)
-    } catch (const exception& e) {
-        NEFORCE_REPORT_EXCEPTION(e);
-    }
-    stop_http3_listener();
-    // Stop accepting new requests on detached async sessions and notify them to close.
-    close_async_sessions();
-    // Waking handlers that are blocked waiting for the next keep-alive request keeps shutdown fast;
-    // busy handlers get the graceful window to finish their current response.
-    shutdown_idle_sockets();
-    // Graceful window: let in-flight HTTP/1 handlers finish their current response before forcing sockets closed.
-    if (shutdown_grace_timeout.count() > 0) {
-        const auto deadline = steady_clock::now() + shutdown_grace_timeout;
-        while (server_->active_connection_count() > 0 && steady_clock::now() < deadline) {
-            this_thread::sleep_for_ms(5);
+        lock<mutex> lifecycle(lifecycle_mutex_);
+        stopping_.store(true);
+        try {
+            server_->begin_shutdown();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
         }
-    }
-    shutdown_active_sockets();
-    try {
-        ws_server_.stop();
-    } catch (const exception& e) {
-        NEFORCE_REPORT_EXCEPTION(e);
+        try {
+            drain_http2_connections();
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+        }
+        stop_http3_listener();
+        // Stop accepting new requests on detached async sessions and notify them to close.
+        close_async_sessions();
+        // Waking handlers that are blocked waiting for the next keep-alive request keeps shutdown fast;
+        // busy handlers get the graceful window to finish their current response.
+        shutdown_idle_sockets();
+        // Graceful window: let in-flight HTTP/1 handlers finish their current response before forcing sockets closed.
+        if (shutdown_grace_timeout.count() > 0) {
+            const auto deadline = steady_clock::now() + shutdown_grace_timeout;
+            while (server_->active_connection_count() > 0 && steady_clock::now() < deadline) {
+                this_thread::sleep_for_ms(5);
+            }
+        }
+        shutdown_active_sockets();
+        try {
+            ws_server_.stop();
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        {
+            vector<shared_ptr<connection_accounting>> released;
+            lock<mutex> lk(ws_accounting_mutex_);
+            released.swap(ws_accounting_);
+            released.insert(released.end(), custom_accounting_.begin(), custom_accounting_.end());
+            custom_accounting_.clear();
+        }
+        try {
+            server_->stop();
+        } catch (const exception& e) {
+            NEFORCE_REPORT_EXCEPTION(e);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        // All handler threads have joined; drop any remaining handle bookkeeping so stale handles are never referenced.
+        {
+            lock<mutex> lk(active_socket_mutex_);
+            active_sockets_.clear();
+            idle_sockets_.clear();
+        }
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
-    }
-    try {
-        server_->stop();
-    } catch (const exception& e) {
-        NEFORCE_REPORT_EXCEPTION(e);
-        // NOLINTNEXTLINE(bugprone-empty-catch)
-    } catch (...) {
-    }
-    // All handler threads have joined; drop any remaining handle bookkeeping so stale handles are never referenced.
-    {
-        lock<mutex> lk(active_socket_mutex_);
-        active_sockets_.clear();
-        idle_sockets_.clear();
+        // Shutdown is best effort; never allow an exception to escape a noexcept teardown path.
     }
 }
 
@@ -2766,7 +3069,23 @@ bool http_server::enable_metrics_endpoint(string path) {
     }
     metrics_path_ = move(path);
     metrics_endpoint_enabled_ = true;
-    router_.get(metrics_path_, [](http_request&, http_response& response) {
+    // TODO: P2 compare metrics_auth_token in constant time and make production metrics endpoint auth/bind fail-closed,
+    // instead of exposing unauthenticated telemetry whenever the token is left empty.
+    // Security: the endpoint exposes internal route/status/connection telemetry. Set metrics_auth_token to require
+    // `Authorization: Bearer <token>`; otherwise bind the listener to a trusted interface or protect it upstream.
+    router_.get(metrics_path_, [this](http_request& request, http_response& response) {
+        if (!metrics_auth_token.empty()) {
+            const string_view authorization = request.header_ci("Authorization");
+            const string expected = "Bearer " + metrics_auth_token;
+            if (authorization != expected.view()) {
+                response.status = http_status::unauthorized;
+                response.status_message = http_status_message(response.status);
+                response.set_header("WWW-Authenticate", "Bearer");
+                response.set_content_type("text/plain");
+                response.body = "Unauthorized";
+                return;
+            }
+        }
         response.status = http_status::ok;
         response.set_content_type("text/plain; version=0.0.4; charset=utf-8");
         response.body = http_metrics::instance().prometheus();
@@ -2805,7 +3124,12 @@ websocket_server& http_server::websocket() noexcept { return ws_server_; }
 
 const websocket_server& http_server::websocket() const noexcept { return ws_server_; }
 
-void http_server::set_cookie_name(http_cookie_name name) noexcept { cookie_name_ = move(name); }
+void http_server::set_cookie_name(http_cookie_name name) noexcept {
+    if (config_frozen()) {
+        return;
+    }
+    cookie_name_ = move(name);
+}
 
 http_session* http_server::get_session(http_request& request, const bool create) {
     if (request.session.materialized() != nullptr || !create) {
@@ -2846,7 +3170,30 @@ void http_server::persist_session(http_request& request) noexcept {
             // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (const exception& e) {
             NEFORCE_REPORT_EXCEPTION(e);
+            if (error_log) {
+                try {
+                    error_log(&request, http_status::internal_server_error, e.what());
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    // ignore
+                }
+            }
         }
+    }
+}
+
+void http_server::report_parse_error(const http_status status, const string_view detail,
+                                     const http_request* request) noexcept {
+    try {
+        http_metric_labels labels;
+        labels.set("status", to_string(static_cast<uint16_t>(status)));
+        http_metrics::instance().increment("http_server_parse_errors_total", labels, 1);
+        if (error_log) {
+            error_log(request, status, string(detail));
+        }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        // ignore
     }
 }
 

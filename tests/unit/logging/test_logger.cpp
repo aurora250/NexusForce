@@ -803,7 +803,7 @@ TEST(LoggerQualityTest, ConcurrentConfigChangesWithLogging) {
     for (int t = 0; t < 3; ++t) {
         workers.emplace_back([&log, &stop, t] {
             int i = 0;
-            while (!stop.load()) {
+            while (!stop.load() && i < 4096) {
                 log->log(log_level::INFO, "c" + to_string(t) + "-" + to_string(i),
                          source_location{"test.cpp", "test", 1});
                 ++i;

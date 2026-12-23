@@ -2061,3 +2061,79 @@ TEST(WebSocketProxyTest, RejectsBeyondConnectionCapacity) {
     gateway.stop();
     backend.stop();
 }
+
+TEST(WebSocketProxyTest, RelaysLargeTlsPayloadWithSmallBuffer) {
+    path certificate;
+    path key;
+    ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
+    ssl_context listener(ssl_method::tls_server);
+    ASSERT_TRUE(listener.load_certificate(certificate, key));
+    reactor backend_ctx;
+    http_server backend(ports(0u), backend_ctx, move(listener), 2);
+    backend.websocket().route("/echo", [](websocket_server::session_ptr session) {
+        const weak_ptr<websocket_session> weak = session;
+        session->set_message_handler([weak](const string& message, websocket_opcode opcode) {
+            if (const auto current = weak.lock()) {
+                current->send(message, opcode);
+            }
+        });
+    });
+    ASSERT_TRUE(backend.start());
+
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "wss"};
+    config.path_prefix = "/ws";
+    config.verify_backend_ssl = false;
+    config.relay_buffer_size = byte_size{1024};
+    websocket_proxy proxy(move(config));
+    proxy_gateway gateway(proxy);
+    ASSERT_TRUE(gateway.is_bound());
+    gateway.start();
+
+    reactor client_ctx;
+    websocket_client client(client_ctx);
+    client.connect(ws_url(gateway.port(), "/ws/echo"), ws_client_options());
+    ASSERT_TRUE(client.is_open());
+    const string payload(7000, 'x');
+    ASSERT_TRUE(client.send_text(payload.view()));
+    const auto message = client.receive(milliseconds(5000));
+    ASSERT_EQ(message.status, websocket_receive_status::message);
+    EXPECT_EQ(message.data, payload);
+    client.close();
+    gateway.stop();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, CapacitySlotReleasedAfterDisconnect) {
+    raw_ws_echo_backend backend;
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    config.worker_threads = 1;
+    config.max_connections = 1;
+    websocket_proxy proxy(move(config));
+    proxy_gateway gateway(proxy);
+    ASSERT_TRUE(gateway.is_bound());
+    gateway.start();
+
+    {
+        reactor client_ctx;
+        websocket_client first(client_ctx);
+        first.connect(ws_url(gateway.port(), "/ws/echo"), ws_client_options());
+        ASSERT_TRUE(first.is_open());
+        first.close();
+    }
+    for (int attempt = 0; attempt < 400 && backend.active_connections() > 0; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    this_thread::sleep_for_ms(50);
+    reactor second_ctx;
+    websocket_client second(second_ctx);
+    second.connect(ws_url(gateway.port(), "/ws/echo"), ws_client_options());
+    EXPECT_TRUE(second.is_open());
+    second.close();
+    gateway.stop();
+    backend.stop();
+}

@@ -1652,6 +1652,10 @@ TEST(HttpContentNegotiationSecurity, ErrorResponsesUseProblemDetails) {
     EXPECT_EQ(static_cast<uint16_t>(first.status), 406u);
     EXPECT_EQ(first.header("Content-Type"), "application/problem+json");
     EXPECT_TRUE(first.body.contains("\"status\":406"));
+    EXPECT_TRUE(first.body.contains("\"type\":\"about:blank\""));
+    EXPECT_TRUE(first.body.contains("\"title\":\"Not Acceptable\""));
+    EXPECT_TRUE(first.body.contains("\"detail\""));
+    EXPECT_TRUE(first.body.contains("\"instance\":\"/only-json\""));
 
     router.post("/only-json-body", [](http_request&, http_response&) {}).consumes("application/json");
     auto unsupported = negotiation_request(http_method::POST(), "/only-json-body", "", "text/plain");
@@ -1659,6 +1663,8 @@ TEST(HttpContentNegotiationSecurity, ErrorResponsesUseProblemDetails) {
     const auto second = router.handle_request(unsupported);
     EXPECT_EQ(static_cast<uint16_t>(second.status), 415u);
     EXPECT_EQ(second.header("Content-Type"), "application/problem+json");
+    EXPECT_TRUE(second.body.contains("\"title\":\"Unsupported Media Type\""));
+    EXPECT_TRUE(second.body.contains("\"status\":415"));
 }
 
 TEST(HttpContentNegotiationSecurity, LegacyRoutesStillServeWhenOtherNegotiatedRoutesExist) {
@@ -1672,4 +1678,51 @@ TEST(HttpContentNegotiationSecurity, LegacyRoutesStillServeWhenOtherNegotiatedRo
     EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
     EXPECT_EQ(hit, "legacy");
     EXPECT_EQ(request.header("Accept"), "application/xml");
+}
+
+TEST(HttpContentNegotiationSecurity, ConsumesOnlyNegotiatedRouteBeatsLegacySamePath) {
+    http_router router;
+    string hit;
+    router.post("/submit", [&hit](http_request&, http_response&) { hit = "legacy"; });
+    router.post("/submit", [&hit](http_request&, http_response&) { hit = "negotiated"; }).consumes("application/json");
+    auto request = negotiation_request(http_method::POST(), "/submit", "", "application/json");
+    request.body = "{}";
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(hit, "negotiated");
+    EXPECT_TRUE(http_header_list_contains(response.header("Vary"), "Content-Type"));
+}
+
+TEST(HttpContentNegotiationSecurity, LegacyFallbackAfterNegotiatedMismatchAdvertisesVaryAccept) {
+    http_router router;
+    string hit;
+    router.get("/vary", [&hit](http_request&, http_response&) { hit = "legacy"; });
+    router.get("/vary", [&hit](http_request&, http_response&) { hit = "json"; }).produces("application/json");
+    auto request = negotiation_request(http_method::GET(), "/vary", "application/xml", "");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(hit, "legacy");
+    EXPECT_TRUE(http_header_list_contains(response.header("Vary"), "Accept"));
+}
+
+TEST(HttpContentNegotiationSecurity, ExplicitHeadLegacyRouteWinsOverNegotiatedGetForHead) {
+    http_router router;
+    string hit;
+    router.head("/head", [&hit](http_request&, http_response&) { hit = "head"; });
+    router.get("/head", [&hit](http_request&, http_response&) { hit = "get"; }).produces("application/json");
+    auto request = negotiation_request(http_method::HEAD(), "/head", "application/json", "");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(hit, "head");
+}
+
+TEST(HttpContentNegotiationSecurity, LegacyParamRouteStillServesWhenNegotiatedRepresentationRejected) {
+    http_router router;
+    string hit;
+    router.get("/:a/:b", [&hit](http_request&, http_response&) { hit = "param"; });
+    router.get("/items/:id", [&hit](http_request&, http_response&) { hit = "static"; }).produces("application/json");
+    auto request = negotiation_request(http_method::GET(), "/items/42", "application/xml", "");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_EQ(hit, "param");
 }

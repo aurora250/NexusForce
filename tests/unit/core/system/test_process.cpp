@@ -7,6 +7,12 @@
 #include <NeForce/core/system/signal.hpp>
 #include <NeForce/network/socket_base.hpp>
 #include <gtest/gtest.h>
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(__has_include)
+#    if __has_include(<valgrind/valgrind.h>)
+#        include <valgrind/valgrind.h>
+#        define NEFORCE_TEST_VALGRIND_HEADER 1
+#    endif
+#endif
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <Windows.h>
 #else
@@ -228,7 +234,7 @@ protected:
 
     static vector<string> get_long_running_args() {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        return {"/c", "timeout", "/t", "10", "/nobreak"};
+        return {"/c", "ping -n 10 127.0.0.1 >nul"};
 #else
         return {"10"};
 #endif
@@ -2191,6 +2197,11 @@ TEST_F(ProcessTest, GetCommandLineReturnsMoreThanReadChunk) {
 }
 
 TEST_F(ProcessTest, RelaunchCurrentReexecutesModifiedCommandLine) {
+#    ifdef NEFORCE_TEST_VALGRIND_HEADER
+    if (RUNNING_ON_VALGRIND != 0) {
+        GTEST_SKIP() << "Valgrind does not preserve modified /proc/self/cmdline";
+    }
+#    endif
     uint64_t begin = 0;
     uint64_t end = 0;
     ASSERT_TRUE(parse_self_arg_bounds(begin, end));

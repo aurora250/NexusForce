@@ -7,7 +7,9 @@
 
 #include "NeForce/core/container/flat_unordered_map.hpp"
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/sync/condition_variable.hpp"
+#include "NeForce/core/thread/thread.hpp"
 #include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/network/http/async_filter.hpp"
@@ -17,6 +19,31 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 class NEFORCE_API http_server;
+class NEFORCE_API load_balancer;
+struct proxy_tls_lifetime;
+struct proxy_thread_client_slot;
+
+
+/**
+ * @struct proxy_cancel_token
+ * @brief 反向代理请求取消令牌
+ *
+ * 可放入 http_request::context，在连接池排队等待和发送前后检查，
+ * 用于把客户端断连/超时等生命周期信号传递给代理。
+ */
+struct proxy_cancel_token {
+    atomic<bool> cancelled{false}; ///< 是否已请求取消
+
+    /**
+     * @brief 请求取消
+     */
+    void cancel() noexcept { cancelled.store(true, memory_order_relaxed); }
+
+    /**
+     * @brief 是否已请求取消
+     */
+    NEFORCE_NODISCARD bool is_cancelled() const noexcept { return cancelled.load(memory_order_relaxed); }
+};
 
 /**
  * @addtogroup HTTP HTTP
@@ -60,6 +87,7 @@ enum class proxy_error {
     timed_out,       ///< 连接、发送或读取超时
     rejected,        ///< 并发或排队上限导致的拒绝
     circuit_open,    ///< 后端熔断器打开导致的拒绝
+    cancelled,       ///< 请求被取消
 };
 
 /**
@@ -248,6 +276,8 @@ public:
     using backend_selector_cb = function<proxy_backend(const http_request&)>;
     /// 同进程后端处理回调，返回前必须填充 response
     using direct_backend_handler = function<void(http_request&, http_response&)>;
+    /// 取消检查回调，返回 true 表示当前请求应放弃
+    using cancel_check = function<bool()>;
 
     milliseconds connect_timeout{5000};       ///< 连接超时
     milliseconds send_timeout{5000};          ///< 发送超时
@@ -327,6 +357,38 @@ public:
      * @warning 转换需要解析响应头部与正文，无法在原始字节透传模式下进行
      */
     void set_response_transform(proxy_response_transform transform);
+
+    /**
+     * @brief 设置过滤器级取消检查回调
+     * @param check 返回 true 时放弃等待/请求，在线程间调用时回调必须自行保证线程安全
+     */
+    void set_cancel_check(cancel_check check);
+
+    /**
+     * @brief 设置负载均衡健康状态来源
+     * @param balancer 负载均衡器，为空表示不使用外部健康状态
+     * @note 选择后端时会跳过 balancer 标记为不健康的后端
+     */
+    void set_load_balancer(shared_ptr<load_balancer> balancer);
+
+    /**
+     * @brief 请求上下文中保存取消令牌的键
+     */
+    NEFORCE_NODISCARD static const string& cancel_token_context_key();
+
+    /**
+     * @brief 把取消令牌绑定到请求上下文
+     * @param request 目标请求
+     * @param token 取消令牌
+     */
+    static void attach_cancel_token(http_request& request, shared_ptr<proxy_cancel_token> token);
+
+    /**
+     * @brief 从请求上下文取出取消令牌
+     * @param request 请求
+     * @return 未绑定返回空
+     */
+    NEFORCE_NODISCARD static shared_ptr<proxy_cancel_token> request_cancel_token(const http_request& request);
 
     /**
      * @brief 把本过滤器的 CONNECT 策略应用到 HTTP 服务器
@@ -415,12 +477,25 @@ private:
     mutable mutex async_mutex_;                         ///< 保护异步状态初始化
     shared_ptr<reverse_proxy_async_state> async_state_; ///< 异步后端连接池
     atomic<bool> stopping_{false};                      ///< 过滤器正在关闭
+    shared_ptr<load_balancer> health_source_;           ///< 外部健康状态来源
+    cancel_check cancel_check_;                         ///< 过滤器级取消检查
+
+    mutable mutex tls_mutex_;                                      ///< 保护线程本地连接槽注册表
+    mutable vector<weak_ptr<proxy_thread_client_slot>> tls_slots_; ///< 活跃的线程本地连接槽
+    shared_ptr<proxy_tls_lifetime> tls_lifetime_;                  ///< 过滤器生命周期标记
+
+    mutable mutex reaper_mutex_;   ///< 保护空闲连接回收线程状态
+    condition_variable reaper_cv_; ///< 回收线程等待条件
+    thread reaper_thread_;         ///< 空闲连接回收线程
+    bool reaper_started_{false};   ///< 回收线程是否已启动
+    bool reaper_stop_{false};      ///< 回收线程是否停止
 
     proxy_backend select_backend(const http_request& request);
     NEFORCE_NODISCARD shared_ptr<reverse_proxy_async_state> ensure_async_state();
     NEFORCE_NODISCARD proxy_forward_options forward_options(const http_request& request) const;
     bool should_proxy(const string& path) const;
-    sync_backend_result forward_sync(const proxy_backend& backend, const http_request& request);
+    sync_backend_result forward_sync(const proxy_backend& backend, const http_request& request,
+                                     const cancel_check& cancelled);
     void copy_response(http_client_response&& from, http_response& to, const proxy_forward_options& options);
     void apply_response_skip_headers(http_response& response) const;
     NEFORCE_NODISCARD bool reject_invalid_request(const http_request& request, http_response& response) const;
@@ -428,9 +503,13 @@ private:
 
     NEFORCE_NODISCARD const string& backend_key(const proxy_backend& backend) const;
     NEFORCE_NODISCARD http_client::config backend_client_config() const;
-    NEFORCE_NODISCARD unique_ptr<http_client> acquire_backend_client(const proxy_backend& backend);
+    NEFORCE_NODISCARD unique_ptr<http_client>
+    acquire_backend_client(const proxy_backend& backend, const cancel_check& cancelled, bool& was_cancelled);
     void release_backend_client(const proxy_backend& backend, unique_ptr<http_client> client);
     void purge_expired_idle() const;
+    void ensure_reaper_started();
+    void stop_reaper();
+    void reaper_loop();
     NEFORCE_NODISCARD size_t idle_pool_size() const;
     NEFORCE_NODISCARD bool breaker_allows(const string& key) const;
     void breaker_record(const string& key, bool success) const;

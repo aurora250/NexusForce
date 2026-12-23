@@ -371,8 +371,6 @@ namespace {
                                        result.stream_error == http2_error::refused_stream));
     }
 
-    // Only the delta-seconds form of Retry-After is honored;
-    // the HTTP-date form is rare for the rate-limited APIs this targets and would need a full date parser.
     milliseconds parse_retry_after(const http_client_response& response) {
         const string_view value = response.header("Retry-After").trim();
         if (value.empty()) {
@@ -381,6 +379,18 @@ namespace {
         try {
             const seconds secs = uinteger32::parse(value).value();
             return time_cast<milliseconds>(secs);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // Fall back to the HTTP-date form (RFC 9110 §10.2.3).
+        }
+        try {
+            const datetime target = datetime::parse_RFC1123(value);
+            // HTTP-date is always GMT; datetime::now() carries the local offset, so compare in UTC.
+            const auto remaining = static_cast<int64_t>(target - datetime::now().to_UTC());
+            if (remaining <= 0) {
+                return milliseconds(0);
+            }
+            return milliseconds(remaining * 1000);
         } catch (...) {
             return milliseconds(0);
         }
@@ -715,8 +725,10 @@ bool http_client::send_request(const string_view request_str, time_point& send_s
 }
 
 optional<http_client_response> http_client::read_response(time_point& receive_start, const string& request_host,
-                                                          const string& request_path, const bool expect_body) {
+                                                          const string& request_path, const bool expect_body,
+                                                          http_client_error& error) {
     receive_start = steady_clock::now();
+    error = http_client_error::none;
 
     string response_data;
     vector<char> buffer(config_.buffer_size.bytes());
@@ -744,10 +756,12 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
             while (header_end_pos == string::npos) {
                 const ssize_t n = read_more();
                 if (n <= 0) {
+                    error = n < 0 ? http_client_error::timeout : http_client_error::receive;
                     return none;
                 }
                 response_data.append(buffer.data(), n);
                 if (response_data.size() > config_.max_response_size.bytes()) {
+                    error = http_client_error::protocol;
                     return none;
                 }
                 header_end_pos = response_data.find(http_split2);
@@ -757,12 +771,14 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
             size_t body_offset = 0;
             if (!parse_response_head(response_data.view(0, header_end_pos + 4), meta, request_host, request_path,
                                      body_offset)) {
+                error = http_client_error::protocol;
                 return none;
             }
             const auto status_code = static_cast<uint16_t>(meta.status);
             if (status_code >= 100 && status_code < 200 && status_code != 101) {
                 response_data.erase(0, header_end_pos + 4);
                 if (response_data.size() > config_.max_response_size.bytes()) {
+                    error = http_client_error::protocol;
                     return none;
                 }
                 continue;
@@ -773,6 +789,7 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
 
         if (response_no_body(meta, !expect_body)) {
             if (response_data.size() != body_start) {
+                error = http_client_error::protocol;
                 return none;
             }
             return meta;
@@ -782,12 +799,14 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
 
         if (meta.has_content_length) {
             if (meta.content_length > max_size - body_start) {
+                error = http_client_error::protocol;
                 return none;
             }
             response_data.reserve(body_start + static_cast<size_t>(meta.content_length));
             while (body_received < meta.content_length) {
                 const ssize_t n = read_more();
                 if (n <= 0) {
+                    error = n < 0 ? http_client_error::timeout : http_client_error::receive;
                     return none;
                 }
                 response_data.append(buffer.data(), n);
@@ -797,6 +816,7 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
                 }
             }
             if (body_received != meta.content_length) {
+                error = http_client_error::receive;
                 return none;
             }
             meta.body.assign(response_data.data() + body_start, static_cast<size_t>(meta.content_length));
@@ -810,16 +830,19 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
             }
             while (!decoder.is_done()) {
                 if (!decoder.decode(meta.body, &meta.trailers)) {
+                    error = http_client_error::protocol;
                     return none;
                 }
                 if (decoder.is_done()) {
                     break;
                 }
                 if (response_data.size() >= config_.max_response_size.bytes()) {
+                    error = http_client_error::protocol;
                     return none;
                 }
                 const ssize_t n = read_more();
                 if (n <= 0) {
+                    error = n < 0 ? http_client_error::timeout : http_client_error::receive;
                     return none;
                 }
                 response_data.append(buffer.data(), n);
@@ -834,6 +857,7 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
             response_data.append(buffer.data(), static_cast<size_t>(n));
         }
         if (n < 0) {
+            error = http_client_error::timeout;
             return none;
         }
         client_.disconnect();
@@ -841,6 +865,10 @@ optional<http_client_response> http_client::read_response(time_point& receive_st
         return meta;
 
     } catch (const exception& e) {
+        string message = e.what();
+        message.lowercase();
+        error = message.contains("timeout") || message.contains("timed out") ? http_client_error::timeout
+                                                                             : http_client_error::receive;
         if (error_callback_) {
             error_callback_(e);
         }
@@ -1072,16 +1100,42 @@ bool http_client::allow_cross_origin_redirect() const noexcept {
     return true;
 }
 
-http_client_response http_client::do_request(http_client_request request, const int redirect_count) {
+http_client::request_budget http_client::make_request_budget() const noexcept {
+    request_budget budget;
     const uint16_t attempts = config_.retry.max_attempts == 0 ? 1 : config_.retry.max_attempts;
+    budget.retries_left = static_cast<uint16_t>(attempts > 1 ? attempts - 1 : 0);
+    if (config_.retry.total_timeout > milliseconds(0)) {
+        budget.has_deadline = true;
+        budget.deadline = steady_clock::now() + config_.retry.total_timeout;
+    }
+    return budget;
+}
 
-    for (uint16_t attempt = 1;; ++attempt) {
+http_client_response http_client::do_request(http_client_request request, const int redirect_count) {
+    request_budget budget = make_request_budget();
+    return do_request(move(request), redirect_count, budget);
+}
+
+http_client_response http_client::do_request(http_client_request request, const int redirect_count,
+                                             request_budget& budget) {
+    for (;;) {
+        if (budget.has_deadline && steady_clock::now() >= budget.deadline) {
+            http_client_response response;
+            response.status = http_status::internal_server_error;
+            response.status_message = "Request deadline exceeded";
+            response.error = http_client_error::timeout;
+            response.error_message = response.status_message;
+            response.redirect_count = redirect_count;
+            return response;
+        }
         auto failure = attempt_failure::none;
-        http_client_response response = do_request_once(request, redirect_count, failure);
-        if (attempt >= attempts || response.redirect_count != redirect_count ||
+        http_client_response response = do_request_once(request, redirect_count, failure, budget);
+        if (response.redirect_count != redirect_count || budget.retries_left == 0 ||
             !should_retry(request, response, failure)) {
             return response;
         }
+        --budget.retries_left;
+        ++budget.retry_index;
 
         // A retry must never reuse a connection whose previous response was already consumed/closed;
         // otherwise the next request can silently attach to a half-closed socket.
@@ -1089,7 +1143,15 @@ http_client_response http_client::do_request(http_client_request request, const 
             client_.disconnect();
         }
 
-        this_thread::sleep_for(retry_backoff(attempt, response));
+        milliseconds delay = retry_backoff(budget.retry_index, response);
+        if (budget.has_deadline) {
+            const auto now = steady_clock::now();
+            if (now >= budget.deadline) {
+                return response;
+            }
+            delay = min(delay, time_cast<milliseconds>(budget.deadline - now));
+        }
+        this_thread::sleep_for(delay);
     }
 }
 
@@ -1207,6 +1269,13 @@ optional<http_client_response> http_client::try_http3_request(const http_client_
             failure = h3_response.request_unprocessed ? attempt_failure::unprocessed : attempt_failure::uncertain;
             response.status = http_status::internal_server_error;
             response.status_message = move(h3_response.stream_error);
+            response.error = h3_response.request_unprocessed ? http_client_error::connect
+                             : h3_response.stream_completion == http_stream_completion::timed_out
+                                     ? http_client_error::timeout
+                                     : (h3_response.stream_completion == http_stream_completion::cancelled
+                                                ? http_client_error::cancelled
+                                                : http_client_error::receive);
+            response.error_message = response.status_message;
             return response;
         }
         response.status = http_status_from_code(h3_response.status);
@@ -1224,6 +1293,8 @@ optional<http_client_response> http_client::try_http3_request(const http_client_
         failed_response.http_version_minor = 0;
         failed_response.status = http_status::internal_server_error;
         failed_response.status_message = e.what();
+        failed_response.error = http_client_error::connect;
+        failed_response.error_message = failed_response.status_message;
         return failed_response;
     }
 }
@@ -1280,13 +1351,22 @@ optional<http_client_response> http_client::try_http2_request(const http_client_
         h2_client_.reset();
         response.status = http_status::internal_server_error;
         response.status_message = e.what();
+        response.error = http_client_error::receive;
+        response.error_message = response.status_message;
         return response;
     }
     if (!result.ok) {
         failure = http2_request_unprocessed(result) ? attempt_failure::unprocessed : attempt_failure::uncertain;
+        response.error = result.failure == http2_failure_kind::timeout
+                                 ? http_client_error::timeout
+                                 : (result.failure == http2_failure_kind::protocol_error
+                                            ? http_client_error::protocol
+                                            : (failure == attempt_failure::unprocessed ? http_client_error::connect
+                                                                                       : http_client_error::receive));
     }
     response.status = result.ok ? http_status_from_code(result.status) : http_status::internal_server_error;
     response.status_message = result.ok ? move(result.status_message) : move(result.error_message);
+    response.error_message = response.error == http_client_error::none ? string() : response.status_message;
     response.headers = move(result.headers);
     response.trailers = move(result.trailers);
     response.body = move(result.body);
@@ -1312,7 +1392,7 @@ void http_client::record_client_metrics(const string_view method, const http_cli
 }
 
 http_client_response http_client::do_request_once(http_client_request request, const int redirect_count,
-                                                  attempt_failure& failure) {
+                                                  attempt_failure& failure, request_budget& budget) {
     http_client_response response;
     response.redirect_count = redirect_count;
     const auto start_time = steady_clock::now();
@@ -1355,7 +1435,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
             if (auto follow_up =
                         build_redirect_request(request, response, move(req_url), allow_cross_origin_redirect())) {
                 finish(false);
-                return do_request(move(*follow_up), redirect_count + 1);
+                return do_request(move(*follow_up), redirect_count + 1, budget);
             }
         }
         finish(false);
@@ -1383,6 +1463,13 @@ http_client_response http_client::do_request_once(http_client_request request, c
             response = move(*result);
             response.connect_time = time_cast<milliseconds>(steady_clock::now() - connect_start);
             if (failure != attempt_failure::none) {
+                if (response.error == http_client_error::none) {
+                    response.error = failure == attempt_failure::unprocessed ? http_client_error::connect
+                                                                             : http_client_error::receive;
+                }
+                if (response.error_message.empty()) {
+                    response.error_message = response.status_message;
+                }
                 response.effective_url = req_url.to_string();
                 response.redirect_count = redirect_count;
                 finish(true);
@@ -1395,6 +1482,8 @@ http_client_response http_client::do_request_once(http_client_request request, c
             (h3 && (!config_.http3_certificate_pem.empty() || !config_.http3_private_key_pem.empty()))) {
             response.status = http_status::internal_server_error;
             response.status_message = h2 ? "HTTP/2 connection failed" : "HTTP/3 connection failed";
+            response.error = http_client_error::connect;
+            response.error_message = response.status_message;
             response.effective_url = req_url.to_string();
             failure = attempt_failure::unprocessed;
             finish(true);
@@ -1408,6 +1497,8 @@ http_client_response http_client::do_request_once(http_client_request request, c
     if (!prepare_connection(request)) {
         response.status = http_status::internal_server_error;
         response.status_message = "Connection failed";
+        response.error = http_client_error::connect;
+        response.error_message = response.status_message;
         response.effective_url = req_url.to_string();
         failure = attempt_failure::unprocessed;
         finish(true);
@@ -1418,21 +1509,27 @@ http_client_response http_client::do_request_once(http_client_request request, c
                                      static_cast<double>(response.connect_time.count()));
 
     optional<http_client_response> resp_opt;
+    http_client_error read_error = http_client_error::none;
     const auto exchange = [&]() -> bool {
         const string request_str = build_request_str(request, req_url);
         steady_clock::time_point send_start;
         if (!send_request(request_str.view(), send_start)) {
             client_.disconnect();
             response.status_message = "Send failed";
+            response.error = http_client_error::send;
+            response.error_message = response.status_message;
             return false;
         }
         response.send_time = time_cast<milliseconds>(steady_clock::now() - send_start);
 
         steady_clock::time_point receive_start;
-        resp_opt = read_response(receive_start, request.host, request.path, !request.method.is_head());
+        read_error = http_client_error::none;
+        resp_opt = read_response(receive_start, request.host, request.path, !request.method.is_head(), read_error);
         if (!resp_opt) {
             client_.disconnect();
             response.status_message = "Receive/Parse failed";
+            response.error = read_error == http_client_error::none ? http_client_error::receive : read_error;
+            response.error_message = response.status_message;
             return false;
         }
         response.receive_time = time_cast<milliseconds>(steady_clock::now() - receive_start);
@@ -1452,6 +1549,12 @@ http_client_response http_client::do_request_once(http_client_request request, c
         response.status = http_status::internal_server_error;
         if (response.status_message.empty()) {
             response.status_message = "Send failed";
+        }
+        if (response.error == http_client_error::none) {
+            response.error = http_client_error::send;
+        }
+        if (response.error_message.empty()) {
+            response.error_message = response.status_message;
         }
         response.effective_url = req_url.to_string();
         failure = attempt_failure::uncertain;
@@ -1732,6 +1835,8 @@ http_client_response http_client::stream_once(const http_client_request& request
         if (!config_.fallback_to_http1) {
             response.status = http_status::internal_server_error;
             response.status_message = "HTTP/2 connection failed";
+            response.error = http_client_error::connect;
+            response.error_message = response.status_message;
             response.effective_url = req_url.to_string();
             failure = attempt_failure::unprocessed;
             return response;
@@ -1748,6 +1853,8 @@ http_client_response http_client::stream_once(const http_client_request& request
             response.stream_completion = http_stream_completion::failed;
             response.status = http_status::internal_server_error;
             response.status_message = "HTTP/3 connection failed";
+            response.error = http_client_error::connect;
+            response.error_message = response.status_message;
             response.effective_url = req_url.to_string();
             failure = attempt_failure::unprocessed;
             return response;
@@ -1873,9 +1980,19 @@ http_client_response http_client::stream_once(const http_client_request& request
                     timed_out = idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit;
                     return -2;
                 }
+                if (n == 0 && idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit) {
+                    // TLS reads may only observe a peer close/error after the idle deadline has passed;
+                    // classify by elapsed idle time so an idle timeout is not reported as a plain failure.
+                    timed_out = true;
+                }
                 return n;
             } catch (const exception&) {
-                return aborted_by_caller() ? -1 : -2;
+                if (aborted_by_caller()) {
+                    return -1;
+                }
+                // TLS io deadlines surface as exceptions; mark the idle timeout explicitly.
+                timed_out = idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit;
+                return -2;
             }
         }
     };
@@ -2159,9 +2276,17 @@ http_client_response http_client::stream_once(const http_client_request& request
 http_client_response http_client::do_request_stream(const http_client_request& request,
                                                     const http_stream_observer& observer, http_stream_handle* handle,
                                                     const int redirect_count) {
-    const uint16_t attempts = config_.retry.max_attempts == 0 ? 1 : config_.retry.max_attempts;
-
-    for (uint16_t attempt = 1;; ++attempt) {
+    for (;;) {
+        if (stream_budget_.has_deadline && steady_clock::now() >= stream_budget_.deadline) {
+            http_client_response response;
+            response.status = http_status::internal_server_error;
+            response.status_message = "Request deadline exceeded";
+            response.error = http_client_error::timeout;
+            response.error_message = response.status_message;
+            response.stream_completion = http_stream_completion::timed_out;
+            response.redirect_count = redirect_count;
+            return response;
+        }
         // Once an observer has seen the response, a retry would deliver duplicate callbacks.
         bool emitted = false;
         http_stream_observer counting = observer;
@@ -2193,16 +2318,36 @@ http_client_response http_client::do_request_stream(const http_client_request& r
                 return do_request_stream(*follow_up, observer, handle, redirect_count + 1);
             }
         }
-        if (attempt >= attempts || response.redirect_count != redirect_count || emitted || cancelled ||
+        if (stream_budget_.retries_left == 0 || response.redirect_count != redirect_count || emitted || cancelled ||
             response.stream_completion == http_stream_completion::cancelled ||
             !should_retry(request, response, failure)) {
+            if (response.error == http_client_error::none) {
+                response.error = response.stream_completion == http_stream_completion::timed_out
+                                         ? http_client_error::timeout
+                                         : (cancelled ? http_client_error::cancelled
+                                                      : (response.stream_completion == http_stream_completion::failed
+                                                                 ? http_client_error::receive
+                                                                 : http_client_error::none));
+                response.error_message =
+                        response.error_message.empty() ? response.status_message : response.error_message;
+            }
             return response;
         }
+        --stream_budget_.retries_left;
+        ++stream_budget_.retry_index;
 
         if (client_.is_connected()) {
             client_.disconnect();
         }
-        this_thread::sleep_for(retry_backoff(attempt, response));
+        milliseconds delay = retry_backoff(stream_budget_.retry_index, response);
+        if (stream_budget_.has_deadline) {
+            const auto now = steady_clock::now();
+            if (now >= stream_budget_.deadline) {
+                return response;
+            }
+            delay = min(delay, time_cast<milliseconds>(stream_budget_.deadline - now));
+        }
+        this_thread::sleep_for(delay);
     }
 }
 
@@ -2221,6 +2366,7 @@ http_client_response http_client::request_stream(const http_client_request& req,
     if (handle != nullptr) {
         handle->reset();
     }
+    stream_budget_ = make_request_budget();
     return do_request_stream(req, observer, handle, 0);
 }
 
@@ -2808,6 +2954,8 @@ http_client_response http_client::request_fast(const http_client_request& req) {
     if (!prepare_connection(req)) {
         response.status = http_status::internal_server_error;
         response.status_message = "Connection failed";
+        response.error = http_client_error::connect;
+        response.error_message = response.status_message;
         return response;
     }
 
@@ -2817,16 +2965,21 @@ http_client_response http_client::request_fast(const http_client_request& req) {
     if (!send_request(request_str.view(), send_start)) {
         response.status = http_status::internal_server_error;
         response.status_message = "Send failed";
+        response.error = http_client_error::send;
+        response.error_message = response.status_message;
         client_.disconnect();
         return response;
     }
 
     time_point receive_start;
-    auto received = read_response(receive_start, req.host, req.path, !req.method.is_head());
+    http_client_error read_error = http_client_error::none;
+    auto received = read_response(receive_start, req.host, req.path, !req.method.is_head(), read_error);
     if (!received) {
         client_.disconnect();
         response.status = http_status::internal_server_error;
         response.status_message = "Receive/Parse failed";
+        response.error = read_error;
+        response.error_message = response.status_message;
         return response;
     }
 

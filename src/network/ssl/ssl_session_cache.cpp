@@ -3,6 +3,8 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    constexpr size_t max_session_cache_endpoints = 1024;
+
     string session_key(const string& host, const ports port) { return format("{}:{}", host, port.value()); }
 
     NEFORCE_NODISCARD bool session_expired(const shared_ptr<tls_session>& session) noexcept {
@@ -51,7 +53,13 @@ void ssl_session_cache::store(const string& host, const ports port, shared_ptr<t
         return;
     }
     lock<mutex> lk(mutex_);
-    auto& slot = sessions_[session_key(host, port)];
+    const string key = session_key(host, port);
+    if (sessions_.find(key) == sessions_.end() && sessions_.size() >= max_session_cache_endpoints) {
+        // Bound the endpoint table: drop the oldest-inserted endpoint together with its tickets.
+        evicted_.fetch_add(sessions_.begin()->second.size(), memory_order_relaxed);
+        sessions_.erase(sessions_.begin());
+    }
+    auto& slot = sessions_[key];
     purge_expired_locked(slot);
     while (slot.size() >= max_sessions_per_endpoint) {
         slot.erase(slot.begin());

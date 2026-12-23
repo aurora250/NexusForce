@@ -1,4 +1,5 @@
 #include <NeForce/network/http/filter/oidc_filter.hpp>
+#include <NeForce/network/http/http_server.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/encoding/base64.hpp>
 #include <NeForce/core/hash/hmac.hpp>
@@ -1634,4 +1635,36 @@ TEST(OidcSecurity, CallbackRejectsSchemeRelativeRedirectTarget) {
     http_response response;
     ASSERT_TRUE(filter.handle_callback(request, response));
     EXPECT_EQ(response.redirect_url, "/");
+}
+
+TEST(OidcSecurity, StableCookieKeyAndBindSessionRotatorHelper) {
+    oidc_config ephemeral = base_config();
+    ephemeral.cookie_secret.clear();
+    ephemeral.client_secret.clear();
+    oidc_filter ephemeral_filter(ephemeral);
+    EXPECT_FALSE(ephemeral_filter.has_stable_cookie_key());
+    http_request login_request;
+    login_request.method = http_method::GET();
+    login_request.path = "/protected";
+    http_response login_response;
+    EXPECT_TRUE(ephemeral_filter.begin_login(login_request, login_response));
+
+    oidc_config strict = ephemeral;
+    strict.require_stable_cookie_secret = true;
+    oidc_filter strict_filter(strict);
+    EXPECT_FALSE(strict_filter.has_stable_cookie_key());
+    http_request strict_request;
+    strict_request.method = http_method::GET();
+    strict_request.path = "/protected";
+    http_response strict_response;
+    EXPECT_FALSE(strict_filter.begin_login(strict_request, strict_response));
+    EXPECT_EQ(static_cast<uint16_t>(strict_response.status), 500u);
+
+    oidc_config stable = base_config();
+    stable.cookie_secret = "explicit-cookie-secret";
+    oidc_filter stable_filter(stable);
+    EXPECT_TRUE(stable_filter.has_stable_cookie_key());
+    reactor ioc;
+    http_server server(ports(0u), ioc, 1);
+    stable_filter.bind_session_rotator(server);
 }

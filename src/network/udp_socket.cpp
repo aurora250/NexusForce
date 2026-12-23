@@ -30,7 +30,7 @@ ssize_t udp_socket::send_to(memory_view<const char> data, const ip_address& endp
     if (result < 0) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         const int err = ::WSAGetLastError();
-        if (err == WSAEWOULDBLOCK) {
+        if (socket_exception::is_would_block(err)) {
             return 0;
         }
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to send UDP datagram to specified endpoint",
@@ -54,7 +54,7 @@ ssize_t udp_socket::send(memory_view<const char> data, const int flags) {
     if (result < 0) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         const int err = ::WSAGetLastError();
-        if (err == WSAEWOULDBLOCK) {
+        if (socket_exception::is_would_block(err)) {
             return 0;
         }
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to send UDP datagram to connected endpoint",
@@ -87,7 +87,7 @@ pair<ssize_t, ip_address> udp_socket::receive_from(memory_view<char> buffer, con
     if (result < 0) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         const int err = ::WSAGetLastError();
-        if (err == WSAEWOULDBLOCK) {
+        if (socket_exception::is_would_block(err)) {
             return {0, ip_address{}};
         }
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to receive UDP datagram", error_code(err, system_category())));
@@ -124,7 +124,7 @@ ssize_t udp_socket::receive(memory_view<char> buffer, const int flags) {
     if (result < 0) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         const int err = ::WSAGetLastError();
-        if (err == WSAEWOULDBLOCK) {
+        if (socket_exception::is_would_block(err)) {
             return 0;
         }
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to receive UDP datagram from connected endpoint",

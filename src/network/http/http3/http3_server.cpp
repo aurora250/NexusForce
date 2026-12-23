@@ -300,6 +300,8 @@ void http3_server::handle_request(const uint64_t stream_id, const http3_request_
                 if (result != http3_send_result::would_block) {
                     return false;
                 }
+                // TODO: P2 replace this 2ms polling retry with condition-variable/event-driven send credit so slow
+                // peers and many concurrent responses do not burn CPU or delay trailers.
                 this_thread::sleep_for_ms(2);
             }
             offset += length;

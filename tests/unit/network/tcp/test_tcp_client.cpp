@@ -563,7 +563,7 @@ TEST(TcpServerTest, ExceptionHandlerAndStartFailure) {
     {
         tcp_socket occupied;
         occupied.open(ip_family::inet4);
-        occupied.bind(ip_address::loopback(ports(0u), ip_family::inet4));
+        occupied.bind(ip_address::any(ports(0u), ip_family::inet4));
         occupied.listen(1);
         const auto port = occupied.local_endpoint()->port();
         reactor io;

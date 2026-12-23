@@ -162,6 +162,7 @@ public:
         bool honor_retry_after = true;        ///< 是否优先采用响应的 `Retry-After` 头作为退避时长
         bool retry_on_transport_error = true; ///< 传输层失败时是否重试
         bool retry_on_status_code = true;     ///< 可重试状态码是否重试
+        milliseconds total_timeout{0};        ///< 整条逻辑请求的总时长上限，0 表示不限
     };
 
     /**
@@ -206,6 +207,13 @@ private:
         bool keep_alive{false}; ///< 后端连接是否仍可复用
     };
 
+    struct request_budget {
+        uint16_t retries_left{0};
+        uint16_t retry_index{0};
+        bool has_deadline{false};
+        time_point deadline;
+    };
+
     enum class attempt_failure : uint8_t {
         none,
         unprocessed,
@@ -236,6 +244,8 @@ private:
     unique_ptr<http2_client> h2_client_;         ///< 复用的 HTTP/2 客户端
     optional<ssl_context> custom_ssl_context_;   ///< 源站 TLS 配置，不用于连接明文代理
 
+    request_budget stream_budget_;
+
 private:
     string build_request_str(const http_client_request& req, const url& req_url) const;
     NEFORCE_NODISCARD string build_fast_request(const http_client_request& req) const;
@@ -246,7 +256,8 @@ private:
     bool send_request(string_view request_str, time_point& send_start);
 
     optional<http_client_response> read_response(time_point& receive_start, const string& request_host,
-                                                 const string& request_path, bool expect_body);
+                                                 const string& request_path, bool expect_body,
+                                                 http_client_error& error);
 
     void update_cookies(const vector<http_cookie>& resp_cookies, const url& request_url);
     string build_cookie_header(const url& request_url) const;
@@ -258,8 +269,12 @@ private:
 
     bool should_retry(const http_client_request& request, const http_client_response& response,
                       attempt_failure failure) const noexcept;
-    http_client_response do_request_once(http_client_request request, int redirect_count, attempt_failure& failure);
+
+    NEFORCE_NODISCARD request_budget make_request_budget() const noexcept;
+    http_client_response do_request_once(http_client_request request, int redirect_count, attempt_failure& failure,
+                                         request_budget& budget);
     http_client_response do_request(http_client_request request, int redirect_count = 0);
+    http_client_response do_request(http_client_request request, int redirect_count, request_budget& budget);
     NEFORCE_NODISCARD optional<http_client_response>
     try_http3_request(const http_client_request& request, const url& request_url, attempt_failure& failure);
     void close_http3_connection() noexcept;

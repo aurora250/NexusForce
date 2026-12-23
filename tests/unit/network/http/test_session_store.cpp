@@ -453,7 +453,7 @@ TEST(RedisSessionStoreTest, CountAndCleanupUseScan) {
 TEST(RedisSessionStoreTest, LegacyConnectionConstructorDegradesGracefully) {
     redis_connect connection;
     redis_session_store store(connection);
-    EXPECT_FALSE(store.load("missing").has_value());
+    EXPECT_THROW(store.load("missing"), session_store_exception);
     EXPECT_FALSE(store.exists("missing"));
     EXPECT_EQ(store.count(), 0u);
     store.remove("missing");
@@ -969,13 +969,14 @@ TEST(RedisSessionStoreExtra, EmptySeedsAndNullFactoryDegrade) {
         http_session session;
         session.id = "empty";
         session.set("k", "v");
-        store.save(session);
-        EXPECT_FALSE(store.load("empty").has_value());
+        EXPECT_THROW(store.save(session), session_store_exception);
+        EXPECT_THROW(store.load("empty"), session_store_exception);
         store.remove("empty");
         EXPECT_FALSE(store.exists("empty"));
         EXPECT_EQ(store.count(), 0u);
         store.cleanup();
-        EXPECT_EQ(log.size(), 0u);
+        ASSERT_EQ(log.size(), 1u);
+        EXPECT_EQ(log.snapshot()[0].type, session_event_type::save_failed);
     }
     {
         redis_session_store store({endpoint("127.0.0.1", ports{7000})}, {},
@@ -985,13 +986,14 @@ TEST(RedisSessionStoreExtra, EmptySeedsAndNullFactoryDegrade) {
         http_session session;
         session.id = "null-factory";
         session.set("k", "v");
-        store.save(session);
-        EXPECT_FALSE(store.load("null-factory").has_value());
+        EXPECT_THROW(store.save(session), session_store_exception);
+        EXPECT_THROW(store.load("null-factory"), session_store_exception);
         store.remove("null-factory");
         EXPECT_FALSE(store.exists("null-factory"));
         EXPECT_EQ(store.count(), 0u);
         store.cleanup();
-        EXPECT_EQ(log.size(), 0u);
+        ASSERT_EQ(log.size(), 1u);
+        EXPECT_EQ(log.snapshot()[0].type, session_event_type::save_failed);
     }
 }
 
@@ -1004,15 +1006,16 @@ TEST(RedisSessionStoreExtra, ConnectFailureSkipsExecuteAndEvents) {
     http_session session;
     session.id = "down";
     session.set("k", "v");
-    store.save(session);
-    EXPECT_FALSE(store.load("down").has_value());
+    EXPECT_THROW(store.save(session), session_store_exception);
+    EXPECT_THROW(store.load("down"), session_store_exception);
     store.remove("down");
     EXPECT_FALSE(store.exists("down"));
     EXPECT_EQ(store.count(), 0u);
     store.cleanup();
     EXPECT_GT(transport->connect_attempts, 0);
     EXPECT_EQ(transport->execute_calls, 0);
-    EXPECT_EQ(log.size(), 0u);
+    ASSERT_EQ(log.size(), 1u);
+    EXPECT_EQ(log.snapshot()[0].type, session_event_type::save_failed);
 }
 
 TEST(RedisSessionStoreExtra, ClusterRefreshRetriesTransportFailureAndFallbackSeed) {
@@ -1053,7 +1056,7 @@ TEST(RedisSessionStoreExtra, ClusterErrorsRedirectLimitsAndMissingTargets) {
             return redis_reply::make_error("ERR broken");
         };
         redis_session_store store({seed}, {}, make_factory(registry));
-        EXPECT_FALSE(store.load("broken").has_value());
+        EXPECT_THROW(store.load("broken"), session_store_exception);
         EXPECT_EQ(store.count(), 0u);
     }
     {
@@ -1076,7 +1079,7 @@ TEST(RedisSessionStoreExtra, ClusterErrorsRedirectLimitsAndMissingTargets) {
             return {};
         };
         redis_session_store store({seed}, {}, move(factory));
-        EXPECT_FALSE(store.load("missing-target").has_value());
+        EXPECT_THROW(store.load("missing-target"), session_store_exception);
         EXPECT_GT(target_factory_calls, 0);
     }
     {
@@ -1093,7 +1096,7 @@ TEST(RedisSessionStoreExtra, ClusterErrorsRedirectLimitsAndMissingTargets) {
         redis_session_options options;
         options.max_redirects = 0;
         redis_session_store store({seed}, options, make_factory(registry));
-        EXPECT_FALSE(store.load("limit").has_value());
+        EXPECT_THROW(store.load("limit"), session_store_exception);
     }
 }
 
@@ -1181,7 +1184,7 @@ TEST(RedisSessionStoreExtra, AskChainsAndRetryOutcomes) {
             return redis_reply::make_transport_failure("down");
         };
         redis_session_store store({seed}, {}, make_factory(registry));
-        EXPECT_FALSE(store.load("ask-fail").has_value());
+        EXPECT_THROW(store.load("ask-fail"), session_store_exception);
     }
     {
         auto registry = make_shared<fake_registry>();
@@ -1201,7 +1204,7 @@ TEST(RedisSessionStoreExtra, AskChainsAndRetryOutcomes) {
             return redis_reply::make_error("ERR not a redirect");
         };
         redis_session_store store({seed}, {}, make_factory(registry));
-        EXPECT_FALSE(store.load("ask-bad").has_value());
+        EXPECT_THROW(store.load("ask-bad"), session_store_exception);
     }
 }
 
@@ -1223,7 +1226,7 @@ TEST(RedisSessionStoreExtra, SentinelMalformedMasterRepliesAndFailoverErrors) {
         options.sentinel_master = "mymaster";
         options.max_redirects = 0;
         redis_session_store store({sentinel}, options, make_factory(registry));
-        EXPECT_FALSE(store.load("sentinel-bad").has_value());
+        EXPECT_THROW(store.load("sentinel-bad"), session_store_exception);
         EXPECT_EQ(store.count(), 0u);
     }
     const char* failover_errors[] = {"READONLY You cannot write", "MASTERDOWN Link down", "LOADING Redis is loading"};
@@ -1248,7 +1251,7 @@ TEST(RedisSessionStoreExtra, SentinelMalformedMasterRepliesAndFailoverErrors) {
         options.sentinel_master = "mymaster";
         options.max_redirects = 1;
         redis_session_store store({sentinel}, options, make_factory(registry));
-        EXPECT_FALSE(store.load("failover").has_value());
+        EXPECT_THROW(store.load("failover"), session_store_exception);
         size_t sentinel_queries = 0;
         for (const auto& command: sentinel_transport->commands) {
             if (!command.empty() && command[0] == "SENTINEL") {
@@ -1274,7 +1277,7 @@ TEST(RedisSessionStoreExtra, SentinelMalformedMasterRepliesAndFailoverErrors) {
         options.sentinel_master = "mymaster";
         options.max_redirects = 0;
         redis_session_store store({sentinel}, options, make_factory(registry));
-        EXPECT_FALSE(store.load("transport-fail").has_value());
+        EXPECT_THROW(store.load("transport-fail"), session_store_exception);
     }
 }
 
@@ -1393,21 +1396,31 @@ TEST(RedisSessionStoreExtra, SaveRemoveSuppressionAndDefaultTtls) {
     http_session session;
     session.id = "ttl";
     session.max_age = seconds{0};
-    store.save(session);
+    EXPECT_THROW(store.save(session), session_store_exception);
     store.remove("ttl");
-    EXPECT_TRUE(log.snapshot().empty());
+    auto failed = log.snapshot();
+    ASSERT_EQ(failed.size(), 1u);
+    EXPECT_EQ(failed[0].type, session_event_type::save_failed);
+    EXPECT_EQ(failed[0].session_id, "ttl");
     ASSERT_GE(last_setex.size(), 3u);
     EXPECT_EQ(last_setex[2], "1800");
 
+    log.clear();
     mode = 1;
-    store.save(session);
+    EXPECT_THROW(store.save(session), session_store_exception);
     store.remove("ttl");
-    EXPECT_TRUE(log.snapshot().empty());
+    failed = log.snapshot();
+    ASSERT_EQ(failed.size(), 1u);
+    EXPECT_EQ(failed[0].type, session_event_type::save_failed);
 
+    log.clear();
     const auto loaded = store.load("ttl");
     ASSERT_TRUE(loaded.has_value());
     ASSERT_GE(last_expire.size(), 3u);
     EXPECT_EQ(last_expire[2], "1800");
+    auto loaded_events = log.snapshot();
+    ASSERT_EQ(loaded_events.size(), 1u);
+    EXPECT_EQ(loaded_events[0].type, session_event_type::loaded);
 }
 
 TEST(RedisSessionStoreExtra, ScanVariantsAndMultipleSeedTargets) {
@@ -1672,7 +1685,7 @@ TEST(RedisSessionStoreExtra, SentinelEmptySeedsAndUnavailableMaster) {
 
     {
         redis_session_store store(vector<redis_endpoint>{}, options);
-        EXPECT_FALSE(store.load("sentinel").has_value());
+        EXPECT_THROW(store.load("sentinel"), session_store_exception);
         EXPECT_EQ(store.count(), 0u);
     }
     {
@@ -1692,7 +1705,7 @@ TEST(RedisSessionStoreExtra, SentinelEmptySeedsAndUnavailableMaster) {
             return {};
         };
         redis_session_store store({sentinel}, options, factory);
-        EXPECT_FALSE(store.load("missing-master").has_value());
+        EXPECT_THROW(store.load("missing-master"), session_store_exception);
         EXPECT_EQ(store.count(), 0u);
     }
 }
@@ -1728,7 +1741,7 @@ TEST(RedisSessionStoreExtra, SentinelFallsBackToHealthySeed) {
     ASSERT_TRUE(store.load("sentinel-seed").has_value());
 
     redis_session_store all_down({down_seed}, options, factory);
-    EXPECT_FALSE(all_down.load("sentinel-seed").has_value());
+    EXPECT_THROW(all_down.load("sentinel-seed"), session_store_exception);
 }
 
 TEST(RedisSessionStoreExtra, ClusterTopologyRefreshRoutesRequestsAndScanTargets) {
@@ -1820,7 +1833,7 @@ TEST(RedisSessionStoreExtra, AskSecondHopUnavailableReturnsFailure) {
         return registry->get(target);
     };
     redis_session_store store({seed}, {}, factory);
-    EXPECT_FALSE(store.load("ask-missing").has_value());
+    EXPECT_THROW(store.load("ask-missing"), session_store_exception);
 }
 
 TEST(RedisSessionStoreExtra, ClusterReconnectFailureRetriesUntilRedirectLimit) {
@@ -1848,7 +1861,7 @@ TEST(RedisSessionStoreExtra, ClusterReconnectFailureRetriesUntilRedirectLimit) {
     options.max_redirects = 1;
     redis_session_store store({seed}, options, make_factory(registry));
     ASSERT_TRUE(store.load("reconnect").has_value());
-    EXPECT_FALSE(store.load("reconnect").has_value());
+    EXPECT_THROW(store.load("reconnect"), session_store_exception);
     EXPECT_GE(transport->connect_failures_remaining, 1);
 }
 
@@ -2019,4 +2032,25 @@ TEST(RedisSessionStoreExtra, ConcurrentAccessSerializesSharedConnectionCommands)
         worker.join();
     }
     EXPECT_EQ(max_active.load(), 1);
+}
+
+TEST(RedisSessionStoreExtra, SerializationPreservesAbsoluteMaxLifetime) {
+    http_session session;
+    session.id = "lifetime";
+    session.max_age = seconds{60};
+    session.max_lifetime = seconds{42};
+    session.set("k", "v");
+    const string payload = redis_session_store::serialize_session(session);
+    const auto loaded = redis_session_store::deserialize_session("lifetime", payload.view());
+    ASSERT_TRUE(loaded.has_value());
+    EXPECT_EQ(loaded->max_lifetime, seconds{42});
+    EXPECT_EQ(loaded->max_age, seconds{60});
+    EXPECT_EQ(loaded->get("k"), "v");
+
+    http_session legacy = session;
+    legacy.max_lifetime = seconds{7};
+    const string legacy_payload = redis_session_store::serialize_session(legacy);
+    const auto reloaded = redis_session_store::deserialize_session("lifetime", legacy_payload.view());
+    ASSERT_TRUE(reloaded.has_value());
+    EXPECT_EQ(reloaded->max_lifetime, seconds{7});
 }

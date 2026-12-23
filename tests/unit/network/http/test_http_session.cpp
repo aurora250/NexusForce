@@ -632,3 +632,74 @@ TEST_F(HttpSessionTest, GenerateIdIs128BitHexAndUnique) {
     }
     EXPECT_NE(first, second);
 }
+
+TEST_F(HttpCookieTest, SameSiteNoneAndCookiePrefixesEnforceSecurityAttributes) {
+    http_cookie cookie;
+    cookie.name = http_cookie_name{"sid"};
+    cookie.value = "v";
+    cookie.same_site = "None";
+    cookie.secure = false;
+    const string none_serialized = cookie.to_string();
+    EXPECT_TRUE(none_serialized.contains("SameSite=None"));
+    EXPECT_TRUE(none_serialized.contains("; Secure"));
+
+    http_cookie lax_none;
+    lax_none.name = http_cookie_name{"sid"};
+    lax_none.value = "v";
+    lax_none.same_site = "none";
+    EXPECT_TRUE(lax_none.to_string().contains("; Secure"));
+
+    http_cookie host_without_secure;
+    host_without_secure.name = http_cookie_name{"__Host-id"};
+    host_without_secure.value = "v";
+    host_without_secure.path = "/";
+    EXPECT_TRUE(host_without_secure.to_string().empty());
+
+    http_cookie host_bad_path;
+    host_bad_path.name = http_cookie_name{"__Host-id"};
+    host_bad_path.value = "v";
+    host_bad_path.secure = true;
+    host_bad_path.path = "/sub";
+    EXPECT_TRUE(host_bad_path.to_string().empty());
+
+    http_cookie host_with_domain;
+    host_with_domain.name = http_cookie_name{"__Host-id"};
+    host_with_domain.value = "v";
+    host_with_domain.secure = true;
+    host_with_domain.path = "/";
+    host_with_domain.domain = "example.com";
+    EXPECT_TRUE(host_with_domain.to_string().empty());
+
+    http_cookie valid_host;
+    valid_host.name = http_cookie_name{"__Host-id"};
+    valid_host.value = "v";
+    valid_host.secure = true;
+    valid_host.path = "/";
+    const string host_serialized = valid_host.to_string();
+    EXPECT_TRUE(host_serialized.starts_with("__Host-id=v;"));
+    EXPECT_TRUE(host_serialized.contains("; Secure"));
+    EXPECT_TRUE(host_serialized.contains("; Path=/"));
+
+    http_cookie secure_prefix_insecure;
+    secure_prefix_insecure.name = http_cookie_name{"__Secure-id"};
+    secure_prefix_insecure.value = "v";
+    EXPECT_TRUE(secure_prefix_insecure.to_string().empty());
+    secure_prefix_insecure.secure = true;
+    EXPECT_TRUE(secure_prefix_insecure.to_string().contains("; Secure"));
+}
+
+TEST_F(HttpSessionTest, AbsoluteMaxLifetimeExpiresEvenWhenRecentlyTouched) {
+    http_session session;
+    session.max_age = seconds{3600};
+    session.max_lifetime = seconds{10};
+    session.create_time = datetime::now() - 20;
+    session.last_access = datetime::now();
+    EXPECT_TRUE(session.expired());
+    EXPECT_TRUE(session.expired(seconds{3600}));
+    session.touch();
+    EXPECT_TRUE(session.expired(seconds{3600}));
+    const http_session copy = session.clone();
+    EXPECT_EQ(copy.max_lifetime, seconds{10});
+    session.max_lifetime = seconds{0};
+    EXPECT_FALSE(session.expired(seconds{3600}));
+}

@@ -224,6 +224,13 @@ public:
                                 const function<bool(uint64_t)>& keep = {});
 
     /**
+     * @brief 判断双向流是否已被关闭并回收
+     * @param stream_id 流 ID
+     * @return 若双向流已不存在且此前已打开过返回 true
+     */
+    NEFORCE_NODISCARD bool is_reclaimed_bidirectional_stream(uint64_t stream_id) const noexcept;
+
+    /**
      * @brief 接收 RESET_STREAM 帧
      * @param frame 帧
      * @param error 输出错误
@@ -271,6 +278,7 @@ private:
     byte_size max_streams_uni_remote_;
     uint64_t next_bidi_ = 0;
     uint64_t next_uni_ = 0;
+    uint64_t next_remote_bidi_ = 0;
     byte_size total_received_;
     byte_size total_sent_;
     flat_unordered_map<uint64_t, quic_stream> streams_;

@@ -414,6 +414,7 @@ string redis_session_store::serialize_session(const http_session& session) {
     append_bytes(output, copy.create_time.to_RFC3339().view());
     append_bytes(output, copy.last_access.to_RFC3339().view());
     append_u64(output, static_cast<uint64_t>(copy.max_age.count()));
+    append_u64(output, static_cast<uint64_t>(copy.max_lifetime.count()));
     output.push_back(copy.invalidated ? '1' : '0');
     output.push_back(copy.is_new ? '1' : '0');
     append_u32(output, static_cast<uint32_t>(snapshot.size()));
@@ -425,6 +426,8 @@ string redis_session_store::serialize_session(const http_session& session) {
 }
 
 optional<http_session> redis_session_store::deserialize_session(const string& id, const string_view payload) {
+    // TODO: P2 provide backward-compatible deserialization/migration for older session payloads; adding
+    // max_lifetime made legacy records malformed and they are currently dropped on load.
     if (payload.size() < sizeof(serialization_magic) ||
         payload.substr(0, sizeof(serialization_magic)) !=
                 string_view(serialization_magic, sizeof(serialization_magic))) {
@@ -434,8 +437,10 @@ optional<http_session> redis_session_store::deserialize_session(const string& id
     string create_time;
     string last_access;
     uint64_t max_age = 0;
+    uint64_t max_lifetime = 0;
     if (!reader_data.read_string(create_time) || !reader_data.read_string(last_access) ||
-        !reader_data.read_u64(max_age) || reader_data.position + 2 > reader_data.data.size()) {
+        !reader_data.read_u64(max_age) || !reader_data.read_u64(max_lifetime) ||
+        reader_data.position + 2 > reader_data.data.size()) {
         return none;
     }
     const bool invalidated = reader_data.data[reader_data.position++] == '1';
@@ -450,6 +455,7 @@ optional<http_session> redis_session_store::deserialize_session(const string& id
     session.invalidated = invalidated;
     session.is_new = is_new;
     session.max_age = seconds{static_cast<int64_t>(max_age)};
+    session.max_lifetime = seconds{static_cast<int64_t>(max_lifetime)};
     try {
         session.create_time = datetime::parse_RFC3339(create_time.view());
         session.last_access = datetime::parse_RFC3339(last_access.view());
@@ -499,6 +505,8 @@ shared_ptr<redis_transport> redis_session_store::make_transport(const redis_endp
 }
 
 shared_ptr<redis_transport> redis_session_store::transport_for(const redis_endpoint& endpoint) const {
+    // TODO: P2 replace the recursive_mutex around every Redis command with a connection pool/per-thread transport
+    // (and bounded command timeout/circuit breaker); correctness is fixed but all worker threads serialize on I/O.
     lock<recursive_mutex> command_lock(command_mutex_);
     // Cluster redirects and Sentinel master addresses do not carry credentials;
     // inherit the seed password so authenticated deployments keep working.
@@ -892,6 +900,18 @@ redis_reply redis_session_store::execute_key(const string_view key, const vector
 optional<http_session> redis_session_store::load(const string& id) {
     const string key = options_.key_prefix + id;
     const redis_reply reply = execute_key(key.view(), {"GET", key});
+    if (reply.type == redis_reply_type::transport_error || reply.type == redis_reply_type::error ||
+        reply.type == redis_reply_type::nil) {
+        // A nil reply is also what some transports return when they cannot reach the backend;
+        // distinguish a real miss (nil integer/status is not used by GET) only when no error was reported.
+        // Hiredis GET reports a miss as nil without error, while transport failures carry transport_error/error.
+        if (reply.type == redis_reply_type::nil && reply.text.empty()) {
+            return none;
+        }
+        const string message =
+                string("Redis session load failed: ") + (reply.text.empty() ? string("backend error") : reply.text);
+        NEFORCE_THROW_EXCEPTION(session_store_exception(message.data()));
+    }
     if (reply.type != redis_reply_type::string_value) {
         return none;
     }
@@ -922,10 +942,19 @@ void redis_session_store::save(const http_session& session) {
     const string id = session.session_id();
     const int64_t ttl = session.max_age.count() > 0 ? session.max_age.count() : 1800;
     const redis_reply reply = execute_key(key.view(), {"SETEX", key, to_string(ttl), serialize_session(session)});
-    if (reply.type != redis_reply_type::transport_error && reply.type != redis_reply_type::error &&
-        reply.type != redis_reply_type::nil) {
-        emit_event(session_event_type::saved, id);
+    if (reply.type == redis_reply_type::transport_error || reply.type == redis_reply_type::error ||
+        reply.type == redis_reply_type::nil) {
+        const string reason = reply.text.empty() ? string("backend error or timeout") : reply.text;
+        try {
+            emit_event(session_event_type::save_failed, id, reason);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+        const string message = string("Redis session save failed: ") + reason;
+        NEFORCE_THROW_EXCEPTION(session_store_exception(message.data()));
     }
+    emit_event(session_event_type::saved, id);
 }
 
 void redis_session_store::remove(const string& id) {

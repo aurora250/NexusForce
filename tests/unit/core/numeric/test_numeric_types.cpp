@@ -1,5 +1,11 @@
 #include <NeForce/core/numeric/numeric_types.hpp>
 #include <gtest/gtest.h>
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(__has_include)
+#    if __has_include(<valgrind/valgrind.h>)
+#        include <valgrind/valgrind.h>
+#        define NEFORCE_TEST_VALGRIND_HEADER 1
+#    endif
+#endif
 using namespace neforce;
 
 template <typename T>
@@ -78,6 +84,11 @@ TYPED_TEST(NumericTypeChecksTest, InfinitiesHaveSignsAndNaNsAreUnordered) {
 }
 
 TEST(NumericTypeChecksTest, ExtendedPrecisionClassification) {
+#ifdef NEFORCE_TEST_VALGRIND_HEADER
+    if (RUNNING_ON_VALGRIND != 0 && sizeof(long double) > sizeof(double)) {
+        GTEST_SKIP() << "Valgrind cannot represent x87 extended precision limits";
+    }
+#endif
     using T = long double;
     using traits = numeric_traits<T>;
     const T positive_zero = 0;

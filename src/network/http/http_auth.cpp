@@ -579,7 +579,10 @@ optional<string> http_password_hash::hash(const string_view password, const http
             return none;
         }
     }
-    // TODO: Argon2id is not provided by NeForce core; return unsupported until a backend exists.
+    // TODO: P2 implement Argon2id verification/migration (or reject argon2id records explicitly during import);
+    // Argon2id is recognized for diagnostics only and currently fails closed.
+    // Argon2id is recognized by scheme_of for migration/diagnostics, but NeForce core has no Argon2 backend:
+    // hash() returns none, verify() fails closed, and needs_rehash() returns true so callers can migrate safely.
     return none;
 }
 
@@ -606,6 +609,7 @@ bool http_password_hash::verify(const string_view password, const string_view en
             case http_password_scheme::bcrypt:
                 return bcrypt::verify(password, encoded);
             case http_password_scheme::argon2id:
+                // Explicitly unsupported: never treat an Argon2id record as a match.
             case http_password_scheme::unknown:
                 return false;
         }

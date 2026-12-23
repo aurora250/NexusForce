@@ -473,6 +473,23 @@ extern "C" __attribute__((visibility("default"))) int uname(struct utsname* valu
     return real_uname(value);
 }
 
+extern "C" __attribute__((visibility("default"))) char* __realpath_chk(const char* name, char* resolved,
+                                                                       const size_t resolved_len) noexcept {
+    if (fake_realpath_active && fake_realpath_fail) {
+        return nullptr;
+    }
+    static auto real_chk =
+            reinterpret_cast<char* (*) (const char*, char*, size_t)>(::dlsym(RTLD_NEXT, "__realpath_chk"));
+    if (real_chk != nullptr) {
+        return real_chk(name, resolved, resolved_len);
+    }
+    static auto real_realpath = reinterpret_cast<char* (*) (const char*, char*)>(::dlsym(RTLD_NEXT, "realpath"));
+    if (real_realpath == nullptr) {
+        return nullptr;
+    }
+    return real_realpath(name, resolved);
+}
+
 extern "C" __attribute__((visibility("default"))) char* realpath(const char* name, char* resolved) noexcept {
     static auto real_realpath = reinterpret_cast<char* (*) (const char*, char*)>(::dlsym(RTLD_NEXT, "realpath"));
     if (fake_realpath_active && fake_realpath_fail) {
@@ -592,6 +609,74 @@ extern "C" __attribute__((visibility("default"))) int closedir(DIR* dirp) {
     return real_closedir(dirp);
 }
 
+int fake_open_readable(const char* pathname) {
+    const string_view target(pathname);
+    auto& files = fake_sysinfo_files();
+    for (size_t index = 0; index < files.size(); ++index) {
+        if (files[index].path.view() != target) {
+            continue;
+        }
+        if (!files[index].present) {
+            errno = ENOENT;
+            return -1;
+        }
+        const int fd = ::memfd_create("neforce-fake-file", MFD_CLOEXEC);
+        if (fd < 0) {
+            return -1;
+        }
+        size_t offset = 0;
+        while (offset < files[index].content.size()) {
+            const ssize_t written =
+                    ::write(fd, files[index].content.data() + offset, files[index].content.size() - offset);
+            if (written <= 0) {
+                ::close(fd);
+                return -1;
+            }
+            offset += static_cast<size_t>(written);
+        }
+        if (::lseek(fd, 0, SEEK_SET) == -1) {
+            ::close(fd);
+            return -1;
+        }
+        return fd;
+    }
+    return -2;
+}
+
+extern "C" __attribute__((visibility("default"))) int __open_2(const char* pathname, const int flags) {
+    if ((flags & (O_WRONLY | O_RDWR | O_CREAT | O_TRUNC | O_APPEND)) == 0) {
+        const int fd = fake_open_readable(pathname);
+        if (fd != -2) {
+            return fd;
+        }
+    }
+    static auto real_open_2 = reinterpret_cast<int (*)(const char*, int)>(::dlsym(RTLD_NEXT, "__open_2"));
+    if (real_open_2 == nullptr) {
+        errno = ENOSYS;
+        return -1;
+    }
+    return real_open_2(pathname, flags);
+}
+
+extern "C" __attribute__((visibility("default"))) int __open64_2(const char* pathname, const int flags) {
+    if ((flags & (O_WRONLY | O_RDWR | O_CREAT | O_TRUNC | O_APPEND)) == 0) {
+        const int fd = fake_open_readable(pathname);
+        if (fd != -2) {
+            return fd;
+        }
+    }
+    static auto real_open64_2 = reinterpret_cast<int (*)(const char*, int)>(::dlsym(RTLD_NEXT, "__open64_2"));
+    if (real_open64_2 != nullptr) {
+        return real_open64_2(pathname, flags);
+    }
+    static auto real_open = reinterpret_cast<int (*)(const char*, int)>(::dlsym(RTLD_NEXT, "open"));
+    if (real_open == nullptr) {
+        errno = ENOSYS;
+        return -1;
+    }
+    return real_open(pathname, flags);
+}
+
 extern "C" __attribute__((visibility("default"))) int open(const char* pathname, int flags, ...) {
     static auto real_open = reinterpret_cast<int (*)(const char*, int, ...)>(::dlsym(RTLD_NEXT, "open"));
     const bool create = (flags & O_CREAT) != 0;
@@ -603,34 +688,8 @@ extern "C" __attribute__((visibility("default"))) int open(const char* pathname,
         va_end(args);
     }
     if ((flags & (O_WRONLY | O_RDWR | O_CREAT | O_TRUNC | O_APPEND)) == 0) {
-        const string_view target(pathname);
-        auto& files = fake_sysinfo_files();
-        for (size_t index = 0; index < files.size(); ++index) {
-            if (files[index].path.view() != target) {
-                continue;
-            }
-            if (!files[index].present) {
-                errno = ENOENT;
-                return -1;
-            }
-            const int fd = ::memfd_create("neforce-fake-file", MFD_CLOEXEC);
-            if (fd < 0) {
-                return -1;
-            }
-            size_t offset = 0;
-            while (offset < files[index].content.size()) {
-                const ssize_t written =
-                        ::write(fd, files[index].content.data() + offset, files[index].content.size() - offset);
-                if (written <= 0) {
-                    ::close(fd);
-                    return -1;
-                }
-                offset += static_cast<size_t>(written);
-            }
-            if (::lseek(fd, 0, SEEK_SET) == -1) {
-                ::close(fd);
-                return -1;
-            }
+        const int fd = fake_open_readable(pathname);
+        if (fd != -2) {
             return fd;
         }
     }

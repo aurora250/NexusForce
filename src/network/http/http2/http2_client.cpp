@@ -252,6 +252,9 @@ void http2_client::apply_config() {
 
 void http2_client::set_config(config cfg) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     config_ = move(cfg);
     apply_config();
     if (connected_) {
@@ -263,6 +266,9 @@ const http2_client::config& http2_client::get_config() const noexcept { return c
 
 void http2_client::set_ssl_context(ssl_context ctx) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (connected_) {
         close();
     }
@@ -374,6 +380,9 @@ void http2_client::open_transport(const string& host, const ports port, const bo
 
 bool http2_client::connect(const string& host, const ports port, const bool use_tls) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (host.empty() || !static_cast<bool>(port)) {
         return false;
     }
@@ -387,6 +396,9 @@ bool http2_client::connect(const string& host, const ports port, const bool use_
 
 void http2_client::close() {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (client_.is_connected()) {
         if (connected_ && preface_sent_ && !connection_failed_ && !goaway_received_) {
             try {
@@ -932,7 +944,21 @@ void http2_client::finish_header_block(const uint32_t stream_id, const bool end_
         state->response_headers_received = true;
         if (auto* sink = state->sink_) {
             sink->progress_ = steady_clock::now();
-            if (!sink->on_headers_(state->response)) {
+            // Deliver user callbacks without holding the connection mutex so a slow or concurrent callback
+            // cannot block other users of this client. The batch guard keeps other API calls out meanwhile.
+            callback_window_ = true;
+            mutex_.unlock();
+            bool keep = false;
+            try {
+                keep = sink->on_headers_(state->response);
+            } catch (...) {
+                mutex_.lock();
+                callback_window_ = false;
+                throw;
+            }
+            mutex_.lock();
+            callback_window_ = false;
+            if (!keep) {
                 cancel_observed_stream(stream_id);
                 return;
             }
@@ -980,7 +1006,6 @@ void http2_client::apply_response_trailers(stream_state& state, const vector<hpa
 
 void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stream_id, const byte_t* payload,
                                      const byte_size len) {
-    // TODO: user data callback runs while holding the connection mutex (R3, P2)
     if (stream_id == 0) {
         connection_error(http2_error::protocol_error, "DATA on stream 0");
     }
@@ -1029,12 +1054,33 @@ void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stre
     if (!data.empty()) {
         const string_view chunk(reinterpret_cast<const char*>(data.data()), data.size());
         if (auto* sink = state->sink_) {
-            if (!sink->on_data_(chunk)) {
+            // See finish_header_block: user callbacks run outside the connection mutex.
+            callback_window_ = true;
+            mutex_.unlock();
+            bool keep = false;
+            try {
+                keep = sink->on_data_(chunk);
+            } catch (...) {
+                mutex_.lock();
+                callback_window_ = false;
+                throw;
+            }
+            mutex_.lock();
+            callback_window_ = false;
+            if (!keep) {
                 cancel_observed_stream(stream_id);
                 return;
             }
             sink->progress_ = steady_clock::now();
         } else {
+            const uint64_t max_batch = config_.max_batch_response_bytes.bytes();
+            if (data.size() > max_batch || batch_body_bytes_ > max_batch - data.size()) {
+                send_rst_stream(stream_id, http2_error::cancel);
+                fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::cancel, false,
+                            "HTTP/2 batch response memory limit exceeded");
+                return;
+            }
+            batch_body_bytes_ += data.size();
             state->response.body.append(chunk);
         }
     }
@@ -1342,6 +1388,9 @@ void http2_client::flush_stream_body(const uint32_t stream_id, const steady_cloc
 
 void http2_client::stream_begin(http2_client_stream& stream, const steady_clock::time_point deadline) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (streaming_stream_id_ != 0) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another streaming request"));
     }
@@ -1425,6 +1474,9 @@ void http2_client::stream_begin(http2_client_stream& stream, const steady_clock:
 void http2_client::stream_write(http2_client_stream& stream, const string_view data,
                                 const steady_clock::time_point deadline) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
     }
@@ -1463,6 +1515,9 @@ void http2_client::stream_write(http2_client_stream& stream, const string_view d
 
 void http2_client::stream_end(http2_client_stream& stream, const steady_clock::time_point deadline) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
     }
@@ -1498,6 +1553,9 @@ void http2_client::stream_end(http2_client_stream& stream, const steady_clock::t
 
 http2_client_response http2_client::stream_read(http2_client_stream& stream, const steady_clock::time_point deadline) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 streaming request is not active"));
     }
@@ -1545,6 +1603,9 @@ http2_client_response http2_client::stream_read(http2_client_stream& stream, con
 
 void http2_client::stream_reset(http2_client_stream& stream, const http2_error code) {
     lock<recursive_mutex> lk(mutex_);
+    if (callback_window_) {
+        NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+    }
     if (streaming_stream_id_ == 0 || streaming_stream_id_ != stream.stream_id_) {
         stream.finished_ = true;
         return;
@@ -1819,6 +1880,8 @@ vector<http2_client_response> http2_client::request_many(const vector<http_clien
 
 vector<http2_client_response> http2_client::request_batch(const vector<http_client_request>& requests,
                                                           const milliseconds timeout, response_sink* sink) {
+    // TODO: P2 replace the serial blocking request_batch/pump loop with a true asynchronous multiplexed I/O loop
+    // (dedicated reader/writer or reactor); competing callers currently only wait with a bounded timeout.
     // The connection still serializes blocking exchanges,
     // but waiting for another request must respect the caller's deadline instead of blocking forever.
     const milliseconds wait_limit =
@@ -1834,6 +1897,25 @@ vector<http2_client_response> http2_client::request_batch(const vector<http_clie
         this_thread::sleep_for_ms(1);
         static_cast<void>(lk.try_lock());
     }
+    // Another batch may have released the connection lock while running a user callback; wait for it to finish.
+    while (batch_active_) {
+        if (steady_clock::now() >= wait_deadline) {
+            NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+        }
+        lk.unlock_quiet();
+        this_thread::sleep_for_ms(1);
+        lk.lock_quiet();
+    }
+
+    struct batch_guard {
+        bool& flag;
+        explicit batch_guard(bool& value) :
+        flag(value) {
+            flag = true;
+        }
+        ~batch_guard() { flag = false; }
+    } batch_guard(batch_active_);
+
     if (streaming_stream_id_ != 0) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with a streaming request"));
     }
@@ -1898,6 +1980,7 @@ vector<http2_client_response> http2_client::request_batch(const vector<http_clie
         result.ok = false;
     }
     finalized_ = 0;
+    batch_body_bytes_ = 0;
     pending_.clear();
     pending_head_ = 0;
 
@@ -1957,7 +2040,6 @@ vector<http2_client_response> http2_client::request_batch(const vector<http_clie
 }
 
 http2_client_response http2_client::request(const http_client_request& req, const milliseconds timeout) {
-    lock<recursive_mutex> lk(mutex_);
 
     vector<http_client_request> requests;
     requests.push_back(req);

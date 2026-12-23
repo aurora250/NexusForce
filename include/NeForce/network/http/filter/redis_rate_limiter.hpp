@@ -26,7 +26,7 @@ NEFORCE_BEGIN_HTTP__
  * @brief Redis 分布式限流过滤器
  *
  * 使用 Redis Lua 脚本原子执行 `INCR` + `PEXPIRE` 实现固定窗口计数，key 由前缀、路由和用户/IP 组成。
- * Redis 不可用或响应非法时，自动回退到进程内令牌桶。
+ * Redis 不可用或响应非法时退化为每实例独立令牌桶并放宽分布式限额，生产集群建议显式设置 `fail_closed`。
  */
 struct NEFORCE_API redis_rate_limit_options {
     /**
@@ -50,6 +50,8 @@ struct NEFORCE_API redis_rate_limit_options {
     size_t trusted_proxy_hops{1};                              ///< trust_forwarded_headers 为真时，右侧可信代理跳数
     redis_transport_factory transport_factory;                 ///< 重定向节点传输工厂，空表示使用 redis_make_transport
     failure_policy on_failure{failure_policy::fallback_local}; ///< Redis 失败策略
+    milliseconds slow_io_warning_threshold{500};               ///< Redis 连接/执行超过该耗时输出一次告警，<=0 关闭
+    bool warn_on_fallback{true};                               ///< 首次回退本地桶时输出告警
 
     /**
      * @brief 每用户维度 key 钩子
@@ -65,7 +67,8 @@ struct NEFORCE_API redis_rate_limit_options {
  * @brief Redis 分布式限流过滤器
  *
  * 使用 Redis Lua 脚本原子执行 `INCR` + `PEXPIRE` 实现固定窗口计数，key 由前缀、路由和用户/IP 组成。
- * Redis 不可用或响应非法时，自动回退到进程内令牌桶。
+ *
+ * @note 当前为单连接串行执行，高并发/低延迟场景应注入带超时的 transport 或连接池支持
  */
 class NEFORCE_API redis_rate_limiter_filter final : public http_filter {
 private:
@@ -74,6 +77,8 @@ private:
     redis_rate_limit_options options_;
     token_bucket_limiter fallback_;
     atomic<uint64_t> fallback_count_{0};
+    mutable atomic<bool> fallback_warned_{false};
+    mutable atomic<bool> slow_io_warned_{false};
 
 public:
     /**

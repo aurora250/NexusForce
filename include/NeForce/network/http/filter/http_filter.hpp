@@ -203,10 +203,11 @@ class NEFORCE_API cors_filter final : public http_filter {
 public:
     string allowed_origins; ///< 允许的源（逗号分隔或`*`）
     http_method allowed_methods{http_method::DEFAULT() & http_method::PATCH() & http_method::HEAD()}; ///< 允许的方法
-    string allowed_headers{"Content-Type, Cookie, Accept, X-Requested-With"};                         ///< 允许的请求头
-    string expose_headers;         ///< 允许暴露给脚本的响应头
-    bool allow_credentials = true; ///< 是否允许携带凭证
-    seconds max_age{86400};        ///< 预检结果缓存时间
+    string allowed_headers{
+            "Content-Type, Cookie, Accept, X-Requested-With, Authorization, X-CSRF-Token"}; ///< 允许的请求头
+    string expose_headers;                                                                  ///< 允许暴露给脚本的响应头
+    bool allow_credentials = true;                                                          ///< 是否允许携带凭证
+    seconds max_age{86400};                                                                 ///< 预检结果缓存时间
 
     cors_filter() = default;
 

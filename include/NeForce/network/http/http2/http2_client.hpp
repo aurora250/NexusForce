@@ -181,7 +181,8 @@ public:
         byte_size max_frame_size{http2_max_frame_size};                   ///< SETTINGS_MAX_FRAME_SIZE
         byte_size max_header_list_size{0xFFFFFFFF_B};                     ///< SETTINGS_MAX_HEADER_LIST_SIZE
         byte_size max_response_size{10_MB};                               ///< 单条响应正文大小上限
-        string user_agent{"NexusForce HTTP/2 Client/1.0"};                ///< 默认 User-Agent
+        byte_size max_batch_response_bytes{64_MB};         ///< 单批请求累计缓存的响应正文上限（流式回调不计入）
+        string user_agent{"NexusForce HTTP/2 Client/1.0"}; ///< 默认 User-Agent
     };
 
 private:
@@ -234,6 +235,7 @@ private:
     size_t pending_head_{0};
     vector<http2_client_response> batch_results_;
     size_t finalized_{0};
+    uint64_t batch_body_bytes_{0};
     int64_t receive_connection_window_{0};
     byte_vector orphan_header_block_;
     byte_vector pending_input_;
@@ -250,6 +252,8 @@ private:
     bool awaiting_peer_settings_{true};
     bool peer_settings_acked_{false};
     bool goaway_received_{false};
+    bool batch_active_{false};
+    bool callback_window_{false};
     bool connection_failed_{false};
     bool fatal_error_{false};
     uint32_t goaway_last_stream_id_{0};

@@ -162,6 +162,7 @@ struct NEFORCE_API http_session : istringify<http_session> {
     datetime last_access{datetime::now()};   ///< 最后访问时间
     datetime create_time{datetime::now()};   ///< 创建时间
     seconds max_age{1800};                   ///< 最大空闲时间，默认30分钟
+    seconds max_lifetime{0};                 ///< 绝对最大生命周期，0 表示不限制
     bool is_new = true;                      ///< 是否为新创建的会话
     bool invalidated = false;                ///< 是否已无效化
 

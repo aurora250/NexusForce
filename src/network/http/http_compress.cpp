@@ -238,6 +238,12 @@ void compress_filter::post_filter(http_request& request, http_response& response
         return;
     }
     if (encoding.coding.empty()) {
+        const auto vary = response.header(http_key::Vary());
+        if (vary.empty()) {
+            response.set_header(http_key::Vary(), "Accept-Encoding");
+        } else if (!http_header_list_contains(vary, "Accept-Encoding")) {
+            response.set_header(http_key::Vary(), string(vary) + ", Accept-Encoding");
+        }
         return;
     }
 

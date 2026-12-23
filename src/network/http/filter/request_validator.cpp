@@ -25,11 +25,79 @@ namespace {
         result.errors.push_back(request_validation_error{field, code, move(reason)});
     }
 
+    bool has_unsafe_quantifier(const string_view pattern) {
+        struct frame {
+            bool has_quantifier{false};
+            bool has_alternation{false};
+        };
+        vector<frame> stack;
+        bool escaped = false;
+        bool in_class = false;
+        for (size_t i = 0; i < pattern.size(); ++i) {
+            const char c = pattern[i];
+            if (escaped) {
+                escaped = false;
+                continue;
+            }
+            if (c == '\\') {
+                escaped = true;
+                continue;
+            }
+            if (in_class) {
+                if (c == ']') {
+                    in_class = false;
+                }
+                continue;
+            }
+            if (c == '[') {
+                in_class = true;
+                continue;
+            }
+            if (c == '(') {
+                stack.push_back(frame{});
+                continue;
+            }
+            if (c == '|') {
+                if (!stack.empty()) {
+                    stack.back().has_alternation = true;
+                }
+                continue;
+            }
+            if (c == ')') {
+                if (stack.empty()) {
+                    continue;
+                }
+                const frame current = stack.back();
+                stack.pop_back();
+                const bool quantified = i + 1 < pattern.size() && (pattern[i + 1] == '*' || pattern[i + 1] == '+' ||
+                                                                   pattern[i + 1] == '?' || pattern[i + 1] == '{');
+                if (quantified && (current.has_quantifier || current.has_alternation)) {
+                    return true;
+                }
+                if (!stack.empty()) {
+                    stack.back().has_quantifier = stack.back().has_quantifier || current.has_quantifier || quantified;
+                    stack.back().has_alternation = stack.back().has_alternation || current.has_alternation;
+                }
+                continue;
+            }
+            const bool is_quantifier = c == '*' || c == '+' || c == '?' || c == '{';
+            if (is_quantifier && !stack.empty()) {
+                stack.back().has_quantifier = true;
+            }
+        }
+        return false;
+    }
+
     void check_field_definition(const request_field_schema& field) {
         if (field.name.empty()) {
             NEFORCE_THROW_EXCEPTION(http_exception("request_validator: field name must not be empty"));
         }
         if (!field.pattern.empty()) {
+            if (has_unsafe_quantifier(field.pattern.view())) {
+                NEFORCE_THROW_EXCEPTION(http_exception(
+                        "request_validator: unsafe nested-quantifier/quantified-alternation pattern for field " +
+                        field.name));
+            }
             try {
                 const regex expression(field.pattern);
                 static_cast<void>(expression);
@@ -324,6 +392,8 @@ request_validation_result request_validator::validate(http_request& request) con
                     if (canonical.size() > max_pattern_input) {
                         fail("max_length", "value exceeds the maximum length allowed for pattern matching");
                     } else if (index >= patterns_.size() || !patterns_[index] || !patterns_[index]->match(canonical)) {
+                        // TODO: P2 add bounded regex execution (step/time budget or RE2) in addition to unsafe-pattern
+                        // rejection and max_pattern_input; complex non-nested patterns can still backtrack.
                         fail("pattern", "value does not match the required pattern");
                     }
                 }

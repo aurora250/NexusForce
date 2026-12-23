@@ -465,6 +465,7 @@ TEST_F(HttpCompressFilterTest, IdentityOnlyLeavesBodyUnchanged) {
     filter.post_filter(req, resp);
     EXPECT_TRUE(resp.header("Content-Encoding").empty());
     EXPECT_EQ(resp.body.size(), 2048u);
+    EXPECT_EQ(resp.header("Vary"), "Accept-Encoding");
 }
 
 TEST_F(HttpCompressFilterTest, AllCodingsRejectedReturnsNotAcceptable) {
