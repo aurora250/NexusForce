@@ -258,6 +258,8 @@ void http3_client::handle_stream(const uint64_t stream_id, const bool unidirecti
         } else if (*state.frame_type_ == 0 && available != 0) {
             state.received_body_ += available;
             if (state.streaming_) {
+                // Transport credit is only returned when the caller consumes chunks (consume_stream_data),
+                // so the QUIC stream window bounds this queue; the limit below is a defensive guard.
                 constexpr auto queue_limit = 1_MB;
                 if (available > queue_limit.bytes() - state.queued_bytes_) {
                     fail("HTTP/3 response consumer queue is full");
@@ -390,7 +392,13 @@ http3_client_response http3_client::exchange(const http_client_request& request,
                 status = http_stream_completion::timed_out;
                 return false;
             }
-            this_thread::sleep_for_ms(2);
+            // Wait for stream/transport progress instead of spinning;
+            // completed_ is notified whenever a stream frame,
+            // a reset or a connection close is observed.
+            {
+                unique_lock<mutex> wait_lock(mutex_);
+                completed_.wait_until(wait_lock, min(deadline, steady_clock::now() + milliseconds(5)));
+            }
         }
     };
     if (request.stream_body && !request.body.empty()) {

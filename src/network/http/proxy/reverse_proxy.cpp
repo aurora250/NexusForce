@@ -3,6 +3,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <NeForce/network/util/ip_address.hpp>
+#include <NeForce/network/http/http_server.hpp>
 #include "reverse_proxy_internal.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <WS2tcpip.h>
@@ -645,6 +646,7 @@ namespace {
             milliseconds connect_timeout{5000};
             milliseconds receive_timeout{30000};
             milliseconds idle_timeout{60000};
+            milliseconds pool_wait_timeout{30000};
         };
 
         async_backend_connection(reactor& ctx, proxy_backend backend) :
@@ -1022,11 +1024,17 @@ namespace {
         steady_clock::time_point idle_since;
     };
 
+    struct async_pool_waiter {
+        function<void(shared_ptr<async_backend_connection>, error_code)> callback;
+        size_t timer_id{0};
+        bool settled{false};
+    };
+
     struct async_pool_bucket {
         proxy_backend backend;
         async_backend_connection::options options;
         vector<async_idle_entry> idle;
-        deque<function<void(shared_ptr<async_backend_connection>, error_code)>> waiters;
+        deque<shared_ptr<async_pool_waiter>> waiters;
         size_t active{0};
         size_t waiting{0};
     };
@@ -1956,7 +1964,15 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                     reject = true;
                 } else {
                     ++bucket.waiting;
-                    bucket.waiters.push_back(move(callback));
+                    auto waiter = make_shared<async_pool_waiter>();
+                    waiter->callback = move(callback);
+                    bucket.waiters.push_back(waiter);
+                    if (options.pool_wait_timeout > milliseconds(0)) {
+                        auto self = shared_from_this();
+                        waiter->timer_id =
+                                ctx_->schedule_timer(static_cast<uint64_t>(options.pool_wait_timeout.count()),
+                                                     [self, key, waiter] { self->on_waiter_timeout(key, waiter); });
+                    }
                     pool_waits_.fetch_add(1, memory_order_relaxed);
                     return;
                 }
@@ -1982,6 +1998,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
 
     void release(const string& key, shared_ptr<async_backend_connection> connection, const bool reusable) {
         function<void(shared_ptr<async_backend_connection>, error_code)> waiter;
+        size_t waiter_timer = 0;
         shared_ptr<async_backend_connection> evicted;
         bool close_connection = false;
         bool start_new = false;
@@ -1996,18 +2013,30 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                 auto& bucket = it->second;
                 backend = bucket.backend;
                 options = bucket.options;
+                auto take_waiter = [&bucket]() -> shared_ptr<async_pool_waiter> {
+                    while (!bucket.waiters.empty()) {
+                        auto candidate = bucket.waiters.front();
+                        bucket.waiters.pop_front();
+                        if (bucket.waiting > 0) {
+                            --bucket.waiting;
+                        }
+                        if (candidate->settled) {
+                            continue;
+                        }
+                        candidate->settled = true;
+                        return candidate;
+                    }
+                    return {};
+                };
                 if (stopping_) {
                     close_connection = true;
                     if (bucket.active > 0) {
                         --bucket.active;
                     }
                 } else if (reusable && connection && connection->is_connected()) {
-                    if (!bucket.waiters.empty()) {
-                        waiter = move(bucket.waiters.front());
-                        bucket.waiters.pop_front();
-                        if (bucket.waiting > 0) {
-                            --bucket.waiting;
-                        }
+                    if (auto next_waiter = take_waiter()) {
+                        waiter = move(next_waiter->callback);
+                        waiter_timer = next_waiter->timer_id;
                     } else if (bucket.options.max_idle == 0) {
                         close_connection = true;
                         if (bucket.active > 0) {
@@ -2029,12 +2058,9 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                     if (bucket.active > 0) {
                         --bucket.active;
                     }
-                    if (!bucket.waiters.empty()) {
-                        waiter = move(bucket.waiters.front());
-                        bucket.waiters.pop_front();
-                        if (bucket.waiting > 0) {
-                            --bucket.waiting;
-                        }
+                    if (auto next_waiter = take_waiter()) {
+                        waiter = move(next_waiter->callback);
+                        waiter_timer = next_waiter->timer_id;
                         ++bucket.active;
                         start_new = true;
                     }
@@ -2042,6 +2068,9 @@ struct reverse_proxy_filter::reverse_proxy_async_state
             }
         }
 
+        if (waiter_timer != 0) {
+            ctx_->cancel_timer(waiter_timer);
+        }
         if (close_connection && connection) {
             connection->close();
         }
@@ -2054,6 +2083,32 @@ struct reverse_proxy_filter::reverse_proxy_async_state
             } else {
                 start_connect(key, backend, options, move(waiter));
             }
+        }
+    }
+
+    void on_waiter_timeout(const string& key, const shared_ptr<async_pool_waiter>& waiter) {
+        function<void(shared_ptr<async_backend_connection>, error_code)> callback;
+        {
+            lock<mutex> lk(mutex_);
+            const auto it = buckets_.find(key);
+            if (it == buckets_.end() || waiter->settled) {
+                return;
+            }
+            waiter->settled = true;
+            auto& bucket = it->second;
+            for (auto wit = bucket.waiters.begin(); wit != bucket.waiters.end(); ++wit) {
+                if (*wit == waiter) {
+                    bucket.waiters.erase(wit);
+                    if (bucket.waiting > 0) {
+                        --bucket.waiting;
+                    }
+                    break;
+                }
+            }
+            callback = move(waiter->callback);
+        }
+        if (callback) {
+            callback(nullptr, make_error_code(errc::timed_out));
         }
     }
 
@@ -2084,16 +2139,35 @@ struct reverse_proxy_filter::reverse_proxy_async_state
 
     void close_all() {
         vector<shared_ptr<async_backend_connection>> idle;
+        vector<shared_ptr<async_pool_waiter>> drained;
         {
             lock<mutex> lk(mutex_);
             stopping_ = true;
             for (auto& entry: buckets_) {
+                for (auto& waiter: entry.second.waiters) {
+                    if (waiter && !waiter->settled) {
+                        waiter->settled = true;
+                        drained.push_back(waiter);
+                    }
+                }
+                entry.second.waiters.clear();
+                entry.second.waiting = 0;
                 for (auto& item: entry.second.idle) {
                     if (item.connection) {
                         idle.push_back(move(item.connection));
                     }
                 }
                 entry.second.idle.clear();
+            }
+        }
+        for (auto& waiter: drained) {
+            if (waiter->timer_id != 0) {
+                ctx_->cancel_timer(waiter->timer_id);
+            }
+        }
+        for (auto& waiter: drained) {
+            if (waiter->callback) {
+                waiter->callback(nullptr, make_error_code(errc::resource_unavailable_try_again));
             }
         }
         for (auto& connection: idle) {
@@ -2209,18 +2283,30 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                             function<void(shared_ptr<async_backend_connection>, error_code)> callback,
                             const error_code ec) {
         function<void(shared_ptr<async_backend_connection>, error_code)> waiter;
+        size_t waiter_timer = 0;
         {
             lock<mutex> lk(mutex_);
             auto& bucket = buckets_[key];
-            if (!bucket.waiters.empty()) {
-                waiter = move(bucket.waiters.front());
+            while (!bucket.waiters.empty()) {
+                auto candidate = bucket.waiters.front();
                 bucket.waiters.pop_front();
                 if (bucket.waiting > 0) {
                     --bucket.waiting;
                 }
-            } else if (bucket.active > 0) {
+                if (candidate->settled) {
+                    continue;
+                }
+                candidate->settled = true;
+                waiter = move(candidate->callback);
+                waiter_timer = candidate->timer_id;
+                break;
+            }
+            if (!waiter && bucket.active > 0) {
                 --bucket.active;
             }
+        }
+        if (waiter_timer != 0) {
+            ctx_->cancel_timer(waiter_timer);
         }
         if (waiter) {
             start_connect(key, backend, options, move(waiter));
@@ -2251,18 +2337,58 @@ bool reverse_proxy_filter::should_proxy(const string& path) const {
 }
 
 proxy_backend reverse_proxy_filter::select_backend(const http_request& request) {
-    lock<mutex> lk(mutex_);
-
-    if (selector_) {
-        return selector_(request);
+    vector<proxy_backend> candidates;
+    {
+        lock<mutex> lk(mutex_);
+        if (selector_) {
+            return selector_(request);
+        }
+        for (const auto& backend: backends_) {
+            if (backend.enabled && backend.weight > 0) {
+                candidates.push_back(backend);
+            }
+        }
     }
-
-    if (backends_.empty()) {
+    if (candidates.empty()) {
         return {};
     }
 
-    const size_t idx = rr_counter_++ % backends_.size();
-    return backends_[idx];
+    vector<proxy_backend> healthy;
+    for (const auto& backend: candidates) {
+        const string key(backend.scheme + "://" + backend.host + ":" + to_string(backend.port.value()));
+        shared_ptr<proxy_circuit_breaker> breaker;
+        {
+            lock<mutex> lk(circuit_mutex_);
+            const auto it = circuits_.find(key);
+            if (it != circuits_.end()) {
+                breaker = it->second;
+            }
+        }
+        if (!breaker || breaker->state() != circuit_state::open) {
+            healthy.push_back(backend);
+        }
+    }
+    const auto& pool = healthy.empty() ? candidates : healthy;
+    size_t total_weight = 0;
+    for (const auto& backend: pool) {
+        total_weight += backend.weight;
+    }
+    if (total_weight == 0) {
+        return pool.front();
+    }
+    size_t pick = 0;
+    {
+        lock<mutex> lk(mutex_);
+        pick = rr_counter_++ % total_weight;
+    }
+    size_t cumulative = 0;
+    for (const auto& backend: pool) {
+        cumulative += backend.weight;
+        if (pick < cumulative) {
+            return backend;
+        }
+    }
+    return pool.back();
 }
 
 const string& reverse_proxy_filter::backend_key(const proxy_backend& backend) const {
@@ -2310,6 +2436,11 @@ proxy_forward_options reverse_proxy_filter::forward_options(const http_request& 
 void reverse_proxy_filter::set_response_transform(proxy_response_transform transform) {
     lock<mutex> lk(mutex_);
     response_transform_ = move(transform);
+}
+
+void reverse_proxy_filter::apply_connect_policy(http_server& server) const {
+    server.enable_connect = enable_connect_tunnel;
+    server.connect_allowlist = connect_targets;
 }
 
 proxy_response_transform reverse_proxy_filter::response_transform_config() const {
@@ -2388,6 +2519,10 @@ bool reverse_proxy_filter::is_connect_target_allowed(const string_view target) c
 
 bool reverse_proxy_filter::breaker_allows(const string& key) const {
     if (failure_threshold == 0) {
+        lock<mutex> lk(circuit_mutex_);
+        for (auto& entry: circuits_) {
+            entry.second->set_policy(0, recovery_timeout, half_open_max_requests);
+        }
         return true;
     }
     shared_ptr<proxy_circuit_breaker> breaker;
@@ -2426,9 +2561,10 @@ void reverse_proxy_filter::breaker_record(const string& key, const bool success)
         breaker->record_success();
         return;
     }
-    const bool was_half_open = breaker->state() == circuit_state::half_open;
+    const auto before = breaker->state();
     breaker->record_failure();
-    if (was_half_open || breaker->consecutive_failures() >= failure_threshold) {
+    const auto after = breaker->state();
+    if (before != circuit_state::open && after == circuit_state::open) {
         circuit_open_count_.fetch_add(1, memory_order_relaxed);
     }
 }
@@ -2451,6 +2587,9 @@ void reverse_proxy_filter::breaker_release_probe(const string& key) const {
 
 unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy_backend& backend) {
     purge_expired_idle();
+    if (stopping_.load(memory_order_relaxed)) {
+        return nullptr;
+    }
 
     const string& key = backend_key(backend);
     auto& local = backend_thread_cache();
@@ -2497,8 +2636,22 @@ unique_ptr<http_client> reverse_proxy_filter::acquire_backend_client(const proxy
                 }
                 ++state.waiting;
                 const auto wait_begin = steady_clock::now();
-                pool_cv_.wait(lk, [&] { return state.active < max_connections_per_backend; });
+                bool admitted = false;
+                if (pool_wait_timeout > milliseconds(0)) {
+                    admitted = pool_cv_.wait_until(lk, steady_clock::now() + pool_wait_timeout, [&] {
+                        return state.active < max_connections_per_backend || stopping_.load(memory_order_relaxed);
+                    });
+                } else {
+                    pool_cv_.wait(lk, [&] {
+                        return state.active < max_connections_per_backend || stopping_.load(memory_order_relaxed);
+                    });
+                    admitted = true;
+                }
                 --state.waiting;
+                if (!admitted || stopping_.load(memory_order_relaxed)) {
+                    queue_rejection_count_.fetch_add(1, memory_order_relaxed);
+                    return nullptr;
+                }
                 pool_wait_count_.fetch_add(1, memory_order_relaxed);
                 const auto wait_us =
                         static_cast<uint32_t>(duration<double, micro>(steady_clock::now() - wait_begin).count());
@@ -2825,6 +2978,19 @@ ctx_(&ctx) {
 
 reverse_proxy_filter::~reverse_proxy_filter() noexcept {
     try {
+        stopping_.store(true, memory_order_relaxed);
+        {
+            lock<mutex> lk(pool_mutex_);
+            pool_cv_.notify_all();
+        }
+        shared_ptr<reverse_proxy_async_state> async_state;
+        {
+            lock<mutex> lk(async_mutex_);
+            async_state = async_state_;
+        }
+        if (async_state) {
+            async_state->close_all();
+        }
         close_idle_connections();
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
@@ -2888,9 +3054,11 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
 
     const auto backend = select_backend(request);
     if (backend.scheme == "https") {
+#ifndef NEFORCE_STANDARD_20
         const bool should_continue = pre_filter(request, response);
         next(should_continue);
         return;
+#endif
     }
     if (backend.host.empty()) {
         inner::set_proxy_error_response(response, proxy_error::connect_failed);
@@ -2939,6 +3107,7 @@ void reverse_proxy_filter::pre_filter_async(http_request& request, http_response
     connection_options.connect_timeout = connect_timeout;
     connection_options.receive_timeout = receive_timeout;
     connection_options.idle_timeout = idle_timeout;
+    connection_options.pool_wait_timeout = pool_wait_timeout;
 
     shared_ptr<reverse_proxy_async_state> state;
     try {

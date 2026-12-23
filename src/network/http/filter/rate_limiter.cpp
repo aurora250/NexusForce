@@ -16,6 +16,41 @@ namespace {
 } // namespace
 
 
+string rate_limit_client_ip(const http_request& request, const size_t trusted_proxy_hops) {
+    if (request.trust_forwarded_headers) {
+        const string_view xff = request.header("X-Forwarded-For");
+        if (!xff.empty()) {
+            vector<string> hops;
+            size_t start = 0;
+            while (start <= xff.size()) {
+                size_t comma = xff.find(',', start);
+                if (comma == string_view::npos) {
+                    comma = xff.size();
+                }
+                string hop(xff.view(start, comma - start));
+                hop.trim();
+                if (!hop.empty()) {
+                    hops.push_back(move(hop));
+                }
+                if (comma >= xff.size()) {
+                    break;
+                }
+                start = comma + 1;
+            }
+            if (!hops.empty()) {
+                const size_t skip = trusted_proxy_hops > 0 ? trusted_proxy_hops - 1 : 0;
+                const size_t index = hops.size() > skip ? hops.size() - 1 - skip : 0;
+                return hops[index];
+            }
+        }
+        const string_view xri = request.header("X-Real-IP");
+        if (!xri.empty()) {
+            return string(xri);
+        }
+    }
+    return string(request.client_ip());
+}
+
 token_bucket::token_bucket(double rate, double burst) :
 tokens(burst),
 last_refill(current_time_ms()),
@@ -85,9 +120,15 @@ void token_bucket::refill(const milliseconds now) {
     last_refill = now;
 }
 
-void token_bucket_limiter::set_default_rate(const double rate) { default_rate_ = rate; }
+void token_bucket_limiter::set_default_rate(const double rate) {
+    lock<mutex> lk(mutex_);
+    default_rate_ = rate;
+}
 
-void token_bucket_limiter::set_default_burst(const double burst) { default_burst_ = burst; }
+void token_bucket_limiter::set_default_burst(const double burst) {
+    lock<mutex> lk(mutex_);
+    default_burst_ = burst;
+}
 
 size_t token_bucket_limiter::size() const {
     lock<mutex> lk(mutex_);
@@ -163,7 +204,7 @@ bool token_bucket_filter::pre_filter(http_request& request, http_response& respo
         }
     }
     if (key.empty()) {
-        const string client_ip(request.client_ip());
+        const string client_ip = rate_limit_client_ip(request, trusted_proxy_hops);
         // Fail closed: a request without an identified peer shares the "unknown" bucket
         // instead of bypassing rate limiting entirely.
         key = client_ip.empty() ? "unknown" : client_ip;

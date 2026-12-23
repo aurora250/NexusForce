@@ -44,6 +44,8 @@ struct NEFORCE_API oidc_config {
     string end_session_endpoint;            ///< 登出后跳转地址，空则跳转 `/`
     seconds state_ttl{300};                 ///< state/nonce Cookie 有效期
     seconds clock_skew{60};                 ///< exp/nbf 时钟容差
+    seconds jwks_refresh_interval{300};     ///< JWKS 自动刷新间隔
+    seconds default_access_token_ttl{300};  ///< token 未提供 expires_in 且无 id_token exp 时的有效期，<=0 表示拒绝
     bool enable_pkce{true};                 ///< 是否启用 PKCE（S256）
     bool enabled{true};                     ///< 是否启用过滤器
 };
@@ -121,6 +123,14 @@ public:
     void set_id_token_secret(string secret);
 
     /**
+     * @brief 设置登录成功后的会话轮换回调
+     * @param rotator 回调，通常绑定 `http_server::regenerate_session`，返回 false 时登录失败
+     *
+     * 回调查找不到可用会话时必须返回 false，未设置时只轮换 CSRF token 而不轮换会话 ID。
+     */
+    void set_session_rotator(function<bool(http_request&)> rotator);
+
+    /**
      * @brief 构造授权 URL
      * @param state CSRF state
      * @param nonce OIDC nonce
@@ -193,13 +203,18 @@ public:
 private:
     oidc_config config_;
     mutable mutex mutex_;
+    mutable mutex jwks_mutex_;
     oidc_token_exchanger exchanger_;
     mutable http_jwks jwks_;
     mutable bool jwks_loaded_{false};
+    mutable milliseconds jwks_fetched_at_{0};
+    mutable milliseconds jwks_attempt_at_{0};
+    function<bool(http_request&)> session_rotator_;
     string id_token_secret_;
     string cookie_key_;
 
-    NEFORCE_NODISCARD bool ensure_jwks() const;
+    NEFORCE_NODISCARD bool refresh_jwks() const;
+    NEFORCE_NODISCARD bool ensure_jwks_for(string_view id_token) const;
     NEFORCE_NODISCARD optional<oidc_token_result> exchange(const oidc_token_request& request) const;
     NEFORCE_NODISCARD bool verify_id_token(string_view id_token, string_view expected_nonce,
                                            http_jwt_claims& claims) const;

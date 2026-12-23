@@ -1584,7 +1584,8 @@ TEST(Http3ServerBranchTest, NegotiatesResponseHeadersAndTrailers) {
     router.get("/large-headers", [&](http_request&, http_response& response) {
         response.status = http_status::ok;
         for (int index = 0; index < 1200; ++index) {
-            response.set_header("x-h-" + to_string(index), header_value);
+            const string header = "x-h-" + to_string(index);
+            response.set_header(header.view(), header_value);
         }
     });
     http3_server server(pair.server(), router);

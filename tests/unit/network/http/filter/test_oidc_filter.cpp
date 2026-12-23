@@ -519,6 +519,7 @@ TEST(OidcFilterTest, LogoutClearsAuthenticationState) {
     http_session session;
     session.set("oidc.access_token", "access");
     session.set("oidc.id_token", "id");
+    session.set("oidc.expires_at", to_string(timestamp::now().value() + 3600));
     http_request request;
     request.method = http_method::GET();
     request.path = "/protected";
@@ -868,9 +869,9 @@ TEST(OidcExtra, AuthenticationRefreshLogoutAndPreFilterPaths) {
 
         session.set("oidc.access_token", "token");
         session.set("oidc.expires_at", "not-a-number");
-        EXPECT_TRUE(filter.is_authenticated(request));
+        EXPECT_FALSE(filter.is_authenticated(request));
         session.set("oidc.expires_at", "0");
-        EXPECT_TRUE(filter.is_authenticated(request));
+        EXPECT_FALSE(filter.is_authenticated(request));
         session.set("oidc.expires_at", to_string(static_cast<int64_t>(now) - 10));
         EXPECT_TRUE(filter.is_authenticated(request));
         session.set("oidc.expires_at", to_string(static_cast<int64_t>(now) - 120));
@@ -960,6 +961,7 @@ TEST(OidcExtra, AuthenticationRefreshLogoutAndPreFilterPaths) {
     {
         http_session session;
         session.set("oidc.access_token", "valid");
+        session.set("oidc.expires_at", to_string(timestamp::now().value() + 3600));
         http_request request;
         request.method = http_method::GET();
         request.path = "/protected";
@@ -1545,4 +1547,91 @@ TEST(OidcAdditional, IdTokenOnlyResultAndSessionStates) {
     EXPECT_TRUE(filter.logout(protected_request));
     EXPECT_TRUE(session.get("oidc.id_token").empty());
     EXPECT_FALSE(filter.logout(protected_request));
+}
+
+TEST(OidcSecurity, SuccessfulLoginRotatesSessionAndCsrfToken) {
+    const int64_t now = timestamp::now().value();
+    oidc_config config = base_config();
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    bool rotator_called = false;
+    filter.set_session_rotator([&](http_request& request) {
+        rotator_called = true;
+        http_session* session = request.session.materialized();
+        if (session == nullptr || session->session_id().empty()) {
+            return false;
+        }
+        session->regenerate_id();
+        return true;
+    });
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.access_token = "access-rotated";
+        result.expires_in = seconds{3600};
+        result.id_token =
+                oidc_id_token("hs-secret", config.issuer, config.client_id, "sub-rotated", login.nonce, now + 3600);
+        return result;
+    });
+    http_session session;
+    session.id = "pre-login-session";
+    session.set("_csrf_token", "pre-login-csrf");
+    session.set("_csrf_token_issued", "1");
+    http_request request = callback_for_login(config, login, "code-rotate");
+    request.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(request, response));
+    EXPECT_TRUE(rotator_called);
+    EXPECT_NE(session.session_id(), "pre-login-session");
+    EXPECT_TRUE(session.get("_csrf_token").empty());
+    EXPECT_EQ(session.get("oidc.access_token"), "access-rotated");
+}
+
+TEST(OidcSecurity, FailedSessionRotationAbortsLogin) {
+    const int64_t now = timestamp::now().value();
+    oidc_config config = base_config();
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    const auto login = login_via_filter(filter, config);
+    ASSERT_FALSE(login.state.empty());
+    filter.set_session_rotator([](http_request&) { return false; });
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.access_token = "must-not-store";
+        result.expires_in = seconds{3600};
+        result.id_token =
+                oidc_id_token("hs-secret", config.issuer, config.client_id, "sub-fail", login.nonce, now + 3600);
+        return result;
+    });
+    http_session session;
+    session.touch();
+    http_request request = callback_for_login(config, login, "code-fail-rotate");
+    request.session = &session;
+    http_response response;
+    EXPECT_FALSE(filter.handle_callback(request, response));
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 500u);
+    EXPECT_TRUE(session.get("oidc.access_token").empty());
+}
+
+TEST(OidcSecurity, CallbackRejectsSchemeRelativeRedirectTarget) {
+    const int64_t now = timestamp::now().value();
+    oidc_config config = base_config();
+    config.id_token_hs256_secret = "hs-secret";
+    oidc_filter filter(config);
+    const string payload = state_payload(now + 300, "state-evil", "nonce-evil", "", "//evil.example/phish");
+    filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
+        oidc_token_result result;
+        result.access_token = "access";
+        result.expires_in = seconds{3600};
+        result.id_token = oidc_id_token("hs-secret", config.issuer, config.client_id, "sub", "nonce-evil", now + 3600);
+        return result;
+    });
+    http_session session;
+    http_request request =
+            callback_request(config, "state=state-evil&code=code-evil", state_cookie(payload, "client-secret"));
+    request.session = &session;
+    http_response response;
+    ASSERT_TRUE(filter.handle_callback(request, response));
+    EXPECT_EQ(response.redirect_url, "/");
 }

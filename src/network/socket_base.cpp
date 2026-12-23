@@ -57,7 +57,7 @@ namespace {
 
 bool socket_exception::is_would_block(int error) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    return error == WSAEWOULDBLOCK;
+    return error == WSAEWOULDBLOCK || error == WSAETIMEDOUT;
 #else
     return error == EWOULDBLOCK;
 #endif

@@ -1,3 +1,4 @@
+#include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509.hpp>
@@ -55,6 +56,54 @@ namespace {
     byte_vector oid_ec_public_key() { return from_hex("2a8648ce3d0201").value(); }
 
     byte_vector oid_ed25519() { return from_hex("2b6570").value(); }
+
+    byte_vector rsa_oid_value() { return from_hex("2a864886f70d010101").value(); }
+
+    byte_vector seq_of(const vector<byte_vector>& parts) { return tlv(0x30, concat(parts)); }
+
+    byte_vector null_der() { return tlv(0x05, {}); }
+
+    byte_vector integer_der(const byte_vector& content) { return tlv(0x02, content); }
+
+    byte_vector ec_generator_bits() {
+        const byte_vector point =
+                from_hex("046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe"
+                         "1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5")
+                        .value();
+        byte_vector content{0x00};
+        for (byte_t b: point) {
+            content.push_back(b);
+        }
+        return tlv(0x03, content);
+    }
+
+    byte_vector sec1_scalar_one() {
+        byte_vector scalar(32, 0);
+        scalar[31] = 1;
+        return seq_of({integer_der({1}), tlv(0x04, scalar), tlv(0xA0, tlv(0x06, oid_p256()))});
+    }
+
+    struct spki_parts {
+        byte_vector algorithm;
+        byte_vector bits;
+    };
+
+    optional<spki_parts> split_spki(const byte_vector& der) {
+        der_reader reader(const_byte_view(der.data(), der.size()));
+        asn1_element top;
+        if (!reader.next(top) || !reader.enter(top)) {
+            return none;
+        }
+        asn1_element algorithm;
+        asn1_element bits;
+        if (!reader.next(algorithm) || !reader.next(bits)) {
+            return none;
+        }
+        spki_parts result;
+        result.algorithm.assign(algorithm.raw.begin(), algorithm.raw.end());
+        result.bits.assign(bits.raw.begin(), bits.raw.end());
+        return result;
+    }
 } // namespace
 
 
@@ -397,4 +446,197 @@ TEST(KeyTest, RejectsWrongPemLabelsAndUnsupportedAlgorithms) {
     ASSERT_TRUE(public_value.is_valid());
     EXPECT_FALSE(public_value.verify(static_cast<signature_algorithm>(0xFE), const_byte_view(message, 1),
                                      const_byte_view(message, 1)));
+}
+
+TEST(KeyTest, CoversSpkiParserErrorBranches) {
+    const byte_vector rsa_alg = seq_of({tlv(0x06, rsa_oid_value()), null_der()});
+    const byte_vector rsa_alg_no_param = seq_of({tlv(0x06, rsa_oid_value())});
+    const byte_vector rsa_alg_extra = seq_of({tlv(0x06, rsa_oid_value()), null_der(), null_der()});
+    const byte_vector rsa_alg_bad_param = seq_of({tlv(0x06, rsa_oid_value()), tlv(0x04, {0x01})});
+    const byte_vector rsa_spki = read_file("tests/resource/crypto/rsa_spki.der");
+    ASSERT_FALSE(rsa_spki.empty());
+    const optional<spki_parts> parts = split_spki(rsa_spki);
+    ASSERT_TRUE(parts.has_value());
+    EXPECT_TRUE(public_key::parse(rsa_spki.view()).has_value());
+    EXPECT_TRUE(public_key::parse(seq_of({rsa_alg_no_param, parts->bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg_extra, parts->bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg_bad_param, parts->bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg, tlv(0x04, {0x01})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg, tlv(0x03, {})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg, tlv(0x03, {0x01, 0x00, 0x01})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg, tlv(0x03, {0x00, 0x30, 0x00})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({rsa_alg, parts->bits, null_der()}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(concat({rsa_spki, null_der()}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, seq_of({})).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({tlv(0x30, {})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({tlv(0x30, tlv(0x04, {0x01}))}).view()).has_value());
+
+    const byte_vector ec_alg = seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256())});
+    const byte_vector ec_bits = ec_generator_bits();
+    const byte_vector ec_missing_curve = seq_of({tlv(0x06, oid_ec_public_key())});
+    const byte_vector ec_curve_octet = seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x04, {0x00})});
+    const byte_vector ec_bad_curve =
+            seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x06, from_hex("2a8648ce3d030199").value())});
+    const byte_vector ec_alg_extra = seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256()), null_der()});
+    EXPECT_FALSE(public_key::parse(seq_of({ec_missing_curve, ec_bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_curve_octet, ec_bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_bad_curve, ec_bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg_extra, ec_bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg, tlv(0x04, {0x00})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg, tlv(0x03, {})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg, tlv(0x03, {0x01, 0x00, 0x01})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg, tlv(0x03, {0x00, 0x30, 0x00})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ec_alg, ec_bits, null_der()}).view()).has_value());
+    EXPECT_TRUE(public_key::parse(seq_of({ec_alg, ec_bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(concat({seq_of({ec_alg, ec_bits}), null_der()}).view()).has_value());
+
+    const byte_vector ed_alg = seq_of({tlv(0x06, oid_ed25519())});
+    const byte_vector ed_payload = concat({byte_vector{0x00}, byte_vector(32, 0x01)});
+    const byte_vector ed_bits = tlv(0x03, ed_payload);
+    EXPECT_TRUE(public_key::parse(seq_of({ed_alg, ed_bits}).view()).has_value());
+    EXPECT_FALSE(
+            public_key::parse(seq_of({seq_of({tlv(0x06, oid_ed25519()), null_der()}), ed_bits}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ed_alg}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ed_alg, tlv(0x04, {0x00})}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ed_alg, tlv(0x03, {0x00, 0x01})}).view()).has_value());
+    EXPECT_FALSE(
+            public_key::parse(seq_of({ed_alg, tlv(0x03, concat({byte_vector{0x01}, byte_vector(32, 0x01)}))}).view())
+                    .has_value());
+    EXPECT_FALSE(public_key::parse(seq_of({ed_alg, ed_bits, null_der()}).view()).has_value());
+    EXPECT_FALSE(public_key::parse(concat({seq_of({ed_alg, ed_bits}), null_der()}).view()).has_value());
+}
+
+TEST(KeyTest, CoversPkcs8AndLegacyParserErrorBranches) {
+    const byte_vector version0 = integer_der({0x00});
+    const byte_vector rsa_pkcs1 = read_file("tests/resource/crypto/rsa_pkcs1_private.der");
+    ASSERT_FALSE(rsa_pkcs1.empty());
+    const byte_vector rsa_alg = seq_of({tlv(0x06, rsa_oid_value()), null_der()});
+    const byte_vector rsa_alg_octet = seq_of({tlv(0x06, rsa_oid_value()), tlv(0x04, {0})});
+    const byte_vector rsa_alg_extra = seq_of({tlv(0x06, rsa_oid_value()), null_der(), null_der()});
+    const byte_vector rsa_inner = tlv(0x04, rsa_pkcs1);
+
+    EXPECT_FALSE(private_key::parse(tlv(0x04, {}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({tlv(0x04, {0})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, tlv(0x04, {0})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, seq_of({})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, seq_of({tlv(0x04, {0})})}).view()).has_value());
+    EXPECT_TRUE(private_key::parse(seq_of({version0, rsa_alg, rsa_inner}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg_octet, rsa_inner}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg_extra, rsa_inner}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg, integer_der({1})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg, tlv(0x04, {0x30, 0x00})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg, rsa_inner, null_der()}).view()).has_value());
+
+    const byte_vector sec1 = sec1_scalar_one();
+    const byte_vector ec_alg = seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256())});
+    EXPECT_TRUE(private_key::parse(seq_of({version0, ec_alg, tlv(0x04, sec1)}).view()).has_value());
+    EXPECT_FALSE(
+            private_key::parse(seq_of({version0, seq_of({tlv(0x06, oid_ec_public_key())}), tlv(0x04, sec1)}).view())
+                    .has_value());
+    EXPECT_FALSE(private_key::parse(
+                         seq_of({version0, seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x04, {0})}), tlv(0x04, sec1)})
+                                 .view())
+                         .has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0,
+                                            seq_of({tlv(0x06, oid_ec_public_key()),
+                                                    tlv(0x06, from_hex("2a8648ce3d030199").value())}),
+                                            tlv(0x04, sec1)})
+                                            .view())
+                         .has_value());
+    EXPECT_FALSE(private_key::parse(
+                         seq_of({version0, seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256()), null_der()}),
+                                 tlv(0x04, sec1)})
+                                 .view())
+                         .has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ec_alg, integer_der({1})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ec_alg, tlv(0x04, {0x30, 0x00})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ec_alg, tlv(0x04, sec1), null_der()}).view()).has_value());
+    EXPECT_FALSE(
+            private_key::parse(seq_of({version0, ec_alg, tlv(0x04, concat({sec1, null_der()}))}).view()).has_value());
+
+    const byte_vector ed_alg = seq_of({tlv(0x06, oid_ed25519())});
+    const byte_vector seed(32, 0x01);
+    EXPECT_TRUE(private_key::parse(seq_of({version0, ed_alg, tlv(0x04, seed)}).view()).has_value());
+    EXPECT_TRUE(
+            private_key::parse(seq_of({version0, ed_alg, tlv(0x04, concat({byte_vector{0x04, 0x20}, seed}))}).view())
+                    .has_value());
+    EXPECT_FALSE(
+            private_key::parse(seq_of({version0, ed_alg, tlv(0x04, concat({byte_vector{0x04, 0x21}, seed}))}).view())
+                    .has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ed_alg, integer_der({1})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ed_alg, tlv(0x04, seed), null_der()}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(
+                         seq_of({version0, seq_of({tlv(0x06, from_hex("2b6571").value())}), tlv(0x04, seed)}).view())
+                         .has_value());
+
+    EXPECT_TRUE(private_key::parse(rsa_pkcs1.view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, integer_der({1})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, tlv(0x04, {0x00})}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, tlv(0x01, {0x00})}).view()).has_value());
+}
+
+TEST(KeyTest, CoversMalformedEcdsaSignatureBranches) {
+    const byte_vector sec1 = sec1_scalar_one();
+    const optional<private_key> ec_key = private_key::parse(sec1.view());
+    ASSERT_TRUE(ec_key.has_value());
+    const public_key ec_public = ec_key->corresponding_public_key();
+    ASSERT_TRUE(ec_public.is_valid());
+    const byte_t message_bytes[] = {1, 2, 3};
+    const const_byte_view message(message_bytes, 3);
+    auto rejects = [&](const byte_vector& signature) {
+        EXPECT_FALSE(ec_public.verify(signature_algorithm::ecdsa_secp256r1_sha256, message, signature.view()));
+    };
+    rejects(tlv(0x04, {}));
+    rejects(seq_of({}));
+    rejects(seq_of({tlv(0x02, {0x01})}));
+    rejects(seq_of({tlv(0x02, {0x01}), tlv(0x02, {0x01}), tlv(0x02, {0x01})}));
+    rejects(seq_of({tlv(0x02, {}), tlv(0x02, {0x01})}));
+    rejects(seq_of({tlv(0x04, {0x01}), tlv(0x02, {0x01})}));
+    rejects(seq_of({tlv(0x02, {0x80}), tlv(0x02, {0x01})}));
+    rejects(seq_of({tlv(0x02, {0x01}), tlv(0x02, {0x80})}));
+    rejects(concat({seq_of({tlv(0x02, {0x01}), tlv(0x02, {0x01})}), null_der()}));
+}
+
+TEST(KeyTest, CoversKeyObjectMethodBranches) {
+    const byte_vector rsa_der = read_file("tests/resource/crypto/rsa_pkcs1_private.der");
+    ASSERT_FALSE(rsa_der.empty());
+    const optional<private_key> rsa_key = private_key::parse(rsa_der.view());
+    ASSERT_TRUE(rsa_key.has_value());
+    EXPECT_TRUE(rsa_key->is_valid());
+    const public_key rsa_public = rsa_key->corresponding_public_key();
+    ASSERT_TRUE(rsa_public.is_valid());
+    const byte_t message_bytes[] = {1, 2, 3};
+    const const_byte_view message(message_bytes, 3);
+    EXPECT_FALSE(rsa_key->sign(signature_algorithm::rsa_pss_rsae_sha256, message).empty());
+    EXPECT_THROW(ignore = rsa_key->sign(signature_algorithm::ecdsa_secp256r1_sha256, message), value_exception);
+    EXPECT_THROW(ignore = rsa_key->sign(signature_algorithm::ed25519, message), value_exception);
+    EXPECT_FALSE(rsa_public.verify(signature_algorithm::ecdsa_secp256r1_sha256, message, const_byte_view()));
+    EXPECT_FALSE(rsa_public.verify(signature_algorithm::ed25519, message, const_byte_view()));
+
+    const byte_vector sec1 = sec1_scalar_one();
+    const optional<private_key> ec_key = private_key::parse(sec1.view());
+    ASSERT_TRUE(ec_key.has_value());
+    EXPECT_TRUE(ec_key->is_valid());
+    const public_key ec_public = ec_key->corresponding_public_key();
+    ASSERT_TRUE(ec_public.is_valid());
+    const byte_vector ec_signature = ec_key->sign(signature_algorithm::ecdsa_secp256r1_sha256, message);
+    EXPECT_FALSE(ec_signature.empty());
+    EXPECT_THROW(ignore = ec_key->sign(signature_algorithm::ecdsa_secp384r1_sha384, message), value_exception);
+    EXPECT_THROW(ignore = ec_key->sign(signature_algorithm::rsa_pkcs1_sha256, message), value_exception);
+    const byte_t dummy[] = {1};
+    EXPECT_FALSE(ec_public.verify(signature_algorithm::rsa_pkcs1_sha256, message, const_byte_view(dummy, 1)));
+    EXPECT_FALSE(ec_public.verify(signature_algorithm::ecdsa_secp384r1_sha384, message, const_byte_view(dummy, 1)));
+    EXPECT_FALSE(ec_public.verify(signature_algorithm::ed25519, message, const_byte_view(dummy, 1)));
+
+    ed25519_public_key ed_raw{};
+    const optional<public_key> ed_public = public_key::from_ed25519(ed_raw);
+    ASSERT_TRUE(ed_public.has_value());
+    EXPECT_FALSE(ed_public->verify(signature_algorithm::rsa_pkcs1_sha256, message, const_byte_view(dummy, 1)));
+    EXPECT_FALSE(ed_public->verify(signature_algorithm::ed25519, message, const_byte_view(dummy, 1)));
 }

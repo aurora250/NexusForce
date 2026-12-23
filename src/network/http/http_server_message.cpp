@@ -244,14 +244,14 @@ bool http_session_handle::operator!=(nullptr_t) const noexcept { return session_
 
 http_session_handle::operator bool() const noexcept { return session_ != nullptr; }
 
-string_view http_server_request::parameter(const string& name) const {
+string_view http_server_request::parameter(const string_view name) const {
     const auto it = parameters.find(name);
     return it != parameters.end() ? it->second.view() : "";
 }
 
 void http_server_request::set_parameter(const string& name, string value) { parameters[name] = move(value); }
 
-bool http_server_request::has_parameter(const string& name) const { return parameters.find(name) != parameters.end(); }
+bool http_server_request::has_parameter(const string_view name) const { return parameters.contains(name); }
 
 bool http_server_request::push(const string_view path, const flat_unordered_map<string, string>& headers) {
     if (!push_callback) {
@@ -260,18 +260,18 @@ bool http_server_request::push(const string_view path, const flat_unordered_map<
     return push_callback(path, headers);
 }
 
-string_view http_server_request::cookie(const string& name) const {
+string_view http_server_request::cookie(const string_view name) const {
     const auto it = cookies.find(name);
     return it != cookies.end() ? it->second.view() : "";
 }
 
 void http_server_request::set_cookie(const string& name, string value) { cookies[name] = move(value); }
 
-bool http_server_request::has_cookie(const string& name) const { return cookies.find(name) != cookies.end(); }
+bool http_server_request::has_cookie(const string_view name) const { return cookies.contains(name); }
 
-string_view http_server_request::header(const string& name) const {
+string_view http_server_request::header(const string_view name) const {
     for (const auto& entry: headers) {
-        if (entry.first.compare_ignore_case(name.view()) == 0) {
+        if (entry.first.compare_ignore_case(name) == 0) {
             return entry.second.view();
         }
     }
@@ -300,9 +300,9 @@ string_view http_server_request::header_ci(const string_view name) const {
     return "";
 }
 
-void http_server_request::set_header(const string& name, string value) {
+void http_server_request::set_header(const string_view name, string value) {
     for (auto& entry: headers) {
-        if (entry.first.compare_ignore_case(name.view()) == 0) {
+        if (entry.first.compare_ignore_case(name) == 0) {
             entry.second = move(value);
             return;
         }
@@ -310,9 +310,9 @@ void http_server_request::set_header(const string& name, string value) {
     headers[name] = move(value);
 }
 
-bool http_server_request::has_header(const string& name) const {
+bool http_server_request::has_header(const string_view name) const {
     for (const auto& entry: headers) {
-        if (entry.first.compare_ignore_case(name.view()) == 0) {
+        if (entry.first.compare_ignore_case(name) == 0) {
             return true;
         }
     }
@@ -477,11 +477,11 @@ http_request http_request::parse(const string_view str) {
         }
         const string_view value = http_trim_ows(raw_value);
 
-        if (request.has_header(string(name))) {
-            if (http_iequals(name, http_key::Host().view())) {
+        if (request.has_header(name)) {
+            if (http_iequals(name, http_key::Host())) {
                 NEFORCE_THROW_EXCEPTION(http_exception("Multiple Host headers"));
             }
-            if (http_iequals(name, http_key::Content_Length().view())) {
+            if (http_iequals(name, http_key::Content_Length())) {
                 try {
                     const auto previous = uinteger64::parse(request.header_ci(name)).value();
                     const auto current = uinteger64::parse(value).value();
@@ -495,11 +495,11 @@ http_request http_request::parse(const string_view str) {
                 }
                 continue;
             }
-            const string combined = string(request.header_ci(name)) +
-                                    (http_iequals(name, http_key::Cookie().view()) ? "; " : ", ") + string(value);
-            request.set_header(string(name), combined);
+            const string combined =
+                    string(request.header_ci(name)) + (http_iequals(name, http_key::Cookie()) ? "; " : ", ") + value;
+            request.set_header(name, combined);
         } else {
-            request.set_header(string(name), string(value));
+            request.set_header(name, value);
         }
     }
     if (!header_end_found) {
@@ -546,7 +546,7 @@ string http_request::to_string() const {
     }
 
     if (!body.empty() && !has_header(http_key::Content_Length())) {
-        result += http_key::Content_Length() + ": " + _NEFORCE to_string(body.size()) + "\r\n";
+        result += http_key::Content_Length() + ": "_s + _NEFORCE to_string(body.size()) + "\r\n";
     }
 
     result += "\r\n";
@@ -584,7 +584,7 @@ string http_response::build_header_string() const {
                              !version.starts_with("HTTP/1.0") && !has_header(http_key::Transfer_Encoding());
     for (const auto& header: headers) {
         validate_response_header(header.first.view(), header.second.view());
-        if ((use_chunked || streaming) && header.first.compare_ignore_case(http_key::Content_Length().view()) == 0) {
+        if ((use_chunked || streaming) && header.first.compare_ignore_case(http_key::Content_Length()) == 0) {
             // RFC 9112 §6.1: Transfer-Encoding and Content-Length must not both appear.
             continue;
         }
@@ -611,10 +611,10 @@ string http_response::build_header_string() const {
     }
 
     if (use_chunked) {
-        result += http_key::Transfer_Encoding() + ": chunked\r\n";
+        result += http_key::Transfer_Encoding() + ": chunked\r\n"_s;
     } else if (redirect_url.empty() && !suppress_content_length && !streaming && allows_body() &&
                !has_header(http_key::Content_Length())) {
-        result += http_key::Content_Length() + ": " + _NEFORCE to_string(body_view().size()) + "\r\n";
+        result += http_key::Content_Length() + ": "_s + _NEFORCE to_string(body_view().size()) + "\r\n";
     }
 
     result += "\r\n";
@@ -625,19 +625,19 @@ http_server_response::http_server_response() {
     headers[http_key::Content_Type()] = http_content::PLAIN_TEXT().to_string() + "; charset=utf-8";
 }
 
-string_view http_server_response::header(const string& name) const {
+string_view http_server_response::header(const string_view name) const {
     for (const auto& entry: headers) {
-        if (entry.first.compare_ignore_case(name.view()) == 0) {
+        if (entry.first.compare_ignore_case(name) == 0) {
             return entry.second.view();
         }
     }
     return "";
 }
 
-void http_server_response::set_header(const string& name, string value) {
-    validate_response_header(name.view(), value.view());
+void http_server_response::set_header(const string_view name, string value) {
+    validate_response_header(name, value.view());
     for (auto& entry: headers) {
-        if (entry.first.compare_ignore_case(name.view()) == 0) {
+        if (entry.first.compare_ignore_case(name) == 0) {
             entry.second = move(value);
             return;
         }
@@ -652,9 +652,9 @@ bool http_server_response::push(const string_view path, const flat_unordered_map
     return push_callback(path, headers);
 }
 
-bool http_server_response::has_header(const string& name) const {
+bool http_server_response::has_header(const string_view name) const {
     for (const auto& entry: headers) {
-        if (entry.first.compare_ignore_case(name.view()) == 0) {
+        if (entry.first.compare_ignore_case(name) == 0) {
             return true;
         }
     }

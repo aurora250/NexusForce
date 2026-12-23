@@ -596,3 +596,39 @@ TEST_F(HttpSessionTest, SessionHandleSharedPtrAndLazyResolvers) {
     EXPECT_FALSE(null_handle.created());
     EXPECT_EQ(null_handle.materialized(), nullptr);
 }
+
+TEST_F(HttpSessionTest, GetReturnsStableCopyUnderMutation) {
+    http_session session;
+    session.id = "copy";
+    session.set("key", "original");
+    const string copy = session.get("key");
+    session.set("key", "changed");
+    EXPECT_EQ(copy, "original");
+    session.clear();
+    EXPECT_EQ(copy, "original");
+    EXPECT_TRUE(session.get("key").empty());
+}
+
+TEST_F(HttpSessionTest, SlotProxyAssignsAndCopiesWithoutInternalReference) {
+    http_session session;
+    session.id = "slot";
+    session["user"] = "john";
+    EXPECT_EQ(session["user"], "john");
+    const string value = session["user"];
+    session["user"] = string("jane");
+    EXPECT_EQ(value, "john");
+    EXPECT_EQ(session.get("user"), "jane");
+    EXPECT_TRUE(session["user"] != "john");
+    session.clear();
+    EXPECT_EQ(value, "john");
+}
+
+TEST_F(HttpSessionTest, GenerateIdIs128BitHexAndUnique) {
+    const string first = http_session::generate_id();
+    const string second = http_session::generate_id();
+    EXPECT_EQ(first.size(), 32u);
+    for (const char c: first) {
+        EXPECT_TRUE((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'));
+    }
+    EXPECT_NE(first, second);
+}

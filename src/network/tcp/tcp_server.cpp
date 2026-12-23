@@ -16,6 +16,11 @@ namespace {
         count_(move(count)) {}
         ~handshake_slot() { --*count_; }
     };
+
+    struct active_connection_guard {
+        atomic<size_t>* counter;
+        ~active_connection_guard() noexcept { counter->fetch_sub(1); }
+    };
 } // namespace
 
 
@@ -29,7 +34,7 @@ void tcp_server_base::accept_loop() {
     const auto handshake_limit = pending_handshake_limit();
     const auto handshakes = make_shared<atomic<size_t>>(0);
 
-    while (running_) {
+    while (running_.load() && accepting_.load()) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ::WSAPOLLFD pfd{};
         pfd.fd = static_cast<::SOCKET>(acceptor_fd);
@@ -50,6 +55,12 @@ void tcp_server_base::accept_loop() {
         try {
             auto client_opt = accept_one();
             if (!client_opt) {
+                continue;
+            }
+
+            const size_t limit = max_connections_.load();
+            if (limit != 0 && active_connections_.load() >= limit) {
+                // Admission control: dropping the socket here keeps reactor worker threads free for admitted clients.
                 continue;
             }
 
@@ -81,7 +92,9 @@ void tcp_server_base::accept_loop() {
                 }
             }
             auto holder = make_shared<unique_ptr<tcp_socket>>(move(*client_opt));
+            active_connections_.fetch_add(1);
             ctx_.post([this, handler = move(handler), holder = move(holder), admission = move(admission)]() mutable {
+                active_connection_guard active_guard{&active_connections_};
                 try {
                     const bool prepared = running_ && prepare_client(**holder);
                     admission.reset();
@@ -177,6 +190,8 @@ bool tcp_server_base::start(const int backlog) noexcept {
         }
 
         running_ = true;
+        accepting_ = true;
+        active_connections_.store(0);
         worker_threads_.emplace_back([this] {
             try {
                 accept_loop();
@@ -191,6 +206,7 @@ bool tcp_server_base::start(const int backlog) noexcept {
         return true;
     } catch (...) {
         running_ = false;
+        accepting_ = false;
         ctx_work_.reset();
         acceptor_.reset();
         return false;
@@ -202,6 +218,8 @@ void tcp_server_base::stop() {
     if (!running_.compare_exchange_strong(expected, false)) {
         return;
     }
+
+    accepting_.store(false);
 
     ctx_work_.reset();
     ctx_.stop();
@@ -223,6 +241,12 @@ void tcp_server_base::stop() {
         }
     }
 }
+
+void tcp_server_base::set_max_connections(const size_t limit) noexcept { max_connections_.store(limit); }
+
+size_t tcp_server_base::active_connection_count() const noexcept { return active_connections_.load(); }
+
+void tcp_server_base::begin_shutdown() noexcept { accepting_.store(false); }
 
 bool tcp_server_base::is_running() const noexcept { return running_; }
 

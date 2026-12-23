@@ -2352,12 +2352,29 @@ TEST(QuicUdpRawServerTest, DrainTimesOutUntilAcknowledgedThenCloses) {
         }
         return false;
     }));
-    quic_frame ack;
-    ack.type = quic_frame_type::ack;
-    ack.largest_acknowledged = packet_number;
-    ack.ack_ranges = {quic_ack_range{packet_number, packet_number}};
-    server.send_frames({ack});
-    ASSERT_TRUE(wait_condition([&] { return client->bytes_in_flight() == 0; }));
+    (void) packet_number;
+    const auto ack_deadline = steady_clock::now() + milliseconds(2000);
+    while (steady_clock::now() < ack_deadline && client->bytes_in_flight() != 0) {
+        uint64_t largest = 0;
+        bool any = false;
+        for (const raw_peer_packet& packet: server.received_frames()) {
+            if (packet.space == quic_packet_space::application) {
+                largest = any ? max(largest, packet.packet_number) : packet.packet_number;
+                any = true;
+            }
+        }
+        if (!any) {
+            this_thread::sleep_for_ms(1);
+            continue;
+        }
+        quic_frame ack;
+        ack.type = quic_frame_type::ack;
+        ack.largest_acknowledged = largest;
+        ack.ack_ranges = {quic_ack_range{0, largest}};
+        server.send_frames({ack});
+        this_thread::sleep_for_ms(5);
+    }
+    EXPECT_EQ(client->bytes_in_flight(), 0u);
     EXPECT_TRUE(client->drain(milliseconds(2000)));
     server.clear_received();
     client->close_connection(http3_error::no_error);
@@ -2763,7 +2780,28 @@ TEST(QuicUdpRawServerTest, StopSendingAndCancellationTearDownStreams) {
     client->cancel_stream(3, http3_error::request_cancelled);
     EXPECT_TRUE(client->connected());
     EXPECT_TRUE(wait_condition([&] { return received_frame_count(server, quic_frame_type::stop_sending) > 0; }));
-    EXPECT_EQ(received_frame_count(server, quic_frame_type::reset_stream), 5u);
+    vector<uint64_t> reset_streams;
+    for (const raw_peer_packet& packet: server.received_frames()) {
+        for (const quic_frame& frame: packet.frames) {
+            if (frame.type == quic_frame_type::reset_stream) {
+                bool seen = false;
+                for (const uint64_t id: reset_streams) {
+                    seen = seen || id == frame.stream_id;
+                }
+                if (!seen) {
+                    reset_streams.push_back(frame.stream_id);
+                }
+            }
+        }
+    }
+    EXPECT_EQ(reset_streams.size(), 5u);
+    for (const uint64_t id: {uint64_t{0}, uint64_t{4}, uint64_t{2}, uint64_t{1}, uint64_t{6}}) {
+        bool seen = false;
+        for (const uint64_t got: reset_streams) {
+            seen = seen || got == id;
+        }
+        EXPECT_TRUE(seen) << id;
+    }
     client->set_stream_error_handler({});
 }
 

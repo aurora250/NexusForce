@@ -1,4 +1,5 @@
 #include <NeForce/core/system/process_watcher.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <gtest/gtest.h>
 #include <helper/common.hpp>
 using namespace test;
@@ -127,7 +128,11 @@ TEST(TuiProcessWatcherTest, StartOptionsPropagateWorkDirEnvironmentAndRejectInva
     process_watcher watcher(ctx, s);
     process_watcher::option opt;
     opt.poll_interval_ms = 0;
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    opt.work_dir = environment::current_directory();
+#else
     opt.work_dir = "/tmp";
+#endif
     opt.env.push_back("NEFORCE_WATCHER=val");
     opt.env.push_back("MISSING_SEPARATOR");
     EXPECT_FALSE(watcher.start("nonexistent_executable_xyz_12345", {}, opt));
@@ -141,10 +146,16 @@ TEST(TuiProcessWatcherTest, StartOptionsPropagateWorkDirEnvironmentAndRejectInva
         code = value;
         ctx.stop();
     });
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "echo %NEFORCE_WATCHER%:%CD%"}, opt));
+    const string expected = string("val:") + opt.work_dir;
+#else
     ASSERT_TRUE(watcher.start("/bin/sh", {"-c", "printf '%s:%s' \"$NEFORCE_WATCHER\" \"$PWD\""}, opt));
+    const string expected = "val:/tmp";
+#endif
     reactor::work guard{ctx};
     ctx.run();
-    EXPECT_NE(output.view().find("val:/tmp"), string_view::npos) << output.data();
+    EXPECT_NE(output.view().find(expected.view()), string_view::npos) << output.data();
     EXPECT_EQ(code, 0);
     EXPECT_FALSE(watcher.running());
 }

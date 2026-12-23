@@ -472,7 +472,9 @@ TEST_F(RotatingFileTest, RetentionIgnoresMalformedRotationNames) {
     ASSERT_TRUE(filesystem::create_and_write(dot_suffix, "x"));
     ASSERT_TRUE(filesystem::create_and_write(bad_date_separator, "x"));
     ASSERT_TRUE(filesystem::create_and_write(bad_date_index, "x"));
+#ifndef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(filesystem::create_and_write(trailing_date_dot, "x"));
+#endif
     ASSERT_TRUE(filesystem::create_and_write(wrong_prefix, "x"));
     ASSERT_TRUE(filesystem::create_and_write(valid_old, "x"));
 
@@ -485,7 +487,9 @@ TEST_F(RotatingFileTest, RetentionIgnoresMalformedRotationNames) {
     EXPECT_TRUE(dot_suffix.exists());
     EXPECT_TRUE(bad_date_separator.exists());
     EXPECT_TRUE(bad_date_index.exists());
+#ifndef NEFORCE_PLATFORM_WINDOWS
     EXPECT_TRUE(trailing_date_dot.exists());
+#endif
     EXPECT_TRUE(wrong_prefix.exists());
     EXPECT_FALSE(valid_old.exists());
 }

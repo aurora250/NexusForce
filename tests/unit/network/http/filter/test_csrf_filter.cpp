@@ -205,6 +205,7 @@ TEST(CsrfStandards, HostPrefixForcesSecureCookie) {
     csrf_filter filter;
     filter.use_host_prefix = true;
     http_request request = make_request(http_method::GET(), "/");
+    request.secure_transport = true;
     http_response response;
     filter.pre_filter(request, response);
     ASSERT_EQ(response.cookies.size(), 1u);
@@ -571,4 +572,64 @@ TEST(CsrfAdditional, TraceBypassesValidationButStillSetsCookie) {
     ASSERT_EQ(response.cookies.size(), 1u);
     EXPECT_EQ(response.cookies.back().name.to_string(), "XSRF-TOKEN");
     EXPECT_FALSE(response.cookies.back().value.empty());
+}
+
+TEST(CsrfSecurity, SecureProductionDefaults) {
+    csrf_filter filter;
+    EXPECT_TRUE(filter.use_host_prefix);
+    EXPECT_TRUE(filter.enforce_same_origin);
+    http_request request = make_request(http_method::GET(), "/");
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    ASSERT_EQ(response.cookies.size(), 1u);
+    EXPECT_EQ(response.cookies.back().name.to_string(), "XSRF-TOKEN");
+    EXPECT_FALSE(response.cookies.back().secure);
+    EXPECT_EQ(response.cookies.back().path, "/");
+    EXPECT_FALSE(response.cookies.back().domain.size());
+    EXPECT_TRUE(response.cookies.back().http_only == false);
+
+    http_request secure = make_request(http_method::GET(), "/");
+    secure.secure_transport = true;
+    http_response secure_response;
+    EXPECT_TRUE(filter.pre_filter(secure, secure_response));
+    ASSERT_EQ(secure_response.cookies.size(), 1u);
+    EXPECT_EQ(secure_response.cookies.back().name.to_string(), "__Host-XSRF-TOKEN");
+    EXPECT_TRUE(secure_response.cookies.back().secure);
+}
+
+TEST(CsrfSecurity, TrustedProxySchemeIsUsedForOriginCheckAndCookie) {
+    csrf_filter filter;
+    filter.use_host_prefix = false;
+    http_session session;
+    session.id = "session-proxy";
+    const string token = filter.rotate_token(session);
+    auto request = make_request(http_method::POST(), "/account");
+    request.session = &session;
+    request.trust_forwarded_headers = true;
+    request.set_header("Host", "example.com");
+    request.set_header("Origin", "https://example.com");
+    request.set_header("X-Forwarded-Proto", "https");
+    request.set_header("X-CSRF-Token", token);
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    ASSERT_EQ(response.cookies.size(), 1u);
+    EXPECT_TRUE(response.cookies.back().secure);
+}
+
+TEST(CsrfSecurity, MultipartTokenIsAcceptedForPutAndPatch) {
+    csrf_filter filter;
+    http_session session;
+    session.id = "session-multipart";
+    const string token = filter.rotate_token(session);
+    const string boundary = "----NexusForceBoundary";
+    const string body = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"_csrf\"\r\n\r\n" + token +
+                        "\r\n--" + boundary + "--\r\n";
+    for (const auto& method: {http_method::PUT(), http_method::PATCH()}) {
+        auto request = make_request(method, "/account");
+        request.session = &session;
+        request.set_header("Content-Type", "multipart/form-data; boundary=" + boundary);
+        request.body = body;
+        http_response response;
+        EXPECT_TRUE(filter.pre_filter(request, response));
+    }
 }

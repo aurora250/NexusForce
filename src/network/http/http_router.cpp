@@ -253,14 +253,20 @@ namespace {
         if (ranges.empty()) {
             return 1000;
         }
-        int best = -1;
+        // RFC 9110 §12.5.1: the media range with the highest precedence (most specific) determines q.
+        int best_specificity = -1;
+        int best_quality = 0;
         for (size_t i = 0; i < ranges.size() && i < qualities.size(); ++i) {
             if (!media_ranges_match(ranges[i], produced)) {
                 continue;
             }
-            best = max(qualities[i], best);
+            const int specificity = media_specificity(ranges[i]);
+            if (specificity > best_specificity || (specificity == best_specificity && qualities[i] > best_quality)) {
+                best_specificity = specificity;
+                best_quality = qualities[i];
+            }
         }
-        return best < 0 ? 0 : best;
+        return best_specificity < 0 ? 0 : best_quality;
     }
 
     vector<string> normalize_media_list(const vector<string>& input) {
@@ -318,6 +324,18 @@ namespace {
             return prefix;
         }
         return prefix + relative;
+    }
+
+    void append_vary_header(http_response& response, const string_view value) {
+        const string current(response.header(http_key::Vary()));
+        if (current.empty()) {
+            response.set_header(http_key::Vary(), string(value));
+            return;
+        }
+        if (http_header_list_contains(current.view(), "*") || http_header_list_contains(current.view(), value)) {
+            return;
+        }
+        response.set_header(http_key::Vary(), current + ", " + string(value));
     }
 } // namespace
 
@@ -504,6 +522,20 @@ bool http_router::has_negotiated_routes(const http_method& method) const {
 
 http_router::http_handler_t http_router::find_handler(const http_method& method, const string& path,
                                                       http_request& request) {
+    if (auto handler = find_legacy_handler(method, path, request)) {
+        return handler;
+    }
+    // RFC 9110 §9.3.2: HEAD is GET without the response body.
+    // If no explicit HEAD route exists, reuse the GET handler;
+    // the send layer suppresses the payload via http_response::allows_body()/include_body.
+    if (method.is_head()) {
+        return find_legacy_handler(http_method::GET(), path, request);
+    }
+    return {};
+}
+
+http_router::http_handler_t http_router::find_legacy_handler(const http_method& method, const string& path,
+                                                             http_request& request) {
     // The request parser has already rejected encoded path separators (%2F)
     // and keeps the path raw for routing; the router must not percent-decode again.
     const string search_path = normalize_path(path);
@@ -542,12 +574,6 @@ http_router::http_handler_t http_router::find_handler(const http_method& method,
         }
     }
 
-    // RFC 9110 §9.3.2: HEAD is GET without the response body.
-    // If no explicit HEAD route exists, reuse the GET handler;
-    // the send layer suppresses the payload via http_response::allows_body()/include_body.
-    if (method.is_head()) {
-        return find_handler(http_method::GET(), path, request);
-    }
     return {};
 }
 
@@ -654,39 +680,8 @@ http_router::route_match http_router::match_route(const http_method& method, con
     const string search_path = normalize_path(path);
     vector<candidate_entry> candidates;
 
-    const auto trie_it = tries_.find(method.method());
-    if (trie_it != tries_.end()) {
-        vector<pair<string, string>> params;
-        auto handler = trie_it->second->match(search_path, case_sensitive, params);
-        if (handler) {
-            candidate_entry candidate;
-            candidate.handler = move(handler);
-            candidate.params = move(params);
-            candidates.push_back(move(candidate));
-        }
-    }
-
-    const auto legacy_it = routes_.find(method.method());
-    if (legacy_it != routes_.end()) {
-        for (const auto& entry: legacy_it->second) {
-            if (!entry.is_regex || !entry.regex_pattern.has_value()) {
-                continue;
-            }
-            const auto matches = entry.regex_pattern->search(search_path);
-            if (!matches.matched()) {
-                continue;
-            }
-            candidate_entry candidate;
-            candidate.handler = entry.handler;
-            candidate.entry = &entry;
-            candidate.path_specificity = 1;
-            candidate.sequence = entry.sequence;
-            bind_params(entry, matches, candidate.params);
-            candidates.push_back(move(candidate));
-        }
-    }
-
     const auto negotiated_it = negotiated_routes_.find(method.method());
+    bool content_type_dependent = false;
     if (negotiated_it != negotiated_routes_.end()) {
         for (const auto& entry: negotiated_it->second) {
             if (!entry.regex_pattern.has_value()) {
@@ -695,6 +690,9 @@ http_router::route_match http_router::match_route(const http_method& method, con
             const auto matches = entry.regex_pattern->search(search_path);
             if (!matches.matched()) {
                 continue;
+            }
+            if (!entry.consumes.empty()) {
+                content_type_dependent = true;
             }
             candidate_entry candidate;
             candidate.handler = entry.handler;
@@ -708,10 +706,25 @@ http_router::route_match http_router::match_route(const http_method& method, con
     }
 
     if (candidates.empty()) {
-        if (method.is_head() && depth == 0) {
-            return match_route(http_method::GET(), path, request, depth + 1);
+        if (method.is_head()) {
+            route_match head_result;
+            if (auto head_handler = find_legacy_handler(method, path, request)) {
+                head_result.state = route_match::status::found;
+                head_result.handler = move(head_handler);
+                return head_result;
+            }
+            if (depth == 0) {
+                return match_route(http_method::GET(), path, request, depth + 1);
+            }
         }
-        return route_match{};
+        // No negotiated route matches this path: legacy trie/regex routes remain available, including HEAD->GET.
+        route_match result;
+        auto handler = find_legacy_handler(method, path, request);
+        if (handler) {
+            result.state = route_match::status::found;
+            result.handler = move(handler);
+        }
+        return result;
     }
 
     media_range content_type;
@@ -748,9 +761,19 @@ http_router::route_match http_router::match_route(const http_method& method, con
     if (best != nullptr) {
         result.state = route_match::status::found;
         result.handler = best->handler;
+        result.negotiated = true;
+        result.content_type_dependent = content_type_dependent;
         for (auto param: best->params) {
             request.set_parameter(param.first, move(param.second));
         }
+        return result;
+    }
+    // No negotiated representation matches: fall back to an unconstrained legacy route before returning 406/415.
+    if (auto handler = find_handler(method, path, request)) {
+        result.state = route_match::status::found;
+        result.handler = move(handler);
+        result.negotiated = true;
+        result.content_type_dependent = content_type_dependent;
         return result;
     }
     result.state = any_consumes_ok ? route_match::status::not_acceptable : route_match::status::unsupported_media;
@@ -898,20 +921,23 @@ void http_router::resolve_handler(http_request& request, http_response& response
 
     switch (match.state) {
         case route_match::status::found:
+            if (match.negotiated) {
+                append_vary_header(response, "Accept");
+                if (match.content_type_dependent) {
+                    append_vary_header(response, "Content-Type");
+                }
+            }
             response.status = http_status::ok;
             match.handler(request, response);
             return;
         case route_match::status::not_acceptable:
-            response.status = http_status::not_acceptable;
-            response.status_message = "Not Acceptable";
-            response.set_content_type(http_content::PLAIN_TEXT());
-            response.body = "Not Acceptable: no route produces a media type acceptable to the Accept header";
+            response.set_problem_detail("about:blank", "",
+                                        "No route produces a media type acceptable to the Accept header", request.path,
+                                        http_status::not_acceptable);
             return;
         case route_match::status::unsupported_media:
-            response.status = http_status::unsupported_media_type;
-            response.status_message = "Unsupported Media Type";
-            response.set_content_type(http_content::PLAIN_TEXT());
-            response.body = "Unsupported Media Type: no route accepts the request Content-Type";
+            response.set_problem_detail("about:blank", "", "No route accepts the request Content-Type", request.path,
+                                        http_status::unsupported_media_type);
             return;
         case route_match::status::not_found:
         default:

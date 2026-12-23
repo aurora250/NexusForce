@@ -228,8 +228,8 @@ TEST(HttpAuthTest, RejectsExpiredAndNotYetValidTokensWithSkew) {
 
     const string expired = R"({"exp":)" + to_string(now - 120) + "}";
     const string just_expired = R"({"exp":)" + to_string(now - 30) + "}";
-    const string future = R"({"nbf":)" + to_string(now + 120) + "}";
-    const string soon = R"({"nbf":)" + to_string(now + 30) + "}";
+    const string future = R"({"nbf":)" + to_string(now + 120) + R"(,"exp":)" + to_string(now + 3600) + "}";
+    const string soon = R"({"nbf":)" + to_string(now + 30) + R"(,"exp":)" + to_string(now + 3600) + "}";
 
     http_jwt_claims claims;
     EXPECT_FALSE(verifier.verify(make_hs256("secret", expired).view(), claims, now));
@@ -350,7 +350,7 @@ TEST(HttpAuthExtra, JwksParseRejectsAndSkipsInvalidEntries) {
 
 TEST(HttpAuthExtra, VerifierSettersMalformedTokensAndAudienceLists) {
     http_jwt_claims claims;
-    const string token = make_hs256("secret", R"({"iss":"issuer","aud":"api","sub":"alice"})");
+    const string token = make_hs256("secret", R"({"iss":"issuer","aud":"api","sub":"alice","exp":2000000000})");
     http_jwt_verifier default_verifier;
     EXPECT_FALSE(default_verifier.verify(token.view(), claims, 1000));
     EXPECT_FALSE(default_verifier.verify("only.two", claims, 1000));
@@ -399,7 +399,7 @@ TEST(HttpAuthExtra, VerifierSettersMalformedTokensAndAudienceLists) {
     EXPECT_FALSE(verifier.verify(bad_signature.view(), claims, 1000));
 
     const string weird_payload =
-            R"({"iss":"issuer","aud":["missing",5,"api"],"sub":"carol","roles":["admin",7,"user"],"exp":"ignored"})";
+            R"({"iss":"issuer","aud":["missing",5,"api"],"sub":"carol","roles":["admin",7,"user"],"exp":2000000000})";
     ASSERT_TRUE(verifier.verify(make_hs256("secret", weird_payload).view(), claims, 1000));
     EXPECT_EQ(claims.audience, "missing");
     ASSERT_EQ(claims.audiences.size(), 2u);
@@ -408,7 +408,7 @@ TEST(HttpAuthExtra, VerifierSettersMalformedTokensAndAudienceLists) {
     ASSERT_EQ(claims.roles.size(), 2u);
     EXPECT_EQ(claims.roles[0], "admin");
     EXPECT_EQ(claims.roles[1], "user");
-    EXPECT_EQ(claims.expires_at.count(), 0);
+    EXPECT_EQ(claims.expires_at.count(), 2000000000);
 }
 
 TEST(HttpAuthExtra, Pbkdf2IterationBounds) {
@@ -592,7 +592,7 @@ TEST(HttpAuthExtra, JsonFieldShapeVariantsAndHeaderNonObject) {
     EXPECT_FALSE(verifier.verify(make_hs256("secret", null_audience).view(), claims, 1500000000));
 
     http_jwt_verifier unchecked("secret", "issuer");
-    const string non_array_roles = R"({"iss":"issuer","roles":"admin"})";
+    const string non_array_roles = R"({"iss":"issuer","roles":"admin","exp":2000000000})";
     ASSERT_TRUE(unchecked.verify(make_hs256("secret", non_array_roles).view(), claims, 1500000000));
     EXPECT_TRUE(claims.roles.empty());
 }
@@ -602,7 +602,7 @@ TEST(HttpAuthExtra, AudienceArrayCoversWideVectorGrowth) {
     verifier.set_secret("secret");
     verifier.set_issuer("issuer");
     verifier.set_audiences({"e"});
-    const string payload = R"({"iss":"issuer","aud":["a","b","c","d","e"]})";
+    const string payload = R"({"iss":"issuer","aud":["a","b","c","d","e"],"exp":2000000000})";
     http_jwt_claims claims;
     ASSERT_TRUE(verifier.verify(make_hs256("secret", payload).view(), claims, 1500000000));
     ASSERT_EQ(claims.audiences.size(), 5u);
@@ -708,4 +708,32 @@ TEST(HttpAuthExtra, PasswordHashDefaultWorkFactors) {
     ASSERT_TRUE(bcrypt.has_value());
     EXPECT_TRUE(bcrypt->starts_with("$2"));
     EXPECT_TRUE(bcrypt->contains("$12$"));
+}
+
+TEST(HttpAuthSecurity, ExpiryClaimIsMandatoryAndStrictlyNumeric) {
+    http_jwt_verifier verifier("secret", "issuer", "api");
+    http_jwt_claims claims;
+    const auto check = [&](const string& payload, const bool expected) {
+        const string token = make_hs256("secret", payload);
+        EXPECT_EQ(verifier.verify(token.view(), claims, 1500000000), expected);
+    };
+    check(R"({"iss":"issuer","aud":"api","sub":"alice"})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":"2000000000"})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":2000000000.5})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":-1})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":0})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":2000000000,"nbf":"1000"})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":2000000000,"iat":true})", false);
+    check(R"({"iss":"issuer","aud":"api","sub":"alice","exp":2000000000})", true);
+}
+
+TEST(HttpAuthSecurity, AuthSchemeMatchingIsCaseInsensitive) {
+    const auto basic = http_parse_basic(("bAsIc " + base64_encode("alice:s3cr3t")).view());
+    ASSERT_TRUE(basic.has_value());
+    EXPECT_EQ(basic->username, "alice");
+    EXPECT_EQ(basic->password, "s3cr3t");
+
+    const auto bearer = http_parse_bearer("bearer abc.def.ghi");
+    ASSERT_TRUE(bearer.has_value());
+    EXPECT_EQ(*bearer, "abc.def.ghi");
 }

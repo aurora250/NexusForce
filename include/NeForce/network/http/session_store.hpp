@@ -85,6 +85,15 @@ public:
     virtual void remove(const string& id) = 0;
 
     /**
+     * @brief 原子轮换会话 ID
+     * @param old_id 旧会话 ID
+     * @param session 会话对象，成功时更新为新 ID 并置 is_new=true
+     * @return 成功返回新会话 ID，失败或旧会话不存在返回空字符串
+     * @note 成功时必须已删除旧 ID 记录并以新 ID 保存会话，失败时旧记录应保持可读
+     */
+    virtual string regenerate(const string& old_id, http_session& session) = 0;
+
+    /**
      * @brief 检查会话是否存在
      * @param id 会话 ID
      * @return 存在且有效返回 true
@@ -137,6 +146,7 @@ public:
     optional<http_session> load(const string& id) override;
     void save(const http_session& session) override;
     void remove(const string& id) override;
+    string regenerate(const string& old_id, http_session& session) override;
 
     bool exists(const string& id) const override;
     void cleanup() override;

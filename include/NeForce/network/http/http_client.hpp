@@ -220,6 +220,7 @@ private:
     mutable mutex cookie_mutex_;                            ///< 保护并发 HTTP/3 请求的 Cookie 存储
     flat_unordered_map<string, string> persistent_headers_; ///< 持久化请求头
     mutable mutex mutex_;                                   ///< 保护共享数据
+    mutable mutex request_mutex_;                           ///< 单请求在途保护
 
     progress_callback_t progress_callback_; ///< 进度回调
     error_callback_t error_callback_;       ///< 错误回调

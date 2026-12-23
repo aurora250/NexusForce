@@ -141,6 +141,9 @@ namespace {
             if (args[0] == "EXPIRE") {
                 return redis_reply::make_integer(1);
             }
+            if (args[0] == "EXISTS" && args.size() >= 2) {
+                return redis_reply::make_integer(values.find(args[1]) == values.end() ? 0 : 1);
+            }
             return redis_reply::make_status("OK");
         }
     };
@@ -1874,4 +1877,146 @@ TEST(RedisSessionStoreExtra, ClusterTransportFailureRefreshesAndRetriesSameRoute
     const auto loaded = store.load("retry-transport");
     ASSERT_TRUE(loaded.has_value());
     EXPECT_EQ(get_calls, 2);
+}
+
+TEST_F(MemorySessionStoreTest, RegenerateRotatesIdAndRemovesOldKey) {
+    http_session session;
+    session.id = "old-id";
+    session.set("user", "alice");
+    session.max_age = seconds{600};
+    store.save(session);
+    ASSERT_TRUE(store.exists("old-id"));
+
+    const string new_id = store.regenerate("old-id", session);
+    ASSERT_FALSE(new_id.empty());
+    EXPECT_NE(new_id, "old-id");
+    EXPECT_EQ(session.id, new_id);
+    EXPECT_TRUE(session.is_new);
+    EXPECT_FALSE(store.exists("old-id"));
+    ASSERT_TRUE(store.exists(new_id));
+    const auto loaded = store.load(new_id);
+    ASSERT_TRUE(loaded.has_value());
+    EXPECT_EQ(loaded->get("user"), "alice");
+    EXPECT_EQ(loaded->max_age.count(), 600);
+
+    http_session unknown;
+    unknown.id = "missing";
+    EXPECT_TRUE(store.regenerate("missing", unknown).empty());
+    EXPECT_EQ(unknown.id, "missing");
+    EXPECT_TRUE(store.regenerate("", unknown).empty());
+}
+
+TEST(SessionEventTest, RedisStoreRegenerateRotatesKeyAndEmitsEvents) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    redis_memory_backend backend;
+    transport->handler = [&backend](const vector<string>& args) -> redis_reply { return backend.handle(args); };
+
+    redis_session_store store({seed}, {}, make_factory(registry));
+    session_event_log log;
+    store.set_event_handler(recording_handler(log));
+
+    http_session session;
+    session.id = "rotate-old";
+    session.set("k", "v");
+    session.max_age = seconds{120};
+    store.save(session);
+
+    const string new_id = store.regenerate("rotate-old", session);
+    ASSERT_FALSE(new_id.empty());
+    EXPECT_EQ(session.id, new_id);
+    EXPECT_TRUE(session.is_new);
+    EXPECT_FALSE(store.exists("rotate-old"));
+    ASSERT_TRUE(store.exists(new_id));
+    const auto loaded = store.load(new_id);
+    ASSERT_TRUE(loaded.has_value());
+    EXPECT_EQ(loaded->get("k"), "v");
+
+    const auto events = log.snapshot();
+    ASSERT_GE(events.size(), 4u);
+    EXPECT_EQ(events[1].type, session_event_type::removed);
+    EXPECT_EQ(events[1].session_id, "rotate-old");
+    EXPECT_EQ(events[2].type, session_event_type::created);
+    EXPECT_EQ(events[2].session_id, new_id);
+
+    http_session missing;
+    missing.id = "absent";
+    EXPECT_TRUE(store.regenerate("absent", missing).empty());
+    EXPECT_EQ(missing.id, "absent");
+}
+
+TEST(RedisSessionStoreExtra, RegenerateRollsBackWhenOldKeyDeletionFails) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    redis_memory_backend backend;
+    bool fail_delete = false;
+    transport->handler = [&backend, &fail_delete](const vector<string>& args) -> redis_reply {
+        if (fail_delete && args.size() >= 2 && args[0] == "DEL" && args[1] == "session:keep-old") {
+            return redis_reply::make_error("ERR delete failed");
+        }
+        return backend.handle(args);
+    };
+
+    redis_session_store store({seed}, {}, make_factory(registry));
+    http_session session;
+    session.id = "keep-old";
+    session.set("k", "v");
+    session.max_age = seconds{120};
+    store.save(session);
+
+    fail_delete = true;
+    http_session rotated = session;
+    EXPECT_TRUE(store.regenerate("keep-old", rotated).empty());
+    EXPECT_EQ(rotated.id, "keep-old");
+    ASSERT_TRUE(store.exists("keep-old"));
+    const auto loaded = store.load("keep-old");
+    ASSERT_TRUE(loaded.has_value());
+    EXPECT_EQ(loaded->get("k"), "v");
+    // Only the old session key remains; the newly written key was rolled back.
+    size_t key_count = 0;
+    for (const auto& entry: backend.values) {
+        if (entry.first.starts_with("session:")) {
+            ++key_count;
+        }
+    }
+    EXPECT_EQ(key_count, 1u);
+}
+
+TEST(RedisSessionStoreExtra, ConcurrentAccessSerializesSharedConnectionCommands) {
+    auto registry = make_shared<fake_registry>();
+    const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
+    auto transport = registry->get(seed);
+    redis_memory_backend backend;
+    http_session session;
+    session.id = "shared";
+    session.set("k", "v");
+    session.max_age = seconds{120};
+    backend.handle({"SETEX", "session:shared", "120", redis_session_store::serialize_session(session)});
+    atomic<int> active{0};
+    atomic<int> max_active{0};
+    transport->handler = [&](const vector<string>& args) -> redis_reply {
+        const int now = active.fetch_add(1) + 1;
+        int observed = max_active.load();
+        while (now > observed && !max_active.compare_exchange_weak(observed, now)) {
+        }
+        this_thread::sleep_for_ms(1);
+        active.fetch_sub(1);
+        return backend.handle(args);
+    };
+    redis_session_store store({seed}, {}, make_factory(registry));
+    vector<thread> workers;
+    for (int i = 0; i < 4; ++i) {
+        workers.emplace_back([&] {
+            for (int round = 0; round < 10; ++round) {
+                const auto loaded = store.load("shared");
+                EXPECT_TRUE(loaded.has_value());
+            }
+        });
+    }
+    for (auto& worker: workers) {
+        worker.join();
+    }
+    EXPECT_EQ(max_active.load(), 1);
 }

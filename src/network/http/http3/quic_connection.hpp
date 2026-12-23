@@ -2,6 +2,7 @@
 #define NEFORCE_NETWORK_HTTP_HTTP3_QUIC_CONNECTION_HPP__
 #include <NeForce/core/container/flat_unordered_map.hpp>
 #include <NeForce/core/container/map.hpp>
+#include <NeForce/core/functional/function.hpp>
 #include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/network/http/http3/quic_protocol.hpp>
 NEFORCE_BEGIN_NAMESPACE__
@@ -213,6 +214,16 @@ public:
     bool receive_max_streams(bool bidirectional, uint64_t maximum) noexcept;
 
     /**
+     * @brief 回收已完全关闭的流并按需提高对端可用的 MAX_STREAMS 上限
+     * @param bidirectional_limit 输出双向流新的累计上限，未变化时为 0
+     * @param unidirectional_limit 输出单向流新的累计上限，未变化时为 0
+     * @param keep 可选的保护谓词，返回 true 的流即使已关闭也不回收
+     * @return 至少回收了一条流返回 true
+     */
+    bool reclaim_closed_streams(uint64_t& bidirectional_limit, uint64_t& unidirectional_limit,
+                                const function<bool(uint64_t)>& keep = {});
+
+    /**
      * @brief 接收 RESET_STREAM 帧
      * @param frame 帧
      * @param error 输出错误
@@ -254,6 +265,8 @@ private:
     byte_size max_stream_data_uni_remote_;
     bool initial_peer_credit_set_ = false;
     uint64_t max_streams_local_;
+    uint64_t max_streams_bidi_local_ = 0;
+    uint64_t max_streams_uni_local_ = 0;
     byte_size max_streams_bidi_remote_;
     byte_size max_streams_uni_remote_;
     uint64_t next_bidi_ = 0;

@@ -1058,6 +1058,21 @@
 - 修复 `dollar_endonly` 与 `multiline` 组合时错误地只在串尾匹配的问题：按 PCRE2 语义在 `multiline` 下忽略 `dollar_endonly`，`$` 恢复匹配各行的行尾
 - 修复重复量词子模式首字符集不可用（如可空前缀后接其他子模式）时 follow 分析误用空集，导致过量自动占有化、固定次数重复无法回溯的问题（例如 `(?:a?b+){2}` 匹配 `bb` 失败）
 - 修复正则 `multiline` 模式下 `^` 错误匹配末尾换行符之后的问题，PCRE 模式与 PCRE2 一致不再匹配，ECMAScript 模式按 ES 语义保留匹配
+- 修复 Windows `filesystem::move()` 在目标已存在时允许目录与文件互相替换的问题，现与 POSIX 一致直接返回 false 且不修改两侧
+- 修复 Windows `filesystem::remove()` / `remove_all_in_directory()` 删除仍被其他句柄打开的文件时因共享冲突失败或仅标记删除挂起、导致目录不能立即移除的问题，改用 `FileDispositionInfoEx` 的 POSIX 删除语义，系统不支持时回退 `DeleteFileW`
+- 修复 `temp_file` 与 `rotating_file` 在 Windows 上未以 `FILE_SHARE_DELETE` 打开文件，导致文件打开期间无法被外部删除或清理轮转目录的问题
+- 修复 Windows 上 `process::check_permission(pid, 0)` 因 `OpenProcess` 请求零访问权限失败而误报不存在的问题，零权限改为以 `PROCESS_QUERY_LIMITED_INFORMATION` 检查进程是否存在
+- 修复 `process_watcher::start()` 在已有子进程后重启失败时仍保持 `running() == true` 的状态残留，现释放句柄时同步复位运行状态
+- 修复 Windows `pseudo_terminal::open()` 在 `is_available()` 探测到 ConPTY 数据路径不可用时仍成功打开句柄的问题，现与可用性查询保持一致并抛出 `pseudo_terminal_exception`
+- 修复 Windows 上 `tcp_acceptor::accept_nonblock()` 返回继承非阻塞状态的套接字导致 FTP 数据连接和会话读取出现 `WSAEWOULDBLOCK` 或空闲超时失败的问题：接受连接后清除事件关联并恢复阻塞模式。
+- 修复 Windows 上 `tcp_socket::connect()` 非阻塞连接失败时未将 `exceptfds` 传入 `select()`，导致已被拒绝的连接仍需等待完整超时，以及连接后错误清除原有非阻塞状态的问题，将 `exceptfds` 纳入 `select()`、正确报告连接失败并保留调用前的非阻塞模式。
+- 修复 Windows reactor 将 `FD_CLOSE` 仅映射为可写事件，导致事件驱动 WebSocket 会话无法感知对端断开、关闭回调不触发的问题；`FD_CLOSE` 现同时触发可读与可写回调。
+- 修复 `tcp_client` 的 `set_send_timeout()` / `set_recv_timeout()` 只更新成员而未同步到已连接套接字，导致 HTTP 客户端预连接/复用连接沿用旧超时的问题。
+- 修复 Windows 下 HTTP 代理/WebSocket/HTTP 客户端/HTTP2/QUIC 单元测试对回环拒绝连接耗时、回环发送缓冲、PTO 重传及 GOAWAY 关闭时序的脆弱假设，改用可控超时、RST 对端、ACK 重试和优雅关闭，消除组合运行与高负载下的偶发失败。
+- HTTP JWT 强制 `exp` 数值校验、OIDC 过期 fail-closed/JWKS 轮换刷新/开放重定向防护/会话轮换 hook、CSRF 默认 `__Host-`+同源校验+可信代理 scheme、缓存键加入 scheme+Host 且默认不缓存带 Cookie/响应 Cookie 的响应、HEAD 不写缓存与 `Vary: Accept`/problem+json 内容协商、Redis 限流 MOVED/ASK 与失败策略、可信 XFF 跳数、validator 正则预编译与 path/query 参数隔离。
+- HTTP `http_session` 返回值改安全拷贝/代理、session_store 原子 `regenerate` 与 Redis 命令互斥、HTTP/1 请求总 deadline 与写超时、全局连接/WebSocket 会话上限、停机延迟与优雅排空、async HTTP/1 生命周期保护、HTTP/3 隔离标志回滚、请求方法指标基数归一化与上限。
+- HTTP/2 客户端响应头块上限与 CONTINUATION 流号校验、并发锁有界化与复用失效连接重试、连接池 host/breaker 清理与全局连接上限、熔断半开许可归还、gRPC 前缀早校验与 pending 上限、HTTP/3 锁外握手与空闲淘汰；反向代理同步/异步池等待超时/关闭唤醒/有界队列、WebSocket 代理改用有界 worker 单线程 relay+WSAPoll+显式生命周期、负载均衡健康检查改有界线程池与 shared_ptr 生命周期。
+- HTTP/2/QUIC 默认头列表/请求体/连接级聚合预算收紧与消费侧背压、非 TLS 连接独立 writer 线程、TLS 连接保持 reactor 同步写，QUIC 流回收+MAX_STREAMS 刷新、QPACK 解码后字段列表与编码器流缓冲上限、persistent congestion 判定修正。
 
 ### 📚 Documentation
 

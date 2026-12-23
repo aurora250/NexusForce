@@ -116,15 +116,17 @@ TEST_F(TcpSocketTest, ReceiveAllWithoutOpenThrows) {
 }
 
 TEST_F(TcpSocketTest, ConnectToRefusedPortFails) {
+    tcp_acceptor temp;
+    temp.open(ip_address::loopback(ports{0u}, ip_family::inet4));
+    const auto endpoint = temp.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    const ports refused = endpoint->port();
+    temp.close();
+
     tcp_socket sock;
     sock.open(ip_family::inet4);
-    auto addr = ip_address::loopback(ports(12345u), ip_family::inet4);
-    try {
-        bool result = sock.connect(addr, milliseconds(500));
-        EXPECT_FALSE(result);
-    } catch (const socket_exception&) {
-        EXPECT_TRUE(true);
-    }
+    const auto addr = ip_address::loopback(refused, ip_family::inet4);
+    EXPECT_THROW(ignore = sock.connect(addr, milliseconds(5000)), socket_exception);
 }
 
 TEST_F(TcpSocketTest, DoubleOpenReplacesSocket) {

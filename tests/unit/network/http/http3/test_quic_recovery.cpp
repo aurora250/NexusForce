@@ -251,6 +251,14 @@ TEST(QuicRecoveryTest, LossDetectorAppliesOrderThresholdAtEquality) {
     EXPECT_EQ(detector.in_flight_packets(), 0u);
 }
 
+TEST(QuicRecoveryTest, PersistentCongestionCollapsesWindowToMinimum) {
+    quic_congestion_control control;
+    ASSERT_TRUE(control.on_packet_sent(1200));
+    control.on_persistent_congestion(milliseconds{100});
+    EXPECT_EQ(control.cwnd, 2u * control.max_datagram_size);
+    EXPECT_FALSE(control.in_recovery);
+}
+
 TEST(QuicRecoveryTest, LossDetectorAppliesPacketThresholdAtEquality) {
     quic_loss_detector detector;
     quic_sent_packet acked;

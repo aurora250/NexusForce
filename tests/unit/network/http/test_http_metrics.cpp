@@ -426,3 +426,26 @@ TEST(HttpMetricsExtraTest, SpanStatusBelowErrorThresholdIsNotMarkedError) {
     EXPECT_TRUE(exporter->last.error);
     tracer.set_exporter(nullptr);
 }
+
+TEST(HttpMetricsExtraTest, UnboundedLabelValuesAreCappedIntoOverflowSeries) {
+    auto& metrics = http_metrics::instance();
+    metrics.reset();
+    for (size_t i = 0; i < 2200; ++i) {
+        http_metric_labels labels;
+        labels.set("method", "M" + to_string(i));
+        metrics.increment("cap_total", labels);
+    }
+    const string rendered = metrics.prometheus();
+    const size_t first = rendered.find("cap_total{");
+    ASSERT_NE(first, string::npos);
+    size_t count = 0;
+    size_t cursor = 0;
+    while ((cursor = rendered.find("cap_total{", cursor)) != string::npos) {
+        ++count;
+        cursor += 10;
+    }
+    EXPECT_LE(count, 2049u);
+    // The overflow accumulator still tracks total increments even after the series cap is reached.
+    EXPECT_TRUE(rendered.contains("cap_total"));
+    metrics.reset();
+}

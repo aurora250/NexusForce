@@ -805,9 +805,12 @@ byte_size qpack_decoder::entry_size(size_t name_length, size_t value_length) noe
     return byte_size(name_length) + value_length + qpack_entry_overhead;
 }
 
-qpack_decoder::qpack_decoder(byte_size max_table_capacity, uint64_t max_blocked_streams) :
+qpack_decoder::qpack_decoder(byte_size max_table_capacity, uint64_t max_blocked_streams,
+                             const byte_size max_field_list_size, const byte_size max_encoder_buffer_size) :
 max_capacity_(max_table_capacity),
-max_blocked_streams_(max_blocked_streams) {}
+max_blocked_streams_(max_blocked_streams),
+max_field_list_size_(max_field_list_size),
+max_encoder_buffer_size_(max_encoder_buffer_size) {}
 
 const qpack_decoder::dynamic_entry* qpack_decoder::find_dynamic(uint64_t absolute_index) const noexcept {
     for (const auto& entry: dynamic_table_) {
@@ -969,6 +972,13 @@ bool qpack_decoder::feed_encoder_stream(const byte_t* data, size_t len, qpack_er
     if (data != nullptr && len > 0) {
         byte_writer(encoder_buffer_).write_bytes(data, len);
     }
+    if (encoder_buffer_.size() > max_encoder_buffer_size_.bytes()) {
+        // An unfinished encoder instruction can never grow beyond the configured reassembly budget.
+        encoder_buffer_.clear();
+        error = qpack_error::encoder_stream_overflow;
+        error_ = error;
+        return false;
+    }
 
     size_t handled = 0;
     while (handled < encoder_buffer_.size()) {
@@ -1085,6 +1095,7 @@ bool qpack_decoder::decode_field_section(uint64_t stream_id, const byte_t* data,
 
     uint64_t largest_reference = 0;
     bool has_reference = false;
+    uint64_t field_list_bytes = 0;
     auto accept_dynamic = [&](uint64_t absolute_index) -> const dynamic_entry* {
         if (absolute_index >= required_insert_count) {
             error = qpack_error::invalid_dynamic_index;
@@ -1232,6 +1243,14 @@ bool qpack_decoder::decode_field_section(uint64_t stream_id, const byte_t* data,
             }
         }
 
+        field_list_bytes += field.name.size() + field.value.size() + 32;
+        if (field_list_bytes > max_field_list_size_.bytes()) {
+            fields.clear();
+            unblock_stream(stream_id);
+            error = qpack_error::field_list_too_large;
+            error_ = error;
+            return false;
+        }
         fields.push_back(move(field));
     }
 

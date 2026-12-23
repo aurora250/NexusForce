@@ -329,7 +329,7 @@ void http3_server::handle_request(const uint64_t stream_id, const http3_request_
         }
         for (const auto& field: head.fields) {
             if (!is_forbidden_response_header(field.name.view())) {
-                request.set_header(field.name, field.value);
+                request.set_header(field.name.view(), field.value);
             }
         }
         for (const auto& field: head.trailers) {

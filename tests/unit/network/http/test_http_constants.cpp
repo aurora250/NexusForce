@@ -474,7 +474,7 @@ TEST(HttpCookieNameTest, ConstantsAndLifecycle) {
 
 TEST(HttpKeyTest, AllHeaderKeysHaveCanonicalNames) {
     struct key_row {
-        const string& (*getter)();
+        string_view (*getter)();
         const char* value;
     };
     const key_row rows[] = {
@@ -542,9 +542,8 @@ TEST(HttpKeyTest, AllHeaderKeysHaveCanonicalNames) {
             {&http_key::Permissions_Policy, "Permissions-Policy"},
     };
     for (const auto& row: rows) {
-        const string& first = row.getter();
+        const string_view first = row.getter();
         EXPECT_EQ(first, row.value);
-        EXPECT_EQ(&first, &row.getter());
     }
 }
 

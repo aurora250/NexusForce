@@ -818,6 +818,8 @@ bool grpc_bidi_session::process(const byte_t* data, const size_t len, const bool
 
 bool grpc_bidi_session::process(const byte_t* data, const size_t len, const bool end_stream,
                                 const message_handler& handler) {
+    const grpc_framer limits;
+    const size_t max_message = limits.max_receive_size.bytes();
     if (len > 0) {
         if (data == nullptr) {
             return false;
@@ -829,6 +831,12 @@ bool grpc_bidi_session::process(const byte_t* data, const size_t len, const bool
         const byte_t* prefix = pending_.data() + offset;
         const uint32_t message_len = static_cast<uint32_t>(prefix[1]) << 24 | static_cast<uint32_t>(prefix[2]) << 16 |
                                      static_cast<uint32_t>(prefix[3]) << 8 | static_cast<uint32_t>(prefix[4]);
+        // Reject an oversized length prefix before the whole frame is buffered so
+        // a crafted prefix cannot grow pending_ without bound.
+        if (message_len > max_message) {
+            pending_.clear();
+            return false;
+        }
         const size_t frame_len = 5 + static_cast<size_t>(message_len);
         if (pending_.size() - offset < frame_len) {
             break;
@@ -858,6 +866,10 @@ bool grpc_bidi_session::process(const byte_t* data, const size_t len, const bool
         if (handler) {
             handler(*this, message, last);
         }
+    }
+    if (pending_.size() - offset > 5 + max_message) {
+        pending_.clear();
+        return false;
     }
     if (offset > 0) {
         pending_.erase(pending_.begin(), pending_.begin() + static_cast<ptrdiff_t>(offset));
@@ -1161,7 +1173,11 @@ void grpc_client_stream::receive_impl(const milliseconds timeout) {
         NEFORCE_THROW_EXCEPTION(grpc_exception(status_, status_message_.data()));
     }
 
-    const string_view status_value = response_.trailer("grpc-status");
+    // A trailers-only gRPC response carries grpc-status in the initial HEADERS.
+    string_view status_value = response_.trailer("grpc-status");
+    if (status_value.empty()) {
+        status_value = response_.header("grpc-status");
+    }
     if (status_value.empty()) {
         status_ = grpc_status::unknown;
         status_message_ = "missing grpc-status trailer";
@@ -1177,7 +1193,9 @@ void grpc_client_stream::receive_impl(const milliseconds timeout) {
         parsed_status = parsed_status * 10 + static_cast<uint32_t>(c - '0');
     }
     status_ = static_cast<grpc_status>(parsed_status);
-    status_message_ = grpc_handler::decode_message(response_.trailer("grpc-message"));
+    const string_view message_value = response_.trailer("grpc-message").empty() ? response_.header("grpc-message")
+                                                                                : response_.trailer("grpc-message");
+    status_message_ = grpc_handler::decode_message(message_value);
     if (status_ != grpc_status::ok) {
         const string message = status_message_.empty() ? string("gRPC call failed") : status_message_;
         NEFORCE_THROW_EXCEPTION(grpc_exception(status_, message.data()));

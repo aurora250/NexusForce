@@ -1,5 +1,5 @@
-#include "../../../../helper/bytes.hpp"
 #include "../../../../../src/network/http/http3/quic_connection.hpp"
+#include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::text_bytes;
@@ -52,6 +52,27 @@ TEST(QuicConnectionTest, OpenStreamHonorsMaxStreams) {
     ASSERT_TRUE(client.receive_max_streams(false, 2));
     ASSERT_TRUE(client.open_stream(false, id, error));
     EXPECT_EQ(id, 2u);
+}
+
+TEST(QuicConnectionTest, ReclaimClosedStreamsRefreshesMaxStreams) {
+    quic_connection server(quic_endpoint_role::server, 1_KB, 1_KB, 1);
+    quic_connection_error error = quic_connection_error::none;
+    const byte_t dummy = 0;
+    ASSERT_TRUE(server.receive_stream(make_stream(0, 0, "a", true), error));
+    byte_vector unread;
+    bool fin = false;
+    ASSERT_TRUE(server.read_stream(0, unread, fin, error));
+    quic_frame frame;
+    ASSERT_TRUE(server.send_stream(0, &dummy, 0, true, frame, error));
+    EXPECT_EQ(server.open_stream_count(), 1u);
+    uint64_t bidi_limit = 0;
+    uint64_t uni_limit = 0;
+    ASSERT_TRUE(server.reclaim_closed_streams(bidi_limit, uni_limit));
+    EXPECT_EQ(bidi_limit, 2u);
+    EXPECT_EQ(uni_limit, 0u);
+    EXPECT_EQ(server.open_stream_count(), 0u);
+    ASSERT_TRUE(server.receive_stream(make_stream(4, 0, "b", false), error));
+    EXPECT_EQ(server.open_stream_count(), 1u);
 }
 
 TEST(QuicConnectionTest, BidirectionalStreamCarriesDataAndFin) {

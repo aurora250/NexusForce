@@ -99,6 +99,12 @@ struct NEFORCE_API quic_congestion_control {
      * @param now 当前时刻
      */
     void on_recovery_start(milliseconds now) noexcept;
+
+    /**
+     * @brief 检测到持续拥塞，将拥塞窗口折叠到最小值
+     * @param now 当前时刻
+     */
+    void on_persistent_congestion(milliseconds now) noexcept;
 };
 
 /**

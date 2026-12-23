@@ -30,6 +30,114 @@ namespace {
                 return 32;
         }
     }
+
+    byte_vector ecc_hex(const char* text) { return from_hex(string_view(text)).value(); }
+
+    byte_vector ecc_tlv(const byte_t tag, const byte_vector& content) {
+        byte_vector result;
+        result.push_back(tag);
+        if (content.size() < 0x80) {
+            result.push_back(static_cast<byte_t>(content.size()));
+        } else if (content.size() <= 0xFF) {
+            result.push_back(0x81);
+            result.push_back(static_cast<byte_t>(content.size()));
+        } else {
+            result.push_back(0x82);
+            result.push_back(static_cast<byte_t>(content.size() >> 8));
+            result.push_back(static_cast<byte_t>(content.size() & 0xFF));
+        }
+        result.insert(result.end(), content.begin(), content.end());
+        return result;
+    }
+
+    void ecc_append(byte_vector& target, const byte_vector& source) {
+        target.insert(target.end(), source.begin(), source.end());
+    }
+
+    const byte_vector& ecc_oid_ec_public() {
+        static const byte_vector value = ecc_hex("2a8648ce3d0201");
+        return value;
+    }
+    const byte_vector& ecc_oid_p256() {
+        static const byte_vector value = ecc_hex("2a8648ce3d030107");
+        return value;
+    }
+    const byte_vector& ecc_oid_p384() {
+        static const byte_vector value = ecc_hex("2b81040022");
+        return value;
+    }
+    const byte_vector& ecc_oid_p521() {
+        static const byte_vector value = ecc_hex("2b81040023");
+        return value;
+    }
+    const byte_vector& ecc_oid_unknown() {
+        static const byte_vector value = ecc_hex("2b81040099");
+        return value;
+    }
+    const byte_vector& ecc_oid_rsa() {
+        static const byte_vector value = ecc_hex("2a864886f70d010101");
+        return value;
+    }
+
+    byte_vector ecc_oid(const byte_vector& encoded) { return ecc_tlv(0x06, encoded); }
+    byte_vector ecc_integer(const byte_t value) { return ecc_tlv(0x02, byte_vector{value}); }
+
+    byte_vector ecc_scalar(const size_t size, const byte_t low = 1) {
+        byte_vector scalar(size, 0);
+        scalar[size - 1] = low;
+        return scalar;
+    }
+
+    byte_vector ecc_sec1(const byte_vector& version, const byte_vector& key,
+                         const byte_vector& optional_a = byte_vector(), const byte_vector& optional_b = byte_vector()) {
+        byte_vector content;
+        ecc_append(content, version);
+        ecc_append(content, key);
+        ecc_append(content, optional_a);
+        ecc_append(content, optional_b);
+        return ecc_tlv(0x30, content);
+    }
+
+    byte_vector ecc_sec1_valid(const size_t size, const byte_vector& optional_a = byte_vector(),
+                               const byte_vector& optional_b = byte_vector(), const byte_t low = 1) {
+        return ecc_sec1(ecc_integer(1), ecc_tlv(0x04, ecc_scalar(size, low)), optional_a, optional_b);
+    }
+
+    byte_vector ecc_parameters(const byte_vector& curve_oid) { return ecc_tlv(0xA0, ecc_oid(curve_oid)); }
+
+    byte_vector ecc_algorithm(const byte_vector& first_oid, const byte_vector& curve_oid,
+                              const byte_vector& extra = byte_vector()) {
+        byte_vector content;
+        ecc_append(content, ecc_oid(first_oid));
+        ecc_append(content, ecc_oid(curve_oid));
+        ecc_append(content, extra);
+        return ecc_tlv(0x30, content);
+    }
+
+    byte_vector ecc_pkcs8(const byte_vector& version, const byte_vector& algorithm, const byte_vector& key,
+                          const byte_vector& extra = byte_vector()) {
+        byte_vector content;
+        ecc_append(content, version);
+        ecc_append(content, algorithm);
+        ecc_append(content, key);
+        ecc_append(content, extra);
+        return ecc_tlv(0x30, content);
+    }
+
+    byte_vector ecc_pkcs8_valid(const size_t size, const byte_vector& curve_oid) {
+        return ecc_pkcs8(ecc_integer(0), ecc_algorithm(ecc_oid_ec_public(), curve_oid),
+                         ecc_tlv(0x04, ecc_sec1_valid(size)));
+    }
+
+    const byte_vector& ecc_curve_oid_for(const ec_curve curve) {
+        if (curve == ec_curve::secp384r1) {
+            return ecc_oid_p384();
+        }
+        if (curve == ec_curve::secp521r1) {
+            return ecc_oid_p521();
+        }
+        return ecc_oid_p256();
+    }
 } // namespace
 
 
@@ -327,4 +435,240 @@ TEST(EcdsaTest, RejectsCurveMismatchAndOversizedDigests) {
     }
     const ecdsa_signature signature = p521.sign(const_byte_view());
     EXPECT_TRUE(p521.public_key().verify(const_byte_view(), signature));
+}
+
+TEST(EcdsaTest, ParsesSec1ParametersAndPublicKeyForms) {
+    const ec_curve curves[] = {ec_curve::secp256r1, ec_curve::secp384r1, ec_curve::secp521r1};
+    for (const ec_curve curve: curves) {
+        const size_t size = field_bytes(curve);
+        const byte_vector params = ecc_parameters(ecc_curve_oid_for(curve));
+        const byte_vector params_der = ecc_sec1_valid(size, params);
+        const optional<ec_private_key> with_params = ec_private_key::parse(params_der.view());
+        ASSERT_TRUE(with_params.has_value()) << curve_name(curve).data();
+        EXPECT_EQ(with_params->curve(), curve);
+        EXPECT_TRUE(with_params->is_valid());
+        const optional<ec_private_key> known = ec_private_key::parse(params_der.view(), curve);
+        ASSERT_TRUE(known.has_value()) << curve_name(curve).data();
+        EXPECT_EQ(known->curve(), curve);
+        EXPECT_EQ(known->public_key().encode().size(), 1 + 2 * size);
+
+        const byte_vector implicit_public = ecc_tlv(0x81, byte_vector{0x00, 0xAA, 0xBB});
+        const byte_vector constructed_public = ecc_tlv(0xA1, ecc_tlv(0x03, byte_vector{0x00, 0xAA, 0xBB}));
+        const byte_vector fallback_public = ecc_tlv(0xA1, byte_vector{0x00});
+        const byte_vector public_forms[] = {implicit_public, constructed_public, fallback_public};
+        for (const byte_vector& public_form: public_forms) {
+            const byte_vector der = ecc_sec1_valid(size, params, public_form);
+            EXPECT_TRUE(ec_private_key::parse(der.view()).has_value()) << curve_name(curve).data();
+            EXPECT_TRUE(ec_private_key::parse(der.view(), curve).has_value()) << curve_name(curve).data();
+            const byte_vector reversed = ecc_sec1_valid(size, public_form, params);
+            EXPECT_FALSE(ec_private_key::parse(reversed.view()).has_value()) << curve_name(curve).data();
+            EXPECT_FALSE(ec_private_key::parse(reversed.view(), curve).has_value()) << curve_name(curve).data();
+        }
+        const byte_vector public_only = ecc_sec1_valid(size, byte_vector(), constructed_public);
+        EXPECT_FALSE(ec_private_key::parse(public_only.view()).has_value());
+        EXPECT_TRUE(ec_private_key::parse(public_only.view(), curve).has_value());
+    }
+}
+
+TEST(EcdsaTest, RejectsMalformedSec1Shapes) {
+    const byte_vector key32 = ecc_tlv(0x04, ecc_scalar(32));
+    const byte_vector params = ecc_parameters(ecc_oid_p256());
+    auto rejected = [](const byte_vector& der) {
+        EXPECT_FALSE(ec_private_key::parse(der.view()).has_value());
+        EXPECT_FALSE(ec_private_key::parse(der.view(), ec_curve::secp256r1).has_value());
+    };
+    rejected(ecc_tlv(0x04, byte_vector{0x00}));
+    rejected(byte_vector{0x30});
+    rejected(ecc_tlv(0x30, byte_vector()));
+    rejected(ecc_sec1(ecc_integer(1), byte_vector()));
+    rejected(ecc_sec1(ecc_tlv(0x04, byte_vector{0x01}), key32));
+    rejected(ecc_sec1(ecc_tlv(0x02, byte_vector{0x00, 0x01}), key32));
+    rejected(ecc_sec1(ecc_integer(0), key32));
+    rejected(ecc_sec1(ecc_integer(2), key32));
+    rejected(ecc_sec1(ecc_integer(1), ecc_tlv(0x02, byte_vector{0x01})));
+    rejected(ecc_sec1(ecc_integer(1), byte_vector{0x04, 0x20, 0x01}));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0x05, byte_vector())));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0x82, byte_vector{0x00})));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0x80, byte_vector{0x00})));
+    rejected(ecc_sec1(ecc_integer(1), key32, params, params));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0x81, byte_vector{0x00}), params));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, ecc_tlv(0x03, byte_vector{0x00})),
+                      ecc_tlv(0xA1, ecc_tlv(0x03, byte_vector{0x00}))));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA0, byte_vector())));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA0, ecc_tlv(0x04, byte_vector{0x01}))));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA0, [&] {
+                          byte_vector content = ecc_oid(ecc_oid_p256());
+                          ecc_append(content, ecc_tlv(0x05, byte_vector()));
+                          return content;
+                      }())));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA0, ecc_tlv(0x06, byte_vector()))));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_parameters(ecc_oid_unknown())));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0x81, byte_vector())));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0x81, byte_vector{0x08})));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, byte_vector())));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, byte_vector{0x08})));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, ecc_tlv(0x04, byte_vector{0x00}))));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, ecc_tlv(0x03, byte_vector()))));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, ecc_tlv(0x03, byte_vector{0x08}))));
+    rejected(ecc_sec1(ecc_integer(1), key32, ecc_tlv(0xA1, [&] {
+                          byte_vector content = ecc_tlv(0x03, byte_vector{0x00, 0xAA});
+                          ecc_append(content, ecc_tlv(0x05, byte_vector()));
+                          return content;
+                      }())));
+    EXPECT_FALSE(ec_private_key::parse(ecc_sec1_valid(32, byte_vector(), byte_vector()).view()).has_value());
+    const byte_vector trailing = [&] {
+        byte_vector der = ecc_sec1_valid(32, params);
+        der.push_back(0x05);
+        der.push_back(0x00);
+        return der;
+    }();
+    rejected(trailing);
+
+    const byte_vector p256_with_params = ecc_sec1_valid(32, params);
+    EXPECT_FALSE(ec_private_key::parse(p256_with_params.view(), ec_curve::secp384r1).has_value());
+    const byte_vector p384_with_params = ecc_sec1_valid(48, ecc_parameters(ecc_oid_p384()));
+    EXPECT_FALSE(ec_private_key::parse(p384_with_params.view(), ec_curve::secp256r1).has_value());
+    EXPECT_TRUE(ec_private_key::parse(p384_with_params.view()).has_value());
+    const byte_vector p521_with_params = ecc_sec1_valid(66, ecc_parameters(ecc_oid_p521()));
+    EXPECT_TRUE(ec_private_key::parse(p521_with_params.view()).has_value());
+}
+
+TEST(EcdsaTest, ParsesAndRejectsPkcs8Shapes) {
+    const ec_curve curves[] = {ec_curve::secp256r1, ec_curve::secp384r1, ec_curve::secp521r1};
+    for (const ec_curve curve: curves) {
+        const byte_vector der = ecc_pkcs8_valid(field_bytes(curve), ecc_curve_oid_for(curve));
+        const optional<ec_private_key> parsed = ec_private_key::parse(der.view());
+        ASSERT_TRUE(parsed.has_value()) << curve_name(curve).data();
+        EXPECT_EQ(parsed->curve(), curve);
+        EXPECT_TRUE(parsed->is_valid());
+    }
+
+    const byte_vector key_octets = ecc_tlv(0x04, ecc_sec1_valid(32));
+    const byte_vector valid_algorithm = ecc_algorithm(ecc_oid_ec_public(), ecc_oid_p256());
+    auto rejected = [](const byte_vector& der) { EXPECT_FALSE(ec_private_key::parse(der.view()).has_value()); };
+    rejected(ecc_pkcs8(ecc_tlv(0x04, byte_vector{0x00}), valid_algorithm, key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0), ecc_tlv(0x04, byte_vector{0x00}), key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0), ecc_tlv(0x30, byte_vector()), key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0),
+                       ecc_tlv(0x30,
+                               [&] {
+                                   byte_vector content = ecc_oid(ecc_oid_ec_public());
+                                   return content;
+                               }()),
+                       key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0), ecc_algorithm(ecc_oid_rsa(), ecc_oid_p256()), key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0),
+                       ecc_tlv(0x30,
+                               [&] {
+                                   byte_vector content = ecc_oid(ecc_oid_ec_public());
+                                   ecc_append(content, ecc_integer(1));
+                                   return content;
+                               }()),
+                       key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0),
+                       ecc_tlv(0x30,
+                               [&] {
+                                   byte_vector content = ecc_oid(ecc_oid_ec_public());
+                                   ecc_append(content, ecc_tlv(0x06, byte_vector()));
+                                   return content;
+                               }()),
+                       key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0), ecc_algorithm(ecc_oid_ec_public(), ecc_oid_unknown()), key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0), ecc_algorithm(ecc_oid_ec_public(), ecc_oid_p256(), ecc_integer(1)), key_octets));
+    rejected(ecc_pkcs8(ecc_integer(0), valid_algorithm, byte_vector()));
+    rejected(ecc_pkcs8(ecc_integer(0), valid_algorithm, ecc_tlv(0x02, byte_vector{0x01})));
+    rejected(ecc_pkcs8(ecc_integer(0), valid_algorithm, key_octets, ecc_integer(1)));
+    const byte_vector trailing_der = [&] {
+        byte_vector der = ecc_pkcs8_valid(32, ecc_oid_p256());
+        der.push_back(0x05);
+        der.push_back(0x00);
+        return der;
+    }();
+    rejected(trailing_der);
+    rejected(ecc_pkcs8(ecc_integer(0), valid_algorithm, ecc_tlv(0x04, ecc_tlv(0x30, byte_vector()))));
+    rejected(ecc_pkcs8(ecc_integer(0), valid_algorithm,
+                       ecc_tlv(0x04, ecc_sec1_valid(32, ecc_parameters(ecc_oid_p384())))));
+    rejected(ecc_tlv(0x30, ecc_integer(1)));
+    rejected(ecc_tlv(0x30, byte_vector()));
+    rejected(ecc_tlv(0x30, [&] {
+        byte_vector content = ecc_integer(1);
+        ecc_append(content, ecc_tlv(0x04, ecc_scalar(32)));
+        return content;
+    }()));
+    rejected(byte_vector{0x30});
+}
+
+TEST(EcdsaTest, PublicKeyPointEdgeCases) {
+    const ec_private_key key = ec_private_key::generate(ec_curve::secp256r1);
+    const byte_vector valid = key.public_key().encode();
+    const size_t size = field_bytes(ec_curve::secp256r1);
+    byte_vector bad_x = valid;
+    for (size_t i = 1; i <= size; ++i) {
+        bad_x[i] = 0xFF;
+    }
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, bad_x.view()).has_value());
+    byte_vector bad_y = valid;
+    for (size_t i = 1 + size; i < valid.size(); ++i) {
+        bad_y[i] = 0xFF;
+    }
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, bad_y.view()).has_value());
+
+    size_t accepted_even = 0;
+    size_t accepted_odd = 0;
+    size_t rejected_nonresidue = 0;
+    for (size_t candidate = 0; candidate < 40; ++candidate) {
+        byte_vector compressed(1 + size, 0);
+        compressed[0] = 0x02;
+        compressed[size] = static_cast<byte_t>(candidate);
+        const optional<ec_public_key> even = ec_public_key::parse(ec_curve::secp256r1, compressed.view());
+        compressed[0] = 0x03;
+        const optional<ec_public_key> odd = ec_public_key::parse(ec_curve::secp256r1, compressed.view());
+        if (even.has_value() && odd.has_value()) {
+            ++accepted_even;
+            ++accepted_odd;
+            const byte_vector even_encoded = even->encode();
+            const byte_vector odd_encoded = odd->encode();
+            EXPECT_EQ(even_encoded[1], odd_encoded[1]);
+            EXPECT_NE(to_hex(even_encoded), to_hex(odd_encoded));
+            const byte_t parity = even_encoded.back() & 0x01;
+            EXPECT_EQ(parity, byte_t(0));
+            EXPECT_EQ(odd_encoded.back() & 0x01, byte_t(1));
+        } else {
+            EXPECT_FALSE(even.has_value() && odd.has_value());
+            ++rejected_nonresidue;
+        }
+    }
+    EXPECT_GT(accepted_even, 0u);
+    EXPECT_GT(accepted_odd, 0u);
+    EXPECT_GT(rejected_nonresidue, 0u);
+    byte_vector wrong_size(1 + size - 1, 0);
+    wrong_size[0] = 0x02;
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, wrong_size.view()).has_value());
+    byte_vector invalid_tag(1 + size, 0);
+    invalid_tag[0] = 0x05;
+    EXPECT_FALSE(ec_public_key::parse(ec_curve::secp256r1, invalid_tag.view()).has_value());
+
+    for (const ec_curve curve: {ec_curve::secp521r1}) {
+        const ec_private_key peer = ec_private_key::generate(curve);
+        const byte_vector uncompressed = peer.public_key().encode();
+        byte_vector compressed;
+        compressed.push_back(static_cast<byte_t>(0x02 | (uncompressed.back() & 1)));
+        ecc_append(compressed, byte_vector(uncompressed.begin() + 1, uncompressed.begin() + 1 + field_bytes(curve)));
+        const optional<ec_public_key> parsed = ec_public_key::parse(curve, compressed.view());
+        ASSERT_TRUE(parsed.has_value());
+        EXPECT_EQ(to_hex(parsed->encode()), to_hex(uncompressed));
+    }
+}
+
+TEST(EcdsaTest, ExchangeRejectsInvalidKeysAndCurves) {
+    const ec_private_key valid = ec_private_key::generate(ec_curve::secp256r1);
+    const ec_public_key valid_public = valid.public_key();
+    const ec_private_key unused = ec_private_key::generate(ec_curve::secp256r1);
+    const ec_public_key default_public;
+    EXPECT_THROW(static_cast<void>(unused.exchange(default_public)), value_exception);
+    const ec_private_key default_private;
+    EXPECT_THROW(static_cast<void>(default_private.exchange(valid_public)), value_exception);
+    EXPECT_THROW(static_cast<void>(default_private.exchange(default_public)), value_exception);
+    const ec_private_key other_curve = ec_private_key::generate(ec_curve::secp521r1);
+    EXPECT_THROW(static_cast<void>(valid.exchange(other_curve.public_key())), value_exception);
 }

@@ -154,6 +154,67 @@ namespace {
                 crl_seq({crl_tlv(0x06, from_hex("550403").value()), crl_tlv(0x0C, crl_ascii(common_name))});
         return crl_seq({crl_tlv(0x31, attribute)});
     }
+    byte_vector crl_uint_bytes(const uint64_t value) {
+        byte_vector little;
+        uint64_t remaining = value;
+        do {
+            little.push_back(static_cast<byte_t>(remaining & 0xFF));
+            remaining >>= 8;
+        } while (remaining != 0);
+        byte_vector out;
+        for (size_t i = little.size(); i-- > 0;) {
+            out.push_back(little[i]);
+        }
+        if ((out[0] & 0x80U) != 0) {
+            byte_vector padded;
+            padded.push_back(0x00);
+            for (const byte_t value: out) {
+                padded.push_back(value);
+            }
+            out = move(padded);
+        }
+        return out;
+    }
+
+    byte_vector crl_uint_tlv(const uint64_t value) { return crl_tlv(0x02, crl_uint_bytes(value)); }
+
+    byte_vector crl_signature() { return crl_tlv(0x03, {0x00, 0x01, 0x02}); }
+
+    byte_vector crl_extension_content(const char* oid_hex, const byte_vector& value, const bool critical) {
+        return crl_extension_tlv(from_hex(oid_hex).value(), value, critical);
+    }
+
+    byte_vector crl_signed_with(const byte_vector& issuer, const vector<byte_vector>& entries,
+                                const vector<byte_vector>& extensions,
+                                const byte_vector& version = crl_tlv(0x02, {0x01})) {
+        vector<byte_vector> parts{version, crl_algorithm(), issuer, crl_this_update()};
+        if (!entries.empty()) {
+            parts.push_back(crl_seq(entries));
+        }
+        if (!extensions.empty()) {
+            parts.push_back(crl_tlv(0xA0, crl_seq(extensions)));
+        }
+        return crl_wrap(crl_seq(parts));
+    }
+
+    byte_vector crl_signed_with_extensions(const vector<byte_vector>& extensions) {
+        return crl_signed_with(crl_issuer(), {}, extensions);
+    }
+
+    byte_vector crl_entry_tlv(const byte_vector& serial, const byte_vector& date,
+                              const vector<byte_vector>& extensions = {}) {
+        vector<byte_vector> parts{crl_tlv(0x02, serial), date};
+        if (!extensions.empty()) {
+            parts.push_back(crl_seq(extensions));
+        }
+        return crl_seq(parts);
+    }
+
+    byte_vector crl_cert_issuer_value(const vector<byte_vector>& general_names) { return crl_seq(general_names); }
+
+    byte_vector crl_dir_name_general_name(const char* common_name) {
+        return crl_tlv(0xA4, crl_directory_name(common_name));
+    }
 } // namespace
 
 
@@ -997,4 +1058,519 @@ TEST(CRLTest, MatchesDirectoryNameDistributionPoints) {
     const optional<crl> other = crl::parse(crl_with_idp_extension_value(other_value).view());
     ASSERT_TRUE(other.has_value());
     EXPECT_FALSE(other->applies_to(*certificate));
+}
+
+TEST(CRLTest, CoversSerialNormalizationAndGuardBranches) {
+    const byte_vector list_der = crl_signed_with(crl_issuer(), {crl_entry_tlv({0x0A, 0x0B}, crl_this_update())}, {});
+    const optional<crl> list = crl::parse(list_der.view());
+    ASSERT_TRUE(list.has_value());
+    EXPECT_TRUE(list->is_revoked("0A0B"));
+    EXPECT_TRUE(list->is_revoked("0a0b"));
+    EXPECT_TRUE(list->is_revoked("000A0B"));
+    EXPECT_TRUE(list->is_revoked("a0b"));
+    EXPECT_FALSE(list->is_revoked("0"));
+    EXPECT_FALSE(list->is_revoked("0000"));
+    EXPECT_FALSE(list->is_revoked("zz"));
+    EXPECT_FALSE(list->is_revoked(""));
+    EXPECT_FALSE(crl().is_revoked("0A0B"));
+    EXPECT_FALSE(crl().is_revoked(x509_cert()));
+    EXPECT_FALSE(list->is_revoked(x509_cert()));
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    ASSERT_TRUE(root.has_value());
+    EXPECT_TRUE(list->applies_to(*root));
+    EXPECT_FALSE(list->applies_to(x509_cert()));
+    EXPECT_FALSE(crl().applies_to(*root));
+    EXPECT_FALSE(list->issued_by(x509_cert()));
+    EXPECT_FALSE(crl().issued_by(*root));
+    EXPECT_TRUE(list->is_time_valid(list->this_update()));
+    EXPECT_TRUE(list->is_time_valid(system_clock::now()));
+    EXPECT_FALSE(crl().is_time_valid(system_clock::now()));
+    EXPECT_FALSE(list->is_time_valid(system_clock::time_point()));
+    EXPECT_TRUE(list->covers_all_revocation_reasons());
+    EXPECT_TRUE(crl().covers_all_revocation_reasons());
+
+    const byte_vector next_time = crl_tlv(0x17, crl_ascii("361127221904Z"));
+    const byte_vector tbs_with_next = crl_seq({crl_algorithm(), crl_issuer(), crl_this_update(), next_time});
+    const optional<crl> with_next = crl::parse(crl_wrap(tbs_with_next).view());
+    ASSERT_TRUE(with_next.has_value());
+    EXPECT_TRUE(with_next->has_next_update());
+    EXPECT_TRUE(with_next->is_time_valid(with_next->this_update()));
+    EXPECT_TRUE(with_next->is_time_valid(with_next->next_update()));
+    EXPECT_FALSE(
+            with_next->is_time_valid(with_next->next_update() + (with_next->next_update() - with_next->this_update())));
+
+    EXPECT_FALSE(list->verify_signature(x509_cert()));
+    EXPECT_FALSE(crl().verify_signature(*root));
+    EXPECT_FALSE(list->verify_signature(*root));
+    const optional<x509_cert> empty_key_cert = parse_crl_dp_certificate({});
+    ASSERT_TRUE(empty_key_cert.has_value());
+    EXPECT_FALSE(list->verify_signature(*empty_key_cert));
+    const byte_vector unknown_alg = crl_seq({crl_tlv(0x06, from_hex("2a0304").value()), crl_tlv(0x05, {})});
+    const byte_vector unknown_tbs = crl_seq({crl_tlv(0x02, {0x01}), unknown_alg, crl_issuer(), crl_this_update()});
+    const optional<crl> unknown_crl = crl::parse(crl_seq({unknown_tbs, unknown_alg, crl_signature()}).view());
+    ASSERT_TRUE(unknown_crl.has_value());
+    EXPECT_FALSE(unknown_crl->verify_signature(*root));
+    EXPECT_FALSE(unknown_crl->verify_signature(x509_cert()));
+}
+
+TEST(CRLTest, RejectsMalformedCrlEnvelopeAndFields) {
+    const byte_vector alg = crl_algorithm();
+    const byte_vector sig = crl_signature();
+    const byte_vector tbs = crl_seq({alg, crl_issuer(), crl_this_update()});
+    const byte_vector valid = crl_seq({tbs, alg, sig});
+    ASSERT_TRUE(crl::parse(valid.view()).has_value());
+    EXPECT_FALSE(crl::parse(const_byte_view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_tlv(0x04, {}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_concat({valid, crl_tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs, alg}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs, alg, sig, crl_tlv(0x05, {})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({crl_tlv(0x04, {}), alg, sig}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs, crl_tlv(0x04, {}), sig}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs, alg, crl_tlv(0x04, {})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs, alg, crl_tlv(0x03, {})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({tbs, alg, crl_tlv(0x03, {0x01, 0x01})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_seq({crl_seq({}), alg, sig}).view()).has_value());
+
+    const byte_vector v2 = crl_tlv(0x02, {0x01});
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({crl_tlv(0x02, {0x02}), alg, crl_issuer(), crl_this_update()})).view())
+                         .has_value());
+    EXPECT_FALSE(
+            crl::parse(crl_wrap(crl_seq({crl_tlv(0x02, {0x01, 0x01}), alg, crl_issuer(), crl_this_update()})).view())
+                    .has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({crl_tlv(0x02, {0x01})})).view()).has_value());
+    const byte_vector alg2 = crl_seq({from_hex("06092a864886f70d01010c").value(), crl_tlv(0x05, {})});
+    EXPECT_FALSE(crl::parse(crl_seq({crl_seq({alg2, crl_issuer(), crl_this_update()}), alg, sig}).view()).has_value());
+    EXPECT_FALSE(
+            crl::parse(crl_wrap(crl_seq({crl_tlv(0x04, {}), crl_issuer(), crl_this_update()})).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_this_update()})).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_tlv(0x04, {}), crl_this_update()})).view()).has_value());
+    EXPECT_FALSE(
+            crl::parse(crl_wrap(crl_seq({alg, crl_seq({crl_tlv(0x04, {})}), crl_this_update()})).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_issuer()})).view()).has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_issuer(), crl_tlv(0x04, {})})).view()).has_value());
+    EXPECT_FALSE(
+            crl::parse(
+                    crl_wrap(crl_seq({alg, crl_issuer(), crl_this_update(), crl_tlv(0x17, crl_ascii("bad"))})).view())
+                    .has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_issuer(), crl_this_update(),
+                                              crl_tlv(0x17, crl_ascii("251130221904Z"))}))
+                                    .view())
+                         .has_value());
+
+    auto with_entries = [&](const vector<byte_vector>& entries) {
+        return crl_wrap(crl_seq({v2, alg, crl_issuer(), crl_this_update(), crl_seq(entries)}));
+    };
+    EXPECT_FALSE(crl::parse(with_entries({crl_tlv(0x04, {})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x04, {})})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {}), crl_this_update()})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x80}), crl_this_update()})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x00}), crl_this_update()})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01})})}).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01}), crl_tlv(0x04, {})})}).view()).has_value());
+    const byte_vector entry_with_ext = crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), crl_seq({})});
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_issuer(), crl_this_update(), crl_seq({entry_with_ext})})).view())
+                         .has_value());
+    EXPECT_FALSE(
+            crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), crl_tlv(0x04, {})})}).view())
+                    .has_value());
+    EXPECT_FALSE(
+            crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), crl_seq({crl_tlv(0x04, {})})})})
+                               .view())
+                    .has_value());
+    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), crl_seq({}),
+                                                   crl_tlv(0x05, {})})})
+                                    .view())
+                         .has_value());
+
+    const byte_vector reason_oid = from_hex("551d15").value();
+    auto entry_with_exts = [&](const vector<byte_vector>& exts) {
+        return crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), crl_seq(exts)});
+    };
+    auto with_reason_value = [&](const byte_vector& value) {
+        return crl::parse(with_entries({entry_with_exts({crl_extension_tlv(reason_oid, value, false)})}).view());
+    };
+    EXPECT_FALSE(with_reason_value(crl_tlv(0x04, {})).has_value());
+    EXPECT_FALSE(with_reason_value(crl_tlv(0x0A, {})).has_value());
+    EXPECT_FALSE(with_reason_value(crl_tlv(0x0A, {0x01, 0x02})).has_value());
+    EXPECT_FALSE(with_reason_value(crl_tlv(0x0A, {0x0B})).has_value());
+    EXPECT_FALSE(with_reason_value(crl_concat({crl_tlv(0x0A, {0x01}), crl_tlv(0x05, {})})).has_value());
+    const optional<crl> reason_ok = with_reason_value(crl_tlv(0x0A, {0x01}));
+    ASSERT_TRUE(reason_ok.has_value());
+    ASSERT_EQ(reason_ok->revoked_certificates().size(), 1u);
+    EXPECT_TRUE(reason_ok->revoked_certificates()[0].has_reason);
+    EXPECT_EQ(reason_ok->revoked_certificates()[0].reason, 1u);
+
+    auto with_crl_extensions = [&](const byte_vector& extension_element) {
+        return crl_wrap(crl_seq({v2, alg, crl_issuer(), crl_this_update(), extension_element}));
+    };
+    EXPECT_FALSE(crl::parse(with_crl_extensions(crl_tlv(0x80, {})).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_crl_extensions(crl_tlv(0xA0, crl_tlv(0x04, {}))).view()).has_value());
+    EXPECT_FALSE(crl::parse(with_crl_extensions(crl_tlv(0xA0, crl_concat({crl_seq({}), crl_tlv(0x05, {})}))).view())
+                         .has_value());
+    EXPECT_FALSE(crl::parse(with_crl_extensions(crl_tlv(0xA0, crl_seq({crl_tlv(0x04, {})}))).view()).has_value());
+    const byte_vector known_oid = from_hex("0603551d14").value();
+    auto with_ext_list = [&](const vector<byte_vector>& extensions) {
+        return crl::parse(with_crl_extensions(crl_tlv(0xA0, crl_seq(extensions))).view());
+    };
+    EXPECT_FALSE(with_ext_list({crl_seq({crl_tlv(0x04, {})})}).has_value());
+    EXPECT_FALSE(with_ext_list({crl_seq({known_oid})}).has_value());
+    EXPECT_FALSE(with_ext_list({crl_seq({known_oid, crl_tlv(0x01, {0x01, 0x02}), crl_tlv(0x04, {})})}).has_value());
+    EXPECT_FALSE(with_ext_list({crl_seq({known_oid, crl_tlv(0x01, {0xFF})})}).has_value());
+    EXPECT_FALSE(with_ext_list({crl_seq({known_oid, crl_tlv(0x02, {0x01})})}).has_value());
+    EXPECT_FALSE(with_ext_list({crl_seq({known_oid, crl_tlv(0x04, {}), crl_tlv(0x05, {})})}).has_value());
+    const byte_vector duplicate = crl_extension_content("551d14", crl_uint_tlv(1), false);
+    EXPECT_FALSE(with_ext_list({duplicate, duplicate}).has_value());
+
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_issuer(), crl_this_update(), crl_tlv(0x04, {})})).view())
+                         .has_value());
+    EXPECT_FALSE(crl::parse(crl_wrap(crl_seq({alg, crl_issuer(), crl_this_update(), crl_tlv(0xA1, {})})).view())
+                         .has_value());
+    EXPECT_FALSE(
+            crl::parse(crl_wrap(crl_seq({v2, alg, crl_issuer(), crl_this_update(), crl_seq({}), crl_seq({})})).view())
+                    .has_value());
+}
+
+TEST(CRLTest, RejectsMalformedExtensionPayloadsAndIdp) {
+    auto with_ext = [](const byte_vector& extension) { return crl_signed_with_extensions({extension}); };
+    const optional<crl> number_ok =
+            crl::parse(with_ext(crl_extension_content("551d14", crl_uint_tlv(7), false)).view());
+    ASSERT_TRUE(number_ok.has_value());
+    ASSERT_TRUE(number_ok->crl_number().has_value());
+    EXPECT_EQ(*number_ok->crl_number(), 7u);
+    const optional<crl> delta_ok = crl::parse(with_ext(crl_extension_content("551d1b", crl_uint_tlv(3), true)).view());
+    ASSERT_TRUE(delta_ok.has_value());
+    EXPECT_TRUE(delta_ok->is_delta());
+    ASSERT_TRUE(delta_ok->base_crl_number().has_value());
+    EXPECT_EQ(*delta_ok->base_crl_number(), 3u);
+    const vector<byte_vector> bad_integers{
+            crl_tlv(0x04, {}),
+            crl_tlv(0x02, {}),
+            crl_tlv(0x02, {0x80}),
+            crl_tlv(0x02, {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09}),
+            crl_concat({crl_tlv(0x02, {0x01}), crl_tlv(0x05, {})}),
+    };
+    for (const byte_vector& value: bad_integers) {
+        EXPECT_FALSE(crl::parse(with_ext(crl_extension_content("551d14", value, false)).view()).has_value());
+        EXPECT_FALSE(crl::parse(with_ext(crl_extension_content("551d1b", value, true)).view()).has_value());
+    }
+    const optional<crl> leading_zeros =
+            crl::parse(with_ext(crl_extension_content("551d14", crl_tlv(0x02, {0x00, 0x00, 0x01}), false)).view());
+    ASSERT_TRUE(leading_zeros.has_value());
+    EXPECT_EQ(*leading_zeros->crl_number(), 1u);
+
+    auto idp_parse = [&](const byte_vector& value) {
+        return crl::parse(with_ext(crl_extension_content("551d1c", value, true)).view());
+    };
+    const byte_vector duplicate_uri_full_name =
+            crl_tlv(0xA0, crl_concat({crl_tlv(0x86, crl_ascii("http://a")), crl_tlv(0x86, crl_ascii("http://a"))}));
+    const vector<byte_vector> bad_idp{
+            crl_tlv(0x04, {}),
+            crl_seq({crl_tlv(0x86, {0x01})}),
+            crl_seq({crl_tlv(0x80, crl_full_name("http://a"))}),
+            crl_seq({crl_tlv(0xA0, crl_full_name("http://a")), crl_tlv(0xA0, crl_full_name("http://b"))}),
+            crl_seq({crl_tlv(0xA0, crl_tlv(0x04, {}))}),
+            crl_seq({crl_tlv(0xA0, {})}),
+            crl_seq({crl_tlv(0xA0, crl_concat({crl_full_name("http://a"), crl_tlv(0x05, {})}))}),
+            crl_seq({crl_tlv(0xA1, crl_tlv(0x05, {}))}),
+            crl_seq({crl_tlv(0x81, {0x01, 0x01})}),
+            crl_seq({crl_tlv(0x81, {0xFF}), crl_tlv(0x81, {0x00})}),
+            crl_seq({crl_tlv(0x82, {0xFF}), crl_tlv(0x82, {0x00})}),
+            crl_seq({crl_tlv(0x84, {0xFF}), crl_tlv(0x84, {0x00})}),
+            crl_seq({crl_tlv(0x85, {0xFF}), crl_tlv(0x85, {0x00})}),
+            crl_seq({crl_tlv(0xA3, crl_tlv(0x07, {0x80}))}),
+            crl_seq({crl_tlv(0x83, {0x07, 0x80}), crl_tlv(0x83, {0x01, 0x00})}),
+            crl_seq({crl_tlv(0x83, {})}),
+            crl_seq({crl_tlv(0x83, {0x08, 0x00})}),
+            crl_seq({crl_tlv(0x83, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00})}),
+            crl_seq({crl_tlv(0x81, {0xFF}), crl_tlv(0x82, {0xFF})}),
+            crl_seq({crl_tlv(0x81, {0xFF}), crl_tlv(0x85, {0xFF})}),
+            crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_tlv(0x86, {0xFF})))}),
+            crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_tlv(0x86, {})))}),
+            crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_tlv(0xA4, crl_tlv(0x04, {}))))}),
+    };
+    for (const byte_vector& value: bad_idp) {
+        EXPECT_FALSE(idp_parse(value).has_value());
+    }
+    const optional<crl> full_idp = idp_parse(
+            crl_seq({crl_tlv(0x81, {0xFF}), crl_tlv(0x83, {0x00, 0xFF, 0xFF, 0xFF, 0xFF}), crl_tlv(0x84, {0xFF})}));
+    ASSERT_TRUE(full_idp.has_value());
+    ASSERT_TRUE(full_idp->scope().has_value());
+    EXPECT_TRUE(full_idp->scope()->only_contains_user_certs);
+    EXPECT_TRUE(full_idp->scope()->only_some_reasons);
+    EXPECT_EQ(full_idp->scope()->reasons, 0xFFFFFFFFu);
+    EXPECT_TRUE(full_idp->scope()->indirect_crl);
+    const optional<crl> ca_idp = idp_parse(crl_seq({crl_tlv(0x82, {0xFF})}));
+    ASSERT_TRUE(ca_idp.has_value());
+    EXPECT_TRUE(ca_idp->scope()->only_contains_ca_certs);
+    const optional<crl> attr_idp = idp_parse(crl_seq({crl_tlv(0x85, {0xFF})}));
+    ASSERT_TRUE(attr_idp.has_value());
+    EXPECT_TRUE(attr_idp->scope()->only_contains_attribute_certs);
+    const optional<x509_cert> root = fixture_cert("revocation_root.crt");
+    ASSERT_TRUE(root.has_value());
+    EXPECT_FALSE(attr_idp->applies_to(*root));
+    const optional<crl> false_bool_idp = idp_parse(crl_seq({crl_tlv(0x81, {0x00})}));
+    ASSERT_TRUE(false_bool_idp.has_value());
+    EXPECT_FALSE(false_bool_idp->scope()->only_contains_user_certs);
+    const optional<crl> dp_idp = idp_parse(crl_seq({crl_tlv(0xA0, crl_full_name("http://a"))}));
+    ASSERT_TRUE(dp_idp.has_value());
+    EXPECT_FALSE(dp_idp->scope()->distribution_point.empty());
+    const optional<crl> duplicate_idp = idp_parse(crl_seq({crl_tlv(0xA0, duplicate_uri_full_name)}));
+    ASSERT_TRUE(duplicate_idp.has_value());
+    EXPECT_FALSE(duplicate_idp->applies_to(*root));
+    const optional<crl> relative_idp = idp_parse(crl_seq({crl_tlv(0xA0, crl_tlv(0xA1, {}))}));
+    ASSERT_TRUE(relative_idp.has_value());
+    EXPECT_FALSE(relative_idp->applies_to(*root));
+    const optional<crl> unsupported_idp = idp_parse(crl_seq({crl_tlv(0xA0, crl_tlv(0xA2, {}))}));
+    ASSERT_TRUE(unsupported_idp.has_value());
+    EXPECT_FALSE(unsupported_idp->applies_to(*root));
+    const optional<crl> directory_idp =
+            idp_parse(crl_seq({crl_tlv(0xA0, crl_tlv(0xA0, crl_tlv(0xA4, crl_directory_name("A"))))}));
+    ASSERT_TRUE(directory_idp.has_value());
+    EXPECT_FALSE(directory_idp->scope()->distribution_point.empty());
+
+    auto freshest_parse = [&](const byte_vector& value) {
+        return crl::parse(with_ext(crl_extension_content("551d2e", value, false)).view());
+    };
+    const vector<byte_vector> bad_freshest{
+            crl_tlv(0x04, {}),
+            crl_seq({crl_tlv(0x04, {})}),
+            crl_seq({crl_seq({crl_tlv(0x04, {})})}),
+            crl_seq({crl_seq({crl_tlv(0xA3, {})})}),
+            crl_seq({crl_seq({crl_tlv(0x80, {})})}),
+            crl_seq({crl_seq({crl_tlv(0xA0, crl_full_name("http://a")), crl_tlv(0xA0, crl_full_name("http://b"))})}),
+            crl_seq({crl_seq({crl_tlv(0xA0, {})})}),
+            crl_seq({crl_seq({crl_tlv(0xA0, crl_concat({crl_full_name("http://a"), crl_tlv(0x05, {})}))})}),
+            crl_seq({crl_seq({crl_tlv(0xA1, crl_full_name("http://a"))})}),
+            crl_seq({crl_seq({crl_tlv(0x81, {0x07, 0x80}), crl_tlv(0x81, {0x01, 0x00})})}),
+            crl_seq({crl_seq({crl_tlv(0x81, {})})}),
+            crl_seq({crl_seq({crl_tlv(0x82, {})})}),
+            crl_seq({crl_seq({crl_tlv(0xA2, {}), crl_tlv(0xA2, {})})}),
+    };
+    for (const byte_vector& value: bad_freshest) {
+        EXPECT_FALSE(freshest_parse(value).has_value());
+    }
+    const optional<crl> freshest_ok =
+            freshest_parse(crl_seq({crl_seq({crl_tlv(0xA0, crl_full_name("http://a")), crl_tlv(0x81, {0x06, 0xC0}),
+                                             crl_tlv(0xA2, crl_tlv(0x86, crl_ascii("http://issuer")))})}));
+    ASSERT_TRUE(freshest_ok.has_value());
+    EXPECT_TRUE(freshest_ok->has_freshest_crl());
+    EXPECT_EQ(freshest_ok->freshest_crl_count(), 1u);
+    const optional<crl> two_points = freshest_parse(crl_seq({crl_seq({crl_tlv(0xA0, crl_full_name("http://a"))}),
+                                                             crl_seq({crl_tlv(0xA0, crl_full_name("http://b"))})}));
+    ASSERT_TRUE(two_points.has_value());
+    EXPECT_EQ(two_points->freshest_crl_count(), 2u);
+    const optional<crl> empty_point = freshest_parse(crl_seq({crl_seq({})}));
+    ASSERT_TRUE(empty_point.has_value());
+    EXPECT_EQ(empty_point->freshest_crl_count(), 1u);
+}
+
+TEST(CRLTest, CoversCertificateIssuerAndIndirectCrlParsing) {
+    const byte_vector indirect_idp = crl_extension_content("551d1c", crl_seq({crl_tlv(0x84, {0xFF})}), true);
+    auto entry_with_issuer = [&](const byte_vector& serial, const vector<byte_vector>& general_names) {
+        vector<byte_vector> extensions;
+        if (!general_names.empty()) {
+            extensions.push_back(crl_extension_content("551d1d", crl_cert_issuer_value(general_names), true));
+        }
+        return crl_entry_tlv(serial, crl_this_update(), extensions);
+    };
+    const byte_vector two_issuers_der = crl_signed_with(crl_issuer(),
+                                                        {entry_with_issuer({0x01}, {crl_dir_name_general_name("A")}),
+                                                         entry_with_issuer({0x01}, {crl_dir_name_general_name("B")})},
+                                                        {indirect_idp});
+    const optional<crl> two_issuers = crl::parse(two_issuers_der.view());
+    ASSERT_TRUE(two_issuers.has_value());
+    ASSERT_EQ(two_issuers->revoked_certificates().size(), 2u);
+    EXPECT_TRUE(two_issuers->revoked_certificates()[0].has_certificate_issuer);
+    EXPECT_TRUE(two_issuers->revoked_certificates()[1].has_certificate_issuer);
+    EXPECT_NE(two_issuers->revoked_certificates()[0].certificate_issuer,
+              two_issuers->revoked_certificates()[1].certificate_issuer);
+
+    const byte_vector inherited_der = crl_signed_with(
+            crl_issuer(), {entry_with_issuer({0x02}, {crl_dir_name_general_name("A")}), entry_with_issuer({0x03}, {})},
+            {indirect_idp});
+    const optional<crl> inherited = crl::parse(inherited_der.view());
+    ASSERT_TRUE(inherited.has_value());
+    ASSERT_EQ(inherited->revoked_certificates().size(), 2u);
+    EXPECT_FALSE(inherited->revoked_certificates()[1].has_certificate_issuer);
+    EXPECT_EQ(inherited->revoked_certificates()[1].certificate_issuer,
+              inherited->revoked_certificates()[0].certificate_issuer);
+
+    const byte_vector same_names_der = crl_signed_with(
+            crl_issuer(), {entry_with_issuer({0x04}, {crl_dir_name_general_name("A"), crl_dir_name_general_name("A")})},
+            {indirect_idp});
+    const optional<crl> same_names = crl::parse(same_names_der.view());
+    ASSERT_TRUE(same_names.has_value());
+    EXPECT_TRUE(same_names->revoked_certificates()[0].has_certificate_issuer);
+
+    const byte_vector conflicting_der = crl_signed_with(
+            crl_issuer(), {entry_with_issuer({0x05}, {crl_dir_name_general_name("A"), crl_dir_name_general_name("B")})},
+            {indirect_idp});
+    EXPECT_FALSE(crl::parse(conflicting_der.view()).has_value());
+
+    const byte_vector non_indirect_der =
+            crl_signed_with(crl_issuer(), {entry_with_issuer({0x06}, {crl_dir_name_general_name("A")})}, {});
+    const optional<crl> non_indirect = crl::parse(non_indirect_der.view());
+    ASSERT_TRUE(non_indirect.has_value());
+    EXPECT_TRUE(non_indirect->has_unknown_critical_extension());
+
+    auto with_ci_value = [&](const byte_vector& value) {
+        const byte_vector entry =
+                crl_entry_tlv({0x07}, crl_this_update(), {crl_extension_content("551d1d", value, true)});
+        return crl_signed_with(crl_issuer(), {entry}, {indirect_idp});
+    };
+    const vector<byte_vector> bad_ci{
+            crl_tlv(0x04, {}),
+            crl_seq({}),
+            crl_seq({crl_tlv(0x86, crl_ascii("http://x"))}),
+            crl_seq({crl_tlv(0x84, crl_tlv(0x05, {}))}),
+            crl_seq({crl_tlv(0xA4, crl_tlv(0x04, {}))}),
+            crl_seq({crl_tlv(0xA4, crl_concat({crl_directory_name("A"), crl_tlv(0x05, {})}))}),
+            crl_seq({crl_tlv(0xA4, crl_seq({crl_tlv(0x04, {})}))}),
+    };
+    for (const byte_vector& value: bad_ci) {
+        EXPECT_FALSE(crl::parse(with_ci_value(value).view()).has_value());
+    }
+}
+
+TEST(CRLTest, CoversDeltaCompatibilityAndMergeBranches) {
+    const byte_vector number_10 = crl_extension_content("551d14", crl_uint_tlv(10), false);
+    const byte_vector number_11 = crl_extension_content("551d14", crl_uint_tlv(11), false);
+    auto delta_ext = [&](const uint64_t base) { return crl_extension_content("551d1b", crl_uint_tlv(base), true); };
+    auto build_ext = [&](const vector<byte_vector>& extensions) {
+        return crl::parse(crl_signed_with_extensions(extensions).view());
+    };
+    const optional<crl> base = build_ext({number_10});
+    const optional<crl> delta = build_ext({number_11, delta_ext(10)});
+    ASSERT_TRUE(base.has_value());
+    ASSERT_TRUE(delta.has_value());
+    EXPECT_TRUE(delta->is_delta_compatible(*base));
+    EXPECT_FALSE(base->is_delta_compatible(*delta));
+    EXPECT_FALSE(delta->is_delta_compatible(*delta));
+    EXPECT_FALSE(base->is_delta_compatible(*base));
+    EXPECT_FALSE(crl().is_delta_compatible(*base));
+    EXPECT_FALSE(delta->is_delta_compatible(crl()));
+    const optional<crl> base_no_number = build_ext({});
+    const optional<crl> delta_with_base = build_ext({delta_ext(10)});
+    ASSERT_TRUE(base_no_number.has_value());
+    ASSERT_TRUE(delta_with_base.has_value());
+    EXPECT_FALSE(delta_with_base->is_delta_compatible(*base_no_number));
+    EXPECT_FALSE(delta_with_base->is_delta_compatible(*base));
+    const optional<crl> delta_wrong_base = build_ext({number_11, delta_ext(9)});
+    ASSERT_TRUE(delta_wrong_base.has_value());
+    EXPECT_FALSE(delta_wrong_base->is_delta_compatible(*base));
+    const optional<crl> delta_same_number = build_ext({number_10, delta_ext(10)});
+    ASSERT_TRUE(delta_same_number.has_value());
+    EXPECT_FALSE(delta_same_number->is_delta_compatible(*base));
+    const optional<crl> delta_smaller =
+            build_ext({crl_extension_content("551d14", crl_uint_tlv(9), false), delta_ext(10)});
+    ASSERT_TRUE(delta_smaller.has_value());
+    EXPECT_FALSE(delta_smaller->is_delta_compatible(*base));
+
+    const byte_vector other_issuer = crl_directory_name("Other CA");
+    const byte_vector other_tbs = crl_seq({crl_tlv(0x02, {0x01}), crl_algorithm(), other_issuer, crl_this_update(),
+                                           crl_tlv(0xA0, crl_seq({number_11, delta_ext(10)}))});
+    const optional<crl> delta_other_issuer = crl::parse(crl_wrap(other_tbs).view());
+    ASSERT_TRUE(delta_other_issuer.has_value());
+    EXPECT_FALSE(delta_other_issuer->is_delta_compatible(*base));
+
+    auto idp_ext = [&](const vector<byte_vector>& fields) {
+        return crl_extension_content("551d1c", crl_seq(fields), true);
+    };
+    const byte_vector idp_user = idp_ext({crl_tlv(0x81, {0xFF})});
+    const byte_vector idp_ca = idp_ext({crl_tlv(0x82, {0xFF})});
+    const byte_vector idp_attr = idp_ext({crl_tlv(0x85, {0xFF})});
+    const byte_vector idp_indirect = idp_ext({crl_tlv(0x84, {0xFF})});
+    const byte_vector idp_reasons = idp_ext({crl_tlv(0x83, {0x06, 0xC0})});
+    const byte_vector idp_reasons2 = idp_ext({crl_tlv(0x83, {0x05, 0x40})});
+    const byte_vector idp_dp = crl_extension_content("551d1c", crl_idp_extension_value("http://a"), true);
+    const byte_vector idp_dp2 = crl_extension_content("551d1c", crl_idp_extension_value("http://b"), true);
+    auto compatible = [&](const vector<byte_vector>& base_extensions, const vector<byte_vector>& delta_extensions) {
+        const optional<crl> base_crl = build_ext(base_extensions);
+        const optional<crl> delta_crl = build_ext(delta_extensions);
+        if (!base_crl || !delta_crl) {
+            return false;
+        }
+        return delta_crl->is_delta_compatible(*base_crl);
+    };
+    EXPECT_TRUE(compatible({number_10, idp_user}, {number_11, delta_ext(10), idp_user}));
+    EXPECT_TRUE(compatible({number_10, idp_reasons}, {number_11, delta_ext(10), idp_reasons}));
+    EXPECT_TRUE(compatible({number_10, idp_dp}, {number_11, delta_ext(10), idp_dp}));
+    EXPECT_FALSE(compatible({number_10, idp_user}, {number_11, delta_ext(10), idp_ca}));
+    EXPECT_FALSE(compatible({number_10, idp_user}, {number_11, delta_ext(10), idp_attr}));
+    EXPECT_FALSE(compatible({number_10, idp_indirect}, {number_11, delta_ext(10), idp_user}));
+    EXPECT_FALSE(compatible({number_10, idp_reasons}, {number_11, delta_ext(10), idp_reasons2}));
+    EXPECT_FALSE(compatible({number_10, idp_reasons}, {number_11, delta_ext(10), idp_user}));
+    EXPECT_FALSE(compatible({number_10, idp_dp}, {number_11, delta_ext(10), idp_dp2}));
+    EXPECT_FALSE(compatible({number_10}, {number_11, delta_ext(10), idp_user}));
+    EXPECT_FALSE(compatible({number_10, idp_user}, {number_11, delta_ext(10)}));
+
+    const optional<x509_cert> certificate = parse_crl_dp_certificate({});
+    ASSERT_TRUE(certificate.has_value());
+    const byte_vector entry_serial = {0x01};
+    struct crl_pair {
+        optional<crl> base;
+        optional<crl> delta;
+    };
+    auto build_pair = [&](const vector<byte_vector>& base_entries, const vector<byte_vector>& delta_entries,
+                          const vector<byte_vector>& base_scope, const vector<byte_vector>& delta_scope) {
+        vector<byte_vector> base_exts{number_10};
+        for (const byte_vector& ext: base_scope) {
+            base_exts.push_back(ext);
+        }
+        vector<byte_vector> delta_exts{number_11, delta_ext(10)};
+        for (const byte_vector& ext: delta_scope) {
+            delta_exts.push_back(ext);
+        }
+        return crl_pair{crl::parse(crl_signed_with(crl_issuer(), base_entries, base_exts).view()),
+                        crl::parse(crl_signed_with(crl_issuer(), delta_entries, delta_exts).view())};
+    };
+    const byte_vector remove_ext = crl_extension_content("551d15", crl_tlv(0x0A, {0x08}), false);
+    {
+        const crl_pair pair = build_pair({crl_entry_tlv(entry_serial, crl_this_update())}, {}, {}, {});
+        ASSERT_TRUE(pair.base.has_value());
+        ASSERT_TRUE(pair.delta.has_value());
+        const optional<bool> revoked = pair.base->is_revoked_with_delta(*certificate, *pair.delta);
+        ASSERT_TRUE(revoked.has_value());
+        EXPECT_TRUE(*revoked);
+    }
+    {
+        const crl_pair pair = build_pair({}, {crl_entry_tlv(entry_serial, crl_this_update())}, {}, {});
+        ASSERT_TRUE(pair.base.has_value());
+        ASSERT_TRUE(pair.delta.has_value());
+        const optional<bool> revoked = pair.base->is_revoked_with_delta(*certificate, *pair.delta);
+        ASSERT_TRUE(revoked.has_value());
+        EXPECT_TRUE(*revoked);
+    }
+    {
+        const crl_pair pair = build_pair({crl_entry_tlv(entry_serial, crl_this_update())},
+                                         {crl_entry_tlv(entry_serial, crl_this_update(), {remove_ext})}, {}, {});
+        ASSERT_TRUE(pair.base.has_value());
+        ASSERT_TRUE(pair.delta.has_value());
+        const optional<bool> revoked = pair.base->is_revoked_with_delta(*certificate, *pair.delta);
+        ASSERT_TRUE(revoked.has_value());
+        EXPECT_FALSE(*revoked);
+    }
+    {
+        const crl_pair pair = build_pair({}, {}, {}, {});
+        ASSERT_TRUE(pair.base.has_value());
+        ASSERT_TRUE(pair.delta.has_value());
+        const optional<bool> revoked = pair.base->is_revoked_with_delta(*certificate, *pair.delta);
+        ASSERT_TRUE(revoked.has_value());
+        EXPECT_FALSE(*revoked);
+    }
+    {
+        const byte_vector reason_idp = crl_extension_content("551d1c", crl_seq({crl_tlv(0x83, {0x06, 0x80})}), true);
+        const crl_pair pair = build_pair({}, {}, {reason_idp}, {reason_idp});
+        ASSERT_TRUE(pair.base.has_value());
+        ASSERT_TRUE(pair.delta.has_value());
+        EXPECT_TRUE(pair.delta->is_delta_compatible(*pair.base));
+        EXPECT_FALSE(pair.base->is_revoked_with_delta(*certificate, *pair.delta).has_value());
+    }
+    EXPECT_FALSE(crl().is_revoked_with_delta(x509_cert(), *delta).has_value());
+    EXPECT_FALSE(base->is_revoked_with_delta(x509_cert(), *delta).has_value());
+    EXPECT_FALSE(base->is_revoked_with_delta(*certificate, crl()).has_value());
+    EXPECT_FALSE(delta->is_revoked_with_delta(*certificate, *base).has_value());
 }

@@ -1290,14 +1290,14 @@ byte_size http2_flow_control::connection_window() const noexcept { return connec
 
 http2_settings::http2_settings() {
     constexpr uint32_t http2_default_max_concurrent_streams = 100;
-    constexpr uint32_t http2_default_max_header_list_size = 0xFFFFFFFF;
+    constexpr auto http2_default_max_header_list_size = 64_KB;
 
     set(http2_settings_id::header_table_size, http2_default_header_table_size.bytes());
     set(http2_settings_id::enable_push, 0);
     set(http2_settings_id::max_concurrent_streams, http2_default_max_concurrent_streams);
     set(http2_settings_id::initial_window_size, http2_default_initial_window_size.bytes());
     set(http2_settings_id::max_frame_size, http2_max_frame_size.bytes());
-    set(http2_settings_id::max_header_list_size, http2_default_max_header_list_size);
+    set(http2_settings_id::max_header_list_size, http2_default_max_header_list_size.bytes());
 }
 
 void http2_settings::set(http2_settings_id id, uint32_t value) { params_[static_cast<uint16_t>(id)] = value; }

@@ -250,9 +250,14 @@ TEST(TlsFallbackTest, Tls13ClientFallsBackToTls12Server) {
 }
 
 TEST(TlsClientCertificateTest, Tls13MutualAuthenticationSucceeds) {
+    const path server_certificate = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path server_private_key = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path client_certificate = test::resource_path("crypto/ecc-dtls/client-rsa.crt");
+    const path client_private_key = test::resource_path("crypto/ecc-dtls/client-rsa.key");
+    const path ca_certificate = test::resource_path("crypto/ecc-dtls/ca.crt");
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
-    ASSERT_TRUE(server_ctx.load_verify_locations(server_cert, path()));
+    ASSERT_TRUE(server_ctx.load_certificate(server_certificate, server_private_key));
+    ASSERT_TRUE(server_ctx.load_verify_locations(ca_certificate, path()));
     server_ctx.require_client_certificate();
 
     loopback_server server;
@@ -270,7 +275,7 @@ TEST(TlsClientCertificateTest, Tls13MutualAuthenticationSucceeds) {
 
     ssl_context client_ctx(ssl_method::tls_client);
     client_ctx.set_verify_mode(ssl_verify::none);
-    ASSERT_TRUE(client_ctx.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(client_ctx.load_certificate(client_certificate, client_private_key));
     const char* text = "ping";
 
     ssl_socket client;
@@ -286,9 +291,14 @@ TEST(TlsClientCertificateTest, Tls13MutualAuthenticationSucceeds) {
 }
 
 TEST(TlsClientCertificateTest, Tls12MutualAuthenticationSucceeds) {
+    const path server_certificate = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path server_private_key = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path client_certificate = test::resource_path("crypto/ecc-dtls/client-rsa.crt");
+    const path client_private_key = test::resource_path("crypto/ecc-dtls/client-rsa.key");
+    const path ca_certificate = test::resource_path("crypto/ecc-dtls/ca.crt");
     ssl_context server_ctx(ssl_method::tls_server);
-    ASSERT_TRUE(server_ctx.load_certificate(server_cert, server_key));
-    ASSERT_TRUE(server_ctx.load_verify_locations(server_cert, path()));
+    ASSERT_TRUE(server_ctx.load_certificate(server_certificate, server_private_key));
+    ASSERT_TRUE(server_ctx.load_verify_locations(ca_certificate, path()));
     server_ctx.set_max_version(tls_version::tls_1_2);
     server_ctx.require_client_certificate();
 
@@ -308,7 +318,7 @@ TEST(TlsClientCertificateTest, Tls12MutualAuthenticationSucceeds) {
     ssl_context client_ctx(ssl_method::tls_client);
     client_ctx.set_verify_mode(ssl_verify::none);
     client_ctx.set_max_version(tls_version::tls_1_2);
-    ASSERT_TRUE(client_ctx.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(client_ctx.load_certificate(client_certificate, client_private_key));
     const char* text = "ping";
 
     ssl_socket client;

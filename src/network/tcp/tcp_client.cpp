@@ -101,6 +101,9 @@ void tcp_client_base::set_send_timeout(const milliseconds timeout) {
         NEFORCE_THROW_EXCEPTION(value_exception("Send timeout must be positive"));
     }
     send_timeout_ = timeout;
+    if (socket_ != nullptr) {
+        socket_->set_send_timeout(timeout);
+    }
 }
 
 milliseconds tcp_client_base::send_timeout() const noexcept { return send_timeout_; }
@@ -110,6 +113,9 @@ void tcp_client_base::set_recv_timeout(const milliseconds timeout) {
         NEFORCE_THROW_EXCEPTION(value_exception("Receive timeout must be positive"));
     }
     recv_timeout_ = timeout;
+    if (socket_ != nullptr) {
+        socket_->set_receive_timeout(timeout);
+    }
 }
 
 milliseconds tcp_client_base::recv_timeout() const noexcept { return recv_timeout_; }

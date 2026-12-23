@@ -856,6 +856,178 @@ namespace {
         const byte_t alert[2] = {level, description};
         return dtls13_seal_plaintext(tls_content_type::alert, 0, 0, const_byte_view(alert, 2));
     }
+
+    byte_vector dtls_test_certificate_body() {
+        file input;
+        if (!input.open(resource_path("test-server.crt"), false, file_access::read)) {
+            return {};
+        }
+        const string pem = input.read_binary();
+        const optional<x509_cert> certificate = x509_cert::parse_pem(pem.view());
+        if (!certificate) {
+            return {};
+        }
+        vector<x509_cert> chain;
+        chain.push_back(*certificate);
+        return make_certificate12(chain);
+    }
+
+    byte_vector dtls_test_handshake_record(const uint8_t type, const uint64_t record_sequence,
+                                           const uint16_t message_sequence, const const_byte_view body) {
+        return dtls_record_of(tls_content_type::handshake, record_sequence,
+                              dtls_serialize_handshake(type, message_sequence, body));
+    }
+
+    byte_vector dtls_test_client_hello_body(const byte_vector& extensions = byte_vector(),
+                                            const uint16_t version = dtls12_version, const byte_t compression = 0,
+                                            const byte_vector& cookie = byte_vector(),
+                                            const byte_vector& session_id = byte_vector(),
+                                            const byte_vector& suites = byte_vector{0xC0, 0x2F, 0xC0, 0x30}) {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_be16(version);
+        writer.write_bytes(byte_vector(32, 0x33));
+        writer.write_u8(static_cast<uint8_t>(session_id.size()));
+        writer.write_bytes(session_id);
+        writer.write_u8(static_cast<uint8_t>(cookie.size()));
+        writer.write_bytes(cookie);
+        writer.write_be16(static_cast<uint16_t>(suites.size()));
+        writer.write_bytes(suites);
+        writer.write_u8(1);
+        writer.write_u8(compression);
+        writer.write_be16(static_cast<uint16_t>(extensions.size()));
+        writer.write_bytes(extensions);
+        return body;
+    }
+
+    void dtls_test_send_connected(udp_socket& socket, const byte_vector& datagram) {
+        (void) socket.send(memory_view<const char>(reinterpret_cast<const char*>(datagram.data()), datagram.size()));
+    }
+
+    bool dtls_test_receive(udp_socket& socket, byte_vector& datagram, const unsigned int timeout_ms = 300) {
+        socket.set_receive_timeout(milliseconds(timeout_ms));
+        byte_vector buffer(65535);
+        const ssize_t count = socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+        if (count <= 0) {
+            return false;
+        }
+        datagram.assign(buffer.begin(), buffer.begin() + count);
+        return true;
+    }
+
+    bool dtls_test_extract_cookie(const byte_vector& datagram, byte_vector& cookie) {
+        const size_t header = 13 + 12;
+        if (datagram.size() < header + 3 || datagram[0] != static_cast<byte_t>(tls_content_type::handshake) ||
+            datagram[13] != handshake_hello_verify_request) {
+            return false;
+        }
+        const size_t fragment_length = (static_cast<size_t>(datagram[13 + 9]) << 16) |
+                                       (static_cast<size_t>(datagram[13 + 10]) << 8) | datagram[13 + 11];
+        const size_t cookie_length = datagram[header + 2];
+        if (fragment_length < 3 || datagram.size() < header + 3 + cookie_length) {
+            return false;
+        }
+        cookie.assign(datagram.begin() + static_cast<byte_vector::difference_type>(header + 3),
+                      datagram.begin() + static_cast<byte_vector::difference_type>(header + 3 + cookie_length));
+        return true;
+    }
+
+    bool dtls_test_cookie_exchange(udp_socket& client, const byte_vector& hello_body, byte_vector& cookie) {
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, hello_body.view()));
+        byte_vector datagram;
+        for (int attempt = 0; attempt < 4; ++attempt) {
+            if (!dtls_test_receive(client, datagram)) {
+                return false;
+            }
+            if (dtls_test_extract_cookie(datagram, cookie)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool dtls_test_send_cookie_hello(udp_socket& client, const byte_vector& extensions, const byte_t compression = 0,
+                                     const byte_vector& session_id = byte_vector(),
+                                     const byte_vector& suites = byte_vector{0xC0, 0x2F, 0xC0, 0x30}) {
+        byte_vector cookie;
+        const byte_vector initial =
+                dtls_test_client_hello_body(extensions, dtls12_version, compression, byte_vector(), session_id, suites);
+        if (!dtls_test_cookie_exchange(client, initial, cookie)) {
+            return false;
+        }
+        const byte_vector retry =
+                dtls_test_client_hello_body(extensions, dtls12_version, compression, cookie, session_id, suites);
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 1, 1, retry.view()));
+        return true;
+    }
+
+    bool dtls_test_reach_server_flight(udp_socket& client) {
+        if (!dtls_test_send_cookie_hello(client, byte_vector())) {
+            return false;
+        }
+        byte_vector datagram;
+        int received = 0;
+        while (dtls_test_receive(client, datagram, 1500)) {
+            ++received;
+            if (datagram.size() > 13 && datagram[13] == handshake_server_hello_done) {
+                break;
+            }
+        }
+        return received > 0;
+    }
+
+    struct dtls_test_server_result {
+        bool accepted{false};
+        string error;
+    };
+
+    template <typename Script>
+    dtls_test_server_result run_dtls12_server(const Script& client_script,
+                                              const function<void(ssl_context&)>& configure = {},
+                                              const bool load_certificate = true) {
+        dtls_test_server_result result;
+        udp_socket server;
+        udp_socket client;
+        server.open(ip_family::inet4);
+        client.open(ip_family::inet4);
+        const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+        if (!bind_address) {
+            return result;
+        }
+        server.bind(*bind_address);
+        client.bind(*bind_address);
+        const auto server_endpoint = server.local_endpoint();
+        const auto client_endpoint = client.local_endpoint();
+        if (!server_endpoint || !client_endpoint) {
+            return result;
+        }
+        server.connect(*client_endpoint);
+        client.connect(*server_endpoint);
+        ssl_context context(ssl_method::dtls_server);
+        if (load_certificate &&
+            !context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key"))) {
+            return result;
+        }
+        if (configure) {
+            configure(context);
+        }
+        ssl_stream stream(context);
+        stream.set_fd(server.native_handle());
+        thread worker([&]() {
+            try {
+                stream.accept();
+                result.accepted = true;
+            } catch (...) {
+                result.error = stream.last_error();
+            }
+        });
+        client_script(client);
+        if (worker.joinable()) {
+            worker.join();
+        }
+        stream.close();
+        return result;
+    }
 } // namespace
 
 
@@ -2246,4 +2418,1124 @@ TEST(DtlsHandshakeTest, Dtls13HandshakeSurvivesIcmpPortUnreachable) {
     EXPECT_EQ(error.find("select failed"), string::npos) << error.data();
     EXPECT_EQ(error.find("send failed"), string::npos) << error.data();
     stream.close();
+}
+
+TEST(DtlsHandshakeTest, ClientRejectsTruncatedServerHelloHeadFields) {
+    byte_vector head;
+    {
+        byte_writer writer(head);
+        writer.write_be16(dtls12_version);
+        writer.write_bytes(byte_vector(32, 0x51));
+    }
+    vector<byte_vector> bodies;
+    bodies.push_back(head);
+    {
+        byte_vector body = head;
+        body.push_back(0);
+        bodies.push_back(body);
+        byte_writer writer(body);
+        writer.write_be16(0xC02F);
+        bodies.push_back(body);
+        byte_writer more(body);
+        more.write_u8(0);
+        bodies.push_back(body);
+        more.write_be16(4);
+        more.write_bytes(byte_vector{0x00, 0x0B});
+        bodies.push_back(body);
+    }
+    {
+        byte_vector body = head;
+        byte_writer writer(body);
+        writer.write_u8(5);
+        writer.write_bytes(byte_vector{0x01, 0x02});
+        bodies.push_back(body);
+    }
+    for (const byte_vector& body: bodies) {
+        server_hello_spec spec;
+        spec.use_raw_body = true;
+        spec.raw_body = body;
+        const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+            send_dtls(server, peer, dtls_server_hello_custom(spec));
+            send_dtls(server, peer, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find("malformed DTLS ServerHello"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ClientRejectsMalformedServerKeyExchangeVariants) {
+    const byte_vector certificate_body = dtls_test_certificate_body();
+    ASSERT_FALSE(certificate_body.empty());
+    byte_vector base;
+    {
+        byte_writer writer(base);
+        writer.write_u8(3);
+        writer.write_be16(0x001d);
+        writer.write_u8(32);
+        writer.write_bytes(byte_vector(32, 0x44));
+        writer.write_be16(0x0401);
+        writer.write_be16(4);
+        writer.write_bytes(byte_vector(4, 0xAA));
+    }
+    struct ske_variant {
+        const char* expected;
+        byte_vector body;
+    };
+    vector<ske_variant> variants;
+    variants.push_back({"malformed ServerKeyExchange", byte_vector()});
+    variants.push_back({"malformed ServerKeyExchange", byte_vector{3}});
+    variants.push_back({"malformed ServerKeyExchange", byte_vector(base.begin(), base.begin() + 3)});
+    variants.push_back({"malformed ServerKeyExchange", byte_vector(base.begin(), base.begin() + 4)});
+    variants.push_back({"malformed ServerKeyExchange", byte_vector(base.begin(), base.begin() + 36)});
+    variants.push_back({"malformed ServerKeyExchange", byte_vector(base.begin(), base.begin() + 38)});
+    variants.push_back({"malformed ServerKeyExchange", byte_vector(base.begin(), base.begin() + 40)});
+    {
+        byte_vector body = base;
+        body[0] = 4;
+        variants.push_back({"unsupported DTLS ECDHE group", body});
+    }
+    {
+        byte_vector body = base;
+        body[1] = 0x00;
+        body[2] = 0x18;
+        variants.push_back({"unsupported DTLS ECDHE group", body});
+    }
+    {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_u8(3);
+        writer.write_be16(0x001d);
+        writer.write_u8(31);
+        writer.write_bytes(byte_vector(31, 0x44));
+        writer.write_be16(0x0401);
+        writer.write_be16(4);
+        writer.write_bytes(byte_vector(4, 0xAA));
+        variants.push_back({"unsupported DTLS ECDHE group", body});
+    }
+    {
+        byte_vector body = base;
+        body[36] = 0x99;
+        body[37] = 0x99;
+        variants.push_back({"unsupported ServerKeyExchange signature algorithm", body});
+    }
+    variants.push_back({"ServerKeyExchange signature verification failed", base});
+    for (const ske_variant& variant: variants) {
+        SCOPED_TRACE(variant.expected);
+        const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+            send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+            send_dtls(server, peer, dtls_test_handshake_record(handshake_certificate, 1, 1, certificate_body.view()));
+            send_dtls(server, peer,
+                      dtls_test_handshake_record(handshake_server_key_exchange, 2, 2, variant.body.view()));
+            send_dtls(server, peer, dtls_test_handshake_record(handshake_server_hello_done, 3, 3, const_byte_view()));
+            send_dtls(server, peer, dtls_fatal_alert(4));
+        });
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find(variant.expected), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ClientRejectsDuplicateCertificateAndIncompleteServerFlights) {
+    const byte_vector certificate_body = dtls_test_certificate_body();
+    ASSERT_FALSE(certificate_body.empty());
+    const dtls_client_result duplicate = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_certificate, 1, 1, certificate_body.view()));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_certificate, 2, 2, certificate_body.view()));
+        send_dtls(server, peer, dtls_fatal_alert(3));
+    });
+    EXPECT_FALSE(duplicate.established);
+    EXPECT_NE(duplicate.error.find("duplicate DTLS Certificate"), string::npos) << duplicate.error.data();
+
+    const dtls_client_result empty_flight = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_server_hello_done, 1, 1, const_byte_view()));
+        send_dtls(server, peer, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(empty_flight.established);
+    EXPECT_NE(empty_flight.error.find("incomplete DTLS server flight"), string::npos) << empty_flight.error.data();
+
+    const dtls_client_result no_key_exchange = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_certificate, 1, 1, certificate_body.view()));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_server_hello_done, 2, 2, const_byte_view()));
+        send_dtls(server, peer, dtls_fatal_alert(3));
+    });
+    EXPECT_FALSE(no_key_exchange.established);
+    EXPECT_NE(no_key_exchange.error.find("incomplete DTLS server flight"), string::npos)
+            << no_key_exchange.error.data();
+
+    const dtls_client_result unexpected = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_certificate, 1, 1, certificate_body.view()));
+        send_dtls(server, peer, dtls_test_handshake_record(handshake_finished, 2, 2, byte_vector(12, 0x77).view()));
+        send_dtls(server, peer, dtls_fatal_alert(3));
+    });
+    EXPECT_FALSE(unexpected.established);
+    EXPECT_NE(unexpected.error.find("unexpected DTLS handshake message"), string::npos) << unexpected.error.data();
+}
+
+TEST(DtlsHandshakeTest, ClientIgnoresOrRejectsOutOfScopePlaintextRecords) {
+    auto record_case = [](const byte_vector& datagram, const char* expected) {
+        const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+            send_dtls(server, peer, datagram);
+            send_dtls(server, peer, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find(expected), string::npos) << result.error.data();
+    };
+    record_case(byte_vector{1, 2, 3, 4, 5}, "fatal DTLS alert");
+    {
+        byte_vector truncated = dtls_server_hello(0, 0, 0);
+        truncated[12] = static_cast<byte_t>(truncated[12] + 8);
+        record_case(truncated, "fatal DTLS alert");
+    }
+    {
+        byte_vector bad_version = dtls_server_hello(0, 0, 0);
+        bad_version[1] = 0x03;
+        bad_version[2] = 0x03;
+        record_case(bad_version, "unsupported DTLS version");
+    }
+    {
+        byte_vector oversized(dtls_record_header_size + 16409, 0);
+        oversized[0] = static_cast<byte_t>(tls_content_type::handshake);
+        oversized[1] = 0xFE;
+        oversized[2] = 0xFD;
+        oversized[11] = 0x40;
+        oversized[12] = 0x19;
+        record_case(oversized, "fatal DTLS alert");
+    }
+    {
+        byte_vector epoch_two = dtls_server_hello(0, 0, 0);
+        epoch_two[3] = 0;
+        epoch_two[4] = 2;
+        record_case(epoch_two, "fatal DTLS alert");
+    }
+    {
+        byte_vector epoch_one = dtls_server_hello(0, 0, 0);
+        epoch_one[3] = 0;
+        epoch_one[4] = 1;
+        record_case(epoch_one, "fatal DTLS alert");
+    }
+    record_case(dtls_record_of(tls_content_type::change_cipher_spec, 0, byte_vector{2}), "invalid ChangeCipherSpec");
+    record_case(dtls_record_of(tls_content_type::change_cipher_spec, 0, byte_vector{1}), "fatal DTLS alert");
+    record_case(dtls_record_of(tls_content_type::alert, 0, byte_vector{2}), "fatal DTLS alert");
+    record_case(dtls_record_of(tls_content_type::alert, 0, byte_vector{1, 10}), "fatal DTLS alert");
+    record_case(dtls_record_of(tls_content_type::alert, 0, byte_vector{1, 0}), "fatal DTLS alert");
+    record_case(dtls_record_of(tls_content_type::application_data, 0, byte_vector{9, 9, 9}), "fatal DTLS alert");
+    record_case(dtls_record_of(static_cast<tls_content_type>(99), 0, byte_vector{1}), "fatal DTLS alert");
+    record_case(dtls_record_of(tls_content_type::handshake, 0, byte_vector{1, 2, 3}),
+                "malformed DTLS handshake record");
+    {
+        byte_vector truncated_fragment =
+                dtls_serialize_handshake(handshake_certificate, 0, byte_vector{1, 2, 3}.view());
+        truncated_fragment.resize(12);
+        record_case(dtls_record_of(tls_content_type::handshake, 0, truncated_fragment),
+                    "truncated DTLS handshake fragment");
+    }
+    record_case(dtls_record_of(tls_content_type::handshake, 0, dtls_serialize_handshake(25, 0, byte_vector{1}.view())),
+                "invalid DTLS handshake fragment");
+}
+
+
+TEST(DtlsHandshakeTest, ServerRejectsTruncatedClientHelloBodies) {
+    const byte_vector plain = dtls_test_client_hello_body();
+    const size_t cuts[] = {0, 1, 3, 34, 35, 36, 38, 40, 42, 43, 44, 45};
+    for (const size_t cut: cuts) {
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0,
+                                                                        const_byte_view(plain.data(), cut)));
+            dtls_test_send_connected(client, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.accepted) << cut;
+        EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << cut << ": " << result.error.data();
+    }
+    {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_be16(dtls12_version);
+        writer.write_bytes(byte_vector(32, 0x33));
+        writer.write_u8(5);
+        writer.write_bytes(byte_vector{1, 2});
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, body.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << result.error.data();
+    }
+    {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_be16(dtls12_version);
+        writer.write_bytes(byte_vector(32, 0x33));
+        writer.write_u8(0);
+        writer.write_u8(3);
+        writer.write_u8(1);
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, body.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << result.error.data();
+    }
+    const byte_vector with_extension =
+            dtls_test_client_hello_body(make_extension(extension_ec_point_formats, byte_vector{1, 0}));
+    const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0,
+                                                                    const_byte_view(with_extension.data(), 46)));
+        dtls_test_send_connected(client, dtls_fatal_alert(1));
+    });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsUnsupportedClientHelloVersionsAndTailFields) {
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            const byte_vector body = dtls_test_client_hello_body(byte_vector(), 0x0303);
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, body.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("unsupported DTLS version"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            const byte_vector body = dtls_test_client_hello_body(byte_vector(), dtls10_version);
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, body.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("unsupported DTLS version"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            const byte_vector body =
+                    dtls_test_client_hello_body(make_extension(extension_supported_versions, byte_vector{0xFE, 0xFC}));
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, body.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("DTLS 1.3 is not supported"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerValidatesCookieVerifiedClientHelloFields) {
+    {
+        const byte_vector session_id(33, 0x41);
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            if (!dtls_test_send_cookie_hello(client, byte_vector(), 0, session_id)) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("client session id is too long"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            if (!dtls_test_send_cookie_hello(client, byte_vector(), 1)) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("client does not offer null compression"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerParsesMalformedSniAndAlpnExtensions) {
+    vector<byte_vector> sni_values;
+    sni_values.push_back(byte_vector{0x00});
+    sni_values.push_back(byte_vector{0x00, 0x05, 0x00, 0x00, 0x03, 'a', 'b'});
+    sni_values.push_back(byte_vector{0x00, 0x08, 0x01, 0x00, 0x03, 'a', 'b', 'c'});
+    sni_values.push_back(byte_vector{0x00, 0x05, 0x00, 0x00, 0x00});
+    sni_values.push_back(byte_vector{0x00, 0x08, 0x00, 0x00, 0x05, 'h', 'o', 's', 't', 's'});
+    sni_values.push_back(byte_vector{0x00, 0x01, 0x00});
+    sni_values.push_back(byte_vector{0x00, 0x02, 0x00, 0x00});
+    sni_values.push_back(byte_vector{0x00, 0x00});
+    for (const byte_vector& value: sni_values) {
+        const byte_vector extension = make_extension(extension_server_name, value);
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            if (!dtls_test_send_cookie_hello(client, extension)) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+    }
+    vector<byte_vector> alpn_values;
+    alpn_values.push_back(byte_vector{0x00});
+    alpn_values.push_back(byte_vector{0x00, 0x05, 0x03, 'h', '2'});
+    alpn_values.push_back(byte_vector{0x00, 0x03, 0x05, 'h', '2'});
+    alpn_values.push_back(byte_vector{0x00, 0x03, 0x02, 'x', 'x'});
+    alpn_values.push_back(byte_vector{0x00, 0x03, 0x02, 'h', '2'});
+    for (const byte_vector& value: alpn_values) {
+        const byte_vector extension = make_extension(extension_alpn, value);
+        const dtls_test_server_result result = run_dtls12_server(
+                [&](udp_socket& client) {
+                    if (!dtls_test_send_cookie_hello(client, extension)) {
+                        dtls_test_send_connected(client, dtls_fatal_alert(3));
+                        return;
+                    }
+                    dtls_test_send_connected(client, dtls_fatal_alert(2));
+                },
+                [](ssl_context& context) { context.set_alpn_protos({string("h2")}); });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerHonorsCipherListAndRejectsNoCommonSuiteOrMissingCertificate) {
+    {
+        const dtls_test_server_result result = run_dtls12_server(
+                [](udp_socket& client) {
+                    if (!dtls_test_send_cookie_hello(client, byte_vector())) {
+                        dtls_test_send_connected(client, dtls_fatal_alert(3));
+                        return;
+                    }
+                    dtls_test_send_connected(client, dtls_fatal_alert(2));
+                },
+                [](ssl_context& context) { context.set_cipher_list("ECDHE-RSA-AES256-GCM-SHA384"); });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            if (!dtls_test_send_cookie_hello(client, byte_vector(), 0, byte_vector(), byte_vector{0x00, 0x2F})) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("no common DTLS 1.2 cipher suite"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server(
+                [](udp_socket& client) {
+                    if (!dtls_test_send_cookie_hello(client, byte_vector())) {
+                        dtls_test_send_connected(client, dtls_fatal_alert(3));
+                        return;
+                    }
+                    dtls_test_send_connected(client, dtls_fatal_alert(2));
+                },
+                function<void(ssl_context&)>(), false);
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("server certificate is not configured"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsUnexpectedClientFlightMessages) {
+    const byte_vector certificate_body = dtls_test_certificate_body();
+    ASSERT_FALSE(certificate_body.empty());
+    {
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            if (dtls_test_reach_server_flight(client)) {
+                dtls_test_send_connected(client,
+                                         dtls_test_handshake_record(handshake_hello_request, 2, 2, const_byte_view()));
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(3));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("unexpected client handshake message"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            if (dtls_test_reach_server_flight(client)) {
+                dtls_test_send_connected(
+                        client, dtls_test_handshake_record(handshake_certificate, 2, 2, certificate_body.view()));
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(3));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("unexpected client Certificate"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsMalformedClientKeyExchange) {
+    for (int variant = 0; variant < 3; ++variant) {
+        const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+            if (dtls_test_reach_server_flight(client)) {
+                byte_vector body;
+                if (variant == 1) {
+                    body.push_back(31);
+                    body.resize(32, 0x55);
+                } else if (variant == 2) {
+                    body.push_back(32);
+                    body.resize(5, 0x55);
+                }
+                dtls_test_send_connected(client,
+                                         dtls_test_handshake_record(handshake_client_key_exchange, 2, 2, body.view()));
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(3));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("malformed ClientKeyExchange"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerRequiresClientCertificateInDtls12) {
+    const dtls_test_server_result result = run_dtls12_server(
+            [](udp_socket& client) {
+                if (dtls_test_reach_server_flight(client)) {
+                    byte_vector body;
+                    body.push_back(32);
+                    body.resize(33, 0x55);
+                    dtls_test_send_connected(
+                            client, dtls_test_handshake_record(handshake_client_key_exchange, 2, 2, body.view()));
+                }
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+            },
+            [](ssl_context& context) { context.require_client_certificate(); });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("client certificate is required"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsMalformedClientCertificateVerify) {
+    const byte_vector certificate_body = dtls_test_certificate_body();
+    ASSERT_FALSE(certificate_body.empty());
+    byte_vector key_exchange;
+    key_exchange.push_back(32);
+    key_exchange.resize(33, 0x55);
+    struct verify_variant {
+        const char* expected;
+        uint8_t type;
+        byte_vector body;
+    };
+    vector<verify_variant> variants;
+    variants.push_back({"expected client CertificateVerify", handshake_hello_request, byte_vector()});
+    variants.push_back({"malformed client CertificateVerify", handshake_certificate_verify, byte_vector()});
+    variants.push_back({"malformed client CertificateVerify", handshake_certificate_verify, byte_vector{0x04, 0x01}});
+    variants.push_back({"malformed client CertificateVerify", handshake_certificate_verify,
+                        byte_vector{0x04, 0x01, 0x00, 0x04, 0x00}});
+    variants.push_back({"unsupported client CertificateVerify algorithm", handshake_certificate_verify,
+                        byte_vector{0x99, 0x99, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00}});
+    variants.push_back({"client CertificateVerify signature verification failed", handshake_certificate_verify,
+                        byte_vector{0x04, 0x01, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00}});
+    for (const verify_variant& variant: variants) {
+        const dtls_test_server_result result = run_dtls12_server(
+                [&](udp_socket& client) {
+                    if (dtls_test_reach_server_flight(client)) {
+                        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_certificate, 2, 2,
+                                                                                    certificate_body.view()));
+                        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_key_exchange, 3, 3,
+                                                                                    key_exchange.view()));
+                        dtls_test_send_connected(client,
+                                                 dtls_test_handshake_record(variant.type, 4, 4, variant.body.view()));
+                    }
+                    dtls_test_send_connected(client, dtls_fatal_alert(5));
+                },
+                [](ssl_context& context) {
+                    context.require_client_certificate();
+                    context.load_verify_locations(resource_path("test-server.crt"), path{});
+                });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find(variant.expected), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsMalformedCookieRetries) {
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            byte_vector cookie;
+            if (!dtls_test_cookie_exchange(client, dtls_test_client_hello_body(), cookie)) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            dtls_test_send_connected(client,
+                                     dtls_test_handshake_record(handshake_hello_request, 1, 1, const_byte_view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("expected ClientHello with cookie"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            byte_vector cookie;
+            if (!dtls_test_cookie_exchange(client, dtls_test_client_hello_body(), cookie)) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            const byte_vector malformed{1};
+            dtls_test_send_connected(client,
+                                     dtls_test_handshake_record(handshake_client_hello, 1, 1, malformed.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            byte_vector cookie;
+            if (!dtls_test_cookie_exchange(client, dtls_test_client_hello_body(), cookie)) {
+                dtls_test_send_connected(client, dtls_fatal_alert(3));
+                return;
+            }
+            const byte_vector retry = dtls_test_client_hello_body(byte_vector(), 0x0303, 0, cookie);
+            dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 1, 1, retry.view()));
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("unsupported DTLS version"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+            const byte_vector wrong_cookie{0x09, 0x09, 0x09, 0x09};
+            for (uint16_t sequence = 0; sequence < 4; ++sequence) {
+                const byte_vector body = dtls_test_client_hello_body(byte_vector(), dtls12_version, 0,
+                                                                     sequence == 0 ? byte_vector() : wrong_cookie);
+                dtls_test_send_connected(
+                        client, dtls_test_handshake_record(handshake_client_hello, sequence, sequence, body.view()));
+            }
+            dtls_test_send_connected(client, dtls_fatal_alert(5));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("DTLS cookie verification failed"), string::npos) << result.error.data();
+    }
+}
+
+
+namespace {
+    string ssl_internal_read_text(const string& relative) {
+        file input;
+        if (!input.open(resource_path(relative), false, file_access::read)) {
+            return {};
+        }
+        return input.read_binary();
+    }
+
+    byte_vector ssl_internal_sni_list(const byte_vector& entries) {
+        byte_vector out;
+        out.push_back(static_cast<byte_t>((entries.size() >> 8) & 0xFF));
+        out.push_back(static_cast<byte_t>(entries.size() & 0xFF));
+        out.insert(out.end(), entries.begin(), entries.end());
+        return out;
+    }
+} // namespace
+
+TEST(SslInternalHelpersTest, SniHostnameAndServerNameList) {
+    EXPECT_TRUE(is_valid_sni_hostname("example.com"));
+    EXPECT_TRUE(is_valid_sni_hostname("example.com."));
+    EXPECT_TRUE(is_valid_sni_hostname("a.b.c.d"));
+    EXPECT_TRUE(is_valid_sni_hostname("1.2.3.a"));
+    EXPECT_TRUE(is_valid_sni_hostname("123.45.67.abc"));
+    EXPECT_FALSE(is_valid_sni_hostname(""));
+    EXPECT_FALSE(is_valid_sni_hostname("."));
+    EXPECT_FALSE(is_valid_sni_hostname("-bad.com"));
+    EXPECT_FALSE(is_valid_sni_hostname("bad-.com"));
+    EXPECT_FALSE(is_valid_sni_hostname("a..b"));
+    EXPECT_FALSE(is_valid_sni_hostname("a_b.com"));
+    EXPECT_FALSE(is_valid_sni_hostname("1.2.3.4"));
+    EXPECT_FALSE(is_valid_sni_hostname("123.45.67.89"));
+    EXPECT_FALSE(is_valid_sni_hostname((string(64, 'a') + ".com").view()));
+    EXPECT_FALSE(is_valid_sni_hostname(string(256, 'a').view()));
+    const string long_label = string(64, 'a');
+    EXPECT_FALSE(is_valid_sni_hostname(long_label.view()));
+
+    string hostname;
+    bool present = true;
+    EXPECT_FALSE(parse_sni_server_name_list(const_byte_view(), hostname, present));
+    EXPECT_FALSE(present);
+    EXPECT_FALSE(parse_sni_server_name_list(byte_vector{}.view(), hostname, present));
+    EXPECT_FALSE(parse_sni_server_name_list(byte_vector{0, 0}.view(), hostname, present));
+    EXPECT_FALSE(parse_sni_server_name_list(byte_vector{0, 5, 0, 0, 1, 'a'}.view(), hostname, present));
+    EXPECT_FALSE(parse_sni_server_name_list(byte_vector{0, 1, 0}.view(), hostname, present));
+    EXPECT_FALSE(parse_sni_server_name_list(byte_vector{0, 4, 0, 0, 5, 'a'}.view(), hostname, present));
+    EXPECT_FALSE(parse_sni_server_name_list(byte_vector{0, 3, 0, 0, 0}.view(), hostname, present));
+    byte_vector entries;
+    entries.push_back(0);
+    entries.push_back(0);
+    entries.push_back(11);
+    const char host[] = "example.com";
+    entries.insert(entries.end(), host, host + 11);
+    byte_vector list = ssl_internal_sni_list(entries);
+    EXPECT_TRUE(parse_sni_server_name_list(list.view(), hostname, present));
+    EXPECT_TRUE(present);
+    EXPECT_EQ(hostname, "example.com");
+    byte_vector duplicate = entries;
+    duplicate.insert(duplicate.end(), entries.begin(), entries.end());
+    byte_vector duplicate_list = ssl_internal_sni_list(duplicate);
+    EXPECT_FALSE(parse_sni_server_name_list(duplicate_list.view(), hostname, present));
+    byte_vector unknown_type;
+    unknown_type.push_back(1);
+    unknown_type.push_back(0);
+    unknown_type.push_back(0);
+    const byte_vector unknown_list = ssl_internal_sni_list(unknown_type);
+    EXPECT_TRUE(parse_sni_server_name_list(unknown_list.view(), hostname, present));
+    EXPECT_FALSE(present);
+    byte_vector invalid_name;
+    invalid_name.push_back(0);
+    invalid_name.push_back(0);
+    invalid_name.push_back(3);
+    invalid_name.push_back('a');
+    invalid_name.push_back('_');
+    invalid_name.push_back('b');
+    const byte_vector invalid_list = ssl_internal_sni_list(invalid_name);
+    EXPECT_FALSE(parse_sni_server_name_list(invalid_list.view(), hostname, present));
+}
+
+TEST(SslInternalHelpersTest, AlpnSelectionAndPointFormats) {
+    string selected;
+    EXPECT_FALSE(parse_alpn_selection(byte_vector{0, 1}.view(), selected));
+    EXPECT_FALSE(parse_alpn_selection(byte_vector{0, 1, 2, 'a'}.view(), selected));
+    EXPECT_FALSE(parse_alpn_selection(byte_vector{0, 3, 1, 'a'}.view(), selected));
+    EXPECT_FALSE(parse_alpn_selection(byte_vector{0, 3, 0, 'a', 'b'}.view(), selected));
+    EXPECT_FALSE(parse_alpn_selection(byte_vector{0, 4, 2, 'a', 'b', 0}.view(), selected));
+    EXPECT_TRUE(parse_alpn_selection(byte_vector{0, 2, 1, 'a'}.view(), selected));
+    EXPECT_EQ(selected, "a");
+    EXPECT_TRUE(parse_alpn_selection(byte_vector{0, 3, 2, 'h', '2'}.view(), selected));
+    EXPECT_EQ(selected, "h2");
+    EXPECT_FALSE(ec_point_formats_allow_uncompressed(const_byte_view()));
+    EXPECT_FALSE(ec_point_formats_allow_uncompressed(byte_vector{1}.view()));
+    EXPECT_FALSE(ec_point_formats_allow_uncompressed(byte_vector{0, 0}.view()));
+    EXPECT_FALSE(ec_point_formats_allow_uncompressed(byte_vector{2, 1, 2}.view()));
+    EXPECT_FALSE(ec_point_formats_allow_uncompressed(byte_vector{1, 0, 0}.view()));
+    EXPECT_TRUE(ec_point_formats_allow_uncompressed(byte_vector{2, 1, 0}.view()));
+    EXPECT_TRUE(padding_extension_is_valid(const_byte_view()));
+    EXPECT_TRUE(padding_extension_is_valid(byte_vector{0, 0, 0}.view()));
+    EXPECT_FALSE(padding_extension_is_valid(byte_vector{0, 1}.view()));
+}
+
+TEST(SslInternalHelpersTest, CertificateAuthoritiesAndOidFilters) {
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{1}.view()));
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{0, 0}.view()));
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{0, 2, 0, 0}.view()));
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{0, 4, 0, 3, 'a'}.view()));
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{0, 4, 0, 1, 'a', 0}.view()));
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{0, 3, 0, 0, 0}.view()));
+    EXPECT_FALSE(validate_certificate_authorities(byte_vector{0, 4, 0, 5, 'a', 'b'}.view()));
+    EXPECT_TRUE(validate_certificate_authorities(byte_vector{0, 5, 0, 3, 'a', 'b', 'c'}.view()));
+    EXPECT_FALSE(validate_oid_filters(byte_vector{1}.view()));
+    EXPECT_FALSE(validate_oid_filters(byte_vector{0, 5, 0, 0, 0, 0}.view()));
+    EXPECT_FALSE(validate_oid_filters(byte_vector{0, 3, 5, 'a', 'b'}.view()));
+    EXPECT_FALSE(validate_oid_filters(byte_vector{0, 2, 1, 0x2A}.view()));
+    EXPECT_FALSE(validate_oid_filters(byte_vector{0, 5, 1, 0x2A, 0, 5}.view()));
+    EXPECT_TRUE(validate_oid_filters(byte_vector{0, 4, 1, 0x2A, 0, 0}.view()));
+}
+
+TEST(SslInternalHelpersTest, DowngradeSentinelsAndMalformedExtensions) {
+    byte_vector short_random{1, 2};
+    apply_tls12_downgrade_sentinel(short_random);
+    EXPECT_EQ(short_random.size(), 2u);
+    EXPECT_FALSE(has_tls12_downgrade_sentinel(short_random.view()));
+    EXPECT_FALSE(has_tls12_downgrade_sentinel(const_byte_view()));
+    byte_vector random(32, 0x11);
+    EXPECT_FALSE(has_tls12_downgrade_sentinel(random.view()));
+    apply_tls12_downgrade_sentinel(random);
+    EXPECT_TRUE(has_tls12_downgrade_sentinel(random.view()));
+    EXPECT_EQ(random[24], 0x44);
+    random[31] = static_cast<byte_t>(random[31] ^ 0x01);
+    EXPECT_FALSE(has_tls12_downgrade_sentinel(random.view()));
+    const_byte_view value{};
+    EXPECT_FALSE(find_extension(const_byte_view(), 10, value));
+    EXPECT_FALSE(find_extension(byte_vector{0}.view(), 10, value));
+    EXPECT_FALSE(find_extension(byte_vector{0, 10, 0}.view(), 10, value));
+    EXPECT_FALSE(find_extension(byte_vector{0, 10, 0, 5, 1, 2}.view(), 10, value));
+    const byte_vector extension = make_extension(10, byte_vector{1, 2, 3});
+    EXPECT_TRUE(find_extension(extension.view(), 10, value));
+    EXPECT_EQ(value.size(), 3u);
+    EXPECT_FALSE(find_extension(extension.view(), 11, value));
+    EXPECT_TRUE(has_extension(extension.view(), 10));
+    EXPECT_FALSE(has_extension(extension.view(), 11));
+    EXPECT_TRUE(contains_suite(vector<tls_cipher_suite>{tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256},
+                               tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+    EXPECT_FALSE(contains_suite(vector<tls_cipher_suite>{tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256},
+                                tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384));
+    EXPECT_FALSE(contains_suite(vector<tls_cipher_suite>(), tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+    EXPECT_TRUE(is_dtls_suite(tls_cipher_suite::tls_ecdhe_ecdsa_aes_256_gcm_sha384));
+    EXPECT_FALSE(is_dtls_suite(tls_cipher_suite::tls_aes_128_gcm_sha256));
+    EXPECT_EQ(hash_for_suite(tls_cipher_suite::tls_ecdhe_ecdsa_aes_256_gcm_sha384), tls_hash::sha384);
+    EXPECT_EQ(hash_for_suite(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256), tls_hash::sha256);
+}
+
+TEST(SslInternalHelpersTest, SignatureSchemeTables) {
+    EXPECT_EQ(*signature_from_code(0x0401), signature_algorithm::rsa_pkcs1_sha256);
+    EXPECT_EQ(*signature_from_code(0x0501), signature_algorithm::rsa_pkcs1_sha384);
+    EXPECT_EQ(*signature_from_code(0x0601), signature_algorithm::rsa_pkcs1_sha512);
+    EXPECT_EQ(*signature_from_code(0x0403), signature_algorithm::ecdsa_secp256r1_sha256);
+    EXPECT_EQ(*signature_from_code(0x0503), signature_algorithm::ecdsa_secp384r1_sha384);
+    EXPECT_EQ(*signature_from_code(0x0603), signature_algorithm::ecdsa_secp521r1_sha512);
+    EXPECT_EQ(*signature_from_code(0x0804), signature_algorithm::rsa_pss_rsae_sha256);
+    EXPECT_EQ(*signature_from_code(0x0805), signature_algorithm::rsa_pss_rsae_sha384);
+    EXPECT_EQ(*signature_from_code(0x0806), signature_algorithm::rsa_pss_rsae_sha512);
+    EXPECT_EQ(*signature_from_code(0x0807), signature_algorithm::ed25519);
+    EXPECT_FALSE(signature_from_code(0x0000).has_value());
+    vector<uint16_t> schemes;
+    EXPECT_FALSE(parse_signature_algorithms_extension(byte_vector{0}.view(), schemes));
+    EXPECT_FALSE(parse_signature_algorithms_extension(byte_vector{0, 0}.view(), schemes));
+    EXPECT_FALSE(parse_signature_algorithms_extension(byte_vector{0, 1, 0}.view(), schemes));
+    EXPECT_FALSE(parse_signature_algorithms_extension(byte_vector{0, 3, 0, 1}.view(), schemes));
+    EXPECT_FALSE(parse_signature_algorithms_extension(byte_vector{0, 4, 0, 1}.view(), schemes));
+    EXPECT_FALSE(parse_signature_algorithms_extension(byte_vector{0, 4, 0, 1, 0, 1}.view(), schemes));
+    EXPECT_TRUE(parse_signature_algorithms_extension(byte_vector{0, 4, 0, 1, 0, 2}.view(), schemes));
+    ASSERT_EQ(schemes.size(), 2u);
+    EXPECT_EQ(schemes[0], 0x0001);
+    EXPECT_EQ(schemes[1], 0x0002);
+    EXPECT_TRUE(contains_signature_scheme(schemes, 0x0002));
+    EXPECT_FALSE(contains_signature_scheme(schemes, 0x0003));
+}
+
+TEST(SslInternalHelpersTest, SignatureSchemeKeyCompatibility) {
+    const string rsa_pem = ssl_internal_read_text("test-server.key");
+    const optional<private_key> rsa = private_key::parse_pem(rsa_pem.view());
+    ASSERT_TRUE(rsa.has_value());
+    EXPECT_EQ(preferred_signature_code(*rsa), 0x0804);
+    EXPECT_EQ(preferred_tls12_signature_code(*rsa), 0x0401);
+    EXPECT_TRUE(signature_scheme_matches_key(*rsa, 0x0804, false));
+    EXPECT_TRUE(signature_scheme_matches_key(*rsa, 0x0806, true));
+    EXPECT_TRUE(signature_scheme_matches_key(*rsa, 0x0401, false));
+    EXPECT_FALSE(signature_scheme_matches_key(*rsa, 0x0401, true));
+    EXPECT_FALSE(signature_scheme_matches_key(*rsa, 0x0403, false));
+    const string p256_pem = ssl_internal_read_text("crypto/ecc-dtls/server-ec.key");
+    const optional<private_key> p256 = private_key::parse_pem(p256_pem.view());
+    ASSERT_TRUE(p256.has_value());
+    EXPECT_EQ(preferred_signature_code(*p256), 0x0403);
+    EXPECT_EQ(preferred_tls12_signature_code(*p256), 0x0403);
+    EXPECT_TRUE(signature_scheme_matches_key(*p256, 0x0403, true));
+    EXPECT_FALSE(signature_scheme_matches_key(*p256, 0x0503, true));
+    EXPECT_FALSE(signature_scheme_matches_key(*p256, 0x0804, false));
+    const string p384_pem = ssl_internal_read_text("crypto/ecc-dtls/server-ec384.key");
+    const optional<private_key> p384 = private_key::parse_pem(p384_pem.view());
+    ASSERT_TRUE(p384.has_value());
+    EXPECT_EQ(preferred_signature_code(*p384), 0x0503);
+    EXPECT_EQ(preferred_tls12_signature_code(*p384), 0x0503);
+    EXPECT_TRUE(signature_scheme_matches_key(*p384, 0x0503, true));
+    EXPECT_FALSE(signature_scheme_matches_key(*p384, 0x0403, false));
+    const optional<x509_cert> certificate = x509_cert::parse_pem(ssl_internal_read_text("test-server.crt").view());
+    ASSERT_TRUE(certificate.has_value());
+    vector<x509_cert> chain;
+    chain.push_back(*certificate);
+    vector<uint16_t> empty_schemes;
+    const vector<x509_cert> empty_chain;
+    EXPECT_FALSE(certificate_chain_supports_signature_schemes(empty_chain, empty_schemes));
+    EXPECT_FALSE(certificate_chain_supports_signature_schemes(chain, empty_schemes));
+    const optional<signature_algorithm> certificate_algorithm = certificate->certificate_signature_algorithm();
+    ASSERT_TRUE(certificate_algorithm.has_value());
+    vector<uint16_t> matching;
+    matching.push_back(static_cast<uint16_t>(*certificate_algorithm));
+    EXPECT_TRUE(certificate_chain_supports_signature_schemes(chain, matching));
+    vector<uint16_t> unrelated;
+    unrelated.push_back(0x0000);
+    EXPECT_FALSE(certificate_chain_supports_signature_schemes(chain, unrelated));
+}
+
+TEST(SslInternalHelpersTest, StatusRequestAndCertificateStatusParsing) {
+    bool requested = true;
+    EXPECT_FALSE(parse_status_request_client_extension(const_byte_view(), requested));
+    EXPECT_FALSE(requested);
+    EXPECT_FALSE(parse_status_request_client_extension(byte_vector{1}.view(), requested));
+    EXPECT_FALSE(parse_status_request_client_extension(byte_vector{1, 0, 5, 1}.view(), requested));
+    EXPECT_FALSE(parse_status_request_client_extension(byte_vector{1, 0, 0, 0, 5, 1}.view(), requested));
+    EXPECT_FALSE(parse_status_request_client_extension(byte_vector{1, 0, 0, 0, 0, 9}.view(), requested));
+    EXPECT_TRUE(parse_status_request_client_extension(byte_vector{1, 0, 0, 0, 0}.view(), requested));
+    EXPECT_TRUE(requested);
+    EXPECT_TRUE(parse_status_request_client_extension(byte_vector{2, 0, 0, 0, 0}.view(), requested));
+    EXPECT_FALSE(requested);
+    const_byte_view response{};
+    EXPECT_FALSE(parse_certificate_status(const_byte_view(), response));
+    EXPECT_FALSE(parse_certificate_status(byte_vector{2, 0, 0, 1, 0xAA}.view(), response));
+    EXPECT_FALSE(parse_certificate_status(byte_vector{1}.view(), response));
+    EXPECT_FALSE(parse_certificate_status(byte_vector{1, 0, 0}.view(), response));
+    EXPECT_FALSE(parse_certificate_status(byte_vector{1, 0, 0, 4, 1}.view(), response));
+    EXPECT_FALSE(parse_certificate_status(byte_vector{1, 0, 0, 1, 0xAA, 0xBB}.view(), response));
+    const byte_vector one_byte_status{1, 0, 0, 1, 0xAA};
+    EXPECT_TRUE(parse_certificate_status(one_byte_status.view(), response));
+    EXPECT_EQ(response.size(), 1u);
+    EXPECT_EQ(response[0], 0xAA);
+    const byte_vector body = make_certificate_status_body(byte_vector{1, 2, 3}.view());
+    EXPECT_TRUE(parse_certificate_status(body.view(), response));
+    EXPECT_EQ(response.size(), 3u);
+    const byte_vector content = make_certificate_verify_content("server", byte_vector(32, 0x22).view());
+    ASSERT_EQ(content.size(), 64u + 10u + 6u + 17u + 1u + 32u);
+    EXPECT_EQ(content[64], 'T');
+    EXPECT_EQ(content[content.size() - 1], 0x22);
+}
+
+
+TEST(DtlsHandshakeTest, ClientRejectsMalformedCertificateMessages) {
+    struct certificate_variant {
+        const char* expected;
+        byte_vector body;
+    };
+    vector<certificate_variant> variants;
+    variants.push_back({"malformed DTLS Certificate message", byte_vector()});
+    variants.push_back({"malformed DTLS Certificate message", byte_vector{0, 0, 5, 1}});
+    variants.push_back({"malformed DTLS certificate list", byte_vector{0, 0, 2, 0, 0}});
+    variants.push_back({"malformed DTLS certificate list", byte_vector{0, 0, 8, 0, 0, 10, 1, 2, 3, 4, 5}});
+    variants.push_back({"failed to parse peer certificate", byte_vector{0, 0, 7, 0, 0, 4, 1, 2, 3, 4}});
+    variants.push_back({"peer certificate list is empty", byte_vector{0, 0, 0}});
+    for (const certificate_variant& variant: variants) {
+        SCOPED_TRACE(variant.expected);
+        const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+            send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+            send_dtls(server, peer, dtls_test_handshake_record(handshake_certificate, 1, 1, variant.body.view()));
+            send_dtls(server, peer, dtls_fatal_alert(2));
+        });
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find(variant.expected), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, ClientRejectsMalformedHelloVerifyRequestFields) {
+    const dtls_client_result missing_length = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        const byte_vector body{0xFE, 0xFD};
+        send_dtls(server, peer,
+                  dtls_record_of(tls_content_type::handshake, 0,
+                                 dtls_serialize_handshake(handshake_hello_verify_request, 0, body.view())));
+    });
+    EXPECT_FALSE(missing_length.established);
+    EXPECT_NE(missing_length.error.find("malformed HelloVerifyRequest"), string::npos) << missing_length.error.data();
+    const dtls_client_result truncated_cookie = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        const byte_vector body{0xFE, 0xFD, 3, 1};
+        send_dtls(server, peer,
+                  dtls_record_of(tls_content_type::handshake, 0,
+                                 dtls_serialize_handshake(handshake_hello_verify_request, 0, body.view())));
+    });
+    EXPECT_FALSE(truncated_cookie.established);
+    EXPECT_NE(truncated_cookie.error.find("malformed HelloVerifyRequest"), string::npos)
+            << truncated_cookie.error.data();
+    const dtls_client_result zero_cookie = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        const byte_vector body{0xFE, 0xFD, 0};
+        send_dtls(server, peer,
+                  dtls_record_of(tls_content_type::handshake, 0,
+                                 dtls_serialize_handshake(handshake_hello_verify_request, 0, body.view())));
+    });
+    EXPECT_FALSE(zero_cookie.established);
+    EXPECT_NE(zero_cookie.error.find("malformed HelloVerifyRequest"), string::npos) << zero_cookie.error.data();
+    const dtls_client_result dtls10 = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_hello_verify_request(0, 0, dtls10_version, byte_vector{1, 2, 3, 4}));
+        send_dtls(server, peer, dtls_fatal_alert(1));
+    });
+    EXPECT_FALSE(dtls10.established);
+    EXPECT_NE(dtls10.error.find("fatal DTLS alert"), string::npos) << dtls10.error.data();
+}
+
+TEST(DtlsHandshakeTest, ClientHandlesDuplicateHelloVerifyAndServerHello) {
+    const byte_vector cookie{1, 2, 3, 4};
+    const dtls_client_result duplicate_hvr = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_hello_verify_request(0, 0, dtls12_version, cookie));
+        byte_vector buffer(65535);
+        try {
+            server.receive_from(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+        } catch (...) {
+        }
+        send_dtls(server, peer, dtls_hello_verify_request(1, 0, dtls12_version, cookie));
+        send_dtls(server, peer, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(duplicate_hvr.established);
+    EXPECT_NE(duplicate_hvr.error.find("fatal DTLS alert"), string::npos) << duplicate_hvr.error.data();
+
+    const dtls_client_result duplicate_sh = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_server_hello(0, 0, 0));
+        send_dtls(server, peer, dtls_server_hello(1, 0, 0));
+        send_dtls(server, peer, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(duplicate_sh.established);
+    EXPECT_NE(duplicate_sh.error.find("fatal DTLS alert"), string::npos) << duplicate_sh.error.data();
+}
+
+TEST(DtlsHandshakeTest, ClientRearmsFlightAfterHelloRequestDuringCookieFlight) {
+    const byte_vector cookie{1, 2, 3, 4};
+    const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_hello_verify_request(0, 0, dtls12_version, cookie));
+        byte_vector buffer(65535);
+        try {
+            server.receive_from(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+        } catch (...) {
+        }
+        send_dtls(server, peer, dtls_hello_request(1, 1));
+        send_dtls(server, peer, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ClientRetransmitsFlightAfterTimeout) {
+    const dtls_client_result result = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector buffer(65535);
+        try {
+            server.receive_from(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+        } catch (...) {
+        }
+        this_thread::sleep_for(milliseconds(1200));
+        send_dtls(server, peer, dtls_fatal_alert(0));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12StreamHandlesInvalidArgumentsAndLargeWrites) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    dtls12_session session;
+    ASSERT_TRUE(session.start());
+    ASSERT_TRUE(session.handshake());
+    ASSERT_TRUE(session.server_ok) << session.server_error.data();
+    char small[4] = {1, 2, 3, 4};
+    EXPECT_EQ(session.client_stream->read(nullptr, 4), -1);
+    EXPECT_EQ(session.client_stream->read(small, 0), 0);
+    EXPECT_EQ(session.client_stream->write(nullptr, 4), -1);
+    EXPECT_EQ(session.client_stream->write(small, 0), 0);
+    byte_vector large(20000, 0x5A);
+    EXPECT_EQ(session.client_stream->write(large.data(), large.size()), static_cast<ssize_t>(large.size()));
+    session.client_stream->shutdown();
+    session.client_stream->shutdown();
+    session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls12StreamClosedDescriptorErrors) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    {
+        dtls12_session session;
+        ASSERT_TRUE(session.start());
+        ASSERT_TRUE(session.handshake());
+        ASSERT_TRUE(session.server_ok) << session.server_error.data();
+        session.client_socket.close();
+        char byte = 0;
+        EXPECT_EQ(session.client_stream->read(&byte, 1), -1);
+        EXPECT_NE(session.client_stream->last_error().find("select failed"), string::npos)
+                << session.client_stream->last_error().data();
+        session.finish();
+    }
+    {
+        dtls12_session session;
+        ASSERT_TRUE(session.start());
+        ASSERT_TRUE(session.handshake());
+        ASSERT_TRUE(session.server_ok) << session.server_error.data();
+        session.client_socket.close();
+        const char byte = 'x';
+        EXPECT_EQ(session.client_stream->write(&byte, 1), -1);
+        EXPECT_NE(session.client_stream->last_error().find("send failed"), string::npos)
+                << session.client_stream->last_error().data();
+        session.finish();
+    }
+    {
+        ssl_context client_context(ssl_method::dtls_client);
+        udp_socket socket;
+        socket.open(ip_family::inet4);
+        ssl_stream stream(client_context);
+        stream.set_fd(socket.native_handle());
+        socket.close();
+        EXPECT_FALSE(stream.connect());
+        EXPECT_NE(stream.last_error().find("send failed"), string::npos) << stream.last_error().data();
+        stream.close();
+    }
+    {
+        ssl_context server_context(ssl_method::dtls_server);
+        ASSERT_TRUE(
+                server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+        udp_socket socket;
+        socket.open(ip_family::inet4);
+        ssl_stream stream(server_context);
+        stream.set_fd(socket.native_handle());
+        socket.close();
+        EXPECT_THROW(stream.accept(), ssl_exception);
+        EXPECT_NE(stream.last_error().find("select failed"), string::npos) << stream.last_error().data();
+        stream.close();
+    }
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsNonClientHelloFirstMessage) {
+    const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_hello_request, 0, 0, const_byte_view()));
+        dtls_test_send_connected(client, dtls_fatal_alert(1));
+    });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("expected ClientHello"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerHandshakeWithEcdsaCertificate) {
+    if (!resource_path("crypto/ecc-dtls/server-ec.crt").exists() ||
+        !resource_path("crypto/ecc-dtls/server-ec.key").exists()) {
+        GTEST_SKIP() << "ECDSA DTLS fixtures are missing";
+    }
+    bool loaded = false;
+    const dtls_test_server_result result = run_dtls12_server(
+            [](udp_socket& client) {
+                if (!dtls_test_send_cookie_hello(client, byte_vector(), 0, byte_vector(),
+                                                 byte_vector{0xC0, 0x2B, 0xC0, 0x2C})) {
+                    dtls_test_send_connected(client, dtls_fatal_alert(3));
+                    return;
+                }
+                dtls_test_send_connected(client, dtls_fatal_alert(2));
+            },
+            [&](ssl_context& context) {
+                loaded = context.load_certificate(resource_path("crypto/ecc-dtls/server-ec.crt"),
+                                                  resource_path("crypto/ecc-dtls/server-ec.key"));
+            });
+    EXPECT_TRUE(loaded);
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerRequestsClientCertificateWhenOnlyVerifyPeerIsSet) {
+    const dtls_test_server_result result = run_dtls12_server(
+            [](udp_socket& client) {
+                if (!dtls_test_send_cookie_hello(client, byte_vector())) {
+                    dtls_test_send_connected(client, dtls_fatal_alert(3));
+                    return;
+                }
+                dtls_test_send_connected(client, dtls_fatal_alert(2));
+            },
+            [](ssl_context& context) { context.set_verify_mode(ssl_verify::peer); });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerRejectsSameSizeWrongCookie) {
+    const dtls_test_server_result result = run_dtls12_server([](udp_socket& client) {
+        byte_vector cookie;
+        if (!dtls_test_cookie_exchange(client, dtls_test_client_hello_body(), cookie)) {
+            dtls_test_send_connected(client, dtls_fatal_alert(3));
+            return;
+        }
+        byte_vector wrong = cookie;
+        wrong[0] = static_cast<byte_t>(wrong[0] ^ 0xFF);
+        const byte_vector retry = dtls_test_client_hello_body(byte_vector(), dtls12_version, 0, wrong);
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 1, 1, retry.view()));
+        dtls_test_send_connected(client, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerAlpnConfiguredWithoutAlpnExtension) {
+    const dtls_test_server_result result = run_dtls12_server(
+            [](udp_socket& client) {
+                if (!dtls_test_send_cookie_hello(client, byte_vector())) {
+                    dtls_test_send_connected(client, dtls_fatal_alert(3));
+                    return;
+                }
+                dtls_test_send_connected(client, dtls_fatal_alert(2));
+            },
+            [](ssl_context& context) { context.set_alpn_protos({string("h2")}); });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ReadFailsOnFatalAlertAfterHandshake) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    dtls12_session session;
+    ASSERT_TRUE(session.start());
+    ASSERT_TRUE(session.handshake());
+    ASSERT_TRUE(session.server_ok) << session.server_error.data();
+    const byte_vector alert = dtls_record_of(tls_content_type::alert, 100, byte_vector{2, 40});
+    ASSERT_EQ(session.server_socket.send(
+                      memory_view<const char>(reinterpret_cast<const char*>(alert.data()), alert.size())),
+              static_cast<ssize_t>(alert.size()));
+    char buffer[8] = {};
+    EXPECT_EQ(session.client_stream->read(buffer, sizeof(buffer)), -1);
+    EXPECT_NE(session.client_stream->last_error().find("fatal DTLS alert"), string::npos)
+            << session.client_stream->last_error().data();
+    session.finish();
 }

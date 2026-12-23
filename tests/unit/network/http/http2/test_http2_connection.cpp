@@ -1,7 +1,7 @@
-#include "../../../../helper/http_helpers.hpp"
 #include <NeForce/network/http/http2/http2_connection.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/http/grpc/grpc.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -3581,4 +3581,44 @@ TEST(Http2ConnectionStandards, RedirectStatusBoundaries) {
         }
     }
     EXPECT_TRUE(saw_default);
+}
+
+TEST(Http2ConnectionStandards, DefaultHeaderListLimitIsTightened) {
+    EXPECT_EQ(http2_settings::defaults().max_header_list_size(), 64u * 1024u);
+}
+
+TEST(Http2ConnectionStandards, ConnectionBodyBudgetRejectsExcessAndReturnsCredit) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake());
+    harness.conn->set_max_request_body_size(16_B);
+    harness.conn->set_max_total_buffered_body_size(4_B);
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/budget"), false));
+    harness.take_frames();
+    harness.feed(make_data_frame(1, "abcd", false));
+    auto frames = harness.take_frames();
+    bool saw_stream_window_update = false;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::window_update && frame.payload.size() == 4 &&
+            (endian::read_be32(frame.payload.data()) & 0x7FFFFFFF) == 4u) {
+            saw_stream_window_update = true;
+        }
+    }
+    EXPECT_TRUE(saw_stream_window_update);
+
+    harness.feed(make_data_frame(1, "efgh", false));
+    frames = harness.take_frames();
+    bool saw_reset = false;
+    bool saw_connection_credit = false;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::rst_stream && frame.payload.size() == 4) {
+            saw_reset = true;
+            EXPECT_EQ(endian::read_be32(frame.payload.data()), static_cast<uint32_t>(http2_error::enhance_your_calm));
+        }
+        if (frame.type == http2_frame_type::window_update && frame.payload.size() == 4) {
+            saw_connection_credit = true;
+        }
+    }
+    EXPECT_TRUE(saw_reset);
+    EXPECT_TRUE(saw_connection_credit);
 }

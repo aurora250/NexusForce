@@ -692,3 +692,78 @@ TEST(RedisRateLimiterTest, DisabledHeadersStillApplyLimitDecision) {
     EXPECT_TRUE(response.header("X-RateLimit-Remaining").empty());
     EXPECT_TRUE(response.header("X-RateLimit-Reset").empty());
 }
+
+TEST(RateLimitSecurity, TrustedProxyUsesRightmostForwardedHop) {
+    token_bucket_filter filter(0.0001, 1.0);
+    filter.trusted_proxy_hops = 1;
+    auto first = make_request(http_method::GET(), "/api");
+    first.remote_address = "10.0.0.1";
+    first.trust_forwarded_headers = true;
+    first.set_header("X-Forwarded-For", "198.51.100.7, 203.0.113.9");
+    http_response first_response;
+    EXPECT_TRUE(filter.pre_filter(first, first_response));
+
+    auto second = make_request(http_method::GET(), "/api");
+    second.remote_address = "10.0.0.1";
+    second.trust_forwarded_headers = true;
+    second.set_header("X-Forwarded-For", "198.51.100.99, 203.0.113.9");
+    http_response second_response;
+    EXPECT_FALSE(filter.pre_filter(second, second_response));
+    EXPECT_EQ(static_cast<uint16_t>(second_response.status), 429u);
+}
+
+TEST(RateLimitSecurity, MultipleTrustedProxyHopsSkipFromTheRight) {
+    token_bucket_filter filter(0.0001, 1.0);
+    filter.trusted_proxy_hops = 2;
+    auto first = make_request(http_method::GET(), "/api");
+    first.remote_address = "10.0.0.1";
+    first.trust_forwarded_headers = true;
+    first.set_header("X-Forwarded-For", "203.0.113.9, 10.0.0.2");
+    http_response first_response;
+    EXPECT_TRUE(filter.pre_filter(first, first_response));
+
+    auto second = make_request(http_method::GET(), "/api");
+    second.remote_address = "10.0.0.1";
+    second.trust_forwarded_headers = true;
+    second.set_header("X-Forwarded-For", "203.0.113.10, 10.0.0.2");
+    http_response second_response;
+    EXPECT_TRUE(filter.pre_filter(second, second_response));
+}
+
+TEST(RedisRateLimiterSecurity, FailurePolicyCanFailClosedOrOpen) {
+    redis_rate_limit_options options;
+    options.on_failure = redis_rate_limit_options::failure_policy::fail_closed;
+    auto closed_transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    closed_transport->reply = redis_reply::make_transport_failure("down");
+    redis_rate_limiter_filter closed_filter(closed_transport, options);
+    auto request = make_request(http_method::GET(), "/api");
+    request.remote_address = "10.0.0.1";
+    http_response closed_response;
+    EXPECT_FALSE(closed_filter.pre_filter(request, closed_response));
+    EXPECT_EQ(static_cast<uint16_t>(closed_response.status), 429u);
+
+    options.on_failure = redis_rate_limit_options::failure_policy::fail_open;
+    auto open_transport = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    open_transport->reply = redis_reply::make_transport_failure("down");
+    redis_rate_limiter_filter open_filter(open_transport, options);
+    http_response open_response;
+    EXPECT_TRUE(open_filter.pre_filter(request, open_response));
+    EXPECT_EQ(static_cast<uint16_t>(open_response.status), 404u);
+}
+
+TEST(RedisRateLimiterSecurity, FollowsClusterMovedRedirect) {
+    auto first = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports::redis));
+    first->reply = redis_reply::make_error("MOVED 1234 127.0.0.1:7000");
+    auto second = make_shared<scripted_rate_transport>(redis_endpoint("127.0.0.1", ports(7000)));
+    second->reply = redis_reply::make_array({redis_reply::make_integer(1), redis_reply::make_integer(60000)});
+    redis_rate_limit_options options;
+    options.transport_factory = [second](const redis_endpoint&) -> shared_ptr<redis_transport> { return second; };
+    redis_rate_limiter_filter filter(first, options);
+    auto request = make_request(http_method::GET(), "/api");
+    request.remote_address = "10.0.0.1";
+    http_response response;
+    EXPECT_TRUE(filter.pre_filter(request, response));
+    ASSERT_FALSE(second->last_args.empty());
+    EXPECT_EQ(second->last_args[0], "EVAL");
+    EXPECT_EQ(filter.fallback_count(), 0u);
+}

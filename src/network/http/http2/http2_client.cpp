@@ -14,6 +14,8 @@ namespace {
     constexpr auto h2_read_chunk_size = 16_KB;
     constexpr milliseconds h2_max_wait_slice = 60000;
     constexpr auto h2_max_upgrade_head_size = 16_KB;
+    // Hard cap for a received header block regardless of the advertised SETTINGS_MAX_HEADER_LIST_SIZE.
+    constexpr auto h2_max_received_header_block = 256_KB;
 
     bool wait_socket_readable(const socket_base& socket, const int timeout_ms) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -852,8 +854,8 @@ void http2_client::handle_push_promise_frame(const uint32_t /*stream_id*/, const
 
 void http2_client::handle_headers_frame(const http2_flag flags, const uint32_t stream_id, const byte_t* payload,
                                         const size_t len) {
-    if (stream_id == 0) {
-        connection_error(http2_error::protocol_error, "HEADERS on stream 0");
+    if (stream_id == 0 || (stream_id & 1U) == 0 || header_block_stream_ != 0) {
+        connection_error(http2_error::protocol_error, "unexpected HEADERS frame");
     }
     http2_headers_payload parsed;
     auto parse_error = http2_error::no_error;
@@ -864,6 +866,9 @@ void http2_client::handle_headers_frame(const http2_flag flags, const uint32_t s
     stream_state* state = find_stream(stream_id);
     byte_vector& block = state != nullptr ? state->header_block : orphan_header_block_;
     block.insert(block.end(), parsed.header_block.begin(), parsed.header_block.end());
+    if (block.size() > h2_max_received_header_block.bytes()) {
+        connection_error(http2_error::enhance_your_calm, "HTTP/2 header block exceeds the local limit");
+    }
     header_block_end_stream_ = (flags & http2_flag::end_stream) != http2_flag::none;
     if ((flags & http2_flag::end_headers) != http2_flag::none) {
         finish_header_block(stream_id, header_block_end_stream_);
@@ -874,9 +879,15 @@ void http2_client::handle_headers_frame(const http2_flag flags, const uint32_t s
 
 void http2_client::handle_continuation_frame(const http2_flag flags, const uint32_t stream_id, const byte_t* payload,
                                              const size_t len) {
+    if (header_block_stream_ == 0 || stream_id != header_block_stream_) {
+        connection_error(http2_error::protocol_error, "CONTINUATION frame for a stream without an open header block");
+    }
     stream_state* state = find_stream(stream_id);
     byte_vector& block = state != nullptr ? state->header_block : orphan_header_block_;
     block.insert(block.end(), payload, payload + len);
+    if (block.size() > h2_max_received_header_block.bytes()) {
+        connection_error(http2_error::enhance_your_calm, "HTTP/2 header block exceeds the local limit");
+    }
     if ((flags & http2_flag::end_headers) != http2_flag::none) {
         finish_header_block(stream_id, header_block_end_stream_);
     }
@@ -969,6 +980,7 @@ void http2_client::apply_response_trailers(stream_state& state, const vector<hpa
 
 void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stream_id, const byte_t* payload,
                                      const byte_size len) {
+    // TODO: user data callback runs while holding the connection mutex (R3, P2)
     if (stream_id == 0) {
         connection_error(http2_error::protocol_error, "DATA on stream 0");
     }
@@ -1244,7 +1256,9 @@ void http2_client::open_pending_streams(response_sink* sink) {
     if (batch_results_.empty() || goaway_received_) {
         return;
     }
-    const auto limit = static_cast<size_t>(remote_settings_.max_concurrent_streams());
+    const auto remote_limit = static_cast<size_t>(remote_settings_.max_concurrent_streams());
+    const auto local_limit = static_cast<size_t>(local_settings_.max_concurrent_streams());
+    const auto limit = local_limit > 0 ? min(remote_limit, local_limit) : remote_limit;
     while (pending_head_ < pending_.size() && streams_.size() < limit) {
         if (next_stream_id_ == 0 || next_stream_id_ > 0x7FFFFFFFU) {
             fail_pending_requests(http2_failure_kind::stream_reset, http2_error::no_error, false,
@@ -1751,7 +1765,7 @@ void http2_client::run_batch(const steady_clock::time_point deadline, const mill
         bool made_progress = false;
         try {
             made_progress = pump_once(read_deadline);
-        } catch (const http_exception&) {
+        } catch (const exception&) {
             if (goaway_received_ && !fatal_error_) {
                 // The peer announced GOAWAY and then closed; streams at or below last_stream_id keep their result.
                 const bool retryable = is_retryable_goaway(goaway_error_);
@@ -1805,7 +1819,21 @@ vector<http2_client_response> http2_client::request_many(const vector<http_clien
 
 vector<http2_client_response> http2_client::request_batch(const vector<http_client_request>& requests,
                                                           const milliseconds timeout, response_sink* sink) {
-    lock<recursive_mutex> lk(mutex_);
+    // The connection still serializes blocking exchanges,
+    // but waiting for another request must respect the caller's deadline instead of blocking forever.
+    const milliseconds wait_limit =
+            timeout > milliseconds(0)
+                    ? timeout
+                    : (config_.receive_timeout > milliseconds(0) ? config_.receive_timeout : milliseconds(5000));
+    const auto wait_deadline = steady_clock::now() + wait_limit;
+    unique_lock<recursive_mutex> lk(mutex_, lock_quiet);
+    while (!lk.owns_lock()) {
+        if (steady_clock::now() >= wait_deadline) {
+            NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with another request"));
+        }
+        this_thread::sleep_for_ms(1);
+        static_cast<void>(lk.try_lock());
+    }
     if (streaming_stream_id_ != 0) {
         NEFORCE_THROW_EXCEPTION(http_exception("HTTP/2 client is busy with a streaming request"));
     }

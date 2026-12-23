@@ -1601,3 +1601,75 @@ TEST(HttpRouterExtra, NegotiatedMultiProducesRetainsBestSpecificity) {
     EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
     EXPECT_EQ(hit, "mixed");
 }
+
+TEST(HttpContentNegotiationSecurity, MostSpecificMediaRangeDeterminesQuality) {
+    http_router router;
+    string hit;
+    router.get("/quality", [&hit](http_request&, http_response&) { hit = "json"; }).produces("application/json");
+    router.get("/quality", [&hit](http_request&, http_response&) { hit = "xml"; }).produces("application/xml");
+    auto request = negotiation_request(http_method::GET(), "/quality", "application/json;q=0.1, */*;q=0.9", "");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "xml");
+}
+
+TEST(HttpContentNegotiationSecurity, ExplicitZeroQualityExcludesEvenWithPositiveWildcard) {
+    http_router router;
+    bool called = false;
+    router.get("/excluded", [&called](http_request&, http_response&) { called = true; }).produces("application/json");
+    auto request = negotiation_request(http_method::GET(), "/excluded", "application/json;q=0, */*;q=0.8", "");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 406u);
+    EXPECT_FALSE(called);
+}
+
+TEST(HttpContentNegotiationSecurity, NegotiatedResponseAdvertisesVaryAccept) {
+    http_router router;
+    router.get("/vary", [](http_request&, http_response& response) {
+              response.body = "ok";
+          }).produces("application/json");
+    auto request = negotiation_request(http_method::GET(), "/vary", "application/json", "");
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_TRUE(http_header_list_contains(response.header("Vary"), "Accept"));
+}
+
+TEST(HttpContentNegotiationSecurity, ConsumesDependentResponseAdvertisesVaryContentType) {
+    http_router router;
+    router.post("/submit", [](http_request&, http_response& response) {
+              response.body = "ok";
+          }).consumes("application/json");
+    auto request = negotiation_request(http_method::POST(), "/submit", "", "application/json");
+    request.body = "{}";
+    const auto response = router.handle_request(request);
+    EXPECT_EQ(static_cast<uint16_t>(response.status), 200u);
+    EXPECT_TRUE(http_header_list_contains(response.header("Vary"), "Content-Type"));
+}
+
+TEST(HttpContentNegotiationSecurity, ErrorResponsesUseProblemDetails) {
+    http_router router;
+    router.get("/only-json", [](http_request&, http_response&) {}).produces("application/json");
+    auto not_acceptable = negotiation_request(http_method::GET(), "/only-json", "application/xml", "");
+    const auto first = router.handle_request(not_acceptable);
+    EXPECT_EQ(static_cast<uint16_t>(first.status), 406u);
+    EXPECT_EQ(first.header("Content-Type"), "application/problem+json");
+    EXPECT_TRUE(first.body.contains("\"status\":406"));
+
+    router.post("/only-json-body", [](http_request&, http_response&) {}).consumes("application/json");
+    auto unsupported = negotiation_request(http_method::POST(), "/only-json-body", "", "text/plain");
+    unsupported.body = "x";
+    const auto second = router.handle_request(unsupported);
+    EXPECT_EQ(static_cast<uint16_t>(second.status), 415u);
+    EXPECT_EQ(second.header("Content-Type"), "application/problem+json");
+}
+
+TEST(HttpContentNegotiationSecurity, LegacyRoutesStillServeWhenOtherNegotiatedRoutesExist) {
+    http_router router;
+    string hit;
+    router.get("/legacy-only", [&hit](http_request&, http_response&) { hit = "legacy"; });
+    router.get("/negotiated", [&hit](http_request&, http_response&) {
+              hit = "negotiated";
+          }).produces("application/json");
+    auto request = negotiation_request(http_method::GET(), "/legacy-only", "application/xml", "");
+    EXPECT_EQ(static_cast<uint16_t>(router.handle_request(request).status), 200u);
+    EXPECT_EQ(hit, "legacy");
+    EXPECT_EQ(request.header("Accept"), "application/xml");
+}

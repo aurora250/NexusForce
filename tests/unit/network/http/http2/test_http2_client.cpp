@@ -2,9 +2,9 @@
 #include <NeForce/network/http/http2/http2_client.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/http/http_server.hpp>
+#include <helper/bytes.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/bytes.hpp"
-#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
 using neforce::test::resolve_test_certificate;
@@ -3352,6 +3352,7 @@ TEST(Http2ClientCoverage, GoawayThenCloseIsReportedAsGoaway) {
         goaway.last_stream_id = 1;
         goaway.error_code = http2_error::no_error;
         static_cast<void>(stream.send_bytes(http2_framer::encode_goaway_frame(goaway)));
+        this_thread::sleep_for_ms(50);
     };
     script.close_after_behavior = true;
     mock.start(script);
@@ -3853,7 +3854,7 @@ TEST(Http2ClientStreamStandards, ResponseCompletesAtExactResultCount) {
     script.behavior = [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
         send_raw_response_headers(stream, encoder, 1, "200", true);
     };
-    script.close_after_behavior = true;
+    script.drain = true;
     loopback_raw_h2_mock mock;
     mock.start(script);
 

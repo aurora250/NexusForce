@@ -39,12 +39,14 @@ namespace {
         }
     }
 
-    bool pattern_matches(const string& pattern, const string& value) {
+    optional<regex> compile_field_pattern(const request_field_schema& field) {
+        if (field.pattern.empty()) {
+            return none;
+        }
         try {
-            const regex expression(pattern);
-            return expression.match(value);
+            return regex(field.pattern);
         } catch (...) {
-            return false;
+            NEFORCE_THROW_EXCEPTION(http_exception("request_validator: invalid pattern for field " + field.name));
         }
     }
 
@@ -147,10 +149,13 @@ namespace {
     void apply_default(http_request& request, const request_field_schema& field, const string& value) {
         switch (field.source) {
             case request_field_source::query:
-                request.parameters[field.name] = value;
+                // Never overwrite a route path parameter that happens to share the field name.
+                if (!request.has_parameter(field.name.view())) {
+                    request.parameters[field.name] = value;
+                }
                 break;
             case request_field_source::header:
-                request.set_header(field.name, value);
+                request.set_header(field.name.view(), value);
                 break;
             case request_field_source::body:
                 // Body defaults are exposed through the validation result only.
@@ -174,14 +179,22 @@ request_validator::request_validator(vector<request_field_schema> schema) { set_
 
 void request_validator::add_field(request_field_schema field) {
     check_field_definition(field);
+    auto compiled = compile_field_pattern(field);
     schema_.push_back(move(field));
+    patterns_.push_back(move(compiled));
 }
 
 void request_validator::set_schema(vector<request_field_schema> schema) {
     for (const auto& field: schema) {
         check_field_definition(field);
     }
+    vector<optional<regex>> compiled;
+    compiled.reserve(schema.size());
+    for (const auto& field: schema) {
+        compiled.push_back(compile_field_pattern(field));
+    }
     schema_ = move(schema);
+    patterns_ = move(compiled);
 }
 
 const vector<request_field_schema>& request_validator::schema() const noexcept { return schema_; }
@@ -190,13 +203,18 @@ request_validation_result request_validator::validate(http_request& request) con
     request_validation_result result;
 
     bool query_parsed = false;
+    flat_unordered_map<string, string> query_values;
     const auto ensure_query_params = [&]() {
         if (query_parsed) {
             return;
         }
         query_parsed = true;
-        if (request.parameters.empty() && !request.query.empty()) {
-            url::parse_query(request.query.view(), request.parameters);
+        if (!request.query.empty()) {
+            url::parse_query(request.query.view(), query_values);
+            if (request.parameters.empty()) {
+                // Preserve the legacy convenience for callers that did not parse query parameters beforehand.
+                request.parameters = query_values;
+            }
         }
     };
 
@@ -227,7 +245,8 @@ request_validation_result request_validator::validate(http_request& request) con
         }
     };
 
-    for (const auto& field: schema_) {
+    for (size_t index = 0; index < schema_.size(); ++index) {
+        const auto& field = schema_[index];
         bool present = false;
         const json_value* member = nullptr;
         string_view raw;
@@ -235,13 +254,17 @@ request_validation_result request_validator::validate(http_request& request) con
         switch (field.source) {
             case request_field_source::query:
                 ensure_query_params();
-                if (request.has_parameter(field.name)) {
+                if (query_values.find(field.name) != query_values.end()) {
                     present = true;
-                    raw = request.parameter(field.name);
+                    raw = query_values.find(field.name)->second.view();
+                } else if (!request.query.empty() && request.has_parameter(field.name.view())) {
+                    // Server-side query parsing populates request.parameters; accept those values too.
+                    present = true;
+                    raw = request.parameter(field.name.view());
                 }
                 break;
             case request_field_source::header:
-                if (request.has_header(field.name)) {
+                if (request.has_header(field.name.view())) {
                     present = true;
                     raw = request.header_ci(field.name.view());
                 }
@@ -297,8 +320,12 @@ request_validation_result request_validator::validate(http_request& request) con
                 if (field.max_length.has_value() && canonical.size() > field.max_length.value()) {
                     fail("max_length", string("length must be at most ") + to_string(field.max_length.value()));
                 }
-                if (!field.pattern.empty() && !pattern_matches(field.pattern, canonical)) {
-                    fail("pattern", "value does not match the required pattern");
+                if (!field.pattern.empty()) {
+                    if (canonical.size() > max_pattern_input) {
+                        fail("max_length", "value exceeds the maximum length allowed for pattern matching");
+                    } else if (index >= patterns_.size() || !patterns_[index] || !patterns_[index]->match(canonical)) {
+                        fail("pattern", "value does not match the required pattern");
+                    }
                 }
                 break;
             }

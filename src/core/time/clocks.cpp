@@ -99,6 +99,10 @@ steady_clock::time_point steady_clock::now() noexcept {
     }
 }
 
+milliseconds steady_clock::now_milliseconds() noexcept {
+    return time_cast<milliseconds>(steady_clock::now().since_epoch());
+}
+
 milliseconds relative_time(const int64_t sec, const int64_t nsec, const bool is_monotonic) noexcept {
     const nanoseconds abs_ns = seconds(sec) + nanoseconds(nsec);
     nanoseconds diff_ns;

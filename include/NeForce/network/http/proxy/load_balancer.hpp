@@ -85,7 +85,6 @@ public:
 
 private:
     vector<shared_ptr<backend>> backends_; ///< 活跃后端
-    vector<shared_ptr<backend>> retired_;  ///< 延迟回收节点
     strategy strategy_{strategy::round_robin};
     mutable mutex mutex_;
     atomic<size_t> rr_counter_{0};
@@ -95,15 +94,23 @@ private:
     milliseconds health_check_timeout_{3000};   ///< 健康检查超时
     health_check_handler health_checker_;       ///< 自定义健康检查
 
+    struct health_pool;
+    shared_ptr<health_pool> health_pool_; ///< 有界健康检查线程池
+
     NEFORCE_NODISCARD shared_ptr<backend> select_round_robin();
     NEFORCE_NODISCARD shared_ptr<backend> select_least_connections();
     NEFORCE_NODISCARD shared_ptr<backend> select_weighted();
     NEFORCE_NODISCARD shared_ptr<backend> select_random();
-    NEFORCE_NODISCARD bool run_health_check(const health_check_handler& checker, const load_balancer::backend& backend,
+    NEFORCE_NODISCARD bool run_health_check(const health_check_handler& checker,
+                                            const shared_ptr<load_balancer::backend>& backend,
                                             milliseconds timeout) const;
 
 public:
     load_balancer();
+    ~load_balancer();
+
+    load_balancer(const load_balancer&) = delete;
+    load_balancer& operator=(const load_balancer&) = delete;
 
     /**
      * @brief 添加后端节点

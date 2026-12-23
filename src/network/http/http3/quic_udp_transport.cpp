@@ -219,8 +219,8 @@ namespace {
     constexpr auto local_max_data = 1_MB;
     constexpr auto local_max_stream_data = 256_KB;
 
-    // Streams are not reclaimed yet (no MAX_STREAMS refresh),
-    // so advertise a generous limit: HTTP/3 opens one bidirectional stream per request.
+    // Streams are reclaimed by refresh_max_streams_locked after delivery,
+    // which raises MAX_STREAMS so long-lived HTTP/3 connections can keep opening request streams.
 
     constexpr auto local_max_streams = 4_KB;
     constexpr auto send_size_slack = 128_B;
@@ -518,6 +518,7 @@ struct quic_udp_transport::impl {
     size_t pending_stream_writes_{0};
     milliseconds pto_deadline{0};
     uint64_t pto_count = 0;
+    milliseconds last_ack_time_{0};
     inner::quic_crypto_reassembly crypto_initial_rx;
     inner::quic_crypto_reassembly crypto_handshake_rx;
     atomic<int64_t> smoothed_rtt_ms{0};
@@ -1148,6 +1149,9 @@ struct quic_udp_transport::impl {
             }
         }
         congestion.on_packet_acked(acked_bytes, largest_sent_time, now);
+        if (acked > 0) {
+            last_ack_time_ = now;
+        }
         acked_count += acked;
         if (acked > 0) {
             pto_count = 0;
@@ -1165,6 +1169,23 @@ struct quic_udp_transport::impl {
             return;
         }
         congestion.on_packet_lost(lost_bytes, now);
+        // RFC 9002 §7.6: a period longer than the persistent congestion duration without
+        // any acknowledged packet collapses the congestion window to the minimum.
+        milliseconds oldest_lost{0};
+        bool has_oldest = false;
+        for (const quic_sent_packet& packet: lost) {
+            if (!has_oldest || packet.sent_time < oldest_lost) {
+                oldest_lost = packet.sent_time;
+                has_oldest = true;
+            }
+        }
+        if (has_oldest) {
+            const milliseconds persistent_duration = pto_for(space) * 3;
+            if (now > oldest_lost + persistent_duration && last_ack_time_ > milliseconds{0} &&
+                last_ack_time_ < oldest_lost) {
+                congestion.on_persistent_congestion(now);
+            }
+        }
         lost_count += lost.size();
         for (const quic_sent_packet& packet: lost) {
             const auto it = sent_records.find(sent_record_key(space, packet.packet_number));
@@ -1194,15 +1215,24 @@ struct quic_udp_transport::impl {
         }
         ++pto_count;
 
-        const sent_record* oldest = nullptr;
+        uint64_t oldest_key = 0;
+        bool has_oldest = false;
+        milliseconds oldest_sent{0};
         for (const auto& entry: sent_records) {
-            if (oldest == nullptr || entry.second.sent_time < oldest->sent_time) {
-                oldest = &entry.second;
+            if (!has_oldest || entry.second.sent_time < oldest_sent) {
+                oldest_sent = entry.second.sent_time;
+                oldest_key = entry.first;
+                has_oldest = true;
             }
         }
-        if (oldest != nullptr) {
-            const quic_packet_space space = oldest->space;
-            vector<quic_frame> frames = oldest->retransmittable;
+        if (has_oldest) {
+            const auto oldest_it = sent_records.find(oldest_key);
+            if (oldest_it == sent_records.end()) {
+                arm_pto(now);
+                return;
+            }
+            const quic_packet_space space = oldest_it->second.space;
+            vector<quic_frame> frames = oldest_it->second.retransmittable;
             if (frames.empty()) {
                 quic_frame ping;
                 ping.type = quic_frame_type::ping;
@@ -1213,8 +1243,11 @@ struct quic_udp_transport::impl {
                 quic_encode_frame(payload, frame);
             }
             bool budget_blocked = false;
-            if (send_packet_locked(space, payload, true, frames, true, &budget_blocked) && !budget_blocked) {
+            const bool sent = send_packet_locked(space, payload, true, frames, true, &budget_blocked);
+            if (sent && !budget_blocked) {
                 ++retransmit_count;
+                // Keep the original record's retransmittable frames: if the probe itself is lost,
+                // the oldest record must still be able to retransmit the data frames (RFC 9002).
             }
         } else {
             quic_frame ping;
@@ -1228,6 +1261,61 @@ struct quic_udp_transport::impl {
         }
         arm_pto(now);
         update_stats();
+    }
+
+    void refresh_max_streams_locked() {
+        if (!connected || connection == nullptr || stop || closing_deadline_) {
+            return;
+        }
+        // A stream whose local FIN was queued is already "closed" in the connection state machine,
+        // but its queued writes or unacknowledged STREAM frames may still be in flight.
+        // Keep such streams alive until all outgoing data has been acknowledged or drained.
+        const auto has_outgoing_data = [this](const uint64_t stream_id) {
+            if (pending_streams_.contains(stream_id)) {
+                return true;
+            }
+            for (const auto& entry: sent_records) {
+                for (const quic_frame& frame: entry.second.retransmittable) {
+                    if (frame.type == quic_frame_type::stream && frame.stream_id == stream_id) {
+                        return true;
+                    }
+                }
+            }
+            for (const queued_packet& packet: send_queue) {
+                for (const quic_frame& frame: packet.retransmittable) {
+                    if (frame.type == quic_frame_type::stream && frame.stream_id == stream_id) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+        uint64_t bidi_limit = 0;
+        uint64_t uni_limit = 0;
+        if (!connection->reclaim_closed_streams(bidi_limit, uni_limit, has_outgoing_data)) {
+            return;
+        }
+        vector<quic_frame> frames;
+        if (bidi_limit != 0) {
+            quic_frame frame;
+            frame.type = quic_frame_type::max_streams_bidi;
+            frame.maximum_streams = bidi_limit;
+            frames.push_back(move(frame));
+        }
+        if (uni_limit != 0) {
+            quic_frame frame;
+            frame.type = quic_frame_type::max_streams_uni;
+            frame.maximum_streams = uni_limit;
+            frames.push_back(move(frame));
+        }
+        if (!frames.empty()) {
+            send_control_locked(frames);
+        }
+    }
+
+    void refresh_max_streams() {
+        lock<mutex> guard(send_mutex);
+        refresh_max_streams_locked();
     }
 
     void service_timers() {
@@ -1886,6 +1974,7 @@ struct quic_udp_transport::impl {
                 return;
             }
             deliver(process_frames(space, packet_number, frames));
+            refresh_max_streams();
             // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
             // ignore

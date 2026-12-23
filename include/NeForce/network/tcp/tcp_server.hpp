@@ -31,14 +31,16 @@ public:
     using exception_handler = function<void(const exception&)>;    ///< 异常处理器类型
 
 protected:
-    unique_ptr<tcp_acceptor> acceptor_;  ///< TCP 接受器
-    reactor& ctx_;                       ///< 异步 I/O 执行上下文
-    unique_ptr<reactor::work> ctx_work_; ///< reactor 工作守卫
-    ports port_;                         ///< 监听端口
-    atomic<bool> running_{false};        ///< 运行标志
-    // TODO: using thread_pool instead
-    vector<thread> worker_threads_; ///< 工作线程列表
-    size_t worker_count_;           ///< 工作线程数
+    unique_ptr<tcp_acceptor> acceptor_;    ///< TCP 接受器
+    reactor& ctx_;                         ///< 异步 I/O 执行上下文
+    unique_ptr<reactor::work> ctx_work_;   ///< reactor 工作守卫
+    ports port_;                           ///< 监听端口
+    atomic<bool> running_{false};          ///< 运行标志
+    atomic<bool> accepting_{false};        ///< 是否仍接受新连接
+    atomic<size_t> active_connections_{0}; ///< 已接纳且尚未结束处理的连接数
+    atomic<size_t> max_connections_{0};    ///< 最大并发连接数，0 表示不限制
+    vector<thread> worker_threads_;        ///< 工作线程列表
+    size_t worker_count_;                  ///< 工作线程数
 
     mutable shared_mutex handler_mutex_;
 
@@ -127,6 +129,23 @@ public:
      * 等待现有连接处理完成。
      */
     void stop();
+
+    /**
+     * @brief 设置最大并发连接数
+     * @param limit 上限，0 表示不限制
+     */
+    void set_max_connections(size_t limit) noexcept;
+
+    /**
+     * @brief 获取已接纳且尚未结束处理的连接数
+     * @return 连接数
+     */
+    NEFORCE_NODISCARD size_t active_connection_count() const noexcept;
+
+    /**
+     * @brief 停止接受新连接但保持已有连接处理
+     */
+    void begin_shutdown() noexcept;
 
     /**
      * @brief 检查服务器是否运行中

@@ -77,6 +77,33 @@ void memory_session_store::remove(const string& id) {
     }
 }
 
+string memory_session_store::regenerate(const string& old_id, http_session& session) {
+    if (old_id.empty()) {
+        return {};
+    }
+    string new_id;
+    {
+        lock<shared_mutex> lk(mutex_);
+        const auto it = sessions_.find(old_id);
+        if (it == sessions_.end()) {
+            return {};
+        }
+        sessions_.erase(it);
+        string candidate = http_session::generate_id();
+        while (sessions_.find(candidate) != sessions_.end()) {
+            candidate = http_session::generate_id();
+        }
+        new_id = candidate;
+        session.id = new_id;
+        session.is_new = true;
+        session.last_access = datetime::now();
+        sessions_[new_id] = session.clone();
+    }
+    emit_event(session_event_type::removed, old_id, "rotated");
+    emit_event(session_event_type::created, new_id, "rotated");
+    return new_id;
+}
+
 bool memory_session_store::exists(const string& id) const {
     shared_lock<shared_mutex> lk(mutex_);
     auto it = sessions_.find(id);

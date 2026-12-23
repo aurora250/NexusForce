@@ -96,6 +96,13 @@ void quic_congestion_control::on_recovery_start(const milliseconds now) noexcept
     cwnd = max<uint64_t>(2 * max_datagram_size, ssthresh);
 }
 
+void quic_congestion_control::on_persistent_congestion(const milliseconds now) noexcept {
+    in_recovery = false;
+    recovery_start_time = now;
+    ssthresh = max<uint64_t>(2 * max_datagram_size, cwnd / 2);
+    cwnd = 2 * max_datagram_size;
+}
+
 void quic_loss_detector::on_packet_sent(const quic_sent_packet& packet) { sent_[packet.packet_number] = packet; }
 
 void quic_loss_detector::on_ack(const uint64_t largest_acked, const milliseconds now, uint64_t& acked_bytes) {

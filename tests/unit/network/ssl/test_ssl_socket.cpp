@@ -1,7 +1,13 @@
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/thread/thread.hpp>
+#ifdef NEFORCE_PLATFORM_LINUX
+#    include <NeForce/core/async/io/registered_buffer.hpp>
+#    include <sys/socket.h>
+#    include <unistd.h>
+#endif
 #include <helper/tls_vectors.hpp>
 #include <helper/async.hpp>
 #include <gtest/gtest.h>
@@ -396,4 +402,183 @@ TEST_F(SslSocketTest, PeerOcspResponsesWithoutSslReturnsEmpty) {
     socket.open();
     EXPECT_TRUE(socket.peer_ocsp_responses().empty());
     socket.close();
+}
+
+TEST_F(SslSocketTest, PreparedClientWithoutHostnameCoversEmptyBranches) {
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_socket sock;
+    sock.open(ip_family::inet4);
+    EXPECT_NO_THROW(sock.prepare_client_ssl(ctx));
+    EXPECT_TRUE(sock.is_ssl());
+    EXPECT_FALSE(sock.is_dtls());
+    sock.close();
+}
+
+TEST_F(SslSocketTest, InvalidPreparedStreamExercisesFallbackAndGuards) {
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_socket sock;
+    sock.open(ip_family::inet4);
+    sock.prepare_client_ssl(ctx, "localhost");
+    EXPECT_TRUE(sock.is_ssl());
+    EXPECT_FALSE(sock.is_dtls());
+    const ssl_socket& const_sock = sock;
+    EXPECT_TRUE(const_sock.get_ssl_stream().is_valid());
+    void* state = sock.get_ssl_stream().release();
+    ASSERT_NE(state, nullptr);
+    sock.get_ssl_stream().destroy_released(state);
+    EXPECT_FALSE(sock.get_ssl_stream().is_valid());
+    EXPECT_FALSE(sock.is_dtls());
+    EXPECT_EQ(sock.peer_certificate_info(), "");
+    EXPECT_TRUE(sock.get_alpn_negotiated().empty());
+    EXPECT_THROW(ignore = sock.export_keying_material("label", const_byte_view(), 16), ssl_exception);
+    EXPECT_NO_THROW(sock.drain_session_tickets());
+    EXPECT_EQ(sock.send(memory_view<const char>()), 0);
+    EXPECT_EQ(sock.receive(memory_view<char>()), 0);
+    EXPECT_FALSE(sock.session_reused());
+    reactor ioc;
+    const auto handshake = ::test::run(ioc, sock.async_handshake());
+    ASSERT_FALSE(handshake);
+    EXPECT_TRUE(handshake.error());
+    char buffer[4] = {};
+    const auto read_result = ::test::run(ioc, sock.async_read_some({buffer, sizeof(buffer)}));
+    ASSERT_FALSE(read_result);
+    EXPECT_TRUE(read_result.error());
+    const auto write_result = ::test::run(ioc, sock.async_write_some({"x", 1}));
+    ASSERT_FALSE(write_result);
+    EXPECT_TRUE(write_result.error());
+    sock.close();
+}
+
+TEST_F(SslSocketTest, DtlsClientInitFailureSkipsNonblockingHandshakePath) {
+    ssl_context ctx(ssl_method::dtls_client);
+    udp_socket udp;
+    udp.open(ip_family::inet4);
+    ssl_socket sock(udp.release());
+    EXPECT_TRUE(sock.is_open());
+    EXPECT_THROW(sock.init_client_ssl(ctx, "127.0.0.1", nullptr, milliseconds(1)), ssl_exception);
+    EXPECT_FALSE(sock.is_open());
+}
+
+TEST_F(SslSocketTest, AsyncHandshakeAndIoOnLoopback) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    tcp_acceptor acceptor;
+    const auto bind = ip_address::parse("127.0.0.1", ports{0});
+    ASSERT_TRUE(bind);
+    acceptor.open(*bind, 4);
+    const auto endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    atomic<bool> server_ok{false};
+    thread server_thread([&]() {
+        try {
+            tcp_socket raw = acceptor.accept();
+            ssl_socket server(move(raw));
+            server.init_server_ssl(server_ctx, milliseconds(3000));
+            const char pong[] = "pong";
+            server.send_all({pong, 4});
+            char buffer[8] = {};
+            const ssize_t count = server.receive({buffer, sizeof(buffer)});
+            if (count == 4 && string_view(buffer, 4) == "ping") {
+                server_ok.store(true);
+            }
+            server.close();
+        } catch (...) {
+        }
+    });
+    ssl_context client_ctx(ssl_method::tls_client);
+    client_ctx.set_verify_mode(ssl_verify::none);
+    ssl_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(3000)));
+    client.prepare_client_ssl(client_ctx, "localhost");
+    reactor ioc;
+    const auto handshake = ::test::run(ioc, client.async_handshake());
+    ASSERT_TRUE(handshake);
+    char reply[8] = {};
+    const auto read_result = ::test::run(ioc, client.async_read_some({reply, sizeof(reply)}));
+    ASSERT_TRUE(read_result);
+    EXPECT_EQ(*read_result, 4u);
+    EXPECT_EQ(string_view(reply, *read_result), "pong");
+    const auto write_result = ::test::run(ioc, client.async_write_some({"ping", 4}));
+    ASSERT_TRUE(write_result);
+    EXPECT_EQ(*write_result, 4u);
+    client.close();
+    server_thread.join();
+    EXPECT_TRUE(server_ok.load());
+}
+
+#ifdef NEFORCE_PLATFORM_LINUX
+TEST_F(SslSocketTest, ReadIntoRegisteredBufferCoversOwnerAndCompletionPaths) {
+    int fds[2] = {-1, -1};
+    ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
+    ASSERT_EQ(::write(fds[1], "fixed", 5), 5);
+    reactor::options options;
+    options.kind = reactor::backend::completion;
+    options.batch = 8;
+    options.buffer_pool_size = 2;
+    reactor ioc(options);
+    if (ioc.kind() != reactor::backend::completion || !ioc.has_registered_buffers()) {
+        ::close(fds[0]);
+        ::close(fds[1]);
+        GTEST_SKIP() << "io_uring or registered buffers are unavailable";
+    }
+    auto buffer = registered_buffer::acquire(ioc);
+    ASSERT_TRUE(buffer);
+    ssl_socket socket(fds[0]);
+    socket.bind_reactor(ioc);
+    const auto read = ::test::run(ioc, socket.read_into(*buffer));
+    ASSERT_TRUE(read);
+    EXPECT_EQ(*read, 5u);
+    EXPECT_EQ(string_view(buffer->bytes().data(), *read), "fixed");
+    ssl_socket unbound;
+    const auto mismatch = ::test::run(ioc, unbound.read_into(*buffer));
+    ASSERT_FALSE(mismatch);
+    EXPECT_TRUE(mismatch.error());
+    ::close(fds[1]);
+    socket.close();
+}
+
+TEST_F(SslSocketTest, InitOnClosedDescriptorCoversNonblockingFailureBranches) {
+    ssl_context server_ctx(ssl_method::tls_server);
+    socket_base base;
+    base.open(ip_family::inet4);
+    const native_socket_type fd = base.release();
+    ::close(fd);
+    ssl_socket server(fd);
+    EXPECT_TRUE(server.is_open());
+    EXPECT_THROW(server.init_server_ssl(server_ctx), ssl_exception);
+
+    ssl_context client_ctx(ssl_method::tls_client);
+    socket_base client_base;
+    client_base.open(ip_family::inet4);
+    const native_socket_type client_fd = client_base.release();
+    ::close(client_fd);
+    ssl_socket client(client_fd);
+    EXPECT_TRUE(client.is_open());
+    EXPECT_THROW(client.init_client_ssl(client_ctx, "localhost"), ssl_exception);
+
+    ssl_context dtls_server_ctx(ssl_method::dtls_server);
+    socket_base dtls_server_base;
+    dtls_server_base.open(ip_family::inet4);
+    const native_socket_type dtls_server_fd = dtls_server_base.release();
+    ::close(dtls_server_fd);
+    ssl_socket dtls_server(dtls_server_fd);
+    EXPECT_THROW(dtls_server.init_server_ssl(dtls_server_ctx, milliseconds(10)), ssl_exception);
+
+    ssl_context dtls_client_ctx(ssl_method::dtls_client);
+    socket_base dtls_client_base;
+    dtls_client_base.open(ip_family::inet4);
+    const native_socket_type dtls_client_fd = dtls_client_base.release();
+    ::close(dtls_client_fd);
+    ssl_socket dtls_client(dtls_client_fd);
+    EXPECT_THROW(dtls_client.init_client_ssl(dtls_client_ctx, "127.0.0.1", nullptr, milliseconds(10)), ssl_exception);
+}
+#endif
+
+TEST_F(SslSocketTest, DrainSessionTicketsWithoutSslIsNoop) {
+    ssl_socket sock;
+    EXPECT_NO_THROW(sock.drain_session_tickets());
 }

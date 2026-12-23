@@ -16,6 +16,8 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
+class NEFORCE_API http_server;
+
 /**
  * @addtogroup HTTP HTTP
  * @{
@@ -250,12 +252,13 @@ public:
     milliseconds connect_timeout{5000};       ///< 连接超时
     milliseconds send_timeout{5000};          ///< 发送超时
     milliseconds receive_timeout{30000};      ///< 接收超时
+    milliseconds pool_wait_timeout{30000};    ///< 连接池排队等待超时，0 表示不限制
     milliseconds idle_timeout{60000};         ///< 空闲连接淘汰时间，0 表示不淘汰
     bool follow_redirects{false};             ///< 是否跟随重定向
     bool passthrough_host_header{false};      ///< 是否保持原始 Host 头
     size_t max_idle_connections{32};          ///< 每个后端保留的最大空闲连接数
-    size_t max_connections_per_backend{0};    ///< 每个后端最大并发连接数，0 表示不限制
-    size_t max_queue_per_backend{0};          ///< 每个后端超过并发上限时的最大排队数，0 表示不限制
+    size_t max_connections_per_backend{64};   ///< 每个后端最大并发连接数，0 表示不限制
+    size_t max_queue_per_backend{128};        ///< 每个后端超过并发上限时的最大排队数，0 表示不限制
     size_t failure_threshold{5};              ///< 熔断连续失败阈值，0 表示禁用熔断
     milliseconds recovery_timeout{5000};      ///< 熔断打开到半开的冷却时长
     size_t half_open_max_requests{1};         ///< 半开状态允许的探测请求数
@@ -324,6 +327,12 @@ public:
      * @warning 转换需要解析响应头部与正文，无法在原始字节透传模式下进行
      */
     void set_response_transform(proxy_response_transform transform);
+
+    /**
+     * @brief 把本过滤器的 CONNECT 策略应用到 HTTP 服务器
+     * @param server 目标服务器
+     */
+    void apply_connect_policy(http_server& server) const;
 
     /**
      * @brief 获取响应转换配置
@@ -405,6 +414,7 @@ private:
 
     mutable mutex async_mutex_;                         ///< 保护异步状态初始化
     shared_ptr<reverse_proxy_async_state> async_state_; ///< 异步后端连接池
+    atomic<bool> stopping_{false};                      ///< 过滤器正在关闭
 
     proxy_backend select_backend(const http_request& request);
     NEFORCE_NODISCARD shared_ptr<reverse_proxy_async_state> ensure_async_state();

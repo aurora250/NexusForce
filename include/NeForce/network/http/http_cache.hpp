@@ -144,6 +144,16 @@ public:
      */
     static string build_key(const http_method& method, string_view url);
 
+    /**
+     * @brief 构建包含 scheme 与 Host 的缓存键
+     * @param method HTTP 方法
+     * @param scheme URL scheme
+     * @param host Host 头值，为空时退化为仅 method+url
+     * @param url 请求目标
+     * @return 缓存键
+     */
+    static string build_key(const http_method& method, string_view scheme, string_view host, string_view url);
+
 private:
     struct entry {
         cached_response response;
@@ -198,6 +208,7 @@ private:
 public:
     bool enabled{true};
     bool cache_only_get{true};
+    bool cache_with_cookies{false};
 
 public:
     cache_filter() = default;

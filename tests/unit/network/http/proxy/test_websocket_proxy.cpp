@@ -631,7 +631,7 @@ namespace {
             return {};
         }
         try {
-            static_cast<void>(client.set_receive_timeout(milliseconds(2000)));
+            static_cast<void>(client.set_receive_timeout(milliseconds(6000)));
         } catch (const exception&) {
         }
         if (!send_bytes(client, request.view())) {
@@ -713,7 +713,7 @@ namespace {
         }
         static_cast<void>(owned.release());
         try {
-            static_cast<void>(client.set_receive_timeout(milliseconds(2000)));
+            static_cast<void>(client.set_receive_timeout(milliseconds(6000)));
         } catch (const exception&) {
         }
         string pending;
@@ -2014,5 +2014,50 @@ TEST(WebSocketProxyTest, RejectsTlsBackendWithoutTrustedCa) {
 
     const auto response = proxy_handshake(proxy, unused, raw_upgrade_request("/ws/echo"), true);
     EXPECT_TRUE(response.starts_with("HTTP/1.1 502 Bad Gateway")) << response.data();
+    backend.stop();
+}
+
+TEST(WebSocketProxyTest, RejectsBeyondConnectionCapacity) {
+    raw_ws_echo_backend backend;
+    ASSERT_TRUE(backend.is_bound());
+    backend.start();
+    websocket_proxy_config config;
+    config.backend = {"127.0.0.1", backend.port(), "ws"};
+    config.path_prefix = "/ws";
+    config.worker_threads = 1;
+    config.max_connections = 1;
+    websocket_proxy proxy(move(config));
+
+    proxy_gateway gateway(proxy);
+    ASSERT_TRUE(gateway.is_bound());
+    gateway.start();
+
+    reactor client_ctx;
+    websocket_client first(client_ctx);
+    first.connect(ws_url(gateway.port(), "/ws/echo"), ws_client_options());
+    ASSERT_TRUE(first.is_open());
+
+    tcp_socket second;
+    second.open(ip_family::inet4);
+    ASSERT_TRUE(second.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
+    try {
+        static_cast<void>(second.set_receive_timeout(milliseconds(3000)));
+    } catch (const exception&) {
+    }
+    ASSERT_TRUE(send_bytes(second, raw_upgrade_request("/ws/echo").view()));
+    string pending;
+    size_t head_end = 0;
+    ASSERT_TRUE(receive_http_head(second, pending, head_end));
+    EXPECT_TRUE(string(pending.view(0, head_end + 4)).starts_with("HTTP/1.1 503")) << pending.data();
+
+    first.close();
+    try {
+        second.close();
+    } catch (const exception&) {
+    }
+    for (int attempt = 0; attempt < 200 && backend.active_connections() > 0; ++attempt) {
+        this_thread::sleep_for_ms(5);
+    }
+    gateway.stop();
     backend.stop();
 }

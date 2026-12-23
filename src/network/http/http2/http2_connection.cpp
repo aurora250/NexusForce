@@ -143,6 +143,18 @@ void http2_connection::start() {
                 false);
         io_registered_ = true;
     }
+
+    // TLS streams are driven by their owning reactor thread only: OpenSSL read/write on the same
+    // stream must stay single-threaded, so TLS connections keep synchronous writes.
+    if (!closed_ && socket_ != nullptr && ctx_ != nullptr && dynamic_cast<ssl_socket*>(socket_.get()) == nullptr) {
+        lock<mutex> lk2(write_mutex_);
+        if (!writer_running_) {
+            writer_stop_ = false;
+            writer_busy_ = false;
+            writer_running_ = true;
+            writer_thread_ = thread([this] { writer_loop(); });
+        }
+    }
 }
 
 void http2_connection::set_output_sink(output_sink sink) {
@@ -343,31 +355,44 @@ void http2_connection::handle_data_frame(http2_flag flags, uint32_t stream_id, c
         connection_error(http2_error::flow_control_error, "DATA exceeded receive window");
         return;
     }
-    if (!flow_length.is_zero()) {
-        send_window_update(0, flow_length);
-        send_window_update(stream_id, flow_length);
-    }
     if (closed_) {
         return;
     }
 
     const auto pending_it = pending_.find(stream_id);
     if (pending_it == pending_.end()) {
+        withheld_credit_[stream_id] += flow_length.bytes();
         send_rst_stream(stream_id, http2_error::stream_closed);
         return;
     }
 
     auto& request = pending_it->second;
     const bool buffer_body = !data_handler_ || data_handler_buffers_;
+    // Receive credit is returned only while the buffered body stays within the per-stream and
+    // per-connection budgets; otherwise the receive window shrinks and backpressures the peer.
+    const bool can_retain = !buffer_body || (data.size() <= max_request_body_size_ - request.data.size() &&
+                                             data.size() <= max_total_buffered_body_size_ - buffered_body_bytes_);
+    const bool grant_window = flow_length.is_zero() || can_retain;
     if ((request.has_content_length && data.size() > request.content_length - request.received_body_bytes_) ||
         (end_stream && request.has_content_length &&
          request.received_body_bytes_ + data.size() != request.content_length)) {
+        withheld_credit_[stream_id] += flow_length.bytes();
         send_rst_stream(stream_id, http2_error::protocol_error);
         return;
     }
-    if (buffer_body && data.size() > max_request_body_size_.bytes() - request.data.size()) {
+    if (buffer_body && !can_retain) {
+        withheld_credit_[stream_id] += flow_length.bytes();
         send_rst_stream(stream_id, http2_error::enhance_your_calm);
         return;
+    }
+    if (grant_window) {
+        if (!flow_length.is_zero() && buffer_body) {
+            send_window_update(0, flow_length);
+            send_window_update(stream_id, flow_length);
+        }
+        // Streaming consumers return credit only after their callback consumed the chunk.
+    } else {
+        withheld_credit_[stream_id] += flow_length.bytes();
     }
     request.received_body_bytes_ += data.size();
 
@@ -382,10 +407,18 @@ void http2_connection::handle_data_frame(http2_flag flags, uint32_t stream_id, c
     const auto buffered_it = pending_.find(stream_id);
     if (buffered_it == pending_.end()) {
         // The data handler may have reset the stream; there is nothing left to buffer or dispatch.
+        if (!buffer_body && !flow_length.is_zero()) {
+            send_window_update(0, flow_length);
+        }
         return;
+    }
+    if (!buffer_body && !flow_length.is_zero()) {
+        send_window_update(0, flow_length);
+        send_window_update(stream_id, flow_length);
     }
     if (buffer_body) {
         buffered_it->second.data.insert(buffered_it->second.data.end(), data);
+        buffered_body_bytes_ += data.size();
     }
 
     if (end_stream) {
@@ -717,7 +750,8 @@ void http2_connection::handle_goaway_frame(const byte_t* payload, size_t len) {
     }
     for (const uint32_t id: dropped) {
         streams_.erase(id);
-        pending_.erase(id);
+        erase_pending(id);
+        release_withheld_credit(id, false);
         outbound_.erase(id);
         request_meta_.erase(id);
         priority_tree_.remove(id);
@@ -739,7 +773,8 @@ void http2_connection::handle_rst_stream_frame(uint32_t stream_id, const byte_t*
         return;
     }
     streams_.erase(stream_id);
-    pending_.erase(stream_id);
+    erase_pending(stream_id);
+    release_withheld_credit(stream_id, false);
     outbound_.erase(stream_id);
     request_meta_.erase(stream_id);
     priority_tree_.remove(stream_id);
@@ -982,7 +1017,7 @@ bool http2_connection::push_resource(const uint32_t stream_id, const string_view
     request.secure_transport = socket_ != nullptr && socket_->is_ssl();
     for (const auto& header: request_headers) {
         if (!header.name.starts_with(":")) {
-            request.set_header(header.name, header.value);
+            request.set_header(header.name.view(), header.value);
         }
     }
     request.push_callback = [weak_self, promised_stream_id](const string_view push_path,
@@ -1369,29 +1404,105 @@ void http2_connection::write_frame(const byte_vector& frame) {
 }
 
 void http2_connection::flush_writes() {
-    unique_lock<mutex> lk(write_mutex_);
-    if (write_buffer_.empty()) {
-        return;
+    output_sink sink;
+    byte_vector chunk;
+    {
+        unique_lock<mutex> lk(write_mutex_);
+        if (write_buffer_.empty()) {
+            return;
+        }
+        if (output_sink_) {
+            // In-memory sinks never block, so deliver synchronously outside the lock.
+            sink = output_sink_;
+            chunk.swap(write_buffer_);
+        } else if (writer_running_) {
+            writer_cv_.notify_one();
+            return;
+        } else {
+            chunk.swap(write_buffer_);
+        }
     }
-    if (output_sink_) {
-        output_sink_(write_buffer_.data(), write_buffer_.size());
-        write_buffer_.clear();
+    if (sink) {
+        sink(chunk.data(), chunk.size());
         return;
     }
     if (socket_ != nullptr) {
         try {
             lock<mutex> io_lk(io_mutex_);
-            socket_->send_all(
-                    memory_view<const char>(reinterpret_cast<const char*>(write_buffer_.data()), write_buffer_.size()));
+            socket_->send_all(memory_view<const char>(reinterpret_cast<const char*>(chunk.data()), chunk.size()));
         } catch (...) {
             // A partial write cannot be retried from the start of the frame.
-            write_buffer_.clear();
-            lk.unlock_quiet();
             close_connection(http2_error::internal_error);
             return;
         }
     }
-    write_buffer_.clear();
+}
+
+void http2_connection::writer_loop() {
+    unique_lock<mutex> lk(write_mutex_);
+    for (;;) {
+        writer_cv_.wait(lk, [this] { return writer_stop_ || !write_buffer_.empty(); });
+        if (write_buffer_.empty()) {
+            if (writer_stop_) {
+                break;
+            }
+            continue;
+        }
+        writer_busy_ = true;
+        byte_vector chunk;
+        chunk.swap(write_buffer_);
+        lk.unlock_quiet();
+        bool ok = true;
+        try {
+            lock<mutex> io_lk(io_mutex_);
+            socket_->send_all(memory_view<const char>(reinterpret_cast<const char*>(chunk.data()), chunk.size()));
+        } catch (...) {
+            ok = false;
+        }
+        lk.lock_quiet();
+        writer_busy_ = false;
+        writer_cv_.notify_all();
+        if (!ok) {
+            auto weak_self = weak_from_this();
+            lk.unlock_quiet();
+            if (ctx_ != nullptr) {
+                ctx_->dispatch([weak_self] {
+                    if (const auto self = weak_self.lock()) {
+                        lock<recursive_mutex> guard(self->stream_mutex_);
+                        self->close_connection(http2_error::internal_error);
+                    }
+                });
+            }
+            return;
+        }
+    }
+}
+
+void http2_connection::stop_writer() {
+    thread to_join;
+    {
+        unique_lock<mutex> lk(write_mutex_);
+        if (!writer_thread_.joinable()) {
+            writer_running_ = false;
+            return;
+        }
+        writer_stop_ = true;
+        writer_cv_.notify_all();
+        to_join = move(writer_thread_);
+        writer_running_ = false;
+    }
+    if (to_join.joinable()) {
+        to_join.join();
+    }
+}
+
+void http2_connection::drain_writer(const milliseconds max_wait) {
+    unique_lock<mutex> lk(write_mutex_);
+    if (!writer_running_) {
+        return;
+    }
+    writer_cv_.notify_one();
+    writer_cv_.wait_for(lk, max_wait, [this] { return write_buffer_.empty() && !writer_busy_; });
 }
 
 void http2_connection::send_rst_stream(uint32_t stream_id, http2_error error) {
@@ -1405,7 +1516,8 @@ void http2_connection::send_rst_stream(uint32_t stream_id, http2_error error) {
     write_frame(http2_framer::encode_rst_stream_frame(frame));
 
     streams_.erase(stream_id);
-    pending_.erase(stream_id);
+    erase_pending(stream_id);
+    release_withheld_credit(stream_id, true);
     outbound_.erase(stream_id);
     request_meta_.erase(stream_id);
     priority_tree_.remove(stream_id);
@@ -1462,11 +1574,39 @@ void http2_connection::start_graceful_shutdown(const milliseconds timeout) {
 }
 
 void http2_connection::release_stream(uint32_t stream_id) {
+    const bool stream_open = streams_.contains(stream_id);
+    erase_pending(stream_id);
+    release_withheld_credit(stream_id, stream_open);
     streams_.erase(stream_id);
-    pending_.erase(stream_id);
     outbound_.erase(stream_id);
     request_meta_.erase(stream_id);
     priority_tree_.remove(stream_id);
+}
+
+void http2_connection::erase_pending(const uint32_t stream_id) {
+    const auto it = pending_.find(stream_id);
+    if (it == pending_.end()) {
+        return;
+    }
+    const size_t buffered = it->second.data.size();
+    buffered_body_bytes_ = buffered >= buffered_body_bytes_ ? 0 : buffered_body_bytes_ - buffered;
+    pending_.erase(it);
+}
+
+void http2_connection::release_withheld_credit(const uint32_t stream_id, const bool stream_open) {
+    const auto it = withheld_credit_.find(stream_id);
+    if (it == withheld_credit_.end()) {
+        return;
+    }
+    const size_t amount = it->second;
+    withheld_credit_.erase(it);
+    if (amount == 0) {
+        return;
+    }
+    send_window_update(0, byte_size{amount});
+    if (stream_open) {
+        send_window_update(stream_id, byte_size{amount});
+    }
 }
 
 void http2_connection::send_oversized_headers(uint32_t stream_id) {
@@ -1510,7 +1650,8 @@ void http2_connection::dispatch_request(uint32_t stream_id) {
         }
     }
 
-    pending_.erase(stream_id);
+    erase_pending(stream_id);
+    release_withheld_credit(stream_id, true);
     const auto stream = streams_.find(stream_id);
     if (stream != streams_.end() && stream->second->is_closed()) {
         release_stream(stream_id);
@@ -1566,7 +1707,7 @@ void http2_connection::route_stream(uint32_t stream_id, const vector<hpack_heade
         } else if (h.name == ":scheme") {
             request.set_header("X-Forwarded-Proto", h.value);
         } else if (!h.name.starts_with(":")) {
-            request.set_header(h.name, h.value);
+            request.set_header(h.name.view(), h.value);
         }
     }
 
@@ -1758,6 +1899,8 @@ void http2_connection::stop() {
     }
     closed_ = true;
     cancel_drain_timer();
+    drain_writer(milliseconds{500});
+    stop_writer();
     unregister_io();
 }
 
@@ -1777,10 +1920,12 @@ void http2_connection::close_connection(http2_error error) {
     cancel_drain_timer();
 
     flush_writes();
+    drain_writer(milliseconds{1000});
     if (socket_ && socket_->is_open()) {
         static_cast<void>(socket_->shutdown_send());
     }
 
+    stop_writer();
     unregister_io();
 
     if (close_handler_) {
@@ -1812,13 +1957,17 @@ void http2_connection::set_max_concurrent_streams(const uint32_t value) {
 
 void http2_connection::set_max_request_body_size(byte_size value) noexcept { max_request_body_size_ = value; }
 
+void http2_connection::set_max_total_buffered_body_size(const byte_size value) noexcept {
+    max_total_buffered_body_size_ = value;
+}
+
 void http2_connection::set_max_header_block_size(byte_size value) noexcept { max_header_block_size_ = value; }
 
 void http2_connection::set_max_priority_nodes(byte_size value) noexcept { max_priority_nodes_ = value; }
 
 void http2_connection::set_stream_backpressure_limit(const byte_size bytes) {
     lock<recursive_mutex> lk(stream_mutex_);
-    stream_backpressure_limit_ = bytes.bytes() == 0 ? 64_KB : bytes;
+    stream_backpressure_limit_ = bytes == 0 ? 64_KB : bytes;
 }
 
 void http2_connection::set_router(http_router* router) { router_ = router; }

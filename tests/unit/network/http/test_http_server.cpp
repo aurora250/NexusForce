@@ -259,6 +259,7 @@ namespace {
         optional<http_session> load(const string&) override { return none; }
         void save(const http_session&) override { NEFORCE_THROW_EXCEPTION(value_exception("session save failed")); }
         void remove(const string&) override {}
+        string regenerate(const string&, http_session&) override { return {}; }
         bool exists(const string&) const override { return false; }
         void cleanup() override {}
         size_t count() const override { return 0; }
@@ -502,8 +503,8 @@ TEST(HttpServerHttp3Test, ClientAuthenticationIsolatesTcpAndRotatesTrust) {
     EXPECT_EQ(calls.load(), 2);
 
     ASSERT_TRUE(server.disable_http3());
-    EXPECT_FALSE(server.start());
-    EXPECT_FALSE(server.server()->is_running());
+    EXPECT_TRUE(server.start());
+    EXPECT_TRUE(server.server()->is_running());
     config.client_trust_store = trust;
     config.allow_tcp_with_client_auth = true;
     ASSERT_TRUE(server.enable_http3(config));
@@ -2511,7 +2512,11 @@ TEST_F(HttpServerCoreTest, StopFromWorkerThreadIsDeferred) {
     EXPECT_TRUE(stop_called);
     EXPECT_TRUE(response.starts_with("HTTP/1.1 200"));
     EXPECT_TRUE(response.ends_with("\r\n\r\nstill"));
-    EXPECT_TRUE(server.is_running());
+    // stop() from a reactor pool thread is deferred to a teardown thread once the handler finishes.
+    for (int i = 0; i < 300 && server.is_running(); ++i) {
+        this_thread::sleep_for_ms(10);
+    }
+    EXPECT_FALSE(server.is_running());
     server.stop();
 }
 
@@ -3488,4 +3493,115 @@ TEST(HttpServerHttp3ValidationCoverageTest, MaxPendingBytesBoundaryIsAcceptedByV
     config.private_key_pem = "key";
     config.max_pending_bytes = byte_size{numeric_traits<size_t>::max()};
     EXPECT_FALSE(server.enable_http3(config));
+}
+
+TEST_F(HttpServerCoreTest, StoreAwareRegenerateRotatesKeyAndUpdatesSession) {
+    reactor ioc;
+    http_server server(ports(0u), ioc, 1);
+    auto store = make_unique<memory_session_store>();
+    memory_session_store* raw_store = store.get();
+    server.set_session_store(move(store));
+
+    http_session stored;
+    stored.id = "old-store-id";
+    stored.set("user", "alice");
+    stored.max_age = seconds{600};
+    stored.is_new = false;
+    raw_store->save(stored);
+    ASSERT_TRUE(raw_store->exists("old-store-id"));
+
+    auto loaded = raw_store->load("old-store-id");
+    ASSERT_TRUE(loaded.has_value());
+    http_request request;
+    request.session.set_session(make_shared<http_session>(move(*loaded)));
+    ASSERT_EQ(request.session.materialized()->session_id(), "old-store-id");
+
+    const string new_id = server.regenerate_session(request);
+    ASSERT_FALSE(new_id.empty());
+    EXPECT_NE(new_id, "old-store-id");
+    ASSERT_NE(request.session.materialized(), nullptr);
+    EXPECT_EQ(request.session.materialized()->session_id(), new_id);
+    EXPECT_TRUE(request.session.materialized()->is_new_session());
+    EXPECT_EQ(request.session.materialized()->get("user"), "alice");
+    EXPECT_FALSE(raw_store->exists("old-store-id"));
+    EXPECT_TRUE(raw_store->exists(new_id));
+
+    http_request empty_request;
+    EXPECT_TRUE(server.regenerate_session(empty_request).empty());
+}
+
+TEST_F(HttpServerCoreTest, MetricsNormalizeUnknownMethodLabels) {
+    auto& metrics = http_metrics::instance();
+    metrics.reset();
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.router().get("/", [](http_request&, http_response& response) { response.body = "ok"; });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    static_cast<void>(raw_http_exchange(port, "BREW / HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"));
+    const string rendered = metrics.prometheus();
+    EXPECT_TRUE(rendered.contains("method=\"OTHER\""));
+    EXPECT_FALSE(rendered.contains("BREW"));
+    metrics.reset();
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, TotalRequestReadTimeoutBoundsSlowHeaderTrickle) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.body_read_timeout = milliseconds{5000};
+    server.request_read_timeout = milliseconds{150};
+    server.router().get("/", [](http_request&, http_response& response) { response.body = "ok"; });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    const string response = raw_http_exchange(port, "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Partial: no-terminator");
+    EXPECT_TRUE(response.starts_with("HTTP/1.1 408"));
+    server.stop();
+}
+
+TEST_F(HttpServerCoreTest, MaxConnectionsAdmissionRejectsExcessConnections) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 2);
+    server.max_connections = 1;
+    server.body_read_timeout = milliseconds{2000};
+    server.router().get("/hello", [](http_request&, http_response& response) { response.body = "hello"; });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    const auto endpoint = ip_address::parse("127.0.0.1", port);
+    ASSERT_TRUE(endpoint.has_value());
+    tcp_socket first;
+    first.open(ip_family::inet4);
+    ASSERT_TRUE(first.connect(endpoint.value(), milliseconds{3000}));
+    first.set_receive_timeout(milliseconds{2000});
+    const string partial = "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\n";
+    first.send_all(memory_view<const char>(partial.data(), partial.size()));
+    this_thread::sleep_for_ms(100);
+
+    tcp_socket second;
+    second.open(ip_family::inet4);
+    ASSERT_TRUE(second.connect(endpoint.value(), milliseconds{3000}));
+    second.set_receive_timeout(milliseconds{2000});
+    const string request = "GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n";
+    second.send_all(memory_view<const char>(request.data(), request.size()));
+    bool rejected = false;
+    try {
+        char buffer[256] = {};
+        rejected = second.receive(memory_view<char>(buffer, sizeof(buffer))) <= 0;
+    } catch (...) {
+        rejected = true;
+    }
+    EXPECT_TRUE(rejected);
+    first.close();
+    second.close();
+    server.stop();
 }

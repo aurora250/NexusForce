@@ -7,6 +7,7 @@
  */
 
 #include "NeForce/core/functional/function.hpp"
+#include "NeForce/core/sync/mutex.hpp"
 #include "NeForce/network/http/session_store.hpp"
 #include "NeForce/network/util/ports.hpp"
 #ifdef NEFORCE_SUPPORT_HIREDIS
@@ -278,6 +279,7 @@ public:
     optional<http_session> load(const string& id) override;
     void save(const http_session& session) override;
     void remove(const string& id) override;
+    string regenerate(const string& old_id, http_session& session) override;
     NEFORCE_NODISCARD bool exists(const string& id) const override;
     void cleanup() override;
     NEFORCE_NODISCARD size_t count() const override;
@@ -308,6 +310,7 @@ private:
     vector<redis_endpoint> seeds_;
 
     mutable mutex mutex_;
+    mutable recursive_mutex command_mutex_;
     mutable size_t round_robin_{0};
     mutable flat_unordered_map<uint16_t, shared_ptr<redis_transport>> slot_cache_;
     mutable flat_unordered_map<string, shared_ptr<redis_transport>> endpoint_cache_;

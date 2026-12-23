@@ -1,10 +1,76 @@
 #include <NeForce/core/async/future/promise.hpp>
+#include <NeForce/core/container/deque.hpp>
+#include <NeForce/core/sync/condition_variable.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/core/numeric/random.hpp>
 #include <NeForce/network/http/proxy/load_balancer.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
+
+struct load_balancer::health_pool : enable_shared_from_this<health_pool> {
+    static constexpr size_t max_workers = 4;
+    static constexpr size_t max_pending = 64;
+
+    mutex mutex_;
+    condition_variable cv_;
+    deque<function<void()>> jobs_;
+    vector<thread> workers_;
+    size_t pending_{0};
+    bool stopping_{false};
+
+    ~health_pool() {
+        {
+            lock<mutex> lk(mutex_);
+            stopping_ = true;
+            jobs_.clear();
+            pending_ = 0;
+        }
+        cv_.notify_all();
+        for (auto& worker: workers_) {
+            if (worker.joinable()) {
+                worker.join();
+            }
+        }
+    }
+
+    NEFORCE_NODISCARD bool submit(function<void()> job) {
+        {
+            lock<mutex> lk(mutex_);
+            if (stopping_ || pending_ >= max_pending) {
+                return false;
+            }
+            if (workers_.size() < max_workers) {
+                workers_.emplace_back([this] { worker_loop(); });
+            }
+            jobs_.push_back(move(job));
+            ++pending_;
+        }
+        cv_.notify_one();
+        return true;
+    }
+
+    void worker_loop() {
+        for (;;) {
+            function<void()> job;
+            {
+                unique_lock<mutex> lk(mutex_);
+                cv_.wait(lk, [this] { return stopping_ || !jobs_.empty(); });
+                if (stopping_) {
+                    return;
+                }
+                job = move(jobs_.front());
+                jobs_.pop_front();
+                --pending_;
+            }
+            try {
+                job();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+            }
+        }
+    }
+};
 
 void load_balancer::mark_failure(const shared_ptr<backend>& backend) {
     if (!backend) {
@@ -16,7 +82,10 @@ void load_balancer::mark_failure(const shared_ptr<backend>& backend) {
     }
 }
 
-load_balancer::load_balancer() = default;
+load_balancer::load_balancer() :
+health_pool_(make_shared<health_pool>()) {}
+
+load_balancer::~load_balancer() = default;
 
 void load_balancer::add_backend(load_balancer::backend backend) {
     lock<mutex> lk(mutex_);
@@ -27,7 +96,6 @@ void load_balancer::remove_backend(const string& host, ports port) {
     lock<mutex> lk(mutex_);
     for (auto it = backends_.begin(); it != backends_.end(); ++it) {
         if ((*it)->host == host && (*it)->port == port) {
-            retired_.push_back(move(*it));
             backends_.erase(it);
             return;
         }
@@ -82,42 +150,52 @@ void load_balancer::release_backend(const shared_ptr<backend>& backend) noexcept
     }
 }
 
-bool load_balancer::run_health_check(const health_check_handler& checker, const load_balancer::backend& backend,
+bool load_balancer::run_health_check(const health_check_handler& checker,
+                                     const shared_ptr<load_balancer::backend>& backend,
                                      const milliseconds timeout) const {
     if (!checker) {
         return true;
     }
+    if (!backend) {
+        return false;
+    }
     if (timeout.count() <= 0) {
         try {
-            return checker(backend);
+            return checker(*backend);
         } catch (...) {
             return false;
         }
     }
+    if (!health_pool_) {
+        return false;
+    }
 
     auto promise = make_shared<_NEFORCE promise<bool>>();
     auto future = promise->get_future();
-    const health_check_handler& callback = checker;
-    const load_balancer::backend* target = &backend;
-    try {
-        thread([promise, callback, target]() {
-            try {
-                promise->set_value(callback(*target));
-            } catch (...) {
-                try {
-                    promise->set_value(false);
-                    // NOLINTNEXTLINE(bugprone-empty-catch)
-                } catch (...) {
-                    // ignore
-                }
-            }
-        }).detach();
-    } catch (...) {
+    // NOLINTNEXTLINE(performance-unnecessary-copy-initialization)
+    health_check_handler callback = checker;
+    shared_ptr<load_balancer::backend> target = backend;
+    auto job = [promise, callback, target]() {
+        bool ok = false;
         try {
-            return checker(backend);
+            ok = callback(*target);
         } catch (...) {
+            ok = false;
+        }
+        try {
+            promise->set_value(ok);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+            // ignore
+        }
+    };
+    try {
+        if (!health_pool_->submit(move(job))) {
             return false;
         }
+        // NOLINTNEXTLINE(bugprone-empty-catch)
+    } catch (...) {
+        return false;
     }
 
     if (future.wait_for(milliseconds(timeout.count())) != future_status::ready) {
@@ -157,7 +235,7 @@ void load_balancer::run_health_checks() {
 
         // User callbacks run without holding mutex_
         // so they may re-enter the load balancer (select_backend, mark_failure, ...).
-        const bool ok = checker ? run_health_check(checker, *backend, timeout) : true;
+        const bool ok = checker ? run_health_check(checker, backend, timeout) : true;
         if (ok) {
             backend->healthy = true;
             backend->consecutive_failures = 0;

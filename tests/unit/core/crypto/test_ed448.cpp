@@ -169,3 +169,29 @@ TEST(Ed448Test, RejectsMalformedPublicKeysAndSignatures) {
     EXPECT_EQ(to_hex(byte_vector(signature.data(), 114)), to_hex(byte_vector(second.data(), 114)));
     EXPECT_FALSE(public_key.empty());
 }
+
+TEST(Ed448Test, CoversPointDecodeAndEncodeBranches) {
+    const ed448_private_key seed = ed448::generate_private();
+    const ed448_public_key public_key = ed448::public_from_private(seed);
+    const ed448_signature signature = ed448::sign(seed, const_byte_view());
+
+    ed448_public_key non_square{};
+    non_square[0] = 2;
+    EXPECT_FALSE(ed448::verify(non_square, const_byte_view(), {signature.data(), 114}));
+
+    bool saw_odd = false;
+    bool saw_even = false;
+    for (byte_t index = 1; index <= 16 && !(saw_odd && saw_even); ++index) {
+        ed448_private_key candidate{};
+        candidate[0] = index;
+        const ed448_public_key encoded = ed448::public_from_private(candidate);
+        if ((encoded[56] & 0x80) != 0) {
+            saw_odd = true;
+        } else {
+            saw_even = true;
+        }
+    }
+    EXPECT_TRUE(saw_odd);
+    EXPECT_TRUE(saw_even);
+    EXPECT_TRUE(ed448::verify(public_key, const_byte_view(), {signature.data(), 114}));
+}

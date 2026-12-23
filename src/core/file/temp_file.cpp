@@ -77,7 +77,8 @@ delete_policy_(policy) {
     constexpr int max_attempts = 8;
     for (int attempt = 0; attempt < max_attempts; ++attempt) {
         const path candidate = generate_unique_path(prefix, suffix);
-        _NEFORCE file f(candidate, false, file_access::read_write, file_shared::share_read, mode);
+        _NEFORCE file f(candidate, false, file_access::read_write, file_shared::share_read | file_shared::share_delete,
+                        mode);
         if (f.is_opened()) {
             file_ = move(f);
             break;
@@ -94,7 +95,8 @@ delete_policy_(policy) {
 }
 
 temp_file::temp_file(const path& existing_path, const delete_policy policy) :
-file_(existing_path, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist),
+file_(existing_path, false, file_access::read_write, file_shared::share_read_write | file_shared::share_delete,
+      file_creation::open_exist),
 delete_policy_(policy) {
     if (!file_.is_opened()) {
         NEFORCE_THROW_EXCEPTION(system_exception("Failed to open existing file as temporary file"));

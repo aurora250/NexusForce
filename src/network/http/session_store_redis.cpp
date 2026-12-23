@@ -408,13 +408,14 @@ optional<redis_redirect> redis_parse_redirect(const string_view error_message) {
 }
 
 string redis_session_store::serialize_session(const http_session& session) {
-    const auto snapshot = session.data_snapshot();
+    const http_session copy = session.clone();
+    const auto snapshot = copy.data_snapshot();
     string output(serialization_magic, sizeof(serialization_magic));
-    append_bytes(output, session.create_time.to_RFC3339().view());
-    append_bytes(output, session.last_access.to_RFC3339().view());
-    append_u64(output, static_cast<uint64_t>(session.max_age.count()));
-    output.push_back(session.invalidated ? '1' : '0');
-    output.push_back(session.is_new ? '1' : '0');
+    append_bytes(output, copy.create_time.to_RFC3339().view());
+    append_bytes(output, copy.last_access.to_RFC3339().view());
+    append_u64(output, static_cast<uint64_t>(copy.max_age.count()));
+    output.push_back(copy.invalidated ? '1' : '0');
+    output.push_back(copy.is_new ? '1' : '0');
     append_u32(output, static_cast<uint32_t>(snapshot.size()));
     for (const auto& pair: snapshot) {
         append_bytes(output, pair.first.view());
@@ -498,6 +499,7 @@ shared_ptr<redis_transport> redis_session_store::make_transport(const redis_endp
 }
 
 shared_ptr<redis_transport> redis_session_store::transport_for(const redis_endpoint& endpoint) const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     // Cluster redirects and Sentinel master addresses do not carry credentials;
     // inherit the seed password so authenticated deployments keep working.
     redis_endpoint target = endpoint;
@@ -547,6 +549,7 @@ shared_ptr<redis_transport> redis_session_store::transport_for(const redis_endpo
 }
 
 redis_reply redis_session_store::execute_on(const redis_endpoint& endpoint, const vector<string>& args) const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     const auto transport = transport_for(endpoint);
     if (!transport) {
         return transport_failure("Unable to connect Redis endpoint " + endpoint_key(endpoint));
@@ -563,6 +566,7 @@ redis_reply redis_session_store::execute_on(const redis_endpoint& endpoint, cons
 }
 
 shared_ptr<redis_transport> redis_session_store::sentinel_connection() const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     {
         lock<mutex> lk(mutex_);
         if (sentinel_transport_ && sentinel_transport_->connected()) {
@@ -592,6 +596,7 @@ shared_ptr<redis_transport> redis_session_store::sentinel_connection() const {
 }
 
 shared_ptr<redis_transport> redis_session_store::master_connection() const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     {
         lock<mutex> lk(mutex_);
         if (master_transport_ && master_transport_->connected()) {
@@ -635,6 +640,7 @@ shared_ptr<redis_transport> redis_session_store::master_connection() const {
 }
 
 bool redis_session_store::refresh_cluster_topology() const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     if (seeds_.empty()) {
         return false;
     }
@@ -759,6 +765,7 @@ shared_ptr<redis_transport> redis_session_store::route_for(const string_view key
 }
 
 redis_reply redis_session_store::execute_any(const vector<string>& args) const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     if (legacy_transport_) {
         return legacy_transport_->execute(args);
     }
@@ -778,6 +785,7 @@ redis_reply redis_session_store::execute_any(const vector<string>& args) const {
 }
 
 redis_reply redis_session_store::execute_key(const string_view key, const vector<string>& args) const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     if (legacy_transport_) {
         redis_reply reply = legacy_transport_->execute(args);
         if (reply.is_transport_failure()) {
@@ -929,6 +937,55 @@ void redis_session_store::remove(const string& id) {
     }
 }
 
+string redis_session_store::regenerate(const string& old_id, http_session& session) {
+    if (old_id.empty()) {
+        return {};
+    }
+    lock<recursive_mutex> command_lock(command_mutex_);
+    const string old_key = options_.key_prefix + old_id;
+    // Do not rotate a session that does not exist (or whose id does not match the caller's view).
+    const redis_reply exists_reply = execute_key(old_key.view(), {"EXISTS", old_key});
+    if (exists_reply.type != redis_reply_type::integer_value || exists_reply.number <= 0) {
+        return {};
+    }
+    string new_id = http_session::generate_id();
+    string new_key = options_.key_prefix + new_id;
+    for (int attempt = 0; attempt < 8; ++attempt) {
+        const redis_reply collision = execute_key(new_key.view(), {"EXISTS", new_key});
+        if (collision.type == redis_reply_type::integer_value && collision.number == 0) {
+            break;
+        }
+        new_id = http_session::generate_id();
+        new_key = options_.key_prefix + new_id;
+    }
+
+    http_session rotated = session.clone();
+    rotated.id = new_id;
+    rotated.is_new = true;
+    rotated.invalidated = false;
+    rotated.last_access = datetime::now();
+    const int64_t ttl = rotated.max_age.count() > 0 ? rotated.max_age.count() : 1800;
+    const redis_reply saved =
+            execute_key(new_key.view(), {"SETEX", new_key, to_string(ttl), serialize_session(rotated)});
+    if (saved.type == redis_reply_type::error || saved.type == redis_reply_type::transport_error ||
+        saved.type == redis_reply_type::nil) {
+        return {};
+    }
+    const redis_reply removed = execute_key(old_key.view(), {"DEL", old_key});
+    if (removed.type == redis_reply_type::error || removed.type == redis_reply_type::transport_error ||
+        removed.type == redis_reply_type::nil) {
+        // Roll back the new key so that the old id stays the only valid record.
+        static_cast<void>(execute_key(new_key.view(), {"DEL", new_key}));
+        return {};
+    }
+    session.id = new_id;
+    session.is_new = true;
+    session.last_access = rotated.last_access;
+    emit_event(session_event_type::removed, old_id, "rotated");
+    emit_event(session_event_type::created, new_id, "rotated");
+    return new_id;
+}
+
 bool redis_session_store::exists(const string& id) const {
     const string key = options_.key_prefix + id;
     const redis_reply reply = execute_key(key.view(), {"EXISTS", key});
@@ -976,6 +1033,7 @@ vector<shared_ptr<redis_transport>> redis_session_store::scan_targets() const {
 
 vector<string> redis_session_store::scan_keys(const shared_ptr<redis_transport>& transport,
                                               const string_view match) const {
+    lock<recursive_mutex> command_lock(command_mutex_);
     vector<string> keys;
     if (!transport) {
         return keys;

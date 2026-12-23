@@ -410,3 +410,94 @@ TEST(DtlsReassemblerTest, RejectsShortConflictingAndOversizedFragments) {
     EXPECT_EQ(reassembler.next_sequence(), 0u);
     EXPECT_FALSE(reassembler.next().has_value());
 }
+
+TEST(DtlsRecordTest, ReplayWindowClearsAfterLargeJump) {
+    dtls_replay_window window;
+    window.reset();
+    EXPECT_TRUE(window.accepts(10));
+    EXPECT_TRUE(window.accepts(300));
+    EXPECT_FALSE(window.is_fresh(10));
+    EXPECT_FALSE(window.accepts(10));
+    EXPECT_TRUE(window.accepts(299));
+    EXPECT_FALSE(window.accepts(299));
+    EXPECT_FALSE(window.is_fresh(44));
+    window.reset();
+    EXPECT_TRUE(window.accepts(1));
+    EXPECT_TRUE(window.accepts(1 + 256));
+    EXPECT_FALSE(window.is_fresh(1));
+}
+
+TEST(DtlsRecordTest, RecordLayerRejectsMalformedSecureRecords) {
+    const dtls_traffic_keys keys = make_keys(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256);
+    dtls_record_layer secure;
+    secure.init(1, keys);
+    EXPECT_EQ(secure.record_overhead(), 24u);
+    EXPECT_EQ(secure.epoch(), 1u);
+    EXPECT_TRUE(secure.secure());
+    dtls_record_layer plain;
+    plain.init_plaintext(0);
+    EXPECT_EQ(plain.record_overhead(), 0u);
+    EXPECT_EQ(plain.epoch(), 0u);
+    EXPECT_FALSE(plain.secure());
+
+    dtls_record_header header;
+    header.type = tls_content_type::application_data;
+    header.version = dtls12_version;
+    header.epoch = 1;
+    header.sequence = 0;
+    header.length = 10;
+    tls_content_type type{};
+    const byte_vector tiny(10, 0x5A);
+    EXPECT_FALSE(secure.open(header, tiny.view(), type).has_value());
+
+    byte_vector oversized(16385 + 24, 0);
+    header.length = static_cast<uint16_t>(oversized.size());
+    EXPECT_FALSE(secure.open(header, oversized.view(), type).has_value());
+
+    dtls_traffic_keys tls13_keys = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    dtls_record_layer non_dtls;
+    non_dtls.init(1, tls13_keys);
+    header.length = 10;
+    EXPECT_FALSE(non_dtls.open(header, tiny.view(), type).has_value());
+    dtls_traffic_keys short_iv = keys;
+    short_iv.iv.assign(3, 0x22);
+    dtls_record_layer bad_iv;
+    bad_iv.init(1, short_iv);
+    EXPECT_FALSE(bad_iv.open(header, tiny.view(), type).has_value());
+    dtls_traffic_keys short_key = keys;
+    short_key.key.assign(8, 0x11);
+    dtls_record_layer bad_key;
+    bad_key.init(1, short_key);
+    EXPECT_FALSE(bad_key.open(header, tiny.view(), type).has_value());
+}
+
+TEST(DtlsReassemblerTest, RejectsOversizedDeclaredMessageLength) {
+    dtls_handshake_reassembler reassembler;
+    reassembler.reset();
+    byte_vector message = dtls_serialize_handshake(11, 0, text_bytes("x").view());
+    ASSERT_EQ(message.size(), 13u);
+    message[1] = 0x01;
+    message[2] = 0x00;
+    message[3] = 0x00;
+    EXPECT_EQ(reassembler.feed(message.view()), dtls_handshake_reassembler::feed_result::invalid);
+    EXPECT_FALSE(reassembler.next().has_value());
+    EXPECT_EQ(reassembler.next_sequence(), 0u);
+}
+
+TEST(DtlsReassemblerTest, AcceptsOverlappingFragments) {
+    dtls_handshake_reassembler reassembler;
+    reassembler.reset();
+    const byte_vector body = text_bytes("overlap");
+    const byte_vector head = dtls_serialize_fragment(11, 0, body.view(), 0, 4);
+    const byte_vector middle = dtls_serialize_fragment(11, 0, body.view(), 2, 4);
+    const byte_vector tail = dtls_serialize_fragment(11, 0, body.view(), 5, 2);
+    EXPECT_EQ(reassembler.feed(head.view()), dtls_handshake_reassembler::feed_result::accepted);
+    EXPECT_FALSE(reassembler.next().has_value());
+    EXPECT_EQ(reassembler.feed(middle.view()), dtls_handshake_reassembler::feed_result::accepted);
+    EXPECT_EQ(reassembler.feed(tail.view()), dtls_handshake_reassembler::feed_result::accepted);
+    const optional<dtls_handshake_message> message = reassembler.next();
+    ASSERT_TRUE(message.has_value());
+    EXPECT_EQ(message->type, 11);
+    EXPECT_EQ(message->body, body);
+    EXPECT_FALSE(reassembler.next().has_value());
+}

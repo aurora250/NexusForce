@@ -85,6 +85,8 @@ enum class qpack_error : uint8_t {
     huffman_invalid = 14,               ///< Huffman 码字非法或超过 30 位
     huffman_eos = 15,                   ///< 出现 Huffman EOS 符号
     huffman_padding = 16,               ///< Huffman 填充非法
+    field_list_too_large = 17,          ///< 解码后字段列表超过本端上限
+    encoder_stream_overflow = 18,       ///< 未完成的编码器流指令超过本端缓冲上限
 };
 
 
@@ -376,6 +378,8 @@ private:
     byte_size table_bytes_;
     vector<dynamic_entry> dynamic_table_;
     vector<blocked_stream> blocked_streams_;
+    byte_size max_field_list_size_;
+    byte_size max_encoder_buffer_size_;
     byte_vector encoder_buffer_;
     byte_vector decoder_output_;
     qpack_error error_ = qpack_error::none;
@@ -392,9 +396,12 @@ public:
      * @brief 构造解码器
      * @param max_table_capacity 本端允许的最大动态表容量
      * @param max_blocked_streams 本端允许的阻塞流数量
+     * @param max_field_list_size
+     * @param max_encoder_buffer_size
      */
     explicit qpack_decoder(byte_size max_table_capacity = qpack_default_max_table_capacity,
-                           uint64_t max_blocked_streams = qpack_default_blocked_streams);
+                           uint64_t max_blocked_streams = qpack_default_blocked_streams,
+                           byte_size max_field_list_size = 256_KB, byte_size max_encoder_buffer_size = 64_KB);
 
     /**
      * @brief 处理编码器流数据

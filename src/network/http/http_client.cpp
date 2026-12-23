@@ -437,9 +437,9 @@ namespace {
             }
             // RFC 9110 §10.2.2 / RFC 6750 §5.3: never replay credentials to a different origin.
             for (auto it = follow_up.headers.begin(); it != follow_up.headers.end();) {
-                if (http_iequals(it->first.view(), http_key::Authorization().view()) ||
-                    http_iequals(it->first.view(), http_key::Proxy_Authorization().view()) ||
-                    http_iequals(it->first.view(), http_key::Cookie().view())) {
+                if (http_iequals(it->first.view(), http_key::Authorization()) ||
+                    http_iequals(it->first.view(), http_key::Proxy_Authorization()) ||
+                    http_iequals(it->first.view(), http_key::Cookie())) {
                     it = follow_up.headers.erase(it);
                 } else {
                     ++it;
@@ -630,7 +630,7 @@ string http_client::build_request_str(const http_client_request& req, const url&
 
     if (use_http_proxy) {
         const string proxy_auth = proxy_authorization();
-        if (!proxy_auth.empty() && !has_request_or_persistent_header(http_key::Proxy_Authorization().view())) {
+        if (!proxy_auth.empty() && !has_request_or_persistent_header(http_key::Proxy_Authorization())) {
             req_str += "Proxy-Authorization: " + proxy_auth + http_split;
         }
     }
@@ -644,10 +644,9 @@ string http_client::build_request_str(const http_client_request& req, const url&
     // Persistent headers (never duplicate a user-supplied field).
     for (const auto& kv: persistent_headers_) {
         const string& key = kv.first;
-        if (http_iequals(key.view(), http_key::Host().view()) || http_iequals(key.view(), http_key::Cookie().view()) ||
-            http_iequals(key.view(), http_key::Connection().view()) ||
-            http_iequals(key.view(), http_key::Content_Length().view()) ||
-            http_iequals(key.view(), http_key::Transfer_Encoding().view()) || has_request_header(key.view())) {
+        if (http_iequals(key.view(), http_key::Host()) || http_iequals(key.view(), http_key::Cookie()) ||
+            http_iequals(key.view(), http_key::Connection()) || http_iequals(key.view(), http_key::Content_Length()) ||
+            http_iequals(key.view(), http_key::Transfer_Encoding()) || has_request_header(key.view())) {
             continue;
         }
         if (!http_is_token(key.view()) || !http_is_valid_field_value(kv.second.view())) {
@@ -666,13 +665,12 @@ string http_client::build_request_str(const http_client_request& req, const url&
         if (!http_is_valid_field_value(value.view())) {
             NEFORCE_THROW_EXCEPTION(http_exception("Invalid request header value"));
         }
-        if (http_iequals(key.view(), http_key::Host().view()) || http_iequals(key.view(), http_key::Cookie().view()) ||
-            http_iequals(key.view(), http_key::Connection().view()) ||
-            http_iequals(key.view(), http_key::Content_Length().view()) ||
-            http_iequals(key.view(), http_key::Transfer_Encoding().view())) {
+        if (http_iequals(key.view(), http_key::Host()) || http_iequals(key.view(), http_key::Cookie()) ||
+            http_iequals(key.view(), http_key::Connection()) || http_iequals(key.view(), http_key::Content_Length()) ||
+            http_iequals(key.view(), http_key::Transfer_Encoding())) {
             continue;
         }
-        if (http_iequals(key.view(), http_key::Content_Type().view())) {
+        if (http_iequals(key.view(), http_key::Content_Type())) {
             has_content_type = true;
         }
         req_str += key + ": " + value + http_split;
@@ -1065,9 +1063,9 @@ bool http_client::allow_cross_origin_redirect() const noexcept {
         return false;
     }
     for (const auto& header: persistent_headers_) {
-        if (http_iequals(header.first.view(), http_key::Authorization().view()) ||
-            http_iequals(header.first.view(), http_key::Proxy_Authorization().view()) ||
-            http_iequals(header.first.view(), http_key::Cookie().view())) {
+        if (http_iequals(header.first.view(), http_key::Authorization()) ||
+            http_iequals(header.first.view(), http_key::Proxy_Authorization()) ||
+            http_iequals(header.first.view(), http_key::Cookie())) {
             return false;
         }
     }
@@ -1091,7 +1089,7 @@ http_client_response http_client::do_request(http_client_request request, const 
             client_.disconnect();
         }
 
-        this_thread::sleep_for_ms(static_cast<uint32_t>(retry_backoff(attempt, response).count()));
+        this_thread::sleep_for(retry_backoff(attempt, response));
     }
 }
 
@@ -1100,6 +1098,7 @@ struct http_client::http3_connection {
     http3_client client_;
     string host_;
     ports port_;
+    time_point last_used_;
 
     http3_connection(shared_ptr<quic_udp_transport> transport, const http_client_request& request) :
     transport_(move(transport)),
@@ -1124,11 +1123,21 @@ void http_client::close_http3_connection() noexcept {
 http_client::~http_client() { close_http3_connection(); }
 
 shared_ptr<http_client::http3_connection> http_client::connect_http3(const http_client_request& request) {
-    lock<mutex> lock(h3_mutex_);
-    if (h3_connection_ != nullptr && h3_connection_->host_ == request.host && h3_connection_->port_ == request.port &&
-        h3_connection_->client_.accepting_requests()) {
-        return h3_connection_;
+    const auto is_idle_expired = [this](const shared_ptr<http3_connection>& connection, const time_point now) noexcept {
+        return config_.keep_alive_idle_timeout > milliseconds(0) && connection->last_used_ != time_point{} &&
+               now - connection->last_used_ > config_.keep_alive_idle_timeout;
+    };
+    {
+        lock<mutex> guard(h3_mutex_);
+        const auto now = steady_clock::now();
+        if (h3_connection_ != nullptr && h3_connection_->host_ == request.host &&
+            h3_connection_->port_ == request.port && h3_connection_->client_.accepting_requests() &&
+            !is_idle_expired(h3_connection_, now)) {
+            h3_connection_->last_used_ = now;
+            return h3_connection_;
+        }
     }
+    // Perform the blocking QUIC handshake outside h3_mutex_ so it does not stall other HTTP/3 callers.
     auto transport = quic_udp_client::connect(request.host, request.port, config_.verify_ssl, config_.connect_timeout,
                                               config_.http3_certificate_pem, config_.http3_private_key_pem,
                                               config_.http3_trust_store);
@@ -1136,8 +1145,27 @@ shared_ptr<http_client::http3_connection> http_client::connect_http3(const http_
         return {};
     }
     auto connection = make_shared<http3_connection>(move(transport), request);
-    shared_ptr<http3_connection> retired = move(h3_connection_);
-    h3_connection_ = connection;
+    connection->last_used_ = steady_clock::now();
+    shared_ptr<http3_connection> retired;
+    {
+        lock<mutex> guard(h3_mutex_);
+        const auto now = steady_clock::now();
+        if (h3_connection_ != nullptr && h3_connection_->host_ == request.host &&
+            h3_connection_->port_ == request.port && h3_connection_->client_.accepting_requests() &&
+            !is_idle_expired(h3_connection_, now)) {
+            // Another caller installed a usable connection while this handshake was in flight.
+            retired = connection;
+            connection = h3_connection_;
+            h3_connection_->last_used_ = now;
+        } else {
+            retired = move(h3_connection_);
+            h3_connection_ = connection;
+        }
+    }
+    if (retired != nullptr && retired != connection) {
+        // Close the replaced connection outside the cache lock because closing joins transport threads.
+        retired->transport_->close_connection(http3_error::no_error);
+    }
     return connection;
 }
 
@@ -1165,6 +1193,12 @@ optional<http_client_response> http_client::try_http3_request(const http_client_
         };
         auto h3_response = connection->client_.request_stream(h3_request, config_.receive_timeout,
                                                               config_.receive_timeout, config_.max_response_size, sink);
+        {
+            lock<mutex> guard(h3_mutex_);
+            if (h3_connection_ == connection) {
+                h3_connection_->last_used_ = steady_clock::now();
+            }
+        }
 
         http_client_response response;
         response.http_version_major = 3;
@@ -1368,6 +1402,8 @@ http_client_response http_client::do_request_once(http_client_request request, c
         }
     }
 
+    const bool had_reusable_connection = client_.is_connected() && client_.connected_host() == request.host &&
+                                         client_.connected_port() == request.port;
     const auto connect_start = steady_clock::now();
     if (!prepare_connection(request)) {
         response.status = http_status::internal_server_error;
@@ -1381,24 +1417,42 @@ http_client_response http_client::do_request_once(http_client_request request, c
     http_metrics::instance().observe(http_metric_client_connect, {},
                                      static_cast<double>(response.connect_time.count()));
 
-    const string request_str = build_request_str(request, req_url);
-    steady_clock::time_point send_start;
-    if (!send_request(request_str.view(), send_start)) {
-        response.status = http_status::internal_server_error;
-        response.status_message = "Send failed";
-        response.effective_url = req_url.to_string();
-        failure = attempt_failure::uncertain;
-        finish(true);
-        return response;
-    }
-    response.send_time = time_cast<milliseconds>(steady_clock::now() - send_start);
+    optional<http_client_response> resp_opt;
+    const auto exchange = [&]() -> bool {
+        const string request_str = build_request_str(request, req_url);
+        steady_clock::time_point send_start;
+        if (!send_request(request_str.view(), send_start)) {
+            client_.disconnect();
+            response.status_message = "Send failed";
+            return false;
+        }
+        response.send_time = time_cast<milliseconds>(steady_clock::now() - send_start);
 
-    steady_clock::time_point receive_start;
-    auto resp_opt = read_response(receive_start, request.host, request.path, !request.method.is_head());
-    if (!resp_opt) {
-        client_.disconnect();
+        steady_clock::time_point receive_start;
+        resp_opt = read_response(receive_start, request.host, request.path, !request.method.is_head());
+        if (!resp_opt) {
+            client_.disconnect();
+            response.status_message = "Receive/Parse failed";
+            return false;
+        }
+        response.receive_time = time_cast<milliseconds>(steady_clock::now() - receive_start);
+        return true;
+    };
+
+    bool exchanged = exchange();
+    if (!exchanged && had_reusable_connection && config_.proxy_host.empty() && can_replay_request(request) &&
+        !request.stream_body) {
+        // A kept-alive connection may have been closed by the peer while idle. Rebuild it once and resend
+        // idempotent requests on a fresh connection instead of failing the caller's first request.
+        if (prepare_connection(request)) {
+            exchanged = exchange();
+        }
+    }
+    if (!exchanged) {
         response.status = http_status::internal_server_error;
-        response.status_message = "Receive/Parse failed";
+        if (response.status_message.empty()) {
+            response.status_message = "Send failed";
+        }
         response.effective_url = req_url.to_string();
         failure = attempt_failure::uncertain;
         finish(true);
@@ -1406,7 +1460,6 @@ http_client_response http_client::do_request_once(http_client_request request, c
     }
 
     response = move(*resp_opt);
-    response.receive_time = time_cast<milliseconds>(steady_clock::now() - receive_start);
     response.total_time = time_cast<milliseconds>(steady_clock::now() - start_time);
     response.effective_url = req_url.to_string();
     response.redirect_count = redirect_count;
@@ -1426,6 +1479,7 @@ http_client_response http_client::do_request_once(http_client_request request, c
 http_client_response http_client::stream_http2(const http_client_request& request, const http_stream_observer& observer,
                                                http_stream_handle* handle, const int redirect_count,
                                                attempt_failure& failure) {
+    // http_client allows a single in-flight request; the stream keeps this client busy until completion.
     const auto start = steady_clock::now();
     url origin;
     origin.scheme = request.scheme;
@@ -2157,6 +2211,10 @@ http_client_response http_client::request_stream(const http_client_request& req,
     if (stream_callback_scope::find(*this) != nullptr) {
         NEFORCE_THROW_EXCEPTION(value_exception("Cannot reenter the HTTP client from a streaming callback"));
     }
+    unique_lock<mutex> request_guard(request_mutex_, lock_quiet);
+    if (!request_guard.owns_lock()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("http_client is already executing a request"));
+    }
     if (!observer.on_data) {
         NEFORCE_THROW_EXCEPTION(value_exception("http_stream_observer::on_data is required"));
     }
@@ -2207,7 +2265,7 @@ void http_client::update_cookies(const vector<http_cookie>& resp_cookies, const 
         if (stored.host_only) {
             stored.domain = request_url.host;
         }
-        string key = stored.name.cookie_name() + "@" + domain + path;
+        string key = stored.name.cookie_name() + "@"_s + domain + path;
 
         if (stored.is_expired()) {
             cookie_jar_.erase(key);
@@ -2258,7 +2316,7 @@ string http_client::build_cookie_header(const url& request_url) const {
         if (!cookie_header.empty()) {
             cookie_header += "; ";
         }
-        cookie_header += c.name.cookie_name() + "=" + c.value;
+        cookie_header += c.name.cookie_name() + "="_s + c.value;
     }
     return cookie_header;
 }
@@ -2266,7 +2324,7 @@ string http_client::build_cookie_header(const url& request_url) const {
 void http_client::set_cookie(const http_cookie& c, const string& domain, const string& path) {
     lock<mutex> guard(cookie_mutex_);
     lock<mutex> lk(mutex_);
-    const string key = c.name.cookie_name() + "@" + domain + path;
+    const string key = c.name.cookie_name() + "@"_s + domain + path;
     cookie_jar_[key] = c;
 }
 
@@ -2693,6 +2751,10 @@ http_client::raw_response http_client::read_raw_response(const bool head) {
 }
 
 http_client::raw_response http_client::request_raw(const http_client_request& req) {
+    unique_lock<mutex> request_guard(request_mutex_, lock_quiet);
+    if (!request_guard.owns_lock()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("http_client is already executing a request"));
+    }
     if (!prepare_connection(req)) {
         return raw_response{};
     }
@@ -2714,6 +2776,10 @@ http_client::raw_response http_client::request_raw(const http_client_request& re
 
 http_client::raw_response http_client::request_raw(const string& scheme, const string& host, const ports port,
                                                    const string_view raw_request, const bool head) {
+    unique_lock<mutex> request_guard(request_mutex_, lock_quiet);
+    if (!request_guard.owns_lock()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("http_client is already executing a request"));
+    }
     raw_response result;
     if (!prepare_connection(scheme, host, port)) {
         return result;
@@ -2734,6 +2800,10 @@ http_client::raw_response http_client::request_raw(const string& scheme, const s
 }
 
 http_client_response http_client::request_fast(const http_client_request& req) {
+    unique_lock<mutex> request_guard(request_mutex_, lock_quiet);
+    if (!request_guard.owns_lock()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("http_client is already executing a request"));
+    }
     http_client_response response;
     if (!prepare_connection(req)) {
         response.status = http_status::internal_server_error;
@@ -2772,6 +2842,10 @@ http_client_response http_client::request(http_client_request req) {
     if (stream_callback_scope::find(*this) != nullptr) {
         NEFORCE_THROW_EXCEPTION(value_exception("Cannot reenter the HTTP client from a streaming callback"));
     }
+    unique_lock<mutex> request_guard(request_mutex_, lock_quiet);
+    if (!request_guard.owns_lock()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("http_client is already executing a request"));
+    }
     return do_request(move(req), 0);
 }
 
@@ -2792,6 +2866,10 @@ future<http_client_response> http_client::request_async(http_client_request req)
 void http_client::close() {
     if (stream_callback_scope::find(*this) != nullptr) {
         NEFORCE_THROW_EXCEPTION(value_exception("Cannot close the HTTP client from a streaming callback"));
+    }
+    unique_lock<mutex> request_guard(request_mutex_, lock_quiet);
+    if (!request_guard.owns_lock()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("http_client is busy and cannot be closed"));
     }
     h2_client_.reset();
     close_http3_connection();

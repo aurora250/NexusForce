@@ -264,7 +264,7 @@ void compress_filter::post_filter(http_request& request, http_response& response
 
         if (response.chunked_encoding) {
             for (auto it = response.headers.begin(); it != response.headers.end();) {
-                if (http_iequals(it->first.view(), http_key::Content_Length().view())) {
+                if (http_iequals(it->first.view(), http_key::Content_Length())) {
                     it = response.headers.erase(it);
                 } else {
                     ++it;

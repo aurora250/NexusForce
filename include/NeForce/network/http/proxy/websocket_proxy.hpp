@@ -7,6 +7,7 @@
  */
 
 #include "NeForce/network/http/http_server.hpp"
+#include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/network/tcp/tcp_socket.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -54,6 +55,8 @@ struct websocket_proxy_config {
     string origin_override;              ///< 非空时强制使用该 Origin
     bool append_forwarded_headers{true}; ///< 是否追加 X-Forwarded-For/Proto/Host
     byte_size relay_buffer_size{16_KB};  ///< 双向透传缓冲区大小
+    size_t max_connections{64};          ///< 最大并发中继连接数
+    size_t worker_threads{16};           ///< 中继工作线程上限
 };
 
 
@@ -85,6 +88,16 @@ public:
     explicit websocket_proxy(websocket_proxy_config config);
 
     /**
+     * @brief 停止中继并关闭所有连接
+     */
+    ~websocket_proxy();
+
+    websocket_proxy(websocket_proxy&&) noexcept;
+    websocket_proxy& operator=(websocket_proxy&&) noexcept;
+    websocket_proxy(const websocket_proxy&) = delete;
+    websocket_proxy& operator=(const websocket_proxy&) = delete;
+
+    /**
      * @brief 获取当前配置
      * @return 配置的常量引用
      */
@@ -112,7 +125,8 @@ public:
     void install(http_server& server) const;
 
 private:
-    websocket_proxy_config config_;
+    struct impl;
+    shared_ptr<impl> impl_;
 };
 
 /** @} */ // HTTPFilter

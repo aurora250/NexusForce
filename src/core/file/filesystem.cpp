@@ -16,6 +16,28 @@ namespace {
         return name[0] == L'.' && (name[1] == L'\0' || (name[1] == L'.' && name[2] == L'\0'));
     }
 
+    // Remove the directory entry immediately even when other handles keep the file open,
+    // matching unlink() semantics on POSIX.
+    // Falls back to DeleteFileW when unsupported.
+    bool delete_file_w(const wstring& path) {
+#    if defined(NTDDI_WIN10_RS1) && (NTDDI_VERSION >= NTDDI_WIN10_RS1)
+        const ::HANDLE handle =
+                ::CreateFileW(path.data(), DELETE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+                              OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        if (handle != INVALID_HANDLE_VALUE) {
+            ::FILE_DISPOSITION_INFO_EX disposition{};
+            disposition.Flags = FILE_DISPOSITION_FLAG_DELETE | FILE_DISPOSITION_FLAG_POSIX_SEMANTICS;
+            const ::BOOL queued =
+                    ::SetFileInformationByHandle(handle, FileDispositionInfoEx, &disposition, sizeof(disposition));
+            ::CloseHandle(handle);
+            if (queued != FALSE) {
+                return true;
+            }
+        }
+#    endif
+        return ::DeleteFileW(path.data()) != FALSE;
+    }
+
     bool remove_all_in_directory_w(const wstring& dir, const bool recursive) {
         bool success = true;
         wstring pattern = dir;
@@ -47,9 +69,9 @@ namespace {
                 if ((fd.dwFileAttributes & FILE_ATTRIBUTE_READONLY) != 0U) {
                     ::SetFileAttributesW(full.data(), fd.dwFileAttributes & ~FILE_ATTRIBUTE_READONLY);
                 }
-                if (::DeleteFileW(full.data()) == FALSE) {
+                if (!delete_file_w(full)) {
                     ::SetFileAttributesW(full.data(), FILE_ATTRIBUTE_NORMAL);
-                    if (::DeleteFileW(full.data()) == FALSE) {
+                    if (!delete_file_w(full)) {
                         success = false;
                     }
                 }
@@ -206,7 +228,7 @@ bool filesystem::remove(const path& p) {
     }
 #ifdef NEFORCE_PLATFORM_WINDOWS
     const wstring wp = character::to_wstring(p.view());
-    return ::DeleteFileW(wp.data()) != 0;
+    return delete_file_w(wp);
 #else
     return ::unlink(p.data()) == 0;
 #endif
@@ -521,8 +543,14 @@ bool filesystem::move(const path& from, const path& to, const bool overwrite) {
         return false;
     }
 
-    if (!overwrite && to.exists()) {
-        return false;
+    const bool from_directory = from.is_directory();
+    if (to.exists()) {
+        // Directory and file never replace each other:
+        // MoveFileEx would silently delete the destination in that case,
+        // while POSIX rename fails with ENOTDIR/EISDIR.
+        if (from_directory != to.is_directory() || !overwrite) {
+            return false;
+        }
     }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -539,7 +567,7 @@ bool filesystem::move(const path& from, const path& to, const bool overwrite) {
     }
 
     if (::GetLastError() == ERROR_NOT_SAME_DEVICE) {
-        if (from.is_directory()) {
+        if (from_directory) {
             return copy_directory(from, to, overwrite) && remove_all_in_directory(from, true) && remove_directory(from);
         }
         return copy(from, to, overwrite) && remove(from);
@@ -566,7 +594,7 @@ bool filesystem::move(const path& from, const path& to, const bool overwrite) {
     }
 
     if (errno == EXDEV) {
-        if (from.is_directory()) {
+        if (from_directory) {
             return copy_directory(from, to, overwrite) && remove_all_in_directory(from, true) && remove_directory(from);
         }
         return copy(from, to, overwrite) && remove(from);

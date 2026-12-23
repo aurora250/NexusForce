@@ -148,6 +148,7 @@ public:
     bool per_route{false};               ///< 是否对每个路由单独限流
     bool enabled{true};                  ///< 是否启用
     bool emit_rate_limit_headers{false}; ///< 是否下发 X-RateLimit-* 响应头
+    size_t trusted_proxy_hops{1};        ///< trust_forwarded_headers 为真时，右侧可信代理跳数，1 表示取 XFF 最右项
 
     /**
      * @brief 每用户维度 key 钩子
@@ -170,6 +171,14 @@ public:
 
     NEFORCE_NODISCARD string name() const override { return "token_bucket_filter"; }
 };
+
+/**
+ * @brief 计算限流使用的客户端地址
+ * @param request HTTP 请求
+ * @param trusted_proxy_hops 可信代理跳数，仅在 request.trust_forwarded_headers 为真时读取 XFF 并从右向左跳过
+ * @return 客户端地址，无法确定时返回空字符串
+ */
+NEFORCE_NODISCARD NEFORCE_API string rate_limit_client_ip(const http_request& request, size_t trusted_proxy_hops);
 
 /** @} */ // HTTPFilter
 

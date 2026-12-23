@@ -12,6 +12,19 @@ using neforce::test::resolve_test_certificate;
 namespace {
     constexpr auto test_max_message_size = 16_MB;
 
+    void reset_close_socket(tcp_socket& socket) {
+        ::linger option{1, 0};
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        static_cast<void>(::setsockopt(static_cast<SOCKET>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                       reinterpret_cast<const char*>(&option), sizeof(option)));
+#else
+        static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                       reinterpret_cast<const char*>(&option), sizeof(option)));
+#endif
+        socket.close();
+    }
+
+
     websocket_client::options fast_options() {
         websocket_client::options opts;
         opts.connect_timeout = milliseconds(2000);
@@ -2097,7 +2110,8 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenPeerStopsReading) {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
-            this_thread::sleep_for_ms(200);
+            this_thread::sleep_for_ms(50);
+            reset_close_socket(sock);
         } catch (const exception& e) {
             server_error = e.what();
         }
@@ -2109,6 +2123,7 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenPeerStopsReading) {
     opts.send_timeout = milliseconds{10};
     string error;
     ASSERT_TRUE(connect_ok(client, server.url("/"), opts, error)) << error.data();
+    this_thread::sleep_for_ms(100);
     const string payload(8 * 1024 * 1024, 'a');
     EXPECT_FALSE(client.send_text(payload.view()));
     EXPECT_FALSE(client.is_open());
@@ -2124,7 +2139,8 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenPeerStopsReading) {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
-            this_thread::sleep_for_ms(200);
+            this_thread::sleep_for_ms(50);
+            reset_close_socket(sock);
         } catch (const exception& e) {
             server_error = e.what();
         }
@@ -2136,6 +2152,7 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenPeerStopsReading) {
     opts.send_timeout = milliseconds{10};
     string error;
     ASSERT_TRUE(connect_ok(client, server.url("/"), opts, error)) << error.data();
+    this_thread::sleep_for_ms(100);
     const string payload(8 * 1024 * 1024, 'b');
     EXPECT_FALSE(client.send_binary(payload.view()));
     EXPECT_FALSE(client.is_open());
@@ -2151,7 +2168,8 @@ TEST_F(WebsocketClientIoTest, SendContinuationFailsWhenPeerStopsReading) {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
-            this_thread::sleep_for_ms(250);
+            this_thread::sleep_for_ms(50);
+            reset_close_socket(sock);
         } catch (const exception& e) {
             server_error = e.what();
         }
@@ -2164,6 +2182,7 @@ TEST_F(WebsocketClientIoTest, SendContinuationFailsWhenPeerStopsReading) {
     string error;
     ASSERT_TRUE(connect_ok(client, server.url("/"), opts, error)) << error.data();
     EXPECT_TRUE(client.send_text("head", false));
+    this_thread::sleep_for_ms(100);
     const string payload(8 * 1024 * 1024, 'c');
     EXPECT_FALSE(client.send_continuation(payload.view(), true));
     EXPECT_FALSE(client.is_open());

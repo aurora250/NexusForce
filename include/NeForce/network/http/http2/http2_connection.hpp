@@ -12,6 +12,8 @@
 #include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/memory/weak_ptr.hpp"
+#include "NeForce/core/sync/condition_variable.hpp"
+#include "NeForce/core/thread/thread.hpp"
 #include "NeForce/network/http/http2/http2_protocol.hpp"
 #include "NeForce/network/http/http_router.hpp"
 #include "NeForce/network/tcp/tcp_socket.hpp"
@@ -150,15 +152,23 @@ private:
     uint32_t next_push_stream_id_ = 2;
     uint32_t last_promised_stream_id_ = 0;
     http2_priority_tree priority_tree_;
-    byte_size max_request_body_size_{16_MB};
-    byte_size max_header_block_size_{1_MB};
+    byte_size max_request_body_size_{8_MB};
+    byte_size max_total_buffered_body_size_{16_MB};
+    byte_size max_header_block_size_{64_KB};
     byte_size max_priority_nodes_{1_KB};
+    size_t buffered_body_bytes_{0};
+    flat_unordered_map<uint32_t, size_t> withheld_credit_;
     uint32_t reset_stream_count_{0};
     flat_unordered_map<uint32_t, stream_request_meta> request_meta_;
 
     byte_vector read_buffer_;
     byte_vector write_buffer_;
     mutex write_mutex_;
+    condition_variable writer_cv_;
+    thread writer_thread_;
+    bool writer_running_{false};
+    bool writer_stop_{false};
+    bool writer_busy_{false};
     mutable mutex io_mutex_;
     mutable recursive_mutex stream_mutex_;
 
@@ -217,6 +227,11 @@ private:
     void flush_pending_output();
     void finish_stream_output(uint32_t stream_id, bool via_headers);
     void flush_writes();
+    void writer_loop();
+    void stop_writer();
+    void drain_writer(milliseconds max_wait);
+    void erase_pending(uint32_t stream_id);
+    void release_withheld_credit(uint32_t stream_id, bool stream_open);
     void unregister_io();
     void close_connection(http2_error error = http2_error::no_error);
 
@@ -380,6 +395,12 @@ public:
     void set_max_concurrent_streams(uint32_t value);
 
     void set_max_request_body_size(byte_size value) noexcept;
+
+    /**
+     * @brief 设置连接级累计缓冲请求正文上限
+     * @param value 所有未完成请求正文字节之和的上限
+     */
+    void set_max_total_buffered_body_size(byte_size value) noexcept;
 
     void set_max_header_block_size(byte_size value) noexcept;
 

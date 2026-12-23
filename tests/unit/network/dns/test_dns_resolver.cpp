@@ -407,6 +407,7 @@ namespace {
 
         void serve_tcp(tcp_socket client) {
             try {
+                client.set_nonblocking(false);
                 client.set_receive_timeout(milliseconds(200));
                 client.set_send_timeout(milliseconds(200));
                 while (!stop.load()) {

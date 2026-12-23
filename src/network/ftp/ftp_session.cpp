@@ -86,26 +86,6 @@ namespace {
         return true;
     }
 
-    bool path_under_root(const string_view root, const string_view candidate) {
-        string root_text{root};
-        while (root_text.size() > 1 && root_text.back() == '/') {
-            root_text.pop_back();
-        }
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        if (candidate.compare_ignore_case(root_text.view()) == 0) {
-            return true;
-        }
-        const string prefix = root_text + "/";
-        return candidate.size() > prefix.size() &&
-               candidate.view(0, prefix.size()).compare_ignore_case(prefix.view()) == 0;
-#else
-        if (root_text == "/") {
-            return candidate.starts_with("/");
-        }
-        return candidate == root_text || candidate.starts_with((root_text + "/").view());
-#endif
-    }
-
     string quote_path(const string_view value) {
         string result;
         result.reserve(value.size() + 2);
@@ -1050,9 +1030,7 @@ path ftp_session::resolve_path(const string_view argument) const {
     const path relative = virtual_target.size() > 1 ? path{virtual_target.substr(1)} : path{};
     const path target = (relative.str().empty() ? root : root / relative).lexically_normal();
 
-    const string root_text = root.to_string();
-    const string target_text = target.to_string();
-    if (!path_under_root(root_text.view(), target_text.view())) {
+    if (!target.is_within(root)) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Path escapes the FTP root"));
     }
     return target;
@@ -1069,8 +1047,7 @@ path ftp_session::resolve_existing(const string_view argument, const bool direct
     if (!directory && target.is_directory()) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Path is a directory"));
     }
-    const path canonical = target.canonical();
-    if (!path_under_root(server_root().canonical().to_string().view(), canonical.to_string().view())) {
+    if (!target.is_within(server_root())) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Path escapes the FTP root"));
     }
     return target;
@@ -1081,9 +1058,7 @@ path ftp_session::verify_parent_under_root(const path& target) const {
     if (!parent.exists() || !parent.is_directory()) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Parent directory does not exist"));
     }
-    const path canonical = parent.canonical();
-    const string root_text = server_root().canonical().to_string();
-    if (!path_under_root(root_text.view(), canonical.to_string().view())) {
+    if (!parent.is_within(server_root())) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Parent directory escapes the FTP root"));
     }
     return parent;
@@ -1094,8 +1069,7 @@ path ftp_session::resolve_any_existing(const string_view argument) const {
     if (!target.exists()) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Path does not exist"));
     }
-    const path canonical = target.canonical();
-    if (!path_under_root(server_root().canonical().to_string().view(), canonical.to_string().view())) {
+    if (!target.is_within(server_root())) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Path escapes the FTP root"));
     }
     return target;

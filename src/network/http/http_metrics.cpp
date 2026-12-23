@@ -79,6 +79,19 @@ http_metrics::series& http_metrics::series_for(const string& name, const http_me
     const string key = name + "{" + label_text + "}";
     auto it = series_.find(key);
     if (it == series_.end()) {
+        // Hard cap on distinct time series; overflow is folded into an untagged per-process series.
+        constexpr size_t max_series = 2048;
+        if (series_.size() >= max_series) {
+            if (overflow_series_.data.bounds.empty()) {
+                overflow_series_.data.bounds = {1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000};
+                overflow_series_.data.buckets.assign(overflow_series_.data.bounds.size() + 1, 0);
+            }
+            overflow_series_.name = name;
+            overflow_series_.labels = label_text;
+            overflow_series_.is_gauge = gauge;
+            overflow_series_.is_histogram = histogram;
+            return overflow_series_;
+        }
         series value;
         value.name = name;
         value.labels = label_text;

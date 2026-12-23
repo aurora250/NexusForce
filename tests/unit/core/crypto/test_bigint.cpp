@@ -489,3 +489,94 @@ TEST(BigintTest, ExponentRepresentationWidthInvariance) {
         EXPECT_EQ(base.mod_exp(exponent, modulus).compare(base.mod_exp_public(exponent, modulus)), 0);
     }
 }
+
+TEST(BigintTest, Uint64WidthsAndSelfAssignment) {
+    const bigint low(0x12345678ULL);
+    EXPECT_EQ(low.bit_length(), 29u);
+    EXPECT_EQ(to_hex(low.to_bytes()), "12345678");
+    const bigint high(0x123456789ABCDEF0ULL);
+    EXPECT_EQ(high.bit_length(), 61u);
+    EXPECT_EQ(to_hex(high.to_bytes()), "123456789abcdef0");
+    const bigint maximum(0xFFFFFFFFFFFFFFFFULL);
+    EXPECT_EQ(maximum.bit_length(), 64u);
+    EXPECT_EQ(to_hex(maximum.to_bytes()), "ffffffffffffffff");
+    const bigint one_high(0x100000000ULL);
+    EXPECT_EQ(one_high.bit_length(), 33u);
+    EXPECT_EQ(to_hex(one_high.to_bytes()), "0100000000");
+
+    bigint self_copy(0x1122334455667788ULL);
+    const bigint& copy_reference = self_copy;
+    self_copy = copy_reference;
+    EXPECT_EQ(to_hex(self_copy.to_bytes()), "1122334455667788");
+    bigint other(7);
+    self_copy = other;
+    EXPECT_EQ(self_copy.compare(bigint(7)), 0);
+    bigint self_move(0xABCDEF0123456789ULL);
+    bigint& move_reference = self_move;
+    self_move = move(move_reference);
+    EXPECT_EQ(to_hex(self_move.to_bytes()), "abcdef0123456789");
+    self_move = move(other);
+    EXPECT_EQ(self_move.compare(bigint(7)), 0);
+}
+
+TEST(BigintTest, PublicExponentAndEvenInverseEdgeWidths) {
+    const bigint base(5);
+    const bigint modulus(23);
+    EXPECT_EQ(base.mod_exp_public(bigint(0), modulus).compare(bigint(1)), 0);
+    EXPECT_EQ(base.mod_exp_public(bigint(1), modulus).compare(bigint(5)), 0);
+    EXPECT_TRUE(base.mod_exp_public(bigint(0), bigint(1)).is_zero());
+    for (const size_t shift: {size_t(32), size_t(64), size_t(96), size_t(128)}) {
+        const bigint power_of_two = bigint(1).shl(shift);
+        for (const uint64_t value: {uint64_t(3), uint64_t(5), uint64_t(7)}) {
+            const optional<bigint> inverse = bigint(value).mod_inverse(power_of_two);
+            ASSERT_TRUE(inverse.has_value());
+            EXPECT_EQ(bigint(value).mod_mul(*inverse, power_of_two).compare(bigint(1)), 0);
+        }
+        const bigint mixed = bigint(3).shl(shift);
+        const optional<bigint> mixed_inverse = bigint(5).mod_inverse(mixed);
+        ASSERT_TRUE(mixed_inverse.has_value());
+        EXPECT_EQ(bigint(5).mod_mul(*mixed_inverse, mixed).compare(bigint(1)), 0);
+    }
+    EXPECT_FALSE(bigint(2).mod_inverse(bigint(1).shl(64)).has_value());
+}
+
+TEST(BigintTest, EmptyMovedFromOperands) {
+    bigint carrier(0x12345678ULL);
+    const bigint moved_out = move(carrier);
+    EXPECT_EQ(moved_out.bit_length(), 29u);
+    EXPECT_TRUE(carrier.is_zero());
+    bigint second_holder(0x1);
+    const bigint second_out = move(second_holder);
+    EXPECT_EQ(second_out.compare(bigint(1)), 0);
+    EXPECT_TRUE(second_holder.is_zero());
+    EXPECT_EQ(carrier.add(second_holder).compare(bigint(0)), 0);
+    EXPECT_EQ(carrier.sub(second_holder).compare(bigint(0)), 0);
+    EXPECT_EQ(carrier.mul(second_holder).compare(bigint(0)), 0);
+    EXPECT_TRUE(bigint(5).mul(second_holder).is_zero());
+    EXPECT_EQ(carrier.compare(second_holder), 0);
+    EXPECT_EQ(carrier.mod_add(second_holder, bigint(7)).compare(bigint(0)), 0);
+    EXPECT_EQ(carrier.mod_sub(second_holder, bigint(7)).compare(bigint(0)), 0);
+    EXPECT_EQ(carrier.mod_mul(second_holder, bigint(7)).compare(bigint(0)), 0);
+    EXPECT_TRUE(carrier.mod_exp(bigint(3), bigint(7)).is_zero());
+    bigint empty_target(0x55);
+    const bigint empty_sink = move(empty_target);
+    EXPECT_EQ(empty_sink.compare(bigint(0x55)), 0);
+    empty_target.conditional_assign(carrier, true);
+    EXPECT_TRUE(empty_target.is_zero());
+    empty_target.conditional_assign(carrier, false);
+    EXPECT_TRUE(empty_target.is_zero());
+}
+
+TEST(BigintTest, MontgomeryCacheRotationAcrossWidths) {
+    for (const size_t width: {size_t(1), size_t(2), size_t(3), size_t(4), size_t(5), size_t(6), size_t(7), size_t(8),
+                              size_t(9), size_t(10), size_t(11)}) {
+        byte_vector bytes(width * 4, 0);
+        bytes[0] = 0x01;
+        bytes.back() = static_cast<byte_t>(0x1F | 0x01);
+        const bigint modulus = bigint::from_bytes(bytes.view());
+        const bigint lhs(3);
+        const bigint rhs(5);
+        EXPECT_EQ(lhs.mod_mul(rhs, modulus).compare(bigint(15).mod(modulus)), 0);
+        EXPECT_EQ(lhs.mod_exp_public(bigint(5), modulus).compare(bigint(243).mod(modulus)), 0);
+    }
+}

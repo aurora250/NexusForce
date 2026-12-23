@@ -4,6 +4,7 @@
 #include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/numeric/random.hpp>
+#include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/util/url.hpp>
 NEFORCE_BEGIN_NAMESPACE__
@@ -177,6 +178,42 @@ namespace {
         return 0;
     }
 
+    bool request_is_https(const http_request& request) {
+        if (request.secure_transport) {
+            return true;
+        }
+        if (!request.trust_forwarded_headers) {
+            return false;
+        }
+        return http_iequals(request.header("X-Forwarded-Proto"), "https");
+    }
+
+    // Only same-origin absolute paths are safe post-login redirect targets.
+    string sanitize_local_uri(const string& uri) {
+        if (uri.empty() || uri.front() != '/' || uri.starts_with("//") || uri.find('\\') != string::npos) {
+            return "/";
+        }
+        return uri;
+    }
+
+    string token_kid(const string_view token) {
+        const size_t dot = token.find('.');
+        if (dot == string_view::npos) {
+            return {};
+        }
+        try {
+            const byte_vector header_bytes = base64url_decode(token.head(dot));
+            json_parser parser(string_view(reinterpret_cast<const char*>(header_bytes.data()), header_bytes.size()));
+            const auto document = parser.try_parse();
+            if (!document || !document->root().is_object()) {
+                return {};
+            }
+            return json_string_value(document->root().as_object().get_member("kid"));
+        } catch (...) {
+            return {};
+        }
+    }
+
     void set_error(http_response& response, const http_status status, const string& message) {
         response.status = status;
         response.status_message = message;
@@ -223,8 +260,10 @@ namespace {
 
             flat_unordered_map<string, string> headers;
             if (!config.client_id.empty() || !config.client_secret.empty()) {
+                // RFC 6749 §2.3.1: form-urlencode the client credentials before base64 encoding.
                 headers["Authorization"] =
-                        "Basic " + base64::encode(bytes_of(config.client_id + ":" + config.client_secret));
+                        "Basic " + base64::encode(bytes_of(url::encode_form(config.client_id.view()) + ":" +
+                                                           url::encode_form(config.client_secret.view())));
             }
             headers["Accept"] = "application/json";
 
@@ -274,14 +313,21 @@ void oidc_filter::set_token_exchanger(oidc_token_exchanger exchanger) {
 }
 
 void oidc_filter::set_jwks(http_jwks keys) {
-    lock<mutex> lk(mutex_);
+    lock<mutex> lk(jwks_mutex_);
     jwks_ = move(keys);
     jwks_loaded_ = true;
+    jwks_fetched_at_ = steady_clock::now_milliseconds();
+    jwks_attempt_at_ = jwks_fetched_at_;
 }
 
 void oidc_filter::set_id_token_secret(string secret) {
     lock<mutex> lk(mutex_);
     id_token_secret_ = move(secret);
+}
+
+void oidc_filter::set_session_rotator(function<bool(http_request&)> rotator) {
+    lock<mutex> lk(mutex_);
+    session_rotator_ = move(rotator);
 }
 
 string oidc_filter::pkce_code_challenge(const string_view verifier) {
@@ -327,7 +373,7 @@ void oidc_filter::set_state_cookie(http_request& request, http_response& respons
     cookie.path = "/";
     cookie.http_only = true;
     cookie.same_site = http_key::Lax();
-    cookie.secure = request.secure_transport;
+    cookie.secure = request_is_https(request);
     cookie.max_age = config_.state_ttl;
     response.cookies.push_back(move(cookie));
 }
@@ -339,13 +385,13 @@ void oidc_filter::clear_state_cookie(http_request& request, http_response& respo
     cookie.path = "/";
     cookie.http_only = true;
     cookie.same_site = http_key::Lax();
-    cookie.secure = request.secure_transport;
+    cookie.secure = request_is_https(request);
     cookie.max_age = seconds{0};
     response.cookies.push_back(move(cookie));
 }
 
 optional<string> oidc_filter::read_state_cookie(const http_request& request) const {
-    const auto value = request.cookie(config_.cookie_name);
+    const auto value = request.cookie(config_.cookie_name.view());
     if (value.empty()) {
         return none;
     }
@@ -370,6 +416,7 @@ bool oidc_filter::begin_login(http_request& request, http_response& response) {
     if (!request.query.empty()) {
         data.original_uri += "?" + request.query;
     }
+    data.original_uri = sanitize_local_uri(data.original_uri);
     set_state_cookie(request, response, build_state_payload(data));
     response.status = http_status::found;
     response.status_message = "Found";
@@ -388,33 +435,79 @@ optional<oidc_token_result> oidc_filter::exchange(const oidc_token_request& requ
     }
 }
 
-bool oidc_filter::ensure_jwks() const {
-    if (jwks_loaded_) {
-        return !jwks_.keys.empty();
+bool oidc_filter::refresh_jwks() const {
+    {
+        lock<mutex> lk(jwks_mutex_);
+        jwks_attempt_at_ = steady_clock::now_milliseconds();
     }
     const auto fetched = fetch_jwks(config_.jwks_uri);
-    if (!fetched) {
-        return false;
+    lock<mutex> lk(jwks_mutex_);
+    if (!fetched || fetched->keys.empty()) {
+        // Keep serving existing keys; advance the refresh timer for loaded key sets so an
+        // unreachable OP is not retried on every single request.
+        if (jwks_loaded_) {
+            jwks_fetched_at_ = steady_clock::now_milliseconds();
+        }
+        return !jwks_.keys.empty();
     }
     jwks_ = *fetched;
     jwks_loaded_ = true;
-    return !jwks_.keys.empty();
+    jwks_fetched_at_ = steady_clock::now_milliseconds();
+    return true;
+}
+
+bool oidc_filter::ensure_jwks_for(const string_view id_token) const {
+    const string kid = token_kid(id_token);
+    bool need_refresh = false;
+    bool has_keys = false;
+    {
+        lock<mutex> lk(jwks_mutex_);
+        const auto now = steady_clock::now_milliseconds();
+        has_keys = !jwks_.keys.empty();
+        const seconds interval = config_.jwks_refresh_interval;
+        const milliseconds interval_ms = interval.count() > 0 ? time_cast<milliseconds>(interval) : 0U;
+        if (!jwks_loaded_) {
+            need_refresh = jwks_attempt_at_.count() == 0 || now.count() >= jwks_attempt_at_.count() + 1000U;
+        } else if (interval_ms.count() > 0 && now >= jwks_fetched_at_ + interval_ms) {
+            need_refresh = true;
+        } else if (!kid.empty() && jwks_.find(kid.view()) == nullptr) {
+            // Key rotation: refresh on an unknown kid, throttled to avoid hammering the OP.
+            need_refresh = jwks_attempt_at_.count() == 0 || now.count() >= jwks_attempt_at_.count() + 5000U;
+        }
+        if (need_refresh && jwks_attempt_at_.count() != 0 && now.count() < jwks_attempt_at_.count() + 1000U) {
+            need_refresh = false;
+        }
+    }
+    if (need_refresh) {
+        return refresh_jwks();
+    }
+    return has_keys;
 }
 
 bool oidc_filter::verify_id_token(const string_view id_token, const string_view expected_nonce,
                                   http_jwt_claims& claims) const {
     http_jwt_claims parsed_claims;
-    if (!id_token_secret_.empty()) {
-        http_jwt_verifier verifier(id_token_secret_, config_.issuer, config_.client_id);
+    string secret;
+    {
+        lock<mutex> lk(mutex_);
+        secret = id_token_secret_;
+    }
+    if (!secret.empty()) {
+        http_jwt_verifier verifier(secret, config_.issuer, config_.client_id);
         verifier.set_clock_skew(config_.clock_skew);
         if (!verifier.verify(id_token, parsed_claims, 0)) {
             return false;
         }
     } else {
-        if (!ensure_jwks()) {
+        if (!ensure_jwks_for(id_token)) {
             return false;
         }
-        http_jwt_verifier verifier(jwks_, config_.issuer, config_.client_id);
+        http_jwks keys;
+        {
+            lock<mutex> lk(jwks_mutex_);
+            keys = jwks_;
+        }
+        http_jwt_verifier verifier(move(keys), config_.issuer, config_.client_id);
         verifier.set_clock_skew(config_.clock_skew);
         if (!verifier.verify(id_token, parsed_claims, 0)) {
             return false;
@@ -451,6 +544,13 @@ bool oidc_filter::verify_id_token(const string_view id_token, const string_view 
         if (!expected_nonce.empty() && !constant_time_equal(bytes_of(nonce), bytes_of(expected_nonce))) {
             return false;
         }
+        const json_value* audience = object.get_member("aud");
+        if (audience != nullptr && audience->is_array() && audience->as_array().size() > 1) {
+            const string azp = json_string_value(object.get_member("azp"));
+            if (azp.empty() || azp != config_.client_id) {
+                return false;
+            }
+        }
         parsed_claims.values["nonce"] = nonce;
         parsed_claims.values["email"] = json_string_value(object.get_member("email"));
         parsed_claims.values["name"] = json_string_value(object.get_member("name"));
@@ -471,6 +571,22 @@ bool oidc_filter::store_tokens(http_request& request, const oidc_token_result& r
         }
     } else if (require_id_token) {
         return false;
+    }
+
+    // Fail closed: an authenticated session must always carry a positive expiry.
+    const int64_t now = timestamp::now().value();
+    uint64_t expires_at = 0;
+    if (result.expires_in.count() > 0) {
+        expires_at = static_cast<uint64_t>(now) + static_cast<uint64_t>(result.expires_in.count());
+    } else if (claims.expires_at.count() > 0) {
+        expires_at = static_cast<uint64_t>(claims.expires_at.count());
+    }
+    if (expires_at == 0) {
+        // expires_in is only RECOMMENDED by RFC 6749; never let an unknown expiry become immortal.
+        if (config_.default_access_token_ttl.count() <= 0) {
+            return false;
+        }
+        expires_at = static_cast<uint64_t>(now) + static_cast<uint64_t>(config_.default_access_token_ttl.count());
     }
 
     http_session* session = request.session.get();
@@ -505,17 +621,10 @@ bool oidc_filter::store_tokens(http_request& request, const oidc_token_result& r
         const auto name = claims.values.find(string("name"));
         session->set(name_key, name != claims.values.end() ? name->second : string{});
     }
-    const int64_t now = timestamp::now().value();
-    uint64_t expires_at = 0;
-    if (result.expires_in.count() > 0) {
-        expires_at = static_cast<uint64_t>(now) + static_cast<uint64_t>(result.expires_in.count());
-    } else if (claims.expires_at.count() > 0) {
-        expires_at = static_cast<uint64_t>(claims.expires_at.count());
-    }
     session->set(expires_at_key, to_string(expires_at));
 
-    const string_view access = session->get(access_token_key);
-    const string_view id_token = session->get(id_token_key);
+    const string access(session->get(access_token_key));
+    const string id_token(session->get(id_token_key));
     return !access.empty() || !id_token.empty();
 }
 
@@ -587,17 +696,36 @@ bool oidc_filter::handle_callback(http_request& request, http_response& response
         set_error(response, http_status::bad_gateway, "OIDC token exchange failed");
         return false;
     }
+    // Materialize the pre-login session and rotate its identifier before storing authenticated state.
+    // A session created during this request has a fresh random id already and is not fixated.
+    http_session* pre_login_session = request.session.get();
+    function<bool(http_request&)> rotator;
+    {
+        lock<mutex> lk(mutex_);
+        rotator = session_rotator_;
+    }
+    if (pre_login_session != nullptr && rotator && !pre_login_session->is_new_session() && !rotator(request)) {
+        clear_state_cookie(request, response);
+        clear_session(request);
+        set_error(response, http_status::internal_server_error, "OIDC session rotation failed");
+        return false;
+    }
     if (!store_tokens(request, *result, data->nonce.view(), true)) {
         clear_state_cookie(request, response);
         clear_session(request);
         set_error(response, http_status::unauthorized, "OIDC id_token validation failed");
         return false;
     }
+    // Rotate the CSRF token after authentication so a pre-login token cannot be replayed.
+    if (http_session* session = request.session.get()) {
+        session->remove("_csrf_token");
+        session->remove("_csrf_token_issued");
+    }
 
     clear_state_cookie(request, response);
     response.status = http_status::found;
     response.status_message = "Found";
-    response.redirect_url = data->original_uri.empty() ? "/" : data->original_uri;
+    response.redirect_url = sanitize_local_uri(data->original_uri);
     return true;
 }
 
@@ -606,23 +734,27 @@ bool oidc_filter::is_authenticated(http_request& request) const {
     if (session == nullptr) {
         return false;
     }
-    const string_view access = session->get(access_token_key);
-    const string_view id_token = session->get(id_token_key);
+    const string access(session->get(access_token_key));
+    const string id_token(session->get(id_token_key));
     if (access.empty() && id_token.empty()) {
         return false;
     }
-    const auto expires = session->get(expires_at_key);
-    if (!expires.empty()) {
-        try {
-            const uint64_t expires_at = uinteger64::parse(expires).value();
-            const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
-            if (expires_at != 0 && now > expires_at && now - expires_at >= config_.clock_skew.count()) {
-                return false;
-            }
-            // NOLINTNEXTLINE(bugprone-empty-catch)
-        } catch (...) {
-            // ignore
+    const string expires(session->get(expires_at_key));
+    if (expires.empty()) {
+        return false;
+    }
+    try {
+        const uint64_t expires_at = uinteger64::parse(expires.view()).value();
+        if (expires_at == 0) {
+            return false;
         }
+        const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+        const uint64_t skew = config_.clock_skew.count() > 0 ? static_cast<uint64_t>(config_.clock_skew.count()) : 0U;
+        if (now > expires_at && now - expires_at >= skew) {
+            return false;
+        }
+    } catch (...) {
+        return false;
     }
     return true;
 }
@@ -632,15 +764,25 @@ bool oidc_filter::refresh(http_request& request) {
     if (session == nullptr) {
         return false;
     }
-    const string_view refresh_token = session->get(refresh_token_key);
+    const string refresh_token(session->get(refresh_token_key));
     if (refresh_token.empty()) {
         return false;
     }
     oidc_token_request token_request;
     token_request.refresh = true;
-    token_request.refresh_token = string(refresh_token.data(), refresh_token.size());
+    token_request.refresh_token = refresh_token;
     const auto result = exchange(token_request);
     if (!result || !store_tokens(request, *result, {}, false)) {
+        clear_session(request);
+        return false;
+    }
+    function<bool(http_request&)> rotator;
+    {
+        lock<mutex> lk(mutex_);
+        rotator = session_rotator_;
+    }
+    http_session* rotated_session = request.session.get();
+    if (rotator && rotated_session != nullptr && !rotated_session->is_new_session() && !rotator(request)) {
         clear_session(request);
         return false;
     }

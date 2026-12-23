@@ -65,6 +65,11 @@ public:
      */
     void on_failure();
 
+    /**
+     * @brief 归还一次已申请的半开探测许可
+     */
+    void release_permit();
+
     NEFORCE_NODISCARD http_circuit_state state() const noexcept { return state_; }
 
     NEFORCE_NODISCARD size_t failures() const noexcept { return failures_; }
@@ -82,6 +87,8 @@ struct NEFORCE_API http_client_pool_config {
     size_t failure_threshold{5};             ///< 连续失败熔断阈值
     milliseconds open_duration{5000};        ///< 熔断保持时长
     size_t half_open_max_requests{1};        ///< 半开状态最大并发探测数
+    size_t max_hosts{4096};                  ///< 全局 host 条目上限
+    size_t max_total_connections{1024};      ///< 全局连接上限
 };
 
 /**

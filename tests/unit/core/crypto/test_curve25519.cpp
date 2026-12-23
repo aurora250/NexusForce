@@ -94,3 +94,28 @@ TEST(Ed25519Test, RejectsUninitializedSeed) {
     EXPECT_THROW(static_cast<void>(ed25519::public_from_private(seed)), value_exception);
     EXPECT_THROW(static_cast<void>(ed25519::sign(seed, const_byte_view())), value_exception);
 }
+
+TEST(Ed25519Test, CoversPointDecodeEdgeBranches) {
+    const ed25519_private_key seed = make_key<32>("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60");
+    const ed25519_public_key valid = ed25519::public_from_private(seed);
+    const array<byte_t, 64> signature = ed25519::sign(seed, const_byte_view());
+
+    ed25519_public_key non_square{};
+    non_square[0] = 2;
+    EXPECT_FALSE(ed25519::verify(non_square, const_byte_view(), const_byte_view(signature.data(), 64)));
+
+    ed25519_public_key sqrt_minus_one{};
+    sqrt_minus_one[0] = 3;
+    EXPECT_FALSE(ed25519::verify(sqrt_minus_one, const_byte_view(), const_byte_view(signature.data(), 64)));
+
+    ed25519_public_key negative_zero{};
+    negative_zero[0] = 1;
+    negative_zero[31] = 0x80;
+    EXPECT_FALSE(ed25519::verify(negative_zero, const_byte_view(), const_byte_view(signature.data(), 64)));
+
+    ed25519_public_key invalid_sign{};
+    invalid_sign[0] = 1;
+    EXPECT_FALSE(ed25519::verify(invalid_sign, const_byte_view(), const_byte_view(signature.data(), 64)));
+
+    EXPECT_TRUE(ed25519::verify(valid, const_byte_view(), const_byte_view(signature.data(), 64)));
+}

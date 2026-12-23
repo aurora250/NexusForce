@@ -468,13 +468,17 @@ TEST(FtpSession, DirectoryAndFileOperations) {
     EXPECT_TRUE(send_raw(runner.pair.client, "MKD /newdir").starts_with("257 \"/newdir\" created"));
     EXPECT_EQ(send_raw(runner.pair.client, "MKD /newdir"), "550 Directory already exists");
     EXPECT_EQ(send_raw(runner.pair.client, "MKD /missing/child"), "550 Parent directory is invalid");
+#ifndef NEFORCE_PLATFORM_WINDOWS
     EXPECT_TRUE(send_raw(runner.pair.client, "MKD /dir\"quote").starts_with("257 "));
     EXPECT_EQ(send_raw(runner.pair.client, "CWD /dir\"quote"), "250 Directory changed");
     EXPECT_EQ(send_raw(runner.pair.client, "PWD"), "257 \"/dir\"\"quote\"");
     EXPECT_EQ(send_raw(runner.pair.client, "CDUP"), "250 Directory changed");
+#endif
     EXPECT_EQ(send_raw(runner.pair.client, "RMD /"), "550 Cannot remove the root directory");
     EXPECT_EQ(send_raw(runner.pair.client, "RMD /sub"), "550 Cannot remove directory (not empty or permission denied)");
+#ifndef NEFORCE_PLATFORM_WINDOWS
     EXPECT_EQ(send_raw(runner.pair.client, "RMD /dir\"quote"), "250 Directory removed");
+#endif
     EXPECT_TRUE(send_raw(runner.pair.client, "RMD /newdir").starts_with("250 "));
     EXPECT_TRUE(send_raw(runner.pair.client, "RMD /missing").starts_with("550 "));
 
@@ -1204,7 +1208,11 @@ TEST(FtpClient, ServerRoundTripBinaryAndAscii) {
     client.set_transfer_mode(transfer_mode::ascii);
     client.upload("/dir/ascii.txt", "a\nb", 3);
     downloaded = client.download("/dir/ascii.txt");
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(string_from_chars(downloaded), "a\r\nb");
+#else
     EXPECT_EQ(string_from_chars(downloaded), "a\nb");
+#endif
     EXPECT_THROW(ignore = client.file_size("/dir/ascii.txt"), ftp_exception);
     client.set_transfer_mode(transfer_mode::binary);
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -1686,7 +1694,7 @@ TEST(FtpClient, PassiveDataConnectFailureAndTransferErrors) {
         EXPECT_THROW(ignore = client.list(), socket_exception);
         client.disconnect();
         fake.stop();
-        EXPECT_TRUE(fake.error.empty());
+        EXPECT_TRUE(fake.error.empty()) << fake.error.data();
     }
     {
         tcp_acceptor data_acceptor;
@@ -1849,4 +1857,33 @@ TEST(FtpClient, UpgradeTlsOnPlainConnection) {
     client.disconnect();
     server.stop();
     EXPECT_TRUE(server.error.empty());
+}
+
+TEST(FtpSession, RelativePathResolution) {
+    temp_root root;
+    filesystem::create_directories(root.root / "child");
+    ASSERT_TRUE(filesystem::create_and_write(root.root / "child" / "nested.txt", "abc"));
+    auto cfg = make_session_config(root.root);
+    string root_text = root.root.str();
+    root_text += path::preferred_separator;
+    cfg.root = path{root_text};
+    raw_session runner{move(cfg)};
+    runner.start();
+    read_control_line(runner.pair.client);
+    EXPECT_EQ(send_raw(runner.pair.client, "USER anonymous"), "331 User name okay, need password");
+    EXPECT_EQ(send_raw(runner.pair.client, "PASS x"), "230 Anonymous login okay");
+    EXPECT_EQ(send_raw(runner.pair.client, "CWD child"), "250 Directory changed");
+    EXPECT_EQ(send_raw(runner.pair.client, "PWD"), "257 \"/child\"");
+    EXPECT_EQ(send_raw(runner.pair.client, "SIZE nested.txt"), "213 3");
+    const string mlst = send_and_read_reply(runner.pair.client, "MLST nested.txt");
+    EXPECT_TRUE(mlst.starts_with("250-Listing /child/nested.txt"));
+    EXPECT_TRUE(mlst.contains("type=file;size=3;"));
+    EXPECT_EQ(send_raw(runner.pair.client, "CWD .."), "250 Directory changed");
+    EXPECT_EQ(send_raw(runner.pair.client, "PWD"), "257 \"/\"");
+    EXPECT_EQ(send_raw(runner.pair.client, "CWD /child/../child"), "250 Directory changed");
+    EXPECT_EQ(send_raw(runner.pair.client, "PWD"), "257 \"/child\"");
+    EXPECT_EQ(send_raw(runner.pair.client, "CWD /child/missing"), "550 Path does not exist");
+    EXPECT_EQ(send_raw(runner.pair.client, "QUIT"), "221 Goodbye");
+    runner.worker.join();
+    EXPECT_TRUE(runner.error.empty());
 }

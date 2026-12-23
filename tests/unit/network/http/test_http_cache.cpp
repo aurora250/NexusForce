@@ -373,7 +373,7 @@ TEST(CacheStandards, ZeroMaxAgeIsNotStored) {
     EXPECT_EQ(cache.size(), 0u);
 }
 
-TEST(CacheStandards, SMaxAgeOverridesMaxAgeEvenWhenZero) {
+TEST(CacheStandards, SMaxAgeIsIgnoredByLocalOnlyCache) {
     response_cache cache;
     cache_filter filter(&cache);
 
@@ -384,7 +384,7 @@ TEST(CacheStandards, SMaxAgeOverridesMaxAgeEvenWhenZero) {
     response.set_header("Cache-Control", "max-age=60, s-maxage=0");
     EXPECT_TRUE(filter.pre_filter(request, response));
     filter.post_filter(request, response);
-    EXPECT_EQ(cache.size(), 0u);
+    EXPECT_EQ(cache.size(), 1u);
 }
 
 TEST(CacheStandards, MustRevalidateIsRecordedAndNeverServesStale) {
@@ -405,7 +405,7 @@ TEST(CacheStandards, MustRevalidateIsRecordedAndNeverServesStale) {
     EXPECT_FALSE(cache.get("GET:/revalidate").has_value());
 }
 
-TEST(CacheStandards, SMaxAgeIsHonouredForSharedCache) {
+TEST(CacheStandards, SMaxAgeDoesNotMakeLocalOnlyCacheStoreZeroMaxAge) {
     response_cache cache;
     cache_filter filter(&cache);
 
@@ -416,11 +416,7 @@ TEST(CacheStandards, SMaxAgeIsHonouredForSharedCache) {
     origin.set_header("Cache-Control", "max-age=0, s-maxage=120");
     EXPECT_TRUE(filter.pre_filter(request, origin));
     filter.post_filter(request, origin);
-
-    auto repeated = make_request(http_method::GET(), "/shared");
-    http_response hit;
-    EXPECT_FALSE(filter.pre_filter(repeated, hit));
-    EXPECT_EQ(hit.body, "shared");
+    EXPECT_EQ(cache.size(), 0u);
 }
 
 TEST(CacheStats, CountsHitsMissesAndTracksEntriesBytes) {
@@ -1561,8 +1557,8 @@ TEST(CacheStandards, HeadRequestsUseGetCacheKey) {
 
     auto get_response_request = make_request(http_method::GET(), "/head-store");
     http_response cached_response;
-    EXPECT_FALSE(filter.pre_filter(get_response_request, cached_response));
-    EXPECT_EQ(cached_response.body, "head-store-body");
+    EXPECT_TRUE(filter.pre_filter(get_response_request, cached_response));
+    EXPECT_TRUE(cached_response.body.empty());
 }
 
 TEST(CacheStandards, PrivateResponseIsNotStored) {
@@ -1664,4 +1660,120 @@ TEST(RedisCacheFilterTest, SharedOnlyUsesDefaultTtlWhenResponseHasNoMaxAge) {
     ASSERT_EQ(transport->commands.size(), 2u);
     EXPECT_EQ(transport->commands[1][0], "SETEX");
     EXPECT_FALSE(transport->commands[1][2].empty());
+}
+
+TEST(CacheSecurity, CacheKeyIncludesSchemeAndHost) {
+    response_cache cache;
+    cache_filter filter(&cache);
+    auto request = make_request(http_method::GET(), "/page");
+    request.set_header("Host", "a.example");
+    http_response origin;
+    origin.status = http_status::ok;
+    origin.body = "origin-a";
+    origin.set_header("Cache-Control", "max-age=60");
+    EXPECT_TRUE(filter.pre_filter(request, origin));
+    filter.post_filter(request, origin);
+    EXPECT_EQ(cache.size(), 1u);
+
+    auto same = make_request(http_method::GET(), "/page");
+    same.set_header("Host", "a.example");
+    http_response hit;
+    EXPECT_FALSE(filter.pre_filter(same, hit));
+    EXPECT_EQ(hit.body, "origin-a");
+
+    auto other_host = make_request(http_method::GET(), "/page");
+    other_host.set_header("Host", "b.example");
+    http_response other_host_response;
+    EXPECT_TRUE(filter.pre_filter(other_host, other_host_response));
+
+    auto https = make_request(http_method::GET(), "/page");
+    https.set_header("Host", "a.example");
+    https.secure_transport = true;
+    http_response https_response;
+    EXPECT_TRUE(filter.pre_filter(https, https_response));
+    http_response tls_origin;
+    tls_origin.status = http_status::ok;
+    tls_origin.body = "origin-tls";
+    tls_origin.set_header("Cache-Control", "max-age=60");
+    filter.post_filter(https, tls_origin);
+
+    auto proxy_https = make_request(http_method::GET(), "/page");
+    proxy_https.set_header("Host", "a.example");
+    proxy_https.trust_forwarded_headers = true;
+    proxy_https.set_header("X-Forwarded-Proto", "https");
+    http_response proxy_response;
+    EXPECT_FALSE(filter.pre_filter(proxy_https, proxy_response));
+    EXPECT_EQ(proxy_response.body, "origin-tls");
+}
+
+TEST(CacheSecurity, CookieRequestsAndCookieResponsesAreNotCachedByDefault) {
+    response_cache cache;
+    cache_filter filter(&cache);
+    auto request = make_request(http_method::GET(), "/private");
+    request.set_header("Host", "app.example");
+    request.set_header("Cookie", "session=secret");
+    http_response origin;
+    origin.status = http_status::ok;
+    origin.body = "private";
+    origin.set_header("Cache-Control", "max-age=60");
+    EXPECT_TRUE(filter.pre_filter(request, origin));
+    filter.post_filter(request, origin);
+    EXPECT_EQ(cache.size(), 0u);
+
+    auto cookie_response_request = make_request(http_method::GET(), "/session");
+    cookie_response_request.set_header("Host", "app.example");
+    http_response response;
+    response.status = http_status::ok;
+    response.body = "session";
+    response.set_header("Cache-Control", "max-age=60");
+    http_cookie cookie;
+    cookie.name = "session";
+    cookie.value = "new-session";
+    response.cookies.emplace_back(move(cookie));
+    filter.post_filter(cookie_response_request, response);
+    EXPECT_EQ(cache.size(), 0u);
+}
+
+TEST(CacheSecurity, HeadResponsesAreNeverStoredEvenWhenCacheOnlyGetIsDisabled) {
+    response_cache cache;
+    cache_filter filter(&cache);
+    filter.cache_only_get = false;
+    auto request = make_request(http_method::HEAD(), "/resource");
+    request.set_header("Host", "app.example");
+    http_response response;
+    response.status = http_status::ok;
+    response.body = "body";
+    response.set_header("Cache-Control", "max-age=60");
+    filter.post_filter(request, response);
+    EXPECT_EQ(cache.size(), 0u);
+}
+
+TEST(CacheSecurity, RequestNoStorePreventsLookupAndStorage) {
+    response_cache cache;
+    cache_filter filter(&cache);
+    auto seed = make_request(http_method::GET(), "/data");
+    seed.set_header("Host", "app.example");
+    http_response origin;
+    origin.status = http_status::ok;
+    origin.body = "fresh";
+    origin.set_header("Cache-Control", "max-age=60");
+    filter.post_filter(seed, origin);
+    ASSERT_EQ(cache.size(), 1u);
+
+    auto no_store = make_request(http_method::GET(), "/data");
+    no_store.set_header("Host", "app.example");
+    no_store.set_header("Cache-Control", "no-store");
+    http_response lookup;
+    EXPECT_TRUE(filter.pre_filter(no_store, lookup));
+    http_response replacement;
+    replacement.status = http_status::ok;
+    replacement.body = "new";
+    replacement.set_header("Cache-Control", "max-age=60");
+    filter.post_filter(no_store, replacement);
+    EXPECT_EQ(cache.size(), 1u);
+    auto check = make_request(http_method::GET(), "/data");
+    check.set_header("Host", "app.example");
+    http_response cached;
+    ASSERT_FALSE(filter.pre_filter(check, cached));
+    EXPECT_EQ(cached.body, "fresh");
 }

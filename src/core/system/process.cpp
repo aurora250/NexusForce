@@ -2713,6 +2713,9 @@ bool process::check_permission(native_id_type process_id, permission perm) {
     if ((value & static_cast<int>(permission::query_info)) != 0) {
         desired_access |= PROCESS_QUERY_INFORMATION;
     }
+    if (desired_access == 0) {
+        desired_access = PROCESS_QUERY_LIMITED_INFORMATION;
+    }
 
     const ::HANDLE handle = ::OpenProcess(desired_access, FALSE, process_id);
     if (handle == nullptr) {

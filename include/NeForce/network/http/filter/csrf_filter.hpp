@@ -42,8 +42,8 @@ public:
     string form_field_name{"_csrf"};    ///< CSRF表单字段名
     seconds token_max_age{3600};        ///< Token有效期
     bool enabled{true};                 ///< 是否启用
-    bool use_host_prefix{false};        ///< 是否使用 `__Host-` Cookie前缀
-    bool enforce_same_origin{false};    ///< 是否校验 Origin/Referer 同源
+    bool use_host_prefix{true};         ///< 是否使用 `__Host-` Cookie前缀
+    bool enforce_same_origin{true};     ///< 是否校验 Origin/Referer 同源
 
     csrf_filter() = default;
 

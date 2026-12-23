@@ -394,8 +394,8 @@ TEST_F(FileSinkTest, RetentionIgnoresTrailingDotFile) {
 }
 
 TEST_F(FileSinkTest, RetentionIgnoresUnrelatedFiles) {
-    const path invalid_index(filename.str() + ".1:");
-    const path invalid_date(filename.str() + ".2020-01-0:");
+    const path invalid_index(filename.str() + ".1x");
+    const path invalid_date(filename.str() + ".2020-01-0x");
     touch(invalid_index);
     touch(invalid_date);
     {

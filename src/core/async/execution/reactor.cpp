@@ -69,8 +69,11 @@ namespace {
         if ((network_events & (FD_READ | FD_ACCEPT)) != 0) {
             out = out | epoll_event::in;
         }
-        if ((network_events & (FD_WRITE | FD_CONNECT | FD_CLOSE)) != 0) {
+        if ((network_events & (FD_WRITE | FD_CONNECT)) != 0) {
             out = out | epoll_event::out;
+        }
+        if ((network_events & FD_CLOSE) != 0) {
+            out = out | epoll_event::in | epoll_event::out;
         }
         return out;
     }

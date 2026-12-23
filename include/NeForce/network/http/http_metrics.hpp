@@ -100,6 +100,7 @@ private:
     };
     mutable mutex mutex_;
     flat_unordered_map<string, series> series_;
+    series overflow_series_;
 
     series& series_for(const string& name, const http_metric_labels& labels, bool gauge, bool histogram);
 };

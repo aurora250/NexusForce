@@ -97,6 +97,12 @@ struct NEFORCE_API steady_clock {
     static time_point now() noexcept;
 
     /**
+     * @brief 获取当前时间点的毫秒计时
+     * @return 当前稳定时钟的毫秒计时
+     */
+    static milliseconds now_milliseconds() noexcept;
+
+    /**
      * @brief 将稳定时钟转为系统时钟
      * @param tp 稳定时钟时间点
      * @return 系统时钟时间点

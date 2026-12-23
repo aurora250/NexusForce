@@ -10,6 +10,7 @@
  */
 
 #include "NeForce/core/container/flat_unordered_map.hpp"
+#include "NeForce/core/string/regex.hpp"
 #include "NeForce/network/http/filter/http_filter.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -129,9 +130,11 @@ public:
     string problem_title{"Bad Request"};                ///< 400 响应的 title 成员，空表示使用状态短语
     string problem_detail{"Request validation failed"}; ///< 400 响应的 detail 成员
     http_problem_extensions extensions;                 ///< 附加到 400 响应的扩展成员
+    byte_size max_pattern_input{1_KB};                  ///< 正则校验的最大输入长度，超出按 max_length 失败拒绝
 
 private:
     vector<request_field_schema> schema_; ///< 字段规则列表
+    vector<optional<regex>> patterns_;    ///< 与 schema_ 对齐的预编译正则
 
 public:
     /**

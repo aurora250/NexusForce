@@ -26,6 +26,22 @@ namespace {
         return target;
     }
 
+    bool cache_request_is_https(const http_request& request) {
+        if (request.secure_transport) {
+            return true;
+        }
+        if (!request.trust_forwarded_headers) {
+            return false;
+        }
+        return http_iequals(request.header("X-Forwarded-Proto"), "https");
+    }
+
+    string cache_key_for(const http_method& method, const http_request& request) {
+        const string host(request.header(http_key::Host()));
+        const string_view scheme = cache_request_is_https(request) ? string_view("https") : string_view("http");
+        return response_cache::build_key(method, scheme, host.view(), cache_target(request).view());
+    }
+
     // Lower-cases and trims a Vary field list, collapsing duplicate names.
     string normalize_vary_spec(const string_view vary) {
         string spec;
@@ -66,7 +82,7 @@ namespace {
             if (comma == string_view::npos) {
                 comma = spec.size();
             }
-            const string name(http_trim_ows(spec.view(pos, comma - pos)));
+            const string_view name = http_trim_ows(spec.view(pos, comma - pos));
             if (!name.empty()) {
                 key += name;
                 key += '=';
@@ -156,11 +172,19 @@ namespace {
         if (cc.empty()) {
             return false;
         }
+        if (http_header_list_contains(cc, "no-store")) {
+            return true;
+        }
         if (http_header_list_contains(cc, "no-cache")) {
             return true;
         }
         const auto max_age = cache_control_seconds(cc, "max-age");
         return max_age.has_value() && max_age.value() == 0;
+    }
+
+    bool request_no_store(const http_request& request) {
+        const string_view cc = request.header(http_key::Cache_Control());
+        return !cc.empty() && http_header_list_contains(cc, "no-store");
     }
 
     void set_not_modified_headers(http_response& res, const response_cache::cached_response& ch, const seconds age,
@@ -221,12 +245,14 @@ namespace {
         return false;
     }
 
-    seconds effective_max_age(const http_response& response, const seconds fallback) {
+    seconds effective_max_age(const http_response& response, const seconds fallback, const bool shared_cache) {
         const string_view cc = response.header(http_key::Cache_Control());
-        const auto shared_max_age = cache_control_seconds(cc, "s-maxage");
         const auto private_max_age = cache_control_seconds(cc, "max-age");
-        if (shared_max_age.has_value()) {
-            return seconds{shared_max_age.value()};
+        if (shared_cache) {
+            const auto shared_max_age = cache_control_seconds(cc, "s-maxage");
+            if (shared_max_age.has_value()) {
+                return seconds{shared_max_age.value()};
+            }
         }
         if (private_max_age.has_value()) {
             return seconds{private_max_age.value()};
@@ -414,6 +440,15 @@ string response_cache::build_key(const http_method& method, const string_view ur
     return method.to_string() + ":" + url;
 }
 
+string response_cache::build_key(const http_method& method, const string_view scheme, const string_view host,
+                                 const string_view url) {
+    if (host.empty()) {
+        // Requests without an authority (HTTP/1.0, synthetic tests) keep the legacy key.
+        return build_key(method, url);
+    }
+    return method.to_string() + ":" + string(scheme) + "://" + string(host).lowercase() + string(url);
+}
+
 void response_cache::evict_lru() {
     if (entries_.empty()) {
         return;
@@ -488,13 +523,17 @@ bool cache_filter::pre_filter(http_request& request, http_response& response) {
     if (!request.header(http_key::Authorization()).empty()) {
         return true;
     }
+    if (!cache_with_cookies &&
+        (!request.header(http_key::Cookie()).empty() || request.session.materialized() != nullptr)) {
+        return true;
+    }
     if (request_forces_revalidation(request)) {
         response.set_header("X-Cache", "MISS");
         return true;
     }
 
     const http_method cache_method = request.method.is_head() ? http_method::GET() : request.method;
-    const string base_key = response_cache::build_key(cache_method, cache_target(request).view());
+    const string base_key = cache_key_for(cache_method, request);
 
     if (shared_cache_ != nullptr) {
         const auto shared = shared_cache_->get(base_key);
@@ -519,6 +558,10 @@ void cache_filter::post_filter(http_request& request, http_response& response) {
     if (!enabled || (cache_ == nullptr && shared_cache_ == nullptr)) {
         return;
     }
+    // HEAD responses must never be written under the GET cache key.
+    if (request.method.is_head()) {
+        return;
+    }
     if (cache_only_get && !request.method.is_get()) {
         return;
     }
@@ -528,7 +571,14 @@ void cache_filter::post_filter(http_request& request, http_response& response) {
     if (!request.header(http_key::Authorization()).empty()) {
         return;
     }
-    if (response.has_header(http_key::Set_Cookie())) {
+    if (!cache_with_cookies &&
+        (!request.header(http_key::Cookie()).empty() || request.session.materialized() != nullptr)) {
+        return;
+    }
+    if (request_no_store(request)) {
+        return;
+    }
+    if (response.has_header(http_key::Set_Cookie()) || (!cache_with_cookies && !response.cookies.empty())) {
         // Do not share a user-specific response.
         return;
     }
@@ -542,13 +592,13 @@ void cache_filter::post_filter(http_request& request, http_response& response) {
     const seconds fallback = cache_ != nullptr
                                      ? cache_->default_max_age
                                      : (shared_cache_ != nullptr ? shared_cache_->default_ttl() : seconds{60});
-    const seconds max_age = effective_max_age(response, fallback);
+    const seconds max_age = effective_max_age(response, fallback, shared_cache_ != nullptr);
     if (max_age.count() <= 0) {
         return;
     }
 
     const http_method cache_method = request.method.is_head() ? http_method::GET() : request.method;
-    const string base_key = response_cache::build_key(cache_method, cache_target(request).view());
+    const string base_key = cache_key_for(cache_method, request);
 
     if (cache_ != nullptr) {
         cache_->put_variant(base_key, request, response, max_age);

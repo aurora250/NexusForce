@@ -1,10 +1,20 @@
 #include <NeForce/network/http/proxy/websocket_proxy.hpp>
 #include "reverse_proxy_internal.hpp"
+#include <NeForce/core/container/deque.hpp>
 #include <NeForce/core/file/path.hpp>
+#include <NeForce/core/memory/shared_ptr.hpp>
+#include <NeForce/core/sync/condition_variable.hpp>
+#include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include <NeForce/network/ssl/ssl_socket.hpp>
+#ifdef NEFORCE_PLATFORM_WINDOWS
+#    include <winsock2.h>
+#else
+#    include <cerrno>
+#    include <poll.h>
+#endif
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
@@ -153,23 +163,6 @@ namespace {
             offset += static_cast<size_t>(written);
         }
         return true;
-    }
-
-    // A readable socket after a zero-byte receive means the peer closed; a timeout
-    // leaves the socket non-readable.
-    NEFORCE_NODISCARD bool socket_readable(tcp_socket& socket) noexcept {
-        const auto fd = socket.native_handle();
-        ::fd_set read_fds;
-        FD_ZERO(&read_fds);
-        FD_SET(fd, &read_fds);
-        ::timeval timeout{};
-        timeout.tv_sec = 0;
-        timeout.tv_usec = 0;
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        return ::select(0, &read_fds, nullptr, nullptr, &timeout) > 0;
-#else
-        return ::select(fd + 1, &read_fds, nullptr, nullptr, &timeout) > 0;
-#endif
     }
 
     NEFORCE_NODISCARD bool read_until_header_end(tcp_socket& socket, string& buffer, size_t& header_end,
@@ -399,7 +392,6 @@ namespace {
         byte_size buffer_size{default_buffer};
         milliseconds idle_timeout{60000};
         milliseconds send_timeout{30000};
-        atomic<int> remaining{2};
         atomic<bool> aborted{false};
         mutex close_mutex;
 
@@ -416,80 +408,117 @@ namespace {
             }
         }
 
-        void leave() noexcept {
-            if (remaining.fetch_sub(1) != 1) {
+        // One thread owns both sockets for the whole connection:
+        // no concurrent SSL access and no per-direction thread.
+        // Backpressure comes from the blocking write to the slower peer.
+        void run(string initial) {
+            if (client == nullptr || backend == nullptr) {
+                abort();
                 return;
             }
-            lock<mutex> lk(close_mutex);
-            client.reset();
-            backend.reset();
+            if (!initial.empty() && !write_all(*client, initial.view(), send_timeout)) {
+                abort();
+                return;
+            }
+            vector<char> buffer(buffer_size.is_zero() ? default_buffer.bytes() : buffer_size.bytes());
+            if (buffer.empty()) {
+                buffer.resize(default_buffer.bytes());
+            }
+            bool client_read = true;
+            bool backend_read = true;
+            while (!aborted.load(memory_order_relaxed) && (client_read || backend_read)) {
+                int timeout_ms = -1;
+                if (idle_timeout.count() > 0) {
+                    const auto count = idle_timeout.count();
+                    timeout_ms = count > 2147483647 ? 2147483647 : static_cast<int>(count);
+                }
+                ::pollfd fds[2];
+                int nfds = 0;
+                int client_slot = -1;
+                int backend_slot = -1;
+                if (client_read) {
+                    fds[nfds].fd = client->native_handle();
+                    fds[nfds].events = POLLIN;
+                    fds[nfds].revents = 0;
+                    client_slot = nfds++;
+                }
+                if (backend_read) {
+                    fds[nfds].fd = backend->native_handle();
+                    fds[nfds].events = POLLIN;
+                    fds[nfds].revents = 0;
+                    backend_slot = nfds++;
+                }
+                if (nfds == 0) {
+                    break;
+                }
+#ifdef NEFORCE_PLATFORM_WINDOWS
+                const int ret = ::WSAPoll(fds, nfds, timeout_ms);
+                if (ret < 0) {
+                    if (::WSAGetLastError() == WSAEINTR) {
+                        continue;
+                    }
+                    break;
+                }
+#else
+                const int ret = ::poll(fds, nfds, timeout_ms);
+                if (ret < 0) {
+                    if (errno == EINTR) {
+                        continue;
+                    }
+                    break;
+                }
+#endif
+                if (ret == 0) {
+                    break;
+                }
+                bool failed = false;
+                for (int i = 0; i < nfds && !failed; ++i) {
+                    const auto revents = fds[i].revents;
+                    if (revents == 0) {
+                        continue;
+                    }
+                    if ((revents & (POLLERR | POLLNVAL)) != 0) {
+                        failed = true;
+                        break;
+                    }
+                    if ((revents & (POLLIN | POLLHUP)) == 0) {
+                        continue;
+                    }
+                    const bool from_client = i == client_slot;
+                    tcp_socket& src = from_client ? *client : *backend;
+                    tcp_socket& dst = from_client ? *backend : *client;
+                    bool& src_read = from_client ? client_read : backend_read;
+                    ssize_t received = 0;
+                    try {
+                        received = src.receive(buffer.view());
+                        // NOLINTNEXTLINE(bugprone-empty-catch)
+                    } catch (...) {
+                        failed = true;
+                        break;
+                    }
+                    if (received > 0) {
+                        if (!write_all(dst, string_view(buffer.data(), static_cast<size_t>(received)), send_timeout)) {
+                            failed = true;
+                            break;
+                        }
+                    } else if (received == 0) {
+                        src_read = false;
+                        try {
+                            dst.shutdown_send();
+                            // NOLINTNEXTLINE(bugprone-empty-catch)
+                        } catch (...) {
+                        }
+                    } else {
+                        failed = true;
+                    }
+                }
+                if (failed) {
+                    break;
+                }
+            }
+            abort();
         }
     };
-
-    void relay_direction(const shared_ptr<ws_relay_state>& state, const bool client_to_backend, string initial) {
-        tcp_socket* const source = client_to_backend ? state->client.get() : state->backend.get();
-        tcp_socket* const sink = client_to_backend ? state->backend.get() : state->client.get();
-        if (source == nullptr || sink == nullptr) {
-            state->leave();
-            return;
-        }
-
-        if (!initial.empty() && !write_all(*sink, initial.view(), state->send_timeout)) {
-            state->abort();
-            state->leave();
-            return;
-        }
-
-        vector<char> buffer(state->buffer_size.is_zero() ? default_buffer.bytes() : state->buffer_size.bytes());
-        while (!state->aborted.load(memory_order_relaxed)) {
-            ssize_t received = 0;
-            try {
-                received = source->receive(memory_view<char>(buffer.data(), buffer.size()));
-            } catch (...) {
-                state->abort();
-                break;
-            }
-            if (received > 0) {
-                if (!write_all(*sink, string_view(buffer.data(), static_cast<size_t>(received)), state->send_timeout)) {
-                    state->abort();
-                    break;
-                }
-                continue;
-            }
-            if (received < 0) {
-                state->abort();
-                break;
-            }
-            if (!socket_readable(*source)) {
-                // No bytes and no readability: the idle timeout expired.
-                state->abort();
-                break;
-            }
-            // Readable after a zero-byte receive: either EOF or data that raced in.
-            try {
-                received = source->receive(buffer.view());
-            } catch (...) {
-                state->abort();
-                break;
-            }
-            if (received > 0) {
-                if (!write_all(*sink, string_view(buffer.data(), static_cast<size_t>(received)), state->send_timeout)) {
-                    state->abort();
-                    break;
-                }
-                continue;
-            }
-            // Peer half-closed: propagate the half-close and let the other direction finish.
-            try {
-                sink->shutdown_send();
-                // NOLINTNEXTLINE(bugprone-empty-catch)
-            } catch (...) {
-                // ignore
-            }
-            break;
-        }
-        state->leave();
-    }
 
     void forward_backend_rejection(tcp_socket& backend, tcp_socket& client, const string& initial,
                                    const milliseconds timeout) {
@@ -553,50 +582,191 @@ namespace {
 } // namespace
 
 
-websocket_proxy::websocket_proxy(websocket_proxy_config config) :
-config_(move(config)) {}
+struct websocket_proxy::impl : enable_shared_from_this<impl> {
+    websocket_proxy_config config;
+    mutex mutex_;
+    condition_variable cv_;
+    deque<function<void()>> jobs_;
+    vector<thread> workers_;
+    vector<shared_ptr<ws_relay_state>> active_;
+    size_t inflight_{0};
+    bool stopping_{false};
 
-const websocket_proxy_config& websocket_proxy::config() const noexcept { return config_; }
+    explicit impl(websocket_proxy_config cfg) :
+    config(move(cfg)) {}
 
-bool websocket_proxy::is_target_allowed(const string_view host_header) const {
-    if (config_.allowed_targets.empty()) {
+    ~impl() { stop(); }
+
+    NEFORCE_NODISCARD size_t capacity_locked() const {
+        size_t capacity = config.worker_threads == 0 ? 1 : config.worker_threads;
+        if (config.max_connections > 0 && config.max_connections < capacity) {
+            capacity = config.max_connections;
+        }
+        return capacity == 0 ? 1 : capacity;
+    }
+
+    NEFORCE_NODISCARD bool reserve() {
+        lock<mutex> lk(mutex_);
+        if (stopping_ || inflight_ >= capacity_locked()) {
+            return false;
+        }
+        if (workers_.size() < capacity_locked()) {
+            workers_.emplace_back([this] { worker_loop(); });
+        }
+        ++inflight_;
         return true;
     }
-    if (host_header.empty()) {
+
+    void release_reserved() {
+        {
+            lock<mutex> lk(mutex_);
+            if (inflight_ > 0) {
+                --inflight_;
+            }
+        }
+        cv_.notify_one();
+    }
+
+    bool submit(shared_ptr<ws_relay_state> state, string initial) {
+        bool rejected = false;
+        {
+            lock<mutex> lk(mutex_);
+            if (stopping_) {
+                if (inflight_ > 0) {
+                    --inflight_;
+                }
+                rejected = true;
+            } else {
+                active_.push_back(state);
+                jobs_.push_back([this, state, initial = move(initial)]() mutable {
+                    state->run(move(initial));
+                    {
+                        lock<mutex> guard(mutex_);
+                        for (auto it = active_.begin(); it != active_.end(); ++it) {
+                            if (*it == state) {
+                                active_.erase(it);
+                                break;
+                            }
+                        }
+                        if (inflight_ > 0) {
+                            --inflight_;
+                        }
+                    }
+                    cv_.notify_one();
+                });
+            }
+        }
+        if (rejected) {
+            state->abort();
+            return false;
+        }
+        cv_.notify_one();
+        return true;
+    }
+
+    void worker_loop() {
+        for (;;) {
+            function<void()> job;
+            {
+                unique_lock<mutex> lk(mutex_);
+                cv_.wait(lk, [this] { return stopping_ || !jobs_.empty(); });
+                if (stopping_) {
+                    return;
+                }
+                job = move(jobs_.front());
+                jobs_.pop_front();
+            }
+            try {
+                job();
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+            }
+        }
+    }
+
+    void stop() {
+        vector<shared_ptr<ws_relay_state>> to_abort;
+        {
+            lock<mutex> lk(mutex_);
+            stopping_ = true;
+            to_abort.swap(active_);
+            jobs_.clear();
+        }
+        cv_.notify_all();
+        for (auto& state: to_abort) {
+            if (state) {
+                state->abort();
+            }
+        }
+        for (auto& worker: workers_) {
+            if (worker.joinable()) {
+                worker.join();
+            }
+        }
+        workers_.clear();
+    }
+
+    NEFORCE_NODISCARD bool is_target_allowed(const string_view host_header) const {
+        if (config.allowed_targets.empty()) {
+            return true;
+        }
+        if (host_header.empty()) {
+            return false;
+        }
+
+        string_view host = host_header;
+        if (host.starts_with("[")) {
+            const size_t closing = host.find(']');
+            if (closing != string_view::npos) {
+                host = host.view(1, closing - 1);
+            }
+        } else {
+            const size_t colon = host.rfind(':');
+            if (colon != string_view::npos) {
+                host = host.head(colon);
+            }
+        }
+
+        for (const auto& target: config.allowed_targets) {
+            if (target.empty()) {
+                continue;
+            }
+            if (host_header.compare_ignore_case(target.view()) == 0 || host.compare_ignore_case(target.view()) == 0) {
+                return true;
+            }
+        }
         return false;
     }
 
-    string_view host = host_header;
-    if (host.starts_with("[")) {
-        const size_t closing = host.find(']');
-        if (closing != string_view::npos) {
-            host = host.view(1, closing - 1);
-        }
-    } else {
-        const size_t colon = host.rfind(':');
-        if (colon != string_view::npos) {
-            host = host.head(colon);
-        }
-    }
+    NEFORCE_NODISCARD bool handle_upgrade(http_request& request, tcp_socket* client_socket);
+};
 
-    for (const auto& target: config_.allowed_targets) {
-        if (target.empty()) {
-            continue;
-        }
-        if (host_header.compare_ignore_case(target.view()) == 0 || host.compare_ignore_case(target.view()) == 0) {
-            return true;
-        }
-    }
-    return false;
+websocket_proxy::websocket_proxy(websocket_proxy_config config) :
+impl_(make_shared<impl>(move(config))) {}
+
+websocket_proxy::~websocket_proxy() = default;
+
+websocket_proxy::websocket_proxy(websocket_proxy&&) noexcept = default;
+
+websocket_proxy& websocket_proxy::operator=(websocket_proxy&&) noexcept = default;
+
+const websocket_proxy_config& websocket_proxy::config() const noexcept { return impl_->config; }
+
+bool websocket_proxy::is_target_allowed(const string_view host_header) const {
+    return impl_ && impl_->is_target_allowed(host_header);
 }
 
 bool websocket_proxy::handle_upgrade(http_request& request, tcp_socket* client_socket) const {
+    return impl_ && impl_->handle_upgrade(request, client_socket);
+}
+
+bool websocket_proxy::impl::handle_upgrade(http_request& request, tcp_socket* client_socket) {
     if (client_socket == nullptr) {
         return false;
     }
 
     string_view stripped_path;
-    if (!match_path_prefix(request.path.view(), config_.path_prefix.view(), stripped_path)) {
+    if (!match_path_prefix(request.path.view(), config.path_prefix.view(), stripped_path)) {
         return false;
     }
     if (!validate_upgrade_request(request)) {
@@ -608,55 +778,59 @@ bool websocket_proxy::handle_upgrade(http_request& request, tcp_socket* client_s
         write_raw_error(*client, http_status::forbidden, "WebSocket target is not allowed");
         return true;
     }
-
-    const auto target = inner::build_origin_form_target(stripped_path, request.query.view());
-    if (!target) {
-        write_raw_error(*client, http_status::bad_request, "Invalid WebSocket request target");
+    if (!reserve()) {
+        write_raw_error(*client, http_status::service_unavailable, "WebSocket proxy capacity reached");
         return true;
     }
 
-    const auto endpoint = inner::resolve_backend_endpoint(config_.backend.host, config_.backend.port);
-    if (!endpoint) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket backend resolution failed");
+    const auto reject = [this, &client](const http_status status, const string_view message) -> bool {
+        release_reserved();
+        write_raw_error(*client, status, message);
         return true;
+    };
+
+    const auto target = inner::build_origin_form_target(stripped_path, request.query.view());
+    if (!target) {
+        return reject(http_status::bad_request, "Invalid WebSocket request target");
+    }
+
+    const auto endpoint = inner::resolve_backend_endpoint(config.backend.host, config.backend.port);
+    if (!endpoint) {
+        return reject(http_status::bad_gateway, "WebSocket backend resolution failed");
     }
 
     unique_ptr<tcp_socket> backend;
     steady_clock::time_point deadline;
     try {
-        backend = connect_backend(config_, *endpoint, deadline);
+        backend = connect_backend(config, *endpoint, deadline);
     } catch (...) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket backend connection failed");
-        return true;
+        return reject(http_status::bad_gateway, "WebSocket backend connection failed");
     }
     if (!backend) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket backend connection failed");
-        return true;
+        return reject(http_status::bad_gateway, "WebSocket backend connection failed");
     }
 
     const string key(request.header("Sec-WebSocket-Key"));
-    const string handshake = build_backend_handshake(request, config_, *target, key, client->is_ssl());
+    const string handshake = build_backend_handshake(request, config, *target, key, client->is_ssl());
     const auto write_budget = time_cast<milliseconds>(deadline - steady_clock::now());
     if (write_budget <= milliseconds(0) || !write_all(*backend, handshake.view(), write_budget)) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket handshake write failed");
-        return true;
+        return reject(http_status::bad_gateway, "WebSocket handshake write failed");
     }
 
     string backend_buffer;
     size_t header_end = 0;
     if (!read_until_header_end(*backend, backend_buffer, header_end, deadline)) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket handshake response failed");
-        return true;
+        return reject(http_status::bad_gateway, "WebSocket handshake response failed");
     }
 
     parsed_handshake parsed;
     if (!parse_handshake_head(backend_buffer.view(0, header_end + 4), parsed)) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket handshake response is malformed");
-        return true;
+        return reject(http_status::bad_gateway, "WebSocket handshake response is malformed");
     }
 
     if (parsed.status != 101) {
-        forward_backend_rejection(*backend, *client, backend_buffer, config_.handshake_timeout);
+        release_reserved();
+        forward_backend_rejection(*backend, *client, backend_buffer, config.handshake_timeout);
         return true;
     }
 
@@ -666,35 +840,34 @@ bool websocket_proxy::handle_upgrade(http_request& request, tcp_socket* client_s
     if (accept == nullptr || *accept != compute_websocket_accept(key.view()) || upgrade == nullptr ||
         !header_contains_token(upgrade->view(), "websocket") || connection == nullptr ||
         !header_contains_token(connection->view(), "upgrade")) {
-        write_raw_error(*client, http_status::bad_gateway, "WebSocket handshake validation failed");
-        return true;
+        return reject(http_status::bad_gateway, "WebSocket handshake validation failed");
     }
 
     if (auto* secure = dynamic_cast<ssl_socket*>(backend.get())) {
         secure->get_ssl_stream().set_io_deadline(none);
         if (!secure->set_nonblocking(false)) {
-            write_raw_error(*client, http_status::bad_gateway, "WebSocket backend socket setup failed");
-            return true;
+            return reject(http_status::bad_gateway, "WebSocket backend socket setup failed");
         }
     }
 
     const string response = build_client_upgrade_response(parsed);
-    if (!write_all(*client, response.view(), config_.handshake_timeout)) {
+    if (!write_all(*client, response.view(), config.handshake_timeout)) {
+        release_reserved();
         return true;
     }
 
     auto state = make_shared<ws_relay_state>();
-    state->buffer_size = config_.relay_buffer_size;
-    state->idle_timeout = config_.idle_timeout;
-    state->send_timeout = config_.send_timeout;
+    state->buffer_size = config.relay_buffer_size;
+    state->idle_timeout = config.idle_timeout;
+    state->send_timeout = config.send_timeout;
     state->client = move(client);
     state->backend = move(backend);
 
     try {
-        state->client->set_receive_timeout(config_.idle_timeout);
-        state->client->set_send_timeout(config_.send_timeout);
-        state->backend->set_receive_timeout(config_.idle_timeout);
-        state->backend->set_send_timeout(config_.send_timeout);
+        state->client->set_receive_timeout(config.idle_timeout);
+        state->client->set_send_timeout(config.send_timeout);
+        state->backend->set_receive_timeout(config.idle_timeout);
+        state->backend->set_send_timeout(config.send_timeout);
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
         // ignore
@@ -702,21 +875,24 @@ bool websocket_proxy::handle_upgrade(http_request& request, tcp_socket* client_s
 
     string initial_backend_bytes;
     if (backend_buffer.size() > header_end + 4) {
-        initial_backend_bytes = string(backend_buffer.view(header_end + 4));
+        initial_backend_bytes = backend_buffer.view(header_end + 4);
     }
 
-    thread upstream([state]() { relay_direction(state, true, string{}); });
-    thread downstream([state, initial_backend_bytes = move(initial_backend_bytes)]() mutable {
-        relay_direction(state, false, move(initial_backend_bytes));
-    });
-    upstream.detach();
-    downstream.detach();
+    if (!submit(move(state), move(initial_backend_bytes))) {
+        return true;
+    }
     return true;
 }
 
 void websocket_proxy::install(http_server& server) const {
-    server.set_upgrade_handler(
-            "websocket", [this](http_request& request, tcp_socket* socket) { return handle_upgrade(request, socket); });
+    const weak_ptr<impl> weak = impl_;
+    server.set_upgrade_handler("websocket", [weak](http_request& request, tcp_socket* socket) -> bool {
+        const auto state = weak.lock();
+        if (!state) {
+            return false;
+        }
+        return state->handle_upgrade(request, socket);
+    });
 }
 
 NEFORCE_END_HTTP__

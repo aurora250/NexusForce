@@ -31,6 +31,8 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
+    atomic<int> g_chain_enabled{1};
+
 #ifdef NEFORCE_PLATFORM_WINDOWS
     waitable_event* g_notify_event = nullptr;
 
@@ -73,7 +75,6 @@ namespace {
     atomic<struct ::sigaction*> g_previous_actions{nullptr};
     atomic<int> g_action_slots[64]{};
     atomic<int> g_chain_previous[64]{};
-    atomic<int> g_chain_enabled{1};
 
     void posix_handler(const int sig, ::siginfo_t* info, void* context) {
         const int saved_errno = errno;
@@ -941,18 +942,10 @@ bool system_signal::send_native(const int process_id, const int native_signal) n
 }
 
 void system_signal::set_chain_existing_handlers(const bool enabled) noexcept {
-#ifndef NEFORCE_PLATFORM_WINDOWS
     g_chain_enabled.store(enabled ? 1 : 0, memory_order_release);
-#endif
 }
 
-bool system_signal::chain_existing_handlers() noexcept {
-#ifdef NEFORCE_PLATFORM_WINDOWS
-    return false;
-#else
-    return g_chain_enabled.load(memory_order_acquire) != 0;
-#endif
-}
+bool system_signal::chain_existing_handlers() noexcept { return g_chain_enabled.load(memory_order_acquire) != 0; }
 
 bool system_signal::can_send(const signal sig) noexcept { return signal_number(sig) > 0; }
 

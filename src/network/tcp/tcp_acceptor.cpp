@@ -1,4 +1,7 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
+#ifdef NEFORCE_PLATFORM_WINDOWS
+#    include <WinSock2.h>
+#endif
 NEFORCE_BEGIN_NAMESPACE__
 
 void tcp_acceptor::open(const ip_address& endpoint, const int backlog) {
@@ -57,7 +60,15 @@ optional<tcp_socket> tcp_acceptor::accept_nonblock() {
         NEFORCE_THROW_EXCEPTION(socket_exception("Failed to accept incoming connection in non-blocking mode"));
     }
 
-    return tcp_socket(client_fd);
+    tcp_socket accepted(client_fd);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    ::WSAEventSelect(accepted.native_handle(), nullptr, 0);
+#endif
+    if (!accepted.set_nonblocking(false)) {
+        accepted.close();
+        NEFORCE_THROW_EXCEPTION(socket_exception("Failed to switch accepted socket into blocking mode"));
+    }
+    return accepted;
 }
 
 #ifdef NEFORCE_STANDARD_20

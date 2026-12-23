@@ -6,6 +6,17 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 NEFORCE_BEGIN_INNER__
 
+inline string normalize_metric_method(const string_view method) {
+    static constexpr string_view known[] = {"GET",     "HEAD",    "POST",  "PUT",  "DELETE",
+                                            "CONNECT", "OPTIONS", "TRACE", "PATCH"};
+    for (const auto standard: known) {
+        if (method.size() == standard.size() && http_iequals(method, standard)) {
+            return standard;
+        }
+    }
+    return "OTHER";
+}
+
 class request_observation {
     steady_clock::time_point started_{steady_clock::now()};
     string method_;
@@ -14,7 +25,7 @@ class request_observation {
 public:
     explicit request_observation(const http_request& request) noexcept {
         try {
-            method_ = request.method.to_string();
+            method_ = normalize_metric_method(request.method.method().view());
             const auto traceparent = request.header("traceparent");
             if (!traceparent.empty()) {
                 const auto parent = http_trace_context::parse(traceparent);

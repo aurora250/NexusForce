@@ -42,6 +42,9 @@ bool tcp_socket::connect(const ip_address& endpoint, const milliseconds timeout,
 #endif
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
+    if (is_nonblocking()) {
+        was_blocking = false;
+    }
     unsigned long mode = 1;
     ::ioctlsocket(fd_, FIONBIO, &mode);
 #else
@@ -85,15 +88,20 @@ bool tcp_socket::connect(const ip_address& endpoint, const milliseconds timeout,
 #endif
 
     ::fd_set write_fds;
+    ::fd_set except_fds;
     FD_ZERO(&write_fds);
+    FD_ZERO(&except_fds);
     FD_SET(fd_, &write_fds);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    FD_SET(fd_, &except_fds);
+#endif
 
     ::timeval tv{};
     tv.tv_sec = static_cast<long>(timeout.count() / 1000);
     tv.tv_usec = static_cast<long>((timeout.count() % 1000) * 1000);
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    result = ::select(0, nullptr, &write_fds, nullptr, &tv);
+    result = ::select(0, nullptr, &write_fds, &except_fds, &tv);
 #else
     result = ::select(fd_ + 1, nullptr, &write_fds, nullptr, &tv);
 #endif

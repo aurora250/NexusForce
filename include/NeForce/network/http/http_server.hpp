@@ -179,6 +179,11 @@ public:
     };
 
 private:
+    struct async_session_entry {
+        weak_ptr<int> token;     ///< 会话存活令牌
+        function<void()> closer; ///< 关闭动作
+    };
+
     reactor* ctx_{nullptr};                               ///< 异步 I/O 执行上下文
     unique_ptr<tcp_server_base> server_;                  ///< TCP/SSL服务器
     vector<shared_ptr<http2_connection>> h2_connections_; ///< 活跃的HTTP/2连接
@@ -201,9 +206,15 @@ private:
     atomic<size_t> active_connections_{0};      ///< 当前活跃连接数
     string metrics_path_{"/metrics"};           ///< Prometheus 端点路径
     atomic<bool> http3_tcp_isolated_{false};
-    atomic<bool> stopping_{false};         ///< 服务器正在停止
-    bool h2_stopping_{false};              ///< 停止期间拒绝新的 HTTP/2 连接
-    bool metrics_endpoint_enabled_{false}; ///< 是否注册了 Prometheus 端点
+    atomic<bool> stopping_{false}; ///< 服务器正在停止
+
+    shared_ptr<atomic<bool>> lifetime_{make_shared<atomic<bool>>(true)}; ///< 异步会话生命周期令牌
+    atomic<bool> deferred_stop_running_{false};                          ///< 是否已有延迟停机线程在执行
+
+    mutable mutex async_sessions_mutex_;         ///< 保护异步 HTTP/1 会话关闭动作
+    vector<async_session_entry> async_sessions_; ///< 活跃异步 HTTP/1 会话关闭动作
+    bool h2_stopping_{false};                    ///< 停止期间拒绝新的 HTTP/2 连接
+    bool metrics_endpoint_enabled_{false};       ///< 是否注册了 Prometheus 端点
 
     bool start_http3_listener();
     void stop_http3_listener() noexcept;
@@ -213,34 +224,49 @@ private:
 
     mutable mutex active_socket_mutex_;         ///< 保护活跃客户端 socket 表
     vector<native_socket_type> active_sockets_; ///< 处于 HTTP/1 阻塞循环的连接句柄
+    vector<native_socket_type> idle_sockets_;   ///< 当前阻塞等待下一个请求的连接句柄
     unordered_map<string, function<bool(http_request&, tcp_socket*)>> upgrade_handlers_;
 
     void register_active_socket(native_socket_type handle);
     void unregister_active_socket(native_socket_type handle) noexcept;
     void shutdown_active_sockets() noexcept;
+    void shutdown_idle_sockets() noexcept;
+    void mark_socket_idle(native_socket_type handle);
+    void mark_socket_busy(native_socket_type handle) noexcept;
     void drain_http2_connections();
+    void perform_stop() noexcept;
+    void track_async_session(weak_ptr<int> token, function<void()> closer);
+    void close_async_sessions() noexcept;
 
     void prepare_dispatch(http_request& request);
     void finish_dispatch(http_request& request, http_response& response);
     static http_request parse_request(tcp_socket* client_socket, byte_size max_header_size, byte_size max_body_size,
-                                      size_t max_header_count, milliseconds body_read_timeout, string& pending,
-                                      const pre_body_handler& pre_body_handler);
+                                      size_t max_header_count, milliseconds body_read_timeout,
+                                      milliseconds request_read_timeout, string& pending,
+                                      const pre_body_handler& pre_body_handler, const atomic<bool>* stopping = nullptr);
 
 public:
     byte_size max_server_header_size{16_KB}; ///< 最大请求头大小
     byte_size max_server_body_size{100_MB};  ///< 最大请求体大小
     vector<string> connect_allowlist;        ///< CONNECT 目标白名单
 
-    size_t max_connections_per_ip{0};        ///< 每 IP 最大连接数，0 表示不限制
-    size_t max_header_count{100};            ///< 最大请求头数量
-    size_t max_keep_alive_requests{1000};    ///< 单连接最大 keep-alive 请求数，0 表示不限制
-    size_t max_h2c_upgrades{32};             ///< 最大 h2c 升级连接数
-    milliseconds h2_drain_timeout{5000};     ///< 停止时等待正在处理的 HTTP/2 流的上限
-    milliseconds body_read_timeout{30000};   ///< 请求体读取超时
-    uint32_t h2_max_concurrent_streams{100}; ///< HTTP/2 单连接最大并发流数
-    bool enable_websocket{true};             ///< 是否启用 WebSocket
-    bool enable_connect{false};              ///< 是否启用 CONNECT 隧道
-    bool trust_proxy_headers{false};         ///< 是否信任 X-Forwarded-For / X-Real-IP
+    size_t max_connections_per_ip{0};           ///< 每 IP 最大连接数，0 表示不限制
+    size_t max_header_count{100};               ///< 最大请求头数量
+    size_t max_keep_alive_requests{1000};       ///< 单连接最大 keep-alive 请求数，0 表示不限制
+    size_t max_h2c_upgrades{32};                ///< 最大 h2c 升级连接数
+    milliseconds h2_drain_timeout{5000};        ///< 停止时等待正在处理的 HTTP/2 流的上限
+    milliseconds body_read_timeout{30000};      ///< 请求体读取超时
+    milliseconds request_read_timeout{30000};   ///< 单个请求总读取上限，0 表示不限制
+    milliseconds response_write_timeout{30000}; ///< 单次响应写超时，0 表示不限制
+    milliseconds shutdown_grace_timeout{5000};  ///< stop() 等待在途 HTTP/1 请求完成的上限
+    size_t max_connections{1024};               ///< 最大并发 HTTP/1 连接处理数，0 表示不限制
+    size_t max_h2_connections{256};             ///< 最大并发 HTTP/2 连接数，0 表示不限制
+    size_t max_websocket_sessions{1024};        ///< 最大并发 WebSocket 会话数，0 表示不限制
+    byte_size h2_max_request_body_size{1_MB};   ///< 单个 HTTP/2 流的最大请求体，0 表示沿用连接默认值
+    uint32_t h2_max_concurrent_streams{100};    ///< HTTP/2 单连接最大并发流数
+    bool enable_websocket{true};                ///< 是否启用 WebSocket
+    bool enable_connect{false};                 ///< 是否启用 CONNECT 隧道
+    bool trust_proxy_headers{false};            ///< 是否信任 X-Forwarded-For / X-Real-IP
 
     /**
      * @brief 是否启用事件驱动 HTTP/1 连接循环

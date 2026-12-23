@@ -5,6 +5,7 @@
 #    include <windef.h>
 #    include <WinBase.h>
 #    include <handleapi.h>
+#    include <libloaderapi.h>
 #endif
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <NeForce/core/algorithm/compare.hpp>
@@ -14,7 +15,22 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
-#ifdef NEFORCE_PLATFORM_POSIX
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    struct semaphore_basic_information {
+        ::LONG current_count;
+        ::LONG maximum_count;
+    };
+
+    using nt_query_semaphore_fn = ::LONG(WINAPI*)(::HANDLE, unsigned long, void*, unsigned long, unsigned long*);
+
+    nt_query_semaphore_fn resolve_nt_query_semaphore() noexcept {
+        const ::HMODULE ntdll = ::GetModuleHandleW(L"ntdll.dll");
+        if (ntdll == nullptr) {
+            return nullptr;
+        }
+        return reinterpret_cast<nt_query_semaphore_fn>(::GetProcAddress(ntdll, "NtQuerySemaphore"));
+    }
+#else
     ::timespec relative_to_timespec(const nanoseconds relative) noexcept {
         ::timespec now{};
         ::clock_gettime(CLOCK_REALTIME, &now);
@@ -140,6 +156,19 @@ void semaphore::release(const long update) {
 
 int semaphore::value() const noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
+    static const nt_query_semaphore_fn query = resolve_nt_query_semaphore();
+
+    if (query != nullptr) {
+        semaphore_basic_information info{};
+        unsigned long returned = 0;
+        const ::LONG status =
+                query(const_cast<::HANDLE>(handle_), 0, &info, static_cast<unsigned long>(sizeof(info)), &returned);
+        if (status >= 0) {
+            return static_cast<int>(info.current_count);
+        }
+        return -1;
+    }
+
     const ::DWORD result = ::WaitForSingleObjectEx(const_cast<::HANDLE>(handle_), 0, FALSE);
     if (result == WAIT_OBJECT_0) {
         ::ReleaseSemaphore(const_cast<::HANDLE>(handle_), 1, nullptr);

@@ -9,6 +9,18 @@ using namespace neforce::http;
 using neforce::test::read_request_head;
 
 namespace {
+    void reset_close_socket(tcp_socket& socket) {
+        struct linger option{1, 0};
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        static_cast<void>(::setsockopt(static_cast<SOCKET>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                       reinterpret_cast<const char*>(&option), sizeof(option)));
+#else
+        static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                       reinterpret_cast<const char*>(&option), sizeof(option)));
+#endif
+        socket.close();
+    }
+
     void raw_send(tcp_socket& sock, const string_view data) {
         sock.send_all(memory_view<const char>(data.data(), data.size()));
     }
@@ -991,6 +1003,75 @@ TEST_F(HttpClientRetryIoTest, KeepAliveReusesTheConnectionForConsecutiveRequests
     EXPECT_EQ("ok", first.body);
     EXPECT_EQ("ok", second.body);
     EXPECT_EQ(2u, requests_on_one_connection);
+}
+
+TEST_F(HttpClientRetryIoTest, RetriesIdempotentRequestWhenIdleKeepAliveWasClosedByPeer) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+
+    thread server_thread([&] {
+        try {
+            {
+                tcp_socket sock = server.accept();
+                read_request_head(sock);
+                raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+                sock.close();
+            }
+            {
+                tcp_socket sock = server.accept();
+                read_request_head(sock);
+                raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nfresh");
+                sock.close();
+            }
+        } catch (const exception&) {
+        }
+    });
+
+    http_client client(ctx_);
+    const http_client_response first = client.get(server.base_url());
+    const http_client_response second = client.get(server.base_url());
+    server_thread.join();
+
+    EXPECT_EQ("ok", first.body);
+    EXPECT_EQ("fresh", second.body);
+}
+
+TEST_F(HttpClientStreamIoTest, RejectsConcurrentRequestWhileAnotherIsInFlight) {
+    loopback_http_server server;
+    ASSERT_NE(0u, server.port().value());
+
+    atomic<bool> request_seen{false};
+    thread server_thread([&] {
+        try {
+            tcp_socket sock = server.accept();
+            read_request_head(sock);
+            request_seen.store(true);
+            this_thread::sleep_for_ms(250);
+            raw_send(sock, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");
+            sock.close();
+        } catch (const exception&) {
+        }
+    });
+
+    auto client = make_shared<http_client>(ctx_);
+    http_client_response first;
+    exception_ptr worker_error;
+    thread worker([&] {
+        try {
+            first = client->get(server.base_url());
+        } catch (...) {
+            worker_error = current_exception();
+        }
+    });
+    for (int i = 0; i < 1000 && !request_seen.load(); ++i) {
+        this_thread::sleep_for_ms(1);
+    }
+    EXPECT_THROW((client->get(server.base_url())), value_exception);
+    worker.join();
+    server_thread.join();
+
+    EXPECT_EQ(worker_error, nullptr);
+    EXPECT_EQ("ok", first.body);
 }
 
 TEST_F(HttpClientRetryIoTest, NoContentResponseKeepsConnectionUsable) {
@@ -3780,8 +3861,8 @@ TEST_F(HttpClientRetryIoTest, StalledConnectionSendFailureIsReportedByAllRequest
             for (int i = 0; i < 5; ++i) {
                 tcp_socket sock = server.accept();
                 ++accepts;
-                this_thread::sleep_for_ms(100);
-                sock.close();
+                this_thread::sleep_for_ms(20);
+                reset_close_socket(sock);
             }
         } catch (const exception&) {
         }
@@ -3795,6 +3876,7 @@ TEST_F(HttpClientRetryIoTest, StalledConnectionSendFailureIsReportedByAllRequest
         http_client client(ctx_, cfg);
         ASSERT_TRUE(client.get_client().connect("127.0.0.1", server.port()));
         ASSERT_TRUE(client.get_client().socket().set_send_buffer_size(4096));
+        this_thread::sleep_for_ms(100);
         auto request = make_get_request(server, "/send-request");
         request.method = http_method::POST();
         request.body = body;
@@ -3806,6 +3888,7 @@ TEST_F(HttpClientRetryIoTest, StalledConnectionSendFailureIsReportedByAllRequest
         http_client client(ctx_, cfg);
         ASSERT_TRUE(client.get_client().connect("127.0.0.1", server.port()));
         ASSERT_TRUE(client.get_client().socket().set_send_buffer_size(4096));
+        this_thread::sleep_for_ms(100);
         auto request = make_get_request(server, "/send-stream");
         request.method = http_method::POST();
         request.body = body;
@@ -3820,6 +3903,7 @@ TEST_F(HttpClientRetryIoTest, StalledConnectionSendFailureIsReportedByAllRequest
         http_client client(ctx_, cfg);
         ASSERT_TRUE(client.get_client().connect("127.0.0.1", server.port()));
         ASSERT_TRUE(client.get_client().socket().set_send_buffer_size(4096));
+        this_thread::sleep_for_ms(100);
         auto request = make_get_request(server, "/send-fast");
         request.method = http_method::POST();
         request.body = body;
@@ -3832,6 +3916,7 @@ TEST_F(HttpClientRetryIoTest, StalledConnectionSendFailureIsReportedByAllRequest
         http_client client(ctx_, cfg);
         ASSERT_TRUE(client.get_client().connect("127.0.0.1", server.port()));
         ASSERT_TRUE(client.get_client().socket().set_send_buffer_size(4096));
+        this_thread::sleep_for_ms(100);
         auto request = make_get_request(server, "/send-raw");
         request.method = http_method::POST();
         request.body = body;
@@ -3844,6 +3929,7 @@ TEST_F(HttpClientRetryIoTest, StalledConnectionSendFailureIsReportedByAllRequest
         http_client client(ctx_, cfg);
         ASSERT_TRUE(client.get_client().connect("127.0.0.1", server.port()));
         ASSERT_TRUE(client.get_client().socket().set_send_buffer_size(4096));
+        this_thread::sleep_for_ms(100);
         const string raw_request =
                 "POST /send-raw-string HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: " + to_string(body.size()) +
                 "\r\n\r\n" + body;

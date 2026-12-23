@@ -1,0 +1,151 @@
+{
+  "BUG": {
+    "921": {
+      "name": "TXT query error if empty TXT record exists",
+      "state": "FIXED",
+      "reason": "parse_txt_record 对零长度字符字符串不再读取越界地址，空 TXT 记录可正常解析。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_message.cpp": [
+          "DnsResponseParsing.AcceptsEmptyTxtRecord"
+        ]
+      }
+    },
+    "1418": {
+      "name": "ares_dns_ttl_as_int: treat TTL values with MSB set (> INT_MAX) as 0 per RFC 2181 §8",
+      "state": "FIXED",
+      "reason": "dns_message 与 resolver 两套解析器都将最高位为 1 的 TTL 归零。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_message.cpp": [
+          "DnsMessageWire.ClampsHighBitTtlToZero",
+          "DnsResponseParsing.ClampsHighBitTtlToZero"
+        ]
+      }
+    },
+    "1382": {
+      "name": "OPT RR outside ADDITIONAL is accepted by the parser",
+      "state": "FIXED",
+      "reason": "两套解析器只允许 OPT 位于 ADDITIONAL，其他 section 返回解析错误。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_message.cpp": [
+          "DnsMessageWire.RejectsOptOutsideAdditionalSection",
+          "DnsResponseParsing.RejectsOptOutsideAdditionalSection"
+        ]
+      }
+    },
+    "1137": {
+      "name": "Multiple OPT records accepted in a single DNS response",
+      "state": "FIXED",
+      "reason": "解析器维护 opt_seen，第二个 OPT 直接拒绝。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_message.cpp": [
+          "DnsMessageWire.RejectsMultipleOptRecords"
+        ]
+      }
+    },
+    "1426": {
+      "name": "Unsorted/duplicate SVCB SvcParamKeys and invalid CAA Tag/Value handling",
+      "state": "FIXED",
+      "reason": "SVCB 参数要求 key 严格递增并校验 known-key 长度；CAA Tag 非空且仅 ASCII 字母数字，空 Value 合法。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_message.cpp": [
+          "DnsMessageWire.RejectsInvalidCaaTagAndAcceptsEmptyValue",
+          "DnsMessageWire.RejectsUnsortedSvcbParameters",
+          "DnsResponseParsing.RejectsInvalidCaaTag"
+        ]
+      }
+    },
+    "1293": {
+      "name": "Query cache serves a stale NODATA answer for up to qcache_max_ttl",
+      "state": "FIXED",
+      "reason": "NODATA 使用 SOA TTL 与 MINIMUM 的较小值；无 SOA 时不缓存。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_resolver.cpp": [
+          "DnsResolverCache.EffectiveTTLNodataUsesSoaMinimum",
+          "DnsResolverCache.EffectiveTTLNxdomainWithoutSoaUsesNegativeDefault",
+          "DnsResolverCache.EffectiveTTLServfailIsNotCached"
+        ]
+      }
+    },
+    "1025": {
+      "name": "DNS query is not going to 2nd server when 1st server returns rcode 1/3",
+      "state": "FIXED",
+      "reason": "query_with_pool 对任何非零 RCODE 尝试下一台上游。",
+      "regression": {
+        "tests/integration/test_dns_resolver.cpp": [
+          "DnsResolverIntegration.FailoverOnServfailResponse"
+        ]
+      }
+    },
+    "1027": {
+      "name": "c-ares doesn't try further servers when response has no requested records",
+      "state": "FIXED",
+      "reason": "NOERROR 空回答且无 SOA 时继续尝试下一台上游。",
+      "regression": {
+        "tests/integration/test_dns_resolver.cpp": [
+          "DnsResolverIntegration.FailoverOnServfailResponse"
+        ]
+      }
+    },
+    "1436": {
+      "name": "localhost names with a trailing dot are not treated as localhost",
+      "state": "FIXED",
+      "reason": "同步/异步查询对 localhost 及 *.localhost（忽略末尾点）直接返回 loopback。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_resolver.cpp": [
+          "DnsResolverFeatures.ResolveLocalhostWithTrailingDot"
+        ]
+      }
+    },
+    "1049": {
+      "name": "/etc/hosts processing mixing entries",
+      "state": "FIXED",
+      "reason": "lookup_hosts 收集并去重同名多地址，不再只返回第一条。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_resolver.cpp": [
+          "DnsResolverFeatures.ResolveEndpointsFromHosts"
+        ]
+      }
+    },
+    "1274": {
+      "name": "resolv.conf trailing inline comment after nameserver",
+      "state": "FIXED",
+      "reason": "system config 解析剥离 #/; 行内注释。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_system_config.cpp": [
+          "DNSSystemConfigTest.ParsesResolvConfDirectives"
+        ]
+      }
+    },
+    "1401": {
+      "name": "ares_dns_write silently truncates names whose escaped form exceeds 511 characters",
+      "state": "NOT EXIST",
+      "reason": "本库名称使用 string 与 wire byte 长度，不使用 512 字节定长缓冲区；新增最大合法名称往返测试。",
+      "regression": {
+        "tests/unit/network/dns/test_dns_message.cpp": [
+          "DnsMessageWire.MaxLengthNameRoundTripsWithoutTruncation"
+        ]
+      }
+    },
+    "1403": {
+      "name": "ares_dns_write_buf_tcp skews compression pointers by bytes in connection buffer",
+      "state": "NOT EXIST",
+      "reason": "本库 dns_message::serialize 从 DNS 报文偏移 0 开始，TCP 长度前缀由传输层独立添加。",
+      "regression": {}
+    },
+    "1181": {
+      "name": "SRV record should not allow name compression",
+      "state": "NOT EXIST",
+      "reason": "本库有意保持 SRV TARGET 压缩宽松兼容，以对齐 c-ares #1287 后的互操作取舍；不视为缺陷。",
+      "regression": {}
+    }
+  },
+  "FEATURE": [
+    "609",
+    "612",
+    "818",
+    "566",
+    "470",
+    "387"
+  ],
+  "QUESTION": []
+}

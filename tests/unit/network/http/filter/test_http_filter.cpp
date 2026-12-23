@@ -5,9 +5,9 @@
 #include <NeForce/network/http/async_filter.hpp>
 #include <NeForce/network/http/http_cache.hpp>
 #include <NeForce/network/http/http_router.hpp>
+#include <helper/http_cache_helpers.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/http_cache_helpers.hpp"
-#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
 using neforce::test::make_request;
@@ -2525,4 +2525,51 @@ TEST(HttpFilterChainExtra, ReferenceFiltersAccumulateAcrossVectorGrowth) {
     EXPECT_TRUE(third.post_called);
     chain.clear();
     EXPECT_TRUE(chain.empty());
+}
+
+TEST(RequestValidatorSecurity, PathParametersDoNotSatisfyQueryValidation) {
+    request_validator validator;
+    auto id = query_field("id", request_field_type::integer);
+    id.required = true;
+    validator.add_field(move(id));
+
+    http_request request;
+    request.parameters["id"] = "42"; // route path parameter with the same name
+    EXPECT_FALSE(validator.validate(request).valid);
+
+    request.query = "id=7";
+    const auto result = validator.validate(request);
+    ASSERT_TRUE(result.valid);
+    EXPECT_EQ(result.values.find("id")->second, "7");
+}
+
+TEST(RequestValidatorSecurity, DefaultDoesNotOverwritePathParameter) {
+    request_validator validator;
+    auto limit = query_field("limit", request_field_type::integer);
+    limit.default_value = "20";
+    validator.add_field(move(limit));
+
+    http_request request;
+    request.parameters["limit"] = "route-value";
+    const auto result = validator.validate(request);
+    EXPECT_TRUE(result.valid);
+    EXPECT_EQ(request.parameter("limit"), "route-value");
+}
+
+TEST(RequestValidatorSecurity, PatternInputIsLengthBounded) {
+    request_validator validator;
+    validator.max_pattern_input = 4_B;
+    auto code = query_field("code", request_field_type::string);
+    code.pattern = "[a-z]+";
+    validator.add_field(move(code));
+
+    http_request too_long;
+    too_long.query = "code=abcde";
+    const auto rejected = validator.validate(too_long);
+    ASSERT_FALSE(rejected.valid);
+    EXPECT_EQ(rejected.errors[0].code, "max_length");
+
+    http_request ok;
+    ok.query = "code=abcd";
+    EXPECT_TRUE(validator.validate(ok).valid);
 }

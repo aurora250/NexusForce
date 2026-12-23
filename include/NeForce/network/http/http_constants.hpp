@@ -791,77 +791,79 @@ public:
     static const http_cookie_name& PHPSESSID();    ///< PHP会话ID
     static const http_cookie_name& ASPSESSIONID(); ///< ASP会话ID
 
-    NEFORCE_NODISCARD const string& cookie_name() const& noexcept;
+    NEFORCE_NODISCARD string_view cookie_name() const& noexcept;
     NEFORCE_NODISCARD string cookie_name() && noexcept;
 
     NEFORCE_NODISCARD string to_string() const;
 };
 
 
-struct NEFORCE_API http_key {
-    static const string& Access_Control_Allow_Credentials();
-    static const string& Access_Control_Allow_Headers();
-    static const string& Access_Control_Allow_Methods();
-    static const string& Access_Control_Allow_Origin();
-    static const string& Access_Control_Expose_Headers();
-    static const string& Access_Control_Max_Age();
-    static const string& Access_Control_Request_Headers();
-    static const string& Access_Control_Request_Method();
-    static const string& Age();
-    static const string& Allow();
-    static const string& Authorization();
-    static const string& Cache_Control();
-    static const string& Connection();
-    static const string& Content_Encoding();
-    static const string& Content_Length();
-    static const string& Content_Range();
-    static const string& Content_Type();
-    static const string& Cookie();
-    static const string& Date();
-    static const string& ETag();
-    static const string& Expect();
-    static const string& Expires();
-    static const string& Forwarded();
-    static const string& Host();
-    static const string& If_Modified_Since();
-    static const string& If_None_Match();
-    static const string& If_Range();
-    static const string& Last_Modified();
-    static const string& Lax();
-    static const string& Location();
-    static const string& Origin();
-    static const string& Proxy_Authenticate();
-    static const string& Proxy_Authorization();
-    static const string& Range();
-    static const string& Retry_After();
-    static const string& Sec_WebSocket_Accept();
-    static const string& Sec_WebSocket_Extensions();
-    static const string& Sec_WebSocket_Key();
-    static const string& Sec_WebSocket_Protocol();
-    static const string& Sec_WebSocket_Version();
-    static const string& Server();
-    static const string& Set_Cookie();
-    static const string& Strict();
-    static const string& TE();
-    static const string& Trailer();
-    static const string& Transfer_Encoding();
-    static const string& Upgrade();
-    static const string& User_Agent();
-    static const string& Vary();
-    static const string& Via();
-    static const string& WWW_Authenticate();
-    static const string& X_Forwarded_For();
-    static const string& X_Forwarded_Host();
-    static const string& X_Forwarded_Proto();
-    static const string& X_Real_IP();
+struct http_key {
+    static constexpr string_view Access_Control_Allow_Credentials() noexcept {
+        return "Access-Control-Allow-Credentials";
+    }
+    static constexpr string_view Access_Control_Allow_Headers() noexcept { return "Access-Control-Allow-Headers"; }
+    static constexpr string_view Access_Control_Allow_Methods() noexcept { return "Access-Control-Allow-Methods"; }
+    static constexpr string_view Access_Control_Allow_Origin() noexcept { return "Access-Control-Allow-Origin"; }
+    static constexpr string_view Access_Control_Expose_Headers() noexcept { return "Access-Control-Expose-Headers"; }
+    static constexpr string_view Access_Control_Max_Age() noexcept { return "Access-Control-Max-Age"; }
+    static constexpr string_view Access_Control_Request_Headers() noexcept { return "Access-Control-Request-Headers"; }
+    static constexpr string_view Access_Control_Request_Method() noexcept { return "Access-Control-Request-Method"; }
+    static constexpr string_view Age() noexcept { return "Age"; }
+    static constexpr string_view Allow() noexcept { return "Allow"; }
+    static constexpr string_view Authorization() noexcept { return "Authorization"; }
+    static constexpr string_view Cache_Control() noexcept { return "Cache-Control"; }
+    static constexpr string_view Connection() noexcept { return "Connection"; }
+    static constexpr string_view Content_Encoding() noexcept { return "Content-Encoding"; }
+    static constexpr string_view Content_Length() noexcept { return "Content-Length"; }
+    static constexpr string_view Content_Range() noexcept { return "Content-Range"; }
+    static constexpr string_view Content_Type() noexcept { return "Content-Type"; }
+    static constexpr string_view Cookie() noexcept { return "Cookie"; }
+    static constexpr string_view Date() noexcept { return "Date"; }
+    static constexpr string_view ETag() noexcept { return "ETag"; }
+    static constexpr string_view Expect() noexcept { return "Expect"; }
+    static constexpr string_view Expires() noexcept { return "Expires"; }
+    static constexpr string_view Forwarded() noexcept { return "Forwarded"; }
+    static constexpr string_view Host() noexcept { return "Host"; }
+    static constexpr string_view If_Modified_Since() noexcept { return "If-Modified-Since"; }
+    static constexpr string_view If_None_Match() noexcept { return "If-None-Match"; }
+    static constexpr string_view If_Range() noexcept { return "If-Range"; }
+    static constexpr string_view Last_Modified() noexcept { return "Last-Modified"; }
+    static constexpr string_view Lax() noexcept { return "Lax"; }
+    static constexpr string_view Location() noexcept { return "Location"; }
+    static constexpr string_view Origin() noexcept { return "Origin"; }
+    static constexpr string_view Proxy_Authenticate() noexcept { return "Proxy-Authenticate"; }
+    static constexpr string_view Proxy_Authorization() noexcept { return "Proxy-Authorization"; }
+    static constexpr string_view Range() noexcept { return "Range"; }
+    static constexpr string_view Retry_After() noexcept { return "Retry-After"; }
+    static constexpr string_view Sec_WebSocket_Accept() noexcept { return "Sec-WebSocket-Accept"; }
+    static constexpr string_view Sec_WebSocket_Extensions() noexcept { return "Sec-WebSocket-Extensions"; }
+    static constexpr string_view Sec_WebSocket_Key() noexcept { return "Sec-WebSocket-Key"; }
+    static constexpr string_view Sec_WebSocket_Protocol() noexcept { return "Sec-WebSocket-Protocol"; }
+    static constexpr string_view Sec_WebSocket_Version() noexcept { return "Sec-WebSocket-Version"; }
+    static constexpr string_view Server() noexcept { return "Server"; }
+    static constexpr string_view Set_Cookie() noexcept { return "Set-Cookie"; }
+    static constexpr string_view Strict() noexcept { return "Strict"; }
+    static constexpr string_view TE() noexcept { return "TE"; }
+    static constexpr string_view Trailer() noexcept { return "Trailer"; }
+    static constexpr string_view Transfer_Encoding() noexcept { return "Transfer-Encoding"; }
+    static constexpr string_view Upgrade() noexcept { return "Upgrade"; }
+    static constexpr string_view User_Agent() noexcept { return "User-Agent"; }
+    static constexpr string_view Vary() noexcept { return "Vary"; }
+    static constexpr string_view Via() noexcept { return "Via"; }
+    static constexpr string_view WWW_Authenticate() noexcept { return "WWW-Authenticate"; }
+    static constexpr string_view X_Forwarded_For() noexcept { return "X-Forwarded-For"; }
+    static constexpr string_view X_Forwarded_Host() noexcept { return "X-Forwarded-Host"; }
+    static constexpr string_view X_Forwarded_Proto() noexcept { return "X-Forwarded-Proto"; }
+    static constexpr string_view X_Real_IP() noexcept { return "X-Real-IP"; }
 
-    static const string& Strict_Transport_Security();
-    static const string& X_Frame_Options();
-    static const string& X_Content_Type_Options();
-    static const string& Content_Security_Policy();
-    static const string& X_XSS_Protection();
-    static const string& Referrer_Policy();
-    static const string& Permissions_Policy();
+    static constexpr string_view Strict_Transport_Security() noexcept { return "Strict-Transport-Security"; }
+    static constexpr string_view X_Frame_Options() noexcept { return "X-Frame-Options"; }
+    static constexpr string_view X_Content_Type_Options() noexcept { return "X-Content-Type-Options"; }
+    static constexpr string_view Content_Security_Policy() noexcept { return "Content-Security-Policy"; }
+    static constexpr string_view X_XSS_Protection() noexcept { return "X-XSS-Protection"; }
+    static constexpr string_view Referrer_Policy() noexcept { return "Referrer-Policy"; }
+    static constexpr string_view Permissions_Policy() noexcept { return "Permissions-Policy"; }
 };
 
 /** @} */ // Http

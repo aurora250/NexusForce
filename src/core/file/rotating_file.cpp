@@ -152,7 +152,7 @@ bool rotating_file::open_at(const size_t index, const bool truncate) {
     }
 
     const bool append = !truncate && (index == 0 ? options_.append : options_.append_rotated);
-    if (!file_.open(target, append, file_access::write, file_shared::share_read_write,
+    if (!file_.open(target, append, file_access::write, file_shared::share_read_write | file_shared::share_delete,
                     truncate ? file_creation::create_force : file_creation::open_force)) {
         return false;
     }

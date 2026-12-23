@@ -94,6 +94,8 @@ max_stream_data_bidi_local_remote_(max_stream_data_local_),
 max_stream_data_bidi_remote_remote_(max_stream_data_local_),
 max_stream_data_uni_remote_(max_stream_data_local_),
 max_streams_local_(initial_max_streams),
+max_streams_bidi_local_(initial_max_streams),
+max_streams_uni_local_(initial_max_streams),
 max_streams_bidi_remote_(initial_max_streams),
 max_streams_uni_remote_(initial_max_streams),
 next_bidi_(role == quic_endpoint_role::client ? 0 : 1),
@@ -175,7 +177,8 @@ quic_stream* quic_connection::ensure_stream(const uint64_t stream_id, quic_conne
     }
 
     const bool bidirectional = is_bidirectional_stream(stream_id);
-    if (stream_id / 4 >= max_streams_local_) {
+    const uint64_t stream_index = stream_id / 4;
+    if (bidirectional ? stream_index >= max_streams_bidi_local_ : stream_index >= max_streams_uni_local_) {
         error = quic_connection_error::stream_limit;
         return nullptr;
     }
@@ -419,6 +422,44 @@ bool quic_connection::receive_max_streams(const bool bidirectional, const uint64
     }
     value = byte_size{maximum};
     return true;
+}
+
+bool quic_connection::reclaim_closed_streams(uint64_t& bidirectional_limit, uint64_t& unidirectional_limit,
+                                             const function<bool(uint64_t)>& keep) {
+    bidirectional_limit = 0;
+    unidirectional_limit = 0;
+    uint64_t reclaimed_bidi = 0;
+    uint64_t reclaimed_uni = 0;
+    for (auto it = streams_.begin(); it != streams_.end();) {
+        const quic_stream& stream = it->second;
+        if (stream.state != quic_stream_state::closed || !stream.buffered_data.empty() ||
+            !stream.out_of_order_segments.empty()) {
+            ++it;
+            continue;
+        }
+        if (keep && keep(it->first)) {
+            // The peer may still need retransmissions or queued writes for this stream.
+            ++it;
+            continue;
+        }
+        if (!is_local_stream(it->first)) {
+            if (is_bidirectional_stream(it->first)) {
+                ++reclaimed_bidi;
+            } else {
+                ++reclaimed_uni;
+            }
+        }
+        it = streams_.erase(it);
+    }
+    if (reclaimed_bidi != 0) {
+        max_streams_bidi_local_ = min<uint64_t>(max_streams_bidi_local_ + reclaimed_bidi, quic_max_stream_count);
+        bidirectional_limit = max_streams_bidi_local_;
+    }
+    if (reclaimed_uni != 0) {
+        max_streams_uni_local_ = min<uint64_t>(max_streams_uni_local_ + reclaimed_uni, quic_max_stream_count);
+        unidirectional_limit = max_streams_uni_local_;
+    }
+    return reclaimed_bidi != 0 || reclaimed_uni != 0;
 }
 
 bool quic_connection::receive_reset_stream(const quic_frame& frame, quic_connection_error& error) {

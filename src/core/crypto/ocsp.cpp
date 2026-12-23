@@ -137,7 +137,7 @@ namespace {
         }
         id.issuer_name_hash.assign(issuer_name_hash_element.value.begin(), issuer_name_hash_element.value.end());
         id.issuer_key_hash.assign(issuer_key_hash_element.value.begin(), issuer_key_hash_element.value.end());
-        id.serial_number = to_hex(serial_element.value, hex_case::upper);
+        id.serial_number = inner::serial_to_hex(serial_element.value);
         return true;
     }
 

@@ -1554,3 +1554,33 @@ TEST(qpack_standard, encoder_resolves_dynamic_name_at_base_boundary) {
         EXPECT_EQ(encoder.table_size(), 2U);
     }
 }
+
+TEST(qpack_standard, decoder_rejects_oversized_decoded_field_list) {
+    qpack_encoder encoder(0_B, 0);
+    encoder.set_huffman_enabled(false);
+    char big[201];
+    for (size_t i = 0; i < 200; ++i) {
+        big[i] = 'v';
+    }
+    big[200] = '\0';
+    const auto section = encoder.encode({make_field("x-big", big)}, 4);
+    qpack_decoder decoder(0_B, 0, 64_B, 64_B);
+    qpack_error error = qpack_error::none;
+    vector<qpack_field> fields;
+    EXPECT_FALSE(
+            decoder.decode_field_section(4, section.field_section.data(), section.field_section.size(), fields, error));
+    EXPECT_EQ(error, qpack_error::field_list_too_large);
+    EXPECT_TRUE(fields.empty());
+}
+
+TEST(qpack_standard, decoder_bounds_partial_encoder_stream_buffer) {
+    byte_vector partial;
+    qpack_encode_integer(100, 5, 0x40, partial);
+    for (int i = 0; i < 20; ++i) {
+        partial.push_back(static_cast<byte_t>('a'));
+    }
+    qpack_decoder decoder(0_B, 0, 64_KB, 8_B);
+    qpack_error error = qpack_error::none;
+    EXPECT_FALSE(decoder.feed_encoder_stream(partial.data(), partial.size(), error));
+    EXPECT_EQ(error, qpack_error::encoder_stream_overflow);
+}

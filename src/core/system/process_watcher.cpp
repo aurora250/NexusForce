@@ -21,6 +21,7 @@ process_watcher::~process_watcher() {
 bool process_watcher::supports_pty() noexcept { return pseudo_terminal::is_available(); }
 
 void process_watcher::release_handles() {
+    running_ = false;
 #ifndef NEFORCE_PLATFORM_WINDOWS
     if (term_ != nullptr) {
         ctx_.remove_fd(term_->master_handle());

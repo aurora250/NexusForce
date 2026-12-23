@@ -362,3 +362,47 @@ TEST(HttpClientPoolTest, PoolExhaustedReturnsServiceUnavailable) {
     }
     server.stop();
 }
+
+TEST(HttpCircuitBreakerTest, ReleasePermitReturnsTheHalfOpenSlot) {
+    http_circuit_breaker breaker(1, milliseconds(0), 1);
+    breaker.on_failure();
+    EXPECT_EQ(breaker.state(), http_circuit_state::open);
+    EXPECT_TRUE(breaker.allow());
+    EXPECT_EQ(breaker.state(), http_circuit_state::half_open);
+    EXPECT_FALSE(breaker.allow());
+    breaker.release_permit();
+    EXPECT_TRUE(breaker.allow());
+    breaker.release_permit();
+    breaker.on_success();
+    EXPECT_EQ(breaker.state(), http_circuit_state::closed);
+}
+
+TEST(HttpClientPoolTest, PruneRemovesEmptyHostEntries) {
+    const ports port = reserve_port();
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.router().get("/pool", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "pool";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    {
+        http_client_pool_config config;
+        config.max_connections_per_host = 1;
+        config.max_idle_connections_per_host = 1;
+        config.idle_timeout = milliseconds{20};
+        http_client_pool pool(ioc, config);
+        const auto request = make_pool_request(port, "/pool");
+        EXPECT_EQ(static_cast<uint16_t>(pool.request(request).status), 200U);
+        EXPECT_EQ(pool.stats().hosts, 1U);
+        this_thread::sleep_for_ms(40);
+        pool.prune();
+        const auto stats = pool.stats();
+        EXPECT_EQ(stats.hosts, 0U);
+        EXPECT_EQ(stats.idle_connections, 0U);
+        EXPECT_EQ(stats.total_connections, 0U);
+    }
+    server.stop();
+}

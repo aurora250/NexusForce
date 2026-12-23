@@ -77,9 +77,12 @@ namespace {
                 return http3_error::no_error;
             case qpack_error::invalid_encoder_instruction:
             case qpack_error::invalid_insert_count_increment:
+            case qpack_error::encoder_stream_overflow:
                 return http3_error::qpack_encoder_stream_error;
             case qpack_error::invalid_decoder_instruction:
                 return http3_error::qpack_decoder_stream_error;
+            case qpack_error::field_list_too_large:
+                return http3_error::excessive_load;
             default:
                 return http3_error::qpack_decompression_failed;
         }
@@ -211,7 +214,7 @@ byte_vector http3_frame_codec::encode_max_push_id(const uint64_t push_id) {
 
 http3_message_codec::http3_message_codec() :
 encoder_(0_B, 0),
-decoder_(0_B, 0) {}
+decoder_(0_B, 0, 256_KB, 64_KB) {}
 
 http3_encoded_request http3_message_codec::encode_request(const uint64_t stream_id, const http3_request_head& head,
                                                           const string_view body, const bool last) {

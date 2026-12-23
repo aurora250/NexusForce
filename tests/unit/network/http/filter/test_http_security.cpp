@@ -1,6 +1,6 @@
 #include <NeForce/network/http/filter/http_security.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
 using neforce::test::make_request;
@@ -237,4 +237,20 @@ TEST(SecurityAdditional, HstsPreloadBoundaryAtExactlyOneYear) {
     http_response exact_response;
     exactly_one_year.post_filter(request, exact_response);
     EXPECT_TRUE(exact_response.header("Strict-Transport-Security").contains("preload"));
+}
+
+TEST(HstsStandards, TrustedProxyForwardedProtoEnablesHsts) {
+    security_headers_filter filter;
+    http_request request;
+    request.secure_transport = false;
+    request.trust_forwarded_headers = true;
+    request.set_header("X-Forwarded-Proto", "https");
+    http_response response;
+    filter.post_filter(request, response);
+    EXPECT_TRUE(response.header("Strict-Transport-Security").starts_with("max-age=31536000"));
+
+    request.set_header("X-Forwarded-Proto", "http");
+    http_response http_response_value;
+    filter.post_filter(request, http_response_value);
+    EXPECT_TRUE(http_response_value.header("Strict-Transport-Security").empty());
 }

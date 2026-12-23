@@ -608,84 +608,11 @@ const http_cookie_name& http_cookie_name::ASPSESSIONID() {
     return name;
 }
 
-const string& http_cookie_name::cookie_name() const& noexcept { return cookie_; }
+string_view http_cookie_name::cookie_name() const& noexcept { return cookie_.view(); }
 
 string http_cookie_name::cookie_name() && noexcept { return move(cookie_); }
 
 string http_cookie_name::to_string() const { return cookie_; }
-
-#ifdef __NEFORCE_HTTP_KEY_IMPL
-#    undef __NEFORCE_HTTP_KEY_IMPL
-#endif
-#define __NEFORCE_HTTP_KEY_IMPL(NAME, VALUE) \
-    const string& http_key::NAME() {         \
-        static string key{VALUE};            \
-        return key;                          \
-    }
-
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Allow_Credentials, "Access-Control-Allow-Credentials")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Allow_Headers, "Access-Control-Allow-Headers")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Allow_Methods, "Access-Control-Allow-Methods")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Allow_Origin, "Access-Control-Allow-Origin")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Max_Age, "Access-Control-Max-Age")
-__NEFORCE_HTTP_KEY_IMPL(Connection, "Connection")
-__NEFORCE_HTTP_KEY_IMPL(Content_Length, "Content-Length")
-__NEFORCE_HTTP_KEY_IMPL(Content_Type, "Content-Type")
-__NEFORCE_HTTP_KEY_IMPL(Lax, "Lax")
-__NEFORCE_HTTP_KEY_IMPL(Strict, "Strict")
-__NEFORCE_HTTP_KEY_IMPL(X_Forwarded_Proto, "X-Forwarded-Proto")
-__NEFORCE_HTTP_KEY_IMPL(Strict_Transport_Security, "Strict-Transport-Security")
-__NEFORCE_HTTP_KEY_IMPL(X_Frame_Options, "X-Frame-Options")
-__NEFORCE_HTTP_KEY_IMPL(X_Content_Type_Options, "X-Content-Type-Options")
-__NEFORCE_HTTP_KEY_IMPL(Content_Security_Policy, "Content-Security-Policy")
-__NEFORCE_HTTP_KEY_IMPL(X_XSS_Protection, "X-XSS-Protection")
-__NEFORCE_HTTP_KEY_IMPL(Referrer_Policy, "Referrer-Policy")
-__NEFORCE_HTTP_KEY_IMPL(Permissions_Policy, "Permissions-Policy")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Expose_Headers, "Access-Control-Expose-Headers")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Request_Headers, "Access-Control-Request-Headers")
-__NEFORCE_HTTP_KEY_IMPL(Access_Control_Request_Method, "Access-Control-Request-Method")
-__NEFORCE_HTTP_KEY_IMPL(Age, "Age")
-__NEFORCE_HTTP_KEY_IMPL(Allow, "Allow")
-__NEFORCE_HTTP_KEY_IMPL(Authorization, "Authorization")
-__NEFORCE_HTTP_KEY_IMPL(Cache_Control, "Cache-Control")
-__NEFORCE_HTTP_KEY_IMPL(Content_Encoding, "Content-Encoding")
-__NEFORCE_HTTP_KEY_IMPL(Content_Range, "Content-Range")
-__NEFORCE_HTTP_KEY_IMPL(Cookie, "Cookie")
-__NEFORCE_HTTP_KEY_IMPL(Date, "Date")
-__NEFORCE_HTTP_KEY_IMPL(ETag, "ETag")
-__NEFORCE_HTTP_KEY_IMPL(Expect, "Expect")
-__NEFORCE_HTTP_KEY_IMPL(Expires, "Expires")
-__NEFORCE_HTTP_KEY_IMPL(Forwarded, "Forwarded")
-__NEFORCE_HTTP_KEY_IMPL(Host, "Host")
-__NEFORCE_HTTP_KEY_IMPL(If_Modified_Since, "If-Modified-Since")
-__NEFORCE_HTTP_KEY_IMPL(If_None_Match, "If-None-Match")
-__NEFORCE_HTTP_KEY_IMPL(If_Range, "If-Range")
-__NEFORCE_HTTP_KEY_IMPL(Last_Modified, "Last-Modified")
-__NEFORCE_HTTP_KEY_IMPL(Location, "Location")
-__NEFORCE_HTTP_KEY_IMPL(Origin, "Origin")
-__NEFORCE_HTTP_KEY_IMPL(Proxy_Authenticate, "Proxy-Authenticate")
-__NEFORCE_HTTP_KEY_IMPL(Proxy_Authorization, "Proxy-Authorization")
-__NEFORCE_HTTP_KEY_IMPL(Range, "Range")
-__NEFORCE_HTTP_KEY_IMPL(Retry_After, "Retry-After")
-__NEFORCE_HTTP_KEY_IMPL(Sec_WebSocket_Accept, "Sec-WebSocket-Accept")
-__NEFORCE_HTTP_KEY_IMPL(Sec_WebSocket_Extensions, "Sec-WebSocket-Extensions")
-__NEFORCE_HTTP_KEY_IMPL(Sec_WebSocket_Key, "Sec-WebSocket-Key")
-__NEFORCE_HTTP_KEY_IMPL(Sec_WebSocket_Protocol, "Sec-WebSocket-Protocol")
-__NEFORCE_HTTP_KEY_IMPL(Sec_WebSocket_Version, "Sec-WebSocket-Version")
-__NEFORCE_HTTP_KEY_IMPL(Server, "Server")
-__NEFORCE_HTTP_KEY_IMPL(Set_Cookie, "Set-Cookie")
-__NEFORCE_HTTP_KEY_IMPL(TE, "TE")
-__NEFORCE_HTTP_KEY_IMPL(Trailer, "Trailer")
-__NEFORCE_HTTP_KEY_IMPL(Transfer_Encoding, "Transfer-Encoding")
-__NEFORCE_HTTP_KEY_IMPL(Upgrade, "Upgrade")
-__NEFORCE_HTTP_KEY_IMPL(User_Agent, "User-Agent")
-__NEFORCE_HTTP_KEY_IMPL(Vary, "Vary")
-__NEFORCE_HTTP_KEY_IMPL(Via, "Via")
-__NEFORCE_HTTP_KEY_IMPL(WWW_Authenticate, "WWW-Authenticate")
-__NEFORCE_HTTP_KEY_IMPL(X_Forwarded_For, "X-Forwarded-For")
-__NEFORCE_HTTP_KEY_IMPL(X_Forwarded_Host, "X-Forwarded-Host")
-__NEFORCE_HTTP_KEY_IMPL(X_Real_IP, "X-Real-IP")
-#undef __NEFORCE_HTTP_KEY_IMPL
 
 bool http_iequals(const string_view lhs, const string_view rhs) noexcept {
     if (lhs.size() != rhs.size()) {

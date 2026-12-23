@@ -142,6 +142,8 @@ private:
         status state = status::not_found;    ///< 匹配状态
         http_handler_t handler;              ///< 命中的处理器
         vector<pair<string, string>> params; ///< 路径参数
+        bool negotiated = false;             ///< 是否经内容协商选择，需 Vary: Accept
+        bool content_type_dependent = false; ///< 选择是否依赖请求 Content-Type，需 Vary: Content-Type
     };
 
     flat_unordered_map<string, vector<route_entry>> routes_;            ///< HTTP 方法到路由条目的映射
@@ -162,6 +164,8 @@ private:
     friend class http_server;
 
     NEFORCE_NODISCARD http_handler_t find_handler(const http_method& method, const string& path, http_request& request);
+    NEFORCE_NODISCARD http_handler_t find_legacy_handler(const http_method& method, const string& path,
+                                                         http_request& request);
     NEFORCE_NODISCARD string allowed_methods(const string& path) const;
     NEFORCE_NODISCARD string normalize_path(const string& path) const;
     NEFORCE_NODISCARD bool path_exists(const string& path) const;

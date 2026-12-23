@@ -19,6 +19,36 @@ namespace {
                                    const_byte_view(ticket.data(), ticket.size()),
                                    system_clock::from_seconds(seconds(1700000000)), seconds(3600));
     }
+
+    byte_vector sign_session_body(byte_vector body) {
+        const byte_vector digest = SHA256::hash(const_byte_view(body.data(), body.size()));
+        body.insert(body.end(), digest.begin(), digest.begin() + 16);
+        return body;
+    }
+
+    byte_vector make_session_body(const uint8_t format) {
+        const byte_vector secret = byte_vector(32, 0x11);
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_u8(format);
+        writer.write_be16(static_cast<uint16_t>(tls_version::tls_1_2));
+        writer.write_be16(static_cast<uint16_t>(tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256));
+        writer.write_be64(1700000000ULL);
+        writer.write_be32(3600);
+        writer.write_u8(1);
+        writer.write_u8(0x33);
+        writer.write_be16(static_cast<uint16_t>(secret.size()));
+        writer.write_bytes(secret);
+        writer.write_be16(0);
+        if (format >= 2) {
+            writer.write_u8(0);
+        }
+        if (format >= 3) {
+            writer.write_be32(0);
+            writer.write_u8(0);
+        }
+        return body;
+    }
 } // namespace
 
 
@@ -348,4 +378,132 @@ TEST(TlsSessionTest, RejectsInvalidPeerCertificateChain) {
     EXPECT_FALSE(tls_session::deserialize(const_byte_view(malformed.data(), malformed.size())).has_value());
     const byte_vector empty_chain = make_chain_blob(0, byte_vector());
     EXPECT_FALSE(tls_session::deserialize(const_byte_view(empty_chain.data(), empty_chain.size())).has_value());
+}
+
+TEST(TlsSessionTest, CreateRejectsInvalidVersionSuiteAndOversizedTicket) {
+    const byte_vector secret(32, 0x22);
+    EXPECT_FALSE(tls_session::create(static_cast<tls_version>(0x0301), tls_cipher_suite::tls_aes_128_gcm_sha256,
+                                     const_byte_view(), secret.view(), const_byte_view(), system_clock::now(),
+                                     seconds(60))
+                         .has_value());
+    EXPECT_FALSE(tls_session::create(tls_version::tls_1_3, static_cast<tls_cipher_suite>(0xFFFF), const_byte_view(),
+                                     secret.view(), const_byte_view(), system_clock::now(), seconds(60))
+                         .has_value());
+    const byte_vector oversized_ticket(65536, 0x11);
+    EXPECT_FALSE(tls_session::create(tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+                                     secret.view(), oversized_ticket.view(), system_clock::now(), seconds(60))
+                         .has_value());
+}
+
+TEST(TlsSessionTest, DefaultSessionPeerCertificatesAndOversizedChains) {
+    const tls_session empty;
+    EXPECT_TRUE(empty.peer_certificates().empty());
+    EXPECT_FALSE(empty.with_peer_certificates(vector<byte_vector>()).is_valid());
+    const optional<tls_session> base = make_session();
+    ASSERT_TRUE(base.has_value());
+    vector<byte_vector> too_many;
+    for (size_t index = 0; index < 33; ++index) {
+        too_many.push_back(byte_vector{0x01});
+    }
+    EXPECT_FALSE(base->with_peer_certificates(too_many).is_valid());
+    vector<byte_vector> oversized;
+    oversized.push_back(byte_vector(static_cast<size_t>(1024u * 1024u) + 1u, 0x01));
+    EXPECT_FALSE(base->with_peer_certificates(oversized).is_valid());
+}
+
+TEST(TlsSessionTest, DeserializeRejectsFormatVersionTimestampAndLengthErrors) {
+    byte_vector body = make_session_body(1);
+    body[0] = 0;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(1);
+    body[0] = 5;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+
+    body = make_session_body(1);
+    body[5] = 0x80;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(1);
+    body[13] = 0;
+    body[14] = 0;
+    body[15] = 0;
+    body[16] = 0;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+
+    body = make_session_body(1);
+    body[17] = 33;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(1);
+    body[19] = 0;
+    body[20] = 0;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(1);
+    body[19] = 0;
+    body[20] = 65;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(1);
+    body[19] = 0;
+    body[20] = 64;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(1);
+    body[53] = 0;
+    body[54] = 5;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+
+    body = make_session_body(3);
+    body[60] = 16;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+    body = make_session_body(3);
+    body[60] = 32;
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+
+    body = make_session_body(3);
+    body[0] = 4;
+    body.push_back(33);
+    EXPECT_FALSE(tls_session::deserialize(sign_session_body(body).view()).has_value());
+
+    body = make_session_body(3);
+    body[0] = 4;
+    body.push_back(1);
+    {
+        byte_vector with_zero = body;
+        byte_writer writer(with_zero);
+        writer.write_be32(0);
+        EXPECT_FALSE(tls_session::deserialize(sign_session_body(with_zero).view()).has_value());
+        byte_vector with_large = body;
+        byte_writer large_writer(with_large);
+        large_writer.write_be32(1024u * 1024u + 1u);
+        EXPECT_FALSE(tls_session::deserialize(sign_session_body(with_large).view()).has_value());
+        byte_vector truncated = body;
+        byte_writer truncated_writer(truncated);
+        truncated_writer.write_be32(4);
+        truncated_writer.write_u8(0xAA);
+        truncated_writer.write_u8(0xBB);
+        EXPECT_FALSE(tls_session::deserialize(sign_session_body(truncated).view()).has_value());
+    }
+}
+
+TEST(TlsSessionTest, DeserializeRestoresMultiplePeerCertificates) {
+    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    if (pem.empty()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt not found";
+    }
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(pem.data()), pem.size()));
+    ASSERT_TRUE(certificate.has_value());
+    const byte_vector der = certificate->der();
+    byte_vector body = make_session_body(3);
+    body[0] = 4;
+    body.push_back(2);
+    {
+        byte_writer writer(body);
+        for (int index = 0; index < 2; ++index) {
+            writer.write_be32(static_cast<uint32_t>(der.size()));
+            writer.write_bytes(der);
+        }
+    }
+    const byte_vector blob = sign_session_body(body);
+    const optional<tls_session> restored = tls_session::deserialize(blob.view());
+    ASSERT_TRUE(restored.has_value());
+    ASSERT_EQ(restored->peer_certificates().size(), 2u);
+    EXPECT_EQ(restored->peer_certificates().front(), der);
 }

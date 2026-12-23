@@ -30,10 +30,16 @@ TEST(CoreFileInfoTest, AttributesCanBeQueriedAndChangedOnOpenHandle) {
     EXPECT_NE(static_cast<native_id_type>(initial), 0);
     EXPECT_TRUE(info.set_attributes(file_attri::readonly));
     const auto readonly_attr = static_cast<native_id_type>(info.attributes());
-    EXPECT_EQ(readonly_attr & 0777, 0444);
     EXPECT_TRUE(info.set_attributes(file_attri::normal));
     const auto normal_attr = static_cast<native_id_type>(info.attributes());
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    constexpr auto readonly_flag = static_cast<native_id_type>(file_attri::readonly);
+    EXPECT_EQ(readonly_attr & readonly_flag, readonly_flag);
+    EXPECT_EQ(normal_attr & readonly_flag, 0u);
+#else
+    EXPECT_EQ(readonly_attr & 0777, 0444);
     EXPECT_NE(normal_attr & 0200, 0);
+#endif
 }
 
 TEST(CoreFileInfoTest, AccessAndWriteTimesRoundTripThroughOpenHandle) {

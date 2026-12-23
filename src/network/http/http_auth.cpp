@@ -8,6 +8,7 @@
 #include <NeForce/core/hash/hmac.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/kdf/bcrypt.hpp>
+#include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/core/numeric/random.hpp>
 #include <NeForce/core/time/datetime.hpp>
 NEFORCE_BEGIN_NAMESPACE__
@@ -45,8 +46,27 @@ namespace {
         return text;
     }
 
-    uint64_t json_uint(const json_value* value) {
-        return value != nullptr && value->is_number() ? value->as_number().as_uinteger() : 0;
+    // Parses a JWT NumericDate. Missing values, strings, booleans, fractional numbers and negative
+    // integers are rejected so that expiry enforcement can never be bypassed by a malformed claim.
+    bool json_numeric_date(const json_value* value, uint64_t& output) {
+        if (value == nullptr || !value->is_number()) {
+            return false;
+        }
+        switch (value->kind()) {
+            case json_kind::integer: {
+                const int64_t raw = value->as_number().as_integer();
+                if (raw < 0) {
+                    return false;
+                }
+                output = static_cast<uint64_t>(raw);
+                return true;
+            }
+            case json_kind::uinteger:
+                output = value->as_number().as_uinteger();
+                return output <= static_cast<uint64_t>(numeric_traits<int64_t>::max());
+            default:
+                return false;
+        }
     }
 
     bool parse_uint32(const string_view text, uint32_t& out) noexcept {
@@ -372,9 +392,6 @@ bool http_jwt_verifier::verify(const string_view token, http_jwt_claims& claims,
         claims = http_jwt_claims{};
         claims.issuer = json_string_value(object.get_member("iss"));
         claims.subject = json_string_value(object.get_member("sub"));
-        claims.expires_at = json_uint(object.get_member("exp"));
-        claims.not_before = json_uint(object.get_member("nbf"));
-        claims.issued_at = json_uint(object.get_member("iat"));
 
         const json_value* audience = object.get_member("aud");
         if (audience != nullptr && audience->is_string()) {
@@ -401,6 +418,23 @@ bool http_jwt_verifier::verify(const string_view token, http_jwt_claims& claims,
             }
         }
 
+        uint64_t expires_at = 0;
+        if (!json_numeric_date(object.get_member("exp"), expires_at)) {
+            return false;
+        }
+        uint64_t not_before = 0;
+        const json_value* nbf_value = object.get_member("nbf");
+        if (nbf_value != nullptr && !json_numeric_date(nbf_value, not_before)) {
+            return false;
+        }
+        uint64_t issued_at = 0;
+        const json_value* iat_value = object.get_member("iat");
+        if (iat_value != nullptr && !json_numeric_date(iat_value, issued_at)) {
+            return false;
+        }
+        claims.expires_at = seconds{static_cast<int64_t>(expires_at)};
+        claims.not_before = seconds{static_cast<int64_t>(not_before)};
+        claims.issued_at = issued_at;
         const seconds cur = now == 0 ? static_cast<uint64_t>(timestamp::now().value()) : now;
         if (!issuer_.empty() && claims.issuer != issuer_) {
             return false;
@@ -421,7 +455,7 @@ bool http_jwt_verifier::verify(const string_view token, http_jwt_claims& claims,
             return false;
         }
 
-        if (claims.expires_at.count() != 0 && cur > claims.expires_at && cur - claims.expires_at > clock_skew_) {
+        if (cur > claims.expires_at && cur - claims.expires_at > clock_skew_) {
             return false;
         }
         if (claims.not_before.count() != 0 && cur < claims.not_before && claims.not_before - cur > clock_skew_) {
@@ -435,7 +469,7 @@ bool http_jwt_verifier::verify(const string_view token, http_jwt_claims& claims,
 
 optional<http_basic_credentials> http_parse_basic(const string_view header) {
     constexpr string_view prefix = "Basic ";
-    if (header.size() <= prefix.size() || !header.starts_with(prefix)) {
+    if (header.size() <= prefix.size() || !http_iequals(header.head(prefix.size()), prefix)) {
         return none;
     }
     const string decoded = base64_decode(header.substr(prefix.size()));
@@ -451,7 +485,7 @@ optional<http_basic_credentials> http_parse_basic(const string_view header) {
 
 optional<string> http_parse_bearer(const string_view header) {
     constexpr string_view prefix = "Bearer ";
-    if (header.size() <= prefix.size() || !header.starts_with(prefix)) {
+    if (header.size() <= prefix.size() || !http_iequals(header.head(prefix.size()), prefix)) {
         return none;
     }
     return string(header.data() + prefix.size(), header.size() - prefix.size());

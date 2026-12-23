@@ -577,3 +577,88 @@ TEST_F(SslContextTest, AddCertificateMemorySharesConfigAcrossInstances) {
     (void) invalid;
     (void) moved_away;
 }
+
+TEST_F(SslContextTest, LoadCertificateReturnsFalseForExistingInvalidPemFiles) {
+    ASSERT_TRUE(resource_path("test-server.crt").exists());
+    ASSERT_TRUE(resource_path("cacert.pem").exists());
+    ssl_context ctx(ssl_method::tls_server);
+    EXPECT_FALSE(ctx.load_certificate(resource_path("cacert.pem"), resource_path("cacert.pem")));
+    EXPECT_FALSE(ctx.load_certificate(resource_path("test-server.crt"), resource_path("cacert.pem")));
+    EXPECT_FALSE(ctx.has_certificate());
+}
+
+TEST_F(SslContextTest, CertificateMemoryPathsRejectEmptyAndInvalidContext) {
+    ssl_context ctx(ssl_method::tls_server);
+    EXPECT_THROW(ctx.load_certificate_memory("", "key"), value_exception);
+    EXPECT_THROW(ctx.load_certificate_memory("cert", ""), value_exception);
+    EXPECT_THROW(ctx.add_certificate_memory("", "key"), value_exception);
+    EXPECT_THROW(ctx.add_certificate_memory("cert", ""), value_exception);
+    ssl_context invalid_source(ssl_method::tls_server);
+    ssl_context invalid = move(invalid_source);
+    EXPECT_THROW(invalid.load_certificate_memory("cert", "key"), ssl_exception);
+    EXPECT_THROW(invalid.add_certificate_memory("cert", "key"), ssl_exception);
+}
+
+TEST_F(SslContextTest, SelfMoveAssignmentKeepsContextAndAddCertificateKeyOpenFails) {
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_context* pointer = &ctx;
+    ctx = move(*pointer);
+    EXPECT_TRUE(ctx.is_valid());
+    ssl_context server(ssl_method::tls_server);
+    ASSERT_TRUE(resource_path("test-server.crt").exists());
+    EXPECT_FALSE(server.add_certificate(resource_path("test-server.crt"), path{"/nonexistent/key.pem"}));
+    EXPECT_FALSE(server.add_certificate(resource_path("test-server.crt"), path{"/nonexistent/key.pem"}));
+}
+
+TEST_F(SslContextTest, CipherListsIgnoreWhitespaceAndUnknownTokens) {
+    ssl_context ctx(ssl_method::tls_server);
+    EXPECT_NO_THROW(ctx.set_cipher_list("   :\t:"));
+    EXPECT_NO_THROW(ctx.set_cipher_list("unknown-cipher"));
+    EXPECT_NO_THROW(ctx.set_ciphersuites("unknown-suite"));
+    EXPECT_TRUE(ctx.is_valid());
+}
+
+TEST_F(SslContextTest, GroupAliasesAreAllAcceptedWithX25519) {
+    ssl_context ctx(ssl_method::tls_client);
+    EXPECT_NO_THROW(ctx.set_groups({"X25519", "p-256"}));
+    EXPECT_NO_THROW(ctx.set_groups({"x25519", "secp256r1"}));
+    EXPECT_NO_THROW(ctx.set_groups({"X25519", "P-384"}));
+    EXPECT_NO_THROW(ctx.set_groups({"x25519", "secp384r1"}));
+    EXPECT_NO_THROW(ctx.set_groups({"X25519", "P-521"}));
+    EXPECT_NO_THROW(ctx.set_groups({"X25519", "secp521r1"}));
+}
+
+TEST_F(SslContextTest, DefaultOptionsRespectDtlsVersionCeiling) {
+    ssl_context dtls(ssl_method::dtls_server);
+    dtls.set_max_version(tls_version::tls_1_3);
+    EXPECT_EQ(dtls.max_version(), tls_version::tls_1_3);
+    EXPECT_NO_THROW(dtls.set_default_options());
+    EXPECT_EQ(dtls.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(dtls.max_version(), tls_version::tls_1_2);
+}
+
+TEST_F(SslContextTest, SetMinVersionAboveMaxIsRejected) {
+    ssl_context ctx(ssl_method::tls_client);
+    ctx.set_max_version(tls_version::tls_1_2);
+    EXPECT_THROW(ctx.set_min_version(tls_version::tls_1_3), value_exception);
+    EXPECT_EQ(ctx.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_2);
+}
+
+TEST_F(SslContextTest, VerifyLocationsCombineFileAndDirectory) {
+    ssl_context ctx(ssl_method::tls_client);
+    const path directory = resource_path("crypto/ecc-dtls");
+    ASSERT_TRUE(directory.exists());
+    EXPECT_TRUE(ctx.load_verify_locations(resource_path("cacert.pem"), directory));
+    EXPECT_TRUE(ctx.load_verify_locations(path{"/nonexistent/ca.pem"}, directory));
+    EXPECT_TRUE(ctx.load_verify_locations(resource_path("cacert.pem"), path{"/nonexistent/dir"}));
+    EXPECT_FALSE(ctx.load_verify_locations(path{"/nonexistent/ca.pem"}, path{"/nonexistent/dir"}));
+}
+
+TEST_F(SslContextTest, OcspStaplingResponseSizeLimitIsEnforced) {
+    ssl_context ctx(ssl_method::tls_server);
+    const byte_vector oversized(static_cast<size_t>(0xFFFFU - 8U + 1U), 0x30);
+    EXPECT_THROW(ctx.set_ocsp_stapling_responses({oversized}), value_exception);
+    const byte_vector at_limit(static_cast<size_t>(0xFFFFU - 8U), 0x30);
+    EXPECT_THROW(ctx.set_ocsp_stapling_responses({at_limit}), value_exception);
+}

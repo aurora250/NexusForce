@@ -104,6 +104,7 @@ TEST_F(TcpAcceptorTest, AcceptNonblockWithPendingConnection) {
     }
     ASSERT_TRUE(accepted.has_value());
     EXPECT_TRUE(accepted->is_open());
+    EXPECT_FALSE(accepted->is_nonblocking());
     accepted->close();
     client.close();
     acceptor.close();

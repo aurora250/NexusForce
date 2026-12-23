@@ -255,7 +255,7 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param name 参数名
      * @return 参数值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view parameter(const string& name) const;
+    NEFORCE_NODISCARD string_view parameter(string_view name) const;
 
     /**
      * @brief 设置参数
@@ -269,14 +269,14 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param name 参数名
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_parameter(const string& name) const;
+    NEFORCE_NODISCARD bool has_parameter(string_view name) const;
 
     /**
      * @brief 获取Cookie值
      * @param name Cookie名
      * @return Cookie值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view cookie(const string& name) const;
+    NEFORCE_NODISCARD string_view cookie(string_view name) const;
 
     /**
      * @brief 设置Cookie值
@@ -290,14 +290,14 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param name Cookie名
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_cookie(const string& name) const;
+    NEFORCE_NODISCARD bool has_cookie(string_view name) const;
 
     /**
      * @brief 获取请求头值
      * @param name 头名称
      * @return 头值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view header(const string& name) const;
+    NEFORCE_NODISCARD string_view header(string_view name) const;
 
     /**
      * @brief 按名称获取请求头，名称不区分大小写
@@ -311,14 +311,14 @@ struct NEFORCE_API http_server_request : iobject<http_server_request> {
      * @param name 头名称
      * @param value 头值
      */
-    void set_header(const string& name, string value);
+    void set_header(string_view name, string value);
 
     /**
      * @brief 检查请求头是否存在
      * @param name 头名称
      * @return 存在返回true
      */
-    NEFORCE_NODISCARD bool has_header(const string& name) const;
+    NEFORCE_NODISCARD bool has_header(string_view name) const;
 
     /**
      * @brief 检查是否有关联的有效会话
@@ -462,21 +462,21 @@ struct NEFORCE_API http_server_response : istringify<http_server_response> {
      * @param name 头名称
      * @return 头值，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view header(const string& name) const;
+    NEFORCE_NODISCARD string_view header(string_view name) const;
 
     /**
      * @brief 设置响应头
      * @param name 头名称
      * @param value 头值
      */
-    void set_header(const string& name, string value);
+    void set_header(string_view name, string value);
 
     /**
      * @brief 检查响应头是否存在
      * @param name 头名称
      * @return 存在返回 true
      */
-    NEFORCE_NODISCARD bool has_header(const string& name) const;
+    NEFORCE_NODISCARD bool has_header(string_view name) const;
 
     /**
      * @brief 检查当前状态码是否允许携带响应正文

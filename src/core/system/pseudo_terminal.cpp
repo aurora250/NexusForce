@@ -62,6 +62,19 @@ namespace {
         return api;
     }
 
+    thread_local bool g_probing_conpty = false;
+
+    struct conpty_probe_scope {
+        bool previous = false;
+
+        conpty_probe_scope() noexcept :
+        previous(g_probing_conpty) {
+            g_probing_conpty = true;
+        }
+
+        ~conpty_probe_scope() { g_probing_conpty = previous; }
+    };
+
     ::COORD console_coord(const int columns, const int rows) noexcept {
         ::COORD size{};
         size.X = static_cast<::SHORT>(max(1, columns));
@@ -224,6 +237,7 @@ bool pseudo_terminal::is_available() noexcept {
     // exit normally while its output never reaches the pseudoconsole pipe, which would leave
     // callers with an empty tool result. Probe the full data path once and cache the answer.
     static const bool usable = [] {
+        const conpty_probe_scope scope;
         try {
             pseudo_terminal probe;
             probe.open(console_size{80, 24});
@@ -270,6 +284,9 @@ void pseudo_terminal::open(const console_size size) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (!conpty().valid()) {
         NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("ConPTY requires Windows 10 1809 or newer"));
+    }
+    if (!g_probing_conpty && !is_available()) {
+        NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("pseudo terminal is not available in this environment"));
     }
 
     impl_->columns_ = max(1, size.width);

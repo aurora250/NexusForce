@@ -82,7 +82,7 @@ NEFORCE_NODISCARD string http_cookie::to_string() const {
     string result;
     result.reserve(256);
 
-    result += name.cookie_name() + "=" + value;
+    result += name.cookie_name() + "="_s + value;
 
     if (!domain.empty()) {
         result += "; Domain=" + domain;
@@ -148,19 +148,50 @@ void http_cookie::set_expires_from_now(const seconds sec) {
     max_age_start = datetime::now();
 }
 
-string& http_session::operator[](const string& key) {
-    lock<mutex> lk(*mtx_);
-    touch_locked();
-    return data[key];
+http_session_slot http_session::operator[](const string& key) { return http_session_slot{this, key}; }
+
+http_session_slot::http_session_slot(http_session* session, string key) noexcept :
+session_(session),
+key_(move(key)) {}
+
+http_session_slot& http_session_slot::operator=(string value) {
+    if (session_ != nullptr) {
+        session_->set(key_, move(value));
+    }
+    return *this;
 }
 
-string_view http_session::get(const string& key) const {
+http_session_slot& http_session_slot::operator=(const char* value) {
+    if (session_ != nullptr) {
+        session_->set(key_, string(value));
+    }
+    return *this;
+}
+
+http_session_slot::operator string() const { return session_ == nullptr ? string{} : session_->get(key_); }
+
+bool http_session_slot::operator==(const string_view other) const {
+    return (session_ == nullptr ? string{} : session_->get(key_)).view() == other;
+}
+
+bool http_session_slot::operator!=(const string_view other) const { return !(*this == other); }
+
+string http_session::get(const string& key) const {
     lock<mutex> lk(*mtx_);
     const auto it = data.find(key);
     if (it != data.end()) {
-        return it->second.view();
+        return it->second;
     }
     return "";
+}
+
+string http_session::generate_id() {
+    string str;
+    str.reserve(32);
+    for (int i = 0; i < 32; ++i) {
+        str += format("{:x}", secret::next_int<uint32_t>(16));
+    }
+    return move(str);
 }
 
 void http_session::set(const string& key, string value) {
@@ -189,12 +220,7 @@ void http_session::invalidate() noexcept {
 
 void http_session::regenerate_id() {
     lock<mutex> lk(*mtx_);
-    string new_id;
-    new_id.reserve(32);
-    for (int i = 0; i < 32; ++i) {
-        new_id += format("{:x}", secret::next_int<uint32_t>(16));
-    }
-    id = move(new_id);
+    id = generate_id();
     touch_locked();
     is_new = true;
 }

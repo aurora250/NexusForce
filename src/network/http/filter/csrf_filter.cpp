@@ -2,6 +2,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/http/filter/csrf_filter.hpp>
+#include <NeForce/network/http/multipart_parser.hpp>
 #include <NeForce/network/util/url.hpp>
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
@@ -24,6 +25,16 @@ namespace {
     }
 
     uint64_t current_time_ms() { return static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
+
+    bool request_is_https(const http_request& request) {
+        if (request.secure_transport) {
+            return true;
+        }
+        if (!request.trust_forwarded_headers) {
+            return false;
+        }
+        return http_iequals(request.header("X-Forwarded-Proto"), "https");
+    }
 
     // Length and content are both mixed into the accumulator
     // so the comparison does not leak the position of the first differing byte.
@@ -70,8 +81,18 @@ namespace {
         if (http_content_type_is(request.content_type(), "application/x-www-form-urlencoded")) {
             return extract_urlencoded_field(request.body.view(), field_name);
         }
-        // multipart/form-data bodies are parsed by the caller into form_data;
-        // there is intentionally no duplicate raw-body parser here.
+        if (http_content_type_is(request.content_type(), "multipart/form-data") && !request.body.empty()) {
+            multipart_parser parser;
+            vector<multipart_parser::field> fields;
+            auto error = multipart_error::none;
+            if (parser.parse(request.content_type(), request.body.view(), fields, error)) {
+                for (const auto& field: fields) {
+                    if (!field.is_file() && field.name == field_name) {
+                        return string(reinterpret_cast<const char*>(field.data.data()), field.data.size());
+                    }
+                }
+            }
+        }
         return {};
     }
 } // namespace
@@ -90,17 +111,20 @@ bool csrf_filter::pre_filter(http_request& request, http_response& response) {
     }
 
     http_session* session = request.session.get();
-    const string effective_name =
-            use_host_prefix && !cookie_name.starts_with("__Host-") ? "__Host-" + cookie_name : cookie_name;
+    const bool https_request = request_is_https(request);
+    // __Host- cookies require Secure; only emit the prefix on HTTPS so plain HTTP keeps a usable cookie.
+    const string effective_name = use_host_prefix && https_request && !cookie_name.starts_with("__Host-")
+                                          ? "__Host-" + cookie_name
+                                          : cookie_name;
     string csrf_token;
     if (session != nullptr) {
         csrf_token = string(session->get(csrf_token_key));
         bool expired = false;
         if (!csrf_token.empty() && token_max_age.count() > 0) {
-            const string_view issued_text = session->get(csrf_issued_key);
+            const string issued_text(session->get(csrf_issued_key));
             if (!issued_text.empty()) {
                 try {
-                    const uint64_t issued = uinteger64::parse(issued_text).value();
+                    const uint64_t issued = uinteger64::parse(issued_text.view()).value();
                     const uint64_t age_ms = current_time_ms() - issued;
                     expired = age_ms >= static_cast<uint64_t>(token_max_age.count()) * 1000;
                 } catch (...) {
@@ -114,7 +138,7 @@ bool csrf_filter::pre_filter(http_request& request, http_response& response) {
     } else {
         // Double-submit fallback. The cookie value is attacker-influenceable on a shared parent domain,
         // so this path cannot prevent cookie tossing.
-        const auto cookie_val = request.cookie(effective_name);
+        const auto cookie_val = request.cookie(effective_name.view());
         csrf_token = cookie_val.empty() ? generate_token() : string(cookie_val);
     }
 
@@ -127,7 +151,7 @@ bool csrf_filter::pre_filter(http_request& request, http_response& response) {
         csrf_cookie.max_age = token_max_age;
         csrf_cookie.path = "/";
         // __Host- cookies require Secure; otherwise use the transport state.
-        csrf_cookie.secure = request.secure_transport || effective_name.starts_with("__Host-");
+        csrf_cookie.secure = https_request || effective_name.starts_with("__Host-");
         response.cookies.emplace_back(move(csrf_cookie));
     }
 
@@ -140,7 +164,7 @@ bool csrf_filter::pre_filter(http_request& request, http_response& response) {
         const auto referer = request.header("Referer");
         if (!origin.empty() || !referer.empty()) {
             const auto host = request.header(http_key::Host());
-            const string expected = string(request.secure_transport ? "https://" : "http://") + host;
+            const string expected = string(request_is_https(request) ? "https://" : "http://") + host;
             bool same_origin = true;
             if (!origin.empty()) {
                 same_origin = http_iequals(origin, expected.view());
@@ -165,7 +189,7 @@ bool csrf_filter::pre_filter(http_request& request, http_response& response) {
     }
 
     string request_token;
-    const auto header_val = request.header(header_name);
+    const auto header_val = request.header(header_name.view());
     if (!header_val.empty()) {
         request_token = string(header_val);
     } else {

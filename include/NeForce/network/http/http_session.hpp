@@ -118,6 +118,9 @@ struct NEFORCE_API http_cookie : iobject<http_cookie> {
     void set_expires_from_now(seconds sec);
 };
 
+struct http_session_slot;
+
+
 /**
  * @struct http_session
  * @brief HTTP会话结构
@@ -165,16 +168,21 @@ struct NEFORCE_API http_session : istringify<http_session> {
     /**
      * @brief 下标操作符
      * @param key 键
-     * @return 值的引用
+     * @return 可赋值、可转换为字符串的槽位代理
      */
-    NEFORCE_NODISCARD string& operator[](const string& key);
+    NEFORCE_NODISCARD http_session_slot operator[](const string& key);
 
     /**
      * @brief 获取值
      * @param key 键
      * @return 值的字符串视图，不存在返回空字符串
      */
-    NEFORCE_NODISCARD string_view get(const string& key) const;
+    /**
+     * @brief 获取值的副本
+     * @param key 键
+     * @return 值的副本，不存在返回空字符串
+     */
+    NEFORCE_NODISCARD string get(const string& key) const;
 
     /**
      * @brief 设置值
@@ -211,6 +219,12 @@ struct NEFORCE_API http_session : istringify<http_session> {
      * @brief 重新生成会话ID
      */
     void regenerate_id();
+
+    /**
+     * @brief 生成新的随机会话 ID
+     * @return 32 位十六进制的会话 ID
+     */
+    NEFORCE_NODISCARD static string generate_id();
 
     /**
      * @brief 更新最后访问时间
@@ -291,6 +305,56 @@ private:
     void touch_locked() noexcept;
     NEFORCE_NODISCARD bool is_valid_locked() const noexcept;
     NEFORCE_NODISCARD bool expired_locked(seconds max_inactive) const noexcept;
+};
+
+/**
+ * @class http_session_slot
+ * @brief 会话键槽位代理
+ */
+struct NEFORCE_API http_session_slot {
+    http_session* session_{nullptr}; ///< 目标会话
+    string key_;                     ///< 键
+
+    /**
+     * @brief 构造槽位代理
+     * @param session 目标会话
+     * @param key 键
+     */
+    http_session_slot(http_session* session, string key) noexcept;
+
+    /**
+     * @brief 写入字符串值
+     * @param value 新值
+     * @return 自身引用
+     */
+    http_session_slot& operator=(string value);
+
+    /**
+     * @brief 写入 C 字符串值
+     * @param value 新值
+     * @return 自身引用
+     */
+    http_session_slot& operator=(const char* value);
+
+    /**
+     * @brief 读取值拷贝
+     * @return 值的字符串拷贝
+     */
+    NEFORCE_NODISCARD operator string() const;
+
+    /**
+     * @brief 与字符串视图比较
+     * @param other 比较对象
+     * @return 相等返回 true
+     */
+    NEFORCE_NODISCARD bool operator==(string_view other) const;
+
+    /**
+     * @brief 与字符串视图比较
+     * @param other 比较对象
+     * @return 不相等返回 true
+     */
+    NEFORCE_NODISCARD bool operator!=(string_view other) const;
 };
 
 /** @} */ // HTTPSession

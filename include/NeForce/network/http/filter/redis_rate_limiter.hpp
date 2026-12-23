@@ -29,14 +29,27 @@ NEFORCE_BEGIN_HTTP__
  * Redis 不可用或响应非法时，自动回退到进程内令牌桶。
  */
 struct NEFORCE_API redis_rate_limit_options {
-    uint64_t limit{60};                 ///< 固定窗口内允许的请求数
-    milliseconds window{60000};         ///< 固定窗口长度
-    double fallback_rate{10.0};         ///< 回退令牌桶每秒补充速率
-    double fallback_burst{20.0};        ///< 回退令牌桶容量
-    bool per_route{false};              ///< 是否按路由独立限流
-    bool emit_rate_limit_headers{true}; ///< 是否下发 X-RateLimit-* 头
-    bool emit_fallback_header{true};    ///< 回退时是否下发 `X-RateLimit-Fallback`
-    string key_prefix{"ratelimit:"};    ///< Redis key 前缀
+    /**
+     * @brief Redis 不可用时的失败策略
+     */
+    enum class failure_policy : uint8_t {
+        fallback_local, ///< 回退到进程内令牌桶
+        fail_open,      ///< 放行并记录回退头
+        fail_closed     ///< 返回 429 拒绝
+    };
+
+    uint64_t limit{60};                                        ///< 固定窗口内允许的请求数
+    milliseconds window{60000};                                ///< 固定窗口长度
+    double fallback_rate{10.0};                                ///< 回退令牌桶每秒补充速率
+    double fallback_burst{20.0};                               ///< 回退令牌桶容量
+    bool per_route{false};                                     ///< 是否按路由独立限流
+    bool emit_rate_limit_headers{true};                        ///< 是否下发 X-RateLimit-* 头
+    bool emit_fallback_header{true};                           ///< 回退时是否下发 `X-RateLimit-Fallback`
+    string key_prefix{"ratelimit:"};                           ///< Redis key 前缀
+    size_t max_redirects{3};                                   ///< Redis Cluster MOVED/ASK 最大重定向次数
+    size_t trusted_proxy_hops{1};                              ///< trust_forwarded_headers 为真时，右侧可信代理跳数
+    redis_transport_factory transport_factory;                 ///< 重定向节点传输工厂，空表示使用 redis_make_transport
+    failure_policy on_failure{failure_policy::fallback_local}; ///< Redis 失败策略
 
     /**
      * @brief 每用户维度 key 钩子
@@ -115,7 +128,10 @@ public:
 
 private:
     NEFORCE_NODISCARD bool consume_redis(const string& key, int64_t& current, int64_t& ttl_ms);
+    NEFORCE_NODISCARD shared_ptr<redis_transport> make_redirect_transport(const redis_endpoint& endpoint,
+                                                                          const redis_endpoint& current) const;
     bool apply_fallback(const string& key, http_response& response);
+    bool apply_failure_policy(const string& key, http_response& response);
     void apply_headers(http_response& response, uint64_t limit, uint64_t remaining, uint64_t reset_seconds) const;
 };
 
