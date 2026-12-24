@@ -2720,6 +2720,34 @@ TEST(DnsDohResolver, Http1ContentLengthAndChunkedResponses) {
     EXPECT_EQ(server.accepts.load(), 2);
 }
 
+TEST(DnsDohResolver, Http2FallbackReusesTlsConnection) {
+    dns_tls_server server;
+    atomic<int> posts{0};
+    server.on_http = [&](const string& request) {
+        if (request.starts_with("POST /dns-query HTTP/1.1")) {
+            posts.fetch_add(1);
+        }
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        return stub_http_dns_response(query, "plain", false);
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("doh-fallback.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.44");
+    EXPECT_EQ(posts.load(), 1);
+    EXPECT_EQ(server.requests.load(), 1);
+    EXPECT_EQ(server.accepts.load(), 1);
+}
+
 TEST(DnsDohResolver, RequireDnssecChecksAuthenticatedData) {
     dns_tls_server server;
     atomic<bool> include_ad{true};

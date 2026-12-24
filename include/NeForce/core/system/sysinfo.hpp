@@ -463,7 +463,7 @@ private:
     /**
      * @brief 析构函数
      */
-    ~sysinfo() = default;
+    ~sysinfo();
 
     /**
      * @brief 采集机器档案

@@ -979,6 +979,8 @@ sysinfo::sysinfo() noexcept {
     }
 }
 
+sysinfo::~sysinfo() = default;
+
 void sysinfo::init() {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ::SYSTEM_INFO system_info{};

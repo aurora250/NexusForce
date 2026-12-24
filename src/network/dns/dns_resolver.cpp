@@ -3721,6 +3721,8 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
     const string host_header =
             endpoint.port == ports::https ? endpoint.host : endpoint.host + ":" + to_string(endpoint.port.value());
 
+    ssl_socket socket;
+    bool socket_ready = false;
     if (config_.doh_http2) {
         lock<mutex> h2_lock(doh_h2_mutex_);
         bool first_request = false;
@@ -3750,7 +3752,10 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
                     doh_h2_next_stream_ = 1;
                     first_request = true;
                 } else if (candidate) {
-                    candidate->close();
+                    // Reuse the established TLS connection for the HTTP/1.1 fallback. Opening a
+                    // second TLS connection can race with servers that limit concurrent handshakes.
+                    socket = move(*candidate);
+                    socket_ready = true;
                 }
             }
         }
@@ -3783,32 +3788,33 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
         }
     }
 
-    ssl_socket socket;
-    try {
-        socket.open();
-        if (config_.tcp_fastopen) {
-            enable_tcp_fastopen(socket);
-        }
-        if (!socket.connect(*address, config_.timeout)) {
+    if (!socket_ready) {
+        try {
+            socket.open();
+            if (config_.tcp_fastopen) {
+                enable_tcp_fastopen(socket);
+            }
+            if (!socket.connect(*address, config_.timeout)) {
+                NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH connection failed"));
+            }
+            socket.set_receive_timeout(config_.timeout);
+            socket.set_send_timeout(config_.timeout);
+        } catch (const dns_exception&) {
+            throw;
+        } catch (const exception&) {
             NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH connection failed"));
         }
-        socket.set_receive_timeout(config_.timeout);
-        socket.set_send_timeout(config_.timeout);
-    } catch (const dns_exception&) {
-        throw;
-    } catch (const exception&) {
-        NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH connection failed"));
-    }
-    ssl_context context(ssl_method::tls_client);
-    try {
-        context.set_verify_mode(config_.doh_verify ? ssl_verify::peer : ssl_verify::none);
-        if (config_.doh_http2) {
-            context.set_alpn_protos({"h2", "http/1.1"});
+        ssl_context context(ssl_method::tls_client);
+        try {
+            context.set_verify_mode(config_.doh_verify ? ssl_verify::peer : ssl_verify::none);
+            if (config_.doh_http2) {
+                context.set_alpn_protos({"h2", "http/1.1"});
+            }
+            const string& server_name = config_.doh_tls_name.empty() ? endpoint.host : config_.doh_tls_name;
+            socket.init_client_ssl(context, server_name);
+        } catch (const exception&) {
+            NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DoH TLS handshake failed"));
         }
-        const string& server_name = config_.doh_tls_name.empty() ? endpoint.host : config_.doh_tls_name;
-        socket.init_client_ssl(context, server_name);
-    } catch (const exception&) {
-        throw dns_exception::network_error("DoH TLS handshake failed");
     }
 
     string request = "POST " + (endpoint.path.empty() ? "/" : endpoint.path) + " HTTP/1.1\r\nHost: " + host_header +

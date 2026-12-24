@@ -770,7 +770,7 @@ protected:
     void TearDown() override {}
 };
 
-TEST_F(CompressFilterIntegrationTest, GzipEncodingSelected) {
+TEST_F(CompressFilterIntegrationTest, PreferredEncodingSelected) {
     compress_filter filter;
     filter.enabled = true;
     filter.min_size = 0_KB;
@@ -785,7 +785,11 @@ TEST_F(CompressFilterIntegrationTest, GzipEncodingSelected) {
     resp.body = string(2048, 'X');
 
     filter.post_filter(req, resp);
+#ifdef NEFORCE_SUPPORT_BROTLI
+    EXPECT_EQ(resp.header("Content-Encoding"), "br");
+#else
     EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
+#endif
 }
 
 TEST_F(CompressFilterIntegrationTest, DeflateFallbackWhenNoGzip) {
@@ -2569,7 +2573,7 @@ TEST_F(HttpServerStatusIntegration, PluggableSessionStorePersistsAcrossRequests)
         int count = 0;
         const auto previous = session->get("count");
         if (!previous.empty()) {
-            count = integer32::parse(previous).value();
+            count = integer32::parse(previous.view()).value();
         }
         ++count;
         session->set("count", to_string(count));
@@ -2628,7 +2632,8 @@ TEST_F(HttpClientLocalServerIntegration, HttpsThroughConnectProxyUsesTlsInTls) {
                 }
                 request.append(buffer, static_cast<size_t>(n));
             }
-            tls.send_all("HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+            const string_view message = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok";
+            tls.send_all(memory_view<const char>(message.data(), message.size()));
             tls.close();
         } catch (const exception&) {
         }
