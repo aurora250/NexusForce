@@ -24,8 +24,6 @@ namespace {
         return token;
     }
 
-    uint64_t current_time_ms() { return static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
-
     bool request_is_https(const http_request& request) {
         if (request.secure_transport) {
             return true;
@@ -101,7 +99,7 @@ namespace {
 string csrf_filter::rotate_token(http_session& session) {
     string token = generate_token();
     session.set(csrf_token_key, token);
-    session.set(csrf_issued_key, to_string(current_time_ms()));
+    session.set(csrf_issued_key, to_string(steady_clock::now_milliseconds().count()));
     return token;
 }
 
@@ -124,9 +122,9 @@ bool csrf_filter::pre_filter(http_request& request, http_response& response) {
             const string issued_text(session->get(csrf_issued_key));
             if (!issued_text.empty()) {
                 try {
-                    const uint64_t issued = uinteger64::parse(issued_text.view()).value();
-                    const uint64_t age_ms = current_time_ms() - issued;
-                    expired = age_ms >= static_cast<uint64_t>(token_max_age.count()) * 1000;
+                    const milliseconds issued = uinteger64::parse(issued_text.view()).value();
+                    const milliseconds age = steady_clock::now_milliseconds() - issued;
+                    expired = age >= time_cast<milliseconds>(token_max_age);
                 } catch (...) {
                     expired = true;
                 }

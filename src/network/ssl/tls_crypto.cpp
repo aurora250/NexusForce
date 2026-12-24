@@ -174,19 +174,20 @@ bool tls_find_extension(const vector<tls_extension>& extensions, const uint16_t 
     return false;
 }
 
-uint32_t tls_obfuscated_ticket_age(const uint32_t age_add, const milliseconds elapsed) noexcept {
-    const uint64_t elapsed_clamp =
-            elapsed.count() > 0 ? static_cast<uint64_t>(elapsed.count()) : static_cast<uint64_t>(0);
-    return static_cast<uint32_t>(static_cast<uint64_t>(age_add) + elapsed_clamp);
+milliseconds tls_obfuscated_ticket_age(const milliseconds age_add, const milliseconds elapsed) noexcept {
+    const int64_t elapsed_value = elapsed.count() > 0 ? elapsed.count() : 0;
+    const uint64_t wrapped =
+            (static_cast<uint64_t>(age_add.count()) + static_cast<uint64_t>(elapsed_value)) & 0xFFFFFFFFULL;
+    return milliseconds(static_cast<int64_t>(wrapped));
 }
 
-bool tls_ticket_age_valid(const uint32_t obfuscated_age, const uint32_t age_add, const milliseconds expected,
+bool tls_ticket_age_valid(const milliseconds obfuscated_age, const milliseconds age_add, const milliseconds expected,
                           const milliseconds window) noexcept {
     if (expected.count() < 0 || window.count() < 0) {
         return false;
     }
     constexpr milliseconds modulus = 0x100000000LL;
-    const milliseconds reported(obfuscated_age - age_add);
+    const milliseconds reported = obfuscated_age - age_add;
     milliseconds difference = reported - expected;
     if (difference > modulus / 2) {
         difference -= modulus;

@@ -150,9 +150,9 @@ private:
     float* value_;
     float from_;
     float to_;
-    milliseconds duration_ms_;
-    milliseconds delay_ms_;
-    milliseconds elapsed_ms_ = 0_ms;
+    milliseconds duration_;
+    milliseconds delay_;
+    milliseconds elapsed_{0};
     bool done_ = false;
     bool started_ = false;
     easing::function easing_fn_;

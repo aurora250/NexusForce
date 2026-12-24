@@ -264,10 +264,10 @@ protected:
 #endif
     }
 
-    static string temporary_file(const string& tag) {
-        return environment::temp_directory() + "/neforce_process_" + tag + "_" +
-               to_string(static_cast<int64_t>(process::current_id())) + "_" +
-               to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_micro().count()));
+    static path temporary_file(const string& tag) {
+        return path{environment::temp_directory() + "/neforce_process_" + tag + "_" +
+                    to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                    to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_micro().count()))};
     }
 
     static uint64_t parse_decimal(const string_view text) {
@@ -822,9 +822,9 @@ TEST_F(ProcessTest, MemoryInfo_Defaults_AllZero) {
 
 TEST_F(ProcessTest, TimeInfo_Defaults_AllZero) {
     process::time_info info{};
-    EXPECT_EQ(info.user_time_ms, 0);
-    EXPECT_EQ(info.kernel_time_ms, 0);
-    EXPECT_EQ(info.wall_time_ms, 0);
+    EXPECT_EQ(info.user_time.count(), 0);
+    EXPECT_EQ(info.kernel_time.count(), 0);
+    EXPECT_EQ(info.wall_time.count(), 0);
 }
 
 TEST_F(ProcessTest, PermissionFlags_AreDistinct) {
@@ -991,7 +991,7 @@ TEST_F(ProcessTest, CaptureStderrWithStdoutFileWhenStdoutClosed) {
     GTEST_SKIP() << "POSIX descriptor test";
 #else
     stdout_closed_guard stdout_guard;
-    const string out_path = temporary_file("closed_stdout_file");
+    const path out_path = temporary_file("closed_stdout_file");
     process p;
     p.set_capture_stderr(true).set_stdout_file(out_path);
     p.start("/bin/sh", {"-c", "printf out-data; printf err-data >&2"});
@@ -1127,16 +1127,16 @@ TEST_F(ProcessTest, CurrentState_IsRunningOrUnknown) {
 TEST_F(ProcessTest, CurrentMemoryInfo_MatchesQueryById) {
     const auto current = process::current_memory_info();
     const auto queried = process::get_memory_info(process::current_id());
-    const size_t difference = current.working_set_size > queried.working_set_size
-                                      ? current.working_set_size - queried.working_set_size
-                                      : queried.working_set_size - current.working_set_size;
+    const byte_size difference = current.working_set_size > queried.working_set_size
+                                         ? current.working_set_size - queried.working_set_size
+                                         : queried.working_set_size - current.working_set_size;
     EXPECT_LE(difference, static_cast<size_t>(1U) << 20);
     EXPECT_GT(current.working_set_size, 0U);
 }
 
 TEST_F(ProcessTest, CurrentTimeInfo_HasWallTime) {
     const auto info = process::current_time_info();
-    EXPECT_GT(info.wall_time_ms, 0U);
+    EXPECT_GT(info.wall_time.count(), 0U);
 }
 
 TEST_F(ProcessTest, CurrentCommandLine_IsNotEmpty) { EXPECT_FALSE(process::current_command_line().empty()); }
@@ -1149,15 +1149,15 @@ TEST_F(ProcessTest, GetMemoryInfo_CurrentProcess_VirtualSizeNonZero) {
 TEST_F(ProcessTest, GetTimeInfo_CurrentProcess_MatchesCurrentQuery) {
     const auto by_id = process::get_time_info(process::current_id());
     const auto current = process::current_time_info();
-    EXPECT_GT(by_id.wall_time_ms, 0U);
-    EXPECT_LE(by_id.wall_time_ms, current.wall_time_ms + 1000U);
+    EXPECT_GT(by_id.wall_time.count(), 0U);
+    EXPECT_LE(by_id.wall_time, current.wall_time + milliseconds{1000});
 }
 
 TEST_F(ProcessTest, GetTimeInfo_NonexistentProcess_ReturnsZero) {
     const auto info = process::get_time_info(99999999);
-    EXPECT_EQ(info.user_time_ms, 0U);
-    EXPECT_EQ(info.kernel_time_ms, 0U);
-    EXPECT_EQ(info.wall_time_ms, 0U);
+    EXPECT_EQ(info.user_time.count(), 0U);
+    EXPECT_EQ(info.kernel_time.count(), 0U);
+    EXPECT_EQ(info.wall_time.count(), 0U);
 }
 
 TEST_F(ProcessTest, InstanceTimeInfo_RunningProcess_HasWallTime) {
@@ -1165,7 +1165,7 @@ TEST_F(ProcessTest, InstanceTimeInfo_RunningProcess_HasWallTime) {
     p.start(get_long_running_executable(), get_long_running_args());
     this_thread::sleep_for(milliseconds(50));
     const auto info = p.get_time_info();
-    EXPECT_GT(info.wall_time_ms, 0U);
+    EXPECT_GT(info.wall_time.count(), 0U);
     p.terminate();
 }
 
@@ -1208,7 +1208,7 @@ TEST_F(ProcessTest, Snapshot_ContainsCurrentProcess) {
         }
         found = true;
         EXPECT_GT(entry.threads, 0U);
-        EXPECT_GT(entry.start_time_ms, 0U);
+        EXPECT_GT(entry.start_time.count(), 0U);
         EXPECT_EQ(entry.status, process::state::running);
         EXPECT_GT(entry.rss_bytes, 0U);
 #ifdef NEFORCE_PLATFORM_LINUX
@@ -1470,8 +1470,8 @@ TEST_F(ProcessTest, ConfigureAfterStartThrowsForEverySetter) {
     EXPECT_THROW(static_cast<void>(p.set_capture_stdout(true)), process_exception);
     EXPECT_THROW(static_cast<void>(p.set_capture_stderr(true)), process_exception);
     EXPECT_THROW(static_cast<void>(p.set_stdin_data("data")), process_exception);
-    EXPECT_THROW(static_cast<void>(p.set_stdout_file("/tmp/unused")), process_exception);
-    EXPECT_THROW(static_cast<void>(p.set_stderr_file("/tmp/unused")), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_stdout_file(path{"/tmp/unused"})), process_exception);
+    EXPECT_THROW(static_cast<void>(p.set_stderr_file(path{"/tmp/unused"})), process_exception);
     EXPECT_THROW(static_cast<void>(p.set_external_stdin(external_in)), process_exception);
     EXPECT_THROW(static_cast<void>(p.set_external_stdout(external_out)), process_exception);
     EXPECT_THROW(static_cast<void>(p.set_external_stderr(external_err)), process_exception);
@@ -1485,8 +1485,8 @@ TEST_F(ProcessTest, RedirectsStdoutAndStderrToFiles) {
     const string base = environment::temp_directory() + "/neforce_proc_redir_" +
                         to_string(static_cast<int64_t>(process::current_id())) + "_" +
                         to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_micro().count()));
-    const string stdout_path = base + ".out";
-    const string stderr_path = base + ".err";
+    const path stdout_path{base + ".out"};
+    const path stderr_path{base + ".err"};
     process p;
     p.set_stdout_file(stdout_path).set_stderr_file(stderr_path);
     p.start("/bin/sh", {"-c", "printf out-data; printf err-data >&2"});
@@ -1711,11 +1711,11 @@ TEST_F(ProcessTest, StartWithInvalidOutputFilesThrows) {
     GTEST_SKIP() << "POSIX child open failure path";
 #else
     process out;
-    out.set_stdout_file("/nonexistent_neforce_process_dir_12345/stdout.txt");
+    out.set_stdout_file(path{"/nonexistent_neforce_process_dir_12345/stdout.txt"});
     EXPECT_THROW(out.start("/bin/sh", {"-c", "exit 0"}), process_exception);
 
     process err;
-    err.set_stderr_file("/nonexistent_neforce_process_dir_12345/stderr.txt");
+    err.set_stderr_file(path{"/nonexistent_neforce_process_dir_12345/stderr.txt"});
     EXPECT_THROW(err.start("/bin/sh", {"-c", "exit 0"}), process_exception);
 #endif
 }
@@ -1739,9 +1739,9 @@ TEST_F(ProcessTest, CloseWithActiveReaderJoinsThread) {
 TEST_F(ProcessTest, GetTimeInfoNotStartedReturnsZero) {
     process p;
     const auto info = p.get_time_info();
-    EXPECT_EQ(info.user_time_ms, 0U);
-    EXPECT_EQ(info.kernel_time_ms, 0U);
-    EXPECT_EQ(info.wall_time_ms, 0U);
+    EXPECT_EQ(info.user_time.count(), 0U);
+    EXPECT_EQ(info.kernel_time.count(), 0U);
+    EXPECT_EQ(info.wall_time.count(), 0U);
 }
 
 TEST_F(ProcessTest, GetIoInfoInstanceCoversNotStartedAndRunning) {
@@ -1787,7 +1787,7 @@ TEST_F(ProcessTest, ScanSocketOwnersTimeoutBounds) {
 TEST_F(ProcessTest, IoCountersReflectStoppedChildProcValues) {
 #ifdef NEFORCE_PLATFORM_LINUX
     process p;
-    p.set_stdout_file("/dev/null");
+    p.set_stdout_file(path{"/dev/null"});
     p.start("/bin/cat", {"/dev/zero"});
     bool matched = false;
     for (int attempt = 0; attempt < 500 && !matched; ++attempt) {
@@ -2049,7 +2049,7 @@ TEST_F(ProcessTest, RedirectStdoutFileWhenStdinDescriptorIsClosed) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     GTEST_SKIP() << "POSIX descriptor test";
 #else
-    const string out_path = temporary_file("closed_stdin_stdout");
+    const path out_path = temporary_file("closed_stdin_stdout");
     {
         stdin_closed_guard guard;
         process p;
@@ -2057,11 +2057,11 @@ TEST_F(ProcessTest, RedirectStdoutFileWhenStdinDescriptorIsClosed) {
         p.start("/bin/sh", {"-c", "printf out-data"});
         EXPECT_EQ(p.wait(5000), 0);
     }
-    file out_file(path(out_path), false, file_access::read);
+    file out_file(out_path, false, file_access::read);
     ASSERT_TRUE(out_file.is_opened());
     const string data = out_file.read();
     out_file.close();
-    filesystem::remove(path(out_path));
+    filesystem::remove(out_path);
     EXPECT_EQ(data, "out-data");
 #endif
 }
@@ -2070,7 +2070,7 @@ TEST_F(ProcessTest, RedirectStderrFileWhenStdinDescriptorIsClosed) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     GTEST_SKIP() << "POSIX descriptor test";
 #else
-    const string err_path = temporary_file("closed_stdin_stderr");
+    const path err_path = temporary_file("closed_stdin_stderr");
     {
         stdin_closed_guard guard;
         process p;
@@ -2078,11 +2078,11 @@ TEST_F(ProcessTest, RedirectStderrFileWhenStdinDescriptorIsClosed) {
         p.start("/bin/sh", {"-c", "printf err-data >&2"});
         EXPECT_EQ(p.wait(5000), 0);
     }
-    file err_file(path(err_path), false, file_access::read);
+    file err_file(err_path, false, file_access::read);
     ASSERT_TRUE(err_file.is_opened());
     const string data = err_file.read();
     err_file.close();
-    filesystem::remove(path(err_path));
+    filesystem::remove(err_path);
     EXPECT_EQ(data, "err-data");
 #endif
 }
@@ -2091,7 +2091,7 @@ TEST_F(ProcessTest, MergeStderrIntoStdoutFileWhenStdinDescriptorIsClosed) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     GTEST_SKIP() << "POSIX descriptor test";
 #else
-    const string out_path = temporary_file("closed_stdin_merged");
+    const path out_path = temporary_file("closed_stdin_merged");
     neforce::pipe external_stdout(false);
     {
         stdin_closed_guard guard;
@@ -2100,11 +2100,11 @@ TEST_F(ProcessTest, MergeStderrIntoStdoutFileWhenStdinDescriptorIsClosed) {
         p.start("/bin/sh", {"-c", "printf out-data; printf err-data >&2"});
         EXPECT_EQ(p.wait(5000), 0);
     }
-    file out_file(path(out_path), false, file_access::read);
+    file out_file(out_path, false, file_access::read);
     ASSERT_TRUE(out_file.is_opened());
     const string data = out_file.read();
     out_file.close();
-    filesystem::remove(path(out_path));
+    filesystem::remove(out_path);
     EXPECT_NE(data.find("out-data"), string::npos);
     EXPECT_NE(data.find("err-data"), string::npos);
 #endif
@@ -2488,7 +2488,7 @@ TEST_F(ProcessTest, PresetStdinDataDeliveredWhenParentStdinClosed) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     GTEST_SKIP() << "POSIX descriptor test";
 #else
-    const string out_path = temporary_file("closed_stdin_preset");
+    const path out_path = temporary_file("closed_stdin_preset");
     sigpipe_ignore_guard pipe_guard;
     {
         stdin_closed_guard stdin_guard;
@@ -2497,11 +2497,11 @@ TEST_F(ProcessTest, PresetStdinDataDeliveredWhenParentStdinClosed) {
         p.start("/bin/sh", {"-c", "read value 2>/dev/null || true; printf '%s' \"$value\""});
         EXPECT_EQ(p.wait(5000), 0);
     }
-    file out_file(path(out_path), false, file_access::read);
+    file out_file(out_path, false, file_access::read);
     ASSERT_TRUE(out_file.is_opened());
     const string data = out_file.read();
     out_file.close();
-    filesystem::remove(path(out_path));
+    filesystem::remove(out_path);
     EXPECT_EQ(data, "data");
 #endif
 }

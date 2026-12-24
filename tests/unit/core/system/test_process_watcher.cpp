@@ -127,11 +127,11 @@ TEST(TuiProcessWatcherTest, StartOptionsPropagateWorkDirEnvironmentAndRejectInva
     serial_executor s{ctx};
     process_watcher watcher(ctx, s);
     process_watcher::option opt;
-    opt.poll_interval_ms = 0;
+    opt.poll_interval = 0;
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    opt.work_dir = environment::current_directory();
+    opt.work_dir = path::current_path();
 #else
-    opt.work_dir = "/tmp";
+    opt.work_dir = path{"/tmp"};
 #endif
     opt.env.push_back("NEFORCE_WATCHER=val");
     opt.env.push_back("MISSING_SEPARATOR");
@@ -173,9 +173,9 @@ TEST(TuiProcessWatcherTest, ControlsAfterExitAreNoOps) {
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 1;
+    opt.poll_interval = 1;
 #ifndef NEFORCE_PLATFORM_WINDOWS
-    opt.work_dir = "/tmp";
+    opt.work_dir = path{"/tmp"};
     ASSERT_TRUE(watcher.start("/bin/sh", {"-c", "exit 0"}, opt));
 #else
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "exit 0"}, opt));
@@ -204,7 +204,7 @@ TEST(TuiProcessWatcherTest, TerminateRunningChildReportsNonZeroExit) {
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 10;
+    opt.poll_interval = 10;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "ping -n 30 127.0.0.1 >nul"}, opt));
 #else
@@ -235,7 +235,7 @@ TEST(TuiProcessWatcherTest, StartRejectsEmptyExecutableAndMissingWorkDirectory) 
     EXPECT_FALSE(watcher.running());
     EXPECT_EQ(watcher.exit_code(), -1);
 
-    opt.work_dir = "neforce_watcher_missing_work_dir_9f3a";
+    opt.work_dir = path{"neforce_watcher_missing_work_dir_9f3a"};
 #ifdef NEFORCE_PLATFORM_WINDOWS
     EXPECT_FALSE(watcher.start("cmd.exe", {"/c", "exit 0"}, opt));
 #else
@@ -260,8 +260,8 @@ TEST(TuiProcessWatcherTest, StartShellForwardsOptionsAndRejectsInvalidWorkDirect
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 1;
-    opt.work_dir = ".";
+    opt.poll_interval = 1;
+    opt.work_dir = path{"."};
     opt.merge_stderr = false;
     opt.env.push_back("NEFORCE_SHELL_ENV=present");
     opt.env.push_back("MISSING_SEPARATOR");
@@ -277,7 +277,7 @@ TEST(TuiProcessWatcherTest, StartShellForwardsOptionsAndRejectsInvalidWorkDirect
     EXPECT_EQ(code, 0);
 
     process_watcher::option bad;
-    bad.work_dir = "neforce_watcher_missing_shell_work_dir_4b2e";
+    bad.work_dir = path{"neforce_watcher_missing_shell_work_dir_4b2e"};
     EXPECT_FALSE(watcher.start_shell("exit 0", bad));
     EXPECT_FALSE(watcher.running());
     EXPECT_EQ(watcher.exit_code(), -1);
@@ -303,7 +303,7 @@ TEST(TuiProcessWatcherTest, IgnoresEnvironmentEntryWithLeadingSeparator) {
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 1;
+    opt.poll_interval = 1;
     opt.env.push_back("NEFORCE_WATCHER=present");
     opt.env.push_back("NEFORCE_WATCHER_SECOND=second");
     opt.env.push_back("=NEFORCE_WATCHER_EMPTY_KEY");
@@ -340,7 +340,7 @@ TEST(TuiProcessWatcherTest, MergeStderrDisabledKeepsErrorStreamSeparate) {
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 1;
+    opt.poll_interval = 1;
     opt.merge_stderr = false;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "echo stdout-marker& echo stderr-marker 1>&2"}, opt));
@@ -368,7 +368,7 @@ TEST(TuiProcessWatcherTest, RunningPipeModeWriteAndSendControlThrow) {
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 1;
+    opt.poll_interval = 1;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "exit 0"}, opt));
 #else
@@ -391,7 +391,7 @@ TEST(TuiProcessWatcherTest, ProcessWithoutCallbacksStillRecordsExit) {
     serial_executor s{ctx};
     process_watcher watcher(ctx, s);
     process_watcher::option opt;
-    opt.poll_interval_ms = 1;
+    opt.poll_interval = 1;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start_shell("echo ignored& exit 6", opt));
 #else
@@ -475,7 +475,7 @@ TEST(TuiProcessWatcherTest, TerminateTimerAfterExitDoesNotReReportExit) {
     serial_executor s{ctx};
     process_watcher watcher(ctx, s);
     process_watcher::option opt;
-    opt.poll_interval_ms = 10;
+    opt.poll_interval = 10;
     int code = -99;
     int exit_count = 0;
     watcher.set_on_exit([&code, &exit_count](const int value) {
@@ -507,7 +507,7 @@ TEST(TuiProcessWatcherTest, TerminateKillTimerPollsExitWhenPollIntervalIsLong) {
         ctx.stop();
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 1000;
+    opt.poll_interval = 1000;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "ping -n 30 127.0.0.1 >nul"}, opt));
 #else
@@ -531,7 +531,7 @@ TEST(TuiProcessWatcherTest, DestroyedWatcherPendingTimersReturnSafely) {
     {
         process_watcher watcher(ctx, s);
         process_watcher::option opt;
-        opt.poll_interval_ms = 5;
+        opt.poll_interval = 5;
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "ping -n 30 127.0.0.1 >nul"}, opt));
 #else
@@ -562,7 +562,7 @@ TEST(TuiProcessWatcherTest, PendingPollTimerAfterKillTimerReturnsWhenStopped) {
         ++exit_count;
     });
     process_watcher::option opt;
-    opt.poll_interval_ms = 500;
+    opt.poll_interval = 500;
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "ping -n 30 127.0.0.1 >nul"}, opt));
 #else
@@ -586,7 +586,7 @@ TEST(TuiProcessWatcherTest, FailedRestartFinishesWithoutRemainingHandles) {
     serial_executor s{ctx};
     process_watcher watcher(ctx, s);
     process_watcher::option opt;
-    opt.poll_interval_ms = 1000;
+    opt.poll_interval = 1000;
     opt.use_pty = process_watcher::supports_pty();
     ASSERT_TRUE(watcher.start_shell("exit 0", opt));
     EXPECT_FALSE(watcher.start("nonexistent_executable_xyz_12345", {}, opt));
@@ -618,7 +618,7 @@ TEST(TuiProcessWatcherTest, PtyModePollsRunningChildBeforeExitWhenAvailable) {
     });
     process_watcher::option opt;
     opt.use_pty = true;
-    opt.poll_interval_ms = 5;
+    opt.poll_interval = 5;
     ASSERT_TRUE(watcher.start("/bin/sleep", {"30"}, opt));
     EXPECT_TRUE(watcher.uses_pty());
     ctx.schedule_timer(40, [&watcher] { watcher.terminate(); });
@@ -646,7 +646,7 @@ TEST(TuiProcessWatcherTest, PtyModeStreamsOutputAndReportsExitWhenAvailable) {
     });
     process_watcher::option opt;
     opt.use_pty = true;
-    opt.poll_interval_ms = 5;
+    opt.poll_interval = 5;
     ASSERT_TRUE(watcher.start("/bin/sh", {"-c", "printf pty-marker; exit 4"}, opt));
     EXPECT_TRUE(watcher.uses_pty());
     reactor::work guard{ctx};
@@ -673,7 +673,7 @@ TEST(TuiProcessWatcherTest, PtyModeControlsAndTerminateWhenAvailable) {
     });
     process_watcher::option opt;
     opt.use_pty = true;
-    opt.poll_interval_ms = 1000;
+    opt.poll_interval = 1000;
     ASSERT_TRUE(watcher.start("/bin/sleep", {"30"}, opt));
     EXPECT_TRUE(watcher.uses_pty());
     watcher.write("ignored");

@@ -1,6 +1,7 @@
 #include <NeForce/core/system/share_memory.hpp>
 #include <NeForce/core/system/sysinfo.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
+#include <NeForce/core/time/duration.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <NeForce/core/config/windef.hpp>
@@ -75,10 +76,10 @@ namespace {
         return size;
     }
 
-    constexpr int k_header_ready_timeout_ms = 1000;
+    constexpr milliseconds k_header_ready_timeout = 1000;
 
-    bool wait_header_ready(shm_header* header) {
-        for (int waited = 0; waited < k_header_ready_timeout_ms; ++waited) {
+    bool wait_header_ready(const shm_header* header) {
+        for (milliseconds waited = 0; waited < k_header_ready_timeout; ++waited) {
             if (atomic_load(&header->ready, memory_order::acquire) == 2) {
                 return true;
             }

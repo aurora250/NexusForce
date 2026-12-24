@@ -99,9 +99,13 @@ steady_clock::time_point steady_clock::now() noexcept {
     }
 }
 
+seconds steady_clock::now_seconds() noexcept { return time_cast<seconds>(steady_clock::now().since_epoch()); }
+
 milliseconds steady_clock::now_milliseconds() noexcept {
     return time_cast<milliseconds>(steady_clock::now().since_epoch());
 }
+
+nanoseconds steady_clock::now_nanoseconds() noexcept { return steady_clock::now().since_epoch(); }
 
 milliseconds relative_time(const int64_t sec, const int64_t nsec, const bool is_monotonic) noexcept {
     const nanoseconds abs_ns = seconds(sec) + nanoseconds(nsec);
@@ -119,16 +123,16 @@ milliseconds relative_time(const int64_t sec, const int64_t nsec, const bool is_
         return milliseconds(0);
     }
 
-    const milliseconds diff_ms = diff_ns.to_milli();
-    if (diff_ms.count() == 0) {
+    const milliseconds diff = diff_ns.to_milli();
+    if (diff.count() == 0) {
         return milliseconds(1);
     }
 
     constexpr int64_t max_timeout = numeric_traits<platform_wait_t>::max() - 1;
-    if (diff_ms.count() > max_timeout) {
+    if (diff.count() > max_timeout) {
         return milliseconds(max_timeout);
     }
-    return diff_ms;
+    return diff;
 }
 
 NEFORCE_END_NAMESPACE__

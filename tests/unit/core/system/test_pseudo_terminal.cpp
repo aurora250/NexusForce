@@ -214,7 +214,7 @@ TEST_F(PtySessionTest, MissingExecutableThrowsInsteadOfSilentExit) {
 TEST_F(PtyTest, EnvironmentVariablesAreAppendedToTheChild) {
     pseudo_terminal session;
     session.open();
-    session.start(shell_executable(), shell_env_args(), "", {"NEFORCE_PTY_TEST=pty-42"});
+    session.start(shell_executable(), shell_env_args(), path{}, {"NEFORCE_PTY_TEST=pty-42"});
 
     const string collected = read_until(session, "pty-42");
     EXPECT_NE(collected.find("pty-42"), string::npos) << "collected=[" << collected.data() << "]";
@@ -223,12 +223,12 @@ TEST_F(PtyTest, EnvironmentVariablesAreAppendedToTheChild) {
 
 TEST_F(PtyTest, WorkDirectoryAppliesToTheChild) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    const string work_dir = environment::get("TEMP");
+    const path work_dir{environment::get("TEMP")};
     if (work_dir.empty()) {
         GTEST_SKIP() << "TEMP is not set";
     }
 #else
-    const string work_dir = "/tmp";
+    const path work_dir{"/tmp"};
 #endif
 
     pseudo_terminal session;
@@ -435,7 +435,7 @@ TEST_F(PtyTest, StartInvalidWorkingDirectoryThrows) {
     pseudo_terminal session;
     session.open();
 
-    EXPECT_THROW(session.start(shell_executable(), shell_exit_args(0), "/nonexistent_pty_work_dir_xyz_12345"),
+    EXPECT_THROW(session.start(shell_executable(), shell_exit_args(0), path{"/nonexistent_pty_work_dir_xyz_12345"}),
                  pseudo_terminal_exception);
     EXPECT_FALSE(session.is_running());
 }
@@ -642,7 +642,7 @@ TEST_F(PtyTest, OpenWhileChildRunningReplacesSession) {
 TEST_F(PtyTest, MalformedEnvironmentEntriesAreIgnored) {
     pseudo_terminal session;
     session.open();
-    session.start(shell_executable(), shell_env_args(), "",
+    session.start(shell_executable(), shell_env_args(), path{},
                   {"=pty-invalid", "NO_EQUALS", "NEFORCE_PTY_TEST=pty-valid"});
 
     const string collected = read_until(session, "pty-valid");
@@ -655,7 +655,7 @@ TEST_F(PtyTest, EmptyEnvironmentKeyIsNotExported) {
     pseudo_terminal session;
     session.open();
     session.start("/bin/sh", {"-c", "env | grep -q '^=neforce-empty-key$' && printf 'env-bad' || printf 'env-good'"},
-                  "", {"=neforce-empty-key", "NEFORCE_PTY_TEST=pty-ok"});
+                  path{}, {"=neforce-empty-key", "NEFORCE_PTY_TEST=pty-ok"});
 
     const string collected = read_until(session, "env-");
     EXPECT_NE(collected.find("env-good"), string::npos) << "collected=[" << collected.data() << "]";

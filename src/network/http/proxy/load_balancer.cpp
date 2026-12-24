@@ -193,7 +193,6 @@ bool load_balancer::run_health_check(const health_check_handler& checker,
         if (!health_pool_->submit(move(job))) {
             return false;
         }
-        // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (...) {
         return false;
     }
@@ -223,15 +222,15 @@ void load_balancer::run_health_checks() {
         failure_threshold = max_failures_.load();
     }
 
-    const auto now_ms = static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000);
-    const auto interval_ms = static_cast<uint64_t>(interval.count() > 0 ? interval.count() : 0);
+    const auto now = steady_clock::now_milliseconds();
+    interval = max(interval, milliseconds{0});
 
     for (const auto& backend: snapshot) {
-        const uint64_t last = backend->last_health_check_ms.load();
-        if (interval_ms > 0 && now_ms - last < interval_ms) {
+        const milliseconds last = backend->last_health_check.load();
+        if (interval.count() > 0 && now - last < interval) {
             continue;
         }
-        backend->last_health_check_ms = now_ms;
+        backend->last_health_check = now;
 
         // User callbacks run without holding mutex_
         // so they may re-enter the load balancer (select_backend, mark_failure, ...).

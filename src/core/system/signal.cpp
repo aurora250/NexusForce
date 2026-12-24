@@ -157,7 +157,7 @@ namespace {
 struct system_signal::impl {
     atomic<bool> running_{false};
     atomic<bool> force_exit_{false};
-    atomic<int> force_exit_timeout_{5000};
+    atomic<milliseconds> force_exit_timeout_{5000};
     atomic<int> guard_count_{0};
 
     mutex mutex_;
@@ -493,8 +493,8 @@ void system_signal::unsubscribe(const event event) {
     displaced_event_handlers().erase(event);
 }
 
-optional<system_signal::notification> system_signal::wait_for_notification(const int timeout_ms) {
-    const auto result = wait_for_notification_internal(timeout_ms);
+optional<system_signal::notification> system_signal::wait_for_notification(const milliseconds timeout) {
+    const auto result = wait_for_notification_internal(timeout);
     if (!result.has_value) {
         return none;
     }
@@ -511,7 +511,7 @@ void system_signal::enqueue_event(const event event, void* context) {
     enqueue_notification_nolock(notification::from_event(event), context);
 }
 
-void system_signal::set_force_exit_timeout(const int timeout_ms) { impl_->force_exit_timeout_ = timeout_ms; }
+void system_signal::set_force_exit_timeout(const milliseconds timeout) { impl_->force_exit_timeout_ = timeout; }
 
 void system_signal::start_monitoring() {
     if (impl_->running_) {
@@ -680,18 +680,18 @@ void system_signal::signal_thread_func() {
 
 void system_signal::timeout_monitor_thread() {
     while (impl_->running_ && !impl_->force_exit_) {
-        this_thread::sleep_for(milliseconds(100));
+        this_thread::sleep_for_ms(100);
         lock<mutex> lk(impl_->mutex_);
         if (impl_->pending_notifications_.empty()) {
             continue;
         }
 
-        int timeout = impl_->force_exit_timeout_.load();
+        milliseconds timeout = impl_->force_exit_timeout_.load();
         auto now = steady_clock::now();
 
         auto it = remove_if(impl_->pending_notifications_.begin(), impl_->pending_notifications_.end(),
                             [timeout, now](const pending_notification& ps) -> bool {
-                                const auto age = time_cast<milliseconds>(now - ps.timestamp).count();
+                                const auto age = time_cast<milliseconds>(now - ps.timestamp);
                                 return age > timeout;
                             });
         if (it != impl_->pending_notifications_.end()) {
@@ -801,10 +801,10 @@ void system_signal::trigger_force_exit() {
     }
 }
 
-system_signal::notification_result system_signal::wait_for_notification_internal(const int timeout_ms) {
+system_signal::notification_result system_signal::wait_for_notification_internal(const milliseconds timeout) {
     unique_lock<mutex> lk(impl_->mutex_);
-    if (timeout_ms >= 0) {
-        const auto deadline = steady_clock::now() + milliseconds(timeout_ms);
+    if (timeout.count() >= 0) {
+        const auto deadline = steady_clock::now() + timeout;
         if (!impl_->cv_.wait_until(lk, deadline,
                                    [this]() { return !impl_->pending_notifications_.empty() || !impl_->running_; })) {
             return notification_result{};
@@ -911,7 +911,7 @@ string_view system_signal::notification_name(const notification& value) noexcept
     return value.is_signal() ? signal_name(value.signal_value()) : event_name(value.event_value());
 }
 
-bool system_signal::send_native(const int process_id, const int native_signal) noexcept {
+bool system_signal::send_native(const native_id_type process_id, const int native_signal) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (native_signal != 9 && native_signal != 15) {
         return false;

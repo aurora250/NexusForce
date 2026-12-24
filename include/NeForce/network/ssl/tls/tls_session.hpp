@@ -47,7 +47,7 @@ public:
     NEFORCE_NODISCARD static optional<tls_session>
     create(tls_version version, tls_cipher_suite suite, const_byte_view id, const_byte_view secret,
            const_byte_view ticket, system_clock::time_point created, seconds lifetime,
-           bool extended_master_secret = false, uint32_t age_add = 0,
+           bool extended_master_secret = false, milliseconds age_add = milliseconds{0},
            const_byte_view client_certificate_fingerprint = const_byte_view());
 
     /**
@@ -96,7 +96,7 @@ public:
      * @brief 获取票据年龄混淆值
      * @return RFC 8446 定义的 ticket_age_add，非票据会话返回 0
      */
-    NEFORCE_NODISCARD uint32_t age_add() const noexcept;
+    NEFORCE_NODISCARD milliseconds age_add() const noexcept;
 
     /**
      * @brief 获取建链时客户端证书叶子 DER 的 SHA-256 指纹

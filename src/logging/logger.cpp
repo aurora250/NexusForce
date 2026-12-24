@@ -217,9 +217,9 @@ namespace {
 
     // How long flush() waits for the background drain task to hand the queued events to the sinks.
     // The wait is a safety net only: a healthy pool answers in microseconds.
-    constexpr int64_t flush_wait_seconds = 5;
+    constexpr seconds flush_wait{5};
     // Re-poke interval while flush() waits for the drain task to acknowledge.
-    constexpr int64_t flush_repoke_ms = 20;
+    constexpr milliseconds flush_repoke{20};
 
     // Avoid touching mdc's thread_local map on the hot path until MDC is actually used.
     atomic<bool> mdc_ever_used{false};
@@ -388,7 +388,7 @@ logger::~logger() {
 
 void logger::update_effective_level() {
     const log_level explicit_level = explicit_level_.load(memory_order_acquire);
-    if (explicit_level == INHERIT) {
+    if (explicit_level == inherit) {
         const logger* const parent = parent_.load(memory_order_acquire);
         effective_level_.store(parent != nullptr ? parent->effective_level() : log_level::INFO, memory_order_release);
     } else {
@@ -403,7 +403,7 @@ void logger::update_effective_level() {
 
     const log_level effective = effective_level_.load(memory_order_acquire);
     for (const auto& child: snapshot) {
-        if (child->level() == INHERIT) {
+        if (child->level() == inherit) {
             child->propagate_effective_level(effective);
         }
     }
@@ -419,7 +419,7 @@ void logger::propagate_effective_level(const log_level new_effective) {
     }
 
     for (const auto& child: snapshot) {
-        if (child->level() == INHERIT) {
+        if (child->level() == inherit) {
             child->propagate_effective_level(new_effective);
         }
     }
@@ -842,14 +842,14 @@ void logger::process_event_direct(const log_event& event, const sink_snapshot* s
 
 void logger::check_auto_flush() {
     inner::logging_gate_guard gate;
-    const int64_t interval = auto_flush_ms_.load(memory_order_acquire);
-    if (interval <= 0) {
+    const milliseconds interval = auto_flush_.load(memory_order_acquire);
+    if (interval.count() <= 0) {
         return;
     }
 
-    const int64_t now = steady_clock::now().since_epoch().count();
-    int64_t last = last_auto_flush_.load(memory_order_acquire);
-    if (now - last < interval * 1000000) {
+    const nanoseconds now = steady_clock::now_nanoseconds();
+    nanoseconds last = last_auto_flush_.load(memory_order_acquire);
+    if (now - last < interval) {
         return;
     }
 
@@ -1022,11 +1022,11 @@ void logger::flush() {
             queue_cv_.notify_all();
         }
 
-        const auto deadline = steady_clock::now() + seconds(flush_wait_seconds);
+        const auto deadline = steady_clock::now() + flush_wait;
         while (flush_requested_.load(memory_order_acquire) && running_.load(memory_order_acquire) &&
                steady_clock::now() < deadline) {
             submit_drain();
-            flush_cv_.wait_for(flush_lock, milliseconds(flush_repoke_ms), [this] {
+            flush_cv_.wait_for(flush_lock, flush_repoke, [this] {
                 return !flush_requested_.load(memory_order_acquire) || !running_.load(memory_order_acquire);
             });
         }

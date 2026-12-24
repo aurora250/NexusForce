@@ -157,7 +157,7 @@ public:
 private:
     struct entry {
         cached_response response;
-        uint64_t last_access_ms;
+        milliseconds last_access;
     };
     mutable shared_mutex mutex_;
     flat_unordered_map<string, entry> entries_;

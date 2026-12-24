@@ -115,10 +115,10 @@ public:
     /**
      * @brief 构造 EVAL 参数
      * @param key 限流 key
-     * @param window_ms 窗口毫秒数
-     * @return `{"EVAL", script, "1", key, window_ms}`
+     * @param window 窗口毫秒
+     * @return `{"EVAL", script, "1", key, window}`
      */
-    NEFORCE_NODISCARD static vector<string> build_eval_args(string_view key, string_view window_ms);
+    NEFORCE_NODISCARD static vector<string> build_eval_args(string_view key, string_view window);
 
     /**
      * @brief 根据请求生成限流 key
@@ -132,12 +132,12 @@ public:
     NEFORCE_NODISCARD string name() const override { return "redis_rate_limiter_filter"; }
 
 private:
-    NEFORCE_NODISCARD bool consume_redis(const string& key, int64_t& current, int64_t& ttl_ms);
+    NEFORCE_NODISCARD bool consume_redis(const string& key, int64_t& current, milliseconds& ttl);
     NEFORCE_NODISCARD shared_ptr<redis_transport> make_redirect_transport(const redis_endpoint& endpoint,
                                                                           const redis_endpoint& current) const;
     bool apply_fallback(const string& key, http_response& response);
     bool apply_failure_policy(const string& key, http_response& response);
-    void apply_headers(http_response& response, uint64_t limit, uint64_t remaining, uint64_t reset_seconds) const;
+    void apply_headers(http_response& response, uint64_t limit, uint64_t remaining, seconds reset) const;
 };
 
 /** @} */ // HTTPFilter

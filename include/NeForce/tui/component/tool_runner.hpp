@@ -117,7 +117,7 @@ public:
 
     bool on_mouse(const mouse_event& e) override;
 
-    void on_animation(int64_t delta) override;
+    void on_animation(milliseconds delta) override;
 
     /**
      * @brief 卸载回调

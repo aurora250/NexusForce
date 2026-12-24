@@ -21,7 +21,12 @@ execute_process(
 
 # The formatting baseline is clang-format 19 (also used by CI). Newer major
 # versions hardcode spacing changes that cannot be disabled in .clang-format.
-if(NOT CLANG_FORMAT_VERSION_OUTPUT MATCHES "^clang-format version 19\\.")
+if(CLANG_FORMAT_VERSION_OUTPUT MATCHES "clang-format version ([0-9]+)\\.")
+    set(CLANG_FORMAT_MAJOR_VERSION "${CMAKE_MATCH_1}")
+else()
+    set(CLANG_FORMAT_MAJOR_VERSION "")
+endif()
+if(NOT CLANG_FORMAT_MAJOR_VERSION STREQUAL "19")
     message(WARNING
             "Formatting requires clang-format 19; found '${CLANG_FORMAT_VERSION_OUTPUT}'. "
             "Disable NEXUSFORCE_FORMAT or install clang-format 19 to use the format target.")

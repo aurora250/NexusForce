@@ -32,13 +32,14 @@ using namespace neforce;
 #ifdef NEFORCE_PLATFORM_LINUX
 
 namespace {
-    string temp_pid_path(const char* tag) {
+    path temp_pid_path(const char* tag) {
         string directory = environment::get("TMPDIR");
         if (directory.empty()) {
             directory = "/tmp";
         }
-        return directory + "/neforce_daemon_" + tag + "_" + to_string(static_cast<int64_t>(process::current_id())) +
-               "_" + to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count())) + ".pid";
+        return path{directory + "/neforce_daemon_" + tag + "_" +
+                    to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                    to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count())) + ".pid"};
     }
 
     class stdin_scope {
@@ -186,7 +187,7 @@ namespace {
             ::exit(0);
         }
         neforce::daemon service;
-        const bool ok = service.daemonize(work_dir);
+        const bool ok = service.daemonize(path{work_dir});
         if (limit_descriptors) {
             ::setrlimit(RLIMIT_NOFILE, &saved_limit);
         }
@@ -279,10 +280,10 @@ TEST_F(DaemonTest, WritePidFileLifecycleAndLocking) {
     if (directory.empty()) {
         directory = "/tmp";
     }
-    const string path_text =
-            directory + "/neforce_daemon_" + to_string(static_cast<int64_t>(process::current_id())) + "_" +
-            to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count())) + ".pid";
-    filesystem::remove(path(path_text));
+    const path path_text =
+            path{directory + "/neforce_daemon_" + to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                 to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count())) + ".pid"};
+    filesystem::remove(path_text);
 
     EXPECT_FALSE(neforce::daemon::is_pid_file_locked(path_text));
     neforce::daemon owner;
@@ -294,7 +295,7 @@ TEST_F(DaemonTest, WritePidFileLifecycleAndLocking) {
     EXPECT_TRUE(neforce::daemon::is_pid_file_locked(path_text));
     owner.remove_pid_file();
     EXPECT_FALSE(neforce::daemon::is_pid_file_locked(path_text));
-    EXPECT_THROW(owner.write_pid_file("/nonexistent_neforce_directory/daemon.pid"), daemon_exception);
+    EXPECT_THROW(owner.write_pid_file(path{"/nonexistent_neforce_directory/daemon.pid"}), daemon_exception);
 
     {
         file unlocked(path(path_text), false, file_access::write, file_shared::share_read_write,
@@ -312,7 +313,7 @@ TEST_F(DaemonTest, ChildBookkeepingTracksAddRemoveAndStatus) {
     neforce::daemon::child_config config;
     EXPECT_FALSE(service.add_child(config));
     config.name = "worker";
-    config.executable = "/bin/true";
+    config.executable = path{"/bin/true"};
     config.args = {"arg1"};
     EXPECT_TRUE(service.add_child(config));
     EXPECT_FALSE(service.add_child(config));
@@ -343,13 +344,13 @@ TEST_F(DaemonTest, RunStartsAndStopsChildrenInvokingCallbacks) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sleep";
+    config.executable = path{"/bin/sleep"};
     config.args = {"30"};
     config.capture_output = true;
-    config.work_dir = "/tmp";
+    config.work_dir = path{"/tmp"};
     config.envs.push_back({"NEFORCE_DAEMON_TEST", "1"});
     config.max_restarts = 0;
-    config.graceful_timeout_ms = 1000;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     bool started = false;
     bool stopped = false;
@@ -375,11 +376,11 @@ TEST_F(DaemonTest, RunReportsChildExitAndRestartsConfiguredChild) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sh";
+    config.executable = path{"/bin/sh"};
     config.args = {"-c", "exit 0"};
     config.max_restarts = 1;
-    config.restart_delay_ms = 0;
-    config.graceful_timeout_ms = 1000;
+    config.restart_delay = 0;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     string exited_name;
     int exited_code = -99;
@@ -472,7 +473,7 @@ TEST_F(DaemonTest, NotifyReady_DeliversDatagramToNotifySocket) {
 
 TEST_F(DaemonTest, WritePidFile_HandlesLowestDescriptor) {
     stdin_scope scope;
-    const string path_text = temp_pid_path("fd0");
+    const path path_text = temp_pid_path("fd0");
     filesystem::remove(path(path_text));
     neforce::daemon owner;
     bool written = false;
@@ -486,7 +487,7 @@ TEST_F(DaemonTest, WritePidFile_HandlesLowestDescriptor) {
 }
 
 TEST_F(DaemonTest, IsPidFileLocked_DetectsLockWithLowestDescriptor) {
-    const string path_text = temp_pid_path("lock0");
+    const path path_text = temp_pid_path("lock0");
     filesystem::remove(path(path_text));
     const int lock_fd = ::open(path_text.data(), O_CREAT | O_RDWR, 0644);
     ASSERT_GE(lock_fd, 0);
@@ -549,11 +550,11 @@ TEST_F(DaemonTest, RunInBackground_ReportsRunningChildrenAndStatuses) {
     service.set_watchdog_timeout(60000);
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sleep";
+    config.executable = path{"/bin/sleep"};
     config.args = {"30"};
     config.max_restarts = 0;
-    config.health_check_interval_ms = 600;
-    config.graceful_timeout_ms = 1000;
+    config.health_check_interval = 600;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     int run_result = -1;
     thread runner([&service, &run_result] { run_result = service.run(); });
@@ -575,7 +576,7 @@ TEST_F(DaemonTest, RunInBackground_ReportsRunningChildrenAndStatuses) {
     }
     neforce::daemon::child_config extra;
     extra.name = "extra";
-    extra.executable = "/bin/true";
+    extra.executable = path{"/bin/true"};
     extra.max_restarts = 0;
     EXPECT_TRUE(service.add_child(extra));
     service.request_reload();
@@ -653,10 +654,10 @@ TEST_F(DaemonTest, RunInBackground_ChildExitWithoutRestartIsRecorded) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sh";
+    config.executable = path{"/bin/sh"};
     config.args = {"-c", "exit 0"};
     config.max_restarts = 0;
-    config.graceful_timeout_ms = 1000;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     int run_result = -1;
     thread runner([&service, &run_result] { run_result = service.run(); });
@@ -688,11 +689,11 @@ TEST_F(DaemonTest, RestartBoundary_StopsAtMaxRestarts) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sh";
+    config.executable = path{"/bin/sh"};
     config.args = {"-c", "exit 0"};
     config.max_restarts = 1;
-    config.restart_delay_ms = 0;
-    config.graceful_timeout_ms = 1000;
+    config.restart_delay = 0;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     atomic<int> exits{0};
     service.on_child_exit([&service, &exits](const string&, int) {
@@ -772,9 +773,9 @@ TEST_F(DaemonTest, RunWithDisappearingExecutable_RecordsRestartFailure) {
     if (directory.empty()) {
         directory = "/tmp";
     }
-    const string script_path =
-            directory + "/neforce_daemon_script_" + to_string(static_cast<int64_t>(process::current_id())) + "_" +
-            to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count())) + ".sh";
+    const path script_path =
+            path{directory + "/neforce_daemon_script_" + to_string(static_cast<int64_t>(process::current_id())) + "_" +
+                 to_string(static_cast<int64_t>(steady_clock::now().since_epoch().to_milli().count())) + ".sh"};
     ::unlink(script_path.data());
     const int fd = ::open(script_path.data(), O_CREAT | O_WRONLY | O_TRUNC, 0755);
     ASSERT_GE(fd, 0);
@@ -790,7 +791,7 @@ TEST_F(DaemonTest, RunWithDisappearingExecutable_RecordsRestartFailure) {
             launched = false;
         }
         if (!launched) {
-            filesystem::remove(path(script_path));
+            filesystem::remove(script_path);
             GTEST_SKIP() << "temporary directory does not allow execution";
         }
         EXPECT_EQ(probe.wait(2000), 0);
@@ -800,8 +801,8 @@ TEST_F(DaemonTest, RunWithDisappearingExecutable_RecordsRestartFailure) {
     config.name = "worker";
     config.executable = script_path;
     config.max_restarts = 1;
-    config.restart_delay_ms = 0;
-    config.graceful_timeout_ms = 1000;
+    config.restart_delay = 0;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     atomic<bool> exit_seen{false};
     service.on_child_exit([&script_path, &exit_seen](const string&, int) {
@@ -880,11 +881,11 @@ TEST_F(DaemonTest, RunWithHealthCheckEnabled_DetectsExitedChild) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sh";
+    config.executable = path{"/bin/sh"};
     config.args = {"-c", "exit 0"};
     config.max_restarts = 0;
-    config.health_check_interval_ms = 500;
-    config.graceful_timeout_ms = 1000;
+    config.health_check_interval = 500;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     atomic<bool> exited{false};
     service.on_child_exit([&service, &exited](const string&, int) {
@@ -1015,11 +1016,11 @@ TEST_F(DaemonTest, OnChildExitCallbackCanReenterDaemon) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sh";
+    config.executable = path{"/bin/sh"};
     config.args = {"-c", "exit 0"};
     config.max_restarts = 1;
-    config.restart_delay_ms = 100;
-    config.graceful_timeout_ms = 1000;
+    config.restart_delay = 100;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     atomic<bool> callback_called{false};
     atomic<bool> status_observed{false};
@@ -1030,7 +1031,7 @@ TEST_F(DaemonTest, OnChildExitCallbackCanReenterDaemon) {
         service.remove_child(name);
         neforce::daemon::child_config replacement;
         replacement.name = "replacement";
-        replacement.executable = "/bin/true";
+        replacement.executable = path{"/bin/true"};
         replacement.max_restarts = 0;
         added_replacement.store(service.add_child(replacement));
         callback_called.store(true);
@@ -1050,11 +1051,11 @@ TEST_F(DaemonTest, ChildRestartDelayDoesNotBlockStatusQueries) {
     neforce::daemon service;
     neforce::daemon::child_config config;
     config.name = "worker";
-    config.executable = "/bin/sh";
+    config.executable = path{"/bin/sh"};
     config.args = {"-c", "exit 0"};
     config.max_restarts = 1;
-    config.restart_delay_ms = 500;
-    config.graceful_timeout_ms = 1000;
+    config.restart_delay = 500;
+    config.graceful_timeout = 1000;
     ASSERT_TRUE(service.add_child(config));
     atomic<bool> exited{false};
     service.on_child_exit([&service, &exited](const string&, int) {

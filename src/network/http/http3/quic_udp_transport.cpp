@@ -522,7 +522,7 @@ struct quic_udp_transport::impl {
     milliseconds next_queue_flush_at_{0};
     inner::quic_crypto_reassembly crypto_initial_rx;
     inner::quic_crypto_reassembly crypto_handshake_rx;
-    atomic<int64_t> smoothed_rtt_ms{0};
+    atomic<milliseconds> smoothed_rtt{0};
     atomic<uint64_t> cwnd_bytes{12000};
     atomic<uint64_t> in_flight_bytes{0};
     atomic<uint64_t> lost_count{0};
@@ -814,11 +814,11 @@ struct quic_udp_transport::impl {
     }
 
     void update_stats() {
-        smoothed_rtt_ms = loss_for(quic_packet_space::application).rtt.initialized
-                                  ? loss_for(quic_packet_space::application).rtt.smoothed_rtt.count()
-                                  : (loss_for(quic_packet_space::handshake).rtt.initialized
-                                             ? loss_for(quic_packet_space::handshake).rtt.smoothed_rtt.count()
-                                             : 0);
+        smoothed_rtt = loss_for(quic_packet_space::application).rtt.initialized
+                               ? loss_for(quic_packet_space::application).rtt.smoothed_rtt
+                               : (loss_for(quic_packet_space::handshake).rtt.initialized
+                                          ? loss_for(quic_packet_space::handshake).rtt.smoothed_rtt
+                                          : 0);
         cwnd_bytes = congestion.cwnd;
         in_flight_bytes = congestion.bytes_in_flight;
     }
@@ -2153,7 +2153,7 @@ quic_udp_transport::~quic_udp_transport() = default;
 bool quic_udp_transport::connected() const noexcept { return impl_ != nullptr && impl_->connected; }
 
 milliseconds quic_udp_transport::smoothed_rtt() const noexcept {
-    return milliseconds{impl_ != nullptr ? impl_->smoothed_rtt_ms.load() : 0};
+    return milliseconds{impl_ != nullptr ? impl_->smoothed_rtt.load() : 0};
 }
 
 uint64_t quic_udp_transport::cwnd() const noexcept { return impl_ != nullptr ? impl_->cwnd_bytes.load() : 0; }

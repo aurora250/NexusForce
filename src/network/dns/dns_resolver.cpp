@@ -2035,8 +2035,7 @@ void dns_resolver::dns_query_state::start() {
     client->ensure_io_started();
 
     auto self = shared_from_this();
-    const auto timeout_ms = static_cast<uint64_t>(timeout_.count());
-    timer_id_ = client->ctx_->schedule_timer(timeout_ms, [self]() { self->on_timeout(); });
+    timer_id_ = client->ctx_->schedule_timer(timeout_, [self]() { self->on_timeout(); });
 
     if (cancel_slot != nullptr) {
         auto op_weak = weak_from_this();
@@ -2108,9 +2107,9 @@ void dns_resolver::dns_query_state::on_timeout() {
         retry_udp();
 
         auto self = shared_from_this();
-        const auto remaining_ms = time_cast<milliseconds>(deadline_ - now).count();
-        const auto next_timeout = max<int64_t>(1, min<int64_t>(timeout_.count(), remaining_ms));
-        timer_id_ = client->ctx_->schedule_timer(static_cast<uint64_t>(next_timeout), [self]() { self->on_timeout(); });
+        const auto remaining = time_cast<milliseconds>(deadline_ - now);
+        const auto next_timeout = max(milliseconds{1}, min(timeout_, remaining));
+        timer_id_ = client->ctx_->schedule_timer(next_timeout, [self]() { self->on_timeout(); });
         return;
     }
 
@@ -2173,8 +2172,8 @@ void dns_resolver::dns_query_state::start_tcp_fallback() {
     }
 
     tcp_cancel_ = cancellation_source{};
-    const auto remaining_ms = time_cast<milliseconds>(deadline_ - now).count();
-    const auto budget = milliseconds(max<int64_t>(1, remaining_ms));
+    const auto remaining = time_cast<milliseconds>(deadline_ - now);
+    const auto budget = max(milliseconds{1}, remaining);
 
 #ifdef NEFORCE_STANDARD_20
     auto self = shared_from_this();
@@ -2205,9 +2204,8 @@ task<void> dns_resolver::dns_query_state::run_tcp(const milliseconds budget) {
     memory_copy(state->request.data() + 2, query_data_.data(), query_data_.size());
 
     const auto slot = tcp_cancel_.signal().slot();
-    tcp_timer_id_ = client->ctx_->schedule_timer(static_cast<uint64_t>(budget.count()), [self]() mutable {
-        self->tcp_cancel_.cancel(make_error_code(errc::timed_out));
-    });
+    tcp_timer_id_ = client->ctx_->schedule_timer(
+            budget, [self]() mutable { self->tcp_cancel_.cancel(make_error_code(errc::timed_out)); });
 
     auto outcome = co_await tcp_exchange(move(state), slot);
 
@@ -3920,8 +3918,8 @@ dns_query_result dns_resolver::query_single(const string_view domain, const dns_
             NEFORCE_THROW_EXCEPTION(dns_exception::network_error("DNS query timed out"));
         }
         const auto remaining = time_cast<milliseconds>(deadline - now);
-        const int poll_ms = max(0, min(static_cast<int>(remaining.count()), 100));
-        ctx_->run_one(poll_ms);
+        const milliseconds poll = max(milliseconds{0}, min(remaining, milliseconds{100}));
+        ctx_->run_one(poll);
     }
 
     if (error) {
@@ -4642,8 +4640,8 @@ vector<dns_query_result> dns_resolver::batch_query(const vector<string>& domains
             break;
         }
         const auto remaining = time_cast<milliseconds>(deadline - now);
-        const int poll_ms = max(0, min(static_cast<int>(remaining.count()), 100));
-        ctx_->run_one(poll_ms);
+        const milliseconds poll = max(milliseconds{0}, min(remaining, milliseconds{100}));
+        ctx_->run_one(poll);
     }
 
     vector<dns_query_result> results;
@@ -4759,7 +4757,7 @@ reactor* dns_resolver::context() const noexcept { return ctx_; }
 
 void dns_resolver::poll(milliseconds timeout) {
     if (ctx_ != nullptr) {
-        ctx_->run_one(static_cast<int>(timeout.count()));
+        ctx_->run_one(timeout);
     }
 }
 

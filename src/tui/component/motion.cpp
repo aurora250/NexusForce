@@ -21,45 +21,45 @@ frame_clock& frame_clock::instance() {
     return g_frame_clock;
 }
 
-void frame_clock::tick(const int64_t delta_ms) noexcept {
+void frame_clock::tick(const milliseconds delta) noexcept {
     if (paused_) {
         return;
     }
-    now_ms_ += delta_ms;
+    now_ += delta;
     ++frame_index_;
 }
 
 void frame_clock::reset() noexcept {
-    now_ms_ = 0;
+    now_ = 0;
     frame_index_ = 0;
 }
 
-color shimmer_color(const int column, const int width, const int64_t time_ms, const _NEFORCE color base,
-                    const _NEFORCE color highlight, const int step_ms, const int window) {
-    if (width <= 0 || window <= 0 || step_ms <= 0) {
+color shimmer_color(const int column, const int width, const milliseconds current, const _NEFORCE color base,
+                    const _NEFORCE color highlight, const milliseconds step, const int window) {
+    if (width <= 0 || window <= 0 || step.count() <= 0) {
         return base;
     }
     const int64_t cycle = width + 2 * window;
-    const int64_t step = time_ms / step_ms;
-    const int64_t position = (step % cycle) - window;
+    const int64_t count = current / step;
+    const int64_t position = (count % cycle) - window;
     const int64_t start = position;
     if (column < start || column >= start + window) {
         return base;
     }
-    const decimal_t phase = static_cast<decimal_t>(time_ms) / (static_cast<decimal_t>(step_ms) * 2.0);
+    const decimal_t phase = static_cast<decimal_t>(current.count()) / (static_cast<decimal_t>(step.count()) * 2.0);
     const decimal_t opacity = (sine(phase) + 1.0) / 2.0;
     return color::lerp(base, highlight, static_cast<double>(opacity));
 }
 
-vector<color> shimmer_sweep(const int width, const int64_t time_ms, const _NEFORCE color base,
-                            const _NEFORCE color highlight, const int step_ms, const int window) {
+vector<color> shimmer_sweep(const int width, const milliseconds current, const _NEFORCE color base,
+                            const _NEFORCE color highlight, const milliseconds step, const int window) {
     vector<color> result;
     if (width <= 0) {
         return result;
     }
     result.reserve(static_cast<size_t>(width));
     for (int column = 0; column < width; ++column) {
-        result.push_back(shimmer_color(column, width, time_ms, base, highlight, step_ms, window));
+        result.push_back(shimmer_color(column, width, current, base, highlight, step, window));
     }
     return result;
 }
@@ -89,11 +89,11 @@ const spinner_frame_set* find_spinner(const string_view name) noexcept {
     return nullptr;
 }
 
-string_view spinner_frame(const spinner_frame_set& set, const int64_t time_ms) noexcept {
-    if (set.count == 0 || set.interval_ms <= 0) {
+string_view spinner_frame(const spinner_frame_set& set, const milliseconds current) noexcept {
+    if (set.count == 0 || set.interval.count() <= 0) {
         return string_view{};
     }
-    const int64_t index = (time_ms / set.interval_ms) % static_cast<int64_t>(set.count);
+    const int64_t index = (current / set.interval) % static_cast<int64_t>(set.count);
     return string_view{set.frames[static_cast<size_t>(index)]};
 }
 

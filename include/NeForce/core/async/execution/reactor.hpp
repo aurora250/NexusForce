@@ -249,11 +249,11 @@ public:
 
     /**
      * @brief 等待并执行一个就绪的 handler
-     * @param timeout_ms 最大等待时间（ms），-1 表示无限等待
+     * @param timeout 最大等待时间，-1 表示无限等待
      * @return 执行的 handler 数量（0 或 1）
      * @note 依赖外部事件而尚未登记工作的场景，应使用 reactor::work 守卫或先调用 work_started()
      */
-    size_t run_one(int timeout_ms = -1);
+    size_t run_one(milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 执行所有已就绪的 handler 后立即返回
@@ -265,7 +265,7 @@ public:
      * @brief 非阻塞单次轮询
      * @return 执行的 handler 数量
      */
-    size_t poll_one() { return run_one(0); }
+    size_t poll_one();
 
     /**
      * @brief 停止事件循环
@@ -294,11 +294,11 @@ public:
 
     /**
      * @brief 调度一次性定时器
-     * @param delay_ms 延迟毫秒数
+     * @param delay 延迟毫秒数
      * @param handler 到期时执行的回调
      * @return 定时器 ID，可用于 cancel_timer()
      */
-    size_t schedule_timer(uint64_t delay_ms, function<void()> handler);
+    size_t schedule_timer(milliseconds delay, function<void()> handler);
 
     /**
      * @brief 取消待执行的定时器

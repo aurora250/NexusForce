@@ -2867,14 +2867,14 @@ TEST(TlsResidualTest, ExtensionParserRejectsDuplicatesAndTruncation) {
 }
 
 TEST(TlsResidualTest, TicketAgeRoundTripAndWindow) {
-    const uint32_t age_add = 0xFFFFF000U;
+    const milliseconds age_add = 0xFFFFF000U;
     EXPECT_EQ(tls_obfuscated_ticket_age(age_add, -1), age_add);
-    const uint32_t obfuscated = tls_obfuscated_ticket_age(age_add, 1500);
-    EXPECT_EQ(obfuscated, static_cast<uint32_t>(age_add + 1500U));
+    const auto obfuscated = tls_obfuscated_ticket_age(age_add, 1500);
+    EXPECT_EQ(obfuscated, age_add + milliseconds{1500U});
     EXPECT_TRUE(tls_ticket_age_valid(obfuscated, age_add, 1500, 60000));
     EXPECT_FALSE(tls_ticket_age_valid(obfuscated, age_add, 1500 + 120000, 60000));
     EXPECT_FALSE(tls_ticket_age_valid(obfuscated, age_add, -5, 60000));
-    const uint32_t wrapped = tls_obfuscated_ticket_age(0xFFFFFF00U, 512);
+    const milliseconds wrapped = tls_obfuscated_ticket_age(0xFFFFFF00U, 512);
     EXPECT_TRUE(tls_ticket_age_valid(wrapped, 0xFFFFFF00U, 512, 1000));
 }
 
@@ -2882,24 +2882,22 @@ TEST(TlsResidualTest, SessionCarriesAgeAddAndClientCertificateFingerprint) {
     const optional<tls_session> session =
             make_session(tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, 0x12345678U, true);
     ASSERT_TRUE(session.has_value());
-    EXPECT_EQ(session->age_add(), 0x12345678U);
+    EXPECT_EQ(session->age_add().count(), 0x12345678U);
     ASSERT_EQ(session->client_certificate_fingerprint().size(), 32u);
     EXPECT_EQ(session->client_certificate_fingerprint()[0], 0x7c);
 
     const byte_vector serialized = session->serialize();
-    const optional<tls_session> restored =
-            tls_session::deserialize(const_byte_view(serialized.data(), serialized.size()));
+    const optional<tls_session> restored = tls_session::deserialize(serialized.view());
     ASSERT_TRUE(restored.has_value());
-    EXPECT_EQ(restored->age_add(), 0x12345678U);
+    EXPECT_EQ(restored->age_add().count(), 0x12345678U);
     ASSERT_EQ(restored->client_certificate_fingerprint().size(), 32u);
     EXPECT_EQ(restored->client_certificate_fingerprint()[0], 0x7c);
 
     const byte_vector secret = byte_vector(32, 0x33);
     const byte_vector invalid_fingerprint = byte_vector(17, 0x44);
     EXPECT_FALSE(tls_session::create(tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
-                                     const_byte_view(secret.data(), secret.size()), const_byte_view(),
-                                     system_clock::now(), seconds(60), false, 0,
-                                     const_byte_view(invalid_fingerprint.data(), invalid_fingerprint.size()))
+                                     secret.view(), const_byte_view(), system_clock::now(), seconds(60), false, 0,
+                                     invalid_fingerprint.view())
                          .has_value());
 }
 
@@ -2922,10 +2920,9 @@ TEST(TlsResidualTest, SessionCacheOwnsAndReleasesSessions) {
 TEST(TlsResidualTest, SessionCachePurgesExpiredEntries) {
     ssl_session_cache cache;
     const byte_vector secret = byte_vector(32, 0x11);
-    const optional<tls_session> expired =
-            tls_session::create(tls_version::tls_1_2, tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256,
-                                const_byte_view(), const_byte_view(secret.data(), secret.size()), const_byte_view(),
-                                system_clock::now() - time_cast<system_clock::duration>(seconds(120)), seconds(60));
+    const optional<tls_session> expired = tls_session::create(
+            tls_version::tls_1_2, tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256, const_byte_view(), secret.view(),
+            const_byte_view(), system_clock::now() - time_cast<system_clock::duration>(seconds(120)), seconds(60));
     ASSERT_TRUE(expired.has_value());
     cache.store("example.com", ports(443), make_shared<tls_session>(*expired));
     EXPECT_EQ(cache.get_stats().expired, 0u);

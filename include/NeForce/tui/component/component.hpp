@@ -146,7 +146,7 @@ public:
      * @brief 动画帧回调
      * @param delta 距上一帧的毫秒数
      */
-    virtual void on_animation(int64_t delta) { ignore = delta; }
+    virtual void on_animation(milliseconds delta) { ignore = delta; }
 
     /**
      * @brief 终端尺寸变化回调

@@ -250,12 +250,6 @@ inline bool has_tls12_downgrade_sentinel(const const_byte_view random) noexcept 
     return true;
 }
 
-inline int64_t now_seconds() { return system_clock::to_seconds(system_clock::now()).count(); }
-
-inline int64_t steady_milliseconds() noexcept {
-    return time_cast<milliseconds>(steady_clock::now().since_epoch()).count();
-}
-
 inline void random_fill(byte_vector& out, const size_t size) {
     out.resize(size);
     size_t offset = 0;

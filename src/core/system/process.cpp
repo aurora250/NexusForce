@@ -140,7 +140,7 @@ namespace {
 
     uint64_t filetime_span_ms(const ::FILETIME& value) noexcept { return filetime_ticks(value) / 10000; }
 
-    uint64_t unix_time_ms() noexcept {
+    milliseconds unix_time() noexcept {
         ::FILETIME now{};
         ::GetSystemTimeAsFileTime(&now);
         return filetime_to_unix_ms(now);
@@ -258,9 +258,9 @@ namespace {
     };
 
     struct system_process_facts {
-        uint64_t virtual_size{0};
+        byte_size virtual_size{0};
         uint32_t threads{0};
-        uint64_t create_time_ms{0};
+        milliseconds create_time{0};
     };
 
     map<uint32_t, system_process_facts> system_process_facts_of_processes() {
@@ -298,14 +298,14 @@ namespace {
                 const auto process_id = static_cast<uint32_t>(reinterpret_cast<::ULONG_PTR>(entry->unique_process_id));
                 if (process_id != 0) {
                     system_process_facts fact;
-                    fact.virtual_size = static_cast<uint64_t>(entry->virtual_size);
+                    fact.virtual_size = byte_size(entry->virtual_size);
                     fact.threads = static_cast<uint32_t>(entry->number_of_threads);
                     const auto ticks = static_cast<uint64_t>(entry->create_time.QuadPart);
                     if (ticks != 0) {
                         ::FILETIME create_filetime{};
                         create_filetime.dwLowDateTime = static_cast<::DWORD>(ticks & 0xFFFFFFFFU);
                         create_filetime.dwHighDateTime = static_cast<::DWORD>((ticks >> 32) & 0xFFFFFFFFU);
-                        fact.create_time_ms = filetime_to_unix_ms(create_filetime);
+                        fact.create_time = filetime_to_unix_ms(create_filetime);
                     }
                     facts[process_id] = fact;
                 }
@@ -331,11 +331,11 @@ namespace {
         if (::GetProcessIoCounters(process_handle, &counters) == FALSE) {
             return info;
         }
-        info.read_bytes = counters.ReadTransferCount;
-        info.write_bytes = counters.WriteTransferCount;
-        info.read_operations = counters.ReadOperationCount;
-        info.write_operations = counters.WriteOperationCount;
-        info.other_bytes = counters.OtherTransferCount;
+        info.read_bytes = byte_size{static_cast<uint64_t>(counters.ReadTransferCount)};
+        info.write_bytes = byte_size{static_cast<uint64_t>(counters.WriteTransferCount)};
+        info.read_operations = byte_size{static_cast<uint64_t>(counters.ReadOperationCount)};
+        info.write_operations = byte_size{static_cast<uint64_t>(counters.WriteOperationCount)};
+        info.other_bytes = byte_size{static_cast<uint64_t>(counters.OtherTransferCount)};
         return info;
     }
 
@@ -487,11 +487,11 @@ namespace {
         uint32_t threads{0};
         int32_t nice{0};
         uint64_t flags{0};
-        uint64_t user_ticks{0};
-        uint64_t system_ticks{0};
-        uint64_t start_ticks{0};
-        uint64_t virtual_bytes{0};
-        uint64_t resident_pages{0};
+        microseconds user_ticks{0};
+        microseconds system_ticks{0};
+        microseconds start_ticks{0};
+        byte_size virtual_bytes{0};
+        byte_size resident_pages{0};
     };
 
     string read_text_file(const path& file_path) {
@@ -521,8 +521,8 @@ namespace {
         return cached;
     }
 
-    uint64_t boot_time_ms() {
-        static const uint64_t cached = []() -> uint64_t {
+    milliseconds boot_time() {
+        static const milliseconds cached = []() -> milliseconds {
             const string text = read_text_file(path{"/proc/stat"});
             size_t position = 0;
             string line;
@@ -540,7 +540,7 @@ namespace {
         return cached;
     }
 
-    uint64_t unix_time_ms() noexcept {
+    milliseconds unix_time() noexcept {
         ::timespec now{};
         if (::clock_gettime(CLOCK_REALTIME, &now) != 0) {
             return 0;
@@ -548,8 +548,8 @@ namespace {
         return static_cast<uint64_t>(now.tv_sec) * 1000 + static_cast<uint64_t>(now.tv_nsec) / 1000000;
     }
 
-    uint64_t start_time_ms(const uint64_t start_ticks) {
-        return boot_time_ms() + start_ticks * 1000 / clock_ticks_per_second();
+    milliseconds start_time(const microseconds start_ticks) {
+        return boot_time() + time_cast<milliseconds>(start_ticks) / clock_ticks_per_second();
     }
 
     process::state state_from_char(const char value) noexcept {
@@ -594,11 +594,11 @@ namespace {
             out.flags = to_uint64(fields[6].view());
             out.user_ticks = to_uint64(fields[11].view());
             out.system_ticks = to_uint64(fields[12].view());
-            out.threads = static_cast<uint32_t>(to_uint64(fields[17].view()));
             out.nice = static_cast<int32_t>(to_int64(fields[16].view()));
+            out.threads = static_cast<uint32_t>(to_uint64(fields[17].view()));
             out.start_ticks = to_uint64(fields[19].view());
-            out.virtual_bytes = to_uint64(fields[20].view());
-            out.resident_pages = to_uint64(fields[21].view());
+            out.virtual_bytes = byte_size{to_uint64(fields[20].view())};
+            out.resident_pages = byte_size{to_uint64(fields[21].view())};
         } catch (const exception&) {
             return false;
         }
@@ -641,10 +641,10 @@ namespace {
         return false;
     }
 
-    uint64_t kilobytes_value(const string_view line) {
+    byte_size kilobytes_value(const string_view line) {
         const size_t colon = line.find(':');
         if (colon == string::npos) {
-            return 0;
+            return byte_size{};
         }
         string_view value = line.substr(colon + 1);
         value = value.trim_left();
@@ -653,12 +653,12 @@ namespace {
             ++end;
         }
         if (end == 0) {
-            return 0;
+            return byte_size{};
         }
         try {
-            return to_uint64(value.substr(0, end));
+            return byte_size{to_uint64(value.substr(0, end))};
         } catch (const exception&) {
-            return 0;
+            return byte_size{};
         }
     }
 
@@ -886,10 +886,12 @@ namespace {
 
     process::io_info freebsd_io_info(const ::kinfo_proc& info) {
         process::io_info result;
-        result.read_bytes = static_cast<uint64_t>(info.ki_rusage.ru_inblock) * 512;
-        result.write_bytes = static_cast<uint64_t>(info.ki_rusage.ru_oublock) * 512;
-        result.read_operations = static_cast<uint64_t>(info.ki_rusage.ru_inblock);
-        result.write_operations = static_cast<uint64_t>(info.ki_rusage.ru_oublock);
+        const auto read_blocks = static_cast<uint64_t>(info.ki_rusage.ru_inblock);
+        const auto write_blocks = static_cast<uint64_t>(info.ki_rusage.ru_oublock);
+        result.read_bytes = byte_size{read_blocks} * 512;
+        result.write_bytes = byte_size{write_blocks} * 512;
+        result.read_operations = byte_size{read_blocks};
+        result.write_operations = byte_size{write_blocks};
         return result;
     }
 #    endif
@@ -991,6 +993,8 @@ namespace {
 #endif
 } // namespace
 
+
+process::process() = default;
 
 process::~process() {
     if (started_ && !finished_ && !detached_) {
@@ -1156,7 +1160,9 @@ void process::close_handles() noexcept {
 #endif
 }
 
-process& process::set_work_dir(const string& dir) {
+process& process::set_work_dir(string dir) { return set_work_dir(path{(move(dir))}); }
+
+process& process::set_work_dir(const path& dir) {
     if (started_) {
         NEFORCE_THROW_EXCEPTION(process_exception("Cannot configure after process has been started"));
     }
@@ -1196,7 +1202,7 @@ process& process::set_stdin_data(const string& data) {
     return *this;
 }
 
-process& process::set_stdout_file(const string& file_path) {
+process& process::set_stdout_file(const path& file_path) {
     if (started_) {
         NEFORCE_THROW_EXCEPTION(process_exception("Cannot configure after process has been started"));
     }
@@ -1204,7 +1210,7 @@ process& process::set_stdout_file(const string& file_path) {
     return *this;
 }
 
-process& process::set_stderr_file(const string& file_path) {
+process& process::set_stderr_file(const path& file_path) {
     if (started_) {
         NEFORCE_THROW_EXCEPTION(process_exception("Cannot configure after process has been started"));
     }
@@ -1799,7 +1805,7 @@ void process::start_elevated(const string& executable, const vector<string>& arg
 #endif
 }
 
-int process::wait(const int timeout_ms) {
+int process::wait(const milliseconds timeout) {
     if (!started_) {
         NEFORCE_THROW_EXCEPTION(process_exception("Process not started"));
     }
@@ -1808,8 +1814,9 @@ int process::wait(const int timeout_ms) {
     }
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    const ::DWORD timeout = (timeout_ms < 0) ? numeric_traits<::DWORD>::max() : static_cast<::DWORD>(timeout_ms);
-    const ::DWORD result = ::WaitForSingleObject(process_handle_, timeout);
+    const ::DWORD timeout_count =
+            (timeout.count() < 0) ? numeric_traits<::DWORD>::max() : static_cast<::DWORD>(timeout.count());
+    const ::DWORD result = ::WaitForSingleObject(process_handle_, timeout_count);
 
     if (result == WAIT_TIMEOUT) {
         return -1;
@@ -1826,16 +1833,16 @@ int process::wait(const int timeout_ms) {
 #else
     int status = 0;
 
-    if (timeout_ms < 0) {
+    if (timeout.count() < 0) {
         if (::waitpid(process_id_, &status, 0) == -1) {
             const auto error = last_error();
             NEFORCE_THROW_EXCEPTION(process_exception(error));
         }
     } else {
-        int elapsed = 0;
+        milliseconds elapsed = 0;
 
-        while (elapsed < timeout_ms) {
-            constexpr int interval = 50;
+        while (elapsed < timeout) {
+            constexpr milliseconds interval = 50;
             const ::pid_t result = ::waitpid(process_id_, &status, WNOHANG);
             if (result == -1) {
                 const auto error = last_error();
@@ -1854,11 +1861,11 @@ int process::wait(const int timeout_ms) {
                 break;
             }
 
-            ::usleep(interval * 1000);
+            this_thread::sleep_for(interval);
             elapsed += interval;
         }
 
-        if (elapsed >= timeout_ms) {
+        if (elapsed >= timeout) {
             return -1;
         }
     }
@@ -2074,7 +2081,7 @@ void process::close_stdin() {
 #endif
 }
 
-process::shell_result process::execute_shell(const string& command, const int timeout_ms) {
+process::shell_result process::execute_shell(const string& command, const milliseconds timeout) {
     if (command.empty()) {
         NEFORCE_THROW_EXCEPTION(process_exception("Empty shell command"));
     }
@@ -2089,9 +2096,9 @@ process::shell_result process::execute_shell(const string& command, const int ti
     p.start("/bin/sh", {"-c", command});
 #endif
 
-    const int exit_code = p.wait(timeout_ms);
+    const int exit_code = p.wait(timeout);
 
-    if (exit_code == -1 && timeout_ms >= 0) {
+    if (exit_code == -1 && timeout.count() >= 0) {
         p.terminate();
         NEFORCE_THROW_EXCEPTION(process_exception("Command execution timeout"));
     }
@@ -2099,7 +2106,7 @@ process::shell_result process::execute_shell(const string& command, const int ti
     return {exit_code, p.stdout_buf_, p.stderr_buf_};
 }
 
-process::shell_result process::execute_elevated_shell(const string& command, const int timeout_ms,
+process::shell_result process::execute_elevated_shell(const string& command, const milliseconds timeout,
                                                       const elevation_tool tool) {
     if (command.empty()) {
         NEFORCE_THROW_EXCEPTION(process_exception("Empty shell command"));
@@ -2113,9 +2120,9 @@ process::shell_result process::execute_elevated_shell(const string& command, con
     p.start_elevated("/bin/sh", {"-c", command}, tool);
 #endif
 
-    const int exit_code = p.wait(timeout_ms);
+    const int exit_code = p.wait(timeout);
 
-    if (exit_code == -1 && timeout_ms >= 0) {
+    if (exit_code == -1 && timeout.count() >= 0) {
         p.terminate();
         NEFORCE_THROW_EXCEPTION(process_exception("Command execution timeout"));
     }
@@ -2174,8 +2181,8 @@ vector<process::snapshot_entry> process::snapshot() {
                 if (facts->second.threads != 0) {
                     item.threads = facts->second.threads;
                 }
-                if (facts->second.create_time_ms != 0) {
-                    item.start_time_ms = facts->second.create_time_ms;
+                if (facts->second.create_time.count() != 0) {
+                    item.start_time = facts->second.create_time;
                 }
             }
             const ::HANDLE handle =
@@ -2187,16 +2194,16 @@ vector<process::snapshot_entry> process::snapshot() {
                 }
                 ::PROCESS_MEMORY_COUNTERS counters{};
                 if (::GetProcessMemoryInfo(handle, &counters, sizeof(counters)) == TRUE) {
-                    item.rss_bytes = counters.WorkingSetSize;
+                    item.rss_bytes = byte_size{static_cast<uint64_t>(counters.WorkingSetSize)};
                 }
                 ::FILETIME creation{};
                 ::FILETIME exit_time{};
                 ::FILETIME kernel_time{};
                 ::FILETIME user_time{};
                 if (::GetProcessTimes(handle, &creation, &exit_time, &kernel_time, &user_time) == TRUE) {
-                    item.start_time_ms = filetime_to_unix_ms(creation);
-                    item.user_time_ms = filetime_span_ms(user_time);
-                    item.system_time_ms = filetime_span_ms(kernel_time);
+                    item.start_time = filetime_to_unix_ms(creation);
+                    item.user_time = filetime_span_ms(user_time);
+                    item.system_time = filetime_span_ms(kernel_time);
                 }
                 item.command = query_process_command_line(handle);
                 item.io = io_info_of_handle(handle);
@@ -2235,9 +2242,9 @@ vector<process::snapshot_entry> process::snapshot() {
         item.threads = stat_data.threads;
         item.rss_bytes = stat_data.resident_pages * page_size;
         item.virtual_bytes = stat_data.virtual_bytes;
-        item.user_time_ms = stat_data.user_ticks * 1000 / ticks;
-        item.system_time_ms = stat_data.system_ticks * 1000 / ticks;
-        item.start_time_ms = start_time_ms(stat_data.start_ticks);
+        item.user_time = time_cast<milliseconds>(stat_data.user_ticks) / ticks;
+        item.system_time = time_cast<milliseconds>(stat_data.system_ticks) / ticks;
+        item.start_time = start_time(stat_data.start_ticks);
         item.nice = stat_data.nice;
         item.kernel_thread = (stat_data.flags & 0x00200000ULL) != 0;
         item.io = io_info_from_proc(process_id);
@@ -2286,17 +2293,17 @@ vector<process::snapshot_entry> process::snapshot() {
         ::proc_taskinfo task{};
         if (darwin_task_info(process_id, task)) {
             item.threads = static_cast<uint32_t>(task.pti_threadnum);
-            item.rss_bytes = task.pti_resident_size;
-            item.virtual_bytes = task.pti_virtual_size;
-            item.user_time_ms = task.pti_total_user / 1'000'000ULL;
-            item.system_time_ms = task.pti_total_system / 1'000'000ULL;
+            item.rss_bytes = byte_size{static_cast<uint64_t>(task.pti_resident_size)};
+            item.virtual_bytes = byte_size{static_cast<uint64_t>(task.pti_virtual_size)};
+            item.user_time = task.pti_total_user / 1'000'000ULL;
+            item.system_time = task.pti_total_system / 1'000'000ULL;
         }
 
         ::proc_bsdinfo bsd{};
         if (darwin_bsd_info(process_id, bsd)) {
             item.uid = static_cast<uint32_t>(bsd.pbi_uid);
             item.user = user_name_of_uid(item.uid);
-            item.start_time_ms = bsd.pbi_start_tvsec * 1000ULL + bsd.pbi_start_tvusec / 1000ULL;
+            item.start_time = bsd.pbi_start_tvsec * 1000ULL + bsd.pbi_start_tvusec / 1000ULL;
         }
         item.command = darwin_command_line(process_id);
         out.push_back(move(item));
@@ -2313,11 +2320,11 @@ vector<process::snapshot_entry> process::snapshot() {
         item.name = info.ki_comm;
         item.status = freebsd_state_of(info.ki_stat);
         item.threads = static_cast<uint32_t>(info.ki_numthreads);
-        item.rss_bytes = static_cast<uint64_t>(info.ki_rssize) * page_size;
-        item.virtual_bytes = static_cast<uint64_t>(info.ki_size);
-        item.user_time_ms = freebsd_timeval_ms(info.ki_rusage.ru_utime);
-        item.system_time_ms = freebsd_timeval_ms(info.ki_rusage.ru_stime);
-        item.start_time_ms = freebsd_timeval_ms(info.ki_start);
+        item.rss_bytes = byte_size{static_cast<uint64_t>(info.ki_rssize)} * page_size;
+        item.virtual_bytes = byte_size{static_cast<uint64_t>(info.ki_size)};
+        item.user_time = freebsd_timeval_ms(info.ki_rusage.ru_utime);
+        item.system_time = freebsd_timeval_ms(info.ki_rusage.ru_stime);
+        item.start_time = freebsd_timeval_ms(info.ki_start);
         item.nice = static_cast<int32_t>(static_cast<byte_t>(info.ki_nice));
         item.kernel_thread = (info.ki_flag & 0x00000200) != 0;
         item.io = freebsd_io_info(info);
@@ -2437,11 +2444,11 @@ process::time_info process::get_time_info(const native_id_type process_id) {
     ::FILETIME kernel_time{};
     ::FILETIME user_time{};
     if (::GetProcessTimes(handle, &creation, &exit_time, &kernel_time, &user_time) == TRUE) {
-        const uint64_t started_at = filetime_to_unix_ms(creation);
-        const uint64_t now = unix_time_ms();
-        info.user_time_ms = filetime_span_ms(user_time);
-        info.kernel_time_ms = filetime_span_ms(kernel_time);
-        info.wall_time_ms = now > started_at ? now - started_at : 0;
+        const milliseconds started_at{filetime_to_unix_ms(creation)};
+        const milliseconds now = unix_time();
+        info.user_time = filetime_span_ms(user_time);
+        info.kernel_time = filetime_span_ms(kernel_time);
+        info.wall_time = now > started_at ? now - started_at : 0;
     }
     ::CloseHandle(handle);
 #elif defined(NEFORCE_PLATFORM_LINUX)
@@ -2450,11 +2457,11 @@ process::time_info process::get_time_info(const native_id_type process_id) {
         return info;
     }
     const uint64_t ticks = clock_ticks_per_second();
-    info.user_time_ms = stat_data.user_ticks * 1000 / ticks;
-    info.kernel_time_ms = stat_data.system_ticks * 1000 / ticks;
-    const uint64_t started_at = start_time_ms(stat_data.start_ticks);
-    const uint64_t now = unix_time_ms();
-    info.wall_time_ms = now > started_at ? now - started_at : 0;
+    info.user_time = time_cast<milliseconds>(stat_data.user_ticks) / ticks;
+    info.kernel_time = time_cast<milliseconds>(stat_data.system_ticks) / ticks;
+    const milliseconds started_at = start_time(stat_data.start_ticks);
+    const milliseconds now = unix_time();
+    info.wall_time = now > started_at ? now - started_at : 0;
 #elif defined(NEFORCE_PLATFORM_MACOS)
     ::proc_bsdinfo bsd{};
     if (!darwin_bsd_info(process_id, bsd)) {
@@ -2462,22 +2469,22 @@ process::time_info process::get_time_info(const native_id_type process_id) {
     }
     ::proc_taskinfo task{};
     if (darwin_task_info(process_id, task)) {
-        info.user_time_ms = task.pti_total_user / 1'000'000ULL;
-        info.kernel_time_ms = task.pti_total_system / 1'000'000ULL;
+        info.user_time = task.pti_total_user / 1'000'000ULL;
+        info.kernel_time = task.pti_total_system / 1'000'000ULL;
     }
-    const uint64_t started_at = bsd.pbi_start_tvsec * 1000ULL + bsd.pbi_start_tvusec / 1000ULL;
-    const uint64_t now = unix_time_ms();
-    info.wall_time_ms = now > started_at ? now - started_at : 0;
+    const milliseconds started_at{bsd.pbi_start_tvsec * 1000ULL + bsd.pbi_start_tvusec / 1000ULL};
+    const milliseconds now = unix_time();
+    info.wall_time = now > started_at ? now - started_at : 0;
 #else
     ::kinfo_proc process_info{};
     if (!freebsd_kinfo(process_id, process_info)) {
         return info;
     }
-    info.user_time_ms = freebsd_timeval_ms(process_info.ki_rusage.ru_utime);
-    info.kernel_time_ms = freebsd_timeval_ms(process_info.ki_rusage.ru_stime);
-    const uint64_t started_at = freebsd_timeval_ms(process_info.ki_start);
-    const uint64_t now = unix_time_ms();
-    info.wall_time_ms = now > started_at ? now - started_at : 0;
+    info.user_time = freebsd_timeval_ms(process_info.ki_rusage.ru_utime);
+    info.kernel_time = freebsd_timeval_ms(process_info.ki_rusage.ru_stime);
+    const milliseconds started_at{freebsd_timeval_ms(process_info.ki_start)};
+    const milliseconds now = unix_time();
+    info.wall_time = now > started_at ? now - started_at : 0;
 #endif
     return info;
 }
@@ -2495,18 +2502,18 @@ process::memory_info process::get_memory_info(native_id_type process_id) {
 
     ::PROCESS_MEMORY_COUNTERS counters{};
     if (::GetProcessMemoryInfo(handle, &counters, sizeof(counters)) == TRUE) {
-        mem_info.working_set_size = counters.WorkingSetSize;
-        mem_info.peak_working_set_size = counters.PeakWorkingSetSize;
-        mem_info.pagefile_usage = counters.PagefileUsage;
-        mem_info.peak_pagefile_usage = counters.PeakPagefileUsage;
+        mem_info.working_set_size = byte_size{static_cast<uint64_t>(counters.WorkingSetSize)};
+        mem_info.peak_working_set_size = byte_size{static_cast<uint64_t>(counters.PeakWorkingSetSize)};
+        mem_info.pagefile_usage = byte_size{static_cast<uint64_t>(counters.PagefileUsage)};
+        mem_info.peak_pagefile_usage = byte_size{static_cast<uint64_t>(counters.PeakPagefileUsage)};
     }
-    mem_info.virtual_size = virtual_size_of(handle);
+    mem_info.virtual_size = byte_size{static_cast<uint64_t>(virtual_size_of(handle))};
     ::CloseHandle(handle);
 #elif defined(NEFORCE_PLATFORM_LINUX)
     linux_proc_stat stat_data;
     if (parse_proc_stat(static_cast<uint32_t>(process_id), stat_data)) {
-        mem_info.virtual_size = static_cast<size_t>(stat_data.virtual_bytes);
-        mem_info.working_set_size = static_cast<size_t>(stat_data.resident_pages * process_page_size());
+        mem_info.virtual_size = stat_data.virtual_bytes;
+        mem_info.working_set_size = stat_data.resident_pages * process_page_size();
     }
 
     const string status = read_text_file(path("/proc") / to_string(process_id).view() / "status");
@@ -2514,25 +2521,25 @@ process::memory_info process::get_memory_info(native_id_type process_id) {
     string line;
     while (getline(status.view(), position, line)) {
         if (line.starts_with("VmHWM:")) {
-            mem_info.peak_working_set_size = static_cast<size_t>(kilobytes_value(line.view()) * 1024);
+            mem_info.peak_working_set_size = kilobytes_value(line.view()) * 1024;
         } else if (line.starts_with("VmSwap:")) {
-            mem_info.pagefile_usage = static_cast<size_t>(kilobytes_value(line.view()) * 1024);
+            mem_info.pagefile_usage = kilobytes_value(line.view()) * 1024;
         }
     }
-    mem_info.peak_pagefile_usage = 0;
+    mem_info.peak_pagefile_usage = byte_size{};
 #elif defined(NEFORCE_PLATFORM_MACOS)
     ::proc_taskinfo task{};
     if (darwin_task_info(process_id, task)) {
-        mem_info.virtual_size = static_cast<size_t>(task.pti_virtual_size);
-        mem_info.working_set_size = static_cast<size_t>(task.pti_resident_size);
+        mem_info.virtual_size = byte_size{static_cast<uint64_t>(task.pti_virtual_size)};
+        mem_info.working_set_size = byte_size{static_cast<uint64_t>(task.pti_resident_size)};
         mem_info.peak_working_set_size = mem_info.working_set_size;
     }
 #else
     ::kinfo_proc process_info{};
     if (freebsd_kinfo(process_id, process_info)) {
-        mem_info.virtual_size = static_cast<size_t>(process_info.ki_size);
+        mem_info.virtual_size = byte_size{static_cast<uint64_t>(process_info.ki_size)};
         mem_info.working_set_size =
-                static_cast<size_t>(process_info.ki_rssize) * static_cast<size_t>(process_page_size());
+                byte_size{static_cast<uint64_t>(process_info.ki_rssize)} * static_cast<uint64_t>(process_page_size());
     }
 #endif
     return mem_info;
@@ -2807,24 +2814,25 @@ process::native_id_type process::spawn(const string& executable, const vector<st
     return id;
 }
 
-int process::run(const string& executable, const vector<string>& args, const int timeout_ms) {
+int process::run(const string& executable, const vector<string>& args, const milliseconds timeout) {
     process p;
     p.start(executable, args);
-    const int rc = p.wait(timeout_ms);
-    if (rc == -1 && timeout_ms >= 0) {
+    const int rc = p.wait(timeout);
+    if (rc == -1 && timeout.count() >= 0) {
         p.terminate();
         NEFORCE_THROW_EXCEPTION(process_exception("Process execution timeout"));
     }
     return rc;
 }
 
-process::shell_result process::run_capture(const string& executable, const vector<string>& args, const int timeout_ms) {
+process::shell_result process::run_capture(const string& executable, const vector<string>& args,
+                                           const milliseconds timeout) {
     process p;
     p.set_capture_stdout(true);
     p.set_capture_stderr(true);
     p.start(executable, args);
-    const int rc = p.wait(timeout_ms);
-    if (rc == -1 && timeout_ms >= 0) {
+    const int rc = p.wait(timeout);
+    if (rc == -1 && timeout.count() >= 0) {
         p.terminate();
         NEFORCE_THROW_EXCEPTION(process_exception("Process execution timeout"));
     }
@@ -3125,9 +3133,9 @@ vector<process::thread_info> process::threads(const native_id_type process_id) {
                 ::FILETIME kernel_time{};
                 ::FILETIME user_time{};
                 if (::GetThreadTimes(handle, &creation, &exit_time, &kernel_time, &user_time) == TRUE) {
-                    item.start_time_ms = filetime_to_unix_ms(creation);
-                    item.user_time_ms = filetime_span_ms(user_time);
-                    item.system_time_ms = filetime_span_ms(kernel_time);
+                    item.start_time = filetime_to_unix_ms(creation);
+                    item.user_time = filetime_span_ms(user_time);
+                    item.system_time = filetime_span_ms(kernel_time);
                 }
                 item.name = thread_name_of_handle(handle);
                 ::CloseHandle(handle);
@@ -3158,9 +3166,9 @@ vector<process::thread_info> process::threads(const native_id_type process_id) {
         item.name = move(stat_data.name);
         item.status = state_from_char(stat_data.state);
         const uint64_t ticks = clock_ticks_per_second();
-        item.user_time_ms = stat_data.user_ticks * 1000 / ticks;
-        item.system_time_ms = stat_data.system_ticks * 1000 / ticks;
-        item.start_time_ms = start_time_ms(stat_data.start_ticks);
+        item.user_time = time_cast<milliseconds>(stat_data.user_ticks) / ticks;
+        item.system_time = time_cast<milliseconds>(stat_data.system_ticks) / ticks;
+        item.start_time = start_time(stat_data.start_ticks);
         out.push_back(move(item));
     }
 #elif defined(NEFORCE_PLATFORM_MACOS)
@@ -3186,8 +3194,8 @@ vector<process::thread_info> process::threads(const native_id_type process_id) {
         item.tid = static_cast<uint32_t>(thread_id);
         item.name = thread_data.pth_name;
         item.status = state::running;
-        item.user_time_ms = thread_data.pth_user_time / 1'000'000ULL;
-        item.system_time_ms = thread_data.pth_system_time / 1'000'000ULL;
+        item.user_time = thread_data.pth_user_time / 1'000'000ULL;
+        item.system_time = thread_data.pth_system_time / 1'000'000ULL;
         out.push_back(move(item));
     }
 #else
@@ -3210,9 +3218,9 @@ vector<process::thread_info> process::threads(const native_id_type process_id) {
         item.tid = static_cast<uint32_t>(entry.ki_tid);
         item.name = entry.ki_comm;
         item.status = freebsd_state_of(entry.ki_stat);
-        item.user_time_ms = freebsd_timeval_ms(entry.ki_rusage.ru_utime);
-        item.system_time_ms = freebsd_timeval_ms(entry.ki_rusage.ru_stime);
-        item.start_time_ms = freebsd_timeval_ms(entry.ki_start);
+        item.user_time = freebsd_timeval_ms(entry.ki_rusage.ru_utime);
+        item.system_time = freebsd_timeval_ms(entry.ki_rusage.ru_stime);
+        item.start_time = freebsd_timeval_ms(entry.ki_start);
         out.push_back(move(item));
     }
 #endif
@@ -3221,16 +3229,14 @@ vector<process::thread_info> process::threads(const native_id_type process_id) {
 
 map<uint32_t, vector<process::native_id_type>> process::socket_owners() { return scan_socket_owners().owners; }
 
-process::socket_owner_scan process::scan_socket_owners(const int timeout_ms) {
+process::socket_owner_scan process::scan_socket_owners(const milliseconds timeout) {
     socket_owner_scan result;
 #ifdef NEFORCE_PLATFORM_LINUX
-    const int64_t deadline =
-            timeout_ms >= 0 ? steady_clock::now().since_epoch().to_milli().count() + static_cast<int64_t>(timeout_ms)
-                            : -1;
+    const milliseconds deadline = timeout.count() >= 0 ? steady_clock::now_milliseconds() + timeout : -1;
 
     try {
         for (const auto& directory: path("/proc").children()) {
-            if (deadline >= 0 && steady_clock::now().since_epoch().to_milli().count() >= deadline) {
+            if (deadline.count() >= 0 && steady_clock::now_milliseconds() >= deadline) {
                 result.complete = false;
                 break;
             }
@@ -3255,7 +3261,7 @@ process::socket_owner_scan process::scan_socket_owners(const int timeout_ms) {
             }
 
             for (const auto& descriptor: descriptors) {
-                if (deadline >= 0 && steady_clock::now().since_epoch().to_milli().count() >= deadline) {
+                if (deadline.count() >= 0 && steady_clock::now_milliseconds() >= deadline) {
                     result.complete = false;
                     break;
                 }

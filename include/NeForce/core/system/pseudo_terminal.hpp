@@ -8,11 +8,13 @@
  * 创建伪终端并在其上启动子进程，使子进程获得真正的终端语义。
  */
 
+#include "NeForce/core/file/path.hpp"
 #include "NeForce/core/io/byte_stream.hpp"
 #include "NeForce/core/system/console.hpp"
 #include "NeForce/core/system/signal.hpp"
 #include "NeForce/core/exception/system_exception.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
+#include "NeForce/core/time/duration.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -96,7 +98,7 @@ public:
      * @param merged_stderr 保留参数以与管道模式对齐
      * @throws pseudo_terminal_exception 操作失败时抛出
      */
-    void start(const string& executable, const vector<string>& args = {}, const string& work_dir = {},
+    void start(const string& executable, const vector<string>& args = {}, const path& work_dir = path{},
                const vector<string>& env = {}, bool merged_stderr = true);
 
     /**
@@ -187,10 +189,10 @@ public:
 
     /**
      * @brief 等待子进程退出
-     * @param timeout_ms 超时毫秒，负数表示一直等待
+     * @param timeout 超时毫秒，负数表示一直等待
      * @return 退出码，超时返回 -1
      */
-    int wait(int timeout_ms = -1);
+    int wait(milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 退出码
@@ -213,7 +215,7 @@ private:
     struct impl;
     unique_ptr<impl> impl_;
 
-    void reap(bool blocking, int timeout_ms);
+    void reap(bool blocking, milliseconds timeout);
 };
 
 /** @} */ // Pty

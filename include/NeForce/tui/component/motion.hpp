@@ -13,6 +13,7 @@
  * @note 动效只改颜色与字形，不改变布局；否则每帧都会触发整屏重排。
  */
 
+#include "NeForce/core/time/duration.hpp"
 #include "NeForce/core/utility/color.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_TUI__
@@ -41,7 +42,7 @@ public:
      * @brief 当前时间
      * @return 毫秒数（从时钟创建或上次 reset 起算）
      */
-    NEFORCE_NODISCARD int64_t now_ms() const noexcept { return now_ms_; }
+    NEFORCE_NODISCARD milliseconds now() const noexcept { return now_; }
 
     /**
      * @brief 当前帧号
@@ -51,9 +52,9 @@ public:
 
     /**
      * @brief 推进一帧
-     * @param delta_ms 距上一帧的毫秒数
+     * @param delta 距上一帧的毫秒数
      */
-    void tick(int64_t delta_ms) noexcept;
+    void tick(milliseconds delta) noexcept;
 
     /**
      * @brief 是否暂停
@@ -76,7 +77,7 @@ public:
 private:
     frame_clock() = default;
 
-    int64_t now_ms_ = 0;
+    milliseconds now_{0};
     int64_t frame_index_ = 0;
     bool paused_ = false;
 };
@@ -85,30 +86,30 @@ private:
  * @brief 计算一列在扫光中的颜色
  * @param column 列号（0 起始）
  * @param width 文本总宽
- * @param time_ms 当前时间
+ * @param current 当前时间
  * @param base 基础色
  * @param highlight 高亮色
- * @param step_ms 高亮窗口每前进一列的毫秒数
+ * @param step 高亮窗口每前进一列的毫秒数
  * @param window 高亮窗口列数
  * @return 该列颜色
  *
  * 窗口按 `width + 2 * window` 循环，窗口内按正弦相位在基础色与高亮色之间插值。
  */
-NEFORCE_API _NEFORCE color shimmer_color(int column, int width, int64_t time_ms, _NEFORCE color base,
-                                         _NEFORCE color highlight, int step_ms = 60, int window = 10);
+NEFORCE_API _NEFORCE color shimmer_color(int column, int width, milliseconds current, _NEFORCE color base,
+                                         _NEFORCE color highlight, milliseconds step = 60, int window = 10);
 
 /**
  * @brief 计算整行扫光
  * @param width 文本总宽
- * @param time_ms 当前时间
+ * @param current 当前时间
  * @param base 基础色
  * @param highlight 高亮色
- * @param step_ms 每列毫秒数
+ * @param step 每列毫秒数
  * @param window 窗口列数
  * @return 每列颜色（长度为 width）
  */
-NEFORCE_API vector<_NEFORCE color> shimmer_sweep(int width, int64_t time_ms, _NEFORCE color base,
-                                                 _NEFORCE color highlight, int step_ms = 60, int window = 10);
+NEFORCE_API vector<_NEFORCE color> shimmer_sweep(int width, milliseconds current, _NEFORCE color base,
+                                                 _NEFORCE color highlight, milliseconds step = 60, int window = 10);
 
 /**
  * @brief 平滑揭示
@@ -161,7 +162,7 @@ struct spinner_frame_set {
     string_view name;          ///< 名称
     const string_view* frames; ///< 帧表
     size_t count;              ///< 帧数
-    int interval_ms;           ///< 每帧毫秒数
+    milliseconds interval;     ///< 每帧毫秒数
 };
 
 /**
@@ -174,10 +175,10 @@ NEFORCE_API const spinner_frame_set* find_spinner(string_view name) noexcept;
 /**
  * @brief 取当前帧
  * @param set 帧集
- * @param time_ms 当前时间
+ * @param current 当前时间
  * @return 当前帧文本
  */
-NEFORCE_API string_view spinner_frame(const spinner_frame_set& set, int64_t time_ms) noexcept;
+NEFORCE_API string_view spinner_frame(const spinner_frame_set& set, milliseconds current) noexcept;
 
 /** @} */ // TUI
 

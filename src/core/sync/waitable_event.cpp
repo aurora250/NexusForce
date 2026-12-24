@@ -94,12 +94,12 @@ void waitable_event::reset() noexcept {
 #endif
 }
 
-bool waitable_event::wait(const uint32_t timeout_ms) {
+bool waitable_event::wait(const milliseconds timeout) {
     if (impl_ == nullptr) {
         return false;
     }
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    const bool result = ::WaitForSingleObject(impl_->handle_, timeout_ms) == WAIT_OBJECT_0;
+    const bool result = ::WaitForSingleObject(impl_->handle_, timeout.count()) == WAIT_OBJECT_0;
     if (result && type_ == type::auto_reset) {
         signaled_.store(false, memory_order_release);
     }
@@ -114,10 +114,10 @@ bool waitable_event::wait(const uint32_t timeout_ms) {
         return true;
     }
 
-    if (timeout_ms == numeric_traits<uint32_t>::max()) {
+    if (timeout.count() == -1) {
         impl_->condition_.wait(guard, [this] { return signaled_.load(memory_order_acquire); });
     } else {
-        const auto deadline = steady_clock::now() + milliseconds(timeout_ms);
+        const auto deadline = steady_clock::now() + timeout;
         if (!impl_->condition_.wait_until(guard, deadline, [this] { return signaled_.load(memory_order_acquire); })) {
             return false;
         }

@@ -17,20 +17,20 @@ namespace {
     // Hard cap for a received header block regardless of the advertised SETTINGS_MAX_HEADER_LIST_SIZE.
     constexpr auto h2_max_received_header_block = 256_KB;
 
-    bool wait_socket_readable(const socket_base& socket, const int timeout_ms) noexcept {
+    bool wait_socket_readable(const socket_base& socket, const milliseconds timeout) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ::fd_set read_set;
         FD_ZERO(&read_set);
         FD_SET(socket.native_handle(), &read_set);
         ::timeval wait_time{};
-        wait_time.tv_sec = timeout_ms / 1000;
-        wait_time.tv_usec = static_cast<long>((timeout_ms % 1000) * 1000);
+        wait_time.tv_sec = static_cast<int>(timeout.count()) / 1000;
+        wait_time.tv_usec = static_cast<long>((static_cast<int>(timeout.count()) % 1000) * 1000);
         return ::select(0, &read_set, nullptr, nullptr, &wait_time) > 0;
 #else
         ::pollfd descriptor{};
         descriptor.fd = socket.native_handle();
         descriptor.events = POLLIN;
-        return ::poll(&descriptor, 1, timeout_ms) > 0;
+        return ::poll(&descriptor, 1, static_cast<int>(timeout.count())) > 0;
 #endif
     }
 
@@ -295,7 +295,7 @@ void http2_client::reset_session_state() {
     pending_input_.clear();
     outbound_.clear();
     remote_settings_ = http2_settings();
-    receive_connection_window_ = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+    receive_connection_window_ = local_settings_.initial_window_size();
     next_stream_id_ = 1;
     last_used_stream_id_ = 0;
     header_block_stream_ = 0;
@@ -523,11 +523,11 @@ void http2_client::flush_output() {
     send_bytes(bytes);
 }
 
-bool http2_client::wait_readable_once(const int timeout_ms) const {
+bool http2_client::wait_readable_once(const milliseconds timeout) const {
     if (!client_.is_connected()) {
         return false;
     }
-    return wait_socket_readable(client_.socket(), timeout_ms);
+    return wait_socket_readable(client_.socket(), timeout);
 }
 
 void http2_client::feed(const byte_t* data, const size_t len) {
@@ -1018,13 +1018,12 @@ void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stre
 
     // RFC 7540 §6.9.1: the whole payload (including padding) is flow-controlled.
     const byte_size flow_length = len > http2_max_window_size ? http2_max_window_size : len;
-    const auto flow_bytes = static_cast<int64_t>(flow_length.bytes());
-    if (flow_bytes > receive_connection_window_) {
+    if (flow_length > receive_connection_window_) {
         connection_error(http2_error::flow_control_error, "DATA exceeded the connection receive window");
     }
-    receive_connection_window_ -= flow_bytes;
+    receive_connection_window_ -= flow_length;
     send_window_update(0, flow_length);
-    receive_connection_window_ += flow_bytes;
+    receive_connection_window_ += flow_length;
 
     stream_state* state = find_stream(stream_id);
     if (state == nullptr) {
@@ -1036,13 +1035,13 @@ void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stre
     if (!state->response_headers_received) {
         connection_error(http2_error::protocol_error, "DATA before response HEADERS");
     }
-    if (flow_bytes > state->receive_window) {
+    if (flow_length > state->receive_window) {
         send_rst_stream(stream_id, http2_error::flow_control_error);
         fail_stream(stream_id, http2_failure_kind::stream_reset, http2_error::flow_control_error, false,
                     "stream receive window exceeded");
         return;
     }
-    state->receive_window -= flow_bytes;
+    state->receive_window -= flow_length;
     const auto max_body = config_.max_response_size.bytes();
     if (data.size() > max_body - state->received_body_size_) {
         send_rst_stream(stream_id, http2_error::cancel);
@@ -1050,7 +1049,7 @@ void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stre
                     "HTTP/2 response body exceeds the configured limit");
         return;
     }
-    state->received_body_size_ += data.size();
+    state->received_body_size_ = state->received_body_size_ + data.size();
     if (!data.empty()) {
         const string_view chunk(reinterpret_cast<const char*>(data.data()), data.size());
         if (auto* sink = state->sink_) {
@@ -1080,12 +1079,12 @@ void http2_client::handle_data_frame(const http2_flag flags, const uint32_t stre
                             "HTTP/2 batch response memory limit exceeded");
                 return;
             }
-            batch_body_bytes_ += data.size();
+            batch_body_bytes_ = batch_body_bytes_ + data.size();
             state->response.body.append(chunk);
         }
     }
     send_window_update(stream_id, flow_length);
-    state->receive_window += flow_bytes;
+    state->receive_window += flow_length;
     if ((flags & http2_flag::end_stream) != http2_flag::none) {
         complete_stream(stream_id);
     }
@@ -1321,7 +1320,7 @@ void http2_client::open_pending_streams(response_sink* sink) {
         state->sink_ = sink;
         state->request = move(entry.request);
         state->scheme = move(entry.scheme);
-        state->receive_window = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+        state->receive_window = local_settings_.initial_window_size();
         state->response.stream_id = state->stream_id;
         state->end_stream_requested = true;
         last_used_stream_id_ = state->stream_id;
@@ -1446,7 +1445,7 @@ void http2_client::stream_begin(http2_client_stream& stream, const steady_clock:
         state->request = req;
         state->request.body.clear();
         state->scheme = scheme;
-        state->receive_window = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+        state->receive_window = local_settings_.initial_window_size();
         state->response.stream_id = state->stream_id;
         state->end_stream_requested = false;
         last_used_stream_id_ = state->stream_id;
@@ -1767,7 +1766,7 @@ void http2_client::begin_h2c_upgrade(const http_client_request& req, const strin
     state->headers_sent = true;
     state->local_end_stream = true;
     state->end_stream_requested = true;
-    state->receive_window = static_cast<int64_t>(local_settings_.initial_window_size().bytes());
+    state->receive_window = local_settings_.initial_window_size();
     state->response.stream_id = 1;
     last_used_stream_id_ = 1;
     next_stream_id_ = 3;
@@ -1980,7 +1979,7 @@ vector<http2_client_response> http2_client::request_batch(const vector<http_clie
         result.ok = false;
     }
     finalized_ = 0;
-    batch_body_bytes_ = 0;
+    batch_body_bytes_ = byte_size{};
     pending_.clear();
     pending_head_ = 0;
 

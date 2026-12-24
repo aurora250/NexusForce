@@ -785,11 +785,11 @@ TEST_F(CompressFilterIntegrationTest, PreferredEncodingSelected) {
     resp.body = string(2048, 'X');
 
     filter.post_filter(req, resp);
-#ifdef NEFORCE_SUPPORT_BROTLI
+#    ifdef NEFORCE_SUPPORT_BROTLI
     EXPECT_EQ(resp.header("Content-Encoding"), "br");
-#else
+#    else
     EXPECT_EQ(resp.header("Content-Encoding"), "gzip");
-#endif
+#    endif
 }
 
 TEST_F(CompressFilterIntegrationTest, DeflateFallbackWhenNoGzip) {

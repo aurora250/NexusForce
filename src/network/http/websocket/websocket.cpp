@@ -17,8 +17,6 @@ namespace {
     constexpr milliseconds close_handshake_timeout{2'000};
     constexpr uint64_t max_frame_length_msb = 0x8000'0000'0000'0000ULL;
 
-    milliseconds now_ms() noexcept { return steady_clock::now().since_epoch().to_milli(); }
-
     bool last_error_would_block() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         return ::WSAGetLastError() == WSAEWOULDBLOCK;
@@ -55,7 +53,7 @@ namespace {
         }
     }
 
-    const char* error_message(const inner::ws_frame_error error) noexcept {
+    string_view error_message(const inner::ws_frame_error error) noexcept {
         switch (error) {
             case inner::ws_frame_error::invalid_utf8:
                 return "Invalid UTF-8 text message";
@@ -80,6 +78,7 @@ namespace {
             }
             // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (const exception&) {
+            // ignore
         }
     }
 } // namespace
@@ -1000,14 +999,14 @@ bool websocket_session::dispatch(const inner::ws_frame_header_info& header, stri
             return true;
         }
         case websocket_opcode::pong: {
-            const int64_t now = now_ms().count();
+            const milliseconds now = steady_clock::now_milliseconds();
             if (ping_pending_.load()) {
-                if (now - ping_sent_ms_.load() <= heartbeat_timeout.count()) {
+                if (now - ping_sent_.load() <= heartbeat_timeout) {
                     ping_pending_ = false;
-                    last_pong_ms_ = now;
+                    last_pong_ = now;
                 }
             } else {
-                last_pong_ms_ = now;
+                last_pong_ = now;
             }
             return true;
         }
@@ -1074,9 +1073,9 @@ bool websocket_session::begin_close(websocket_status status, const string& reaso
         close_status_ = status;
         close_reason_ = safe_reason;
     }
-    close_deadline_ms_ = milliseconds{now_ms() + close_handshake_timeout}.count();
-    queue_close_frame(inner::encode_frame(websocket_opcode::close,
-                                          inner::encode_close_payload(status, safe_reason.view()).view()));
+    close_deadline_ = steady_clock::now_milliseconds() + close_handshake_timeout;
+    const auto payload = inner::encode_close_payload(status, safe_reason.view());
+    queue_close_frame(inner::encode_frame(websocket_opcode::close, payload.view()));
     return true;
 }
 
@@ -1107,7 +1106,7 @@ void websocket_session::handle_close_frame(string payload) {
             close_status_ = status;
             close_reason_ = reason;
         }
-        close_deadline_ms_ = milliseconds{now_ms() + close_handshake_timeout}.count();
+        close_deadline_ = steady_clock::now_milliseconds() + close_handshake_timeout;
         if (info.has_status) {
             send_raw_close(inner::encode_close_payload(info.status, string_view{}));
         } else {
@@ -1171,10 +1170,10 @@ void websocket_session::on_tick() {
     if (!running_ || closed_once_.test()) {
         return;
     }
-    const int64_t now = now_ms().count();
+    const milliseconds now = steady_clock::now_milliseconds();
 
     if (closing_) {
-        if (now >= close_deadline_ms_.load()) {
+        if (now >= close_deadline_.load()) {
             auto status = websocket_status::going_away;
             string reason = "Close handshake timeout";
             {
@@ -1188,7 +1187,7 @@ void websocket_session::on_tick() {
     }
 
     if (ping_pending_.load()) {
-        if (now - ping_sent_ms_.load() > heartbeat_timeout.count()) {
+        if (now - ping_sent_.load() > heartbeat_timeout) {
             begin_close(websocket_status::going_away, "Heartbeat timeout");
             close_when_drained_ = true;
             if (event_driven_) {
@@ -1200,9 +1199,9 @@ void websocket_session::on_tick() {
         return;
     }
 
-    if (now - last_pong_ms_.load() >= heartbeat_interval.count()) {
+    if (now - last_pong_.load() >= heartbeat_interval) {
         ping_pending_ = true;
-        ping_sent_ms_ = now;
+        ping_sent_ = now;
         if (!queue_frame(inner::encode_frame(websocket_opcode::ping, {}), true)) {
             begin_close(websocket_status::internal_error, "Control queue overflow");
         }
@@ -1297,8 +1296,8 @@ void websocket_session::start() {
     if (running_.exchange(true)) {
         return;
     }
-    last_pong_ms_ = now_ms().count();
-    ping_sent_ms_ = 0;
+    last_pong_ = steady_clock::now_milliseconds();
+    ping_sent_ = 0;
     try {
         socket_->set_tcp_nodelay(true);
         // NOLINTNEXTLINE(bugprone-empty-catch)
@@ -1357,8 +1356,8 @@ void websocket_session::close(const websocket_status status, const string& reaso
         return;
     }
 
-    const milliseconds deadline = now_ms() + close_handshake_timeout;
-    while (!closed_once_.test() && running_ && now_ms() < deadline) {
+    const auto deadline = steady_clock::now_milliseconds() + close_handshake_timeout;
+    while (!closed_once_.test() && running_ && steady_clock::now_milliseconds() < deadline) {
         this_thread::sleep_for(milliseconds(10));
     }
     if (!closed_once_.test()) {
@@ -1501,7 +1500,7 @@ void websocket_session::start_event_driven() {
         schedule_flush();
     }
 
-    heartbeat_timer_id_ = ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
+    heartbeat_timer_id_ = ctx_->schedule_timer(heartbeat_tick, [self]() { self->on_heartbeat_timer(); });
 }
 
 void websocket_session::on_readable(native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
@@ -1548,7 +1547,7 @@ void websocket_session::on_heartbeat_timer() {
         return;
     }
     auto self = shared_from_this();
-    heartbeat_timer_id_ = ctx_->schedule_timer(heartbeat_tick.count(), [self]() { self->on_heartbeat_timer(); });
+    heartbeat_timer_id_ = ctx_->schedule_timer(heartbeat_tick, [self]() { self->on_heartbeat_timer(); });
 }
 
 bool websocket_session::is_io_thread() const {

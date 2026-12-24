@@ -2395,8 +2395,8 @@ uint64_t sysinfo::uptime_seconds() {
 
 vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
     static mutex disk_io_mutex;
-    static flat_unordered_map<string, tuple<uint64_t, uint64_t, uint64_t>> previous;
-    static uint64_t previous_ms = 0;
+    static flat_unordered_map<string, tuple<uint64_t, uint64_t, milliseconds>> previous;
+    static milliseconds previous_dur = 0;
     lock<mutex> guard(disk_io_mutex);
     vector<disk_io_info> result;
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -2518,13 +2518,10 @@ vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
         }
         return result;
     }
-    ::timespec now_time{};
-    ::clock_gettime(CLOCK_MONOTONIC, &now_time);
-    const uint64_t now =
-            static_cast<uint64_t>(now_time.tv_sec) * 1000ULL + static_cast<uint64_t>(now_time.tv_nsec) / 1000000ULL;
-    const uint64_t elapsed = previous_ms != 0 && now > previous_ms ? now - previous_ms : 0;
+    const milliseconds now = steady_clock::now_milliseconds();
+    const milliseconds elapsed = previous_dur.count() != 0 && now > previous_dur ? now - previous_dur : 0;
     map<string, disk_io_info> entries;
-    flat_unordered_map<string, tuple<uint64_t, uint64_t, uint64_t>> next;
+    flat_unordered_map<string, tuple<uint64_t, uint64_t, milliseconds>> next;
     for (int index = 0; index < stats.dinfo->numdevs; ++index) {
         const auto& device = stats.dinfo->devices[index];
         if ((device.device_type & DEVSTAT_TYPE_PASS) != 0) {
@@ -2533,34 +2530,34 @@ vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
         const string name = format("{}{}", device.device_name, device.unit_number);
         const uint64_t read_bytes = device.bytes[DEVSTAT_READ];
         const uint64_t write_bytes = device.bytes[DEVSTAT_WRITE];
-        const uint64_t busy_ms =
+        const milliseconds busy{
                 static_cast<uint64_t>(device.busy_time.sec) * 1000ULL +
-                static_cast<uint64_t>((static_cast<unsigned __int128>(device.busy_time.frac) * 1000) >> 64);
+                static_cast<uint64_t>((static_cast<unsigned __int128>(device.busy_time.frac) * 1000) >> 64)};
         disk_io_info value;
         value.name = name;
-        if (elapsed > 0) {
+        if (elapsed.count() > 0) {
             const auto found = previous.find(name);
             if (found != previous.end()) {
                 if (read_bytes >= get<0>(found->second)) {
                     value.read_bytes_per_second = static_cast<float64_t>(read_bytes - get<0>(found->second)) * 1000.0 /
-                                                  static_cast<float64_t>(elapsed);
+                                                  static_cast<float64_t>(elapsed.count());
                 }
                 if (write_bytes >= get<1>(found->second)) {
                     value.write_bytes_per_second = static_cast<float64_t>(write_bytes - get<1>(found->second)) *
-                                                   1000.0 / static_cast<float64_t>(elapsed);
+                                                   1000.0 / static_cast<float64_t>(elapsed.count());
                 }
-                if (busy_ms >= get<2>(found->second)) {
-                    const float64_t percent = static_cast<float64_t>(busy_ms - get<2>(found->second)) * 100.0 /
-                                              static_cast<float64_t>(elapsed);
+                if (busy >= get<2>(found->second)) {
+                    const float64_t percent = static_cast<float64_t>(busy.count() - get<2>(found->second).count()) *
+                                              100.0 / static_cast<float64_t>(elapsed.count());
                     value.busy_percent = percent < 0.0 ? 0.0 : (percent > 100.0 ? 100.0 : percent);
                 }
             }
         }
-        next[name] = {read_bytes, write_bytes, busy_ms};
+        next[name] = {read_bytes, write_bytes, busy};
         entries[name] = move(value);
     }
     previous = move(next);
-    previous_ms = now;
+    previous_dur = now;
     for (auto iterator = entries.begin(); iterator != entries.end(); ++iterator) {
         result.push_back(move(iterator->second));
     }
@@ -2569,14 +2566,11 @@ vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
     if (content.empty()) {
         return result;
     }
-    ::timespec now_time{};
-    ::clock_gettime(CLOCK_MONOTONIC, &now_time);
-    const uint64_t now =
-            static_cast<uint64_t>(now_time.tv_sec) * 1000ULL + static_cast<uint64_t>(now_time.tv_nsec) / 1000000ULL;
-    const uint64_t elapsed = previous_ms != 0 && now > previous_ms ? now - previous_ms : 0;
+    const milliseconds now = steady_clock::now_milliseconds();
+    const milliseconds elapsed = previous_dur.count() != 0 && now > previous_dur ? now - previous_dur : 0;
 
     map<string, disk_io_info> entries;
-    flat_unordered_map<string, tuple<uint64_t, uint64_t, uint64_t>> next;
+    flat_unordered_map<string, tuple<uint64_t, uint64_t, milliseconds>> next;
     size_t position = 0;
     string line;
     while (getline(content.view(), position, line)) {
@@ -2586,7 +2580,7 @@ vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
         string name;
         uint64_t read_sectors = 0;
         uint64_t write_sectors = 0;
-        uint64_t busy_ms = 0;
+        milliseconds busy = 0;
         size_t field = 0;
         bool valid = true;
         while (getline(data, offset, token, is_space<char>)) {
@@ -2600,7 +2594,7 @@ vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
             } else if (field == 9) {
                 write_sectors = to_uint64(token);
             } else if (field == 12) {
-                busy_ms = to_uint64(token);
+                busy = to_uint64(token);
             }
             ++field;
             if (field > 12) {
@@ -2617,29 +2611,29 @@ vector<sysinfo::disk_io_info> sysinfo::disk_io_rates() {
         const string device = "/sys/class/block/" + name;
         value.aggregate =
                 ::access((device + "/device").data(), F_OK) == 0 && ::access((device + "/partition").data(), F_OK) != 0;
-        if (elapsed > 0) {
+        if (elapsed.count() > 0) {
             const auto found = previous.find(name);
             if (found != previous.end()) {
                 if (read_bytes >= get<0>(found->second)) {
                     value.read_bytes_per_second = static_cast<float64_t>(read_bytes - get<0>(found->second)) * 1000.0 /
-                                                  static_cast<float64_t>(elapsed);
+                                                  static_cast<float64_t>(elapsed.count());
                 }
                 if (write_bytes >= get<1>(found->second)) {
                     value.write_bytes_per_second = static_cast<float64_t>(write_bytes - get<1>(found->second)) *
-                                                   1000.0 / static_cast<float64_t>(elapsed);
+                                                   1000.0 / static_cast<float64_t>(elapsed.count());
                 }
-                if (busy_ms >= get<2>(found->second)) {
-                    const float64_t percent = static_cast<float64_t>(busy_ms - get<2>(found->second)) * 100.0 /
-                                              static_cast<float64_t>(elapsed);
+                if (busy >= get<2>(found->second)) {
+                    const float64_t percent = static_cast<float64_t>(busy.count() - get<2>(found->second).count()) *
+                                              100.0 / static_cast<float64_t>(elapsed.count());
                     value.busy_percent = percent < 0.0 ? 0.0 : (percent > 100.0 ? 100.0 : percent);
                 }
             }
         }
-        next[name] = {read_bytes, write_bytes, busy_ms};
+        next[name] = {read_bytes, write_bytes, busy};
         entries[name] = move(value);
     }
     previous = move(next);
-    previous_ms = now;
+    previous_dur = now;
     for (auto iterator = entries.begin(); iterator != entries.end(); ++iterator) {
         result.push_back(move(iterator->second));
     }

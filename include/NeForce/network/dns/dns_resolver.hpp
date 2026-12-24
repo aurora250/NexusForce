@@ -25,12 +25,12 @@
 #include "NeForce/network/udp_socket.hpp"
 #include "NeForce/network/util/ports.hpp"
 NEFORCE_BEGIN_NAMESPACE__
+NEFORCE_BEGIN_HTTP__
 
-namespace http {
-    class hpack_encoder;
-    class hpack_decoder;
-} // namespace http
+class hpack_encoder;
+class hpack_decoder;
 
+NEFORCE_END_HTTP__
 NEFORCE_BEGIN_DNS__
 
 /**
@@ -125,9 +125,9 @@ private:
     };
 
     struct cookie_state {
-        byte_vector client_cookie;             ///< 8 字节客户端 Cookie
-        byte_vector server_cookie;             ///< 8–32 字节服务端 Cookie
-        steady_clock::time_point created{0_s}; ///< 客户端 Cookie 创建时间
+        byte_vector client_cookie;                    ///< 8 字节客户端 Cookie
+        byte_vector server_cookie;                    ///< 8–32 字节服务端 Cookie
+        steady_clock::time_point created{seconds{0}}; ///< 客户端 Cookie 创建时间
     };
 
     struct cookie_store {
@@ -148,14 +148,14 @@ private:
     bool require_dnssec_ = false;                          ///< 是否要求上游返回已认证数据
     vector<dns_edns_option> edns_options_;                 ///< 每个查询附加的 EDNS0 选项
 
-    udp_socket shared_socket_;                         ///< 共享 UDP socket
-    mutable mutex tcp_pool_mutex_;                     ///< 串行化同步 TCP 查询
-    unique_ptr<tcp_socket> tcp_pool_;                  ///< 可复用的同步 TCP 连接
-    steady_clock::time_point tcp_pool_last_used_{0_s}; ///< TCP 池最近使用时间
-    unique_ptr<dnssec_validator> dnssec_validator_;    ///< 本地 DNSSEC 验证器
-    mutable mutex dnssec_mutex_;                       ///< 串行化 DNSSEC 验证与验证器创建
-    unique_ptr<thread_pool> dnssec_pool_;              ///< 异步查询的 DNSSEC 验证线程池
-    mutable mutex dnssec_pool_mutex_;                  ///< 保护验证线程池创建
+    udp_socket shared_socket_;                                ///< 共享 UDP socket
+    mutable mutex tcp_pool_mutex_;                            ///< 串行化同步 TCP 查询
+    unique_ptr<tcp_socket> tcp_pool_;                         ///< 可复用的同步 TCP 连接
+    steady_clock::time_point tcp_pool_last_used_{seconds{0}}; ///< TCP 池最近使用时间
+    unique_ptr<dnssec_validator> dnssec_validator_;           ///< 本地 DNSSEC 验证器
+    mutable mutex dnssec_mutex_;                              ///< 串行化 DNSSEC 验证与验证器创建
+    unique_ptr<thread_pool> dnssec_pool_;                     ///< 异步查询的 DNSSEC 验证线程池
+    mutable mutex dnssec_pool_mutex_;                         ///< 保护验证线程池创建
 
     shared_ptr<cookie_store> cookies_{make_shared<cookie_store>()};                 ///< 可与子解析器共享的 Cookie 存储
     flat_unordered_map<string, shared_ptr<tls_session>> tls_sessions_;              ///< DoT TLS 会话缓存
@@ -177,10 +177,10 @@ private:
     reactor* ctx_{nullptr};                                                         ///< 异步 I/O 执行上下文
     atomic<bool> io_running_{false};                                                ///< I/O循环运行标志
 
-    uint8_t max_udp_retries_{edns::max_udp_retries};  ///< UDP最大重试次数
-    bool case_randomize_{true};                       ///< 0x20 随机大小写编码开关
-    uint32_t query_count_{0};                         ///< 距上次源端口轮换的查询计数
-    steady_clock::time_point socket_created_at_{0_s}; ///< 当前共享socket的创建时间
+    uint8_t max_udp_retries_{edns::max_udp_retries};         ///< UDP最大重试次数
+    bool case_randomize_{true};                              ///< 0x20 随机大小写编码开关
+    uint32_t query_count_{0};                                ///< 距上次源端口轮换的查询计数
+    steady_clock::time_point socket_created_at_{seconds{0}}; ///< 当前共享socket的创建时间
 
 private:
     void ensure_io_started();

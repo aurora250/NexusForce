@@ -1565,7 +1565,7 @@ void http2_connection::start_graceful_shutdown(const milliseconds timeout) {
     flush_writes();
     maybe_close_after_goaway();
     if (!closed_) {
-        drain_timer_ = ctx_->schedule_timer(static_cast<uint64_t>(timeout.count()), [weak_self] {
+        drain_timer_ = ctx_->schedule_timer(timeout, [weak_self] {
             if (const auto self = weak_self.lock()) {
                 lock<recursive_mutex> guard(self->stream_mutex_);
                 self->drain_timer_.reset();

@@ -59,11 +59,11 @@ public:
     /**
      * @brief 特殊级别值：表示继承父 logger 的级别
      */
-    static constexpr log_level INHERIT = static_cast<log_level>(255);
+    static constexpr auto inherit = static_cast<log_level>(255);
 
 private:
     string name_;                                        ///< Logger 唯一名称
-    atomic<log_level> explicit_level_{INHERIT};          ///< 显式设置的级别
+    atomic<log_level> explicit_level_{inherit};          ///< 显式设置的级别
     atomic<log_level> effective_level_{log_level::INFO}; ///< 当前生效的级别
     atomic<logger*> parent_{nullptr};                    ///< 父 Logger 指针
     vector<shared_ptr<logger>> children_;                ///< 子 Logger 列表
@@ -116,8 +116,8 @@ private:
             make_shared<flat_unordered_map<string, string>>()}; ///< 无上下文时共享的空上下文
     mutable mutex context_mutex_;                               ///< 上下文互斥锁
 
-    atomic<int64_t> auto_flush_ms_{0};                                           ///< 自动刷新间隔毫秒
-    atomic<int64_t> last_auto_flush_{steady_clock::now().since_epoch().count()}; ///< 上次自动刷新时间
+    atomic<milliseconds> auto_flush_{0};                                   ///< 自动刷新间隔
+    atomic<nanoseconds> last_auto_flush_{steady_clock::now_nanoseconds()}; ///< 上次自动刷新时间
 
     struct alignas(64) accepted_shard {
         atomic<uint64_t> accepted{0}; ///< 单线程分片接受计数
@@ -264,7 +264,7 @@ public:
      * @param interval_ms 间隔毫秒数，0=禁用
      */
     void set_auto_flush(int64_t interval_ms) {
-        auto_flush_ms_.store(interval_ms, memory_order_release);
+        auto_flush_.store(interval_ms, memory_order_release);
         if (interval_ms > 0) {
             hot_flags_.fetch_or(hot_auto_flush, memory_order_acq_rel);
         } else {

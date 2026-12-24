@@ -301,7 +301,7 @@ TEST(HierarchicalLoggerTest, NewChildInheritsCurrentLevel) {
     parent->set_level(log_level::ERROR);
     auto child = logger_registry::instance().get_logger("late_parent.child");
     EXPECT_EQ(child->effective_level(), log_level::ERROR);
-    parent->set_level(logger::INHERIT);
+    parent->set_level(logger::inherit);
 }
 
 TEST(LoggerRegistryTest, SameNameReturnsSameInstance) {
@@ -513,9 +513,9 @@ TEST(HierarchicalLoggerTest, PropagateSkipsExplicitGrandchild) {
     top->set_level(log_level::ERROR);
     EXPECT_EQ(mid->effective_level(), log_level::ERROR);
     EXPECT_EQ(leaf->effective_level(), log_level::TRACE);
-    leaf->set_level(logger::INHERIT);
-    mid->set_level(logger::INHERIT);
-    top->set_level(logger::INHERIT);
+    leaf->set_level(logger::inherit);
+    mid->set_level(logger::inherit);
+    top->set_level(logger::inherit);
 }
 
 TEST(LoggerQualityTest, BlockedProducerFallsBackToDirectWriteOnDisable) {
@@ -567,7 +567,7 @@ TEST(LoggerQualityTest, BlockedProducerFallsBackToDirectWriteOnDisable) {
 
 TEST(LoggerQualityTest, ParentlessLoggerInheritUsesInfo) {
     logger isolated("quality.parentless");
-    isolated.set_level(logger::INHERIT);
+    isolated.set_level(logger::inherit);
     EXPECT_EQ(isolated.effective_level(), log_level::INFO);
     isolated.set_level(log_level::ERROR);
     EXPECT_EQ(isolated.effective_level(), log_level::ERROR);
@@ -581,8 +581,8 @@ TEST(HierarchicalLoggerTest, ExplicitChildIgnoresParentChange) {
     parent->set_level(log_level::ERROR);
     EXPECT_EQ(child->effective_level(), log_level::TRACE);
     EXPECT_EQ(parent->effective_level(), log_level::ERROR);
-    parent->set_level(logger::INHERIT);
-    child->set_level(logger::INHERIT);
+    parent->set_level(logger::inherit);
+    child->set_level(logger::inherit);
 }
 
 TEST(LoggerQualityTest, ZeroQueueSizeFallsBackToOne) {
@@ -612,7 +612,7 @@ TEST(LoggerQualityTest, ShouldLogRejectsOffAndInherit) {
     logger isolated("quality.should_log");
     isolated.set_level(log_level::TRACE);
     EXPECT_TRUE(isolated.should_log(log_level::TRACE));
-    EXPECT_FALSE(isolated.should_log(logger::INHERIT));
+    EXPECT_FALSE(isolated.should_log(logger::inherit));
     EXPECT_FALSE(isolated.should_log(log_level::OFF));
     isolated.set_level(log_level::ERROR);
     EXPECT_FALSE(isolated.should_log(log_level::INFO));
@@ -717,8 +717,8 @@ TEST(HierarchicalLoggerTest, DeepInheritancePropagates) {
     top->set_level(log_level::DEBUG);
     EXPECT_EQ(mid->effective_level(), log_level::DEBUG);
     EXPECT_EQ(leaf->effective_level(), log_level::DEBUG);
-    mid->set_level(logger::INHERIT);
-    leaf->set_level(logger::INHERIT);
+    mid->set_level(logger::inherit);
+    leaf->set_level(logger::inherit);
 }
 
 TEST(LoggerQualityTest, SinkThrowingUnknownExceptionIsContained) {

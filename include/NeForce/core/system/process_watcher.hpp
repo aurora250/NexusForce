@@ -46,13 +46,13 @@ public:
      * @brief 启动配置
      */
     struct option {
-        bool use_pty = false;      ///< 是否使用伪终端
-        bool merge_stderr = true;  ///< 是否把 stderr 合并到输出流
-        int pty_columns = 120;     ///< 伪终端列数
-        int pty_rows = 40;         ///< 伪终端行数
-        int poll_interval_ms = 30; ///< 退出轮询间隔
-        string work_dir;           ///< 工作目录，空表示继承
-        vector<string> env;        ///< 追加环境变量
+        bool use_pty = false;           ///< 是否使用伪终端
+        bool merge_stderr = true;       ///< 是否把 stderr 合并到输出流
+        int pty_columns = 120;          ///< 伪终端列数
+        int pty_rows = 40;              ///< 伪终端行数
+        milliseconds poll_interval{30}; ///< 退出轮询间隔
+        path work_dir;                  ///< 工作目录，空表示继承
+        vector<string> env;             ///< 追加环境变量
 
         // NOLINTNEXTLINE(hicpp-use-equals-default,modernize-use-equals-default)
         option() {}
@@ -146,13 +146,13 @@ public:
      * @brief 设置输出回调
      * @param cb 回调，参数为本次读到的数据
      */
-    void set_on_output(function<void(string_view)> cb) { on_output_ = _NEFORCE move(cb); }
+    void set_on_output(function<void(string_view)> cb) { on_output_ = move(cb); }
 
     /**
      * @brief 设置退出回调
      * @param cb 回调，参数为退出码
      */
-    void set_on_exit(function<void(int)> cb) { on_exit_ = _NEFORCE move(cb); }
+    void set_on_exit(function<void(int)> cb) { on_exit_ = move(cb); }
 
 private:
     reactor& ctx_;
@@ -162,8 +162,8 @@ private:
     unique_ptr<pseudo_terminal> term_;
     function<void(string_view)> on_output_;
     function<void(int)> on_exit_;
-    int poll_interval_ms_ = 30;
-    int exit_code_ = -1;
+    milliseconds poll_interval_{30};
+    int32_t exit_code_ = -1;
     int settle_polls_ = 0;
     bool running_ = false;
     bool term_sent_ = false;

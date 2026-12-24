@@ -719,17 +719,17 @@ namespace {
                     line cur_line;
                     int cur_main = 0;
                     for (size_t i = 0; i < n; ++i) {
-                        const int child_ms =
+                        const int child_dis =
                                 is_row ? measure_element_width(children[i]) : measure_element_height(children[i]);
                         const int gap_before = cur_line.indices.empty() ? 0 : lp.gap;
 
-                        if (!cur_line.indices.empty() && cur_main + gap_before + child_ms > main_available) {
+                        if (!cur_line.indices.empty() && cur_main + gap_before + child_dis > main_available) {
                             lines.push_back(cur_line);
                             cur_line = line{};
                             cur_main = 0;
                         }
 
-                        cur_main += (cur_line.indices.empty() ? 0 : lp.gap) + child_ms;
+                        cur_main += (cur_line.indices.empty() ? 0 : lp.gap) + child_dis;
                         cur_line.indices.push_back(i);
                         cur_line.line_size = max(cur_line.line_size, is_row ? measure_element_height(children[i])
                                                                             : measure_element_width(children[i]));

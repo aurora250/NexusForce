@@ -397,7 +397,7 @@ public:
      * @brief 设置颜色（使用ANSI代码）
      * @param color ANSI颜色代码
      */
-    void set_color(const integer32& color);
+    void set_color(int color);
 
     /**
      * @brief 设置颜色
@@ -479,12 +479,12 @@ public:
 
     /**
      * @brief 同步读取系统剪贴板
-     * @param timeout_ms 等待应答的超时毫秒
+     * @param timeout 等待应答的超时毫秒
      * @return 剪贴板文本，超时、终端不支持或内容为空时返回空串
      *
      * 发送 OSC 52 查询并把标准输入临时切到非规范模式等待应答。
      */
-    NEFORCE_NODISCARD string read_clipboard(int timeout_ms = 200);
+    NEFORCE_NODISCARD string read_clipboard(milliseconds timeout = milliseconds{200});
 
     /**
      * @brief 设置控制台输出代码页为 UTF-8

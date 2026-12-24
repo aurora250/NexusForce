@@ -77,13 +77,13 @@ void sleep_for_ms(const uint32_t ms, const bool busy_wait) noexcept {
 
     while (true) {
         ::QueryPerformanceCounter(&now);
-        const auto elapsed_ms = static_cast<uint64_t>((now.QuadPart - start.QuadPart) * 1000 / freq);
+        const auto elapsed = static_cast<uint64_t>((now.QuadPart - start.QuadPart) * 1000 / freq);
 
-        if (elapsed_ms >= ms) {
+        if (elapsed >= ms) {
             break;
         }
 
-        const uint64_t remaining = ms - elapsed_ms;
+        const uint64_t remaining = ms - elapsed;
         if (remaining > 1) {
             ::Sleep(static_cast<::DWORD>(remaining / 2));
         } else {

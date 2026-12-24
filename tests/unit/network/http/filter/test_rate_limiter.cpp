@@ -318,9 +318,9 @@ TEST(RateLimitStandards, HighRateRetryAfterIsOneSecond) {
     token_bucket bucket(10.0, 1.0);
     bucket.last_refill = 1000000;
     EXPECT_TRUE(bucket.try_consume(1000000));
-    uint64_t retry_ms = 0;
+    milliseconds retry_ms = 0;
     EXPECT_FALSE(bucket.try_consume(1000000, nullptr, &retry_ms));
-    EXPECT_EQ((retry_ms + 999U) / 1000U, 1U);
+    EXPECT_EQ((retry_ms.count() + 999U) / 1000U, 1U);
 }
 
 TEST(RateLimitStandards, UserKeyHookAndHeaders) {
@@ -464,15 +464,15 @@ TEST(TokenBucketExtra, CopyLifecycleRefillBranchesAndOptionalOutputs) {
     bucket.tokens = 2.0;
 
     double remaining = -1.0;
-    uint64_t retry = 0;
+    milliseconds retry = 0;
     EXPECT_TRUE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
     EXPECT_DOUBLE_EQ(remaining, 1.0);
-    EXPECT_EQ(retry, 125u);
+    EXPECT_EQ(retry.count(), 125u);
     EXPECT_TRUE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
     EXPECT_DOUBLE_EQ(remaining, 0.0);
-    EXPECT_EQ(retry, 250u);
+    EXPECT_EQ(retry.count(), 250u);
     EXPECT_FALSE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
-    EXPECT_EQ(retry, 125u);
+    EXPECT_EQ(retry.count(), 125u);
     EXPECT_FALSE(bucket.try_consume(milliseconds{1000}));
 
     token_bucket copied(bucket);
@@ -497,10 +497,10 @@ TEST(TokenBucketExtra, CopyLifecycleRefillBranchesAndOptionalOutputs) {
     token_bucket zero_rate(0.0, 1.0);
     zero_rate.last_refill = 2000;
     double zero_remaining = -1.0;
-    uint64_t zero_retry = 0;
+    milliseconds zero_retry = 0;
     EXPECT_TRUE(zero_rate.try_consume(milliseconds{2000}, &zero_remaining, &zero_retry));
     EXPECT_DOUBLE_EQ(zero_remaining, 0.0);
-    EXPECT_EQ(zero_retry, 1000u);
+    EXPECT_EQ(zero_retry.count(), 1000u);
     EXPECT_FALSE(zero_rate.try_consume(milliseconds{2000}, nullptr, nullptr));
 }
 
@@ -512,7 +512,7 @@ TEST(TokenBucketExtra, LimiterStateCleanupRetentionAndLruEviction) {
     EXPECT_TRUE(limiter.allow("client", 0.0, 0.0, &state));
     EXPECT_DOUBLE_EQ(state.limit, 20.0);
     EXPECT_DOUBLE_EQ(state.remaining, 19.0);
-    EXPECT_GE(state.retry_after_seconds, 1u);
+    EXPECT_GE(state.retry_after.count(), 1u);
 
     limiter.cleanup_expired(seconds{300});
     EXPECT_EQ(limiter.size(), 1u);
@@ -561,10 +561,10 @@ TEST(RateLimitAdditional, RetryAfterZeroWhenBucketExceedsCapacityAndFilterMetada
     bucket.last_refill = milliseconds{1000};
     bucket.tokens = 2.0;
     double remaining = -1.0;
-    uint64_t retry = 1;
+    milliseconds retry = 1;
     EXPECT_TRUE(bucket.try_consume(milliseconds{1000}, &remaining, &retry));
     EXPECT_DOUBLE_EQ(remaining, 1.0);
-    EXPECT_EQ(retry, 0u);
+    EXPECT_EQ(retry.count(), 0u);
 
     token_bucket_filter filter;
     http_request request;

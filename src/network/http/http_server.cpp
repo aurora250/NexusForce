@@ -1295,9 +1295,11 @@ public:
         if (closing_.load() || socket_ == nullptr || !reading_request_) {
             return;
         }
+
         const auto now = steady_clock::now();
         bool have_deadline = false;
         milliseconds best{0};
+
         if (server_.request_read_timeout.count() > 0) {
             const auto elapsed = time_cast<milliseconds>(now - request_started_);
             if (elapsed >= server_.request_read_timeout) {
@@ -1323,16 +1325,17 @@ public:
                 have_deadline = true;
             }
         }
+
         if (!have_deadline) {
             return;
         }
-        if (best.count() < 1) {
-            best = milliseconds{1};
-        }
+
+        best = max(best, milliseconds{1});
+
         try {
             auto self = shared_from_this();
-            read_timer_ = ctx_->schedule_timer(static_cast<uint64_t>(best.count()),
-                                               [self]() { self->post_event([self] { self->check_read_timeout(); }); });
+            read_timer_ =
+                    ctx_->schedule_timer(best, [self]() { self->post_event([self] { self->check_read_timeout(); }); });
         } catch (...) {
             read_timer_.reset();
         }

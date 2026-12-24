@@ -46,20 +46,20 @@ void runtime::stop() {
 }
 
 bool runtime::run_for(milliseconds d) {
-    const int64_t ms = d.count() < 0 ? 0 : d.count();
-    reactor_.schedule_timer(static_cast<uint64_t>(ms), [this] { stop(); });
+    const milliseconds ms = max(d, milliseconds{0});
+    reactor_.schedule_timer(ms, [this] { stop(); });
     run();
     return true;
 }
 
 bool runtime::executor::schedule_at(time_point<steady_clock> when, function<void()> handler) const {
     const auto now = steady_clock::now();
-    int64_t ms = 0;
+    milliseconds ms{0};
     if (when > now) {
-        ms = time_cast<milliseconds>(when - now).count();
+        ms = time_cast<milliseconds>(when - now);
     }
     auto* owner = owner_;
-    owner->reactor_.schedule_timer(static_cast<uint64_t>(ms), [owner, handler = move(handler)]() mutable {
+    owner->reactor_.schedule_timer(ms, [owner, handler = move(handler)]() mutable {
         static_cast<void>(owner->pool_.submit_task(move(handler)));
     });
     return true;

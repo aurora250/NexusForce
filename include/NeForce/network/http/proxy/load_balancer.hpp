@@ -61,14 +61,14 @@ public:
      * @brief 负载均衡后端节点
      */
     struct NEFORCE_API backend {
-        string host;                              ///< 后端主机
-        ports port;                               ///< 后端端口
-        string scheme{"http"};                    ///< 协议方案
-        size_t weight{1};                         ///< 加权轮询权重
-        atomic<size_t> active_connections{0};     ///< 当前活跃连接数
-        atomic<bool> healthy{true};               ///< 是否健康
-        atomic<uint64_t> last_health_check_ms{0}; ///< 上次健康检查时间
-        atomic<size_t> consecutive_failures{0};   ///< 连续失败次数
+        string host;                               ///< 后端主机
+        ports port;                                ///< 后端端口
+        string scheme{"http"};                     ///< 协议方案
+        size_t weight{1};                          ///< 加权轮询权重
+        atomic<size_t> active_connections{0};      ///< 当前活跃连接数
+        atomic<bool> healthy{true};                ///< 是否健康
+        atomic<milliseconds> last_health_check{0}; ///< 上次健康检查时间
+        atomic<size_t> consecutive_failures{0};    ///< 连续失败次数
 
         backend() = default;
         backend(string h, ports p, string s = "http", size_t w = 1);

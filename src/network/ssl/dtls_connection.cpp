@@ -53,7 +53,6 @@ namespace {
     using inner::preferred_tls12_signature_code;
     using inner::random_fill;
     using inner::signature_from_code;
-    using inner::steady_milliseconds;
 
     constexpr size_t dtls_fixed_iv_size = 4;
 
@@ -186,9 +185,9 @@ void ssl_context::dtls_connection::reset(shared_ptr<tls_context_config> config, 
     flight_active_ = false;
     flight_timed_ = false;
     awaiting_response_ = false;
-    last_resend_ms_ = 0;
+    last_resend_ = 0;
     retransmit_count_ = 0;
-    flight_deadline_ms_ = 0;
+    flight_deadline_ = 0;
     client_cert_requested_ = false;
     client_certificate_sent_ = false;
     extended_master_secret_ = false;
@@ -198,8 +197,8 @@ void ssl_context::dtls_connection::reset(shared_ptr<tls_context_config> config, 
 
 void ssl_context::dtls_connection::set_sni_hostname(const string& hostname) { sni_hostname_ = hostname; }
 
-void ssl_context::dtls_connection::set_retransmit_timeout(const unsigned int milliseconds) {
-    retransmit_initial_ms_ = milliseconds == 0 ? 1 : milliseconds;
+void ssl_context::dtls_connection::set_retransmit_timeout(const milliseconds ms) {
+    retransmit_initial_ = ms.count() == 0 ? 1 : ms;
 }
 
 void ssl_context::dtls_connection::set_max_retransmissions(const size_t count) { max_retransmissions_ = count; }
@@ -209,8 +208,8 @@ void ssl_context::dtls_connection::set_fragment_size(const size_t size) {
             size == 0 ? 1024 : (size > dtls_max_record_size.bytes() - 12 ? dtls_max_record_size.bytes() - 12 : size);
 }
 
-void ssl_context::dtls_connection::set_handshake_timeout(const unsigned int milliseconds) {
-    handshake_timeout_ms_ = milliseconds == 0 ? 1 : milliseconds;
+void ssl_context::dtls_connection::set_handshake_timeout(const milliseconds ms) {
+    handshake_timeout_ = ms.count() == 0 ? 1 : ms;
 }
 
 bool ssl_context::dtls_connection::fail(const string_view message) {
@@ -273,19 +272,19 @@ bool ssl_context::dtls_connection::send_datagram(const byte_vector& datagram, co
     return true;
 }
 
-int ssl_context::dtls_connection::wait_datagram(byte_vector& datagram, const unsigned int timeout_ms) {
-    const int64_t deadline = steady_milliseconds() + static_cast<int64_t>(timeout_ms);
+int ssl_context::dtls_connection::wait_datagram(byte_vector& datagram, const milliseconds timeout) {
+    const milliseconds deadline = steady_clock::now_milliseconds() + timeout;
     while (true) {
-        const int64_t remaining = deadline - steady_milliseconds();
-        if (remaining <= 0) {
+        const milliseconds remaining = deadline - steady_clock::now_milliseconds();
+        if (remaining.count() <= 0) {
             return 0;
         }
         ::fd_set read_set;
         FD_ZERO(&read_set);
         FD_SET(fd_, &read_set);
         ::timeval timeout{};
-        timeout.tv_sec = static_cast<long>(remaining / 1000);
-        timeout.tv_usec = static_cast<long>((remaining % 1000) * 1000);
+        timeout.tv_sec = static_cast<long>(remaining.count() / 1000);
+        timeout.tv_usec = static_cast<long>((remaining.count() % 1000) * 1000);
         const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
         if (ready == 0) {
             return 0;
@@ -376,9 +375,9 @@ bool ssl_context::dtls_connection::send_flight(const bool timed) {
     flight_active_ = true;
     flight_timed_ = timed;
     awaiting_response_ = true;
-    last_resend_ms_ = steady_milliseconds();
+    last_resend_ = steady_clock::now_milliseconds();
     retransmit_count_ = 0;
-    flight_deadline_ms_ = last_resend_ms_ + static_cast<int64_t>(retransmit_initial_ms_);
+    flight_deadline_ = last_resend_ + retransmit_initial_;
     return true;
 }
 
@@ -407,14 +406,14 @@ bool ssl_context::dtls_connection::retransmit_flight() {
     if (!resend_flight()) {
         return false;
     }
-    unsigned int timeout = retransmit_initial_ms_;
-    for (size_t index = 0; index < retransmit_count_ && timeout < retransmit_max_ms_; ++index) {
-        timeout = timeout > retransmit_max_ms_ / 2 ? retransmit_max_ms_ : timeout * 2;
+    milliseconds timeout = retransmit_initial_;
+    for (size_t index = 0; index < retransmit_count_ && timeout < retransmit_max_; ++index) {
+        timeout = timeout > retransmit_max_ / 2 ? retransmit_max_ : timeout * 2;
     }
     flight_active_ = true;
     awaiting_response_ = true;
-    last_resend_ms_ = steady_milliseconds();
-    flight_deadline_ms_ = last_resend_ms_ + static_cast<int64_t>(timeout);
+    last_resend_ = steady_clock::now_milliseconds();
+    flight_deadline_ = last_resend_ + timeout;
     return true;
 }
 
@@ -422,14 +421,14 @@ bool ssl_context::dtls_connection::respond_to_duplicate() {
     if (!awaiting_response_ || flight_.empty()) {
         return true;
     }
-    const int64_t now = steady_milliseconds();
-    if (now - last_resend_ms_ < static_cast<int64_t>(retransmit_initial_ms_)) {
+    const milliseconds now = steady_clock::now_milliseconds();
+    if (now - last_resend_ < retransmit_initial_) {
         return true;
     }
     if (!resend_flight()) {
         return false;
     }
-    last_resend_ms_ = now;
+    last_resend_ = now;
     return true;
 }
 
@@ -439,12 +438,12 @@ void ssl_context::dtls_connection::rearm_flight() noexcept {
     if (flight_.empty() || !flight_timed_) {
         return;
     }
-    const int64_t now = steady_milliseconds();
+    const milliseconds now = steady_clock::now_milliseconds();
     flight_active_ = true;
     awaiting_response_ = true;
-    if (flight_deadline_ms_ <= now) {
-        last_resend_ms_ = now;
-        flight_deadline_ms_ = now + static_cast<int64_t>(retransmit_initial_ms_);
+    if (flight_deadline_ <= now) {
+        last_resend_ = now;
+        flight_deadline_ = now + retransmit_initial_;
     }
 }
 
@@ -595,18 +594,17 @@ bool ssl_context::dtls_connection::process_payload(const tls_content_type type, 
 bool ssl_context::dtls_connection::wait_for_handshake_data(bool& duplicate) {
     duplicate = false;
     while (true) {
-        unsigned int timeout = handshake_timeout_ms_;
+        milliseconds timeout = handshake_timeout_;
         if (flight_active_ && flight_timed_) {
-            const int64_t now = steady_milliseconds();
-            if (now >= flight_deadline_ms_) {
+            const milliseconds now = steady_clock::now_milliseconds();
+            if (now >= flight_deadline_) {
                 if (!retransmit_flight()) {
                     return false;
                 }
                 continue;
             }
-            const int64_t remaining = flight_deadline_ms_ - now;
-            timeout = remaining > static_cast<int64_t>(handshake_timeout_ms_) ? handshake_timeout_ms_
-                                                                              : static_cast<unsigned int>(remaining);
+            const milliseconds remaining = flight_deadline_ - now;
+            timeout = remaining > handshake_timeout_ ? handshake_timeout_ : remaining;
         }
         byte_vector datagram;
         const int status = wait_datagram(datagram, timeout);
@@ -669,7 +667,7 @@ ssize_t ssl_context::dtls_connection::read(void* buffer, const size_t size) {
     }
     while (read_buffer_.empty()) {
         byte_vector datagram;
-        const int status = wait_datagram(datagram, read_timeout_ms_);
+        const int status = wait_datagram(datagram, read_timeout_);
         if (status < 0) {
             return -1;
         }

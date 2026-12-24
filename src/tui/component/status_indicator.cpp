@@ -26,16 +26,16 @@ void status_indicator_view::set_active(const bool active) {
 void status_indicator_view::restart() {
     frame_ = 0;
     frame_accum_ = 0;
-    elapsed_ms_ = 0;
+    elapsed_ = 0;
 }
 
-void status_indicator_view::on_animation(const int64_t delta) {
-    if (!opt_.active || delta <= 0) {
+void status_indicator_view::on_animation(const milliseconds delta) {
+    if (!opt_.active || delta.count() <= 0) {
         return;
     }
-    elapsed_ms_ += delta;
+    elapsed_ += delta;
     frame_accum_ += delta;
-    const int interval = max(16, opt_.frame_interval_ms);
+    const milliseconds interval = max(milliseconds{16}, opt_.frame_interval);
     if (frame_accum_ >= interval) {
         frame_accum_ %= interval;
         ++frame_;
@@ -55,9 +55,9 @@ element status_indicator_view::render() {
         spans.push_back(text_span{" " + opt_.label, opt_.label_style});
     }
     if (opt_.show_elapsed) {
-        const int64_t seconds = elapsed_ms_ / 1000;
-        const int64_t tenths = (elapsed_ms_ % 1000) / 100;
-        spans.push_back(text_span{" " + to_string(seconds) + "." + to_string(tenths) + "s", opt_.elapsed_style});
+        const milliseconds seconds = elapsed_ / 1000;
+        const milliseconds tenths = (elapsed_ % 1000) / 100;
+        spans.push_back(text_span{format(" {}.{}s", seconds.count(), tenths.count()), opt_.elapsed_style});
     }
 
     return element::rich_text(move(spans), style{}, style::wrap_mode::none);

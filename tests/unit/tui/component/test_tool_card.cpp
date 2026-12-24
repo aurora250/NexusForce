@@ -106,7 +106,7 @@ TEST(TuiToolCardSnapshotTest, RendersRunningAndFinishedCards) {
     done_opt.title = "edit";
     done_opt.summary = "src/net.hpp";
     done_opt.status = tool_status::success;
-    done_opt.elapsed_ms = 2400;
+    done_opt.elapsed = 2400;
     done_opt.collapsed = false;
     auto done = make_unique<tool_card>(done_opt);
     tool_card* done_card = done.get();

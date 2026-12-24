@@ -14,9 +14,9 @@ NEFORCE_BEGIN_NAMESPACE__
 class ssl_context::dtls13_connection : public ssl_context::dtls_interface {
 public:
     dtls13_connection() = default;
-    dtls13_connection(shared_ptr<tls_context_config> config, int fd);
+    dtls13_connection(shared_ptr<tls_context_config> config, native_fd_type fd);
 
-    void reset(shared_ptr<tls_context_config> config, int fd);
+    void reset(shared_ptr<tls_context_config> config, native_fd_type fd);
     void set_sni_hostname(const string& hostname) override;
     void accept() override;
     NEFORCE_NODISCARD bool connect() override;
@@ -44,12 +44,12 @@ public:
     NEFORCE_NODISCARD bool early_data_accepted() const noexcept override { return early_data_accepted_; }
     bool write_early_data(const void* buffer, size_t size) override;
 
-    void set_retransmit_timeout(unsigned int milliseconds);
+    void set_retransmit_timeout(milliseconds ms);
     void set_max_retransmissions(size_t count);
     void set_fragment_size(size_t size);
-    void set_handshake_timeout(unsigned int milliseconds);
-    void set_early_data_age_tolerance(int64_t milliseconds);
-    void set_early_data_age_offset(int64_t milliseconds);
+    void set_handshake_timeout(milliseconds ms);
+    void set_early_data_age_tolerance(milliseconds ms);
+    void set_early_data_age_offset(milliseconds ms);
 
 private:
     struct flight_record {
@@ -77,13 +77,13 @@ private:
     void remember_ack(uint64_t epoch, uint64_t sequence);
     NEFORCE_NODISCARD bool send_alert(uint8_t level, uint8_t description);
     NEFORCE_NODISCARD bool send_datagram(const byte_vector& datagram, bool transient_ok = false);
-    NEFORCE_NODISCARD int wait_datagram(byte_vector& datagram, unsigned int timeout_ms);
+    NEFORCE_NODISCARD int wait_datagram(byte_vector& datagram, milliseconds timeout);
     NEFORCE_NODISCARD bool install_epoch(uint16_t epoch, const byte_vector& secret, dtls13_record_layer& layer);
     NEFORCE_NODISCARD bool apply_psk_binder(byte_vector& hello);
     NEFORCE_NODISCARD shared_ptr<tls_session> lookup_ticket(const_byte_view ticket);
     void store_ticket(const_byte_view ticket, const byte_vector& psk, uint32_t age_add, uint32_t lifetime);
     NEFORCE_NODISCARD bool send_new_session_ticket();
-    void collect_session_ticket(unsigned int timeout_ms);
+    void collect_session_ticket(milliseconds timeout);
     NEFORCE_NODISCARD bool parse_new_session_ticket(const_byte_view body);
     NEFORCE_NODISCARD bool process_post_handshake();
     NEFORCE_NODISCARD bool handle_key_update(const_byte_view body);
@@ -104,7 +104,7 @@ private:
     NEFORCE_NODISCARD byte_vector cookie_for(const_byte_view client_hello) const;
 
     shared_ptr<tls_context_config> config_;
-    int fd_{-1};
+    native_fd_type fd_{invalid_fd};
     bool is_server_{false};
     bool established_{false};
     bool peer_verified_{false};
@@ -142,15 +142,15 @@ private:
     bool early_keys_ready_{false};
     vector<byte_vector> pending_early_records_;
     bool early_candidate_{false};
-    uint32_t early_offer_age_{0};
+    milliseconds early_offer_age_{0};
     byte_vector early_offer_ticket_;
     shared_ptr<tls_session> early_ticket_session_;
     byte_vector client_hello_transcript_;
     byte_vector client_early_secret_;
     size_t early_bytes_{0};
     uint32_t early_data_limit_{4096};
-    int64_t early_data_age_tolerance_ms_{60000};
-    int64_t early_data_age_offset_ms_{0};
+    milliseconds early_data_age_tolerance_{60000};
+    milliseconds early_data_age_offset_{0};
     bool client_certificate_requested_{false};
     byte_vector client_certificate_context_;
     bool early_data_sent_{false};
@@ -164,13 +164,13 @@ private:
     bool flight_timed_{false};
     bool awaiting_response_{false};
     size_t retransmit_count_{0};
-    int64_t flight_deadline_ms_{0};
-    int64_t last_resend_ms_{0};
-    unsigned int retransmit_initial_ms_{1000};
-    unsigned int retransmit_max_ms_{8000};
+    milliseconds flight_deadline_{0};
+    milliseconds last_resend_{0};
+    milliseconds retransmit_initial_{1000};
+    milliseconds retransmit_max_{8000};
     size_t max_retransmissions_{6};
-    unsigned int handshake_timeout_ms_{60000};
-    unsigned int read_timeout_ms_{30000};
+    milliseconds handshake_timeout_{60000};
+    milliseconds read_timeout_{30000};
     size_t fragment_size_{1024};
     bool close_notify_received_{false};
     bool close_notify_sent_{false};

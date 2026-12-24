@@ -183,12 +183,12 @@ namespace {
             return true;
         }
 
-        void on_animation(const int64_t delta) override {
+        void on_animation(const milliseconds delta) override {
             if (cursor_visible_ == nullptr) {
                 return;
             }
             blink_accum_ += delta;
-            if (blink_accum_ >= 530) {
+            if (blink_accum_.count() >= 530) {
                 blink_accum_ = 0;
                 *cursor_visible_ = !cursor_visible_->value();
             }
@@ -200,7 +200,7 @@ namespace {
         text_input_option opt_;
         state<bool>* cursor_visible_ = nullptr;
         state<size_t>* cursor_pos_ = nullptr;
-        int64_t blink_accum_ = 0;
+        milliseconds blink_accum_{0};
     };
 } // namespace
 

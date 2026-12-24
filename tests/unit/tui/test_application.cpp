@@ -15,7 +15,7 @@ namespace {
         int setup_calls = 0;
         int animation_calls = 0;
         int child_animation_calls = 0;
-        int64_t last_delta = -1;
+        milliseconds last_delta{-1};
         int nested_run = -1;
         bool shortcuts_present = false;
         bool selection_has = true;
@@ -85,7 +85,7 @@ namespace {
 
         element render() override { return element::text("c"); }
 
-        void on_animation(int64_t) override { ++probe->child_animation_calls; }
+        void on_animation(milliseconds) override { ++probe->child_animation_calls; }
     };
 
     struct animation_root : component_base {
@@ -100,7 +100,7 @@ namespace {
 
         element render() override { return element::text("anim"); }
 
-        void on_animation(const int64_t delta) override {
+        void on_animation(const milliseconds delta) override {
             ++probe->animation_calls;
             probe->last_delta = delta;
             if (probe->handled_animation) {
@@ -292,7 +292,7 @@ TEST(TuiApplicationTest, FrameTickDrivesAnimationAndSuspendResume) {
     EXPECT_EQ(code, 9);
     EXPECT_GE(probe.animation_calls, 1);
     EXPECT_GE(probe.child_animation_calls, 1);
-    EXPECT_EQ(probe.last_delta, 1);
+    EXPECT_EQ(probe.last_delta, milliseconds{1});
     EXPECT_TRUE(probe.suspend_first);
     EXPECT_TRUE(probe.suspended_during);
     EXPECT_FALSE(probe.suspend_second);

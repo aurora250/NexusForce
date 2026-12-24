@@ -232,7 +232,7 @@ public:
      */
     bool copy_selected();
 
-    void on_animation(int64_t delta) override;
+    void on_animation(milliseconds delta) override;
 
     NEFORCE_NODISCARD bool focusable() const override { return true; }
 

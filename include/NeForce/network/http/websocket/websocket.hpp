@@ -292,7 +292,7 @@ private:
     atomic<bool> peer_close_received_{false}; ///< 已收到对端 Close
     atomic<bool> aborting_{false};            ///< 协议失败，忽略后续入站数据
     atomic<bool> close_when_drained_{false};  ///< 发送队列排空后立即关闭
-    atomic<int64_t> close_deadline_ms_{0};    ///< 关闭握手超时时间
+    atomic<milliseconds> close_deadline_{0};  ///< 关闭握手超时时间
 
     thread read_thread_;      ///< 读线程
     thread write_thread_;     ///< 写线程
@@ -326,11 +326,11 @@ private:
 
     unique_ptr<inner::message_assembler> assembler_; ///< 分片消息重组器
 
-    atomic<bool> ping_pending_{false}; ///< 是否有待响应的Ping
-    atomic<int64_t> last_pong_ms_{0};  ///< 最后收到Pong的时间
-    atomic<int64_t> ping_sent_ms_{0};  ///< 最近一次 Ping 发送时间
+    atomic<bool> ping_pending_{false};  ///< 是否有待响应的 Ping
+    atomic<milliseconds> last_pong_{0}; ///< 最后收到 Pong 的时间
+    atomic<milliseconds> ping_sent_{0}; ///< 最近一次 Ping 发送时间
 
-    websocket_deflate::config deflate_config_;           ///< 协商后的deflate配置
+    websocket_deflate::config deflate_config_;           ///< 协商后的 deflate 配置
     unique_ptr<websocket_deflate> deflate_compressor_;   ///< 发送方向压缩器
     unique_ptr<websocket_deflate> deflate_decompressor_; ///< 接收方向解压器
 

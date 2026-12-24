@@ -225,16 +225,16 @@ void application::schedule_resize_check() {
 }
 
 void application::schedule_frame_tick() {
-    const int interval_ms = max(1, 1000 / max(1, fps_));
-    ctx_.schedule_timer(interval_ms, [this, interval_ms] {
+    const int interval = max(1, 1000 / max(1, fps_));
+    ctx_.schedule_timer(interval, [this, interval] {
         if (!running_ || reconiler_ == nullptr) {
             return;
         }
 
-        frame_clock::instance().tick(interval_ms);
+        frame_clock::instance().tick(interval);
 
         if (root_ != nullptr) {
-            const auto delta = static_cast<int64_t>(interval_ms);
+            const milliseconds delta = interval;
             vector<component_base*> stack;
             stack.push_back(root_.get());
             while (!stack.empty()) {

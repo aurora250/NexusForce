@@ -30,7 +30,7 @@ namespace {
         EXPECT_EQ(to_hex(byte_vector(session.ticket().begin(), session.ticket().end())), item.raw("ticket"))
                 << item.name.data();
         EXPECT_EQ(session.extended_master_secret(), item.flag("ems")) << item.name.data();
-        EXPECT_EQ(static_cast<uint64_t>(session.age_add()), item.number("age_add")) << item.name.data();
+        EXPECT_EQ(session.age_add().count(), item.number("age_add")) << item.name.data();
         const const_byte_view fingerprint = session.client_certificate_fingerprint();
         EXPECT_EQ(to_hex(byte_vector(fingerprint.begin(), fingerprint.end())), item.raw("fingerprint"))
                 << item.name.data();
@@ -159,5 +159,5 @@ TEST(TlsSessionDifferentialTest, EmptyAndTruncatedInputIsRejected) {
     EXPECT_FALSE(empty.resumable());
     EXPECT_TRUE(empty.id().empty());
     EXPECT_TRUE(empty.secret().empty());
-    EXPECT_EQ(empty.age_add(), 0u);
+    EXPECT_EQ(empty.age_add().count(), 0u);
 }

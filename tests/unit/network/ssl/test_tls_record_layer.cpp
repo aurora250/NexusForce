@@ -103,8 +103,8 @@ TEST(TlsRecordLayerTest, TicketAgeValidationWrapsAroundModulus) {
     EXPECT_TRUE(tls_ticket_age_valid(5, 0, milliseconds(0xFFFFFFFFLL), milliseconds(20)));
     EXPECT_FALSE(tls_ticket_age_valid(0, 0, milliseconds(100), milliseconds(10)));
     EXPECT_TRUE(tls_ticket_age_valid(900, 850, milliseconds(50), milliseconds(5)));
-    EXPECT_EQ(tls_obfuscated_ticket_age(100, milliseconds(-50)), 100u);
-    EXPECT_EQ(tls_obfuscated_ticket_age(100, milliseconds(60)), 160u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(100, milliseconds(-50)).count(), 100u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(100, milliseconds(60)).count(), 160u);
 }
 
 TEST(TlsRecordLayerTest, SeedBoundsAndInvalidSuitesAreRejected) {

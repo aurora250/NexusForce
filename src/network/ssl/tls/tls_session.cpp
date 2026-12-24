@@ -36,7 +36,7 @@ struct tls_session::data {
     system_clock::time_point created;
     seconds lifetime;
     bool extended_master_secret{false};
-    uint32_t age_add{0};
+    milliseconds age_add{0};
     byte_vector client_certificate_fingerprint;
     vector<byte_vector> peer_certificates;
 };
@@ -50,7 +50,7 @@ optional<tls_session> tls_session::create(const tls_version version, const tls_c
                                           const const_byte_view id, const const_byte_view secret,
                                           const const_byte_view ticket, const system_clock::time_point created,
                                           const seconds lifetime, const bool extended_master_secret,
-                                          const uint32_t age_add,
+                                          const milliseconds age_add,
                                           const const_byte_view client_certificate_fingerprint) {
     if (!valid_version(version) || !valid_suite(suite) || cipher_traits(suite).version != version) {
         return none;
@@ -83,20 +83,29 @@ optional<tls_session> tls_session::create(const tls_version version, const tls_c
 }
 
 bool tls_session::is_valid() const noexcept { return data_ != nullptr; }
+
 bool tls_session::resumable() const noexcept { return data_ != nullptr && system_clock::now() < expires(); }
+
 tls_version tls_session::version() const { return data_ != nullptr ? data_->version : tls_version::tls_1_2; }
+
 tls_cipher_suite tls_session::cipher_suite() const {
     return data_ != nullptr ? data_->suite : tls_cipher_suite::tls_aes_128_gcm_sha256;
 }
+
 const_byte_view tls_session::id() const noexcept { return data_ != nullptr ? data_->id.view() : const_byte_view(); }
+
 const_byte_view tls_session::secret() const noexcept {
     return data_ != nullptr ? data_->secret.view() : const_byte_view();
 }
+
 const_byte_view tls_session::ticket() const noexcept {
     return data_ != nullptr ? data_->ticket.view() : const_byte_view();
 }
+
 bool tls_session::extended_master_secret() const noexcept { return data_ != nullptr && data_->extended_master_secret; }
-uint32_t tls_session::age_add() const noexcept { return data_ != nullptr ? data_->age_add : 0; }
+
+milliseconds tls_session::age_add() const noexcept { return data_ != nullptr ? data_->age_add : 0; }
+
 const_byte_view tls_session::client_certificate_fingerprint() const noexcept {
     return data_ != nullptr ? const_byte_view(data_->client_certificate_fingerprint.data(),
                                               data_->client_certificate_fingerprint.size())
@@ -159,7 +168,7 @@ byte_vector tls_session::serialize() const {
     writer.write_be16(static_cast<uint16_t>(data_->ticket.size()));
     writer.write_bytes(data_->ticket);
     writer.write_u8(data_->extended_master_secret ? 1 : 0);
-    writer.write_be32(data_->age_add);
+    writer.write_be32(data_->age_add.count());
     writer.write_u8(static_cast<uint8_t>(data_->client_certificate_fingerprint.size()));
     writer.write_bytes(data_->client_certificate_fingerprint.view());
     if (format >= 4) {

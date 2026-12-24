@@ -51,10 +51,10 @@ struct NEFORCE_API token_bucket {
      * @brief 尝试消耗一个令牌
      * @param now 当前时间
      * @param remaining 消耗后的剩余令牌数
-     * @param retry_after_ms 距离下一次可用令牌的毫秒数
+     * @param retry_after 距离下一次可用令牌的毫秒数
      * @return 消耗成功返回true
      */
-    bool try_consume(milliseconds now, double* remaining = nullptr, uint64_t* retry_after_ms = nullptr);
+    bool try_consume(milliseconds now, double* remaining = nullptr, milliseconds* retry_after = nullptr);
 
     /**
      * @brief 补充令牌
@@ -76,9 +76,9 @@ public:
      * @brief 单次限流检查结果
      */
     struct rate_limit_state {
-        double limit{0.};                ///< 桶容量
-        double remaining{0.};            ///< 当前剩余令牌数
-        uint64_t retry_after_seconds{0}; ///< 距离下一次可用令牌/桶重置的秒数
+        double limit{0.};       ///< 桶容量
+        double remaining{0.};   ///< 当前剩余令牌数
+        seconds retry_after{0}; ///< 距离下一次可用令牌/桶重置秒
     };
 
 private:
@@ -99,8 +99,8 @@ public:
     /**
      * @brief 检查并消耗令牌
      * @param key 客户端标识
-     * @param rate 每秒补充令牌数（<=0 使用默认）
-     * @param burst 桶容量（<=0 使用默认）
+     * @param rate 每秒补充令牌数，<=0 使用默认
+     * @param burst 桶容量，<=0 使用默认
      * @param state 本次检查的限流状态
      * @return 允许通过返回true，被限制返回false
      */

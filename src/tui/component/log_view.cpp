@@ -366,7 +366,7 @@ bool log_view::copy_message(const uint64_t id) {
 
 bool log_view::copy_selected() { return copy_message(selected_); }
 
-void log_view::on_animation(const int64_t delta) {
+void log_view::on_animation(const milliseconds delta) {
     ignore = delta;
     commit();
 }

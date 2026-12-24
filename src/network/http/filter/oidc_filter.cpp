@@ -481,11 +481,10 @@ bool oidc_filter::ensure_jwks_for(const string_view id_token) const {
         lock<mutex> lk(jwks_mutex_);
         const auto now = steady_clock::now_milliseconds();
         has_keys = !jwks_.keys.empty();
-        const seconds interval = config_.jwks_refresh_interval;
-        const milliseconds interval_ms = interval.count() > 0 ? time_cast<milliseconds>(interval) : 0U;
+        const milliseconds interval = max(time_cast<milliseconds>(config_.jwks_refresh_interval), milliseconds{0});
         if (!jwks_loaded_) {
             need_refresh = jwks_attempt_at_.count() == 0 || now.count() >= jwks_attempt_at_.count() + 1000U;
-        } else if (interval_ms.count() > 0 && now >= jwks_fetched_at_ + interval_ms) {
+        } else if (interval.count() > 0 && now >= jwks_fetched_at_ + interval) {
             need_refresh = true;
         } else if (!kid.empty() && jwks_.find(kid.view()) == nullptr) {
             // Key rotation: refresh on an unknown kid, throttled to avoid hammering the OP.

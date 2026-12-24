@@ -349,7 +349,7 @@ void pseudo_terminal::open(const console_size size) {
 #endif
 }
 
-void pseudo_terminal::start(const string& executable, const vector<string>& args, const string& work_dir,
+void pseudo_terminal::start(const string& executable, const vector<string>& args, const path& work_dir,
                             const vector<string>& env, const bool merged_stderr) {
     if (impl_->handle_ == invalid_handle) {
         NEFORCE_THROW_EXCEPTION(pseudo_terminal_exception("pseudo terminal is not open"));
@@ -723,14 +723,14 @@ void pseudo_terminal::terminate(const system_signal::signal signal) {
 
 void pseudo_terminal::kill() { terminate(system_signal::signal::kill); }
 
-void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
+void pseudo_terminal::reap(const bool blocking, const milliseconds timeout) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->process_handle_ == nullptr || impl_->finished_) {
         return;
     }
 
-    const ::DWORD wait_ms = blocking ? (timeout_ms < 0 ? INFINITE : static_cast<::DWORD>(timeout_ms)) : 0;
-    if (::WaitForSingleObject(impl_->process_handle_, wait_ms) != WAIT_OBJECT_0) {
+    const milliseconds wait = blocking ? (timeout.count() < 0 ? numeric_traits<::DWORD>::max() : timeout) : 0;
+    if (::WaitForSingleObject(impl_->process_handle_, static_cast<::DWORD>(wait.count())) != WAIT_OBJECT_0) {
         return;
     }
 
@@ -758,7 +758,7 @@ void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
         return;
     }
 
-    if (timeout_ms < 0) {
+    if (timeout.count() < 0) {
         int status = 0;
         const ::pid_t pid = ::waitpid(impl_->child_id_, &status, 0);
         if (pid == impl_->child_id_) {
@@ -770,9 +770,9 @@ void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
         return;
     }
 
-    constexpr int step_ms = 5;
-    int waited = 0;
-    while (waited <= timeout_ms) {
+    constexpr milliseconds step = 5;
+    milliseconds waited = 0;
+    while (waited <= timeout) {
         int status = 0;
         const ::pid_t pid = ::waitpid(impl_->child_id_, &status, WNOHANG);
         if (pid == impl_->child_id_) {
@@ -784,13 +784,13 @@ void pseudo_terminal::reap(const bool blocking, const int timeout_ms) {
             impl_->finished_ = true;
             return;
         }
-        waited += step_ms;
-        this_thread::sleep_for_ms(step_ms);
+        waited += step;
+        this_thread::sleep_for(step);
     }
 #endif
 }
 
-int pseudo_terminal::wait(const int timeout_ms) {
+int pseudo_terminal::wait(const milliseconds timeout) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     if (impl_->process_handle_ == nullptr) {
         return impl_->exit_code_;
@@ -801,7 +801,7 @@ int pseudo_terminal::wait(const int timeout_ms) {
     }
 #endif
     if (!impl_->finished_) {
-        reap(true, timeout_ms);
+        reap(true, timeout);
     }
     return impl_->finished_ ? impl_->exit_code_ : -1;
 }

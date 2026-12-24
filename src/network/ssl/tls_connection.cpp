@@ -71,7 +71,6 @@ namespace {
     using inner::max_handshake_buffer;
     using inner::max_record_size;
     using inner::max_ticket_lifetime;
-    using inner::now_seconds;
     using inner::padding_extension_is_valid;
     using inner::parse_alpn_selection;
     using inner::parse_certificate_status;
@@ -1215,7 +1214,7 @@ byte_vector ssl_context::tls_connection::seal_ticket(const byte_vector& psk, con
     byte_writer plain;
     plain.write_be16(static_cast<uint16_t>(version_));
     plain.write_be16(static_cast<uint16_t>(suite_));
-    plain.write_be64(static_cast<uint64_t>(now_seconds()));
+    plain.write_be64(system_clock::to_seconds(system_clock::now()).count());
     const int64_t configured = config_ ? config_->session_timeout : 300;
     const uint32_t lifetime = configured <= 0 ? 300U
                                               : (configured > static_cast<int64_t>(max_ticket_lifetime)
@@ -1303,7 +1302,7 @@ optional<tls_session> ssl_context::tls_connection::open_ticket(const const_byte_
         return none;
     }
     const auto created_seconds = static_cast<int64_t>(*created);
-    if (created_seconds + static_cast<int64_t>(*lifetime) <= now_seconds()) {
+    if (created_seconds + static_cast<int64_t>(*lifetime) <= system_clock::to_seconds(system_clock::now()).count()) {
         return none;
     }
     return tls_session::create(tls_version::tls_1_3, suite_value, const_byte_view(), *psk, const_byte_view(),
@@ -1659,7 +1658,7 @@ bool ssl_context::tls_connection::handshake13_client() {
         identities_writer.write_be16(static_cast<uint16_t>(psk_identity.size()));
         identities_writer.write_bytes(psk_identity);
         const auto elapsed = time_cast<milliseconds>(system_clock::now() - session_->created());
-        identities_writer.write_be32(tls_obfuscated_ticket_age(session_->age_add(), elapsed));
+        identities_writer.write_be32(tls_obfuscated_ticket_age(session_->age_add(), elapsed).count());
         byte_writer psk_prefix_writer(psk_prefix);
         psk_prefix_writer.write_be16(static_cast<uint16_t>(identities.size()));
         psk_prefix_writer.write_bytes(identities);

@@ -48,10 +48,6 @@ namespace {
         reactor_scope& operator=(const reactor_scope&) = delete;
     };
 
-    uint64_t now_ms() {
-        return static_cast<uint64_t>(time_cast<milliseconds>(steady_clock::now().since_epoch()).count());
-    }
-
 #ifdef NEFORCE_PLATFORM_WINDOWS
     long to_wsa_events(const epoll_event e) {
         long wsa = FD_CLOSE;
@@ -132,7 +128,7 @@ struct reactor::impl {
     uint64_t next_timer_deadline();
     bool fire_expired_timer();
     void process_timers(size_t max_count = numeric_traits<size_t>::max());
-    size_t schedule_timer(uint64_t delay_ms, function<void()> handler);
+    size_t schedule_timer(milliseconds delay, function<void()> handler);
     bool cancel_timer(size_t timer_id);
     size_t drain_handlers(size_t max_count = 256);
     bool running_in_this_thread() const noexcept;
@@ -161,7 +157,7 @@ struct reactor::impl {
     void remove_fd(native_socket_type fd);
     void wake() noexcept;
     size_t run();
-    size_t run_one(int timeout_ms);
+    size_t run_one(milliseconds timeout);
     size_t poll();
     size_t drain();
     void run_pool(size_t n);
@@ -363,8 +359,8 @@ void reactor::impl::process_timers(const size_t max_count) {
     }
 }
 
-size_t reactor::impl::schedule_timer(const uint64_t delay_ms, function<void()> handler) {
-    const auto deadline = steady_clock::now() + milliseconds(delay_ms);
+size_t reactor::impl::schedule_timer(const milliseconds delay, function<void()> handler) {
+    const auto deadline = steady_clock::now() + delay;
     size_t id = 0;
     {
         lock<mutex> lk(timer_mutex_);
@@ -922,13 +918,13 @@ size_t reactor::impl::run() {
     while (!stopped_.load(memory_order_acquire)) {
         const uint64_t deadline = next_timer_deadline();
 
-        constexpr int max_poll_ms = 200;
-        int timeout = max_poll_ms;
+        constexpr milliseconds max_poll = 200;
+        milliseconds timeout = max_poll;
         if (deadline != numeric_traits<uint64_t>::max()) {
-            const uint64_t n_ms = now_ms();
-            if (deadline > n_ms) {
-                const auto t = static_cast<int>(deadline - n_ms);
-                timeout = t < max_poll_ms ? t : max_poll_ms;
+            const milliseconds n = steady_clock::now_milliseconds();
+            if (deadline > n.count()) {
+                const milliseconds t = deadline - n.count();
+                timeout = t < max_poll ? t : max_poll;
             } else {
                 timeout = 0;
             }
@@ -946,13 +942,13 @@ size_t reactor::impl::run() {
 
     while (!stopped_.load(memory_order_acquire)) {
         const uint64_t deadline = next_timer_deadline();
-        constexpr ::DWORD max_poll_ms = 200;
-        ::DWORD timeout = max_poll_ms;
+        constexpr milliseconds max_poll = 200;
+        milliseconds timeout = max_poll;
         if (deadline != numeric_traits<uint64_t>::max()) {
-            const uint64_t n_ms = now_ms();
-            if (deadline > n_ms) {
-                const auto t = static_cast<::DWORD>(deadline - n_ms);
-                timeout = t < max_poll_ms ? t : max_poll_ms;
+            const milliseconds n = steady_clock::now_milliseconds();
+            if (deadline > n) {
+                const milliseconds t = deadline - n.count();
+                timeout = t < max_poll ? t : max_poll;
             } else {
                 timeout = 0;
             }
@@ -962,7 +958,7 @@ size_t reactor::impl::run() {
             break;
         }
 
-        total += run_one(static_cast<int>(timeout));
+        total += run_one(timeout);
     }
 
     monitor_->stop_running();
@@ -972,9 +968,9 @@ size_t reactor::impl::run() {
     return total;
 }
 
-size_t reactor::impl::run_one(int timeout_ms) {
+size_t reactor::impl::run_one(milliseconds timeout) {
     reactor_scope scope{owner_};
-    // wait up to timeout_ms for ONE ready handler.
+    // wait up to timeout for ONE ready handler.
 #ifdef NEFORCE_PLATFORM_WINDOWS
     // Ensure monitor thread is running to translate WSA events -> IOCP completions.
     // run() starts the monitor internally, but direct run_one() callers (e.g. dns_resolver)
@@ -982,7 +978,7 @@ size_t reactor::impl::run_one(int timeout_ms) {
     monitor_->ensure_running();
 #endif
 
-    const uint64_t begin_ms = now_ms();
+    const milliseconds begin = steady_clock::now_milliseconds();
 
 #ifdef NEFORCE_PLATFORM_LINUX
     if (kind_ == backend::completion && completion_queue_ != nullptr) {
@@ -1011,13 +1007,13 @@ size_t reactor::impl::run_one(int timeout_ms) {
         }
 
         // Remaining budget of this call (negative = wait forever).
-        int wait_ms = timeout_ms;
-        if (timeout_ms >= 0) {
-            const uint64_t elapsed_ms = now_ms() - begin_ms;
-            if (compare_greater_equal(elapsed_ms, timeout_ms)) {
+        milliseconds wait = timeout;
+        if (timeout.count() >= 0) {
+            const milliseconds elapsed = steady_clock::now_milliseconds() - begin;
+            if (elapsed >= timeout) {
                 return 0;
             }
-            wait_ms = static_cast<int>(static_cast<uint64_t>(timeout_ms) - elapsed_ms);
+            wait = timeout - elapsed;
         }
 
         size_t count = 0;
@@ -1026,7 +1022,7 @@ size_t reactor::impl::run_one(int timeout_ms) {
         constexpr int max_events = 128;
         ::epoll_event events[max_events];
 
-        const int n = ::epoll_wait(monitor_->epoll_fd_, events, max_events, wait_ms);
+        const int n = ::epoll_wait(monitor_->epoll_fd_, events, max_events, static_cast<int>(wait.count()));
         if (n < 0) {
             if (errno == EINTR) {
                 continue;
@@ -1078,7 +1074,7 @@ size_t reactor::impl::run_one(int timeout_ms) {
             }
         }
 
-        const int n = ::poll(pfds.data(), static_cast<::nfds_t>(pfds.size()), wait_ms);
+        const int n = ::poll(pfds.data(), static_cast<::nfds_t>(pfds.size()), static_cast<int>(wait.count()));
         if (n < 0) {
             if (errno == EINTR) {
                 continue;
@@ -1127,7 +1123,7 @@ size_t reactor::impl::run_one(int timeout_ms) {
         ::DWORD bytes = 0;
         ::ULONG_PTR key = 0;
         ::LPOVERLAPPED overlapped = nullptr;
-        const ::DWORD t = (wait_ms < 0) ? numeric_traits<::DWORD>::max() : static_cast<::DWORD>(wait_ms);
+        const auto t = (wait.count() < 0) ? numeric_traits<::DWORD>::max() : static_cast<::DWORD>(wait.count());
         const ::BOOL ok = ::GetQueuedCompletionStatus(monitor_->iocp_handle_, &bytes, &key, &overlapped, t);
 
         if (overlapped != nullptr) {
@@ -1506,16 +1502,18 @@ size_t reactor::run() { return impl_->run(); }
 
 void reactor::run_pool(const size_t n) { impl_->run_pool(n); }
 
-size_t reactor::run_one(const int timeout_ms) { return impl_->run_one(timeout_ms); }
+size_t reactor::run_one(const milliseconds timeout) { return impl_->run_one(timeout); }
 
 size_t reactor::poll() { return impl_->poll(); }
+
+size_t reactor::poll_one() { return run_one(0); }
 
 void reactor::stop() { impl_->stop(); }
 
 size_t reactor::drain() { return impl_->drain(); }
 
-size_t reactor::schedule_timer(const uint64_t delay_ms, function<void()> handler) {
-    return impl_->schedule_timer(delay_ms, move(handler));
+size_t reactor::schedule_timer(const milliseconds delay, function<void()> handler) {
+    return impl_->schedule_timer(delay, move(handler));
 }
 
 bool reactor::cancel_timer(const size_t timer_id) { return impl_->cancel_timer(timer_id); }

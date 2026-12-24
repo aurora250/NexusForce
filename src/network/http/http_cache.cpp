@@ -7,8 +7,6 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
-    uint64_t current_time_ms() { return static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
-
     string_view stored_header(const flat_unordered_map<string, string>& headers, const string& name) {
         for (const auto& entry: headers) {
             if (entry.first.compare_ignore_case(name.view()) == 0) {
@@ -303,7 +301,7 @@ optional<response_cache::cached_response> response_cache::get_locked(const strin
         return none;
     }
 
-    entry.last_access_ms = current_time_ms();
+    entry.last_access = steady_clock::now_milliseconds();
     ++hits_;
 
     return entry.response;
@@ -313,11 +311,11 @@ void response_cache::put_locked(const string& key, cached_response&& cached) {
     if (entries_.size() >= max_entries) {
         evict_lru();
     }
-    entries_[key] = {move(cached), current_time_ms()};
+    entries_[key] = {move(cached), steady_clock::now_milliseconds()};
 }
 
 optional<response_cache::cached_response> response_cache::get(const string& key) {
-    // Exclusive: get() updates last_access_ms (LRU bookkeeping),
+    // Exclusive: get() updates last_access (LRU bookkeeping),
     // so a shared lock here would be a data race with concurrent readers.
     lock<shared_mutex> lk(mutex_);
     return get_locked(key);
@@ -454,12 +452,12 @@ void response_cache::evict_lru() {
         return;
     }
 
-    uint64_t oldest_ms = numeric_traits<uint64_t>::max();
+    milliseconds oldest = numeric_traits<typename milliseconds::rep>::max();
     string oldest_key;
 
     for (const auto& kv: entries_) {
-        if (kv.second.last_access_ms < oldest_ms) {
-            oldest_ms = kv.second.last_access_ms;
+        if (kv.second.last_access < oldest) {
+            oldest = kv.second.last_access;
             oldest_key = kv.first;
         }
     }

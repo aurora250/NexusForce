@@ -385,7 +385,7 @@ public:
      * @brief 推进揭示进度动画
      * @param delta 距上一帧的毫秒数
      */
-    void on_animation(int64_t delta) override;
+    void on_animation(milliseconds delta) override;
 
     /**
      * @brief 图表可获取焦点
@@ -400,8 +400,8 @@ private:
     float progress_ = 1.0F;
     float animation_from_ = 0.0F;
     float animation_to_ = 1.0F;
-    int64_t animation_elapsed_ = 0;
-    int64_t animation_duration_ = 0;
+    milliseconds animation_elapsed_{0};
+    milliseconds animation_duration_{0};
     bool animating_ = false;
 
     void clamp_selection();

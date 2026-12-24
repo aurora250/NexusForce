@@ -436,7 +436,7 @@ TEST(LoadBalancerStandards, HealthCheckIntervalSkipsFreshBackend) {
     });
     lb.run_health_checks();
     EXPECT_EQ(probes.load(), 1);
-    EXPECT_GT(backend->last_health_check_ms.load(), 0u);
+    EXPECT_GT(backend->last_health_check.load().count(), 0u);
     EXPECT_FALSE(backend->healthy.load());
     EXPECT_EQ(backend->consecutive_failures.load(), 1u);
 

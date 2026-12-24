@@ -500,20 +500,20 @@ namespace {
         optional<milliseconds> saved_;
     };
 
-    bool wait_socket_readable(const socket_base& socket, const int timeout_ms) noexcept {
+    bool wait_socket_readable(const socket_base& socket, const milliseconds timeout) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ::fd_set read_set;
         FD_ZERO(&read_set);
         FD_SET(socket.native_handle(), &read_set);
         ::timeval wait_time{};
-        wait_time.tv_sec = timeout_ms / 1000;
-        wait_time.tv_usec = static_cast<long>((timeout_ms % 1000) * 1000);
+        wait_time.tv_sec = static_cast<int>(timeout.count()) / 1000;
+        wait_time.tv_usec = static_cast<long>((static_cast<int>(timeout.count()) % 1000) * 1000);
         return ::select(0, &read_set, nullptr, nullptr, &wait_time) > 0;
 #else
         ::pollfd descriptor{};
         descriptor.fd = socket.native_handle();
         descriptor.events = POLLIN;
-        return ::poll(&descriptor, 1, timeout_ms) > 0;
+        return ::poll(&descriptor, 1, static_cast<int>(timeout.count())) > 0;
 #endif
     }
 
@@ -1957,7 +1957,7 @@ http_client_response http_client::stream_once(const http_client_request& request
                 return -2;
             }
             try {
-                if (plain_transport && !wait_socket_readable(client_.socket(), 50)) {
+                if (plain_transport && !wait_socket_readable(client_.socket(), milliseconds{50})) {
                     continue;
                 }
                 if (secure != nullptr && idle_limit > milliseconds(0)) {

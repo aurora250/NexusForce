@@ -41,9 +41,9 @@ NEFORCE_NODISCARD optional<vector<tls_extension>> tls_parse_extensions(const_byt
 NEFORCE_NODISCARD bool tls_find_extension(const vector<tls_extension>& extensions, uint16_t type,
                                           const_byte_view& value) noexcept;
 
-NEFORCE_NODISCARD uint32_t tls_obfuscated_ticket_age(uint32_t age_add, milliseconds elapsed) noexcept;
+NEFORCE_NODISCARD milliseconds tls_obfuscated_ticket_age(milliseconds age_add, milliseconds elapsed) noexcept;
 
-NEFORCE_NODISCARD bool tls_ticket_age_valid(uint32_t obfuscated_age, uint32_t age_add, milliseconds expected,
+NEFORCE_NODISCARD bool tls_ticket_age_valid(milliseconds obfuscated_age, milliseconds age_add, milliseconds expected,
                                             milliseconds window) noexcept;
 
 class tls_record_layer {

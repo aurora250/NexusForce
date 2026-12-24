@@ -33,7 +33,7 @@ private:
     state<vector<task>>* tasks_ = nullptr;
     state<string>* input_ = nullptr;
     state<size_t>* selected_ = nullptr;
-    state<int>* btn_flash_ = nullptr;
+    state<milliseconds>* btn_flash_ = nullptr;
     state<int>* scroll_y_ = nullptr;
     component_base* input_comp_ = nullptr;
     component_base* sv_comp_ = nullptr;
@@ -44,7 +44,7 @@ public:
         tasks_ = &create_state<vector<task>>({});
         input_ = &create_state<string>("");
         selected_ = &create_state<size_t>(0);
-        btn_flash_ = &create_state<int>(0);
+        btn_flash_ = &create_state<milliseconds>(0);
         scroll_y_ = &create_state<int>(0);
 
         text_input_option input_opt;
@@ -137,9 +137,9 @@ public:
 
         element input_el = input_comp_->render();
 
-        const int flash = btn_flash_->value();
+        const milliseconds flash = btn_flash_->value();
         style add_btn_style{};
-        if (flash > 0) {
+        if (flash.count() > 0) {
             add_btn_style.bg = color::green();
             add_btn_style.fg = color::black();
             add_btn_style.bold = true;
@@ -170,11 +170,11 @@ public:
                 root_props);
     }
 
-    void on_animation(neforce::int64_t delta) override {
-        int flash = btn_flash_->value();
-        if (flash > 0) {
-            flash -= static_cast<int>(delta);
-            flash = max(flash, 0);
+    void on_animation(milliseconds delta) override {
+        milliseconds flash = btn_flash_->value();
+        if (flash.count() > 0) {
+            flash -= delta;
+            flash = max(flash, milliseconds{0});
             *btn_flash_ = flash;
         }
 

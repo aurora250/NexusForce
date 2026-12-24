@@ -271,11 +271,11 @@ public:
 
 public:
     /// 请求头重写回调
-    using header_rewrite_cb = function<void(flat_unordered_map<string, string>&)>;
+    using header_rewrite_callback = function<void(flat_unordered_map<string, string>&)>;
     /// 后端选择回调
-    using backend_selector_cb = function<proxy_backend(const http_request&)>;
+    using backend_selector_callback = function<proxy_backend(const http_request&)>;
     /// 同进程后端处理回调，返回前必须填充 response
-    using direct_backend_handler = function<void(http_request&, http_response&)>;
+    using direct_backend_callback = function<void(http_request&, http_response&)>;
     /// 取消检查回调，返回 true 表示当前请求应放弃
     using cancel_check = function<bool()>;
 
@@ -302,7 +302,7 @@ public:
     string via_pseudonym{"NexusForce"};       ///< Via 头中使用的 pseudonym
     bool enable_connect_tunnel{false};        ///< 是否允许 CONNECT 隧道
     vector<string> connect_targets;           ///< CONNECT 目标白名单
-    direct_backend_handler direct_backend;    ///< 同进程直接后端，为空时走远程代理
+    direct_backend_callback direct_backend;   ///< 同进程直接后端，为空时走远程代理
     byte_size async_max_response_size{64_MB}; ///< 异步后端响应最大字节数
 
     /**
@@ -338,12 +338,12 @@ public:
     /**
      * @brief 设置自定义后端选择器
      */
-    void set_backend_selector(backend_selector_cb selector);
+    void set_backend_selector(backend_selector_callback selector);
 
     /**
      * @brief 设置请求头重写回调
      */
-    void set_header_rewrite(header_rewrite_cb cb);
+    void set_header_rewrite(header_rewrite_callback rewriter);
 
     /**
      * @brief 添加不透传的响应头
@@ -439,8 +439,8 @@ private:
     reactor* ctx_{nullptr};
     vector<proxy_backend> backends_;
     string path_prefix_;
-    backend_selector_cb selector_;
-    header_rewrite_cb header_rewrite_;
+    backend_selector_callback selector_;
+    header_rewrite_callback header_rewriter_;
     vector<string> skip_resp_headers_;
     mutable mutex mutex_;
     size_t rr_counter_{0}; ///< 轮询计数器

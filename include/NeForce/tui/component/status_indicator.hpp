@@ -28,14 +28,14 @@ NEFORCE_BEGIN_COMPONENTS__
  * @brief 状态指示配置
  */
 struct status_indicator_option {
-    string label;               ///< 文案
-    int charset = 3;            ///< 旋转字符集
-    int frame_interval_ms = 90; ///< 每帧间隔
-    bool show_elapsed = true;   ///< 是否显示已耗时
-    bool active = true;         ///< 是否处于运行状态
-    tui::style spinner_style;   ///< 旋转符样式
-    tui::style label_style;     ///< 文案样式
-    tui::style elapsed_style;   ///< 计时样式
+    string label;                    ///< 文案
+    int charset = 3;                 ///< 旋转字符集
+    milliseconds frame_interval{90}; ///< 每帧间隔
+    bool show_elapsed = true;        ///< 是否显示已耗时
+    bool active = true;              ///< 是否处于运行状态
+    tui::style spinner_style;        ///< 旋转符样式
+    tui::style label_style;          ///< 文案样式
+    tui::style elapsed_style;        ///< 计时样式
 };
 
 /**
@@ -89,7 +89,7 @@ public:
      * @brief 获取已耗时毫秒
      * @return 毫秒
      */
-    NEFORCE_NODISCARD int64_t elapsed_ms() const noexcept { return elapsed_ms_; }
+    NEFORCE_NODISCARD milliseconds elapsed() const noexcept { return elapsed_; }
 
     /**
      * @brief 重置计时与帧
@@ -98,13 +98,13 @@ public:
 
     element render() override;
 
-    void on_animation(int64_t delta) override;
+    void on_animation(milliseconds delta) override;
 
 private:
     status_indicator_option opt_;
     size_t frame_ = 0;
-    int64_t frame_accum_ = 0;
-    int64_t elapsed_ms_ = 0;
+    milliseconds frame_accum_{0};
+    milliseconds elapsed_{0};
     bool keep_visible_ = false;
 };
 

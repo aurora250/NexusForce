@@ -254,7 +254,7 @@ private:
 
     void process_notification(const notification& value, void* context);
     void trigger_force_exit();
-    notification_result wait_for_notification_internal(int timeout_ms = -1);
+    notification_result wait_for_notification_internal(milliseconds timeout = milliseconds{-1});
     void enqueue_notification_nolock(const notification& value, void* context);
 
 public:
@@ -326,7 +326,7 @@ public:
      * @param native_signal 原生信号编号
      * @return 发送成功返回 true
      */
-    static bool send_native(int process_id, int native_signal) noexcept;
+    static bool send_native(native_id_type process_id, int native_signal) noexcept;
 
     /**
      * @brief 订阅系统信号
@@ -372,15 +372,15 @@ public:
 
     /**
      * @brief 等待接收侧通知
-     * @param timeout_ms 超时时间（毫秒），-1 表示无限等待
+     * @param timeout 超时时间，-1 表示无限等待
      * @return 收到的通知；超时返回空
      */
-    NEFORCE_NODISCARD optional<notification> wait_for_notification(int timeout_ms = -1);
+    NEFORCE_NODISCARD optional<notification> wait_for_notification(milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 将系统信号通知投递到当前进程队列
      * @param sig 系统信号
-     * @param context 上下文数据（可选）
+     * @param context 上下文数据
      * @note 不向操作系统发送真实信号
      */
     void enqueue_signal(signal sig, void* context = nullptr);
@@ -388,15 +388,15 @@ public:
     /**
      * @brief 将本地事件投递到当前进程队列
      * @param event 本地事件
-     * @param context 上下文数据（可选）
+     * @param context 上下文数据
      */
     void enqueue_event(event event, void* context = nullptr);
 
     /**
      * @brief 设置强制退出超时时间
-     * @param timeout_ms 超时时间（毫秒）
+     * @param timeout 超时时间
      */
-    void set_force_exit_timeout(int timeout_ms);
+    void set_force_exit_timeout(milliseconds timeout);
 
     /**
      * @brief 启动信号监控

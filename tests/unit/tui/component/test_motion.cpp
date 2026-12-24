@@ -7,10 +7,10 @@ TEST(TuiFrameClockTest, TickAdvancesTimeAndFrame) {
     auto& clock = frame_clock::instance();
     clock.reset();
     clock.set_paused(false);
-    EXPECT_EQ(clock.now_ms(), 0);
+    EXPECT_EQ(clock.now().count(), 0);
     clock.tick(16);
     clock.tick(16);
-    EXPECT_EQ(clock.now_ms(), 32);
+    EXPECT_EQ(clock.now().count(), 32);
     EXPECT_EQ(clock.frame_index(), 2);
     clock.reset();
 }
@@ -20,11 +20,11 @@ TEST(TuiFrameClockTest, PausedClockFreezes) {
     clock.reset();
     clock.set_paused(true);
     clock.tick(16);
-    EXPECT_EQ(clock.now_ms(), 0);
+    EXPECT_EQ(clock.now().count(), 0);
     EXPECT_EQ(clock.frame_index(), 0);
     clock.set_paused(false);
     clock.tick(16);
-    EXPECT_EQ(clock.now_ms(), 16);
+    EXPECT_EQ(clock.now().count(), 16);
     clock.reset();
 }
 
@@ -113,7 +113,7 @@ TEST(TuiSpinnerTest, FindsKnownSets) {
     EXPECT_NE(find_spinner(string_view{"dots"}), nullptr);
     EXPECT_EQ(find_spinner(string_view{"nope"}), nullptr);
     EXPECT_EQ(find_spinner(string_view{"braille"})->count, 10u);
-    EXPECT_EQ(find_spinner(string_view{"braille"})->interval_ms, 80);
+    EXPECT_EQ(find_spinner(string_view{"braille"})->interval, milliseconds{80});
 }
 
 TEST(TuiSpinnerTest, FrameAdvancesWithTime) {

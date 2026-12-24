@@ -563,11 +563,11 @@ private:
     size_t liveness_completed_{0};       ///< 上一次存活巡检观察到的完成计数
     atomic<bool> liveness_armed_{false}; ///< 存活巡检是否已布防
 
-    int64_t warmup_window_us_{200};       ///< 定时任务预热窗口
-    atomic<int64_t> warm_deadline_ns_{0}; ///< 定时任务预热截止时刻
+    microseconds warmup_window_{200};      ///< 定时任务预热窗口
+    atomic<nanoseconds> warm_deadline_{0}; ///< 定时任务预热截止时刻
 
     atomic<size_t> total_submitted_tasks_{0}; ///< 总提交任务计数
-    atomic<int64_t> last_wake_ns_{0};         ///< 上一次唤醒停驻线程的时刻
+    atomic<nanoseconds> last_wake_{0};        ///< 上一次唤醒停驻线程的时刻
     atomic<uint64_t> next_task_id_{0};        ///< 下一个任务ID
     uint64_t allowed_cpus_{0};                ///< 进程允许的 CPU 掩码
 
@@ -630,7 +630,7 @@ private:
     void publish_local_size(worker_context& ctx);
     void wake_workers(uint32_t backlog) noexcept;
     NEFORCE_NODISCARD shared_ptr<task_info> make_task_info(priority_type priority);
-    void prewarm_dispatch(int64_t deadline_ns);
+    void prewarm_dispatch(nanoseconds deadline);
     void liveness_tick();
     void arm_liveness_tick();
     bool dispatch_task(task_type&& job, priority_type priority, const shared_ptr<task_info>& info);
@@ -677,16 +677,16 @@ public:
 
     /**
      * @brief 设置定时任务预热窗口
-     * @param window_us 预热窗口，0 表示关闭
+     * @param window 预热窗口，0 表示关闭
      * @return 设置成功返回true（线程池未运行时）
      */
-    bool set_warmup_window(int64_t window_us) noexcept;
+    bool set_warmup_window(microseconds window) noexcept;
 
     /**
      * @brief 查询定时任务预热窗口
-     * @return 预热窗口（微秒）
+     * @return 预热窗口
      */
-    NEFORCE_NODISCARD int64_t warmup_window() const noexcept { return warmup_window_us_; }
+    NEFORCE_NODISCARD microseconds warmup_window() const noexcept { return warmup_window_; }
 
     /**
      * @brief 设置任务信息跟踪开关
@@ -822,28 +822,28 @@ public:
      * @brief 提交延迟任务
      * @tparam Func 可调用对象类型
      * @tparam Args 参数类型
-     * @param delay_ms 延迟时间（毫秒）
+     * @param delay 延迟时间
      * @param priority 任务优先级
      * @param func 可调用对象
      * @param args 参数
      * @return 包含future和任务信息的结果
      */
     template <typename Func, typename... Args>
-    submit_result<invoke_result_t<Func, Args...>> submit_after(int64_t delay_ms, priority_type priority, Func&& func,
+    submit_result<invoke_result_t<Func, Args...>> submit_after(milliseconds delay, priority_type priority, Func&& func,
                                                                Args&&... args);
 
     /**
      * @brief 提交延迟任务（使用默认优先级0）
      * @tparam Func 可调用对象类型
      * @tparam Args 参数类型
-     * @param delay_ms 延迟时间（毫秒）
+     * @param delay 延迟时间
      * @param func 可调用对象
      * @param args 参数
      * @return 包含future和任务信息的结果
      */
     template <typename Func, typename... Args>
-    submit_result<invoke_result_t<Func, Args...>> submit_after(int64_t delay_ms, Func&& func, Args&&... args) {
-        return this->submit_after(delay_ms, static_cast<priority_type>(0), _NEFORCE forward<Func>(func),
+    submit_result<invoke_result_t<Func, Args...>> submit_after(int64_t delay, Func&& func, Args&&... args) {
+        return this->submit_after(delay, static_cast<priority_type>(0), _NEFORCE forward<Func>(func),
                                   _NEFORCE forward<Args>(args)...);
     }
 
@@ -851,27 +851,27 @@ public:
      * @brief 提交周期性任务
      * @tparam Func 可调用对象类型
      * @tparam Args 参数类型
-     * @param interval_ms 执行间隔（毫秒）
+     * @param interval 执行间隔
      * @param priority 任务优先级
      * @param func 可调用对象
      * @param args 参数
      * @return 周期性任务信号，emit() 即取消任务
      */
     template <typename Func, typename... Args>
-    periodic_token submit_every(int64_t interval_ms, priority_type priority, Func&& func, Args&&... args);
+    periodic_token submit_every(milliseconds interval, priority_type priority, Func&& func, Args&&... args);
 
     /**
      * @brief 提交周期性任务（使用默认优先级0）
      * @tparam Func 可调用对象类型
      * @tparam Args 参数类型
-     * @param interval_ms 执行间隔（毫秒）
+     * @param interval 执行间隔
      * @param func 可调用对象
      * @param args 参数
      * @return 周期性任务信号，emit() 即取消任务
      */
     template <typename Func, typename... Args>
-    periodic_token submit_every(int64_t interval_ms, Func&& func, Args&&... args) {
-        return this->submit_every(interval_ms, static_cast<priority_type>(0), _NEFORCE forward<Func>(func),
+    periodic_token submit_every(milliseconds interval, Func&& func, Args&&... args) {
+        return this->submit_every(interval, static_cast<priority_type>(0), _NEFORCE forward<Func>(func),
                                   _NEFORCE forward<Args>(args)...);
     }
 
@@ -1060,7 +1060,7 @@ void thread_pool::post_task(priority_type priority, Func&& func, Args&&... args)
 
 template <typename Func, typename... Args>
 submit_result<invoke_result_t<Func, Args...>>
-thread_pool::submit_after(const int64_t delay_ms, const priority_type priority, Func&& func, Args&&... args) {
+thread_pool::submit_after(const milliseconds delay, const priority_type priority, Func&& func, Args&&... args) {
     static_assert(is_invocable_v<Func, Args...>, "Func must be invocable with Args");
 
     using Result = invoke_result_t<Func, Args...>;
@@ -1110,11 +1110,11 @@ thread_pool::submit_after(const int64_t delay_ms, const priority_type priority, 
 
     auto res = task->get_future();
 
-    const auto expire_time = steady_clock::now() + milliseconds(delay_ms);
-    const auto window_us = warmup_window_us_;
-    if (window_us > 0 && timer_) {
-        const auto deadline_ns = time_cast<nanoseconds>(expire_time - steady_clock::time_point{}).count();
-        const auto prewarm_time = expire_time - microseconds(window_us);
+    const auto expire_time = steady_clock::now() + delay;
+    const auto window_us = warmup_window_;
+    if (window_us.count() > 0 && timer_) {
+        const auto deadline_ns = time_cast<nanoseconds>(expire_time - steady_clock::time_point{});
+        const auto prewarm_time = expire_time - window_us;
         if (prewarm_time > steady_clock::now()) {
             timer_->add_task(prewarm_time, [this, deadline_ns] { prewarm_dispatch(deadline_ns); });
         }
@@ -1127,7 +1127,7 @@ thread_pool::submit_after(const int64_t delay_ms, const priority_type priority, 
 }
 
 template <typename Func, typename... Args>
-thread_pool::periodic_token thread_pool::submit_every(int64_t interval_ms, const priority_type priority, Func&& func,
+thread_pool::periodic_token thread_pool::submit_every(milliseconds interval, const priority_type priority, Func&& func,
                                                       Args&&... args) {
     auto state = make_shared<periodic_task_state>();
     cancellation_source source;
@@ -1138,7 +1138,7 @@ thread_pool::periodic_token thread_pool::submit_every(int64_t interval_ms, const
              tup = _NEFORCE make_tuple(_NEFORCE forward<Args>(args)...)]() mutable { _NEFORCE apply(func, tup); });
     auto handler_ptr = _NEFORCE make_shared<task_type>();
     weak_ptr<task_type> weak_handler(handler_ptr);
-    *handler_ptr = [this, state, task, interval_ms, priority, weak_handler]() {
+    *handler_ptr = [this, state, task, interval, priority, weak_handler]() {
         if (state->cancelled.load()) {
             return;
         }
@@ -1149,12 +1149,12 @@ thread_pool::periodic_token thread_pool::submit_every(int64_t interval_ms, const
             return;
         }
         if (auto locked = weak_handler.lock()) {
-            auto next_time = steady_clock::now() + milliseconds(interval_ms);
+            auto next_time = steady_clock::now() + interval;
             timer_->add_task(next_time, [locked]() { (*locked)(); });
         }
     };
 
-    auto first_time = steady_clock::now() + milliseconds(interval_ms);
+    auto first_time = steady_clock::now() + interval;
     timer_->add_task(first_time, [handler_ptr]() { (*handler_ptr)(); });
     return source.signal();
 }
