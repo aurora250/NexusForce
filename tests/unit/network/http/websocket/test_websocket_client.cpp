@@ -1,5 +1,6 @@
 #include "../../../../../src/network/http/websocket/websocket_internal.hpp"
 #include <NeForce/core/encoding/base64.hpp>
+#include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/network/http/websocket/websocket_client.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <helper/http_helpers.hpp>
@@ -59,24 +60,6 @@ namespace {
     private:
         tcp_acceptor acceptor_;
         ports port_{0u};
-    };
-
-    class thread_joiner {
-    public:
-        explicit thread_joiner(thread& target) :
-        target_(target) {}
-
-        ~thread_joiner() {
-            if (target_.joinable()) {
-                target_.join();
-            }
-        }
-
-        thread_joiner(const thread_joiner&) = delete;
-        thread_joiner& operator=(const thread_joiner&) = delete;
-
-    private:
-        thread& target_;
     };
 
     void raw_send(tcp_socket& sock, const string_view data) {
@@ -281,7 +264,7 @@ TEST_F(WebsocketClientIoTest, HandshakeCarriesRequiredHeadersPathAndSubprotocols
     string request_line;
     flat_unordered_map<string, string> captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             captured = accept_handshake(sock, "chat", {}, &request_line);
@@ -289,7 +272,6 @@ TEST_F(WebsocketClientIoTest, HandshakeCarriesRequiredHeadersPathAndSubprotocols
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -321,7 +303,7 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsInvalidAccept) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(read_request_head(sock));
@@ -331,7 +313,6 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsInvalidAccept) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     EXPECT_THROW(client.connect(server.url("/")), websocket_exception);
@@ -345,7 +326,7 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsNon101Status) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(read_request_head(sock));
@@ -354,7 +335,6 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsNon101Status) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     EXPECT_THROW(client.connect(server.url("/")), websocket_exception);
@@ -367,7 +347,7 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsUnrequestedSubprotocol) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, "other"));
@@ -375,7 +355,6 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsUnrequestedSubprotocol) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -391,7 +370,7 @@ TEST_F(WebsocketClientIoTest, SendsMaskedTextFrame) {
 
     wire_frame captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -400,7 +379,6 @@ TEST_F(WebsocketClientIoTest, SendsMaskedTextFrame) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     const auto opts = fast_options();
@@ -423,7 +401,7 @@ TEST_F(WebsocketClientIoTest, SendsFragmentedBinaryMessageWithMask) {
     wire_frame first;
     wire_frame second;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -434,7 +412,6 @@ TEST_F(WebsocketClientIoTest, SendsFragmentedBinaryMessageWithMask) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -457,7 +434,7 @@ TEST_F(WebsocketClientIoTest, ReceivesTextAndBinaryMessages) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -467,7 +444,6 @@ TEST_F(WebsocketClientIoTest, ReceivesTextAndBinaryMessages) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -493,7 +469,7 @@ TEST_F(WebsocketClientIoTest, ReceivesFragmentedTextMessage) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -504,7 +480,6 @@ TEST_F(WebsocketClientIoTest, ReceivesFragmentedTextMessage) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -523,7 +498,7 @@ TEST_F(WebsocketClientIoTest, RejectsMaskedServerFrame) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -534,7 +509,6 @@ TEST_F(WebsocketClientIoTest, RejectsMaskedServerFrame) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -554,7 +528,7 @@ TEST_F(WebsocketClientIoTest, PingsAreAnsweredAutomatically) {
 
     wire_frame pong;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -565,7 +539,6 @@ TEST_F(WebsocketClientIoTest, PingsAreAnsweredAutomatically) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -586,7 +559,7 @@ TEST_F(WebsocketClientIoTest, ReceivesCloseFrameAndEchoesStatus) {
 
     wire_frame echo;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -597,7 +570,6 @@ TEST_F(WebsocketClientIoTest, ReceivesCloseFrameAndEchoesStatus) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -621,7 +593,7 @@ TEST_F(WebsocketClientIoTest, ClientClosePerformsClosingHandshake) {
 
     wire_frame request;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -632,7 +604,6 @@ TEST_F(WebsocketClientIoTest, ClientClosePerformsClosingHandshake) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -652,7 +623,7 @@ TEST_F(WebsocketClientIoTest, ReceiveTimeoutKeepsConnectionUsable) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -663,7 +634,6 @@ TEST_F(WebsocketClientIoTest, ReceiveTimeoutKeepsConnectionUsable) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -685,7 +655,7 @@ TEST_F(WebsocketClientIoTest, ReceiveReturnsClosedWhenPeerDropsConnection) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -693,7 +663,6 @@ TEST_F(WebsocketClientIoTest, ReceiveReturnsClosedWhenPeerDropsConnection) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -712,7 +681,7 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidUtf8TextMessage) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -721,7 +690,6 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidUtf8TextMessage) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -740,7 +708,7 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidCloseCode) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -750,7 +718,6 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidCloseCode) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -769,7 +736,7 @@ TEST_F(WebsocketClientIoTest, SendTextRejectsInvalidUtf8) {
 
     wire_frame captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -782,7 +749,6 @@ TEST_F(WebsocketClientIoTest, SendTextRejectsInvalidUtf8) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -804,7 +770,7 @@ TEST_F(WebsocketClientIoTest, DeflateIsNotOfferedWithoutZlibSupport) {
 
     flat_unordered_map<string, string> captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             captured = accept_handshake(sock);
@@ -812,7 +778,6 @@ TEST_F(WebsocketClientIoTest, DeflateIsNotOfferedWithoutZlibSupport) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -833,7 +798,7 @@ TEST_F(WebsocketClientIoTest, NegotiatesPerMessageDeflateAndRoundTrips) {
     wire_frame client_frame;
     string decoded_client_text;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate; client_max_window_bits=15"));
@@ -847,7 +812,6 @@ TEST_F(WebsocketClientIoTest, NegotiatesPerMessageDeflateAndRoundTrips) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -876,7 +840,7 @@ TEST_F(WebsocketClientIoTest, DeflateNotOfferedWhenDisabled) {
 
     flat_unordered_map<string, string> captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             captured = accept_handshake(sock);
@@ -884,7 +848,6 @@ TEST_F(WebsocketClientIoTest, DeflateNotOfferedWhenDisabled) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -903,7 +866,7 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsUnrequestedExtension) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate"));
@@ -911,7 +874,6 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsUnrequestedExtension) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -939,7 +901,7 @@ TEST_F(WebsocketClientIoTest, ConnectsOverTlsAndExchangesMessages) {
     ASSERT_NE(0u, server.port().value());
 
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket tcp = server.accept();
             ssl_socket secured(move(tcp));
@@ -955,7 +917,6 @@ TEST_F(WebsocketClientIoTest, ConnectsOverTlsAndExchangesMessages) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -1088,7 +1049,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMalformedHandshakeResponses) {
         loopback_ws_server server;
         ASSERT_NE(0u, server.port().value());
         string server_error;
-        thread server_thread([&] {
+        scope_thread server_thread([&] {
             try {
                 tcp_socket sock = server.accept();
                 static_cast<void>(read_request_head(sock));
@@ -1097,7 +1058,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMalformedHandshakeResponses) {
                 server_error = e.what();
             }
         });
-        thread_joiner joiner(server_thread);
         websocket_client client(ctx_);
         EXPECT_THROW(client.connect(server.url("/")), websocket_exception) << response.data();
         EXPECT_FALSE(client.is_open());
@@ -1111,7 +1071,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
         loopback_ws_server server;
         ASSERT_NE(0u, server.port().value());
         string server_error;
-        thread server_thread([&] {
+        scope_thread server_thread([&] {
             try {
                 tcp_socket sock = server.accept();
                 const string request = read_request_head(sock);
@@ -1125,7 +1085,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
                 server_error = e.what();
             }
         });
-        thread_joiner joiner(server_thread);
         websocket_client client(ctx_);
         auto opts = fast_options();
         opts.subprotocols.push_back("chat");
@@ -1138,7 +1097,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
         loopback_ws_server server;
         ASSERT_NE(0u, server.port().value());
         string server_error;
-        thread server_thread([&] {
+        scope_thread server_thread([&] {
             try {
                 tcp_socket sock = server.accept();
                 const string request = read_request_head(sock);
@@ -1152,7 +1111,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
                 server_error = e.what();
             }
         });
-        thread_joiner joiner(server_thread);
         websocket_client client(ctx_);
         EXPECT_THROW(client.connect(server.url("/"), fast_options()), websocket_exception);
         server_thread.join();
@@ -1162,7 +1120,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
         loopback_ws_server server;
         ASSERT_NE(0u, server.port().value());
         string server_error;
-        thread server_thread([&] {
+        scope_thread server_thread([&] {
             try {
                 tcp_socket sock = server.accept();
                 const string request = read_request_head(sock);
@@ -1176,7 +1134,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsMultipleSubprotocolsAndExtensions) {
                 server_error = e.what();
             }
         });
-        thread_joiner joiner(server_thread);
         websocket_client client(ctx_);
         EXPECT_THROW(client.connect(server.url("/"), fast_options()), websocket_exception);
         server_thread.join();
@@ -1188,7 +1145,7 @@ TEST_F(WebsocketClientIoTest, ConnectAcceptsCaseInsensitiveAndDuplicateHeaders) 
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             const string request = read_request_head(sock);
@@ -1203,7 +1160,6 @@ TEST_F(WebsocketClientIoTest, ConnectAcceptsCaseInsensitiveAndDuplicateHeaders) 
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
     websocket_client client(ctx_);
     string error;
     ASSERT_TRUE(connect_ok(client, server.url("/"), fast_options(), error)) << error.data();
@@ -1217,7 +1173,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsSecondConnectWhileOpen) {
     ASSERT_NE(0u, server.port().value());
     atomic<bool> release{false};
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1228,7 +1184,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsSecondConnectWhileOpen) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
     websocket_client client(ctx_);
     string error;
     ASSERT_TRUE(connect_ok(client, server.url("/"), fast_options(), error)) << error.data();
@@ -1243,7 +1198,7 @@ TEST_F(WebsocketClientIoTest, HandshakeCarriesOriginUserAgentAndCustomHeaders) {
     ASSERT_NE(0u, server.port().value());
     flat_unordered_map<string, string> captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             captured = accept_handshake(sock);
@@ -1251,7 +1206,6 @@ TEST_F(WebsocketClientIoTest, HandshakeCarriesOriginUserAgentAndCustomHeaders) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -1284,7 +1238,7 @@ TEST_F(WebsocketClientIoTest, HandshakeAcceptsWhitespaceAndIgnoresMalformedHeade
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             const string request = read_request_head(sock);
@@ -1302,7 +1256,6 @@ TEST_F(WebsocketClientIoTest, HandshakeAcceptsWhitespaceAndIgnoresMalformedHeade
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1321,7 +1274,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsResponsesWithoutStatusCodeOrSpace) {
         loopback_ws_server server;
         ASSERT_NE(0u, server.port().value());
         string server_error;
-        thread server_thread([&] {
+        scope_thread server_thread([&] {
             try {
                 tcp_socket sock = server.accept();
                 static_cast<void>(read_request_head(sock));
@@ -1330,7 +1283,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsResponsesWithoutStatusCodeOrSpace) {
                 server_error = e.what();
             }
         });
-        thread_joiner joiner(server_thread);
         websocket_client client(ctx_);
         EXPECT_THROW(client.connect(server.url("/")), websocket_exception) << response.data();
         server_thread.join();
@@ -1343,7 +1295,7 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsUnsupportedExtensionResponse) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate; bogus=1"));
@@ -1351,7 +1303,6 @@ TEST_F(WebsocketClientIoTest, HandshakeRejectsUnsupportedExtensionResponse) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     EXPECT_THROW(client.connect(server.url("/"), fast_options()), websocket_exception);
@@ -1364,7 +1315,7 @@ TEST_F(WebsocketClientIoTest, KeepsPipelinedFrameAfterHandshake) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             const string request = read_request_head(sock);
@@ -1377,7 +1328,6 @@ TEST_F(WebsocketClientIoTest, KeepsPipelinedFrameAfterHandshake) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1396,7 +1346,7 @@ TEST_F(WebsocketClientIoTest, SendsPingAndPongAndValidatesPayloadLimit) {
     wire_frame first;
     wire_frame second;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(sock.set_receive_timeout(milliseconds(2000)));
@@ -1408,7 +1358,6 @@ TEST_F(WebsocketClientIoTest, SendsPingAndPongAndValidatesPayloadLimit) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1442,7 +1391,7 @@ TEST_F(WebsocketClientIoTest, FragmentationRejectsInvalidTransitions) {
     wire_frame first;
     wire_frame second;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1453,7 +1402,6 @@ TEST_F(WebsocketClientIoTest, FragmentationRejectsInvalidTransitions) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1479,7 +1427,7 @@ TEST_F(WebsocketClientIoTest, CloseDrainsIncomingMessagesBeforePeerClose) {
     ASSERT_NE(0u, server.port().value());
     wire_frame request;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1491,7 +1439,6 @@ TEST_F(WebsocketClientIoTest, CloseDrainsIncomingMessagesBeforePeerClose) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1509,7 +1456,7 @@ TEST_F(WebsocketClientIoTest, CloseDeadlineStopsDrainingIncomingMessages) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1526,7 +1473,6 @@ TEST_F(WebsocketClientIoTest, CloseDeadlineStopsDrainingIncomingMessages) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -1550,7 +1496,7 @@ TEST_F(WebsocketClientIoTest, ReceiveRejectsNonPositiveTimeoutAndUsesDefaultTime
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1559,7 +1505,6 @@ TEST_F(WebsocketClientIoTest, ReceiveRejectsNonPositiveTimeoutAndUsesDefaultTime
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1579,7 +1524,7 @@ TEST_F(WebsocketClientIoTest, RejectsOversizedServerMessage) {
     ASSERT_NE(0u, server.port().value());
     wire_frame echo;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1589,7 +1534,6 @@ TEST_F(WebsocketClientIoTest, RejectsOversizedServerMessage) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -1612,7 +1556,7 @@ TEST_F(WebsocketClientIoTest, EmptyCloseFrameIsEchoedWithoutStatus) {
     ASSERT_NE(0u, server.port().value());
     wire_frame echo;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1622,7 +1566,6 @@ TEST_F(WebsocketClientIoTest, EmptyCloseFrameIsEchoedWithoutStatus) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1644,7 +1587,7 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidCloseReasonUtf8) {
     ASSERT_NE(0u, server.port().value());
     wire_frame echo;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1655,7 +1598,6 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidCloseReasonUtf8) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1677,7 +1619,7 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidCompressedPayload) {
     ASSERT_NE(0u, server.port().value());
     wire_frame echo;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate; client_max_window_bits=15"));
@@ -1688,7 +1630,6 @@ TEST_F(WebsocketClientIoTest, RejectsInvalidCompressedPayload) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1709,7 +1650,7 @@ TEST_F(WebsocketClientIoTest, ReportsNegotiatedDeflateConfiguration) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(
@@ -1721,7 +1662,6 @@ TEST_F(WebsocketClientIoTest, ReportsNegotiatedDeflateConfiguration) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1743,7 +1683,7 @@ TEST_F(WebsocketClientIoTest, CompressesFragmentedBinaryMessage) {
     wire_frame second;
     string decoded;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate; client_max_window_bits=15"));
@@ -1758,7 +1698,6 @@ TEST_F(WebsocketClientIoTest, CompressesFragmentedBinaryMessage) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1781,7 +1720,7 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenCompressorCannotInitialize) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate; client_max_window_bits=8"));
@@ -1790,7 +1729,6 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenCompressorCannotInitialize) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1806,7 +1744,7 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenCompressorCannotInitialize) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock, {}, "permessage-deflate; client_max_window_bits=8"));
@@ -1815,7 +1753,6 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenCompressorCannotInitialize) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1832,7 +1769,7 @@ TEST_F(WebsocketClientIoTest, SetSslContextIsRejectedWhileConnectedAndClearedFor
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1841,7 +1778,6 @@ TEST_F(WebsocketClientIoTest, SetSslContextIsRejectedWhileConnectedAndClearedFor
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     ssl_context context(ssl_method::tls_client);
@@ -1867,7 +1803,7 @@ TEST_F(WebsocketClientIoTest, ConnectsOverTlsWithPreconfiguredContext) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket tcp = server.accept();
             ssl_socket secured(move(tcp));
@@ -1883,7 +1819,6 @@ TEST_F(WebsocketClientIoTest, ConnectsOverTlsWithPreconfiguredContext) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     ssl_context client_context(ssl_method::tls_client);
@@ -1905,7 +1840,7 @@ TEST_F(WebsocketClientIoTest, ConnectsOverTlsWithPreconfiguredContext) {
 TEST_F(WebsocketClientIoTest, ConnectRejectsOversizedHandshakeHeaders) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(read_request_head(sock));
@@ -1914,7 +1849,6 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsOversizedHandshakeHeaders) {
         } catch (const exception&) {
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     EXPECT_THROW(client.connect(server.url("/"), fast_options()), websocket_exception);
@@ -1925,7 +1859,7 @@ TEST_F(WebsocketClientIoTest, ConnectRejectsOversizedHandshakeHeaders) {
 TEST_F(WebsocketClientIoTest, ConnectTimesOutOnSlowPartialHeaders) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(read_request_head(sock));
@@ -1937,7 +1871,6 @@ TEST_F(WebsocketClientIoTest, ConnectTimesOutOnSlowPartialHeaders) {
         } catch (const exception&) {
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -1963,7 +1896,7 @@ TEST_F(WebsocketClientIoTest, ReceiveHandlesPartialFrameThenCompletes) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -1976,7 +1909,6 @@ TEST_F(WebsocketClientIoTest, ReceiveHandlesPartialFrameThenCompletes) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -1993,7 +1925,7 @@ TEST_F(WebsocketClientIoTest, IgnoresPongAndReceivesEmptyTextMessage) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -2003,7 +1935,6 @@ TEST_F(WebsocketClientIoTest, IgnoresPongAndReceivesEmptyTextMessage) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -2025,7 +1956,7 @@ TEST_F(WebsocketClientIoTest, ConnectOverIpv6UsesBracketedHostHeader) {
 
     flat_unordered_map<string, string> captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             captured = accept_handshake(sock);
@@ -2035,7 +1966,6 @@ TEST_F(WebsocketClientIoTest, ConnectOverIpv6UsesBracketedHostHeader) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -2055,7 +1985,7 @@ TEST_F(WebsocketClientIoTest, ConnectWithoutOptionsUsesDefaults) {
     ASSERT_NE(0u, server.port().value());
     wire_frame captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -2065,7 +1995,6 @@ TEST_F(WebsocketClientIoTest, ConnectWithoutOptionsUsesDefaults) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     EXPECT_NO_THROW(client.connect(server.url("/default")));
@@ -2082,7 +2011,7 @@ TEST_F(WebsocketClientIoTest, ConnectFailsWhenHandshakeSendTimesOut) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             this_thread::sleep_for_ms(200);
@@ -2090,7 +2019,6 @@ TEST_F(WebsocketClientIoTest, ConnectFailsWhenHandshakeSendTimesOut) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2106,7 +2034,7 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenPeerStopsReading) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -2116,7 +2044,6 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenPeerStopsReading) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2135,7 +2062,7 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenPeerStopsReading) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -2145,7 +2072,6 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenPeerStopsReading) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2164,7 +2090,7 @@ TEST_F(WebsocketClientIoTest, SendContinuationFailsWhenPeerStopsReading) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -2174,7 +2100,6 @@ TEST_F(WebsocketClientIoTest, SendContinuationFailsWhenPeerStopsReading) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2211,7 +2136,7 @@ TEST_F(WebsocketClientIoTest, TlsReceiveReturnsClosedWhenPeerEndsStream) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket tcp = server.accept();
             ssl_socket secured(move(tcp));
@@ -2221,7 +2146,6 @@ TEST_F(WebsocketClientIoTest, TlsReceiveReturnsClosedWhenPeerEndsStream) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2241,7 +2165,7 @@ TEST_F(WebsocketClientIoTest, HandshakeAcceptsTabDelimitedTokenHeaders) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             const string request = read_request_head(sock);
@@ -2257,7 +2181,6 @@ TEST_F(WebsocketClientIoTest, HandshakeAcceptsTabDelimitedTokenHeaders) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -2272,7 +2195,7 @@ TEST_F(WebsocketClientIoTest, HandshakeOmitsEmptyUserAgent) {
     ASSERT_NE(0u, server.port().value());
     flat_unordered_map<string, string> captured;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             captured = accept_handshake(sock);
@@ -2280,7 +2203,6 @@ TEST_F(WebsocketClientIoTest, HandshakeOmitsEmptyUserAgent) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2297,7 +2219,7 @@ TEST_F(WebsocketClientIoTest, ConnectTimesOutWhenHandshakeSendExceedsDeadline) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(read_request_head(sock));
@@ -2305,7 +2227,6 @@ TEST_F(WebsocketClientIoTest, ConnectTimesOutWhenHandshakeSendExceedsDeadline) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2335,7 +2256,7 @@ TEST_F(WebsocketClientIoTest, HandshakeReportsClosedConnection) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(read_request_head(sock));
@@ -2343,7 +2264,6 @@ TEST_F(WebsocketClientIoTest, HandshakeReportsClosedConnection) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     auto opts = fast_options();
@@ -2364,7 +2284,7 @@ TEST_F(WebsocketClientIoTest, HandshakeAcceptsHeadAtExactSizeLimit) {
     loopback_ws_server server;
     ASSERT_NE(0u, server.port().value());
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             const string request = read_request_head(sock);
@@ -2385,7 +2305,6 @@ TEST_F(WebsocketClientIoTest, HandshakeAcceptsHeadAtExactSizeLimit) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;
@@ -2400,7 +2319,7 @@ TEST_F(WebsocketClientIoTest, EmptyPingFrameAtMinimumFrameSizeIsAnswered) {
     ASSERT_NE(0u, server.port().value());
     wire_frame pong;
     string server_error;
-    thread server_thread([&] {
+    scope_thread server_thread([&] {
         try {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
@@ -2412,7 +2331,6 @@ TEST_F(WebsocketClientIoTest, EmptyPingFrameAtMinimumFrameSizeIsAnswered) {
             server_error = e.what();
         }
     });
-    thread_joiner joiner(server_thread);
 
     websocket_client client(ctx_);
     string error;

@@ -3146,7 +3146,7 @@ TEST(Tls13ServerRawClientHelloTest, CompletesHandshakeWithConfiguredSuiteAndExpo
     client_context.set_verify_mode(ssl_verify::none);
     {
         ssl_stream stream(client_context);
-        EXPECT_THROW(stream.export_keying_material("label", const_byte_view(), 16), ssl_exception);
+        EXPECT_THROW(static_cast<void>(stream.export_keying_material("label", const_byte_view(), 16)), ssl_exception);
     }
     const bool established = drive_tls13_post_handshake(
             client_context, cert, key, [](tcp_socket&, tls13_test_state&) {},

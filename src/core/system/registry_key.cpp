@@ -338,7 +338,7 @@ void registry_key::open(const ::HKEY root, const wstring& path, const wow64_view
     open(root, path, sam_desired | static_cast<::REGSAM>(view));
 }
 
-bool registry_key::notify_change(const bool watch_subtree, const int timeout_ms) {
+bool registry_key::notify_change(const bool watch_subtree, const milliseconds timeout) {
     throw_if_invalid();
 
     constexpr ::DWORD filter = REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_CHANGE_ATTRIBUTES | REG_NOTIFY_CHANGE_LAST_SET |
@@ -356,8 +356,8 @@ bool registry_key::notify_change(const bool watch_subtree, const int timeout_ms)
         NEFORCE_THROW_EXCEPTION(registry_key_exception("RegNotifyChangeKeyValue failed"));
     }
 
-    const ::DWORD wait_ms = (timeout_ms < 0) ? INFINITE : static_cast<::DWORD>(timeout_ms);
-    const ::DWORD wait_ret = ::WaitForSingleObject(event, wait_ms);
+    const milliseconds wait = (timeout.count() < 0) ? numeric_traits<::DWORD>::max() : timeout;
+    const ::DWORD wait_ret = ::WaitForSingleObject(event, static_cast<::DWORD>(wait.count()));
     ::CloseHandle(event);
 
     return wait_ret == WAIT_OBJECT_0;

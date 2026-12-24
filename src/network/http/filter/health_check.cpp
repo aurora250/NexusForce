@@ -37,6 +37,7 @@ bool health_check_filter::run_check(const check_callback& check, const milliseco
     auto promise_ptr = make_shared<promise<bool>>();
     auto future_result = promise_ptr->get_future();
     const check_callback& callback = check;
+    const auto started = steady_clock::now();
     try {
         thread([promise_ptr, callback]() {
             try {
@@ -59,7 +60,16 @@ bool health_check_filter::run_check(const check_callback& check, const milliseco
         }
     }
 
-    if (future_result.wait_for(milliseconds(timeout.count())) != future_status::ready) {
+    const auto elapsed_before_wait = time_cast<milliseconds>(steady_clock::now() - started);
+    if (elapsed_before_wait >= timeout) {
+        return false;
+    }
+    const milliseconds remaining{timeout.count() - elapsed_before_wait.count()};
+    if (future_result.wait_for(remaining) != future_status::ready) {
+        return false;
+    }
+    if (time_cast<milliseconds>(steady_clock::now() - started) > timeout) {
+        // The worker finished, but only after the deadline: fail closed.
         return false;
     }
     try {

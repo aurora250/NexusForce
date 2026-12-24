@@ -5,7 +5,9 @@ NEFORCE_BEGIN_INNER__
 
 namespace {
     struct float_big_uint {
-        static constexpr size_t limb_count = 64;
+        enum : size_t {
+            limb_count = 64
+        };
 
         uint32_t limbs[limb_count];
         size_t used;
@@ -64,7 +66,7 @@ namespace {
             const uint32_t bit_shift = count % 32;
             if (word_shift != 0) {
                 size_t target = used + word_shift;
-                target = min(target, limb_count);
+                target = min(target, static_cast<size_t>(limb_count));
                 for (size_t i = target; i-- > word_shift;) {
                     limbs[i] = limbs[i - word_shift];
                 }

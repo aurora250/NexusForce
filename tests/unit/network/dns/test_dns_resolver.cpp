@@ -2867,3 +2867,90 @@ TEST(DnsDotResolver, VerifyFailureIsReportedAsNetworkError) {
     resolver.set_max_udp_retries(0);
     EXPECT_THROW(static_cast<void>(resolver.query("dotverify.example", dns_record::A)), dns_exception);
 }
+
+TEST(DnsResponseFuzz, TruncationAndMutationNeverCrash) {
+    byte_vector response;
+    const auto header = make_header(0x4242, 0x8180, 1, 1, 0, 0);
+    response.insert(response.end(), header.begin(), header.end());
+    append_question(response, "fuzz.example", 1);
+    append_a_record(response, "fuzz.example", 60, "203.0.113.99");
+
+    for (size_t cut = 0; cut <= response.size(); ++cut) {
+        try {
+            static_cast<void>(
+                    dns_resolver::parse_response(byte_vector(response.begin(), response.begin() + cut), 0x4242));
+        } catch (...) {
+        }
+    }
+    for (size_t index = 0; index < response.size(); ++index) {
+        byte_vector mutated = response;
+        mutated[index] ^= 0xFF;
+        try {
+            static_cast<void>(dns_resolver::parse_response(mutated, 0x4242));
+        } catch (...) {
+        }
+    }
+
+    uint32_t state = 0xD15E4u;
+    for (size_t iteration = 0; iteration < 2000; ++iteration) {
+        state = state * 1664525u + 1013904223u;
+        const size_t size = static_cast<size_t>(state % 512u);
+        byte_vector wire(size);
+        for (auto& byte: wire) {
+            state = state * 1664525u + 1013904223u;
+            byte = static_cast<byte_t>(state >> 24);
+        }
+        try {
+            static_cast<void>(dns_resolver::parse_response(wire, 0));
+        } catch (...) {
+        }
+    }
+}
+
+TEST(DnsStubResolver, StressManySequentialUdpQueries) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.30", 0);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(500));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    for (int i = 0; i < 200; ++i) {
+        const string name = "stress" + to_string(i) + ".example";
+        const auto result = resolver.query(name.view(), dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        ASSERT_EQ(result.answers.size(), 1U);
+        EXPECT_EQ(result.answers[0].data, "192.0.2.30");
+    }
+    EXPECT_EQ(server.udp_requests.load(), 200);
+}
+
+TEST(DnsStubResolver, StressTcpPoolReusesOneConnection) {
+    resolver_stub_server server;
+    server.on_tcp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.31", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(500));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx, true);
+    for (int i = 0; i < 100; ++i) {
+        const string name = "tcpstress" + to_string(i) + ".example";
+        const auto result = resolver.query(name.view(), dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        ASSERT_EQ(result.answers.size(), 1U);
+        EXPECT_EQ(result.answers[0].data, "192.0.2.31");
+    }
+    EXPECT_EQ(server.tcp_requests.load(), 100);
+    EXPECT_EQ(server.tcp_accepts.load(), 1);
+}

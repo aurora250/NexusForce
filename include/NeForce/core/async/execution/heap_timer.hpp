@@ -48,6 +48,7 @@ public:
         uintptr_t payload; ///< 插入时携带的不透明载荷
     };
 
+public:
     heap_timer() = default;
     ~heap_timer() = default;
 
@@ -63,24 +64,24 @@ public:
     token insert(const steady_clock::time_point& deadline, uintptr_t payload = 0);
 
     /**
-     * @brief 取消定时项（惰性删除）
+     * @brief 取消定时项
      * @param id 定时项标识符
-     * @return 定时项仍在等待中并成功标记取消返回 true；已触发或已取消返回 false
+     * @return 定时项仍在等待中并成功标记取消返回 true，已触发或已取消返回 false
      */
     bool cancel(token id);
 
     /**
-     * @brief 获取最早到期时间（精确值）
+     * @brief 获取最早到期时间
      * @param out 输出最早到期时间
      * @return 存在待触发的定时项返回 true
      */
     NEFORCE_NODISCARD bool next_deadline(steady_clock::time_point& out) const;
 
     /**
-     * @brief 获取最早到期时间（无锁提示值）
+     * @brief 获取最早到期时间
      * @return 最早到期时间距 steady_clock 纪元的纳秒数，0 表示当前没有待触发项
      */
-    NEFORCE_NODISCARD int64_t next_deadline_ns() const noexcept;
+    NEFORCE_NODISCARD nanoseconds next_deadline() const noexcept;
 
     /**
      * @brief 取出已到期的定时项
@@ -132,7 +133,7 @@ private:
     mutable mutex mutex_;                       ///< 保护堆与状态表
     vector<entry> heap_;                        ///< 最小堆
     flat_unordered_map<token, uint8_t> states_; ///< 标识符到标记映射，0 待触发 / 1 已取消
-    atomic<int64_t> next_deadline_ns_{0};       ///< 最早到期时间提示
+    atomic<nanoseconds> next_deadline_{0};      ///< 最早到期时间提示
     token next_id_{1};                          ///< 标识符计数器
     size_t live_{0};                            ///< 未取消且未触发的条目数
 };

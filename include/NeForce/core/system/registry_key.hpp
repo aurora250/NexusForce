@@ -12,6 +12,7 @@
 #include "NeForce/core/config/windef.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include "NeForce/core/exception/system_exception.hpp"
+#    include "NeForce/core/time/duration.hpp"
 #    include <windef.h>
 #    include <apisetcconv.h>
 #    include <minwinbase.h>
@@ -394,13 +395,13 @@ public:
     void open(::HKEY root, const wstring& path, wow64_view view, ::REGSAM sam_desired = KEY_READ | KEY_WRITE);
 
     /**
-     * @brief 监听注册表项变更（阻塞直到变更或超时）
+     * @brief 监听注册表项变更
      * @param watch_subtree 是否同时监听子项
-     * @param timeout_ms 超时毫秒，-1 无限等待
+     * @param timeout 超时时间，-1 无限等待
      * @return 是否发生了变更
      * @throws registry_key_exception 监听失败时抛出
      */
-    bool notify_change(bool watch_subtree = true, int timeout_ms = -1);
+    bool notify_change(bool watch_subtree = true, milliseconds timeout = milliseconds{-1});
 };
 
 /** @} */ // Registry

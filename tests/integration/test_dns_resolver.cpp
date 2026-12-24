@@ -2048,7 +2048,7 @@ TEST(DnsResolverIntegration, AsyncDohHttp2ReusesConnection) {
                 return;
             }
             http::hpack_encoder encoder;
-            for (int request_index = 0; request_index < 2; ++request_index) {
+            for (int request_index = 0; request_index < 20; ++request_index) {
                 uint32_t stream_id = 0;
                 byte_vector query;
                 bool got_request = false;
@@ -2118,12 +2118,13 @@ TEST(DnsResolverIntegration, AsyncDohHttp2ReusesConnection) {
     cfg.use_hosts = false;
     dns_resolver client(cfg, ioc);
 
-    const auto first = test::run(ioc, client.async_query("reuse1.example", dns_record::A), seconds(5));
-    ASSERT_TRUE(first) << "error=" << first.error().value() << " " << first.error().message().data();
-    const auto second = test::run(ioc, client.async_query("reuse2.example", dns_record::A), seconds(5));
-    ASSERT_TRUE(second) << "error=" << second.error().value() << " " << second.error().message().data();
-    EXPECT_EQ(first->answers[0].data, "9.9.9.8");
-    EXPECT_EQ(second->answers[0].data, "9.9.9.8");
+    for (int i = 0; i < 20; ++i) {
+        const string name = "reuse" + to_string(i) + ".example";
+        const auto outcome = test::run(ioc, client.async_query(name.view(), dns_record::A), seconds(5));
+        ASSERT_TRUE(outcome) << "query failed at index " << i;
+        ASSERT_FALSE(outcome->answers.empty());
+        EXPECT_EQ(outcome->answers[0].data, "9.9.9.8");
+    }
     EXPECT_EQ(connections.load(), 1);
     server.stop();
 }

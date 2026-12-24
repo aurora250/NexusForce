@@ -390,7 +390,11 @@ TEST_F(HttpProcessInteropTest, CurlHttp2TlsClientAgainstNeForceServer) {
     const string url = "https://127.0.0.1:" + to_string(server.port().value()) + "/curl-h2";
     const auto result = run_capture("curl", {"-sS", "--http2", "-k", "-D", "-", "-o", "-", url}, 30000);
     server.stop();
-    ASSERT_EQ(result.exit_code, 0) << result.error.data();
+    if (result.output.contains("does not support") || result.error.contains("does not support") ||
+        result.output.contains("unrecognized option") || result.error.contains("unrecognized option")) {
+        GTEST_SKIP() << "Installed curl lacks HTTP/2 support: " << result.error.data() << result.output.data();
+    }
+    ASSERT_EQ(result.exit_code, 0) << result.error.data() << result.output.data();
     EXPECT_TRUE(result.output.contains("HTTP/2 200"));
     EXPECT_TRUE(result.output.contains("curl-h2-ok"));
 }
@@ -1196,7 +1200,17 @@ async def one(index):
         echoed = await ws.recv()
         await ws.send([b"frag", b"ment"])
         binary = await ws.recv()
-        extensions = [getattr(extension, "name", "") for extension in ws.protocol.extensions]
+        extensions = []
+        protocol = getattr(ws, "protocol", None)
+        if protocol is not None:
+            extensions = [getattr(extension, "name", str(extension)) for extension in getattr(protocol, "extensions", [])]
+        if not extensions:
+            headers = getattr(ws, "response_headers", None)
+            if headers is None:
+                response = getattr(ws, "response", None)
+                headers = getattr(response, "headers", None)
+            if headers is not None:
+                extensions = [headers.get("Sec-WebSocket-Extensions", "")]
         return echoed == ("echo:" + payload) and binary == b"echo:fragment" and any(
             "permessage-deflate" in name for name in extensions)
 

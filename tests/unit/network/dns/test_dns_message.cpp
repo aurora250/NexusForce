@@ -1963,6 +1963,63 @@ TEST(DnsMessageWire, MaxLengthNameRoundTripsWithoutTruncation) {
     EXPECT_EQ(parsed.questions[0].name, name);
 }
 
+TEST(DnsMessageFuzz, TruncationAndByteMutationNeverCrash) {
+    dns_message seed_message;
+    seed_message.id = 0x5A5A;
+    seed_message.add_question("fuzz.example", dns_record::A);
+    seed_message.add_record(dns_section::answer,
+                            dns_record("fuzz.example", dns_record::CNAME, dns_class::internet, 60, "target.example"));
+    seed_message.add_record(dns_section::additional,
+                            dns_record("target.example", dns_record::A, dns_class::internet, 60, "192.0.2.10"));
+    seed_message.set_edns(1232, 0, true, {edns::make_padding(8)});
+    const byte_vector seed = seed_message.serialize();
+
+    for (size_t cut = 0; cut <= seed.size(); ++cut) {
+        try {
+            const auto parsed = dns_message::parse(string_view(reinterpret_cast<const char*>(seed.data()), cut));
+            const auto wire = parsed.serialize();
+            static_cast<void>(dns_message::parse(wire));
+        } catch (...) {
+        }
+    }
+
+    for (size_t index = 0; index < seed.size(); ++index) {
+        for (const byte_t mask: {static_cast<byte_t>(0x01), static_cast<byte_t>(0x80), static_cast<byte_t>(0xFF)}) {
+            byte_vector mutated = seed;
+            mutated[index] ^= mask;
+            try {
+                const auto parsed =
+                        dns_message::parse(string_view(reinterpret_cast<const char*>(mutated.data()), mutated.size()));
+                const auto wire = parsed.serialize();
+                static_cast<void>(dns_message::parse(wire));
+            } catch (...) {
+            }
+        }
+    }
+}
+
+TEST(DnsMessageFuzz, DeterministicRandomWireNeverCrashes) {
+    uint32_t state = 0xC0A5E5u;
+    const auto next = [&state]() {
+        state = state * 1664525u + 1013904223u;
+        return state;
+    };
+    for (size_t iteration = 0; iteration < 3000; ++iteration) {
+        const size_t size = static_cast<size_t>(next() % 768u);
+        byte_vector wire(size);
+        for (auto& byte: wire) {
+            byte = static_cast<byte_t>(next() >> 24);
+        }
+        try {
+            const auto parsed =
+                    dns_message::parse(string_view(reinterpret_cast<const char*>(wire.data()), wire.size()));
+            const auto serialized = parsed.serialize();
+            static_cast<void>(dns_message::parse(serialized));
+        } catch (...) {
+        }
+    }
+}
+
 TEST(DnsMessageWire, SerializeRecordFromTextCoversAllTypedRecords) {
     struct case_info {
         dns_record::raw type;

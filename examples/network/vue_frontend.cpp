@@ -184,7 +184,7 @@ static string user_to_json(const User& user) {
 
 // ---- API 路由注册 ----
 
-static void register_api_routes(http_router& router, MockDatabase& db) {
+static void register_api_routes(http_router& router, MockDatabase& db, http_server& server) {
     // ===== 健康检查 =====
     router.get("/api/health", [](http_request& req, http_response& res) {
         json_builder jb;
@@ -198,8 +198,9 @@ static void register_api_routes(http_router& router, MockDatabase& db) {
     });
 
     // ===== 登录 =====
-    router.post("/api/login", [](http_request& req, http_response& res) {
-        if (!req.has_session()) {
+    router.post("/api/login", [&server](http_request& req, http_response& res) {
+        http_session* sess = server.get_session(req, true);
+        if (sess == nullptr) {
             res.status = http_status::internal_server_error;
             res.body = R"({"error":"Session support required"})";
             res.set_content_type(http_content::JSON_APP());
@@ -210,7 +211,6 @@ static void register_api_routes(http_router& router, MockDatabase& db) {
         auto it = req.form_data.find("username");
         const string username = (it != req.form_data.end()) ? it->second : "demo";
 
-        http_session* sess = req.session;
         sess->set("user", username);
         sess->set("role", "admin");
         sess->set("login_time", datetime::now().to_string());
@@ -513,7 +513,7 @@ int main(int argc, char* argv[]) {
     // =========================================================================
 
     MockDatabase db;
-    register_api_routes(router, db);
+    register_api_routes(router, db, server);
 
     // =========================================================================
     // 404 处理器 — 返回 JSON（仅当 API 路径未匹配时触发）

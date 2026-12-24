@@ -1,4 +1,5 @@
 #include "../../../../../src/network/http/websocket/websocket_internal.hpp"
+#include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/http/websocket/websocket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
@@ -272,7 +273,7 @@ namespace {
     }
 
     void stop_active_server(websocket_server& server, tcp_socket& client) {
-        thread stopper([&server] { server.stop(); });
+        scope_thread stopper([&server] { server.stop(); });
         const auto close = read_frame(client);
         EXPECT_TRUE(close.ok);
         EXPECT_EQ(close.opcode, websocket_opcode::close);
@@ -1203,7 +1204,7 @@ TEST(WebsocketSessionIoTest, ServerBroadcastAndUnregisteredRouteHandling) {
         EXPECT_EQ(first.opcode, websocket_opcode::binary);
         EXPECT_EQ(first.payload, binary);
         EXPECT_EQ(second.payload, binary);
-        thread stopper([&server] { server.stop(); });
+        scope_thread stopper([&server] { server.stop(); });
         const auto close1 = read_frame(client1);
         EXPECT_TRUE(close1.ok);
         EXPECT_EQ(close1.opcode, websocket_opcode::close);
@@ -1254,7 +1255,7 @@ TEST(WebsocketSessionIoTest, ServerBroadcastAndUnregisteredRouteHandling) {
         request.version = "HTTP/1.1";
         ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
         EXPECT_EQ(server.session_count(), 1u);
-        thread stopper([&server] { server.stop(); });
+        scope_thread stopper([&server] { server.stop(); });
         const auto close = read_frame(client);
         EXPECT_TRUE(close.ok);
         EXPECT_EQ(close.opcode, websocket_opcode::close);
@@ -1344,7 +1345,7 @@ TEST(WebsocketSessionIoTest, LifecycleAndSendQueueLimits) {
         EXPECT_EQ(frame.opcode, websocket_opcode::text);
         EXPECT_EQ(frame.payload, "hi");
         EXPECT_FALSE(session->send("hi", websocket_opcode::ping));
-        thread stopper([session] { session->stop(); });
+        scope_thread stopper([session] { session->stop(); });
         const auto close = read_frame(client);
         EXPECT_TRUE(close.ok);
         EXPECT_EQ(close.opcode, websocket_opcode::close);
@@ -1378,7 +1379,7 @@ TEST(WebsocketSessionIoTest, LifecycleAndSendQueueLimits) {
         });
         session->start();
         bool send_result = true;
-        thread sender([&] { send_result = session->send("123456789"); });
+        scope_thread sender([&] { send_result = session->send("123456789"); });
         const auto close = read_frame(client);
         EXPECT_TRUE(close.ok);
         EXPECT_EQ(close.opcode, websocket_opcode::close);
@@ -1414,7 +1415,7 @@ TEST(WebsocketSessionIoTest, SanitisesRequestedCloseStatusAndReason) {
         atomic<bool> closed{false};
         session->set_close_handler([&](const websocket_status, const string&) { closed.store(true); });
         session->start();
-        thread closer([session, requested, reason] { session->close(requested, reason); });
+        scope_thread closer([session, requested, reason] { session->close(requested, reason); });
         const auto frame = read_frame(client);
         bool valid = frame.ok && frame.opcode == websocket_opcode::close;
         if (valid) {
@@ -2164,7 +2165,7 @@ TEST(WebsocketSessionIoTest, CompressedSendQueueLimitReportsClose) {
     });
     session->start();
     bool send_result = true;
-    thread sender([&] { send_result = session->send("payload payload payload"); });
+    scope_thread sender([&] { send_result = session->send("payload payload payload"); });
     const auto close = read_frame(client);
     ASSERT_TRUE(close.ok);
     EXPECT_EQ(close.opcode, websocket_opcode::close);
@@ -2327,7 +2328,7 @@ TEST(WebsocketSessionIoTest, StackSessionRunsThreadsWithoutSharedOwner) {
         ASSERT_TRUE(message.ok);
         EXPECT_EQ(message.opcode, websocket_opcode::text);
         EXPECT_EQ(message.payload, "stack");
-        thread stopper([&session] { session.stop(); });
+        scope_thread stopper([&session] { session.stop(); });
         const auto close = read_frame(client);
         ASSERT_TRUE(close.ok);
         EXPECT_EQ(close.opcode, websocket_opcode::close);

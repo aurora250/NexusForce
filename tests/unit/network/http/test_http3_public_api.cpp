@@ -3,6 +3,7 @@
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/http/http3/http3_client.hpp>
 #include <NeForce/network/http/http3/http3_server.hpp>
@@ -28,6 +29,21 @@ namespace {
         probe.close();
         return port;
     }
+
+    struct stopping_thread_guard {
+        atomic<bool>& stop;
+        thread& worker;
+
+        void join() {
+            stop.store(true);
+            if (worker.joinable()) {
+                worker.join();
+            }
+        }
+
+        ~stopping_thread_guard() { join(); }
+    };
+
 
     struct untranslated_error {};
 
@@ -363,6 +379,7 @@ TEST(Http3PublicApiTest, HttpClientSelectsHttp3OverUdp) {
             this_thread::sleep_for(milliseconds(10));
         }
     });
+    stopping_thread_guard server_thread_guard{stopping, server_thread};
     this_thread::sleep_for(milliseconds(50));
 
     reactor ioc;
@@ -465,8 +482,8 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerAcceptsConcurrentConnectionsAfterRe
     second.set_verify_ssl(false);
     http_client_response first_response;
     http_client_response second_response;
-    thread first_worker([&] { first_response = first.get(url); });
-    thread second_worker([&] { second_response = second.get(url); });
+    scope_thread first_worker([&] { first_response = first.get(url); });
+    scope_thread second_worker([&] { second_response = second.get(url); });
     first_worker.join();
     second_worker.join();
 
@@ -566,6 +583,7 @@ TEST(Http3PublicApiTest, SequentialRequestsReuseOneQuicConnection) {
             this_thread::sleep_for_ms(10);
         }
     });
+    stopping_thread_guard server_thread_guard{stopping, server_thread};
     this_thread::sleep_for_ms(50);
 
     reactor ioc;
@@ -1536,7 +1554,7 @@ TEST(Http3ServerBranchTest, StopsWhileRequestIsRunning) {
     const auto request = encode_h3_request(0, head);
     transport.deliver(0, false, request.data(), request.size(), true);
     EXPECT_TRUE(wait_for([&] { return entered.load(); }));
-    thread stopper([&] { server.stop(); });
+    scope_thread stopper([&] { server.stop(); });
     for (int attempt = 0; attempt < 500 && server.started(); ++attempt) {
         this_thread::sleep_for_ms(2);
     }

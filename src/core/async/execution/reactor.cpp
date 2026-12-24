@@ -125,7 +125,7 @@ struct reactor::impl {
     impl(reactor* owner, const options& opts);
     ~impl();
 
-    uint64_t next_timer_deadline();
+    milliseconds next_timer_deadline();
     bool fire_expired_timer();
     void process_timers(size_t max_count = numeric_traits<size_t>::max());
     size_t schedule_timer(milliseconds delay, function<void()> handler);
@@ -317,18 +317,18 @@ void reactor::impl::monitor::monitor_loop() {
 }
 #endif
 
-uint64_t reactor::impl::next_timer_deadline() {
+milliseconds reactor::impl::next_timer_deadline() {
     steady_clock::time_point deadline;
     if (!timers_.next_deadline(deadline)) {
-        return numeric_traits<uint64_t>::max();
+        return milliseconds{-1};
     }
-    return static_cast<uint64_t>(time_cast<milliseconds>(deadline.since_epoch()).count());
+    return time_cast<milliseconds>(deadline.since_epoch());
 }
 
 bool reactor::impl::fire_expired_timer() {
     // The lock-free hint keeps the common "no timer due" case out of the heap lock.
-    const int64_t hint = timers_.next_deadline_ns();
-    if (hint == 0 || hint > steady_clock::now().since_epoch().count()) {
+    const nanoseconds hint = timers_.next_deadline();
+    if (hint.count() == 0 || hint > steady_clock::now().since_epoch()) {
         return false;
     }
 
@@ -916,14 +916,14 @@ size_t reactor::impl::run() {
 
 #if defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_BSD_LIKE)
     while (!stopped_.load(memory_order_acquire)) {
-        const uint64_t deadline = next_timer_deadline();
+        const milliseconds deadline = next_timer_deadline();
 
         constexpr milliseconds max_poll = 200;
         milliseconds timeout = max_poll;
-        if (deadline != numeric_traits<uint64_t>::max()) {
+        if (deadline.count() >= 0) {
             const milliseconds n = steady_clock::now_milliseconds();
-            if (deadline > n.count()) {
-                const milliseconds t = deadline - n.count();
+            if (deadline > n) {
+                const milliseconds t = deadline - n;
                 timeout = t < max_poll ? t : max_poll;
             } else {
                 timeout = 0;
@@ -941,13 +941,13 @@ size_t reactor::impl::run() {
     monitor_->ensure_running();
 
     while (!stopped_.load(memory_order_acquire)) {
-        const uint64_t deadline = next_timer_deadline();
+        const milliseconds deadline = next_timer_deadline();
         constexpr milliseconds max_poll = 200;
         milliseconds timeout = max_poll;
-        if (deadline != numeric_traits<uint64_t>::max()) {
+        if (deadline.count() >= 0) {
             const milliseconds n = steady_clock::now_milliseconds();
             if (deadline > n) {
-                const milliseconds t = deadline - n.count();
+                const milliseconds t = deadline - n;
                 timeout = t < max_poll ? t : max_poll;
             } else {
                 timeout = 0;

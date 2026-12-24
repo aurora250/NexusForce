@@ -17,7 +17,7 @@ TEST(HeapTimer, DrainInDeadlineOrder) {
     EXPECT_EQ(out[1].payload, 2u);
     EXPECT_EQ(out[2].payload, 3u);
     EXPECT_TRUE(timers.empty());
-    EXPECT_EQ(timers.next_deadline_ns(), 0);
+    EXPECT_EQ(timers.next_deadline().count(), 0);
 }
 
 TEST(HeapTimer, DrainHonoursLimitAndNow) {
@@ -54,7 +54,7 @@ TEST(HeapTimer, CancelIsLazy) {
     steady_clock::time_point next;
     ASSERT_TRUE(timers.next_deadline(next));
     EXPECT_EQ(next, now + 20_ms);
-    EXPECT_GE(timers.next_deadline_ns(), (now + 20_ms).since_epoch().count());
+    EXPECT_GE(timers.next_deadline(), (now + 20_ms).since_epoch());
 
     heap_timer::expired_entry out[8];
     EXPECT_EQ(timers.drain_expired(now + 100_ms, out, 8), 1u);
@@ -70,12 +70,12 @@ TEST(HeapTimer, CancelAllAndClear) {
     EXPECT_TRUE(timers.cancel(first));
     EXPECT_TRUE(timers.cancel(second));
     EXPECT_TRUE(timers.empty());
-    EXPECT_EQ(timers.next_deadline_ns(), 0);
+    EXPECT_EQ(timers.next_deadline().count(), 0);
 
     timers.insert(now + 10_ms, 3);
     timers.clear();
     EXPECT_TRUE(timers.empty());
-    EXPECT_EQ(timers.next_deadline_ns(), 0);
+    EXPECT_EQ(timers.next_deadline().count(), 0);
 
     heap_timer::expired_entry out[8];
     EXPECT_EQ(timers.drain_expired(now + 100_ms, out, 8), 0u);
@@ -132,5 +132,5 @@ TEST(HeapTimer, CancelCompactsLargeCancelledBacklog) {
     }
     EXPECT_TRUE(timers.empty());
     EXPECT_FALSE(timers.next_deadline(next));
-    EXPECT_EQ(timers.next_deadline_ns(), 0);
+    EXPECT_EQ(timers.next_deadline().count(), 0);
 }

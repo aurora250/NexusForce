@@ -40,22 +40,25 @@ namespace {
         result += "\r\n";
         result += "Message-ID: <" + to_string(secs.count()) + "." + to_string(process::current_id()) +
                   "@nexusforce.local>\r\n";
-        result += "From: " + msg.from + "\r\nTo: ";
+        result += "From: " + msg.from + "\r\n";
+        string recipient_header;
         for (size_t i = 0; i < msg.to.size(); ++i) {
             if (i > 0) {
-                result += ", ";
+                recipient_header += ", ";
             }
-            result += msg.to[i];
+            recipient_header += msg.to[i];
         }
+        result += fold_header("To", recipient_header.view());
         result += "\r\n";
         if (!msg.cc.empty()) {
-            result += "Cc: ";
+            recipient_header.clear();
             for (size_t i = 0; i < msg.cc.size(); ++i) {
                 if (i > 0) {
-                    result += ", ";
+                    recipient_header += ", ";
                 }
-                result += msg.cc[i];
+                recipient_header += msg.cc[i];
             }
+            result += fold_header("Cc", recipient_header.view());
             result += "\r\n";
         }
         result += "Subject: " + msg.subject + "\r\n";

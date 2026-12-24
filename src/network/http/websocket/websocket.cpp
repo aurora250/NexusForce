@@ -1240,11 +1240,7 @@ void websocket_session::do_stop(websocket_status status, const string& reason, c
     }
 
     if (socket_) {
-#ifdef NEFORCE_PLATFORM_POSIX
-        if (socket_->is_open()) {
-            ::shutdown(socket_->native_handle(), SHUT_RDWR);
-        }
-#endif
+        socket_->shutdown_both();
         socket_->close();
     }
 

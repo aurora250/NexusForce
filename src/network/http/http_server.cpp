@@ -1837,12 +1837,19 @@ struct http_server::connection_accounting {
     shared_ptr<atomic<bool>> life;
     string client_ip;
     bool count_ip{false};
+    atomic<bool> released_{false};
 
-    ~connection_accounting() {
+    void release() noexcept {
+        bool expected = false;
+        if (!released_.compare_exchange_strong(expected, true)) {
+            return;
+        }
         if (server != nullptr && life && life->load()) {
             server->release_connection_accounting(client_ip, count_ip, life);
         }
     }
+
+    ~connection_accounting() { release(); }
 };
 
 void http_server::release_connection_accounting(const string& client_ip, const bool count_ip,
@@ -2604,7 +2611,11 @@ void http_server::start_http2_connection(const shared_ptr<http2_connection>& con
                                   h2_connections_.end());
             h2_drained_.notify_all();
         }
-        static_cast<void>(accounting);
+        if (accounting) {
+            // Release as soon as the close notification fires instead of waiting for the last shared_ptr to the
+            // connection (reactor/event references may outlive the close callback under load).
+            accounting->release();
+        }
     };
     lock<recursive_mutex> connection_guard(conn->stream_mutex_);
     {

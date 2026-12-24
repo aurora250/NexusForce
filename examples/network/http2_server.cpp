@@ -118,7 +118,7 @@ int main() {
     if (!path::exists("server.crt")) {
         println("[h2] Generating self-signed certificate...");
         auto res = process::execute_shell("openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt "
-                                          "-days 365 -nodes -subj '/CN=localhost' 2>/dev/null");
+                                          "-days 365 -nodes -subj \"/CN=localhost\"");
         printfln("exit code: {}", res.exit_code);
     }
     if (ctx.load_certificate("server.crt", "server.key")) {

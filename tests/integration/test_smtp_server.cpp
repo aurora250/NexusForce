@@ -3,6 +3,8 @@
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/system/process.hpp>
+#include <NeForce/core/thread/thread.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/network/smtp/smtp_client.hpp>
 #include <NeForce/network/smtp/smtp_mime.hpp>
@@ -81,6 +83,11 @@ namespace {
         smtp_transaction last_message() {
             lock<mutex> lk(mutex_);
             return last_;
+        }
+
+        int message_count() {
+            lock<mutex> lk(mutex_);
+            return messages_;
         }
 
         reactor ctx_;
@@ -510,6 +517,231 @@ TEST_F(SmtpServerTest, SendsMimeMessageThroughBdat) {
     EXPECT_EQ(parsed.text_body, "chunked mime body");
 }
 
+TEST_F(SmtpServerTest, PipelinedHundredRecipients) {
+    smtp_client client;
+    client.connect(ip_address::loopback(port_), "client.test", tls_mode::none);
+    smtp_message message;
+    message.from = "sender@example.com";
+    for (int i = 0; i < 100; ++i) {
+        message.to.push_back("recipient" + to_string(i) + "@example.com");
+    }
+    message.subject = "pipeline recipients";
+    message.body = "pipeline stress";
+    client.send(message);
+    client.disconnect();
+
+    const auto received = last_message();
+    ASSERT_EQ(received.recipients.size(), 100U);
+    EXPECT_EQ(received.recipients.front(), "recipient0@example.com");
+    EXPECT_EQ(received.recipients.back(), "recipient99@example.com");
+}
+
+TEST(SmtpStressTest, ConcurrentClientsDeliverMessages) {
+    reactor ctx;
+    smtp_server server(ports(0), ctx, 4);
+    smtp_server::config cfg;
+    cfg.session.hostname = "stress.test";
+    cfg.session.timeout = milliseconds(30000);
+    cfg.session.max_message_size = 2_MB;
+    cfg.max_sessions = 128;
+    ASSERT_TRUE(server.set_config(cfg));
+    atomic<int> messages{0};
+    atomic<int> errors{0};
+    server.set_message_handler([&messages](const smtp_transaction&) { ++messages; });
+    ASSERT_TRUE(server.start());
+
+    constexpr int client_count = 8;
+    constexpr int messages_per_client = 8;
+    vector<thread> clients;
+    clients.reserve(client_count);
+    for (int client_index = 0; client_index < client_count; ++client_index) {
+        clients.push_back(thread([&, client_index] {
+            for (int message_index = 0; message_index < messages_per_client; ++message_index) {
+                try {
+                    smtp_client client;
+                    client.connect(ip_address::loopback(server.port()), "client.test", tls_mode::none);
+                    smtp_message message;
+                    message.from = "sender" + to_string(client_index) + "@example.com";
+                    message.to = {"dest@example.com"};
+                    message.subject = "stress " + to_string(client_index) + "-" + to_string(message_index);
+                    message.body = "concurrent body " + to_string(message_index);
+                    client.send(message);
+                    client.disconnect();
+                } catch (...) {
+                    ++errors;
+                }
+            }
+        }));
+    }
+    for (auto& client: clients) {
+        client.join();
+    }
+    EXPECT_EQ(errors.load(), 0);
+    EXPECT_EQ(messages.load(), client_count * messages_per_client);
+}
+
+TEST(SmtpStressTest, LargeMessagesThroughDataAndBdat) {
+    reactor ctx;
+    smtp_server server(ports(0), ctx, 2);
+    smtp_server::config cfg;
+    cfg.session.hostname = "large.test";
+    cfg.session.timeout = milliseconds(30000);
+    cfg.session.max_message_size = 2_MB;
+    ASSERT_TRUE(server.set_config(cfg));
+    atomic<int> messages{0};
+    atomic<size_t> total_bytes{0};
+    server.set_message_handler([&](const smtp_transaction& transaction) {
+        ++messages;
+        total_bytes += transaction.data.size();
+    });
+    ASSERT_TRUE(server.start());
+
+    string line(900, 'x');
+    string body;
+    body.reserve(1200 * 902);
+    for (int i = 0; i < 1200; ++i) {
+        body += line;
+        body += "\r\n";
+    }
+
+    smtp_client client;
+    client.connect(ip_address::loopback(server.port()), "client.test", tls_mode::none);
+    smtp_message data_message;
+    data_message.from = "large@example.com";
+    data_message.to = {"dest@example.com"};
+    data_message.subject = "large data";
+    data_message.body = body;
+    client.send(data_message);
+
+    smtp_message bdat_message = data_message;
+    bdat_message.subject = "large bdat";
+    client.send_bdat(bdat_message, 32768);
+    client.disconnect();
+
+    ASSERT_EQ(messages.load(), 2);
+    EXPECT_GT(total_bytes.load(), 2 * 1024 * 1024);
+}
+
+TEST_F(SmtpServerTest, PythonSmtplibConcurrentStress) {
+    const string script = R"PY(
+import smtplib, sys, threading
+port = int(sys.argv[1])
+errors = []
+
+def worker(index):
+    try:
+        for message_index in range(8):
+            client = smtplib.SMTP('127.0.0.1', port, timeout=20)
+            client.sendmail(f'worker{index}@example.com', ['dest@example.com'],
+                            f'Subject: py-stress-{index}-{message_index}\r\n\r\nbody')
+            client.quit()
+    except Exception as error:
+        errors.append(repr(error))
+
+threads = [threading.Thread(target=worker, args=(index,)) for index in range(8)]
+for thread in threads:
+    thread.start()
+for thread in threads:
+    thread.join()
+if errors:
+    sys.stderr.write('\n'.join(errors))
+    sys.exit(1)
+)PY";
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    try {
+        child.start(python_executable(), {"-u", "-c", script, to_string(port_.value())});
+    } catch (const exception&) {
+        GTEST_SKIP() << "python is not available";
+    }
+    const int rc = child.wait(120000);
+    EXPECT_EQ(rc, 0) << child.stderr_output().data();
+    EXPECT_EQ(message_count(), 64);
+}
+
+TEST_F(SmtpServerTest, PythonSmtplibMimeAndDsnOptions) {
+    const string script = R"PY(
+import smtplib, sys
+from email.message import EmailMessage
+message = EmailMessage()
+message['Subject'] = 'Python 附件'
+message['From'] = 'py@example.com'
+message['To'] = 'dest@example.com'
+message.set_content('python text body')
+message.add_attachment(b'python-attachment', maintype='application', subtype='octet-stream', filename='py.bin')
+client = smtplib.SMTP('127.0.0.1', int(sys.argv[1]), timeout=10)
+client.send_message(message, mail_options=('SMTPUTF8', 'RET=HDRS', 'ENVID=PYENV'),
+                    rcpt_options=('NOTIFY=SUCCESS,FAILURE', 'ORCPT=rfc822;dest@example.com'))
+client.quit()
+)PY";
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    try {
+        child.start(python_executable(), {"-u", "-c", script, to_string(port_.value())});
+    } catch (const exception&) {
+        GTEST_SKIP() << "python is not available";
+    }
+    const int rc = child.wait(30000);
+    EXPECT_EQ(rc, 0) << child.stderr_output().data();
+    const auto received = last_message();
+    EXPECT_TRUE(received.smtp_utf8);
+    EXPECT_EQ(received.dsn_ret, "HDRS");
+    EXPECT_EQ(received.dsn_envid, "PYENV");
+    ASSERT_FALSE(received.dsn_notify.empty());
+    EXPECT_EQ(received.dsn_notify[0], "SUCCESS,FAILURE");
+    EXPECT_EQ(received.dsn_orcpt, "rfc822;dest@example.com");
+    const auto parsed = smtp_mime_message::parse(received.data.view());
+    EXPECT_EQ(parsed.subject, "Python 附件");
+    ASSERT_EQ(parsed.attachments.size(), 1U);
+    EXPECT_EQ(parsed.attachments[0].filename, "py.bin");
+}
+
+TEST_F(SmtpServerTest, PythonSmtplibAuthAndStartTls) {
+    if (!path(server_cert).exists() || !path(server_key).exists()) {
+        GTEST_SKIP() << "test TLS certificate is missing";
+    }
+    ssl_context tls(ssl_method::tls_server);
+    ASSERT_TRUE(tls.load_certificate(server_cert, server_key));
+    server_->stop();
+    server_ = make_unique<smtp_server>(ports(0), ctx_, 2);
+    smtp_server::config cfg;
+    cfg.session.hostname = "nexus.test";
+    cfg.session.allow_plaintext_auth = true;
+    cfg.session.timeout = milliseconds(10000);
+    ASSERT_TRUE(server_->set_config(cfg));
+    ASSERT_TRUE(server_->set_tls_context(move(tls)));
+    server_->set_authenticator(
+            [](const string_view user, const string_view password) { return user == "user" && password == "pass"; });
+    server_->set_message_handler([this](const smtp_transaction& transaction) {
+        lock<mutex> lk(mutex_);
+        last_ = transaction;
+    });
+    ASSERT_TRUE(server_->start());
+    port_ = server_->port();
+
+    const string script = R"PY(
+import smtplib, ssl, sys
+context = ssl._create_unverified_context()
+client = smtplib.SMTP('127.0.0.1', int(sys.argv[1]), timeout=15)
+client.ehlo()
+client.starttls(context=context)
+client.ehlo()
+client.login('user', 'pass')
+client.sendmail('py@example.com', ['dest@example.com'], 'Subject: starttls\r\n\r\nsecure')
+client.quit()
+)PY";
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    try {
+        child.start(python_executable(), {"-u", "-c", script, to_string(port_.value())});
+    } catch (const exception&) {
+        GTEST_SKIP() << "python is not available";
+    }
+    const int rc = child.wait(30000);
+    EXPECT_EQ(rc, 0) << child.stderr_output().data();
+    EXPECT_EQ(last_message().from, "py@example.com");
+}
+
 TEST_F(SmtpServerTest, PythonSmtplibClientSendsMessage) {
     const auto start = steady_clock::now();
     const string script = R"PY(
@@ -610,6 +842,100 @@ finally:
 
     const int rc = child.wait(10000);
     ::remove(ready_file.data());
+    EXPECT_EQ(rc, 0) << child.stderr_output().data();
+}
+
+TEST(SmtpExternalTest, PythonParsesNeForceMimeMessage) {
+    const ports port = allocate_port();
+    const string ready_name = "smtp_python_mime_ready_" + to_string(port.value()) + ".tmp";
+    const path ready_file = path::current_path() / ready_name.view();
+    filesystem::remove(ready_file);
+    const string script = R"PY(
+import email, email.parser, email.policy, socket, sys
+port, ready = int(sys.argv[1]), sys.argv[2]
+server = socket.socket()
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind(('127.0.0.1', port))
+server.listen(1)
+open(ready, 'w').write('ready')
+conn, _ = server.accept()
+f = conn.makefile('rb')
+
+def send(line):
+    conn.sendall((line + '\r\n').encode())
+
+send('220 py.local ESMTP')
+raw = b''
+ok = False
+try:
+    while True:
+        line = f.readline()
+        if not line:
+            break
+        text = line.decode('ascii', 'replace').strip()
+        upper = text.upper()
+        if upper.startswith('EHLO'):
+            send('250-py.local')
+            send('250 OK')
+        elif upper.startswith('HELO'):
+            send('250 py.local')
+        elif upper.startswith('MAIL') or upper.startswith('RCPT'):
+            send('250 OK')
+        elif upper == 'DATA':
+            send('354 End data')
+            while True:
+                data = f.readline()
+                if not data or data.strip() == b'.':
+                    break
+                if data.startswith(b'..'):
+                    data = data[1:]
+                raw += data
+            send('250 OK')
+            parsed = email.parser.BytesParser(policy=email.policy.default).parsebytes(raw)
+            attachments = [part for part in parsed.walk() if part.get_filename() == 'external.txt']
+            ok = (parsed['Subject'] == 'External MIME' and len(attachments) == 1 and
+                  attachments[0].get_payload(decode=True) == b'external bytes')
+        elif upper == 'QUIT':
+            send('221 Bye')
+            break
+        else:
+            send('250 OK')
+finally:
+    conn.close()
+    server.close()
+sys.exit(0 if ok else 1)
+)PY";
+    process child;
+    child.set_capture_stdout(true).set_capture_stderr(true);
+    try {
+        child.start(python_executable(), {"-u", "-c", script, to_string(port.value()), ready_file.str()});
+    } catch (const exception&) {
+        GTEST_SKIP() << "python is not available";
+    }
+    if (!wait_ready(ready_file, child)) {
+        child.terminate();
+        filesystem::remove(ready_file);
+        GTEST_SKIP() << "python MIME parser did not start: " << child.stderr_output().data();
+    }
+
+    smtp_mime_message mime;
+    mime.from = {"", "sender@example.com"};
+    mime.to.push_back({"", "dest@example.com"});
+    mime.subject = "External MIME";
+    mime.text_body = "external body";
+    smtp_attachment attachment;
+    attachment.filename = "external.txt";
+    attachment.content_type = "text/plain";
+    attachment.data.assign({'e', 'x', 't', 'e', 'r', 'n', 'a', 'l', ' ', 'b', 'y', 't', 'e', 's'});
+    mime.attachments.push_back(attachment);
+
+    smtp_client client;
+    client.connect(ip_address::loopback(port), "client.test", tls_mode::none);
+    client.send(mime);
+    client.disconnect();
+
+    const int rc = child.wait(30000);
+    filesystem::remove(ready_file);
     EXPECT_EQ(rc, 0) << child.stderr_output().data();
 }
 

@@ -148,7 +148,7 @@ TEST(TuiProcessWatcherTest, StartOptionsPropagateWorkDirEnvironmentAndRejectInva
     });
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ASSERT_TRUE(watcher.start("cmd.exe", {"/c", "echo %NEFORCE_WATCHER%:%CD%"}, opt));
-    const string expected = string("val:") + opt.work_dir;
+    const string expected = string("val:") + opt.work_dir.str();
 #else
     ASSERT_TRUE(watcher.start("/bin/sh", {"-c", "printf '%s:%s' \"$NEFORCE_WATCHER\" \"$PWD\""}, opt));
     const string expected = "val:/tmp";

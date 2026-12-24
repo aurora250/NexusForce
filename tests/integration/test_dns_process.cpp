@@ -483,6 +483,22 @@ TEST_F(DnsProcessInteropTest, CookieLifecycleSurvivesMultipleQueries) {
     EXPECT_EQ(third.answers[0].data, "10.0.0.2");
 }
 
+TEST_F(DnsProcessInteropTest, StressThreeHundredMixedQueries) {
+    reactor ioc;
+    auto cfg = make_config();
+    cfg.use_cookies = true;
+    cfg.use_edns = true;
+    dns_resolver resolver(cfg, ioc);
+    resolver.set_max_udp_retries(1);
+    for (int i = 0; i < 300; ++i) {
+        const string name = "stress" + to_string(i) + ".example";
+        const auto result = resolver.query(name.view(), dns_record::A);
+        ASSERT_TRUE(result.is_success()) << "query failed at index " << i;
+        ASSERT_EQ(result.answers.size(), 1U);
+        EXPECT_FALSE(result.answers[0].data.empty());
+    }
+}
+
 TEST_F(DnsBadCookieInteropTest, RetriesAfterBadCookie) {
     reactor ioc;
     auto cfg = make_config();

@@ -20,6 +20,8 @@
 - HTTP 正向代理支持 Basic 认证，`http_client` 新增 `set_proxy_auth` / `clear_proxy_auth` 与带凭据的 `set_proxy` 重载，HTTP 代理请求和 HTTPS CONNECT 隧道都会发送 `Proxy-Authorization`。
 - HTTP 服务端新增 `set_pre_body_handler`，在请求行/头部解析完成后、`Expect: 100-continue` 和请求体读取前执行预处理/认证，可提前生成响应并关闭连接，异步 HTTP/1 配置下回退到同步路径。
 - SMTP `smtp_mime_message` 支持 RFC 5322 邮件组地址，新增 `smtp_mail_group` 与 `to_groups`/`cc_groups`/`bcc_groups`，支持组地址解析、格式化，并在 SMTP 信封中将组成员展开为 RCPT 收件人
+- SMTP 简单消息的 To/Cc 头按 RFC 5322 折行，修复大量收件人时单行超过 SMTP DATA 行限制被服务端拒绝的问题
+- 修复 `http2_connection::process_input` 使用不支持 `lock_quiet` 的 `lock` 类型导致的编译失败，改用 `unique_lock`
 - TLS 导出密钥材料，新增 `ssl_stream::export_keying_material` / `ssl_socket::export_keying_material`，按 RFC 8446 §7.5（TLS 1.3）与 RFC 5705（TLS 1.2）导出，并校验标签/上下文/长度边界
 - TLS OCSP stapling，新增 `ssl_context::enable_ocsp_stapling`、`set_ocsp_stapling_responses`/`set_ocsp_response` 与 `ssl_stream::peer_ocsp_responses`，支持 TLS 1.3 按证书链索引的 CertificateEntry 扩展、TLS 1.2 `CertificateStatus` 及严格响应校验
 - TLS 多证书凭据选择，`ssl_context` 新增 `add_certificate`/`add_certificate_memory`，服务端按 `signature_algorithms`/`signature_algorithms_cert` 选择兼容的证书链与私钥
@@ -653,6 +655,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 GCC C++14 + LTO 下匿名结构常量 `limb_count` 的 ODR 使用导致链接失败
 - 修复 TLS 服务端在并发握手时过早丢弃连接导致客户端随机 SSL EOF。
 - 修复向已断开 TLS 对端写入触发 SIGPIPE 终止进程。
 - 修复 h2c 升级响应在客户端前言就绪前发送造成的间歇性丢帧/超时。
@@ -1087,6 +1090,9 @@
 - async HTTP/1 读超时与停机快速关闭、升级连接计数归属、Redis 会话错误语义、会话绝对超时/周期轮换与 Cookie 属性强制、运行期 setter 冻结、访问/错误日志回调与解析错误指标、metrics Bearer 鉴权
 - HTTP/2 回调锁外派发与批响应内存上限、Retry-After HTTP-date 与重定向共享重试预算、结构化客户端错误、TLS 会话缓存端点数上限
 - 反向代理取消 token/后台空闲 reaper/负载均衡健康状态接入/CONNECT 语义、WebSocket TLS 残余缓冲 drain
+- 修复 HTTP/2 h2c 升级在客户端 preface 到达后于 `stream_mutex_` 持锁期间执行业务响应并 `join` writer 线程的问题，preface handler 移出连接锁执行，避免 Windows 高负载下升级请求超时/卡死。
+- 修复 `connection_accounting` 释放依赖析构导致的 `active_connections_` 滞留，新增幂等 `release()`，在 HTTP/2 close 回调触发时立即归还连接/每 IP 计数。
+- 修复 `health_check_filter` 在超时后 future 恰好 ready 仍判成功的问题，从线程创建前计时并把调度延迟计入 timeout，超时 fail-closed。
 
 ### 📚 Documentation
 

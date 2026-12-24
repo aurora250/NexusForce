@@ -11,6 +11,7 @@
 
 #include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/string/string.hpp"
+#include "NeForce/core/time/duration.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**

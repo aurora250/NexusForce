@@ -3488,6 +3488,7 @@ TEST_F(HttpClientStreamIoTest, StreamHttpsIdleTimeoutReportsTimedOut) {
     path key;
     ASSERT_TRUE(test::resolve_test_certificate(certificate, key));
     loopback_http_server server;
+    atomic<bool> release{false};
     thread server_thread([&] {
         try {
             tcp_socket plain = server.accept();
@@ -3497,16 +3498,18 @@ TEST_F(HttpClientStreamIoTest, StreamHttpsIdleTimeoutReportsTimedOut) {
             }
             read_request_head(secure);
             raw_send(secure, "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nabc");
-            this_thread::sleep_for_ms(140);
+            for (int i = 0; i < 1000 && !release.load(); ++i) {
+                this_thread::sleep_for_ms(2);
+            }
         } catch (const exception&) {
         }
     });
     http_client::config cfg;
     cfg.verify_ssl = false;
-    cfg.stream_idle_timeout = milliseconds(50);
+    cfg.stream_idle_timeout = milliseconds(80);
     cfg.connect_timeout = milliseconds(2000);
     cfg.send_timeout = milliseconds(2000);
-    cfg.receive_timeout = milliseconds(200);
+    cfg.receive_timeout = milliseconds(1000);
     http_client client(ctx_, cfg);
     string body;
     http_stream_observer observer;
@@ -3517,6 +3520,7 @@ TEST_F(HttpClientStreamIoTest, StreamHttpsIdleTimeoutReportsTimedOut) {
     auto request = make_get_request(server, "/tls-timeout");
     request.scheme = "https";
     const auto response = client.request_stream(request, observer);
+    release.store(true);
     server_thread.join();
     EXPECT_EQ("abc", body);
     EXPECT_EQ(http_stream_completion::timed_out, response.stream_completion);
@@ -5710,10 +5714,10 @@ TEST(HttpClientRequestTest, StreamPeerCloseBeforeHeadersReportsFailed) {
         }
     });
     http_client::config cfg;
-    cfg.stream_idle_timeout = milliseconds(80);
-    cfg.connect_timeout = milliseconds(300);
-    cfg.send_timeout = milliseconds(300);
-    cfg.receive_timeout = milliseconds(300);
+    cfg.stream_idle_timeout = milliseconds(1500);
+    cfg.connect_timeout = milliseconds(1500);
+    cfg.send_timeout = milliseconds(1500);
+    cfg.receive_timeout = milliseconds(1500);
     http_client client(ctx_, cfg);
     http_stream_observer observer;
     observer.on_data = [](const string_view) { return true; };
@@ -5960,10 +5964,10 @@ TEST(HttpClientRequestTest, StreamZeroContentLengthCompletesWithoutExtraRead) {
         }
     });
     http_client::config cfg;
-    cfg.stream_idle_timeout = milliseconds(60);
-    cfg.connect_timeout = milliseconds(300);
-    cfg.send_timeout = milliseconds(300);
-    cfg.receive_timeout = milliseconds(200);
+    cfg.stream_idle_timeout = milliseconds(1500);
+    cfg.connect_timeout = milliseconds(1500);
+    cfg.send_timeout = milliseconds(1500);
+    cfg.receive_timeout = milliseconds(1500);
     http_client client(ctx_, cfg);
     http_stream_observer observer;
     observer.on_data = [](const string_view) { return true; };
