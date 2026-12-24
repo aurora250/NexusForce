@@ -2596,9 +2596,9 @@ void http_server::start_http2_connection(const shared_ptr<http2_connection>& con
     if (h2_max_request_body_size.bytes() > 0) {
         conn->set_max_request_body_size(h2_max_request_body_size);
     }
-    const weak_ptr<http2_connection> weak_conn = conn;
-    const auto forget = [this, weak_conn, accounting](uint32_t) {
-        if (const auto closing = weak_conn.lock()) {
+    const weak_ptr<http2_connection> weak_conn1 = conn;
+    const auto forget = [this, weak_conn1, accounting](uint32_t) {
+        if (const auto closing = weak_conn1.lock()) {
             lock<mutex> lk(h2c_mutex_);
             h2_connections_.erase(_NEFORCE remove(h2_connections_.begin(), h2_connections_.end(), closing),
                                   h2_connections_.end());
@@ -2615,19 +2615,28 @@ void http_server::start_http2_connection(const shared_ptr<http2_connection>& con
         conn->set_close_handler(forget);
         h2_connections_.push_back(conn);
     }
-    try {
-        conn->start();
-        if (upgrade_request != nullptr) {
-            upgrade_request->version = "HTTP/2";
-            const bool head = upgrade_request->method.is_head();
-            http_response response = handle_request_with_forward(*upgrade_request);
+    if (upgrade_request != nullptr) {
+        auto request = make_shared<http_request>(*upgrade_request);
+        const weak_ptr<http2_connection> weak_conn2 = conn;
+        conn->set_client_preface_handler([this, request = move(request), weak_conn2]() {
+            const auto connection = weak_conn2.lock();
+            if (!connection) {
+                return;
+            }
+            request->version = "HTTP/2";
+            const bool head = request->method.is_head();
+            http_response response = handle_request_with_forward(*request);
             if (head) {
                 response.body.clear();
                 response.body_ref = {};
                 response.stream_body = {};
             }
-            conn->send_http_response(1, response, true);
-        }
+            connection->stop_writer();
+            connection->send_http_response(1, response, true);
+        });
+    }
+    try {
+        conn->start();
     } catch (...) {
         forget(0);
         throw;

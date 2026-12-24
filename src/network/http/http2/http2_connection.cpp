@@ -246,6 +246,10 @@ void http2_connection::process_input(const byte_t* data, size_t len) {
     if (closed_) {
         return;
     }
+    if (preface_received_ && initial_settings_received_ && client_preface_handler_) {
+        auto handler = move(client_preface_handler_);
+        handler();
+    }
     flush_writes();
     maybe_close_after_goaway();
 }
@@ -1911,6 +1915,11 @@ void http2_connection::unregister_io() {
         io_registered_ = false;
         ctx_->remove_fd(socket_->native_handle());
     }
+}
+
+void http2_connection::set_client_preface_handler(function<void()> handler) {
+    lock<recursive_mutex> lk(stream_mutex_);
+    client_preface_handler_ = move(handler);
 }
 
 void http2_connection::close_connection(http2_error error) {

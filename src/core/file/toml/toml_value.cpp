@@ -499,7 +499,8 @@ toml_value toml_value::make_inline_string_unchecked(const string_view text, cons
             static_cast<uint8_t>(flag_inline_string | (static_cast<uint8_t>(type) << string_type_shift) |
                                  (text.size() & mask_inline_length));
     if (!text.empty()) {
-        memory_copy(result.storage_.inl_.chars_, text.data(), text.size());
+        const auto copy_length = min<size_t>(text.size(), inline_string_capacity);
+        memory_copy(result.storage_.inl_.chars_, text.data(), copy_length);
     }
     return result;
 }

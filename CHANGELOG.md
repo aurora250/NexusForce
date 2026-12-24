@@ -653,6 +653,10 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 TLS 服务端在并发握手时过早丢弃连接导致客户端随机 SSL EOF。
+- 修复向已断开 TLS 对端写入触发 SIGPIPE 终止进程。
+- 修复 h2c 升级响应在客户端前言就绪前发送造成的间歇性丢帧/超时。
+- 修复 GCC LTO 构建中的 `json_value`/`toml_value` 内联字符串构造拷贝长度按内联容量截断
 - 修复 DNS 同步 DoH 在 `doh_http2=true` 但服务端未协商 `h2` 时新建第二条 TLS 连接、触发服务端并发握手限制导致查询失败的问题，改为复用已建立的连接完成 HTTP/1.1 回退。
 - 修复 QUIC 控制帧与 flush_queue 瞬时失败错误断连、flush 节流、非阻塞 UDP 收发与测试 harness 超时丢包
 - `assert_stacktrace` 失败时显式终止进程，避免 Release 构建（NDEBUG）在 MSVC ARM64 下不终止导致死亡测试失败

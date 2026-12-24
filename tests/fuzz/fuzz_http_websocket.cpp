@@ -1,4 +1,5 @@
 #include <cstdint>
+#include "../../src/network/http/websocket/websocket_internal.hpp"
 #include <NeForce/network/http/websocket/websocket.hpp>
 
 namespace {
@@ -10,7 +11,8 @@ namespace {
         using namespace neforce::http::inner;
 
         ws_frame_header_info header;
-        const ws_frame_error error = parse_frame_header(data, size, expect_masked, true, max_fuzz_payload, header);
+        const ws_frame_error error =
+                parse_frame_header(data, size, expect_masked, true, byte_size{max_fuzz_payload}, header);
         if (error != ws_frame_error::none || header.header_length > size) {
             return;
         }
@@ -25,7 +27,7 @@ namespace {
         (void) parse_close_payload(payload.view());
         (void) is_valid_utf8(payload.view());
 
-        message_assembler assembler{max_fuzz_payload};
+        message_assembler assembler{byte_size{max_fuzz_payload}};
         (void) assembler.push(header, payload);
     }
 } // namespace

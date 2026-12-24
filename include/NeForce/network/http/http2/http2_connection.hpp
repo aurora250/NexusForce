@@ -138,6 +138,7 @@ private:
     uint32_t last_stream_id_ = 0;
     atomic<bool> closed_{false};
     bool preface_received_ = false;
+    function<void()> client_preface_handler_;
     bool initial_settings_received_ = false;
     bool started_ = false;
     bool io_registered_ = false;
@@ -234,6 +235,7 @@ private:
     void release_withheld_credit(uint32_t stream_id, bool stream_open);
     void unregister_io();
     void close_connection(http2_error error = http2_error::no_error);
+    void set_client_preface_handler(function<void()> handler);
 
     byte_size remote_frame_size() const noexcept;
 

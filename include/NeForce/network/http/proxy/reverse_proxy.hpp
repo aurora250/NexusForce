@@ -18,8 +18,8 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
-class NEFORCE_API http_server;
-class NEFORCE_API load_balancer;
+class http_server;
+class load_balancer;
 struct proxy_tls_lifetime;
 struct proxy_thread_client_slot;
 

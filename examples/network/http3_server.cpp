@@ -56,6 +56,7 @@ int main(const int argc, char** argv) {
         return 1;
     }
 
+    thread io_thread([&context] { context.run(); });
     println("HTTP/1.1 + HTTP/2: http://127.0.0.1:8080/");
     println("HTTP/3:          quic://127.0.0.1:", server.http3_port(), "/");
     while (server.is_running()) {

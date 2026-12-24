@@ -859,8 +859,13 @@ bool ssl_context::tls_connection::write_all(const void* buffer, const size_t siz
             (io_deadline_ && steady_clock::now() >= *io_deadline_)) {
             return fail("write timeout");
         }
+#ifdef NEFORCE_PLATFORM_LINUX
+        constexpr int send_flags = MSG_NOSIGNAL;
+#else
+        constexpr int send_flags = 0;
+#endif
         const auto result = ::send(static_cast<native_socket_type>(fd_), static_cast<const char*>(buffer) + sent,
-                                   static_cast<int>(size - sent), 0);
+                                   static_cast<int>(size - sent), send_flags);
         if (result > 0) {
             sent += static_cast<size_t>(result);
             continue;

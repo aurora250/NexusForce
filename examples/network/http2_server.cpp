@@ -202,6 +202,7 @@ int main() {
         println("       -days 365 -nodes -subj '/CN=localhost'");
     }
 
+    thread io_thread([&context] { context.run(); });
     // ---- 运行 ----
     println("");
     println("Both servers running. Press Ctrl+C to stop.");
