@@ -1,5 +1,6 @@
 #include <NeForce/core/algorithm/partition.hpp>
 #include <NeForce/core/container/list.hpp>
+#include <NeForce/core/container/multiset.hpp>
 #include <NeForce/core/container/vector.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -112,4 +113,56 @@ TEST(PartitionTest, SwapsInvertedPairsAtBothEndsOfTheRange) {
     }
     EXPECT_TRUE(all_of(values.begin(), midpoint, [](int value) { return value % 2 == 0; }));
     EXPECT_TRUE(all_of(midpoint, values.end(), [](int value) { return value % 2 == 1; }));
+}
+
+TEST(PartitionTest, LomutoPartitionHandlesEveryPivotOrder) {
+    vector<vector<int>> inputs = {
+            {},
+            {7},
+            {1, 2},
+            {2, 1},
+            {2, 2},
+            {1, 2, 3},
+            {3, 2, 1},
+            {2, 1, 3},
+            {3, 1, 2},
+            {2, 3, 1},
+            {5, 5, 5, 5},
+            {5, 1, 4, 2, 8, 0, 3},
+            {9, 1, 8, 2, 7, 3, 6, 4, 5},
+    };
+    for (const auto& input: inputs) {
+        vector<int> v = input;
+        auto pivot_it = lomuto_partition(v.begin(), v.end());
+        if (input.empty()) {
+            EXPECT_EQ(pivot_it, v.end());
+            continue;
+        }
+        bool pivot_from_input = false;
+        for (int value: input) {
+            if (value == *pivot_it) {
+                pivot_from_input = true;
+                break;
+            }
+        }
+        EXPECT_TRUE(pivot_from_input);
+        multiset<int> actual;
+        multiset<int> expected;
+        for (int value: v) {
+            actual.insert(value);
+        }
+        for (int value: input) {
+            expected.insert(value);
+        }
+        EXPECT_EQ(actual, expected);
+        EXPECT_TRUE(all_of(v.begin(), pivot_it, [&pivot_it](int value) { return value < *pivot_it; }));
+        EXPECT_TRUE(all_of(pivot_it + 1, v.end(), [&pivot_it](int value) { return value >= *pivot_it; }));
+    }
+}
+
+TEST(PartitionTest, LomutoPartitionWithGreaterComparator) {
+    vector<int> v{1, 5, 3, 5, 2, 9, 4};
+    auto pivot_it = lomuto_partition(v.begin(), v.end(), greater<>{});
+    EXPECT_TRUE(all_of(v.begin(), pivot_it, [&pivot_it](int value) { return value > *pivot_it; }));
+    EXPECT_TRUE(all_of(pivot_it + 1, v.end(), [&pivot_it](int value) { return value <= *pivot_it; }));
 }

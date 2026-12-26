@@ -1,3 +1,5 @@
+#include <NeForce/core/algorithm/heap.hpp>
+#include <NeForce/core/algorithm/partition.hpp>
 #include <NeForce/core/algorithm/permutation.hpp>
 #include <NeForce/core/algorithm/sort.hpp>
 #include <NeForce/core/container/list.hpp>
@@ -241,4 +243,72 @@ TEST(PermutationConsistency, AllPermutationsGenerated) {
 
     reverse(all.begin(), all.end());
     EXPECT_EQ(rev, all);
+}
+
+TEST(PermutationConsistency, HeapAndPartitionBoundaryMatrix) {
+    vector<vector<int>> inputs = {
+            {2, 1},       {1, 2},          {3, 1, 2},
+            {2, 3, 1},    {1, 2, 3},       {4, 1, 3, 2},
+            {1, 3, 2, 4}, {5, 4, 3, 2, 1}, {10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0},
+    };
+    for (const auto& input: inputs) {
+        vector<int> v = input;
+        make_heap(v.begin(), v.end());
+        for (int value: {100, 0, 15, 12}) {
+            v.push_back(value);
+            push_heap(v.begin(), v.end());
+            EXPECT_TRUE(is_heap(v.begin(), v.end()));
+        }
+        while (v.size() > 1) {
+            pop_heap(v.begin(), v.end());
+            v.pop_back();
+            EXPECT_TRUE(is_heap(v.begin(), v.end()));
+        }
+        vector<int> greater_input = input;
+        make_heap(greater_input.begin(), greater_input.end(), greater<>{});
+        for (int value: {-100, 100, 3, 8}) {
+            greater_input.push_back(value);
+            push_heap(greater_input.begin(), greater_input.end(), greater<>{});
+            EXPECT_TRUE(is_heap(greater_input.begin(), greater_input.end(), greater<>{}));
+        }
+        while (greater_input.size() > 1) {
+            pop_heap(greater_input.begin(), greater_input.end(), greater<>{});
+            greater_input.pop_back();
+            EXPECT_TRUE(is_heap(greater_input.begin(), greater_input.end(), greater<>{}));
+        }
+        vector<int> partitioned = input;
+        auto pivot = lomuto_partition(partitioned.begin(), partitioned.end());
+        EXPECT_TRUE(pivot != partitioned.end());
+        vector<int> reversed = input;
+        auto reverse_pivot = lomuto_partition(reversed.begin(), reversed.end(), greater<>{});
+        EXPECT_TRUE(reverse_pivot != reversed.end());
+    }
+}
+
+TEST(IsPermutationTest, DuplicateCountsAndAbsentElementCoverEveryRejection) {
+    vector<int> a{1, 1, 2};
+    vector<int> extra_duplicate{1, 2, 2};
+    EXPECT_FALSE(is_permutation(a.begin(), a.end(), extra_duplicate.begin(), extra_duplicate.end()));
+
+    vector<int> missing{1, 2, 3};
+    EXPECT_FALSE(is_permutation(a.begin(), a.end(), missing.begin(), missing.end()));
+
+    vector<int> same_multiset{2, 1, 1};
+    EXPECT_TRUE(is_permutation(a.begin(), a.end(), same_multiset.begin(), same_multiset.end()));
+
+    vector<int> first{1, 2, 2, 3, 3};
+    vector<int> second{2, 3, 2, 3, 1};
+    EXPECT_TRUE(is_permutation(first.begin(), first.end(), second.begin(), second.end()));
+    EXPECT_TRUE(is_permutation(first.begin(), first.end(), second.begin(), second.end(),
+                               [](int x, int y) { return x == y; }));
+
+    vector<int> unequal_duplicates{1, 1, 2, 2};
+    vector<int> other_duplicates{1, 2, 2, 2};
+    EXPECT_FALSE(is_permutation(unequal_duplicates.begin(), unequal_duplicates.end(), other_duplicates.begin(),
+                                other_duplicates.end()));
+
+    vector<int> repeated_first{1, 1, 1, 2};
+    vector<int> repeated_last{2, 1, 2, 1};
+    EXPECT_FALSE(is_permutation(repeated_first.begin(), repeated_first.end(), repeated_last.begin(),
+                                repeated_last.end(), [](int x, int y) { return x == y; }));
 }

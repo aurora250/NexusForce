@@ -360,3 +360,133 @@ TEST(HeapTest, LargeRandomSequence) {
     EXPECT_EQ(v, std_v);
     EXPECT_TRUE(is_sorted(v.begin(), v.end()));
 }
+
+TEST(HeapTest, PushHeapBubblesAcrossMultipleLevelsAndStopsAtParent) {
+    auto to_std = [](const vector<int>& input) {
+        vector<int> result;
+        for (int value: input) {
+            result.push_back(value);
+        }
+        return result;
+    };
+    for (int value: {100, 0, 15, 12}) {
+        vector<int> v{20, 16, 18, 8, 14, 9, 3, 2, 4, 1};
+        auto expected = to_std(v);
+        v.push_back(value);
+        expected.push_back(value);
+        push_heap(expected.begin(), expected.end());
+        push_heap(v.begin(), v.end());
+        for (size_t i = 0; i < v.size(); ++i) {
+            EXPECT_EQ(v[i], expected[i]);
+        }
+        EXPECT_TRUE(is_heap(v.begin(), v.end()));
+    }
+    for (int value: {-100, 100, 3, 8}) {
+        vector<int> v{1, 5, 3, 9, 7, 11};
+        auto expected = to_std(v);
+        v.push_back(value);
+        expected.push_back(value);
+        push_heap(expected.begin(), expected.end(), greater<>());
+        push_heap(v.begin(), v.end(), greater<>());
+        for (size_t i = 0; i < v.size(); ++i) {
+            EXPECT_EQ(v[i], expected[i]);
+        }
+        EXPECT_TRUE(is_heap(v.begin(), v.end(), greater<>()));
+    }
+}
+
+TEST(HeapTest, MakeAndPopCoverBothChildrenAndEarlyStop) {
+    auto to_std = [](const vector<int>& input) {
+        vector<int> result;
+        for (int value: input) {
+            result.push_back(value);
+        }
+        return result;
+    };
+    vector<vector<int>> inputs = {
+            {2, 1},       {1, 2},          {3, 1, 2},
+            {1, 2, 3},    {2, 3, 1},       {4, 1, 3, 2},
+            {1, 3, 2, 4}, {5, 4, 3, 2, 1}, {10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0},
+    };
+    for (const auto& input: inputs) {
+        for (int kind = 0; kind < 2; ++kind) {
+            vector<int> v = input;
+            vector<int> expected = to_std(input);
+            if (kind == 0) {
+                make_heap(v.begin(), v.end());
+                make_heap(expected.begin(), expected.end());
+                for (size_t i = 0; i < v.size(); ++i) {
+                    EXPECT_EQ(v[i], expected[i]);
+                }
+                while (v.size() > 1) {
+                    pop_heap(v.begin(), v.end());
+                    pop_heap(expected.begin(), expected.end());
+                    for (size_t i = 0; i < v.size(); ++i) {
+                        EXPECT_EQ(v[i], expected[i]);
+                    }
+                    v.pop_back();
+                    expected.pop_back();
+                    EXPECT_TRUE(is_heap(v.begin(), v.end()));
+                }
+            } else {
+                make_heap(v.begin(), v.end(), greater<>());
+                make_heap(expected.begin(), expected.end(), greater<>());
+                for (size_t i = 0; i < v.size(); ++i) {
+                    EXPECT_EQ(v[i], expected[i]);
+                }
+                while (v.size() > 1) {
+                    pop_heap(v.begin(), v.end(), greater<>());
+                    pop_heap(expected.begin(), expected.end(), greater<>());
+                    for (size_t i = 0; i < v.size(); ++i) {
+                        EXPECT_EQ(v[i], expected[i]);
+                    }
+                    v.pop_back();
+                    expected.pop_back();
+                    EXPECT_TRUE(is_heap(v.begin(), v.end(), greater<>()));
+                }
+            }
+        }
+    }
+}
+
+TEST(HeapTest, DequePushAndPopBubblesBothWays) {
+    deque<int> d{10, 8, 9, 4, 5, 6, 7};
+    make_heap(d.begin(), d.end());
+    for (int value: {1, 11, 7, 20}) {
+        d.push_back(value);
+        push_heap(d.begin(), d.end());
+        EXPECT_TRUE(is_heap(d.begin(), d.end()));
+    }
+    while (d.size() > 1) {
+        pop_heap(d.begin(), d.end());
+        d.pop_back();
+        EXPECT_TRUE(is_heap(d.begin(), d.end()));
+    }
+
+    deque<int> m{1, 3, 2, 7, 6, 5, 4};
+    make_heap(m.begin(), m.end(), greater<>());
+    for (int value: {10, 0, 4, -5}) {
+        m.push_back(value);
+        push_heap(m.begin(), m.end(), greater<>());
+        EXPECT_TRUE(is_heap(m.begin(), m.end(), greater<>()));
+    }
+    while (m.size() > 1) {
+        pop_heap(m.begin(), m.end(), greater<>());
+        m.pop_back();
+        EXPECT_TRUE(is_heap(m.begin(), m.end(), greater<>()));
+    }
+}
+
+TEST(HeapTest, MakeHeapOfTwoOrdersAndDetectsUnsortedPair) {
+    vector<int> ascending{1, 2};
+    make_heap(ascending.begin(), ascending.end());
+    EXPECT_EQ(ascending, (vector<int>{2, 1}));
+    EXPECT_TRUE(is_heap(ascending.begin(), ascending.end()));
+    vector<int> descending{2, 1};
+    make_heap(descending.begin(), descending.end());
+    EXPECT_EQ(descending, (vector<int>{2, 1}));
+    vector<int> greater_pair{1, 2};
+    make_heap(greater_pair.begin(), greater_pair.end(), greater<>{});
+    EXPECT_EQ(greater_pair, (vector<int>{1, 2}));
+    EXPECT_TRUE(is_heap(greater_pair.begin(), greater_pair.end(), greater<>{}));
+}

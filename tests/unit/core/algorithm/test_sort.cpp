@@ -3,11 +3,97 @@
 #include <NeForce/core/algorithm/shuffle.hpp>
 #include <NeForce/core/container/list.hpp>
 #include <NeForce/core/container/vector.hpp>
-#include <NeForce/core/string/format.hpp>
+#include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
 #include <helper/algorithm.hpp>
 using namespace test;
 using namespace neforce;
+
+namespace {
+    void append_label_number(string& output, int value) {
+        char digits[16];
+        int count = 0;
+        if (value == 0) {
+            output.push_back('0');
+            return;
+        }
+        while (value > 0) {
+            digits[count++] = static_cast<char>('0' + value % 10);
+            value /= 10;
+        }
+        while (count > 0) {
+            output.push_back(digits[--count]);
+        }
+    }
+
+    string make_label_string(int group, int value) {
+        string result;
+        append_label_number(result, group);
+        result.push_back('-');
+        append_label_number(result, value);
+        return result;
+    }
+
+    template <typename Compare>
+    void verify_sort_pattern_matrix(Compare comp) {
+        for (int n = 0; n <= 130; ++n) {
+            if (n > 8 && n % 7 != 0 && n != 31 && n != 32 && n != 33 && n != 63 && n != 64 && n != 65 && n != 127 &&
+                n != 128 && n != 129) {
+                continue;
+            }
+            vector<int> ascending(static_cast<size_t>(n));
+            vector<int> descending(static_cast<size_t>(n));
+            vector<int> equal(static_cast<size_t>(n), 5);
+            vector<int> sawtooth(static_cast<size_t>(n));
+            vector<int> scattered(static_cast<size_t>(n));
+            for (int i = 0; i < n; ++i) {
+                ascending[i] = i * 3 - n;
+                descending[i] = n - i;
+                sawtooth[i] = i % 7;
+                const unsigned mixed = static_cast<unsigned>(i + 11) * 2654435761u;
+                scattered[i] = static_cast<int>(mixed >> 8) - 8000000;
+            }
+            vector<vector<int>> cases;
+            cases.push_back(ascending);
+            cases.push_back(descending);
+            cases.push_back(equal);
+            cases.push_back(sawtooth);
+            cases.push_back(scattered);
+            if (n >= 3) {
+                vector<int> almost = ascending;
+                almost[static_cast<size_t>(n / 2)] = -100000;
+                almost[static_cast<size_t>(n - 1)] = 100000;
+                cases.push_back(almost);
+                vector<int> swapped = ascending;
+                swap(*swapped.begin(), *(swapped.end() - 1));
+                cases.push_back(swapped);
+            }
+            for (vector<int>& values: cases) {
+                auto tim_input = values;
+                tim_sort(tim_input.begin(), tim_input.end(), comp);
+                EXPECT_TRUE(is_sorted(tim_input.begin(), tim_input.end(), comp)) << "n=" << n;
+
+                auto sort_input = values;
+                sort(sort_input.begin(), sort_input.end(), comp);
+                EXPECT_TRUE(is_sorted(sort_input.begin(), sort_input.end(), comp)) << "n=" << n;
+            }
+        }
+        vector<int> gallop;
+        for (int block = 0; block < 40; ++block) {
+            const int base = (block % 3 == 0) ? 0 : (block % 3 == 1 ? 5000 : -5000);
+            for (int i = 0; i < 125; ++i) {
+                gallop.push_back(base + block * 125 + i);
+            }
+        }
+        auto tim_values = gallop;
+        tim_sort(tim_values.begin(), tim_values.end(), comp);
+        EXPECT_TRUE(is_sorted(tim_values.begin(), tim_values.end(), comp));
+        auto sort_values = gallop;
+        sort(sort_values.begin(), sort_values.end(), comp);
+        EXPECT_TRUE(is_sorted(sort_values.begin(), sort_values.end(), comp));
+    }
+} // namespace
+
 
 TEST(InplaceMergeTest, Basic) {
     vector<int> v{1, 3, 5, 2, 4, 6};
@@ -675,9 +761,40 @@ TEST(TimSortTest, CustomComparator) {
 
 TEST(TimSortTest, Stability) {
     vector<stable_element> v{{3, 0}, {1, 0}, {3, 1}, {2, 0}, {1, 1}};
-    tim_sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.value < b.value; });
+    auto stable_less = [](const stable_element& a, const stable_element& b) { return a.value < b.value; };
+    tim_sort(v.begin(), v.end(), stable_less);
     vector<stable_element> expected{{1, 0}, {1, 1}, {2, 0}, {3, 0}, {3, 1}};
     EXPECT_EQ(v, expected);
+    for (int n = 0; n <= 130; ++n) {
+        if (n > 8 && n % 11 != 0 && n != 31 && n != 32 && n != 33 && n != 63 && n != 64 && n != 65 && n != 127 &&
+            n != 128 && n != 129) {
+            continue;
+        }
+        vector<stable_element> ascending(static_cast<size_t>(n));
+        vector<stable_element> descending(static_cast<size_t>(n));
+        vector<stable_element> equal(static_cast<size_t>(n));
+        vector<stable_element> scattered(static_cast<size_t>(n));
+        for (int i = 0; i < n; ++i) {
+            ascending[static_cast<size_t>(i)] = {i, i};
+            descending[static_cast<size_t>(i)] = {n - i, i};
+            equal[static_cast<size_t>(i)] = {5, i};
+            const unsigned mixed = static_cast<unsigned>(i + 3) * 2654435761u;
+            scattered[static_cast<size_t>(i)] = {static_cast<int>(mixed >> 9) % 100, i};
+        }
+        for (vector<stable_element>* values: {&ascending, &descending, &equal, &scattered}) {
+            tim_sort(values->begin(), values->end(), stable_less);
+            EXPECT_TRUE(is_sorted(values->begin(), values->end(), stable_less)) << "n=" << n;
+        }
+    }
+    vector<stable_element> gallop;
+    for (int block = 0; block < 30; ++block) {
+        const int base = (block % 3 == 0) ? 0 : (block % 3 == 1 ? 5000 : -5000);
+        for (int i = 0; i < 125; ++i) {
+            gallop.push_back({base + block * 125 + i, block * 125 + i});
+        }
+    }
+    tim_sort(gallop.begin(), gallop.end(), stable_less);
+    EXPECT_TRUE(is_sorted(gallop.begin(), gallop.end(), stable_less));
 }
 
 TEST(TimSortTest, LargeRandom) {
@@ -698,26 +815,57 @@ TEST(TimSortTest, ExactlyMultiplesOfMinRun) {
 }
 
 TEST(TimSortTest, NonTrivialStrings) {
+    auto string_less = [](const string& left, const string& right) { return left < right; };
     for (int n = 0; n <= 200; ++n) {
         vector<string> values;
         values.reserve(static_cast<size_t>(n));
         for (int i = 0; i < n; ++i) {
-            values.push_back(format("{}-{}", (i * 37) % 17, i));
+            values.push_back(make_label_string((i * 37) % 17, i));
         }
-        tim_sort(values.begin(), values.end(), [](const string& left, const string& right) { return left < right; });
+        tim_sort(values.begin(), values.end(), string_less);
         for (int i = 1; i < n; ++i) {
             ASSERT_LE(values[i - 1], values[i]) << "n=" << n << " i=" << i;
         }
     }
+    for (int n = 2; n <= 130; ++n) {
+        if (n > 8 && n % 13 != 0 && n != 31 && n != 32 && n != 33 && n != 63 && n != 64 && n != 65 && n != 127 &&
+            n != 128 && n != 129) {
+            continue;
+        }
+        vector<string> ascending;
+        vector<string> descending;
+        vector<string> equal;
+        vector<string> scattered;
+        for (int i = 0; i < n; ++i) {
+            ascending.push_back(make_label_string(i, i));
+            descending.push_back(make_label_string(n - i, i));
+            equal.push_back(make_label_string(3, i));
+            const unsigned mixed = static_cast<unsigned>(i + 7) * 2654435761u;
+            scattered.push_back(make_label_string(static_cast<int>(mixed >> 10) % 100, i));
+        }
+        for (vector<string>* values: {&ascending, &descending, &equal, &scattered}) {
+            tim_sort(values->begin(), values->end(), string_less);
+            EXPECT_TRUE(is_sorted(values->begin(), values->end(), string_less)) << "n=" << n;
+        }
+    }
+    vector<string> gallop;
+    for (int block = 0; block < 30; ++block) {
+        const int base = (block % 3 == 0) ? 0 : (block % 3 == 1 ? 5000 : -5000);
+        for (int i = 0; i < 125; ++i) {
+            gallop.push_back(make_label_string(base + block * 125 + i, i));
+        }
+    }
+    tim_sort(gallop.begin(), gallop.end(), string_less);
+    EXPECT_TRUE(is_sorted(gallop.begin(), gallop.end(), string_less));
 }
 
 TEST(InplaceMergeTest, NonTrivialStrings) {
     vector<string> values;
     for (int i = 0; i < 32; ++i) {
-        values.push_back(format("{}-{}", (i * 37) % 17, i));
+        values.push_back(make_label_string((i * 37) % 17, i));
     }
     for (int i = 0; i < 3; ++i) {
-        values.push_back(format("{}-{}", (i * 11 + 3) % 17, 32 + i));
+        values.push_back(make_label_string((i * 11 + 3) % 17, 32 + i));
     }
     insertion_sort(values.begin(), values.begin() + 32,
                    [](const string& left, const string& right) { return left < right; });
@@ -742,4 +890,17 @@ TEST(TimSortTest, GallopingBlocks) {
     sort(expected.begin(), expected.end());
     tim_sort(values.begin(), values.end());
     EXPECT_EQ(values, expected);
+}
+
+TEST(TimSortTest, BoundaryMatrixAcrossOrderedPatterns) {
+    verify_sort_pattern_matrix(less<>{});
+    verify_sort_pattern_matrix(greater<>{});
+}
+
+TEST(PartialSortTest, DoesNotReadOrWritePastLast) {
+    int values[] = {5, 1, 4, 2, 3, -999};
+    partial_sort(values, values + 2, values + 5);
+    EXPECT_EQ(values[0], 1);
+    EXPECT_EQ(values[1], 2);
+    EXPECT_EQ(values[5], -999);
 }

@@ -75,9 +75,13 @@ TEST(EqualRange, CustomCompare) {
 }
 
 TEST(MinValue, Basic) {
-    int a = 3, b = 5;
-    EXPECT_EQ(&min(a, b), &a);
-    EXPECT_EQ(min(7, 2), 2);
+    for (int order = 0; order < 2; ++order) {
+        int a = order == 0 ? 3 : 5;
+        int b = order == 0 ? 5 : 3;
+        const int expected = 3;
+        EXPECT_EQ(min(a, b), expected);
+        EXPECT_EQ(&min(a, b), order == 0 ? &a : &b);
+    }
 }
 
 TEST(MinValue, Equal) {
@@ -87,8 +91,13 @@ TEST(MinValue, Equal) {
 
 TEST(MinValue, CustomCompare) {
     auto abs_less = [](int x, int y) { return abs(x) < abs(y); };
-    int a = -10, b = 5;
-    EXPECT_EQ(&min(a, b, abs_less), &b);
+    for (int order = 0; order < 2; ++order) {
+        int a = order == 0 ? -10 : 5;
+        int b = order == 0 ? 5 : -10;
+        const int expected = 5;
+        EXPECT_EQ(min(a, b, abs_less), expected);
+        EXPECT_EQ(&min(a, b, abs_less), order == 0 ? &b : &a);
+    }
 }
 
 TEST(Median, Basic) {
@@ -331,9 +340,13 @@ TEST(Mismatch, CustomPredicate) {
 }
 
 TEST(MaxValue, Basic) {
-    int a = 3, b = 5;
-    EXPECT_EQ(&max(a, b), &b);
-    EXPECT_EQ(max(7, 2), 7);
+    for (int order = 0; order < 2; ++order) {
+        int a = order == 0 ? 3 : 5;
+        int b = order == 0 ? 5 : 3;
+        const int expected = 5;
+        EXPECT_EQ(max(a, b), expected);
+        EXPECT_EQ(&max(a, b), order == 0 ? &b : &a);
+    }
 }
 
 TEST(MaxValue, Equal) {
@@ -343,8 +356,13 @@ TEST(MaxValue, Equal) {
 
 TEST(MaxValue, CustomCompare) {
     auto abs_less = [](int x, int y) { return abs(x) < abs(y); };
-    int a = -10, b = 5;
-    EXPECT_EQ(&max(a, b, abs_less), &a);
+    for (int order = 0; order < 2; ++order) {
+        int a = order == 0 ? -10 : 5;
+        int b = order == 0 ? 5 : -10;
+        const int expected = -10;
+        EXPECT_EQ(max(a, b, abs_less), expected);
+        EXPECT_EQ(&max(a, b, abs_less), order == 0 ? &a : &b);
+    }
 }
 
 TEST(MaxInitializerList, Basic) {
@@ -397,42 +415,88 @@ TEST(CompareExtra, MedianAndMinMaxBoundaries) {
     EXPECT_EQ(*even_pair.first, 4);
     EXPECT_EQ(*even_pair.second, 1);
 
-    EXPECT_EQ(max(3, 5, greater<>{}), 3);
-    EXPECT_EQ(max(5, 3, greater<>{}), 3);
-    EXPECT_EQ(min(3, 5, greater<>{}), 5);
-    EXPECT_EQ(min(5, 3, greater<>{}), 5);
+    for (int order = 0; order < 2; ++order) {
+        const int a = order == 0 ? 3 : 5;
+        const int b = order == 0 ? 5 : 3;
+        EXPECT_EQ(max(a, b, greater<>{}), 3);
+        EXPECT_EQ(min(a, b, greater<>{}), 5);
+    }
+}
+
+TEST(MinMaxElement, PairOrderingsCoverEachBranch) {
+    vector<vector<int>> cases = {
+            {5, 4},    {4, 5},       {5, 4, 3},    {3, 4, 5},       {5, 3, 4},
+            {4, 3, 5}, {5, 4, 3, 2}, {2, 3, 4, 5}, {5, 1, 4, 2, 3}, {1, 5, 2, 4, 3},
+    };
+    for (const auto& input: cases) {
+        vector<int> v = input;
+        auto result = minmax_element(v.begin(), v.end());
+        auto smallest = min_element(v.begin(), v.end());
+        auto largest = max_element(v.begin(), v.end());
+        EXPECT_EQ(result.first, smallest);
+        EXPECT_EQ(result.second, largest);
+        EXPECT_EQ(*result.first, *min_element(input.begin(), input.end()));
+        EXPECT_EQ(*result.second, *max_element(input.begin(), input.end()));
+    }
+}
+
+TEST(LexicographicalCompare, PrefixAndBranchDirections) {
+    vector<int> a{1, 2};
+    vector<int> b{1, 2, 0};
+    vector<int> c{1, 3};
+    vector<int> d{1, 2};
+    EXPECT_TRUE(lexicographical_compare(a.begin(), a.end(), b.begin(), b.end()));
+    EXPECT_FALSE(lexicographical_compare(b.begin(), b.end(), a.begin(), a.end()));
+    EXPECT_TRUE(lexicographical_compare(a.begin(), a.end(), c.begin(), c.end()));
+    EXPECT_FALSE(lexicographical_compare(c.begin(), c.end(), a.begin(), a.end()));
+    EXPECT_FALSE(lexicographical_compare(a.begin(), a.end(), d.begin(), d.end()));
+    EXPECT_FALSE(lexicographical_compare(d.begin(), d.end(), a.begin(), a.end()));
+    vector<int> empty;
+    EXPECT_FALSE(lexicographical_compare(empty.begin(), empty.end(), empty.begin(), empty.end()));
+    EXPECT_TRUE(lexicographical_compare(empty.begin(), empty.end(), a.begin(), a.end()));
+    EXPECT_FALSE(lexicographical_compare(a.begin(), a.end(), empty.begin(), empty.end()));
+    auto less_int = [](int left, int right) { return left < right; };
+    EXPECT_TRUE(lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(), less_int));
+    EXPECT_FALSE(lexicographical_compare(b.begin(), b.end(), a.begin(), a.end(), less_int));
+    EXPECT_TRUE(lexicographical_compare(a.begin(), a.end(), c.begin(), c.end(), less_int));
+    EXPECT_FALSE(lexicographical_compare(c.begin(), c.end(), a.begin(), a.end(), less_int));
+    EXPECT_FALSE(lexicographical_compare(a.begin(), a.end(), d.begin(), d.end(), less_int));
+    EXPECT_FALSE(lexicographical_compare(d.begin(), d.end(), a.begin(), a.end(), less_int));
+    EXPECT_FALSE(lexicographical_compare(empty.begin(), empty.end(), empty.begin(), empty.end(), less_int));
+    EXPECT_TRUE(lexicographical_compare(empty.begin(), empty.end(), a.begin(), a.end(), less_int));
+    EXPECT_FALSE(lexicographical_compare(a.begin(), a.end(), empty.begin(), empty.end(), less_int));
 }
 
 TEST(CompareExtra, MixedSignedIntegralComparisons) {
-    EXPECT_TRUE(compare_equal(1, 1u));
-    EXPECT_TRUE(compare_equal(-1, -1));
-    EXPECT_FALSE(compare_equal(-1, 1u));
-    EXPECT_FALSE(compare_equal(1, -1));
-    EXPECT_TRUE(compare_equal(-1, static_cast<unsigned>(-1)) == false);
-
-    EXPECT_TRUE(compare_not_equal(-1, 1u));
-    EXPECT_FALSE(compare_not_equal(4, 4u));
-
-    EXPECT_TRUE(compare_less(-1, 1u));
-    EXPECT_TRUE(compare_less(1, 2u));
-    EXPECT_TRUE(compare_less(-1, static_cast<unsigned>(-1)));
-    EXPECT_FALSE(compare_less(2, 1u));
-    EXPECT_TRUE(compare_less(-1, -2) == false);
-    EXPECT_TRUE(compare_less(-2, -1));
-    EXPECT_TRUE(compare_less(1u, -1) == false);
-    EXPECT_TRUE(compare_less(1u, 2));
-    EXPECT_TRUE(compare_less(3u, 2) == false);
-
-    EXPECT_TRUE(compare_greater(1u, -1));
-    EXPECT_TRUE(compare_greater(-1, -2));
-    EXPECT_FALSE(compare_greater(-2, -1));
-    EXPECT_TRUE(compare_greater(2u, 1));
-    EXPECT_TRUE(compare_greater(1u, 2) == false);
-
-    EXPECT_TRUE(compare_less_equal(-1, 1u));
-    EXPECT_TRUE(compare_less_equal(2, 2u));
-    EXPECT_FALSE(compare_less_equal(3, 2u));
-    EXPECT_TRUE(compare_greater_equal(1u, 1));
-    EXPECT_TRUE(compare_greater_equal(-1, -1));
-    EXPECT_FALSE(compare_greater_equal(-2, -1));
+    const int signed_values[] = {-5, -1, 0, 1, 5};
+    const unsigned unsigned_values[] = {0u, 1u, 2u, 5u, 0x7fffffffu, 0x80000000u, 0xffffffffu};
+    for (int s: signed_values) {
+        for (unsigned u: unsigned_values) {
+            const bool less = s < 0 || static_cast<unsigned>(s) < u;
+            const bool reverse_less = s >= 0 && u < static_cast<unsigned>(s);
+            const bool equal = s >= 0 && static_cast<unsigned>(s) == u;
+            EXPECT_EQ(compare_less(s, u), less);
+            EXPECT_EQ(compare_less(u, s), reverse_less);
+            EXPECT_EQ(compare_equal(s, u), equal);
+            EXPECT_EQ(compare_equal(u, s), equal);
+            EXPECT_EQ(compare_not_equal(s, u), !equal);
+            EXPECT_EQ(compare_not_equal(u, s), !equal);
+            EXPECT_EQ(compare_greater(s, u), reverse_less);
+            EXPECT_EQ(compare_greater(u, s), less);
+            EXPECT_EQ(compare_less_equal(s, u), !reverse_less);
+            EXPECT_EQ(compare_less_equal(u, s), !less);
+            EXPECT_EQ(compare_greater_equal(s, u), !less);
+            EXPECT_EQ(compare_greater_equal(u, s), !reverse_less);
+        }
+    }
+    const int same_values[] = {-5, 0, 5};
+    for (int a: same_values) {
+        for (int b: same_values) {
+            EXPECT_EQ(compare_equal(a, b), a == b);
+            EXPECT_EQ(compare_less(a, b), a < b);
+            EXPECT_EQ(compare_greater(a, b), a > b);
+            EXPECT_EQ(compare_less_equal(a, b), a <= b);
+            EXPECT_EQ(compare_greater_equal(a, b), a >= b);
+        }
+    }
 }

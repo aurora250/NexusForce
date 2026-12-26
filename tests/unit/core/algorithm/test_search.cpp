@@ -293,3 +293,61 @@ TEST(FindFirstOfTest, CustomPredicate) {
     it = find_first_of(v.begin(), v.end(), pool.begin(), pool.end(), [](int a, int b) { return a % b == 0; });
     EXPECT_EQ(it, v.begin() + 2);
 }
+
+TEST(BinarySearchTest, MissingValuesOnBothSides) {
+    vector<int> v{2, 4, 6, 8};
+    EXPECT_FALSE(binary_search(v.begin(), v.end(), 1));
+    EXPECT_FALSE(binary_search(v.begin(), v.end(), 9));
+    EXPECT_FALSE(binary_search(v.begin(), v.end(), 5));
+    EXPECT_TRUE(binary_search(v.begin(), v.end(), 2));
+    EXPECT_TRUE(binary_search(v.begin(), v.end(), 8));
+    EXPECT_FALSE(binary_search(v.begin(), v.end(), 1, greater<>{}));
+    EXPECT_FALSE(binary_search(v.begin(), v.end(), 9, greater<>{}));
+    vector<int> empty;
+    EXPECT_FALSE(binary_search(empty.begin(), empty.end(), 1));
+}
+
+TEST(IncludesTest, SubsequenceElementSmallerThanCurrentMainReturnsFalse) {
+    vector<int> main_values{2, 4, 6};
+    vector<int> smaller{1, 3};
+    EXPECT_FALSE(includes(main_values.begin(), main_values.end(), smaller.begin(), smaller.end()));
+    vector<int> trailing{2, 4, 6, 8};
+    EXPECT_TRUE(includes(main_values.begin(), main_values.end(), trailing.begin(), trailing.end() - 1));
+    EXPECT_FALSE(includes(main_values.begin(), main_values.end(), trailing.begin(), trailing.end()));
+}
+
+TEST(SearchNTest, ZeroCountAndRestartAfterPartialRun) {
+    vector<int> v{1, 2, 1, 1, 3, 1, 1, 1};
+    EXPECT_EQ(search_n(v.begin(), v.end(), 0, 1), v.begin());
+    EXPECT_EQ(search_n(v.begin(), v.end(), 0, 1, g_equal_to), v.begin());
+    EXPECT_EQ(search_n(v.begin(), v.end(), 2, 1), v.begin() + 2);
+    EXPECT_EQ(search_n(v.begin(), v.end(), 3, 1), v.begin() + 5);
+    EXPECT_EQ(search_n(v.begin(), v.end(), 2, 1, g_equal_to), v.begin() + 2);
+    EXPECT_EQ(search_n(v.begin(), v.end(), 4, 1, g_equal_to), v.end());
+    EXPECT_EQ(search_n(v.begin(), v.end(), 2, 9, g_equal_to), v.end());
+    vector<int> none{2, 3, 4};
+    EXPECT_EQ(search_n(none.begin(), none.end(), 2, 1, g_equal_to), none.end());
+}
+
+TEST(AdjacentFindTest, PredicateFalseThroughWholeRangeThenMatchAtEnd) {
+    vector<int> v{10, 20, 30, 40};
+    auto adjacent = [](int left, int right) { return right - left == 10; };
+    EXPECT_EQ(adjacent_find(v.begin(), v.end(), adjacent), v.begin());
+    vector<int> no_match{1, 3, 6, 10};
+    EXPECT_EQ(adjacent_find(no_match.begin(), no_match.end(), adjacent), no_match.end());
+    vector<int> single{7};
+    EXPECT_EQ(adjacent_find(single.begin(), single.end(), adjacent), single.end());
+    vector<int> empty;
+    EXPECT_EQ(adjacent_find(empty.begin(), empty.end(), adjacent), empty.end());
+}
+
+TEST(SearchTest, EqualLengthRangeMatchesFirstElement) {
+    vector<int> haystack{4, 7, 9, 11};
+    vector<int> same_length{7, 9, 11, 4};
+    vector<int> matching_prefix{4, 7, 9, 11};
+    EXPECT_EQ(search(haystack.begin(), haystack.end(), same_length.begin(), same_length.end()), haystack.end());
+    EXPECT_EQ(search(haystack.begin(), haystack.end(), matching_prefix.begin(), matching_prefix.end()),
+              haystack.begin());
+    vector<int> empty;
+    EXPECT_EQ(search(empty.begin(), empty.end(), empty.begin(), empty.end()), empty.begin());
+}

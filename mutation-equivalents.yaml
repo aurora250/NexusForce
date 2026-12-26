@@ -135,3 +135,27 @@ equivalents:
   - {file: "src/core/string/regex/engine_compiler.hpp", line: 1264, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "first == 0x80 时附加 ASCII 展开为空操作"}
   - {file: "src/core/string/regex/engine_compiler.hpp", line: 1264, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "last == 0x80 时主循环已覆盖 ASCII 首字节，附加展开可省略"}
   - {file: "src/core/string/regex/engine_vm.hpp", line: 254, column: 28, mutator: "cxx_ge_to_gt", replacement: ">", reason: "pos == maximum 时 lookbehind 下界在两种写法下都为 0"}
+  - {file: "include/NeForce/core/algorithm/compare.hpp", line: 478, column: 33, mutator: "cxx_lt_to_le", replacement: "<=", reason: "结果非零时才比较result<0，result<=0在非零条件下等价"}
+  - {file: "include/NeForce/core/algorithm/compare.hpp", line: 576, column: 19, mutator: "cxx_ge_to_gt", replacement: ">", reason: "u为有符号且t为无符号；u==0时t<make_unsigned(u)即t<0恒假，两分支结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 658, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅在左右分区相等时选择先递归哪一侧，分区与最终排序结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 735, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅边界长度多执行一次内省分区，随后仍由排序收尾保证同一有序结果"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 744, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅相等大小时交换递归侧选择，两个分支均完成同一范围排序"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 763, column: 14, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅x==1多循环一次，使深度上限由0变1；单元素排序不进入分区循环，结果不变"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 798, column: 22, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "调度阶段已保证范围不大于threshold；等于threshold时两个分支都只执行插入排序"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 844, column: 18, mutator: "cxx_ge_to_gt", replacement: ">", reason: "仅改变64元素时的最小run长度启发值，任意最小run都产生相同稳定排序结果"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 942, column: 32, mutator: "cxx_ge_to_gt", replacement: ">", reason: "仅改变右run进入gallop模式的阈值，归并结果仍为同一有序稳定序列"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 951, column: 40, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅改变gallop阈值自减条件，后续仍正确稳定归并整个范围"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 960, column: 31, mutator: "cxx_ge_to_gt", replacement: ">", reason: "仅改变左run进入gallop模式的阈值，输出排序序列一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 971, column: 40, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅改变左run gallop阈值自减条件，归并结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1002, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "count==2时仅提前退出collapse；主循环结束后仍合并所有run，最终稳定排序结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1005, column: 23, mutator: "cxx_ge_to_gt", replacement: ">", reason: "仅切换相邻run的合并顺序，稳定归并的最终序列一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1005, column: 54, mutator: "cxx_le_to_lt", replacement: "<", reason: "仅切换相邻run的合并触发时机，最终全部run归并结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1006, column: 44, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅选择先合并哪一对相邻run，最终稳定排序结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1011, column: 47, mutator: "cxx_le_to_lt", replacement: "<", reason: "仅改变相邻run是否立即合并，主循环后仍归并全部run，结果一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1023, column: 24, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅改变run长度等于minrun时是否再执行二分插入扩展，最终有序稳定序列一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1036, column: 19, mutator: "cxx_ge_to_gt", replacement: ">", reason: "仅改变剩余run合并顺序，所有run最终仍稳定归并"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1036, column: 50, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅选择先合并哪一对相邻run，最终有序序列一致"}
+  - {file: "include/NeForce/core/algorithm/sort.hpp", line: 1070, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "长度等于4时多执行一次分区后仍由插入排序完成收尾，nth_element前后分区性质一致"}
+  - {file: "include/NeForce/core/algorithm/heap.hpp", line: 367, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅范围剩余长度等于1时进入循环；pop_heap对长度1立即返回，随后长度变0退出，结果与不进入相同"}
+  - {file: "include/NeForce/core/algorithm/shift.hpp", line: 933, column: 40, mutator: "cxx_ge_to_gt", replacement: ">", reason: "n==dist时继续路径计算new_last==first且移动空范围[last,last)，返回值与直接返回first及无副作用完全一致"}
+  - {file: "include/NeForce/core/algorithm/shift.hpp", line: 964, column: 40, mutator: "cxx_ge_to_gt", replacement: ">", reason: "n==dist时继续路径计算new_first==last且反向移动空范围[first,first)，返回值与直接返回last及无副作用完全一致"}

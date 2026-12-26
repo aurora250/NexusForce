@@ -47,3 +47,19 @@ TEST(CoreParallelAlgorithmTest, TransformReduceVisitsEveryListElementExactlyOnce
     EXPECT_EQ(visits.load(memory_order_relaxed), 13);
     EXPECT_EQ(result, 213);
 }
+
+TEST(CoreParallelAlgorithmTest, TransformReduceAtThresholdPreservesSerialFoldOrder) {
+    int data[10];
+    for (int i = 0; i < 10; ++i) {
+        data[i] = i + 1;
+    }
+    int expected = 0;
+    for (int i = 0; i < 10; ++i) {
+        expected = expected * 2 + (data[i] + 1);
+    }
+    int actual = 0;
+    transform_reduce(
+            data, data + 10, [](int value) { return value + 1; }, [](int left, int right) { return left * 2 + right; },
+            actual);
+    EXPECT_EQ(actual, expected);
+}
