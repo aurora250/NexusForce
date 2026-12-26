@@ -436,7 +436,7 @@ jobs:
                 -DNEXUSFORCE_BUILD_EXAMPLES=OFF
                 -DNEXUSFORCE_BUILD_BENCHMARKS=OFF
                 -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON
-                "-DVCPKG_MANIFEST_FEATURES=openssl;pcre2;zlib;gtest"
+                "-DVCPKG_MANIFEST_FEATURES=zlib;brotli;gtest"
               )
               ;;
             cross-*)
@@ -771,6 +771,7 @@ jobs:
           config['isa']['x64']['level'] = 'BASELINE'
           config['isa']['x64']['extensions']['aes-ni'] = False
           config['isa']['x64']['extensions']['pclmul'] = False
+          config['isa']['x64']['extensions']['vaes'] = False
           with open('config.json', 'w', encoding='utf-8') as handle:
               json.dump(config, handle, indent=2)
               handle.write('\n')
@@ -836,6 +837,9 @@ jobs:
             "$VM_DIR" "$VM_DIR/id_ed25519" 2222
           bash scripts/ci/freebsd-qemu.sh "${{ matrix.arch }}" wait \
             "$VM_DIR" "$VM_DIR/id_ed25519" 2222 tester
+          SSH=(ssh -i "$VM_DIR/id_ed25519" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -p 2222)
+          "${SSH[@]}" root@127.0.0.1 \
+            "ifconfig lo0 inet 127.0.0.2 255.255.255.255 alias; ifconfig lo0 inet 127.0.0.3 255.255.255.255 alias; ifconfig lo0 inet 127.0.0.4 255.255.255.255 alias"
 
       - name: Copy FreeBSD test binaries into the VM
         run: |
@@ -868,11 +872,12 @@ jobs:
 
           PLUGIN_DST="$PWD/$PLUGIN"
           "${SSH[@]}" root@127.0.0.1 "mkdir -p /tmp/nf/bin /tmp/nf/lib '$(dirname "$PLUGIN_DST")' && chown -R tester /tmp/nf"
-          "${SSH[@]}" tester@127.0.0.1 "mkdir -p /tmp/nf/snapshots"
+          "${SSH[@]}" tester@127.0.0.1 "mkdir -p /tmp/nf/snapshots /tmp/nf/tests/resource"
           "${SCP[@]}" "$TEST_BIN" tester@127.0.0.1:/tmp/nf/bin/
           "${SCP[@]}" "$LIB" tester@127.0.0.1:/tmp/nf/lib/libNexusForce.so.2
           "${SCP[@]}" "$PLUGIN" tester@127.0.0.1:/tmp/nf/NexusForceTestPlugin.so
           "${SCP[@]}" -r tests/unit/tui/snapshots/. tester@127.0.0.1:/tmp/nf/snapshots/
+          "${SCP[@]}" -r tests/resource/. tester@127.0.0.1:/tmp/nf/tests/resource/
           "${SSH[@]}" root@127.0.0.1 "cp /tmp/nf/NexusForceTestPlugin.so '$PLUGIN_DST' && chmod 644 '$PLUGIN_DST'"
 
       - name: Run FreeBSD unit tests under QEMU
@@ -883,7 +888,7 @@ jobs:
           status=255
           for attempt in 1 2 3; do
             "${SSH[@]}" tester@127.0.0.1 \
-              "cd /tmp/nf && LD_LIBRARY_PATH=/tmp/nf/lib NEFORCE_SNAPSHOT_DIR=/tmp/nf/snapshots timeout 3600 ./bin/NexusForceUnitTests --gtest_color=no --gtest_output=xml:/tmp/nf/results.xml"
+              "cd /tmp/nf && ulimit -c 0 && LD_LIBRARY_PATH=/tmp/nf/lib NEFORCE_SNAPSHOT_DIR=/tmp/nf/snapshots NEFORCE_TLS_VECTOR_DIR=/tmp/nf/tests/resource/vectors timeout 3600 ./bin/NexusForceUnitTests --gtest_color=no --gtest_output=xml:/tmp/nf/results.xml"
             status=$?
             # 255 is the SSH transport dying before the remote command returned its own status.
             # A QEMU guest can lose the connection while a service restarts; rerun instead of

@@ -569,3 +569,65 @@ TEST_F(SslStreamTest, Dtls13ClosedStreamShortCircuitsEarlyDataAndVersionQueries)
     EXPECT_FALSE(stream.write_early_data("x", 1));
     EXPECT_EQ(stream.protocol_version(), tls_version::tls_1_3);
 }
+
+TEST_F(SslStreamTest, SessionResumableCoversUninitializedAndStoredSession) {
+    ssl_stream empty;
+    EXPECT_FALSE(empty.session_resumable());
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_stream stream(ctx);
+    const byte_vector secret(32, 0x5a);
+    const optional<tls_session> session = tls_session::create(
+            tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+            const_byte_view(secret.data(), secret.size()), const_byte_view(), system_clock::now(), seconds(60));
+    ASSERT_TRUE(session.has_value());
+    stream.set_session(make_shared<tls_session>(*session));
+    EXPECT_TRUE(stream.session_resumable());
+}
+
+TEST_F(SslStreamTest, AsyncReadReturnsZeroAfterPeerCloseNotify) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    tcp_acceptor acceptor;
+    const auto bind = ip_address::parse("127.0.0.1", ports{0});
+    ASSERT_TRUE(bind);
+    acceptor.open(*bind, 4);
+    const auto endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    thread server_thread([&]() {
+        try {
+            tcp_socket tcp = acceptor.accept();
+            ssl_stream server(server_ctx);
+            server.set_fd(tcp.native_handle());
+            server.accept();
+            server.write_all("x", 1);
+            server.shutdown();
+            server.close();
+            tcp.close();
+        } catch (...) {
+        }
+    });
+    ssl_context client_ctx(ssl_method::tls_client);
+    client_ctx.set_verify_mode(ssl_verify::none);
+    tcp_socket tcp;
+    tcp.open();
+    ASSERT_TRUE(tcp.connect(*endpoint, milliseconds(2000)));
+    ssl_stream client(client_ctx);
+    client.set_fd(tcp.native_handle());
+    reactor ioc;
+    const auto handshake = ::test::run(ioc, client.async_handshake());
+    ASSERT_TRUE(handshake);
+    char buffer[4] = {};
+    const auto first = ::test::run(ioc, client.async_read_some({buffer, sizeof(buffer)}));
+    ASSERT_TRUE(first);
+    ASSERT_EQ(*first, 1u);
+    EXPECT_EQ(buffer[0], 'x');
+    const auto closed = ::test::run(ioc, client.async_read_some({buffer, sizeof(buffer)}));
+    ASSERT_TRUE(closed);
+    EXPECT_EQ(*closed, 0u);
+    client.close();
+    tcp.close();
+    server_thread.join();
+}

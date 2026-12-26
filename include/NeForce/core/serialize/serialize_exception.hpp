@@ -26,7 +26,7 @@ NEFORCE_ERROR_BUILD_FINAL_CLASS(serialize_exception, value_exception, "Serializa
  * @struct deserialize_exception
  * @brief 反序列化异常
  */
-struct deserialize_exception : value_exception {
+struct NEFORCE_API deserialize_exception : value_exception {
     string property_path; ///< 失败的属性路径
 
     explicit deserialize_exception(const char* info = "Deserialization failed.", string path = "") noexcept :

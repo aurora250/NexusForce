@@ -166,6 +166,27 @@
 }
 
 # =============================================================================
+# 日志 fork 测试子进程 — 继承的线程池 thread_data
+# =============================================================================
+# LoggerQualityTest.ForkChildLogsWithoutDuplicatingBuffers 在启用异步日志
+# (logger::enable_async) 后 fork，子进程通过 _exit 退出；父进程线程池的
+# thread_data 无法在子进程中 join/析构，Valgrind 将这几个预分配块报告为
+# definitely lost。父进程正常 disable_async 时没有泄漏，这里只匹配该测试。
+# =============================================================================
+
+{
+   logger_fork_child_thread_pool_worker_data
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:_Znwm
+   ...
+   fun:*enable_async*
+   ...
+   fun:*ForkChildLogsWithoutDuplicatingBuffers*
+   ...
+}
+
+# =============================================================================
 # crash_dump ELF core 写入自身内存段
 # =============================================================================
 # crash_dump 的 ELF 写入器按 /proc/self/maps 把自身的可读内存段 pwrite 到 core 文件，

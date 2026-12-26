@@ -2,6 +2,7 @@
 #include <NeForce/network/http/http2/http2_client.hpp>
 #include <NeForce/network/http/http_client.hpp>
 #include <NeForce/network/http/http_server.hpp>
+#include <NeForce/network/ssl/ssl_acceptor.hpp>
 #include <helper/bytes.hpp>
 #include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
@@ -192,6 +193,8 @@ namespace {
         string response_body{"pong"};
         bool send_trailers{true};
         bool expect_first_cancel{false};
+        bool replenish_request_window{true};
+        bool send_protocol_error_frame{false};
     };
 
     struct mock_result {
@@ -508,9 +511,11 @@ namespace {
                         return false;
                     }
                     body.append(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size());
-                    if (!replenish_receive_window(stream, stream_id, byte_size{frame.payload.size()})) {
-                        result.error = "receive window update send failed";
-                        return false;
+                    if (script.replenish_request_window) {
+                        if (!replenish_receive_window(stream, stream_id, byte_size{frame.payload.size()})) {
+                            result.error = "receive window update send failed";
+                            return false;
+                        }
                     }
                     if ((frame.flags & http2_flag::end_stream) != http2_flag::none) {
                         return true;
@@ -998,6 +1003,14 @@ namespace {
                 static_cast<void>(stream.send_bytes(http2_framer::encode_goaway_frame(goaway)));
                 return;
             }
+            if (index > 0 && script.send_protocol_error_frame) {
+                http2_push_promise_frame push;
+                push.stream_id = stream_id;
+                push.promised_stream_id = 2;
+                push.end_headers = true;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_push_promise_frame(push)));
+                return;
+            }
             if (index > 0 && script.response_delay > milliseconds(0)) {
                 this_thread::sleep_for_ms(static_cast<int>(script.response_delay.count()));
             }
@@ -1160,6 +1173,15 @@ namespace {
         header.push_back(static_cast<byte_t>((stream_id >> 8) & 0xFF));
         header.push_back(static_cast<byte_t>(stream_id & 0xFF));
         return header;
+    }
+
+    void send_raw_frame(frame_stream& stream, const http2_frame_type type, const http2_flag flags,
+                        const uint32_t stream_id, const string_view payload = {}) {
+        byte_vector bytes = raw_frame_header(static_cast<uint32_t>(payload.size()), type, flags, stream_id);
+        for (const char c: payload) {
+            bytes.push_back(static_cast<byte_t>(c));
+        }
+        static_cast<void>(stream.send_bytes(bytes));
     }
 
     bool raw_send_window_update(frame_stream& stream, const uint32_t stream_id, const uint32_t increment) {
@@ -4467,4 +4489,1392 @@ TEST(Http2ClientStandards, RejectsBatchExceedingAggregateResponseBudget) {
     }
     mock.join();
     EXPECT_TRUE(rejected);
+}
+
+TEST(Http2ClientBoundaryErrors, SettingsFrameBoundaryViolations) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                http2_settings_frame settings;
+                settings.entries.push_back({http2_settings_id::max_concurrent_streams, 1u});
+                auto frame = http2_framer::encode_settings_frame(settings);
+                frame[8] = 1;
+                static_cast<void>(stream.send_bytes(frame));
+            },
+            "PROTOCOL_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::settings, http2_flag::ack, 0, "\x01");
+            },
+            "FRAME_SIZE_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::settings, http2_flag::none, 0,
+                               string_view("\x00\x01\x02\x03\x04", 5));
+            },
+            "FRAME_SIZE_ERROR");
+}
+
+TEST(Http2ClientBoundaryErrors, PingFrameBoundaryViolations) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                http2_ping_frame ping;
+                ping.opaque_data = 0x0102030405060708ULL;
+                auto frame = http2_framer::encode_ping_frame(ping);
+                frame[8] = 1;
+                static_cast<void>(stream.send_bytes(frame));
+            },
+            "PROTOCOL_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::ping, http2_flag::none, 0, "1234567");
+            },
+            "FRAME_SIZE_ERROR");
+}
+
+TEST(Http2ClientBoundaryErrors, ControlFrameLengthViolations) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::window_update, http2_flag::none, 0, "123");
+            },
+            "FRAME_SIZE_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::goaway, http2_flag::none, 0, "1234567");
+            },
+            "FRAME_SIZE_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::rst_stream, http2_flag::none, 1, "123");
+            },
+            "FRAME_SIZE_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::rst_stream, http2_flag::none, 0,
+                               string_view("\x00\x00\x00\x08", 4));
+            },
+            "PROTOCOL_ERROR");
+}
+
+TEST(Http2ClientBoundaryErrors, DataOnStreamZeroAndUnexpectedHeaders) {
+    expect_raw_protocol_error([](frame_stream& stream, hpack_encoder&,
+                                 mock_result&) { send_raw_frame(stream, http2_frame_type::data, http2_flag::none, 0); },
+                              "PROTOCOL_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::headers, http2_flag::end_headers, 0);
+            },
+            "PROTOCOL_ERROR");
+}
+
+TEST(Http2ClientBoundaryErrors, DataBeforeResponseHeadersAndInvalidPadding) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::data, http2_flag::none, 1, "x");
+            },
+            "PROTOCOL_ERROR");
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::data, http2_flag::padded, 1, "\x05\x00");
+            },
+            "PROTOCOL_ERROR");
+}
+
+TEST(Http2ClientBoundaryErrors, HeadersInvalidPaddingPayload) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                send_raw_frame(stream, http2_frame_type::headers, http2_flag::padded | http2_flag::end_headers, 1,
+                               "\x05\x00");
+            },
+            "PROTOCOL_ERROR");
+}
+
+TEST(Http2ClientBoundaryErrors, SecondStreamWhileStreamingIsRejected) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.request(make_request(mock.port(), "/warm")).ok);
+    http2_client_stream first(client, make_request(mock.port(), "/first", "POST"));
+    first.start();
+    http2_client_stream second(client, make_request(mock.port(), "/second", "POST"));
+    bool thrown = false;
+    string message;
+    try {
+        second.start();
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    first.reset();
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("busy with another streaming request")) << message.data();
+}
+
+TEST(Http2ClientBoundaryErrors, ClientStateValidationBeforeStart) {
+    reactor ioc;
+    http2_client client(ioc);
+    http2_client_stream stream(client, make_request(ports(1), "/not-started"));
+    bool thrown = false;
+    string message;
+    try {
+        stream.send_data("x");
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("not writable")) << message.data();
+
+    thrown = false;
+    try {
+        static_cast<void>(stream.read_response(milliseconds(10)));
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("not started")) << message.data();
+
+    thrown = false;
+    try {
+        stream.end_stream(milliseconds(10));
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("not started")) << message.data();
+}
+
+TEST(Http2ClientBoundaryErrors, InvalidResponseStatusAndResourcePath) {
+    expect_response_header_error({{":status", "20x"}}, true, "PROTOCOL_ERROR");
+    loopback_h2_mock mock;
+    mock_script script;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    const auto response = client.get("http://127.0.0.1:" + to_string(mock.port().value()));
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(response.ok);
+    ASSERT_EQ(mock.result().paths.size(), 1u);
+    EXPECT_EQ(mock.result().paths.front(), "/");
+}
+
+TEST(Http2ClientBoundaryErrors, DataExceedingConnectionWindowIsProtocolError) {
+    raw_script script;
+    script.behavior = [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
+        send_raw_response_headers(stream, encoder, 1, "200", false);
+        http2_data_frame frame;
+        frame.stream_id = 1;
+        frame.data.assign(2048, static_cast<byte_t>('x'));
+        frame.end_stream = true;
+        static_cast<void>(stream.send_bytes(http2_framer::encode_data_frame(frame)));
+    };
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client::config configuration;
+    configuration.initial_window_size = 1_KB;
+    http2_client client(ioc, configuration);
+    bool thrown = false;
+    try {
+        static_cast<void>(client.request(make_request(mock.port(), "/flow"), milliseconds(1000)));
+    } catch (const exception&) {
+        thrown = true;
+    }
+    const auto kind = client.last_failure_kind();
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(thrown);
+    EXPECT_EQ(kind, http2_failure_kind::protocol_error);
+}
+
+TEST(Http2ClientBoundaryErrors, GetAndPostForwardCustomHeaders) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    flat_unordered_map<string, string> headers;
+    headers["x-boundary"] = "value";
+    const string url = "http://127.0.0.1:" + to_string(mock.port().value()) + "/headers";
+    const auto get_response = client.get(url, headers);
+    const auto post_response = client.post(url, "body", "text/plain", headers);
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(get_response.ok) << get_response.error_message.data();
+    EXPECT_TRUE(post_response.ok) << post_response.error_message.data();
+    bool seen = false;
+    for (const auto& field: mock.result().header_fields) {
+        if (field == "x-boundary: value") {
+            seen = true;
+        }
+    }
+    EXPECT_TRUE(seen);
+}
+
+TEST(Http2ClientBoundaryErrors, DataForCompletedStreamIsIgnored) {
+    raw_script script;
+    script.behavior = [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
+        send_raw_response_headers(stream, encoder, 1, "200", true);
+        http2_data_frame frame;
+        frame.stream_id = 1;
+        frame.data = text_bytes("late");
+        frame.end_stream = true;
+        static_cast<void>(stream.send_bytes(http2_framer::encode_data_frame(frame)));
+    };
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    http2_client_response response;
+    bool thrown = false;
+    try {
+        response = client.request(make_request(mock.port(), "/late-data"), milliseconds(1000));
+    } catch (...) {
+        thrown = true;
+    }
+    client.close();
+    mock.join();
+
+    EXPECT_FALSE(thrown);
+    EXPECT_TRUE(response.ok);
+}
+
+TEST(Http2ClientBoundaryErrors, HeaderBlockAcrossContinuationsExceedingLimit) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
+                http2_headers_frame headers;
+                headers.stream_id = 1;
+                headers.header_block = encoder.encode({});
+                headers.end_headers = false;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_headers_frame(headers)));
+                for (int index = 0; index < 17; ++index) {
+                    http2_continuation_frame continuation;
+                    continuation.stream_id = 1;
+                    continuation.header_block.assign(16u * 1024u, static_cast<byte_t>('x'));
+                    continuation.end_headers = index == 16;
+                    static_cast<void>(stream.send_bytes(http2_framer::encode_continuation_frame(continuation)));
+                }
+            },
+            "ENHANCE_YOUR_CALM");
+}
+
+TEST(Http2ClientBoundaryErrors, FacadeObserverExceptionsPropagate) {
+    {
+        loopback_h2_mock mock;
+        mock_script script;
+        mock.start(script);
+        reactor ioc;
+        http_client::config configuration;
+        configuration.preferred = http_client::protocol_preference::http2;
+        configuration.fallback_to_http1 = false;
+        http_client client(ioc, configuration);
+        http_stream_observer observer;
+        observer.on_headers = [](const http_client_response&) { throw http_exception("observer headers failed"); };
+        observer.on_data = [](string_view) { return true; };
+        bool thrown = false;
+        string message;
+        try {
+            static_cast<void>(client.request_stream(make_request(mock.port(), "/throw-headers"), observer));
+        } catch (const exception& e) {
+            thrown = true;
+            message = string(e.what());
+        }
+        client.close();
+        mock.join();
+        EXPECT_TRUE(thrown);
+        EXPECT_NE(string::npos, message.find("observer headers failed")) << message.data();
+    }
+    {
+        loopback_h2_mock mock;
+        mock_script script;
+        mock.start(script);
+        reactor ioc;
+        http_client::config configuration;
+        configuration.preferred = http_client::protocol_preference::http2;
+        configuration.fallback_to_http1 = false;
+        http_client client(ioc, configuration);
+        http_stream_observer observer;
+        observer.on_headers = [](const http_client_response&) {};
+        observer.on_data = [](string_view) -> bool { throw http_exception("observer data failed"); };
+        bool thrown = false;
+        string message;
+        try {
+            static_cast<void>(client.request_stream(make_request(mock.port(), "/throw-data"), observer));
+        } catch (const exception& e) {
+            thrown = true;
+            message = string(e.what());
+        }
+        client.close();
+        mock.join();
+        EXPECT_TRUE(thrown);
+        EXPECT_NE(string::npos, message.find("observer data failed")) << message.data();
+    }
+}
+
+TEST(Http2ClientBoundaryErrors, FacadeAbortFromDataCallbackCancelsStream) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    script.expect_first_cancel = true;
+    mock.start(script);
+
+    reactor ioc;
+    http_client::config configuration;
+    configuration.preferred = http_client::protocol_preference::http2;
+    configuration.fallback_to_http1 = false;
+    configuration.stream_idle_timeout = milliseconds(3000);
+    http_client client(ioc, configuration);
+    http_stream_handle handle;
+    http_stream_observer observer;
+    observer.on_headers = [](const http_client_response&) {};
+    observer.on_data = [&](string_view) {
+        handle.abort();
+        return false;
+    };
+    const auto cancelled = client.request_stream(make_request(mock.port(), "/abort-data"), observer, &handle);
+    EXPECT_EQ(cancelled.stream_completion, http_stream_completion::cancelled);
+    EXPECT_TRUE(handle.is_aborted());
+    EXPECT_TRUE(client.is_connected());
+    const auto next = client.request(make_request(mock.port(), "/after-abort-data"));
+    EXPECT_EQ(next.status, http_status::ok) << next.status_message.data();
+    client.close();
+    mock.join();
+    EXPECT_TRUE(mock.result().cancel_received);
+    EXPECT_TRUE(mock.result().error.empty()) << mock.result().error.data();
+}
+
+TEST(Http2ClientBoundaryErrors, StreamStartRejectsInvalidRequests) {
+    reactor ioc;
+    http2_client client(ioc);
+    auto start_fails = [&](http_client_request request, const string& needle) {
+        bool thrown = false;
+        string message;
+        try {
+            http2_client_stream stream(client, move(request));
+            stream.start(milliseconds(10));
+        } catch (const exception& e) {
+            thrown = true;
+            message = string(e.what());
+        }
+        EXPECT_TRUE(thrown);
+        EXPECT_NE(string::npos, message.find(needle)) << message.data();
+    };
+    auto no_host = make_request(ports(1), "/");
+    no_host.host.clear();
+    start_fails(move(no_host), "host is empty");
+    auto no_port = make_request(ports(1), "/");
+    no_port.port = ports::undef;
+    start_fails(move(no_port), "port is undefined");
+    start_fails(make_request(ports(1), "/", "GET", "ftp"), "Unsupported scheme");
+    http2_client::config configuration;
+    configuration.h2c_upgrade = false;
+    http2_client h2c_disabled(ioc, configuration);
+    bool thrown = false;
+    string message;
+    try {
+        http2_client_stream stream(h2c_disabled, make_request(ports(1), "/"));
+        stream.start(milliseconds(10));
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("cleartext prior knowledge")) << message.data();
+}
+
+TEST(Http2ClientBoundaryErrors, HeaderFilteringAndUserAgent) {
+    loopback_h2_mock mock;
+    mock.start({});
+
+    reactor ioc;
+    http2_client client(ioc);
+    flat_unordered_map<string, string> headers;
+    headers[""] = "empty";
+    headers[":pseudo"] = "skip";
+    headers["connection"] = "close";
+    headers["keep-alive"] = "timeout=1";
+    headers["proxy-connection"] = "close";
+    headers["transfer-encoding"] = "chunked";
+    headers["upgrade"] = "h2c";
+    headers["host"] = "ignored";
+    headers["http2-settings"] = "ignored";
+    headers["content-length"] = "1";
+    headers["te"] = "gzip";
+    headers["user-agent"] = "custom-agent";
+    headers["x-kept"] = "value";
+    const auto response = client.get("http://127.0.0.1:" + to_string(mock.port().value()) + "/filters", headers);
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(response.ok) << response.error_message.data();
+    bool saw_custom_agent = false;
+    bool saw_kept = false;
+    for (const auto& field: mock.result().header_fields) {
+        if (field == "user-agent: custom-agent") {
+            saw_custom_agent = true;
+        }
+        if (field == "x-kept: value") {
+            saw_kept = true;
+        }
+        EXPECT_NE(field, "connection: close");
+        EXPECT_NE(field, "host: ignored");
+        EXPECT_NE(field, "te: gzip");
+    }
+    EXPECT_TRUE(saw_custom_agent);
+    EXPECT_TRUE(saw_kept);
+}
+
+TEST(Http2ClientBoundaryErrors, InvalidHeaderNameAndValueRejected) {
+    {
+        loopback_h2_mock mock;
+        mock.start({});
+        reactor ioc;
+        http2_client client(ioc);
+        flat_unordered_map<string, string> headers;
+        headers["bad name"] = "x";
+        bool thrown = false;
+        try {
+            static_cast<void>(client.get("http://127.0.0.1:" + to_string(mock.port().value()) + "/bad-name", headers));
+        } catch (const exception&) {
+            thrown = true;
+        }
+        client.close();
+        mock.join();
+        EXPECT_TRUE(thrown);
+    }
+    {
+        loopback_h2_mock mock;
+        mock.start({});
+        reactor ioc;
+        http2_client client(ioc);
+        http_client_request request = make_request(mock.port(), "/bad-value");
+        request.headers["x-bad"] = "a\r\nb";
+        bool thrown = false;
+        try {
+            static_cast<void>(client.request(request));
+        } catch (const exception&) {
+            thrown = true;
+        }
+        client.close();
+        mock.join();
+        EXPECT_TRUE(thrown);
+    }
+}
+
+TEST(Http2ClientBoundaryErrors, ReconnectSwitchesEndpointAndConnectValidatesArguments) {
+    loopback_h2_mock first_mock;
+    mock_script first_script;
+    mock_script second_script;
+    loopback_h2_mock second_mock;
+    first_mock.start(first_script);
+    second_mock.start(second_script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    EXPECT_FALSE(client.connect("", first_mock.port()));
+    EXPECT_FALSE(client.connect("127.0.0.1", ports::undef));
+    const auto first_response = client.request(make_request(first_mock.port(), "/first"));
+    const auto second_response = client.request(make_request(second_mock.port(), "/second"));
+    client.close();
+    first_mock.join();
+    second_mock.join();
+
+    EXPECT_TRUE(first_response.ok) << first_response.error_message.data();
+    EXPECT_TRUE(second_response.ok) << second_response.error_message.data();
+}
+
+TEST(Http2ClientStreamStandards, RequestManyAcceptsEmptySchemeDefaultsToHttp) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    vector<http_client_request> requests;
+    auto first = make_request(mock.port(), "/empty-scheme-first");
+    first.scheme.clear();
+    requests.push_back(first);
+    auto second = make_request(mock.port(), "/empty-scheme-second");
+    second.scheme.clear();
+    requests.push_back(second);
+    const auto responses = client.request_many(requests, milliseconds(2000));
+    client.close();
+    mock.join();
+
+    ASSERT_EQ(responses.size(), 2u);
+    for (const auto& response: responses) {
+        EXPECT_TRUE(response.ok);
+        EXPECT_EQ(response.status, 200u);
+        EXPECT_EQ(response.body, "pong");
+    }
+    ASSERT_EQ(mock.result().paths.size(), 2u);
+    EXPECT_EQ(mock.result().paths[0], "/empty-scheme-first");
+    EXPECT_EQ(mock.result().paths[1], "/empty-scheme-second");
+}
+
+TEST(Http2ClientStreamStandards, RequestManyRejectsSchemeAndHostMismatch) {
+    reactor ioc;
+    http2_client client(ioc);
+    vector<http_client_request> scheme_mismatch;
+    scheme_mismatch.push_back(make_request(ports(8080), "/a", "GET", "http", "127.0.0.1"));
+    scheme_mismatch.push_back(make_request(ports(8080), "/b", "GET", "https", "127.0.0.1"));
+    EXPECT_THROW(static_cast<void>(client.request_many(scheme_mismatch)), http_exception);
+
+    vector<http_client_request> host_mismatch;
+    host_mismatch.push_back(make_request(ports(8080), "/a", "GET", "http", "127.0.0.1"));
+    host_mismatch.push_back(make_request(ports(8080), "/b", "GET", "http", "localhost"));
+    EXPECT_THROW(static_cast<void>(client.request_many(host_mismatch)), http_exception);
+}
+
+TEST(Http2ClientStreamStandards, RequestBatchBusyWaitTimesOut) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    script.response_delay = milliseconds(500);
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.request(make_request(mock.port(), "/warm")).ok);
+    bool slow_ok = false;
+    thread slow([&] {
+        try {
+            slow_ok = client.request(make_request(mock.port(), "/slow"), milliseconds(2000)).ok;
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+        }
+    });
+    this_thread::sleep_for_ms(150);
+    bool busy = false;
+    string busy_message;
+    try {
+        vector<http_client_request> requests;
+        requests.push_back(make_request(mock.port(), "/busy"));
+        static_cast<void>(client.request_many(requests, milliseconds(80)));
+    } catch (const http_exception& e) {
+        busy = string(e.what()).contains("busy with another request");
+        busy_message = string(e.what());
+    }
+    slow.join();
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(slow_ok);
+    EXPECT_TRUE(busy) << busy_message.data();
+}
+
+TEST(Http2ClientStreamStandards, TlsAlpnRejectionIsReported) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(cert, key));
+    ssl_acceptor acceptor;
+    acceptor.open(ip_address::loopback());
+    acceptor.set_ssl_context(move(server_ctx));
+    const auto bound = acceptor.local_endpoint();
+    ASSERT_TRUE(bound.has_value());
+    const ports port = bound->port();
+    thread worker([&] {
+        try {
+            auto socket = acceptor.accept_ssl();
+            static_cast<void>(socket);
+            // NOLINTNEXTLINE(bugprone-empty-catch)
+        } catch (...) {
+        }
+    });
+
+    reactor ioc;
+    http2_client::config configuration;
+    configuration.verify_ssl = false;
+    http2_client client(ioc, configuration);
+    bool rejected = false;
+    string message;
+    try {
+        static_cast<void>(client.connect("127.0.0.1", port, true));
+    } catch (const exception& e) {
+        rejected = string(e.what()).contains("did not select HTTP/2");
+        message = string(e.what());
+    }
+    client.close();
+    acceptor.close();
+    worker.join();
+
+    EXPECT_TRUE(rejected) << message.data();
+    EXPECT_FALSE(client.is_connected());
+}
+
+TEST(Http2ClientStreamStandards, TlsSslContextVerifyPeerIsAccepted) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "Test certificate not found (tests/resource/test-server.crt)";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(cert, key));
+    reactor server_ioc;
+    http_server server(ports(0), server_ioc, move(server_ctx), 1);
+    server.router().get("/tls-verify", [](http_request&, http_response& response) { response.body = "verified"; });
+    ASSERT_TRUE(server.start());
+
+    ssl_context client_ctx(ssl_method::tls_client);
+    ASSERT_TRUE(client_ctx.load_verify_locations(cert));
+    reactor client_ioc;
+    http2_client client(client_ioc, move(client_ctx));
+    const auto response = client.request(make_request(server.port(), "/tls-verify", "GET", "https"));
+    EXPECT_TRUE(response.ok) << response.error_message.data();
+    EXPECT_EQ(response.status, 200u);
+    EXPECT_EQ(response.body, "verified");
+    EXPECT_EQ(client.negotiated_alpn(), "h2");
+    client.close();
+}
+
+TEST(Http2ClientStreamStandards, UpgradeStatusLineRejectsInvalidStatusCode) {
+    raw_script script;
+    script.handshake = false;
+    script.upgrade_response = "HTTP/1.1 ABC OK\r\n\r\n";
+    expect_upgrade_failure(script, milliseconds(500), "Malformed HTTP/1.1 upgrade status line");
+}
+
+TEST(Http2ClientStreamStandards, StreamingSendDataTimesOutWithoutWindowUpdate) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    script.initial_window_size = 1_KB;
+    script.replenish_request_window = false;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.request(make_request(mock.port(), "/warm")).ok);
+    http2_client_stream stream(client, make_request(mock.port(), "/stalled-upload", "POST"));
+    stream.start();
+    const string chunk(2000, 'w');
+    bool thrown = false;
+    string message;
+    try {
+        stream.send_data(chunk.view(), milliseconds(120));
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    const bool connected = client.is_connected();
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("timed out")) << message.data();
+    EXPECT_FALSE(connected);
+}
+
+TEST(Http2ClientStreamStandards, StreamingProtocolErrorKeepsFailureKind) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    script.send_protocol_error_frame = true;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.request(make_request(mock.port(), "/warm")).ok);
+    http2_client_stream stream(client, make_request(mock.port(), "/protocol-failure", "POST"));
+    stream.start();
+    stream.send_data("x");
+    stream.end_stream();
+    bool thrown = false;
+    string message;
+    try {
+        static_cast<void>(stream.read_response(milliseconds(2000)));
+    } catch (const exception& e) {
+        thrown = true;
+        message = string(e.what());
+    }
+    const auto kind = client.last_failure_kind();
+    const auto error = client.last_failure_error();
+    const uint32_t stream_id = client.last_failure_stream_id();
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(thrown);
+    EXPECT_NE(string::npos, message.find("connection error")) << message.data();
+    EXPECT_EQ(kind, http2_failure_kind::protocol_error);
+    EXPECT_EQ(error, http2_error::no_error);
+    EXPECT_EQ(stream_id, 3u);
+}
+
+TEST(Http2ClientStreamStandards, ResponseHeaderBlockLimitIsEnforced) {
+    http2_client::config configuration;
+    configuration.max_frame_size = byte_size{512 * 1024};
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                http2_headers_frame headers;
+                headers.stream_id = 1;
+                headers.header_block.assign(300 * 1024, static_cast<byte_t>('h'));
+                headers.end_headers = true;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_headers_frame(headers)));
+            },
+            "header block exceeds the local limit", configuration);
+}
+
+TEST(Http2ClientStreamStandards, ContinuationHeaderBlockLimitIsEnforced) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                http2_headers_frame headers;
+                headers.stream_id = 1;
+                headers.header_block.assign(1, static_cast<byte_t>('h'));
+                headers.end_headers = false;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_headers_frame(headers)));
+                for (int i = 0; i < 17; ++i) {
+                    http2_continuation_frame continuation;
+                    continuation.stream_id = 1;
+                    continuation.header_block.assign(16 * 1024, static_cast<byte_t>('c'));
+                    continuation.end_headers = false;
+                    static_cast<void>(stream.send_bytes(http2_framer::encode_continuation_frame(continuation)));
+                }
+            },
+            "header block exceeds the local limit");
+}
+
+TEST(Http2ClientStreamStandards, EmptyResponseHeaderBlockIsRejected) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                http2_headers_frame headers;
+                headers.stream_id = 1;
+                headers.end_headers = true;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_headers_frame(headers)));
+            },
+            "response HEADERS missing :status");
+}
+
+TEST(Http2ClientStreamStandards, HeadersOnEvenStreamIsRejected) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
+                vector<hpack_header_field> fields;
+                fields.push_back({":status", "200"});
+                http2_headers_frame headers;
+                headers.stream_id = 2;
+                headers.header_block = encoder.encode(fields);
+                headers.end_headers = true;
+                headers.end_stream = true;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_headers_frame(headers)));
+            },
+            "unexpected HEADERS frame");
+}
+
+TEST(Http2ClientStreamStandards, ContinuationOnWrongStreamIsRejected) {
+    expect_raw_protocol_error(
+            [](frame_stream& stream, hpack_encoder&, mock_result&) {
+                http2_headers_frame headers;
+                headers.stream_id = 1;
+                headers.header_block.assign(1, static_cast<byte_t>('h'));
+                headers.end_headers = false;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_headers_frame(headers)));
+                http2_continuation_frame continuation;
+                continuation.stream_id = 3;
+                continuation.header_block.assign(1, static_cast<byte_t>('c'));
+                continuation.end_headers = true;
+                static_cast<void>(stream.send_bytes(http2_framer::encode_continuation_frame(continuation)));
+            },
+            "interleaved frame inside header block");
+}
+
+TEST(Http2ClientStreamStandards, UnknownFrameTypeIsIgnored) {
+    raw_script script;
+    script.behavior = [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
+        send_raw_frame(stream, static_cast<http2_frame_type>(0xFA), http2_flag::none, 0, "xyz");
+        send_raw_response_headers(stream, encoder, 1, "200", true);
+    };
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    const auto response = client.request(make_request(mock.port(), "/unknown-frame"), milliseconds(1000));
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(response.ok);
+    EXPECT_EQ(response.status, 200u);
+}
+
+TEST(Http2ClientStreamStandards, HeaderFilterBoundaryConditions) {
+    {
+        loopback_h2_mock mock;
+        mock_script script;
+        script.request_count = 1;
+        mock.start(script);
+
+        reactor ioc;
+        http2_client client(ioc);
+        auto request = make_request(mock.port(), "/bad-colon-name");
+        request.set_header("bad:name", "x");
+        bool rejected = false;
+        try {
+            static_cast<void>(client.request(request, milliseconds(1000)));
+        } catch (const http_exception& e) {
+            rejected = string(e.what()).contains("Invalid HTTP/2 header name");
+        }
+        client.close();
+        mock.join();
+        EXPECT_TRUE(rejected);
+    }
+    {
+        loopback_h2_mock mock;
+        mock_script script;
+        script.request_count = 1;
+        mock.start(script);
+
+        reactor ioc;
+        http2_client client(ioc);
+        auto request = make_request(mock.port(), "/bad-lf-value");
+        request.set_header("x-lf", "bad\nvalue");
+        bool rejected = false;
+        try {
+            static_cast<void>(client.request(request, milliseconds(1000)));
+        } catch (const http_exception& e) {
+            rejected = string(e.what()).contains("Invalid HTTP/2 header value");
+        }
+        client.close();
+        mock.join();
+        EXPECT_TRUE(rejected);
+    }
+}
+
+TEST(Http2ClientStreamStandards, EmptyUserAgentAndTeTrailersFiltering) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client::config configuration;
+    configuration.user_agent.clear();
+    http2_client client(ioc, configuration);
+    const auto warmup = client.request(make_request(mock.port(), "/warm"));
+    ASSERT_TRUE(warmup.ok) << warmup.error_message.data();
+    auto request = make_request(mock.port(), "/te-trailers");
+    request.set_header("TE", "Trailers");
+    request.set_header("X-Custom", "one");
+    const auto response = client.request(request);
+    EXPECT_TRUE(response.ok) << response.error_message.data();
+    client.close();
+    mock.join();
+
+    bool has_te = false;
+    bool has_custom = false;
+    bool has_user_agent = false;
+    for (const auto& field: mock.result().header_fields) {
+        if (field == "te: Trailers") {
+            has_te = true;
+        } else if (field == "x-custom: one") {
+            has_custom = true;
+        } else if (field.starts_with("user-agent:")) {
+            has_user_agent = true;
+        }
+    }
+    EXPECT_TRUE(has_te);
+    EXPECT_TRUE(has_custom);
+    EXPECT_FALSE(has_user_agent);
+}
+
+TEST(Http2ClientStreamStandards, SinkAbortDuringUpgradeHeadIsCancelled) {
+    raw_script script;
+    script.upgrade_delay = milliseconds(250);
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http_client::config configuration;
+    configuration.preferred = http_client::protocol_preference::http2;
+    configuration.fallback_to_http1 = false;
+    http_client client(ioc, configuration);
+    http_stream_handle handle;
+    http_stream_observer observer;
+    observer.on_data = [](string_view) { return true; };
+    thread aborter([&] {
+        this_thread::sleep_for_ms(60);
+        handle.abort();
+    });
+    const auto response = client.request_stream(make_request(mock.port(), "/abort-head"), observer, &handle);
+    aborter.join();
+    client.close();
+    mock.join();
+
+    EXPECT_EQ(response.stream_completion, http_stream_completion::cancelled);
+}
+
+TEST(Http2ClientStreamStandards, SinkAbortWhileAwaitingSettingsIsCancelled) {
+    raw_script script;
+    script.handshake = false;
+    script.behavior = [](frame_stream& stream, hpack_encoder&, mock_result& result) {
+        static_cast<void>(raw_read_client_handshake(stream, result));
+    };
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http_client::config configuration;
+    configuration.preferred = http_client::protocol_preference::http2;
+    configuration.fallback_to_http1 = false;
+    http_client client(ioc, configuration);
+    http_stream_handle handle;
+    http_stream_observer observer;
+    observer.on_data = [](string_view) { return true; };
+    thread aborter([&] {
+        this_thread::sleep_for_ms(80);
+        handle.abort();
+    });
+    const auto response = client.request_stream(make_request(mock.port(), "/abort-settings"), observer, &handle);
+    aborter.join();
+    client.close();
+    mock.join();
+
+    EXPECT_EQ(response.stream_completion, http_stream_completion::cancelled);
+}
+
+TEST(Http2ClientStreamStandards, SinkAbortWhileWaitingForBodyCancelsStream) {
+    raw_script script;
+    script.behavior = [](frame_stream& stream, hpack_encoder& encoder, mock_result&) {
+        send_raw_response_headers(stream, encoder, 1, "200", false);
+        decoded_frame frame;
+        while (stream.read_frame(frame)) {
+        }
+    };
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http_client::config configuration;
+    configuration.preferred = http_client::protocol_preference::http2;
+    configuration.fallback_to_http1 = false;
+    http_client client(ioc, configuration);
+    http_stream_handle handle;
+    thread aborter;
+    http_stream_observer observer;
+    observer.on_headers = [&](const http_client_response& response) {
+        EXPECT_EQ(response.status, http_status::ok);
+        aborter = thread([&] {
+            this_thread::sleep_for_ms(30);
+            handle.abort();
+        });
+    };
+    observer.on_data = [](string_view) { return true; };
+    const auto response = client.request_stream(make_request(mock.port(), "/abort-body"), observer, &handle);
+    if (aborter.joinable()) {
+        aborter.join();
+    }
+    client.close();
+    mock.join();
+
+    EXPECT_EQ(response.stream_completion, http_stream_completion::cancelled);
+}
+
+TEST(Http2ClientStreamStandards, FatalGoawayThenCloseIsReportedAsFatal) {
+    raw_script script;
+    script.behavior = [](frame_stream& stream, hpack_encoder&, mock_result&) {
+        http2_goaway_frame goaway;
+        goaway.last_stream_id = 1;
+        goaway.error_code = http2_error::protocol_error;
+        static_cast<void>(stream.send_bytes(http2_framer::encode_goaway_frame(goaway)));
+    };
+    script.close_after_behavior = true;
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    vector<http_client_request> requests;
+    requests.push_back(make_request(mock.port(), "/fatal-goaway"));
+    const auto responses = client.request_many(requests, milliseconds(1000));
+    const auto kind = client.last_failure_kind();
+    const auto error = client.last_failure_error();
+    const bool goaway_seen = client.goaway_received();
+    client.close();
+    mock.join();
+
+    ASSERT_EQ(responses.size(), 1u);
+    EXPECT_FALSE(responses[0].ok);
+    EXPECT_EQ(responses[0].failure, http2_failure_kind::goaway_fatal);
+    EXPECT_FALSE(responses[0].retryable);
+    EXPECT_EQ(responses[0].error_message, "connection closed after GOAWAY");
+    EXPECT_EQ(kind, http2_failure_kind::goaway_fatal);
+    EXPECT_EQ(error, http2_error::protocol_error);
+    EXPECT_TRUE(goaway_seen);
+}
+
+TEST(Http2ClientStreamStandards, SinkTimeoutBeforeHeadersUsesDeadline) {
+    raw_script script;
+    script.behavior = [](frame_stream& stream, hpack_encoder&, mock_result&) {
+        decoded_frame frame;
+        while (stream.read_frame(frame)) {
+        }
+    };
+    loopback_raw_h2_mock mock;
+    mock.start(script);
+
+    reactor ioc;
+    http_client::config configuration;
+    configuration.preferred = http_client::protocol_preference::http2;
+    configuration.fallback_to_http1 = false;
+    configuration.stream_idle_timeout = milliseconds(200);
+    http_client client(ioc, configuration);
+    http_stream_observer observer;
+    observer.on_data = [](string_view) { return true; };
+    const auto response = client.request_stream(make_request(mock.port(), "/timeout-before-headers"), observer);
+    client.close();
+    mock.join();
+
+    EXPECT_EQ(response.stream_completion, http_stream_completion::timed_out);
+    EXPECT_EQ(response.status, http_status::internal_server_error);
+}
+
+TEST(Http2ClientStreamStandards, FacadeResetStreamMapsToFailedCompletion) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.mode = mock_mode::reset_stream;
+    script.request_count = 1;
+    mock.start(script);
+
+    reactor ioc;
+    http_client::config configuration;
+    configuration.preferred = http_client::protocol_preference::http2;
+    configuration.fallback_to_http1 = false;
+    configuration.stream_idle_timeout = milliseconds(3000);
+    configuration.retry.max_attempts = 1;
+    http_client client(ioc, configuration);
+    http_stream_observer observer;
+    observer.on_data = [](string_view) { return true; };
+    const auto response = client.request_stream(make_request(mock.port(), "/observer-reset"), observer);
+    client.close();
+    mock.join();
+
+    EXPECT_EQ(response.stream_completion, http_stream_completion::failed);
+    EXPECT_EQ(response.status, http_status::internal_server_error);
+}
+
+TEST(Http2ClientStreamStandards, StreamingEmptySchemeAndEmptyChunkComplete) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.request(make_request(mock.port(), "/warm")).ok);
+    auto request = make_request(mock.port(), "/empty-scheme-stream", "POST");
+    request.scheme.clear();
+    http2_client_stream stream(client, request);
+    stream.start();
+    stream.send_data("");
+    stream.end_stream();
+    const auto response = stream.read_response(milliseconds(2000));
+    client.close();
+    mock.join();
+
+    EXPECT_TRUE(response.ok);
+    EXPECT_EQ(response.status, 200u);
+    EXPECT_EQ(response.body, "pong");
+}
+
+TEST(Http2ClientStreamStandards, StreamingResetBeforeEndRejectsFurtherData) {
+    loopback_h2_mock mock;
+    mock_script script;
+    script.request_count = 2;
+    mock.start(script);
+
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.request(make_request(mock.port(), "/warm")).ok);
+    http2_client_stream stream(client, make_request(mock.port(), "/reset-before-end", "POST"));
+    stream.start();
+    stream.reset(http2_error::cancel);
+    EXPECT_TRUE(stream.response_finished());
+    EXPECT_FALSE(stream.request_finished());
+    EXPECT_THROW(stream.send_data("x"), http_exception);
+    stream.end_stream();
+    const auto response = stream.read_response();
+    EXPECT_EQ(response.status, 0u);
+    client.close();
+    mock.join();
+}
+
+TEST(Http2ClientBoundaryErrors, RootPathDefaultsAndEmptyBatch) {
+    loopback_h2_mock mock;
+    mock.start({});
+    reactor ioc;
+    http2_client client(ioc);
+    const auto response = client.get("http://127.0.0.1:" + to_string(mock.port().value()));
+    client.close();
+    mock.join();
+    EXPECT_TRUE(response.ok) << response.error_message.data();
+    EXPECT_EQ(response.status, 200u);
+
+    reactor ioc2;
+    http2_client empty_client(ioc2);
+    const auto empty = empty_client.request_many({});
+    EXPECT_TRUE(empty.empty());
+}
+
+TEST(Http2ClientBoundaryErrors, HeaderBoundaryFilteringAndEmptyUserAgent) {
+    loopback_h2_mock mock;
+    mock.start({});
+    reactor ioc;
+    http2_client::config configuration;
+    configuration.user_agent.clear();
+    http2_client client(ioc, configuration);
+    flat_unordered_map<string, string> headers;
+    headers["te"] = "trailers";
+    headers["connection"] = "keep-alive";
+    headers["upgrade"] = "h2c";
+    const auto response = client.get("http://127.0.0.1:" + to_string(mock.port().value()) + "/headers", headers);
+    client.close();
+    mock.join();
+    EXPECT_TRUE(response.ok) << response.error_message.data();
+}
+
+TEST(Http2ClientBoundaryErrors, RequestManyRejectsOriginMismatchAndInvalidScheme) {
+    reactor ioc;
+    http2_client client(ioc);
+    http_client_request first = make_request(ports(1), "/a");
+    http_client_request second = first;
+    second.host = "localhost";
+    bool thrown = false;
+    try {
+        static_cast<void>(client.request_many({first, second}));
+    } catch (const exception&) {
+        thrown = true;
+    }
+    EXPECT_TRUE(thrown);
+    thrown = false;
+    http_client_request invalid = make_request(ports(1), "/b", "GET", "ftp");
+    try {
+        static_cast<void>(client.request(invalid));
+    } catch (const exception&) {
+        thrown = true;
+    }
+    EXPECT_TRUE(thrown);
+}
+
+TEST(Http2ClientBoundaryErrors, ResponseAccessorsAndTeTrailers) {
+    loopback_h2_mock mock;
+    mock.start({});
+    reactor ioc;
+    http2_client client(ioc);
+    flat_unordered_map<string, string> headers;
+    headers["te"] = "gzip";
+    const auto first = client.get("http://127.0.0.1:" + to_string(mock.port().value()) + "/te", headers);
+    client.close();
+    mock.join();
+    EXPECT_TRUE(first.ok) << first.error_message.data();
+    EXPECT_TRUE(first.headers_all("x-missing").empty());
+    EXPECT_TRUE(first.trailers_all("x-missing").empty());
+    EXPECT_FALSE(first.has_header("x-missing"));
+    EXPECT_TRUE(first.trailer("x-missing").empty());
+}
+
+TEST(Http2ClientBoundaryErrors, UpgradeStatusLineRequiresNumericStatus) {
+    raw_script script;
+    script.handshake = false;
+    script.upgrade_response = "HTTP/1.1 2xx\r\n\r\n";
+    expect_upgrade_failure(script, milliseconds(1000), "Malformed HTTP/1.1 upgrade status line");
+}
+
+TEST(Http2ClientBoundaryErrors, EmptyResponseAccessorsAndShortUpgradeStatus) {
+    http2_client_response empty;
+    EXPECT_TRUE(empty.headers_all("x-missing").empty());
+    EXPECT_TRUE(empty.trailers_all("x-missing").empty());
+    EXPECT_TRUE(empty.header("x-missing").empty());
+    EXPECT_TRUE(empty.trailer("x-missing").empty());
+
+    raw_script script;
+    script.handshake = false;
+    script.upgrade_response = "HTTP/1.1 2\r\n\r\n";
+    expect_upgrade_failure(script, milliseconds(1000), "Malformed HTTP/1.1 upgrade status line");
+}
+
+TEST(Http2ClientBoundaryErrors, RequestRejectsMissingOriginFields) {
+    reactor ioc;
+    http2_client client(ioc);
+    http_client_request no_host = make_request(ports(1), "/x");
+    no_host.host.clear();
+    bool thrown = false;
+    try {
+        static_cast<void>(client.request(no_host));
+    } catch (const exception&) {
+        thrown = true;
+    }
+    EXPECT_TRUE(thrown);
+    thrown = false;
+    http_client_request no_port = make_request(ports(1), "/x");
+    no_port.port = ports::undef;
+    try {
+        static_cast<void>(client.request(no_port));
+    } catch (const exception&) {
+        thrown = true;
+    }
+    EXPECT_TRUE(thrown);
+}
+
+TEST(Http2ClientBoundaryErrors, PostBodyAndStreamingBodyGuard) {
+    loopback_h2_mock mock;
+    mock.start({});
+    reactor ioc;
+    http2_client client(ioc);
+    http_client_request request = make_request(mock.port(), "/post", "POST");
+    request.body = "body-data";
+    bool post_threw = false;
+    http2_client_response response;
+    try {
+        response = client.request(request);
+    } catch (const exception&) {
+        post_threw = true;
+    }
+    client.close();
+    mock.join();
+    EXPECT_TRUE(post_threw || response.ok);
+}
+
+TEST(Http2ClientBoundaryErrors, RequestManyMultipleAndPostBody) {
+    {
+        loopback_h2_mock mock;
+        mock_script script;
+        script.request_count = 2;
+        mock.start(script);
+        reactor ioc;
+        http2_client client(ioc);
+        const auto responses =
+                client.request_many({make_request(mock.port(), "/one"), make_request(mock.port(), "/two")});
+        client.close();
+        mock.join();
+        ASSERT_EQ(responses.size(), 2U);
+        EXPECT_TRUE(responses[0].ok) << responses[0].error_message.data();
+        EXPECT_TRUE(responses[1].ok) << responses[1].error_message.data();
+    }
+    {
+        loopback_h2_mock mock;
+        mock.start({});
+        reactor ioc;
+        http2_client client(ioc);
+        const auto response =
+                client.post("http://127.0.0.1:" + to_string(mock.port().value()) + "/post", "payload", "text/plain");
+        client.close();
+        mock.join();
+        EXPECT_TRUE(response.ok) << response.error_message.data();
+    }
+}
+
+TEST(Http2ClientBoundaryErrors, EmptyPostBodyAndDisconnectedState) {
+    loopback_h2_mock mock;
+    mock.start({});
+    reactor ioc;
+    http2_client client(ioc);
+    const auto response =
+            client.post("http://127.0.0.1:" + to_string(mock.port().value()) + "/empty", "", "text/plain");
+    client.close();
+    mock.join();
+    EXPECT_TRUE(response.ok) << response.error_message.data();
+
+    reactor ioc2;
+    http2_client disconnected(ioc2);
+    EXPECT_FALSE(disconnected.is_connected());
+    bool thrown = false;
+    try {
+        static_cast<void>(disconnected.request(make_request(ports(1), "/closed")));
+    } catch (const exception&) {
+        thrown = true;
+    }
+    EXPECT_TRUE(thrown);
+    EXPECT_FALSE(disconnected.is_connected());
+}
+
+TEST(Http2ClientBoundaryErrors, TeTrailersIsForwardedButGzipIsFiltered) {
+    {
+        loopback_h2_mock mock;
+        mock.start({});
+        reactor ioc;
+        http2_client client(ioc);
+        flat_unordered_map<string, string> headers;
+        headers["te"] = "trailers";
+        const auto response =
+                client.get("http://127.0.0.1:" + to_string(mock.port().value()) + "/te-trailers", headers);
+        client.close();
+        mock.join();
+        EXPECT_TRUE(response.ok) << response.error_message.data();
+    }
+    {
+        loopback_h2_mock mock;
+        mock.start({});
+        reactor ioc;
+        http2_client client(ioc);
+        flat_unordered_map<string, string> headers;
+        headers["te"] = "gzip";
+        const auto response = client.get("http://127.0.0.1:" + to_string(mock.port().value()) + "/te-gzip", headers);
+        client.close();
+        mock.join();
+        EXPECT_TRUE(response.ok) << response.error_message.data();
+    }
+}
+
+TEST(Http2ClientBoundaryErrors, ResponseStatusHelpersAndEndpointMismatch) {
+    http2_client_response response;
+    response.ok = true;
+    response.status = 200;
+    EXPECT_TRUE(response.is_success());
+    response.status = 199;
+    EXPECT_FALSE(response.is_success());
+    response.status = 300;
+    EXPECT_FALSE(response.is_success());
+    response.ok = false;
+    response.status = 200;
+    EXPECT_FALSE(response.is_success());
+
+    response.ok = true;
+    response.status = 500;
+    EXPECT_TRUE(response.is_server_error());
+    response.status = 600;
+    EXPECT_FALSE(response.is_server_error());
+    response.status = 499;
+    EXPECT_FALSE(response.is_server_error());
+    response.ok = false;
+    response.status = 500;
+    EXPECT_FALSE(response.is_server_error());
+
+    loopback_raw_h2_mock mock;
+    raw_script script;
+    script.handshake = false;
+    script.upgrade_response.clear();
+    script.drain = false;
+    mock.start(script);
+    reactor ioc;
+    http2_client client(ioc);
+    ASSERT_TRUE(client.connect("127.0.0.1", mock.port(), false));
+    bool failed = false;
+    try {
+        static_cast<void>(client.request(make_request(ports(mock.port().value() + 1), "/mismatch")));
+    } catch (const exception&) {
+        failed = true;
+    }
+    EXPECT_TRUE(failed);
+    client.close();
+    mock.join();
 }

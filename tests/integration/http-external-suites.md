@@ -11,6 +11,7 @@
 | `tests/integration/http3/run_interop.py` | 启动 `NexusForceHttp3ServerExample` 后运行 h3spec |
 | `NexusForceUnitTests --gtest_filter='Http3*.*:qpack_standard.*:Quic*.*:HttpServerHttp3Test.*'` | HTTP/3、QPACK、QUIC 与 HTTP/3 公共 API 单元测试 |
 | `NexusForceIntegrationTest --gtest_filter='Http*:WebSocket*:GrpcIntegrationTest.*:Http2*'` | HTTP 服务、客户端、WebSocket、gRPC 集成测试 |
+| `NexusForceHttpStressTest` | h2c 并发升级/重连、h2 TLS 并发握手、WebSocket 多连接、慢客户端/大 body/keep-alive、请求取消及连接/FD/内存稳定性压力测试 |
 
 ## 环境变量
 
@@ -75,3 +76,21 @@ python3 -m venv .tmp/http3-venv
 - Autobahn `wstest` 需要可运行的 Python 2 兼容环境或官方容器；当前 Python 3.12 环境无法直接运行，
   未安装时用例按设计跳过。
 - 外部套件通过当前环境中的工具运行；CI 未预装工具时由 `GTEST_SKIP` 明确记录原因。
+
+## HTTP 压力测试
+
+`NexusForceHttpStressTest` 不依赖外部工具，默认规模为几十次并发升级、TLS 握手、WebSocket 消息和慢客户端请求，通常数秒内完成：
+
+```bash
+ctest --test-dir build/tests/integration -R '^NexusForceHttpStressTest$' --output-on-failure
+# 或放大规模（1-8，默认 1）
+NEFORCE_HTTP_STRESS_SCALE=2 ./build/tests/integration/NexusForceHttpStressTest
+```
+
+该测试同时覆盖：
+- h2c 升级并发与重连
+- h2 TLS 并发握手
+- WebSocket 多连接消息回显
+- 慢客户端上传、大响应和 keep-alive 复用
+- 流式请求取消
+- 连接数、FD 和 RSS 的基本稳定性

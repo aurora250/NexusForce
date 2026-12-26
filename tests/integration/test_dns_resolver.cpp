@@ -6,6 +6,7 @@
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/core/memory/memory_view.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/network/dns/dns_message.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
 #include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
@@ -70,6 +71,35 @@ namespace {
             writer.write_bytes(address_bytes, 4);
         }
         return resp;
+    }
+
+    byte_vector encode_dns_name(const string& name) {
+        byte_vector out;
+        for (const string& label: name.split('.')) {
+            if (label.empty()) {
+                continue;
+            }
+            out.push_back(static_cast<byte_t>(label.size()));
+            out.insert(out.end(), label.begin(), label.end());
+        }
+        out.push_back(0);
+        return out;
+    }
+
+    byte_vector make_malformed_dns_message(const uint16_t qtype, const byte_vector& rdata) {
+        byte_vector message;
+        byte_writer writer(message);
+        writer.write_be16(0x4242).write_be16(0x8180).write_be16(1).write_be16(1).write_be16(0).write_be16(0);
+        writer.write_bytes(encode_dns_name("example.com")).write_be16(qtype).write_be16(1);
+        writer.write_u8(0xC0)
+                .write_u8(0x0C)
+                .write_be16(qtype)
+                .write_be16(1)
+                .write_be32(60)
+                .write_be16(static_cast<uint16_t>(rdata.size()))
+                .write_bytes(rdata)
+                .write_u8(0x00);
+        return message;
     }
 
     void mangle_question_case(byte_vector& question) {
@@ -298,9 +328,64 @@ namespace {
             // ignore
         }
     }
-    void serve_h2_doh(ssl_server& server, const char* address) {
+    optional<byte_vector> read_doh_http1_query(tcp_socket& sock) {
+        string request;
+        char buffer[4096];
+        while (!request.contains("\r\n\r\n")) {
+            const auto n = sock.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                return none;
+            }
+            request.append(buffer, static_cast<size_t>(n));
+        }
+        const size_t head_end = request.find("\r\n\r\n");
+        const string head = request.head(head_end + 4);
+        size_t content_length = 0;
+        const size_t cl = head.lowercase().find("content-length:");
+        if (cl != string::npos) {
+            const size_t start = cl + 15;
+            const size_t end = head.find("\r\n", start);
+            const auto parsed = uinteger64::parse(head.view(start, end - start).trim());
+            if (!parsed) {
+                return none;
+            }
+            content_length = static_cast<size_t>(parsed.value());
+        }
+        while (request.size() < head_end + 4 + content_length) {
+            const auto n = sock.receive(memory_view<char>(buffer, sizeof(buffer)));
+            if (n <= 0) {
+                return none;
+            }
+            request.append(buffer, static_cast<size_t>(n));
+        }
+        const string body = request.tail(head_end + 4);
+        return byte_vector(body.begin(), body.begin() + static_cast<ptrdiff_t>(content_length));
+    }
+
+    string make_doh_http1_content_length_wire(const byte_vector& query, const int mode) {
+        const uint16_t id = endian::network_to_host(*reinterpret_cast<const uint16_t*>(query.data()));
+        const auto response = make_dns_response(id, 0x8180, extract_question(query), true, 60, "9.9.9.9");
+        string length;
+        if (mode == 0) {
+            length = "abc";
+        } else if (mode == 1) {
+            length = "0";
+        } else if (mode == 2) {
+            length = to_string(response.size() + 10);
+        } else {
+            length = "0";
+        }
+        string wire = "HTTP/1.1 200 OK\r\nContent-Type: application/dns-message\r\nContent-Length: " + length +
+                      "\r\nConnection: close\r\n\r\n";
+        if (mode != 3) {
+            wire.append(reinterpret_cast<const char*>(response.data()), response.size());
+        }
+        return wire;
+    }
+
+    void serve_h2_doh(ssl_server& server, const char* address, const int mode = 0) {
         server.get_ssl_context().set_alpn_protos({"h2"});
-        server.set_client_handler([address](unique_ptr<tcp_socket> sock) {
+        server.set_client_handler([address, mode](unique_ptr<tcp_socket> sock) {
             const auto read_exact = [&sock](char* out, const size_t size) {
                 size_t received = 0;
                 while (received < size) {
@@ -344,14 +429,22 @@ namespace {
                     return;
                 }
 
+                const uint16_t id = endian::network_to_host(*reinterpret_cast<const uint16_t*>(query.data()));
+                const auto response = make_dns_response(id, 0x8180, extract_question(query), true, 60, address);
+
                 http::http2_settings_frame settings;
                 auto encoded = http::http2_framer::encode_settings_frame(settings);
                 sock->send_all(memory_view<const char>(reinterpret_cast<const char*>(encoded.data()), encoded.size()));
 
                 http::hpack_encoder encoder;
                 vector<http::hpack_header_field> headers;
-                headers.push_back({":status", "200"});
+                headers.push_back({":status", mode == 3 ? "0" : "200"});
                 headers.push_back({"content-type", "application/dns-message"});
+                if (mode == 1) {
+                    headers.push_back({"content-length", to_string(response.size() + 1)});
+                } else if (mode == 2) {
+                    headers.push_back({"content-length", "abc"});
+                }
                 http::http2_headers_frame response_headers;
                 response_headers.stream_id = 1;
                 response_headers.header_block = encoder.encode(headers);
@@ -359,8 +452,6 @@ namespace {
                 encoded = http::http2_framer::encode_headers_frame(response_headers);
                 sock->send_all(memory_view<const char>(reinterpret_cast<const char*>(encoded.data()), encoded.size()));
 
-                const uint16_t id = endian::network_to_host(*reinterpret_cast<const uint16_t*>(query.data()));
-                const auto response = make_dns_response(id, 0x8180, extract_question(query), true, 60, address);
                 http::http2_data_frame data;
                 data.stream_id = 1;
                 data.data = response;
@@ -2156,6 +2247,146 @@ TEST(DnsResolverIntegration, DohHttp2SyncReturnsAnswer) {
     ASSERT_FALSE(result.answers.empty());
     EXPECT_EQ(result.answers[0].data, "9.9.9.4");
     server.stop();
+}
+
+TEST(DnsResolverIntegration, DohHttp1ContentLengthAnomaliesThrowDnsException) {
+    reactor server_ctx;
+    ssl_server server(ports(0), server_ctx, 1);
+    ASSERT_TRUE(server.load_certificate(server_cert, server_key));
+    atomic<int> stage{0};
+    server.set_client_handler([&stage](unique_ptr<tcp_socket> sock) {
+        try {
+            const auto query = read_doh_http1_query(*sock);
+            if (query) {
+                const string wire = make_doh_http1_content_length_wire(*query, stage.load());
+                sock->send_all(memory_view<const char>(wire.data(), wire.size()));
+            }
+        } catch (...) {
+        }
+        sock->close();
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor ioc;
+    dns_resolver::config cfg;
+    cfg.doh_url = "https://127.0.0.1:" + format("{}", server.port().value()) + "/dns-query";
+    cfg.doh_server = "127.0.0.1";
+    cfg.doh_verify = false;
+    cfg.doh_http2 = false;
+    cfg.timeout = milliseconds(2000);
+    cfg.use_hosts = false;
+    dns_resolver client(cfg, ioc);
+
+    const vector<string> names{"doh-cl-abc.example", "doh-cl-zero-trailing.example", "doh-cl-overlong.example",
+                               "doh-cl-empty.example"};
+    for (int mode = 0; mode < 4; ++mode) {
+        SCOPED_TRACE(mode);
+        stage.store(mode);
+        EXPECT_THROW(static_cast<void>(client.query(names[static_cast<size_t>(mode)].view(), dns_record::A)),
+                     dns_exception);
+    }
+    server.stop();
+}
+
+TEST(DnsResolverIntegration, AsyncDohHttp1ContentLengthAnomaliesReturnError) {
+    reactor server_ctx;
+    ssl_server server(ports(0), server_ctx, 1);
+    ASSERT_TRUE(server.load_certificate(server_cert, server_key));
+    atomic<int> stage{0};
+    server.set_client_handler([&stage](unique_ptr<tcp_socket> sock) {
+        try {
+            const auto query = read_doh_http1_query(*sock);
+            if (query) {
+                const string wire = make_doh_http1_content_length_wire(*query, stage.load());
+                sock->send_all(memory_view<const char>(wire.data(), wire.size()));
+            }
+        } catch (...) {
+        }
+        sock->close();
+    });
+    ASSERT_TRUE(server.start());
+
+    reactor ioc;
+    dns_resolver::config cfg;
+    cfg.doh_url = "https://127.0.0.1:" + format("{}", server.port().value()) + "/dns-query";
+    cfg.doh_server = "127.0.0.1";
+    cfg.doh_verify = false;
+    cfg.doh_http2 = false;
+    cfg.timeout = milliseconds(2000);
+    cfg.use_hosts = false;
+    dns_resolver client(cfg, ioc);
+
+    const vector<string> names{"async-doh-cl-abc.example", "async-doh-cl-zero-trailing.example",
+                               "async-doh-cl-overlong.example", "async-doh-cl-empty.example"};
+    for (int mode = 0; mode < 4; ++mode) {
+        SCOPED_TRACE(mode);
+        stage.store(mode);
+        const auto outcome =
+                test::run(ioc, client.async_query(names[static_cast<size_t>(mode)], dns_record::A), seconds(5));
+        EXPECT_FALSE(outcome);
+        if (!outcome) {
+            EXPECT_EQ(outcome.error().value(), static_cast<int>(network_errc::parse_error));
+        }
+    }
+    server.stop();
+}
+
+TEST(DnsResolverIntegration, DohHttp2ContentLengthMismatchThrowsDnsException) {
+    for (const int mode: {1, 2, 3}) {
+        SCOPED_TRACE(mode);
+        reactor server_ctx;
+        ssl_server server(ports(0), server_ctx, 1);
+        ASSERT_TRUE(server.load_certificate(server_cert, server_key));
+        serve_h2_doh(server, "9.9.9.4", mode);
+        ASSERT_TRUE(server.start());
+        {
+            reactor ioc;
+            dns_resolver::config cfg;
+            cfg.doh_url = "https://127.0.0.1:" + format("{}", server.port().value()) + "/dns-query";
+            cfg.doh_server = "127.0.0.1";
+            cfg.doh_verify = false;
+            cfg.doh_http2 = true;
+            cfg.timeout = milliseconds(2000);
+            cfg.use_hosts = false;
+            dns_resolver client(cfg, ioc);
+            EXPECT_THROW(static_cast<void>(client.query("doh2malformed.example", dns_record::A)), dns_exception);
+        }
+        server.stop();
+    }
+}
+
+TEST(DnsResolverIntegration, AsyncDohHttp2ContentLengthMismatchReturnsError) {
+    reactor server_ctx;
+    ssl_server server(ports(0), server_ctx, 1);
+    ASSERT_TRUE(server.load_certificate(server_cert, server_key));
+    serve_h2_doh(server, "9.9.9.7", 1);
+    ASSERT_TRUE(server.start());
+
+    reactor ioc;
+    dns_resolver::config cfg;
+    cfg.doh_url = "https://127.0.0.1:" + format("{}", server.port().value()) + "/dns-query";
+    cfg.doh_server = "127.0.0.1";
+    cfg.doh_verify = false;
+    cfg.doh_http2 = true;
+    cfg.timeout = milliseconds(2000);
+    cfg.use_hosts = false;
+    dns_resolver client(cfg, ioc);
+
+    const auto outcome = test::run(ioc, client.async_query("doh2mismatch.example", dns_record::A), seconds(5));
+    EXPECT_FALSE(outcome);
+    if (!outcome) {
+        EXPECT_EQ(outcome.error().value(), static_cast<int>(network_errc::parse_error));
+    }
+    server.stop();
+}
+
+TEST(DnsResolverIntegration, MalformedSvcbAndSigRecordsAreRejected) {
+    const byte_vector svcb_rdata{0x00, 0x01, 0x01, 0x61};
+    EXPECT_THROW(static_cast<void>(dns_message::parse(make_malformed_dns_message(64, svcb_rdata))), dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(make_malformed_dns_message(65, svcb_rdata))), dns_exception);
+    const byte_vector sig_rdata(18, 0x00);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(make_malformed_dns_message(24, sig_rdata))), dns_exception);
+    EXPECT_THROW(static_cast<void>(dns_message::parse(make_malformed_dns_message(46, sig_rdata))), dns_exception);
 }
 
 TEST(DnsResolverIntegration, AsyncDohHttp1ReturnsAnswer) {

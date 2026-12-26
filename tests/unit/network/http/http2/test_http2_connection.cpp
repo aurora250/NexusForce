@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
+using neforce::test::concat;
 using neforce::test::data_bytes;
 using neforce::test::decoded_frame;
 using neforce::test::handshake;
@@ -30,6 +31,13 @@ namespace {
         frame.last_stream_id = last_stream_id;
         frame.error_code = http2_error::no_error;
         return http2_framer::encode_goaway_frame(frame);
+    }
+
+    byte_vector raw_frame_bytes(const uint32_t length, const http2_frame_type type, const http2_flag flags,
+                                const uint32_t stream_id) {
+        auto bytes = raw_frame_header(length, type, flags, stream_id);
+        bytes.resize(bytes.size() + length, byte_t{0});
+        return bytes;
     }
 
     vector<http2_settings_entry> parse_settings(const byte_vector& payload) {
@@ -3621,4 +3629,974 @@ TEST(Http2ConnectionStandards, ConnectionBodyBudgetRejectsExcessAndReturnsCredit
     }
     EXPECT_TRUE(saw_reset);
     EXPECT_TRUE(saw_connection_credit);
+}
+
+TEST(Http2ConnectionStandards, MalformedSettingsLengthIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(5, http2_frame_type::settings, http2_flag::none, 0));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, MalformedPingLengthIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(7, http2_frame_type::ping, http2_flag::none, 0));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, MalformedGoawayLengthIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(7, http2_frame_type::goaway, http2_flag::none, 0));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, MalformedRstStreamLengthIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(3, http2_frame_type::rst_stream, http2_flag::none, 1));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, PriorityOnStreamZeroIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(5, http2_frame_type::priority, http2_flag::none, 0));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::protocol_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, ContinuationWithoutHeadersIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(http2_framer::encode_continuation_frame(http2_continuation_frame{1, {}, true}));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::protocol_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, WindowUpdateLengthIsValidated) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(3, http2_frame_type::window_update, http2_flag::none, 1));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::frame_size_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, FirstPeerFrameMustBeSettings) {
+    connection_harness harness;
+    harness.start();
+    http2_ping_frame ping;
+    ping.opaque_data = 1;
+    harness.feed(concat(text_bytes(http2_client_preface), http2_framer::encode_ping_frame(ping)));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::protocol_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, UnknownFrameIsIgnored) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(raw_frame_bytes(0, static_cast<http2_frame_type>(0xFE), http2_flag::none, 0));
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, GoawayWithDebugDataAndPeerFrameBounds) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    http2_goaway_frame goaway;
+    goaway.last_stream_id = 1;
+    goaway.error_code = http2_error::no_error;
+    goaway.debug_data = {byte_t{'o'}, byte_t{'k'}};
+    harness.feed(http2_framer::encode_goaway_frame(goaway));
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, ZeroWindowUpdateStreamAndConnectionScopes) {
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed_handshake();
+        static_cast<void>(harness.take_frames());
+        harness.feed(make_window_update(1, 0_B));
+        const auto frames = harness.take_frames();
+        ASSERT_EQ(frames.size(), 1u);
+        EXPECT_EQ(frames[0].type, http2_frame_type::rst_stream);
+        EXPECT_EQ(frames[0].stream_id, 1u);
+        ASSERT_GE(frames[0].payload.size(), 4u);
+        EXPECT_EQ(endian::read_be32(frames[0].payload.data()), static_cast<uint32_t>(http2_error::protocol_error));
+        EXPECT_FALSE(harness.conn->is_closed());
+    }
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed_handshake();
+        static_cast<void>(harness.take_frames());
+        harness.feed(make_window_update(0, 0_B));
+        http2_error code = http2_error::no_error;
+        uint32_t last_stream_id = 0;
+        ASSERT_TRUE(find_goaway(harness.take_frames(), code, last_stream_id));
+        EXPECT_EQ(code, http2_error::protocol_error);
+        EXPECT_TRUE(harness.conn->is_closed());
+    }
+}
+
+TEST(Http2ConnectionStandards, ValidPriorityFrameUpdatesTree) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    harness.feed(http2_framer::encode_priority_frame(1, http2_priority{0, 20, false}));
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_TRUE(harness.conn->priority_tree().contains(1));
+    EXPECT_EQ(harness.conn->priority_tree().weight(1), 20u);
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+
+TEST(Http2ConnectionStandards, TrailersPriorityUpdatesTree) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/trailing"), false));
+    static_cast<void>(harness.take_frames());
+    harness.feed(make_headers_frame(1, {{"x-trailer", "1"}}, true, true, http2_priority{0, 15, false}));
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_TRUE(harness.conn->priority_tree().contains(1));
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, WindowUpdateOverflowAndIdleStreamErrors) {
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed_handshake();
+        harness.feed(make_headers_frame(1, request_headers_2("POST", "/flow"), false));
+        static_cast<void>(harness.take_frames());
+        harness.feed(make_window_update(1, http2_max_window_size));
+        const auto frames = harness.take_frames();
+        ASSERT_EQ(frames.size(), 1u);
+        EXPECT_EQ(frames[0].type, http2_frame_type::rst_stream);
+        ASSERT_GE(frames[0].payload.size(), 4u);
+        EXPECT_EQ(endian::read_be32(frames[0].payload.data()), static_cast<uint32_t>(http2_error::flow_control_error));
+        EXPECT_FALSE(harness.conn->is_closed());
+    }
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed_handshake();
+        static_cast<void>(harness.take_frames());
+        harness.feed(make_window_update(0, http2_max_window_size));
+        http2_error error = http2_error::no_error;
+        uint32_t last_stream_id = 0;
+        ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+        EXPECT_EQ(error, http2_error::flow_control_error);
+    }
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed_handshake();
+        static_cast<void>(harness.take_frames());
+        harness.feed(make_window_update(3, 1_B));
+        http2_error error = http2_error::no_error;
+        uint32_t last_stream_id = 0;
+        ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+        EXPECT_EQ(error, http2_error::protocol_error);
+    }
+}
+
+TEST(Http2ConnectionStandards, PeerPushPromiseIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+    http2_push_promise_frame frame;
+    frame.stream_id = 1;
+    frame.promised_stream_id = 2;
+    frame.header_block = {byte_t{0x82}};
+    frame.end_headers = true;
+    harness.feed(http2_framer::encode_push_promise_frame(frame));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::protocol_error);
+}
+
+TEST(Http2ConnectionStandards, PushResourceRejectsClosedAndMissingStreams) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+    EXPECT_FALSE(harness.conn->push_resource(0, "/x"));
+    EXPECT_FALSE(harness.conn->push_resource(2, "/x"));
+    EXPECT_FALSE(harness.conn->push_resource(3, "/x"));
+    EXPECT_FALSE(harness.conn->push_resource(1, ""));
+    EXPECT_FALSE(harness.conn->push_resource(1, "x"));
+    harness.conn->start_graceful_shutdown(milliseconds(1000));
+    EXPECT_FALSE(harness.conn->push_resource(1, "/x"));
+}
+
+TEST(Http2ConnectionStandards, PeerGoawayLastStreamIdOnlyMovesDown) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    http2_goaway_frame first;
+    first.last_stream_id = 1;
+    first.error_code = http2_error::no_error;
+    harness.feed(http2_framer::encode_goaway_frame(first));
+    static_cast<void>(harness.take_frames());
+
+    http2_goaway_frame second;
+    second.last_stream_id = 0;
+    second.error_code = http2_error::no_error;
+    harness.feed(http2_framer::encode_goaway_frame(second));
+    static_cast<void>(harness.take_frames());
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, TrailersPriorityOverLimitIsRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/trailing-limit"), false));
+    static_cast<void>(harness.take_frames());
+    harness.conn->set_max_priority_nodes(0_B);
+    harness.feed(make_headers_frame(1, {{"x-trailer", "1"}}, true, true, http2_priority{0, 15, false}));
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::enhance_your_calm);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, StartAfterStopDoesNotEmitPreface) {
+    connection_harness harness;
+    harness.conn->stop();
+    EXPECT_TRUE(harness.conn->is_closed());
+
+    harness.start();
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_FALSE(harness.conn->push_resource(1, "/x"));
+}
+
+TEST(Http2ConnectionStandards, FirstPeerFrameSettingsAckRejected) {
+    connection_harness harness;
+    harness.start();
+    static_cast<void>(harness.take_frames());
+
+    http2_settings_frame ack;
+    ack.ack = true;
+    harness.feed(concat(text_bytes(http2_client_preface), http2_framer::encode_settings_frame(ack)));
+
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::protocol_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, InterleavedContinuationOnDifferentStreamRejected) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+
+    const auto block = encode_headers_block(request_headers_2());
+    http2_headers_frame headers;
+    headers.stream_id = 1;
+    headers.header_block.assign(block.begin(), block.begin() + 4);
+    headers.end_headers = false;
+    headers.end_stream = true;
+    harness.feed(http2_framer::encode_headers_frame(headers));
+
+    http2_continuation_frame continuation;
+    continuation.stream_id = 3;
+    continuation.header_block.assign(block.begin() + 4, block.end());
+    continuation.end_headers = true;
+    harness.feed(http2_framer::encode_continuation_frame(continuation));
+
+    http2_error error = http2_error::no_error;
+    uint32_t last_stream_id = 0;
+    ASSERT_TRUE(find_goaway(harness.take_frames(), error, last_stream_id));
+    EXPECT_EQ(error, http2_error::protocol_error);
+    EXPECT_TRUE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, MultipleContinuationFramesCompleteHeaderBlock) {
+    connection_harness harness;
+    vector<hpack_header_field> received;
+    harness.conn->set_stream_handler([&](uint32_t, const vector<hpack_header_field>& headers, const byte_t*, size_t,
+                                         bool) { received = headers; });
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+
+    const auto block = encode_headers_block(request_headers_2("GET", "/multi"));
+    ASSERT_GT(block.size(), 10u);
+    http2_headers_frame headers;
+    headers.stream_id = 1;
+    headers.header_block.assign(block.begin(), block.begin() + 4);
+    headers.end_headers = false;
+    headers.end_stream = true;
+    harness.feed(http2_framer::encode_headers_frame(headers));
+
+    http2_continuation_frame middle;
+    middle.stream_id = 1;
+    middle.header_block.assign(block.begin() + 4, block.begin() + 8);
+    middle.end_headers = false;
+    harness.feed(http2_framer::encode_continuation_frame(middle));
+    EXPECT_TRUE(received.empty());
+
+    http2_continuation_frame last;
+    last.stream_id = 1;
+    last.header_block.assign(block.begin() + 8, block.end());
+    last.end_headers = true;
+    harness.feed(http2_framer::encode_continuation_frame(last));
+
+    ASSERT_FALSE(received.empty());
+    bool saw_path = false;
+    for (const auto& field: received) {
+        if (field.name == ":path") {
+            saw_path = field.value == "/multi";
+        }
+    }
+    EXPECT_TRUE(saw_path);
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, ContentLengthExceededBySecondDataChunkResetsStream) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+
+    auto headers = request_headers_2("POST", "/length");
+    headers.push_back({"content-length", "2"});
+    harness.feed(make_headers_frame(1, headers, false));
+    harness.feed(make_data_frame(1, "ab", false));
+    static_cast<void>(harness.take_frames());
+    harness.feed(make_data_frame(1, "c", false));
+
+    bool reset = false;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::rst_stream && frame.stream_id == 1 && frame.payload.size() >= 4) {
+            reset = endian::read_be32(frame.payload.data()) == static_cast<uint32_t>(http2_error::protocol_error);
+        }
+    }
+    EXPECT_TRUE(reset);
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, StreamingDataHandlerResetWithDataReturnsConnectionCredit) {
+    connection_harness harness;
+    size_t calls = 0;
+    harness.conn->set_data_handler(
+            [&](const uint32_t stream_id, const byte_t*, const size_t, const bool) {
+                ++calls;
+                harness.conn->send_rst_stream(stream_id, http2_error::cancel);
+            },
+            false);
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/stream"), false));
+    static_cast<void>(harness.take_frames());
+    harness.feed(make_data_frame(1, "abc", false));
+
+    EXPECT_EQ(calls, 1u);
+    bool reset = false;
+    bool connection_credit = false;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::rst_stream && frame.stream_id == 1 && frame.payload.size() >= 4) {
+            reset = endian::read_be32(frame.payload.data()) == static_cast<uint32_t>(http2_error::cancel);
+        }
+        if (frame.type == http2_frame_type::window_update && frame.stream_id == 0 && frame.payload.size() == 4) {
+            connection_credit = endian::read_be32(frame.payload.data()) == 3u;
+        }
+    }
+    EXPECT_TRUE(reset);
+    EXPECT_TRUE(connection_credit);
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, StreamingDataHandlerResetWithEmptyFrameSkipsCredit) {
+    connection_harness harness;
+    size_t calls = 0;
+    harness.conn->set_data_handler(
+            [&](const uint32_t stream_id, const byte_t*, const size_t, const bool) {
+                ++calls;
+                harness.conn->send_rst_stream(stream_id, http2_error::cancel);
+            },
+            false);
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/empty-stream"), false));
+    static_cast<void>(harness.take_frames());
+    harness.feed(make_data_frame(1, "", false));
+
+    EXPECT_EQ(calls, 1u);
+    bool reset = false;
+    for (const auto& frame: harness.take_frames()) {
+        EXPECT_NE(frame.type, http2_frame_type::window_update);
+        if (frame.type == http2_frame_type::rst_stream && frame.stream_id == 1) {
+            reset = true;
+        }
+    }
+    EXPECT_TRUE(reset);
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, StreamZeroResponseLeavesOutboundForGoaway) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_response(0, {{":status", "200"}}, "body", true);
+    auto frames = harness.take_frames();
+    ASSERT_EQ(frames.size(), 1u);
+    EXPECT_EQ(frames[0].type, http2_frame_type::headers);
+    EXPECT_EQ(frames[0].stream_id, 0u);
+
+    harness.conn->send_headers(0, {{":status", "200"}}, false);
+    frames = harness.take_frames();
+    ASSERT_EQ(frames.size(), 1u);
+    EXPECT_EQ(frames[0].type, http2_frame_type::headers);
+    EXPECT_EQ(frames[0].stream_id, 0u);
+
+    harness.feed(make_goaway(0));
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, ConnectionErrorAfterClosedIsIgnored) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->set_data_handler(
+            [&](const uint32_t, const byte_t*, const size_t, const bool) { harness.conn->stop(); }, false);
+    byte_vector bytes = make_headers_frame(1, request_headers_2("POST", "/"), false);
+    const auto data = make_data_frame(1, "x", false);
+    bytes.insert(bytes.end(), data.begin(), data.end());
+    const auto malformed =
+            raw_frame_header(http2_max_frame_size.bytes() + 1, http2_frame_type::data, http2_flag::none, 1);
+    bytes.insert(bytes.end(), malformed.begin(), malformed.end());
+    harness.feed(bytes);
+
+    EXPECT_TRUE(harness.conn->is_closed());
+    EXPECT_TRUE(harness.take_frames().empty());
+}
+
+TEST(Http2ConnectionStandards, SendPushPromiseWithEmptyHeadersIsIgnored) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_push_promise(1, 2, {});
+
+    EXPECT_TRUE(harness.take_frames().empty());
+    EXPECT_EQ(harness.conn->last_promised_stream_id(), 0u);
+    EXPECT_FALSE(harness.conn->priority_tree().contains(2));
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, SendPushPromiseRejectedWhileDrainingOrClosed) {
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+        harness.feed(make_headers_frame(1, request_headers_2("POST", "/"), false));
+        static_cast<void>(harness.take_frames());
+        harness.conn->start_graceful_shutdown(milliseconds(5000));
+        static_cast<void>(harness.take_frames());
+        harness.conn->send_push_promise(1, 2, request_headers_2("/draining"));
+        EXPECT_TRUE(harness.take_frames().empty());
+        harness.conn->stop();
+        harness.conn->send_push_promise(1, 2, request_headers_2("/closed"));
+        EXPECT_TRUE(harness.take_frames().empty());
+    }
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+        harness.feed(make_headers_frame(1, request_headers_2(), true));
+        static_cast<void>(harness.take_frames());
+        harness.feed(make_goaway(0));
+        static_cast<void>(harness.take_frames());
+        harness.conn->send_push_promise(1, 2, request_headers_2("/goaway"));
+        EXPECT_TRUE(harness.take_frames().empty());
+        EXPECT_FALSE(harness.conn->is_closed());
+    }
+}
+
+TEST(Http2ConnectionStandards, PushPromiseOutOfOrderStreamIdsUpdateLastPromised) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_push_promise(1, 4, request_headers_2("/four"));
+    auto frames = harness.take_frames();
+    ASSERT_FALSE(frames.empty());
+    EXPECT_EQ(harness.conn->last_promised_stream_id(), 4u);
+
+    harness.conn->send_push_promise(1, 2, request_headers_2("/two"));
+    frames = harness.take_frames();
+    ASSERT_FALSE(frames.empty());
+    EXPECT_EQ(harness.conn->last_promised_stream_id(), 4u);
+    EXPECT_TRUE(harness.conn->priority_tree().contains(2));
+    EXPECT_TRUE(harness.conn->priority_tree().contains(4));
+}
+
+TEST(Http2ConnectionStandards, PushResourceUsesDefaultSchemeAndAuthority) {
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+        harness.conn->send_response(1, {{":status", "200"}}, {}, false);
+        static_cast<void>(harness.take_frames());
+        ASSERT_TRUE(harness.conn->push_resource(1, "/default"));
+
+        const auto frames = harness.take_frames();
+        bool saw_promise = false;
+        bool saw_scheme = false;
+        bool saw_authority = false;
+        for (const auto& frame: frames) {
+            if (frame.type != http2_frame_type::push_promise || frame.payload.size() <= 4) {
+                continue;
+            }
+            saw_promise = true;
+            hpack_decoder decoder;
+            vector<hpack_header_field> fields;
+            hpack_error error = hpack_error::none;
+            ASSERT_TRUE(decoder.decode(frame.payload.data() + 4, frame.payload.size() - 4, fields, error));
+            for (const auto& field: fields) {
+                if (field.name == ":scheme") {
+                    saw_scheme = field.value == "https";
+                } else if (field.name == ":authority") {
+                    saw_authority = field.value == "localhost";
+                }
+            }
+        }
+        EXPECT_TRUE(saw_promise);
+        EXPECT_TRUE(saw_scheme);
+        EXPECT_TRUE(saw_authority);
+    }
+    {
+        connection_harness harness;
+        harness.start();
+        harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+        harness.conn->handle_upgrade_request(1, {{":method", "GET"}, {":path", "/"}}, nullptr, 0, true);
+        static_cast<void>(harness.take_frames());
+        ASSERT_TRUE(harness.conn->push_resource(1, "/defaults"));
+
+        const auto frames = harness.take_frames();
+        bool saw_scheme = false;
+        bool saw_authority = false;
+        for (const auto& frame: frames) {
+            if (frame.type != http2_frame_type::push_promise || frame.payload.size() <= 4) {
+                continue;
+            }
+            hpack_decoder decoder;
+            vector<hpack_header_field> fields;
+            hpack_error error = hpack_error::none;
+            ASSERT_TRUE(decoder.decode(frame.payload.data() + 4, frame.payload.size() - 4, fields, error));
+            for (const auto& field: fields) {
+                if (field.name == ":scheme") {
+                    saw_scheme = field.value == "https";
+                } else if (field.name == ":authority") {
+                    saw_authority = field.value == "localhost";
+                }
+            }
+        }
+        EXPECT_TRUE(saw_scheme);
+        EXPECT_TRUE(saw_authority);
+    }
+}
+
+TEST(Http2ConnectionStandards, PushCallbackOnPushedStreamRejectsEvenParent) {
+    http_router router;
+    bool nested_push_result = true;
+    bool nested_route_called = false;
+    router.get("/index", [](http_request& request, http_response& response) {
+        static_cast<void>(request.push("/asset"));
+        response.status = http_status::ok;
+        response.body = "index";
+    });
+    router.get("/asset", [&](http_request& request, http_response& response) {
+        nested_push_result = request.push("/nested");
+        response.status = http_status::ok;
+        response.body = "asset";
+    });
+    router.get("/nested", [&](http_request&, http_response& response) {
+        nested_route_called = true;
+        response.status = http_status::ok;
+        response.body = "nested";
+    });
+
+    connection_harness harness;
+    harness.conn->set_router(&router);
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::enable_push, 1}}));
+    harness.feed(make_headers_frame(1, request_headers_2("GET", "/index"), true));
+
+    vector<uint32_t> promised;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::push_promise && frame.payload.size() >= 4) {
+            promised.push_back(endian::read_be32(frame.payload.data()));
+        }
+    }
+    ASSERT_EQ(promised.size(), 1u);
+    EXPECT_EQ(promised[0], 2u);
+    EXPECT_FALSE(nested_push_result);
+    EXPECT_FALSE(nested_route_called);
+    EXPECT_EQ(harness.conn->last_promised_stream_id(), 2u);
+}
+
+TEST(Http2ConnectionStandards, StreamingResponseFiltersAllConnectionHeaders) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    http_response response;
+    response.status = http_status::ok;
+    response.headers["Content-Length"] = "5";
+    response.headers["Transfer-Encoding"] = "chunked";
+    response.headers["Connection"] = "close";
+    response.headers["Keep-Alive"] = "timeout=5";
+    response.headers["Proxy-Connection"] = "keep-alive";
+    response.headers["Upgrade"] = "h2c";
+    response.headers["X-Keep"] = "yes";
+    response.stream_body = [](http_response::body_writer writer) { static_cast<void>(writer("chunk")); };
+    harness.conn->send_http_response(1, response, true);
+
+    const auto frames = harness.take_frames();
+    ASSERT_EQ(frames.size(), 3u);
+    EXPECT_EQ(frames[0].type, http2_frame_type::headers);
+    hpack_decoder decoder;
+    vector<hpack_header_field> fields;
+    hpack_error error = hpack_error::none;
+    ASSERT_TRUE(decoder.decode(frames[0].payload.data(), frames[0].payload.size(), fields, error));
+    bool saw_keep = false;
+    for (const auto& field: fields) {
+        EXPECT_NE(field.name, "content-length");
+        EXPECT_NE(field.name, "transfer-encoding");
+        EXPECT_NE(field.name, "connection");
+        EXPECT_NE(field.name, "keep-alive");
+        EXPECT_NE(field.name, "proxy-connection");
+        EXPECT_NE(field.name, "upgrade");
+        if (field.name == "x-keep") {
+            saw_keep = field.value == "yes";
+        }
+    }
+    EXPECT_TRUE(saw_keep);
+    EXPECT_EQ(frames[1].type, http2_frame_type::data);
+    EXPECT_EQ(string(frames[1].payload.begin(), frames[1].payload.end()), "chunk");
+    EXPECT_EQ(frames[2].type, http2_frame_type::data);
+    EXPECT_TRUE(frames[2].payload.empty());
+    EXPECT_NE(frames[2].flags & http2_flag::end_stream, http2_flag::none);
+}
+
+TEST(Http2ConnectionStandards, StreamingResponseWithNoBodyStatusSkipsProducer) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    size_t producer_calls = 0;
+    http_response response;
+    response.status = http_status::no_content;
+    response.headers["X-Test"] = "1";
+    response.body = "ignored";
+    response.stream_body = [&](http_response::body_writer writer) {
+        ++producer_calls;
+        static_cast<void>(writer("ignored"));
+    };
+    harness.conn->send_http_response(1, response, true);
+
+    EXPECT_EQ(producer_calls, 0u);
+    const auto frames = harness.take_frames();
+    ASSERT_EQ(frames.size(), 1u);
+    EXPECT_EQ(frames[0].type, http2_frame_type::headers);
+    EXPECT_NE(frames[0].flags & http2_flag::end_stream, http2_flag::none);
+    hpack_decoder decoder;
+    vector<hpack_header_field> fields;
+    hpack_error error = hpack_error::none;
+    ASSERT_TRUE(decoder.decode(frames[0].payload.data(), frames[0].payload.size(), fields, error));
+    bool saw_status = false;
+    for (const auto& field: fields) {
+        if (field.name == ":status") {
+            saw_status = field.value == "204";
+        }
+    }
+    EXPECT_TRUE(saw_status);
+}
+
+TEST(Http2ConnectionStandards, OutputSinkResetDuringStreamingHeaderFlushStopsProducer) {
+    connection_harness harness;
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    size_t flushes = 0;
+    bool producer_called = false;
+    harness.conn->set_output_sink([&](const byte_t* data, const size_t len) {
+        if (data != nullptr && len > 0) {
+            harness.output.insert(harness.output.end(), data, data + len);
+        }
+        if (++flushes == 1) {
+            harness.conn->send_rst_stream(1, http2_error::cancel);
+        }
+    });
+    http_response response;
+    response.status = http_status::ok;
+    response.stream_body = [&](http_response::body_writer writer) {
+        producer_called = true;
+        static_cast<void>(writer("x"));
+    };
+    harness.conn->send_http_response(1, response, true);
+
+    EXPECT_FALSE(producer_called);
+    EXPECT_FALSE(harness.conn->is_closed());
+    http2_ping_frame ping;
+    ping.opaque_data = 11;
+    harness.feed(http2_framer::encode_ping_frame(ping));
+    bool reset = false;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::rst_stream && frame.stream_id == 1 && frame.payload.size() >= 4) {
+            reset = endian::read_be32(frame.payload.data()) == static_cast<uint32_t>(http2_error::cancel);
+        }
+    }
+    EXPECT_TRUE(reset);
+}
+
+TEST(Http2ConnectionStandards, RouterSkippedForStreamingDataConsumer) {
+    http_router router;
+    bool router_called = false;
+    router.post("/stream", [&](http_request&, http_response& response) {
+        router_called = true;
+        response.status = http_status::ok;
+        response.body = "router";
+    });
+
+    connection_harness harness;
+    string received;
+    size_t trailer_calls = 0;
+    size_t stream_calls = 0;
+    harness.conn->set_router(&router);
+    harness.conn->set_data_handler(
+            [&](const uint32_t, const byte_t* data, const size_t len, const bool) {
+                if (data != nullptr && len > 0) {
+                    received.append(reinterpret_cast<const char*>(data), len);
+                }
+            },
+            false);
+    harness.conn->set_stream_handler(
+            [&](uint32_t, const vector<hpack_header_field>&, const byte_t*, size_t, bool) { ++stream_calls; });
+    harness.conn->set_trailer_handler([&](const uint32_t, const vector<hpack_header_field>&) { ++trailer_calls; });
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/stream"), false));
+    harness.feed(make_data_frame(1, "abc", false));
+    harness.feed(make_headers_frame(1, {{"x-done", "1"}}, true));
+
+    EXPECT_FALSE(router_called);
+    EXPECT_EQ(received, "abc");
+    EXPECT_EQ(trailer_calls, 1u);
+    EXPECT_EQ(stream_calls, 0u);
+}
+
+TEST(Http2ConnectionStandards, TrailerHandlerSkippedWhenNoTrailers) {
+    connection_harness harness;
+    size_t stream_calls = 0;
+    size_t trailer_calls = 0;
+    harness.conn->set_stream_handler(
+            [&](uint32_t, const vector<hpack_header_field>&, const byte_t*, size_t, bool) { ++stream_calls; });
+    harness.conn->set_trailer_handler([&](const uint32_t, const vector<hpack_header_field>&) { ++trailer_calls; });
+    harness.start();
+    harness.feed_handshake();
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+
+    EXPECT_EQ(stream_calls, 1u);
+    EXPECT_EQ(trailer_calls, 0u);
+}
+
+TEST(Http2ConnectionStandards, EqualWeightStreamsScheduleInStreamIdOrder) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::initial_window_size, 0}}));
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    harness.feed(make_headers_frame(3, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_response(1, {{":status", "200"}}, "aaaa", true);
+    harness.conn->send_response(3, {{":status", "200"}}, "aaaa", true);
+    static_cast<void>(harness.take_frames());
+
+    harness.feed(make_settings({{http2_settings_id::initial_window_size, 100}}));
+    vector<uint32_t> data_order;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::data) {
+            data_order.push_back(frame.stream_id);
+            EXPECT_NE(frame.flags & http2_flag::end_stream, http2_flag::none);
+        }
+    }
+    ASSERT_EQ(data_order.size(), 2u);
+    EXPECT_EQ(data_order[0], 1u);
+    EXPECT_EQ(data_order[1], 3u);
+}
+
+TEST(Http2ConnectionStandards, ParentZeroWindowDoesNotBlockChildOutput) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::initial_window_size, 0}}));
+    harness.feed(make_headers_frame(1, request_headers_2("POST", "/parent"), false));
+    harness.feed(make_headers_frame(3, request_headers_2("POST", "/child"), false, true, http2_priority{1, 15, false}));
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_response(1, {{":status", "200"}}, "parent", false);
+    harness.conn->send_response(3, {{":status", "200"}}, "child", false);
+    static_cast<void>(harness.take_frames());
+
+    harness.feed(make_window_update(3, 100_B));
+    bool child_data = false;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::data) {
+            EXPECT_EQ(frame.stream_id, 3u);
+            child_data = true;
+        }
+    }
+    EXPECT_TRUE(child_data);
+    EXPECT_FALSE(harness.conn->is_closed());
+}
+
+TEST(Http2ConnectionStandards, TrailersWaitForQueuedDataBeforeHeaders) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::initial_window_size, 0}}));
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_headers(1, {{":status", "200"}}, false);
+    harness.conn->send_data(1, "abc", false);
+    harness.conn->send_trailers(1, {{"x-done", "1"}});
+    static_cast<void>(harness.take_frames());
+
+    harness.feed(make_settings({{http2_settings_id::initial_window_size, 100}}));
+    bool saw_data = false;
+    bool saw_trailer = false;
+    hpack_decoder decoder;
+    vector<hpack_header_field> fields;
+    hpack_error error = hpack_error::none;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::data) {
+            saw_data = string(frame.payload.begin(), frame.payload.end()) == "abc";
+            EXPECT_EQ(frame.flags & http2_flag::end_stream, http2_flag::none);
+        } else if (frame.type == http2_frame_type::headers && frame.stream_id == 1) {
+            fields.clear();
+            ASSERT_TRUE(decoder.decode(frame.payload.data(), frame.payload.size(), fields, error));
+            for (const auto& field: fields) {
+                if (field.name == "x-done") {
+                    saw_trailer = field.value == "1";
+                    EXPECT_NE(frame.flags & http2_flag::end_stream, http2_flag::none);
+                }
+            }
+        }
+    }
+    EXPECT_TRUE(saw_data);
+    EXPECT_TRUE(saw_trailer);
+}
+
+TEST(Http2ConnectionStandards, QuotaZeroStillSchedulesSingleByte) {
+    connection_harness harness;
+    harness.start();
+    harness.feed(handshake({{http2_settings_id::initial_window_size, 0}}));
+    harness.feed(make_headers_frame(1, request_headers_2(), true));
+    harness.feed(make_headers_frame(3, request_headers_2(), true));
+    harness.feed(make_headers_frame(5, request_headers_2(), true));
+    static_cast<void>(harness.take_frames());
+
+    harness.feed(make_window_update(1, 65534_B));
+    static_cast<void>(harness.take_frames());
+    const string big(65534, 'a');
+    harness.conn->send_response(1, {{":status", "200"}}, big.view(), false);
+    static_cast<void>(harness.take_frames());
+
+    harness.conn->send_response(3, {{":status", "200"}}, "bb", true);
+    harness.conn->send_response(5, {{":status", "200"}}, "cc", true);
+    static_cast<void>(harness.take_frames());
+
+    harness.feed(make_settings({{http2_settings_id::initial_window_size, 100}}));
+    bool saw_single_byte = false;
+    for (const auto& frame: harness.take_frames()) {
+        if (frame.type == http2_frame_type::data) {
+            EXPECT_EQ(frame.stream_id, 3u);
+            EXPECT_EQ(frame.payload.size(), 1u);
+            EXPECT_EQ(frame.payload[0], byte_t{'b'});
+            saw_single_byte = true;
+        }
+    }
+    EXPECT_TRUE(saw_single_byte);
+    EXPECT_FALSE(harness.conn->is_closed());
 }

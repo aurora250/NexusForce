@@ -8,6 +8,11 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_FIBER__
 
+#ifndef NEFORCE_STANDARD_17
+constexpr size_t context::default_stack_size;
+constexpr size_t context::minimum_stack_size;
+#endif
+
 namespace {
     NEFORCE_C_API void* coro_context_jump(void* to_sp) noexcept;
     NEFORCE_C_API void coro_context_bootstrap();

@@ -111,7 +111,7 @@ def find_tool(explicit: str | None, environment_name: str, executable_name: str,
 def parse_gtest_summary(output: str) -> dict[str, int]:
     counts = {"passed": 0, "failed": 0, "skipped": 0}
     summary = re.compile(r"^\[\s+(PASSED|FAILED|SKIPPED)\s+\]\s+(\d+)\s+tests?\b")
-    for line in output.splitlines():
+    for line in re.sub(r"\x1b\[[0-9;]*m", "", output).splitlines():
         match = summary.match(line.strip())
         if match is None:
             continue

@@ -132,6 +132,8 @@ public:
 private:
     vector<frame> frames_; ///< 堆栈帧列表
 
+    explicit stacktrace(vector<frame>&& frames) noexcept;
+
 public:
     /**
      * @brief 构造函数，捕获当前堆栈

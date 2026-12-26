@@ -104,3 +104,11 @@ TEST_F(SniManagerTest, WildcardEdgeCasesAndShortPatterns) {
     sni.remove_host("missing.example");
     EXPECT_EQ(sni.host_count(), 3u);
 }
+
+TEST_F(SniManagerTest, MinimumWildcardPatternLengthMatches) {
+    sni_manager sni;
+    sni.add_host("*.a", ssl_context{});
+    EXPECT_NE(sni.select_context("x.a"), nullptr);
+    EXPECT_EQ(sni.select_context(".a"), nullptr);
+    EXPECT_EQ(sni.select_context("x.y.a"), nullptr);
+}

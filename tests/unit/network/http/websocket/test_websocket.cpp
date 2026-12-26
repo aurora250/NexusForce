@@ -1927,9 +1927,12 @@ TEST(WebsocketEventDrivenTest, ControlQueueOverflowClosesWithMessageTooBig) {
     ASSERT_TRUE(server.handle_upgrade(request, make_unique<tcp_socket>(move(server_socket))));
     ASSERT_TRUE(created != nullptr);
     const string payload(125, 'p');
+    byte_vector pings;
     for (int i = 0; i < 4; ++i) {
-        ASSERT_TRUE(send_client_frame(client, websocket_opcode::ping, payload.view()));
+        const auto frame = client_frame(websocket_opcode::ping, payload.view(), true, false, true);
+        pings.insert(pings.end(), frame.begin(), frame.end());
     }
+    ASSERT_TRUE(send_frame_bytes(client, pings));
     ASSERT_TRUE(pump_until(ctx, [&] { return close_called.load(); }));
     int pongs = 0;
     bool got_close = false;

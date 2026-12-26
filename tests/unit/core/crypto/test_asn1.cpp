@@ -2276,3 +2276,375 @@ TEST(CryptoInternalTest, MiscEdgeBranches) {
     EXPECT_FALSE(
             inner::parse_signature_algorithm(view_of(make_algorithm_identifier(pss_oid, view_of(pss_params))), result));
 }
+
+TEST(DerReaderTest, RemainingViewTracksUnreadBytes) {
+    const byte_t data[] = {0x02, 0x01, 0x2A, 0x05, 0x00};
+    der_reader reader{const_byte_view(data)};
+    expect_byte_views(reader.remaining(), const_byte_view(data));
+    asn1_element element{};
+    ASSERT_TRUE(reader.next(element));
+    expect_byte_views(reader.remaining(), const_byte_view(data + 3, 2));
+    ASSERT_TRUE(reader.next(element));
+    EXPECT_TRUE(reader.remaining().empty());
+}
+
+TEST(DerReaderTest, EnterRejectsValueOutsideReaderRange) {
+    byte_t storage[10] = {0x30, 0x02, 0x05, 0x00, 0x05, 0x00, 0x05, 0x00, 0x05, 0x00};
+    der_reader reader{const_byte_view(storage + 2, 4)};
+    const asn1_element before = make_element(asn1_tag::sequence, const_byte_view(storage, 2), true);
+    EXPECT_FALSE(reader.enter(before));
+    const asn1_element beyond = make_element(asn1_tag::sequence, const_byte_view(storage + 2, 6), true);
+    EXPECT_FALSE(reader.enter(beyond));
+    EXPECT_FALSE(reader.leave());
+    const asn1_element inside = make_element(asn1_tag::sequence, const_byte_view(storage + 3, 2), true);
+    EXPECT_TRUE(reader.enter(inside));
+    EXPECT_TRUE(reader.leave());
+}
+
+TEST(DerReaderTest, LeaveWithoutEnterMakesNoProgress) {
+    const byte_t data[] = {0x05, 0x00};
+    der_reader reader{const_byte_view(data)};
+    EXPECT_FALSE(reader.leave());
+    EXPECT_FALSE(reader.empty());
+    expect_byte_views(reader.remaining(), const_byte_view(data));
+}
+
+TEST(DerWriterTest, BitStringEmptyAndLongFormBoundaries) {
+    der_writer empty_writer;
+    empty_writer.write_bit_string(const_byte_view(), 0);
+    const byte_vector empty_encoded = empty_writer.finish();
+    const byte_t empty_expected[] = {0x03, 0x01, 0x00};
+    expect_bytes(empty_encoded, empty_expected, sizeof(empty_expected));
+
+    byte_vector payload(130, 0xAA);
+    der_writer long_writer;
+    long_writer.write_bit_string(payload.view(), 3);
+    const byte_vector long_encoded = long_writer.finish();
+    ASSERT_EQ(long_encoded.size(), 134u);
+    EXPECT_EQ(long_encoded[0], 0x03);
+    EXPECT_EQ(long_encoded[1], 0x81);
+    EXPECT_EQ(long_encoded[2], 0x83);
+    EXPECT_EQ(long_encoded[3], 0x03);
+    EXPECT_EQ(long_encoded[4], 0xAA);
+    EXPECT_EQ(long_encoded[133], 0xAA);
+
+    der_reader reader(long_encoded.view());
+    asn1_element element{};
+    ASSERT_TRUE(reader.next(element));
+    EXPECT_EQ(element.header_size, 3u);
+    EXPECT_EQ(element.value.size(), 131u);
+    EXPECT_EQ(element.value[0], 0x03);
+    EXPECT_EQ(element.value[1], 0xAA);
+    EXPECT_EQ(element.value[130], 0xAA);
+}
+
+TEST(OidTest, EqualsDistinguishesEncodedLengthsAndEmptyToText) {
+    const byte_t shorter[] = {0x2A};
+    const byte_t longer[] = {0x2A, 0x03};
+    const optional<oid> short_oid = oid::parse(const_byte_view(shorter));
+    const optional<oid> long_oid = oid::parse(const_byte_view(longer));
+    ASSERT_TRUE(short_oid && long_oid);
+    EXPECT_FALSE(short_oid->equals(*long_oid));
+    EXPECT_FALSE(long_oid->equals(*short_oid));
+    const oid empty;
+    EXPECT_TRUE(empty.encoded().empty());
+    EXPECT_TRUE(empty.to_string().empty());
+    EXPECT_FALSE(empty.equals(*short_oid));
+    EXPECT_TRUE(empty.equals(oid()));
+}
+
+TEST(CryptoInternalTest, SerialAndIntegerBoundaryMutations) {
+    const byte_t zero_one[] = {0x00};
+    const byte_t zero_three[] = {0x00, 0x00, 0x00};
+    const byte_t leading[] = {0x00, 0x00, 0x12, 0xAB};
+    EXPECT_EQ(inner::serial_to_hex(const_byte_view(zero_one)).compare("00"), 0);
+    EXPECT_EQ(inner::serial_to_hex(const_byte_view(zero_three)).compare("00"), 0);
+    EXPECT_EQ(inner::serial_to_hex(const_byte_view(leading)).compare("12AB"), 0);
+
+    uint32_t out = 0;
+    const byte_t four_bytes[] = {0x12, 0x34, 0x56, 0x78};
+    EXPECT_TRUE(inner::read_small_integer(const_byte_view(four_bytes), out));
+    EXPECT_EQ(out, 0x12345678U);
+    const byte_t padded_four[] = {0x00, 0x12, 0x34, 0x56, 0x78};
+    EXPECT_TRUE(inner::read_small_integer(const_byte_view(padded_four), out));
+    EXPECT_EQ(out, 0x12345678U);
+    const byte_t five_bytes[] = {0x01, 0x02, 0x03, 0x04, 0x05};
+    EXPECT_TRUE(inner::read_small_integer(const_byte_view(five_bytes), out));
+    EXPECT_EQ(out, 0xFFFFFFFFU);
+    const byte_t zero_bytes[] = {0x00, 0x00};
+    EXPECT_TRUE(inner::read_small_integer(const_byte_view(zero_bytes), out));
+    EXPECT_EQ(out, 0U);
+}
+
+TEST(CryptoInternalTest, Utf8BoundaryMutationCoverage) {
+    struct append_case {
+        uint32_t codepoint;
+        const char* expected;
+    };
+    const append_case append_cases[] = {
+            {0x7FU, "\x7F"},
+            {0x80U, "\xC2\x80"},
+            {0x7FFU, "\xDF\xBF"},
+            {0x800U, "\xE0\xA0\x80"},
+            {0xFFFFU, "\xEF\xBF\xBF"},
+            {0x10000U, "\xF0\x90\x80\x80"},
+            {0x10FFFFU, "\xF4\x8F\xBF\xBF"},
+    };
+    for (const append_case& test_case: append_cases) {
+        string encoded;
+        inner::append_utf8_codepoint(encoded, test_case.codepoint);
+        EXPECT_EQ(encoded.compare(test_case.expected), 0) << test_case.codepoint;
+    }
+
+    string decoded;
+    const auto accepts = [&decoded](const byte_t* bytes, const size_t size, const char* expected) {
+        EXPECT_TRUE(inner::decode_utf8_strict(const_byte_view(bytes, size), decoded));
+        EXPECT_EQ(decoded.compare(expected), 0);
+    };
+    const auto rejects = [&decoded](const byte_t* bytes, const size_t size) {
+        EXPECT_FALSE(inner::decode_utf8_strict(const_byte_view(bytes, size), decoded));
+    };
+
+    const byte_t seven_f[] = {0x7F};
+    const byte_t c2_80[] = {0xC2, 0x80};
+    const byte_t df_bf[] = {0xDF, 0xBF};
+    const byte_t e0_a0_80[] = {0xE0, 0xA0, 0x80};
+    const byte_t ef_bf_bf[] = {0xEF, 0xBF, 0xBF};
+    const byte_t f0_90_80_80[] = {0xF0, 0x90, 0x80, 0x80};
+    const byte_t f4_8f_bf_bf[] = {0xF4, 0x8F, 0xBF, 0xBF};
+    accepts(seven_f, sizeof(seven_f), "\x7F");
+    accepts(c2_80, sizeof(c2_80), "\xC2\x80");
+    accepts(df_bf, sizeof(df_bf), "\xDF\xBF");
+    accepts(e0_a0_80, sizeof(e0_a0_80), "\xE0\xA0\x80");
+    accepts(ef_bf_bf, sizeof(ef_bf_bf), "\xEF\xBF\xBF");
+    accepts(f0_90_80_80, sizeof(f0_90_80_80), "\xF0\x90\x80\x80");
+    accepts(f4_8f_bf_bf, sizeof(f4_8f_bf_bf), "\xF4\x8F\xBF\xBF");
+
+    const byte_t overlong_three[] = {0xE0, 0x9F, 0xBF};
+    const byte_t surrogate_high[] = {0xED, 0xBF, 0xBF};
+    const byte_t overlong_four[] = {0xF0, 0x8F, 0xBF, 0xBF};
+    rejects(overlong_three, sizeof(overlong_three));
+    rejects(surrogate_high, sizeof(surrogate_high));
+    rejects(overlong_four, sizeof(overlong_four));
+
+    const byte_t two_byte_backing[] = {0xC2, 0x80};
+    const byte_t three_byte_backing[] = {0xE0, 0xA0, 0x80};
+    const byte_t four_byte_backing[] = {0xF0, 0x90, 0x80, 0x80};
+    rejects(two_byte_backing, 1);
+    rejects(three_byte_backing, 2);
+    rejects(four_byte_backing, 3);
+}
+
+TEST(CryptoInternalTest, Utf16AndUtf32BoundaryMutationCoverage) {
+    string decoded;
+    const auto accepts16 = [&decoded](const byte_t* bytes, const size_t size, const char* expected) {
+        EXPECT_TRUE(inner::decode_utf16be_strict(const_byte_view(bytes, size), decoded));
+        EXPECT_EQ(decoded.compare(expected), 0);
+    };
+    const auto rejects16 = [&decoded](const byte_t* bytes, const size_t size) {
+        EXPECT_FALSE(inner::decode_utf16be_strict(const_byte_view(bytes, size), decoded));
+    };
+
+    const byte_t d800_dc00[] = {0xD8, 0x00, 0xDC, 0x00};
+    const byte_t d800_dfff[] = {0xD8, 0x00, 0xDF, 0xFF};
+    const byte_t dbff_dfff[] = {0xDB, 0xFF, 0xDF, 0xFF};
+    const byte_t lone_dfff[] = {0xDF, 0xFF};
+    accepts16(d800_dc00, sizeof(d800_dc00), "\xF0\x90\x80\x80");
+    accepts16(d800_dfff, sizeof(d800_dfff), "\xF0\x90\x8F\xBF");
+    accepts16(dbff_dfff, sizeof(dbff_dfff), "\xF4\x8F\xBF\xBF");
+    rejects16(lone_dfff, sizeof(lone_dfff));
+
+    const byte_t pair_backing[] = {0xDB, 0xFF, 0xDF, 0xFF};
+    rejects16(pair_backing, 2);
+
+    const byte_t max_utf32[] = {0x00, 0x10, 0xFF, 0xFF};
+    const byte_t surrogate_utf32[] = {0x00, 0x00, 0xDF, 0xFF};
+    EXPECT_TRUE(inner::decode_utf32be_strict(const_byte_view(max_utf32), decoded));
+    EXPECT_EQ(decoded.compare("\xF4\x8F\xBF\xBF"), 0);
+    EXPECT_FALSE(inner::decode_utf32be_strict(const_byte_view(surrogate_utf32), decoded));
+}
+
+TEST(CryptoInternalTest, CharacterAndNormalizationBoundaryMutations) {
+    const char printable_boundaries[] = {'A', 'Z', 'a', 'z', '0', '9'};
+    for (const char character: printable_boundaries) {
+        EXPECT_TRUE(inner::is_printable_string_character(static_cast<byte_t>(character))) << character;
+    }
+
+    const byte_t ascii_del[] = {0x7F};
+    const byte_t ascii_high[] = {0x80};
+    EXPECT_TRUE(inner::is_allowed_ia5(const_byte_view(ascii_del)));
+    EXPECT_FALSE(inner::is_allowed_ia5(const_byte_view(ascii_high)));
+
+    EXPECT_TRUE(inner::is_allowed_numeric_string(text_bytes("0")));
+    EXPECT_TRUE(inner::is_allowed_numeric_string(text_bytes("9")));
+    EXPECT_TRUE(inner::is_allowed_numeric_string(text_bytes(" 09 ")));
+
+    EXPECT_TRUE(inner::is_allowed_visible_string(text_bytes(" ")));
+    EXPECT_TRUE(inner::is_allowed_visible_string(text_bytes("~")));
+
+    EXPECT_EQ(inner::normalize_directory_string(string_view("Z")).compare("z"), 0);
+    EXPECT_EQ(inner::normalize_directory_string(string_view("AZ")).compare("az"), 0);
+}
+
+TEST(CryptoInternalTest, NamePrefixAndCrlReasonBoundaries) {
+    vector<byte_vector> attributes;
+    attributes.push_back(make_name_attribute(inner::OID_CN, sizeof(inner::OID_CN), 0x13, text_bytes("Alice")));
+    vector<byte_vector> rdns;
+    rdns.push_back(make_set(attributes));
+    const byte_vector name = make_sequence(rdns);
+    EXPECT_TRUE(inner::distinguished_name_prefix_matches(view_of(name), view_of(name)));
+    vector<byte_vector> longer_rdns = rdns;
+    longer_rdns.push_back(make_set(attributes));
+    EXPECT_FALSE(inner::distinguished_name_prefix_matches(view_of(name), view_of(make_sequence(longer_rdns))));
+
+    vector<distribution_point_name> points;
+    bool missing = false;
+    bool duplicate = false;
+    bool unsupported = false;
+    const byte_t reason_seven[] = {0x07};
+    const byte_vector reasons_seven_dp = make_sequence({make_tlv(0x81, const_byte_view(reason_seven))});
+    EXPECT_TRUE(inner::parse_crl_distribution_points(view_of(make_sequence({reasons_seven_dp})), points, missing,
+                                                     duplicate, unsupported));
+    EXPECT_TRUE(missing);
+    const byte_t reason_eight[] = {0x08};
+    const byte_vector reasons_eight_dp = make_sequence({make_tlv(0x81, const_byte_view(reason_eight))});
+    EXPECT_FALSE(inner::parse_crl_distribution_points(view_of(make_sequence({reasons_eight_dp})), points, missing,
+                                                      duplicate, unsupported));
+}
+
+TEST(CryptoInternalTest, DecimalTimeAndPssBoundaries) {
+    int32_t value = 0;
+    const byte_t exact_digits[] = {'1', '2', '3'};
+    EXPECT_TRUE(inner::read_decimal(const_byte_view(exact_digits), 0, 3, value));
+    EXPECT_EQ(value, 123);
+    const byte_t nine[] = {'9'};
+    EXPECT_TRUE(inner::read_decimal(const_byte_view(nine), 0, 1, value));
+    EXPECT_EQ(value, 9);
+    const byte_t too_short[] = {'1', '2'};
+    EXPECT_FALSE(inner::read_decimal(const_byte_view(too_short), 0, 3, value));
+
+    const optional<system_clock::time_point> year_49 =
+            inner::parse_time(make_element(asn1_tag::utc_time, text_bytes("491231235959Z")));
+    const optional<system_clock::time_point> year_50 =
+            inner::parse_time(make_element(asn1_tag::utc_time, text_bytes("500101000000Z")));
+    ASSERT_TRUE(year_49.has_value());
+    ASSERT_TRUE(year_50.has_value());
+    EXPECT_GT(system_clock::to_seconds(*year_49).count(), system_clock::to_seconds(*year_50).count());
+    EXPECT_LT(system_clock::to_seconds(*year_50).count(), 0);
+
+    const byte_t salt_max[] = {0x00, 0xFF, 0xFF};
+    const byte_t salt_over[] = {0x01, 0x00, 0x00};
+    const byte_vector salt_max_field = make_tlv(0xA2, view_of(make_tlv(0x02, const_byte_view(salt_max))));
+    const byte_vector salt_over_field = make_tlv(0xA2, view_of(make_tlv(0x02, const_byte_view(salt_over))));
+    inner::signature_parameters result;
+    EXPECT_TRUE(inner::parse_pss_parameters(first_element(make_sequence({salt_max_field})), result));
+    EXPECT_TRUE(result.salt_present);
+    EXPECT_EQ(result.salt_length, 0xFFFFU);
+    EXPECT_FALSE(inner::parse_pss_parameters(first_element(make_sequence({salt_over_field})), result));
+}
+
+TEST(CryptoInternalTest, CtArithmeticLimbBoundaries) {
+    uint32_t value[2] = {0x11111111U, 0x22222222U};
+    const byte_t bytes[] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE};
+    inner::ct_from_bytes(value, 1, bytes, sizeof(bytes));
+    EXPECT_EQ(value[0], 0xBBCCDDEEU);
+    EXPECT_EQ(value[1], 0x22222222U);
+
+    const uint32_t source[2] = {0x11223344U, 0xAABBCCDD};
+    byte_t output[6] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x5A};
+    inner::ct_to_bytes(output, 5, source, 1);
+    EXPECT_EQ(output[0], 0x00);
+    EXPECT_EQ(output[1], 0x11);
+    EXPECT_EQ(output[2], 0x22);
+    EXPECT_EQ(output[3], 0x33);
+    EXPECT_EQ(output[4], 0x44);
+    EXPECT_EQ(output[5], 0x5A);
+}
+
+TEST(DerReaderTest, LengthEnterAndNestingBoundaries) {
+    byte_vector indefinite(130, 0x00);
+    indefinite[0] = 0x04;
+    indefinite[1] = 0x80;
+    der_reader indefinite_reader(indefinite.view());
+    asn1_element element{};
+    EXPECT_FALSE(indefinite_reader.next(element));
+
+    const byte_t begin_data[] = {0x05, 0x00};
+    der_reader begin_reader{const_byte_view(begin_data)};
+    const asn1_element at_begin = make_element(asn1_tag::sequence, const_byte_view(begin_data), true);
+    EXPECT_TRUE(begin_reader.enter(at_begin));
+    EXPECT_TRUE(begin_reader.leave());
+
+    const byte_t tag_only[] = {0x02};
+    const byte_t eight_length_octets[] = {0x04, 0x88, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    const byte_t length_octets_to_end[] = {0x04, 0x82, 0x01};
+    der_reader tag_reader{const_byte_view(tag_only)};
+    EXPECT_FALSE(tag_reader.next(element));
+    der_reader eight_reader{const_byte_view(eight_length_octets)};
+    EXPECT_FALSE(eight_reader.next(element));
+    der_reader end_reader{const_byte_view(length_octets_to_end)};
+    EXPECT_FALSE(end_reader.next(element));
+
+    static byte_t max_buffer[16u * 1024u * 1024u + 7u] = {};
+    const size_t max_content = 16u * 1024u * 1024u;
+    max_buffer[0] = 0x04;
+    max_buffer[1] = 0x84;
+    max_buffer[2] = 0x01;
+    max_buffer[3] = 0x00;
+    max_buffer[4] = 0x00;
+    max_buffer[5] = 0x00;
+    der_reader max_reader{const_byte_view(max_buffer, max_content + 6)};
+    asn1_element max_element{};
+    EXPECT_TRUE(max_reader.next(max_element));
+    EXPECT_EQ(max_element.value.size(), max_content);
+    max_buffer[5] = 0x01;
+    der_reader over_reader{const_byte_view(max_buffer, max_content + 7)};
+    EXPECT_FALSE(over_reader.next(max_element));
+
+    der_writer nested_writer;
+    for (size_t i = 0; i < 65; ++i) {
+        nested_writer.begin_sequence();
+    }
+    for (size_t i = 0; i < 65; ++i) {
+        nested_writer.end_sequence();
+    }
+    const byte_vector nested = nested_writer.finish();
+    der_reader nested_reader(nested.view());
+    size_t entered = 0;
+    while (nested_reader.next(element)) {
+        if (!nested_reader.enter(element)) {
+            break;
+        }
+        ++entered;
+    }
+    EXPECT_EQ(entered, 64u);
+}
+
+TEST(DerWriterTest, LengthAndBitStringBoundaries) {
+    byte_vector payload(128, 0xA5);
+    der_writer length_writer;
+    length_writer.write_octet_string(payload.view());
+    const byte_vector encoded = length_writer.finish();
+    ASSERT_EQ(encoded.size(), 131u);
+    EXPECT_EQ(encoded[1], 0x81);
+    EXPECT_EQ(encoded[2], 0x80);
+
+    const byte_t bit[] = {0xDE};
+    der_writer bit_writer;
+    bit_writer.write_bit_string(const_byte_view(bit), 7);
+    const byte_vector bit_encoded = bit_writer.finish();
+    const byte_t expected[] = {0x03, 0x02, 0x07, 0xDE};
+    expect_bytes(bit_encoded, expected, sizeof(expected));
+}
+
+TEST(OidTest, FirstArcAndSubidentifierBoundaries) {
+    const byte_t arc_eighty[] = {0x50};
+    const optional<oid> eighty = oid::parse(const_byte_view(arc_eighty));
+    ASSERT_TRUE(eighty.has_value());
+    EXPECT_EQ(eighty->to_string(), "2.0");
+
+    const byte_t guard_boundary[] = {0x81, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00};
+    const optional<oid> guarded = oid::parse(const_byte_view(guard_boundary));
+    ASSERT_TRUE(guarded.has_value());
+    EXPECT_EQ(guarded->encoded().size(), sizeof(guard_boundary));
+}

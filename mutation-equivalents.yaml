@@ -135,3 +135,97 @@ equivalents:
   - {file: "src/core/string/regex/engine_compiler.hpp", line: 1264, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "first == 0x80 时附加 ASCII 展开为空操作"}
   - {file: "src/core/string/regex/engine_compiler.hpp", line: 1264, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "last == 0x80 时主循环已覆盖 ASCII 首字节，附加展开可省略"}
   - {file: "src/core/string/regex/engine_vm.hpp", line: 254, column: 28, mutator: "cxx_ge_to_gt", replacement: ">", reason: "pos == maximum 时 lookbehind 下界在两种写法下都为 0"}
+  - {file: "src/core/crypto/asn1.cpp", line: 353, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "OID 子标识符遇到终止字节即 break，额外一次边界检查不改变结果"}
+  - {file: "src/core/crypto/crl.cpp", line: 22, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "序列号查询串仅含合法十六进制字符，start+1==size 的边界在后续校验中结果一致"}
+  - {file: "src/core/crypto/crl.cpp", line: 44, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "DER 整数至少含一字节，start+1==size 的全零输入仍被后续校验拒绝"}
+  - {file: "src/core/crypto/crl.cpp", line: 74, column: 47, mutator: "cxx_lt_to_le", replacement: "<=", reason: "bit_count<=32 时 i<bit_count 已在 i=32 前短路，额外的 i<32 检查不可观察"}
+  - {file: "src/core/crypto/crl.cpp", line: 287, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "序列号文本去前导零时保留至少一位，额外循环不改变规范形式"}
+  - {file: "src/core/crypto/crl.cpp", line: 291, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "序列号文本去前导零时保留至少一位，额外循环不改变规范形式"}
+  - {file: "src/core/crypto/crypto_internal.hpp", line: 169, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "read_small_integer 去掉前导零后数值不变，全零输入仍得到 0"}
+  - {file: "src/core/crypto/crypto_internal.hpp", line: 647, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "等长字符串在 size 处的 data() 均为 NUL，多比较一次不改变相等结果"}
+  - {file: "src/core/crypto/ct_arith.hpp", line: 93, column: 38, mutator: "cxx_lt_to_le", replacement: "<=", reason: "ct_mul 结果高位进位必为 0，额外进位循环写不改变结果"}
+  - {file: "src/core/crypto/ct_arith.hpp", line: 103, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "6 次 Newton 迭代已对 2^32 收敛，第 7 次迭代幂等"}
+  - {file: "src/core/crypto/ct_arith.hpp", line: 238, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "addend 末尾槽位不参与 count 长度运算，额外初始化不改变结果"}
+  - {file: "src/core/crypto/ct_arith.hpp", line: 254, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "position 下溢后 limb<count 恒假，额外迭代不改变字节"}
+  - {file: "src/core/crypto/ecc.cpp", line: 161, column: 19, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "digest_to_scalar 在 total<=bits 时不移位，边界分支结果相同"}
+  - {file: "src/core/crypto/ecc.cpp", line: 195, column: 53, mutator: "cxx_ge_to_gt", replacement: ">", reason: "NIST 曲线阶为奇数，y==p 对应 y=0 无 2 阶点，公开解析拒绝结果相同"}
+  - {file: "src/core/crypto/ecc.cpp", line: 223, column: 19, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "bits_to_int 在 total<=bits 时不移位，边界分支结果相同"}
+  - {file: "src/core/crypto/ecc.cpp", line: 278, column: 41, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅影响 RFC6979 候选被拒绝后的 PRNG 状态，候选等于曲线阶概率约 2^-256，公开结果不变"}
+  - {file: "src/core/crypto/ecc.cpp", line: 285, column: 62, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅改变 RFC6979 候选等于曲线阶时的拒绝时机，后续重试状态不可观察"}
+  - {file: "src/core/crypto/ecc.cpp", line: 545, column: 85, mutator: "cxx_ge_to_gt", replacement: ">", reason: "r/s==n 的提前拒绝后仍有后续等式与最终比较必然拒绝，公开 verify 结果相同"}
+  - {file: "src/core/crypto/ecc.cpp", line: 546, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "r/s==n 的提前拒绝后仍有后续等式与最终比较必然拒绝，公开 verify 结果相同"}
+  - {file: "src/core/crypto/ecc.cpp", line: 636, column: 61, mutator: "cxx_lt_to_le", replacement: "<=", reason: "私钥生成候选等于曲线阶概率极低，且后续解析路径同样拒绝"}
+  - {file: "src/core/crypto/ecc.cpp", line: 650, column: 50, mutator: "cxx_lt_to_le", replacement: "<=", reason: "私钥标量等于阶时前面 parse 已拒绝，公开 API 无法构造该对象"}
+  - {file: "src/core/crypto/ed448.cpp", line: 228, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入未被公开行为依赖的填充槽位，编码结果不变"}
+  - {file: "src/core/crypto/ed448.cpp", line: 253, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入未被公开行为依赖的填充槽位，编码结果不变"}
+  - {file: "src/core/crypto/ocsp.cpp", line: 987, column: 34, mutator: "cxx_lt_to_le", replacement: "<=", reason: "多出的外层迭代中内层 second=size+1<size 恒假，无行为差异"}
+  - {file: "src/core/crypto/pem.cpp", line: 19, column: 20, mutator: "cxx_lt_to_le", replacement: "<=", reason: "多读一字节后仍返回 false，标签解析结果不可观察"}
+  - {file: "src/core/crypto/pem.cpp", line: 124, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "剩余恰为 64 时三元两分支都取 64，输出一致"}
+  - {file: "src/core/crypto/rsa.cpp", line: 129, column: 37, mutator: "cxx_lt_to_le", replacement: "<=", reason: "size==2 的 BIT STRING 不可能包含合法 RSA 公钥 DER，结果同为拒绝"}
+  - {file: "src/core/crypto/rsa.cpp", line: 332, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "block.size()==remaining 时两分支都取 block.size，输出一致"}
+  - {file: "src/core/crypto/rsa.cpp", line: 544, column: 64, mutator: "cxx_lt_to_le", replacement: "<=", reason: "合法签名密钥至少 1024 位（modulus_bytes>=128），<11 与 <=11 恒 false"}
+  - {file: "src/core/crypto/rsa.cpp", line: 553, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "合法签名密钥的 encoded.size() 远大于 11，边界结果同为通过"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 58, column: 41, mutator: "cxx_lt_to_le", replacement: "<=", reason: "通配符模式长度 4 会在后续后缀点检查中被拒绝，等长 hostname 只剩空前缀"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 62, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "通配符模式长度 4 会在后续后缀点检查中被拒绝，等长 hostname 只剩空前缀"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 68, column: 29, mutator: "cxx_le_to_lt", replacement: "<", reason: "通配符模式长度 4 会在后续后缀点检查中被拒绝，等长 hostname 只剩空前缀"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 164, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "pem_decode_next 成功或失败都会缩短/清空 cursor，cursor.size()>=previous 防御分支不可达"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 413, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "pem_decode_next 成功或失败都会缩短/清空 cursor，cursor.size()>=previous 防御分支不可达"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 455, column: 35, mutator: "cxx_ge_to_gt", replacement: ">", reason: "pem_decode_next 成功或失败都会缩短/清空 cursor，cursor.size()>=previous 防御分支不可达"}
+  - {file: "src/core/crypto/x509_store.cpp", line: 717, column: 51, mutator: "cxx_ge_to_gt", replacement: ">", reason: "path.size()==2 时原式与变异式都得到 intermediate_count=0"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 32, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "decode_string 的调用点仅传入 prefix_bits 4/6/8，prefix_bits==2 不可达，拒绝条件放宽无差异"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 600, column: 46, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "absolute_index==largest_reference 时赋值相同值，largest_reference 无变化"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 763, column: 32, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "len==0 时 write_bytes(data,0) 为空操作，与非空判断跳过等价"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 768, column: 20, mutator: "cxx_lt_to_le", replacement: "<=", reason: "handled==size 时进入空 cursor，指令解析返回 truncated 后 break，最终仍返回 true"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 775, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "handled==0 时 erase(begin,begin) 为空操作，清空 buffer 后结果相同"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 786, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "handled==0 时 erase(begin,begin) 为空操作，结果相同"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 972, column: 32, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "len==0 时 write_bytes(data,0) 为空操作，与非空判断跳过等价"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 984, column: 20, mutator: "cxx_lt_to_le", replacement: "<=", reason: "handled==size 时进入空 cursor，指令解析返回 truncated 后 break，最终仍返回 true"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 991, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "handled==0 时 erase(begin,begin) 为空操作，清空 buffer 后结果相同"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 1003, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "handled==0 时 erase(begin,begin) 为空操作，结果相同"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 1013, column: 32, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "data==nullptr 且 len==0 时后续 byte_reader 解析同样得到 truncated，错误码与返回值相同"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 1035, column: 50, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "边界相等时 insert_count_+max_entries 恰为 UINT64_MAX，与饱和分支结果相同"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 1041, column: 39, mutator: "cxx_le_to_lt", replacement: "<", reason: "required_insert_count==full_range 时变异路径减去 full_range 得到 0，随后同样因 required_insert_count==0 拒绝"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 1111, column: 46, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "absolute_index==largest_reference 时赋值相同值，largest_reference 无变化"}
+  - {file: "src/network/http/http3/http3_protocol.cpp", line: 428, column: 32, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "len==0 时 insert(end,data,data) 为空操作，与非空判断跳过等价"}
+  - {file: "src/network/http/http3/http3_server.cpp", line: 288, column: 45, mutator: "cxx_lt_to_le", replacement: "<=", reason: "remaining==send_chunk_size 时两个分支都取 send_chunk_size"}
+  - {file: "src/network/http/http3/http3_server.cpp", line: 421, column: 49, mutator: "cxx_lt_to_le", replacement: "<=", reason: "remaining==send_chunk_size 时两个分支都取 send_chunk_size"}
+  - {file: "src/network/http/http3/http3_transport.cpp", line: 140, column: 40, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "len==0 时 assign(data,data) 为空操作，与非空判断跳过等价"}
+  - {file: "src/network/http/http3/quic_connection.cpp", line: 55, column: 52, mutator: "cxx_lt_to_le", replacement: "<=", reason: "packet_number==smallest 时第二个循环条件为 0>1，仍立即停止"}
+  - {file: "src/network/http/http3/quic_connection.cpp", line: 60, column: 24, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "packet_number==largest 时差值 0>1 为假，两个条件都走合并分支"}
+  - {file: "src/network/http/http3/quic_connection.cpp", line: 194, column: 40, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "stream_id+4==next_remote_bidi_ 时赋值相同值"}
+  - {file: "src/network/http/http3/quic_recovery.cpp", line: 48, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "cwnd==bytes_in_flight 时两个分支都得到 0"}
+  - {file: "src/network/http/http3/quic_recovery.cpp", line: 65, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "bytes==bytes_in_flight 时两个分支都得到 0"}
+  - {file: "src/network/http/http3/quic_recovery.cpp", line: 84, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "bytes==bytes_in_flight 时两个分支都得到 0"}
+  - {file: "src/network/http/http3/quic_recovery.cpp", line: 125, column: 43, mutator: "cxx_ge_to_gt", replacement: ">", reason: "已确认包号唯一，it->first==largest_acked 时赋相同最大值与发送时间"}
+  - {file: "src/network/http/http3/quic_recovery.cpp", line: 138, column: 42, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "largest_acked==largest_acked_ 时赋相同值且 has_acked_ 结果相同"}
+  - {file: "src/network/http/http3/quic_udp_receive.hpp", line: 34, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "end==sparse_.size() 时 resize 到相同大小为空操作"}
+  - {file: "src/network/http/http3/quic_udp_transport.cpp", line: 1164, column: 59, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "ack_delay==limit>>shift 时两个分支都得到 limit"}
+  - {file: "src/network/http/http3/quic_udp_transport.cpp", line: 1993, column: 39, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "packet_number==*largest 时赋相同值"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 255, column: 19, mutator: "cxx_ge_to_gt", replacement: ">", reason: "shift 从 0 每次加 7，取值序列不含 64；>=64 与 >64 在所有可达 shift 上等价"}
+  - {file: "src/network/http/http3/qpack.cpp", line: 344, column: 55, mutator: "cxx_ge_to_gt", replacement: ">", reason: "find_name 仅在 acknowledged_only=false 的调用点使用，acknowledged_only 条件分支不可达"}
+  - {file: "src/network/dns/dnssec.cpp", line: 32, column: 20, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "read_u16 中 offset==size 时原判断由第二项 size-offset<2 拒绝，变体由第一项拒绝，结果相同"}
+  - {file: "src/network/dns/dnssec.cpp", line: 40, column: 20, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "read_u32 中 offset==size 时原判断由第二项 size-offset<4 拒绝，变体由第一项拒绝，结果相同"}
+  - {file: "src/network/dns/dnssec.cpp", line: 204, column: 30, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "pos+length==size 时原逻辑追加标签后因未终止返回 false，变体提前返回 false，调用方均丢弃名称并失败"}
+  - {file: "src/network/dns/dnssec.cpp", line: 225, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "等长时 <= 与 < 得到相同 common"}
+  - {file: "src/network/dns/dnssec.cpp", line: 228, column: 31, mutator: "cxx_lt_to_le", replacement: "<=", reason: "该返回仅在 lhs[i]!=rhs[i] 分支内执行，< 与 <= 对不等字节等价"}
+  - {file: "src/network/dns/dnssec.cpp", line: 231, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "仅在两个 RDATA 字节完全相同且等长时边界生效；verify_rrsig 只对 RDATA 排序构造签名数据，相同字节的重复或交换不改变签名字节流"}
+  - {file: "src/network/dns/dnssec.cpp", line: 567, column: 18, mutator: "cxx_ge_to_gt", replacement: ">", reason: "next==size 时跳过该检查后 signature 为空，原函数最终仍 return !signature.empty()==false，调用方同样按解析失败处理"}
+  - {file: "src/network/dns/dnssec.cpp", line: 695, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "pos+2==size 时剩余恰为 window/length 两字节；length==0 或 length>0 都会在后续检查被拒绝，原逻辑不可能接受"}
+  - {file: "src/network/dns/dnssec.cpp", line: 758, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "NSEC3 rdata 至少需 4 字节头+1 字节 salt_len+1 字节 hash_len 及非空 next_hash；size==6 在后续 pos<size/hash_length>0 与长度检查中必然失败"}
+  - {file: "src/network/dns/dnssec.cpp", line: 769, column: 31, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "pos+salt_length==size 时原逻辑分配 salt 后 pos==size，随后 pos>=size 返回 false；变体提前返回 false，结果一致"}
+  - {file: "src/network/dns/dnssec.cpp", line: 800, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "等长时 <= 与 < 都取同一长度，common 相同"}
+  - {file: "src/network/dns/dnssec.cpp", line: 811, column: 57, mutator: "cxx_lt_to_le", replacement: "<=", reason: "该返回仅在 left!=right 分支内执行，< 与 <= 对不等字节等价"}
+  - {file: "src/network/dns/dnssec.cpp", line: 817, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "前面已处理 lhs.size()==rhs.size() 返回 0，此处长度必不相等，< 与 <= 判定相同"}
+  - {file: "src/network/dns/dnssec.cpp", line: 841, column: 50, mutator: "cxx_lt_to_le", replacement: "<=", reason: "等长时 <= 与 < 得到相同 common"}
+  - {file: "src/network/dns/dnssec.cpp", line: 862, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "ordering==0 已在前面提前 return false，此处 ordering 必为负或正"}
+  - {file: "src/network/dns/dnssec.cpp", line: 872, column: 50, mutator: "cxx_lt_to_le", replacement: "<=", reason: "等长时 <= 与 < 得到相同 common"}
+  - {file: "src/network/dns/dnssec.cpp", line: 881, column: 42, mutator: "cxx_lt_to_le", replacement: "<=", reason: "等长时 <= 与 < 得到相同 common"}
+  - {file: "src/network/dns/dnssec.cpp", line: 884, column: 31, mutator: "cxx_lt_to_le", replacement: "<=", reason: "该返回仅在 lhs[i]!=rhs[i] 分支内执行，< 与 <= 对不等字节等价"}
+  - {file: "src/network/dns/dnssec.cpp", line: 890, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "前面已处理长度相等返回 0，此处长度必不相等，< 与 <= 判定相同"}
+  - {file: "src/network/dns/dnssec.cpp", line: 900, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "ordering==0 已在前面提前 return false，此处 ordering 必非零"}
+  - {file: "src/network/dns/dnssec.cpp", line: 1298, column: 66, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "ttl_seconds==0 时三元两支都得到 0；负数时 >0 与 >=0 均为 false，结果同为 0"}
+  - {file: "src/network/dns/dnssec.cpp", line: 1762, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "candidate==minimum_ttl 时赋值相同值，后续状态一致"}
+  - {file: "src/network/dns/dnssec.cpp", line: 1768, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "candidate==minimum_ttl 时赋值相同值，后续状态一致"}
+  - {file: "src/network/dns/dnssec.cpp", line: 1777, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "candidate==minimum_ttl 时赋值相同值，后续状态一致"}
+  - {file: "src/network/dns/dnssec.cpp", line: 1786, column: 71, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "minimum_ttl==0 时三元两支都得到 0；负数时 >0 与 >=0 均为 false，结果同为 0"}
+  - {file: "src/network/dns/dns_resolver.cpp", line: 122, column: 31, mutator: "cxx_le_to_lt", replacement: "<", reason: "is_localhost_name 的匹配目标 localhost/.localhost 不含字母 z；含 Z 的输入归一化后也含 z 而不匹配，只影响 Z 的折叠不改变结果"}

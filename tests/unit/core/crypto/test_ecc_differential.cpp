@@ -270,3 +270,23 @@ TEST(EccBoundaryDifferentialTest, EmptyDigestIsSignedDeterministically) {
     EXPECT_EQ(first.s.compare(second.s), 0);
     EXPECT_TRUE(key.public_key().verify(const_byte_view(), first));
 }
+
+TEST(EccBoundaryDifferentialTest, RejectsPkcs8AlgorithmWithoutOid) {
+    const byte_vector scalar = bigint(1).to_bytes(32);
+    der_writer sec1;
+    sec1.begin_sequence();
+    sec1.write_integer(bigint(1));
+    sec1.write_octet_string(scalar.view());
+    sec1.end_sequence();
+    const byte_vector inner = sec1.finish();
+    der_writer pkcs8;
+    pkcs8.begin_sequence();
+    pkcs8.write_integer(bigint(0));
+    pkcs8.begin_sequence();
+    pkcs8.write_integer(bigint(1));
+    pkcs8.end_sequence();
+    pkcs8.write_octet_string(inner.view());
+    pkcs8.end_sequence();
+    const byte_vector der = pkcs8.finish();
+    EXPECT_FALSE(ec_private_key::parse(der.view()).has_value());
+}

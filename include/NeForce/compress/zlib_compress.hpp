@@ -26,7 +26,7 @@ NEFORCE_BEGIN_NAMESPACE__
  *
  * zlib操作异常。
  */
-struct zlib_exception final : thirdparty_exception {
+struct NEFORCE_API zlib_exception final : thirdparty_exception {
     explicit zlib_exception(const char* info = "Zlib Operation Failed.", int code = 0) noexcept :
     thirdparty_exception(info),
     code_(code) {}

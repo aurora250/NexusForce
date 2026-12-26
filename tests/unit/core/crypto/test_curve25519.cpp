@@ -42,6 +42,44 @@ TEST(X25519Test, AllZeroPeerRejected) {
     EXPECT_THROW(ignore = x25519::exchange(key, zero), value_exception);
 }
 
+TEST(X25519Test, RejectsLowOrderPeerPoints) {
+    const x25519_private_key key = x25519::generate_private();
+    const char* low_order[] = {"0100000000000000000000000000000000000000000000000000000000000000",
+                               "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800",
+                               "5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157",
+                               "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"};
+    for (const char* point: low_order) {
+        const x25519_public_key peer = make_key<32>(point);
+        EXPECT_THROW(ignore = x25519::exchange(key, peer), value_exception);
+    }
+}
+
+TEST(X25519Test, AllZeroSharedSecretGuardIsPeerDetermined) {
+    const char* keys[] = {"0000000000000000000000000000000000000000000000000000000000000000",
+                          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+                          "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a",
+                          "0100000000000000000000000000000000000000000000000000000000000000"};
+    const char* low_order[] = {"0000000000000000000000000000000000000000000000000000000000000000",
+                               "0100000000000000000000000000000000000000000000000000000000000000",
+                               "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800",
+                               "5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157",
+                               "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"};
+    const x25519_public_key base = make_key<32>("0900000000000000000000000000000000000000000000000000000000000000");
+    for (const char* key_hex: keys) {
+        const x25519_private_key key = make_key<32>(key_hex);
+        for (const char* point: low_order) {
+            const x25519_public_key peer = make_key<32>(point);
+            EXPECT_THROW(ignore = x25519::exchange(key, peer), value_exception);
+        }
+        const x25519_public_key shared = x25519::exchange(key, base);
+        byte_t accumulator = 0;
+        for (size_t i = 0; i < shared.size(); ++i) {
+            accumulator = byte_t(accumulator | shared[i]);
+        }
+        EXPECT_NE(accumulator, byte_t(0));
+    }
+}
+
 TEST(X25519Test, RandomExchangeAgrees) {
     const x25519_private_key a = x25519::generate_private();
     const x25519_private_key b = x25519::generate_private();
@@ -74,6 +112,29 @@ TEST(Ed25519Test, Rfc8032VectorTwo) {
               "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eae"
               "b4302aeeb00d291612bb0c00");
     EXPECT_TRUE(ed25519::verify(public_key, const_byte_view(message, 1), const_byte_view(signature.data(), 64)));
+}
+
+TEST(Ed25519Test, RejectsScalarEqualToGroupOrder) {
+    ed25519_public_key identity{};
+    identity[0] = 1;
+    array<byte_t, 64> signature{};
+    signature[0] = 1;
+    const array<byte_t, 32> order = make_key<32>("edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010");
+    for (size_t index = 0; index < 32; ++index) {
+        signature[32 + index] = order[index];
+    }
+    EXPECT_FALSE(ed25519::verify(identity, const_byte_view(), const_byte_view(signature.data(), signature.size())));
+}
+
+TEST(Ed25519Test, RejectsNonCanonicalSmallOrderPublicKeyEncoding) {
+    const ed25519_public_key noncanonical =
+            make_key<32>("edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f");
+    const byte_t message[] = {'n', 'o', 'n', 'c', 'a', 'n',  'o',  'n',  'i',
+                              'c', 'a', 'l', '-', 'y', 0x02, 0x00, 0x00, 0x00};
+    array<byte_t, 64> signature{};
+    signature[0] = 1;
+    EXPECT_FALSE(ed25519::verify(noncanonical, const_byte_view(message, sizeof(message)),
+                                 const_byte_view(signature.data(), signature.size())));
 }
 
 TEST(Ed25519Test, RejectsTamperedSignatureAndMessage) {

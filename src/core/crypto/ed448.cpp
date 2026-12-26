@@ -38,30 +38,21 @@ namespace {
         bigint t_;
     };
 
-    const bigint& field_modulus() {
-        static const bigint value = bigint(1).shl(448).sub(bigint(1).shl(224)).sub(bigint(1));
-        return value;
-    }
+    const bigint ED448_FIELD_MODULUS = bigint(1).shl(448).sub(bigint(1).shl(224)).sub(bigint(1));
+    const bigint ED448_GROUP_ORDER = bigint::from_bytes({ED448_ORDER_L, 57}, false);
+    const bigint ED448_CURVE_D = ED448_FIELD_MODULUS.sub(bigint(39081));
+    const bigint ED448_INVERSION_EXPONENT = ED448_FIELD_MODULUS.sub(bigint(2));
+    const bigint ED448_SQUARE_ROOT_EXPONENT = bigint(1).shl(446).sub(bigint(1).shl(222));
 
-    const bigint& group_order() {
-        static const bigint value = bigint::from_bytes({ED448_ORDER_L, 57}, false);
-        return value;
-    }
+    const bigint& field_modulus() { return ED448_FIELD_MODULUS; }
 
-    const bigint& curve_d() {
-        static const bigint value = field_modulus().sub(bigint(39081));
-        return value;
-    }
+    const bigint& group_order() { return ED448_GROUP_ORDER; }
 
-    const bigint& inversion_exponent() {
-        static const bigint value = field_modulus().sub(bigint(2));
-        return value;
-    }
+    const bigint& curve_d() { return ED448_CURVE_D; }
 
-    const bigint& square_root_exponent() {
-        static const bigint value = bigint(1).shl(446).sub(bigint(1).shl(222));
-        return value;
-    }
+    const bigint& inversion_exponent() { return ED448_INVERSION_EXPONENT; }
+
+    const bigint& square_root_exponent() { return ED448_SQUARE_ROOT_EXPONENT; }
 
     bigint field_add(const bigint& lhs, const bigint& rhs) { return lhs.mod_add(rhs, field_modulus()); }
 
@@ -81,10 +72,9 @@ namespace {
         return {x, y, bigint(1), field_mul(x, y)};
     }
 
-    const ed448_point& base_point() {
-        static const ed448_point value = make_base_point();
-        return value;
-    }
+    const ed448_point ED448_BASE_POINT = make_base_point();
+
+    const ed448_point& base_point() { return ED448_BASE_POINT; }
 
     ed448_point point_add(const ed448_point& lhs, const ed448_point& rhs) {
         const bigint product_x = field_mul(lhs.x_, rhs.y_);
@@ -149,7 +139,7 @@ namespace {
         const bigint z_inverse = field_invert(value.z_);
         const bigint x = field_mul(value.x_, z_inverse);
         const bigint y = field_mul(value.y_, z_inverse);
-        byte_vector encoded = y.to_bytes(ED448_POINT_SIZE - 1, false);
+        byte_vector encoded = y.to_fixed_bytes(ED448_POINT_SIZE - 1, false);
         encoded.push_back(static_cast<byte_t>(x.is_odd() ? 0x80 : 0x00));
         return encoded;
     }
@@ -274,7 +264,7 @@ ed448_signature ed448::sign(const ed448_private_key& private_key, const_byte_vie
     challenge_input.insert(challenge_input.end(), message);
     const bigint challenge = hash_to_scalar(challenge_input);
     const bigint signature_scalar = nonce.add(challenge.mod_mul(secret_scalar, group_order())).mod(group_order());
-    const byte_vector signature_scalar_bytes = signature_scalar.to_bytes(57, false);
+    const byte_vector signature_scalar_bytes = signature_scalar.to_fixed_bytes(57, false);
 
     ed448_signature signature{};
     for (size_t i = 0; i < 57; ++i) {

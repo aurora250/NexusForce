@@ -108,8 +108,8 @@ namespace {
         return symbol;
     }
 
-    void resolve_source_location(void* address, symbol_info& info) {
-        info.source_checked = true;
+    void resolve_source_location(void* address, symbol_info& info, const bool resolve_source) {
+        info.source_checked = resolve_source;
 #    if defined(NEFORCE_PLATFORM_MACOS) && defined(NEFORCE_ARCH_ARM)
         address = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(address) & 0x0000FFFFFFFFFFFFULL);
 #    endif
@@ -122,7 +122,7 @@ namespace {
                 ::dladdr(address, &dl) != 0 ? reinterpret_cast<uintptr_t>(dl.dli_fbase) : static_cast<uintptr_t>(0);
         const auto runtime = reinterpret_cast<uintptr_t>(address);
         inner::stacktrace_symbol resolved;
-        if (!inner::resolve_stacktrace_symbol(module_path, runtime, base, resolved)) {
+        if (!inner::resolve_stacktrace_symbol(module_path, runtime, base, resolved, resolve_source)) {
             return;
         }
         if (resolved.has_name && !resolved.name.empty()) {
@@ -160,7 +160,14 @@ namespace {
             }
         }
         if ((need_source || info.name.empty()) && !info.source_checked) {
-            resolve_source_location(address, info);
+            if (need_source) {
+                resolve_source_location(address, info, true);
+            } else {
+                resolve_source_location(address, info, false);
+                if (info.name.empty()) {
+                    resolve_source_location(address, info, true);
+                }
+            }
         }
         lock<mutex> guard(symbol_cache_mutex());
         auto& cache = symbol_cache();
@@ -270,7 +277,35 @@ string stacktrace::frame::to_string() const {
     return result;
 }
 
-stacktrace stacktrace::current(const size_t skip, const size_t max_depth) { return stacktrace(skip + 1, max_depth); }
+stacktrace stacktrace::current(const size_t skip, const size_t max_depth) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    vector<void*> buffer(max_depth + skip + 1);
+    const ::USHORT captured = ::CaptureStackBackTrace(static_cast<::DWORD>(skip + 1), static_cast<::DWORD>(max_depth),
+                                                      buffer.data(), nullptr);
+    vector<frame> frames;
+    frames.reserve(captured);
+    for (::USHORT i = 0; i < captured; ++i) {
+        frames.emplace_back(buffer[i]);
+    }
+    return stacktrace(move(frames));
+#else
+    vector<void*> buffer(max_depth + skip + 2);
+    const int captured = ::backtrace(buffer.data(), static_cast<int>(buffer.size()));
+    vector<frame> frames;
+    if (captured > 0) {
+        const size_t to_skip = min(static_cast<size_t>(captured), skip + 1);
+        const size_t valid_frames = captured - to_skip;
+        frames.reserve(valid_frames);
+        for (size_t i = to_skip; compare_less(i, captured) && frames.size() < max_depth; ++i) {
+            frames.emplace_back(buffer[i]);
+        }
+    }
+    return stacktrace(move(frames));
+#endif
+}
+
+stacktrace::stacktrace(vector<frame>&& frames) noexcept :
+frames_(move(frames)) {}
 
 stacktrace::stacktrace(const size_t skip, const size_t max_depth) {
 #ifdef NEFORCE_PLATFORM_WINDOWS

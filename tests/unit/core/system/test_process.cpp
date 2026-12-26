@@ -1832,6 +1832,7 @@ TEST_F(ProcessTest, IoCountersReflectStoppedChildProcValues) {
 TEST_F(ProcessTest, PriorityReflectsNiceBoundaries) {
     process p;
     p.start(get_long_running_executable(), get_long_running_args());
+    ASSERT_TRUE(process::set_priority(p.id(), process::priority::normal));
     auto level = process::get_priority(p.id());
     EXPECT_TRUE(level.has_value());
     if (level.has_value()) {

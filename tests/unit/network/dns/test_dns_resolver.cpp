@@ -1,6 +1,9 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/async/coroutine/cancellation.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
+#include <NeForce/network/http/http2/http2_protocol.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/ssl/ssl_stream.hpp>
 #include <NeForce/network/dns/dns_resolver.hpp>
@@ -103,8 +106,33 @@ namespace {
         return 0;
     }
 
+    string unique_test_name(const string& base) { return base + "_" + to_string(process::current_id()); }
+
+    template <typename Predicate>
+    bool wait_until(Predicate predicate, const milliseconds timeout = milliseconds(1000)) {
+        const auto deadline = steady_clock::now() + timeout;
+        while (steady_clock::now() < deadline) {
+            if (predicate()) {
+                return true;
+            }
+            this_thread::sleep_for(milliseconds(2));
+        }
+        return predicate();
+    }
+
+    string expect_dns_failure(dns_resolver& resolver, const string_view domain) {
+        try {
+            static_cast<void>(resolver.query(domain, dns_record::A));
+        } catch (const dns_exception& e) {
+            return string(e.what());
+        } catch (const exception& e) {
+            return string(e.what());
+        }
+        return {};
+    }
+
     path make_hosts_file() {
-        const path file_path = path::current_path() / "dns_feature_hosts.txt";
+        const path file_path = path::current_path() / unique_test_name("dns_feature_hosts.txt").view();
         static_cast<void>(filesystem::remove(file_path));
         file hosts;
         static_cast<void>(hosts.open(file_path, false, file_access::write, file_shared::share_read_write,
@@ -327,43 +355,87 @@ namespace {
         atomic<int> udp_requests{0};
         atomic<int> tcp_requests{0};
         atomic<int> tcp_accepts{0};
+        atomic<uint16_t> last_client_port{0};
+        atomic<int> client_port_changes{0};
         uint16_t port{0};
         thread worker;
         function<byte_vector(const byte_vector&)> on_udp;
         function<byte_vector(const byte_vector&)> on_tcp;
+        vector<byte_vector> extra_udp_datagrams;
+        size_t hold_udp_responses_until{0};
+        milliseconds udp_response_pacing{0};
+        vector<pair<byte_vector, ip_address>> held_udp_responses;
+        int tcp_declared_length{-1};
 
         ~resolver_stub_server() { finish(); }
 
-        bool start(const bool with_tcp = false) {
-            udp.open(ip_family::inet4);
-            bool bound = false;
-            for (int attempt = 0; attempt < 10 && !bound; ++attempt) {
+        void send_udp_datagram(const byte_vector& data, const ip_address& endpoint) {
+            if (data.empty()) {
+                return;
+            }
+            const auto deadline = steady_clock::now() + milliseconds(250);
+            while (!stop.load() && steady_clock::now() < deadline) {
                 try {
-                    udp.bind(*ip_address::parse(bind_address, ports{0}));
-                    bound = true;
+                    const ssize_t sent = udp.send_to(
+                            memory_view<const char>(reinterpret_cast<const char*>(data.data()), data.size()), endpoint);
+                    if (sent == static_cast<ssize_t>(data.size())) {
+                        return;
+                    }
                 } catch (...) {
                 }
+                this_thread::sleep_for(milliseconds(1));
             }
-            if (!bound) {
-                return false;
-            }
-            const auto endpoint = udp.local_endpoint();
-            if (!endpoint) {
-                return false;
-            }
-            port = endpoint->port().value();
-            udp.set_nonblocking(true);
-            if (with_tcp) {
-                tcp = make_unique<tcp_acceptor>();
-                const auto tcp_address = ip_address::parse(bind_address, ports{port});
-                if (!tcp_address) {
-                    return false;
+        }
+
+        bool start(const bool with_tcp = false) {
+            for (int attempt = 0; attempt < 20; ++attempt) {
+                udp_socket candidate;
+                try {
+                    candidate.open(ip_family::inet4);
+                    candidate.bind(*ip_address::parse(bind_address, ports{0}));
+                } catch (...) {
+                    candidate.close();
+                    continue;
                 }
-                tcp->open(*tcp_address);
-                tcp->set_nonblocking(true);
+                const auto endpoint = candidate.local_endpoint();
+                if (!endpoint) {
+                    candidate.close();
+                    continue;
+                }
+                const uint16_t candidate_port = endpoint->port().value();
+                candidate.set_nonblocking(true);
+                if (with_tcp) {
+                    try {
+                        tcp = make_unique<tcp_acceptor>();
+                        const auto tcp_address = ip_address::parse(bind_address, ports{candidate_port});
+                        if (!tcp_address) {
+                            tcp.reset();
+                            candidate.close();
+                            continue;
+                        }
+                        tcp->open(*tcp_address);
+                        tcp->set_nonblocking(true);
+                    } catch (...) {
+                        tcp.reset();
+                        candidate.close();
+                        continue;
+                    }
+                }
+                udp = move(candidate);
+                static_cast<void>(udp.set_receive_buffer_size(1 << 20));
+                static_cast<void>(udp.set_send_buffer_size(1 << 20));
+                port = candidate_port;
+                try {
+                    worker = thread([this]() { serve(); });
+                } catch (...) {
+                    tcp.reset();
+                    udp.close();
+                    port = 0;
+                    continue;
+                }
+                return true;
             }
-            worker = thread([this]() { serve(); });
-            return true;
+            return false;
         }
 
         void serve() {
@@ -376,13 +448,46 @@ namespace {
                     if (received.first > 0) {
                         activity = true;
                         udp_requests.fetch_add(1);
+                        const uint16_t client_port = received.second.port().value();
+                        const uint16_t previous_port = last_client_port.exchange(client_port);
+                        if (previous_port != 0 && previous_port != client_port) {
+                            client_port_changes.fetch_add(1);
+                        }
                         const byte_vector query(buffer.begin(), buffer.begin() + received.first);
+                        byte_vector response;
                         if (on_udp) {
-                            const byte_vector response = on_udp(query);
+                            response = on_udp(query);
+                        }
+                        const bool holding =
+                                hold_udp_responses_until > 0 && udp_requests.load() < hold_udp_responses_until;
+                        if (holding) {
                             if (!response.empty()) {
-                                udp.send_to(memory_view<const char>(reinterpret_cast<const char*>(response.data()),
-                                                                    response.size()),
-                                            received.second);
+                                held_udp_responses.emplace_back(move(response), received.second);
+                            }
+                            for (const auto& extra: extra_udp_datagrams) {
+                                held_udp_responses.emplace_back(extra, received.second);
+                            }
+                        } else {
+                            if (!held_udp_responses.empty()) {
+                                for (const auto& held: held_udp_responses) {
+                                    send_udp_datagram(held.first, held.second);
+                                    if (udp_response_pacing.count() > 0 && !stop.load()) {
+                                        this_thread::sleep_for(udp_response_pacing);
+                                    }
+                                }
+                                held_udp_responses.clear();
+                            }
+                            if (!response.empty()) {
+                                send_udp_datagram(response, received.second);
+                                if (udp_response_pacing.count() > 0 && !stop.load()) {
+                                    this_thread::sleep_for(udp_response_pacing);
+                                }
+                            }
+                            for (const auto& extra: extra_udp_datagrams) {
+                                send_udp_datagram(extra, received.second);
+                                if (udp_response_pacing.count() > 0 && !stop.load()) {
+                                    this_thread::sleep_for(udp_response_pacing);
+                                }
                             }
                         }
                     }
@@ -435,9 +540,15 @@ namespace {
                     }
                     byte_vector framed;
                     byte_writer writer(framed);
-                    writer.write_be16(static_cast<uint16_t>(response.size())).write_bytes(response);
+                    const uint16_t declared_length = tcp_declared_length >= 0
+                                                             ? static_cast<uint16_t>(tcp_declared_length)
+                                                             : static_cast<uint16_t>(response.size());
+                    writer.write_be16(declared_length).write_bytes(response);
                     client.send_all(
                             memory_view<const char>(reinterpret_cast<const char*>(framed.data()), framed.size()));
+                    if (tcp_declared_length >= 0) {
+                        break;
+                    }
                 }
             } catch (...) {
             }
@@ -530,6 +641,92 @@ namespace {
                "\r\nConnection: close\r\n\r\n" + body;
     }
 
+    byte_vector h2_raw_frame(const uint8_t type, const uint8_t flags, const uint32_t stream_id,
+                             const byte_vector& payload) {
+        byte_vector out;
+        byte_writer writer(out);
+        writer.write_u8(static_cast<uint8_t>((payload.size() >> 16) & 0xFF))
+                .write_u8(static_cast<uint8_t>((payload.size() >> 8) & 0xFF))
+                .write_u8(static_cast<uint8_t>(payload.size() & 0xFF))
+                .write_u8(type)
+                .write_u8(flags)
+                .write_u8(static_cast<uint8_t>((stream_id >> 24) & 0x7F))
+                .write_u8(static_cast<uint8_t>((stream_id >> 16) & 0xFF))
+                .write_u8(static_cast<uint8_t>((stream_id >> 8) & 0xFF))
+                .write_u8(static_cast<uint8_t>(stream_id & 0xFF))
+                .write_bytes(payload);
+        return out;
+    }
+
+    byte_vector h2_frame(const http::http2_frame_type type, const http::http2_flag flags, const uint32_t stream_id,
+                         const byte_vector& payload = byte_vector()) {
+        return h2_raw_frame(static_cast<uint8_t>(type), static_cast<uint8_t>(flags), stream_id, payload);
+    }
+
+    void h2_append(byte_vector& target, const byte_vector& source) {
+        target.insert(target.end(), source.begin(), source.end());
+    }
+
+    void h2_send(ssl_socket& socket, const byte_vector& frames) {
+        if (!frames.empty()) {
+            socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(frames.data()), frames.size()));
+        }
+    }
+
+    byte_vector h2_headers_bytes(const byte_vector& header_block, const uint32_t stream_id, const bool end_stream,
+                                 const bool end_headers) {
+        http::http2_headers_frame frame;
+        frame.stream_id = stream_id;
+        frame.header_block = header_block;
+        frame.end_stream = end_stream;
+        frame.end_headers = end_headers;
+        return http::http2_framer::encode_headers_frame(frame);
+    }
+
+    byte_vector h2_headers_frame(http::hpack_encoder& encoder, const uint32_t stream_id,
+                                 const vector<http::hpack_header_field>& fields, const bool end_stream,
+                                 const bool end_headers = true) {
+        return h2_headers_bytes(encoder.encode(fields), stream_id, end_stream, end_headers);
+    }
+
+    byte_vector h2_continuation_bytes(const byte_vector& header_block, const uint32_t stream_id,
+                                      const bool end_headers) {
+        http::http2_continuation_frame frame;
+        frame.stream_id = stream_id;
+        frame.header_block = header_block;
+        frame.end_headers = end_headers;
+        return http::http2_framer::encode_continuation_frame(frame);
+    }
+
+    byte_vector h2_data_bytes(const uint32_t stream_id, const byte_vector& data, const bool end_stream) {
+        http::http2_data_frame frame;
+        frame.stream_id = stream_id;
+        frame.data = data;
+        frame.end_stream = end_stream;
+        return http::http2_framer::encode_data_frame(frame);
+    }
+
+    byte_vector h2_answer_body(const byte_vector& query, const string& address = "192.0.2.77",
+                               const uint16_t flags = 0x8180) {
+        byte_vector response = stub_response_header(query, flags, 1);
+        const byte_vector answer = stub_a_answer(address, 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    }
+
+    byte_vector h2_doh_response(http::hpack_encoder& encoder, const uint32_t stream_id, const byte_vector& body,
+                                const uint16_t status = 200, const bool include_content_length = true) {
+        vector<http::hpack_header_field> fields;
+        fields.push_back({":status", to_string(status)});
+        fields.push_back({"content-type", "application/dns-message"});
+        if (include_content_length) {
+            fields.push_back({"content-length", to_string(body.size())});
+        }
+        byte_vector frames = h2_headers_frame(encoder, stream_id, fields, false);
+        h2_append(frames, h2_data_bytes(stream_id, body, true));
+        return frames;
+    }
+
     struct dns_tls_server {
         ssl_context context{ssl_method::tls_server};
         tcp_acceptor acceptor;
@@ -537,17 +734,31 @@ namespace {
         atomic<bool> stop{false};
         atomic<int> accepts{0};
         atomic<int> requests{0};
+        atomic<int> h2_settings_acks{0};
+        atomic<int> h2_ping_acks{0};
+        atomic<uint64_t> h2_ping_ack_payload{0};
+        atomic<int> h2_rst_streams{0};
+        atomic<int> h2_window_updates{0};
+        atomic<bool> close_after_response{false};
+        bool close_without_tls_shutdown{false};
+        bool keep_http_open_after_response{false};
         bool tls_http{false};
+        bool tls_http2{false};
         function<string(const string&)> on_http;
         function<byte_vector(const byte_vector&)> on_dns;
+        function<void(ssl_socket&, const byte_vector&, uint32_t, http::hpack_encoder&)> on_h2;
 
         ~dns_tls_server() { finish(); }
 
-        bool start(const bool http_mode) {
+        bool start(const bool http_mode, const bool h2_mode = false) {
             tls_http = http_mode;
+            tls_http2 = h2_mode;
             if (!context.load_certificate(neforce::test::resource_path("test-server.crt"),
                                           neforce::test::resource_path("test-server.key"))) {
                 return false;
+            }
+            if (tls_http2) {
+                context.set_alpn_protos({"h2", "http/1.1"});
             }
             const auto bind = ip_address::parse("127.0.0.1", ports{0});
             if (!bind) {
@@ -579,7 +790,11 @@ namespace {
                     try {
                         socket.init_server_ssl(context, milliseconds(2000));
                         if (tls_http) {
-                            serve_http(socket);
+                            if (tls_http2) {
+                                serve_h2(socket);
+                            } else {
+                                serve_http(socket);
+                            }
                         } else {
                             serve_dot(socket);
                         }
@@ -590,6 +805,124 @@ namespace {
                     this_thread::sleep_for(milliseconds(2));
                 }
             }
+        }
+
+        void serve_h2(ssl_socket& socket) {
+            http::hpack_encoder encoder;
+            http::hpack_decoder decoder;
+            byte_vector buffer;
+            byte_vector body;
+            bool preface_seen = false;
+            close_after_response.store(false);
+            try {
+                socket.set_receive_timeout(milliseconds(3000));
+                socket.set_send_timeout(milliseconds(2000));
+                while (!stop.load()) {
+                    char chunk[4096];
+                    const ssize_t received = socket.receive(memory_view<char>(chunk, sizeof(chunk)));
+                    if (received <= 0) {
+                        break;
+                    }
+                    buffer.insert(buffer.end(), reinterpret_cast<const byte_t*>(chunk),
+                                  reinterpret_cast<const byte_t*>(chunk) + received);
+                    if (!preface_seen) {
+                        const size_t preface_size = http::http2_client_preface.size();
+                        if (buffer.size() < preface_size) {
+                            continue;
+                        }
+                        bool matches = true;
+                        for (size_t i = 0; i < preface_size; ++i) {
+                            if (buffer[i] != static_cast<byte_t>(http::http2_client_preface[i])) {
+                                matches = false;
+                                break;
+                            }
+                        }
+                        if (!matches) {
+                            break;
+                        }
+                        buffer.erase(buffer.begin(), buffer.begin() + static_cast<ptrdiff_t>(preface_size));
+                        preface_seen = true;
+                        const auto settings = http::http2_framer::encode_settings_frame(http::http2_settings_frame{});
+                        socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(settings.data()),
+                                                                settings.size()));
+                    }
+                    while (buffer.size() >= 9) {
+                        const size_t length = (static_cast<size_t>(buffer[0]) << 16) |
+                                              (static_cast<size_t>(buffer[1]) << 8) | static_cast<size_t>(buffer[2]);
+                        if (buffer.size() < 9 + length) {
+                            break;
+                        }
+                        const auto type = static_cast<http::http2_frame_type>(buffer[3]);
+                        const uint8_t flags = buffer[4];
+                        const uint32_t stream_id = (static_cast<uint32_t>(buffer[5] & 0x7F) << 24) |
+                                                   (static_cast<uint32_t>(buffer[6]) << 16) |
+                                                   (static_cast<uint32_t>(buffer[7]) << 8) |
+                                                   static_cast<uint32_t>(buffer[8]);
+                        byte_vector payload(buffer.begin() + 9, buffer.begin() + 9 + static_cast<ptrdiff_t>(length));
+                        buffer.erase(buffer.begin(), buffer.begin() + 9 + static_cast<ptrdiff_t>(length));
+                        if (type == http::http2_frame_type::settings) {
+                            if ((flags & static_cast<uint8_t>(http::http2_flag::ack)) == 0) {
+                                http::http2_settings_frame ack;
+                                ack.ack = true;
+                                const auto encoded = http::http2_framer::encode_settings_frame(ack);
+                                socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(encoded.data()),
+                                                                        encoded.size()));
+                            } else {
+                                h2_settings_acks.fetch_add(1);
+                            }
+                        } else if (type == http::http2_frame_type::ping) {
+                            if ((flags & static_cast<uint8_t>(http::http2_flag::ack)) != 0) {
+                                uint64_t ack_payload = 0;
+                                for (size_t i = 0; i < payload.size() && i < 8; ++i) {
+                                    ack_payload = (ack_payload << 8) | payload[i];
+                                }
+                                h2_ping_ack_payload.store(ack_payload);
+                                h2_ping_acks.fetch_add(1);
+                            } else {
+                                http::http2_ping_frame pong;
+                                pong.ack = true;
+                                pong.opaque_data = 0;
+                                for (size_t i = 0; i < payload.size() && i < 8; ++i) {
+                                    pong.opaque_data = (pong.opaque_data << 8) | payload[i];
+                                }
+                                const auto encoded = http::http2_framer::encode_ping_frame(pong);
+                                socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(encoded.data()),
+                                                                        encoded.size()));
+                            }
+                        } else if (type == http::http2_frame_type::rst_stream) {
+                            h2_rst_streams.fetch_add(1);
+                        } else if (type == http::http2_frame_type::window_update) {
+                            h2_window_updates.fetch_add(1);
+                        } else if (type == http::http2_frame_type::headers) {
+                            http::http2_headers_payload parsed;
+                            auto error = http::http2_error::no_error;
+                            if (http::http2_framer::parse_headers_payload(static_cast<http::http2_flag>(flags),
+                                                                          payload.data(), payload.size(), parsed,
+                                                                          error)) {
+                                vector<http::hpack_header_field> fields;
+                                auto decode_error = http::hpack_error::none;
+                                decoder.decode(parsed.header_block.data(), parsed.header_block.size(), fields,
+                                               decode_error);
+                            }
+                        } else if (type == http::http2_frame_type::data) {
+                            body.insert(body.end(), payload.begin(), payload.end());
+                            if ((flags & static_cast<uint8_t>(http::http2_flag::end_stream)) != 0) {
+                                byte_vector query = move(body);
+                                body.clear();
+                                requests.fetch_add(1);
+                                if (on_h2) {
+                                    on_h2(socket, query, stream_id, encoder);
+                                }
+                                if (close_after_response.exchange(false)) {
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (...) {
+            }
+            socket.close();
         }
 
         void serve_http(ssl_socket& socket) {
@@ -633,6 +966,15 @@ namespace {
                 const string response = on_http(request);
                 if (!response.empty()) {
                     socket.send_all(memory_view<const char>(response.data(), response.size()));
+                }
+                if (keep_http_open_after_response) {
+                    while (!stop.load()) {
+                        this_thread::sleep_for(milliseconds(2));
+                    }
+                    return;
+                }
+                if (!close_without_tls_shutdown) {
+                    socket.get_ssl_stream().shutdown();
                 }
             } catch (...) {
             }
@@ -1085,6 +1427,45 @@ TEST(DnsResolverCache, EffectiveTTLCapZeroDisablesCaching) {
     EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(0)), seconds(0));
 }
 
+TEST(DnsResolverCache, EffectiveTTLIgnoresNonSoaAuthorities) {
+    dns_query_result result;
+    result.response_code = dns_response::name_error;
+    result.authorities.emplace_back("example.com", dns_record::A, dns_class::internet, 30, "192.0.2.1");
+    result.authorities.emplace_back("example.com", dns_record::SOA, dns_class::internet, 3600,
+                                    "ns.example.com hostmaster.example.com 1 2 3 4 5");
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(5));
+}
+
+TEST(DnsResolverCache, EffectiveTTLSoaWithoutMinimumUsesTtl) {
+    dns_query_result result;
+    result.response_code = dns_response::non_error;
+    result.authorities.emplace_back("example.com", dns_record::SOA, dns_class::internet, 120, "malformed");
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(120));
+}
+
+TEST(DnsResolverCache, EffectiveTTLSoaInvalidMinimumUsesTtl) {
+    dns_query_result result;
+    result.response_code = dns_response::non_error;
+    result.authorities.emplace_back("example.com", dns_record::SOA, dns_class::internet, 120,
+                                    "ns.example.com hostmaster.example.com 1 2 3 4 notanumber");
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(120));
+}
+
+TEST(DnsResolverCache, EffectiveTTLNegativeCapBoundaries) {
+    dns_query_result result;
+    result.response_code = dns_response::name_error;
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(10)), seconds(10));
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(-5)), seconds(0));
+}
+
+TEST(DnsResolverCache, EffectiveTTLNxdomainUsesSoaMinimum) {
+    dns_query_result result;
+    result.response_code = dns_response::name_error;
+    result.authorities.emplace_back("example.com", dns_record::SOA, dns_class::internet, 3600,
+                                    "ns.example.com hostmaster.example.com 1 2 3 4 7");
+    EXPECT_EQ(dns_resolver::effective_cache_ttl(result, seconds(300)), seconds(7));
+}
+
 TEST(DnsResolver, SetMaxUDPRetries) {
     dns_resolver client;
     client.set_max_udp_retries(0);
@@ -1110,7 +1491,7 @@ TEST(DnsResolverReverse, IPv6Name) {
 }
 
 TEST(DnsHosts, ResolvesFromHostsFileBeforeNetwork) {
-    const path file_path = path::current_path() / "dns_hosts_test.txt";
+    const path file_path = path::current_path() / unique_test_name("dns_hosts_test.txt").view();
     {
         file hosts;
         ASSERT_TRUE(hosts.open(file_path, false, file_access::write, file_shared::share_read_write,
@@ -1147,11 +1528,120 @@ TEST(DnsHosts, ResolvesFromHostsFileBeforeNetwork) {
     filesystem::remove(path(file_path));
 }
 
+TEST(DnsHosts, NormalizesUppercaseNames) {
+    const path file_path = path::current_path() / unique_test_name("dns_hosts_case.txt").view();
+    static_cast<void>(filesystem::remove(file_path));
+    ASSERT_TRUE(filesystem::create_and_write(file_path, "127.0.0.1 AZ.Example\n"));
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("10.9.9.9", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor context;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_hosts = true;
+    cfg.hosts_file = file_path;
+    dns_resolver resolver(cfg, context);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("AZ.EXAMPLE", dns_record::A);
+    ASSERT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers[0].data, "127.0.0.1");
+    static_cast<void>(filesystem::remove(file_path));
+}
+
 TEST(DnsConfig, UsesStandardDotPortByDefault) {
     dns_resolver::config cfg;
     EXPECT_EQ(cfg.port.value(), 53);
     EXPECT_EQ(cfg.dot_port.value(), 853);
     EXPECT_EQ(static_cast<uint16_t>(ports::dot), 853);
+}
+
+TEST(DnsConfig, ParsesServerEndpointFormats) {
+    struct endpoint_case {
+        string server;
+        string address;
+        uint16_t port;
+    };
+    const vector<endpoint_case> cases{
+            {"127.0.0.1:5353", "127.0.0.1", 5353},
+            {"127.0.0.1:80", "127.0.0.1", 80},
+            {"127.0.0.1:65535", "127.0.0.1", 65535},
+            {"127.0.0.1:65536", "127.0.0.1:65536", 53},
+            {"127.0.0.1:0", "127.0.0.1:0", 53},
+            {"127.0.0.1:", "127.0.0.1:", 53},
+            {"127.0.0.1:8a", "127.0.0.1:8a", 53},
+            {"127.0.0.1:999999999999999999999999", "127.0.0.1:999999999999999999999999", 53},
+            {"[::1]:5353", "::1", 5353},
+            {"[::1]", "::1", 53},
+            {"[::1]:bad", "[::1]:bad", 53},
+            {"[::1]x", "[::1]x", 53},
+            {"::1", "::1", 53},
+    };
+    for (const auto& item: cases) {
+        dns_resolver::config cfg;
+        cfg.server = item.server;
+        reactor ctx;
+        dns_resolver resolver(cfg, ctx);
+        const auto health = resolver.server_health();
+        ASSERT_EQ(health.size(), 1u) << item.server.view().data();
+        EXPECT_EQ(health[0].address, item.address) << item.server.view().data();
+        EXPECT_EQ(health[0].port.value(), item.port) << item.server.view().data();
+    }
+}
+
+TEST(DnsConfig, ParsesMultipleServerEndpoints) {
+    dns_resolver::config cfg;
+    cfg.server = "192.0.2.1";
+    cfg.servers = {"[2001:db8::1]:853", "192.0.2.2:5353", "192.0.2.3:bad"};
+    reactor ctx;
+    dns_resolver resolver(cfg, ctx);
+    const auto health = resolver.server_health();
+    ASSERT_EQ(health.size(), 4U);
+    EXPECT_EQ(health[0].address, "192.0.2.1");
+    EXPECT_EQ(health[1].address, "2001:db8::1");
+    EXPECT_EQ(health[1].port.value(), 853);
+    EXPECT_EQ(health[2].address, "192.0.2.2");
+    EXPECT_EQ(health[2].port.value(), 5353);
+    EXPECT_EQ(health[3].address, "192.0.2.3:bad");
+    EXPECT_EQ(health[3].port.value(), 53);
+}
+
+TEST(DnsResolverFeatures, ServiceNamesAndPorts) {
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_services.txt").view();
+    static_cast<void>(filesystem::remove(hosts_path));
+    ASSERT_TRUE(filesystem::create_and_write(hosts_path, "127.0.0.1 svc.example\n::1 svc.example\n"));
+    dns_resolver::config cfg;
+    cfg.server = "192.0.2.1";
+    cfg.hosts_file = hosts_path;
+    cfg.use_hosts = true;
+    reactor ctx;
+    dns_resolver resolver(cfg, ctx);
+    const auto check_port = [&resolver](const string& service, const uint16_t port) {
+        const auto endpoints = resolver.resolve_endpoints("svc.example", service.view(), false);
+        ASSERT_FALSE(endpoints.empty()) << service.view().data();
+        EXPECT_EQ(endpoints[0].port.value(), port) << service.view().data();
+    };
+    check_port("http", 80);
+    check_port("HTTP", 80);
+    check_port("https", 443);
+    check_port("domain", 53);
+    check_port("dns", 53);
+    check_port("ssh", 22);
+    check_port("smtp", 25);
+    check_port("ftp", 21);
+    check_port("8080", 8080);
+    check_port("65535", 65535);
+    const string empty_service;
+    check_port(empty_service, 0);
+    EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("svc.example", "65536", false)), dns_exception);
+    EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("svc.example", "8a", false)), dns_exception);
+    EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("svc.example", "unknown", false)), dns_exception);
+    EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("svc.example", "999999999999999999999999999999", false)),
+                 dns_exception);
+    static_cast<void>(filesystem::remove(hosts_path));
 }
 
 class DnsRecursiveTest : public ::testing::Test {
@@ -1375,6 +1865,31 @@ TEST_F(DnsRecursiveTest, QnameMinimizationQueriesSuffixes) {
     EXPECT_TRUE(auth_ok.load());
 }
 
+TEST_F(DnsRecursiveTest, QnameMinimizationKeepsNameEqualToZone) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        return make_referral(query, "example.test", "ns.example.test", "127.0.0.2");
+    });
+    serve("127.0.0.2", [](const byte_vector& query) {
+        if (question_name(query) == "example.test" && question_type(query) == 1) {
+            return make_answer(query, "example.test", "10.9.9.9");
+        }
+        if (question_name(query).empty() && question_type(query) == 2) {
+            return make_answer(query, ".", "10.0.0.1");
+        }
+        return make_nxdomain(query);
+    });
+
+    reactor ioc;
+    auto cfg = config();
+    cfg.qname_minimization = true;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("example.test", dns_record::A);
+
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].data, "10.9.9.9");
+}
+
 TEST_F(DnsRecursiveTest, AsyncIterativeResolution) {
     serve("127.0.0.1", [](const byte_vector& query) { return make_referral(query, "test", "ns.test", "127.0.0.2"); });
     serve("127.0.0.2", [](const byte_vector& query) {
@@ -1389,6 +1904,323 @@ TEST_F(DnsRecursiveTest, AsyncIterativeResolution) {
     ASSERT_TRUE(outcome);
     ASSERT_FALSE(outcome->answers.empty());
     EXPECT_EQ(outcome->answers[0].data, "10.8.8.8");
+}
+
+TEST_F(DnsRecursiveTest, MaxDepthRejectsNameserverLookup) {
+    serve("127.0.0.1", [](const byte_vector& query) { return make_referral(query, "test", "ns.test", ""); });
+    reactor ioc;
+    auto cfg = config();
+    cfg.max_iterative_depth = 0;
+    dns_resolver resolver(cfg, ioc);
+    EXPECT_THROW(static_cast<void>(resolver.query("www.example.test", dns_record::A)), dns_exception);
+}
+
+TEST_F(DnsRecursiveTest, RejectsWhenRootDoesNotRespond) {
+    reactor ioc;
+    auto cfg = config();
+    cfg.timeout = milliseconds(100);
+    dns_resolver resolver(cfg, ioc);
+    resolver.set_max_udp_retries(0);
+    EXPECT_THROW(static_cast<void>(resolver.query("www.example.test", dns_record::A)), dns_exception);
+}
+
+TEST_F(DnsRecursiveTest, ResolvesNameserverAtMaxDepth) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        if (question_name(query) == "ns.test" && question_type(query) == 1) {
+            return make_answer(query, "ns.test", "127.0.0.2");
+        }
+        return make_referral(query, "test", "ns.test", "");
+    });
+    serve("127.0.0.2", [](const byte_vector& query) { return make_answer(query, "www.example.test", "10.5.5.5"); });
+    reactor ioc;
+    auto cfg = config();
+    cfg.max_iterative_depth = 1;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].data, "10.5.5.5");
+}
+
+TEST_F(DnsRecursiveTest, FollowsEightCnameHops) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        const string name = question_name(query);
+        if (name == "c0.example") {
+            return make_cname(query, "c0.example", "c1.example");
+        }
+        if (name == "c1.example") {
+            return make_cname(query, "c1.example", "c2.example");
+        }
+        if (name == "c2.example") {
+            return make_cname(query, "c2.example", "c3.example");
+        }
+        if (name == "c3.example") {
+            return make_cname(query, "c3.example", "c4.example");
+        }
+        if (name == "c4.example") {
+            return make_cname(query, "c4.example", "c5.example");
+        }
+        if (name == "c5.example") {
+            return make_cname(query, "c5.example", "c6.example");
+        }
+        if (name == "c6.example") {
+            return make_cname(query, "c6.example", "c7.example");
+        }
+        if (name == "c7.example") {
+            return make_cname(query, "c7.example", "c8.example");
+        }
+        return make_answer(query, "c8.example", "10.6.6.6");
+    });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("c0.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    EXPECT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers.back().data, "10.6.6.6");
+}
+
+TEST_F(DnsRecursiveTest, QnameMinimizationFallsBackAfterNxdomain) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        if (question_name(query) == "test" && question_type(query) == 2) {
+            return make_nxdomain(query);
+        }
+        return make_answer(query, "www.example.test", "10.1.1.1");
+    });
+    reactor ioc;
+    auto cfg = config();
+    cfg.qname_minimization = true;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "10.1.1.1");
+}
+
+TEST_F(DnsRecursiveTest, QnameMinimizationFallsBackAfterEmptyAnswer) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        if (question_name(query) == "test" && question_type(query) == 2) {
+            return make_header_2(query, 0x8000, 0, 0, 0);
+        }
+        return make_answer(query, "www.example.test", "10.1.1.2");
+    });
+    reactor ioc;
+    auto cfg = config();
+    cfg.qname_minimization = true;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "10.1.1.2");
+}
+
+TEST_F(DnsRecursiveTest, QnameMinimizationUsesAuthoritativeNsAnswer) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8400, 1, 0, 1);
+        add_record(message, "test", 2, 60, encode_name("ns.test"));
+        add_record(message, "ns.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        return message;
+    });
+    serve("127.0.0.2", [](const byte_vector& query) { return make_answer(query, "example.test", "10.2.2.2"); });
+    reactor ioc;
+    auto cfg = config();
+    cfg.qname_minimization = true;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("example.test", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].data, "10.2.2.2");
+}
+
+TEST_F(DnsRecursiveTest, IgnoresUnrelatedReferral) {
+    serve("127.0.0.1",
+          [](const byte_vector& query) { return make_referral(query, "other.test", "ns.other.test", ""); });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    EXPECT_TRUE(result.is_success());
+    EXPECT_TRUE(result.answers.empty());
+}
+
+TEST_F(DnsRecursiveTest, IgnoresReferralWithNonParentZone) {
+    serve("127.0.0.1", [](const byte_vector& query) { return make_referral(query, "test", "ns.test", "127.0.0.2"); });
+    serve("127.0.0.2", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8000, 0, 2, 1);
+        add_record(message, "test", 2, 60, encode_name("ns.test"));
+        add_record(message, "other.test", 2, 60, encode_name("ns.other.test"));
+        add_record(message, "ns.test", 1, 60, ipv4_rdata("127.0.0.3"));
+        return message;
+    });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    EXPECT_TRUE(result.is_success());
+    EXPECT_TRUE(result.answers.empty());
+}
+
+TEST_F(DnsRecursiveTest, UsesAnswerSectionAddressesAndDeduplicatesGlue) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8000, 3, 2, 1);
+        add_record(message, "ns.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        add_record(message, "ns1.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        add_record(message, "ns2.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        add_record(message, "test", 2, 60, encode_name("ns1.test"));
+        add_record(message, "test", 2, 60, encode_name("ns2.test"));
+        add_record(message, "other.test", 1, 60, ipv4_rdata("127.0.0.9"));
+        return message;
+    });
+    serve("127.0.0.2", [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8400, 1);
+        const byte_vector answer = stub_aaaa_answer("2001:db8::33");
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("www.example.test", dns_record::AAAA);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].data, "2001:db8::33");
+}
+
+TEST_F(DnsRecursiveTest, FollowsReferralAddressInAnswerSection) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8000, 1, 1, 2);
+        add_record(message, "ns.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        add_record(message, "test", 2, 60, encode_name("ns.test"));
+        add_record(message, "other.test", 1, 60, ipv4_rdata("127.0.0.9"));
+        add_record(message, "ns.test", 5, 60, encode_name("alias.test"));
+        return message;
+    });
+    serve("127.0.0.2", [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8400, 1);
+        const byte_vector answer = stub_aaaa_answer("2001:db8::44");
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("www.example.test", dns_record::AAAA);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].data, "2001:db8::44");
+}
+
+TEST_F(DnsRecursiveTest, NormalizesUppercaseGlueOwner) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8000, 0, 1, 1);
+        add_record(message, "test", 2, 60, encode_name("ns.az"));
+        add_record(message, "NS.AZ", 1, 60, ipv4_rdata("127.0.0.2"));
+        return message;
+    });
+    serve("127.0.0.2", [](const byte_vector& query) { return make_answer(query, "www.example.test", "10.7.7.7"); });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1U);
+    EXPECT_EQ(result.answers[0].data, "10.7.7.7");
+}
+
+TEST(DnsStubResolver, IterativeTcpFallbackOnTruncatedUdp) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return make_header_2(query, 0x8380, 0, 0, 0); };
+    server.on_tcp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.90", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(500));
+    cfg.iterative = true;
+    cfg.root_servers = {"127.0.0.1"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    const auto result = resolver.query("iterative-tcp.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.90");
+    EXPECT_GE(server.udp_requests.load(), 1);
+    EXPECT_GE(server.tcp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, IterativeTcpRejectsShortResponse) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return make_header_2(query, 0x8380, 0, 0, 0); };
+    server.on_tcp = [](const byte_vector&) { return byte_vector(5, 0x00); };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(500));
+    cfg.iterative = true;
+    cfg.root_servers = {"127.0.0.1"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_THROW(static_cast<void>(resolver.query("iterative-short.example", dns_record::A)), dns_exception);
+    EXPECT_GE(server.tcp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, IterativeTcpConnectFailure) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return make_header_2(query, 0x8380, 0, 0, 0); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(500));
+    cfg.iterative = true;
+    cfg.root_servers = {"127.0.0.1"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_THROW(static_cast<void>(resolver.query("iterative-refused.example", dns_record::A)), dns_exception);
+    EXPECT_GE(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, IterativeUdpRetriesSecondAttempt) {
+    resolver_stub_server server;
+    atomic<int> calls{0};
+    server.on_udp = [&](const byte_vector& query) {
+        if (calls.fetch_add(1) == 0) {
+            return byte_vector();
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.91", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(100));
+    cfg.iterative = true;
+    cfg.root_servers = {"127.0.0.1"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    const auto result = resolver.query("iterative-retry.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.91");
+    EXPECT_EQ(calls.load(), 2);
+}
+
+TEST(DnsStubResolver, IterativeUdpGivesUpAfterTwoAttempts) {
+    resolver_stub_server server;
+    atomic<int> calls{0};
+    server.on_udp = [&](const byte_vector& query) {
+        if (calls.fetch_add(1) + 1 < 3) {
+            return byte_vector();
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.92", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(100));
+    cfg.iterative = true;
+    cfg.root_servers = {"127.0.0.1"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_THROW(static_cast<void>(resolver.query("iterative-giveup.example", dns_record::A)), dns_exception);
+    EXPECT_EQ(calls.load(), 2);
 }
 
 TEST(DnsResolverFeatures, AppliesSystemConfig) {
@@ -1406,6 +2238,15 @@ TEST(DnsResolverFeatures, AppliesSystemConfig) {
     EXPECT_EQ(health[0].address, "192.0.2.1");
     EXPECT_EQ(health[1].address, "198.51.100.1");
     EXPECT_EQ(resolver.timeout().count(), 1234);
+}
+
+TEST(DnsResolverFeatures, ZeroSystemTimeoutKeepsConfiguredTimeout) {
+    dns_resolver resolver;
+    resolver.set_timeout(milliseconds(777));
+    dns_system_config system_config;
+    system_config.timeout = milliseconds(0);
+    resolver.set_system_config(system_config);
+    EXPECT_EQ(resolver.timeout().count(), 777);
 }
 
 TEST(DnsResolverFeatures, CachePolicyAndStats) {
@@ -1438,6 +2279,26 @@ TEST(DnsResolverFeatures, OrdersSrvByPriorityAndWeight) {
     EXPECT_EQ(ordered[1].priority, 10);
     EXPECT_EQ(ordered[2].priority, 20);
     EXPECT_EQ(ordered[2].target, "late.example");
+}
+
+TEST(DnsResolverFeatures, OrderSrvWeightedRecordsDrawsBoth) {
+    vector<dns_srv_record> records;
+    records.emplace_back(10, 1, 443, "first.example");
+    records.emplace_back(10, 1, 444, "second.example");
+    bool saw_first = false;
+    bool saw_second = false;
+    for (int attempt = 0; attempt < 256 && !(saw_first && saw_second); ++attempt) {
+        const auto ordered = dns_resolver::order_srv_records(records);
+        ASSERT_EQ(ordered.size(), 2U);
+        if (ordered[0].target == "first.example") {
+            saw_first = true;
+        }
+        if (ordered[0].target == "second.example") {
+            saw_second = true;
+        }
+    }
+    EXPECT_TRUE(saw_first);
+    EXPECT_TRUE(saw_second);
 }
 
 TEST(DnsResolverFeatures, ResolveLocalhostWithTrailingDot) {
@@ -1476,6 +2337,32 @@ TEST(DnsResolverFeatures, ResolveEndpointsFromHosts) {
     ASSERT_FALSE(numeric.empty());
     EXPECT_EQ(numeric[0].port.value(), 8443);
     static_cast<void>(filesystem::remove(hosts_path));
+}
+
+TEST(DnsResolverFeatures, ParsesDnssecTrustAnchors) {
+    vector<string> anchors;
+    anchors.push_back("12345 13 2 " + string(64, 'a'));
+    anchors.push_back("65535 255 255 " + string(64, 'b'));
+    anchors.push_back("12345 13 2");
+    anchors.push_back("70000 13 2 " + string(64, 'a'));
+    anchors.push_back("12345 256 2 " + string(64, 'a'));
+    anchors.push_back("12345 13 256 " + string(64, 'a'));
+    anchors.push_back("12a 13 2 " + string(64, 'a'));
+    anchors.push_back("12345 13 2 zz");
+    anchors.push_back("12345 13 2 abc");
+    anchors.push_back("12345 13 2 ");
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return make_servfail(query); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port);
+    cfg.dnssec_trust_anchors = anchors;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_validate_dnssec(true);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("dnssec-anchor.example", dns_record::A);
+    EXPECT_EQ(result.response_code, dns_response::server_failure);
+    EXPECT_FALSE(result.authenticated_data);
 }
 
 TEST(DnsResponseValidation, HeaderAndQuestionChecksRejectInvalidResponses) {
@@ -1708,6 +2595,23 @@ TEST(DnsRecordParsing, ParsesNameAndTextBasedRecords) {
     EXPECT_EQ(soa.answers[0].rdata.size(), mname.size() + rname.size() + 20);
 }
 
+TEST(DnsRecordParsing, CanonicalizesUppercaseNames) {
+    const byte_vector target = encode_name("AZ.Example");
+    const byte_vector canonical = encode_name("az.example");
+    for (const uint16_t type: {uint16_t(2), uint16_t(5), uint16_t(12)}) {
+        const auto result = dns_resolver::parse_response(resp_with_rdata(type, target));
+        ASSERT_EQ(result.answers.size(), 1u);
+        EXPECT_EQ(result.answers[0].rdata, canonical);
+    }
+}
+
+TEST(DnsRecordParsing, PreservesMaximumTtl) {
+    const auto result =
+            dns_resolver::parse_response(resp_with_rdata(1, byte_vector{192, 0, 2, 5}, 0x8180, 0x7FFFFFFFU));
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].ttl.count(), 0x7FFFFFFF);
+}
+
 TEST(DnsRecordParsing, ParsesSecurityAndServiceRecords) {
     byte_vector hinfo = char_string("x86_64");
     const byte_vector hinfo_os = char_string("Linux");
@@ -1906,6 +2810,99 @@ TEST(DnsRecordParsing, RejectsMalformedRecordRdata) {
     EXPECT_THROW(dns_resolver::parse_response(resp_with_rdata(51, byte_vector{1, 0, 0, 0, 5, 0})), dns_exception);
 }
 
+TEST(DnsRecordParsing, ReportsExactBoundaryErrorMessages) {
+    const auto expect_message = [](const byte_vector& response, const string_view fragment) {
+        try {
+            static_cast<void>(dns_resolver::parse_response(response));
+        } catch (const dns_exception& e) {
+            EXPECT_TRUE(string(e.what()).contains(fragment)) << e.what();
+            return;
+        } catch (const exception& e) {
+            ADD_FAILURE() << e.what();
+            return;
+        }
+        ADD_FAILURE() << "expected dns_exception";
+    };
+
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::MX), byte_vector{0, 0}),
+                   "Domain name is not terminated");
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::SRV), byte_vector(6, 0)),
+                   "Domain name is not terminated");
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::SVCB), byte_vector{0, 1}),
+                   "Domain name is not terminated");
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::RRSIG), byte_vector(18, 0)),
+                   "Domain name is not terminated");
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::CAA), byte_vector{0, 0}),
+                   "CAA tag must not be empty");
+
+    const byte_vector naptr_rdata{0, 0, 0, 1, 3, 'a', 'b', 'c'};
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::NAPTR), naptr_rdata),
+                   "NAPTR services exceed RDATA");
+
+    byte_vector duplicate_params = svcb_param(2, byte_vector());
+    const byte_vector duplicate_second = svcb_param(2, byte_vector());
+    duplicate_params.insert(duplicate_params.end(), duplicate_second.begin(), duplicate_second.end());
+    expect_message(resp_with_rdata(static_cast<uint16_t>(dns_record::SVCB), svcb_rdata(1, "", duplicate_params)),
+                   "SVCB parameters must be strictly increasing");
+
+    byte_vector additional_truncated = make_header(7, 0x8180, 1, 0, 0, 1);
+    append_question(additional_truncated, "example.com", 1);
+    additional_truncated.push_back(0x00);
+    additional_truncated.push_back(0x00);
+    additional_truncated.push_back(0x29);
+    expect_message(additional_truncated, "Incomplete OPT record");
+
+    byte_vector pointer_to_end = make_header(8, 0x8180, 1, 0, 0, 0);
+    pointer_to_end.push_back(0xC0);
+    pointer_to_end.push_back(0x0E);
+    expect_message(pointer_to_end, "Pointer exceeds buffer");
+
+    byte_vector truncated_label = make_header(9, 0x8180, 1, 0, 0, 0);
+    truncated_label.push_back(1);
+    truncated_label.push_back('a');
+    expect_message(truncated_label, "Domain name is not terminated");
+}
+
+TEST(DnsRecordParsing, AcceptsExactBoundaryFieldLengths) {
+    const auto ds = dns_resolver::parse_response(
+            resp_with_rdata(static_cast<uint16_t>(dns_record::DS), byte_vector{0, 1, 2, 3}));
+    ASSERT_EQ(ds.answers.size(), 1u);
+    EXPECT_EQ(ds.answers[0].data, "1 2 3 ");
+
+    byte_vector rrsig_rdata(18, 0);
+    const byte_vector signer = encode_name("example.com");
+    rrsig_rdata.insert(rrsig_rdata.end(), signer.begin(), signer.end());
+    const auto rrsig =
+            dns_resolver::parse_response(resp_with_rdata(static_cast<uint16_t>(dns_record::RRSIG), rrsig_rdata));
+    ASSERT_EQ(rrsig.answers.size(), 1u);
+    EXPECT_TRUE(rrsig.answers[0].data.contains("example.com"));
+
+    const auto nsec = dns_resolver::parse_response(
+            resp_with_rdata(static_cast<uint16_t>(dns_record::NSEC), encode_name("example.com")));
+    ASSERT_EQ(nsec.answers.size(), 1u);
+    EXPECT_EQ(nsec.answers[0].data, "example.com ");
+
+    const auto caa = dns_resolver::parse_response(
+            resp_with_rdata(static_cast<uint16_t>(dns_record::CAA), byte_vector{0, 1, 'a'}));
+    ASSERT_EQ(caa.answers.size(), 1u);
+    EXPECT_EQ(caa.answers[0].data, "0 a ");
+
+    const auto tlsa = dns_resolver::parse_response(
+            resp_with_rdata(static_cast<uint16_t>(dns_record::TLSA), byte_vector{1, 2, 3}));
+    ASSERT_EQ(tlsa.answers.size(), 1u);
+    EXPECT_EQ(tlsa.answers[0].data, "1 2 3 ");
+
+    const auto svcb_header = dns_resolver::parse_response(
+            resp_with_rdata(static_cast<uint16_t>(dns_record::SVCB), svcb_rdata(1, "", svcb_param(2, byte_vector()))));
+    ASSERT_EQ(svcb_header.answers.size(), 1u);
+    EXPECT_TRUE(svcb_header.answers[0].data.starts_with("1 . "));
+
+    const auto svcb_mandatory = dns_resolver::parse_response(resp_with_rdata(
+            static_cast<uint16_t>(dns_record::SVCB), svcb_rdata(1, "", svcb_param(0, byte_vector{0, 2}))));
+    ASSERT_EQ(svcb_mandatory.answers.size(), 1u);
+    EXPECT_TRUE(svcb_mandatory.answers[0].data.starts_with("1 . "));
+}
+
 TEST(DnsRecordParsing, RejectsMalformedSvcbParameters) {
     const byte_vector svcb_type = {64};
     EXPECT_THROW(dns_resolver::parse_response(resp_with_rdata(64, byte_vector{0, 1})), dns_exception);
@@ -2059,6 +3056,33 @@ TEST(DnsQueryBuilding, EncodesEdgeCaseNamesAndOptions) {
     EXPECT_EQ(with_case.size(), 12u + encode_name("ExAmPlE.CoM").size() + 4u);
 }
 
+TEST(DnsQueryBuilding, AcceptsFinalLabel63AndMaximumWireName) {
+    const string domain = string("a.") + string(63, 'b');
+    EXPECT_NO_THROW(dns_resolver::build_query(domain.view()));
+
+    string max_name;
+    for (int label = 0; label < 3; ++label) {
+        max_name += string(63, static_cast<char>('a' + label));
+        max_name += ".";
+    }
+    max_name += string(61, 'z');
+    byte_vector response = make_header(77, 0x8180, 1, 0, 0, 0);
+    append_question(response, max_name, 1);
+    EXPECT_NO_THROW(static_cast<void>(dns_resolver::parse_response(response)));
+}
+
+TEST(DnsQueryBuilding, EdnsOptionLimitBoundary) {
+    dns_edns_option option;
+    option.code = edns::padding;
+    option.data.assign(65531, 0);
+    EXPECT_NO_THROW(dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false,
+                                              edns::default_udp_payload, {}, vector<dns_edns_option>{option}));
+    option.data.assign(65532, 0);
+    EXPECT_THROW(dns_resolver::build_query("example.com", dns_record::A, dns_class::internet, true, true, false,
+                                           edns::default_udp_payload, {}, vector<dns_edns_option>{option}),
+                 dns_exception);
+}
+
 
 TEST(DnsStubResolver, AnswersAndCachesPlainQueries) {
     resolver_stub_server server;
@@ -2089,6 +3113,49 @@ TEST(DnsStubResolver, AnswersAndCachesPlainQueries) {
     resolver.clear_cache();
     static_cast<void>(resolver.query("cache.example", dns_record::A));
     EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsStubResolver, CacheKeyNormalizesAzCase) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("203.0.113.10", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port), ctx);
+    const auto first = resolver.query("az.example", dns_record::A);
+    ASSERT_TRUE(first.is_success());
+    const auto second = resolver.query("AZ.EXAMPLE", dns_record::A);
+    ASSERT_TRUE(second.is_success());
+    ASSERT_EQ(second.answers.size(), 1u);
+    EXPECT_EQ(second.answers[0].data, "203.0.113.10");
+    EXPECT_EQ(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, ZeroDynamicTimeoutFallsBackToConfiguredTimeout) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("203.0.113.11", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_edns = false;
+    cfg.health.min_timeout = milliseconds(0);
+    cfg.health.max_timeout = milliseconds(0);
+    cfg.health.default_timeout = milliseconds(0);
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("dynamic-timeout.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "203.0.113.11");
 }
 
 TEST(DnsStubResolver, RetriesAfterTimeoutAndFailsWhenWaitingExhausts) {
@@ -2322,6 +3389,109 @@ TEST(DnsStubResolver, FailoverAfterTimeoutInServerPool) {
     EXPECT_EQ(health[1].successes, 1u);
 }
 
+TEST(DnsStubResolver, ServerPoolEdnsFallbackOnSecondaryPath) {
+    resolver_stub_server first;
+    resolver_stub_server second;
+    second.bind_address = "127.0.0.2";
+    first.on_udp = [](const byte_vector& query) {
+        if (endian::read_be16(query.data() + 10) != 0) {
+            return stub_response_header(query, 0x8001, 0);
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.70", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    second.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.71", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(first.start());
+    ASSERT_TRUE(second.start());
+    reactor ctx;
+    auto cfg = stub_config(53, milliseconds(300));
+    cfg.server = "127.0.0.1:" + to_string(first.port);
+    cfg.servers = {"127.0.0.2:" + to_string(second.port)};
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("pool-edns.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.70");
+    EXPECT_EQ(first.udp_requests.load(), 2);
+    EXPECT_EQ(second.udp_requests.load(), 0);
+}
+
+TEST(DnsStubResolver, ServerPoolAllServfailReturnsLastResult) {
+    resolver_stub_server first;
+    resolver_stub_server second;
+    second.bind_address = "127.0.0.2";
+    first.on_udp = [](const byte_vector& query) { return stub_response_header(query, 0x8002, 0); };
+    second.on_udp = [](const byte_vector& query) { return stub_response_header(query, 0x8002, 0); };
+    ASSERT_TRUE(first.start());
+    ASSERT_TRUE(second.start());
+    reactor ctx;
+    auto cfg = stub_config(53, milliseconds(200));
+    cfg.server = "127.0.0.1:" + to_string(first.port);
+    cfg.servers = {"127.0.0.2:" + to_string(second.port)};
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("pool-servfail.example", dns_record::A);
+    EXPECT_EQ(result.response_code, dns_response::server_failure);
+    EXPECT_EQ(first.udp_requests.load(), 1);
+    EXPECT_EQ(second.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, ServerPoolAllFailuresRethrow) {
+    resolver_stub_server first;
+    resolver_stub_server second;
+    second.bind_address = "127.0.0.2";
+    first.on_udp = [](const byte_vector&) { return byte_vector(); };
+    second.on_udp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(first.start());
+    ASSERT_TRUE(second.start());
+    reactor ctx;
+    auto cfg = stub_config(53, milliseconds(80));
+    cfg.server = "127.0.0.1:" + to_string(first.port);
+    cfg.servers = {"127.0.0.2:" + to_string(second.port)};
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_THROW(static_cast<void>(resolver.query("pool-fail.example", dns_record::A)), exception);
+    EXPECT_EQ(first.udp_requests.load(), 1);
+    EXPECT_EQ(second.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, ForcedTcpRetriesTwiceThenFails) {
+    resolver_stub_server server;
+    server.on_tcp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(200));
+    dns_resolver resolver(cfg, ctx, true);
+    EXPECT_THROW(static_cast<void>(resolver.query("tcpfail.example", dns_record::A)), dns_exception);
+    EXPECT_EQ(server.tcp_accepts.load(), 2);
+    EXPECT_EQ(server.tcp_requests.load(), 2);
+}
+
+TEST(DnsStubResolver, ForcedTcpAcceptsHeaderSizedResponse) {
+    resolver_stub_server server;
+    server.on_tcp = [](const byte_vector&) {
+        byte_vector response(12, 0x00);
+        response[2] = 0x81;
+        response[3] = 0x80;
+        return response;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(200));
+    dns_resolver resolver(cfg, ctx, true);
+    const string message = expect_dns_failure(resolver, "tcpheader.example");
+    EXPECT_TRUE(message.contains("question count must be one")) << message.view().data();
+    EXPECT_EQ(server.tcp_requests.load(), 1);
+}
+
 TEST(DnsStubResolver, TruncatedUdpFallsBackToTcp) {
     resolver_stub_server server;
     server.on_udp = [](const byte_vector& query) { return stub_response_header(query, 0x8380, 0); };
@@ -2430,6 +3600,27 @@ TEST(DnsStubResolver, AsyncQueryFallsBackToTcpWhenTruncated) {
     ASSERT_EQ(outcome->answers.size(), 1u);
     EXPECT_EQ(outcome->answers[0].data, "203.0.113.70");
     EXPECT_EQ(server.udp_requests.load(), 1);
+    EXPECT_EQ(server.tcp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, AsyncForcedTcpResolvesThroughTcpPath) {
+    resolver_stub_server server;
+    server.on_tcp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("203.0.113.71", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(500)), ctx);
+    resolver.set_use_tcp(true);
+    resolver.set_max_udp_retries(0);
+    const auto outcome = ::test::run(ctx, resolver.async_query("asyncforcedtcp.example", dns_record::A), seconds(3));
+    ASSERT_TRUE(outcome);
+    ASSERT_EQ(outcome->answers.size(), 1u);
+    EXPECT_EQ(outcome->answers[0].data, "203.0.113.71");
+    EXPECT_EQ(server.udp_requests.load(), 0);
     EXPECT_EQ(server.tcp_requests.load(), 1);
 }
 
@@ -2544,6 +3735,216 @@ TEST(DnsStubResolver, ResolvesRecordTypesThroughStub) {
     EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("dual.example", "unknown-service")), dns_exception);
 }
 
+TEST(DnsStubResolver, ResolveAaaaFollowsCnameChain) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        if (question_name(query) == "alias.example" && question_type(query) == 28) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector cname = stub_cname_answer("target.example");
+            response.insert(response.end(), cname.begin(), cname.end());
+            return response;
+        }
+        if (question_name(query) == "target.example" && question_type(query) == 28) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector aaaa = stub_aaaa_answer("2001:db8::91");
+            response.insert(response.end(), aaaa.begin(), aaaa.end());
+            return response;
+        }
+        return stub_response_header(query, 0x8183, 0);
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx);
+    resolver.set_max_udp_retries(0);
+    const auto records = resolver.resolve_aaaa("alias.example");
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_EQ(records[0], "2001:db8::91");
+}
+
+TEST(DnsStubResolver, ResolveStopsAfterFiveCnameHops) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        const string name = question_name(query);
+        const uint16_t qtype = question_type(query);
+        if (name == "c0.example") {
+            return make_cname(query, "c0.example", "c1.example");
+        }
+        if (name == "c1.example") {
+            return make_cname(query, "c1.example", "c2.example");
+        }
+        if (name == "c2.example") {
+            return make_cname(query, "c2.example", "c3.example");
+        }
+        if (name == "c3.example") {
+            return make_cname(query, "c3.example", "c4.example");
+        }
+        if (name == "c4.example") {
+            return make_cname(query, "c4.example", "c5.example");
+        }
+        if (name == "c5.example" && qtype == 1) {
+            return make_answer(query, "c5.example", "192.0.2.95");
+        }
+        if (name == "c5.example" && qtype == 28) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector aaaa = stub_aaaa_answer("2001:db8::95");
+            response.insert(response.end(), aaaa.begin(), aaaa.end());
+            return response;
+        }
+        return stub_response_header(query, 0x8183, 0);
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_TRUE(resolver.resolve_a("c0.example").empty());
+    EXPECT_TRUE(resolver.resolve_aaaa("c0.example").empty());
+}
+
+TEST(DnsStubResolver, ResolveSoaReturnsNoneWithoutSoaAnswer) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.63");
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_FALSE(resolver.resolve_soa("no-soa.example").has_value());
+}
+
+TEST(DnsStubResolver, CachesEcsScopedResponses) {
+    resolver_stub_server server;
+    atomic<int> scope{0};
+    server.on_udp = [&](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1, 0, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.60", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        byte_vector options;
+        const byte_vector ecs{0x00, 0x01, 24, static_cast<byte_t>(scope.load()), 0xC0, 0x00, 0x02};
+        const byte_vector ecs_option = svcb_param(edns::client_subnet, ecs);
+        options.insert(options.end(), ecs_option.begin(), ecs_option.end());
+        const byte_vector short_ecs = svcb_param(edns::client_subnet, byte_vector{0x00, 0x01, 24});
+        options.insert(options.end(), short_ecs.begin(), short_ecs.end());
+        const byte_vector other = svcb_param(edns::cookie, byte_vector());
+        options.insert(options.end(), other.begin(), other.end());
+        const byte_vector opt = stub_opt_record(0, options);
+        response.insert(response.end(), opt.begin(), opt.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port);
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+
+    const auto zero = resolver.query("ecs-zero.example", dns_record::A);
+    ASSERT_TRUE(zero.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 1);
+    const auto zero_cached = resolver.query("ecs-zero.example", dns_record::A);
+    ASSERT_TRUE(zero_cached.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 1);
+
+    dns_edns_option ecs_query;
+    ecs_query.code = edns::client_subnet;
+    ecs_query.data = byte_vector{0x00, 0x01, 24, 0x00, 0xC0, 0x00, 0x02};
+    resolver.set_edns_options(vector<dns_edns_option>{ecs_query});
+    scope.store(8);
+    const auto scoped = resolver.query("ecs-scoped.example", dns_record::A);
+    ASSERT_TRUE(scoped.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 2);
+    const auto scoped_cached = resolver.query("ecs-scoped.example", dns_record::A);
+    ASSERT_TRUE(scoped_cached.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 2);
+
+    resolver.set_edns_options(vector<dns_edns_option>());
+    scope.store(9);
+    const auto unscoped = resolver.query("ecs-unscoped.example", dns_record::A);
+    ASSERT_TRUE(unscoped.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 3);
+    const auto unscoped_again = resolver.query("ecs-unscoped.example", dns_record::A);
+    ASSERT_TRUE(unscoped_again.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 4);
+}
+
+TEST(DnsStubResolver, EcsOptionOfFourBytesRequiresScopedKey) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1, 0, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.64", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        const byte_vector option = svcb_param(edns::client_subnet, byte_vector{0x00, 0x01, 0x00, 0x01});
+        const byte_vector opt = stub_opt_record(0, option);
+        response.insert(response.end(), opt.begin(), opt.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx);
+    resolver.set_max_udp_retries(0);
+    const auto first = resolver.query("ecs-four.example", dns_record::A);
+    ASSERT_TRUE(first.is_success());
+    const auto second = resolver.query("ecs-four.example", dns_record::A);
+    ASSERT_TRUE(second.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsStubResolver, PrefetchPopulatesCache) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.61", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port);
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    resolver.prefetch("prefetch.example", dns_record::A);
+    ASSERT_TRUE(wait_until([&]() { return resolver.cache_stats().inserts >= 1; }, seconds(3)));
+    const auto result = resolver.query("prefetch.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.61");
+    EXPECT_EQ(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, ServesStaleCacheWhenUpstreamFails) {
+    resolver_stub_server server;
+    atomic<bool> fail{false};
+    server.on_udp = [&](const byte_vector& query) {
+        if (fail.load()) {
+            return byte_vector();
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.62", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(100));
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    resolver.set_cache_ttl(seconds(1));
+    resolver.set_serve_stale(seconds(30));
+    const auto fresh = resolver.query("stale.example", dns_record::A);
+    ASSERT_TRUE(fresh.is_success());
+    EXPECT_FALSE(fresh.stale);
+    fail.store(true);
+    this_thread::sleep_for(milliseconds(1100));
+    const auto stale = resolver.query("stale.example", dns_record::A);
+    ASSERT_TRUE(stale.is_success());
+    EXPECT_TRUE(stale.stale);
+    ASSERT_EQ(stale.answers.size(), 1u);
+    EXPECT_EQ(stale.answers[0].data, "192.0.2.62");
+    EXPECT_EQ(resolver.cache_stats().stale_hits, 1u);
+}
+
 TEST(DnsStubResolver, BatchQueryAggregatesSuccessAndFailure) {
     resolver_stub_server server;
     server.on_udp = [](const byte_vector& query) {
@@ -2590,8 +3991,44 @@ TEST(DnsStubResolver, LocalhostAndUnboundErrors) {
     EXPECT_THROW(dns_resolver::reverse_name(""), dns_exception);
 }
 
+TEST(DnsStubResolver, UnboundResolverWithFailoverServersThrows) {
+    dns_resolver resolver;
+    dns_resolver::config cfg;
+    cfg.server = "192.0.2.1";
+    cfg.servers = {"192.0.2.2"};
+    resolver.set_config(cfg);
+    EXPECT_THROW(static_cast<void>(resolver.query("failover-unbound.example", dns_record::A)), dns_exception);
+}
+
+TEST(DnsStubResolver, SearchCandidatesNdotsBoundary) {
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_ndots.txt").view();
+    static_cast<void>(filesystem::remove(hosts_path));
+    ASSERT_TRUE(filesystem::create_and_write(hosts_path, "10.7.7.2 boundary.example.search\n"));
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("10.7.7.1", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_hosts = true;
+    cfg.hosts_file = hosts_path;
+    cfg.search_domains = {"search"};
+    cfg.ndots = 1;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("boundary.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers[0].data, "10.7.7.1");
+    static_cast<void>(filesystem::remove(hosts_path));
+}
+
 TEST(DnsStubResolver, HostsSearchCandidatesAndSortlist) {
-    const path hosts_path = path::current_path() / "dns_resolver_hosts_features.txt";
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_hosts_features.txt").view();
     filesystem::remove(hosts_path);
     ASSERT_TRUE(filesystem::create_and_write(hosts_path, "# comment\n"
                                                          "10.0.0.1 test.example.com\n"
@@ -2603,13 +4040,14 @@ TEST(DnsStubResolver, HostsSearchCandidatesAndSortlist) {
                                                          "not-an-ip ignored.example\n"
                                                          "\n"));
     reactor ctx;
-    auto cfg = stub_config(1, milliseconds(100));
+    auto cfg = stub_config(1, milliseconds(300));
     cfg.use_hosts = true;
     cfg.hosts_file = hosts_path;
     cfg.server = "192.0.2.1";
     cfg.search_domains = {"example.com", "other.example"};
     cfg.ndots = 1;
     dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
     const auto searched = resolver.query("test");
     ASSERT_FALSE(searched.answers.empty());
     EXPECT_EQ(searched.answers[0].data, "10.0.0.2");
@@ -2623,12 +4061,12 @@ TEST(DnsStubResolver, HostsSearchCandidatesAndSortlist) {
     ASSERT_EQ(dedup.answers.size(), 1u);
     EXPECT_EQ(dedup.answers[0].data, "10.0.0.4");
 
-    const path sort_hosts = path::current_path() / "dns_resolver_hosts_sortlist.txt";
+    const path sort_hosts = path::current_path() / unique_test_name("dns_resolver_hosts_sortlist.txt").view();
     filesystem::remove(sort_hosts);
     ASSERT_TRUE(filesystem::create_and_write(sort_hosts, "10.1.1.1 sorted.example\n"
                                                          "192.168.2.2 sorted.example\n"
                                                          "2001:db8::9 sorted.example\n"));
-    auto sort_cfg = stub_config(1, milliseconds(100));
+    auto sort_cfg = stub_config(1, milliseconds(300));
     sort_cfg.use_hosts = true;
     sort_cfg.hosts_file = sort_hosts;
     sort_cfg.server = "192.0.2.1";
@@ -2666,22 +4104,22 @@ TEST(DnsStubResolver, ConnectEndpointsAndHost) {
     vector<ip_address> endpoints;
     endpoints.push_back(*closed);
     endpoints.push_back(*listener_endpoint);
-    auto connected = dns_resolver::connect_endpoints(endpoints, milliseconds(1000), milliseconds(10));
+    auto connected = dns_resolver::connect_endpoints(endpoints, milliseconds(5000), milliseconds(10));
     ASSERT_NE(connected, nullptr);
     EXPECT_TRUE(connected->is_open());
     connected->close();
 
-    const path hosts_path = path::current_path() / "dns_resolver_hosts_connect.txt";
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_hosts_connect.txt").view();
     filesystem::remove(hosts_path);
     ASSERT_TRUE(filesystem::create_and_write(hosts_path, "127.0.0.1 connect.example\n"));
     reactor ctx;
-    auto cfg = stub_config(1, milliseconds(100));
+    auto cfg = stub_config(1, milliseconds(300));
     cfg.use_hosts = true;
     cfg.hosts_file = hosts_path;
     cfg.server = "192.0.2.1";
     dns_resolver resolver(cfg, ctx);
     resolver.set_max_udp_retries(0);
-    auto via_host = resolver.connect_host("connect.example", to_string(up).view(), milliseconds(1000), false);
+    auto via_host = resolver.connect_host("connect.example", to_string(up).view(), milliseconds(5000), false);
     ASSERT_NE(via_host, nullptr);
     EXPECT_TRUE(via_host->is_open());
     via_host->close();
@@ -2748,6 +4186,297 @@ TEST(DnsDohResolver, Http2FallbackReusesTlsConnection) {
     EXPECT_EQ(server.accepts.load(), 1);
 }
 
+TEST(DnsDohResolver, Http2ResolvesAndReusesConnection) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        byte_vector frames = h2_doh_response(encoder, stream_id, h2_answer_body(query, "192.0.2.77"));
+        h2_append(frames, h2_frame(http::http2_frame_type::ping, http::http2_flag::none, 0, byte_vector(8, 0x5A)));
+        h2_append(frames, h2_frame(http::http2_frame_type::settings, http::http2_flag::ack, 0));
+        h2_send(socket, frames);
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto first = resolver.query("h2one.example", dns_record::A);
+    ASSERT_TRUE(first.is_success());
+    ASSERT_EQ(first.answers.size(), 1u);
+    EXPECT_EQ(first.answers[0].data, "192.0.2.77");
+    const auto second = resolver.query("h2two.example", dns_record::A);
+    ASSERT_TRUE(second.is_success());
+    ASSERT_EQ(second.answers.size(), 1u);
+    EXPECT_EQ(second.answers[0].data, "192.0.2.77");
+    EXPECT_EQ(server.accepts.load(), 1);
+    EXPECT_EQ(server.requests.load(), 2);
+    EXPECT_TRUE(wait_until([&]() { return server.h2_settings_acks.load() >= 1; }));
+}
+
+TEST(DnsDohResolver, Http2ControlFrameBoundaries) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        const byte_vector body = h2_answer_body(query, "192.0.2.78");
+        vector<http::hpack_header_field> fields;
+        fields.push_back({":status", "200"});
+        fields.push_back({"content-length", to_string(body.size())});
+        byte_vector frames = h2_headers_frame(encoder, stream_id, fields, false);
+        h2_append(frames, h2_data_bytes(stream_id, byte_vector(), false));
+        h2_append(frames, h2_frame(http::http2_frame_type::ping, http::http2_flag::none, 0, byte_vector(8, 0x11)));
+        h2_append(frames, h2_frame(http::http2_frame_type::push_promise, http::http2_flag::none, stream_id,
+                                   byte_vector{0x00, 0x00, 0x00, 0x02}));
+        h2_append(frames, h2_frame(http::http2_frame_type::push_promise, http::http2_flag::none, stream_id,
+                                   byte_vector{0x00, 0x00, 0x00}));
+        h2_append(frames, h2_frame(http::http2_frame_type::settings, http::http2_flag::ack, 0));
+        h2_append(frames,
+                  h2_frame(http::http2_frame_type::window_update, http::http2_flag::none, 99, byte_vector(4, 0x00)));
+        h2_append(frames, h2_frame(http::http2_frame_type::window_update, http::http2_flag::none, stream_id,
+                                   byte_vector(4, 0x00)));
+        h2_append(frames, h2_data_bytes(stream_id, body, true));
+        h2_send(socket, frames);
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("h2control.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.78");
+    EXPECT_TRUE(wait_until([&]() {
+        return server.h2_ping_acks.load() >= 1 && server.h2_rst_streams.load() >= 1 &&
+               server.h2_window_updates.load() >= 2;
+    }));
+    this_thread::sleep_for(milliseconds(50));
+    EXPECT_EQ(server.h2_ping_acks.load(), 1);
+    EXPECT_EQ(server.h2_ping_ack_payload.load(), 0x1111111111111111ULL);
+    EXPECT_EQ(server.h2_rst_streams.load(), 1);
+    EXPECT_EQ(server.h2_window_updates.load(), 2);
+}
+
+TEST(DnsDohResolver, Http2ContinuationHeaderBlocks) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        const byte_vector body = h2_answer_body(query, "192.0.2.79");
+        vector<http::hpack_header_field> fields;
+        fields.push_back({":status", "200"});
+        fields.push_back({"content-type", "application/dns-message"});
+        fields.push_back({"content-length", to_string(body.size())});
+        const byte_vector block = encoder.encode(fields);
+        const size_t first = block.size() / 3;
+        const size_t second = (block.size() * 2) / 3;
+        byte_vector frames = h2_headers_bytes(byte_vector(block.begin(), block.begin() + static_cast<ptrdiff_t>(first)),
+                                              stream_id, false, false);
+        h2_append(frames, h2_continuation_bytes(byte_vector(block.begin() + static_cast<ptrdiff_t>(first),
+                                                            block.begin() + static_cast<ptrdiff_t>(second)),
+                                                stream_id, false));
+        h2_append(frames,
+                  h2_continuation_bytes(byte_vector(block.begin() + static_cast<ptrdiff_t>(second), block.end()),
+                                        stream_id, true));
+        h2_append(frames, h2_data_bytes(stream_id, body, true));
+        h2_send(socket, frames);
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("h2continuation.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.79");
+}
+
+TEST(DnsDohResolver, Http2ServerSettingsAndMissingContentLength) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        h2_send(socket, h2_doh_response(encoder, stream_id, h2_answer_body(query, "192.0.2.80"), 200, false));
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(1);
+    cfg.doh_url = "https://doh.example:" + to_string(server.port);
+    cfg.doh_server = "127.0.0.1";
+    cfg.doh_tls_name = "doh.test";
+    cfg.doh_http2 = true;
+    cfg.tcp_fastopen = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("h2settings.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.80");
+}
+
+TEST(DnsDohResolver, Http2VerifyFailureIsRejected) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        h2_send(socket, h2_doh_response(encoder, stream_id, h2_answer_body(query)));
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    cfg.doh_verify = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_THROW(static_cast<void>(resolver.query("h2verify.example", dns_record::A)), dns_exception);
+}
+
+TEST(DnsDohResolver, Http2ConnectFailureIsReported) {
+    reactor ctx;
+    auto cfg = doh_config(1);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_THROW(static_cast<void>(resolver.query("h2refused.example", dns_record::A)), socket_exception);
+}
+
+TEST(DnsDohResolver, Http2RequireDnssecChecksAuthenticatedData) {
+    dns_tls_server server;
+    atomic<bool> include_ad{true};
+    server.on_h2 = [&](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                       http::hpack_encoder& encoder) {
+        const byte_vector body = h2_answer_body(query, "192.0.2.81", include_ad.load() ? 0x81A0 : 0x8180);
+        h2_send(socket, h2_doh_response(encoder, stream_id, body));
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_require_dnssec(true);
+    resolver.set_max_udp_retries(0);
+    const auto authenticated = resolver.query("h2ad.example", dns_record::A);
+    ASSERT_TRUE(authenticated.is_success());
+    EXPECT_TRUE(authenticated.authenticated_data);
+    include_ad.store(false);
+    EXPECT_THROW(static_cast<void>(resolver.query("h2plain.example", dns_record::A)), dns_exception);
+}
+
+TEST(DnsDohResolver, Http2RejectsInvalidResponses) {
+    dns_tls_server server;
+    atomic<int> stage{0};
+    server.on_h2 = [&](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                       http::hpack_encoder& encoder) {
+        const byte_vector body = h2_answer_body(query);
+        vector<http::hpack_header_field> fields;
+        byte_vector frames;
+        switch (stage.load()) {
+            case 0:
+                frames = h2_doh_response(encoder, stream_id, body, 500);
+                break;
+            case 1:
+                frames = h2_doh_response(encoder, stream_id, body, 999);
+                break;
+            case 2:
+                fields.push_back({":status", "1000"});
+                frames = h2_headers_frame(encoder, stream_id, fields, false);
+                h2_append(frames, h2_data_bytes(stream_id, body, true));
+                break;
+            case 3:
+                fields.push_back({":status", "200"});
+                fields.push_back({"content-length", "abc"});
+                frames = h2_headers_frame(encoder, stream_id, fields, false);
+                h2_append(frames, h2_data_bytes(stream_id, body, true));
+                break;
+            case 4:
+                frames = h2_headers_bytes(byte_vector{0xFF}, stream_id, false, true);
+                break;
+            case 5:
+                frames = h2_headers_bytes(byte_vector(), stream_id, true, true);
+                break;
+            case 6:
+                frames = h2_raw_frame(static_cast<uint8_t>(http::http2_frame_type::headers),
+                                      static_cast<uint8_t>(http::http2_flag::padded), stream_id, byte_vector{5});
+                break;
+            case 7:
+                fields.push_back({":status", "200"});
+                frames = h2_headers_frame(encoder, stream_id, fields, false);
+                h2_append(frames,
+                          h2_raw_frame(static_cast<uint8_t>(http::http2_frame_type::data),
+                                       static_cast<uint8_t>(http::http2_flag::padded), stream_id, byte_vector{5}));
+                break;
+            case 8:
+                frames = h2_raw_frame(0, 0, 0, byte_vector(20000, 0x00));
+                break;
+            case 9:
+                fields.push_back({":status", "200"});
+                fields.push_back({"content-length", "10"});
+                frames = h2_headers_frame(encoder, stream_id, fields, true);
+                break;
+            case 10:
+                fields.push_back({":status", "200"});
+                frames = h2_headers_frame(encoder, stream_id, fields, false);
+                h2_append(frames, h2_frame(http::http2_frame_type::rst_stream, http::http2_flag::none, stream_id,
+                                           byte_vector(4, 0x00)));
+                break;
+            case 11:
+                frames = h2_frame(http::http2_frame_type::goaway, http::http2_flag::none, 0, byte_vector(8, 0x00));
+                break;
+            case 12:
+                fields.push_back({":status", "200"});
+                fields.push_back({"content-length", "0"});
+                frames = h2_headers_frame(encoder, stream_id, fields, true);
+                break;
+            case 13:
+                fields.push_back({":status", "200"});
+                fields.push_back({"content-length", "0"});
+                frames = h2_headers_frame(encoder, stream_id, fields, false);
+                h2_append(frames, h2_data_bytes(stream_id, body, true));
+                break;
+            case 14:
+                frames = h2_doh_response(encoder, stream_id, body, 100);
+                break;
+            default:
+                frames = h2_doh_response(encoder, stream_id, body, 200, false);
+                break;
+        }
+        h2_send(socket, frames);
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    cfg.health.max_failures = 0;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+
+    const auto expect_failure = [&](const int value, const string_view domain, const string_view fragment) {
+        stage.store(value);
+        const string message = expect_dns_failure(resolver, domain);
+        EXPECT_TRUE(message.contains(fragment)) << "stage " << value << ": " << message.view().data();
+    };
+    expect_failure(0, "h2-500.example", "non-200");
+    expect_failure(1, "h2-999.example", "non-200");
+    expect_failure(2, "h2-1000.example", "Invalid HTTP/2 status");
+    expect_failure(3, "h2-badlength.example", "Invalid HTTP/2 content-length");
+    expect_failure(4, "h2-badhpack.example", "HTTP/2 HPACK decoding failed");
+    expect_failure(5, "h2-empty.example", "non-200");
+    expect_failure(6, "h2-badheaders.example", "Invalid HTTP/2 HEADERS payload");
+    expect_failure(7, "h2-baddata.example", "Invalid HTTP/2 DATA payload");
+    expect_failure(8, "h2-badframe.example", "HTTP/2 frame decoding failed");
+    expect_failure(9, "h2-mismatch.example", "HTTP/2 content-length mismatch");
+    expect_failure(10, "h2-reset.example", "HTTP/2 stream reset");
+    expect_failure(11, "h2-goaway.example", "HTTP/2 connection closed by peer");
+    expect_failure(12, "h2-zero-length.example", "Response too short");
+    expect_failure(13, "h2-zero-mismatch.example", "HTTP/2 content-length mismatch");
+    expect_failure(14, "h2-100.example", "non-200");
+    stage.store(15);
+    const auto result = resolver.query("h2-ok.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.77");
+}
+
 TEST(DnsDohResolver, RequireDnssecChecksAuthenticatedData) {
     dns_tls_server server;
     atomic<bool> include_ad{true};
@@ -2760,7 +4489,8 @@ TEST(DnsDohResolver, RequireDnssecChecksAuthenticatedData) {
     };
     ASSERT_TRUE(server.start(true));
     reactor ctx;
-    dns_resolver resolver(doh_config(server.port), ctx);
+    auto cfg = doh_config(server.port);
+    dns_resolver resolver(cfg, ctx);
     resolver.set_require_dnssec(true);
     resolver.set_max_udp_retries(0);
     const auto authenticated = resolver.query("ad.example", dns_record::A);
@@ -2816,6 +4546,196 @@ TEST(DnsDohResolver, RejectsInvalidUrlsAndHttpErrors) {
     stage.store(2);
     EXPECT_THROW(static_cast<void>(resolver.query("emptybody.example", dns_record::A)), dns_exception);
     EXPECT_EQ(server.requests.load(), 3);
+}
+
+TEST(DnsDohResolver, AsyncHttp2ResolvesAndReusesConnection) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        h2_send(socket, h2_doh_response(encoder, stream_id, h2_answer_body(query, "192.0.2.82")));
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    const auto first = ::test::run(ctx, resolver.async_query("async-h2-one.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(first);
+    ASSERT_EQ(first->answers.size(), 1u);
+    EXPECT_EQ(first->answers[0].data, "192.0.2.82");
+    const auto second = ::test::run(ctx, resolver.async_query("async-h2-two.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(second);
+    ASSERT_EQ(second->answers.size(), 1u);
+    EXPECT_EQ(second->answers[0].data, "192.0.2.82");
+    EXPECT_EQ(server.accepts.load(), 1);
+    EXPECT_EQ(server.requests.load(), 2);
+}
+
+TEST(DnsDohResolver, AsyncHttp2FailureReconnects) {
+    dns_tls_server server;
+    atomic<bool> fail{true};
+    server.on_h2 = [&](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                       http::hpack_encoder& encoder) {
+        if (fail.load()) {
+            h2_send(socket, h2_frame(http::http2_frame_type::goaway, http::http2_flag::none, 0, byte_vector(8, 0x00)));
+            return;
+        }
+        h2_send(socket, h2_doh_response(encoder, stream_id, h2_answer_body(query, "192.0.2.83")));
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    const auto failed = ::test::run(ctx, resolver.async_query("async-h2-fail.example", dns_record::A), seconds(4));
+    EXPECT_FALSE(failed);
+    fail.store(false);
+    const auto recovered =
+            ::test::run(ctx, resolver.async_query("async-h2-recover.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(recovered);
+    ASSERT_EQ(recovered->answers.size(), 1u);
+    EXPECT_EQ(recovered->answers[0].data, "192.0.2.83");
+}
+
+TEST(DnsDohResolver, AsyncHttp2PooledFailureReconnects) {
+    dns_tls_server server;
+    atomic<bool> fail_next{false};
+    server.on_h2 = [&](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                       http::hpack_encoder& encoder) {
+        if (fail_next.exchange(false)) {
+            h2_send(socket, h2_frame(http::http2_frame_type::goaway, http::http2_flag::none, 0, byte_vector(8, 0x00)));
+            return;
+        }
+        h2_send(socket, h2_doh_response(encoder, stream_id, h2_answer_body(query, "192.0.2.84")));
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    const auto first = ::test::run(ctx, resolver.async_query("async-pool-one.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(first);
+    fail_next.store(true);
+    const auto second = ::test::run(ctx, resolver.async_query("async-pool-two.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(second);
+    ASSERT_EQ(second->answers.size(), 1u);
+    EXPECT_EQ(second->answers[0].data, "192.0.2.84");
+    EXPECT_GE(server.requests.load(), 3);
+}
+
+TEST(DnsDohResolver, AsyncHttp1ChunkedAndLengthEdges) {
+    dns_tls_server server;
+    atomic<int> stage{0};
+    server.on_http = [&](const string& request) {
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        byte_vector dns = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.86", 60);
+        dns.insert(dns.end(), answer.begin(), answer.end());
+        const string body(reinterpret_cast<const char*>(dns.data()), dns.size());
+        const string head = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n";
+        const auto chunked = [&](const bool upper) {
+            const size_t sizes[5] = {1, 9, 10, 15, 16};
+            string out;
+            size_t position = 0;
+            for (const size_t size: sizes) {
+                const string piece = body.substr(position, size);
+                string hex = stub_hex_lower(piece.size());
+                if (upper) {
+                    hex.uppercase();
+                }
+                out += hex + "\r\n" + piece + "\r\n";
+                position += size;
+            }
+            const string tail = body.substr(position, body.size() - position);
+            out += stub_hex_lower(tail.size()) + "\r\n" + tail + "\r\n0\r\n\r\n";
+            return out;
+        };
+        switch (stage.load()) {
+            case 0:
+                return head + chunked(false);
+            case 1:
+                return head + chunked(true);
+            case 2:
+                return head + stub_hex_lower(body.size()) + ";ext=1\r\n" + body + "\r\n0\r\n\r\n";
+            case 3:
+                return head + "abc";
+            case 4:
+                return head + "ff\r\nabc";
+            case 5:
+                return head + "1\r\nA";
+            case 6:
+                return string("garbage");
+            case 7:
+                return string("HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n");
+            case 8:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: abc\r\n\r\n");
+            case 9:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 999999\r\n\r\n") + body;
+            case 10:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n");
+            case 12:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n") + body;
+            case 13:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 99999999999999999999999999999999999999\r\n\r\n") +
+                       body;
+            case 14:
+                return string("HTTP/1.1 200 OK\r\nContent-Length:  ") + to_string(body.size()) + "  \r\n\r\n" + body;
+            default:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: ") + to_string(body.size()) + "\r\n\r\n" + body;
+        }
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.health.max_failures = 0;
+    dns_resolver resolver(cfg, ctx);
+    for (int stage_index = 0; stage_index < 15; ++stage_index) {
+        stage.store(stage_index);
+        const string name = "async-http1-" + to_string(stage_index) + ".example";
+        const auto outcome = ::test::run(ctx, resolver.async_query(name, dns_record::A), seconds(3));
+        if (stage_index == 0 || stage_index == 1 || stage_index == 2 || stage_index == 11 || stage_index == 14) {
+            ASSERT_TRUE(outcome) << "stage " << stage_index << ": " << outcome.error().message().data();
+            ASSERT_EQ(outcome->answers.size(), 1u);
+            EXPECT_EQ(outcome->answers[0].data, "192.0.2.86");
+        } else {
+            EXPECT_FALSE(outcome);
+            EXPECT_EQ(outcome.error().value(), static_cast<int>(network_errc::parse_error)) << "stage " << stage_index;
+            EXPECT_EQ(string(outcome.error().category().name()), "network") << "stage " << stage_index;
+        }
+    }
+    EXPECT_EQ(server.requests.load(), 15);
+}
+
+TEST(DnsDotResolver, AsyncQueriesReuseTlsConnection) {
+    dns_tls_server server;
+    server.on_dns = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.85", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start(false));
+    auto cfg = stub_config(1, milliseconds(700));
+    cfg.server = "127.0.0.1";
+    cfg.port = ports{1};
+    cfg.use_tls = true;
+    cfg.verify_tls = false;
+    cfg.dot_port = ports{server.port};
+    reactor ctx;
+    dns_resolver resolver(cfg, ctx, false);
+    const auto first = ::test::run(ctx, resolver.async_query("async-dot-one.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(first);
+    ASSERT_EQ(first->answers.size(), 1u);
+    EXPECT_EQ(first->answers[0].data, "192.0.2.85");
+    const auto second = ::test::run(ctx, resolver.async_query("async-dot-two.example", dns_record::A), seconds(4));
+    ASSERT_TRUE(second);
+    ASSERT_EQ(second->answers.size(), 1u);
+    EXPECT_EQ(second->answers[0].data, "192.0.2.85");
+    EXPECT_EQ(server.accepts.load(), 1);
+    EXPECT_EQ(server.requests.load(), 2);
 }
 
 TEST(DnsDotResolver, SyncQueriesUseTlsAndReuseConnection) {
@@ -2953,4 +4873,1793 @@ TEST(DnsStubResolver, StressTcpPoolReusesOneConnection) {
     }
     EXPECT_EQ(server.tcp_requests.load(), 100);
     EXPECT_EQ(server.tcp_accepts.load(), 1);
+}
+
+TEST(DnsStubResolver, UdpDatagramsWithUnknownOrShortIdsAreIgnored) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.40", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    server.extra_udp_datagrams.push_back(byte_vector{0x5A});
+    server.extra_udp_datagrams.push_back(byte_vector{0x00, 0x00});
+    server.extra_udp_datagrams.push_back(byte_vector{0x00, 0x00, 0x01});
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("shortdatagram.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.40");
+    resolver.poll(milliseconds(50));
+    resolver.poll(milliseconds(50));
+    EXPECT_EQ(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, MalformedUdpResponseReportsProtocolError) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        response.push_back(0xC0);
+        response.push_back(0x0C);
+        response.push_back(0x00);
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_THROW(static_cast<void>(resolver.query("malformedudp.example", dns_record::A)), system_exception);
+}
+
+TEST(DnsStubResolver, HostsFileParsingEdges) {
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_hosts_edges.txt").view();
+    filesystem::remove(hosts_path);
+    ASSERT_TRUE(filesystem::create_and_write(hosts_path, "\n"
+                                                         "# comment line\n"
+                                                         "192.0.2.30 trail.example\n"
+                                                         "192.0.2.31 inline.example # trailing\n"
+                                                         "192.0.2.32 #commentonly\n"
+                                                         "192.0.2.33 ignored.example extra tokens\n"));
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("198.51.100.9", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    {
+        auto cfg = stub_config(server.port, milliseconds(400));
+        cfg.use_hosts = true;
+        cfg.hosts_file = hosts_path;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto trailing = resolver.query("trail.example...", dns_record::A);
+        ASSERT_FALSE(trailing.answers.empty());
+        EXPECT_EQ(trailing.answers[0].data, "192.0.2.30");
+        const auto inline_comment = resolver.query("inline.example", dns_record::A);
+        ASSERT_FALSE(inline_comment.answers.empty());
+        EXPECT_EQ(inline_comment.answers[0].data, "192.0.2.31");
+        const auto non_address = resolver.query("trail.example", dns_record::MX);
+        ASSERT_TRUE(non_address.is_success());
+        ASSERT_FALSE(non_address.answers.empty());
+        EXPECT_EQ(non_address.answers[0].data, "198.51.100.9");
+    }
+    {
+        auto cfg = stub_config(server.port, milliseconds(400));
+        cfg.use_hosts = true;
+        cfg.hosts_file = path::current_path() / unique_test_name("dns_resolver_missing_hosts.txt").view();
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto fallback = resolver.query("missinghosts.example", dns_record::A);
+        ASSERT_TRUE(fallback.is_success());
+        ASSERT_FALSE(fallback.answers.empty());
+        EXPECT_EQ(fallback.answers[0].data, "198.51.100.9");
+    }
+    {
+        auto cfg = stub_config(server.port, milliseconds(400));
+        cfg.use_hosts = true;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const string fallback_name = unique_test_name("defaulthosts");
+        const auto fallback = resolver.query(fallback_name.view(), dns_record::A);
+        ASSERT_TRUE(fallback.is_success());
+        ASSERT_FALSE(fallback.answers.empty());
+        EXPECT_EQ(fallback.answers[0].data, "198.51.100.9");
+    }
+    filesystem::remove(hosts_path);
+}
+
+TEST(DnsStubResolver, SearchCandidateEdges) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("198.51.100.20", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    {
+        dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx);
+        resolver.set_max_udp_retries(0);
+        EXPECT_THROW(static_cast<void>(resolver.query(".", dns_record::A)), dns_exception);
+    }
+    {
+        auto cfg = stub_config(server.port, milliseconds(400));
+        cfg.search_domains = {"example.", "example", "."};
+        cfg.ndots = 2;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto result = resolver.query("host", dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        EXPECT_EQ(server.udp_requests.load(), 1);
+    }
+}
+
+TEST(DnsStubResolver, SortlistFamilyMaskAndMergeEdges) {
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_sortlist_family.txt").view();
+    filesystem::remove(hosts_path);
+    ASSERT_TRUE(filesystem::create_and_write(hosts_path, "10.0.0.1 multi.example\n"
+                                                         "10.0.0.2 multi.example\n"
+                                                         "2001:db8::1 multi.example\n"
+                                                         "2001:db8:2::1 multi.example\n"
+                                                         "2001:db8:3::1 multi.example\n"
+                                                         "2001:db8:4::1 multi.example\n"));
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(200));
+    cfg.use_hosts = true;
+    cfg.hosts_file = hosts_path;
+    cfg.server = "192.0.2.1";
+    dns_resolver resolver(cfg, ctx);
+
+    dns_system_config empty_sort;
+    empty_sort.nameservers = {"192.0.2.1"};
+    resolver.set_system_config(empty_sort);
+    const auto unsorted = resolver.resolve_host("multi.example", ports(443), false);
+    ASSERT_EQ(unsorted.size(), 6u);
+
+    dns_system_config sorted_config;
+    sorted_config.nameservers = {"192.0.2.1"};
+    sorted_config.sortlist = dns_system_config::parse_sortlist("10.0.0.0/8 2001:db8::/48");
+    resolver.set_system_config(sorted_config);
+    const auto sorted = resolver.resolve_host("multi.example", ports(443), false);
+    ASSERT_EQ(sorted.size(), 6u);
+    EXPECT_EQ(sorted[0].to_string(), "[2001:db8::1]:443");
+
+    dns_system_config mixed_config;
+    mixed_config.nameservers = {"192.0.2.1"};
+    mixed_config.sortlist = sorted_config.sortlist;
+    const auto v4_network = ip_address::parse("10.0.0.0");
+    const auto v6_mask = ip_address::parse("::");
+    ASSERT_TRUE(v4_network.has_value());
+    ASSERT_TRUE(v6_mask.has_value());
+    mixed_config.sortlist.insert(mixed_config.sortlist.begin(), pair<ip_address, ip_address>{*v4_network, *v6_mask});
+    resolver.set_system_config(mixed_config);
+    const auto mixed = resolver.resolve_host("multi.example", ports(443), false);
+    ASSERT_EQ(mixed.size(), 6u);
+    const auto endpoints = resolver.resolve_endpoints("multi.example", "https", false);
+    ASSERT_EQ(endpoints.size(), 6u);
+    filesystem::remove(hosts_path);
+}
+
+TEST(DnsStubResolver, CookieOptionUpdateBranches) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector client_cookie;
+        for (const auto& option: stub_query_options(query)) {
+            if (option.code == edns::cookie) {
+                client_cookie = option.data;
+                break;
+            }
+        }
+        byte_vector options;
+        const byte_vector padding = svcb_param(edns::padding, byte_vector{0, 0});
+        options.insert(options.end(), padding.begin(), padding.end());
+        const byte_vector long_value = svcb_param(edns::cookie, byte_vector(41, 0x11));
+        options.insert(options.end(), long_value.begin(), long_value.end());
+        const byte_vector short_value = svcb_param(edns::cookie, byte_vector(8, 0x22));
+        options.insert(options.end(), short_value.begin(), short_value.end());
+        const byte_vector mismatched = svcb_param(edns::cookie, byte_vector(16, 0x33));
+        options.insert(options.end(), mismatched.begin(), mismatched.end());
+        byte_vector matched = client_cookie;
+        const byte_vector server_part{0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xAA, 0xBB};
+        matched.insert(matched.end(), server_part.begin(), server_part.end());
+        const byte_vector good = svcb_param(edns::cookie, matched);
+        options.insert(options.end(), good.begin(), good.end());
+        byte_vector response = stub_response_header(query, 0x8180, 1, 0, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.60", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        const byte_vector opt = stub_opt_record(0, options);
+        response.insert(response.end(), opt.begin(), opt.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_cookies = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("cookieupdate.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.60");
+}
+
+TEST(DnsStubResolver, ManualCookieDisablesAutomaticStore) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+        const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, byte_vector());
+        response.insert(response.end(), opt.begin(), opt.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_cookies = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    dns_edns_option manual;
+    manual.code = edns::cookie;
+    manual.data = byte_vector{1, 2, 3, 4, 5, 6, 7, 8};
+    resolver.set_edns_options(vector<dns_edns_option>{manual});
+    EXPECT_THROW(static_cast<void>(resolver.query("manualcookie.example", dns_record::A)), dns_exception);
+    EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsStubResolver, BadCookieResponseWithServerCookieRetries) {
+    atomic<int> calls{0};
+    resolver_stub_server server;
+    server.on_udp = [&](const byte_vector& query) {
+        const int call = calls.fetch_add(1);
+        if (call == 0) {
+            byte_vector client_cookie;
+            for (const auto& option: stub_query_options(query)) {
+                if (option.code == edns::cookie) {
+                    client_cookie = option.data;
+                    break;
+                }
+            }
+            const byte_vector server_part{0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08};
+            client_cookie.insert(client_cookie.end(), server_part.begin(), server_part.end());
+            const byte_vector options = svcb_param(edns::cookie, client_cookie);
+            byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+            const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, options);
+            response.insert(response.end(), opt.begin(), opt.end());
+            return response;
+        }
+        bool has_server_cookie = false;
+        for (const auto& option: stub_query_options(query)) {
+            if (option.code == edns::cookie && option.data.size() >= 16) {
+                has_server_cookie = true;
+                break;
+            }
+        }
+        if (!has_server_cookie) {
+            byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+            const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, byte_vector());
+            response.insert(response.end(), opt.begin(), opt.end());
+            return response;
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.61", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_cookies = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("badcookiewithserver.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers[0].data, "192.0.2.61");
+    EXPECT_EQ(calls.load(), 2);
+}
+
+TEST(DnsStubResolver, QueryWithoutConfiguredServerThrows) {
+    reactor ctx;
+    dns_resolver resolver(stub_config(1, milliseconds(200)), ctx);
+    resolver.set_max_udp_retries(0);
+    dns_resolver::config empty = stub_config(1, milliseconds(200));
+    empty.server.clear();
+    resolver.set_config(empty);
+    EXPECT_THROW(static_cast<void>(resolver.query("noserver.example", dns_record::A)), system_exception);
+}
+
+TEST(DnsStubResolver, RequireDnssecAcrossUdpAndTcp) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.70", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    server.on_tcp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.71", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    {
+        dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx);
+        resolver.set_require_dnssec(true);
+        resolver.set_max_udp_retries(0);
+        EXPECT_THROW(static_cast<void>(resolver.query("requireudp.example", dns_record::A)), dns_exception);
+    }
+    {
+        dns_resolver resolver(stub_config(server.port, milliseconds(400)), ctx, true);
+        resolver.set_require_dnssec(true);
+        EXPECT_THROW(static_cast<void>(resolver.query("requiretcp.example", dns_record::A)), dns_exception);
+    }
+}
+
+TEST(DnsStubResolver, SingleServerPoolBypassesOuterPath) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.80", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(400));
+    cfg.server = "127.0.0.1:" + to_string(server.port);
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("pool-colon.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.80");
+    EXPECT_EQ(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, ServerPoolResultFiltering) {
+    {
+        resolver_stub_server first;
+        resolver_stub_server second;
+        second.bind_address = "127.0.0.2";
+        first.on_udp = [](const byte_vector& query) { return stub_response_header(query, 0x8183, 0); };
+        second.on_udp = [](const byte_vector& query) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector answer = stub_a_answer("192.0.2.81", 60);
+            response.insert(response.end(), answer.begin(), answer.end());
+            return response;
+        };
+        ASSERT_TRUE(first.start());
+        ASSERT_TRUE(second.start());
+        reactor ctx;
+        auto cfg = stub_config(1, milliseconds(400));
+        cfg.server = "127.0.0.1:" + to_string(first.port);
+        cfg.servers = {"127.0.0.2:" + to_string(second.port)};
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto result = resolver.query("pool-nxdomain.example", dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        ASSERT_FALSE(result.answers.empty());
+        EXPECT_EQ(result.answers[0].data, "192.0.2.81");
+        EXPECT_EQ(first.udp_requests.load(), 1);
+        EXPECT_EQ(second.udp_requests.load(), 1);
+    }
+    {
+        resolver_stub_server first;
+        resolver_stub_server second;
+        second.bind_address = "127.0.0.2";
+        first.on_udp = [](const byte_vector& query) { return stub_response_header(query, 0x8180, 0); };
+        second.on_udp = [](const byte_vector& query) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector answer = stub_a_answer("192.0.2.82", 60);
+            response.insert(response.end(), answer.begin(), answer.end());
+            return response;
+        };
+        ASSERT_TRUE(first.start());
+        ASSERT_TRUE(second.start());
+        reactor ctx;
+        auto cfg = stub_config(1, milliseconds(400));
+        cfg.server = "127.0.0.1:" + to_string(first.port);
+        cfg.servers = {"127.0.0.2:" + to_string(second.port)};
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto result = resolver.query("pool-empty.example", dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        ASSERT_FALSE(result.answers.empty());
+        EXPECT_EQ(result.answers[0].data, "192.0.2.82");
+    }
+    {
+        resolver_stub_server first;
+        resolver_stub_server second;
+        second.bind_address = "127.0.0.2";
+        first.on_udp = [](const byte_vector& query) {
+            byte_vector response = stub_response_header(query, 0x8180, 0, 1);
+            const byte_vector soa = stub_soa_answer("ns.example", "hostmaster.example", 1, 300);
+            response.insert(response.end(), soa.begin(), soa.end());
+            return response;
+        };
+        second.on_udp = [](const byte_vector& query) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector answer = stub_a_answer("192.0.2.83", 60);
+            response.insert(response.end(), answer.begin(), answer.end());
+            return response;
+        };
+        ASSERT_TRUE(first.start());
+        ASSERT_TRUE(second.start());
+        reactor ctx;
+        auto cfg = stub_config(1, milliseconds(400));
+        cfg.server = "127.0.0.1:" + to_string(first.port);
+        cfg.servers = {"127.0.0.2:" + to_string(second.port)};
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto result = resolver.query("pool-nodata.example", dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        EXPECT_TRUE(result.answers.empty());
+        EXPECT_FALSE(result.authorities.empty());
+        EXPECT_EQ(first.udp_requests.load(), 1);
+        EXPECT_EQ(second.udp_requests.load(), 0);
+    }
+}
+
+TEST(DnsStubResolver, ResolveEmptyAnswersAndReverseNonPtr) {
+    atomic<int> mode{0};
+    resolver_stub_server server;
+    server.on_udp = [&](const byte_vector& query) {
+        if (mode.load() == 0) {
+            return stub_response_header(query, 0x8183, 0);
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.90", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_TRUE(resolver.resolve_a("emptyq.example").empty());
+    EXPECT_TRUE(resolver.resolve_aaaa("emptyq.example").empty());
+    EXPECT_TRUE(resolver.reverse_query("192.0.2.90").empty());
+    mode.store(1);
+    EXPECT_TRUE(resolver.reverse_query("192.0.2.90").empty());
+    EXPECT_TRUE(resolver.resolve_cname("emptyq.example").empty());
+    EXPECT_TRUE(resolver.resolve_mx("emptyq.example").empty());
+    EXPECT_TRUE(resolver.resolve_txt("emptyq.example").empty());
+    EXPECT_FALSE(resolver.resolve_soa("emptyq.example").has_value());
+    EXPECT_FALSE(resolver.select_srv("nosrv.example").has_value());
+}
+
+TEST(DnsStubResolver, ConnectEndpointsSkipsInvalidAndHandlesTimeouts) {
+    const vector<ip_address> invalid_only{ip_address{}};
+    const auto invalid_start = steady_clock::now();
+    EXPECT_EQ(dns_resolver::connect_endpoints(invalid_only, milliseconds(1000)), nullptr);
+    EXPECT_LT(time_cast<milliseconds>(steady_clock::now() - invalid_start).count(), 500);
+    const auto closed = ip_address::parse("127.0.0.1", ports{1});
+    ASSERT_TRUE(closed.has_value());
+    const vector<ip_address> closed_list{*closed};
+    EXPECT_EQ(dns_resolver::connect_endpoints(closed_list, milliseconds(200), milliseconds(10)), nullptr);
+    const vector<ip_address> mixed{ip_address{}, *closed};
+    EXPECT_EQ(dns_resolver::connect_endpoints(mixed, milliseconds(200), milliseconds(10)), nullptr);
+    const auto blackhole = ip_address::parse("192.0.2.1", ports{9});
+    ASSERT_TRUE(blackhole.has_value());
+    const vector<ip_address> unreachable{*blackhole};
+    EXPECT_EQ(dns_resolver::connect_endpoints(unreachable, milliseconds(120), milliseconds(10)), nullptr);
+}
+
+TEST(DnsRecordParsing, RejectsRdataThatSpansPastRecordBoundary) {
+    const auto two_record_response = [](const uint16_t qtype, const byte_vector& rdata) {
+        byte_vector response = make_header(1, 0x8180, 1, 2, 0, 0);
+        append_question(response, "example.com", qtype);
+        const byte_vector record = rr_wire("example.com", qtype, 60, rdata);
+        response.insert(response.end(), record.begin(), record.end());
+        for (int padding = 0; padding < 4; ++padding) {
+            response.push_back(0x00);
+        }
+        return response;
+    };
+    EXPECT_THROW(dns_resolver::parse_response(two_record_response(64, byte_vector{0, 1, 1, 'a'})), dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(two_record_response(64, byte_vector{0, 1, 5, 'a'})), dns_exception);
+    byte_vector rrsig_rdata(20, 0);
+    rrsig_rdata[18] = 1;
+    rrsig_rdata[19] = static_cast<byte_t>('a');
+    EXPECT_THROW(dns_resolver::parse_response(two_record_response(46, rrsig_rdata)), dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(two_record_response(47, byte_vector{1, 'a'})), dns_exception);
+
+    EXPECT_THROW(dns_resolver::parse_response(resp_with_rdata(64, byte_vector{0})), dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(resp_with_rdata(64, svcb_rdata(1, "", svcb_param(0, byte_vector{0})))),
+                 dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(
+                         resp_with_rdata(64, svcb_rdata(1, "", svcb_param(0, byte_vector{0, 1, 0, 0})))),
+                 dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(resp_with_rdata(64, svcb_rdata(1, "", svcb_param(6, byte_vector())))),
+                 dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(resp_with_rdata(35, byte_vector{0, 0, 0, 1})), dns_exception);
+
+    const auto unknown_key = dns_resolver::parse_response(
+            resp_with_rdata(64, svcb_rdata(1, "svc.example", svcb_param(5, byte_vector{1}))));
+    ASSERT_EQ(unknown_key.answers.size(), 1u);
+    EXPECT_TRUE(unknown_key.answers[0].data.starts_with("1 svc.example "));
+    const auto root_cname = dns_resolver::parse_response(resp_with_rdata(5, encode_name(".")));
+    ASSERT_EQ(root_cname.answers.size(), 1u);
+    EXPECT_TRUE(root_cname.answers[0].data.empty());
+    const byte_vector root_rdata{0};
+    EXPECT_EQ(root_cname.answers[0].rdata, root_rdata);
+    byte_vector expected_response = make_header(7, 0x8180, 1, 1, 0, 0);
+    append_question(expected_response, "example.com", 1);
+    append_a_record(expected_response, "example.com", 60, "192.0.2.5");
+    const auto expected_trailing_dot = dns_resolver::parse_response(expected_response, 0, "example.com.");
+    ASSERT_EQ(expected_trailing_dot.answers.size(), 1u);
+}
+
+TEST(DnsRecordParsing, RejectsUnterminatedRdataNamesWithTrailingZero) {
+    const auto trailing_response = [](const uint16_t qtype, const byte_vector& rdata) {
+        byte_vector response = make_header(1, 0x8180, 1, 1, 0, 0);
+        append_question(response, "example.com", qtype);
+        const byte_vector record = rr_wire("example.com", qtype, 60, rdata);
+        response.insert(response.end(), record.begin(), record.end());
+        response.push_back(0x00);
+        return response;
+    };
+    for (const uint16_t type: {uint16_t(2), uint16_t(5), uint16_t(12)}) {
+        EXPECT_THROW(dns_resolver::parse_response(trailing_response(type, byte_vector{1, 'a'})), dns_exception);
+    }
+    EXPECT_THROW(dns_resolver::parse_response(trailing_response(35, byte_vector{0, 0, 0, 1, 0, 0, 0, 1, 'a'})),
+                 dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(trailing_response(15, byte_vector{0, 10, 1, 'a'})), dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(trailing_response(33, byte_vector{0, 1, 0, 2, 0, 3, 1, 'a'})),
+                 dns_exception);
+    EXPECT_THROW(dns_resolver::parse_response(trailing_response(5, byte_vector{0xC0})), dns_exception);
+}
+
+TEST(DnsStubResolver, TcpFastOpenAndShortBodyEdges) {
+    reactor ctx;
+    {
+        resolver_stub_server server;
+        server.on_tcp = [](const byte_vector& query) {
+            byte_vector response = stub_response_header(query, 0x8180, 1);
+            const byte_vector answer = stub_a_answer("192.0.2.100", 60);
+            response.insert(response.end(), answer.begin(), answer.end());
+            return response;
+        };
+        ASSERT_TRUE(server.start(true));
+        auto cfg = stub_config(server.port, milliseconds(400));
+        cfg.tcp_fastopen = true;
+        cfg.cache.enabled = false;
+        cfg.use_cookies = true;
+        dns_resolver resolver(cfg, ctx, true);
+        const auto result = resolver.query("fastopen-tcp.example", dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        ASSERT_EQ(result.answers.size(), 1u);
+        EXPECT_EQ(result.answers[0].data, "192.0.2.100");
+    }
+    {
+        resolver_stub_server server;
+        server.on_tcp = [](const byte_vector&) { return byte_vector(5, 0x00); };
+        ASSERT_TRUE(server.start(true));
+        auto cfg = stub_config(server.port, milliseconds(300));
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx, true);
+        EXPECT_THROW(static_cast<void>(resolver.query("shortbody.example", dns_record::A)), dns_exception);
+    }
+    {
+        dns_resolver::config cfg = stub_config(1, milliseconds(200));
+        cfg.server = "invalid-tcp-host";
+        cfg.use_hosts = false;
+        dns_resolver resolver(cfg, ctx, true);
+        EXPECT_THROW(static_cast<void>(resolver.query("invalidtcp.example", dns_record::A)), dns_exception);
+    }
+}
+
+TEST(DnsDotResolver, FastOpenAndServerNameEdges) {
+    dns_tls_server server;
+    server.on_dns = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.101", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start(false));
+    auto cfg = stub_config(1, milliseconds(700));
+    cfg.server = "127.0.0.1";
+    cfg.port = ports{1};
+    cfg.use_tls = true;
+    cfg.verify_tls = false;
+    cfg.dot_port = ports{server.port};
+    cfg.tcp_fastopen = true;
+    cfg.tls_server_name = "dot.test";
+    reactor ctx;
+    dns_resolver resolver(cfg, ctx, false);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("dotfastopen.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.101");
+}
+
+TEST(DnsStubResolver, SyncTcpAndDohConnectTimeouts) {
+    reactor ctx;
+    {
+        auto cfg = stub_config(1, milliseconds(150));
+        cfg.server = "192.0.2.1";
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx, true);
+        EXPECT_ANY_THROW(static_cast<void>(resolver.query("tcp-timeout.example", dns_record::A)));
+    }
+    {
+        auto cfg = stub_config(1, milliseconds(150));
+        cfg.server = "192.0.2.1";
+        cfg.use_tls = true;
+        cfg.dot_port = ports{853};
+        cfg.verify_tls = false;
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx, false);
+        EXPECT_ANY_THROW(static_cast<void>(resolver.query("dot-timeout.example", dns_record::A)));
+    }
+    {
+        auto cfg = doh_config(853, "192.0.2.1");
+        cfg.timeout = milliseconds(150);
+        cfg.cache.enabled = false;
+        cfg.doh_http2 = true;
+        dns_resolver resolver(cfg, ctx);
+        EXPECT_ANY_THROW(static_cast<void>(resolver.query("doh-timeout.example", dns_record::A)));
+    }
+}
+
+TEST(DnsDohResolver, Http1SyncResponseEdges) {
+    atomic<int> stage{0};
+    dns_tls_server server;
+    server.on_http = [&](const string& request) {
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        byte_vector dns = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.110", 60);
+        dns.insert(dns.end(), answer.begin(), answer.end());
+        const string body(reinterpret_cast<const char*>(dns.data()), dns.size());
+        switch (stage.load()) {
+            case 0:
+                return string("HTTP/1.1 200 OK\r\nTransfer-Encoding: gzip\r\nContent-Length: ") +
+                       to_string(dns.size()) + "\r\n\r\n" + body;
+            case 1:
+                return string("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n") + body;
+            case 2:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: abc\r\n\r\n") + body;
+            case 3:
+                return string("garbage");
+            case 4:
+                return string("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nA\rX0\r\n\r\n");
+            case 5:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 999999\r\n\r\n") + body;
+            case 6:
+                return string("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n") + stub_hex_lower(body.size()) +
+                       "\r\n" + body + "\r\n";
+            case 7:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n") + body;
+            case 8:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n");
+            case 9:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 99999999999999999999999999999999999999\r\n\r\n") +
+                       body;
+            case 10:
+                return string("HTTP/1.1 200 OK\r\nContent-Length:  ") + to_string(dns.size()) + "  \r\n\r\n" + body;
+            case 11:
+                return string("HTTP/1.1 200 OK\r\nContent-Length:\r\n\r\n") + body;
+            case 12:
+                return string("HTTP/1.1 200 OK\r\nContent-Length:   \r\n\r\n") + body;
+            case 13:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: 18446744073709551615\r\n\r\n") + body;
+            case 14:
+                return string("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nA");
+            default:
+                return string("HTTP/1.1 200 OK\r\nContent-Length: ") + to_string(body.size()) + "\r\n\r\n" + body;
+        }
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.cache.enabled = false;
+    cfg.health.max_failures = 0;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const vector<string> expected_errors = {"",
+                                            "",
+                                            "Invalid DoH content-length",
+                                            "DoH response is incomplete",
+                                            "DoH chunk is not terminated",
+                                            "DoH body is incomplete",
+                                            "",
+                                            "DoH response body is empty",
+                                            "DoH response body is empty",
+                                            "Invalid DoH content-length",
+                                            "",
+                                            "Invalid DoH content-length",
+                                            "Invalid DoH content-length",
+                                            "DoH body is incomplete",
+                                            "DoH chunk is not terminated"};
+    for (int index = 0; index < 15; ++index) {
+        stage.store(index);
+        const string name = "http1-sync-" + to_string(index) + ".example";
+        const string& expected_error = expected_errors[static_cast<size_t>(index)];
+        if (expected_error.empty()) {
+            const auto result = resolver.query(name.view(), dns_record::A);
+            ASSERT_TRUE(result.is_success()) << "stage " << index;
+            ASSERT_EQ(result.answers.size(), 1u);
+            EXPECT_EQ(result.answers[0].data, "192.0.2.110");
+        } else {
+            const string message = expect_dns_failure(resolver, name.view());
+            EXPECT_TRUE(message.contains(expected_error)) << "stage " << index << ": " << message.view().data();
+        }
+    }
+    EXPECT_EQ(server.requests.load(), 15);
+}
+
+TEST(DnsDohResolver, Http1SyncFastOpen) {
+    dns_tls_server server;
+    server.on_http = [](const string& request) {
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        return stub_http_dns_response(query, "plain", false);
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.tcp_fastopen = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_dnssec_ok(true);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("httpfastopen.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.44");
+}
+
+TEST(DnsDohResolver, Http2DefaultHttpsPortHostHeader) {
+    reactor ctx;
+    auto cfg = doh_config(443, "127.0.0.1");
+    cfg.timeout = milliseconds(200);
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_ANY_THROW(static_cast<void>(resolver.query("defaulthttps.example", dns_record::A)));
+}
+
+TEST(DnsDohResolver, Http1ExactContentLengthDoesNotWaitForPeerClose) {
+    {
+        dns_tls_server server;
+        server.keep_http_open_after_response = true;
+        server.on_http = [](const string& request) {
+            const byte_vector query = stub_http_body_query(request);
+            if (query.empty()) {
+                return string();
+            }
+            return stub_http_dns_response(query, "plain", false);
+        };
+        ASSERT_TRUE(server.start(true));
+        reactor ctx;
+        auto cfg = doh_config(server.port);
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto result = resolver.query("keep-open-sync.example", dns_record::A);
+        ASSERT_TRUE(result.is_success());
+        ASSERT_EQ(result.answers.size(), 1u);
+        EXPECT_EQ(result.answers[0].data, "192.0.2.44");
+    }
+    {
+        dns_tls_server server;
+        server.keep_http_open_after_response = true;
+        server.on_http = [](const string& request) {
+            const byte_vector query = stub_http_body_query(request);
+            if (query.empty()) {
+                return string();
+            }
+            return stub_http_dns_response(query, "plain", false);
+        };
+        ASSERT_TRUE(server.start(true));
+        reactor ctx;
+        auto cfg = doh_config(server.port);
+        cfg.doh_http2 = false;
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("keep-open-async.example", dns_record::A), seconds(3));
+        ASSERT_TRUE(outcome);
+        ASSERT_EQ(outcome->answers.size(), 1u);
+        EXPECT_EQ(outcome->answers[0].data, "192.0.2.44");
+    }
+}
+
+TEST(DnsDohResolver, Http1CloseFramedResponseReturnsBeforeTimeout) {
+    dns_tls_server server;
+    server.on_http = [](const string& request) {
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        byte_vector dns = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.123", 60);
+        dns.insert(dns.end(), answer.begin(), answer.end());
+        const string body(reinterpret_cast<const char*>(dns.data()), dns.size());
+        return string("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n") + body;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.cache.enabled = false;
+    cfg.timeout = milliseconds(2000);
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto start = steady_clock::now();
+    const auto result = resolver.query("close-framed.example", dns_record::A);
+    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.123");
+    EXPECT_LT(elapsed.count(), 1000);
+}
+
+TEST(DnsDohResolver, Http2StatusAndPingPayloadEdges) {
+    atomic<int> stage{0};
+    dns_tls_server server;
+    server.on_h2 = [&](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                       http::hpack_encoder& encoder) {
+        const byte_vector body = h2_answer_body(query, "192.0.2.120");
+        vector<http::hpack_header_field> fields;
+        if (stage.load() == 0) {
+            fields.push_back({":status", "0"});
+            byte_vector frames = h2_headers_frame(encoder, stream_id, fields, false);
+            h2_append(frames, h2_data_bytes(stream_id, body, true));
+            h2_send(socket, frames);
+            return;
+        }
+        fields.push_back({":status", "200"});
+        fields.push_back({"content-length", to_string(body.size())});
+        byte_vector frames = h2_headers_frame(encoder, stream_id, fields, false);
+        h2_append(frames, h2_frame(http::http2_frame_type::ping, http::http2_flag::none, 0, byte_vector(8, 0x01)));
+        h2_append(frames, h2_data_bytes(stream_id, body, true));
+        h2_send(socket, frames);
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    cfg.health.max_failures = 0;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    stage.store(0);
+    const string message = expect_dns_failure(resolver, "h2statusparse.example");
+    EXPECT_TRUE(message.contains("Invalid HTTP/2 status")) << message.view().data();
+    stage.store(1);
+    const auto result = resolver.query("h2shortping.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.120");
+}
+
+TEST(DnsStubResolver, AsyncQueryHonorsPreCancelledSlot) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(500)), ctx);
+    resolver.set_max_udp_retries(0);
+    cancellation_source source;
+    source.cancel();
+    const cancellation_slot slot = source.signal().slot();
+    const auto outcome = ::test::run(
+            ctx, resolver.async_query("precancel.example", dns_record::A, dns_class::internet, slot), seconds(2));
+    EXPECT_FALSE(outcome);
+    EXPECT_EQ(server.udp_requests.load(), 0);
+}
+
+TEST(DnsStubResolver, AsyncQueryCancellationAbortsPending) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    dns_resolver resolver(stub_config(server.port, milliseconds(3000)), ctx);
+    resolver.set_max_udp_retries(0);
+    cancellation_source source;
+    const cancellation_slot slot = source.signal().slot();
+    auto state = make_shared<::test::coroutine_state<dns_query_result>>();
+    detach(spawn(any_executor(ctx.get_executor()),
+                 ::test::coroutine_body<dns_query_result>(
+                         resolver.async_query("midcancel.example", dns_record::A, dns_class::internet, slot), state)));
+    const auto deadline = steady_clock::now() + seconds(3);
+    while (server.udp_requests.load() == 0 && steady_clock::now() < deadline) {
+        ctx.run_one(20);
+    }
+    ASSERT_GE(server.udp_requests.load(), 1);
+    source.cancel();
+    while (!state->done && steady_clock::now() < deadline) {
+        ctx.run_one(50);
+    }
+    ASSERT_TRUE(state->done);
+    ASSERT_TRUE(state->outcome.has_value());
+    EXPECT_FALSE(*state->outcome);
+}
+
+TEST(DnsStubResolver, AsyncForcedTcpRejectsInvalidEndpoint) {
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(300));
+    cfg.server = "invalid-async-tcp";
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx, true);
+    resolver.set_max_udp_retries(0);
+    const auto outcome = ::test::run(ctx, resolver.async_query("asynctcp-invalid.example", dns_record::A), seconds(2));
+    EXPECT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
+}
+
+TEST(DnsStubResolver, AsyncForcedTcpConnectionFailure) {
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(300));
+    cfg.server = "127.0.0.1";
+    cfg.port = ports{1};
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx, true);
+    resolver.set_max_udp_retries(0);
+    const auto outcome = ::test::run(ctx, resolver.async_query("asynctcp-refused.example", dns_record::A), seconds(2));
+    EXPECT_FALSE(outcome);
+}
+
+TEST_F(DnsRecursiveTest, AsyncIterativeFailureIsReported) {
+    auto cfg = config();
+    cfg.timeout = milliseconds(80);
+    reactor ioc;
+    dns_resolver resolver(cfg, ioc);
+    const auto outcome = ::test::run(ioc, resolver.async_query("unreachable.example", dns_record::A), seconds(3));
+    EXPECT_FALSE(outcome);
+    EXPECT_TRUE(outcome.error());
+}
+
+TEST(DnsDotResolver, AsyncFailurePaths) {
+    atomic<int> stage{0};
+    dns_tls_server server;
+    server.on_dns = [&](const byte_vector& query) {
+        switch (stage.load()) {
+            case 0:
+                return byte_vector();
+            case 1:
+                return byte_vector(5, 0x00);
+            case 2: {
+                byte_vector response = stub_response_header(query, 0x8180, 1);
+                const byte_vector answer = stub_a_answer("192.0.2.130", 60);
+                response.insert(response.end(), answer.begin(), answer.end());
+                return response;
+            }
+            default:
+                return byte_vector(12, 0x00);
+        }
+    };
+    ASSERT_TRUE(server.start(false));
+    reactor ctx;
+    const auto base_config = [&]() {
+        auto cfg = stub_config(1, milliseconds(700));
+        cfg.server = "127.0.0.1";
+        cfg.port = ports{1};
+        cfg.use_tls = true;
+        cfg.verify_tls = false;
+        cfg.dot_port = ports{server.port};
+        return cfg;
+    };
+    {
+        auto cfg = base_config();
+        cfg.server = "invalid-dot-host";
+        dns_resolver resolver(cfg, ctx, false);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-invalid.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        auto cfg = base_config();
+        cfg.dot_port = ports{1};
+        cfg.tcp_fastopen = true;
+        dns_resolver resolver(cfg, ctx, false);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-refused.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(2);
+        auto cfg = base_config();
+        cfg.verify_tls = true;
+        dns_resolver resolver(cfg, ctx, false);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-verify.example", dns_record::A), seconds(4));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(0);
+        auto cfg = base_config();
+        dns_resolver resolver(cfg, ctx, false);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-empty.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(1);
+        auto cfg = base_config();
+        dns_resolver resolver(cfg, ctx, false);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-short.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(2);
+        auto cfg = base_config();
+        dns_resolver resolver(cfg, ctx, false);
+        resolver.set_require_dnssec(true);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-require.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(3);
+        auto cfg = base_config();
+        dns_resolver resolver(cfg, ctx, false);
+        const auto outcome = ::test::run(ctx, resolver.async_query("dot-malformed.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+}
+
+TEST(DnsDohResolver, AsyncFailurePaths) {
+    reactor ctx;
+    {
+        auto cfg = doh_config(443);
+        cfg.doh_url = "http://127.0.0.1:443/dns-query";
+        dns_resolver resolver(cfg, ctx);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("doh-bad-scheme.example", dns_record::A), seconds(2));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        auto cfg = doh_config(443, "doh.invalid");
+        cfg.doh_server.clear();
+        dns_resolver resolver(cfg, ctx);
+        const auto outcome = ::test::run(ctx, resolver.async_query("doh-bad-host.example", dns_record::A), seconds(2));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        auto cfg = doh_config(1);
+        cfg.tcp_fastopen = true;
+        dns_resolver resolver(cfg, ctx);
+        const auto outcome = ::test::run(ctx, resolver.async_query("doh-refused.example", dns_record::A), seconds(2));
+        EXPECT_FALSE(outcome);
+    }
+    atomic<int> stage{2};
+    dns_tls_server server;
+    server.on_http = [&](const string& request) {
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        if (stage.load() == 1) {
+            return string("HTTP/1.1 200 OK\r\nContent-Length: 12\r\n\r\n") + string(12, '\0');
+        }
+        return stub_http_dns_response(query, "plain", false);
+    };
+    ASSERT_TRUE(server.start(true));
+    {
+        auto cfg = doh_config(server.port);
+        cfg.doh_verify = true;
+        cfg.doh_http2 = false;
+        dns_resolver resolver(cfg, ctx);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("doh-async-verify.example", dns_record::A), seconds(4));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(1);
+        auto cfg = doh_config(server.port);
+        cfg.doh_http2 = false;
+        cfg.health.max_failures = 0;
+        dns_resolver resolver(cfg, ctx);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("doh-async-malformed.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        stage.store(2);
+        auto cfg = doh_config(server.port);
+        cfg.doh_http2 = false;
+        cfg.health.max_failures = 0;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_require_dnssec(true);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("doh-async-require.example", dns_record::A), seconds(3));
+        EXPECT_FALSE(outcome);
+    }
+}
+
+TEST(DnsStubResolver, AsyncQueryUsesCachedResult) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.140", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto first = ::test::run(ctx, resolver.async_query("async-cache.example", dns_record::A), seconds(3));
+    ASSERT_TRUE(first);
+    const auto second = ::test::run(ctx, resolver.async_query("async-cache.example", dns_record::A), seconds(3));
+    ASSERT_TRUE(second);
+    EXPECT_EQ(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, AsyncCookieNegotiationRetries) {
+    atomic<int> calls{0};
+    resolver_stub_server server;
+    server.on_udp = [&](const byte_vector& query) {
+        if (calls.fetch_add(1) == 0) {
+            byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+            const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, byte_vector());
+            response.insert(response.end(), opt.begin(), opt.end());
+            return response;
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.141", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.use_cookies = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = ::test::run(ctx, resolver.async_query("async-cookie.example", dns_record::A), seconds(3));
+    ASSERT_TRUE(result);
+    ASSERT_EQ(result->answers.size(), 1u);
+    EXPECT_EQ(result->answers[0].data, "192.0.2.141");
+    EXPECT_EQ(calls.load(), 2);
+}
+
+TEST(DnsResolverFeatures, SystemConfigLoadingPaths) {
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(200));
+    cfg.use_system_config = true;
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_EQ(resolver.context(), &ctx);
+    static_cast<void>(resolver.load_system_config());
+    resolver.set_config(cfg);
+    dns_resolver standalone;
+    EXPECT_FALSE(standalone.reload_system_config());
+    dns_system_config explicit_config;
+    explicit_config.nameservers = {"192.0.2.1"};
+    resolver.set_system_config(explicit_config);
+    EXPECT_FALSE(resolver.reload_system_config());
+}
+
+TEST(DnsStubResolver, CacheDisabledAndStaleLookupEdges) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    {
+        auto cfg = stub_config(server.port, milliseconds(80));
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        resolver.set_serve_stale(seconds(30));
+        EXPECT_THROW(static_cast<void>(resolver.query("cache-disabled-stale.example", dns_record::A)),
+                     system_exception);
+    }
+    {
+        auto cfg = stub_config(server.port, milliseconds(80));
+        dns_resolver resolver(cfg, ctx);
+        resolver.set_max_udp_retries(0);
+        resolver.set_serve_stale(seconds(30));
+        EXPECT_THROW(static_cast<void>(resolver.query("stale-miss.example", dns_record::A)), system_exception);
+    }
+}
+
+TEST(DnsStubResolver, CacheHitTriggersPrefetch) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.50", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(500));
+    cfg.cache.prefetch_threshold = seconds(30);
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    resolver.set_cache_ttl(seconds(2));
+    const auto first = resolver.query("prefetchhit.example", dns_record::A);
+    ASSERT_TRUE(first.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 1);
+    const auto second = resolver.query("prefetchhit.example", dns_record::A);
+    ASSERT_TRUE(second.is_success());
+    ASSERT_TRUE(wait_until([&]() { return resolver.cache_stats().inserts >= 2; }, seconds(5)));
+    const auto third = resolver.query("prefetchhit.example", dns_record::A);
+    ASSERT_TRUE(third.is_success());
+    ASSERT_TRUE(wait_until([&]() { return resolver.cache_stats().inserts >= 3; }, seconds(5)));
+    resolver.prefetch("prefetchhit.example", dns_record::A);
+    ASSERT_TRUE(wait_until([&]() { return resolver.cache_stats().inserts >= 4; }, seconds(5)));
+    EXPECT_GE(server.udp_requests.load(), 4);
+}
+
+TEST(DnsStubResolver, IterativeRejectsUnusableRootServers) {
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(200));
+    cfg.iterative = true;
+    cfg.root_servers = {"not-an-ip"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_THROW(static_cast<void>(resolver.query("noroots.example", dns_record::A)), dns_exception);
+}
+
+TEST_F(DnsRecursiveTest, IterativeReferralHandlesOddAuthorityRecords) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8000, 0, 8, 3);
+        add_record(message, "www.example.test", 1, 60, ipv4_rdata("10.9.9.9"));
+        add_record(message, ".", 2, 60, encode_name("ns.root.test"));
+        add_record(message, "test", 2, 60, encode_name("."));
+        add_record(message, "test", 2, 60, encode_name("ns.test"));
+        add_record(message, "test", 2, 60, encode_name("ns2.test"));
+        add_record(message, "other.test", 2, 60, encode_name("ns.other.test"));
+        add_record(message, "example.tesx", 2, 60, encode_name("ns.example.tesx"));
+        add_record(message, "sub.www.example.test", 2, 60, encode_name("ns.sub.www.example.test"));
+        add_record(message, "ns.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        add_record(message, "ns.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        add_record(message, "ns2.test", 1, 60, ipv4_rdata("127.0.0.2"));
+        return message;
+    });
+    serve("127.0.0.2", [](const byte_vector& query) {
+        return make_referral(query, "example.test", "ns.example.test", "127.0.0.3");
+    });
+    serve("127.0.0.3", [](const byte_vector& query) {
+        byte_vector message = make_header_2(query, 0x8000, 0, 2, 1);
+        add_record(message, "test", 2, 60, encode_name("ns.test"));
+        add_record(message, "www.example.test", 2, 60, encode_name("ns4.test"));
+        add_record(message, "ns4.test", 1, 60, ipv4_rdata("127.0.0.4"));
+        return message;
+    });
+    serve("127.0.0.4", [](const byte_vector& query) { return make_answer(query, "www.example.test", "10.20.30.40"); });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    const auto result = resolver.query("www.example.test", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers[0].data, "10.20.30.40");
+}
+
+TEST_F(DnsRecursiveTest, RejectsNineCnameHops) {
+    serve("127.0.0.1", [](const byte_vector& query) {
+        const string name = question_name(query);
+        for (int index = 0; index < 9; ++index) {
+            const string from = "c" + to_string(index) + ".example";
+            const string to = "c" + to_string(index + 1) + ".example";
+            if (name == from) {
+                return make_cname(query, from.view(), to.view());
+            }
+        }
+        return make_servfail(query);
+    });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    EXPECT_THROW(static_cast<void>(resolver.query("c0.example", dns_record::A)), dns_exception);
+}
+
+TEST_F(DnsRecursiveTest, FallsBackToNextRootOnServfail) {
+    serve("127.0.0.1", [](const byte_vector& query) { return make_servfail(query); });
+    serve("127.0.0.2", [](const byte_vector& query) { return make_answer(query, "rootfallback.example", "10.7.7.7"); });
+    auto cfg = config();
+    cfg.root_servers = {"127.0.0.1", "127.0.0.2"};
+    reactor ioc;
+    dns_resolver resolver(cfg, ioc);
+    const auto result = resolver.query("rootfallback.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_FALSE(result.answers.empty());
+    EXPECT_EQ(result.answers[0].data, "10.7.7.7");
+}
+
+TEST_F(DnsRecursiveTest, RequireDnssecRejectsUnsignedAnswer) {
+    serve("127.0.0.1", [](const byte_vector& query) { return make_answer(query, "require.example", "10.8.8.8"); });
+    reactor ioc;
+    dns_resolver resolver(config(), ioc);
+    resolver.set_require_dnssec(true);
+    EXPECT_THROW(static_cast<void>(resolver.query("require.example", dns_record::A)), dns_exception);
+}
+
+TEST(DnsStubResolver, CaseRandomizationCanBeToggled) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.150", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    resolver.set_randomize_case(false);
+    const auto plain = resolver.query("MiXeD.example", dns_record::A);
+    ASSERT_TRUE(plain.is_success());
+    resolver.set_randomize_case(true);
+    const auto randomized = resolver.query("MiXeD2.example", dns_record::A);
+    ASSERT_TRUE(randomized.is_success());
+    EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsConfig, RejectsMalformedServerPortDelimiters) {
+    const vector<string> servers = {"127.0.0.1:!1", "[::1", "127.0.0.1:53:54"};
+    for (const auto& server: servers) {
+        dns_resolver::config cfg;
+        cfg.server = server;
+        reactor ctx;
+        dns_resolver resolver(cfg, ctx);
+        const auto health = resolver.server_health();
+        ASSERT_EQ(health.size(), 1u) << server.view().data();
+    }
+}
+
+TEST(DnsResolverFeatures, ResolveEndpointsRejectsNonNumericServiceCharacters) {
+    const path hosts_path = path::current_path() / unique_test_name("dns_resolver_service_edges.txt").view();
+    filesystem::remove(hosts_path);
+    ASSERT_TRUE(filesystem::create_and_write(hosts_path, "127.0.0.1 svc.example\n"));
+    reactor ctx;
+    auto cfg = stub_config(1, milliseconds(200));
+    cfg.use_hosts = true;
+    cfg.hosts_file = hosts_path;
+    cfg.server = "192.0.2.1";
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("svc.example", "!9", false)), dns_exception);
+    EXPECT_THROW(static_cast<void>(resolver.resolve_endpoints("svc.example", "9!", false)), dns_exception);
+    filesystem::remove(hosts_path);
+}
+
+TEST(DnsStubResolver, IterativeTcpClosedBeforeLengthPrefix) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return make_header_2(query, 0x8380, 0, 0, 0); };
+    server.on_tcp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.iterative = true;
+    cfg.root_servers = {"127.0.0.1"};
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    EXPECT_THROW(static_cast<void>(resolver.query("iterative-tcp-close.example", dns_record::A)), dns_exception);
+}
+
+TEST(DnsStubResolver, SequentialQueriesReuseSharedIo) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.151", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto first = resolver.query("reuse-one.example", dns_record::A);
+    ASSERT_TRUE(first.is_success());
+    const auto second = resolver.query("reuse-two.example", dns_record::A);
+    ASSERT_TRUE(second.is_success());
+    ASSERT_EQ(second.answers.size(), 1u);
+    EXPECT_EQ(second.answers[0].data, "192.0.2.151");
+    EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsResolverFeatures, ParsesDnssecTrustAnchorNegativeKeyTag) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return make_servfail(query); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port);
+    cfg.dnssec_trust_anchors = {"-1 13 2 " + string(64, 'a'), "1 13 2 " + string(64, 'a')};
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_validate_dnssec(true);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("anchor-negative.example", dns_record::A);
+    EXPECT_EQ(result.response_code, dns_response::server_failure);
+}
+
+TEST(DnsStubResolver, TcpTruncatedBodyResetsPool) {
+    resolver_stub_server server;
+    server.on_tcp = [](const byte_vector&) { return byte_vector(5, 0x00); };
+    server.tcp_declared_length = 20;
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx, true);
+    EXPECT_ANY_THROW(static_cast<void>(resolver.query("tcp-truncated-body.example", dns_record::A)));
+}
+
+TEST(DnsStubResolver, AsyncForcedTcpFailurePaths) {
+    reactor ctx;
+    {
+        resolver_stub_server server;
+        server.on_tcp = [](const byte_vector&) { return byte_vector(); };
+        ASSERT_TRUE(server.start(true));
+        auto cfg = stub_config(server.port, milliseconds(300));
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx, true);
+        resolver.set_max_udp_retries(0);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("asynctcp-empty.example", dns_record::A), seconds(2));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        resolver_stub_server server;
+        server.on_tcp = [](const byte_vector&) { return byte_vector(12, 0x00); };
+        ASSERT_TRUE(server.start(true));
+        auto cfg = stub_config(server.port, milliseconds(300));
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx, true);
+        resolver.set_max_udp_retries(0);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("asynctcp-malformed.example", dns_record::A), seconds(2));
+        EXPECT_FALSE(outcome);
+    }
+    {
+        resolver_stub_server server;
+        server.on_tcp = [](const byte_vector&) { return byte_vector(5, 0x00); };
+        server.tcp_declared_length = 20;
+        ASSERT_TRUE(server.start(true));
+        auto cfg = stub_config(server.port, milliseconds(300));
+        cfg.cache.enabled = false;
+        dns_resolver resolver(cfg, ctx, true);
+        resolver.set_max_udp_retries(0);
+        const auto outcome =
+                ::test::run(ctx, resolver.async_query("asynctcp-truncated.example", dns_record::A), seconds(2));
+        EXPECT_FALSE(outcome);
+    }
+}
+
+TEST(DnsDohResolver, Http2SyncRejectsContentLengthMismatch) {
+    dns_tls_server server;
+    server.on_h2 = [](ssl_socket& socket, const byte_vector& query, const uint32_t stream_id,
+                      http::hpack_encoder& encoder) {
+        const byte_vector body = h2_answer_body(query, "192.0.2.121");
+        vector<http::hpack_header_field> fields;
+        fields.push_back({":status", "200"});
+        fields.push_back({"content-length", to_string(body.size() + 1)});
+        byte_vector frames = h2_headers_frame(encoder, stream_id, fields, false);
+        h2_append(frames, h2_data_bytes(stream_id, body, true));
+        h2_send(socket, frames);
+    };
+    ASSERT_TRUE(server.start(true, true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    bool threw_dns_exception = false;
+    try {
+        static_cast<void>(resolver.query("h2-sync-mismatch.example", dns_record::A));
+    } catch (const dns_exception& e) {
+        threw_dns_exception = true;
+        EXPECT_TRUE(string(e.what()).contains("HTTP/2 content-length mismatch")) << e.what();
+    } catch (...) {
+    }
+    EXPECT_TRUE(threw_dns_exception);
+}
+
+TEST(DnsStubResolver, SourcePortRotatesAfterQueryThreshold) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.152", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(400));
+    cfg.cache.enabled = false;
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    uint16_t initial_port = 0;
+    for (int index = 0; index < 128; ++index) {
+        const string name = "rotate-" + to_string(index) + ".example";
+        const auto result = resolver.query(name.view(), dns_record::A);
+        ASSERT_TRUE(result.is_success()) << "index " << index;
+        if (index == 0) {
+            initial_port = server.last_client_port.load();
+        }
+        if (index < 127) {
+            EXPECT_EQ(server.client_port_changes.load(), 0) << "index " << index;
+        }
+    }
+    EXPECT_EQ(server.client_port_changes.load(), 1);
+    EXPECT_NE(server.last_client_port.load(), initial_port);
+    EXPECT_EQ(server.udp_requests.load(), 128);
+}
+
+TEST(DnsDohResolver, AsyncHttp1AbruptCloseWithOverlongContentLengthReturnsParseError) {
+    dns_tls_server server;
+    server.close_without_tls_shutdown = true;
+    server.on_http = [](const string& request) {
+        const byte_vector query = stub_http_body_query(request);
+        if (query.empty()) {
+            return string();
+        }
+        byte_vector dns = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.122", 60);
+        dns.insert(dns.end(), answer.begin(), answer.end());
+        const string body(reinterpret_cast<const char*>(dns.data()), dns.size());
+        return string("HTTP/1.1 200 OK\r\nContent-Type: application/dns-message\r\nContent-Length: ") +
+               to_string(dns.size() + 10) + "\r\nConnection: close\r\n\r\n" + body;
+    };
+    ASSERT_TRUE(server.start(true));
+    reactor ctx;
+    auto cfg = doh_config(server.port);
+    cfg.doh_http2 = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto outcome =
+            ::test::run(ctx, resolver.async_query("async-abrupt-overlong.example", dns_record::A), seconds(3));
+    EXPECT_FALSE(outcome);
+    if (!outcome) {
+        EXPECT_EQ(outcome.error().value(), static_cast<int>(network_errc::parse_error));
+        EXPECT_EQ(string(outcome.error().category().name()), "network");
+    }
+}
+
+TEST(DnsStubResolver, BatchQueryWithManyPendingIdsSucceeds) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.153", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    server.hold_udp_responses_until = 512;
+    server.udp_response_pacing = milliseconds(2);
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(6000));
+    cfg.cache.enabled = false;
+    cfg.use_hosts = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    vector<string> domains;
+    domains.reserve(512);
+    for (int index = 0; index < 512; ++index) {
+        domains.push_back("q" + to_string(index));
+    }
+    const auto start = steady_clock::now();
+    const auto results = resolver.batch_query(domains, dns_record::A);
+    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
+    ASSERT_EQ(results.size(), domains.size());
+    for (const auto& result: results) {
+        EXPECT_TRUE(result.is_success());
+        if (result.is_success() && !result.answers.empty()) {
+            EXPECT_EQ(result.answers[0].data, "192.0.2.153");
+        }
+    }
+    EXPECT_EQ(server.udp_requests.load(), 512);
+    EXPECT_LT(elapsed.count(), 5000);
+}
+
+TEST(DnsStubResolver, TwoByteUdpResponseIsRejectedAsProtocolError) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) { return byte_vector{query[0], query[1]}; };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto outcome = ::test::run(ctx, resolver.async_query("two-byte-udp.example", dns_record::A), seconds(2));
+    EXPECT_FALSE(outcome);
+    if (!outcome) {
+        EXPECT_EQ(outcome.error().value(), static_cast<int>(errc::protocol_error));
+    }
+}
+
+TEST(DnsStubResolver, ZeroTtlAnswerIsNotCached) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.154", 0);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.cache.enabled = true;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto result = resolver.query("zero-ttl.example", dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    EXPECT_EQ(result.answers[0].data, "192.0.2.154");
+    EXPECT_EQ(resolver.cache_stats().inserts, 0u);
+}
+
+TEST(DnsStubResolver, AsyncCookieNegotiationStopsAfterTwoAttempts) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+        const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, byte_vector());
+        response.insert(response.end(), opt.begin(), opt.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.use_cookies = true;
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto outcome =
+            ::test::run(ctx, resolver.async_query("async-cookie-limit.example", dns_record::A), seconds(2));
+    EXPECT_FALSE(outcome);
+    EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsStubResolver, AsyncCookieExactServerCookieIsAccepted) {
+    atomic<int> calls{0};
+    resolver_stub_server server;
+    server.on_udp = [&](const byte_vector& query) {
+        byte_vector cookie;
+        for (const auto& option: stub_query_options(query)) {
+            if (option.code == edns::cookie) {
+                cookie = option.data;
+                break;
+            }
+        }
+        if (calls.fetch_add(1) == 0) {
+            const byte_vector server_part{0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+            cookie.insert(cookie.end(), server_part.begin(), server_part.end());
+            byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+            const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, svcb_param(edns::cookie, cookie));
+            response.insert(response.end(), opt.begin(), opt.end());
+            return response;
+        }
+        if (cookie.size() < 16) {
+            byte_vector response = stub_response_header(query, 0x8007, 0, 0, 1);
+            const byte_vector opt = stub_opt_record(1U << edns::ext_rcode_shift, byte_vector());
+            response.insert(response.end(), opt.begin(), opt.end());
+            return response;
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.155", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.use_cookies = true;
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto outcome =
+            ::test::run(ctx, resolver.async_query("async-cookie-exact.example", dns_record::A), seconds(2));
+    ASSERT_TRUE(outcome);
+    ASSERT_EQ(outcome->answers.size(), 1u);
+    EXPECT_EQ(outcome->answers[0].data, "192.0.2.155");
+    EXPECT_EQ(server.udp_requests.load(), 2);
+}
+
+TEST(DnsStubResolver, CookieUpdateAcceptsFortyByteServerCookie) {
+    atomic<int> calls{0};
+    resolver_stub_server server;
+    server.on_udp = [&](const byte_vector& query) {
+        const int call = calls.fetch_add(1);
+        byte_vector cookie;
+        for (const auto& option: stub_query_options(query)) {
+            if (option.code == edns::cookie) {
+                cookie = option.data;
+                break;
+            }
+        }
+        if (call == 0) {
+            const byte_vector server_part(32, 0x5A);
+            cookie.insert(cookie.end(), server_part.begin(), server_part.end());
+            byte_vector response = stub_response_header(query, 0x8180, 1, 0, 1);
+            const byte_vector answer = stub_a_answer("192.0.2.156", 60);
+            response.insert(response.end(), answer.begin(), answer.end());
+            const byte_vector opt = stub_opt_record(0, svcb_param(edns::cookie, cookie));
+            response.insert(response.end(), opt.begin(), opt.end());
+            return response;
+        }
+        if (cookie.size() != 40) {
+            return stub_response_header(query, 0x8182, 0);
+        }
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.156", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.use_cookies = true;
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const auto first = resolver.query("cookie-forty-one.example", dns_record::A);
+    ASSERT_TRUE(first.is_success());
+    const auto second = resolver.query("cookie-forty-two.example", dns_record::A);
+    ASSERT_TRUE(second.is_success());
+    ASSERT_EQ(second.answers.size(), 1u);
+    EXPECT_EQ(second.answers[0].data, "192.0.2.156");
+    EXPECT_EQ(calls.load(), 2);
+}
+
+TEST(DnsStubResolver, RandomizeCasePatternProcessesAllLetterRanges) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector& query) {
+        byte_vector response = stub_response_header(query, 0x8180, 1);
+        const byte_vector answer = stub_a_answer("192.0.2.158", 60);
+        response.insert(response.end(), answer.begin(), answer.end());
+        return response;
+    };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(300));
+    cfg.cache.enabled = false;
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    const string domain =
+            string(60, 'a') + "." + string(60, 'z') + "." + string(60, 'A') + "." + string(60, 'Z') + ".example";
+    const auto result = resolver.query(domain.view(), dns_record::A);
+    ASSERT_TRUE(result.is_success());
+    ASSERT_EQ(result.answers.size(), 1u);
+    const auto labels = result.answers[0].name.split('.', false);
+    ASSERT_EQ(labels.size(), 5U);
+    const auto has_char = [](const string& label, const char expected) {
+        for (const char c: label) {
+            if (c == expected) {
+                return true;
+            }
+        }
+        return false;
+    };
+    EXPECT_TRUE(has_char(labels[0], 'A'));
+    EXPECT_TRUE(has_char(labels[1], 'Z'));
+    EXPECT_TRUE(has_char(labels[2], 'a'));
+    EXPECT_TRUE(has_char(labels[3], 'z'));
+    EXPECT_EQ(server.udp_requests.load(), 1);
+}
+
+TEST(DnsStubResolver, DisabledServeStaleDoesNotCountStaleMiss) {
+    resolver_stub_server server;
+    server.on_udp = [](const byte_vector&) { return byte_vector(); };
+    ASSERT_TRUE(server.start());
+    reactor ctx;
+    auto cfg = stub_config(server.port, milliseconds(120));
+    cfg.cache.enabled = true;
+    cfg.cache.serve_stale = seconds{0};
+    dns_resolver resolver(cfg, ctx);
+    resolver.set_max_udp_retries(0);
+    EXPECT_THROW(static_cast<void>(resolver.query("serve-stale-off.example", dns_record::A)), exception);
+    const auto stats = resolver.cache_stats();
+    EXPECT_EQ(stats.misses, 2u);
 }

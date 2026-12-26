@@ -576,9 +576,108 @@ TEST_F(SslSocketTest, InitOnClosedDescriptorCoversNonblockingFailureBranches) {
     ssl_socket dtls_client(dtls_client_fd);
     EXPECT_THROW(dtls_client.init_client_ssl(dtls_client_ctx, "127.0.0.1", nullptr, milliseconds(10)), ssl_exception);
 }
+
+TEST_F(SslSocketTest, InvalidPreparedNonEmptyIoFallsBackToTcp) {
+    int fds[2] = {-1, -1};
+    ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
+    ssl_context ctx(ssl_method::tls_client);
+    ssl_socket sock(fds[0]);
+    sock.prepare_client_ssl(ctx, "localhost");
+    void* state = sock.get_ssl_stream().release();
+    ASSERT_NE(state, nullptr);
+    sock.get_ssl_stream().destroy_released(state);
+    ASSERT_FALSE(sock.get_ssl_stream().is_valid());
+    ASSERT_EQ(::write(fds[1], "ab", 2), 2);
+    char buffer[4] = {};
+    EXPECT_EQ(sock.receive({buffer, sizeof(buffer)}), 2);
+    EXPECT_EQ(string_view(buffer, 2), "ab");
+    EXPECT_EQ(sock.send({"cd", 2}), 2);
+    char peer[4] = {};
+    ASSERT_EQ(::read(fds[1], peer, 2), 2);
+    EXPECT_EQ(string_view(peer, 2), "cd");
+    sock.close();
+    ::close(fds[1]);
+
+    int plain_fds[2] = {-1, -1};
+    ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, plain_fds), 0);
+    ssl_socket plain(plain_fds[0]);
+    EXPECT_EQ(plain.send({"ef", 2}), 2);
+    char plain_peer[4] = {};
+    ASSERT_EQ(::read(plain_fds[1], plain_peer, 2), 2);
+    EXPECT_EQ(string_view(plain_peer, 2), "ef");
+    plain.close();
+    ::close(plain_fds[1]);
+}
 #endif
 
 TEST_F(SslSocketTest, DrainSessionTicketsWithoutSslIsNoop) {
     ssl_socket sock;
     EXPECT_NO_THROW(sock.drain_session_tickets());
+}
+
+TEST_F(SslSocketTest, SessionReusedWithoutSslReturnsFalse) {
+    ssl_socket sock;
+    EXPECT_FALSE(sock.session_reused());
+}
+
+TEST_F(SslSocketTest, PeerCertificateInfoWithEmptySubjectAndIssuer) {
+    const string certificate_pem = R"(-----BEGIN CERTIFICATE-----
+MIHtMIGVoAMCAQICAQEwCgYIKoZIzj0EAwIwADAgFw0yMDAxMDEwMDAwMDBaGA8y
+MDUwMDEwMTAwMDAwMFowADBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABIFDJfH/
+1Eg58zISVXCGSqg70aFfeEfgX6+6mBF5KU7opGQ4IlnVyMPmrxQPO567ABqqoLio
+WLuFmWf0jndtTQIwCgYIKoZIzj0EAwIDRwAwRAIgWl/fEEZxHbH+R2+tCVrM+jOC
+7cXfVW/WIu4/gPS0Pk4CIByq/JfZxUXt+U5+tTfXhL808lJp/2bOys+V2hdm6XsJ
+-----END CERTIFICATE-----
+)";
+    const string private_key_pem = R"(-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgWStPRGK8Jsv9g2Uj
+Af2EyJ8IGC9RcUy8SfV/XYN5EI2hRANCAASBQyXx/9RIOfMyElVwhkqoO9GhX3hH
+4F+vupgReSlO6KRkOCJZ1cjD5q8UDzueuwAaqqC4qFi7hZln9I53bU0C
+-----END PRIVATE KEY-----
+)";
+
+    ssl_context server_context(ssl_method::tls_server);
+    ASSERT_NO_THROW(server_context.load_certificate_memory(certificate_pem, private_key_pem));
+    tcp_acceptor acceptor;
+    const auto bind = ip_address::parse("127.0.0.1", ports{0});
+    ASSERT_TRUE(bind);
+    acceptor.open(*bind, 4);
+    const auto endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    ssl_context client_context(ssl_method::tls_client);
+    client_context.set_verify_mode(ssl_verify::none);
+    ssl_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(3000)));
+    atomic<bool> server_ok{false};
+    thread server_thread([&]() {
+        try {
+            tcp_socket raw = acceptor.accept();
+            ssl_socket server(move(raw));
+            server.init_server_ssl(server_context, milliseconds(3000));
+            server_ok.store(true);
+            server.close();
+        } catch (...) {
+        }
+    });
+    bool handshake_ok = false;
+    try {
+        client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000));
+        handshake_ok = true;
+    } catch (...) {
+    }
+    if (!handshake_ok) {
+        client.close();
+        server_thread.join();
+        FAIL() << "client handshake failed";
+        return;
+    }
+    const x509_cert certificate = client.get_ssl_stream().peer_certificate();
+    EXPECT_TRUE(certificate.is_valid());
+    EXPECT_TRUE(certificate.subject().to_string().empty());
+    EXPECT_TRUE(certificate.issuer().to_string().empty());
+    EXPECT_EQ(client.peer_certificate_info(), "");
+    client.close();
+    server_thread.join();
+    EXPECT_TRUE(server_ok.load());
 }

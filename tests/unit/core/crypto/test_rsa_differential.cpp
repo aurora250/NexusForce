@@ -1,4 +1,5 @@
 #include <NeForce/core/container/map.hpp>
+#include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
 #include <helper/vec_crypto_util.hpp>
@@ -52,6 +53,35 @@ namespace {
     }
 
     size_t parse_size(const string& text) { return static_cast<size_t>(to_uint64(text.view())); }
+
+    struct private_factors {
+        bigint p;
+        bigint q;
+    };
+
+    optional<private_factors> load_private_factors(const string& key) {
+        const optional<byte_vector> data = read_fixture(key + "_pkcs1priv.der");
+        if (!data) {
+            return none;
+        }
+        der_reader reader(data->view());
+        asn1_element outer;
+        if (!reader.next(outer) || outer.tag != asn1_tag::sequence) {
+            return none;
+        }
+        der_reader body(outer.value);
+        asn1_element version;
+        asn1_element modulus;
+        asn1_element public_exponent;
+        asn1_element private_exponent;
+        asn1_element p;
+        asn1_element q;
+        if (!body.next(version) || !body.next(modulus) || !body.next(public_exponent) || !body.next(private_exponent) ||
+            !body.next(p) || !body.next(q)) {
+            return none;
+        }
+        return private_factors{bigint::from_bytes(p.value), bigint::from_bytes(q.value)};
+    }
 } // namespace
 
 
@@ -324,4 +354,65 @@ TEST(RsaBoundaryDifferentialTest, PssSaltLengthOverflowIsContained) {
     const byte_vector digest(32, 0x00);
     const byte_vector signature(key->modulus_size(), 0x00);
     EXPECT_FALSE(key->verify_pss(digest_algorithm::sha256, digest.view(), signature.view(), static_cast<size_t>(-1)));
+}
+
+TEST(RsaBoundaryDifferentialTest, RejectsCrtPrimeProductOverflow) {
+    byte_vector huge_prime(2048, 0xFF);
+    huge_prime[0] = 0x7F;
+    const bigint huge = bigint::from_bytes(huge_prime.view());
+    const byte_vector modulus_bytes(128, 0xFF);
+    der_writer writer;
+    writer.begin_sequence();
+    writer.write_integer(bigint(0));
+    writer.write_integer(bigint::from_bytes(modulus_bytes.view()));
+    writer.write_integer(bigint(65537));
+    writer.write_integer(bigint(1));
+    writer.write_integer(huge);
+    writer.write_integer(huge);
+    writer.write_integer(bigint(1));
+    writer.write_integer(bigint(1));
+    writer.write_integer(bigint(1));
+    writer.end_sequence();
+    const byte_vector der = writer.finish();
+    EXPECT_FALSE(rsa_private_key::parse(der.view()).has_value());
+}
+
+
+TEST(RsaBoundaryDifferentialTest, SignsAndVerifiesAtMaximumModulusBits) {
+    const optional<private_factors> factors = load_private_factors("rsa4096");
+    ASSERT_TRUE(factors.has_value());
+    const bigint prime1 = factors->p.mul(factors->p);
+    const bigint prime2 = factors->q.mul(factors->q);
+    const bigint modulus = prime1.mul(prime2);
+    ASSERT_EQ(modulus.bit_length(), static_cast<size_t>(8192));
+    const bigint exponent(65537);
+    const bigint phi = prime1.sub(factors->p).mul(prime2.sub(factors->q));
+    const optional<bigint> private_exponent = exponent.mod_inverse(phi);
+    ASSERT_TRUE(private_exponent.has_value());
+
+    der_writer writer;
+    writer.begin_sequence();
+    writer.write_integer(bigint(0));
+    writer.write_integer(modulus);
+    writer.write_integer(exponent);
+    writer.write_integer(*private_exponent);
+    writer.write_integer(bigint(0));
+    writer.write_integer(bigint(0));
+    writer.write_integer(bigint(0));
+    writer.write_integer(bigint(0));
+    writer.write_integer(bigint(0));
+    writer.end_sequence();
+    const byte_vector der = writer.finish();
+    const optional<rsa_private_key> key = rsa_private_key::parse(der.view());
+    ASSERT_TRUE(key.has_value());
+    ASSERT_TRUE(key->is_valid());
+    ASSERT_EQ(key->bit_length(), static_cast<size_t>(8192));
+
+    const byte_vector digest(32, 0x42);
+    const byte_vector pkcs1 = key->sign_pkcs1(digest_algorithm::sha256, digest.view());
+    EXPECT_EQ(pkcs1.size(), static_cast<size_t>(1024));
+    EXPECT_TRUE(key->public_key().verify_pkcs1(digest_algorithm::sha256, digest.view(), pkcs1.view()));
+    const byte_vector pss = key->sign_pss(digest_algorithm::sha256, digest.view(), 32);
+    EXPECT_EQ(pss.size(), static_cast<size_t>(1024));
+    EXPECT_TRUE(key->public_key().verify_pss(digest_algorithm::sha256, digest.view(), pss.view(), 32));
 }

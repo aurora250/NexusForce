@@ -33,7 +33,7 @@ NEFORCE_BEGIN_DNS__
  * @class dns_exception
  * @brief DNS异常类
  */
-class dns_exception final : public network_exception {
+class NEFORCE_API dns_exception final : public network_exception {
 public:
     explicit dns_exception(const string& info) :
     network_exception(info) {}

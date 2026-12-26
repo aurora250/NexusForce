@@ -1854,10 +1854,10 @@ struct quic_udp_transport::impl {
             {
                 lock<mutex> guard(send_mutex);
                 const auto* stream = connection->find_stream(delivery.stream_id);
-                if (stream == nullptr || stream->discard_receive_ || stop) {
+                if (stop || (stream != nullptr && stream->discard_receive_)) {
                     continue;
                 }
-                if (manual_receive_credit_ && !delivery.data.empty()) {
+                if (manual_receive_credit_ && stream != nullptr && !delivery.data.empty()) {
                     unconsumed_bytes_[delivery.stream_id] += delivery.data.size();
                 }
             }

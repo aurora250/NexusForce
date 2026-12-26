@@ -25,6 +25,36 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__
 
 namespace {
+    bool is_decimal_whitespace(const char c) noexcept { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
+
+    optional<uint64_t> parse_decimal_u64(const string_view text) noexcept {
+        size_t begin = 0;
+        size_t end = text.size();
+        while (begin < end && is_decimal_whitespace(text[begin])) {
+            ++begin;
+        }
+        while (end > begin && is_decimal_whitespace(text[end - 1])) {
+            --end;
+        }
+        if (begin == end) {
+            return none;
+        }
+        constexpr uint64_t max_value = numeric_traits<uint64_t>::max();
+        uint64_t value = 0;
+        for (size_t i = begin; i < end; ++i) {
+            const char c = text[i];
+            if (!is_digit(c)) {
+                return none;
+            }
+            const auto digit = static_cast<uint64_t>(c - '0');
+            if (value > (max_value - digit) / 10) {
+                return none;
+            }
+            value = value * 10 + digit;
+        }
+        return optional<uint64_t>{value};
+    }
+
     // Windows / Linux
     template <typename T, typename U>
     enable_if_t<is_integral_v<T>, uint64_t> id_cast(const U id) noexcept {
@@ -276,15 +306,15 @@ namespace {
             header_fragment_.clear();
             for (const auto& field: fields) {
                 if (field.name == ":status") {
-                    const auto parsed = uinteger64::parse(field.value.view());
-                    if (!parsed || parsed.value() > 999) {
+                    const auto parsed = parse_decimal_u64(field.value.view());
+                    if (!parsed || parsed.value() < 100 || parsed.value() > 999) {
                         failed_ = true;
                         error_ = "Invalid HTTP/2 status";
                         return;
                     }
                     status_ = static_cast<int>(parsed.value());
                 } else if (field.name == "content-length") {
-                    const auto parsed = uinteger64::parse(field.value.view());
+                    const auto parsed = parse_decimal_u64(field.value.view());
                     if (!parsed) {
                         failed_ = true;
                         error_ = "Invalid HTTP/2 content-length";
@@ -515,7 +545,7 @@ namespace {
                 }
             }
         }
-        if (!exchange.complete() || exchange.status() != 200) {
+        if (!exchange.complete() || exchange.failed() || exchange.status() != 200) {
             if (error != nullptr) {
                 *error = exchange.error().empty() ? "HTTP/2 DoH response incomplete or non-200" : exchange.error();
             }
@@ -740,11 +770,17 @@ namespace {
         name.reserve(64);
 
         while (pos < message_size) {
+            if (!jumped && pos >= limit) {
+                NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Domain name exceeds buffer"));
+            }
             const uint8_t length = data[pos];
 
             if ((length & 0xC0) == 0xC0) {
                 if (pos + 1 >= message_size) {
                     NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid pointer in domain name"));
+                }
+                if (!jumped && pos + 1 >= limit) {
+                    NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Domain name exceeds buffer"));
                 }
                 const size_t pointer = (static_cast<size_t>(length & 0x3F) << 8) | data[pos + 1];
                 if (pointer >= message_size) {
@@ -997,7 +1033,7 @@ namespace {
             }
         }
         const string tag(reinterpret_cast<const char*>(&rdata[2]), tag_length);
-        const string value(reinterpret_cast<const char*>(&rdata[2 + tag_length]), rdata.size() - 2 - tag_length);
+        const string value(reinterpret_cast<const char*>(rdata.data() + 2 + tag_length), rdata.size() - 2 - tag_length);
         return to_string(rdata[0]) + " " + tag + " " + value;
     }
 
@@ -1932,10 +1968,22 @@ namespace {
             if (content_length != string::npos) {
                 const size_t value_start = content_length + 15;
                 const size_t value_end = lower.find("\r\n", value_start);
-                const auto parsed = uinteger64::parse(lower.view(value_start, value_end - value_start).trim());
-                if (parsed && parsed.value() <= response.size() - body_start) {
-                    length = static_cast<size_t>(parsed.value());
+                const string_view value = value_end == string::npos ? lower.view(value_start)
+                                                                    : lower.view(value_start, value_end - value_start);
+                const auto parsed = parse_decimal_u64(value);
+                if (!parsed) {
+                    if (error != nullptr) {
+                        *error = "Invalid DoH content-length";
+                    }
+                    return none;
                 }
+                if (parsed.value() > static_cast<uint64_t>(response.size() - body_start)) {
+                    if (error != nullptr) {
+                        *error = "DoH body is incomplete";
+                    }
+                    return none;
+                }
+                length = static_cast<size_t>(parsed.value());
             }
             body.assign(response.data() + body_start, response.data() + body_start + length);
         }
@@ -1987,6 +2035,7 @@ struct dns_resolver::dns_query_state : enable_shared_from_this<dns_query_state> 
 
     void start();
     void retry_udp();
+    void register_pending();
     void on_response(error_code ec, dns_query_result result);
     void on_timeout();
     void do_cancel();
@@ -1996,6 +2045,26 @@ struct dns_resolver::dns_query_state : enable_shared_from_this<dns_query_state> 
     task<void> run_tcp(milliseconds budget);
 #endif
 };
+
+void dns_resolver::dns_query_state::register_pending() {
+    lock<mutex> guard(client->pending_mutex_);
+    for (int attempt = 0; attempt < 128; ++attempt) {
+        if (!client->pending_queries_.contains(query_id_)) {
+            auto& entry = client->pending_queries_[query_id_];
+            entry.op = weak_from_this();
+            entry.query_data = query_data_;
+            entry.created_at = steady_clock::now();
+            return;
+        }
+        const uint16_t candidate = generate_dns_resolver_id();
+        if (query_data_.size() >= sizeof(uint16_t)) {
+            query_data_[0] = static_cast<byte_t>((candidate >> 8) & 0xFF);
+            query_data_[1] = static_cast<byte_t>(candidate & 0xFF);
+        }
+        query_id_ = candidate;
+    }
+    NEFORCE_THROW_EXCEPTION(dns_exception("Unable to allocate a unique DNS query ID"));
+}
 
 void dns_resolver::dns_query_state::start() {
     if (cancel_slot != nullptr && cancel_slot->is_cancelled()) {
@@ -2015,17 +2084,21 @@ void dns_resolver::dns_query_state::start() {
                               client->effective_edns_options(client->cookie_key()));
     query_id_ = endian::read_be16(query_data_.data());
 
-    {
-        client->pending_mutex_.lock();
-        auto& entry_ref = client->pending_queries_[query_id_];
-        entry_ref.op = weak_from_this();
-        entry_ref.query_data = query_data_;
-        entry_ref.created_at = steady_clock::now();
-        client->pending_mutex_.unlock();
+    try {
+        client->maybe_rotate_socket();
+    } catch (...) {
+        handler(make_error_code(errc::io_error), dns_query_result{});
+        return;
     }
 
     try {
-        client->maybe_rotate_socket();
+        register_pending();
+    } catch (...) {
+        handler(make_error_code(errc::io_error), dns_query_result{});
+        return;
+    }
+
+    try {
         client->send_query(query_data_);
     } catch (...) {
         client->unregister_query(query_id_);
@@ -2054,16 +2127,8 @@ void dns_resolver::dns_query_state::retry_udp() {
                               client->effective_edns_options(client->cookie_key()));
     query_id_ = endian::read_be16(query_data_.data());
 
-    {
-        client->pending_mutex_.lock();
-        auto& entry_ref = client->pending_queries_[query_id_];
-        entry_ref.op = weak_from_this();
-        entry_ref.query_data = query_data_;
-        entry_ref.created_at = steady_clock::now();
-        client->pending_mutex_.unlock();
-    }
-
     try {
+        register_pending();
         client->send_query(query_data_);
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (const exception& e) {
@@ -2149,12 +2214,12 @@ void dns_resolver::dns_query_state::start_tcp_fallback() {
         query_id_ = endian::read_be16(query_data_.data());
 
         if (tcp_only_) {
-            client->pending_mutex_.lock();
-            auto& entry_ref = client->pending_queries_[query_id_];
-            entry_ref.op = weak_from_this();
-            entry_ref.query_data = query_data_;
-            entry_ref.created_at = steady_clock::now();
-            client->pending_mutex_.unlock();
+            try {
+                register_pending();
+            } catch (...) {
+                finish_tcp(make_error_code(errc::io_error), dns_query_result{});
+                return;
+            }
         }
     }
 
@@ -2397,16 +2462,17 @@ void dns_resolver::send_query(const byte_vector& query) {
 }
 
 void dns_resolver::maybe_rotate_socket() {
+    lock<mutex> lock(pending_mutex_);
+    if (!io_running_ || !shared_socket_.is_open()) {
+        return;
+    }
     ++query_count_;
     const auto elapsed = time_cast<seconds>(steady_clock::now() - socket_created_at_);
     if (query_count_ < g_socket_rotate_queries && elapsed < g_socket_rotate_interval) {
         return;
     }
-    {
-        lock<mutex> lock(pending_mutex_);
-        if (!pending_queries_.empty()) {
-            return;
-        }
+    if (!pending_queries_.empty()) {
+        return;
     }
     rotate_socket();
 }
@@ -2778,7 +2844,10 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
         while (true) {
             auto received = co_await socket.async_read_some(memory_view<char>(buffer, sizeof(buffer)), slot);
             if (!received) {
-                co_return unexpected(received.error());
+                if (response.empty() || slot.is_cancelled()) {
+                    co_return unexpected(received.error());
+                }
+                break;
             }
             if (*received == 0) {
                 break;
@@ -2791,13 +2860,14 @@ task<result<dns_query_result>> dns_resolver::async_doh_query(const string domain
                 if (length_pos != string::npos) {
                     const size_t value_start = length_pos + 15;
                     const size_t value_end = head.find("\r\n", value_start);
-                    try {
-                        const uint64_t length =
-                                uinteger64::parse(head.view(value_start, value_end - value_start).trim()).value();
-                        if (response.size() >= header_end + 4 + length) {
-                            break;
-                        }
-                    } catch (...) {
+                    const string_view value = value_end == string::npos
+                                                      ? head.view(value_start)
+                                                      : head.view(value_start, value_end - value_start);
+                    const auto length = parse_decimal_u64(value);
+                    if (!length) {
+                        break;
+                    }
+                    if (length.value() <= static_cast<uint64_t>(response.size() - (header_end + 4))) {
                         break;
                     }
                 }
@@ -2867,11 +2937,6 @@ task<result<byte_vector>> dns_resolver::async_doh_h2_exchange(ssl_socket& socket
         co_return unexpected(error_code{static_cast<int>(network_errc::parse_error), network_category()});
     }
     co_return exchange.body();
-}
-
-task<result<dns_query_result>> dns_resolver::async_doh_h2_query(const string domain, const dns_record::raw type,
-                                                                const dns_class qclass, cancellation_slot slot) {
-    co_return co_await async_doh_query(move(domain), type, qclass, slot);
 }
 
 task<result<dns_query_result>> dns_resolver::async_transport(const string domain, const dns_record::raw type,
@@ -3377,14 +3442,6 @@ dns_query_result dns_resolver::query_with_pool(const string& candidate, const dn
     NEFORCE_THROW_EXCEPTION(dns_exception("DNS query failed on all upstream servers"));
 }
 
-void dns_resolver::close_tcp_pool() noexcept {
-    lock<mutex> lk(tcp_pool_mutex_);
-    if (tcp_pool_) {
-        tcp_pool_->close();
-        tcp_pool_.reset();
-    }
-}
-
 void dns_resolver::set_timeout(const milliseconds timeout) noexcept { config_.timeout = timeout; }
 
 milliseconds dns_resolver::timeout() const noexcept { return config_.timeout; }
@@ -3845,13 +3902,13 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
             if (cl != string::npos) {
                 const size_t value_start = cl + 15;
                 const size_t value_end = head.find("\r\n", value_start);
-                try {
-                    const uint64_t length =
-                            uinteger64::parse(head.view(value_start, value_end - value_start).trim()).value();
-                    if (response.size() >= header_end + 4 + length) {
-                        break;
-                    }
-                } catch (...) {
+                const string_view value = value_end == string::npos ? head.view(value_start)
+                                                                    : head.view(value_start, value_end - value_start);
+                const auto length = parse_decimal_u64(value);
+                if (!length) {
+                    break;
+                }
+                if (length.value() <= static_cast<uint64_t>(response.size() - (header_end + 4))) {
                     break;
                 }
             }

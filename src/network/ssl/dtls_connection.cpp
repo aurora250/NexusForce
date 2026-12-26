@@ -699,7 +699,8 @@ ssize_t ssl_context::dtls_connection::write(const void* buffer, const size_t siz
     size_t offset = 0;
     while (offset < size) {
         const size_t remaining = size - offset;
-        const size_t chunk = remaining > dtls_max_record_size.bytes() ? dtls_max_record_size.bytes() : remaining;
+        constexpr size_t limit = inner::dtls_max_application_record_size.bytes();
+        const size_t chunk = remaining > limit ? limit : remaining;
         const byte_t* data = static_cast<const byte_t*>(buffer) + offset;
         if (!write_keys_ready_) {
             (void) fail("DTLS write keys are not ready");

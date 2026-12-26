@@ -2701,7 +2701,7 @@ namespace {
 
 
 bool resolve_stacktrace_symbol(const string& module_path, const uint64_t runtime_address, const uint64_t image_base,
-                               stacktrace_symbol& symbol) {
+                               stacktrace_symbol& symbol, const bool resolve_source) {
     symbol = stacktrace_symbol{};
     lock<mutex> guard(module_mutex());
     auto& cache = module_cache();
@@ -2729,6 +2729,16 @@ bool resolve_stacktrace_symbol(const string& module_path, const uint64_t runtime
         lookup_address = runtime_address - image_base;
     }
 #    endif
+
+    if (!resolve_source) {
+        string name;
+        if (!lookup_nearest_symbol(module, lookup_address, name)) {
+            return false;
+        }
+        symbol.name = move(name);
+        symbol.has_name = true;
+        return true;
+    }
 
     module_file* debug_module = &module;
 #    if defined(NEFORCE_PLATFORM_MACOS)
@@ -2782,10 +2792,11 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_INNER__
 
 bool resolve_stacktrace_symbol(const string& module_path, const uint64_t runtime_address, const uint64_t image_base,
-                               stacktrace_symbol& symbol) {
+                               stacktrace_symbol& symbol, const bool resolve_source) {
     static_cast<void>(module_path);
     static_cast<void>(runtime_address);
     static_cast<void>(image_base);
+    static_cast<void>(resolve_source);
     symbol = stacktrace_symbol{};
     return false;
 }

@@ -1447,6 +1447,9 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
             co_return static_cast<size_t>(accepted);
         }
         case io_request::kind::connect: {
+            if (slot.has_slot() && slot.is_cancelled()) {
+                co_return unexpected(make_operation_aborted());
+            }
             if (request.address != nullptr &&
                 socket_connect(request.handle, request.address, request.address_length) == 0) {
                 co_return 0;

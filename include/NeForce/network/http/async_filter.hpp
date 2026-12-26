@@ -26,7 +26,7 @@ NEFORCE_BEGIN_HTTP__
  *
  * 扩展 http_filter，为需要异步 I/O 的中间件提供回调式异步接口。
  */
-class async_filter : public http_filter {
+class NEFORCE_API async_filter : public http_filter {
 public:
     /**
      * @brief 异步继续回调

@@ -43,6 +43,7 @@ NEFORCE_INLINE17 constexpr uint16_t extension_signature_algorithms = 0x000D;
 NEFORCE_INLINE17 constexpr uint16_t extension_alpn = 0x0010;
 NEFORCE_INLINE17 constexpr uint16_t extension_encrypt_then_mac = 0x0016;
 NEFORCE_INLINE17 constexpr uint16_t extension_extended_master_secret = 0x0017;
+NEFORCE_INLINE17 constexpr uint16_t extension_compress_certificate = 0x001B;
 NEFORCE_INLINE17 constexpr uint16_t extension_padding = 0x0021;
 NEFORCE_INLINE17 constexpr uint16_t extension_session_ticket = 0x0023;
 NEFORCE_INLINE17 constexpr uint16_t extension_pre_shared_key = 0x0029;
@@ -59,7 +60,15 @@ NEFORCE_INLINE17 constexpr uint16_t extension_renegotiation_info = 0xFF01;
 NEFORCE_INLINE17 constexpr size_t max_record_size = 18432;
 NEFORCE_INLINE17 constexpr auto max_handshake_buffer = 4_MB;
 NEFORCE_INLINE17 constexpr size_t dtls_datagram_buffer_size = 65535;
-NEFORCE_INLINE17 constexpr uint32_t max_ticket_lifetime = 604800;
+
+#ifdef NEFORCE_PLATFORM_FREEBSD
+// FreeBSD's default net.inet.udp.maxdgram is 9216; keep sealed application records below it.
+NEFORCE_INLINE17 constexpr auto dtls_max_application_record_size = 8_KB;
+#else
+NEFORCE_INLINE17 constexpr auto dtls_max_application_record_size = 16_KB;
+#endif
+
+NEFORCE_INLINE17 constexpr seconds max_ticket_lifetime = 604800;
 NEFORCE_INLINE17 constexpr milliseconds ticket_age_window = 60000;
 
 NEFORCE_INLINE17 constexpr byte_t hello_retry_random[32] = {

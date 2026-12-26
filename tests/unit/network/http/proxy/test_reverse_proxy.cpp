@@ -4,6 +4,7 @@
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/thread/thread.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <sys/socket.h>
@@ -826,12 +827,12 @@ TEST_F(ProxyPoolTest, IdleConnectionEvictedAfterIdleTimeout) {
     filter.add_backend({"127.0.0.1", backend.port(), "http"});
     filter.enable_thread_local_clients = false;
     filter.max_idle_connections = 4;
-    filter.idle_timeout = milliseconds(40);
+    filter.idle_timeout = neforce::test::slow_timeout(milliseconds(40));
 
     ASSERT_EQ(proxy_get(filter), http_status::ok);
     EXPECT_EQ(filter.stats_collect().pool_size, 1u);
 
-    this_thread::sleep_for_ms(120);
+    this_thread::sleep_for(neforce::test::slow_timeout(milliseconds(120)));
 
     const auto stats = filter.stats_collect();
     EXPECT_EQ(stats.pool_size, 0u);
@@ -948,8 +949,8 @@ TEST_F(ProxyPoolTest, CircuitOpensAfterBackendFailureAndRejectsRequests) {
     EXPECT_GE(stats.circuit_opens, 1u);
     EXPECT_GE(stats.circuit_open_rejections, 1u);
 
-    filter.recovery_timeout = milliseconds(1);
-    this_thread::sleep_for_ms(10);
+    filter.recovery_timeout = neforce::test::slow_timeout(milliseconds(50));
+    this_thread::sleep_for(neforce::test::slow_timeout(milliseconds(100)));
     const auto probe_status = proxy_get(filter);
     EXPECT_TRUE(probe_status == http_status::bad_gateway || probe_status == http_status::gateway_timeout);
     EXPECT_GE(filter.stats_collect().circuit_opens, 2u);

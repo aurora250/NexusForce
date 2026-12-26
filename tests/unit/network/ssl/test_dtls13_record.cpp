@@ -1181,7 +1181,8 @@ namespace {
     dtls13_two_sided_outcome dtls13_run_two_sided(ssl_context& server_context,
                                                   const shared_ptr<tls_session>& client_session, const bool early_data,
                                                   const string& client_ciphers = string(),
-                                                  const function<void(ssl_stream&, ssl_stream&)>& after = {}) {
+                                                  const function<void(ssl_stream&, ssl_stream&)>& after = {},
+                                                  const size_t early_payload_size = 0) {
         dtls13_two_sided_outcome outcome;
         udp_socket server_socket;
         udp_socket client_socket;
@@ -1224,7 +1225,12 @@ namespace {
             client_stream.set_session(client_session);
         }
         if (early_data) {
-            outcome.early_sent = client_stream.write_early_data("early", 5);
+            if (early_payload_size == 0) {
+                outcome.early_sent = client_stream.write_early_data("early", 5);
+            } else {
+                const byte_vector payload(early_payload_size, 0x65);
+                outcome.early_sent = client_stream.write_early_data(payload.data(), payload.size());
+            }
         }
         outcome.client_ok = client_stream.connect();
         outcome.client_error = client_stream.last_error();
@@ -1397,6 +1403,27 @@ TEST(Dtls13RecordTest, LayerRejectsUninitializedAndUnsupportedSuites) {
     big.init(2, tls_cipher_suite::tls_aes_128_gcm_sha256, secret.view(), key.view(), iv.view());
     const byte_vector oversized(dtls13_max_plaintext + 1, 0x55);
     EXPECT_TRUE(big.seal(tls_content_type::application_data, oversized.view()).empty());
+}
+
+TEST(Dtls13RecordTest, InvalidKeyMaterialIsRejectedBySealAndOpen) {
+    const tls_cipher_suite suite = tls_cipher_suite::tls_aes_128_gcm_sha256;
+    const tls_hash hash = tls_hash::sha256;
+    const byte_vector secret = initial_secret(suite);
+    const byte_vector iv = tls_hkdf_expand_label(hash, secret.view(), "iv", const_byte_view(), 12);
+    const byte_vector invalid_key(17, 0x22);
+    dtls13_record_layer sealing;
+    sealing.init(3, suite, secret.view(), invalid_key.view(), iv.view());
+    EXPECT_THROW(static_cast<void>(sealing.seal(tls_content_type::application_data, text_bytes("invalid key").view())),
+                 value_exception);
+
+    dtls13_record_layer sender = make_layer(3, suite);
+    const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("valid key").view());
+    ASSERT_FALSE(record.empty());
+    dtls13_record_layer opening;
+    opening.init(3, suite, secret.view(), invalid_key.view(), iv.view());
+    size_t consumed = 0;
+    tls_content_type type{};
+    EXPECT_THROW(static_cast<void>(open_record(opening, record, type, consumed)), value_exception);
 }
 
 TEST(Dtls13RecordTest, ResetRestoresSequenceAndReplayState) {
@@ -1713,6 +1740,38 @@ TEST(Dtls13RecordTest, UnwrapsSequenceNumbersAcrossMaskBoundary) {
     crafted_short_writer.write_be16(16);
     crafted_short_writer.write_bytes(short_ciphertext);
     EXPECT_FALSE(long_receiver.open(crafted_short.view(), consumed, type).has_value());
+}
+
+TEST(Dtls13RecordTest, RejectsSequenceExactlyHalfRangeBehindExpected) {
+    const tls_cipher_suite suite = tls_cipher_suite::tls_aes_128_gcm_sha256;
+    dtls13_record_layer sender = make_layer(3, suite);
+    dtls13_record_layer receiver = make_layer(3, suite);
+    size_t consumed = 0;
+    tls_content_type type{};
+    for (size_t index = 0; index < 32768; ++index) {
+        const byte_vector record = sender.seal(tls_content_type::application_data, text_bytes("x").view());
+        ASSERT_TRUE(open_record(receiver, record, type, consumed).has_value());
+    }
+    for (size_t index = 32768; index < 65536; ++index) {
+        (void) sender.seal(tls_content_type::application_data, text_bytes("skip").view());
+    }
+    const byte_vector edge = sender.seal(tls_content_type::application_data, text_bytes("edge").view());
+    EXPECT_FALSE(open_record(receiver, edge, type, consumed).has_value());
+}
+
+TEST(Dtls13RecordTest, AcceptsSequenceExactlyHalfRangeAheadOfExpected) {
+    const tls_cipher_suite suite = tls_cipher_suite::tls_aes_128_gcm_sha256;
+    dtls13_record_layer sender = make_layer(3, suite);
+    dtls13_record_layer receiver = make_layer(3, suite);
+    for (size_t index = 0; index < 32768; ++index) {
+        (void) sender.seal(tls_content_type::application_data, text_bytes("skip").view());
+    }
+    size_t consumed = 0;
+    tls_content_type type{};
+    const byte_vector edge = sender.seal(tls_content_type::application_data, text_bytes("edge").view());
+    const optional<byte_vector> opened = open_record(receiver, edge, type, consumed);
+    ASSERT_TRUE(opened.has_value());
+    EXPECT_EQ(*opened, text_bytes("edge"));
 }
 
 TEST(Dtls13RecordTest, HandlesEmptyRecordsZeroContentTypeAndPadding) {
@@ -4048,7 +4107,7 @@ TEST(Dtls13ResumptionResidualTest, SessionCacheEvictionAndSuiteFiltering) {
         server_context.set_verify_mode(ssl_verify::none);
         ASSERT_TRUE(
                 server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
-        server_context.set_session_cache_size(1);
+        server_context.set_session_cache_size(1_B);
         const dtls13_two_sided_outcome first = dtls13_run_two_sided(server_context, nullptr, false);
         EXPECT_TRUE(first.client_ok) << first.client_error.data();
         EXPECT_TRUE(first.server_ok) << first.server_error.data();
@@ -4387,4 +4446,177 @@ TEST(Dtls13RecordTest, SealHandlesManyContentSizes) {
         EXPECT_EQ(type, tls_content_type::application_data);
         EXPECT_EQ(*opened, payload);
     }
+}
+
+TEST(Dtls13ClientResidualTest, AcceptsTwelveByteHandshakeRecordHeader) {
+    const dtls_client_result result = run_dtls13_client_with(
+            function<void(ssl_context&)>(), function<void(ssl_stream&)>(),
+            [](udp_socket& server, const ip_address& peer, const byte_vector& first) {
+                (void) first;
+                dtls13_send_to(server, peer, dtls13_plain_handshake(handshake_hello_request, 0, byte_vector()));
+            });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("expected DTLS 1.3 ServerHello"), string::npos) << result.error.data();
+}
+
+TEST(Dtls13ServerResidualTest, DoesNotEmitEmptyHandshakeFragments) {
+    ssl_context context(ssl_method::dtls_server);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const byte_vector random(32, 0x44);
+    const byte_vector suites{0x13, 0x01, 0x13, 0x02};
+    int received = 0;
+    const dtls_server_result result = run_dtls13_server_connection(context, [&](udp_socket& client_socket) {
+        dtls13_fake_client client;
+        dtls13_fake_client_generate_keys(client);
+        const byte_vector extensions = dtls13_fake_client_default_extensions(client, byte_vector());
+        const byte_vector hello = dtls13_client_hello_body(random, byte_vector(), suites, extensions);
+        dtls13_fake_client_send_plain(client, client_socket, handshake_client_hello, hello);
+        client_socket.set_receive_timeout(milliseconds(200));
+        byte_vector datagram;
+        ip_address from;
+        while (dtls13_receive_from(client_socket, datagram, from)) {
+            ++received;
+        }
+        dtls13_fake_client_send_alert(client_socket, 2, 40);
+    });
+    EXPECT_EQ(received, 1);
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+}
+
+TEST(Dtls13ResumptionResidualTest, SessionCacheSizeOneKeepsStoredTicket) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    server_context.set_session_cache_size(1_B);
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    const dtls13_two_sided_outcome resumed = dtls13_run_two_sided(server_context, initial.session, false);
+    EXPECT_TRUE(resumed.client_ok) << resumed.client_error.data();
+    EXPECT_TRUE(resumed.server_ok) << resumed.server_error.data();
+    EXPECT_TRUE(resumed.client_session_reused);
+    EXPECT_TRUE(resumed.server_session_reused);
+}
+
+TEST(Dtls13ResumptionResidualTest, AcceptsEarlyDataAtExactLimit) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    const dtls13_two_sided_outcome early = dtls13_run_two_sided(server_context, initial.session, true, string(),
+                                                                function<void(ssl_stream&, ssl_stream&)>(), 4096);
+    EXPECT_TRUE(early.early_sent);
+    EXPECT_TRUE(early.client_ok) << early.client_error.data();
+    EXPECT_TRUE(early.server_ok) << early.server_error.data();
+    EXPECT_TRUE(early.client_early_accepted);
+    EXPECT_TRUE(early.server_early_accepted);
+}
+
+TEST(Dtls13RetransmissionResidualTest, BackoffDoublesAfterFirstRetransmission) {
+    int retransmissions = 0;
+    const dtls_client_result result =
+            run_dtls13_client_with(function<void(ssl_context&)>(), function<void(ssl_stream&)>(),
+                                   [&](udp_socket& server, const ip_address& peer, const byte_vector& first) {
+                                       (void) first;
+                                       const auto start = steady_clock::now_milliseconds();
+                                       while (true) {
+                                           const auto elapsed = steady_clock::now_milliseconds() - start;
+                                           if (elapsed.count() >= 3600) {
+                                               break;
+                                           }
+                                           server.set_receive_timeout(milliseconds(3600 - elapsed.count()));
+                                           byte_vector datagram;
+                                           ip_address from;
+                                           if (!dtls13_receive_from(server, datagram, from)) {
+                                               break;
+                                           }
+                                           ++retransmissions;
+                                       }
+                                       dtls13_send_to(server, peer, dtls13_plain_alert(2, 40));
+                                   });
+    EXPECT_GE(retransmissions, 2);
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+}
+
+TEST(Dtls13ClientResidualTest, TreatsZeroFileDescriptorAsValidForConnect) {
+    ssl_context context(ssl_method::dtls_client);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    ssl_stream stream(context);
+    stream.set_fd(0);
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    EXPECT_FALSE(connected);
+    EXPECT_EQ(error.find("connection is not initialized"), string::npos) << error.data();
+    EXPECT_NE(error.find("send failed"), string::npos) << error.data();
+    stream.close();
+}
+
+TEST(Dtls13ServerResidualTest, CapsPendingAcksAtSixtyFour) {
+    ssl_context context(ssl_method::dtls_server);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const byte_vector random(32, 0x55);
+    const byte_vector suites{0x13, 0x01, 0x13, 0x02};
+    int ack_count = -1;
+    const dtls_server_result result = run_dtls13_server_connection(context, [&](udp_socket& client_socket) {
+        const byte_vector alert_payload{1, 0};
+        for (uint64_t sequence = 1000; sequence < 1065; ++sequence) {
+            const byte_vector record =
+                    dtls13_seal_plaintext(tls_content_type::alert, 0, sequence, alert_payload.view());
+            client_socket.send(memory_view<const char>(reinterpret_cast<const char*>(record.data()), record.size()));
+        }
+        dtls13_fake_client client;
+        dtls13_fake_client_generate_keys(client);
+        if (!dtls13_fake_client_begin_with_hrr(client, client_socket, random, suites)) {
+            return;
+        }
+        if (!dtls13_fake_client_receive_server_flight(client, client_socket, false)) {
+            return;
+        }
+        dtls13_fake_client_send_finished(client, client_socket);
+        client_socket.set_receive_timeout(milliseconds(1000));
+        for (int attempt = 0; attempt < 16 && ack_count < 0; ++attempt) {
+            byte_vector buffer(65535);
+            ssize_t received = 0;
+            try {
+                received =
+                        client_socket.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            } catch (...) {
+                break;
+            }
+            if (received <= 0) {
+                break;
+            }
+            const byte_vector datagram(buffer.begin(), buffer.begin() + received);
+            if (datagram.empty() || datagram[0] != static_cast<byte_t>(dtls13_content_type_ack)) {
+                continue;
+            }
+            size_t consumed = 0;
+            tls_content_type type{};
+            uint16_t epoch = 0;
+            uint64_t sequence = 0;
+            byte_vector payload;
+            if (!dtls13_open_plaintext(datagram.view(), consumed, type, epoch, sequence, payload)) {
+                continue;
+            }
+            const optional<vector<dtls13_record_number>> numbers = dtls13_record_layer::parse_ack(payload.view());
+            if (numbers) {
+                ack_count = static_cast<int>(numbers->size());
+            }
+        }
+    });
+    EXPECT_TRUE(result.accepted) << result.error.data();
+    EXPECT_EQ(ack_count, 64);
 }

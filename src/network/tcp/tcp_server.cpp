@@ -374,8 +374,8 @@ bool ssl_server::prepare_client(tcp_socket& client) {
 }
 
 size_t ssl_server::pending_handshake_limit() const noexcept {
-    const size_t scaled = worker_count_ * 8;
-    return scaled < 64 ? 64 : scaled;
+    const size_t scaled = worker_count_ * 32;
+    return scaled < 256 ? 256 : scaled;
 }
 
 void ssl_server::set_sni_manager(const sni_manager* manager) noexcept {

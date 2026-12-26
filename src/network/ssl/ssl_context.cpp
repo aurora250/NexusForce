@@ -2,6 +2,7 @@
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/ocsp.hpp>
 #include <NeForce/core/crypto/pem.hpp>
+#include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
 #include "tls_connection.hpp"
@@ -10,8 +11,23 @@ NEFORCE_BEGIN_NAMESPACE__
 namespace {
     constexpr size_t max_ocsp_stapling_response_size = 0xFFFFU - 8U;
 
+    constexpr ssl_option known_ssl_option_bits = ssl_option::NO_SSLv3 | ssl_option::NO_TLSv1 | ssl_option::NO_TLSv1_1 |
+                                                 ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3;
+
+    constexpr ssl_verify known_ssl_verify_bits =
+            ssl_verify::peer | ssl_verify::fail_if_no_peer_cert | ssl_verify::client_once | ssl_verify::post_handshake;
+
     bool is_dtls(const ssl_method method) noexcept {
         return method == ssl_method::dtls_server || method == ssl_method::dtls_client;
+    }
+
+    const x509_store& system_trust_store() {
+        static const x509_store store = []() {
+            x509_store loaded;
+            static_cast<void>(loaded.load_default_paths());
+            return loaded;
+        }();
+        return store;
     }
 
     optional<tls_cipher_suite> suite_from_legacy_name(string name) {
@@ -96,6 +112,9 @@ method_(method) {
     config_->verify_peer = method == ssl_method::tls_client || method == ssl_method::dtls_client;
     config_->min_version = tls_version::tls_1_2;
     config_->max_version = is_dtls(method) ? tls_version::tls_1_2 : tls_version::tls_1_3;
+    if (config_->verify_peer) {
+        config_->trust_store = system_trust_store();
+    }
     config_->ticket_key.resize(32);
     for (size_t index = 0; index < config_->ticket_key.size(); ++index) {
         config_->ticket_key[index] = static_cast<byte_t>(secret::next_uint64() & 0xFFU);
@@ -230,29 +249,26 @@ void ssl_context::set_options(const ssl_option options) {
     if (!config_) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
-    const auto value = static_cast<uint64_t>(options);
-    const bool no_12 = (value & static_cast<uint64_t>(ssl_option::NO_TLSv1_2)) != 0;
-    const bool no_13 = (value & static_cast<uint64_t>(ssl_option::NO_TLSv1_3)) != 0;
-    if (is_dtls(method_)) {
-        if (no_12 && no_13) {
-            NEFORCE_THROW_EXCEPTION(value_exception("All supported DTLS versions are disabled"));
-        }
-        if (no_13) {
-            config_->max_version = tls_version::tls_1_2;
-        }
-        if (no_12) {
-            config_->min_version = tls_version::tls_1_3;
-        }
-        return;
+    if ((options & ~known_ssl_option_bits) != ssl_option::none) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Unknown SSL option bits"));
     }
-    if (no_12 && no_13) {
+    const bool disable_12 = (options & ssl_option::NO_TLSv1_2) != ssl_option::none;
+    const bool disable_13 = (options & ssl_option::NO_TLSv1_3) != ssl_option::none;
+    if (disable_12 && disable_13) {
         NEFORCE_THROW_EXCEPTION(value_exception("All supported TLS versions are disabled"));
     }
-    if (no_13) {
-        config_->max_version = tls_version::tls_1_2;
-    }
-    if (no_12) {
+    constexpr auto tls12 = static_cast<uint16_t>(tls_version::tls_1_2);
+    constexpr auto tls13 = static_cast<uint16_t>(tls_version::tls_1_3);
+    if (disable_12) {
         config_->min_version = tls_version::tls_1_3;
+        if (static_cast<uint16_t>(config_->max_version) < tls13) {
+            config_->max_version = tls_version::tls_1_3;
+        }
+    } else if (disable_13) {
+        config_->max_version = tls_version::tls_1_2;
+        if (static_cast<uint16_t>(config_->min_version) > tls12) {
+            config_->min_version = tls_version::tls_1_2;
+        }
     }
 }
 
@@ -260,9 +276,14 @@ void ssl_context::set_verify_mode(const ssl_verify mode) {
     if (!config_) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
-    const auto bits = static_cast<byte_t>(mode);
-    config_->verify_peer = (bits & static_cast<byte_t>(ssl_verify::peer)) != 0;
-    if ((bits & static_cast<byte_t>(ssl_verify::fail_if_no_peer_cert)) != 0) {
+    if ((mode & ~known_ssl_verify_bits) != ssl_verify::none) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Unknown SSL verify mode bits"));
+    }
+    if ((mode & ssl_verify::post_handshake) != ssl_verify::none) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Post-handshake authentication is not supported"));
+    }
+    config_->verify_peer = (mode & ssl_verify::peer) != ssl_verify::none;
+    if ((mode & ssl_verify::fail_if_no_peer_cert) != ssl_verify::none) {
         config_->require_client_certificate = true;
         config_->verify_peer = true;
     }
@@ -370,11 +391,11 @@ void ssl_context::set_default_options() {
     config_->suites.clear();
 }
 
-void ssl_context::set_session_cache_size(long size) {
+void ssl_context::set_session_cache_size(byte_size size) {
     if (!config_) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
-    config_->session_cache_size = size > 0 ? size : 1;
+    config_->session_cache_size = size > 0 ? size : byte_size{1};
 }
 
 void ssl_context::enable_session_reuse(bool enable) {
@@ -382,13 +403,30 @@ void ssl_context::enable_session_reuse(bool enable) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
     config_->session_reuse = enable;
+    if (!enable) {
+        config_->tls12_short_connection_acceleration = false;
+    }
 }
 
 void ssl_context::enable_tls12_short_connection_acceleration(bool enable) {
     if (!config_) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
-    config_->tls12_short_connection_acceleration = enable;
+    if (!enable) {
+        config_->tls12_short_connection_acceleration = false;
+        return;
+    }
+    if (is_dtls(method_)) {
+        NEFORCE_THROW_EXCEPTION(value_exception("TLS 1.2 short connection acceleration is only supported for TLS"));
+    }
+    constexpr auto tls12 = static_cast<uint16_t>(tls_version::tls_1_2);
+    if (static_cast<uint16_t>(config_->min_version) > tls12 || static_cast<uint16_t>(config_->max_version) < tls12) {
+        NEFORCE_THROW_EXCEPTION(value_exception("TLS 1.2 is not enabled in the current version range"));
+    }
+    if (!config_->session_reuse) {
+        NEFORCE_THROW_EXCEPTION(value_exception("TLS 1.2 short connection acceleration requires session reuse"));
+    }
+    config_->tls12_short_connection_acceleration = true;
 }
 
 void ssl_context::set_timeout(long seconds) {
@@ -478,6 +516,8 @@ bool ssl_context::has_certificate() const noexcept {
     return config_ != nullptr && ((!config_->certificate_chain.empty() && config_->certificate_key.is_valid()) ||
                                   !config_->additional_certificates.empty());
 }
+
+size_t ssl_context::trust_store_size() const noexcept { return config_ ? config_->trust_store.size() : 0; }
 
 void ssl_context::reset(void* ctx) noexcept {
     if (ctx == nullptr) {

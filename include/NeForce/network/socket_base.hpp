@@ -30,13 +30,13 @@ NEFORCE_BEGIN_NAMESPACE__
  *
  * Socket 操作失败时抛出的异常，封装了系统错误码。
  */
-struct socket_exception final : network_exception {
+struct NEFORCE_API socket_exception final : network_exception {
     /**
      * @brief 检查错误码是否表示操作会阻塞
      * @param error 错误码
      * @return 是会阻塞返回 true
      */
-    static bool NEFORCE_API is_would_block(int error) noexcept;
+    static bool is_would_block(int error) noexcept;
 
     explicit socket_exception(const char* info = "Socket Operation Failed.",
                               const error_code code = network_exception::last_error()) noexcept :

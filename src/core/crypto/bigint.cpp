@@ -629,9 +629,16 @@ byte_vector bigint::to_bytes(const size_t length, const bool big_endian) const {
     if (target > bigint_max_bytes.bytes()) {
         NEFORCE_THROW_EXCEPTION(value_exception("bigint output exceeds 16384 bits"));
     }
-    byte_vector result(target, 0);
-    for (size_t index = 0; index < target; ++index) {
-        const auto position = big_endian ? target - 1 - index : index;
+    return to_fixed_bytes(target, big_endian);
+}
+
+byte_vector bigint::to_fixed_bytes(const size_t length, const bool big_endian) const {
+    if (length == 0 || length > bigint_max_bytes.bytes()) {
+        NEFORCE_THROW_EXCEPTION(value_exception("bigint fixed output length is out of range"));
+    }
+    byte_vector result(length, 0);
+    for (size_t index = 0; index < length; ++index) {
+        const auto position = big_endian ? length - 1 - index : index;
         const auto limb = ct_limb(limbs_, position / 4);
         result[index] = static_cast<byte_t>((limb >> (8 * (position % 4))) & 0xFFU);
     }
@@ -732,6 +739,20 @@ bigint bigint::sub(const bigint& other) const {
     if (borrow != 0) {
         NEFORCE_THROW_EXCEPTION(value_exception("bigint subtraction underflow"));
     }
+    return from_fixed(difference, work_width);
+}
+
+bigint bigint::sub_no_underflow_check(const bigint& other) const {
+    const size_t lhs_width = limbs_.size();
+    const size_t rhs_width = other.limbs_.size();
+    const size_t operand_width = lhs_width > rhs_width ? lhs_width : rhs_width;
+    const size_t work_width = operand_width == 0 ? 1 : operand_width;
+    uint32_t lhs[max_limbs];
+    uint32_t rhs[max_limbs];
+    uint32_t difference[max_limbs];
+    load_padded(lhs, work_width, limbs_);
+    load_padded(rhs, work_width, other.limbs_);
+    static_cast<void>(ct_sub_n(difference, lhs, rhs, work_width));
     return from_fixed(difference, work_width);
 }
 
@@ -1006,6 +1027,123 @@ bigint bigint::mod_exp_internal(const bigint& exponent, const bigint& modulus, c
         result.conditional_assign_mask(candidate, inner::ct_bit_mask(exponent_fixed, bit));
     }
     return result;
+}
+
+bigint::secret_modulus_context::~secret_modulus_context() {
+    memory_zero(modulus, secret_modulus_capacity);
+    memory_zero(r2, secret_modulus_capacity);
+    memory_zero(one_mont, secret_modulus_capacity);
+    width = 0;
+    n0 = 0;
+}
+
+bigint::secret_modulus_context bigint::secret_modulus_prepare(const bigint& modulus) noexcept {
+    secret_modulus_context context;
+    const size_t count = modulus.limbs_.size();
+    context.width = count;
+    if (count == 0) {
+        return context;
+    }
+    copy_n(context.modulus, modulus.limbs_.data(), count);
+    context.n0 = 0U - inverse_mod_2_32(context.modulus[0]);
+    compute_r2(context.r2, context.modulus, count);
+    uint32_t one[max_limbs];
+    zero_n(one, count);
+    one[0] = 1;
+    montgomery_mul_n(context.one_mont, one, context.r2, context.modulus, context.n0, count);
+    return context;
+}
+
+// Secret-modulus operations never consult or populate the thread-local public modulus cache.
+// The modulus width and parity are fixed by the key and are not tested on the signing path;
+// every operation below uses fixed-width loops and mask selection on the secret values.
+bigint bigint::mod_exp_secret(const bigint& exponent, const secret_modulus_context& context) const {
+    const size_t count = context.width;
+    if (count == 0) {
+        return bigint();
+    }
+    uint32_t base[max_limbs];
+    div_remainder_fixed(base, limbs_.data(), limbs_.size(), context.modulus, count);
+    const size_t modulus_bits = count * 32;
+    const size_t exponent_bits = exponent.limbs_.size() * 32;
+    const size_t span = modulus_bits > exponent_bits ? modulus_bits : exponent_bits;
+    const size_t rounds = span + 128;
+    const size_t exponent_count = (rounds + 31) / 32;
+    uint32_t exponent_fixed[max_limbs + 4];
+    zero_n(exponent_fixed, exponent_count);
+    load_padded(exponent_fixed, exponent_count, exponent.limbs_);
+    uint32_t one[max_limbs];
+    zero_n(one, count);
+    one[0] = 1;
+    uint32_t accumulator[max_limbs];
+    uint32_t base_mont[max_limbs];
+    uint32_t candidate[max_limbs];
+    copy_n(accumulator, context.one_mont, count);
+    montgomery_mul_n(base_mont, base, context.r2, context.modulus, context.n0, count);
+    for (size_t bit = rounds; bit-- > 0;) {
+        const uint32_t selected = inner::ct_bit_mask(exponent_fixed, bit);
+        montgomery_mul_n(accumulator, accumulator, accumulator, context.modulus, context.n0, count);
+        montgomery_mul_n(candidate, accumulator, base_mont, context.modulus, context.n0, count);
+        ct_select_n(accumulator, accumulator, candidate, selected, count);
+    }
+    uint32_t result[max_limbs];
+    montgomery_mul_n(result, accumulator, one, context.modulus, context.n0, count);
+    return from_fixed(result, count);
+}
+
+bigint bigint::mod_mul_secret(const bigint& other, const secret_modulus_context& context) const {
+    const size_t count = context.width;
+    if (count == 0) {
+        return bigint();
+    }
+    uint32_t lhs[max_limbs];
+    uint32_t rhs[max_limbs];
+    uint32_t converted[max_limbs];
+    uint32_t result[max_limbs];
+    div_remainder_fixed(lhs, limbs_.data(), limbs_.size(), context.modulus, count);
+    div_remainder_fixed(rhs, other.limbs_.data(), other.limbs_.size(), context.modulus, count);
+    montgomery_mul_n(converted, lhs, context.r2, context.modulus, context.n0, count);
+    montgomery_mul_n(result, converted, rhs, context.modulus, context.n0, count);
+    return from_fixed(result, count);
+}
+
+bigint bigint::mod_sub_secret(const bigint& other, const secret_modulus_context& context) const {
+    const size_t count = context.width;
+    if (count == 0) {
+        return bigint();
+    }
+    uint32_t lhs[max_limbs];
+    uint32_t rhs[max_limbs];
+    uint32_t difference[max_limbs];
+    uint32_t addend[max_limbs];
+    div_remainder_fixed(lhs, limbs_.data(), limbs_.size(), context.modulus, count);
+    div_remainder_fixed(rhs, other.limbs_.data(), other.limbs_.size(), context.modulus, count);
+    const uint32_t borrow = ct_sub_n(difference, lhs, rhs, count);
+    const uint32_t add_mask = ct_mask(borrow != 0);
+    for (size_t i = 0; i < count; ++i) {
+        addend[i] = context.modulus[i] & add_mask;
+    }
+    ct_add_n(difference, difference, addend, count);
+    return from_fixed(difference, count);
+}
+
+bool bigint::montgomery_cache_contains(const bigint& modulus) noexcept {
+    const size_t count = modulus.limbs_.size();
+    const uint32_t* data = modulus.limbs_.data();
+    for (size_t i = 0; i < montgomery_cache_size; ++i) {
+        const montgomery_entry& entry = montgomery_cache[i];
+        if (!entry.valid || entry.width != count || entry.modulus_value.size() != count) {
+            continue;
+        }
+        uint32_t different = 0;
+        for (size_t j = 0; j < count; ++j) {
+            different |= entry.modulus_value[j] ^ data[j];
+        }
+        if (different == 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 optional<bigint> bigint::mod_inverse(const bigint& modulus) const {

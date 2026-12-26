@@ -769,8 +769,8 @@ TEST(LoggerQualityTest, FilterThrowingUnknownExceptionIsContained) {
 TEST(LoggerQualityTest, ReentrantSinkLogIsDropped) {
     class reentrant_sink : public log_sink {
     public:
-        explicit reentrant_sink(shared_ptr<logger> owner) :
-        owner(move(owner)) {}
+        explicit reentrant_sink(logger* owner) :
+        owner(owner) {}
 
         void log(const log_event& event) override {
             events.push_back(event.message);
@@ -779,13 +779,13 @@ TEST(LoggerQualityTest, ReentrantSinkLogIsDropped) {
 
         void flush() override { owner->log(log_level::INFO, "nested flush", source_location{"test.cpp", "test", 1}); }
 
-        shared_ptr<logger> owner;
+        logger* owner;
         vector<string> events;
     };
 
     auto log = make_shared<logger>("quality.reentrant_sink");
     log->set_level(log_level::TRACE);
-    auto sink = make_shared<reentrant_sink>(log);
+    auto sink = make_shared<reentrant_sink>(log.get());
     log->add_sink(sink);
     EXPECT_NO_THROW(log->log(log_level::INFO, "outer", source_location{"test.cpp", "test", 1}));
     EXPECT_NO_THROW(log->flush());

@@ -1,4 +1,6 @@
 #include "../../../../src/network/ssl/tls_crypto.hpp"
+#include <NeForce/core/encrypt/aes_gcm.hpp>
+#include <NeForce/core/memory/byte_writer.hpp>
 #include <helper/bytes.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -13,6 +15,29 @@ namespace {
         keys.key.assign(traits.key_length, 0x11);
         keys.iv.assign(traits.iv_length, 0x22);
         return keys;
+    }
+
+    byte_vector seal_tls13_at_sequence(const tls_traffic_keys& keys, const uint64_t sequence,
+                                       const tls_content_type type, const const_byte_view content) {
+        byte_vector inner(content);
+        inner.push_back(static_cast<byte_t>(type));
+        byte_vector aad;
+        byte_writer writer(aad);
+        writer.write_u8(0x17U);
+        writer.write_u8(0x03U);
+        writer.write_u8(0x03U);
+        writer.write_be16(static_cast<uint16_t>(inner.size() + 16));
+        byte_vector nonce(keys.iv.begin(), keys.iv.end());
+        nonce.resize(12, 0);
+        for (size_t index = 0; index < 8; ++index) {
+            nonce[12 - 8 + index] =
+                    static_cast<byte_t>(nonce[12 - 8 + index] ^ ((sequence >> (56 - 8 * index)) & 0xFFU));
+        }
+        aes_gcm cipher(aes_key_size::bits_128, keys.key.view());
+        byte_vector tag(16);
+        byte_vector ciphertext = cipher.encrypt(inner.view(), nonce.view(), aad.view(), tag.data(), tag.size());
+        ciphertext.insert(ciphertext.end(), tag.begin(), tag.end());
+        return ciphertext;
     }
 
     void expect_round_trip(const tls_version version, const tls_cipher_suite suite) {
@@ -212,6 +237,40 @@ TEST(TlsRecordLayerTest, ResetClearsKeysAndSequence) {
     EXPECT_FALSE(fresh.open(tls_content_type::application_data, type, sealed.view()).has_value());
     fresh.reset();
     EXPECT_EQ(fresh.sequence(), 0u);
+}
+
+TEST(TlsRecordLayerTest, OpenRejectsRecordExactlyAtSequenceLimit) {
+    const tls_traffic_keys keys = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    const byte_vector previous = seal_tls13_at_sequence(
+            keys, tls_max_records_per_key - 1, tls_content_type::application_data, text_bytes("previous").view());
+    tls_record_layer allowed;
+    allowed.init(tls_version::tls_1_3, keys, false);
+    allowed.set_sequence(tls_max_records_per_key - 1);
+    tls_content_type type{};
+    const optional<byte_vector> opened = allowed.open(tls_content_type::application_data, type, previous.view());
+    ASSERT_TRUE(opened.has_value());
+    EXPECT_EQ(*opened, text_bytes("previous"));
+
+    const byte_vector record = seal_tls13_at_sequence(keys, tls_max_records_per_key, tls_content_type::application_data,
+                                                      text_bytes("limit").view());
+    tls_record_layer receiver;
+    receiver.init(tls_version::tls_1_3, keys, false);
+    receiver.set_sequence(tls_max_records_per_key);
+    EXPECT_FALSE(receiver.open(tls_content_type::application_data, type, record.view()).has_value());
+}
+
+TEST(TlsRecordLayerTest, OpenAcceptsMaximumTls13CiphertextSize) {
+    const tls_traffic_keys keys = make_keys(tls_cipher_suite::tls_aes_128_gcm_sha256);
+    const byte_vector content(16623, 0x5A);
+    const byte_vector record = seal_tls13_at_sequence(keys, 0, tls_content_type::application_data, content.view());
+    ASSERT_EQ(record.size(), 16640u);
+    tls_record_layer receiver;
+    receiver.init(tls_version::tls_1_3, keys, false);
+    tls_content_type type{};
+    const optional<byte_vector> opened = receiver.open(tls_content_type::application_data, type, record.view());
+    ASSERT_TRUE(opened.has_value());
+    EXPECT_EQ(*opened, content);
+    EXPECT_EQ(type, tls_content_type::application_data);
 }
 
 TEST(TlsRecordLayerTest, RecordSequenceLimitRejectsFurtherRecords) {

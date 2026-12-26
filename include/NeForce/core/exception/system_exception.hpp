@@ -13,7 +13,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * @struct system_exception
  * @brief 系统访问异常
  */
-struct system_exception : exception {
+struct NEFORCE_API system_exception : exception {
     explicit system_exception(const char* info = "System Access Failed.", const error_code code = error_code()) noexcept
     :
     exception(info),
@@ -44,7 +44,7 @@ protected:
 
 
 #define NEFORCE_ERROR_BUILD_SYSTEM_CLASS(THIS, INFO)                                            \
-    struct THIS final : system_exception {                                                      \
+    struct NEFORCE_API THIS final : system_exception {                                          \
         explicit THIS(const char* info = INFO, const error_code code = last_error()) noexcept : \
         system_exception(info, code) {}                                                         \
         explicit THIS(const string& info, const error_code code = last_error()) noexcept :      \

@@ -335,6 +335,7 @@ private:
     http3_message_codec message_codec_;
     unique_ptr<inner::http3_peer_control> peer_control_;
     flat_unordered_map<uint64_t, pending_request> requests_;
+    vector<uint64_t> local_critical_streams_;
     size_t request_bytes_{0};
 
 public:
@@ -391,6 +392,12 @@ public:
      * @brief 处理对端流重置；关键单向流重置返回连接级错误
      */
     bool reset_peer_stream(uint64_t stream_id, http3_error& error);
+
+    /**
+     * @brief 登记本地发起的关键单向流，检测对端关闭
+     * @param stream_id 本地关键流 ID
+     */
+    void register_local_critical_stream(uint64_t stream_id);
 
     /**
      * @brief 查询是否已接收有效的对端 SETTINGS

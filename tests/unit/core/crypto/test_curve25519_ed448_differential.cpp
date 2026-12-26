@@ -185,3 +185,22 @@ TEST(EdDsaDifferentialTest, RejectsWrongLengthsAndUninitializedSeeds) {
     EXPECT_THROW(static_cast<void>(ed448::public_from_private(ed448_zero)), value_exception);
     EXPECT_THROW(static_cast<void>(ed448::sign(ed448_zero, const_byte_view())), value_exception);
 }
+
+TEST(X25519DifferentialTest, RejectsLowOrderPeerPoints) {
+    const x25519_private_key key = x25519::generate_private();
+    const char* points[] = {"0100000000000000000000000000000000000000000000000000000000000000",
+                            "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800",
+                            "5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157",
+                            "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"};
+    for (const char* point: points) {
+        const x25519_public_key peer = fixed<32>(veccrypto::hex(point));
+        EXPECT_THROW(static_cast<void>(x25519::exchange(key, peer)), value_exception);
+    }
+}
+
+TEST(Ed448DifferentialTest, RejectsIdentityPointEncoding) {
+    ed448_public_key identity{};
+    identity[0] = 0x01;
+    const ed448_signature signature{};
+    EXPECT_FALSE(ed448::verify(identity, const_byte_view(), {signature.data(), 114}));
+}

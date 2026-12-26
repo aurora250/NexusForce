@@ -217,7 +217,6 @@ private:
     void mark_edns_supported(const string& server_key);
     shared_ptr<tls_session> find_tls_session(const string& key);
     void store_tls_session(const string& key, ssl_socket& socket);
-    void close_tcp_pool() noexcept;
     vector<string> search_candidates(string_view domain) const;
     optional<dns_query_result> lookup_hosts(string_view domain, dns_record::raw type) const;
     void rebuild_cache();
@@ -237,8 +236,6 @@ private:
                                                    cancellation_slot slot);
     task<result<dns_query_result>> async_doh_query(string domain, dns_record::raw type, dns_class qclass,
                                                    cancellation_slot slot);
-    task<result<dns_query_result>> async_doh_h2_query(string domain, dns_record::raw type, dns_class qclass,
-                                                      cancellation_slot slot);
     task<result<byte_vector>> async_doh_h2_exchange(ssl_socket& socket, const string& authority, const string& path,
                                                     const byte_vector& query, uint32_t stream_id, bool send_preface,
                                                     http::hpack_encoder& encoder, http::hpack_decoder& decoder,

@@ -6,6 +6,7 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
 #include <helper/http_helpers.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <winsock2.h>
@@ -1148,14 +1149,16 @@ TEST(WebSocketProxyTest, BackendResolutionAndConnectionFailures) {
         EXPECT_NE(response.find("WebSocket backend resolution failed"), string::npos);
     }
     {
-        ports dead_port{0u};
-        {
-            recording_ws_backend probe("");
-            dead_port = probe.port();
-        }
+        tcp_socket guard;
+        guard.open(ip_family::inet4);
+        const auto dead_endpoint = ip_address::parse("127.0.0.1", ports{0});
+        ASSERT_TRUE(dead_endpoint.has_value());
+        guard.bind(dead_endpoint.value());
+        const auto bound = guard.local_endpoint();
+        ASSERT_TRUE(bound.has_value());
         recording_ws_backend unused("");
         websocket_proxy_config config;
-        config.backend = {"127.0.0.1", dead_port, "ws"};
+        config.backend = {"127.0.0.1", bound->port(), "ws"};
         config.path_prefix = "/ws";
         websocket_proxy proxy(move(config));
 
@@ -1474,7 +1477,7 @@ TEST(WebSocketProxyTest, IdleRelayTimeoutClosesConnection) {
     websocket_proxy_config config;
     config.backend = {"127.0.0.1", backend.port(), "ws"};
     config.path_prefix = "/ws";
-    config.idle_timeout = milliseconds(120);
+    config.idle_timeout = neforce::test::slow_timeout(milliseconds(120));
     websocket_proxy proxy(move(config));
 
     proxy_gateway gateway(proxy);
@@ -1484,7 +1487,7 @@ TEST(WebSocketProxyTest, IdleRelayTimeoutClosesConnection) {
     client.open(ip_family::inet4);
     ASSERT_TRUE(client.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
     try {
-        static_cast<void>(client.set_receive_timeout(milliseconds(50)));
+        static_cast<void>(client.set_receive_timeout(neforce::test::slow_timeout(milliseconds(500))));
     } catch (const exception&) {
     }
     ASSERT_TRUE(send_bytes(client, raw_upgrade_request("/ws/echo").view()));
@@ -1494,7 +1497,7 @@ TEST(WebSocketProxyTest, IdleRelayTimeoutClosesConnection) {
     ASSERT_TRUE(string(pending.view(0, head_end + 4)).starts_with("HTTP/1.1 101"));
 
     bool closed = false;
-    const auto deadline = steady_clock::now() + milliseconds(3000);
+    const auto deadline = steady_clock::now() + neforce::test::slow_timeout(milliseconds(3000));
     while (!closed && steady_clock::now() < deadline) {
         char buffer[256];
         const auto status = client.receive_with_status(memory_view<char>(buffer, sizeof(buffer)));
@@ -1720,7 +1723,7 @@ TEST(WebSocketProxyTest, RelaySendTimeoutAbortsInitialBackendBytes) {
     client.open(ip_family::inet4);
     ASSERT_TRUE(client.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
     try {
-        static_cast<void>(client.set_receive_timeout(milliseconds(100)));
+        static_cast<void>(client.set_receive_timeout(neforce::test::slow_timeout(milliseconds(500))));
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (const exception&) {
     }
@@ -1731,7 +1734,7 @@ TEST(WebSocketProxyTest, RelaySendTimeoutAbortsInitialBackendBytes) {
     EXPECT_TRUE(string(pending.view(0, head_end + 4)).starts_with("HTTP/1.1 101"));
     string extra;
     bool closed = false;
-    const auto deadline = steady_clock::now() + milliseconds(3000);
+    const auto deadline = steady_clock::now() + neforce::test::slow_timeout(milliseconds(3000));
     while (!closed && steady_clock::now() < deadline) {
         char buffer[256];
         const auto status = client.receive_with_status(memory_view<char>(buffer, sizeof(buffer)));
@@ -1957,6 +1960,9 @@ TEST(WebSocketProxyTest, RejectsTlsBackendWithInvalidCaPath) {
 TEST(WebSocketProxyTest, FailsHandshakeWriteWhenBackendStopsReading) {
     tcp_acceptor closer;
     closer.open(ip_address::loopback());
+    const int receive_buffer = 4096;
+    static_cast<void>(
+            closer.set_option(socket_base::level::socket, SO_RCVBUF, &receive_buffer, sizeof(receive_buffer)));
     closer.set_nonblocking(true);
     const auto endpoint = closer.local_endpoint();
     ASSERT_TRUE(endpoint.has_value());
@@ -1979,7 +1985,7 @@ TEST(WebSocketProxyTest, FailsHandshakeWriteWhenBackendStopsReading) {
             } catch (const exception&) {
                 return;
             }
-            this_thread::sleep_for_ms(2);
+            this_thread::yield();
         }
     });
     websocket_proxy_config config;

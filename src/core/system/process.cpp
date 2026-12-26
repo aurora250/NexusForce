@@ -2548,6 +2548,9 @@ process::memory_info process::get_memory_info(native_id_type process_id) {
 process::memory_info process::current_memory_info() { return get_memory_info(current_id()); }
 
 process::state process::get_state(native_id_type process_id) {
+    if (process_id == 0) {
+        return state::unknown;
+    }
 #ifdef NEFORCE_PLATFORM_WINDOWS
     const ::HANDLE handle = ::OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, process_id);
     if (handle == nullptr) {

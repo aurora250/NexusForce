@@ -2010,3 +2010,207 @@ TEST(OCSPTest, CoversOcspFindStatusHashMismatchAndExtensionEdges) {
                          ocsp_envelope(ocsp_basic(tbs_extra, signature_algorithm, ocsp_default_signature())).view())
                          .has_value());
 }
+
+TEST(OCSPTest, CoversPrimitiveKeyResponderAndInvalidIssuerKey) {
+    const optional<x509_cert> issuer = fixture_cert("revocation_intermediate.crt");
+    ASSERT_TRUE(issuer.has_value());
+
+    const byte_vector key_hash(20, 0x11);
+    const byte_vector responses = ocsp_seq({ocsp_good_single()});
+    const byte_vector tbs = ocsp_seq({ocsp_tlv(0xA2, ocsp_octet(key_hash)), ocsp_gen_time(), responses});
+    const optional<ocsp_response> parsed =
+            ocsp_response::parse(ocsp_envelope(ocsp_basic(tbs, ocsp_algorithm(), ocsp_default_signature())).view());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->responder_id_type(), ocsp_responder_id_type::by_key);
+    EXPECT_EQ(parsed->responder_key_hash().size(), key_hash.size());
+    EXPECT_FALSE(parsed->verify_signature(*issuer));
+
+    const byte_vector issuer_name = ocsp_directory_name("Issuer Without Key");
+    const byte_vector synthetic_der =
+            ocsp_synthetic_certificate(issuer_name, issuer_name, {}, {0x01}, "200101000000Z", "491231235959Z");
+    const optional<x509_cert> no_key_issuer = x509_cert::parse(synthetic_der.view());
+    ASSERT_TRUE(no_key_issuer.has_value());
+    const optional<ocsp_response> response = fixture_ocsp("ocsp_good_sha256.der");
+    ASSERT_TRUE(response.has_value());
+    EXPECT_FALSE(response->verify_signature(*no_key_issuer));
+    EXPECT_FALSE(response->verify_signature(*no_key_issuer, vector<x509_cert>{}));
+}
+
+TEST(OCSPTest, CoversOcspRequestEncodingExactLengthBoundaries) {
+    const optional<x509_cert> issuer = fixture_cert("revocation_intermediate.crt");
+    ASSERT_TRUE(issuer.has_value());
+    auto roundtrip = [&](const size_t serial_length) {
+        byte_vector serial(serial_length, 0x00);
+        serial[0] = 0x01;
+        const byte_vector certificate_der =
+                ocsp_synthetic_certificate(ocsp_directory_name("Encoding Issuer"), ocsp_directory_name("Encoding Leaf"),
+                                           {}, serial, "200101000000Z", "491231235959Z");
+        const optional<x509_cert> certificate = x509_cert::parse(certificate_der.view());
+        if (!certificate) {
+            return false;
+        }
+        const optional<ocsp_request> request = ocsp_request::create(*certificate, *issuer);
+        if (!request) {
+            return false;
+        }
+        const optional<ocsp_request> reparsed = ocsp_request::parse(request->der().view());
+        if (!reparsed || reparsed->cert_ids().empty()) {
+            return false;
+        }
+        return reparsed->cert_ids()[0].serial_number.size() == serial_length * 2;
+    };
+    EXPECT_TRUE(roundtrip(0x80));
+    EXPECT_TRUE(roundtrip(0x100));
+    EXPECT_TRUE(roundtrip(0x10000));
+}
+
+TEST(OCSPTest, AcceptsUnknownStatusSixAndRejectsStatusSeven) {
+    const byte_t status_six[] = {0x30, 0x03, 0x0A, 0x01, 0x06};
+    const optional<ocsp_response> response = ocsp_response::parse(const_byte_view(status_six, sizeof(status_six)));
+    ASSERT_TRUE(response.has_value());
+    EXPECT_TRUE(response->is_valid());
+    EXPECT_FALSE(response->is_successful());
+    EXPECT_EQ(response->status(), ocsp_response_status::unknown);
+    const byte_t status_seven[] = {0x30, 0x03, 0x0A, 0x01, 0x07};
+    EXPECT_FALSE(ocsp_response::parse(const_byte_view(status_seven, sizeof(status_seven))).has_value());
+}
+
+TEST(OCSPTest, AcceptsRevocationReasonTenBoundary) {
+    const byte_vector alg = ocsp_algorithm();
+    const byte_vector responder = ocsp_responder_name(ocsp_seq({}));
+    const byte_vector certid = ocsp_valid_cert_id();
+    const byte_vector revoked_entry =
+            ocsp_tlv(0xA1, ocsp_concat({ocsp_gen_time(), ocsp_tlv(0xA0, ocsp_tlv(0x0A, {0x0A}))}));
+    const byte_vector tbs = ocsp_default_tbs(responder, ocsp_seq({ocsp_seq({certid, revoked_entry, ocsp_gen_time()})}));
+    const optional<ocsp_response> response =
+            ocsp_response::parse(ocsp_envelope(ocsp_basic(tbs, alg, ocsp_default_signature())).view());
+    ASSERT_TRUE(response.has_value());
+    ASSERT_EQ(response->responses().size(), 1u);
+    EXPECT_EQ(response->responses()[0].status, ocsp_certificate_status::revoked);
+    EXPECT_TRUE(response->responses()[0].has_revocation_reason);
+    EXPECT_EQ(response->responses()[0].revocation_reason, 10u);
+}
+
+TEST(OCSPTest, CoversOcspChainTrustDepthBoundary) {
+    const optional<x509_cert> issuer = fixture_cert("revocation_intermediate.crt");
+    ASSERT_TRUE(issuer.has_value());
+    const string chain_pem = R"PEM(
+-----BEGIN CERTIFICATE-----
+MIICQjCCAeegAwIBAgICArwwCgYIKoZIzj0EAwIwIjEgMB4GA1UEAwwXTmVGb3Jj
+ZSBPQ1NQIENoYWluIENBIDEwIBcNMjAwMTAxMDAwMDAwWhgPMjA1MDAxMDEwMDAw
+MDBaMC0xKzApBgNVBAMMIk5lRm9yY2UgVGhpcmQgUGFydHkgT0NTUCBSZXNwb25k
+ZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCu4KkLaePnCdgslCPh
+yVKrw0Ut5ZBqmQE+pyg8zhJZ07QnLqsgT48XfgUjH4SOgQsG05PEnJ2H1/PhM278
+m5voPuQqIYA+Px1zFZx/EO8yJHRdpftZcFm/xUMH3HyNI83zw7qsDh7DwP3AQMw7
+KSjiM53JK0K0M1kLiihAGwSilvPeCmAdK5jeGy/l0CWdR1hg4VyePvXEO79k4piE
+YJkSVi7Syq0rou3O7kMub2qp3yL8WqgCfz5re1wrvKcbHV/SRPiMulgK5bx9zqRY
+eE1RiAZ8GF++Ojt1HtF4f9CPfUKECZxaFrdaa0vOJ3E7GJswqxIfU51vO2paLNC6
+LfXNAgMBAAGjNTAzMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1Ud
+JQQMMAoGCCsGAQUFBwMJMAoGCCqGSM49BAMCA0kAMEYCIQDAIBCvDeB++xU5QGS2
+3+wWUPbJtKF060u6D3qpd8zeFwIhAP8VqXA2gcZNX97iVO6vwJfSHuZdp8aRwgoC
+9xc5hKsm
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBVzCB/6ADAgECAgIDITAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gQ0EgMjAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDEwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNHADBEAiAJKaNEDPU5
+m29+/2IkWVWTNoAmPksLMwXkjky6C0qlpAIgcPrTE/02HI13SELWVDYHpdE5C7g+
+qberOnwK3kGfo6U=
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWDCB/6ADAgECAgIDIjAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gQ0EgMzAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDIwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBFAiBKDUZ2KRIC
+PuuhdkopqGGxE7TXnhJPNpzGq4krh9ePMgIhAK0t69xqGWHqzFHXq3GtuCUss17W
+op5p+5zJniSeVoID
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWDCB/6ADAgECAgIDIzAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gQ0EgNDAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDMwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBFAiB9IYcl0H8G
+ifdefSk+YZcSyQftT8MosEZ7+32aBvQVbAIhAIlACZzajiZVkhV8+viGuZ1elDp7
+7NYGE+MM58om/WkM
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWTCB/6ADAgECAgIDJDAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gQ0EgNTAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDQwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNJADBGAiEA8w5UnMSq
+WdrOYXvy6vODASjfK9pwFD/DO12IuACJ4AsCIQDyh7nIq/2nwH2zCYUjrbRLj4+N
+saVcXWJmuJReU0W5zg==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWDCB/6ADAgECAgIDJTAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gQ0EgNjAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDUwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBFAiEAgNPJCxor
+gkgtSm428vTHrla6KoUnQ/v9QDN2EKsnlhQCIAOD6hgpY3lI5K0vhNw/1dOYYTa3
+VeSsZp4UI9Fehb9A
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWDCB/6ADAgECAgIDJjAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gQ0EgNzAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDYwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBFAiATJE8HpvJU
+xWtkBRdRv85IOHPxu56Ay86JQBtNPvo7OgIhAOST2NcSwUSSIZTEk1VV73IGEHnl
+l1Yhu7U2OCd+ezuB
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWDCB/6ADAgECAgIDJzAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gUm9vdDAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIENBIDcwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBFAiEAvf0rQKgM
+w7zRwD1yzFPWpBeQ7gmfmHRmjA++KKduCsACIAmw9x7XI4fxWZf0R7J3YJvgBcuk
+L+imPc/5WnIQQB2T
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBWTCB/6ADAgECAgIDhDAKBggqhkjOPQQDAjAiMSAwHgYDVQQDDBdOZUZvcmNl
+IE9DU1AgQ2hhaW4gUm9vdDAgFw0yMDAxMDEwMDAwMDBaGA8yMDUwMDEwMTAwMDAw
+MFowIjEgMB4GA1UEAwwXTmVGb3JjZSBPQ1NQIENoYWluIFJvb3QwWTATBgcqhkjO
+PQIBBggqhkjOPQMBBwNCAARWC4pR1cvIA0C4E50MaJgpsR3coDYl5VQ7cV3wgXo6
++rS3h/hVDgqQxg46Ld92WRcvfxm/BIReicZOHEdW9TbGoyMwITAPBgNVHRMBAf8E
+BTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNJADBGAiEAo5KfA0HM
+c8eYFyDpz2peqIhoKrihvaElM1/VTH0ZvvsCIQDUJfSK6SUArUSWJtbSZmLF/I6J
+Cz1bhQ77zRU+N1w0UA==
+-----END CERTIFICATE-----
+)PEM";
+    string_view cursor = chain_pem.view();
+    vector<byte_vector> certificates;
+    while (true) {
+        const optional<pem_block> block = pem_decode_next(cursor);
+        if (!block) {
+            break;
+        }
+        ASSERT_EQ(block->label, "CERTIFICATE");
+        certificates.push_back(block->der);
+    }
+    ASSERT_EQ(certificates.size(), 9u);
+    const optional<byte_vector> chain_der = ocsp_with_certificates("ocsp_thirdparty.der", certificates);
+    ASSERT_TRUE(chain_der.has_value());
+    const optional<ocsp_response> chain_response = ocsp_response::parse(chain_der->view());
+    ASSERT_TRUE(chain_response.has_value());
+    const optional<x509_cert> ca7 = x509_cert::parse(certificates[7].view());
+    const optional<x509_cert> root = x509_cert::parse(certificates[8].view());
+    ASSERT_TRUE(ca7.has_value());
+    ASSERT_TRUE(root.has_value());
+    EXPECT_TRUE(chain_response->verify_signature(*issuer, vector<x509_cert>{*ca7}));
+    EXPECT_FALSE(chain_response->verify_signature(*issuer, vector<x509_cert>{*root}));
+    EXPECT_FALSE(chain_response->verify_signature(*issuer));
+}

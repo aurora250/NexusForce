@@ -45,7 +45,7 @@ class stacktrace;
  * 快速定义可进一步派生的异常类。
  */
 #define NEFORCE_ERROR_BUILD_DERIVED_CLASS(THIS, BASE, INFO) \
-    struct THIS : BASE {                                    \
+    struct NEFORCE_API THIS : BASE {                        \
         __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)       \
         __NEFORCE_ERROR_TYPE(THIS)                          \
     };
@@ -60,7 +60,7 @@ class stacktrace;
  * 快速定义不可派生的异常类。
  */
 #define NEFORCE_ERROR_BUILD_FINAL_CLASS(THIS, BASE, INFO) \
-    struct THIS final : BASE {                            \
+    struct NEFORCE_API THIS final : BASE {                \
         __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)     \
         __NEFORCE_ERROR_TYPE(THIS)                        \
     };

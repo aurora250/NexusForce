@@ -201,6 +201,7 @@ private:
     bigint exponent2_;
     bigint coefficient_;
     bool has_crt_;
+    bool valid_;
     size_t bit_length_;
     size_t modulus_size_;
 };

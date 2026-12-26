@@ -1125,6 +1125,10 @@ TEST_F(NamedPipeTest, Read_AfterWriteEndClosedAndDrained_ReturnsZero) {
         ::close(temp_fd);
     }
 
+    const int writer_fd = ::open(fifo_path.data(), O_WRONLY | O_NONBLOCK);
+    ASSERT_GE(writer_fd, 0);
+    ::close(writer_fd);
+
     char buffer[4]{};
     EXPECT_EQ(pipe.read(buffer, sizeof(buffer)), 0);
     pipe.close();

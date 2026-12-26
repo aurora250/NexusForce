@@ -7,6 +7,7 @@
 #include <NeForce/network/udp_socket.hpp>
 #include <helper/http_helpers.hpp>
 #include <helper/utils.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -28,10 +29,10 @@ namespace {
         if (!endpoint.has_value()) {
             return {};
         }
-        if (!socket.connect(endpoint.value(), milliseconds{3000})) {
+        if (!socket.connect(endpoint.value(), neforce::test::slow_timeout(milliseconds{3000}))) {
             return {};
         }
-        socket.set_receive_timeout(milliseconds{10000});
+        socket.set_receive_timeout(neforce::test::slow_timeout(milliseconds{10000}));
         socket.send_all(memory_view<const char>(request.data(), request.size()));
         string response;
         char buffer[4096];
@@ -171,6 +172,186 @@ namespace {
             }
         }
         return response;
+    }
+
+    struct h2c_test_client {
+        tcp_socket socket;
+        byte_vector pending;
+        string response_header;
+
+        bool upgrade(const ports port, const string_view request, const milliseconds timeout = milliseconds{3000}) {
+            socket.open(ip_family::inet4);
+            const auto endpoint = ip_address::parse("127.0.0.1", port);
+            if (!endpoint.has_value()) {
+                return false;
+            }
+            if (!socket.connect(endpoint.value(), milliseconds{3000})) {
+                return false;
+            }
+            socket.set_receive_timeout(timeout);
+            socket.send_all(memory_view<const char>(request.data(), request.size()));
+            string raw;
+            char buffer[4096];
+            const auto deadline = steady_clock::now() + timeout;
+            while (raw.find("\r\n\r\n") == string::npos && steady_clock::now() < deadline) {
+                try {
+                    const ssize_t received = socket.receive(memory_view<char>(buffer, sizeof(buffer)));
+                    if (received <= 0) {
+                        break;
+                    }
+                    raw.append(buffer, static_cast<size_t>(received));
+                } catch (...) {
+                    break;
+                }
+            }
+            const size_t header_end = raw.find("\r\n\r\n");
+            if (header_end == string::npos) {
+                return false;
+            }
+            response_header = raw.substr(0, header_end + 4);
+            for (size_t i = header_end + 4; i < raw.size(); ++i) {
+                pending.push_back(static_cast<byte_t>(raw[i]));
+            }
+            return response_header.starts_with("HTTP/1.1 101");
+        }
+
+        bool upgrade(const ports port, const string& request, const milliseconds timeout = milliseconds{3000}) {
+            return upgrade(port, request.view(), timeout);
+        }
+
+        size_t frame_count() const {
+            size_t offset = 0;
+            size_t count = 0;
+            while (pending.size() - offset >= 9) {
+                const size_t length = (static_cast<size_t>(pending[offset]) << 16) |
+                                      (static_cast<size_t>(pending[offset + 1]) << 8) |
+                                      static_cast<size_t>(pending[offset + 2]);
+                if (pending.size() - offset < 9 + length) {
+                    break;
+                }
+                offset += 9 + length;
+                ++count;
+            }
+            return count;
+        }
+
+        vector<neforce::test::decoded_frame> take_frames() {
+            vector<neforce::test::decoded_frame> frames;
+            size_t offset = 0;
+            while (pending.size() - offset >= 9) {
+                const size_t length = (static_cast<size_t>(pending[offset]) << 16) |
+                                      (static_cast<size_t>(pending[offset + 1]) << 8) |
+                                      static_cast<size_t>(pending[offset + 2]);
+                if (pending.size() - offset < 9 + length) {
+                    break;
+                }
+                neforce::test::decoded_frame frame;
+                frame.type = static_cast<http2_frame_type>(pending[offset + 3]);
+                frame.flags = static_cast<http2_flag>(pending[offset + 4]);
+                frame.stream_id = (static_cast<uint32_t>(pending[offset + 5] & 0x7F) << 24) |
+                                  (static_cast<uint32_t>(pending[offset + 6]) << 16) |
+                                  (static_cast<uint32_t>(pending[offset + 7]) << 8) |
+                                  static_cast<uint32_t>(pending[offset + 8]);
+                frame.payload.assign(pending.begin() + static_cast<ptrdiff_t>(offset + 9),
+                                     pending.begin() + static_cast<ptrdiff_t>(offset + 9 + length));
+                frames.push_back(move(frame));
+                offset += 9 + length;
+            }
+            if (offset > 0) {
+                pending.erase(pending.begin(), pending.begin() + static_cast<ptrdiff_t>(offset));
+            }
+            return frames;
+        }
+
+        void send(const byte_vector& bytes) {
+            socket.send_all(memory_view<const char>(reinterpret_cast<const char*>(bytes.data()), bytes.size()));
+        }
+
+        void send(const string_view bytes) { socket.send_all(memory_view<const char>(bytes.data(), bytes.size())); }
+
+        vector<neforce::test::decoded_frame> read_frames(const size_t count,
+                                                         const milliseconds timeout = milliseconds{3000}) {
+            socket.set_receive_timeout(timeout);
+            const auto deadline = steady_clock::now() + timeout;
+            while (frame_count() < count && steady_clock::now() < deadline) {
+                char buffer[4096];
+                try {
+                    const ssize_t received = socket.receive(memory_view<char>(buffer, sizeof(buffer)));
+                    if (received <= 0) {
+                        break;
+                    }
+                    pending.reserve(pending.size() + static_cast<size_t>(received));
+                    for (ssize_t i = 0; i < received; ++i) {
+                        pending.push_back(static_cast<byte_t>(buffer[i]));
+                    }
+                } catch (...) {
+                    break;
+                }
+            }
+            return take_frames();
+        }
+    };
+
+    string h2c_upgrade_request(const string_view method, const string_view path, const string_view body = {}) {
+        string request(method);
+        request += " ";
+        request += path;
+        request += " HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: Upgrade, HTTP2-Settings\r\nUpgrade: h2c\r\n"
+                   "HTTP2-Settings: AAMAAABkAAQAAP__\r\n";
+        if (!body.empty()) {
+            request += "Content-Length: ";
+            request += to_string(body.size());
+            request += "\r\n";
+        }
+        request += "\r\n";
+        request += body;
+        return request;
+    }
+
+    const neforce::test::decoded_frame* h2c_find_frame(const vector<neforce::test::decoded_frame>& frames,
+                                                       const http2_frame_type type, const uint32_t stream_id) {
+        for (const auto& frame: frames) {
+            if (frame.type == type && frame.stream_id == stream_id) {
+                return &frame;
+            }
+        }
+        return nullptr;
+    }
+
+    string h2c_header_value(const neforce::test::decoded_frame& frame, const string_view name) {
+        hpack_decoder decoder;
+        const auto fields = decoder.decode(frame.payload.data(), frame.payload.size());
+        for (const auto& field: fields) {
+            if (field.name.view() == name) {
+                return field.value;
+            }
+        }
+        return {};
+    }
+
+    string h2c_data_payload(const vector<neforce::test::decoded_frame>& frames, const uint32_t stream_id) {
+        string result;
+        for (const auto& frame: frames) {
+            if (frame.type == http2_frame_type::data && frame.stream_id == stream_id && !frame.payload.empty()) {
+                result.append(reinterpret_cast<const char*>(frame.payload.data()), frame.payload.size());
+            }
+        }
+        return result;
+    }
+
+    uint32_t h2c_goaway_code(const neforce::test::decoded_frame& frame) {
+        if (frame.payload.size() < 8) {
+            return 0xFFFFFFFFu;
+        }
+        return (static_cast<uint32_t>(frame.payload[4]) << 24) | (static_cast<uint32_t>(frame.payload[5]) << 16) |
+               (static_cast<uint32_t>(frame.payload[6]) << 8) | static_cast<uint32_t>(frame.payload[7]);
+    }
+
+    bool wait_for_active_connections(http_server& server, const size_t expected, const int iterations = 400) {
+        for (int i = 0; i < iterations && server.active_connections() != expected; ++i) {
+            this_thread::sleep_for_ms(5);
+        }
+        return server.active_connections() == expected;
     }
 
     struct tcp_echo_server {
@@ -473,7 +654,7 @@ TEST(HttpServerHttp3Test, ClientAuthenticationIsolatesTcpAndRotatesTrust) {
     config.private_key_pem = test::read_text_file(private_key);
     config.verify_client = true;
     config.client_trust_store = trust;
-    config.accept_timeout = milliseconds(500);
+    config.accept_timeout = neforce::test::slow_timeout(milliseconds(500));
     config.max_connections = 1;
 
     ASSERT_TRUE(server.start());
@@ -492,8 +673,8 @@ TEST(HttpServerHttp3Test, ClientAuthenticationIsolatesTcpAndRotatesTrust) {
     options.http3_trust_store = trust;
     options.http3_certificate_pem = config.certificate_pem;
     options.http3_private_key_pem = config.private_key_pem;
-    options.connect_timeout = milliseconds(1500);
-    options.receive_timeout = milliseconds(1500);
+    options.connect_timeout = neforce::test::slow_timeout(milliseconds(1500));
+    options.receive_timeout = neforce::test::slow_timeout(milliseconds(1500));
     config.port = server.http3_port();
     const auto url = "https://localhost:" + to_string(config.port.value()) + "/private";
     http_client client(client_ioc, options);
@@ -546,7 +727,7 @@ TEST(HttpServerHttp3Test, StreamProducerSendsIncrementallyWithoutContentLength) 
             if (!write("first")) {
                 return;
             }
-            const auto deadline = steady_clock::now() + milliseconds(1500);
+            const auto deadline = steady_clock::now() + neforce::test::slow_timeout(milliseconds(1500));
             while (!first_seen.load() && steady_clock::now() < deadline) {
                 this_thread::sleep_for_ms(2);
             }
@@ -560,7 +741,7 @@ TEST(HttpServerHttp3Test, StreamProducerSendsIncrementallyWithoutContentLength) 
     http_server::http3_server_config config;
     config.certificate_pem = test::read_text_file(certificate);
     config.private_key_pem = test::read_text_file(private_key);
-    config.accept_timeout = milliseconds(500);
+    config.accept_timeout = neforce::test::slow_timeout(milliseconds(500));
     ASSERT_TRUE(server.enable_http3(config));
     ASSERT_TRUE(server.start());
 
@@ -569,7 +750,9 @@ TEST(HttpServerHttp3Test, StreamProducerSendsIncrementallyWithoutContentLength) 
     options.preferred = http_client::protocol_preference::http3;
     options.fallback_to_http1 = false;
     options.verify_ssl = false;
-    options.receive_timeout = milliseconds(3000);
+    options.connect_timeout = neforce::test::slow_timeout(milliseconds(5000));
+    options.send_timeout = neforce::test::slow_timeout(milliseconds(5000));
+    options.receive_timeout = neforce::test::slow_timeout(milliseconds(3000));
     http_client client(client_ioc, options);
     http_client_request request;
     request.method = http_method::GET();
@@ -2324,16 +2507,23 @@ TEST_F(HttpSessionManagerCoverageTest, CleanupRemovesExpiredAndInvalidatedSessio
     EXPECT_FALSE(manager.session_exists(invalid_id));
     bool saw_expired = false;
     bool saw_invalidated = false;
-    {
-        lock<mutex> lk(events_mutex);
-        for (const auto& event: events) {
-            if (event.type == session_event_type::expired && event.session_id == expired_id) {
-                saw_expired = event.reason == "expired";
-            }
-            if (event.type == session_event_type::invalidated && event.session_id == invalid_id) {
-                saw_invalidated = event.reason == "invalidated";
+    const auto deadline = steady_clock::now() + milliseconds{2000};
+    for (;;) {
+        {
+            lock<mutex> lk(events_mutex);
+            for (const auto& event: events) {
+                if (event.type == session_event_type::expired && event.session_id == expired_id) {
+                    saw_expired = event.reason == "expired";
+                }
+                if (event.type == session_event_type::invalidated && event.session_id == invalid_id) {
+                    saw_invalidated = event.reason == "invalidated";
+                }
             }
         }
+        if ((saw_expired && saw_invalidated) || steady_clock::now() >= deadline) {
+            break;
+        }
+        this_thread::sleep_for_ms(5);
     }
     EXPECT_TRUE(saw_expired);
     EXPECT_TRUE(saw_invalidated);
@@ -2905,6 +3095,757 @@ TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeCompletesHandshakeForGetAndHead)
     EXPECT_FALSE(server.is_running());
     get_socket.close();
     head_socket.close();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeServesGetHeadAndPostResponses) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "get-body";
+    });
+    server.router().head("/head", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "head-body";
+    });
+    server.router().post("/post", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "post:";
+        response.body += request.body;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+        EXPECT_TRUE(client.response_header.starts_with("HTTP/1.1 101"));
+        const auto initial = client.read_frames(1);
+        ASSERT_FALSE(initial.empty());
+        EXPECT_EQ(initial[0].type, http2_frame_type::settings);
+        EXPECT_EQ(initial[0].stream_id, 0u);
+
+        client.send(neforce::test::handshake());
+        const auto frames = client.read_frames(3);
+        bool settings_ack = false;
+        for (const auto& frame: frames) {
+            if (frame.type == http2_frame_type::settings && (frame.flags & http2_flag::ack) != http2_flag::none) {
+                settings_ack = true;
+            }
+        }
+        EXPECT_TRUE(settings_ack);
+        const auto* headers = h2c_find_frame(frames, http2_frame_type::headers, 1);
+        ASSERT_NE(headers, nullptr);
+        EXPECT_EQ(h2c_header_value(*headers, ":status"), "200");
+        EXPECT_EQ(h2c_data_payload(frames, 1), "get-body");
+        client.socket.close();
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("HEAD", "/head")));
+        const auto initial = client.read_frames(1);
+        ASSERT_FALSE(initial.empty());
+        EXPECT_EQ(initial[0].type, http2_frame_type::settings);
+
+        client.send(neforce::test::handshake());
+        const auto frames = client.read_frames(2);
+        const auto* headers = h2c_find_frame(frames, http2_frame_type::headers, 1);
+        ASSERT_NE(headers, nullptr);
+        EXPECT_EQ(h2c_header_value(*headers, ":status"), "200");
+        EXPECT_NE(headers->flags & http2_flag::end_stream, http2_flag::none);
+        bool saw_data = false;
+        for (const auto& frame: frames) {
+            if (frame.type == http2_frame_type::data && frame.stream_id == 1) {
+                saw_data = true;
+            }
+        }
+        EXPECT_FALSE(saw_data);
+        client.socket.close();
+    }
+
+    {
+        const string body = "payload";
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("POST", "/post", body.view())));
+        const auto initial = client.read_frames(1);
+        ASSERT_FALSE(initial.empty());
+        EXPECT_EQ(initial[0].type, http2_frame_type::settings);
+
+        client.send(neforce::test::handshake());
+        const auto frames = client.read_frames(3);
+        const auto* headers = h2c_find_frame(frames, http2_frame_type::headers, 1);
+        ASSERT_NE(headers, nullptr);
+        EXPECT_EQ(h2c_header_value(*headers, ":status"), "200");
+        EXPECT_EQ(h2c_data_payload(frames, 1), "post:payload");
+        client.socket.close();
+    }
+
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeStreamingResponseUsesStoppedWriter) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/stream", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.stream_body = [](http_response::body_writer writer) {
+            EXPECT_TRUE(writer("one"));
+            EXPECT_TRUE(writer("two"));
+        };
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/stream")));
+    const auto initial = client.read_frames(1);
+    ASSERT_FALSE(initial.empty());
+    EXPECT_EQ(initial[0].type, http2_frame_type::settings);
+
+    client.send(neforce::test::handshake());
+    const auto frames = client.read_frames(5);
+    const auto* headers = h2c_find_frame(frames, http2_frame_type::headers, 1);
+    ASSERT_NE(headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(frames, 1), "onetwo");
+    size_t data_frames = 0;
+    bool saw_end_stream = false;
+    for (const auto& frame: frames) {
+        if (frame.type == http2_frame_type::data && frame.stream_id == 1) {
+            ++data_frames;
+            if ((frame.flags & http2_flag::end_stream) != http2_flag::none) {
+                saw_end_stream = true;
+            }
+        }
+    }
+    EXPECT_EQ(data_frames, 3u);
+    EXPECT_TRUE(saw_end_stream);
+
+    http2_ping_frame ping;
+    ping.opaque_data = 0x0102030405060708ULL;
+    client.send(http2_framer::encode_ping_frame(ping));
+    const auto pong = client.read_frames(1);
+    ASSERT_EQ(pong.size(), 1u);
+    EXPECT_EQ(pong[0].type, http2_frame_type::ping);
+    EXPECT_NE(pong[0].flags & http2_flag::ack, http2_flag::none);
+    ASSERT_EQ(pong[0].payload.size(), 8u);
+    EXPECT_EQ(pong[0].payload[0], 0x01);
+    EXPECT_EQ(pong[0].payload[7], 0x08);
+
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeHonorsResetStreamAndPing) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    client.send(neforce::test::handshake());
+    ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+    const vector<hpack_header_field> headers{
+            {":method", "POST"}, {":scheme", "http"}, {":path", "/reset"}, {":authority", "127.0.0.1"}};
+    byte_vector bytes = neforce::test::make_headers_frame(3, headers, false);
+    http2_rst_stream_frame reset;
+    reset.stream_id = 3;
+    reset.error_code = http2_error::cancel;
+    const auto reset_bytes = http2_framer::encode_rst_stream_frame(reset);
+    bytes.insert(bytes.end(), reset_bytes.begin(), reset_bytes.end());
+    http2_ping_frame ping;
+    ping.opaque_data = 0x1122334455667788ULL;
+    const auto ping_bytes = http2_framer::encode_ping_frame(ping);
+    bytes.insert(bytes.end(), ping_bytes.begin(), ping_bytes.end());
+    client.send(bytes);
+
+    const auto frames = client.read_frames(1);
+    ASSERT_EQ(frames.size(), 1u);
+    EXPECT_EQ(frames[0].type, http2_frame_type::ping);
+    EXPECT_NE(frames[0].flags & http2_flag::ack, http2_flag::none);
+    ASSERT_EQ(frames[0].payload.size(), 8u);
+    EXPECT_EQ(frames[0].payload[0], 0x11);
+    EXPECT_EQ(frames[0].payload[7], 0x88);
+
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeClosesAfterPeerGoawayWithActiveStream) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    server.router().post("/post", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "post:";
+        response.body += request.body;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    client.send(neforce::test::handshake());
+    ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+    const vector<hpack_header_field> headers{
+            {":method", "POST"}, {":scheme", "http"}, {":path", "/post"}, {":authority", "127.0.0.1"}};
+    byte_vector bytes = neforce::test::make_headers_frame(3, headers, false);
+    http2_goaway_frame goaway;
+    goaway.last_stream_id = 0;
+    goaway.error_code = http2_error::no_error;
+    const auto goaway_bytes = http2_framer::encode_goaway_frame(goaway);
+    bytes.insert(bytes.end(), goaway_bytes.begin(), goaway_bytes.end());
+    const auto data = neforce::test::make_data_frame(3, "late", true);
+    bytes.insert(bytes.end(), data.begin(), data.end());
+    client.send(bytes);
+
+    const auto frames = client.read_frames(4);
+    const auto* response_headers = h2c_find_frame(frames, http2_frame_type::headers, 3);
+    ASSERT_NE(response_headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*response_headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(frames, 3), "post:late");
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+
+    client.socket.close();
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeRejectsInvalidSettingsAndFrames) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+        ASSERT_FALSE(client.read_frames(1).empty());
+        client.send(neforce::test::handshake({{http2_settings_id::enable_push, 2}}));
+        const auto frames = client.read_frames(1);
+        ASSERT_FALSE(frames.empty());
+        EXPECT_EQ(frames[0].type, http2_frame_type::goaway);
+        EXPECT_EQ(h2c_goaway_code(frames[0]), static_cast<uint32_t>(http2_error::protocol_error));
+        EXPECT_TRUE(wait_for_active_connections(server, 0));
+        client.socket.close();
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+        ASSERT_FALSE(client.read_frames(1).empty());
+        byte_vector bytes = neforce::test::handshake();
+        byte_vector malformed_ping = neforce::test::raw_frame_header(4, http2_frame_type::ping, http2_flag::none, 0);
+        malformed_ping.resize(13, 0);
+        bytes.insert(bytes.end(), malformed_ping.begin(), malformed_ping.end());
+        client.send(bytes);
+        const auto frames = client.read_frames(2);
+        const auto* goaway = h2c_find_frame(frames, http2_frame_type::goaway, 0);
+        ASSERT_NE(goaway, nullptr);
+        EXPECT_EQ(h2c_goaway_code(*goaway), static_cast<uint32_t>(http2_error::frame_size_error));
+        EXPECT_TRUE(wait_for_active_connections(server, 0));
+        client.socket.close();
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+        ASSERT_FALSE(client.read_frames(1).empty());
+        const string invalid_preface(24, 'x');
+        client.send(invalid_preface.view());
+        const auto frames = client.read_frames(1);
+        ASSERT_FALSE(frames.empty());
+        EXPECT_EQ(frames[0].type, http2_frame_type::goaway);
+        EXPECT_EQ(h2c_goaway_code(frames[0]), static_cast<uint32_t>(http2_error::protocol_error));
+        EXPECT_TRUE(wait_for_active_connections(server, 0));
+        client.socket.close();
+    }
+
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeServerStopSendsGoawayAndReleasesAccounting) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+
+    server.stop();
+    EXPECT_FALSE(server.is_running());
+    const auto frames = client.read_frames(1);
+    const auto* goaway = h2c_find_frame(frames, http2_frame_type::goaway, 0);
+    ASSERT_NE(goaway, nullptr);
+    EXPECT_EQ(h2c_goaway_code(*goaway), static_cast<uint32_t>(http2_error::no_error));
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    client.socket.close();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeLimitFallsBackAndReleasesSlot) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.max_h2c_upgrades = 1;
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client first;
+    ASSERT_TRUE(first.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(first.read_frames(1).empty());
+
+    const string fallback = raw_http_exchange(port, "GET /get HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                    "Connection: Upgrade, HTTP2-Settings, close\r\nUpgrade: h2c\r\n"
+                                                    "HTTP2-Settings: AAMAAABkAAQAAP__\r\n\r\n");
+    EXPECT_TRUE(fallback.starts_with("HTTP/1.1 200"));
+    EXPECT_TRUE(fallback.ends_with("\r\n\r\nok"));
+
+    first.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+
+    h2c_test_client second;
+    ASSERT_TRUE(second.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    EXPECT_TRUE(second.response_header.starts_with("HTTP/1.1 101"));
+    ASSERT_FALSE(second.read_frames(1).empty());
+    second.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cAbruptCloseWhileWaitingForPreface) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.router().get("/get", [](http_request&, http_response& response) { response.body = "ok"; });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeSplitPrefaceCompletesHandshake) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+
+    const byte_vector handshake = neforce::test::handshake();
+    ASSERT_GT(handshake.size(), 16u);
+    byte_vector first;
+    first.insert(first.end(), handshake.begin(), handshake.begin() + 10);
+    client.send(first);
+    this_thread::sleep_for_ms(50);
+    byte_vector rest;
+    rest.insert(rest.end(), handshake.begin() + 10, handshake.end());
+    client.send(rest);
+
+    const auto frames = client.read_frames(3);
+    const auto* headers = h2c_find_frame(frames, http2_frame_type::headers, 1);
+    ASSERT_NE(headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(frames, 1), "ok");
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeWriteBufferOverflowSendsGoaway) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/big", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = string(5u * 1024u * 1024u, 'b');
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/big")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    byte_vector bytes = neforce::test::handshake(
+            {{http2_settings_id::initial_window_size, static_cast<uint32_t>(http2_max_window_size.bytes())}});
+    const auto update = neforce::test::make_window_update(0, http2_max_window_size - http2_default_initial_window_size);
+    bytes.insert(bytes.end(), update.begin(), update.end());
+    client.send(bytes);
+
+    const auto frames = client.read_frames(2);
+    const auto* goaway = h2c_find_frame(frames, http2_frame_type::goaway, 0);
+    ASSERT_NE(goaway, nullptr);
+    EXPECT_EQ(h2c_goaway_code(*goaway), static_cast<uint32_t>(http2_error::enhance_your_calm));
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    client.socket.close();
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeGoawayWithoutActiveStreamsKeepsConnectionOpen) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    client.send(neforce::test::handshake());
+    ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+    http2_goaway_frame goaway;
+    goaway.last_stream_id = 1;
+    goaway.error_code = http2_error::no_error;
+    client.send(http2_framer::encode_goaway_frame(goaway));
+    http2_ping_frame ping;
+    ping.opaque_data = 0x0102030405060708ULL;
+    client.send(http2_framer::encode_ping_frame(ping));
+    const auto frames = client.read_frames(1);
+    ASSERT_EQ(frames.size(), 1u);
+    EXPECT_EQ(frames[0].type, http2_frame_type::ping);
+    EXPECT_NE(frames[0].flags & http2_flag::ack, http2_flag::none);
+    ASSERT_EQ(frames[0].payload.size(), 8u);
+    EXPECT_EQ(frames[0].payload[0], 0x01);
+    EXPECT_EQ(frames[0].payload[7], 0x08);
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeHandlesConcurrentStreamsAndBufferedBodies) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    server.router().post("/post", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "post:";
+        response.body += request.body;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    client.send(neforce::test::handshake());
+    ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+    const vector<hpack_header_field> headers{
+            {":method", "POST"}, {":scheme", "http"}, {":path", "/post"}, {":authority", "127.0.0.1"}};
+    byte_vector bytes = neforce::test::make_headers_frame(3, headers, false);
+    const auto first_data = neforce::test::make_data_frame(3, "abc", false);
+    bytes.insert(bytes.end(), first_data.begin(), first_data.end());
+    client.send(bytes);
+    const auto updates = client.read_frames(2);
+    ASSERT_EQ(updates.size(), 2u);
+    for (const auto& frame: updates) {
+        EXPECT_EQ(frame.type, http2_frame_type::window_update);
+    }
+
+    client.send(neforce::test::make_headers_frame(5, headers, true));
+    const auto fifth = client.read_frames(2);
+    const auto* fifth_headers = h2c_find_frame(fifth, http2_frame_type::headers, 5);
+    ASSERT_NE(fifth_headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*fifth_headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(fifth, 5), "post:");
+
+    client.send(neforce::test::make_data_frame(3, "de", true));
+    const auto third = client.read_frames(4);
+    const auto* third_headers = h2c_find_frame(third, http2_frame_type::headers, 3);
+    ASSERT_NE(third_headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*third_headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(third, 3), "post:abcde");
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeRejectsOversizedAndMismatchedBodies) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.h2_max_request_body_size = 4_B;
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    server.router().post("/post", [](http_request& request, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "post:";
+        response.body += request.body;
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+        ASSERT_FALSE(client.read_frames(1).empty());
+        client.send(neforce::test::handshake());
+        ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+        const vector<hpack_header_field> headers{{":method", "POST"},
+                                                 {":scheme", "http"},
+                                                 {":path", "/post"},
+                                                 {":authority", "127.0.0.1"},
+                                                 {"content-length", "5"}};
+        byte_vector bytes = neforce::test::make_headers_frame(3, headers, false);
+        const auto body = neforce::test::make_data_frame(3, "", true);
+        bytes.insert(bytes.end(), body.begin(), body.end());
+        client.send(bytes);
+        const auto frames = client.read_frames(1);
+        ASSERT_EQ(frames.size(), 1u);
+        EXPECT_EQ(frames[0].type, http2_frame_type::rst_stream);
+        EXPECT_EQ(frames[0].stream_id, 3u);
+        ASSERT_GE(frames[0].payload.size(), 4u);
+        EXPECT_EQ(endian::read_be32(frames[0].payload.data()), static_cast<uint32_t>(http2_error::protocol_error));
+        client.socket.close();
+        EXPECT_TRUE(wait_for_active_connections(server, 0));
+    }
+
+    {
+        h2c_test_client client;
+        ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+        ASSERT_FALSE(client.read_frames(1).empty());
+        client.send(neforce::test::handshake());
+        ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+        const vector<hpack_header_field> headers{
+                {":method", "POST"}, {":scheme", "http"}, {":path", "/post"}, {":authority", "127.0.0.1"}};
+        byte_vector bytes = neforce::test::make_headers_frame(3, headers, false);
+        const auto body = neforce::test::make_data_frame(3, "0123456789", true);
+        bytes.insert(bytes.end(), body.begin(), body.end());
+        client.send(bytes);
+        const auto frames = client.read_frames(3);
+        const auto* reset = h2c_find_frame(frames, http2_frame_type::rst_stream, 3);
+        ASSERT_NE(reset, nullptr);
+        ASSERT_GE(reset->payload.size(), 4u);
+        EXPECT_EQ(endian::read_be32(reset->payload.data()), static_cast<uint32_t>(http2_error::enhance_your_calm));
+        bool connection_credit = false;
+        bool stream_credit = false;
+        for (const auto& frame: frames) {
+            if (frame.type == http2_frame_type::window_update && frame.stream_id == 0) {
+                connection_credit = true;
+            }
+            if (frame.type == http2_frame_type::window_update && frame.stream_id == 3) {
+                stream_credit = true;
+            }
+        }
+        EXPECT_TRUE(connection_credit);
+        EXPECT_TRUE(stream_credit);
+
+        http2_ping_frame ping;
+        ping.opaque_data = 9;
+        client.send(http2_framer::encode_ping_frame(ping));
+        const auto pong = client.read_frames(1);
+        ASSERT_EQ(pong.size(), 1u);
+        EXPECT_EQ(pong[0].type, http2_frame_type::ping);
+        EXPECT_NE(pong[0].flags & http2_flag::ack, http2_flag::none);
+        client.socket.close();
+        EXPECT_TRUE(wait_for_active_connections(server, 0));
+    }
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeUnlimitedConnectionsAndDefaultBodyLimit) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.max_h2_connections = 0;
+    server.h2_max_request_body_size = 0_B;
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    client.send(neforce::test::handshake());
+    const auto frames = client.read_frames(3);
+    const auto* headers = h2c_find_frame(frames, http2_frame_type::headers, 1);
+    ASSERT_NE(headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(frames, 1), "ok");
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeMaxConnectionsLimitRejectsWithoutSession) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.max_h2_connections = 1;
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client first;
+    ASSERT_TRUE(first.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(first.read_frames(1).empty());
+
+    const string fallback = raw_http_exchange(port, "GET /get HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                                                    "Connection: Upgrade, HTTP2-Settings, close\r\nUpgrade: h2c\r\n"
+                                                    "HTTP2-Settings: AAMAAABkAAQAAP__\r\n\r\n");
+    EXPECT_TRUE(fallback.starts_with("HTTP/1.1 200"));
+    EXPECT_TRUE(fallback.ends_with("\r\n\r\nok"));
+    EXPECT_TRUE(wait_for_active_connections(server, 1));
+    first.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
+}
+
+TEST_F(HttpServerUpgradeCoverageTest, H2cUpgradeSupportsServerPushOnNewStream) {
+    const ports port = reserve_loopback_port();
+    ASSERT_NE(port.value(), 0u);
+    reactor ioc;
+    http_server server(port, ioc, 1);
+    server.h2_drain_timeout = milliseconds{20};
+    server.router().get("/get", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "ok";
+    });
+    server.router().get("/root", [](http_request& request, http_response& response) {
+        static_cast<void>(request.push("/asset"));
+        response.status = http_status::ok;
+        response.body = "root";
+    });
+    server.router().get("/asset", [](http_request&, http_response& response) {
+        response.status = http_status::ok;
+        response.body = "asset";
+    });
+    if (!server.start()) {
+        GTEST_SKIP() << "http_server failed to bind local port";
+    }
+
+    h2c_test_client client;
+    ASSERT_TRUE(client.upgrade(port, h2c_upgrade_request("GET", "/get")));
+    ASSERT_FALSE(client.read_frames(1).empty());
+    client.send(neforce::test::handshake({{http2_settings_id::enable_push, 1}}));
+    ASSERT_EQ(client.read_frames(3).size(), 3u);
+
+    const vector<hpack_header_field> headers{
+            {":method", "GET"}, {":scheme", "http"}, {":path", "/root"}, {":authority", "127.0.0.1"}};
+    client.send(neforce::test::make_headers_frame(3, headers, true));
+    const auto frames = client.read_frames(5);
+    const auto* promise = h2c_find_frame(frames, http2_frame_type::push_promise, 3);
+    ASSERT_NE(promise, nullptr);
+    ASSERT_GE(promise->payload.size(), 4u);
+    EXPECT_EQ(endian::read_be32(promise->payload.data()), 2u);
+    const auto* pushed_headers = h2c_find_frame(frames, http2_frame_type::headers, 2);
+    ASSERT_NE(pushed_headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*pushed_headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(frames, 2), "asset");
+    const auto* original_headers = h2c_find_frame(frames, http2_frame_type::headers, 3);
+    ASSERT_NE(original_headers, nullptr);
+    EXPECT_EQ(h2c_header_value(*original_headers, ":status"), "200");
+    EXPECT_EQ(h2c_data_payload(frames, 3), "root");
+    client.socket.close();
+    EXPECT_TRUE(wait_for_active_connections(server, 0));
+    server.stop();
 }
 
 TEST_F(HttpServerConnectCoverageTest, ConnectTunnelRelaysTrafficAndHalfCloses) {

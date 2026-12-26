@@ -128,6 +128,7 @@ void http3_server::start() {
     if (control_stream_ == numeric_traits<uint64_t>::max()) {
         NEFORCE_THROW_EXCEPTION(http_exception("Failed to open HTTP/3 control stream"));
     }
+    session_.register_local_critical_stream(control_stream_);
     const byte_vector control = session_.make_control_stream();
     if (transport_.send_stream(control_stream_, true, control.data(), control.size(), false) !=
         http3_send_result::accepted) {

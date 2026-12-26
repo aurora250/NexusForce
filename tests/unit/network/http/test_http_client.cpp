@@ -3,6 +3,7 @@
 #include <NeForce/network/ssl/ssl_socket.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <helper/http_helpers.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -3506,7 +3507,7 @@ TEST_F(HttpClientStreamIoTest, StreamHttpsIdleTimeoutReportsTimedOut) {
     });
     http_client::config cfg;
     cfg.verify_ssl = false;
-    cfg.stream_idle_timeout = milliseconds(80);
+    cfg.stream_idle_timeout = milliseconds(1000);
     cfg.connect_timeout = milliseconds(2000);
     cfg.send_timeout = milliseconds(2000);
     cfg.receive_timeout = milliseconds(1000);
@@ -4048,9 +4049,9 @@ TEST_F(HttpClientRetryIoTest, RetryOnUnprocessedFailureHonorsTransportRetryPolic
     });
     http_client::config cfg;
     cfg.verify_ssl = false;
-    cfg.connect_timeout = milliseconds(1000);
-    cfg.send_timeout = milliseconds(1000);
-    cfg.receive_timeout = milliseconds(1000);
+    cfg.connect_timeout = neforce::test::slow_timeout(milliseconds(1000));
+    cfg.send_timeout = neforce::test::slow_timeout(milliseconds(1000));
+    cfg.receive_timeout = neforce::test::slow_timeout(milliseconds(1000));
     cfg.retry.max_attempts = 2;
     cfg.retry.initial_backoff = milliseconds(10);
     cfg.retry.max_backoff = milliseconds(20);

@@ -22,13 +22,13 @@ namespace {
     constexpr auto max_client_hello_size = 16_KB;
     constexpr auto tls_content_type_handshake = static_cast<uint8_t>(tls_content_type::handshake);
 
-    bool wait_readable(const native_socket_type fd, const int milliseconds) {
+    bool wait_readable(const native_socket_type fd, const milliseconds ms) {
         ::fd_set set;
         FD_ZERO(&set);
         FD_SET(fd, &set);
         ::timeval timeout{};
-        timeout.tv_sec = milliseconds / 1000;
-        timeout.tv_usec = static_cast<long>((milliseconds % 1000) * 1000);
+        timeout.tv_sec = ms.count() / 1000;
+        timeout.tv_usec = static_cast<long>((ms.count() % 1000) * 1000);
 #ifdef NEFORCE_PLATFORM_WINDOWS
         return ::select(0, &set, nullptr, nullptr, &timeout) > 0;
 #else
@@ -97,15 +97,30 @@ namespace {
     }
 
     optional<string> peek_client_hello_server_name(const native_socket_type fd, const bool wait) {
-        static constexpr int wait_slices = 50;
+        static constexpr auto wait_timeout = milliseconds(5000);
+        const milliseconds deadline = steady_clock::now_milliseconds() + wait_timeout;
+
         byte_vector buffer(static_cast<size_t>(max_client_hello_size.bytes()), byte_t{0});
-        for (int attempt = 0; attempt < (wait ? wait_slices : 1); ++attempt) {
-            if (!wait_readable(fd, wait ? 100 : 0)) {
-                continue;
+        while (true) {
+            if (wait) {
+                const milliseconds remaining = deadline - steady_clock::now_milliseconds();
+                if (remaining.count() <= 0) {
+                    return none;
+                }
+                const milliseconds slice = remaining.count() > 100 ? 100 : remaining;
+                if (!wait_readable(fd, slice)) {
+                    continue;
+                }
+            } else if (!wait_readable(fd, 0)) {
+                return none;
             }
             const int available = peek_bytes(fd, buffer.data(), static_cast<int>(buffer.size()));
             if (available <= 0) {
                 if (available < 0 && peek_would_block()) {
+                    if (!wait) {
+                        return none;
+                    }
+                    this_thread::sleep_for_ms(1);
                     continue;
                 }
                 return none;
@@ -145,8 +160,13 @@ namespace {
                     }
                 }
             }
+            if (!wait) {
+                return none;
+            }
+            // A partial TLS record already makes the socket readable.
+            // Yield briefly so the rest of the ClientHello can arrive instead of spinning on the same bytes.
+            this_thread::sleep_for_ms(1);
         }
-        return none;
     }
 } // namespace
 

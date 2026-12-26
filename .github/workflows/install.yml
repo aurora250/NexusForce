@@ -146,7 +146,7 @@ jobs:
           library = json.load(open(os.environ["LIBRARY_MANIFEST"], encoding="utf-8"))
           consumer = json.load(open(os.environ["CONSUMER_MANIFEST"], encoding="utf-8"))
 
-          for field in ("builtin-baseline", "dependencies", "default-features"):
+          for field in ("builtin-baseline", "dependencies", "features", "default-features"):
               if library.get(field) != consumer.get(field):
                   print(f"::error::the consumer manifest differs from vcpkg.json in '{field}'")
                   sys.exit(1)

@@ -337,6 +337,8 @@
 
 ### 🔧 Improvements
 
+- 仅在启用的可选依赖、测试或基准需要第三方库时自动选择 vcpkg 工具链，并按开关传递 manifest features；全部关闭时不再要求本地 vcpkg，可直接独立构建。
+- 将 `inner` 内部命名空间在 GCC/Clang 下默认标记为 hidden 可见性，减少消费者侧内部符号导出，同时保留显式 `NEFORCE_API` 导出。
 - Release 构建为库目标启用 LTO，静态库向消费者传递对应 LTO 链接选项，工具链不支持时自动跳过。
 - 优化 `log_formatter`，占位符类型预解析、直接追加输出、时间格式化固定缓冲、单 `{message}` 快速路径。
 - 通用 `format()` 增加简单 `{}` 与十进制整数快速路径。
@@ -655,10 +657,31 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 DNS 消息与响应解析器解码 RDATA 域名时未限制在 RDATA 边界内的问题，SVCB/HTTPS 目标名、SIG/RRSIG 签名名以及 CNAME/NS/PTR/MX/SRV/NAPTR 等名称缺少终止符且报文后续字节为 `0x00` 时会越界读取，Debug 触发断言、Release 可能段错误，现统一在未压缩路径拒绝越过 RDATA 边界的名称。
+- 修复 `dns_resolver` 解析 CAA 记录空值时对 RDATA 末尾元素取地址导致 Debug 触发 vector 越界断言的问题，改为基于 RDATA 数据指针构造空值。
+- 修复 `dns_resolver` 的 DoH HTTP/1 `Content-Length` 处理，非法数值不再泄漏 `typecast_exception`，`0` 按合法长度处理，声明长度超过实际可用字节时按不完整响应返回解析错误，异步读取在对端提前关闭时按响应结束处理并由响应解析统一判定。
+- 修复同步 DoH HTTP/2 忽略 `exchange.failed()` 状态导致接受长度不匹配响应的问题，HTTP/2 头部的 `:status` 与 `content-length` 改为严格十进制解析，不再抛出非契约异常。
+- 修复 DNS 区域传送 TSIG 校验，根密钥名 `.` 的响应 TSIG variables 现规范编码为根名称，按 RFC 8945 接受长度不小于最小值的截断 MAC，同时保持常量时间前缀比较并拒绝过短、过长或被篡改的 MAC。
+- 修复 `dns_resolver` UDP 源端口轮换因在 pending 查询登记之后检查 `pending_queries_` 而永不触发的问题；并发查询登记时增加 query ID 碰撞检测与重新分配，避免高并发下覆盖已有 pending 查询。
+- 修复 RSA CRT 私钥运算将秘密素数传入公开 Montgomery 缓存查找、可能通过缓存前缀比较泄漏时序信息的问题，新增专用秘密模数 Montgomery 上下文，秘密素数不再进入线程本地公开缓存。
+- 修复 `reactor::async_submit` 的 connect 路径在取消槽已取消时仍发起连接、导致 FreeBSD 返回 `ECONNREFUSED` 而非 `operation_canceled` 的问题。
+- 修复 FreeBSD QEMU 上 WebSocket 控制帧队列溢出用例因逐帧写入被事件循环提前冲刷而不稳定触发的问题，同时调整 HTTP TLS 流空闲超时用例，在 arm64 TCG 下等待响应正文到达后再验证超时。
+- 修复 FreeBSD 上 TLS acceptor 预读 SNI 时，ClientHello 分片已到达但记录不完整仍反复读取同一前缀、导致回退默认上下文的问题；DTLS 1.2/1.3 应用数据写入按 FreeBSD 默认 UDP `maxdgram` 分片，避免大写入因 `EMSGSIZE` 失败。
+- 修复 TLS 1.2 服务端未回应 RFC 5746 `renegotiation_info` 导致 OpenSSL 3.5 默认客户端拒绝握手的问题。
+- 修复 TLS 1.3 会话恢复的 `resumption_master_secret` 未覆盖完整握手 transcript 导致与 OpenSSL/BoringSSL 互操作失败的 PSK binder 问题。
+- 修复 TLS 1.3 CertificateRequest 拒绝 OpenSSL 的 `compress_certificate` 扩展、以及服务端发送非空握手证书请求上下文导致 BoringSSL 解码失败的问题。
+- 修复 TLS 1.2/1.3 服务端在 ALPN 列表合法但无交集时未发送 `no_application_protocol` 告警的问题，并修复 TLS 1.3 服务端恢复会话时 `session_reused` 未同步的问题。
+- 修复 MSVC ARM64 上标量单精度浮点比较读取 lane 时被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
+- 修复 `datetime::to_RFC1123` 未将带时区时间转换为 UTC 的问题，保证西时区下的 HTTP 日期校验结果正确。
+- 修复 `stacktrace::current` 依赖构造调用帧数、在 ARM64 尾调用优化下漏掉直接调用者帧的问题，改为在 `current` 内直接捕获堆栈。
+- 修复 FreeBSD CI 测试未复制 `tests/resource` 导致用例缺少证书与向量数据的问题。
 - 修复 GCC C++14 + LTO 下匿名结构常量 `limb_count` 的 ODR 使用导致链接失败
 - 修复 TLS 服务端在并发握手时过早丢弃连接导致客户端随机 SSL EOF。
 - 修复向已断开 TLS 对端写入触发 SIGPIPE 终止进程。
 - 修复 h2c 升级响应在客户端前言就绪前发送造成的间歇性丢帧/超时。
+- 修复 HTTP/2 连接上限达到时 h2c 升级在发送 101 后直接断开的问题，现于升级前检查并回退为 HTTP/1.1。
+- 修复 QUIC 接收处理器尚未安装时排队的单向流 STREAM/FIN 在流回收后丢失的问题，避免 HTTP/3 对端关闭关键控制流时偶发漏报 H3_CLOSED_CRITICAL_STREAM。
+- 将 TLS 服务端并发握手待处理窗口提升至至少 256，避免高并发 TLS 客户端在压测下被随机丢弃。
 - 修复 GCC LTO 构建中的 `json_value`/`toml_value` 内联字符串构造拷贝长度按内联容量截断
 - 修复 DNS 同步 DoH 在 `doh_http2=true` 但服务端未协商 `h2` 时新建第二条 TLS 连接、触发服务端并发握手限制导致查询失败的问题，改为复用已建立的连接完成 HTTP/1.1 回退。
 - 修复 QUIC 控制帧与 flush_queue 瞬时失败错误断连、flush 节流、非阻塞 UDP 收发与测试 harness 超时丢包

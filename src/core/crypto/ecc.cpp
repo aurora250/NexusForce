@@ -125,12 +125,12 @@ namespace {
     }
 
     void field_to_fixed(const bigint& value, const inner::ct_curve_context& context, uint32_t* fixed) {
-        const byte_vector bytes = value.to_bytes(context.field_bytes);
+        const byte_vector bytes = value.to_fixed_bytes(context.field_bytes);
         inner::ct_from_bytes(fixed, context.field.count, bytes.data(), bytes.size());
     }
 
     void scalar_to_fixed(const bigint& value, const inner::ct_curve_context& context, uint32_t* fixed) {
-        const byte_vector bytes = value.to_bytes(context.order_bytes);
+        const byte_vector bytes = value.to_fixed_bytes(context.order_bytes);
         inner::ct_from_bytes(fixed, context.order.count, bytes.data(), bytes.size());
     }
 
@@ -161,7 +161,7 @@ namespace {
         if (total > context.order.bits) {
             value = value.shr(total - context.order.bits);
         }
-        const byte_vector bytes = value.to_bytes(context.order_bytes);
+        const byte_vector bytes = value.to_fixed_bytes(context.order_bytes);
         inner::ct_from_bytes(scalar, context.order.count, bytes.data(), bytes.size());
         inner::ct_reduce_once(scalar, scalar, context.order);
         inner::ct_reduce_once(scalar, scalar, context.order);
@@ -237,18 +237,34 @@ namespace {
         }
     }
 
+    void rfc6979_candidate_to_fixed(uint32_t* fixed, const byte_t* candidate, const size_t bytes,
+                                    const inner::ct_curve_context& context) {
+        inner::ct_zero(fixed, context.order.count);
+        const size_t total = bytes * 8;
+        const size_t shift = total > context.order.bits ? total - context.order.bits : 0;
+        for (size_t bit = 0; bit < context.order.bits; ++bit) {
+            const size_t source = shift + bit;
+            const byte_t current = candidate[bytes - 1 - source / 8];
+            const uint32_t value = (static_cast<uint32_t>(current) >> (source % 8)) & 1U;
+            fixed[bit / 32] |= value << (bit % 32);
+        }
+    }
+
     class rfc6979_generator {
     public:
-        rfc6979_generator(const curve_params& cp, const bigint& private_key, const_byte_view digest) :
+        rfc6979_generator(const curve_params& cp, const inner::ct_curve_context& context, const uint32_t* private_key,
+                          const_byte_view digest) :
         cp_(cp),
+        context_(context),
         algorithm_(default_digest(cp.curve)),
         rlen_((cp.n.bit_length() + 7) / 8),
         v_(digest_size(algorithm_), 0x01),
         k_(digest_size(algorithm_), 0x00) {
             const bigint z = bits_to_int(digest, cp.n.bit_length()).mod(cp.n);
-            const byte_vector x = private_key.to_bytes(rlen_, true);
-            const inner::scrub_guard x_guard(const_cast<byte_t*>(x.data()), x.size());
-            const byte_vector z_bytes = z.to_bytes(rlen_, true);
+            byte_vector x(rlen_, 0);
+            const inner::scrub_guard x_guard(x.data(), x.size());
+            inner::ct_to_bytes(x.data(), x.size(), private_key, context.order.count);
+            const byte_vector z_bytes = z.to_fixed_bytes(rlen_, true);
             byte_vector seed = v_;
             seed.push_back(0x00);
             seed.insert(seed.end(), const_byte_view(x.data(), x.size()));
@@ -280,9 +296,21 @@ namespace {
                                     const_byte_view(v_.data(), v_.size()));
                     candidate.insert(candidate.end(), const_byte_view(v_.data(), v_.size()));
                 }
-                const bigint value = bits_to_int(const_byte_view(candidate.data(), rlen_), cp_.n.bit_length());
+                // RFC 6979 candidate rejection is evaluated on fixed-width limbs so that the only
+                // secret-dependent control flow is the intentional rejection branch below.
+                // The rejection itself cannot be removed without changing RFC 6979 retry semantics.
+                uint32_t fixed[ct_limbs] = {};
+                const inner::scrub_guard fixed_guard(fixed, sizeof(fixed));
+                rfc6979_candidate_to_fixed(fixed, candidate.data(), rlen_, context_);
                 memory_zero(candidate.data(), candidate.size());
-                if (!value.is_zero() && value.compare(cp_.n) < 0) {
+
+                uint32_t difference[ct_limbs] = {};
+                const inner::scrub_guard difference_guard(difference, sizeof(difference));
+                const uint32_t borrow = inner::ct_sub(difference, fixed, context_.order.modulus, context_.order.count);
+                const uint32_t accepted = inner::ct_nonzero(fixed, context_.order.count) & borrow;
+                if (accepted != 0) {
+                    bigint value;
+                    scalar_to_bigint(value, fixed, context_);
                     return value;
                 }
                 reject();
@@ -300,6 +328,7 @@ namespace {
 
     private:
         const curve_params& cp_;
+        const inner::ct_curve_context& context_;
         digest_algorithm algorithm_;
         size_t rlen_;
         byte_vector v_;
@@ -530,8 +559,8 @@ byte_vector ec_public_key::encode() const {
     byte_vector result;
     result.reserve(1 + 2 * cp.field_bytes);
     result.push_back(0x04);
-    const byte_vector x = x_.to_bytes(cp.field_bytes);
-    const byte_vector y = y_.to_bytes(cp.field_bytes);
+    const byte_vector x = x_.to_fixed_bytes(cp.field_bytes);
+    const byte_vector y = y_.to_fixed_bytes(cp.field_bytes);
     result.insert(result.end(), x.view());
     result.insert(result.end(), y.view());
     return result;
@@ -623,20 +652,35 @@ optional<ec_private_key> ec_private_key::parse(const_byte_view der, const ec_cur
 
 ec_private_key ec_private_key::generate(const ec_curve curve) {
     const curve_params& cp = params_for(curve);
-    const size_t length = (cp.n.bit_length() + 7) / 8;
+    const inner::ct_curve_context& context = ct_params_for(curve);
+    const size_t bits = cp.n.bit_length();
+    const size_t length = (bits + 7) / 8;
+
+    // Sample exactly n.bit_length() random bits.
+    // The previous fixed 0x7F mask allowed 528-bit P-521 candidates and discarded about 98.4% of them;
+    // the remaining >= n rejection probability is about 2^-32, 2^-194 and 2^-262 for P-256, P-384 and P-521 respectively.
+    const auto top_mask = static_cast<byte_t>(bits % 8 == 0 ? 0xFFU : ((1U << (bits % 8)) - 1U));
+
     secret generator;
     while (true) {
         byte_vector bytes(length, 0);
         for (size_t i = 0; i < length; ++i) {
             bytes[i] = static_cast<byte_t>(generator());
         }
-        bytes[0] &= static_cast<byte_t>(0x7F);
-        const bigint candidate = bigint::from_bytes(bytes.view());
+        bytes[0] &= top_mask;
+        uint32_t fixed[ct_limbs] = {};
+        const inner::scrub_guard fixed_guard(fixed, sizeof(fixed));
+        inner::ct_from_bytes(fixed, context.order.count, bytes.data(), bytes.size());
         memory_zero(bytes.data(), bytes.size());
-        if (!candidate.is_zero() && candidate.compare(cp.n) < 0) {
+
+        uint32_t difference[ct_limbs] = {};
+        const inner::scrub_guard difference_guard(difference, sizeof(difference));
+        const uint32_t borrow = inner::ct_sub(difference, fixed, context.order.modulus, context.order.count);
+        const uint32_t accepted = inner::ct_nonzero(fixed, context.order.count) & borrow;
+        if (accepted != 0) {
             ec_private_key result;
             result.curve_ = curve;
-            result.scalar_ = candidate;
+            scalar_to_bigint(result.scalar_, fixed, context);
             result.valid_ = true;
             return result;
         }
@@ -684,7 +728,7 @@ ecdsa_signature ec_private_key::sign(const_byte_view digest) const {
     const inner::scrub_guard d_guard(d, sizeof(d));
     digest_to_scalar(e, digest, context);
     scalar_to_fixed(scalar_, context, d);
-    rfc6979_generator generator(cp, scalar_, digest);
+    rfc6979_generator generator(cp, context, d, digest);
     while (true) {
         const bigint k = generator.next();
         uint32_t k_fixed[ct_limbs] = {};
@@ -697,14 +741,9 @@ ecdsa_signature ec_private_key::sign(const_byte_view digest) const {
         affine_from_jacobian(point, context, x, y);
         uint32_t r[ct_limbs] = {};
         reduce_field_to_scalar(r, x, context);
-        if (inner::ct_nonzero(r, context.order.count) == 0) {
-            generator.reject();
-            continue;
-        }
         uint32_t k_inverse[ct_limbs] = {};
         const inner::scrub_guard k_inverse_guard(k_inverse, sizeof(k_inverse));
         inner::ct_mod_inverse_prime(k_inverse, k_fixed, context.order);
-        uint32_t product[ct_limbs] = {};
         uint32_t rd[ct_limbs] = {};
         const inner::scrub_guard rd_guard(rd, sizeof(rd));
         scalar_product(rd, r, d, context.order);
@@ -714,7 +753,15 @@ ecdsa_signature ec_private_key::sign(const_byte_view digest) const {
         uint32_t s[ct_limbs] = {};
         const inner::scrub_guard s_guard(s, sizeof(s));
         scalar_product(s, k_inverse, sum, context.order);
-        if (inner::ct_nonzero(s, context.order.count) == 0) {
+
+        // RFC 6979 requires a single rejection iteration when either r or s is zero. Both components are always computed,
+        // leaving one secret-dependent rejection branch instead of two and preserving the retry sequence.
+        // The branch remains because a rejected signature must advance the HMAC state and try another nonce;
+        // see audit R-04 for the residual risk.
+        const uint32_t r_zero = inner::ct_nonzero(r, context.order.count) ^ 1U;
+        const uint32_t s_zero = inner::ct_nonzero(s, context.order.count) ^ 1U;
+
+        if ((r_zero | s_zero) != 0) {
             generator.reject();
             continue;
         }

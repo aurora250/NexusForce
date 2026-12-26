@@ -504,6 +504,8 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](benchmark/tui/PERFORMANCE.
 >
 > 实测 linux 系统中，vcpkg 构建 libmysql 需要 libtirpc-dev 库，libpq 需要 bison、flex、autoconf 库，且这些库不会由系统包管理器默认安装。
 > 如果您需要对应依赖，您可以通过系统包管理器提前安装以免 cmake 构建失败
+>
+> 如果关闭 `config.json` 中的所有可选依赖以及测试/基准，CMake 不会选择 vcpkg 工具链，无需本地安装 vcpkg。
 
 ### ⚙️ config.json
 

@@ -206,8 +206,45 @@ namespace {
         return key;
     }
 
+    constexpr size_t early_replay_limit = 4096;
+
+    // Expiry mirrors tls_session::expires() on the system clock so an entry is never dropped
+    // while the cached ticket is still resumable;
+    // insertion order uses the steady clock only to choose eviction victims without depending on wall-clock adjustments.
+    struct early_replay_entry {
+        steady_clock::time_point recorded;
+        system_clock::time_point expires;
+    };
+
     mutex early_replay_mutex;
-    flat_unordered_map<string, milliseconds> early_replay_used;
+    flat_unordered_map<string, early_replay_entry> early_replay_used;
+
+    // The replay table is process-wide and guarded by early_replay_mutex.
+    // Entries expire at the same instant the cached session stops being resumable,
+    // and the table is capped so an attacker cannot grow it without bound.
+    void purge_expired_early_replay_locked(const system_clock::time_point now) {
+        auto iter = early_replay_used.begin();
+        while (iter != early_replay_used.end()) {
+            if (iter->second.expires <= now) {
+                iter = early_replay_used.erase(iter);
+            } else {
+                ++iter;
+            }
+        }
+    }
+
+    void evict_oldest_early_replay_locked() {
+        if (early_replay_used.empty()) {
+            return;
+        }
+        auto oldest = early_replay_used.begin();
+        for (auto iter = early_replay_used.begin(); iter != early_replay_used.end(); ++iter) {
+            if (iter->second.recorded < oldest->second.recorded) {
+                oldest = iter;
+            }
+        }
+        early_replay_used.erase(oldest);
+    }
 
     byte_vector message_hash_transcript(const tls_hash hash, const byte_vector& transcript) {
         const byte_vector digest = tls_hash_digest(hash, transcript.view());
@@ -1022,7 +1059,8 @@ ssize_t ssl_context::dtls13_connection::write(const void* buffer, const size_t s
     size_t offset = 0;
     while (offset < size) {
         const size_t remaining = size - offset;
-        const size_t chunk = remaining > dtls13_max_plaintext ? dtls13_max_plaintext : remaining;
+        constexpr size_t limit = inner::dtls_max_application_record_size.bytes();
+        const size_t chunk = remaining > limit ? limit : remaining;
         const byte_vector record =
                 application_write_.seal(tls_content_type::application_data,
                                         const_byte_view(static_cast<const byte_t*>(buffer) + offset, chunk));
@@ -1964,13 +2002,20 @@ bool ssl_context::dtls13_connection::handshake_server() {
             accepted = false;
         }
         const string replay_key = session_key(early_offer_ticket_.view(), sni_hostname_, alpn_);
+        const system_clock::time_point now_system = system_clock::now();
+        const system_clock::time_point replay_expires = early_ticket_session_->expires();
+        const steady_clock::time_point now_steady = steady_clock::now();
         {
             lock<mutex> guard(early_replay_mutex);
+            purge_expired_early_replay_locked(now_system);
             if (early_replay_used.contains(replay_key)) {
                 accepted = false;
             }
             if (accepted) {
-                early_replay_used[replay_key] = steady_clock::now_milliseconds();
+                early_replay_used[replay_key] = early_replay_entry{now_steady, replay_expires};
+                while (early_replay_used.size() > early_replay_limit) {
+                    evict_oldest_early_replay_locked();
+                }
             }
         }
         if (accepted) {
@@ -2191,8 +2236,7 @@ void ssl_context::dtls13_connection::store_ticket(const const_byte_view ticket, 
     const string key = session_key(ticket, sni_hostname_, alpn_);
     lock<mutex> guard(config_->session_mutex);
     config_->session_ids[key] = make_shared<tls_session>(*session);
-    const size_t limit = config_->session_cache_size > 0 ? static_cast<size_t>(config_->session_cache_size)
-                                                         : static_cast<size_t>(4096);
+    const auto limit = config_->session_cache_size > 0 ? config_->session_cache_size : 4_KB;
     while (config_->session_ids.size() > limit && !config_->session_ids.empty()) {
         config_->session_ids.erase(config_->session_ids.begin());
     }

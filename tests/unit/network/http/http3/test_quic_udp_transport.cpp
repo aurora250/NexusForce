@@ -15,6 +15,7 @@
 #include <NeForce/network/http/http3/http3_client.hpp>
 #include <NeForce/network/http/http3/http3_server.hpp>
 #include <helper/http_helpers.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -50,7 +51,7 @@ namespace {
 
     bool wait_settled(const shared_ptr<quic_udp_transport>& transport,
                       const milliseconds timeout = milliseconds(2000)) {
-        const auto deadline = steady_clock::now() + timeout;
+        const auto deadline = steady_clock::now() + neforce::test::slow_timeout(timeout);
         while (steady_clock::now() < deadline) {
             if (transport->bytes_in_flight() == 0 && transport->acked_packets() > 0) {
                 return true;
@@ -164,7 +165,7 @@ namespace {
 
     template <typename Predicate>
     bool wait_condition(Predicate&& predicate, const milliseconds timeout = milliseconds(5000)) {
-        const auto deadline = steady_clock::now() + timeout;
+        const auto deadline = steady_clock::now() + neforce::test::slow_timeout(timeout);
         while (steady_clock::now() < deadline) {
             if (predicate()) {
                 return true;
@@ -1561,7 +1562,7 @@ TEST(QuicUdpRecoveryTest, AckReducesBytesInFlightAndGrowsCwnd) {
     ASSERT_EQ(client->send_stream(stream_id, false, data.data(), data.size(), false), http3_send_result::accepted);
 
     bool completed = false;
-    const auto deadline = steady_clock::now() + milliseconds(3000);
+    const auto deadline = steady_clock::now() + neforce::test::slow_timeout(milliseconds(3000));
     while (steady_clock::now() < deadline) {
         if (client->acked_packets() > acked_before && client->bytes_in_flight() == 0) {
             completed = true;
@@ -3835,7 +3836,11 @@ TEST(QuicUdpHandshakeTest, ConnectionStreamBoundaryFailuresReportExpectedTranspo
         server.clear_received();
         server.send_frames({frame});
         EXPECT_EQ(wait_close_code(server), expected);
-        EXPECT_EQ(client->connected(), expect_connected);
+        if (expect_connected) {
+            EXPECT_TRUE(client->connected());
+        } else {
+            EXPECT_TRUE(wait_condition([&] { return !client->connected(); }, milliseconds(2000)));
+        }
     };
     run(stream_frame(quic_varint_max, 0, byte_vector{0x61}), 0x04u, false);
     run(stream_frame(1, quic_varint_max, byte_vector{}), 0x03u, false);
@@ -4297,4 +4302,40 @@ TEST(QuicUdpHandshakeTest, FlushQueueSendsAtExactCongestionBudgetBoundary) {
     server.send_frames({response_ack});
     ASSERT_TRUE(wait_condition([&] { return received_frame_count(server, quic_frame_type::path_response) >= 2; },
                                milliseconds(1000)));
+}
+
+TEST(QuicUdpReceiveLimitsTest, QueuedUnidirectionalFinDeliveredAfterStreamReclaimed) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "test certificate unavailable";
+    }
+    quic_udp_server server(ports{}, read_text_file(cert), read_text_file(key));
+    shared_ptr<quic_udp_transport> client;
+    shared_ptr<quic_udp_transport> accepted;
+    establish_direct(server, server.port(), client, accepted);
+    ASSERT_NE(client, nullptr);
+    ASSERT_NE(accepted, nullptr);
+
+    const auto stream_id = client->open_unidirectional();
+    ASSERT_NE(stream_id, numeric_traits<uint64_t>::max());
+    const string payload = "\x00\x04\x00";
+    ASSERT_EQ(
+            client->send_stream(stream_id, true, reinterpret_cast<const byte_t*>(payload.data()), payload.size(), true),
+            http3_send_result::accepted);
+    ASSERT_TRUE(wait_settled(client));
+
+    this_thread::sleep_for_ms(50);
+    string received;
+    bool finished = false;
+    accepted->set_receive_handler(
+            [&](const uint64_t id, const bool, const byte_t* data, const size_t size, const bool fin) {
+                if (id == stream_id) {
+                    received.append(reinterpret_cast<const char*>(data), size);
+                    finished = finished || fin;
+                }
+            });
+    EXPECT_EQ(received, payload);
+    EXPECT_TRUE(finished);
+    accepted->set_receive_handler({});
 }

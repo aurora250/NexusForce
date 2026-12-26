@@ -5,6 +5,9 @@
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/core/time/duration.hpp>
+#ifndef NEFORCE_PLATFORM_WINDOWS
+#    include <sys/socket.h>
+#endif
 #include <helper/async.hpp>
 #include <helper/tls_vectors.hpp>
 #include <gtest/gtest.h>
@@ -59,6 +62,28 @@ namespace {
         return body;
     }
 
+    byte_vector make_tls12_client_hello_body(const byte_vector& extensions) {
+        byte_vector body;
+        body.push_back(0x03);
+        body.push_back(0x03);
+        for (int index = 0; index < 32; ++index) {
+            body.push_back(0x42);
+        }
+        body.push_back(0x00);
+        body.push_back(0x00);
+        body.push_back(0x04);
+        body.push_back(0xC0);
+        body.push_back(0x2F);
+        body.push_back(0xC0);
+        body.push_back(0x2B);
+        body.push_back(0x01);
+        body.push_back(0x00);
+        body.push_back(static_cast<byte_t>((extensions.size() >> 8) & 0xFF));
+        body.push_back(static_cast<byte_t>(extensions.size() & 0xFF));
+        body.insert(body.end(), extensions.begin(), extensions.end());
+        return body;
+    }
+
     byte_vector with_tail(const byte_vector& prefix, const byte_vector& tail) {
         byte_vector out = prefix;
         out.insert(out.end(), tail.begin(), tail.end());
@@ -98,6 +123,18 @@ namespace {
         bool threw{false};
         bool returned{false};
     };
+
+    void reset_close_client(tcp_socket& socket) {
+        struct linger option{1, 0};
+#ifdef NEFORCE_PLATFORM_WINDOWS
+        static_cast<void>(::setsockopt(static_cast<SOCKET>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                       reinterpret_cast<const char*>(&option), sizeof(option)));
+#else
+        static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
+                                       reinterpret_cast<const char*>(&option), sizeof(option)));
+#endif
+        socket.close();
+    }
 
     accept_result accept_with_payload(const byte_vector& payload, const bool with_sni = true,
                                       const bool reset_default = false) {
@@ -294,6 +331,42 @@ TEST_F(SslAcceptorTest, SniClientHelloParserCoversExtensionSelectionBranches) {
     }
 }
 
+TEST_F(SslAcceptorTest, SniListLengthBoundaryUsesTrailingName) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    ssl_context host_context(ssl_method::tls_server);
+    ASSERT_TRUE(host_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    host_context.set_max_version(tls_version::tls_1_2);
+    shared_ptr<sni_manager> manager = make_shared<sni_manager>();
+    manager->add_host("a", move(host_context));
+    ssl_acceptor acceptor;
+    acceptor.set_ssl_context(ssl_context(ssl_method::tls_server));
+    acceptor.context().reset();
+    acceptor.set_sni_manager(manager);
+    acceptor.open(ip_address::loopback());
+    const optional<ip_address> endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    thread worker([&]() {
+        try {
+            ssl_socket accepted = acceptor.accept_ssl();
+            accepted.close();
+        } catch (...) {
+        }
+    });
+    tcp_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(2000)));
+    const byte_vector greeting = wrap_client_hello(
+            make_tls12_client_hello_body(make_extension_block(0, byte_vector{0x00, 0x03, 0x00, 0x00, 0x01, 'a'})));
+    client.send_all({reinterpret_cast<const char*>(greeting.data()), greeting.size()});
+    char response[64] = {};
+    EXPECT_GT(client.receive({response, sizeof(response)}), 0);
+    client.close();
+    worker.join();
+    acceptor.close();
+}
+
 TEST_F(SslAcceptorTest, PeekClientHelloRejectsMalformedRecordStreams) {
     vector<byte_vector> cases;
     cases.push_back(byte_vector());
@@ -313,6 +386,91 @@ TEST_F(SslAcceptorTest, PeekClientHelloRejectsMalformedRecordStreams) {
     }
     const byte_vector valid_body = make_client_hello_body(byte_vector());
     EXPECT_TRUE(accept_with_payload(wrap_client_hello(valid_body), false).threw);
+}
+
+TEST_F(SslAcceptorTest, AcceptSslNonblockProbesResetClientDuringSniSelection) {
+    ssl_acceptor acceptor;
+    ssl_context ctx(ssl_method::tls_server);
+    acceptor.set_ssl_context(move(ctx));
+    acceptor.set_sni_manager(make_shared<sni_manager>());
+    acceptor.context().reset();
+    acceptor.open(ip_address::loopback());
+    acceptor.set_nonblocking(true);
+    const optional<ip_address> endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    tcp_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(2000)));
+    const byte_t partial_client_hello[5] = {0x16, 0x03, 0x01, 0x00, 0x20};
+    client.send_all({reinterpret_cast<const char*>(partial_client_hello), sizeof(partial_client_hello)});
+    reset_close_client(client);
+    bool threw = false;
+    bool returned = false;
+    for (int attempt = 0; attempt < 400 && !threw && !returned; ++attempt) {
+        try {
+            optional<ssl_socket> accepted = acceptor.accept_ssl_nonblock();
+            if (accepted) {
+                returned = true;
+                accepted->close();
+            }
+        } catch (const network_exception&) {
+            threw = true;
+        } catch (...) {
+            break;
+        }
+        this_thread::sleep_for(milliseconds(2));
+    }
+    EXPECT_TRUE(threw);
+    EXPECT_FALSE(returned);
+    acceptor.close();
+}
+
+TEST_F(SslAcceptorTest, SniInvalidContextFallsBackToDefaultCertificate) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    shared_ptr<sni_manager> manager = make_shared<sni_manager>();
+    ssl_context invalid(ssl_method::tls_server);
+    invalid.reset();
+    manager->add_host("bad.example", move(invalid));
+    ssl_acceptor acceptor;
+    acceptor.set_ssl_context(server_ctx.clone());
+    acceptor.set_sni_manager(manager);
+    acceptor.open(ip_address::loopback());
+    const optional<ip_address> endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    bool server_ok = false;
+    thread server_thread([&]() {
+        try {
+            ssl_socket accepted = acceptor.accept_ssl();
+            char buffer[8] = {};
+            const ssize_t count = accepted.receive({buffer, sizeof(buffer)});
+            if (count == 4 && string_view(buffer, 4) == "ping") {
+                server_ok = true;
+            }
+            const char pong[] = "pong";
+            accepted.send_all({pong, 4});
+            accepted.close();
+        } catch (...) {
+        }
+    });
+    ssl_context client_ctx(ssl_method::tls_client);
+    client_ctx.set_verify_mode(ssl_verify::none);
+    ssl_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(2000)));
+    client.init_client_ssl(client_ctx, "bad.example");
+    const char ping[] = "ping";
+    client.send_all({ping, 4});
+    char reply[8] = {};
+    ASSERT_EQ(client.receive({reply, sizeof(reply)}), 4);
+    EXPECT_EQ(string_view(reply, 4), "pong");
+    client.close();
+    server_thread.join();
+    EXPECT_TRUE(server_ok);
+    acceptor.close();
 }
 
 TEST_F(SslAcceptorTest, AcceptSslWithInvalidDefaultContextAndSniManagerFallsBackAndFails) {

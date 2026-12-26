@@ -10,6 +10,38 @@ NEFORCE_BEGIN_SCALAR__
  * @{
  */
 
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
+/// @cond
+NEFORCE_BEGIN_INNER__
+
+NEFORCE_NOINLINE inline void copy_lane_bytes(void* const dst, const void* const src, const size_t size) noexcept {
+    auto* d = static_cast<byte_t*>(dst);
+    const auto* s = static_cast<const byte_t*>(src);
+    for (size_t i = 0; i < size; ++i) {
+        d[i] = s[i];
+    }
+}
+
+template <typename Compare>
+NEFORCE_ALWAYS_INLINE_INLINE vec128f_t compare_f32(vec128f_t a, vec128f_t b, Compare compare) noexcept {
+    alignas(16) float lhs[4];
+    alignas(16) float rhs[4];
+    alignas(16) uint32_t masks[4];
+    copy_lane_bytes(lhs, lane_bytes(a), sizeof(lhs));
+    copy_lane_bytes(rhs, lane_bytes(b), sizeof(rhs));
+    for (int i = 0; i < 4; ++i) {
+        masks[i] = compare(lhs[i], rhs[i]) ? 0xFFFFFFFFU : 0U;
+    }
+    vec128f_t result;
+    copy_lane_bytes(lane_bytes(result), masks, sizeof(masks));
+    return result;
+}
+
+NEFORCE_END_INNER__
+/// @endcond
+#endif
+
+
 /**
  * @brief 16 路 8-bit 相等比较
  * @param a 左操作数（16×i8）
@@ -130,11 +162,15 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t cmpgt_i64(vec128_t a, vec128_t b) noexcept
  * @return a == b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpeq_f32(vec128f_t a, vec128f_t b) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
+    return inner::compare_f32(a, b, [](const float lhs, const float rhs) { return lhs == rhs; });
+#else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
         lane_set<uint32_t>(result, i, (lane_get<float>(a, i) == lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
+#endif
 }
 
 /**
@@ -144,11 +180,15 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpeq_f32(vec128f_t a, vec128f_t b) noexc
  * @return a > b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpgt_f32(vec128f_t a, vec128f_t b) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
+    return inner::compare_f32(a, b, [](const float lhs, const float rhs) { return lhs > rhs; });
+#else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
         lane_set<uint32_t>(result, i, (lane_get<float>(a, i) > lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
+#endif
 }
 
 /**
@@ -158,11 +198,15 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpgt_f32(vec128f_t a, vec128f_t b) noexc
  * @return a >= b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpge_f32(vec128f_t a, vec128f_t b) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
+    return inner::compare_f32(a, b, [](const float lhs, const float rhs) { return lhs >= rhs; });
+#else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
         lane_set<uint32_t>(result, i, (lane_get<float>(a, i) >= lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
+#endif
 }
 
 /**
@@ -172,11 +216,15 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpge_f32(vec128f_t a, vec128f_t b) noexc
  * @return a < b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmplt_f32(vec128f_t a, vec128f_t b) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
+    return inner::compare_f32(a, b, [](const float lhs, const float rhs) { return lhs < rhs; });
+#else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
         lane_set<uint32_t>(result, i, (lane_get<float>(a, i) < lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
+#endif
 }
 
 /**
@@ -186,11 +234,15 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmplt_f32(vec128f_t a, vec128f_t b) noexc
  * @return a <= b 位置为全 1，否则全 0
  */
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmple_f32(vec128f_t a, vec128f_t b) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
+    return inner::compare_f32(a, b, [](const float lhs, const float rhs) { return lhs <= rhs; });
+#else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
         lane_set<uint32_t>(result, i, (lane_get<float>(a, i) <= lane_get<float>(b, i)) ? 0xFFFFFFFFU : 0U);
     }
     return result;
+#endif
 }
 
 /**

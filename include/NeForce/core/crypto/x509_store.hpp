@@ -207,6 +207,13 @@ public:
                                                                         const x509_cert& issuer) const;
 
     /**
+     * @brief 从信任库查找并验证证书的签发者
+     * @param certificate 待查找签发者的证书
+     * @return 找到信任库中主题匹配、能验证证书签名且满足 CA 用途的签发者时返回该证书
+     */
+    NEFORCE_NODISCARD optional<x509_cert> find_issuer(const x509_cert& certificate) const;
+
+    /**
      * @brief 校验证书链
      * @param chain 叶证书在前，根证书可缺省
      * @param hostname 期望主机名，为空表示不做名称校验

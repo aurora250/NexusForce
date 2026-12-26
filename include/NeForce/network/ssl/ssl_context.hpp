@@ -10,6 +10,8 @@
 
 #include "NeForce/core/file/path.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
+#include "NeForce/core/time/duration.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/core/utility/none.hpp"
 #include "NeForce/network/ssl/ssl_exception.hpp"
 #include "NeForce/network/ssl/tls/tls_types.hpp"
@@ -23,6 +25,7 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @brief SSL/TLS 对等方证书验证标志
+ * @note post_handshake 未实现
  */
 enum class ssl_verify : byte_t {
     none = 0x00,                 ///< 不验证对等方证书
@@ -39,11 +42,16 @@ constexpr ssl_verify operator&(ssl_verify lhs, ssl_verify rhs) noexcept {
     return static_cast<ssl_verify>(static_cast<byte_t>(lhs) & static_cast<byte_t>(rhs));
 }
 
+constexpr ssl_verify operator~(ssl_verify value) noexcept {
+    return static_cast<ssl_verify>(~static_cast<uint64_t>(value));
+}
+
 
 /**
  * @brief SSL/TLS 选项
  */
 enum class ssl_option : uint64_t {
+    none = 0,
     NO_SSLv2 = 0x0,                                                     ///< 禁用 SSLv2
     NO_SSLv3 = static_cast<uint64_t>(1) << static_cast<uint64_t>(25),   ///< 禁用 SSLv3
     NO_TLSv1 = static_cast<uint64_t>(1) << static_cast<uint64_t>(26),   ///< 禁用 TLSv1.0
@@ -59,6 +67,10 @@ constexpr ssl_option operator&(ssl_option lhs, ssl_option rhs) noexcept {
     return static_cast<ssl_option>(static_cast<uint64_t>(lhs) & static_cast<uint64_t>(rhs));
 }
 
+constexpr ssl_option operator~(ssl_option value) noexcept {
+    return static_cast<ssl_option>(~static_cast<uint64_t>(value));
+}
+
 
 /**
  * @enum ssl_method
@@ -70,6 +82,11 @@ enum class ssl_method {
     dtls_server, ///< DTLS 服务器端
     dtls_client  ///< DTLS 客户端端
 };
+
+/**
+ * @brief TLS 1.2 短连接加速的会话寿命上限
+ */
+NEFORCE_INLINE17 constexpr seconds tls12_short_connection_session_lifetime_cap{300};
 
 
 /**
@@ -108,7 +125,9 @@ public:
      * 创建 SSL 上下文并设置：
      * - 禁用 SSLv2/SSLv3
      * - 设置默认密码套件
-     * - 设置默认 CA 验证路径
+     * - 客户端方法加载系统默认 CA 验证路径
+     *
+     * @note 客户端上下文默认信任系统根证书，服务端上下文不会自动信任系统根
      */
     explicit ssl_context(ssl_method method = ssl_method::tls_server);
 
@@ -209,6 +228,7 @@ public:
      * @brief 设置 SSL 选项
      * @param options SSL 标志位组合
      * @throws ssl_exception SSL 上下文为空时抛出
+     * @throws value_exception 同时禁用 TLS 1.2 与 1.3 或包含未知选项位时抛出
      */
     void set_options(ssl_option options);
 
@@ -216,6 +236,7 @@ public:
      * @brief 设置验证模式
      * @param mode SSL 模式
      * @throws ssl_exception SSL 上下文为空时抛出
+     * @throws value_exception 指定 post_handshake 或包含未知标志位时抛出
      */
     void set_verify_mode(ssl_verify mode);
 
@@ -295,18 +316,21 @@ public:
      * @param size 缓存大小
      * @throws ssl_exception SSL 上下文为空时抛出
      */
-    void set_session_cache_size(long size);
+    void set_session_cache_size(byte_size size);
 
     /**
      * @brief 启用会话缓存/票据复用
      * @param enable 是否启用
+     * @throws ssl_exception SSL 上下文为空时抛出
      */
     void enable_session_reuse(bool enable);
 
     /**
      * @brief 启用/关闭 TLS 1.2 复用短连接加速
      * @param enable 是否启用，默认启用
-     * @warning 但恢复连接不具备每连接前向安全，仅允许白名单/内部服务或已完成安全评审并接受安全降级的业务显式启用
+     * @throws ssl_exception SSL 上下文为空时抛出
+     * @throws value_exception 启用时用于 DTLS 上下文、当前版本范围不包含 TLS 1.2 或未开启会话复用时抛出
+     * @warning 恢复连接不具备每连接前向安全，仅允许白名单/内部服务或已完成安全评审并接受安全降级的业务显式启用
      */
     void enable_tls12_short_connection_acceleration(bool enable = true);
 
@@ -381,6 +405,13 @@ public:
      * @return 已加载证书返回 true
      */
     NEFORCE_NODISCARD bool has_certificate() const noexcept;
+
+    /**
+     * @brief 获取信任库中受信任 CA 证书数量
+     * @return 受信任 CA 证书数量，上下文无效时返回 0
+     * @note 客户端上下文构造时默认加载系统信任库；服务端上下文默认不加载系统根
+     */
+    NEFORCE_NODISCARD size_t trust_store_size() const noexcept;
 
     /**
      * @brief 重置上下文

@@ -1574,3 +1574,42 @@ TEST(CRLTest, CoversDeltaCompatibilityAndMergeBranches) {
     EXPECT_FALSE(base->is_revoked_with_delta(*certificate, crl()).has_value());
     EXPECT_FALSE(delta->is_revoked_with_delta(*certificate, *base).has_value());
 }
+
+TEST(CRLTest, MatchesHexSerialBoundaryCharactersAndEightByteCrlNumber) {
+    const optional<crl> list = crl::parse(
+            crl_signed_with(crl_issuer(),
+                            {crl_entry_tlv({0x09, 0xFA}, crl_this_update()), crl_entry_tlv({0x0F}, crl_this_update())},
+                            {})
+                    .view());
+    ASSERT_TRUE(list.has_value());
+    EXPECT_TRUE(list->is_revoked("9FA"));
+    EXPECT_TRUE(list->is_revoked("09fa"));
+    EXPECT_TRUE(list->is_revoked("0F"));
+    EXPECT_TRUE(list->is_revoked("f"));
+    EXPECT_FALSE(list->is_revoked("8FA"));
+
+    const uint64_t crl_number = 0x0102030405060708ULL;
+    const byte_vector number_extension = crl_extension_content("551d14", crl_uint_tlv(crl_number), false);
+    const optional<crl> numbered = crl::parse(crl_signed_with_extensions({number_extension}).view());
+    ASSERT_TRUE(numbered.has_value());
+    ASSERT_TRUE(numbered->crl_number().has_value());
+    EXPECT_EQ(*numbered->crl_number(), crl_number);
+}
+
+TEST(CRLTest, AcceptsBoundaryReasonFlagsAndReasonCode) {
+    const byte_vector idp_value = crl_seq({crl_tlv(0x83, {0x07, 0xC0})});
+    const optional<crl> list = crl::parse(crl_with_idp_extension_value(idp_value).view());
+    ASSERT_TRUE(list.has_value());
+    ASSERT_TRUE(list->scope().has_value());
+    EXPECT_TRUE(list->scope()->only_some_reasons);
+    EXPECT_EQ(list->scope()->reasons, 1u);
+
+    const byte_vector reason_extension = crl_extension_content("551d15", crl_tlv(0x0A, {0x0A}), false);
+    const byte_vector entry = crl_entry_tlv({0x01}, crl_this_update(), {reason_extension});
+    const optional<crl> revoked = crl::parse(crl_signed_with(crl_issuer(), {entry}, {}).view());
+    ASSERT_TRUE(revoked.has_value());
+    ASSERT_EQ(revoked->revoked_count(), 1u);
+    const crl_revoked_certificate& certificate = revoked->revoked_certificates()[0];
+    EXPECT_TRUE(certificate.has_reason);
+    EXPECT_EQ(certificate.reason, 10u);
+}

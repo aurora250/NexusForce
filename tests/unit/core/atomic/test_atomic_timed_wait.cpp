@@ -62,6 +62,6 @@ TEST(AtomicTimedWaitTest, TimeoutVariantsAndBackoffPolicy) {
     EXPECT_TRUE(short_policy());
     timed_backoff_spin_policy yield_policy(steady_clock::now() + seconds(5), steady_clock::now() - microseconds(10));
     EXPECT_TRUE(yield_policy());
-    timed_backoff_spin_policy fresh_policy(steady_clock::now() + seconds(5), steady_clock::now());
-    EXPECT_TRUE(fresh_policy() || !fresh_policy());
+    timed_backoff_spin_policy fresh_policy(steady_clock::now() + seconds(5), steady_clock::now() + seconds(1));
+    EXPECT_FALSE(fresh_policy());
 }

@@ -61,12 +61,12 @@ NEFORCE_API const error_category& network_category() noexcept;
  * @struct network_exception
  * @brief 网络操作或行为异常
  */
-struct network_exception : system_exception {
+struct NEFORCE_API network_exception : system_exception {
     /**
      * @brief 获取当前线程最后一次网络调用的系统错误码
      * @return 系统错误码
      */
-    static error_code NEFORCE_API last_error() noexcept;
+    static error_code last_error() noexcept;
 
     explicit network_exception(const char* info = "Network Operation or Action Failed.",
                                const error_code code = network_exception::last_error()) noexcept :
@@ -95,7 +95,7 @@ struct network_exception : system_exception {
  * @param INFO 默认错误信息
  */
 #define NEFORCE_ERROR_BUILD_NETWORK_CLASS(THIS, INFO)                                                              \
-    struct THIS final : network_exception {                                                                        \
+    struct NEFORCE_API THIS final : network_exception {                                                            \
         explicit THIS(const char* info = INFO, const error_code code = network_exception::last_error()) noexcept : \
         network_exception(info, code) {}                                                                           \
         explicit THIS(const string& info, const error_code code = network_exception::last_error()) noexcept :      \

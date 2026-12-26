@@ -2,6 +2,7 @@
 #include <NeForce/network/ssl/ssl_stream.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
+#include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <helper/async.hpp>
 #include <helper/tls_vectors.hpp>
@@ -167,7 +168,7 @@ TEST_F(SslContextTest, RequireClientCertificate) {
 
 TEST_F(SslContextTest, SessionCacheSize) {
     ssl_context ctx;
-    EXPECT_NO_THROW(ctx.set_session_cache_size(128));
+    EXPECT_NO_THROW(ctx.set_session_cache_size(128_B));
 }
 
 TEST_F(SslContextTest, Timeout) {
@@ -296,7 +297,7 @@ TEST_F(SslContextTest, InvalidContextRejectsEveryConfigurationMutator) {
     EXPECT_THROW(ctx.set_ciphersuites("TLS_AES_128_GCM_SHA256"), ssl_exception);
     EXPECT_THROW(ctx.set_groups({"x25519"}), ssl_exception);
     EXPECT_THROW(ctx.set_default_options(), ssl_exception);
-    EXPECT_THROW(ctx.set_session_cache_size(4), ssl_exception);
+    EXPECT_THROW(ctx.set_session_cache_size(4_B), ssl_exception);
     EXPECT_THROW(ctx.enable_session_reuse(true), ssl_exception);
     EXPECT_THROW(ctx.enable_tls12_short_connection_acceleration(true), ssl_exception);
     EXPECT_THROW(ctx.set_timeout(10), ssl_exception);
@@ -403,6 +404,7 @@ TEST_F(SslContextTest, OptionsMapToVersionRangeForTlsAndDtls) {
     ssl_context dtls13(ssl_method::dtls_server);
     dtls13.set_options(ssl_option::NO_TLSv1_2);
     EXPECT_EQ(dtls13.min_version(), tls_version::tls_1_3);
+    EXPECT_EQ(dtls13.max_version(), tls_version::tls_1_3);
     ssl_context dtls_both(ssl_method::dtls_client);
     EXPECT_THROW(dtls_both.set_options(ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3), value_exception);
 }
@@ -481,6 +483,22 @@ TEST_F(SslContextTest, SessionCacheEvictsAndPurgesExpiredSessions) {
     ASSERT_NE(first, nullptr);
     EXPECT_TRUE(first->resumable());
     cache.clear();
+}
+
+TEST_F(SslContextTest, SessionCacheCapsEndpointTable) {
+    ssl_session_cache cache;
+    const shared_ptr<tls_session> session = make_cache_session();
+    ASSERT_NE(session, nullptr);
+    for (size_t index = 0; index < 1024; ++index) {
+        cache.store("endpoint-" + to_string(index), ports(443), session);
+    }
+    EXPECT_EQ(cache.get_stats().stored, 1024u);
+    EXPECT_EQ(cache.get_stats().evicted, 0u);
+    cache.store("overflow", ports(443), session);
+    const ssl_session_cache::stats stats = cache.get_stats();
+    EXPECT_EQ(stats.stored, 1025u);
+    EXPECT_GE(stats.evicted, 1u);
+    EXPECT_EQ(cache.acquire("overflow", ports(443)), session);
 }
 
 TEST_F(SslContextTest, OcspStaplingSettersValidateResponses) {
@@ -661,4 +679,151 @@ TEST_F(SslContextTest, OcspStaplingResponseSizeLimitIsEnforced) {
     EXPECT_THROW(ctx.set_ocsp_stapling_responses({oversized}), value_exception);
     const byte_vector at_limit(static_cast<size_t>(0xFFFFU - 8U), 0x30);
     EXPECT_THROW(ctx.set_ocsp_stapling_responses({at_limit}), value_exception);
+}
+
+TEST_F(SslContextTest, AlpnProtocolLengthBoundaryIsInclusive) {
+    ssl_context ctx(ssl_method::tls_client);
+    EXPECT_NO_THROW(ctx.set_alpn_protos({string(255, 'a')}));
+    EXPECT_NO_THROW(ctx.set_alpn_protos({string(1, 'a'), string(254, 'b')}));
+    EXPECT_THROW(ctx.set_alpn_protos({string(256, 'a')}), value_exception);
+}
+
+TEST_F(SslContextTest, VerifyDepthMaximumBoundaryIsAccepted) {
+    ssl_context ctx(ssl_method::tls_client);
+    EXPECT_NO_THROW(ctx.set_verify_depth(static_cast<size_t>(0x7FFFFFFF)));
+    EXPECT_THROW(ctx.set_verify_depth(static_cast<size_t>(0x80000000)), value_exception);
+}
+
+TEST_F(SslContextTest, OcspStaplingExactLimitReachesResponseValidation) {
+    ssl_context ctx(ssl_method::tls_server);
+    const size_t limit = static_cast<size_t>(0xFFFFU - 8U);
+    const byte_vector at_limit(limit, 0x30);
+    try {
+        ctx.set_ocsp_stapling_responses({at_limit});
+        FAIL() << "expected malformed OCSP response rejection";
+    } catch (const value_exception& error) {
+        const string message(error.what());
+        EXPECT_NE(message.find("Invalid OCSP stapling response"), string::npos);
+        EXPECT_EQ(message.find("too large"), string::npos);
+    }
+    const byte_vector over_limit(limit + 1, 0x30);
+    try {
+        ctx.set_ocsp_stapling_responses({over_limit});
+        FAIL() << "expected oversized OCSP response rejection";
+    } catch (const value_exception& error) {
+        const string message(error.what());
+        EXPECT_NE(message.find("OCSP stapling response is too large"), string::npos);
+    }
+}
+
+TEST_F(SslContextTest, ClientContextsLoadSystemTrustStoreByDefault) {
+    x509_store probe;
+    const bool system_store_available = probe.load_default_paths();
+    ssl_context tls_client_ctx(ssl_method::tls_client);
+    ssl_context dtls_client_ctx(ssl_method::dtls_client);
+    ssl_context tls_server_ctx(ssl_method::tls_server);
+    ssl_context dtls_server_ctx(ssl_method::dtls_server);
+    if (system_store_available) {
+        EXPECT_GT(tls_client_ctx.trust_store_size(), 0u);
+        EXPECT_GT(dtls_client_ctx.trust_store_size(), 0u);
+    } else {
+        EXPECT_EQ(tls_client_ctx.trust_store_size(), 0u);
+        EXPECT_EQ(dtls_client_ctx.trust_store_size(), 0u);
+    }
+    EXPECT_EQ(tls_server_ctx.trust_store_size(), 0u);
+    EXPECT_EQ(dtls_server_ctx.trust_store_size(), 0u);
+    EXPECT_EQ(ssl_context().trust_store_size(), 0u);
+}
+
+TEST_F(SslContextTest, ExplicitVerifyLocationsAppendToDefaultTrustStore) {
+    ssl_context first(ssl_method::tls_client);
+    ssl_context second(ssl_method::tls_client);
+    const size_t base = first.trust_store_size();
+    EXPECT_EQ(second.trust_store_size(), base);
+    EXPECT_TRUE(first.load_verify_locations(resource_path("cacert.pem"), path{}));
+    EXPECT_GT(first.trust_store_size(), base);
+    EXPECT_EQ(second.trust_store_size(), base);
+    EXPECT_FALSE(first.load_verify_locations(path{"/nonexistent/ca.pem"}, path{}));
+    EXPECT_GT(first.trust_store_size(), base);
+}
+
+TEST_F(SslContextTest, LegacyOptionBitsAreAcceptedAndUnknownBitsRejected) {
+    ssl_context ctx(ssl_method::tls_client);
+    EXPECT_NO_THROW(ctx.set_options(ssl_option::NO_SSLv2));
+    EXPECT_NO_THROW(ctx.set_options(ssl_option::NO_SSLv3 | ssl_option::NO_TLSv1 | ssl_option::NO_TLSv1_1));
+    EXPECT_EQ(ctx.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
+    EXPECT_THROW(ctx.set_options(static_cast<ssl_option>(static_cast<uint64_t>(1) << 0)), value_exception);
+    EXPECT_THROW(ctx.set_options(ssl_option::NO_TLSv1_2 | static_cast<ssl_option>(static_cast<uint64_t>(1) << 63)),
+                 value_exception);
+    EXPECT_EQ(ctx.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
+}
+
+TEST_F(SslContextTest, DisablingOneTlsVersionLeavesOnlyTheOther) {
+    ssl_context only13(ssl_method::tls_client);
+    only13.set_options(ssl_option::NO_TLSv1_2);
+    EXPECT_EQ(only13.min_version(), tls_version::tls_1_3);
+    EXPECT_EQ(only13.max_version(), tls_version::tls_1_3);
+    only13.set_options(ssl_option::NO_TLSv1_3);
+    EXPECT_EQ(only13.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(only13.max_version(), tls_version::tls_1_2);
+
+    ssl_context only12(ssl_method::tls_client);
+    only12.set_options(ssl_option::NO_TLSv1_3);
+    EXPECT_EQ(only12.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(only12.max_version(), tls_version::tls_1_2);
+
+    ssl_context tls_only13(ssl_method::tls_client);
+    tls_only13.set_options(ssl_option::NO_TLSv1_2);
+    EXPECT_EQ(tls_only13.min_version(), tls_version::tls_1_3);
+    EXPECT_EQ(tls_only13.max_version(), tls_version::tls_1_3);
+
+    ssl_context both(ssl_method::tls_client);
+    EXPECT_THROW(both.set_options(ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3), value_exception);
+    EXPECT_EQ(both.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(both.max_version(), tls_version::tls_1_3);
+}
+
+TEST_F(SslContextTest, VerifyModeRejectsPostHandshakeAndUnknownBits) {
+    ssl_context ctx(ssl_method::tls_server);
+    EXPECT_NO_THROW(ctx.set_verify_mode(ssl_verify::peer));
+    EXPECT_NO_THROW(ctx.set_verify_mode(ssl_verify::none));
+    EXPECT_NO_THROW(ctx.set_verify_mode(ssl_verify::peer | ssl_verify::fail_if_no_peer_cert));
+    EXPECT_NO_THROW(ctx.set_verify_mode(ssl_verify::peer | ssl_verify::client_once));
+    EXPECT_THROW(ctx.set_verify_mode(ssl_verify::post_handshake), value_exception);
+    EXPECT_THROW(ctx.set_verify_mode(ssl_verify::peer | ssl_verify::post_handshake), value_exception);
+    EXPECT_THROW(ctx.set_verify_mode(static_cast<ssl_verify>(static_cast<byte_t>(0x10))), value_exception);
+    EXPECT_NO_THROW(ctx.set_verify_mode(ssl_verify::none));
+}
+
+TEST_F(SslContextTest, Tls12AccelerationRequiresTlsMethodAndTls12Range) {
+    ssl_context dtls_client_ctx(ssl_method::dtls_client);
+    EXPECT_THROW(dtls_client_ctx.enable_tls12_short_connection_acceleration(), value_exception);
+    EXPECT_NO_THROW(dtls_client_ctx.enable_tls12_short_connection_acceleration(false));
+    ssl_context dtls_server_ctx(ssl_method::dtls_server);
+    EXPECT_THROW(dtls_server_ctx.enable_tls12_short_connection_acceleration(true), value_exception);
+
+    ssl_context default_range(ssl_method::tls_client);
+    EXPECT_NO_THROW(default_range.enable_tls12_short_connection_acceleration());
+    EXPECT_EQ(default_range.max_version(), tls_version::tls_1_3);
+
+    ssl_context tls13_only(ssl_method::tls_client);
+    tls13_only.set_min_version(tls_version::tls_1_3);
+    EXPECT_THROW(tls13_only.enable_tls12_short_connection_acceleration(true), value_exception);
+
+    ssl_context tls12_only(ssl_method::tls_client);
+    tls12_only.set_max_version(tls_version::tls_1_2);
+    EXPECT_NO_THROW(tls12_only.enable_tls12_short_connection_acceleration(true));
+}
+
+TEST_F(SslContextTest, Tls12AccelerationRequiresSessionReuse) {
+    ssl_context ctx(ssl_method::tls_client);
+    ctx.enable_session_reuse(false);
+    EXPECT_THROW(ctx.enable_tls12_short_connection_acceleration(true), value_exception);
+    ctx.enable_session_reuse(true);
+    EXPECT_NO_THROW(ctx.enable_tls12_short_connection_acceleration(true));
+    ctx.enable_session_reuse(false);
+    EXPECT_NO_THROW(ctx.enable_tls12_short_connection_acceleration(false));
+    EXPECT_THROW(ctx.enable_tls12_short_connection_acceleration(true), value_exception);
 }

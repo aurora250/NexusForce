@@ -224,3 +224,30 @@ TEST(PemTest, DecodeNextSkipsMismatchedLabelBlock) {
     ASSERT_TRUE(block.has_value());
     expect_bytes(block->der, sample_certificate_der, sizeof(sample_certificate_der));
 }
+
+TEST(PemTest, AcceptsUppercaseZBoundaryInLabel) {
+    const string encoded = pem_encode("X-Z", const_byte_view(sample_certificate_der));
+    const optional<pem_block> block = pem_decode(encoded.view());
+    ASSERT_TRUE(block.has_value());
+    EXPECT_EQ(block->label, "X-Z");
+    expect_bytes(block->der, sample_certificate_der, sizeof(sample_certificate_der));
+}
+
+TEST(PemTest, DecodeIgnoresCarriageReturnOutsideView) {
+    string text = pem_encode("CERTIFICATE", const_byte_view(sample_certificate_der));
+    text.back() = '\r';
+    string_view cursor(text.data(), text.size() - 1);
+    const optional<pem_block> block = pem_decode_next(cursor);
+    ASSERT_TRUE(block.has_value());
+    EXPECT_EQ(block->label, "CERTIFICATE");
+    EXPECT_TRUE(cursor.empty());
+}
+
+TEST(PemTest, DecodeIgnoresNewlineOutsideView) {
+    const string text = pem_encode("CERTIFICATE", const_byte_view(sample_certificate_der));
+    string_view cursor(text.data(), text.size() - 1);
+    const optional<pem_block> block = pem_decode_next(cursor);
+    ASSERT_TRUE(block.has_value());
+    EXPECT_EQ(block->label, "CERTIFICATE");
+    EXPECT_TRUE(cursor.empty());
+}

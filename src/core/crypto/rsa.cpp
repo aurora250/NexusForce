@@ -252,15 +252,32 @@ namespace {
         return false;
     }
 
-    bool is_modulus_valid(const bigint& modulus, const bigint& exponent) {
+    bool is_modulus_valid(const bigint& modulus, const bigint& exponent) noexcept {
         if (modulus.is_zero() || !modulus.is_odd()) {
             return false;
         }
-        if (!exponent.is_odd() || exponent.compare(bigint(3)) < 0 || exponent.bit_length() > 33) {
+        const size_t exponent_bits = exponent.bit_length();
+        if (!exponent.is_odd() || exponent_bits < 2 || exponent_bits > 33) {
             return false;
         }
         const size_t bits = modulus.bit_length();
         return bits >= min_verify_bits && bits <= max_modulus_bits;
+    }
+
+    bool is_private_key_valid(const bigint& modulus, const bigint& exponent, const bigint& private_exponent,
+                              const bigint& prime1, const bigint& prime2, const bigint& exponent1,
+                              const bigint& exponent2, const bigint& coefficient, const bool has_crt) noexcept {
+        if (!is_modulus_valid(modulus, exponent)) {
+            return false;
+        }
+        if (private_exponent.is_zero()) {
+            return false;
+        }
+        if (has_crt) {
+            return !prime1.is_zero() && !prime2.is_zero() && !exponent1.is_zero() && !exponent2.is_zero() &&
+                   !coefficient.is_zero();
+        }
+        return true;
     }
 
     bool build_digest_info(const digest_algorithm algorithm, const const_byte_view digest, byte_vector& output) {
@@ -662,6 +679,7 @@ bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const digest_a
 
 rsa_private_key::rsa_private_key() noexcept :
 has_crt_(false),
+valid_(false),
 bit_length_(0),
 modulus_size_(0) {}
 
@@ -673,15 +691,53 @@ rsa_private_key::~rsa_private_key() {
     exponent2_.clear();
     coefficient_.clear();
     has_crt_ = false;
+    valid_ = false;
 }
 
 rsa_private_key::rsa_private_key(const rsa_private_key& other) = default;
 
 rsa_private_key& rsa_private_key::operator=(const rsa_private_key& other) = default;
 
-rsa_private_key::rsa_private_key(rsa_private_key&& other) noexcept = default;
+rsa_private_key::rsa_private_key(rsa_private_key&& other) noexcept :
+modulus_(move(other.modulus_)),
+exponent_(move(other.exponent_)),
+private_exponent_(move(other.private_exponent_)),
+prime1_(move(other.prime1_)),
+prime2_(move(other.prime2_)),
+exponent1_(move(other.exponent1_)),
+exponent2_(move(other.exponent2_)),
+coefficient_(move(other.coefficient_)),
+has_crt_(other.has_crt_),
+valid_(other.valid_),
+bit_length_(other.bit_length_),
+modulus_size_(other.modulus_size_) {
+    other.has_crt_ = false;
+    other.bit_length_ = 0;
+    other.modulus_size_ = 0;
+    other.valid_ = false;
+}
 
-rsa_private_key& rsa_private_key::operator=(rsa_private_key&& other) noexcept = default;
+rsa_private_key& rsa_private_key::operator=(rsa_private_key&& other) noexcept {
+    if (this != &other) {
+        modulus_ = move(other.modulus_);
+        exponent_ = move(other.exponent_);
+        private_exponent_ = move(other.private_exponent_);
+        prime1_ = move(other.prime1_);
+        prime2_ = move(other.prime2_);
+        exponent1_ = move(other.exponent1_);
+        exponent2_ = move(other.exponent2_);
+        coefficient_ = move(other.coefficient_);
+        has_crt_ = other.has_crt_;
+        valid_ = other.valid_;
+        bit_length_ = other.bit_length_;
+        modulus_size_ = other.modulus_size_;
+        other.has_crt_ = false;
+        other.bit_length_ = 0;
+        other.modulus_size_ = 0;
+        other.valid_ = false;
+    }
+    return *this;
+}
 
 rsa_private_key::rsa_private_key(bigint modulus, bigint exponent, bigint private_exponent, bigint prime1, bigint prime2,
                                  bigint exponent1, bigint exponent2, bigint coefficient, const bool has_crt) noexcept :
@@ -694,8 +750,12 @@ exponent1_(move(exponent1)),
 exponent2_(move(exponent2)),
 coefficient_(move(coefficient)),
 has_crt_(has_crt),
+valid_(false),
 bit_length_(modulus_.bit_length()),
-modulus_size_((modulus_.bit_length() + 7) / 8) {}
+modulus_size_((modulus_.bit_length() + 7) / 8) {
+    valid_ = is_private_key_valid(modulus_, exponent_, private_exponent_, prime1_, prime2_, exponent1_, exponent2_,
+                                  coefficient_, has_crt_);
+}
 
 optional<rsa_private_key> rsa_private_key::parse(const const_byte_view der) {
     try {
@@ -758,19 +818,7 @@ rsa_private_key rsa_private_key::generate(const size_t bits) {
     }
 }
 
-bool rsa_private_key::is_valid() const noexcept {
-    if (!is_modulus_valid(modulus_, exponent_)) {
-        return false;
-    }
-    if (private_exponent_.is_zero()) {
-        return false;
-    }
-    if (has_crt_) {
-        return !prime1_.is_zero() && !prime2_.is_zero() && !exponent1_.is_zero() && !exponent2_.is_zero() &&
-               !coefficient_.is_zero();
-    }
-    return true;
-}
+bool rsa_private_key::is_valid() const noexcept { return valid_; }
 
 size_t rsa_private_key::bit_length() const noexcept { return bit_length_; }
 
@@ -785,14 +833,20 @@ bigint rsa_private_key::private_exponentiate(const bigint& value) const {
     if (has_crt_) {
         // Exponent blinding: dP + t*(p-1) and dQ + s*(q-1) are equivalent exponents modulo the respective group order,
         // but the random multiples make single-trace timing and fault analysis against the modular exponentiation substantially harder.
-        const bigint prime1_order = prime1_.sub(bigint(1));
-        const bigint prime2_order = prime2_.sub(bigint(1));
+        // The key has been validated, so p and q are nonzero and the subtraction cannot underflow;
+        // the helper avoids re-checking the borrow on the signing path.
+        const bigint prime1_order = prime1_.sub_no_underflow_check(bigint(1));
+        const bigint prime2_order = prime2_.sub_no_underflow_check(bigint(1));
         const bigint blinded_exponent1 = exponent1_.add(random_blinding_multiplier().mul(prime1_order));
         const bigint blinded_exponent2 = exponent2_.add(random_blinding_multiplier().mul(prime2_order));
-        const bigint first = value.mod(prime1_).mod_exp(blinded_exponent1, prime1_);
-        const bigint second = value.mod(prime2_).mod_exp(blinded_exponent2, prime2_);
-        const bigint difference = first.mod_sub(second, prime1_);
-        const bigint adjustment = difference.mod_mul(coefficient_, prime1_);
+        // The CRT primes are secret moduli: all operations use the dedicated secret-modulus context,
+        // which never consults or populates the thread-local public Montgomery cache.
+        const bigint::secret_modulus_context context1 = bigint::secret_modulus_prepare(prime1_);
+        const bigint::secret_modulus_context context2 = bigint::secret_modulus_prepare(prime2_);
+        const bigint first = value.mod_exp_secret(blinded_exponent1, context1);
+        const bigint second = value.mod_exp_secret(blinded_exponent2, context2);
+        const bigint difference = first.mod_sub_secret(second, context1);
+        const bigint adjustment = difference.mod_mul_secret(coefficient_, context1);
         return second.add(prime2_.mul(adjustment));
     }
     return value.mod_exp(private_exponent_, modulus_);
@@ -812,7 +866,8 @@ byte_vector rsa_private_key::sign_encoded(const byte_vector& encoded) const {
     if (signature.mod_exp_public(exponent_, modulus_).compare(message) != 0) {
         NEFORCE_THROW_EXCEPTION(value_exception("RSA signature self-check failed"));
     }
-    return signature.to_bytes(modulus_size_);
+    // The signature is reduced modulo the public modulus, so modulus_size_ is always sufficient.
+    return signature.to_fixed_bytes(modulus_size_);
 }
 
 byte_vector rsa_private_key::sign_pkcs1(const digest_algorithm algorithm, const const_byte_view digest) const {

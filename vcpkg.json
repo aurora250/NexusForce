@@ -4,34 +4,13 @@
   "description": "A rigorously engineered full-stack C++ backend library.",
   "homepage": "https://github.com/aurora250/NexusForce",
   "builtin-baseline": "62159a45e18f3a9ac0548628dcaf74fcb60c6ff9",
-  "dependencies": [
-    {
-      "name": "openssl",
-      "features": ["tools"]
-    },
-    "libpq",
-    {
-      "name": "libmysql",
-      "platform": "!freebsd"
-    },
-    "zlib",
-    "brotli",
-    "lz4",
-    "zstd",
-    "sqlite3",
-    {
-      "name": "sqlcipher",
-      "platform": "windows & !arm"
-    },
-    "hiredis",
-    "icu",
-    "gtest",
-    "benchmark"
-  ],
+  "dependencies": [],
   "features": {
     "postgresql": {
       "description": "PostgreSQL support",
-      "dependencies": ["libpq"]
+      "dependencies": [
+        "libpq"
+      ]
     },
     "mysql": {
       "description": "MySQL support",
@@ -44,50 +23,80 @@
     },
     "sqlite3": {
       "description": "SQLite3 support",
-      "dependencies": ["sqlite3"]
+      "dependencies": [
+        "sqlite3"
+      ]
     },
     "sqlcipher": {
       "description": "Encrypted SQLite3 support",
-      "dependencies": ["sqlcipher"]
+      "dependencies": [
+        {
+          "name": "sqlcipher",
+          "platform": "windows & !arm"
+        }
+      ]
     },
     "redis": {
       "description": "Redis support",
-      "dependencies": ["hiredis"]
+      "dependencies": [
+        "hiredis"
+      ]
     },
     "zlib": {
       "description": "zlib compression support",
-      "dependencies": ["zlib"]
+      "dependencies": [
+        "zlib"
+      ]
+    },
+    "brotli": {
+      "description": "Brotli compression support",
+      "dependencies": [
+        "brotli"
+      ]
     },
     "lz4": {
       "description": "lz4 compression support",
-      "dependencies": ["lz4"]
+      "dependencies": [
+        "lz4"
+      ]
     },
     "zstd": {
       "description": "zstd compression support",
-      "dependencies": ["zstd"]
-    },
-    "openssl": {
-      "description": "OpenSSL support",
-      "dependencies": ["openssl"]
-    },
-    "gtest": {
-      "description": "gtest support",
-      "dependencies": ["gtest"]
-    },
-    "benchmark": {
-      "description": "Google Benchmark support",
-      "dependencies": ["benchmark"]
+      "dependencies": [
+        "zstd"
+      ]
     },
     "icu": {
       "description": "ICU4C locale and Unicode support",
-      "dependencies": ["icu"]
+      "dependencies": [
+        "icu"
+      ]
+    },
+    "gtest": {
+      "description": "gtest support",
+      "dependencies": [
+        "gtest"
+      ]
+    },
+    "benchmark": {
+      "description": "Google Benchmark support",
+      "dependencies": [
+        "benchmark"
+      ]
     }
   },
   "default-features": [
-    "postgresql", "mysql", "sqlite3", "redis",
-    "zlib", "lz4", "zstd",
-    "openssl",
+    "postgresql",
+    "mysql",
+    "sqlite3",
+    "sqlcipher",
+    "redis",
+    "zlib",
+    "brotli",
+    "lz4",
+    "zstd",
     "icu",
-    "gtest", "benchmark"
+    "gtest",
+    "benchmark"
   ]
 }

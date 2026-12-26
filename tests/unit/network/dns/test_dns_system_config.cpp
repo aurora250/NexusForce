@@ -1,4 +1,6 @@
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <NeForce/network/dns/dns_system_config.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -16,7 +18,8 @@ namespace {
 class DNSSystemConfigTest : public testing::Test {
 protected:
     void SetUp() override {
-        file_path_ = path::current_path() / path("test_dns_system_config_resolv.conf");
+        file_path_ = path::current_path() / path("test_dns_system_config_resolv_" +
+                                                 to_string(static_cast<int64_t>(process::current_id())) + ".conf");
         filesystem::remove(file_path_);
     }
 

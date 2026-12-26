@@ -2053,7 +2053,8 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             if (!stopping_.load()) {
                 const auto code =
                         e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
-                if (static_cast<uint16_t>(code) >= 500) {
+                if (static_cast<uint16_t>(code) >= 500 && code != http_status::not_implemented &&
+                    code != http_status::http_version_not_supported) {
                     NEFORCE_REPORT_EXCEPTION(e);
                 }
                 report_parse_error(code, string_view(e.what()), nullptr);
@@ -2137,6 +2138,12 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
     }
 
     if (!client_socket->is_ssl() && upgrade.lowercase() == "h2c") {
+        {
+            lock<mutex> lk(h2c_mutex_);
+            if (h2_stopping_ || (max_h2_connections > 0 && h2_connections_.size() >= max_h2_connections)) {
+                return false;
+            }
+        }
         return try_h2c_upgrade(client_socket, request, accounting);
     }
 

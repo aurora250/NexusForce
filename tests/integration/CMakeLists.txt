@@ -21,6 +21,17 @@ enable_testing()
 add_test(NAME NexusForceIntegrationTest COMMAND NexusForceIntegrationTest)
 set_target_properties(NexusForceIntegrationTest PROPERTIES FOLDER "tests")
 
+add_executable(NexusForceHttpStressTest
+        main.cpp
+        test_http_stress.cpp
+)
+target_link_libraries(NexusForceHttpStressTest PRIVATE NexusForce::NexusForce GTest::gtest)
+target_include_directories(NexusForceHttpStressTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+nexusforce_compiler_options(NexusForceHttpStressTest)
+add_test(NAME NexusForceHttpStressTest COMMAND NexusForceHttpStressTest)
+set_tests_properties(NexusForceHttpStressTest PROPERTIES TIMEOUT 120 LABELS "http;stress")
+set_target_properties(NexusForceHttpStressTest PROPERTIES FOLDER "tests")
+
 add_executable(NexusForceHttpInteropTest
         main.cpp
         test_http_process.cpp
@@ -62,6 +73,16 @@ target_include_directories(NexusForceFtpExternalTest PRIVATE ${CMAKE_CURRENT_SOU
 nexusforce_compiler_options(NexusForceFtpExternalTest)
 add_test(NAME NexusForceFtpExternalTest COMMAND NexusForceFtpExternalTest)
 set_target_properties(NexusForceFtpExternalTest PROPERTIES FOLDER "tests")
+
+add_executable(NexusForceDnsInteropTest
+        main.cpp
+        test_dns_external.cpp
+)
+target_link_libraries(NexusForceDnsInteropTest PRIVATE NexusForce::NexusForce GTest::gtest)
+target_include_directories(NexusForceDnsInteropTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+nexusforce_compiler_options(NexusForceDnsInteropTest)
+add_test(NAME NexusForceDnsInteropTest COMMAND NexusForceDnsInteropTest)
+set_target_properties(NexusForceDnsInteropTest PROPERTIES FOLDER "tests")
 
 add_executable(NexusForceFtpAsyncTest
         main.cpp

@@ -1,7 +1,9 @@
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/encrypt/aes_gcm.hpp>
+#include <NeForce/core/hash/sha1.hpp>
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
+#include <NeForce/core/hash/sha512.hpp>
 #include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
@@ -29,6 +31,7 @@ namespace {
     using inner::ec_point_formats_allow_uncompressed;
     using inner::extension_alpn;
     using inner::extension_certificate_authorities;
+    using inner::extension_compress_certificate;
     using inner::extension_cookie;
     using inner::extension_early_data;
     using inner::extension_ec_point_formats;
@@ -38,6 +41,7 @@ namespace {
     using inner::extension_padding;
     using inner::extension_pre_shared_key;
     using inner::extension_psk_key_exchange_modes;
+    using inner::extension_renegotiation_info;
     using inner::extension_server_name;
     using inner::extension_signature_algorithms;
     using inner::extension_signature_algorithms_cert;
@@ -167,6 +171,101 @@ namespace {
             return tls_session();
         }
         return session.with_peer_certificates(encoded);
+    }
+
+    bool ocsp_response_targets_certificate(const ocsp_response& response, const x509_cert& certificate,
+                                           const vector<x509_cert>& chain, const bool issuer_in_chain,
+                                           const x509_store& trust_store) {
+        for (const x509_cert& issuer: chain) {
+            if (response.find_status(certificate, issuer)) {
+                return true;
+            }
+        }
+        const vector<x509_cert> embedded = response.certificates();
+        for (const x509_cert& issuer: embedded) {
+            if (response.find_status(certificate, issuer)) {
+                return true;
+            }
+        }
+        if (issuer_in_chain) {
+            return false;
+        }
+        // The issuer can be a trust anchor omitted from the peer chain.
+        // Resolve the actual trusted issuer so the OCSP CertID (including issuerKeyHash) is verified against it.
+        const optional<x509_cert> trusted_issuer = trust_store.find_issuer(certificate);
+        return trusted_issuer.has_value() && response.find_status(certificate, *trusted_issuer);
+    }
+
+    struct stapled_ocsp_verification {
+        bool ok{true};
+        uint8_t alert{0};
+        string message;
+    };
+
+    stapled_ocsp_verification verify_stapled_ocsp(const x509_store& trust_store, const vector<x509_cert>& chain,
+                                                  const vector<ocsp_response>& responses, const string_view hostname,
+                                                  const size_t max_depth) {
+        stapled_ocsp_verification outcome;
+        bool present = false;
+        for (const ocsp_response& response: responses) {
+            if (response.is_valid()) {
+                present = true;
+                break;
+            }
+        }
+        if (!present) {
+            return outcome;
+        }
+        for (size_t index = 0; index < responses.size(); ++index) {
+            const ocsp_response& response = responses[index];
+            if (!response.is_valid()) {
+                continue;
+            }
+            if (index >= chain.size()) {
+                outcome.ok = false;
+                outcome.alert = static_cast<uint8_t>(tls_alert::bad_certificate_status_response);
+                outcome.message = "server OCSP stapling response does not match the peer certificate chain";
+                return outcome;
+            }
+            const x509_cert& certificate = chain[index];
+            bool issuer_in_chain = false;
+            for (const x509_cert& candidate: chain) {
+                if (candidate.subject().equals(certificate.issuer()) && certificate.verify_signature(candidate)) {
+                    issuer_in_chain = true;
+                    break;
+                }
+            }
+            if (!ocsp_response_targets_certificate(response, certificate, chain, issuer_in_chain, trust_store)) {
+                outcome.ok = false;
+                outcome.alert = static_cast<uint8_t>(tls_alert::bad_certificate_status_response);
+                outcome.message = "server OCSP stapling response does not match the peer certificate chain";
+                return outcome;
+            }
+        }
+        x509_store store = trust_store;
+        for (const ocsp_response& response: responses) {
+            if (response.is_valid()) {
+                store.add_ocsp_response(response);
+            }
+        }
+        store.set_revocation_mode(x509_revocation_mode::strict);
+        const x509_verify_result verified = store.verify(chain, hostname, max_depth, x509_purpose::server_auth);
+        if (verified) {
+            return outcome;
+        }
+        outcome.ok = false;
+        if (verified.error == x509_verify_error::revoked) {
+            outcome.alert = static_cast<uint8_t>(tls_alert::certificate_revoked);
+            outcome.message = "server certificate has been revoked by the OCSP responder";
+        } else {
+            outcome.alert = static_cast<uint8_t>(tls_alert::bad_certificate_status_response);
+            outcome.message = "server OCSP stapling response verification failed";
+            if (!verified.message.empty()) {
+                outcome.message += ": ";
+                outcome.message += verified.message;
+            }
+        }
+        return outcome;
     }
 
     bool is_hello_retry_request(const byte_vector& server_hello) noexcept {
@@ -1220,12 +1319,12 @@ byte_vector ssl_context::tls_connection::seal_ticket(const byte_vector& psk, con
     plain.write_be16(static_cast<uint16_t>(version_));
     plain.write_be16(static_cast<uint16_t>(suite_));
     plain.write_be64(system_clock::to_seconds(system_clock::now()).count());
-    const int64_t configured = config_ ? config_->session_timeout : 300;
-    const uint32_t lifetime = configured <= 0 ? 300U
-                                              : (configured > static_cast<int64_t>(max_ticket_lifetime)
-                                                         ? max_ticket_lifetime
-                                                         : static_cast<uint32_t>(configured));
-    plain.write_be32(lifetime);
+
+    const auto configured = config_ ? config_->session_timeout : 300;
+    const auto lifetime =
+            configured.count() <= 0 ? 300U : (configured > max_ticket_lifetime ? max_ticket_lifetime : configured);
+
+    plain.write_be32(static_cast<uint32_t>(lifetime.count()));
     plain.write_be16(static_cast<uint16_t>(psk.size()));
     plain.write_bytes(psk);
     plain.write_be16(static_cast<uint16_t>(sni_hostname_.size()));
@@ -1323,7 +1422,7 @@ bool ssl_context::tls_connection::issue_session_ticket() {
         return true;
     }
     const tls_hash hash = hash_for_suite(suite_);
-    resumption_master_secret_ = tls13_derive_secret(hash, master_secret_.view(), "res master", const_byte_view());
+    resumption_master_secret_ = tls13_derive_secret(hash, master_secret_.view(), "res master", transcript_.view());
     byte_vector nonce;
     random_fill(nonce, 8);
     const byte_vector psk = tls_hkdf_expand_label(hash, resumption_master_secret_.view(), "resumption", nonce.view(),
@@ -1337,14 +1436,12 @@ bool ssl_context::tls_connection::issue_session_ticket() {
     if (ticket.empty()) {
         return true;
     }
-    const int64_t configured = config_->session_timeout;
-    const uint32_t lifetime = configured <= 0 ? 300U
-                                              : (configured > static_cast<int64_t>(max_ticket_lifetime)
-                                                         ? max_ticket_lifetime
-                                                         : static_cast<uint32_t>(configured));
+    const auto configured = config_->session_timeout;
+    const auto lifetime =
+            configured.count() <= 0 ? 300U : (configured > max_ticket_lifetime ? max_ticket_lifetime : configured);
     byte_vector body;
     byte_writer body_writer(body);
-    body_writer.write_be32(lifetime);
+    body_writer.write_be32(static_cast<uint32_t>(lifetime.count()));
     body_writer.write_be32(age_add);
     body_writer.write_u8(static_cast<uint8_t>(nonce.size()));
     body_writer.write_bytes(nonce);
@@ -1361,8 +1458,10 @@ void ssl_context::tls_connection::store_tls12_session(const const_byte_view id, 
     if (config_ == nullptr || id.empty() || id.size() > 32) {
         return;
     }
-    const int64_t configured = config_->session_timeout;
-    const int64_t lifetime = configured <= 0 ? 300 : configured;
+    const auto configured = config_->session_timeout;
+    constexpr auto cap = tls12_short_connection_session_lifetime_cap;
+    const auto requested = configured.count() <= 0 ? 300 : configured;
+    const auto lifetime = config_->tls12_short_connection_acceleration && requested > cap ? cap : requested;
     const optional<tls_session> created =
             tls_session::create(tls_version::tls_1_2, suite_, id, master_secret, const_byte_view(), system_clock::now(),
                                 seconds(lifetime), extended_master_secret, 0, client_certificate_fingerprint);
@@ -1387,8 +1486,7 @@ void ssl_context::tls_connection::store_tls12_session(const const_byte_view id, 
         }
     }
     config_->session_ids[key] = make_shared<tls_session>(session);
-    const size_t limit =
-            config_->session_cache_size > 0 ? static_cast<size_t>(config_->session_cache_size) : static_cast<size_t>(1);
+    const size_t limit = config_->session_cache_size > 0 ? config_->session_cache_size.bytes() : static_cast<size_t>(1);
     while (config_->session_ids.size() > limit && !config_->session_ids.empty()) {
         config_->session_ids.erase(config_->session_ids.begin());
     }
@@ -2173,7 +2271,8 @@ bool ssl_context::tls_connection::handshake13_client() {
                 return fail("malformed CertificateRequest extensions");
             }
             constexpr uint16_t allowed_extensions[] = {extension_signature_algorithms,
-                                                       extension_certificate_authorities, extension_oid_filters};
+                                                       extension_certificate_authorities, extension_oid_filters,
+                                                       extension_compress_certificate};
             if (!extension_types_allowed(parsed_extensions, allowed_extensions,
                                          sizeof(allowed_extensions) / sizeof(allowed_extensions[0]))) {
                 return fail("CertificateRequest contains an unrequested extension");
@@ -2187,6 +2286,12 @@ bool ssl_context::tls_connection::handshake13_client() {
             if (tls_find_extension(parsed_extensions, extension_oid_filters, filters) &&
                 !validate_oid_filters(filters)) {
                 return fail("malformed oid_filters extension");
+            }
+            const_byte_view compress{};
+            if (tls_find_extension(parsed_extensions, extension_compress_certificate, compress) &&
+                (compress.empty() || compress[0] == 0 || compress[0] != compress.size() - 1 ||
+                 (compress[0] % 2) != 0)) {
+                return fail("malformed compress_certificate extension");
             }
             const_byte_view algorithms{};
             if (!tls_find_extension(parsed_extensions, extension_signature_algorithms, algorithms)) {
@@ -2355,6 +2460,14 @@ bool ssl_context::tls_connection::handshake13_client() {
         if (!result) {
             return fail("server certificate verification failed", static_cast<uint8_t>(tls_alert::bad_certificate));
         }
+        if (config_->ocsp_stapling) {
+            const stapled_ocsp_verification ocsp = verify_stapled_ocsp(
+                    config_->trust_store, peer_chain_, peer_ocsp_responses_,
+                    peer_identity_.empty() ? sni_hostname_.view() : peer_identity_.view(), config_->verify_depth);
+            if (!ocsp.ok) {
+                return fail(ocsp.message.view(), ocsp.alert);
+            }
+        }
         peer_verified_ = true;
     }
 
@@ -2378,7 +2491,7 @@ bool ssl_context::tls_connection::handshake13_client() {
     if (!send_handshake(handshake_finished, verify_data.view(), true)) {
         return false;
     }
-    resumption_master_secret_ = tls13_derive_secret(hash, master.view(), "res master", const_byte_view());
+    resumption_master_secret_ = tls13_derive_secret(hash, master.view(), "res master", transcript_.view());
 
     tls_traffic_keys client_app_keys{suite_,
                                      tls_hkdf_expand_label(hash, client_ap.view(), "key", {}, traits.key_length),
@@ -2632,23 +2745,27 @@ bool ssl_context::tls_connection::handshake13_server() {
     select_server_credentials();
     const bool server_credentials_compatible = select_server_certificate(true);
     const_byte_view alpn_extension{};
-    if (tls_find_extension(hello_extensions, extension_alpn, alpn_extension) && !config_->alpn.empty()) {
+    const bool alpn_offered = tls_find_extension(hello_extensions, extension_alpn, alpn_extension);
+    bool alpn_valid = false;
+    if (alpn_offered && !config_->alpn.empty()) {
         byte_reader alpn(alpn_extension);
         const optional<uint16_t> list_length = alpn.read_be16();
         const optional<const_byte_view> list =
                 list_length ? alpn.read_bytes(*list_length) : optional<const_byte_view>();
-        if (list_length && list) {
+        if (list_length && list && alpn.exhausted() && *list_length > 0) {
             byte_reader protocols(list->data(), list->size());
+            alpn_valid = true;
             while (!protocols.exhausted()) {
                 const optional<uint8_t> length = protocols.read_u8();
                 const optional<const_byte_view> protocol =
                         length ? protocols.read_bytes(*length) : optional<const_byte_view>();
-                if (!length || !protocol) {
+                if (!length || !protocol || protocol->empty()) {
+                    alpn_valid = false;
                     break;
                 }
                 const string candidate(reinterpret_cast<const char*>(protocol->data()), protocol->size());
-                for (const string& configured: config_->alpn) {
-                    if (configured == candidate) {
+                for (const string& config: config_->alpn) {
+                    if (config == candidate) {
                         alpn_ = candidate;
                         break;
                     }
@@ -2658,6 +2775,9 @@ bool ssl_context::tls_connection::handshake13_server() {
                 }
             }
         }
+    }
+    if (alpn_offered && !config_->alpn.empty() && alpn_valid && alpn_.empty()) {
+        return fail("no application protocol", static_cast<uint8_t>(tls_alert::no_application_protocol));
     }
 
     const tls_hash hash = hash_for_suite(suite_);
@@ -2849,7 +2969,6 @@ bool ssl_context::tls_connection::handshake13_server() {
 
     if (config_->require_client_certificate || config_->verify_peer) {
         client_cert_requested_ = true;
-        random_fill(client_cert_context_, 8);
         byte_vector request_extensions;
         {
             byte_vector data;
@@ -2920,7 +3039,7 @@ bool ssl_context::tls_connection::handshake13_server() {
     const byte_vector master = tls_hkdf_extract(hash, derived_master.view(), zeros.view());
     master_secret_ = master;
     exporter_master_secret_ = tls13_derive_secret(hash, master.view(), "exp master", transcript_.view());
-    resumption_master_secret_ = tls13_derive_secret(hash, master.view(), "res master", const_byte_view());
+    resumption_master_secret_ = tls13_derive_secret(hash, master.view(), "res master", transcript_.view());
     const byte_vector client_ap = tls13_derive_secret(hash, master.view(), "c ap traffic", transcript_.view());
     const byte_vector server_ap = tls13_derive_secret(hash, master.view(), "s ap traffic", transcript_.view());
     read_app_secret_ = client_ap;
@@ -3047,6 +3166,7 @@ bool ssl_context::tls_connection::handshake13_server() {
                                      tls_hkdf_expand_label(hash, server_ap.view(), "iv", {}, traits.iv_length)};
     read_layer_.init(tls_version::tls_1_3, client_app_keys, false);
     write_layer_.init(tls_version::tls_1_3, server_app_keys, false);
+    session_reused_ = psk_accepted_;
     established_ = true;
     peer_verified_ = true;
     return issue_session_ticket();
@@ -3710,14 +3830,23 @@ bool ssl_context::tls_connection::handshake12_client_flight(const x25519_private
         if (!result) {
             return fail("server certificate verification failed", static_cast<uint8_t>(tls_alert::bad_certificate));
         }
+        if (config_->ocsp_stapling) {
+            const stapled_ocsp_verification ocsp = verify_stapled_ocsp(
+                    config_->trust_store, peer_chain_, peer_ocsp_responses_,
+                    peer_identity_.empty() ? sni_hostname_.view() : peer_identity_.view(), config_->verify_depth);
+            if (!ocsp.ok) {
+                return fail(ocsp.message.view(), ocsp.alert);
+            }
+        }
         peer_verified_ = true;
     }
     if (config_->tls12_short_connection_acceleration && negotiated_session_id_.size() == 32) {
-        const int64_t configured = config_->session_timeout;
-        const int64_t lifetime = configured <= 0 ? 300 : configured;
+        const auto configured = config_->session_timeout;
+        constexpr auto cap = tls12_short_connection_session_lifetime_cap;
+        const auto lifetime = configured.count() <= 0 || configured > cap ? cap : configured;
         const optional<tls_session> session =
                 tls_session::create(tls_version::tls_1_2, suite_, negotiated_session_id_.view(), master.view(),
-                                    const_byte_view(), system_clock::now(), seconds(lifetime), extended_master_secret_);
+                                    const_byte_view(), system_clock::now(), lifetime, extended_master_secret_);
         if (session) {
             const tls_session stored = attach_peer_certificates(*session, peer_chain_);
             if (stored.is_valid()) {
@@ -3806,6 +3935,12 @@ bool ssl_context::tls_connection::handshake12_server() {
     const_byte_view ems_extension{};
     const bool client_offers_ems = find_extension(*extensions, 0x0017, ems_extension);
     extended_master_secret_ = client_offers_ems;
+    const_byte_view renegotiation_info{};
+    const bool client_offers_renegotiation =
+            find_extension(*extensions, extension_renegotiation_info, renegotiation_info);
+    if (client_offers_renegotiation && (renegotiation_info.size() != 1 || renegotiation_info[0] != 0)) {
+        return fail("malformed renegotiation_info extension");
+    }
     {
         ocsp_requested_ = false;
         const_byte_view status_request{};
@@ -3835,18 +3970,22 @@ bool ssl_context::tls_connection::handshake12_server() {
     select_server_credentials();
     const bool server_credentials_compatible = select_server_certificate(false);
     const_byte_view alpn_extension{};
-    if (find_extension(*extensions, extension_alpn, alpn_extension) && !config_->alpn.empty()) {
+    const bool alpn_offered = find_extension(*extensions, extension_alpn, alpn_extension);
+    bool alpn_valid = false;
+    if (alpn_offered && !config_->alpn.empty()) {
         byte_reader alpn(alpn_extension);
         const optional<uint16_t> list_length = alpn.read_be16();
         const optional<const_byte_view> list =
                 list_length ? alpn.read_bytes(*list_length) : optional<const_byte_view>();
-        if (list_length && list) {
+        if (list_length && list && alpn.exhausted() && *list_length > 0) {
             byte_reader protocols(list->data(), list->size());
+            alpn_valid = true;
             while (!protocols.exhausted()) {
                 const optional<uint8_t> length = protocols.read_u8();
                 const optional<const_byte_view> protocol =
                         length ? protocols.read_bytes(*length) : optional<const_byte_view>();
-                if (!length || !protocol) {
+                if (!length || !protocol || protocol->empty()) {
+                    alpn_valid = false;
                     break;
                 }
                 const string candidate(reinterpret_cast<const char*>(protocol->data()), protocol->size());
@@ -3861,6 +4000,9 @@ bool ssl_context::tls_connection::handshake12_server() {
                 }
             }
         }
+    }
+    if (alpn_offered && !config_->alpn.empty() && alpn_valid && alpn_.empty()) {
+        return fail("no application protocol", static_cast<uint8_t>(tls_alert::no_application_protocol));
     }
 
     shared_ptr<tls_session> resumed_session;
@@ -3898,6 +4040,10 @@ bool ssl_context::tls_connection::handshake12_server() {
         byte_vector resumed_extensions;
         if (extended_master_secret_) {
             const byte_vector ext = make_extension(0x0017, byte_vector());
+            resumed_extensions.insert(resumed_extensions.end(), ext);
+        }
+        if (client_offers_renegotiation) {
+            const byte_vector ext = make_extension(extension_renegotiation_info, byte_vector(1, 0));
             resumed_extensions.insert(resumed_extensions.end(), ext);
         }
         if (!alpn_.empty()) {
@@ -4039,6 +4185,10 @@ bool ssl_context::tls_connection::handshake12_server() {
     }
     if (client_offers_ems) {
         const byte_vector ext = make_extension(0x0017, byte_vector());
+        sh_extensions.insert(sh_extensions.end(), ext);
+    }
+    if (client_offers_renegotiation) {
+        const byte_vector ext = make_extension(extension_renegotiation_info, byte_vector(1, 0));
         sh_extensions.insert(sh_extensions.end(), ext);
     }
     if (!alpn_.empty()) {

@@ -3,6 +3,7 @@
 #include "../../../../src/network/ssl/dtls_record.hpp"
 #include "../../../../src/network/ssl/ssl_internal.hpp"
 #include <NeForce/core/crypto/curve25519.hpp>
+#include <NeForce/core/file/file.hpp>
 #include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
@@ -242,6 +243,13 @@ namespace {
         string client_ciphers;
         shared_ptr<tls_session> client_session;
         bool client_write_early_data{false};
+        string server_certificate{"test-server.crt"};
+        string server_key{"test-server.key"};
+        string client_certificate_file{"test-server.crt"};
+        string client_key_file{"test-server.key"};
+        string client_trust_file{"test-server.crt"};
+        vector<string> server_alpn;
+        vector<string> client_alpn;
     };
 
     struct dtls13_session {
@@ -276,18 +284,20 @@ namespace {
             if (!options.server_ciphers.empty()) {
                 server_context.set_ciphersuites(options.server_ciphers);
             }
-            if (!server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key"))) {
+            if (!server_context.load_certificate(resource_path(options.server_certificate),
+                                                 resource_path(options.server_key))) {
                 return false;
             }
             if (options.require_client_certificate) {
                 if (options.trust_client &&
-                    !server_context.load_verify_locations(resource_path("test-server.crt"), path{})) {
+                    !server_context.load_verify_locations(resource_path(options.client_trust_file), path{})) {
                     return false;
                 }
                 server_context.require_client_certificate();
             }
-            if (!options.alpn.empty()) {
-                server_context.set_alpn_protos(options.alpn);
+            const vector<string>& server_alpn = !options.server_alpn.empty() ? options.server_alpn : options.alpn;
+            if (!server_alpn.empty()) {
+                server_context.set_alpn_protos(server_alpn);
             }
             if (capture && !relay.start(*client_endpoint, *server_endpoint)) {
                 return false;
@@ -326,11 +336,13 @@ namespace {
                 client_context.set_verify_mode(ssl_verify::none);
             }
             if (options.client_certificate &&
-                !client_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key"))) {
+                !client_context.load_certificate(resource_path(options.client_certificate_file),
+                                                 resource_path(options.client_key_file))) {
                 return false;
             }
-            if (!options.alpn.empty()) {
-                client_context.set_alpn_protos(options.alpn);
+            const vector<string>& client_alpn = !options.client_alpn.empty() ? options.client_alpn : options.alpn;
+            if (!client_alpn.empty()) {
+                client_context.set_alpn_protos(client_alpn);
             }
             client_stream.reset(new ssl_stream());
             client_stream->reset(client_context);
@@ -1028,6 +1040,55 @@ namespace {
         stream.close();
         return result;
     }
+
+    template <typename Script>
+    dtls_test_server_result run_dtls13_server(const Script& client_script,
+                                              const function<void(ssl_context&)>& configure = {},
+                                              const bool load_certificate = true) {
+        dtls_test_server_result result;
+        udp_socket server;
+        udp_socket client;
+        server.open(ip_family::inet4);
+        client.open(ip_family::inet4);
+        const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+        if (!bind_address) {
+            return result;
+        }
+        server.bind(*bind_address);
+        client.bind(*bind_address);
+        const auto server_endpoint = server.local_endpoint();
+        const auto client_endpoint = client.local_endpoint();
+        if (!server_endpoint || !client_endpoint) {
+            return result;
+        }
+        server.connect(*client_endpoint);
+        client.connect(*server_endpoint);
+        ssl_context context(ssl_method::dtls_server);
+        context.set_max_version(tls_version::tls_1_3);
+        if (load_certificate &&
+            !context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key"))) {
+            return result;
+        }
+        if (configure) {
+            configure(context);
+        }
+        ssl_stream stream(context);
+        stream.set_fd(server.native_handle());
+        thread worker([&]() {
+            try {
+                stream.accept();
+                result.accepted = true;
+            } catch (...) {
+                result.error = stream.last_error();
+            }
+        });
+        client_script(client);
+        if (worker.joinable()) {
+            worker.join();
+        }
+        stream.close();
+        return result;
+    }
 } // namespace
 
 
@@ -1385,6 +1446,14 @@ TEST(DtlsHandshakeTest, ClientRejectsCipherNotOfferedByConfiguration) {
             [](ssl_context& context) { context.set_cipher_list("ECDHE-RSA-AES256-GCM-SHA384"); });
     EXPECT_FALSE(result.established);
     EXPECT_NE(result.error.find("did not offer"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ClientFallsBackToDefaultSuitesWhenConfiguredListHasNoDtlsSuite) {
+    const dtls_client_result result = run_dtls12_client(
+            [](udp_socket& server, const ip_address& peer) { send_dtls(server, peer, dtls_fatal_alert(0)); },
+            [](ssl_context& context) { context.set_cipher_list("TLS_AES_128_GCM_SHA256"); });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
 }
 
 TEST(DtlsHandshakeTest, ClientRejectsUnexpectedFirstHandshakeMessage) {
@@ -2420,6 +2489,101 @@ TEST(DtlsHandshakeTest, Dtls13HandshakeSurvivesIcmpPortUnreachable) {
     stream.close();
 }
 
+TEST(DtlsHandshakeTest, Dtls12ServerDoesNotEmitEmptyHandshakeFragments) {
+    bool second_datagram = false;
+    const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+        const byte_vector hello = dtls_test_client_hello_body();
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, hello.view()));
+        byte_vector datagram;
+        byte_vector cookie;
+        if (!dtls_test_receive(client, datagram, 500) || !dtls_test_extract_cookie(datagram, cookie)) {
+            dtls_test_send_connected(client, dtls_fatal_alert(2));
+            return;
+        }
+        second_datagram = dtls_test_receive(client, datagram, 200);
+        dtls_test_send_connected(client, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(second_datagram);
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ClientRejectsZeroLengthChangeCipherSpecRecord) {
+    const dtls_client_result result = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, dtls_record_of(tls_content_type::change_cipher_spec, 0, byte_vector()));
+        send_dtls(server, peer, dtls_fatal_alert(1));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("invalid ChangeCipherSpec"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ClientValidatesServerHelloExtensionBoundaries) {
+    const auto reject = [](const byte_vector& extensions, const char* expected) {
+        server_hello_spec spec;
+        spec.extensions = extensions;
+        const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+            send_dtls(server, peer, dtls_server_hello_custom(spec));
+            send_dtls(server, peer, dtls_fatal_alert(1));
+        });
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find(expected), string::npos) << result.error.data();
+    };
+    reject(make_extension(extension_alpn, byte_vector()), "malformed ALPN extension");
+    reject(make_extension(extension_alpn, byte_vector{0x00, 0x01, 0x00}), "server selected an ALPN protocol");
+}
+
+TEST(DtlsHandshakeTest, ClientAllowsFourthHelloVerifyRequest) {
+    const dtls_client_result result = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        for (uint64_t index = 0; index < 4; ++index) {
+            send_dtls(server, peer,
+                      dtls_hello_verify_request(index, static_cast<uint16_t>(index), dtls12_version,
+                                                byte_vector{1, 2, 3, 4}));
+        }
+        send_dtls(server, peer, dtls_fatal_alert(4));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+    EXPECT_EQ(result.error.find("DTLS cookie verification failed"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, ServerAllowsMaximumLengthSessionId) {
+    const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+        if (!dtls_test_send_cookie_hello(client, byte_vector(), 0, byte_vector(32, 0x5A))) {
+            dtls_test_send_connected(client, dtls_fatal_alert(3));
+            return;
+        }
+        dtls_test_send_connected(client, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+    EXPECT_EQ(result.error.find("session id is too long"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12RetransmitBackoffDoublesAfterFirstRetransmission) {
+    int retransmissions = 0;
+    const dtls_client_result result = run_dtls12_client([&](udp_socket& server, const ip_address& peer) {
+        const auto start = steady_clock::now_milliseconds();
+        while (true) {
+            const auto elapsed = steady_clock::now_milliseconds() - start;
+            if (elapsed.count() >= 3600) {
+                break;
+            }
+            server.set_receive_timeout(milliseconds(3600 - elapsed.count()));
+            byte_vector buffer(65535);
+            const auto received =
+                    server.receive_from(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            if (received.first <= 0) {
+                break;
+            }
+            ++retransmissions;
+        }
+        send_dtls(server, peer, dtls_fatal_alert(1));
+    });
+    EXPECT_GE(retransmissions, 2);
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
 TEST(DtlsHandshakeTest, ClientRejectsTruncatedServerHelloHeadFields) {
     byte_vector head;
     {
@@ -2596,7 +2760,13 @@ TEST(DtlsHandshakeTest, ClientIgnoresOrRejectsOutOfScopePlaintextRecords) {
         record_case(bad_version, "unsupported DTLS version");
     }
     {
+#ifdef NEFORCE_PLATFORM_FREEBSD
+        // FreeBSD's default net.inet.udp.maxdgram (9216) cannot carry a full 16 KiB record;
+        // keep the oversized header so the client still has to ignore it before the alert.
+        byte_vector oversized(dtls_record_header_size + 256, 0);
+#else
         byte_vector oversized(dtls_record_header_size + 16409, 0);
+#endif
         oversized[0] = static_cast<byte_t>(tls_content_type::handshake);
         oversized[1] = 0xFE;
         oversized[2] = 0xFD;
@@ -3538,4 +3708,1211 @@ TEST(DtlsHandshakeTest, Dtls12ReadFailsOnFatalAlertAfterHandshake) {
     EXPECT_NE(session.client_stream->last_error().find("fatal DTLS alert"), string::npos)
             << session.client_stream->last_error().data();
     session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerRejectsMalformedClientHelloVariants) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    const byte_vector random(32, 0x11);
+    const byte_vector valid_extensions = dtls13_test_extensions(false, byte_vector(), false);
+    {
+        const byte_vector body = dtls13_test_client_hello_body(random, byte_vector(), byte_vector());
+        const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+            dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 0, body));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("DTLS 1.3 was not offered"), string::npos) << result.error.data();
+    }
+    {
+        const byte_vector extensions = make_extension(extension_supported_versions, byte_vector{0x02, 0xFE, 0xFC});
+        const byte_vector body = dtls13_test_client_hello_body(random, byte_vector(), extensions);
+        const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+            dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 0, body));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("failed to compute the DTLS 1.3 cookie"), string::npos) << result.error.data();
+    }
+    const auto first_cookie = [&](udp_socket& client, byte_vector& cookie) -> bool {
+        const byte_vector first = dtls13_test_client_hello_body(random, byte_vector(), valid_extensions);
+        dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 0, first));
+        byte_vector response;
+        if (!dtls_test_receive(client, response, 1500)) {
+            return false;
+        }
+        return extract_dtls13_hrr_cookie(response, cookie);
+    };
+    {
+        const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+            byte_vector cookie;
+            if (!first_cookie(client, cookie)) {
+                dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, byte_vector{1}));
+                return;
+            }
+            dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, byte_vector{1}));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+            byte_vector cookie;
+            if (!first_cookie(client, cookie)) {
+                dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, byte_vector{1}));
+                return;
+            }
+            byte_vector wrong = cookie;
+            if (wrong.empty()) {
+                dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, byte_vector{1}));
+                return;
+            }
+            wrong[0] = static_cast<byte_t>(wrong[0] ^ 0xFF);
+            const byte_vector extensions = dtls13_test_extensions(false, byte_vector(), false);
+            const byte_vector retry = dtls13_test_client_hello_body(random, wrong, extensions);
+            dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, retry));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("DTLS 1.3 cookie verification failed"), string::npos) << result.error.data();
+    }
+    {
+        const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+            byte_vector cookie;
+            if (!first_cookie(client, cookie)) {
+                dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, byte_vector{1}));
+                return;
+            }
+            byte_vector extensions = make_extension(extension_supported_versions, byte_vector{0x02, 0xFE, 0xFC});
+            const byte_vector retry = dtls13_test_client_hello_body(random, cookie, extensions);
+            dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, retry));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("unsupported client key share"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientRejectsSecondHelloRetryRequestAndAbruptServerFlight) {
+    const dtls_client_result second_hrr = run_dtls13_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector extensions = make_extension(extension_supported_versions, byte_vector{0x02, 0xFE, 0xFC});
+        byte_vector cookie_data;
+        byte_writer cookie_writer(cookie_data);
+        cookie_writer.write_be16(4);
+        cookie_writer.write_bytes(byte_vector{1, 2, 3, 4});
+        const byte_vector cookie_extension = make_extension(extension_cookie, cookie_data);
+        extensions.insert(extensions.end(), cookie_extension.begin(), cookie_extension.end());
+        const byte_vector hrr = dtls13_hrr_body(0x1301, extensions);
+        send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 0, hrr));
+        send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 1, hrr, 0, 1));
+    });
+    EXPECT_FALSE(second_hrr.established);
+    EXPECT_NE(second_hrr.error.find("unexpected second HelloRetryRequest"), string::npos) << second_hrr.error.data();
+
+    const dtls_client_result abrupt = run_dtls13_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector extensions = make_extension(extension_supported_versions, byte_vector{0xFE, 0xFC});
+        byte_vector share_data;
+        byte_writer share_writer(share_data);
+        share_writer.write_be16(0x001D);
+        share_writer.write_be16(32);
+        share_writer.write_bytes(byte_vector(32, 0x22));
+        const byte_vector key_share = make_extension(extension_key_share, share_data);
+        extensions.insert(extensions.end(), key_share.begin(), key_share.end());
+        const byte_vector body = dtls13_server_hello_body(0x1301, extensions);
+        send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 0, body));
+        send_dtls(server, peer, dtls13_plain_alert(2, 40));
+    });
+    EXPECT_FALSE(abrupt.established);
+    EXPECT_NE(abrupt.error.find("fatal DTLS 1.3 alert"), string::npos) << abrupt.error.data();
+
+    const dtls_client_result unoffered =
+            run_dtls13_client_with([](ssl_context& context) { context.set_ciphersuites("TLS_AES_128_GCM_SHA256"); },
+                                   function<void(ssl_stream&)>(),
+                                   [](udp_socket& server, const ip_address& peer, const byte_vector&) {
+                                       const byte_vector body = dtls13_server_hello_body(0x1302, byte_vector());
+                                       send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 0, body));
+                                   });
+    EXPECT_FALSE(unoffered.established);
+    EXPECT_NE(unoffered.error.find("did not offer"), string::npos) << unoffered.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerHandshakeWithEcdsaCertificate) {
+    if (!resource_path("crypto/ecc-dtls/server-ec.crt").exists() ||
+        !resource_path("crypto/ecc-dtls/server-ec.key").exists()) {
+        GTEST_SKIP() << "ECDSA DTLS fixtures are missing";
+    }
+    dtls13_options options;
+    options.server_certificate = "crypto/ecc-dtls/server-ec.crt";
+    options.server_key = "crypto/ecc-dtls/server-ec.key";
+    dtls13_session session;
+    ASSERT_TRUE(session.start(false, options));
+    const bool connected = session.handshake();
+    const string error = session.client_stream->last_error();
+    EXPECT_TRUE(connected) << error.data();
+    EXPECT_TRUE(session.server_ok) << session.server_error.data();
+    if (connected && session.server_ok) {
+        const char message[] = "ecdsa13";
+        EXPECT_EQ(session.client_stream->write(message, 7), 7);
+        char buffer[16] = {};
+        EXPECT_EQ(session.server_stream->read(buffer, sizeof(buffer)), 7);
+        EXPECT_EQ(memcmp(buffer, message, 7), 0);
+    }
+    session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls13EarlyDataAcceptedOnResumedSession) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    udp_socket server_socket;
+    udp_socket client_socket;
+    server_socket.open(ip_family::inet4);
+    client_socket.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    server_socket.bind(*bind_address);
+    client_socket.bind(*bind_address);
+    const auto server_endpoint = server_socket.local_endpoint();
+    const auto client_endpoint = client_socket.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    ASSERT_TRUE(client_endpoint.has_value());
+    server_socket.connect(*client_endpoint);
+    client_socket.connect(*server_endpoint);
+
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    ssl_context client_context(ssl_method::dtls_client);
+    client_context.set_max_version(tls_version::tls_1_3);
+    client_context.set_verify_mode(ssl_verify::none);
+
+    bool first_server_ok = false;
+    bool second_server_ok = false;
+    bool second_reused = false;
+    bool third_server_ok = false;
+    bool third_reused = false;
+    bool fourth_server_ok = false;
+    bool fourth_reused = false;
+    string server_error;
+    thread server_thread([&]() {
+        ssl_stream first(server_context);
+        first.set_fd(server_socket.native_handle());
+        try {
+            first.accept();
+            first_server_ok = true;
+        } catch (...) {
+            server_error = first.last_error();
+        }
+        first.close();
+        if (!first_server_ok) {
+            return;
+        }
+        ssl_stream second(server_context);
+        second.set_fd(server_socket.native_handle());
+        try {
+            second.accept();
+            second_reused = second.session_reused();
+            second_server_ok = true;
+        } catch (...) {
+            server_error = second.last_error();
+        }
+        second.close();
+        if (!second_server_ok) {
+            return;
+        }
+        ssl_stream third(server_context);
+        third.set_fd(server_socket.native_handle());
+        try {
+            third.accept();
+            third_reused = third.session_reused();
+            third_server_ok = true;
+        } catch (...) {
+            server_error = third.last_error();
+        }
+        third.close();
+        if (!third_server_ok) {
+            return;
+        }
+        ssl_stream fourth(server_context);
+        fourth.set_fd(server_socket.native_handle());
+        try {
+            fourth.accept();
+            fourth_reused = fourth.session_reused();
+            fourth_server_ok = true;
+        } catch (...) {
+            server_error = fourth.last_error();
+        }
+        fourth.close();
+    });
+
+    shared_ptr<tls_session> session;
+    {
+        ssl_stream client(client_context);
+        client.set_fd(client_socket.native_handle());
+        ASSERT_TRUE(client.connect()) << client.last_error().data();
+        session = client.session();
+        ASSERT_TRUE(session != nullptr);
+        ASSERT_TRUE(session->resumable());
+        client.close();
+    }
+    bool early_data_accepted = false;
+    shared_ptr<tls_session> second_session;
+    {
+        ssl_stream client(client_context);
+        client.set_fd(client_socket.native_handle());
+        client.set_session(session);
+        ASSERT_TRUE(client.write_early_data("early", 5));
+        const bool connected = client.connect();
+        const string error = client.last_error();
+        early_data_accepted = client.early_data_accepted();
+        EXPECT_TRUE(connected) << error.data();
+        EXPECT_TRUE(client.session_reused());
+        second_session = client.session();
+        ASSERT_TRUE(second_session != nullptr);
+        client.close();
+    }
+    bool replay_early_data_accepted = true;
+    {
+        ssl_stream client(client_context);
+        client.set_fd(client_socket.native_handle());
+        client.set_session(session);
+        ASSERT_TRUE(client.write_early_data("early", 5));
+        const bool connected = client.connect();
+        const string error = client.last_error();
+        replay_early_data_accepted = client.early_data_accepted();
+        EXPECT_TRUE(connected) << error.data();
+        EXPECT_TRUE(client.session_reused());
+        client.close();
+    }
+    const optional<tls_session> aged =
+            tls_session::create(tls_version::tls_1_3, second_session->cipher_suite(), second_session->id(),
+                                second_session->secret(), second_session->ticket(), second_session->created(),
+                                seconds(300), false, second_session->age_add() + milliseconds(600000));
+    ASSERT_TRUE(aged.has_value());
+    bool aged_early_data_accepted = true;
+    {
+        ssl_stream client(client_context);
+        client.set_fd(client_socket.native_handle());
+        client.set_session(make_shared<tls_session>(*aged));
+        ASSERT_TRUE(client.write_early_data("early", 5));
+        const bool connected = client.connect();
+        const string error = client.last_error();
+        aged_early_data_accepted = client.early_data_accepted();
+        EXPECT_TRUE(connected) << error.data();
+        EXPECT_TRUE(client.session_reused());
+        client.close();
+    }
+    server_thread.join();
+    EXPECT_TRUE(first_server_ok) << server_error.data();
+    EXPECT_TRUE(second_server_ok) << server_error.data();
+    EXPECT_TRUE(third_server_ok) << server_error.data();
+    EXPECT_TRUE(fourth_server_ok) << server_error.data();
+    EXPECT_TRUE(second_reused);
+    EXPECT_TRUE(third_reused);
+    EXPECT_TRUE(fourth_reused);
+    EXPECT_TRUE(early_data_accepted);
+    EXPECT_FALSE(replay_early_data_accepted);
+    EXPECT_FALSE(aged_early_data_accepted);
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerHandshakeWithP384Certificate) {
+    if (!resource_path("crypto/ecc-dtls/server-ec384.crt").exists() ||
+        !resource_path("crypto/ecc-dtls/server-ec384.key").exists()) {
+        GTEST_SKIP() << "P-384 DTLS fixtures are missing";
+    }
+    dtls13_options options;
+    options.server_certificate = "crypto/ecc-dtls/server-ec384.crt";
+    options.server_key = "crypto/ecc-dtls/server-ec384.key";
+    dtls13_session session;
+    ASSERT_TRUE(session.start(false, options));
+    const bool connected = session.handshake();
+    EXPECT_TRUE(connected) << session.client_stream->last_error().data();
+    EXPECT_TRUE(session.server_ok) << session.server_error.data();
+    session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls13MutualAuthenticationWithEcdsaClientCertificate) {
+    if (!resource_path("crypto/ecc-dtls/ca.crt").exists() || !resource_path("crypto/ecc-dtls/client-ec.crt").exists() ||
+        !resource_path("crypto/ecc-dtls/client-ec.key").exists()) {
+        GTEST_SKIP() << "ECDSA client DTLS fixtures are missing";
+    }
+    dtls13_options options;
+    options.require_client_certificate = true;
+    options.client_certificate = true;
+    options.server_certificate = "crypto/ecc-dtls/server-ec.crt";
+    options.server_key = "crypto/ecc-dtls/server-ec.key";
+    options.client_certificate_file = "crypto/ecc-dtls/client-ec.crt";
+    options.client_key_file = "crypto/ecc-dtls/client-ec.key";
+    options.client_trust_file = "crypto/ecc-dtls/ca.crt";
+    dtls13_session session;
+    ASSERT_TRUE(session.start(false, options));
+    const bool connected = session.handshake();
+    EXPECT_TRUE(connected) << session.client_stream->last_error().data();
+    EXPECT_TRUE(session.server_ok) << session.server_error.data();
+    if (connected && session.server_ok) {
+        EXPECT_TRUE(session.server_stream->peer_certificate().is_valid());
+        EXPECT_TRUE(session.client_stream->peer_certificate().is_valid());
+    }
+    session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls13MutualAuthenticationRejectsUntrustedClientCertificate) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    dtls13_options options;
+    options.require_client_certificate = true;
+    options.trust_client = false;
+    options.client_certificate = true;
+    dtls13_session session;
+    ASSERT_TRUE(session.start(false, options));
+    const bool connected = session.handshake();
+    static_cast<void>(connected);
+    EXPECT_FALSE(session.server_ok);
+    EXPECT_NE(session.server_error.find("verification"), string::npos) << session.server_error.data();
+    session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientSkipsIncompatibleResumptionSessions) {
+    const byte_vector secret(48, 0x5A);
+    const byte_vector ticket(16, 0x33);
+    const auto server_fatal = [](udp_socket& server, const ip_address& peer, const byte_vector&) {
+        send_dtls(server, peer, dtls13_plain_alert(2, 40));
+    };
+    {
+        const optional<tls_session> tls12 =
+                tls_session::create(tls_version::tls_1_2, tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256,
+                                    const_byte_view(), secret.view(), ticket.view(), system_clock::now(), seconds(300));
+        ASSERT_TRUE(tls12.has_value());
+        const dtls_client_result result = run_dtls13_client_with(
+                function<void(ssl_context&)>(),
+                [&](ssl_stream& stream) { stream.set_session(make_shared<tls_session>(*tls12)); }, server_fatal);
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+    }
+    {
+        const optional<tls_session> wrong_suite =
+                tls_session::create(tls_version::tls_1_3, tls_cipher_suite::tls_aes_256_gcm_sha384, const_byte_view(),
+                                    secret.view(), ticket.view(), system_clock::now(), seconds(300));
+        ASSERT_TRUE(wrong_suite.has_value());
+        const dtls_client_result result = run_dtls13_client_with(
+                [](ssl_context& context) { context.set_ciphersuites("TLS_AES_128_GCM_SHA256"); },
+                [&](ssl_stream& stream) { stream.set_session(make_shared<tls_session>(*wrong_suite)); }, server_fatal);
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+    }
+    {
+        const shared_ptr<tls_session> invalid = make_shared<tls_session>();
+        const dtls_client_result result = run_dtls13_client_with(
+                function<void(ssl_context&)>(), [&](ssl_stream& stream) { stream.set_session(invalid); }, server_fatal);
+        EXPECT_FALSE(result.established);
+        EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientRejectsTruncatedServerHelloAndHelloRetryFields) {
+    const auto run_body = [](const byte_vector& body) {
+        return run_dtls13_client([&](udp_socket& server, const ip_address& peer) {
+            send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 0, body));
+        });
+    };
+    const auto ordinary_body = [&](const byte_vector& tail) {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_be16(dtls13_legacy_version);
+        writer.write_bytes(byte_vector(32, 0x51));
+        writer.write_bytes(tail);
+        return body;
+    };
+    const auto hrr_body = [&](const byte_vector& tail) {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_be16(dtls13_legacy_version);
+        writer.write_bytes(hello_retry_random);
+        writer.write_bytes(tail);
+        return body;
+    };
+    const byte_vector truncated_session = byte_vector{5, 1, 2};
+    const byte_vector missing_cipher = byte_vector{0, 1};
+    const byte_vector missing_compression = byte_vector{0, 0x13, 0x01};
+    const byte_vector truncated_extensions = byte_vector{0x00, 0x13, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01};
+    for (const byte_vector& tail: {truncated_session, missing_cipher, missing_compression, truncated_extensions}) {
+        const dtls_client_result ordinary = run_body(ordinary_body(tail));
+        EXPECT_FALSE(ordinary.established);
+        EXPECT_NE(ordinary.error.find("malformed ServerHello"), string::npos) << ordinary.error.data();
+        const dtls_client_result hrr = run_body(hrr_body(tail));
+        EXPECT_FALSE(hrr.established);
+        EXPECT_NE(hrr.error.find("malformed HelloRetryRequest"), string::npos) << hrr.error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerRejectsHandshakeWithoutCertificate) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    const byte_vector random(32, 0x11);
+    const byte_vector extensions = dtls13_test_extensions(false, byte_vector(), false);
+    const dtls_test_server_result result = run_dtls13_server(
+            [&](udp_socket& client) {
+                const byte_vector first = dtls13_test_client_hello_body(random, byte_vector(), extensions);
+                dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 0, first));
+                byte_vector response;
+                byte_vector cookie;
+                if (!dtls_test_receive(client, response, 1500) || !extract_dtls13_hrr_cookie(response, cookie)) {
+                    return;
+                }
+                const byte_vector retry = dtls13_test_client_hello_body(random, cookie, extensions);
+                dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 1, retry));
+            },
+            function<void(ssl_context&)>(), false);
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("server certificate is not configured"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerRejectsTruncatedClientHelloFieldsAndMalformedPskAge) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    const byte_vector random(32, 0x11);
+    const auto truncated = [&](const byte_vector& tail) {
+        byte_vector body;
+        byte_writer writer(body);
+        writer.write_be16(dtls13_legacy_version);
+        writer.write_bytes(random);
+        writer.write_bytes(tail);
+        return body;
+    };
+    const byte_vector session_cases[] = {
+            truncated(byte_vector{5, 1, 2}),
+            truncated(byte_vector{0, 5, 1, 2}),
+            truncated(byte_vector{0, 5, 1, 2, 3, 4, 5}),
+    };
+    for (const byte_vector& body: session_cases) {
+        const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+            dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 0, body));
+        });
+        EXPECT_FALSE(result.accepted);
+        EXPECT_NE(result.error.find("malformed ClientHello"), string::npos) << result.error.data();
+    }
+    byte_vector malformed_psk;
+    {
+        byte_writer writer(malformed_psk);
+        writer.write_be16(3);
+        writer.write_bytes(byte_vector{0x00, 0x01, 0xAA});
+        writer.write_be16(2);
+        writer.write_u8(1);
+        writer.write_u8(0);
+    }
+    byte_vector extensions = dtls13_test_extensions(false, byte_vector(), false);
+    const byte_vector psk_extension = make_extension(extension_pre_shared_key, malformed_psk);
+    extensions.insert(extensions.end(), psk_extension.begin(), psk_extension.end());
+    const byte_vector body = dtls13_test_client_hello_body(random, byte_vector(), extensions);
+    const dtls_test_server_result result = run_dtls13_server([&](udp_socket& client) {
+        dtls_test_send_connected(client, dtls13_plain_handshake(handshake_client_hello, 0, body));
+        dtls_test_send_connected(client, dtls13_plain_alert(2, 40));
+    });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ServerAcceptsCookieInInitialClientHello) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    udp_socket server_socket;
+    udp_socket client_socket;
+    server_socket.open(ip_family::inet4);
+    client_socket.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    server_socket.bind(*bind_address);
+    client_socket.bind(*bind_address);
+    const auto server_endpoint = server_socket.local_endpoint();
+    const auto client_endpoint = client_socket.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    ASSERT_TRUE(client_endpoint.has_value());
+    server_socket.connect(*client_endpoint);
+    client_socket.connect(*server_endpoint);
+    ssl_context server_context(ssl_method::dtls_server);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+
+    byte_vector cookie;
+    const byte_vector hello = dtls_test_client_hello_body();
+    {
+        ssl_stream server_stream(server_context);
+        server_stream.set_fd(server_socket.native_handle());
+        thread worker([&]() {
+            try {
+                server_stream.accept();
+            } catch (...) {
+            }
+        });
+        dtls_test_send_connected(client_socket, dtls_test_handshake_record(handshake_client_hello, 0, 0, hello.view()));
+        byte_vector response;
+        ASSERT_TRUE(dtls_test_receive(client_socket, response, 1500));
+        ASSERT_TRUE(dtls_test_extract_cookie(response, cookie));
+        ASSERT_FALSE(cookie.empty());
+        dtls_test_send_connected(client_socket, dtls_fatal_alert(1));
+        worker.join();
+        server_stream.close();
+    }
+    string server_error;
+    {
+        ssl_stream server_stream(server_context);
+        server_stream.set_fd(server_socket.native_handle());
+        thread worker([&]() {
+            try {
+                server_stream.accept();
+            } catch (...) {
+                server_error = server_stream.last_error();
+            }
+        });
+        const byte_vector retry = dtls_test_client_hello_body(byte_vector(), dtls12_version, 0, cookie);
+        dtls_test_send_connected(client_socket, dtls_test_handshake_record(handshake_client_hello, 0, 0, retry.view()));
+        dtls_test_send_connected(client_socket, dtls_fatal_alert(1));
+        worker.join();
+        server_stream.close();
+    }
+    EXPECT_NE(server_error.find("fatal DTLS alert"), string::npos) << server_error.data();
+    EXPECT_EQ(server_error.find("expected ClientHello with cookie"), string::npos) << server_error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ServerRejectsSameSizeWrongCookieInInitialHello) {
+    const byte_vector wrong_cookie(32, 0x00);
+    bool got_hello_verify = false;
+    const dtls_test_server_result result = run_dtls12_server([&](udp_socket& client) {
+        const byte_vector body = dtls_test_client_hello_body(byte_vector(), dtls12_version, 0, wrong_cookie);
+        dtls_test_send_connected(client, dtls_test_handshake_record(handshake_client_hello, 0, 0, body.view()));
+        byte_vector response;
+        byte_vector cookie;
+        got_hello_verify = dtls_test_receive(client, response, 1500) && dtls_test_extract_cookie(response, cookie);
+        dtls_test_send_connected(client, dtls_fatal_alert(1));
+    });
+    EXPECT_TRUE(got_hello_verify);
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ClientSkipsZeroLengthDatagram) {
+    udp_socket server;
+    udp_socket client;
+    server.open(ip_family::inet4);
+    client.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    server.bind(*bind_address);
+    client.bind(*bind_address);
+    const auto server_endpoint = server.local_endpoint();
+    const auto client_endpoint = client.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    ASSERT_TRUE(client_endpoint.has_value());
+    server.connect(*client_endpoint);
+    client.connect(*server_endpoint);
+    ssl_context context(ssl_method::dtls_client);
+    context.set_verify_mode(ssl_verify::none);
+    ssl_stream stream(context);
+    stream.set_fd(client.native_handle());
+    thread server_thread([&]() {
+        byte_vector buffer(65535);
+        try {
+            if (server.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size())) <= 0) {
+                return;
+            }
+            const char nothing = 0;
+            (void) server.send(memory_view<const char>(&nothing, 0));
+            const byte_vector alert = dtls_fatal_alert(1);
+            (void) server.send(memory_view<const char>(reinterpret_cast<const char*>(alert.data()), alert.size()));
+        } catch (...) {
+        }
+    });
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    server_thread.join();
+    EXPECT_FALSE(connected);
+    EXPECT_NE(error.find("fatal DTLS alert"), string::npos) << error.data();
+    stream.close();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientSkipsZeroLengthDatagram) {
+    udp_socket server;
+    udp_socket client;
+    server.open(ip_family::inet4);
+    client.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    server.bind(*bind_address);
+    client.bind(*bind_address);
+    const auto server_endpoint = server.local_endpoint();
+    const auto client_endpoint = client.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    ASSERT_TRUE(client_endpoint.has_value());
+    server.connect(*client_endpoint);
+    client.connect(*server_endpoint);
+    ssl_context context(ssl_method::dtls_client);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    ssl_stream stream(context);
+    stream.set_fd(client.native_handle());
+    thread server_thread([&]() {
+        byte_vector buffer(65535);
+        try {
+            if (server.receive(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size())) <= 0) {
+                return;
+            }
+            const char nothing = 0;
+            (void) server.send(memory_view<const char>(&nothing, 0));
+            const byte_vector alert = dtls13_plain_alert(2, 40);
+            (void) server.send(memory_view<const char>(reinterpret_cast<const char*>(alert.data()), alert.size()));
+        } catch (...) {
+        }
+    });
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    server_thread.join();
+    EXPECT_FALSE(connected);
+    EXPECT_NE(error.find("fatal DTLS 1.3 alert"), string::npos) << error.data();
+    stream.close();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ServerFragmentsLongCertificateChain) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    file cert_file;
+    file key_file;
+    ASSERT_TRUE(cert_file.open(resource_path("test-server.crt"), false, file_access::read));
+    ASSERT_TRUE(key_file.open(resource_path("test-server.key"), false, file_access::read));
+    const string cert_pem = cert_file.read_binary();
+    const string key_pem = key_file.read_binary();
+    ASSERT_FALSE(cert_pem.empty());
+    ASSERT_FALSE(key_pem.empty());
+    bool loaded = false;
+    const dtls_test_server_result result = run_dtls12_server(
+            [](udp_socket& client) {
+                if (!dtls_test_send_cookie_hello(client, byte_vector())) {
+                    dtls_test_send_connected(client, dtls_fatal_alert(3));
+                    return;
+                }
+                dtls_test_send_connected(client, dtls_fatal_alert(2));
+            },
+            [&](ssl_context& context) {
+                try {
+                    context.load_certificate_memory(cert_pem + cert_pem, key_pem);
+                    loaded = true;
+                } catch (...) {
+                    loaded = false;
+                }
+            });
+    EXPECT_TRUE(loaded);
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12ClientAcceptsDtls10RecordHeaderVersion) {
+    const dtls_client_result result = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector hello = dtls_server_hello(0, 0, 0);
+        hello[1] = 0xFE;
+        hello[2] = 0xFF;
+        send_dtls(server, peer, hello);
+        send_dtls(server, peer, dtls_fatal_alert(2));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS alert"), string::npos) << result.error.data();
+    EXPECT_EQ(result.error.find("unsupported DTLS version"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13StreamInvalidArgumentsAndClosedDescriptorErrors) {
+    {
+        ssl_context client_context(ssl_method::dtls_client);
+        client_context.set_max_version(tls_version::tls_1_3);
+        client_context.set_verify_mode(ssl_verify::none);
+        udp_socket socket;
+        socket.open(ip_family::inet4);
+        ssl_stream stream(client_context);
+        stream.set_fd(socket.native_handle());
+        char byte = 0;
+        EXPECT_EQ(stream.read(&byte, 1), -1);
+        EXPECT_EQ(stream.write(&byte, 1), -1);
+        stream.shutdown();
+        stream.close();
+    }
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    dtls13_session session;
+    ASSERT_TRUE(session.start());
+    ASSERT_TRUE(session.handshake());
+    ASSERT_TRUE(session.server_ok) << session.server_error.data();
+    session.client_socket.close();
+    char byte = 0;
+    EXPECT_EQ(session.client_stream->read(&byte, 1), -1);
+    EXPECT_NE(session.client_stream->last_error().find("select failed"), string::npos)
+            << session.client_stream->last_error().data();
+    EXPECT_EQ(session.client_stream->write(&byte, 1), -1);
+    EXPECT_NE(session.client_stream->last_error().find("select failed"), string::npos)
+            << session.client_stream->last_error().data();
+    session.finish();
+    {
+        ssl_context client_context(ssl_method::dtls_client);
+        client_context.set_max_version(tls_version::tls_1_3);
+        client_context.set_verify_mode(ssl_verify::none);
+        udp_socket socket;
+        socket.open(ip_family::inet4);
+        ssl_stream stream(client_context);
+        stream.set_fd(socket.native_handle());
+        socket.close();
+        EXPECT_FALSE(stream.connect());
+        EXPECT_NE(stream.last_error().find("send failed"), string::npos) << stream.last_error().data();
+        stream.close();
+    }
+    {
+        ssl_context server_context(ssl_method::dtls_server);
+        server_context.set_max_version(tls_version::tls_1_3);
+        ASSERT_TRUE(
+                server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+        udp_socket socket;
+        socket.open(ip_family::inet4);
+        ssl_stream stream(server_context);
+        stream.set_fd(socket.native_handle());
+        socket.close();
+        EXPECT_THROW(stream.accept(), ssl_exception);
+        EXPECT_NE(stream.last_error().find("select failed"), string::npos) << stream.last_error().data();
+        stream.close();
+    }
+}
+
+TEST(DtlsHandshakeTest, Dtls12HandshakeSurvivesIcmpPortUnreachable) {
+    udp_socket reserved;
+    reserved.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    reserved.bind(*bind_address);
+    const auto server_endpoint = reserved.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    udp_socket client;
+    client.open(ip_family::inet4);
+    client.bind(*bind_address);
+    const auto client_endpoint = client.local_endpoint();
+    ASSERT_TRUE(client_endpoint.has_value());
+    client.connect(*server_endpoint);
+    reserved.close();
+    ssl_context context(ssl_method::dtls_client);
+    context.set_verify_mode(ssl_verify::none);
+    ssl_stream stream(context);
+    stream.set_fd(client.native_handle());
+    thread server_thread([&]() {
+        this_thread::sleep_for(milliseconds(100));
+        udp_socket server;
+        server.open(ip_family::inet4);
+        const auto server_bind = ip_address::parse("127.0.0.1", server_endpoint->port());
+        if (!server_bind) {
+            return;
+        }
+        server.bind(*server_bind);
+        send_dtls(server, *client_endpoint, dtls_fatal_alert(1));
+    });
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    server_thread.join();
+    EXPECT_FALSE(connected);
+    EXPECT_NE(error.find("fatal DTLS alert"), string::npos) << error.data();
+    EXPECT_EQ(error.find("recv failed"), string::npos) << error.data();
+    EXPECT_EQ(error.find("select failed"), string::npos) << error.data();
+    EXPECT_EQ(error.find("send failed"), string::npos) << error.data();
+    stream.close();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerSkipsUnconfiguredAlpnBeforeSelectingMatch) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    dtls13_options options;
+    options.server_alpn = {"http/1.1"};
+    options.client_alpn = {"h2", "http/1.1"};
+    dtls13_session session;
+    ASSERT_TRUE(session.start(false, options));
+    const bool connected = session.handshake();
+    EXPECT_TRUE(connected) << session.client_stream->last_error().data();
+    EXPECT_TRUE(session.server_ok) << session.server_error.data();
+    if (connected && session.server_ok) {
+        EXPECT_EQ(session.server_stream->alpn_negotiated(), "http/1.1");
+        EXPECT_EQ(session.client_stream->alpn_negotiated(), "http/1.1");
+    }
+    session.finish();
+}
+
+TEST(DtlsHandshakeTest, Dtls13EarlyDataRejectsInvalidArgumentsAndSessions) {
+    ssl_context context(ssl_method::dtls_client);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream stream(context);
+    stream.set_fd(socket.native_handle());
+    EXPECT_FALSE(stream.write_early_data(nullptr, 1));
+    EXPECT_FALSE(stream.write_early_data("x", 0));
+    EXPECT_FALSE(stream.write_early_data("x", 1));
+    const byte_vector secret(32, 0x5A);
+    const byte_vector ticket(16, 0x33);
+    const optional<tls_session> tls12 =
+            tls_session::create(tls_version::tls_1_2, tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256,
+                                const_byte_view(), secret.view(), ticket.view(), system_clock::now(), seconds(300));
+    ASSERT_TRUE(tls12.has_value());
+    stream.set_session(make_shared<tls_session>(*tls12));
+    EXPECT_FALSE(stream.write_early_data("x", 1));
+}
+
+TEST(DtlsHandshakeTest, Dtls13EarlyDataReturnsFalseWhenClientHelloSendFails) {
+    const byte_vector secret(32, 0x5A);
+    const byte_vector ticket(16, 0x33);
+    const optional<tls_session> created =
+            tls_session::create(tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+                                secret.view(), ticket.view(), system_clock::now(), seconds(300));
+    ASSERT_TRUE(created.has_value());
+    ssl_context context(ssl_method::dtls_client);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    udp_socket socket;
+    socket.open(ip_family::inet4);
+    ssl_stream stream(context);
+    stream.set_fd(socket.native_handle());
+    socket.close();
+    stream.set_session(make_shared<tls_session>(*created));
+    EXPECT_FALSE(stream.write_early_data("x", 1));
+    stream.close();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientClearsEarlyPskWhenConfiguredSuitesChange) {
+    const byte_vector secret(32, 0x5A);
+    const byte_vector ticket(16, 0x33);
+    const optional<tls_session> created =
+            tls_session::create(tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+                                secret.view(), ticket.view(), system_clock::now(), seconds(300));
+    ASSERT_TRUE(created.has_value());
+    udp_socket server;
+    udp_socket client;
+    server.open(ip_family::inet4);
+    client.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    server.bind(*bind_address);
+    client.bind(*bind_address);
+    const auto server_endpoint = server.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    client.connect(*server_endpoint);
+    thread server_thread([&]() {
+        byte_vector buffer(65535);
+        try {
+            const auto peer =
+                    server.receive_from(memory_view<char>(reinterpret_cast<char*>(buffer.data()), buffer.size()));
+            if (peer.first > 0) {
+                send_dtls(server, peer.second, dtls13_plain_alert(2, 40));
+            }
+        } catch (...) {
+        }
+    });
+    ssl_context context(ssl_method::dtls_client);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    context.set_ciphersuites("TLS_AES_128_GCM_SHA256");
+    ssl_stream stream(context);
+    stream.set_fd(client.native_handle());
+    stream.set_session(make_shared<tls_session>(*created));
+    ASSERT_TRUE(stream.write_early_data("early", 5));
+    context.set_ciphersuites("TLS_AES_256_GCM_SHA384");
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    server_thread.join();
+    EXPECT_FALSE(connected);
+    EXPECT_NE(error.find("fatal DTLS 1.3 alert"), string::npos) << error.data();
+    stream.close();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientCapsPendingAcksAndHandlesDuplicatePlaintextAlerts) {
+    const dtls_client_result result = run_dtls13_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector datagram;
+        const byte_vector alert_payload{1};
+        const auto append_alert = [&](const uint64_t sequence, const byte_vector& payload) {
+            const byte_vector record = dtls13_seal_plaintext(tls_content_type::alert, 0, sequence, payload.view());
+            datagram.insert(datagram.end(), record.begin(), record.end());
+        };
+        append_alert(0, alert_payload);
+        append_alert(0, alert_payload);
+        for (uint64_t sequence = 1; sequence < 70; ++sequence) {
+            append_alert(sequence, alert_payload);
+        }
+        append_alert(100, byte_vector{2, 40});
+        send_dtls(server, peer, datagram);
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13RetransmitSurvivesIcmpPortUnreachable) {
+    udp_socket reserved;
+    reserved.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    reserved.bind(*bind_address);
+    const auto server_endpoint = reserved.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    udp_socket client;
+    client.open(ip_family::inet4);
+    client.bind(*bind_address);
+    const auto client_endpoint = client.local_endpoint();
+    ASSERT_TRUE(client_endpoint.has_value());
+    client.connect(*server_endpoint);
+    reserved.close();
+    ssl_context context(ssl_method::dtls_client);
+    context.set_max_version(tls_version::tls_1_3);
+    context.set_verify_mode(ssl_verify::none);
+    ssl_stream stream(context);
+    stream.set_fd(client.native_handle());
+    thread server_thread([&]() {
+        this_thread::sleep_for(milliseconds(1200));
+        udp_socket server;
+        server.open(ip_family::inet4);
+        const auto server_bind = ip_address::parse("127.0.0.1", server_endpoint->port());
+        if (!server_bind) {
+            return;
+        }
+        server.bind(*server_bind);
+        send_dtls(server, *client_endpoint, dtls13_plain_alert(2, 40));
+    });
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    server_thread.join();
+    EXPECT_FALSE(connected);
+    EXPECT_NE(error.find("fatal DTLS 1.3 alert"), string::npos) << error.data();
+    EXPECT_EQ(error.find("recv failed"), string::npos) << error.data();
+    EXPECT_EQ(error.find("select failed"), string::npos) << error.data();
+    EXPECT_EQ(error.find("send failed"), string::npos) << error.data();
+    stream.close();
+}
+
+TEST(DtlsHandshakeTest, Dtls13StreamRejectsUninitializedConnectAndAccept) {
+    ssl_context client_context(ssl_method::dtls_client);
+    client_context.set_max_version(tls_version::tls_1_3);
+    client_context.set_verify_mode(ssl_verify::none);
+    ssl_stream client_stream(client_context);
+    EXPECT_FALSE(client_stream.connect());
+    EXPECT_NE(client_stream.last_error().find("connection is not initialized"), string::npos)
+            << client_stream.last_error().data();
+
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    ssl_stream server_stream(server_context);
+    EXPECT_THROW(server_stream.accept(), ssl_exception);
+    EXPECT_NE(server_stream.last_error().find("connection is not initialized"), string::npos)
+            << server_stream.last_error().data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientRejectsPskCipherMismatch) {
+    const byte_vector secret(32, 0x5A);
+    const byte_vector ticket(16, 0x33);
+    const optional<tls_session> created =
+            tls_session::create(tls_version::tls_1_3, tls_cipher_suite::tls_aes_128_gcm_sha256, const_byte_view(),
+                                secret.view(), ticket.view(), system_clock::now(), seconds(300));
+    ASSERT_TRUE(created.has_value());
+    const shared_ptr<tls_session> session = make_shared<tls_session>(*created);
+    const dtls_client_result result = run_dtls13_client_with(
+            function<void(ssl_context&)>(), [&](ssl_stream& stream) { stream.set_session(session); },
+            [](udp_socket& server, const ip_address& peer, const byte_vector&) {
+                byte_vector extensions = make_extension(extension_supported_versions, byte_vector{0xFE, 0xFC});
+                byte_vector share_data;
+                byte_writer share_writer(share_data);
+                share_writer.write_be16(0x001D);
+                share_writer.write_be16(32);
+                share_writer.write_bytes(byte_vector(32, 0x22));
+                const byte_vector key_share = make_extension(extension_key_share, share_data);
+                extensions.insert(extensions.end(), key_share.begin(), key_share.end());
+                const byte_vector psk = make_extension(extension_pre_shared_key, byte_vector{0, 0});
+                extensions.insert(extensions.end(), psk.begin(), psk.end());
+                const byte_vector body = dtls13_server_hello_body(0x1302, extensions);
+                send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 0, body));
+            });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("inconsistent with pre_shared_key"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientRejectsUnsolicitedPskExtension) {
+    const dtls_client_result result = run_dtls13_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector extensions = make_extension(extension_supported_versions, byte_vector{0xFE, 0xFC});
+        byte_vector share_data;
+        byte_writer share_writer(share_data);
+        share_writer.write_be16(0x001D);
+        share_writer.write_be16(32);
+        share_writer.write_bytes(byte_vector(32, 0x22));
+        const byte_vector key_share = make_extension(extension_key_share, share_data);
+        extensions.insert(extensions.end(), key_share.begin(), key_share.end());
+        const byte_vector psk = make_extension(extension_pre_shared_key, byte_vector{0, 0});
+        extensions.insert(extensions.end(), psk.begin(), psk.end());
+        const byte_vector body = dtls13_server_hello_body(0x1301, extensions);
+        send_dtls(server, peer, dtls13_plain_handshake(handshake_server_hello, 0, body));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("unoffered pre_shared_key"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls13ServerRejectsStalePskAndFallsBackToFullHandshake) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    udp_socket server_socket;
+    udp_socket client_socket;
+    server_socket.open(ip_family::inet4);
+    client_socket.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    server_socket.bind(*bind_address);
+    client_socket.bind(*bind_address);
+    const auto server_endpoint = server_socket.local_endpoint();
+    const auto client_endpoint = client_socket.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    ASSERT_TRUE(client_endpoint.has_value());
+    server_socket.connect(*client_endpoint);
+    client_socket.connect(*server_endpoint);
+
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+
+    bool second_server_ok = false;
+    bool third_server_ok = false;
+    bool second_reused = true;
+    bool third_reused = true;
+    string server_error;
+    thread server_thread([&]() {
+        ssl_stream first(server_context);
+        first.set_fd(server_socket.native_handle());
+        try {
+            first.accept();
+        } catch (...) {
+            server_error = first.last_error();
+        }
+        first.close();
+        if (!server_error.empty()) {
+            return;
+        }
+        server_context.set_ciphersuites("TLS_AES_128_GCM_SHA256");
+        ssl_stream second(server_context);
+        second.set_fd(server_socket.native_handle());
+        try {
+            second.accept();
+            second_reused = second.session_reused();
+            second_server_ok = true;
+        } catch (...) {
+            server_error = second.last_error();
+        }
+        second.close();
+        if (!second_server_ok) {
+            return;
+        }
+        ssl_stream third(server_context);
+        third.set_fd(server_socket.native_handle());
+        try {
+            third.accept();
+            third_reused = third.session_reused();
+            third_server_ok = true;
+        } catch (...) {
+            server_error = third.last_error();
+        }
+        third.close();
+    });
+
+    shared_ptr<tls_session> first_session;
+    {
+        ssl_context first_context(ssl_method::dtls_client);
+        first_context.set_max_version(tls_version::tls_1_3);
+        first_context.set_verify_mode(ssl_verify::none);
+        first_context.set_ciphersuites("TLS_AES_256_GCM_SHA384");
+        ssl_stream client(first_context);
+        client.set_fd(client_socket.native_handle());
+        ASSERT_TRUE(client.connect()) << client.last_error().data();
+        first_session = client.session();
+        ASSERT_TRUE(first_session != nullptr);
+        client.close();
+    }
+    shared_ptr<tls_session> second_session;
+    {
+        ssl_context context(ssl_method::dtls_client);
+        context.set_max_version(tls_version::tls_1_3);
+        context.set_verify_mode(ssl_verify::none);
+        ssl_stream client(context);
+        client.set_fd(client_socket.native_handle());
+        client.set_session(first_session);
+        ASSERT_TRUE(client.connect()) << client.last_error().data();
+        EXPECT_FALSE(client.session_reused());
+        second_session = client.session();
+        ASSERT_TRUE(second_session != nullptr);
+        client.close();
+    }
+    {
+        const byte_vector wrong_secret(32, 0xA5);
+        const optional<tls_session> forged = tls_session::create(
+                tls_version::tls_1_3, second_session->cipher_suite(), second_session->id(), wrong_secret.view(),
+                second_session->ticket(), second_session->created(), seconds(300), false, second_session->age_add());
+        ASSERT_TRUE(forged.has_value());
+        ssl_context context(ssl_method::dtls_client);
+        context.set_max_version(tls_version::tls_1_3);
+        context.set_verify_mode(ssl_verify::none);
+        ssl_stream client(context);
+        client.set_fd(client_socket.native_handle());
+        client.set_session(make_shared<tls_session>(*forged));
+        ASSERT_TRUE(client.connect()) << client.last_error().data();
+        EXPECT_FALSE(client.session_reused());
+        client.close();
+    }
+    server_thread.join();
+    EXPECT_TRUE(second_server_ok) << server_error.data();
+    EXPECT_TRUE(third_server_ok) << server_error.data();
+    EXPECT_FALSE(second_reused);
+    EXPECT_FALSE(third_reused);
+}
+
+TEST(DtlsHandshakeTest, Dtls13ClientIgnoresUnknownPlaintextDatagram) {
+    const dtls_client_result result = run_dtls13_client([](udp_socket& server, const ip_address& peer) {
+        send_dtls(server, peer, byte_vector{0x00, 0xAA});
+        send_dtls(server, peer, dtls13_plain_alert(2, 40));
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
+}
+
+TEST(DtlsHandshakeTest, Dtls12RetransmitSurvivesIcmpPortUnreachable) {
+    udp_socket reserved;
+    reserved.open(ip_family::inet4);
+    const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(bind_address.has_value());
+    reserved.bind(*bind_address);
+    const auto server_endpoint = reserved.local_endpoint();
+    ASSERT_TRUE(server_endpoint.has_value());
+    udp_socket client;
+    client.open(ip_family::inet4);
+    client.bind(*bind_address);
+    const auto client_endpoint = client.local_endpoint();
+    ASSERT_TRUE(client_endpoint.has_value());
+    client.connect(*server_endpoint);
+    reserved.close();
+    ssl_context context(ssl_method::dtls_client);
+    context.set_verify_mode(ssl_verify::none);
+    ssl_stream stream(context);
+    stream.set_fd(client.native_handle());
+    thread server_thread([&]() {
+        this_thread::sleep_for(milliseconds(1200));
+        udp_socket server;
+        server.open(ip_family::inet4);
+        const auto server_bind = ip_address::parse("127.0.0.1", server_endpoint->port());
+        if (!server_bind) {
+            return;
+        }
+        server.bind(*server_bind);
+        send_dtls(server, *client_endpoint, dtls_fatal_alert(1));
+    });
+    const bool connected = stream.connect();
+    const string error = stream.last_error();
+    server_thread.join();
+    EXPECT_FALSE(connected);
+    EXPECT_NE(error.find("fatal DTLS alert"), string::npos) << error.data();
+    EXPECT_EQ(error.find("recv failed"), string::npos) << error.data();
+    EXPECT_EQ(error.find("select failed"), string::npos) << error.data();
+    EXPECT_EQ(error.find("send failed"), string::npos) << error.data();
+    stream.close();
 }

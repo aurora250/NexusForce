@@ -9,7 +9,12 @@
 using namespace neforce;
 
 namespace {
-    stacktrace capture_stack_from_helper() { return stacktrace::current(0, 8); }
+    stacktrace capture_stack_from_helper() {
+        stacktrace result = stacktrace::current(0, 8);
+        volatile bool keep_frame = false; // block optimize
+        static_cast<void>(keep_frame);
+        return result;
+    }
 
     void put_u16(byte_vector& data, const size_t offset, const uint64_t value, const bool little) {
         if (little) {

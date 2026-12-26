@@ -17,7 +17,7 @@ TEST(StaticNumericTest, SignsAndGcdIncludeZeroAndNegativeInputs) {
 }
 
 TEST(StaticNumericTest, CheckedProductsReachSignedLimits) {
-    constexpr auto max = numeric_traits<intmax_t>::max();
+    constexpr auto max = numeric_traits<neforce::intmax_t>::max();
     EXPECT_EQ((safe_multiply<0, -max>::value), 0);
     EXPECT_EQ((safe_multiply<max, 1>::value), max);
     EXPECT_EQ((safe_multiply<-max, 1>::value), -max);
@@ -26,7 +26,7 @@ TEST(StaticNumericTest, CheckedProductsReachSignedLimits) {
 }
 
 TEST(StaticNumericTest, TwoWordOperationsPropagateCarryAndBorrow) {
-    constexpr auto max = numeric_traits<uintmax_t>::max();
+    constexpr auto max = numeric_traits<neforce::uintmax_t>::max();
     using carry = big_add<1, max, 2, 1>;
     using borrow = big_sub<4, 0, 2, 1>;
     using equal = big_sub<9, max, 9, max>;
@@ -47,7 +47,7 @@ TEST(StaticNumericTest, TwoWordOperationsPropagateCarryAndBorrow) {
 }
 
 TEST(StaticNumericTest, TwoWordDivisionHandlesWideQuotientAndRemainder) {
-    constexpr auto max = numeric_traits<uintmax_t>::max();
+    constexpr auto max = numeric_traits<neforce::uintmax_t>::max();
     using by_one = big_div<max, max, 1>;
     using by_max = big_div<max, max, max>;
     using third = big_div<1, 0, 3>;
