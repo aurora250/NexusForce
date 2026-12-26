@@ -1025,7 +1025,9 @@ namespace {
             }
             client_scid_ = fixed_connection_id(0x21);
             socket_.open(ip_family::inet4);
-            socket_.set_receive_timeout(milliseconds(1));
+            // Windows discards queued UDP datagrams when a blocking recv hits a 1ms timeout.
+            // Poll non-blockingly in the test harness so handshake packets are not lost.
+            socket_.set_nonblocking(true);
             socket_.bind(ip_address::parse("127.0.0.1", ports(0)).value());
             quic_transport_parameters parameters = options_.parameters;
             if (!options_.raw_parameters) {

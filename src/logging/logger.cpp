@@ -233,7 +233,7 @@ namespace {
         const emit_frame* active_frames{nullptr};
         accepted_shard_holder shard_holder;
         thread::id tid;
-        int64_t cached_second{-1};
+        seconds cached{-1};
         datetime cached_datetime;
 
         thread_logging_state() noexcept :
@@ -246,9 +246,9 @@ namespace {
     }
 
     const datetime& current_datetime(thread_logging_state& state) noexcept {
-        const auto now_second = static_cast<int64_t>(::time(nullptr));
-        if (now_second != state.cached_second) {
-            state.cached_second = now_second;
+        const seconds now(::time(nullptr));
+        if (now != state.cached) {
+            state.cached = now;
             state.cached_datetime = datetime::now();
         }
         return state.cached_datetime;

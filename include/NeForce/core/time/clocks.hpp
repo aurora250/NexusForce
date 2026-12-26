@@ -50,6 +50,24 @@ struct NEFORCE_API system_clock {
     static time_point now() noexcept;
 
     /**
+     * @brief 获取当前时间点的秒计时
+     * @return 当前系统时钟的秒计时
+     */
+    static seconds now_seconds() noexcept;
+
+    /**
+     * @brief 获取当前时间点的毫秒计时
+     * @return 当前系统时钟的毫秒计时
+     */
+    static milliseconds now_milliseconds() noexcept;
+
+    /**
+     * @brief 获取当前时间点的纳秒计时
+     * @return 当前系统时钟的纳秒计时
+     */
+    static nanoseconds now_nanoseconds() noexcept;
+
+    /**
      * @brief 将时间点转换为时间值
      * @param time_point_value 要转换的时间点
      * @return 对应的时间值

@@ -158,8 +158,8 @@ byte_vector tls_session::serialize() const {
     writer.write_u8(format);
     writer.write_be16(static_cast<uint16_t>(data_->version));
     writer.write_be16(static_cast<uint16_t>(data_->suite));
-    const int64_t created_seconds = system_clock::to_seconds(data_->created).count();
-    writer.write_be64(created_seconds > 0 ? static_cast<uint64_t>(created_seconds) : 0);
+    const seconds created = system_clock::to_seconds(data_->created);
+    writer.write_be64(created.count() > 0 ? created.count() : 0);
     writer.write_be32(static_cast<uint32_t>(data_->lifetime.count()));
     writer.write_u8(static_cast<uint8_t>(data_->id.size()));
     writer.write_bytes(data_->id);
@@ -215,12 +215,13 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
     if (!valid_version(version) || !valid_suite(suite) || cipher_traits(suite).version != version) {
         return none;
     }
-    const optional<uint64_t> created_seconds = reader.read_be64();
-    const optional<uint32_t> lifetime_seconds = reader.read_be32();
-    if (!created_seconds || !lifetime_seconds || *created_seconds > static_cast<uint64_t>(0x7FFFFFFFFFFFFFFFLL) ||
-        *lifetime_seconds == 0) {
+    const optional<uint64_t> created_raw = reader.read_be64();
+    const optional<uint32_t> lifetime_raw = reader.read_be32();
+    if (!created_raw || !lifetime_raw || *created_raw > 0x7FFFFFFFFFFFFFFFULL || *lifetime_raw == 0) {
         return none;
     }
+    const seconds created(static_cast<int64_t>(*created_raw));
+    const seconds lifetime(static_cast<int64_t>(*lifetime_raw));
     const optional<uint8_t> id_length = reader.read_u8();
     if (!id_length || *id_length > max_session_id) {
         return none;
@@ -288,10 +289,8 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
     if (!reader.exhausted()) {
         return none;
     }
-    optional<tls_session> session =
-            create(version, suite, *id, *secret, *ticket,
-                   system_clock::from_seconds(seconds(static_cast<int64_t>(*created_seconds))),
-                   seconds(static_cast<int64_t>(*lifetime_seconds)), extended_master_secret, age_add, fingerprint);
+    optional<tls_session> session = create(version, suite, *id, *secret, *ticket, system_clock::from_seconds(created),
+                                           lifetime, extended_master_secret, age_add, fingerprint);
     if (!session) {
         return none;
     }

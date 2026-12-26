@@ -336,10 +336,10 @@ public:
 
     /**
      * @brief 设置会话超时时间
-     * @param seconds 超时时间
+     * @param timeout 超时时间
      * @throws ssl_exception SSL 上下文为空时抛出
      */
-    void set_timeout(long seconds);
+    void set_timeout(seconds timeout);
 
     /**
      * @brief 设置 ALPN 协议列表

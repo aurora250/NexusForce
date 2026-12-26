@@ -20,12 +20,26 @@
 #include <helper/tls_vectors.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(__has_include)
+#    if __has_include(<valgrind/valgrind.h>)
+#        include <valgrind/valgrind.h>
+#        define NEFORCE_TEST_VALGRIND_HEADER 1
+#    endif
+#endif
 using namespace neforce;
 using neforce::test::append_extension;
 using neforce::test::text_bytes;
 using namespace neforce::inner;
 
 namespace {
+    bool running_on_valgrind() noexcept {
+#ifdef NEFORCE_TEST_VALGRIND_HEADER
+        return RUNNING_ON_VALGRIND != 0;
+#else
+        return false;
+#endif
+    }
+
     optional<tls_session> make_session(const tls_version version = tls_version::tls_1_3,
                                        const tls_cipher_suite suite = tls_cipher_suite::tls_aes_128_gcm_sha256,
                                        const uint32_t age_add = 0, const bool with_fingerprint = false) {
@@ -8964,12 +8978,13 @@ TEST(TlsResidualTest, Tls13ServerRejectsResumedTicketWithDifferentClientCertific
     const optional<ip_address> endpoint = acceptor.local_endpoint();
     ASSERT_TRUE(endpoint.has_value());
     atomic<int> served{0};
+    const milliseconds handshake_timeout = running_on_valgrind() ? milliseconds(15000) : milliseconds(3000);
     thread server_thread([&]() {
         for (int index = 0; index < 2; ++index) {
             auto pending = acceptor.accept();
             try {
                 ssl_socket socket(move(pending));
-                socket.init_server_ssl(server_context, milliseconds(3000));
+                socket.init_server_ssl(server_context, handshake_timeout);
                 char buffer[8];
                 (void) socket.receive({buffer, sizeof(buffer)});
                 served.fetch_add(1);
@@ -8986,7 +9001,7 @@ TEST(TlsResidualTest, Tls13ServerRejectsResumedTicketWithDifferentClientCertific
         ssl_socket client;
         client.open();
         ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
-        ASSERT_NO_THROW(client.init_client_ssl(client_rsa, "localhost", nullptr, milliseconds(3000)));
+        ASSERT_NO_THROW(client.init_client_ssl(client_rsa, "localhost", nullptr, handshake_timeout));
         shared_ptr<tls_session> session = client.get_ssl_stream().session();
         for (int attempt = 0; attempt < 100 && session == nullptr; ++attempt) {
             client.drain_session_tickets();
@@ -9006,7 +9021,7 @@ TEST(TlsResidualTest, Tls13ServerRejectsResumedTicketWithDifferentClientCertific
     ssl_socket second;
     second.open();
     ASSERT_TRUE(second.connect(*endpoint, milliseconds(5000)));
-    ASSERT_NO_THROW(second.init_client_ssl(client_ec, "localhost", exported, milliseconds(3000)));
+    EXPECT_NO_THROW(second.init_client_ssl(client_ec, "localhost", exported, handshake_timeout));
     second.close();
     server_thread.join();
     EXPECT_EQ(served.load(), 1);

@@ -1609,7 +1609,9 @@ TEST(CRLTest, AcceptsBoundaryReasonFlagsAndReasonCode) {
     const optional<crl> revoked = crl::parse(crl_signed_with(crl_issuer(), {entry}, {}).view());
     ASSERT_TRUE(revoked.has_value());
     ASSERT_EQ(revoked->revoked_count(), 1u);
-    const crl_revoked_certificate& certificate = revoked->revoked_certificates()[0];
+    const auto certificates = revoked->revoked_certificates();
+    ASSERT_EQ(certificates.size(), 1u);
+    const crl_revoked_certificate& certificate = certificates[0];
     EXPECT_TRUE(certificate.has_reason);
     EXPECT_EQ(certificate.reason, 10u);
 }

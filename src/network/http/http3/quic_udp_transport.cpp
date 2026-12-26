@@ -2309,8 +2309,8 @@ shared_ptr<quic_udp_transport> quic_udp_client::connect(const string& host, port
     state.tls_client = make_unique<quic_tls13_client>(move(config));
     try {
         state.socket.open(state.peer.address_family());
-        state.socket.set_receive_timeout(milliseconds(100));
         state.socket.connect(state.peer);
+        state.socket.set_nonblocking(true);
         state.connected = true;
         state.socket_connected = true;
     } catch (...) {
@@ -2327,6 +2327,7 @@ shared_ptr<quic_udp_transport> quic_udp_client::connect(const string& host, port
         state.service_timers();
         byte_vector packet;
         if (!state.receive_datagram(packet)) {
+            this_thread::sleep_for_ms(1);
             continue;
         }
         if (state.accept_retry(packet)) {

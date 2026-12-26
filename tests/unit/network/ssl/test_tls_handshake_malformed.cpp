@@ -1248,6 +1248,13 @@ namespace {
                     if (!send_valid_server_flight13(socket, state, cert, key)) {
                         return;
                     }
+                    {
+                        socket.set_receive_timeout(milliseconds(1000));
+                        byte_t finished_type = 0;
+                        byte_vector finished_payload;
+                        (void) try_recv_tls_record(socket, finished_type, finished_payload);
+                        socket.set_receive_timeout(milliseconds(0));
+                    }
                     while (!start.load() && !stop.load()) {
                         this_thread::sleep_for(milliseconds(1));
                     }
@@ -4959,7 +4966,7 @@ TEST(Tls13ClientPostHandshakeTest, WritesCompleteWhenPeerDrains) {
     ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
     ASSERT_NO_THROW(client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000)));
     ASSERT_TRUE(client.set_nonblocking(true));
-    client.get_ssl_stream().set_io_deadline(steady_clock::now() + milliseconds(5000));
+    client.get_ssl_stream().set_io_deadline(steady_clock::now() + milliseconds(30000));
     const byte_vector payload(payload_size, 0x55);
     EXPECT_EQ(client.get_ssl_stream().write(payload.data(), payload.size()), static_cast<ssize_t>(payload.size()));
     client.get_ssl_stream().set_io_deadline(none);

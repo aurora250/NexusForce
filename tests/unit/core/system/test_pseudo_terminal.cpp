@@ -417,7 +417,7 @@ TEST_F(PtySessionTest, ResizeWithoutChildDoesNotSignalProcessGroup) {
 
     struct sigaction action{};
     action.sa_handler = pty_test_record_winch;
-    ::sigemptyset(&action.sa_mask);
+    sigemptyset(&action.sa_mask);
     struct sigaction previous{};
     ASSERT_EQ(::sigaction(SIGWINCH, &action, &previous), 0);
 
@@ -915,7 +915,7 @@ TEST_F(PtyTest, WaitInfiniteInterruptedBySignalReportsTimeout) {
 
     struct sigaction action{};
     action.sa_handler = pty_test_record_alarm;
-    ::sigemptyset(&action.sa_mask);
+    sigemptyset(&action.sa_mask);
     struct sigaction previous{};
     ASSERT_EQ(::sigaction(SIGALRM, &action, &previous), 0);
 

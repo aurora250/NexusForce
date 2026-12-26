@@ -36,11 +36,11 @@ rotating_file::options file_sink::make_rotating_options(const byte_size max_file
     options.date_provider = [this]() { return current_date_; };
     if (enable_date_rotation_) {
         options.rotation_policy = [this](uint64_t, uint64_t) {
-            const seconds now_second(::time(nullptr));
-            if (now_second == last_date_check_) {
+            const seconds now(::time(nullptr));
+            if (now == last_date_check_) {
                 return false;
             }
-            last_date_check_ = now_second;
+            last_date_check_ = now;
             const string today = datetime::now().date().to_string();
             if (today == current_date_) {
                 return false;

@@ -1245,6 +1245,17 @@ namespace {
                         script_.behavior(stream, encoder, result_);
                     }
                     if (script_.close_after_behavior) {
+                        // Drain client frames after half-closing so Windows does not send RST
+                        // and discard the GOAWAY bytes before the client reads them.
+                        static_cast<void>(socket.shutdown_send());
+                        socket.set_receive_timeout(milliseconds(500));
+                        char drain_buffer[256];
+                        try {
+                            while (socket.receive(memory_view<char>(drain_buffer, sizeof(drain_buffer))) > 0) {
+                            }
+                            // NOLINTNEXTLINE(bugprone-empty-catch)
+                        } catch (...) {
+                        }
                         static_cast<void>(socket.close());
                         return;
                     }

@@ -2481,9 +2481,9 @@ TEST_F(HttpSessionManagerCoverageTest, EvictsOldestSessionWhenLimitReached) {
 }
 
 TEST_F(HttpSessionManagerCoverageTest, CleanupRemovesExpiredAndInvalidatedSessions) {
-    http_server::session_manager manager;
     vector<session_event> events;
     mutex events_mutex;
+    http_server::session_manager manager;
     manager.set_event_handler([&](const session_event& event) {
         lock<mutex> lk(events_mutex);
         events.push_back(event);

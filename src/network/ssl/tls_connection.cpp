@@ -937,7 +937,7 @@ bool ssl_context::tls_connection::read_exact(void* buffer, const size_t size) {
             return fail("connection closed");
         }
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        if (::WSAGetLastError() == WSAEWOULDBLOCK) {
+        if (socket_exception::is_would_block(::WSAGetLastError())) {
 #else
         if (errno == EAGAIN || errno == EWOULDBLOCK) {
 #endif
@@ -973,7 +973,7 @@ bool ssl_context::tls_connection::write_all(const void* buffer, const size_t siz
             return fail("send failed");
         }
 #ifdef NEFORCE_PLATFORM_WINDOWS
-        if (::WSAGetLastError() == WSAEWOULDBLOCK) {
+        if (socket_exception::is_would_block(::WSAGetLastError())) {
 #else
         if (errno == EAGAIN || errno == EWOULDBLOCK) {
 #endif
@@ -1361,12 +1361,12 @@ optional<tls_session> ssl_context::tls_connection::open_ticket(const const_byte_
         return none;
     }
     byte_reader input(plaintext.view());
-    const optional<uint16_t> version = input.read_be16();
+    const optional<uint16_t> version_raw = input.read_be16();
     const optional<uint16_t> suite = input.read_be16();
-    const optional<uint64_t> created = input.read_be64();
-    const optional<uint32_t> lifetime = input.read_be32();
+    const optional<uint64_t> created_raw = input.read_be64();
+    const optional<uint32_t> lifetime_raw = input.read_be32();
     const optional<uint16_t> psk_length = input.read_be16();
-    if (!version || !suite || !created || !lifetime || !psk_length) {
+    if (!version_raw || !suite || !created_raw || !lifetime_raw || !psk_length) {
         return none;
     }
     const optional<const_byte_view> psk = input.read_bytes(*psk_length);
@@ -1397,21 +1397,21 @@ optional<tls_session> ssl_context::tls_connection::open_ticket(const const_byte_
     if (!constant_time_equal(*sni, expected_sni) || !constant_time_equal(*alpn, expected_alpn)) {
         return none;
     }
-    if (*version != static_cast<uint16_t>(tls_version::tls_1_3) || *lifetime == 0 ||
-        *created > static_cast<uint64_t>(0x7FFFFFFFFFFFFFFFLL)) {
+    if (static_cast<tls_version>(*version_raw) != tls_version::tls_1_3 || *lifetime_raw == 0 ||
+        *created_raw > 0x7FFFFFFFFFFFFFFFULL) {
         return none;
     }
     const auto suite_value = static_cast<tls_cipher_suite>(*suite);
     if (cipher_traits(suite_value).version != tls_version::tls_1_3) {
         return none;
     }
-    const auto created_seconds = static_cast<int64_t>(*created);
-    if (created_seconds + static_cast<int64_t>(*lifetime) <= system_clock::to_seconds(system_clock::now()).count()) {
+    const seconds created(static_cast<int64_t>(*created_raw));
+    const seconds lifetime(static_cast<int64_t>(*lifetime_raw));
+    if (created + lifetime <= system_clock::to_seconds(system_clock::now())) {
         return none;
     }
     return tls_session::create(tls_version::tls_1_3, suite_value, const_byte_view(), *psk, const_byte_view(),
-                               system_clock::from_seconds(seconds(created_seconds)),
-                               seconds(static_cast<int64_t>(*lifetime)), false, *age_add, *fingerprint);
+                               system_clock::from_seconds(created), lifetime, false, *age_add, *fingerprint);
 }
 
 bool ssl_context::tls_connection::issue_session_ticket() {

@@ -1787,7 +1787,29 @@ void http2_client::run_batch(const steady_clock::time_point deadline, const mill
             return;
         }
         const auto read_deadline = sink != nullptr ? min(deadline, steady_clock::now() + milliseconds(50)) : deadline;
-        if (!pump_once(read_deadline) && (sink == nullptr || steady_clock::now() >= deadline)) {
+        bool made_progress = false;
+
+        try {
+            made_progress = pump_once(read_deadline);
+        } catch (const exception&) {
+            if (goaway_received_ && !fatal_error_) {
+                const bool retryable = is_retryable_goaway(goaway_error_);
+                fail_all_remaining(retryable ? http2_failure_kind::goaway_retryable : http2_failure_kind::goaway_fatal,
+                                   goaway_error_, retryable, "connection closed after GOAWAY");
+                connection_failed_ = true;
+                connected_ = false;
+                try {
+                    client_.disconnect();
+                    // NOLINTNEXTLINE(bugprone-empty-catch)
+                } catch (...) {
+                    // ignore
+                }
+                return;
+            }
+            throw;
+        }
+
+        if (!made_progress && (sink == nullptr || steady_clock::now() >= deadline)) {
             mark_timeout_failures();
             connection_failed_ = true;
             connected_ = false;

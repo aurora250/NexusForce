@@ -129,11 +129,10 @@ public:
 
     /**
      * @brief 构造函数
-     * @param hold_down_seconds hold-down 时长，默认 30 天
-     * @param initial_anchors 初始 DS/DNSKEY 信任锚
+     * @param holddown hold-down 时长，默认 30 天
+     * @param anchors 初始 DS/DNSKEY 信任锚
      */
-    explicit dns_trust_anchor_store(seconds hold_down_seconds = seconds{30U * 24U * 60U * 60U},
-                                    vector<dns_record> initial_anchors = {});
+    explicit dns_trust_anchor_store(seconds holddown = seconds{30U * 24U * 60U * 60U}, vector<dns_record> anchors = {});
 
     dns_trust_anchor_store(const dns_trust_anchor_store&) = delete;
     dns_trust_anchor_store& operator=(const dns_trust_anchor_store&) = delete;
@@ -242,7 +241,7 @@ public:
      * @return 签名有效返回 true
      */
     NEFORCE_NODISCARD static bool verify_rrsig(const vector<dns_record>& rrset, const dns_record& rrsig,
-                                               const dns_record& dnskey, uint32_t now = 0, string* error = nullptr);
+                                               const dns_record& dnskey, seconds now = 0, string* error = nullptr);
 
     /**
      * @brief 查询算法是否受支持

@@ -429,14 +429,14 @@ void ssl_context::enable_tls12_short_connection_acceleration(bool enable) {
     config_->tls12_short_connection_acceleration = true;
 }
 
-void ssl_context::set_timeout(long seconds) {
+void ssl_context::set_timeout(const seconds timeout) {
     if (!config_) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
-    if (seconds <= 0) {
+    if (timeout.count() <= 0) {
         NEFORCE_THROW_EXCEPTION(value_exception("Session timeout must be positive"));
     }
-    config_->session_timeout = seconds;
+    config_->session_timeout = timeout;
 }
 
 void ssl_context::set_alpn_protos(const vector<string>& protocols) {

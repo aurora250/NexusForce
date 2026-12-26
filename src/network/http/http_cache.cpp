@@ -96,7 +96,7 @@ namespace {
     }
 
     // Returns the numeric value of a Cache-Control directive, or none when the directive is absent / malformed.
-    optional<int64_t> cache_control_seconds(const string_view cache_control, const string_view directive) {
+    optional<seconds> cache_control(const string_view cache_control, const string_view directive) {
         const string lower = string(cache_control).lowercase();
         size_t pos = 0;
         while (pos <= lower.size()) {
@@ -176,8 +176,8 @@ namespace {
         if (http_header_list_contains(cc, "no-cache")) {
             return true;
         }
-        const auto max_age = cache_control_seconds(cc, "max-age");
-        return max_age.has_value() && max_age.value() == 0;
+        const auto max = cache_control(cc, "max-age");
+        return max.has_value() && max.value().count() == 0;
     }
 
     bool request_no_store(const http_request& request) {
@@ -245,15 +245,15 @@ namespace {
 
     seconds effective_max_age(const http_response& response, const seconds fallback, const bool shared_cache) {
         const string_view cc = response.header(http_key::Cache_Control());
-        const auto private_max_age = cache_control_seconds(cc, "max-age");
+        const auto private_max_age = cache_control(cc, "max-age");
         if (shared_cache) {
-            const auto shared_max_age = cache_control_seconds(cc, "s-maxage");
+            const auto shared_max_age = cache_control(cc, "s-maxage");
             if (shared_max_age.has_value()) {
-                return seconds{shared_max_age.value()};
+                return shared_max_age.value();
             }
         }
         if (private_max_age.has_value()) {
-            return seconds{private_max_age.value()};
+            return private_max_age.value();
         }
         const auto expires = response.header(http_key::Expires());
         if (!expires.empty()) {

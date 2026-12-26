@@ -55,29 +55,38 @@ remote_build="${remote_root}/build-gcc"
 "${RSYNC[@]}" "${host_vcpkg}/" "tester@127.0.0.1:${remote_vcpkg}/"
 
 # vcpkg's static libpq/ICU archives need their internal helper archives; add
-# them to the shared library link line of the synced source tree.
-patched=$(mktemp)
-python3 - "${host_src}" "${patched}" <<'PATCH'
+# them to the module link lines in the synced source tree.
+patched_dir=$(mktemp -d)
+python3 - "${host_src}" "${patched_dir}" <<'PATCH'
 import sys
+from pathlib import Path
 
-src, dst = sys.argv[1], sys.argv[2]
-text = open(f"{src}/src/CMakeLists.txt", encoding="utf-8").read()
-pg = "        target_link_libraries(NexusForce PUBLIC PostgreSQL::PostgreSQL)\n"
+src = Path(sys.argv[1])
+dst = Path(sys.argv[2])
+
+pg_path = src / "cmake/thirdparty/postgresql.cmake"
+text = pg_path.read_text(encoding="utf-8")
+pg = "        nexusforce_link_module(Db PRIVATE PostgreSQL::PostgreSQL)\n"
 assert text.count(pg) == 1
 text = text.replace(pg, pg + (
     '        get_filename_component(_pg_lib_dir "${PostgreSQL_LIBRARY}" DIRECTORY)\n'
-    '        target_link_libraries(NexusForce PUBLIC "${_pg_lib_dir}/libpgcommon.a" "${_pg_lib_dir}/libpgport.a")\n'
+    '        nexusforce_link_module(Db PRIVATE "${_pg_lib_dir}/libpgcommon.a" "${_pg_lib_dir}/libpgport.a")\n'
 ))
-icu = "            target_link_libraries(NexusForce PUBLIC ICU::uc ICU::i18n)\n"
+(dst / "postgresql.cmake").write_text(text, encoding="utf-8")
+
+icu_path = src / "cmake/thirdparty/icu.cmake"
+text = icu_path.read_text(encoding="utf-8")
+icu = "            nexusforce_link_module(Core PRIVATE ICU::uc ICU::i18n)\n"
 assert text.count(icu) == 1
 text = text.replace(icu, icu + (
     '            get_filename_component(_icu_lib_dir "${ICU_UC_LIBRARY_RELEASE}" DIRECTORY)\n'
-    '            target_link_libraries(NexusForce PUBLIC "${_icu_lib_dir}/libicudata.a")\n'
+    '            nexusforce_link_module(Core PRIVATE "${_icu_lib_dir}/libicudata.a")\n'
 ))
-open(dst, "w", encoding="utf-8").write(text)
+(dst / "icu.cmake").write_text(text, encoding="utf-8")
 PATCH
-"${SCP[@]}" "${patched}" "tester@127.0.0.1:${remote_src}/src/CMakeLists.txt"
-rm -f "${patched}"
+"${SCP[@]}" "${patched_dir}/postgresql.cmake" "tester@127.0.0.1:${remote_src}/cmake/thirdparty/postgresql.cmake"
+"${SCP[@]}" "${patched_dir}/icu.cmake" "tester@127.0.0.1:${remote_src}/cmake/thirdparty/icu.cmake"
+rm -rf "${patched_dir}"
 
 "${SSH[@]}" tester@127.0.0.1 "
     set -e

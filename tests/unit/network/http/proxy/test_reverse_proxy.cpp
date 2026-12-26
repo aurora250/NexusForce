@@ -183,11 +183,7 @@ namespace {
                 pending.erase(0, head_end + 4);
             }
 #ifndef NEFORCE_PLATFORM_WINDOWS
-            if (reset_after_response_) {
-                ::linger option{1, 0};
-                static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
-                                               reinterpret_cast<const char*>(&option), sizeof(option)));
-            }
+            socket.reset_close();
 #endif
             try {
                 socket.close();

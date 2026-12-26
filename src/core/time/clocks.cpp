@@ -71,6 +71,14 @@ system_clock::time_point system_clock::now() noexcept {
     }
 }
 
+seconds system_clock::now_seconds() noexcept { return time_cast<seconds>(system_clock::now().since_epoch()); }
+
+milliseconds system_clock::now_milliseconds() noexcept {
+    return time_cast<milliseconds>(system_clock::now().since_epoch());
+}
+
+nanoseconds system_clock::now_nanoseconds() noexcept { return system_clock::now().since_epoch(); }
+
 steady_clock::time_point steady_clock::now() noexcept {
     try {
 #ifdef NEFORCE_PLATFORM_WINDOWS

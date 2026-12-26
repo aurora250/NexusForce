@@ -27,7 +27,7 @@ namespace {
         FD_ZERO(&set);
         FD_SET(fd, &set);
         ::timeval timeout{};
-        timeout.tv_sec = ms.count() / 1000;
+        timeout.tv_sec = static_cast<long>(ms.count()) / 1000;
         timeout.tv_usec = static_cast<long>((ms.count() % 1000) * 1000);
 #ifdef NEFORCE_PLATFORM_WINDOWS
         return ::select(0, &set, nullptr, nullptr, &timeout) > 0;

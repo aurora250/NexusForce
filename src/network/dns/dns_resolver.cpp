@@ -3787,31 +3787,32 @@ dns_query_result dns_resolver::query_doh_sync(const string_view domain, const dn
             if (config_.tcp_fastopen) {
                 enable_tcp_fastopen(*candidate);
             }
-            if (candidate->connect(*address, config_.timeout)) {
-                candidate->set_receive_timeout(config_.timeout);
-                candidate->set_send_timeout(config_.timeout);
-                ssl_context h2_context(ssl_method::tls_client);
-                try {
-                    h2_context.set_verify_mode(config_.doh_verify ? ssl_verify::peer : ssl_verify::none);
-                    h2_context.set_alpn_protos({"h2", "http/1.1"});
-                    const string& server_name = config_.doh_tls_name.empty() ? endpoint.host : config_.doh_tls_name;
-                    candidate->init_client_ssl(h2_context, server_name);
-                } catch (...) {
-                    candidate->close();
-                    candidate.reset();
-                }
-                if (candidate && candidate->get_alpn_negotiated() == "h2") {
-                    doh_h2_socket_ = move(candidate);
-                    doh_h2_encoder_ = make_unique<http::hpack_encoder>();
-                    doh_h2_decoder_ = make_unique<http::hpack_decoder>();
-                    doh_h2_next_stream_ = 1;
-                    first_request = true;
-                } else if (candidate) {
-                    // Reuse the established TLS connection for the HTTP/1.1 fallback. Opening a
-                    // second TLS connection can race with servers that limit concurrent handshakes.
-                    socket = move(*candidate);
-                    socket_ready = true;
-                }
+            if (!candidate->connect(*address, config_.timeout)) {
+                NEFORCE_THROW_EXCEPTION(socket_exception("DoH HTTP/2 connection failed"));
+            }
+            candidate->set_receive_timeout(config_.timeout);
+            candidate->set_send_timeout(config_.timeout);
+            ssl_context h2_context(ssl_method::tls_client);
+            try {
+                h2_context.set_verify_mode(config_.doh_verify ? ssl_verify::peer : ssl_verify::none);
+                h2_context.set_alpn_protos({"h2", "http/1.1"});
+                const string& server_name = config_.doh_tls_name.empty() ? endpoint.host : config_.doh_tls_name;
+                candidate->init_client_ssl(h2_context, server_name);
+            } catch (...) {
+                candidate->close();
+                candidate.reset();
+            }
+            if (candidate && candidate->get_alpn_negotiated() == "h2") {
+                doh_h2_socket_ = move(candidate);
+                doh_h2_encoder_ = make_unique<http::hpack_encoder>();
+                doh_h2_decoder_ = make_unique<http::hpack_decoder>();
+                doh_h2_next_stream_ = 1;
+                first_request = true;
+            } else if (candidate) {
+                // Reuse the established TLS connection for the HTTP/1.1 fallback.
+                // Opening a second TLS connection can race with servers that limit concurrent handshakes.
+                socket = move(*candidate);
+                socket_ready = true;
             }
         }
 

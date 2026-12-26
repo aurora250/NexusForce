@@ -13,19 +13,6 @@ using neforce::test::resolve_test_certificate;
 namespace {
     constexpr auto test_max_message_size = 16_MB;
 
-    void reset_close_socket(tcp_socket& socket) {
-        ::linger option{1, 0};
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        static_cast<void>(::setsockopt(static_cast<SOCKET>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
-                                       reinterpret_cast<const char*>(&option), sizeof(option)));
-#else
-        static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
-                                       reinterpret_cast<const char*>(&option), sizeof(option)));
-#endif
-        socket.close();
-    }
-
-
     websocket_client::options fast_options() {
         websocket_client::options opts;
         opts.connect_timeout = milliseconds(2000);
@@ -2039,7 +2026,7 @@ TEST_F(WebsocketClientIoTest, SendTextFailsWhenPeerStopsReading) {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
             this_thread::sleep_for_ms(50);
-            reset_close_socket(sock);
+            sock.reset_close();
         } catch (const exception& e) {
             server_error = e.what();
         }
@@ -2067,7 +2054,7 @@ TEST_F(WebsocketClientIoTest, SendBinaryFailsWhenPeerStopsReading) {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
             this_thread::sleep_for_ms(50);
-            reset_close_socket(sock);
+            sock.reset_close();
         } catch (const exception& e) {
             server_error = e.what();
         }
@@ -2095,7 +2082,7 @@ TEST_F(WebsocketClientIoTest, SendContinuationFailsWhenPeerStopsReading) {
             tcp_socket sock = server.accept();
             static_cast<void>(accept_handshake(sock));
             this_thread::sleep_for_ms(50);
-            reset_close_socket(sock);
+            sock.reset_close();
         } catch (const exception& e) {
             server_error = e.what();
         }

@@ -1116,6 +1116,10 @@
 - 修复 HTTP/2 h2c 升级在客户端 preface 到达后于 `stream_mutex_` 持锁期间执行业务响应并 `join` writer 线程的问题，preface handler 移出连接锁执行，避免 Windows 高负载下升级请求超时/卡死。
 - 修复 `connection_accounting` 释放依赖析构导致的 `active_connections_` 滞留，新增幂等 `release()`，在 HTTP/2 close 回调触发时立即归还连接/每 IP 计数。
 - 修复 `health_check_filter` 在超时后 future 恰好 ready 仍判成功的问题，从线程创建前计时并把调度延迟计入 timeout，超时 fail-closed。
+- 修复 Windows 上 QUIC 客户端握手阶段使用阻塞 UDP 接收导致超时丢包的问题，`quic_udp_client::connect` 改为非阻塞轮询接收。
+- 修复 `http_server::session_manager` 清理线程在析构时可能丢失条件变量唤醒、以及会话过期/失效分类在两次加锁之间被并发修改导致误分类的问题，析构在 `cleanup_mutex_` 保护下更新退出标志，`http_session` 新增原子 `cleanup_state()` 判定供清理逻辑使用。
+- 修复 HTTP/2 客户端在等待服务端 SETTINGS 阶段遇到 GOAWAY 后对端关闭时异常逸出的问题，统一按 GOAWAY 失败结果返回响应；raw H2 测试 mock 改为半关闭并排空客户端帧，避免 Windows RST 丢弃 GOAWAY。
+- 修复 HTTP/1 TLS 流式响应空闲超时在截止时间临界点被误分类为失败的问题，TLS 读取超时/截止异常按超时判定，并为时钟粒度保留 1ms 容差。
 
 ### 📚 Documentation
 

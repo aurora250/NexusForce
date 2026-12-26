@@ -541,8 +541,11 @@ cleanup_running_(true) {
 }
 
 http_server::session_manager::~session_manager() {
-    cleanup_running_ = false;
-    cv_.notify_one();
+    {
+        lock<mutex> lk(cleanup_mutex_);
+        cleanup_running_.store(false);
+    }
+    cv_.notify_all();
     if (cleanup_thread_.joinable()) {
         cleanup_thread_.join();
     }
@@ -685,18 +688,14 @@ void http_server::session_manager::cleanup_expired_sessions_now() {
     {
         unique_lock<shared_mutex> lock(mutex_);
         for (auto it = sessions_.begin(); it != sessions_.end();) {
-            session_event_type type = session_event_type::expired;
-            string reason = "expired";
-            if (it->second->expired()) {
-                type = session_event_type::expired;
-                reason = "expired";
-            } else if (!it->second->is_valid()) {
-                type = session_event_type::invalidated;
-                reason = "invalidated";
-            } else {
+            const auto state = it->second->cleanup_state();
+            if (state == http_session_cleanup_state::active) {
                 ++it;
                 continue;
             }
+            const bool expired = state == http_session_cleanup_state::expired;
+            const session_event_type type = expired ? session_event_type::expired : session_event_type::invalidated;
+            const string reason = expired ? string("expired") : string("invalidated");
             types.push_back(type);
             ids.push_back(it->first);
             reasons.push_back(reason);

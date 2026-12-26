@@ -136,8 +136,8 @@ namespace {
             saved_ = true;
             struct sigaction ignored{};
             ignored.sa_handler = SIG_IGN;
-            ::sigemptyset(&ignored.sa_mask);
-            ::sigaction(SIGPIPE, &ignored, nullptr);
+            sigemptyset(&ignored.sa_mask);
+            sigaction(SIGPIPE, &ignored, nullptr);
         }
 
         ~sigpipe_ignore_guard() {
@@ -2601,7 +2601,7 @@ TEST_F(ProcessTest, WaitDrainsCapturedPipesAfterReaderIsInterrupted) {
 #else
     struct sigaction action{};
     action.sa_handler = reader_interrupt_handler;
-    ::sigemptyset(&action.sa_mask);
+    sigemptyset(&action.sa_mask);
     action.sa_flags = 0;
     struct sigaction previous_action{};
     if (::sigaction(SIGUSR1, &action, &previous_action) != 0) {
@@ -2613,8 +2613,8 @@ TEST_F(ProcessTest, WaitDrainsCapturedPipesAfterReaderIsInterrupted) {
     p.start("/bin/sh", {"-c", "sleep 0.4"});
     sigset_t block_set{};
     sigset_t previous_mask{};
-    ::sigemptyset(&block_set);
-    ::sigaddset(&block_set, SIGUSR1);
+    sigemptyset(&block_set);
+    sigaddset(&block_set, SIGUSR1);
     const bool blocked = ::pthread_sigmask(SIG_BLOCK, &block_set, &previous_mask) == 0;
     if (blocked) {
         for (int attempt = 0; attempt < 150; ++attempt) {

@@ -24,9 +24,7 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_DNS__
 
 namespace {
-    constexpr int64_t dnssec_clock_skew = 300;
-
-    int64_t current_unix_seconds() noexcept { return system_clock::now().since_epoch().to_sec().count(); }
+    constexpr seconds dnssec_clock_skew = 300;
 
     bool read_u16(const byte_vector& data, const size_t offset, uint16_t& value) noexcept {
         if (offset > data.size() || data.size() - offset < 2) {
@@ -1015,10 +1013,10 @@ struct dns_trust_anchor_store::impl {
     }
 };
 
-dns_trust_anchor_store::dns_trust_anchor_store(const seconds hold_down_seconds, vector<dns_record> initial_anchors) :
+dns_trust_anchor_store::dns_trust_anchor_store(const seconds holddown, vector<dns_record> anchors) :
 impl_(new impl()) {
-    impl_->hold_down = hold_down_seconds;
-    for (const auto& anchor: initial_anchors) {
+    impl_->hold_down = holddown;
+    for (const auto& anchor: anchors) {
         if (anchor.type == dns_record::DS) {
             dnssec_ds ds;
             byte_vector wire;
@@ -1207,13 +1205,13 @@ struct dnssec_validator::impl {
 
     struct denial_cache_entry {
         string zone;
-        int64_t expires_at{0};
+        seconds expires_at{0};
     };
 
     struct denial_zone_proof {
         vector<verified_nsec_entry> nsecs;
         vector<verified_nsec3_entry> nsec3s;
-        int64_t expires_at{0};
+        seconds expires_at{0};
     };
 
     dnssec_fetch fetch;
@@ -1237,7 +1235,7 @@ struct dnssec_validator::impl {
         if (found == denial_cache.end()) {
             return false;
         }
-        if (current_unix_seconds() >= found->second.expires_at) {
+        if (system_clock::now_seconds() >= found->second.expires_at) {
             denial_cache.erase(found);
             return false;
         }
@@ -1248,7 +1246,7 @@ struct dnssec_validator::impl {
                                                const bool name_error) const {
         vector<string> zones;
         vector<string> expired;
-        const int64_t now = current_unix_seconds();
+        const auto now = system_clock::now_seconds();
         for (const auto& item: denial_zone_cache) {
             if (now >= item.second.expires_at) {
                 expired.push_back(item.first);
@@ -1292,10 +1290,10 @@ struct dnssec_validator::impl {
     }
 
     void remember_denial(const string& qname, const dns_record::raw qtype, const bool name_error, const string& zone,
-                         const int64_t ttl_seconds) const {
+                         const seconds ttl) const {
         denial_cache_entry entry;
         entry.zone = zone;
-        entry.expires_at = current_unix_seconds() + (ttl_seconds > 0 ? ttl_seconds : 0);
+        entry.expires_at = system_clock::now_seconds() + (ttl.count() > 0 ? ttl : 0);
         denial_cache[denial_cache_key(qname, qtype, name_error)] = move(entry);
     }
 
@@ -1756,16 +1754,16 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
         proof = validate_nsec3_proof(qname, qtype, name_error, zone_nsec3s);
     }
     if (proof.state == chain_state::ok) {
-        int64_t minimum_ttl = -1;
+        seconds minimum_ttl{-1};
         for (const auto& entry: zone_nsecs) {
-            const int64_t candidate = entry.ttl.count();
-            if (minimum_ttl < 0 || candidate < minimum_ttl) {
+            const seconds candidate = entry.ttl;
+            if (minimum_ttl.count() < 0 || candidate < minimum_ttl) {
                 minimum_ttl = candidate;
             }
         }
         for (const auto& entry: zone_nsec3s) {
-            const int64_t candidate = entry.ttl.count();
-            if (minimum_ttl < 0 || candidate < minimum_ttl) {
+            const seconds candidate = entry.ttl;
+            if (minimum_ttl.count() < 0 || candidate < minimum_ttl) {
                 minimum_ttl = candidate;
             }
         }
@@ -1773,8 +1771,8 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
             if (record.type != dns_record::RRSIG) {
                 continue;
             }
-            const int64_t candidate = record.ttl.count();
-            if (minimum_ttl < 0 || candidate < minimum_ttl) {
+            const seconds candidate = record.ttl;
+            if (minimum_ttl.count() < 0 || candidate < minimum_ttl) {
                 minimum_ttl = candidate;
             }
         }
@@ -1783,7 +1781,7 @@ dnssec_validator::impl::chain_result dnssec_validator::impl::validate_denial(con
         denial_zone_proof zone_cache;
         zone_cache.nsecs = zone_nsecs;
         zone_cache.nsec3s = move(zone_nsec3s);
-        zone_cache.expires_at = current_unix_seconds() + (minimum_ttl > 0 ? minimum_ttl : 0);
+        zone_cache.expires_at = system_clock::now_seconds() + (minimum_ttl.count() > 0 ? minimum_ttl : 0);
         denial_zone_cache[selected_zone] = move(zone_cache);
     }
     return proof;
@@ -2094,7 +2092,7 @@ bool dnssec_validator::verify_ds(const dns_record& ds, const dns_record& dnskey)
 }
 
 bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_record& rrsig, const dns_record& dnskey,
-                                    const uint32_t now, string* error) {
+                                    const seconds now, string* error) {
     if (error != nullptr) {
         error->clear();
     }
@@ -2157,12 +2155,11 @@ bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_r
         }
     }
 
-    const int64_t current = now == 0 ? static_cast<int64_t>(system_clock::now().since_epoch().to_sec().count())
-                                     : static_cast<int64_t>(now);
-    if (current + dnssec_clock_skew < static_cast<int64_t>(signature->inception)) {
+    const seconds current = now.count() == 0 ? system_clock::now_seconds() : now;
+    if (current + dnssec_clock_skew < seconds{signature->inception.value()}) {
         return set_error(error, "RRSIG is not yet valid");
     }
-    if (current > static_cast<int64_t>(signature->expiration) + dnssec_clock_skew) {
+    if (current > seconds{signature->expiration.value()} + dnssec_clock_skew) {
         return set_error(error, "RRSIG has expired");
     }
 

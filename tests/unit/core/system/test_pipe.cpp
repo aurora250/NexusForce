@@ -1302,7 +1302,7 @@ TEST_F(PipeTest, Write_InterruptedBySignalRetriesAndSucceeds) {
     g_signal_read_fd = p.native_read_handle();
     struct sigaction action{};
     action.sa_handler = drain_one_byte_on_signal;
-    ::sigemptyset(&action.sa_mask);
+    sigemptyset(&action.sa_mask);
     action.sa_flags = 0;
     struct sigaction old_action{};
     ASSERT_EQ(::sigaction(SIGALRM, &action, &old_action), 0);
@@ -1337,7 +1337,7 @@ TEST_F(NamedPipeTest, Write_InterruptedBySignalRetriesAndSucceeds) {
     g_signal_read_fd = pipe.native_handle();
     struct sigaction action{};
     action.sa_handler = drain_one_byte_on_signal;
-    ::sigemptyset(&action.sa_mask);
+    sigemptyset(&action.sa_mask);
     action.sa_flags = 0;
     struct sigaction old_action{};
     ASSERT_EQ(::sigaction(SIGALRM, &action, &old_action), 0);

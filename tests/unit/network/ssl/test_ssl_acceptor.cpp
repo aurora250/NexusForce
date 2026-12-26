@@ -124,18 +124,6 @@ namespace {
         bool returned{false};
     };
 
-    void reset_close_client(tcp_socket& socket) {
-        struct linger option{1, 0};
-#ifdef NEFORCE_PLATFORM_WINDOWS
-        static_cast<void>(::setsockopt(static_cast<SOCKET>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
-                                       reinterpret_cast<const char*>(&option), sizeof(option)));
-#else
-        static_cast<void>(::setsockopt(static_cast<int>(socket.native_handle()), SOL_SOCKET, SO_LINGER,
-                                       reinterpret_cast<const char*>(&option), sizeof(option)));
-#endif
-        socket.close();
-    }
-
     accept_result accept_with_payload(const byte_vector& payload, const bool with_sni = true,
                                       const bool reset_default = false) {
         ssl_acceptor acceptor;
@@ -403,7 +391,7 @@ TEST_F(SslAcceptorTest, AcceptSslNonblockProbesResetClientDuringSniSelection) {
     ASSERT_TRUE(client.connect(*endpoint, milliseconds(2000)));
     const byte_t partial_client_hello[5] = {0x16, 0x03, 0x01, 0x00, 0x20};
     client.send_all({reinterpret_cast<const char*>(partial_client_hello), sizeof(partial_client_hello)});
-    reset_close_client(client);
+    client.reset_close();
     bool threw = false;
     bool returned = false;
     for (int attempt = 0; attempt < 400 && !threw && !returned; ++attempt) {
