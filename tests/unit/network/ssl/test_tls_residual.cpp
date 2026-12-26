@@ -3740,16 +3740,17 @@ TEST(TlsResidualTest, ClientSocketVerifiesReferenceIdentitySeparatelyFromSni) {
     const auto endpoint = ip_address::loopback(server.port());
     ssl_context trust(ssl_method::tls_client);
     ASSERT_TRUE(trust.load_verify_locations(certificate, path{}));
+    const milliseconds connect_timeout = running_on_valgrind() ? milliseconds(10000) : milliseconds(1000);
+    const milliseconds handshake_timeout = running_on_valgrind() ? milliseconds(15000) : milliseconds(1500);
     ssl_socket wrong;
     wrong.open();
-    ASSERT_TRUE(wrong.connect(endpoint, milliseconds(1000)));
-    EXPECT_THROW(wrong.init_client_ssl(trust, "wrong.example", nullptr, milliseconds(1500), "localhost"),
-                 ssl_exception);
+    ASSERT_TRUE(wrong.connect(endpoint, connect_timeout));
+    EXPECT_THROW(wrong.init_client_ssl(trust, "wrong.example", nullptr, handshake_timeout, "localhost"), ssl_exception);
     EXPECT_FALSE(wrong.is_open());
     ssl_socket correct;
     correct.open();
-    ASSERT_TRUE(correct.connect(endpoint, milliseconds(1000)));
-    EXPECT_NO_THROW(correct.init_client_ssl(trust, "127.0.0.1", nullptr, milliseconds(1500)));
+    ASSERT_TRUE(correct.connect(endpoint, connect_timeout));
+    EXPECT_NO_THROW(correct.init_client_ssl(trust, "127.0.0.1", nullptr, handshake_timeout));
     server.stop();
 }
 
@@ -3795,17 +3796,19 @@ TEST(TlsResidualTest, Tls13OnlyListenerRejectsTls12AndAcceptsTls13) {
     ssl_context tls12(ssl_method::tls_client);
     tls12.set_verify_mode(ssl_verify::none);
     tls12.set_max_version(tls_version::tls_1_2);
+    const milliseconds connect_timeout = running_on_valgrind() ? milliseconds(10000) : milliseconds(1000);
+    const milliseconds handshake_timeout = running_on_valgrind() ? milliseconds(15000) : milliseconds(1500);
     ssl_socket legacy;
     legacy.open();
-    ASSERT_TRUE(legacy.connect(endpoint, milliseconds(1000)));
-    EXPECT_THROW(legacy.init_client_ssl(tls12, "localhost", nullptr, milliseconds(1500)), ssl_exception);
+    ASSERT_TRUE(legacy.connect(endpoint, connect_timeout));
+    EXPECT_THROW(legacy.init_client_ssl(tls12, "localhost", nullptr, handshake_timeout), ssl_exception);
     ssl_context tls13(ssl_method::tls_client);
     tls13.set_verify_mode(ssl_verify::none);
     tls13.set_min_version(tls_version::tls_1_3);
     ssl_socket current;
     current.open();
-    ASSERT_TRUE(current.connect(endpoint, milliseconds(1000)));
-    ASSERT_NO_THROW(current.init_client_ssl(tls13, "localhost", nullptr, milliseconds(1500)));
+    ASSERT_TRUE(current.connect(endpoint, connect_timeout));
+    ASSERT_NO_THROW(current.init_client_ssl(tls13, "localhost", nullptr, handshake_timeout));
     EXPECT_EQ(current.get_ssl_stream().protocol_version(), tls_version::tls_1_3);
     server.stop();
 }
@@ -3828,10 +3831,12 @@ TEST(TlsResidualTest, AuthenticatedTls13CloseIsReportedAsEof) {
     ssl_context client_context(ssl_method::tls_client);
     client_context.set_verify_mode(ssl_verify::none);
     client_context.set_min_version(tls_version::tls_1_3);
+    const milliseconds connect_timeout = running_on_valgrind() ? milliseconds(10000) : milliseconds(1000);
+    const milliseconds handshake_timeout = running_on_valgrind() ? milliseconds(15000) : milliseconds(1500);
     ssl_socket socket;
     socket.open();
-    ASSERT_TRUE(socket.connect(ip_address::loopback(server.port()), milliseconds(1000)));
-    ASSERT_NO_THROW(socket.init_client_ssl(client_context, "localhost", nullptr, milliseconds(1500)));
+    ASSERT_TRUE(socket.connect(ip_address::loopback(server.port()), connect_timeout));
+    ASSERT_NO_THROW(socket.init_client_ssl(client_context, "localhost", nullptr, handshake_timeout));
     char data[16];
     EXPECT_EQ(socket.receive(memory_view<char>(data, sizeof(data))), 2);
     EXPECT_EQ(socket.receive(memory_view<char>(data, sizeof(data))), 0);

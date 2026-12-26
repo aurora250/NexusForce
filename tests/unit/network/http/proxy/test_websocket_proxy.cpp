@@ -1439,7 +1439,7 @@ TEST(WebSocketProxyTest, ForwardsInitialBytesAfterBackendHandshake) {
     client.open(ip_family::inet4);
     ASSERT_TRUE(client.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
     try {
-        static_cast<void>(client.set_receive_timeout(milliseconds(100)));
+        static_cast<void>(client.set_receive_timeout(neforce::test::slow_timeout(milliseconds(500))));
     } catch (const exception&) {
     }
     ASSERT_TRUE(send_bytes(client, raw_upgrade_request("/ws/echo").view()));
@@ -1774,7 +1774,7 @@ TEST(WebSocketProxyTest, RelaySendTimeoutAbortsClientFrames) {
     client.open(ip_family::inet4);
     ASSERT_TRUE(client.connect(ip_address::loopback(gateway.port()), milliseconds(2000)));
     try {
-        static_cast<void>(client.set_receive_timeout(milliseconds(100)));
+        static_cast<void>(client.set_receive_timeout(neforce::test::slow_timeout(milliseconds(500))));
         // NOLINTNEXTLINE(bugprone-empty-catch)
     } catch (const exception&) {
     }
@@ -1786,7 +1786,7 @@ TEST(WebSocketProxyTest, RelaySendTimeoutAbortsClientFrames) {
 
     ASSERT_TRUE(write_ws_frame(client, ws_op_text, "blocked", true));
     bool closed = false;
-    const auto deadline = steady_clock::now() + milliseconds(3000);
+    const auto deadline = steady_clock::now() + neforce::test::slow_timeout(milliseconds(3000));
     while (!closed && steady_clock::now() < deadline) {
         char buffer[256];
         const auto status = client.receive_with_status(memory_view<char>(buffer, sizeof(buffer)));
